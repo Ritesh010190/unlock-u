@@ -44,6 +44,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 		setSearchText,
 		myGoalList,
 		setMyGoalList,
+		handleObjectiveKRLinkingChange,
 	} = props;
 	const { t } = useTranslation();
 
@@ -199,7 +200,15 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 											</Box>
 											<Box className='link-toggle'>
 												<Tooltip arrow title={t('switchToLink')}>
-													<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
+													<FormControlLabel
+														control={
+															<Switch
+																checked={Boolean(obj?.isSelected)}
+																onChange={(event: any) => handleObjectiveKRLinkingChange(event, 'OKR', obj, null)}
+															/>
+														}
+														label={''}
+													/>
 												</Tooltip>
 											</Box>
 										</Box>
@@ -289,7 +298,17 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																</Box>
 																<Box className='link-toggle'>
 																	<Tooltip arrow title={t('switchToLink')}>
-																		<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
+																		<FormControlLabel
+																			control={
+																				<Switch
+																					checked={Boolean(kr?.isSelected)}
+																					onChange={(event: any) =>
+																						handleObjectiveKRLinkingChange(event, 'KR', obj, kr)
+																					}
+																				/>
+																			}
+																			label={''}
+																		/>
 																	</Tooltip>
 																</Box>
 															</Box>

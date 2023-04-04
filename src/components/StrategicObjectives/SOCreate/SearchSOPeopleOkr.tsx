@@ -1,4 +1,4 @@
-import { Avatar, Box, Typography } from '@material-ui/core';
+import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EditIcon } from '../../../config/svg/CommonSvg';
@@ -11,11 +11,13 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { useDispatch } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { getUserById, updatePage } from '../../../action/common';
+import { getFullName, getUserName } from '../../../config/utils';
 
 export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const {
 		objectiveListPeopleTab,
+		setObjectiveListPeopleTab,
 		cycleId,
 		cycleDetail,
 		currentCycleYear,
@@ -104,6 +106,69 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 		return dispatch(getUserById(data));
 	};
 
+	const handleObjectiveKRLinkingChange = (event: any, linkingType: string, okr: any, kr: any) => {
+		try {
+			const { checked } = event?.target || {};
+			let updatedMainList = objectiveListPeopleTab && objectiveListPeopleTab.length ? [...objectiveListPeopleTab] : [];
+			// console.log('handleObjectiveKRLinkingChange', myGoalList, selectedCycleDetails, okr, kr);
+			if (linkingType === 'OKR') {
+				updatedMainList = [...updatedMainList].map((obj: any) => {
+					const data = { ...obj };
+					if (obj.goalObjectiveId === okr.goalObjectiveId) {
+						data.linkedKrResponses =
+							data.linkedKrResponses && data.linkedKrResponses.length
+								? data.linkedKrResponses.map((krData: any) => {
+										const krObj = { ...krData };
+										krObj.isSelected = checked || false;
+
+										return krObj;
+								  })
+								: [];
+
+						data.isSelected = checked || false;
+					}
+
+					return { ...data };
+				});
+			} else if (linkingType === 'KR') {
+				updatedMainList = [...updatedMainList].map((obj: any) => {
+					const data = { ...obj };
+					if (obj.goalObjectiveId === okr.goalObjectiveId) {
+						data.linkedKrResponses =
+							data.linkedKrResponses && data.linkedKrResponses.length
+								? data.linkedKrResponses.map((krData: any) => {
+										const krObj = { ...krData };
+										if (krObj?.goalkeyId === kr?.goalkeyId) {
+											krObj.isSelected = checked || false;
+										}
+
+										return krObj;
+								  })
+								: [];
+
+						data.isSelected = checked ? validateAllKRCheck(data) : false;
+					}
+
+					return { ...data };
+				});
+			} else {
+				updatedMainList =
+					objectiveListPeopleTab && objectiveListPeopleTab.length
+						? [...objectiveListPeopleTab]
+						: objectiveListPeopleTab;
+			}
+			setObjectiveListPeopleTab(updatedMainList);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const validateAllKRCheck = (okr: any) => {
+		const krList = okr.linkedKrResponses && okr.linkedKrResponses.length ? okr.linkedKrResponses : [];
+		const selectedKR = krList.filter((item: any) => item?.isSelected);
+
+		return krList.length === 0 ? false : selectedKR.length === krList.length ? true : false;
+	};
+
 	console.log('selectedUseDetail===>', selectedUseDetail);
 	return (
 		<>
@@ -113,11 +178,21 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 						<Box className='searched-people'>
 							<Box className='user-info'>
 								<Box className='user-img'>
-									<Avatar className='avatar-default'>SG</Avatar>
+									{selectedUseDetail?.imagePath ? (
+										<Avatar className='avatar-default' src={selectedUseDetail?.imagePath} />
+									) : (
+										<Avatar className='avatar-default'>{getUserName(selectedUseDetail || {})}</Avatar>
+									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h4'>Smrita Gupta</Typography>
-									<Typography variant='h6'>{'smrita.gupta@info.com'}</Typography>
+									<Typography variant='h4'>{getFullName(selectedUseDetail)}</Typography>
+									{selectedUseDetail?.emailId && selectedUseDetail?.emailId.length > 100 ? (
+										<Tooltip arrow title={selectedUseDetail?.emailId} aria-label='Email'>
+											<Typography variant='h6'>{selectedUseDetail?.emailId.substring(0, 100)}...</Typography>
+										</Tooltip>
+									) : (
+										<Typography variant='h6'>{selectedUseDetail?.emailId || ''}</Typography>
+									)}
 								</Box>
 							</Box>
 							<OKRButton
@@ -173,6 +248,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 							setSearchText={setSearchText}
 							myGoalList={myGoalList}
 							setMyGoalList={setMyGoalList}
+							handleObjectiveKRLinkingChange={handleObjectiveKRLinkingChange}
 						/>
 					) : myGoalList && myGoalList.length === 0 ? (
 						<Box className='search-no-record-global'>
