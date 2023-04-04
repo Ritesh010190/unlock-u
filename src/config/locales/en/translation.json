@@ -449,6 +449,7 @@
 	"addBtn": "Add",
 	"manageContributor": "Edit Contributor(s)",
 	"startTarget": "Start / Target",
+	"startTargetHyphen": "Start - Target",
 	"acceptance": "Acceptance",
 	"KRAssignmentType": "How would you like to assign this Key Result?",
 	"ObjectiveFor": "Select your Objective Type",
