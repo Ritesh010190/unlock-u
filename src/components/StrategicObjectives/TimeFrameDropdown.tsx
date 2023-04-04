@@ -25,7 +25,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	return (
 		<Box
 			className={`okr-team-dropdown ${open ? 'active' : ''} ${
-				subPanel ? 'dropdown-multilist-items' : 'dropdown-list-item'
+				subPanel ? 'dropdown-multilist-item' : 'dropdown-list-item'
 			}`}
 		>
 			<OKRButton

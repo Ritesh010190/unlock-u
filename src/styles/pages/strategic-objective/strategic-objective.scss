@@ -26,6 +26,16 @@
 	.okr-oval-tabs {
 		padding-top: 0px;
 	}
+	.searched-people {
+		.editIcon {
+			@include flex;
+			@include align-items(center);
+			svg {
+				width: 12px;
+				height: 12px;
+			}
+		}
+	}
 }
 /**So objective list drawer css start here**/
 .so-objective-list {

@@ -7,6 +7,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { OKRButton } from '../../Common/OKRButton';
 import { SOObjectiveList } from './SOObjectiveList';
 import NofoundImg from '../../../images/no-found-conversation.svg';
+import { CancelIcon } from '../../../config/svg/Action';
 
 export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -27,8 +28,8 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 						<OKRButton
 							//handleClick={handlePeopleEdit}
 							className='editIcon'
-							icon={<EditIcon />}
-							title={t('editLabel')}
+							icon={<CancelIcon />}
+							//title={t('editLabel')}
 							tooltipPlacement={'top'}
 						/>
 					</Box>
