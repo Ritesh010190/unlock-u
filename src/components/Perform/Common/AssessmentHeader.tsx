@@ -276,7 +276,7 @@ export const AssessmentHeader = (props: any) => {
 							<Typography variant='h2'>
 								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted
 									? employeeAssessmentResponse.isThreeSixtyScoreDone &&
-									  !props.fromTeamAssessment &&
+									  //props.fromTeamAssessment &&
 									  employeeAssessmentResponse.threeSixtyScore
 										? employeeAssessmentResponse.threeSixtyScore
 										: '- -'
