@@ -339,7 +339,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 							<Box className='col-3'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('progress')}</Typography>
+									<Typography variant='body2'>{t('progress')} (Solo)</Typography>
 								</Box>
 							</Box>
 						</Box>
