@@ -37,6 +37,10 @@
 		.add-btn {
 			@include flex;
 		}
+		.okr-listing-head-left {
+			@include flex;
+			@include align-items(center);
+		}
 	}
 	.so-obj-listing {
 		.so-okr-card-list {
@@ -147,9 +151,28 @@
 	.okr-oval-tabs {
 		padding-top: 0px;
 	}
+	.searched-people {
+		.editIcon {
+			@include flex;
+			@include align-items(center);
+			svg {
+				width: 12px;
+				height: 12px;
+			}
+		}
+	}
 }
 /**So objective list drawer css start here**/
 .so-objective-list {
+	.src-okr-head {
+		@include flex;
+		@include justify-content(space-between);
+		.cycle-dropdown {
+			.tenure-list {
+				max-height: 239px;
+			}
+		}
+	}
 	.import-myokr-list {
 		.okr-status-info {
 			padding-left: 0px;

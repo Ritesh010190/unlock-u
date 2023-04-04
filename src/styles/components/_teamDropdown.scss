@@ -81,25 +81,39 @@
 			}
 		}
 	}
-	&.dropdown-list-item {
+	&.dropdown-list-item,
+	&.dropdown-multilist-item {
 		min-width: 268px;
 		max-width: 268px;
 		.dropdown-button {
 			width: 100%;
+			//padding: 10px;
 		}
 		.team-dropdown {
+			.team-dropdown-inner {
+				background: $color-white;
+				@include border-radius(6px);
+			}
 			.MuiList-root {
 				border-top: 1.4px solid $color-hover;
 				@include border-radius(0px);
-				max-height: 162px;
+				max-height: 200px;
 				.MuiListItem-root {
 					border-bottom: 1px solid rgba($color-input-field, 0.2);
-					padding: 0 0.9375em;
+					padding: 0 10px 0 0.9375em;
 					min-height: 40px;
 					cursor: pointer;
 					.MuiTypography-body1 {
 						font-size: $font-size-h5;
 						line-height: $line-height4;
+					}
+					.editIcon {
+						opacity: 0;
+					}
+					&:hover {
+						.editIcon {
+							opacity: 1;
+						}
 					}
 				}
 			}
@@ -108,10 +122,67 @@
 				min-height: 40px;
 				@include flex;
 				@include align-items(center);
+				@include border-radius(0 0 6px 6px);
+				cursor: pointer;
 				.btn-link-type1 {
 					font-size: $font-size-h5;
 					line-height: $line-height4;
 				}
+				&:hover {
+					background-color: $color-hover;
+				}
+			}
+		}
+	}
+	&.dropdown-multilist-item {
+		min-width: auto;
+		max-width: none;
+		.dropdown-button {
+			width: auto;
+			border: 0px;
+			padding: 10px;
+		}
+		.team-dropdown {
+			padding: 0px;
+			top: 37px;
+			min-width: 268px;
+			max-width: 268px;
+			@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
+			border: 0px;
+			left: auto;
+			right: -24px;
+			&::after,
+			&:before {
+				content: '';
+				position: absolute;
+				width: 0;
+				height: 0;
+				margin-left: 0;
+				bottom: 0;
+				top: 0px;
+				right: 12px;
+				box-sizing: border-box;
+				transform-origin: 0 0;
+				@include transform(rotate(133deg));
+			}
+			&::after {
+				z-index: -1;
+				border: 8px solid $color-white;
+				border-color: transparent transparent $color-white $color-white;
+				@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
+			}
+			&:before {
+				z-index: 10;
+				border: 8px solid rgba($color-primary2, 0.12);
+				border-color: transparent transparent $color-white $color-white;
+			}
+			.MuiList-root {
+				border-top: 0;
+			}
+		}
+		.dropdown-multi-list-sub-panel {
+			.back-to-main {
+				padding: 0.675em 0.9375em;
 			}
 		}
 	}

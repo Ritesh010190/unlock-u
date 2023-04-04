@@ -126,13 +126,30 @@
 				}
 			}
 		}
+		.DateRangePicker__MonthHeaderLabel {
+			background: url(../../images/arrow-2-blue.svg) no-repeat right center;
+			background-size: 9px;
+			padding-right: 12px;
+			margin: 0 4px;
+			font-size: $font-size-subtitle2;
+			font-family: $font-family-lato !important;
+			font-weight: $font-weight-bold;
+			color: $color-primary1;
+		}
 		.DateRangePicker__MonthHeaderSelect {
+			-webkit-appearance: none; /*Removes default chrome and safari style*/
+			-moz-appearance: none; /* Removes Default Firefox style*/
+			appearance: none;
 			background: $color-white;
-			min-width: 150px;
-			@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
 			font-size: $font-size-h6;
-			line-height: $line-height4;
+			line-height: 25px;
 			border: 0 !important;
+			text-indent: 0.01px; /* Removes default arrow from firefox*/
+			text-overflow: ''; /*Removes default arrow from firefox*/ /*My custom style for fonts*/
+			padding: 0px 3px;
+			outline: none;
+			min-width: 50px;
+			left: -5px;
 		}
 	}
 	.calender-footer-bar {

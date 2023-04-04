@@ -1118,7 +1118,7 @@
 	"changesSavedLevel": "Changes Saved",
 	"targetEmpty": "Target cannot be zero",
 	"startTargetSame": "Start and Target value cannot be same",
-	"underAssignAlert": "You will be assigned the pending target of {{value}}. Would you rather like to assign the pending target to your contributors?",
+	"underAssignAlert": "You will be assigned the pending target of {{value}}. Would you rather like to assign the pending target to another contributor?",
 	"feedbacksReceived": "Received",
 	"feedbacksRequested": "Requested By You",
 	"feedbacksGiven": "Given",
@@ -1473,5 +1473,9 @@
 	"linkSoHead":"Search and Link your or Colleagues OKRs",
 	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives",
 	"missionLabel":"Mission",
-	"visionLabel":"Vision"
+	"visionLabel":"Vision",
+	"editTimeFrame":"Edit Timeframe",
+	"pastTimeframes":"Past Timeframes",
+	"pastTimeframesHead":"Past SO's Timeframe",
+	"deleteTimeFrame":"Delete Timeframe"
 }
