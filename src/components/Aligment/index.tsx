@@ -60,6 +60,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	}, [alignDataResult]);
 	const loadTeamData = (team: any) => {
 		setSelectedTeamDetails(team);
+		setSearchSelectedUser({});
 		getAlignment(team.teamId, userDetail?.employeeId);
 	};
 	const getAlignment = (teamId = 0, empId: any) => {
@@ -114,27 +115,33 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const handleUserSelection = (record: any) => {
 		setSearchSelectedUser(record);
 		record && record?.employeeId && getAlignment(0, record?.employeeId);
+		setSelectedTeamDetails({});
 	};
 
 	return (
 		<Box>
-			<AlignmentMapChart
-				loadTeamData={loadTeamData}
-				selectedTeamDetail={selectedTeamDetails}
-				organisations={organisations}
-				completeData={treeData}
-				data={treeData}
-				tabMainValue={tabMainValue}
-				recentSearchDetails={recentSearchDetails}
-				setRecentSearchData={setRecentSearchData}
-				directReportDetails={directReportDetails}
-				setDirectReportDetails={setDirectReportDetails}
-				handleUserSelection={handleUserSelection}
-				selectedUserDetails={selectedUserDetails}
-				krData={alignDataAllResult}
-				setSearchSelectedUser={setSearchSelectedUser}
-				searchSelectedUser={searchSelectedUser}
-			/>
+			{alignmentStatus === 'pending' ? (
+				<>loading...</>
+			) : (
+				<AlignmentMapChart
+					loadTeamData={loadTeamData}
+					selectedTeamDetail={selectedTeamDetails}
+					setSelectedTeamDetails={setSelectedTeamDetails}
+					organisations={organisations}
+					completeData={treeData}
+					data={treeData}
+					tabMainValue={tabMainValue}
+					recentSearchDetails={recentSearchDetails}
+					setRecentSearchData={setRecentSearchData}
+					directReportDetails={directReportDetails}
+					setDirectReportDetails={setDirectReportDetails}
+					handleUserSelection={handleUserSelection}
+					selectedUserDetails={selectedUserDetails}
+					krData={alignDataAllResult}
+					setSearchSelectedUser={setSearchSelectedUser}
+					searchSelectedUser={searchSelectedUser}
+				/>
+			)}
 		</Box>
 	);
 };

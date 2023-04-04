@@ -11,6 +11,7 @@ import {
 	ClickAwayListener,
 	Tooltip,
 } from '@material-ui/core';
+import { useDispatch, useSelector } from 'react-redux';
 import { OrgChart } from './TreeC10';
 import { Checkbox } from '@material-ui/core';
 import CustomNodeContent from './customNodeContent';
@@ -30,7 +31,6 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import AlignmentImage from '../../images/alignment-bg.svg';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
-import { useDispatch } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
 import { getUserById, updatePage } from '../../action/common';
 import AssignContributor from '../OkrAction/AssignContributor';
@@ -58,6 +58,7 @@ const AlignmentMapChart = (props) => {
 		searchSelectedUser,
 		setSearchSelectedUser,
 	} = props;
+	const { okrMasterData } = useSelector((state) => state?.okrReducer);
 	const d3Container = useRef(null);
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
@@ -195,6 +196,7 @@ const AlignmentMapChart = (props) => {
 					return (
 						<CustomNodeContent
 							{...d}
+							okrMasterData={okrMasterData}
 							activeKrId={treeData.activeKrId}
 							virtualLink={virtualLink}
 							loadOkr={toggleDetailsCard}
@@ -274,6 +276,7 @@ const AlignmentMapChart = (props) => {
 					data.isNoParentType = 'parent';
 				}
 				data.parentId = '';
+				data.nameKey = 'ownerName';
 				data.type = 3;
 				data.id = 'parent_' + kr.goalKeyId;
 				newChartData.push(data);
@@ -287,7 +290,7 @@ const AlignmentMapChart = (props) => {
 					});
 					kr.child.type = 4;
 					kr.child.id = 'child_' + kr.goalKeyId;
-					kr.child.keyDescription = kr.ownerName;
+					kr.child.keyDescription = kr.keyDescription;
 					kr.child.nameKey = 'ownerName';
 					if (kr.child.parentChildContributors.length === 0) {
 						kr.child.isNoParent = true;
@@ -295,6 +298,7 @@ const AlignmentMapChart = (props) => {
 					}
 					newChartData.push(kr.child);
 				}
+				console.log(newChartData);
 				setTreeData({
 					data: newChartData,
 					expand: false,
@@ -315,7 +319,7 @@ const AlignmentMapChart = (props) => {
 					kr.child.okrViewKeyResults = kr.child.parentChildContributors.map((item) => {
 						return { ...item, id: 'child_' + item.goalKeyId };
 					});
-					kr.child.keyDescription = kr.ownerName;
+					kr.child.keyDescription = kr.keyDescription;
 					kr.child.type = 4;
 					kr.child.nameKey = 'ownerName';
 					kr.child.id = 'child_' + kr.goalKeyId;
@@ -366,7 +370,7 @@ const AlignmentMapChart = (props) => {
 						}) || [];
 					dataT.alignedCount = dataT.child?.alignedCount;
 					dataT.assignedCount = dataT.child?.assignedCount;
-					dataT.keyDescription = dataT.name;
+					dataT.keyDescription = kr.keyDescription;
 					dataT.nameKey = 'ownerName';
 					dataT.type = 4;
 					dataT.id = 'emp_' + dataT.employeeId + 'child_' + kr.goalKeyId;
@@ -436,6 +440,71 @@ const AlignmentMapChart = (props) => {
 		return dispatch(getUserById(data));
 	};
 
+	const getAvatar = () => {
+		let selectedData =
+			selectedTeamDetail && selectedTeamDetail.teamId
+				? {
+						...selectedTeamDetail,
+						imagePath: selectedTeamDetail.teamLogo,
+						fullName: selectedTeamDetail.teamName,
+				  }
+				: searchSelectedUser && searchSelectedUser?.employeeId
+				? {
+					...searchSelectedUser,
+					fullName: searchSelectedUser.firstName + ' ' + searchSelectedUser.lastName,
+			  }
+				: {
+					...selectedUserDetails,
+					fullName: selectedUserDetails.firstName + ' ' + selectedUserDetails.lastName,
+			  };
+		let avatarClass = selectedTeamDetail && selectedTeamDetail.teamId ? 'team-avatar-small' : '';
+		return (
+			<>
+				<Box className='alignment-logged-in-profile '>
+					{treeData.screenLevel !== 1 ? (
+						<OKRButton
+							className='view-all-okr'
+							handleClick={(e) => {
+								setTreeData({
+									data: [...completeData],
+									expand: false,
+									nodeId: 0,
+									screenLevel: 1,
+									treeType: 'top',
+									rootMargin: 10,
+									rootOtherMargin: 10,
+									activeNodeId: 0,
+								});
+							}}
+							icon={<BackArrow />}
+							text={'View all OKRs'}
+						/>
+					) : (
+						''
+					)}
+					<Tooltip arrow title={selectedData.fullName}>
+						{selectedData.imagePath ? (
+							<Avatar src={selectedData.imagePath} className={`${avatarClass}`} />
+						) : (
+							<Avatar
+								style={{
+									backgroundColor: getRandomBackgroundColor(selectedData.backGroundColorCode),
+									color: getRandomColor(selectedData.colorCode),
+								}}
+								className={`${avatarClass}`}
+							>
+								{getUserName({
+									fullName: selectedData.fullName,
+									firstName: '',
+									lastName: '',
+								})}
+							</Avatar>
+						)}
+					</Tooltip>
+				</Box>
+			</>
+		);
+	};
 	return (
 		<>
 			<Box className='alignment-chart-head'>
@@ -449,52 +518,56 @@ const AlignmentMapChart = (props) => {
 					/>
 				</Box>
 				<Box className='col-right'>
-					<Box className='visible-link-filter'>
-						<Typography className='label-txt'>
-							<Visibility /> {t('visibleLabel')}:
-						</Typography>
-						<FormControlLabel
-							control={
-								<Checkbox
-									name='isVirtualLink'
-									icon={<BorderCheckboxIcon />}
-									checkedIcon={<CheckedIcon />}
-									id={'is-virtual-link'}
-									disabled={treeData.screenLevel === 1}
-									onChange={(e) => {
-										let isChecked = e.target.checked ? true : false;
-										setVirtualLink(isChecked);
-										if (isChecked) {
-											setTreeData({
-												...treeData,
-												isVirtual: isChecked,
-											});
-										} else {
-											let tData = treeData.data[0];
-											setTreeData({
-												...treeData,
-												data: [tData],
-												isVirtual: isChecked,
-											});
-										}
-									}}
-								/>
-							}
-							label={t('virtualLinksLabel')}
-						/>
-						<FormControlLabel
-							control={
-								<Checkbox
-									name='isTeam'
-									disabled={treeData.screenLevel === 1}
-									icon={<BorderCheckboxIcon />}
-									checkedIcon={<CheckedIcon />}
-									id={'is-team'}
-								/>
-							}
-							label={t('teamLabel')}
-						/>
-					</Box>
+					{treeData.screenLevel !== 1 ? (
+						<Box className='visible-link-filter'>
+							<Typography className='label-txt'>
+								<Visibility /> {t('visibleLabel')}:
+							</Typography>
+							<FormControlLabel
+								control={
+									<Checkbox
+										name='isVirtualLink'
+										icon={<BorderCheckboxIcon />}
+										checkedIcon={<CheckedIcon />}
+										id={'is-virtual-link'}
+										disabled={treeData.screenLevel === 1}
+										onChange={(e) => {
+											let isChecked = e.target.checked ? true : false;
+											setVirtualLink(isChecked);
+											if (isChecked) {
+												setTreeData({
+													...treeData,
+													isVirtual: isChecked,
+												});
+											} else {
+												let tData = treeData.data[0];
+												setTreeData({
+													...treeData,
+													data: [tData],
+													isVirtual: isChecked,
+												});
+											}
+										}}
+									/>
+								}
+								label={t('virtualLinksLabel')}
+							/>
+							{/* <FormControlLabel
+								control={
+									<Checkbox
+										name='isTeam'
+										disabled={treeData.screenLevel === 1}
+										icon={<BorderCheckboxIcon />}
+										checkedIcon={<CheckedIcon />}
+										id={'is-team'}
+									/>
+								}
+								label={t('teamLabel')}
+							/> */}
+						</Box>
+					) : (
+						<></>
+					)}
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className='user-search'>
 							{/* <TextField
@@ -619,127 +692,7 @@ const AlignmentMapChart = (props) => {
 					) : (
 						''
 					)}
-					{selectedTeamDetail && selectedTeamDetail.teamId ? (
-						<>
-							<Box className='alignment-logged-in-profile '>
-								{treeData.screenLevel !== 1 && (
-									<OKRButton
-										className='view-all-okr'
-										handleClick={(e) => {
-											setTreeData({
-												data: [...completeData],
-												expand: false,
-												nodeId: 0,
-												screenLevel: 1,
-												treeType: 'top',
-												rootMargin: 10,
-												rootOtherMargin: 10,
-												activeNodeId: 0,
-											});
-										}}
-										icon={<BackArrow />}
-										text={'View all OKRs'}
-									/>
-								)}
-								{selectedTeamDetail.teamLogo ? (
-									<Avatar src={selectedTeamDetail.teamLogo} className='team-avatar-small' />
-								) : (
-									<Avatar
-										style={{
-											backgroundColor: getRandomBackgroundColor(selectedTeamDetail.backGroundColorCode),
-											color: getRandomColor(selectedTeamDetail.colorCode),
-										}}
-										className='team-avatar-small'
-									>
-										{getUserName({
-											fullName: selectedTeamDetail.teamName,
-											firstName: '',
-											lastName: '',
-										})}
-									</Avatar>
-								)}
-							</Box>
-						</>
-					) : (
-						<></>
-					)}
-					{treeData.screenLevel !== 1 && !selectedTeamDetail?.teamId ? (
-						<Box className='alignment-logged-in-profile '>
-							<OKRButton
-								className='view-all-okr'
-								handleClick={(e) => {
-									setTreeData({
-										data: [...completeData],
-										expand: false,
-										nodeId: 0,
-										screenLevel: 1,
-										treeType: 'top',
-										rootMargin: 10,
-										rootOtherMargin: 10,
-										activeNodeId: 0,
-									});
-								}}
-								icon={<BackArrow />}
-								text={'View all OKRs'}
-							/>
-							{selectedUserDetails.imagePath ? (
-								<Avatar src={selectedUserDetails.imagePath} />
-							) : (
-								<Avatar
-									style={{
-										backgroundColor: getRandomBackgroundColor(selectedUserDetails.backGroundColorCode),
-										color: getRandomColor(selectedUserDetails.colorCode),
-									}}
-								>
-									{getUserName({
-										fullName: selectedUserDetails.fullName,
-										firstName: '',
-										lastName: '',
-									})}
-								</Avatar>
-							)}
-						</Box>
-					) : searchSelectedUser && searchSelectedUser?.employeeId ? (
-						<Box className='alignment-logged-in-profile '>
-							{treeData.screenLevel !== 1 && (
-								<OKRButton
-									className='view-all-okr'
-									handleClick={(e) => {
-										setTreeData({
-											data: [...completeData],
-											expand: false,
-											nodeId: 0,
-											screenLevel: 1,
-											treeType: 'top',
-											rootMargin: 10,
-											rootOtherMargin: 10,
-											activeNodeId: 0,
-										});
-									}}
-									icon={<BackArrow />}
-									text={'View all OKRs'}
-								/>
-							)}
-							{searchSelectedUser.imagePath ? (
-								<Avatar src={searchSelectedUser.imagePath} />
-							) : (
-								<Avatar
-									style={{
-										backgroundColor: getRandomBackgroundColor(searchSelectedUser.backGroundColorCode),
-										color: getRandomColor(searchSelectedUser.colorCode),
-									}}
-								>
-									{getUserName({
-										fullName: '',
-										firstName: searchSelectedUser.firstName,
-										lastName: searchSelectedUser.lastName,
-									})}
-								</Avatar>
-							)}
-						</Box>
-					) : (
-						''
-					)}
+					{getAvatar()}
 					{completeData.length > 0 ? (
 						<div style={styles.orgChart} ref={d3Container}></div>
 					) : (
