@@ -132,9 +132,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	}, [resetTeamListData]);
 
-	const onHandleAddUserClick = (event: any) => {
+	const onHandleAddUserClick = (event: any, isUnderAssignedAlertBack: any = false) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
-			prepareIndividualData();
+			if (!isUnderAssignedAlertBack) {
+				prepareIndividualData();
+			}
 			// setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -834,15 +836,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (modalProps.type === 'DeleteKRContributor') {
 				deleteContributorFromKR(modalProps.data);
 			}
-			if (modalProps.type === 'underAssign') {
-				setCurrentScreen(0);
-				setSelectedUsersData(modalProps.data.contributors);
-				if (completeOrgData.length > 0) {
-					setAddContributorOpen(true);
-				} else {
-					onHandleAddUserClick(event);
-				}
-			}
+			// if (modalProps.type === 'underAssign') {
+			// 	setCurrentScreen(0);
+			// 	setSelectedUsersData(modalProps.data.contributors);
+
+			// 	onHandleAddUserClick(event, completeOrgData.length > 0);
+			// }
 		} else {
 			if (modalProps.type === 'underAssign') {
 				let contData = modalProps.data.contributors.map((item: any) => item);
