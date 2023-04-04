@@ -1216,3 +1216,8 @@ export const getPerformanceRatings = (performanceRating, ratingValue) => {
 		return '';
 	}
 };
+
+export const getDownloadableReportStartDate = (id) => {
+	// downloadReportsDropdownText
+	return new Date().setMonth(new Date().getMonth() - (id === 0 ? 1 : id === 1 ? 2 : 3));
+};
