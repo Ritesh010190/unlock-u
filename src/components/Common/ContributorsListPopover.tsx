@@ -181,7 +181,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										{(props.showTarget && kr.metricId === Enums.ONE) ||
 										(props.showTarget && kr.metricId === Enums.TWO) ||
 										(props.showTarget && kr.metricId === Enums.THREE)
-											? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
+											? getKrContributionValueFormated(kr.myScore || 0, kr.metricId, kr.currencyId)
 											: ''}
 									</Typography>
 									<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
@@ -233,14 +233,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			</>
 		);
 	};
-	const getKrContributionValueFormated = (currentValue: any, metricId: any, currencyId: any) => {
+	const getKrContributionValueFormated = (myScore: any, metricId: any, currencyId: any) => {
 		return (
 			<>
 				{' '}
 				({metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
-				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE
-					? abbreviateNumber(currentValue)
-					: ''}
+				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE ? abbreviateNumber(myScore) : ''}
 				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''})
 			</>
 		);
