@@ -30,6 +30,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setOpenAssessmentForm,
 		setAssessmentTabSelected,
 		setOpenRecognizeDrawer,
+		handleTabMenuChange,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -84,6 +85,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						setOrgDropdownSelected={setOrgDropdownSelected}
 						orgDropdownSelected={orgDropdownSelected}
 						handleClose={handleClose}
+						handleTabMenuChange={handleTabMenuChange}
 						{...props}
 					/>
 				</Box>

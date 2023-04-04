@@ -44,6 +44,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		getPermissionResult,
 		setOrgDropdownSelected,
 		orgDropdownSelected,
+		handleTabMenuChange,
 	} = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
@@ -53,7 +54,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		if (tabSelected === 2) {
 			event.stopPropagation();
 		}
-		setAnchorEl(anchorEl ? null : divRef.current);
+		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
 	const handleClose = (event: any) => {
@@ -86,12 +87,13 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 						label={
 							<>
 								<span ref={divRef}>{t('organizationLabel')}</span>
-								<span className='arrowIcon' onClick={handleClick} id='org-dropdown-icon'>
+								<span className='arrowIcon' id='org-dropdown-icon'>
 									<BottomArrowIcon />
 								</span>
 							</>
 						}
 						value={2}
+						onClick={handleClick}
 						{...a11yProps(2)}
 					/>
 				)}
@@ -100,6 +102,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 					<Tab icon={<OrgIcon />} label={'Org Chart POC'} value={3} {...a11yProps(3)} />
 				)} */}
 			</Tabs>
+
 			<PopperMenu
 				anchorEl={anchorEl}
 				open={open}
@@ -116,6 +119,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 							onClick={(e) => {
 								setOrgDropdownSelected(0);
 								handleClose(e);
+								handleTabMenuChange(2);
 							}}
 						>
 							<ListItemAvatar>
@@ -129,6 +133,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 							onClick={(e) => {
 								setOrgDropdownSelected(1);
 								handleClose(e);
+								handleTabMenuChange(2);
 							}}
 						>
 							<ListItemAvatar>
