@@ -7,6 +7,7 @@ import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
 import '../../styles/pages/strategic-objective/strategic-objective.scss';
 import { SoCreate } from './SOCreate';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { MissionIcon, VisionIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
 import { getAllPerspective, searchObjectiveForSO } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
@@ -267,12 +268,42 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='strategic-obj-wrap'>
-			<Box className='so-obj-top pad-container'>
+			<Box className='back-to-main pad-container'>
 				<Typography variant='body2'>
 					<Link id='back-btn' onClick={handleBackButtonOnClick}>
 						<BackArrow /> {t('back')}
 					</Link>
+					{t('watchingOrgStrategicObj')}
 				</Typography>
+			</Box>
+			<Box className='so-mv-area pad-container'>
+				<Box className='so-mv-tile'>
+					<Box className='so-mv-tile-head'>
+						<Box className='so-mv-icon'>
+							<MissionIcon />
+						</Box>
+						<Typography>{t('missionLabel')}</Typography>
+					</Box>
+					<Box className='so-mv-tile-content'>
+						<Typography>
+							Our mission is to extend organizational capability and capacity to deliver transformational learning.
+						</Typography>
+					</Box>
+				</Box>
+				<Box className='so-mv-tile'>
+					<Box className='so-mv-tile-head'>
+						<Box className='so-mv-icon'>
+							<VisionIcon />
+						</Box>
+						<Typography>{t('visionLabel')}</Typography>
+					</Box>
+					<Box className='so-mv-tile-content'>
+						<Typography>
+							We were founded on the belief that style shouldn’t break the bank. Our goal is to change the way you think
+							about fashion by delivering premium designs at radically fair prices.
+						</Typography>
+					</Box>
+				</Box>
 			</Box>
 			<Box className='so-obj-list-head okr-listing-head pad-container'>
 				<Box className='okr-listing-head-left'>
