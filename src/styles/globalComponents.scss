@@ -6,7 +6,7 @@
 	grid-template-columns: repeat(3, 1fr);
 	grid-column-gap: 1.25em;
 	display: grid;
-	&.okr-directReport {
+	&.okr-direct-report {
 		.okr-tabpanel-card {
 			cursor: pointer;
 			// @include transition(1s);

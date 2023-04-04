@@ -1,6 +1,7 @@
 .calender-control-popover {
 	.MuiPopover-paper {
 		@include default-shadow;
+		@include custom-scrollbar;
 	}
 	.date-range-header {
 		padding: 10px 10px 10px 20px;
@@ -128,9 +129,10 @@
 		.DateRangePicker__MonthHeaderSelect {
 			background: $color-white;
 			min-width: 150px;
-			//@include box-shadow(2px 0 10px rgba(41, 41, 41, 0.12));
-			font-size: $font-size-h5;
+			@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
+			font-size: $font-size-h6;
 			line-height: $line-height4;
+			border: 0 !important;
 		}
 	}
 	.calender-footer-bar {

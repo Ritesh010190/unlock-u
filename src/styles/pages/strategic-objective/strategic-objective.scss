@@ -1,15 +1,133 @@
 @import '../../sass-utils/variables';
 .strategic-obj-wrap {
-	background: url(../../../images/bg-with-mission-vision.svg) -55px 0 no-repeat;
+	background: url(../../../images/bg-with-mission-vision.svg) -55px -45px no-repeat;
 	.back-to-main {
 		padding-top: 20px;
 	}
-	.so-obj-top {
-		min-height: 496px;
+	.so-mv-area {
+		padding-top: 40px;
+		min-height: 460px;
+		.so-mv-tile {
+			margin-left: 60px;
+			margin-bottom: 10px;
+			max-width: 486px;
+			padding: 20px;
+			background-color: rgba($color-white, 0.7);
+			@include border-radius(6px);
+			.so-mv-tile-head {
+				margin-bottom: 10px;
+				@include flex;
+				@include align-items(center);
+				.so-mv-icon {
+					margin-right: 10px;
+				}
+				.MuiTypography-body1 {
+					font-weight: $font-weight-bold;
+				}
+			}
+			.so-mv-tile-content {
+				.MuiTypography-body1 {
+					color: $color-secondary1;
+					font-size: $font-size-h5;
+				}
+			}
+		}
 	}
 	.so-obj-list-head {
 		.add-btn {
 			@include flex;
+		}
+	}
+	.so-obj-listing {
+		.so-okr-card-list {
+			width: 100%;
+			grid-template-columns: repeat(4, 1fr);
+			grid-column-gap: 20px;
+			display: grid;
+			@media screen and (min-width: 2000px) {
+				grid-template-columns: repeat(5, 1fr);
+			}
+			@media screen and (max-width: 1600px) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+			.so-okr-card {
+				margin-top: 10px;
+				min-height: 150px;
+				@include flex;
+				@include flex-direction(column);
+				@include justify-content(space-between);
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(6px);
+				background: $color-white;
+				.so-okr-card-top {
+					padding: 20px 25px;
+					@include flex;
+					@include justify-content(space-between);
+					@include align-items(flex-start);
+					.so-okr-card-info {
+						@include flex;
+						@include align-items(flex-start);
+						padding-right: 15px;
+						.so-okr-icon {
+							margin-right: 10px;
+							position: relative;
+							svg {
+								position: relative;
+								z-index: 1;
+							}
+							&:after {
+								content: '';
+								position: absolute;
+								left: 0;
+								bottom: 0;
+								width: 20px;
+								height: 20px;
+								@include border-radius(20px);
+								background: #e9e7e7;
+							}
+						}
+						.so-okr-title {
+							padding-top: 7px;
+						}
+					}
+					.so-progress-chart {
+						.circular-progress-chart {
+							max-width: 56px;
+							.CircularProgressbar {
+								.CircularProgressbar-text {
+									font-weight: $font-weight-bold;
+								}
+							}
+						}
+					}
+				}
+				.so-okr-card-bottom {
+					padding: 10px 25px 25px 60px;
+					.so-okr-tags {
+						@include flex;
+						@include align-items(center);
+						.MuiChip-root {
+							height: 24px;
+							margin-right: 5px;
+							font-size: $font-size-subtitle2;
+							text-transform: uppercase;
+							background-color: $color-bg-tag;
+						}
+						.no-of-tags {
+							@include flex;
+							@include align-items(center);
+							@include justify-content(center);
+							width: 16px;
+							height: 16px;
+							color: $color-white;
+							font-size: $font-size-subtitle2;
+							font-weight: $font-weight-bold;
+							@include border-radius(16px);
+							background: $color-primary1;
+						}
+					}
+				}
+			}
 		}
 	}
 }
@@ -20,6 +138,62 @@
 		#date-range-inputfield {
 			min-width: 268px;
 			max-width: 268px;
+		}
+	}
+}
+
+/**search so tab drawer css start here**/
+.search-so-tab {
+	.okr-oval-tabs {
+		padding-top: 0px;
+	}
+}
+/**So objective list drawer css start here**/
+.so-objective-list {
+	.import-myokr-list {
+		.okr-status-info {
+			padding-left: 0px;
+		}
+		.import-okr-actions {
+			margin-left: 0px;
+		}
+		.import-progress {
+			margin-right: 10px;
+			&.import-kr-progress {
+				margin-right: 10px;
+			}
+		}
+		.link-toggle {
+			margin-right: 15px;
+			label {
+				margin: 7px 0 0 0;
+				vertical-align: initial;
+			}
+		}
+		.import-kr-progress-col {
+			.link-toggle {
+				margin-right: 0px;
+			}
+		}
+		.import-okr-actions {
+			.cycle-info {
+				margin-left: 7px;
+			}
+		}
+	}
+	.selected-obj-count {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(flex-end);
+	}
+	.so-link-kr-group {
+		.import-okr-list {
+			padding: 0px;
+			box-shadow: none;
+			.import-kr-list {
+				padding: 0px;
+				margin-bottom: 10px;
+			}
 		}
 	}
 }

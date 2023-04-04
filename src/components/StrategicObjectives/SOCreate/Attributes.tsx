@@ -75,7 +75,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 						isDatePickerDisable={false}
 					/>
 				) : (
-					<Box className={`okr-team-dropdown  ${open ? 'active' : ''}`}>
+					<Box className={`okr-team-dropdown dropdown-list-item ${open ? 'active' : ''}`}>
 						<OKRButton
 							className={'dropdown-button'}
 							text={'8 Jan, 2023 - 31 Dec, 2024'}
@@ -144,7 +144,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 							<PerspectiveSOIcon />
 							{t('perspectiveSO')}
 						</FormLabel>
-						<FormGroup aria-label='position' row className=''>
+						<FormGroup aria-label='position' row className='checkbox-btn-style'>
 							<FormControlLabel
 								value='Finance'
 								control={
