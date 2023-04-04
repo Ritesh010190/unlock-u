@@ -98,22 +98,48 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						  }))
 						: [];
 				if (selectedTabName === 'MyTab') {
-					objectiveListMyTab && objectiveListMyTab.length
-						? setObjectiveListMyTab([...objectiveListMyTab, ...updatedEntityList])
-						: updatedEntityList && updatedEntityList.length
-						? setObjectiveListMyTab([...updatedEntityList])
-						: setObjectiveListMyTab([]);
+					if (objectiveListMyTab && objectiveListMyTab.length) {
+						const updatedObjList = removeDuplicateObjective(objectiveListMyTab, updatedEntityList);
+						setObjectiveListMyTab([...updatedObjList]);
+					} else {
+						updatedEntityList && updatedEntityList.length
+							? setObjectiveListMyTab([...updatedEntityList])
+							: setObjectiveListMyTab([]);
+					}
 				} else {
-					objectiveListPeopleTab && objectiveListPeopleTab.length
-						? setObjectiveListPeopleTab([...objectiveListPeopleTab, ...updatedEntityList])
-						: updatedEntityList && updatedEntityList.length
-						? setObjectiveListPeopleTab([...updatedEntityList])
-						: setObjectiveListPeopleTab([]);
+					if (objectiveListPeopleTab && objectiveListPeopleTab.length) {
+						const updatedObjList = removeDuplicateObjective(objectiveListPeopleTab, updatedEntityList);
+						setObjectiveListPeopleTab([...updatedObjList]);
+					} else {
+						updatedEntityList && updatedEntityList.length
+							? setObjectiveListPeopleTab([...updatedEntityList])
+							: setObjectiveListPeopleTab([]);
+					}
 				}
 			} else {
 				//
 			}
 			setShowDrawerLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const removeDuplicateObjective = (currentList: any, newList: any) => {
+		// --- NEED TO IMPLEMENT ---
+		return [...currentList, ...newList];
+	};
+	const getObjectiveListForPeopleSearch = (selectedCycleDetail: any, tabName: string, selectedEmployeeId: any) => {
+		try {
+			setShowDrawerLoader(true);
+			const requestPayload = {
+				employeeId: selectedEmployeeId || 0,
+				soStartDate: soAttributeDetails.timeFrameStartDate
+					? formatFeedbackDate(soAttributeDetails.timeFrameStartDate)
+					: '',
+				soEndDate: soAttributeDetails.timeFrameEndDate ? formatFeedbackDate(soAttributeDetails.timeFrameEndDate) : '',
+				cycleId: selectedCycleDetail?.organisationCycleId || cycleId || 0,
+			};
+			getObjectiveList(requestPayload, tabName);
 		} catch (error) {
 			console.error(error);
 		}
@@ -297,7 +323,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								cycleDuration={cycleDuration}
 								getObjectiveListBasedOnCycleChange={getObjectiveListBasedOnCycleChange}
 								objectiveListMyTab={objectiveListMyTab}
+								objectiveListPeopleTab={objectiveListPeopleTab}
 								okrMasterData={okrMasterData}
+								getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
 							/>
 							{/* // ) : (
 							// 	<></>

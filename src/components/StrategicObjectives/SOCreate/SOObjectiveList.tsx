@@ -74,7 +74,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 			<Box className='drawer-form-fields'>
 				<Box className='drawer-input-field'>
 					<Box className='src-okr-head'>
-						<SearchField
+						{/* <SearchField
 							{...props}
 							checkSelection={() => {}}
 							clearSelection={() => {}}
@@ -82,7 +82,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 							currentCycleSelection={currentCycleSelection}
 							searchText={searchText}
 							setSearchText={setSearchText}
-						/>
+						/> */}
 						{selectedCycleDetails ? (
 							<CycleDropdown
 								allCycleDetails={cycleDetail}
