@@ -39,6 +39,15 @@
 }
 /**So objective list drawer css start here**/
 .so-objective-list {
+	.src-okr-head {
+		@include flex;
+		@include justify-content(space-between);
+		.cycle-dropdown {
+			.tenure-list {
+				max-height: 239px;
+			}
+		}
+	}
 	.import-myokr-list {
 		.okr-status-info {
 			padding-left: 0px;

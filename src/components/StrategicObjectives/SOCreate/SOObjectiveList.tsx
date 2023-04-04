@@ -74,6 +74,9 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 			<Box className='drawer-form-fields'>
 				<Box className='drawer-input-field'>
 					<Box className='src-okr-head'>
+						<Box className='selected-obj-count'>
+							<Typography variant='h6'>Selected 3 Key Results</Typography>
+						</Box>
 						{/* <SearchField
 							{...props}
 							checkSelection={() => {}}
@@ -103,9 +106,6 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 				<Box className='drawer-input-field'>
 					{myGoalList && myGoalList.length ? (
 						<Box className='department-content'>
-							<Box className='selected-obj-count'>
-								<Typography variant='h6'>Selected 3 Key Results</Typography>
-							</Box>
 							<Box className='department-title'>
 								<Typography variant='h6'>
 									<Typography component={'span'}>{`Objectives(${myGoalList.length})`}</Typography>
