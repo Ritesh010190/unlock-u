@@ -12,7 +12,7 @@ import ListItemText from '@material-ui/core/ListItemText/ListItemText';
 import { getMonthDateYear } from '../../config/utils';
 
 export const TimeFrameDropdown: React.FC<any> = (props: any) => {
-	const { subPanel, soOkrTimeframeList, setSelectedTimeFrame } = props;
+	const { subPanel, soOkrTimeframeList, setSelectedTimeFrame, handleTimeFrameChange } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [pastCycles, setPastCycles] = React.useState<Boolean>(false);
@@ -56,7 +56,15 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 										{soOkrTimeframeList.map(
 											(item: any) =>
 												item.isPastTimeFrame === true && (
-													<ListItem component='div' key={'key'} id={`time-frame-list-`}>
+													<ListItem
+														component='div'
+														key={`key-past-${item.soTimeframeId}`}
+														id={`time-frame-past-${item.soTimeframeId}`}
+														onClick={() => {
+															handleTimeFrameChange(item);
+															handleClickAway();
+														}}
+													>
 														<ListItemText>
 															{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 														</ListItemText>
@@ -74,7 +82,15 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 										{soOkrTimeframeList.map(
 											(item: any) =>
 												item.isPastTimeFrame === false && (
-													<ListItem component='div' key={'key'} id={`time-frame-list-`}>
+													<ListItem
+														component='div'
+														key={`key-current-${item.soTimeframeId}`}
+														id={`time-frame-current-${item.soTimeframeId}`}
+														onClick={() => {
+															handleTimeFrameChange(item);
+															handleClickAway();
+														}}
+													>
 														<ListItemText>
 															{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 														</ListItemText>

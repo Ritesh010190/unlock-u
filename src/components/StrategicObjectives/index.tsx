@@ -21,6 +21,7 @@ import { Enums } from '../../config/enums';
 import { formatFeedbackDate, getMonthDateYear, getUserDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TimeFrameDropdown } from './TimeFrameDropdown';
+import LinearLoader from '../Common/Loader';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
@@ -34,6 +35,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const currentCycleYear = getLocalStorageItem('year') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const [loader, setLoader] = useState<any>(false);
 
 	startDateValue.setMonth(startDateValue.getMonth() - 60);
 	const maxDateValue = new Date();
@@ -56,9 +58,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
 	const [missionVisionDetails, setMissionVisionDetails] = useState<any>(null);
-	const [soOkrList, setSoOkrList] = useState<any>(null);
 	const [soOkrTimeframeList, setSoOkrTimeFrameList] = useState<any>(null);
 	const [selectedTimeFrame, setSelectedTimeFrame] = useState<any>(null);
+	const [soList, setSoList] = useState<any>(null);
 
 	useEffect(() => {
 		getSoTimeFrameList();
@@ -306,19 +308,21 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const getSoOkrList = async () => {
 		try {
+			setLoader(true);
 			const queryParams = `timeFrameId=${selectedTimeFrame ? selectedTimeFrame?.soTimeframeId : 0}&pageIndex=${
 				Enums.ONE
 			}&pageSize=${Enums.MAX_USER_SIZE}`;
 			const response: any = await dispatch(getAllSoOkrList(queryParams));
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-				const { entity } = response.data || {};
-				setSoOkrList(entity);
-				console.log('inner', response.data);
+				const { entityList } = response.data || {};
+				setSoList(entityList && entityList.length ? entityList : []);
 			} else {
-				setSoOkrList([]);
+				setSoList([]);
 			}
+			setLoader(false);
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 		}
 	};
 	const getSoTimeFrameList = async () => {
@@ -342,144 +346,155 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleTimeFrameChange = (timeFrame: any) => {
+		setSelectedTimeFrame(timeFrame);
+	};
 	//console.log('ss', selectedTimeFrame && selectedTimeFrame.soTimeframeId);
 	// console.log('soAttributeDetails ===>', soAttributeDetails, checkAttributesValidation('save'));
 	// console.log('StrategicObjectives ===> ', objectiveListMyTab);
 
 	return (
-		<Box className='strategic-obj-wrap'>
-			<Box className='back-to-main pad-container'>
-				<Typography variant='body2'>
-					<Link id='back-btn' onClick={handleBackButtonOnClick}>
-						<BackArrow /> {t('back')}
-					</Link>
-					{t('watchingOrgStrategicObj')}
-				</Typography>
-			</Box>
-			<Box className='so-mv-area pad-container'>
-				{missionVisionDetails && (
-					<>
-						<Box className='so-mv-tile'>
-							<Box className='so-mv-tile-head'>
-								<Box className='so-mv-icon'>
-									<MissionIcon />
-								</Box>
-								<Typography>{t('missionLabel')}</Typography>
-							</Box>
-							<Box className='so-mv-tile-content'>
-								<Typography>{missionVisionDetails?.missionDescription}</Typography>
-							</Box>
-						</Box>
-						<Box className='so-mv-tile'>
-							<Box className='so-mv-tile-head'>
-								<Box className='so-mv-icon'>
-									<VisionIcon />
-								</Box>
-								<Typography>{t('visionLabel')}</Typography>
-							</Box>
-							<Box className='so-mv-tile-content'>
-								<Typography>{missionVisionDetails?.visionDescription}</Typography>
-							</Box>
-						</Box>
-					</>
-				)}
-			</Box>
-			<Box className='so-obj-list-head okr-listing-head pad-container'>
-				<Box className='okr-listing-head-left'>
-					<Typography className='sort-obj-title' variant='h2'>
-						{t('strategicObjLabel')}{' '}
-						{selectedTimeFrame && selectedTimeFrame.length && (
-							<>
-								({getMonthDateYear(selectedTimeFrame?.startDate)} - {getMonthDateYear(selectedTimeFrame?.endDate)})
-							</>
-						)}
+		<>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
+			<Box className='strategic-obj-wrap'>
+				<Box className='back-to-main pad-container'>
+					<Typography variant='body2'>
+						<Link id='back-btn' onClick={handleBackButtonOnClick}>
+							<BackArrow /> {t('back')}
+						</Link>
+						{t('watchingOrgStrategicObj')}
 					</Typography>
-					{soOkrTimeframeList && soOkrTimeframeList.length > 0 ? (
-						<TimeFrameDropdown
-							{...props}
-							subPanel={true}
-							soOkrTimeframeList={soOkrTimeframeList}
-							setSelectedTimeFrame={setSelectedTimeFrame}
-						/>
-					) : (
-						<></>
+				</Box>
+				<Box className='so-mv-area pad-container'>
+					{missionVisionDetails && (
+						<>
+							<Box className='so-mv-tile'>
+								<Box className='so-mv-tile-head'>
+									<Box className='so-mv-icon'>
+										<MissionIcon />
+									</Box>
+									<Typography>{t('missionLabel')}</Typography>
+								</Box>
+								<Box className='so-mv-tile-content'>
+									<Typography>{missionVisionDetails?.missionDescription}</Typography>
+								</Box>
+							</Box>
+							<Box className='so-mv-tile'>
+								<Box className='so-mv-tile-head'>
+									<Box className='so-mv-icon'>
+										<VisionIcon />
+									</Box>
+									<Typography>{t('visionLabel')}</Typography>
+								</Box>
+								<Box className='so-mv-tile-content'>
+									<Typography>{missionVisionDetails?.visionDescription}</Typography>
+								</Box>
+							</Box>
+						</>
 					)}
 				</Box>
-				<Box className='okr-listing-head-right'>
-					<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
-						<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
-							<AddIconSvg />
-						</Button>
-					</Tooltip>
-				</Box>
-			</Box>
-			<Box className='so-obj-listing pad-container'>
-				<SoListing />
-			</Box>
-			{soDetailsDrawer && soDetailsDrawer.open ? (
-				<MainDrawer
-					open={soDetailsDrawer?.open || false}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('strategicObjLabel')}
-					loader={showDrawerLoader}
-					children={
-						<Box className='drawer-inner-content'>
-							<SoCreate
-								soDetailsDrawer={soDetailsDrawer}
-								startDateValue={startDateValue}
-								maxDateValue={maxDateValue}
-								selectedDateRange={selectedDateRange}
-								setSelectedDateRange={setSelectedDateRange}
-								soAttributeDetails={soAttributeDetails}
-								handleTimeFrameSelection={handleTimeFrameSelection}
-								handleSONameChange={handleSONameChange}
-								handlePerspectiveOfSOChange={handlePerspectiveOfSOChange}
-								perspectiveList={perspectiveList}
-								checkAttributesValidation={checkAttributesValidation}
-								soObjCreateTabSelected={soObjCreateTabSelected}
-								setSoObjCreateTabSelected={setSoObjCreateTabSelected}
-								searchSoTabSelected={searchSoTabSelected}
-								setSearchSoTabSelected={setSearchSoTabSelected}
-								cycleId={cycleId}
-								cycleDetail={cycleDetail}
-								currentCycleYear={currentCycleYear}
-								cycleDuration={cycleDuration}
-								getObjectiveListBasedOnCycleChange={getObjectiveListBasedOnCycleChange}
-								objectiveListMyTab={objectiveListMyTab}
-								setObjectiveListMyTab={setObjectiveListMyTab}
-								objectiveListPeopleTab={objectiveListPeopleTab}
-								setObjectiveListPeopleTab={setObjectiveListPeopleTab}
-								okrMasterData={okrMasterData}
-								getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
+				<Box className='so-obj-list-head okr-listing-head pad-container'>
+					<Box className='okr-listing-head-left'>
+						<Typography className='sort-obj-title' variant='h2'>
+							{t('strategicObjLabel')}{' '}
+							{selectedTimeFrame && (
+								<>
+									({getMonthDateYear(selectedTimeFrame?.startDate)} - {getMonthDateYear(selectedTimeFrame?.endDate)})
+								</>
+							)}
+						</Typography>
+						{soOkrTimeframeList && soOkrTimeframeList.length > 0 ? (
+							<TimeFrameDropdown
+								{...props}
+								subPanel={true}
+								soOkrTimeframeList={soOkrTimeframeList}
+								setSelectedTimeFrame={setSelectedTimeFrame}
+								handleTimeFrameChange={handleTimeFrameChange}
 							/>
-						</Box>
-					}
-					rightCloseBtn={false}
-					isSaveButtonVisible={true}
-					isSaveButtonDisabled={checkAttributesValidation('save')}
-					saveButtonText={soObjCreateTabSelected !== 2 && soDetailsDrawer?.type === 'Add' ? 'Next' : 'Submit SO'}
-					isSaveDraft={soDetailsDrawer?.type === 'Add'}
-					isDraftButtonDisabled={checkAttributesValidation('draft')}
-					draftButtonText={'Save as Draft'}
-					isShowSeparator={true}
-					separatorContent={'or'}
-					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
-				/>
-			) : (
-				<></>
-			)}
-			{modalProps && modalProps.open && (
-				<AlertDialog
-					module='PerformanceReviewList'
-					isCancel={false}
-					message={modalProps?.message || ''}
-					handleCloseModal={handlePerformanceCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
-		</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+					<Box className='okr-listing-head-right'>
+						<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
+							<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
+								<AddIconSvg />
+							</Button>
+						</Tooltip>
+					</Box>
+				</Box>
+				<Box className='so-obj-listing pad-container'>
+					{soList && soList.length ? <SoListing /> : soList && soList.length === 0 ? <>No Record</> : <>Loading</>}
+				</Box>
+				{soDetailsDrawer && soDetailsDrawer.open ? (
+					<MainDrawer
+						open={soDetailsDrawer?.open || false}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={t('strategicObjLabel')}
+						loader={showDrawerLoader}
+						children={
+							<Box className='drawer-inner-content'>
+								<SoCreate
+									soDetailsDrawer={soDetailsDrawer}
+									startDateValue={startDateValue}
+									maxDateValue={maxDateValue}
+									selectedDateRange={selectedDateRange}
+									setSelectedDateRange={setSelectedDateRange}
+									soAttributeDetails={soAttributeDetails}
+									handleTimeFrameSelection={handleTimeFrameSelection}
+									handleSONameChange={handleSONameChange}
+									handlePerspectiveOfSOChange={handlePerspectiveOfSOChange}
+									perspectiveList={perspectiveList}
+									checkAttributesValidation={checkAttributesValidation}
+									soObjCreateTabSelected={soObjCreateTabSelected}
+									setSoObjCreateTabSelected={setSoObjCreateTabSelected}
+									searchSoTabSelected={searchSoTabSelected}
+									setSearchSoTabSelected={setSearchSoTabSelected}
+									cycleId={cycleId}
+									cycleDetail={cycleDetail}
+									currentCycleYear={currentCycleYear}
+									cycleDuration={cycleDuration}
+									getObjectiveListBasedOnCycleChange={getObjectiveListBasedOnCycleChange}
+									objectiveListMyTab={objectiveListMyTab}
+									setObjectiveListMyTab={setObjectiveListMyTab}
+									objectiveListPeopleTab={objectiveListPeopleTab}
+									setObjectiveListPeopleTab={setObjectiveListPeopleTab}
+									okrMasterData={okrMasterData}
+									getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
+								/>
+							</Box>
+						}
+						rightCloseBtn={false}
+						isSaveButtonVisible={true}
+						isSaveButtonDisabled={checkAttributesValidation('save')}
+						saveButtonText={soObjCreateTabSelected !== 2 && soDetailsDrawer?.type === 'Add' ? 'Next' : 'Submit SO'}
+						isSaveDraft={soDetailsDrawer?.type === 'Add'}
+						isDraftButtonDisabled={checkAttributesValidation('draft')}
+						draftButtonText={'Save as Draft'}
+						isShowSeparator={true}
+						separatorContent={'or'}
+						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+						handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
+					/>
+				) : (
+					<></>
+				)}
+				{modalProps && modalProps.open && (
+					<AlertDialog
+						module='PerformanceReviewList'
+						isCancel={false}
+						message={modalProps?.message || ''}
+						handleCloseModal={handlePerformanceCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)}
+			</Box>
+		</>
 	);
 };
