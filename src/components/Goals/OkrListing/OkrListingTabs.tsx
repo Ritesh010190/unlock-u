@@ -131,8 +131,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(2)}
 					/>
 				)}
-				{/* <Tab label={'POC 1'} value={6} {...a11yProps(6)} />
-				<Tab label={'POC 2'} value={7} {...a11yProps(7)} /> */}
+				
 				{/* {!props.isFutureCycle && (
 					<Tab
 						icon={<CheckInsIcon />}
