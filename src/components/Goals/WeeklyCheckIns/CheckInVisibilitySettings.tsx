@@ -182,18 +182,19 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 												</Avatar>
 											</Box>
 											<Box className='user-info-details'>
-												<Typography variant='h4'>
-													{item.firstName} {item.lastName}
-												</Typography>
-												{index === 0 && (
-													<Box className='owner-tag'>
-														<span className='owner-chip'>{t('reportingManager')}</span>
-													</Box>
-												)}
-												<Typography variant='subtitle2'>{item.designation}</Typography>
-					
+												<Box className='user-name'>
+													<Typography variant='h4'>
+														{item.firstName} {item.lastName}
+													</Typography>
 
-												
+													{index === 0 && (
+														<Box className='owner-tag'>
+															<span className='owner-chip'>{t('reportingManager')}</span>
+														</Box>
+													)}
+												</Box>
+
+												<Typography variant='subtitle2'>{item.designation}</Typography>
 											</Box>
 										</Box>
 									</ListItem>

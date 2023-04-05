@@ -228,7 +228,11 @@
 }
 
 /**downloadable reports css start here**/
-.reports-card {
+.downloadable-report-content {
+	padding-top: 2em;
+	.MuiTypography-root.disabled-text {
+		color: rgba($color-primary2, 0.5);
+	}
 	.download-report-menu {
 		padding: 0px;
 		@include flex;
@@ -236,41 +240,144 @@
 		// @include flex-wrap(nowrap);
 		@include align-items(flex-start);
 		flex-wrap: nowrap;
-
-		li {
-			margin-bottom: 20px;
-			padding: 0px;
-			color: $color-primary1;
-			width: auto;
-			.MuiTypography-root {
-				color: $color-primary1;
-			}
-			svg {
-				width: 16px;
-				min-width: 16px;
-				height: 16px;
-				margin-right: 1.25em;
-				path {
-					fill: $color-primary1;
+		> li {
+			width: 100%;
+			padding: 20px;
+			background-color: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			margin-bottom: 10px;
+			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			cursor: default;
+			overflow: initial;
+			.drawer-date-field {
+				.MuiFormLabel-root {
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-right: 5px;
+						vertical-align: middle;
+					}
+				}
+				.cycle-detail {
+					margin-top: 3px;
 				}
 			}
+
 			.spinner {
 				order: 2;
 			}
 			&:hover {
-				background: transparent;
-				.MuiTypography-root {
-					text-decoration: underline;
-				}
+				box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
 			}
 			.MuiTouchRipple-root {
 				display: none;
+			}
+			.col {
+				flex: auto;
+				padding-right: 20px;
+				&.col-1 {
+					width: 52%;
+					p {
+						margin-bottom: 3px;
+					}
+				}
+				&.col-2 {
+					width: 30%;
+				}
+				&.col-3 {
+					width: 18%;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(space-between);
+					padding-right: 0px;
+				}
 			}
 		}
 		.disabled-reports {
 			margin-bottom: 20px;
 			li {
 				margin-bottom: 0;
+			}
+		}
+		.cycle-dropdown {
+			&.cycle-dropdown-dl-report {
+				.cycle-dropdown-btn {
+					margin-left: -16px;
+				}
+				.tenure-list {
+					right: auto;
+					left: -16px;
+				}
+			}
+			&.cycle-select-box {
+				.cycle-dropdown-btn {
+					width: 240px;
+					padding: 10px 1em;
+					font-size: $font-size-h5;
+					line-height: $line-height4;
+					border: 1.4px solid rgba($color-input-field, 0.5);
+					@include border-radius(6px);
+					@include justify-content(flex-start);
+					.icon {
+						order: 2;
+						@include transition-default;
+						svg {
+							width: 10px;
+							height: 10px;
+							path {
+								stroke: $color-primary2;
+							}
+						}
+					}
+					span.MuiButton-label {
+						@include justify-content(space-between);
+						@include align-items(center);
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+					&:hover {
+						background: none;
+					}
+					&.open {
+						// border-color: transparent;
+
+						// @include border-radius(4px);
+						background: none;
+						//z-index: 99;
+						.icon {
+							@include transform(rotate(180deg));
+						}
+					}
+				}
+				.tenure-list {
+					right: auto;
+					left: 0px;
+				}
+				// .tenure-list {
+				// 	background: $color-white;
+				// 	@include border-radius(6px);
+				// 	border: 1.4px solid $color-primary1;
+				// 	@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
+				// 	z-index: 9;
+				// 	position: absolute;
+				// 	top: 0px;
+				// 	left: 0px;
+				// 	width: 100%;
+				// 	padding-top: 38px;
+				// 	max-height: initial;
+				// 	overflow: initial;
+				// 	.cycle-quick-links,
+				// 	.cycle-sub-panel {
+				// 		border-top: 1px solid rgba($color-input-field, 0.2);
+				// 		max-height: 294px;
+				// 		overflow: auto;
+				// 		@include custom-scrollbar;
+				// 	}
+				// }
 			}
 		}
 	}

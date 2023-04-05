@@ -337,12 +337,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 							<Box className='col-2'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('startTarget')}</Typography>
+									<Typography variant='body2'>{t('startTargetHyphen')}</Typography>
 								</Box>
 							</Box>
 							<Box className='col-3'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('progress')}</Typography>
+									<Typography variant='body2'>{t('progress')} (Solo)</Typography>
 								</Box>
 							</Box>
 						</Box>
@@ -457,7 +457,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
-												<span className='slash'>/</span>
+												<span className='slash'>-</span>
 												{getTargetValueFormated(
 													loginUserAvatar?.ownTargetValue,
 													loginUserAvatar?.metricId,
@@ -617,7 +617,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
 															{getTargetValueFormated(item?.ownStartValue, item?.metricId, item?.currencyId)}
-															<span className='slash'>/</span>
+															<span className='slash'>-</span>
 															{getTargetValueFormated(item?.ownTargetValue, item?.metricId, item?.currencyId)}
 														</Typography>
 													</Box>
