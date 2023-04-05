@@ -181,7 +181,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										{(props.showTarget && kr.metricId === Enums.ONE) ||
 										(props.showTarget && kr.metricId === Enums.TWO) ||
 										(props.showTarget && kr.metricId === Enums.THREE)
-											? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
+											? getKrContributionValueFormated(kr.myScore || 0, kr.metricId, kr.currencyId)
 											: ''}
 									</Typography>
 									<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
@@ -211,7 +211,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		if (
 			Boolean(selected) &&
 			loggedInUserDetail.employeeId !== selected.employeeId &&
-			doNotAllowUserSelection !== true
+			doNotAllowUserSelection !== true &&
+			selected.isActive === true
 		) {
 			setLocalStorageItem('currentUser', JSON.stringify(selected));
 			props.resetOkr();
@@ -232,14 +233,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			</>
 		);
 	};
-	const getKrContributionValueFormated = (currentValue: any, metricId: any, currencyId: any) => {
+	const getKrContributionValueFormated = (myScore: any, metricId: any, currencyId: any) => {
 		return (
 			<>
 				{' '}
 				({metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
-				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE
-					? abbreviateNumber(currentValue)
-					: ''}
+				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE ? abbreviateNumber(myScore) : ''}
 				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''})
 			</>
 		);
@@ -338,7 +337,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 							<Box className='col-3'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('progress')}</Typography>
+									<Typography variant='body2'>{t('progress')} (Solo)</Typography>
 								</Box>
 							</Box>
 						</Box>
