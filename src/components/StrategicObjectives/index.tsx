@@ -52,10 +52,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [missionVisionDetails, setMissionVisionDetails] = useState<any>(null);
 
 	useEffect(() => {
-<<<<<<< HEAD
 		getLandingMissionVisionList();
 	}, []);
-=======
+
+	useEffect(() => {
 		if (soObjCreateTabSelected === 1) {
 			setShowDrawerLoader(true);
 			const requestPayload = {
@@ -70,7 +70,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 	}, [soObjCreateTabSelected]);
 
->>>>>>> 330a4817ad8d9aad1a27b0455fe609ca161a0de3
 	const checkAttributesValidation = (type?: string | null) => {
 		if (
 			soAttributeDetails.timeFrameStartDate &&
