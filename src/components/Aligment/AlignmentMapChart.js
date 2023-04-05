@@ -57,6 +57,8 @@ const AlignmentMapChart = (props) => {
 		krData,
 		searchSelectedUser,
 		setSearchSelectedUser,
+		setTabValue,
+		tabValue
 	} = props;
 	const { okrMasterData } = useSelector((state) => state?.okrReducer);
 	const d3Container = useRef(null);
@@ -78,10 +80,8 @@ const AlignmentMapChart = (props) => {
 		activeKrId: [],
 	};
 	const [treeData, setTreeData] = useState({ ...defaultDataValue });
-	const [tabValue, setTabValue] = useState(0);
 	const [openCFR, setOpenCFR] = useState({ open: false, details: null });
 	const [open, setOpen] = useState(false);
-
 	const handleRecentSearchItemClick = (e, record) => {
 		handleClickAway();
 		handleAlignmentDrDrawerClose(e);
@@ -450,13 +450,13 @@ const AlignmentMapChart = (props) => {
 				  }
 				: searchSelectedUser && searchSelectedUser?.employeeId
 				? {
-					...searchSelectedUser,
-					fullName: searchSelectedUser.firstName + ' ' + searchSelectedUser.lastName,
-			  }
+						...searchSelectedUser,
+						fullName: searchSelectedUser.firstName + ' ' + searchSelectedUser.lastName,
+				  }
 				: {
-					...selectedUserDetails,
-					fullName: selectedUserDetails.firstName + ' ' + selectedUserDetails.lastName,
-			  };
+						...selectedUserDetails,
+						fullName: selectedUserDetails.firstName + ' ' + selectedUserDetails.lastName,
+				  };
 		let avatarClass = selectedTeamDetail && selectedTeamDetail.teamId ? 'team-avatar-small' : '';
 		return (
 			<>
@@ -679,127 +679,58 @@ const AlignmentMapChart = (props) => {
 			</Box>
 			<Box className='alignment-chart-content'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
-					{searchSelectedUser && searchSelectedUser?.employeeId ? (
-						<OKRButton
-							className='view-all-okr'
-							handleClick={(e) => {
-								loadTeamData({ teamId: 0 });
-								setSearchSelectedUser({});
-							}}
-							icon={<BackArrow />}
-							text={'Back'}
-						/>
-					) : (
-						''
-					)}
-					{getAvatar()}
-					{completeData.length > 0 ? (
-						<div style={styles.orgChart} ref={d3Container}></div>
-					) : (
-						<>
-							<Box className='welcome-content'>
-								<Box className='align-center'>
-									<AnimatedIcon
-										className=''
-										width='440'
-										type='image/svg+xml'
-										alt='WelcomeImage'
-										imagePath={AlignmentImage}
-									/>
-									{props.prevCycleMsg ? (
-										<>
-											<Typography variant='h2'>{t('NoRecord')}</Typography>
-											<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
-										</>
-									) : (
-										<>
-											<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-											<Typography>{t('myGoalNoDataMsg2')}</Typography>
-										</>
-									)}
-								</Box>
-							</Box>
-						</>
-					)}
-					{/* panding status */}
-					{/* <Box className='welcome-content'>
-						<Box className='align-center'>
-							<Typography>{t('loading')}</Typography>
-						</Box>
-					</Box> */}
-					{/* //else pa */}
-					{/* <Box className='welcome-content'>
-						<Box className='align-center'>
-							<AnimatedIcon
-								className=''
-								width='440'
-								type='image/svg+xml'
-								alt='WelcomeImage'
-								imagePath={AlignmentImage}
-							/>
-							{prevCycleMsg ? (
-								<>
-									<Typography variant='h2'>{t('NoRecord')}</Typography>
-									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
-								</>
-							) : (
-								<>
-									<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-									<Typography>{t('myGoalNoDataMsg2')}</Typography>
-								</>
-							)}
-						</Box>
-					</Box> */}
 				</AlignmentMapTabPanel>
-				<AlignmentMapTabPanel value={tabValue} index={1}>
-					{treeData.screenLevel !== 1 && (
-						<Box className='alignment-logged-in-profile'>
-							<OKRButton
-								className='view-all-okr'
-								handleClick={(e) => {
-									setTreeData({
-										data: [...completeData],
-										expand: false,
-										nodeId: 0,
-										screenLevel: 1,
-										treeType: 'top',
-										rootMargin: 10,
-										rootOtherMargin: 10,
-										activeNodeId: 0,
-									});
-								}}
-								icon={<BackArrow />}
-								text={'View all OKRs'}
-							/>
-							{selectedUserDetails.imagePath ? (
-								<Avatar src={selectedUserDetails.imagePath} className='team-avatar-small' />
-							) : (
-								<Avatar
-									style={{
-										backgroundColor: getRandomBackgroundColor(selectedUserDetails.backGroundColorCode),
-										color: getRandomColor(selectedUserDetails.colorCode),
-									}}
-									className='team-avatar-small'
-								>
-									{getUserName({
-										fullName: selectedUserDetails.fullName,
-										firstName: '',
-										lastName: '',
-									})}
-								</Avatar>
-							)}{' '}
-						</Box>
-					)}
+				{searchSelectedUser && searchSelectedUser?.employeeId ? (
+					<OKRButton
+						className='view-all-okr'
+						handleClick={(e) => {
+							loadTeamData({ teamId: 0 });
+							setSearchSelectedUser({});
+						}}
+						icon={<BackArrow />}
+						text={'Back'}
+					/>
+				) : (
+					''
+				)}
+				{getAvatar()}
+				{completeData.length > 0 ? (
 					<div style={styles.orgChart} ref={d3Container}></div>
-					{/* panding status */}
-					{/* <Box className='welcome-content'>
-						<Box textAlign='center'>
+				) : (
+					<>
+						<Box className='welcome-content'>
+							<Box className='align-center'>
+								<AnimatedIcon
+									className=''
+									width='440'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={AlignmentImage}
+								/>
+								{props.prevCycleMsg ? (
+									<>
+										<Typography variant='h2'>{t('NoRecord')}</Typography>
+										<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+									</>
+								) : (
+									<>
+										<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+										<Typography>{t('myGoalNoDataMsg2')}</Typography>
+									</>
+								)}
+							</Box>
+						</Box>
+					</>
+				)}
+				{/* panding status */}
+				{/* <Box className='welcome-content'>
+						<Box className='align-center'>
 							<Typography>{t('loading')}</Typography>
 						</Box>
 					</Box> */}
-					{/* //else pa */}
-					{/* <Box className='welcome-content'>
-						<Box textAlign='center'>
+				{/* //else pa */}
+				{/* <Box className='welcome-content'>
+						<Box className='align-center'>
 							<AnimatedIcon
 								className=''
 								width='440'
@@ -820,7 +751,6 @@ const AlignmentMapChart = (props) => {
 							)}
 						</Box>
 					</Box> */}
-				</AlignmentMapTabPanel>
 			</Box>
 			<Box class='scroll-drag-info alignment-map-scroll-info'>
 				<Typography variant='body2'>Click the key result to view</Typography>

@@ -25,6 +25,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const { alignmentStatus, alignDataResult, alignDataAllResult } = useSelector((state: any) => state.alignReducer);
 	const [selectedTeamDetails, setSelectedTeamDetails] = useState({});
 	const [searchSelectedUser, setSearchSelectedUser] = useState({});
+	const [tabValue, setTabValue] = useState(0);
 	/**
 	 * Added code for RecentSearch
 	 */
@@ -140,6 +141,8 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 					krData={alignDataAllResult}
 					setSearchSelectedUser={setSearchSelectedUser}
 					searchSelectedUser={searchSelectedUser}
+					tabValue={tabValue}
+					setTabValue={setTabValue}
 				/>
 			)}
 		</Box>

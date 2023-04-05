@@ -78,7 +78,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				/> */}
 				<OKRButton
 					handleClick={handleClick}
-					className={'tabs-team-btn'}
+					className={`tabs-team-btn ${tabValue === 1 ? 'active' : ''}`}
 					text={
 						<>
 							{t('TeamOkrsLabel')}
@@ -115,6 +115,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 									id={`leading-teams-`}
 									onClick={() => {
 										loadTeamData(item);
+										handleTabChange({}, 1);
 										handleClose();
 									}}
 								>
