@@ -1065,11 +1065,44 @@ body {
 			@include justify-content(space-between);
 			padding: 0.625em 0.875em;
 			cursor: pointer;
+			&.disabled-row {
+				cursor: default;
+				.contributordetails-left {
+					.MuiAvatar-root {
+						background: $color-border-krscore;
+						color: rgba($color-primary2, 0.9);
+						&::before {
+							content: '';
+							position: absolute;
+							top: 0px;
+							left: 0px;
+							background: rgba($color-border-krscore, 0.5);
+							width: 100%;
+							height: 100%;
+						}
+					}
+				}
+				.contributor-info {
+					h4,
+					p,
+					h6 {
+						color: rgba($color-primary2, 0.5) !important;
+					}
+				}
+				.contributordetails-middle,
+				.contributordetails-right {
+					opacity: 0.6;
+				}
+			}
 			.contributordetails-left {
 				@include flex;
 				.MuiListItemAvatar-root {
 					min-width: 40px;
 					margin-right: 3px;
+					position: relative;
+					.MuiBadge-root.okr-badge-icon {
+						right: 0px;
+					}
 					&.owner-avatar {
 						width: 40px;
 						height: 40px;
