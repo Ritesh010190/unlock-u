@@ -292,9 +292,6 @@ export const EmployeeAssessment = (props: any) => {
 											ref1={ref1}
 											ref2={ref2}
 										/>
-										{console.log(
-											!performanceCycle?.isCycleCompleted && !employeeAssessmentResponse?.isSelfVisibleEnabled
-										)}
 										<AssessmentQuestion
 											employeeAssessmentResponse={employeeAssessmentResponse}
 											employeeAssessment={assesmentData}
