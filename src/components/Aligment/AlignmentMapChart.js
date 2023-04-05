@@ -15,7 +15,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { OrgChart } from './TreeC10';
 import { Checkbox } from '@material-ui/core';
 import CustomNodeContent from './customNodeContent';
-import CustomExpandButton from './customExpandButton';
 import { CheckedIcon, BorderCheckboxIcon } from '../../config/svg/formElementIcons';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
 import { useTranslation } from 'react-i18next';
@@ -301,7 +300,6 @@ const AlignmentMapChart = (props) => {
 					}
 					newChartData.push(kr.child);
 				}
-				console.log(newChartData);
 				setTreeData({
 					data: newChartData,
 					expand: false,

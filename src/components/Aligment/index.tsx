@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, OrgIcon } from '../../config/svg/CommonSvgIcon';
 import AlignmentMapChart from './AlignmentMapChart';
-import employees from './data-js';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAlignmentApiCall, getAllAlignmentApiCall } from '../../action/alignment';
 import { getUserDetails } from '../../config/utils';
