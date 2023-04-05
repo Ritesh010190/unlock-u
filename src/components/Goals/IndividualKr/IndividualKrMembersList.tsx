@@ -81,6 +81,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			targetValue: 0,
 			isAddedNew: true,
 			krAssignerMessage: krMsg,
+			isActive: 1,
 		};
 	};
 
@@ -92,6 +93,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				childExists = true;
 				user = element;
 				user.isAddedNew = true;
+				user.isActive = true;
 			}
 		});
 		if (childExists === false) {
