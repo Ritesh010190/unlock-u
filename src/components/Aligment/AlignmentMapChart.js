@@ -450,13 +450,13 @@ const AlignmentMapChart = (props) => {
 				  }
 				: searchSelectedUser && searchSelectedUser?.employeeId
 				? {
-					...searchSelectedUser,
-					fullName: searchSelectedUser.firstName + ' ' + searchSelectedUser.lastName,
-			  }
+						...searchSelectedUser,
+						fullName: searchSelectedUser.firstName + ' ' + searchSelectedUser.lastName,
+				  }
 				: {
-					...selectedUserDetails,
-					fullName: selectedUserDetails.firstName + ' ' + selectedUserDetails.lastName,
-			  };
+						...selectedUserDetails,
+						fullName: selectedUserDetails.firstName + ' ' + selectedUserDetails.lastName,
+				  };
 		let avatarClass = selectedTeamDetail && selectedTeamDetail.teamId ? 'team-avatar-small' : '';
 		return (
 			<>
@@ -680,15 +680,17 @@ const AlignmentMapChart = (props) => {
 			<Box className='alignment-chart-content'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
 					{searchSelectedUser && searchSelectedUser?.employeeId ? (
-						<OKRButton
-							className='view-all-okr'
-							handleClick={(e) => {
-								loadTeamData({ teamId: 0 });
-								setSearchSelectedUser({});
-							}}
-							icon={<BackArrow />}
-							text={'Back'}
-						/>
+						<Box className='alignment-logged-in-profile'>
+							<OKRButton
+								className='view-all-okr'
+								handleClick={(e) => {
+									loadTeamData({ teamId: 0 });
+									setSearchSelectedUser({});
+								}}
+								icon={<BackArrow />}
+								text={'Back'}
+							/>
+						</Box>
 					) : (
 						''
 					)}
