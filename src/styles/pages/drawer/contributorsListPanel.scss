@@ -42,6 +42,10 @@
 				.user-col1 {
 					width: 40%;
 					padding: 0 0 0 1em;
+					.MuiBadge-root.okr-badge-icon {
+						right: auto;
+						left: 33px;
+					}
 				}
 				.user-col2 {
 					width: 40%;
@@ -96,6 +100,41 @@
 						}
 						.MuiTouchRipple-root {
 							display: none;
+						}
+					}
+				}
+				.contributors {
+					.contributors-avatar-group {
+						cursor: default;
+					}
+				}
+				&.disabled {
+					.user-info,
+					.date {
+						.MuiTypography-h4,
+						.MuiTypography-subtitle2,
+						p,
+						h6 {
+							color: rgba($color-primary2, 0.6);
+						}
+						.teams-chips {
+							opacity: 0.6;
+						}
+					}
+					.matrics-field-seprator {
+						color: rgba($color-primary2, 0.6);
+					}
+					.MuiAvatar-root {
+						background: $color-border-krscore;
+						color: rgba($color-primary2, 0.9);
+						&::before {
+							content: '';
+							position: absolute;
+							top: 0px;
+							left: 0px;
+							background: rgba($color-border-krscore, 0.5);
+							width: 100%;
+							height: 100%;
 						}
 					}
 				}
