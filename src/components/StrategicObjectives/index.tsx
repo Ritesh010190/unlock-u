@@ -428,7 +428,15 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='so-obj-listing pad-container'>
-					{soList && soList.length ? <SoListing /> : soList && soList.length === 0 ? <>No Record</> : <>Loading</>}
+					{soList && soList.length ? (
+						<SoListing />
+					) : soList && soList.length === 0 ? (
+						<>
+							<SoListing />
+						</>
+					) : (
+						<>Loading</>
+					)}
 				</Box>
 				{soDetailsDrawer && soDetailsDrawer.open ? (
 					<MainDrawer
