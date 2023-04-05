@@ -25,8 +25,10 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 		getObjectiveListBasedOnCycleChange,
 		okrMasterData,
 		getObjectiveListForPeopleSearch,
+		getLinkedKeyResultCount,
 	} = props;
 	const dispatch = useDispatch();
+
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
@@ -34,7 +36,6 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 	const [searchText, setSearchText] = useState('');
 	const [currentCycleSelection, setCurrentCycleSelection] = useState<any[]>([]);
 	const [myGoalList, setMyGoalList] = useState<any>();
-
 	const [selectedUseDetail, setSelectedUseDetail] = useState<any>(null);
 
 	useEffect(() => {
@@ -57,7 +58,9 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 			const filterData =
 				objectiveListPeopleTab && objectiveListPeopleTab.length
 					? objectiveListPeopleTab.filter(
-							(item: any) => item?.customDetails?.cycleId === selectedCycleDetails?.organisationCycleId
+							(item: any) =>
+								item?.customDetails?.cycleId === selectedCycleDetails?.organisationCycleId &&
+								item?.customDetails?.employeeId === selectedUseDetail?.employeeId
 					  )
 					: [];
 			setMyGoalList(filterData);
@@ -169,7 +172,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 		return krList.length === 0 ? false : selectedKR.length === krList.length ? true : false;
 	};
 
-	console.log('selectedUseDetail===>', selectedUseDetail);
+	// console.log('selectedUseDetail===>', selectedUseDetail);
 	return (
 		<>
 			<Box className='drawer-form-fields'>
@@ -249,6 +252,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 							myGoalList={myGoalList}
 							setMyGoalList={setMyGoalList}
 							handleObjectiveKRLinkingChange={handleObjectiveKRLinkingChange}
+							getLinkedKeyResultCount={getLinkedKeyResultCount}
 						/>
 					) : myGoalList && myGoalList.length === 0 ? (
 						<Box className='search-no-record-global'>

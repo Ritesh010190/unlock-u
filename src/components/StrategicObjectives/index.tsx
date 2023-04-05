@@ -50,6 +50,21 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
 
+	useEffect(() => {
+		if (soObjCreateTabSelected === 1) {
+			setShowDrawerLoader(true);
+			const requestPayload = {
+				employeeId: userDetail?.employeeId || 0,
+				soStartDate: soAttributeDetails.timeFrameStartDate
+					? formatFeedbackDate(soAttributeDetails.timeFrameStartDate)
+					: '',
+				soEndDate: soAttributeDetails.timeFrameEndDate ? formatFeedbackDate(soAttributeDetails.timeFrameEndDate) : '',
+				cycleId: cycleId || 0,
+			};
+			getObjectiveList(requestPayload, 'MyTab');
+		}
+	}, [soObjCreateTabSelected]);
+
 	const checkAttributesValidation = (type?: string | null) => {
 		if (
 			soAttributeDetails.timeFrameStartDate &&
@@ -126,8 +141,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 	};
 	const removeDuplicateObjective = (currentList: any, newList: any) => {
-		// --- NEED TO IMPLEMENT ---
-		return [...currentList, ...newList];
+		const key = 'goalObjectiveId';
+		const combineList = [...newList, ...currentList];
+		let arrayUniqueByKey: any = new Map(combineList.map((item: any) => [item[key], item])).values();
+		arrayUniqueByKey = [...arrayUniqueByKey];
+
+		return [...arrayUniqueByKey];
 	};
 	const getObjectiveListForPeopleSearch = (selectedCycleDetail: any, tabName: string, selectedEmployeeId: any) => {
 		try {
@@ -185,22 +204,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const handleSaveClick = () => {
 		if (soDetailsDrawer.type === 'Add') {
-			setShowDrawerLoader(true);
-			setSoObjCreateTabSelected(1);
+			const nextTabValue = soObjCreateTabSelected === 0 ? 1 : soObjCreateTabSelected === 1 ? 2 : soObjCreateTabSelected;
+			nextTabValue === 1 && setShowDrawerLoader(true);
+			setSoObjCreateTabSelected(nextTabValue);
 			setSearchSoTabSelected(0);
-			const requestPayload = {
-				employeeId: userDetail?.employeeId || 0,
-				soStartDate: soAttributeDetails.timeFrameStartDate
-					? formatFeedbackDate(soAttributeDetails.timeFrameStartDate)
-					: '',
-				soEndDate: soAttributeDetails.timeFrameEndDate ? formatFeedbackDate(soAttributeDetails.timeFrameEndDate) : '',
-				cycleId: cycleId || 0,
-			};
-			if (objectiveListMyTab && objectiveListMyTab.length) {
-				// Already have list
-			} else {
-				getObjectiveList(requestPayload, 'MyTab');
-			}
 		} else {
 			//
 		}
@@ -208,6 +215,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const handleDraftClick = () => {
 		// setShowDrawerLoader(true);
+		setSoObjCreateTabSelected(0);
+		setSearchSoTabSelected(0);
 		setSODetailsDrawer({ open: false, type: '' });
 	};
 	const handleCancelClick = () => {
@@ -218,6 +227,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		try {
 			e.preventDefault();
 			if (type === 1) {
+				setSoObjCreateTabSelected(0);
+				setSearchSoTabSelected(0);
 				setSelectedDateRange(null);
 				setSOAttributeDetails(staticFormDetails);
 				setSODetailsDrawer({ open: false, type: '' });
@@ -264,7 +275,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 
 	// console.log('soAttributeDetails ===>', soAttributeDetails, checkAttributesValidation('save'));
-	console.log('StrategicObjectives ===> ', objectiveListMyTab);
+	// console.log('StrategicObjectives ===> ', objectiveListMyTab);
 
 	return (
 		<Box className='strategic-obj-wrap'>
@@ -331,7 +342,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					loader={showDrawerLoader}
 					children={
 						<Box className='drawer-inner-content'>
-							{/* {!showDrawerLoader ? ( */}
 							<SoCreate
 								soDetailsDrawer={soDetailsDrawer}
 								startDateValue={startDateValue}
@@ -360,15 +370,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								okrMasterData={okrMasterData}
 								getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
 							/>
-							{/* // ) : (
-							// 	<></>
-							// )} */}
 						</Box>
 					}
 					rightCloseBtn={false}
 					isSaveButtonVisible={true}
 					isSaveButtonDisabled={checkAttributesValidation('save')}
-					saveButtonText={'Next' || t('saveBtn')}
+					saveButtonText={soObjCreateTabSelected !== 2 && soDetailsDrawer?.type === 'Add' ? 'Next' : 'Submit SO'}
 					isSaveDraft={soDetailsDrawer?.type === 'Add'}
 					isDraftButtonDisabled={checkAttributesValidation('draft')}
 					draftButtonText={'Save as Draft'}
