@@ -424,3 +424,8 @@ export const GET_ALL_PERSPECTIVE = `${UserManagement}/StrategicObjective/getallp
 export const SO_LINKED_OJB_KR = `${OkrManagement}/StrategicObjective/SearchSoLinked`;
 export const GET_ALL_SO_OKR_LIST = `${OkrManagement}/StrategicObjective/SoDetails`;
 export const GET_ALL_SO_TIME_FRAME = `${UserManagement}/StrategicObjective/getalltimeframe`;
+
+/**
+ * Landing Mission Vision
+ */
+export const GET_MISSION_VISION = `${UserManagement}/StrategicObjective/landingmissionvision`;

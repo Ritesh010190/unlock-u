@@ -69,26 +69,6 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	// useEffect(() => {
-	// 	if (employeeAssessmentResponse?.isSelfRatingPercentage) {
-	// 		const { isSelfAssessmentDone, isManagerAssessmentDone } = employeeAssessmentResponse;
-	// 		if (isSelfAssessmentDone && isManagerAssessmentDone) {
-	// 			// if (setIsFinalRating) {
-	// 			// setIsFinalRating(true);
-	// 			dispatch(getFinalRatingMasterData());
-	// 			setIsShowTakeAssessment(true);
-	// 			// }
-	// 		}
-	// 	} else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
-	// 		// if (setIsFinalRating) {
-	// 		// setIsFinalRating(true);
-	// 		dispatch(getFinalRatingMasterData());
-	// 		setIsShowTakeAssessment(true);
-	// 		// }
-	// 	}
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, []);
-
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
@@ -160,14 +140,29 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 			<Box className='assessment-area-top-left'>
 				{employeeAssessmentResponse?.isSelfRatingPercentage ? (
 					<Box
-						className={`assessment-box assessment-box-type-1 disable-box ${
-							!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'disable-box' : ''
+						className={`assessment-box assessment-box-type-1 ${
+							employeeAssessmentResponse.isSelfAssessmentDone && employeeAssessmentResponse.isManagerAssessmentDone
+								? props.showEvaluationType === 2 || props.showEvaluationType === 4
+									? 'active'
+									: ''
+								: 'disable-box'
 						}`}
-						/*onClick={() => {
-							props.fromTeamAssessment &&
+						onClick={() => {
+							if (
 								employeeAssessmentResponse.isSelfAssessmentDone &&
-								props.setShowManagerEvaluation(!props.showManagerEvaluation);
-						}}*/
+								employeeAssessmentResponse.isManagerAssessmentDone
+							) {
+								props.setShowEvaluationType(
+									props.showEvaluationType === 1 // if 360
+										? 2 // set self
+										: props.showEvaluationType === 2 // if only self
+										? 1 // set 360
+										: props.showEvaluationType === 3 // if only manager
+										? 4 // set both
+										: 3 // else set manager
+								);
+							}
+						}}
 					>
 						<Box className='box-head'>
 							<SelfAssessmentIcon />
@@ -177,16 +172,11 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 										? employeeAssessmentResponse.selfAssessmentScore
 										: 'Done'}
 								</Typography>
-							) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
-								<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
 							) : (
 								<Typography variant='h2'>- -</Typography>
 							)}
 						</Box>
 						<Box className='box-setting-des'>
-							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
-								<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-							)}
 							{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
 								<Typography variant='h6' className='font-weight-normal'>
 									{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
@@ -202,25 +192,31 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 					<></>
 				)}
 				<Box
-					className={`assessment-box assessment-box-type-1 disable-box ${
-						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'disable-box' : ''
+					className={`assessment-box assessment-box-type-1 ${
+						employeeAssessmentResponse.managerAssessmentScore
+							? props.showEvaluationType === 3 || props.showEvaluationType === 4
+								? 'active'
+								: ''
+							: 'disable-box'
 					}`}
 					onClick={() => {
-						!props.fromTeamAssessment &&
-							employeeAssessmentResponse.isSelfAssessmentDone &&
-							employeeAssessmentResponse.isManagerAssessmentDone &&
-							props.setShowManagerEvaluation(!props.showManagerEvaluation);
+						if (employeeAssessmentResponse.managerAssessmentScore) {
+							
+							props.setShowEvaluationType(
+								props.showEvaluationType === 1 // if 360
+									? 3 // set manager
+									: props.showEvaluationType === 3 // if only manager
+									? 1 // set 360
+									: props.showEvaluationType === 2 // if only self
+									? 4 // set both
+									: 2 // else set manager
+							);
+						}
 					}}
 				>
 					<Box className='box-head'>
 						<ManagerAssessmentIcon />
-						{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
-							<Typography variant='h2'>
-								{employeeAssessmentResponse.isSelfAssessmentDone
-									? employeeAssessmentResponse.managerAssessmentScore
-									: 'Done'}
-							</Typography>
-						) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
+						{props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
 							<Typography variant='h2'>{employeeAssessmentResponse.managerAssessmentScore}</Typography>
 						) : (
 							<Typography variant='h2'>- -</Typography>
@@ -239,16 +235,24 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 				{employeeAssessmentResponse.isThreeSixtyEnabled && (
-					<Box className={`assessment-box assessment-box-type-1 active`}>
+					<Box
+						className={`assessment-box assessment-box-type-1 ${props.showEvaluationType === 1 ? 'active' : ''}`}
+						onClick={() => {
+							props.setShowEvaluationType(1);
+						}}
+					>
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted && employeeAssessmentResponse.threeSixtyScore ? employeeAssessmentResponse.threeSixtyScore : '- -'}
+								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted && employeeAssessmentResponse.threeSixtyScore
+									? employeeAssessmentResponse.threeSixtyScore
+									: '- -'}
 							</Typography>
 						</Box>
 						<Box className='box-setting-des'>
 							<Typography variant='h6' className='font-weight-normal'>
-								{employeeAssessmentResponse?.nomineeApproveCount}/{employeeAssessmentResponse?.nomineeTotalCount} Assessed
+								{employeeAssessmentResponse?.nomineeApproveCount}/{employeeAssessmentResponse?.nomineeTotalCount}{' '}
+								Assessed
 							</Typography>
 						</Box>
 						<Box className='box-content'>

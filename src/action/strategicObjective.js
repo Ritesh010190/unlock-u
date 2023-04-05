@@ -3,6 +3,7 @@ import {
 	searchObjectiveAPI,
 	getAllSoOkrListAPI,
 	getAllSoTimeFrameAPI,
+	landingMissionVisionAPI,
 } from '../services/strategicObjective';
 
 export const getAllPerspective = (payload) => {
@@ -26,5 +27,11 @@ export const getAllSoOkrList = (payload) => {
 export const getAllSoTimeFrame = (payload) => {
 	return () => {
 		return getAllSoTimeFrameAPI(payload);
+	};
+};
+
+export const landingMissionVision = (payload) => {
+	return () => {
+		return landingMissionVisionAPI(payload);
 	};
 };
