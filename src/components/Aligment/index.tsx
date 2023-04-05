@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs, Badge, ListItem, ListItemAvatar, ListItemText, Avatar } from '@material-ui/core';
+import { Box, Tab, Tabs, Badge, ListItem, ListItemAvatar, ListItemText, Avatar, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, OrgIcon } from '../../config/svg/CommonSvgIcon';
@@ -122,7 +122,9 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	return (
 		<Box>
 			{alignmentStatus === 'pending' ? (
-				<>loading...</>
+				<Box className='loading-center-global'>
+					<Typography>loading...</Typography>
+				</Box>
 			) : (
 				<AlignmentMapChart
 					loadTeamData={loadTeamData}

@@ -681,7 +681,7 @@ const AlignmentMapChart = (props) => {
 				<AlignmentMapTabPanel value={tabValue} index={0}>
 				</AlignmentMapTabPanel>
 				{searchSelectedUser && searchSelectedUser?.employeeId ? (
-					<OKRButton
+					<Box className='alignment-logged-in-profile'><OKRButton
 						className='view-all-okr'
 						handleClick={(e) => {
 							loadTeamData({ teamId: 0 });
@@ -689,7 +689,7 @@ const AlignmentMapChart = (props) => {
 						}}
 						icon={<BackArrow />}
 						text={'Back'}
-					/>
+					/></Box>
 				) : (
 					''
 				)}
