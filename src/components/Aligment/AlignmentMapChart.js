@@ -173,6 +173,9 @@ const AlignmentMapChart = (props) => {
 			treeData.data.forEach((item, index) => {
 				item._expanded = true;
 				item.isVirtual = treeData.isVirtual;
+				if(treeData.nodeId === item.id) {
+					item._centered = true;
+				}
 				//item.activeKrId = treeData.activeKrId;
 				if (index === 0) {
 					//item._centered = true
@@ -223,7 +226,7 @@ const AlignmentMapChart = (props) => {
 			data: treeData,
 			expand: false,
 			activeNodeId: treeData.length > 0 ? treeData[0].id : 0,
-			nodeId: treeData.length > 0 ? treeData[0].id : 0,
+			nodeId: 0,
 			screenLevel: 2,
 			treeType: 'top',
 			rootMargin: 10,
@@ -251,7 +254,7 @@ const AlignmentMapChart = (props) => {
 			setTreeData({
 				data: newChartData,
 				expand: false,
-				nodeId: treeD.id,
+				nodeId: 0,// treeD.id,
 				activeNodeId: treeD.id,
 				screenLevel: 3,
 				treeType: 'left',
@@ -302,7 +305,7 @@ const AlignmentMapChart = (props) => {
 				setTreeData({
 					data: newChartData,
 					expand: false,
-					nodeId: treeD.id,
+					nodeId: 0, //treeD.id,
 					activeNodeId: treeD.id,
 					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
@@ -332,7 +335,7 @@ const AlignmentMapChart = (props) => {
 				setTreeData({
 					data: newChartData,
 					expand: true,
-					nodeId: treeD.id,
+					nodeId: 0, //treeD.id,
 					activeNodeId: treeD.id,
 					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
@@ -378,7 +381,44 @@ const AlignmentMapChart = (props) => {
 					setTreeData({
 						...treeData,
 						data: existingChartData,
-						nodeId: existingChartData[existingChartData.length - 1].id,
+						nodeId: existingChartData[existingChartData.length - 2].id,
+						activeKrId: newActiveIds, // check here
+						rootMargin: 10,
+						rootOtherMargin: 100,
+					});
+				}
+			}
+		} else if (nodeData.type === 3) {
+			let childKrList = krData && krData.length ? krData.filter((item) => item.goalKeyId === kr.goalKeyId) : [];
+			if (childKrList && childKrList.length > 0) {
+				let existingChartData = [...treeData.data];
+				let newChartData = [];
+				let newActiveIds = [...treeData.activeKrId];
+				newActiveIds.push(kr.id);
+				let dataT = childKrList.map((item) => ({ ...item }))[0];
+				if (dataT.parent?.parentChildContributors && dataT.parent.parentChildContributors.length > 0) {
+					dataT.okrViewKeyResults =
+						dataT.parent?.parentChildContributors.map((item) => {
+							return { ...item, id: 'child_' + item.goalKeyId };
+						}) || [];
+					dataT.alignedCount = dataT.parent?.alignedCount;
+					dataT.assignedCount = dataT.parent?.assignedCount;
+					dataT.keyDescription = kr.keyDescription;
+					dataT.nameKey = 'ownerName';
+					dataT.type = 3;
+					dataT.parentId = '';
+					dataT.id = 'emp_' + dataT.employeeId + 'parent_' + kr.goalKeyId;
+					newChartData.push(dataT);
+					existingChartData.forEach((item, index) => {
+						if (index === 0) {
+							item.parentId = dataT.id;
+						}
+						newChartData.push(item);
+					});
+					setTreeData({
+						...treeData,
+						data: newChartData,
+						nodeId: 0,// newChartData[existingChartData.length - 1].id,
 						activeKrId: newActiveIds, // check here
 						rootMargin: 10,
 						rootOtherMargin: 100,

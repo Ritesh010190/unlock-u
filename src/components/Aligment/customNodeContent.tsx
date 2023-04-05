@@ -89,9 +89,6 @@ const CustomNodeContent = (props: any) => {
 						}}
 					>
 						<Box className='kr-col1'>
-							{
-								//ID::{krData.id}::
-							}
 							<Tooltip arrow title={'Aligned'}>
 								<Typography component={'span'} className={'align-icon'}>
 									{props.data.isAligned && <AlignOKRIcon />}
@@ -146,7 +143,7 @@ const CustomNodeContent = (props: any) => {
 						<Box className='kr-col2'>
 							{props.data.type === 2 ? (
 								<Box className='teams-avatars teams-chips'>
-									{props.data.teamName && props.data.teamId && (
+									{props.data.teamName && props.data.teamId ? (
 										<>
 											<Tooltip title={props.data.teamName} arrow>
 												<Chip
@@ -178,8 +175,8 @@ const CustomNodeContent = (props: any) => {
 												/>
 											</Tooltip>
 										</>
-									)}
-									{props.data.parentTeamDetails && props.data.parentTeamDetails.teamId && (
+									) : ''}
+									{props.data.parentTeamDetails && props.data.parentTeamDetails.teamId ? (
 										<Tooltip arrow title={props.data.parentTeamDetails.teamName}>
 											<Chip
 												avatar={
@@ -214,11 +211,13 @@ const CustomNodeContent = (props: any) => {
 												}}
 											/>
 										</Tooltip>
+									) : (
+										''
 									)}
 								</Box>
 							) : (
 								<Box className='teams-avatars teams-chips'>
-									{props.data.teamName && props.data.teamId && (
+									{props.data.teamName && props.data.teamId ? (
 										<>
 											<Tooltip title={props.data.teamName} arrow>
 												<Chip
@@ -250,8 +249,8 @@ const CustomNodeContent = (props: any) => {
 												/>
 											</Tooltip>
 										</>
-									)}
-									{props.data.parentTeamDetails && props.data.parentTeamDetails.teamId && (
+									) : ''}
+									{props.data.parentTeamDetails && props.data.parentTeamDetails.teamId ? (
 										<Tooltip arrow title={props.data.parentTeamDetails.teamName}>
 											<Chip
 												avatar={
@@ -286,6 +285,8 @@ const CustomNodeContent = (props: any) => {
 												}}
 											/>
 										</Tooltip>
+									) : (
+										''
 									)}
 								</Box>
 							)}
@@ -325,13 +326,9 @@ const CustomNodeContent = (props: any) => {
 				{((props.data.type === 2 && props.data.teams) || (props.data.type !== 3 && props.data.type !== 4)) && (
 					<Box className='card-top'>
 						{' '}
-						{
-							//parentTeamDetails
-						}
-						{props.data.type + '::TYPE'}
 						{getTitleName()}
 						<Box className='card-middle'>
-							{props.data.type !== 1 && props.data.teamName && props.data.teamId && (
+							{props.data.type !== 1 && props.data.teamName && props.data.teamId ? (
 								<Box className='teams-avatars teams-chips'>
 									<Tooltip arrow title={props.data.teamName}>
 										<Chip
@@ -363,8 +360,8 @@ const CustomNodeContent = (props: any) => {
 										/>
 									</Tooltip>
 								</Box>
-							)}
-							{props.data.type !== 1 && props.data.parentTeamDetails && props.data.parentTeamDetails.teamId && (
+							) : ''}
+							{props.data.type !== 1 && props.data.parentTeamDetails && props.data.parentTeamDetails.teamId ? (
 								<Box className='teams-avatars teams-chips'>
 									<Tooltip arrow title={props.data.parentTeamDetails.teamName}>
 										<Chip
@@ -401,7 +398,7 @@ const CustomNodeContent = (props: any) => {
 										/>
 									</Tooltip>
 								</Box>
-							)}
+							) : ''}
 							{props.data.type === 5 && props.data.virtualOwnerName && (
 								<Box className='virtual-avatar'>
 									<Box className='user-info'>

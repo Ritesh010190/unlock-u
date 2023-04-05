@@ -33,7 +33,7 @@ export class OrgChart {
 			defaultFont: 'Lato',
 			ctx: document.createElement('canvas').getContext('2d'),
 			data: null,
-			duration: 400,
+			duration: 750,
 			setActiveNodeCentered: true,
 			activeNode: 0,
 			expandLevel: 1,
@@ -495,7 +495,6 @@ export class OrgChart {
 			selector: 'chart',
 		});
 
-		svg.transition().duration(750).call(attrs.zoomBehavior.transform, d3.zoomIdentity);
 		// Add one more container g element, for better positioning controls
 		attrs.centerG = chart.patternify({
 			tag: 'g',
@@ -537,6 +536,7 @@ export class OrgChart {
 			});
 		}
 
+		svg.transition().duration(750).call(attrs.zoomBehavior.transform, d3.zoomIdentity);
 		attrs.chart = chart;
 
 		// Display tree contenrs
@@ -575,7 +575,7 @@ export class OrgChart {
 			console.log(`ORG CHART - ADD - Parent node with id "${attrs.parentNodeId(obj)}" not found in the tree`);
 			return this;
 		}
-		if (obj._centered && !obj._expanded) obj._expanded = true;
+		//if (obj._centered && !obj._expanded) obj._expanded = true;
 		attrs.data.push(obj);
 
 		// Update state of nodes and redraw graph
@@ -1169,7 +1169,7 @@ export class OrgChart {
 			centeredNode.data._centeredWithDescendants = null;
 			centeredNode.data._centered = null;
 			this.fit({
-				animate: true,
+				animate: false,
 				scale: false,
 				nodes: centeredNodes,
 			});
@@ -1453,8 +1453,9 @@ export class OrgChart {
 
 	zoomTreeBounds({ x0, x1, y0, y1, params = { animate: true, scale: true } }) {
 		const { centerG, svgWidth: w, svgHeight: h, svg, zoomBehavior, duration, lastTransform } = this.getChartState();
-		let scaleVal = Math.min(8, 0.9 / Math.max((x1 - x0) / w, (y1 - y0) / h));
-		let identity = d3.zoomIdentity.translate(w / 2, h / 2);
+		let h1 = typeof h === 'number' ? h : 200;
+		let scaleVal = Math.min(8, 0.9 / Math.max((x1 - x0) / w, (y1 - y0) / h1));
+		let identity = d3.zoomIdentity.translate(w / 2, h1 / 2);
 		identity = identity.scale(params.scale ? scaleVal : lastTransform.k);
 
 		identity = identity.translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
