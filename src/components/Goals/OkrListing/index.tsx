@@ -48,8 +48,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
-// import { Poc1Chart } from '../../POC1/Poc1Chart';
-import POC from '../../../containers/POC';
 import { AlignmentRoot } from '../../Aligment';
 
 export const OkrListing: React.FC<any> = (props) => {
