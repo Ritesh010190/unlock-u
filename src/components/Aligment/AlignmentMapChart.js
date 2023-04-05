@@ -58,7 +58,7 @@ const AlignmentMapChart = (props) => {
 		searchSelectedUser,
 		setSearchSelectedUser,
 		setTabValue,
-		tabValue
+		tabValue,
 	} = props;
 	const { okrMasterData } = useSelector((state) => state?.okrReducer);
 	const d3Container = useRef(null);
@@ -678,18 +678,19 @@ const AlignmentMapChart = (props) => {
 				</Box>
 			</Box>
 			<Box className='alignment-chart-content'>
-				<AlignmentMapTabPanel value={tabValue} index={0}>
-				</AlignmentMapTabPanel>
+				<AlignmentMapTabPanel value={tabValue} index={0}></AlignmentMapTabPanel>
 				{searchSelectedUser && searchSelectedUser?.employeeId ? (
-					<Box className='alignment-logged-in-profile'><OKRButton
-						className='view-all-okr'
-						handleClick={(e) => {
-							loadTeamData({ teamId: 0 });
-							setSearchSelectedUser({});
-						}}
-						icon={<BackArrow />}
-						text={'Back'}
-					/></Box>
+					<Box className='alignment-logged-in-profile'>
+						<OKRButton
+							className='view-all-okr'
+							handleClick={(e) => {
+								loadTeamData({ teamId: 0 });
+								setSearchSelectedUser({});
+							}}
+							icon={<BackArrow />}
+							text={'Back'}
+						/>
+					</Box>
 				) : (
 					''
 				)}
