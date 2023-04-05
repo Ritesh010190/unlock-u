@@ -1,4 +1,9 @@
-import { getAllPerspectiveAPI, searchObjectiveAPI } from '../services/strategicObjective';
+import {
+	getAllPerspectiveAPI,
+	searchObjectiveAPI,
+	getAllSoOkrListAPI,
+	getAllSoTimeFrameAPI,
+} from '../services/strategicObjective';
 
 export const getAllPerspective = (payload) => {
 	return () => {
@@ -9,5 +14,17 @@ export const getAllPerspective = (payload) => {
 export const searchObjectiveForSO = (payload) => {
 	return () => {
 		return searchObjectiveAPI(payload);
+	};
+};
+
+export const getAllSoOkrList = (payload) => {
+	return () => {
+		return getAllSoOkrListAPI(payload);
+	};
+};
+
+export const getAllSoTimeFrame = (payload) => {
+	return () => {
+		return getAllSoTimeFrameAPI(payload);
 	};
 };

@@ -9,7 +9,7 @@ import { SoCreate } from './SOCreate';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { MissionIcon, VisionIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
-import { getAllPerspective, searchObjectiveForSO } from '../../action/strategicObjective';
+import { getAllPerspective, getAllSoOkrList, searchObjectiveForSO } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { formatFeedbackDate, getUserDetails } from '../../config/utils';
@@ -51,6 +51,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
 
 	useEffect(() => {
+		getSoOkrList();
+	}, []);
+	useEffect(() => {
 		if (soObjCreateTabSelected === 1) {
 			setShowDrawerLoader(true);
 			const requestPayload = {
@@ -63,8 +66,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			};
 			getObjectiveList(requestPayload, 'MyTab');
 		}
-	}, [soObjCreateTabSelected]);
-
+	}, [soObjCreateTabSelected]); 
 	const checkAttributesValidation = (type?: string | null) => {
 		if (
 			soAttributeDetails.timeFrameStartDate &&
@@ -273,7 +275,14 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-
+	const getSoOkrList = () => {
+		let data = {
+			timeFrameId: 0,
+			pageIndex: 1,
+			pageSize: Enums.MAX_USER_SIZE,
+		};
+		dispatch(getAllSoOkrList(data));
+	};
 	// console.log('soAttributeDetails ===>', soAttributeDetails, checkAttributesValidation('save'));
 	// console.log('StrategicObjectives ===> ', objectiveListMyTab);
 
