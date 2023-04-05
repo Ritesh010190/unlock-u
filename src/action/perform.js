@@ -29,6 +29,7 @@ import {
 	GET_MULTIPLE_ASSESSMENT_SUCCESS,
 	GET_EMPLOYEE_ASSESSMENT_PENDING,
 	GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+	RESET_EMPLOYEE_ASSESSMENT,
 	GET_EMPLOYEE_ASSESSMENT_FAILED,
 	GET_PERFORMANCE_CYCLE_PENDING,
 	GET_PERFORMANCE_CYCLE_SUCCESS,
@@ -65,6 +66,11 @@ const getAssessTeamListFailed = (error) => ({
 export const getEmployeeAssesmentPending = () => ({
 	type: GET_EMPLOYEE_ASSESSMENT_PENDING,
 });
+
+export const resetEmployeeAssesment = () => ({
+	type: RESET_EMPLOYEE_ASSESSMENT,
+});
+
 const getEmployeeAssesmentCompleted = (payload) => ({
 	type: GET_EMPLOYEE_ASSESSMENT_SUCCESS,
 	payload,

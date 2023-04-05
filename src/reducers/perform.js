@@ -68,6 +68,12 @@ export default function performReducer(state = INITIAL_STATE, action) {
 				employeeAssessmentResponse: action.payload.entity,
 				employeeAssessmentResponseStatus: true,
 			};
+		case actionTypes.RESET_EMPLOYEE_ASSESSMENT:
+			return {
+				...state,
+				employeeAssessmentResponse: null,
+				employeeAssessmentResponseStatus: false,
+			};
 		case actionTypes.GET_EMPLOYEE_ASSESSMENT_FAILED:
 			return {
 				...state,
