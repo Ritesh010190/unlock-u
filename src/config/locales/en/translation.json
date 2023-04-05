@@ -1488,5 +1488,6 @@
 	"editTimeFrame":"Edit Timeframe",
 	"pastTimeframes":"Past Timeframes",
 	"pastTimeframesHead":"Past SO's Timeframe",
-	"deleteTimeFrame":"Delete Timeframe"
+	"deleteTimeFrame":"Delete Timeframe",
+	"pendingTargetDistributionMsg":"Please distribute the pending target of this contributor among others or delete it from list"
 }

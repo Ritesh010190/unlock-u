@@ -213,6 +213,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: childData.krAssignerMessage,
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
+				isActive: childData.isActive,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -270,6 +271,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			isExternal: true,
 			teamId: childData.teamId,
 			isAlreadyAligned: childData.isAlreadyAligned,
+			isActive: childData.isActive,
 		};
 	};
 
@@ -302,6 +304,15 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 		let externalContributors: any[] = [];
 		contributorDetails.forEach((contributor: any) => {
+			//assign isActive in teamEmployee data
+			if (data && data.teamEmployees) {
+				data.teamEmployees.forEach((teamEmp: any) => {
+					if (teamEmp.employeeId === contributor.employeeId) {
+						teamEmp.isActive = contributor.isActive;
+					}
+				});
+			}
+
 			if (data && data.teamEmployees && contributor.isExternal === true) {
 				externalContributors.push(prepareTreeChild(data, contributor));
 				//data.teamEmployees.push(prepareTreeChild(data, contributor));
@@ -412,6 +423,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					teamcolorCode: orgData.colorCode,
 					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 					isAlreadyAligned: childData.isAlreadyAligned,
+					isActive: childData.isActive,
 				};
 				if (isExists === true) {
 					teamObj.expanded = true;
