@@ -422,3 +422,8 @@ export const CHECK_IN_REPORT = `${FEEDBACK_BASE_URL}/Export/check-in-report`;
  */
 export const GET_ALL_PERSPECTIVE = `${UserManagement}/StrategicObjective/getallperspective`;
 export const SO_LINKED_OJB_KR = `${OkrManagement}/StrategicObjective/SearchSoLinked`;
+
+/**
+ * Landing Mission Vision
+ */
+export const GET_MISSION_VISION = `${UserManagement}/StrategicObjective/landingmissionvision`;

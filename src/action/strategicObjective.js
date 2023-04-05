@@ -1,4 +1,4 @@
-import { getAllPerspectiveAPI, searchObjectiveAPI } from '../services/strategicObjective';
+import { getAllPerspectiveAPI, landingMissionVisionAPI, searchObjectiveAPI } from '../services/strategicObjective';
 
 export const getAllPerspective = (payload) => {
 	return () => {
@@ -9,5 +9,11 @@ export const getAllPerspective = (payload) => {
 export const searchObjectiveForSO = (payload) => {
 	return () => {
 		return searchObjectiveAPI(payload);
+	};
+};
+
+export const landingMissionVision = (payload) => {
+	return () => {
+		return landingMissionVisionAPI(payload);
 	};
 };
