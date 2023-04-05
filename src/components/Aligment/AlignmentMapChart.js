@@ -406,12 +406,15 @@ const AlignmentMapChart = (props) => {
 					dataT.type = 3;
 					dataT.parentId = '';
 					dataT.id = 'emp_' + dataT.employeeId + 'parent_' + kr.goalKeyId;
+					const currentNodeIndex = existingChartData.findIndex((item) => item.id === dataT.id);
 					newChartData.push(dataT);
-					existingChartData.forEach((item, index) => {
-						if (index === 0) {
-							item.parentId = dataT.id;
+					existingChartData = existingChartData.map((item, index) => {
+						if(index > currentNodeIndex) {
+							if(newChartData.length === 1) {
+								item.parentId = dataT.id;
+							}
+							newChartData.push(item);
 						}
-						newChartData.push(item);
 					});
 					setTreeData({
 						...treeData,

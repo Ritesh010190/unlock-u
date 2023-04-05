@@ -88,7 +88,6 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 				(a: any, b: any) => b.keyCount - a.keyCount || a.teamScore - b.teamScore || a.teamName.localeCompare(b.teamName)
 			);
 			const { entityList } = response?.data;
-			console.log(entityList);
 			setOrganisations(entityList);
 		} else {
 			setOrganisations([]);
