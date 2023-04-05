@@ -9,6 +9,6 @@ import {
 
 export const getAllPerspectiveAPI = (data) => getRequest(`${GET_ALL_PERSPECTIVE}`, data);
 export const searchObjectiveAPI = (data) => postRequest(`${SO_LINKED_OJB_KR}`, data);
-export const getAllSoOkrListAPI = (data) => getRequest(`${GET_ALL_SO_OKR_LIST}`, data);
+export const getAllSoOkrListAPI = (data) => getRequest(`${GET_ALL_SO_OKR_LIST}?${data}`, data);
 export const getAllSoTimeFrameAPI = (data) => getRequest(`${GET_ALL_SO_TIME_FRAME}`, data);
 export const landingMissionVisionAPI = (data) => getRequest(`${GET_MISSION_VISION}`, data);

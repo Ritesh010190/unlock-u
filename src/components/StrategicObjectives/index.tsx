@@ -14,10 +14,11 @@ import {
 	getAllSoOkrList,
 	searchObjectiveForSO,
 	landingMissionVision,
+	getAllSoTimeFrame,
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
-import { formatFeedbackDate, getUserDetails } from '../../config/utils';
+import { formatFeedbackDate, getMonthDateYear, getUserDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TimeFrameDropdown } from './TimeFrameDropdown';
 
@@ -55,12 +56,19 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
 	const [missionVisionDetails, setMissionVisionDetails] = useState<any>(null);
+	const [soOkrList, setSoOkrList] = useState<any>(null);
+	const [soOkrTimeframeList, setSoOkrTimeFrameList] = useState<any>(null);
+	const [selectedTimeFrame, setSelectedTimeFrame] = useState<any>(null);
 
 	useEffect(() => {
-		getSoOkrList();
+		getSoTimeFrameList();
 		getLandingMissionVisionList();
 	}, []);
-
+	useEffect(() => {
+		if (selectedTimeFrame) {
+			getSoOkrList();
+		}
+	}, [selectedTimeFrame]);
 	useEffect(() => {
 		if (soObjCreateTabSelected === 1) {
 			setShowDrawerLoader(true);
@@ -296,14 +304,45 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const getSoOkrList = () => {
-		let data = {
-			timeFrameId: 0,
-			pageIndex: 1,
-			pageSize: Enums.MAX_USER_SIZE,
-		};
-		dispatch(getAllSoOkrList(data));
+	const getSoOkrList = async () => {
+		try {
+			const queryParams = `timeFrameId=${selectedTimeFrame ? selectedTimeFrame?.soTimeframeId : 0}&pageIndex=${
+				Enums.ONE
+			}&pageSize=${Enums.MAX_USER_SIZE}`;
+			const response: any = await dispatch(getAllSoOkrList(queryParams));
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response.data || {};
+				setSoOkrList(entity);
+				console.log('inner', response.data);
+			} else {
+				setSoOkrList([]);
+			}
+		} catch (error) {
+			console.error(error);
+		}
 	};
+	const getSoTimeFrameList = async () => {
+		try {
+			const response: any = await dispatch(getAllSoTimeFrame());
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				if (entityList) {
+					setSoOkrTimeFrameList(entityList);
+					const currentTimeFrame =
+						entityList && entityList.length > 0 ? entityList.find((item: any) => item.isCurrentFrame) : {};
+					setSelectedTimeFrame(currentTimeFrame);
+				} else {
+					setSoOkrTimeFrameList([]);
+					setSelectedTimeFrame({});
+				}
+			} else {
+				setSoOkrTimeFrameList([]);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	//console.log('ss', selectedTimeFrame && selectedTimeFrame.soTimeframeId);
 	// console.log('soAttributeDetails ===>', soAttributeDetails, checkAttributesValidation('save'));
 	// console.log('StrategicObjectives ===> ', objectiveListMyTab);
 
@@ -348,9 +387,23 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			<Box className='so-obj-list-head okr-listing-head pad-container'>
 				<Box className='okr-listing-head-left'>
 					<Typography className='sort-obj-title' variant='h2'>
-						{t('strategicObjLabel')} (Q2, 2020 - Q1, 2025)
+						{t('strategicObjLabel')}{' '}
+						{selectedTimeFrame && selectedTimeFrame.length && (
+							<>
+								({getMonthDateYear(selectedTimeFrame?.startDate)} - {getMonthDateYear(selectedTimeFrame?.endDate)})
+							</>
+						)}
 					</Typography>
-					<TimeFrameDropdown {...props} subPanel={true} />
+					{soOkrTimeframeList && soOkrTimeframeList.length > 0 ? (
+						<TimeFrameDropdown
+							{...props}
+							subPanel={true}
+							soOkrTimeframeList={soOkrTimeframeList}
+							setSelectedTimeFrame={setSelectedTimeFrame}
+						/>
+					) : (
+						<></>
+					)}
 				</Box>
 				<Box className='okr-listing-head-right'>
 					<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>

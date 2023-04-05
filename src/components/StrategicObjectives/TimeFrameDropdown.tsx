@@ -9,11 +9,13 @@ import ClickAwayListener from '@material-ui/core/ClickAwayListener';
 import List from '@material-ui/core/List/List';
 import ListItem from '@material-ui/core/ListItem/ListItem';
 import ListItemText from '@material-ui/core/ListItemText/ListItemText';
+import { getMonthDateYear } from '../../config/utils';
 
 export const TimeFrameDropdown: React.FC<any> = (props: any) => {
-	const { subPanel } = props;
+	const { subPanel, soOkrTimeframeList, setSelectedTimeFrame } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
+	const [pastCycles, setPastCycles] = React.useState<Boolean>(false);
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
@@ -21,7 +23,9 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
-
+	const handlePastCycles = () => {
+		setPastCycles(!pastCycles);
+	};
 	return (
 		<Box
 			className={`okr-team-dropdown ${open ? 'active' : ''} ${
@@ -38,64 +42,71 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>
 						<Box className='team-dropdown-inner'>
-							<List component='div' disablePadding>
-								<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-									<ListItemText>8 Jan, 2023 - 31 Dec, 2024</ListItemText>
-									<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-									<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
-								</ListItem>
-								<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-									<ListItemText>8 Jan, 2023 - 31 Dec, 2025</ListItemText>
-									<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-									<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
-								</ListItem>
-								<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-									<ListItemText>8 Jan, 2023 - 31 Dec, 2026</ListItemText>
-									<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-									<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
-								</ListItem>
-							</List>
-
-							{subPanel ? (
-								<>
-									<Box className='dropdown-bottom-link'>
-										<OKRButton
-											id={'create-timeframe-btn'}
-											className={'btn-link-type1'}
-											icon={<CalendarIcon />}
-											text={t('pastTimeframes')}
-										/>
+							{pastCycles && (
+								<Box className='dropdown-multi-list-sub-panel'>
+									<Box className='back-to-main'>
+										<Typography variant='body2' onClick={handlePastCycles}>
+											<Link id='back-btn'>
+												<BackArrow /> {t('back')}
+											</Link>
+											{t('pastTimeframesHead')}
+										</Typography>
 									</Box>
-									<Box className='dropdown-multi-list-sub-panel'>
-										<Box className='back-to-main'>
-											<Typography variant='body2'>
-												<Link id='back-btn'>
-													<BackArrow /> {t('back')}
-												</Link>
-												{t('pastTimeframesHead')}
-											</Typography>
-										</Box>
-										<List component='div' disablePadding>
-											<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-												<ListItemText>8 Jan, 2023 - 31 Dec, 2024</ListItemText>
-												<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-											</ListItem>
-											<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-												<ListItemText>8 Jan, 2023 - 31 Dec, 2025</ListItemText>
-												<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-											</ListItem>
-										</List>
-									</Box>
-								</>
-							) : (
-								<Box className='dropdown-bottom-link'>
-									<OKRButton
-										id={'create-timeframe-btn'}
-										className={'btn-link-type1'}
-										icon={<CalendarIcon />}
-										text={t('createTimeframe')}
-									/>
+									<List component='div' disablePadding>
+										{soOkrTimeframeList.map(
+											(item: any) =>
+												item.isPastTimeFrame === true && (
+													<ListItem component='div' key={'key'} id={`time-frame-list-`}>
+														<ListItemText>
+															{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
+														</ListItemText>
+														<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
+														<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+													</ListItem>
+												)
+										)}
+									</List>
 								</Box>
+							)}
+							{!pastCycles && (
+								<>
+									<List component='div' disablePadding>
+										{soOkrTimeframeList.map(
+											(item: any) =>
+												item.isPastTimeFrame === false && (
+													<ListItem component='div' key={'key'} id={`time-frame-list-`}>
+														<ListItemText>
+															{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
+														</ListItemText>
+														<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
+														<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+													</ListItem>
+												)
+										)}
+									</List>
+									{subPanel ? (
+										<>
+											<Box className='dropdown-bottom-link'>
+												<OKRButton
+													id={'create-timeframe-btn'}
+													className={'btn-link-type1'}
+													icon={<CalendarIcon />}
+													text={t('pastTimeframes')}
+													handleClick={handlePastCycles}
+												/>
+											</Box>
+										</>
+									) : (
+										<Box className='dropdown-bottom-link'>
+											<OKRButton
+												id={'create-timeframe-btn'}
+												className={'btn-link-type1'}
+												icon={<CalendarIcon />}
+												text={t('createTimeframe')}
+											/>
+										</Box>
+									)}
+								</>
 							)}
 						</Box>
 					</Box>
