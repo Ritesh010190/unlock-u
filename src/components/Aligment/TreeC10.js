@@ -33,7 +33,7 @@ export class OrgChart {
 			defaultFont: 'Lato',
 			ctx: document.createElement('canvas').getContext('2d'),
 			data: null,
-			duration: 750,
+			duration: 400,
 			setActiveNodeCentered: true,
 			activeNode: 0,
 			expandLevel: 1,

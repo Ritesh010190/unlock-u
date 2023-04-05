@@ -173,7 +173,7 @@ const AlignmentMapChart = (props) => {
 			treeData.data.forEach((item, index) => {
 				item._expanded = true;
 				item.isVirtual = treeData.isVirtual;
-				if(treeData.nodeId === item.id) {
+				if (treeData.nodeId === item.id) {
 					item._centered = true;
 				}
 				//item.activeKrId = treeData.activeKrId;
@@ -254,7 +254,7 @@ const AlignmentMapChart = (props) => {
 			setTreeData({
 				data: newChartData,
 				expand: false,
-				nodeId: 0,// treeD.id,
+				nodeId: 0, // treeD.id,
 				activeNodeId: treeD.id,
 				screenLevel: 3,
 				treeType: 'left',
@@ -418,7 +418,7 @@ const AlignmentMapChart = (props) => {
 					setTreeData({
 						...treeData,
 						data: newChartData,
-						nodeId: 0,// newChartData[existingChartData.length - 1].id,
+						nodeId: 0, // newChartData[existingChartData.length - 1].id,
 						activeKrId: newActiveIds, // check here
 						rootMargin: 10,
 						rootOtherMargin: 100,
@@ -580,12 +580,28 @@ const AlignmentMapChart = (props) => {
 													isVirtual: isChecked,
 												});
 											} else {
-												let tData = treeData.data[0];
-												setTreeData({
-													...treeData,
-													data: [tData],
-													isVirtual: isChecked,
-												});
+												let tData = [];
+												if (treeData.data.length === 1) {
+													tData = treeData.data.map((item) => ({ ...item }));
+
+													setTreeData({
+														...treeData,
+														data: [...tData],
+														isVirtual: isChecked,
+													});
+												} else {
+													tData = treeData.data.filter((item) => item.type === 2);
+													if (tData.length > 0) {
+														tData[0].parentId = '';
+													}
+													setTreeData({
+														...treeData,
+														data: [...tData],
+														isVirtual: isChecked,
+														rootMargin: 400,
+														rootOtherMargin: 100,
+													});
+												}
 											}
 										}}
 									/>

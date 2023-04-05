@@ -2402,18 +2402,6 @@ export const OkrListing: React.FC<any> = (props) => {
 									<AlignmentRoot tabMainValue={tabValue} />
 								</Box>
 							</OkrTabPanel>
-
-							{/* <OkrTabPanel value={tabValue} index={6}>
-								<Box className='pad-container'>
-									<POC {...props} isOrgDashboard={true} />
-								</Box>
-							</OkrTabPanel>
-
-							<OkrTabPanel value={tabValue} index={7}>
-								<Box className='pad-container'>
-									<AlignmentRoot tabMainValue={tabValue} />
-								</Box>
-							</OkrTabPanel> */}
 						</>
 					)}
 				</Box>

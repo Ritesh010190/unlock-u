@@ -37,7 +37,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		setSelectedTeamDetails({});
 		getAlignment(0, userDetail.employeeId);
 		getTeamDetails(userDetail.employeeId);
-	}, []);
+	}, [cycleId]);
 
 	useEffect(() => {
 		if (alignDataResult) {
