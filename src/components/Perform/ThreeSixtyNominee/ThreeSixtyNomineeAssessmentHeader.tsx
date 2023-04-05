@@ -156,7 +156,7 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 									props.showEvaluationType === 1 // if 360
 										? 2 // set self
 										: props.showEvaluationType === 2 // if only self
-										? 1 // set 360
+										? 2 // set 360
 										: props.showEvaluationType === 3 // if only manager
 										? 4 // set both
 										: 3 // else set manager
@@ -206,7 +206,7 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 								props.showEvaluationType === 1 // if 360
 									? 3 // set manager
 									: props.showEvaluationType === 3 // if only manager
-									? 1 // set 360
+									? 3 // set 360
 									: props.showEvaluationType === 2 // if only self
 									? 4 // set both
 									: 2 // else set manager
