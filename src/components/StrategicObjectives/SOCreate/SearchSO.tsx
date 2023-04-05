@@ -12,15 +12,21 @@ export const SearchSO: React.FC<any> = (props: any) => {
 	const handleTabChange = (event: any, newValue: any) => {
 		setSearchSoTabSelected(newValue);
 	};
+	const getLinkedKeyResultCount = (list: any) => {
+		let selectedKRCount = 10;
+		console.log(list);
+		return selectedKRCount;
+	};
+
 	return (
 		<Box className='search-so-tab'>
 			<SearchSoTabs t={t} tabSelected={searchSoTabSelected} handleTabChange={handleTabChange} {...props} />
 			<Box className='drawer-tabs-panel import-okr-tabpanel'>
 				<SearchSoTabPanel value={searchSoTabSelected} index={0} className='my-okrs-tab'>
-					<SearchSOMyOkr {...props} />
+					<SearchSOMyOkr {...props} getLinkedKeyResultCount={getLinkedKeyResultCount} />
 				</SearchSoTabPanel>
 				<SearchSoTabPanel value={searchSoTabSelected} index={1} className='people-search-tab'>
-					<SearchSOPeopleOkr {...props} />
+					<SearchSOPeopleOkr {...props} getLinkedKeyResultCount={getLinkedKeyResultCount} />
 				</SearchSoTabPanel>
 			</Box>
 		</Box>

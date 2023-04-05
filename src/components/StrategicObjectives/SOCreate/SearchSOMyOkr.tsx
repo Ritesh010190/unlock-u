@@ -4,12 +4,14 @@ import { SOObjectiveList } from './SOObjectiveList';
 export const SearchSOMyOkr: React.FC<any> = (props) => {
 	const {
 		objectiveListMyTab,
+		setObjectiveListMyTab,
 		cycleId,
 		cycleDetail,
 		currentCycleYear,
 		cycleDuration,
 		getObjectiveListBasedOnCycleChange,
 		okrMasterData,
+		getLinkedKeyResultCount,
 	} = props;
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
@@ -60,6 +62,68 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 		};
 		getObjectiveListBasedOnCycleChange(selectedCycleDetail, 'MyTab');
 	};
+
+	const handleObjectiveKRLinkingChange = (event: any, linkingType: string, okr: any, kr: any) => {
+		try {
+			const { checked } = event?.target || {};
+			let updatedMainList = objectiveListMyTab && objectiveListMyTab.length ? [...objectiveListMyTab] : [];
+			// console.log('handleObjectiveKRLinkingChange', myGoalList, selectedCycleDetails, okr, kr);
+			if (linkingType === 'OKR') {
+				updatedMainList = [...updatedMainList].map((obj: any) => {
+					const data = { ...obj };
+					if (obj.goalObjectiveId === okr.goalObjectiveId) {
+						data.linkedKrResponses =
+							data.linkedKrResponses && data.linkedKrResponses.length
+								? data.linkedKrResponses.map((krData: any) => {
+										const krObj = { ...krData };
+										krObj.isSelected = checked || false;
+
+										return krObj;
+								  })
+								: [];
+
+						data.isSelected = checked || false;
+					}
+
+					return { ...data };
+				});
+			} else if (linkingType === 'KR') {
+				updatedMainList = [...updatedMainList].map((obj: any) => {
+					const data = { ...obj };
+					if (obj.goalObjectiveId === okr.goalObjectiveId) {
+						data.linkedKrResponses =
+							data.linkedKrResponses && data.linkedKrResponses.length
+								? data.linkedKrResponses.map((krData: any) => {
+										const krObj = { ...krData };
+										if (krObj?.goalkeyId === kr?.goalkeyId) {
+											krObj.isSelected = checked || false;
+										}
+
+										return krObj;
+								  })
+								: [];
+
+						data.isSelected = checked ? validateAllKRCheck(data) : false;
+					}
+
+					return { ...data };
+				});
+			} else {
+				updatedMainList =
+					objectiveListMyTab && objectiveListMyTab.length ? [...objectiveListMyTab] : objectiveListMyTab;
+			}
+			setObjectiveListMyTab(updatedMainList);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const validateAllKRCheck = (okr: any) => {
+		const krList = okr.linkedKrResponses && okr.linkedKrResponses.length ? okr.linkedKrResponses : [];
+		const selectedKR = krList.filter((item: any) => item?.isSelected);
+
+		return krList.length === 0 ? false : selectedKR.length === krList.length ? true : false;
+	};
+
 	return (
 		<>
 			<SOObjectiveList
@@ -79,6 +143,8 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 				setSearchText={setSearchText}
 				myGoalList={myGoalList}
 				setMyGoalList={setMyGoalList}
+				handleObjectiveKRLinkingChange={handleObjectiveKRLinkingChange}
+				getLinkedKeyResultCount={getLinkedKeyResultCount}
 			/>
 		</>
 	);
