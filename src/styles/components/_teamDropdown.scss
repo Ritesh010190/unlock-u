@@ -145,6 +145,11 @@
 			}
 		}
 	}
+	&.dropdown-list-item {
+		.back-to-main {
+			border-top: 1.4px solid $color-hover;
+		}
+	}
 	&.dropdown-multilist-item {
 		min-width: auto;
 		max-width: none;
@@ -193,6 +198,7 @@
 		}
 	}
 	.bottom-links {
+		@include border-radius(0px 0 6px 6px!important);
 		.MuiListItem-root {
 			padding: 0px !important;
 		}

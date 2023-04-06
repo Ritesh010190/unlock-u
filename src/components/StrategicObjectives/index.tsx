@@ -524,7 +524,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	//console.log('ss', selectedTimeFrame && selectedTimeFrame.soTimeframeId);
 	// console.log('soAttributeDetails ===>', soAttributeDetails, checkAttributesValidation('save'));
 	// console.log('StrategicObjectives ===> ', objectiveListMyTab);
-
 	return (
 		<>
 			{loader && (
@@ -579,12 +578,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								</>
 							)}
 						</Typography>
-						{soOkrTimeframeList && soOkrTimeframeList.length > 0 ? (
+						{soOkrTimeframeList && soOkrTimeframeList.length > 1 ? (
 							<TimeFrameDropdown
 								{...props}
 								isCalenderVisible={false}
 								soOkrTimeframeList={soOkrTimeframeList}
 								setSelectedTimeFrame={setSelectedTimeFrame}
+								selectedTimeFrame={selectedTimeFrame}
 								handleTimeFrameChange={handleTimeFrameChange}
 							/>
 						) : (
@@ -647,6 +647,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
 									soOkrTimeframeList={soOkrTimeframeList}
 									setSelectedTimeFrame={setSelectedTimeFrame}
+									selectedTimeFrame={selectedTimeFrame}
 									handleTimeFrameChange={handleTimeFrameChange}
 									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
 								/>
