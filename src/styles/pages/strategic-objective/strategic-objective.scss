@@ -161,9 +161,15 @@
 			}
 		}
 	}
+	.import-src-people {
+		margin-bottom: 5px;
+	}
 }
 /**So objective list drawer css start here**/
 .so-objective-list {
+	.src-okr-head-wrap {
+		padding-bottom: 1em !important;
+	}
 	.src-okr-head {
 		@include flex;
 		@include justify-content(space-between);
@@ -196,6 +202,9 @@
 		.import-kr-progress-col {
 			.link-toggle {
 				margin-right: 0px;
+				label {
+					margin-top: 19px;
+				}
 			}
 		}
 		.import-okr-actions {

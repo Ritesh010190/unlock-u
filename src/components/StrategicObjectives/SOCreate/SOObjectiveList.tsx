@@ -78,10 +78,10 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 		<Box className='so-objective-list'>
 			<Box className='drawer-form-fields'>
 				{!isLinkingTab ? (
-					<Box className='drawer-input-field'>
+					<Box className='drawer-input-field src-okr-head-wrap'>
 						<Box className='src-okr-head'>
 							<Box className='selected-obj-count'>
-								<Typography variant='h6'>{`Selected ${getLinkedKeyResultCount(myGoalList)} Key Results`}</Typography>
+								<Typography variant='h6'>{`(Selected ${getLinkedKeyResultCount(myGoalList)} Key Results)`}</Typography>
 							</Box>
 							{/* <SearchField
 							{...props}
@@ -121,7 +121,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 								</Typography>
 							</Box>
 							{myGoalList.map((obj: any) => (
-								<Box className={`import-okr-list import-myokr-list `}>
+								<Box className={`import-okr-list import-myokr-list ${obj.expand ? 'expanded-okr' : ''}`}>
 									<Box className='okr-status-info'>
 										{obj?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											<Chip className='draft-chip' label={t('draft')} />
@@ -148,6 +148,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 													{obj.teamName && obj.teamName.length > 0 ? (
 														<Tooltip title={obj.teamName} arrow>
 															<Chip
+																className='team-avatar-smaller'
 																style={{
 																	backgroundColor: getRandomBackgroundColor(obj?.backGroundColorCode),
 																	color: getRandomColor(obj?.colorCode),
@@ -165,6 +166,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 													{obj.parentTeamDetail && obj.parentTeamDetail.teamName ? (
 														<Tooltip title={obj.parentTeamDetail.teamName} arrow>
 															<Chip
+																className='team-avatar-smaller'
 																style={{
 																	backgroundColor: getRandomBackgroundColor(obj.parentTeamDetail.backGroundColorCode),
 																	color: getRandomColor(obj.parentTeamDetail.colorCode),
@@ -247,6 +249,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																		{kr.teamName && kr.teamName.length > 0 ? (
 																			<Tooltip title={kr.teamName} arrow>
 																				<Chip
+																					className='team-avatar-smaller'
 																					style={{
 																						backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
 																						color: getRandomColor(kr?.colorCode),
@@ -264,6 +267,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																		{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
 																			<Tooltip title={kr.parentTeamDetail.teamName} arrow>
 																				<Chip
+																					className='team-avatar-smaller'
 																					style={{
 																						backgroundColor: getRandomBackgroundColor(
 																							kr.parentTeamDetail.backGroundColorCode
@@ -492,6 +496,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 															{kr.teamName && kr.teamName.length > 0 ? (
 																<Tooltip title={kr.teamName} arrow>
 																	<Chip
+																	    className='team-avatar-smaller'
 																		style={{
 																			backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
 																			color: getRandomColor(kr?.colorCode),
@@ -509,6 +514,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 															{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
 																<Tooltip title={kr.parentTeamDetail.teamName} arrow>
 																	<Chip
+																		className='team-avatar-smaller'
 																		style={{
 																			backgroundColor: getRandomBackgroundColor(
 																				kr.parentTeamDetail.backGroundColorCode
