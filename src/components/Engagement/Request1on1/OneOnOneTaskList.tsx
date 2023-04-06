@@ -317,8 +317,8 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 						<Box className='no-task-content'>
-							<Typography variant='h6'>{t('noTaskCreated')}</Typography>
 							<Typography variant='h6'>{t('noTaskDes')}</Typography>
+							{/* <Typography variant='h6'>{t('noTaskDes')}</Typography> */}
 						</Box>
 					</Box>
 				</Box>
