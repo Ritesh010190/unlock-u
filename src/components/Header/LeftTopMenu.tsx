@@ -235,6 +235,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
 										</ListItem>
 									)}
+								
 								</List>
 							}
 						/>

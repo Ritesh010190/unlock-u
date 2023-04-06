@@ -48,6 +48,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
+import { AlignmentRoot } from '../../Aligment';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2395,13 +2396,14 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<OkrTabPanel value={tabValue} index={5}>
 								<Box className='pad-container'>
-									<AlignmentMap
+									{/* <AlignmentMap
 										directReportFilter={directReportFilter}
 										userDetail={userDetail}
 										year={year}
 										cycleId={cycleId}
 										{...props}
-									/>
+									/> */}
+									<AlignmentRoot tabMainValue={tabValue} />
 								</Box>
 							</OkrTabPanel>
 						</>
