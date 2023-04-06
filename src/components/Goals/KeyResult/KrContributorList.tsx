@@ -228,11 +228,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 											className={`kr-contributor-list-row`}
 											id={`kr-contributor-list-${item.employeeId}`}
 										>
-											<Box className={`contributor-expand-collapse-view ${!item.isActive ? 'disabled' : ''}`}>
+											<Box className={`contributor-expand-collapse-view ${item.isActive === false ? 'disabled' : ''}`}>
 												<List component='ul'>
 													<ListItem className='user-col1'>
 														<Box className='user-info'>
-															{!item.isActive ? (
+															{item.isActive === false ? (
 																<Tooltip
 																	placement='top'
 																	arrow
@@ -406,7 +406,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																					</>
 																				)
 																			}
-																			disabled={!item.isActive ? true : false}
+																			disabled={item.isActive === false ? true : false}
 																		/>
 																		<Box className='matrics-field-seprator' component='span'>
 																			{'/'}
@@ -436,7 +436,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																					</>
 																				)
 																			}
-																			disabled={!item.isActive ? true : false}
+																			disabled={item.isActive === false ? true : false}
 																		/>
 																	</Box>
 																</Box>

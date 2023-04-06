@@ -9,11 +9,13 @@ import {
 	ListItemText,
 	Switch,
 	Typography,
+	TextField,
+	InputAdornment,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
-import { BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getTime, getUserDetails, getUserName } from '../../../config/utils';
@@ -36,6 +38,7 @@ export const CreateCommentForm = (props: any) => {
 	const [imageList, setImageList] = useState<any[]>([]);
 	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
+	const [showEditor, setShowEditor] = React.useState<boolean>(false);
 
 	useEffect(() => {
 		if (props.commentsData && props.commentsData.commentDetailsId) {
@@ -60,7 +63,7 @@ export const CreateCommentForm = (props: any) => {
 			elem.innerHTML = data.comments;
 			let tagged = elem.getElementsByClassName('tagged-name');
 			for (let i = 0; i < tagged.length; i++) {
-				let employeeId: any = tagged[i].getAttribute('rel');			
+				let employeeId: any = tagged[i].getAttribute('rel');
 				if (employeeId) {
 					let searchType = 1;
 					if (employeeId.includes('_teamId')) {
@@ -112,44 +115,71 @@ export const CreateCommentForm = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='recog-post-box recog-post-editor-box'>
-				{' '}
-				<Box className='editor-pane'>
-					<Box className='cfr-control-section' id='rteImage'>
-						<CkEditor
-							{...props}
-							enableTagging={true}
-							focusOnLoad={true}
-							placeholder={''}
-							handleEditorChange={(value: string) => {
-								if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
-									//setPostText('');
-								} else {
-									//setIsTaskEdited(true);
-									setPostText(value);
-								}
-								//setEditorText(value);
-							}}
-							value={postText}
-							setImageList={setImageList}
-							imageList={imageList}
-							uploadCase={'CONVERSATION'}
-							uploadType={'3'}
-							removedPlugins={enableTaggingWithImage}
-							uploadImage={true}
-							globalSearchAPIWithTeam={searchCustomEmployee}
-						/>
-					</Box>
-				</Box>
-				<Box className='recog-add-post-action'>
-					<OKRButton
-						className='btn-primary'
-						text={'Post'}
-						handleClick={saveComment}
-						disabled={!postText || saveClicked ? true : false}
+			{!showEditor && (
+				<>
+					<TextField
+						id='cfr-add-field'
+						value={''}
+						fullWidth
+						placeholder={''}
+						InputProps={{
+							startAdornment: (
+								<InputAdornment position='start'>
+									<AddIconSvg />
+								</InputAdornment>
+							),
+						}}
+						onClick={(e) => {
+							setShowEditor(true);
+						}}
 					/>
-				</Box>
-			</Box>
+				</>
+			)}
+			{showEditor && (
+				<>
+					<Box className='recog-post-box recog-post-editor-box'>
+						{' '}
+						<Box className='editor-pane'>
+							<Box className='cfr-control-section' id='rteImage'>
+								<CkEditor
+									{...props}
+									enableTagging={true}
+									focusOnLoad={true}
+									placeholder={''}
+									handleEditorChange={(value: string) => {
+										if (
+											value &&
+											(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
+										) {
+											//setPostText('');
+										} else {
+											//setIsTaskEdited(true);
+											setPostText(value);
+										}
+										//setEditorText(value);
+									}}
+									value={postText}
+									setImageList={setImageList}
+									imageList={imageList}
+									uploadCase={'CONVERSATION'}
+									uploadType={'3'}
+									removedPlugins={enableTaggingWithImage}
+									uploadImage={true}
+									globalSearchAPIWithTeam={searchCustomEmployee}
+								/>
+							</Box>
+						</Box>
+						<Box className='recog-add-post-action'>
+							<OKRButton
+								className='btn-primary'
+								text={'Post'}
+								handleClick={saveComment}
+								disabled={!postText || saveClicked ? true : false}
+							/>
+						</Box>
+					</Box>
+				</>
+			)}
 			{modalOpen.open && (
 				<DialogComponent
 					module='information'

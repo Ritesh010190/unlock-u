@@ -485,10 +485,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											<MenuItem
 												key={`cd${item.employeeId}`}
 												id={`contributor-detail-${item.employeeId}`}
-												className={`${!item.isActive ? 'disabled-row' : ''}`}
+												className={`${item.isActive === false ? 'disabled-row' : ''}`}
 											>
 												<Box
-													className={`contributordetails-left ${!item.isActive ? 'disabled' : ''}`}
+													className={`contributordetails-left ${item.isActive === false ? 'disabled' : ''}`}
 													onClick={() => onSelectedUser(item)}
 												>
 													<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
@@ -508,7 +508,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	})}
 																</Avatar>
 															)}
-															{!item.isActive ? (
+															{item.isActive === false ? (
 																<Tooltip
 																	placement='top'
 																	arrow
@@ -638,7 +638,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															)}
 														</Box>
 													)}
-													{/* {!item.isActive ? '*' : ''} */}
 												</Box>
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
