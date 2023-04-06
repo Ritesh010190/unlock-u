@@ -352,7 +352,7 @@ export default function DownloadReports(props) {
 				.fetchFeedbackReport(
 					`empId=0&type=` +
 						type +
-						`&starDate=` +
+						`&startDate=` +
 						(type === 1 ? formatDate(feedBackReportStartDate) : formatDate(orgFeedBackReportStartDate)) +
 						`&endDate=` +
 						formatDate(reportEndDate)
@@ -388,7 +388,7 @@ export default function DownloadReports(props) {
 		try {
 			setUserListLoader(true);
 			const response = await dispatch(
-				userListReport(`starDate=` + formatDate(orgUserListReportStartDate) + `&endDate=` + formatDate(reportEndDate))
+				userListReport(`startDate=` + formatDate(orgUserListReportStartDate) + `&endDate=` + formatDate(reportEndDate))
 			);
 			if (response) {
 				const defaultName = 'UserListReport.xlsx';

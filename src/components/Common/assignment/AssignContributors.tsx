@@ -449,7 +449,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: nodesData[childKey]['colorCode'],
 						isKrOwner: nodesData[childKey]['isKrOwner'],
 						checkEdited: nodesData[childKey]['checkEdited'],
-						isActive: nodesData[childKey]['isActive'],
+						isActive: nodesData[childKey]['isActive'] || true,
 					});
 					teamObj.expanded = true;
 				} else {
