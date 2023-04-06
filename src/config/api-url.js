@@ -430,3 +430,7 @@ export const SO_OKR_CREATE_DELETE_UPDATE = `${OkrManagement}/StrategicObjective/
  * Landing Mission Vision
  */
 export const GET_MISSION_VISION = `${UserManagement}/StrategicObjective/landingmissionvision`;
+//Aliognment map
+export const GET_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentView`;
+export const GET_ALL_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AllKrList`;
+export const GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST = `${OkrManagement}/Alignment/AlignmentReportees`;
