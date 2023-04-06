@@ -297,7 +297,7 @@ const CustomNodeContent = (props: any) => {
 							</Tooltip>
 
 							<Box className='progress-value'>
-								<Typography variant='body2'>{krData.krProgress || 0}%</Typography>
+								<Typography variant='body2'>{krData.krScore || 0}%</Typography>
 							</Box>
 						</Box>
 					</Box>
@@ -441,7 +441,7 @@ const CustomNodeContent = (props: any) => {
 						</Box>
 						{props.data.type !== 3 && props.data.type !== 4 && (
 							<Box className='alignment-card-progress'>
-								<ProgressBar score={props.data.progress} t={t} />
+								<ProgressBar score={props.data.score} t={t} />
 							</Box>
 						)}
 					</Box>

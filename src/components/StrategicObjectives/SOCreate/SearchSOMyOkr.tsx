@@ -19,7 +19,7 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
 	const [searchText, setSearchText] = useState('');
 	const [currentCycleSelection, setCurrentCycleSelection] = useState<any[]>([]);
-	const [myGoalList, setMyGoalList] = useState<any>();
+	const [myGoalList, setMyGoalList] = useState<any>(null);
 
 	useEffect(() => {
 		if (cycleDetail && cycleDetail.cycleDetails && cycleDetail.cycleDetails.length) {
@@ -45,6 +45,8 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 					  )
 					: [];
 			setMyGoalList(filterData);
+		} else {
+			setMyGoalList([]);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveListMyTab, selectedCycleDetails]);
