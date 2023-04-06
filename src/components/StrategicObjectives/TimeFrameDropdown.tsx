@@ -39,7 +39,6 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	const handlePastTimeFrame = () => {
 		setPastTimeFrame(!pastTimeFrame);
 	};
-
 	return (
 		<Box
 			className={`okr-team-dropdown ${open ? 'active' : ''} ${
@@ -120,7 +119,10 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															key={`key-current-${item.soTimeframeId}`}
 															id={`time-frame-current-${item.soTimeframeId}`}
 															className={
-																selectedTimeFrame && selectedTimeFrame?.soTimeframeId === item.soTimeframeId
+																(!isCalenderVisible &&
+																	selectedTimeFrame &&
+																	selectedTimeFrame?.soTimeframeId === item.soTimeframeId) ||
+																(isCalenderVisible && soAttributeDetails?.soTimeframeId === item.soTimeframeId)
 																	? 'active'
 																	: ''
 															}
