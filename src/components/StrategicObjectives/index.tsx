@@ -26,6 +26,7 @@ import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { SoOkrNotCreated } from './SOListing/SOOkrNotCreated';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
@@ -600,13 +601,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='so-obj-listing pad-container'>
 					{soList && soList.length ? (
-						<SoListing />
+						<SoListing soList={soList} {...props} />
 					) : soList && soList.length === 0 ? (
-						<>
-							<SoListing />
-						</>
+						<SoOkrNotCreated />
 					) : (
-						<>Loading</>
+						<Box className='loading-center-global'>
+							<Typography>Loading...</Typography>
+						</Box>
 					)}
 				</Box>
 				{soDetailsDrawer && soDetailsDrawer.open ? (
