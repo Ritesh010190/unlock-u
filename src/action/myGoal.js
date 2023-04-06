@@ -81,6 +81,7 @@ import {
 	fetchEngagementReportAPI,
 	underAssignAPI,
 	checkInDetailsDashboardAPI,
+	getRecentSearchAndDirectReporterListAPI,
 	checkinSettingData,
 	saveSettingCheckInAPI,
 	deleteSettingCheckInAPI,
@@ -1148,7 +1149,6 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 		});
 };
 
-
 //Import Okrs
 const getOkrImportPending = () => ({
 	type: actionTypes.OKR_IMPORT_PENDING,
@@ -1296,3 +1296,8 @@ export const checkDetailsDashboard = (data) => {
 	};
 };
 
+export const getRecentSearchAndDirectReporterList = (data) => {
+	return () => {
+		return getRecentSearchAndDirectReporterListAPI(data);
+	};
+};
