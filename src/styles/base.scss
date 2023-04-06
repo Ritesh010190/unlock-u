@@ -1084,8 +1084,10 @@ body {
 				}
 				.contributor-info {
 					h4,
+					.MuiTypography-h4,
 					p,
-					h6 {
+					h6,
+					.MuiTypography-h6 {
 						color: rgba($color-primary2, 0.5) !important;
 					}
 				}

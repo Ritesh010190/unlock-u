@@ -2,7 +2,7 @@ import React from 'react';
 import { Typography, Avatar, Tooltip, Box, Chip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ProgressBar } from '../Common/ProgressBar';
-import { confidenceIcon, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { confidenceIcon, getOkrProgressDetails, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { KrConfidence } from '../Common/KrConfidence';
 import { OKRButton } from '../Common/OKRButton';
 import { AlignOKRIcon } from '../../config/svg/CommonSvg';
@@ -67,6 +67,16 @@ const CustomNodeContent = (props: any) => {
 			<></>
 		);
 	};
+
+
+	const getProgressColor = (krData : any) => {
+		const {color} = getOkrProgressDetails({
+			value: krData.krScore,
+			dueDate: krData.dueDate,
+		});
+		return color;
+	}
+
 
 	const getKrOrcontributorList = () => {
 		let nameKey = props.data.nameKey ? props.data.nameKey : 'keyDescription';
@@ -297,7 +307,7 @@ const CustomNodeContent = (props: any) => {
 							</Tooltip>
 
 							<Box className='progress-value'>
-								<Typography variant='body2'>{krData.krProgress || 0}%</Typography>
+								<Typography variant='body2'  style={{ color: getProgressColor(krData) }}>{krData.krScore || 0}%</Typography>
 							</Box>
 						</Box>
 					</Box>
@@ -441,7 +451,7 @@ const CustomNodeContent = (props: any) => {
 						</Box>
 						{props.data.type !== 3 && props.data.type !== 4 && (
 							<Box className='alignment-card-progress'>
-								<ProgressBar score={props.data.progress} t={t} />
+								<ProgressBar score={props.data.score} t={t} />
 							</Box>
 						)}
 					</Box>
