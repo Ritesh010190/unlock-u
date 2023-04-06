@@ -409,8 +409,8 @@ const AlignmentMapChart = (props) => {
 					const currentNodeIndex = existingChartData.findIndex((item) => item.id === dataT.id);
 					newChartData.push(dataT);
 					existingChartData = existingChartData.map((item, index) => {
-						if(index > currentNodeIndex) {
-							if(newChartData.length === 1) {
+						if (index > currentNodeIndex) {
+							if (newChartData.length === 1) {
 								item.parentId = dataT.id;
 							}
 							newChartData.push(item);
@@ -737,9 +737,9 @@ const AlignmentMapChart = (props) => {
 			<Box className='alignment-chart-content'>
 				<AlignmentMapTabPanel value={tabValue} index={0}></AlignmentMapTabPanel>
 				{searchSelectedUser && searchSelectedUser?.employeeId ? (
-					<Box className='alignment-logged-in-profile'>
+					<Box className=' back-to-main back-alignment-map'>
 						<OKRButton
-							className='view-all-okr'
+							className='back-btn'
 							handleClick={(e) => {
 								loadTeamData({ teamId: 0 });
 								setSearchSelectedUser({});

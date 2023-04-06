@@ -28,6 +28,9 @@
 		border-bottom: 1.4px solid rgba($color-input-field, 0.5);
 		opacity: 0.5;
 	}
+	&.alignment-future-head {
+		margin-top: 14px;
+	}
 	.col-left {
 		.okr-tabs {
 			min-height: 50px !important;
@@ -64,6 +67,7 @@
 					background: none;
 				}
 				&.active {
+					color: $color-primary1;
 					&::after {
 						content: '';
 						width: 100%;
@@ -72,6 +76,13 @@
 						left: 0;
 						bottom: 0;
 						border-bottom: 3px solid $color-primary1;
+					}
+					.arrowIcon {
+						svg {
+							path {
+								stroke: $color-primary1;
+							}
+						}
 					}
 				}
 			}
@@ -202,6 +213,18 @@
 		padding-top: 10px;
 		.align-center {
 			text-align: center;
+		}
+	}
+	.back-to-main {
+		margin-bottom: 0px;
+		position: relative;
+		padding: 0px;
+		width: auto;
+		z-index: 9;
+		.back-btn {
+			position: absolute;
+			top: 0px;
+			left: 0;
 		}
 	}
 	.alignment-logged-in-profile {
