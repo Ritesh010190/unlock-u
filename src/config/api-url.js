@@ -425,6 +425,7 @@ export const SO_LINKED_OJB_KR = `${OkrManagement}/StrategicObjective/SearchSoLin
 export const GET_ALL_SO_OKR_LIST = `${OkrManagement}/StrategicObjective/SoDetails`;
 export const GET_ALL_SO_TIME_FRAME = `${UserManagement}/StrategicObjective/getalltimeframe`;
 export const SO_OKR_CREATE_DELETE_UPDATE = `${OkrManagement}/StrategicObjective/SoDetail`;
+export const GET_SO_LINKED_OKR_LIST = `${OkrManagement}/StrategicObjective/LinkedOkrs`;
 
 /**
  * Landing Mission Vision

@@ -16,6 +16,7 @@ import {
 	landingMissionVision,
 	getAllSoTimeFrame,
 	createSo,
+	getSOLinkedOKRList,
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
@@ -61,6 +62,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [objectiveListMyTab, setObjectiveListMyTab] = useState<any>(null);
 	const [objectiveListPeopleTab, setObjectiveListPeopleTab] = useState<any>(null);
+	const [isDetailsEdited, setIsDetailsEdited] = useState<boolean>(false);
 
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
@@ -126,13 +128,28 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const getAllPerspectiveList = async () => {
+	const getAllPerspectiveList = async (selectedSOData?: any) => {
 		try {
 			const response: any = await dispatch(getAllPerspective());
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response.data;
 				const { records } = entity || {};
-				const list = records && records.length ? [...records] : [];
+				let list = records && records.length ? [...records] : [];
+				if (selectedSOData) {
+					const { perspectiveTags } = selectedSOData || {};
+					if (perspectiveTags && perspectiveTags.length) {
+						list = list?.map((record: any) => {
+							const rec = { ...record };
+							const isExist = perspectiveTags.find((item: any) => item?.perspectiveTagId === rec?.perspectiveTagId);
+							if (isExist) {
+								rec.perspectiveNameValue = true;
+							} else {
+								rec.perspectiveNameValue = false;
+							}
+							return rec;
+						});
+					}
+				}
 				setPerspectiveList(list);
 			} else {
 				setPerspectiveList([]);
@@ -249,7 +266,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				soObjCreateTabSelected === 0 ? 1 : soObjCreateTabSelected === 1 ? 2 : soObjCreateTabSelected;
 			nextTabValue === 1 && setShowDrawerLoader(true);
 			if (soObjCreateTabSelected === 2) {
-				console.log(soAttributeDetails, perspectiveList);
 				const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
 				if ((okrList && okrList.length) || (krList && krList.length)) {
 					callStrategicObjectives(okrList, krList, 'save');
@@ -342,19 +358,26 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		callStrategicObjectives(okrList, krList, 'draft');
 	};
 	const handleCancelClick = () => {
-		setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+		if (isDetailsEdited) {
+			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+		} else {
+			hideResetAndAttributeDrawer();
+		}
+	};
+	const hideResetAndAttributeDrawer = () => {
+		setSoObjCreateTabSelected(0);
+		setSearchSoTabSelected(0);
+		setSelectedDateRange(null);
+		setSOAttributeDetails(staticFormDetails);
+		setSODetailsDrawer({ open: false, type: '' });
+		setObjectiveListMyTab(null);
+		setObjectiveListPeopleTab(null);
 	};
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		try {
 			e.preventDefault();
 			if (type === 1) {
-				setSoObjCreateTabSelected(0);
-				setSearchSoTabSelected(0);
-				setSelectedDateRange(null);
-				setSOAttributeDetails(staticFormDetails);
-				setSODetailsDrawer({ open: false, type: '' });
-				setObjectiveListMyTab(null);
-				setObjectiveListPeopleTab(null);
+				hideResetAndAttributeDrawer();
 				setModalProps({ open: false, message: '', details: '' });
 			} else {
 				setModalProps({ open: false, message: '', details: '' });
@@ -412,7 +435,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				setSearchSoTabSelected(0);
 				setSODetailsDrawer({ open: false, type: '' });
 
-				getSoOkrList();
+				// getSoOkrList();
+				getSoTimeFrameList();
 			} else {
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
@@ -429,11 +453,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleTimeFrameSelection = (range: any, start: any, end: any) => {
-		// console.log('handleTimeFrameSelection ===> ', range, start, end);
 		range && setSelectedDateRange(range);
 		if (start && end) {
 			setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
 		}
+		setIsDetailsEdited(true);
 	};
 	const handleTimeFrameChangeFromDrawer = (item: any, event: any) => {
 		const { startDate, endDate, soTimeframeId } = item;
@@ -447,11 +471,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				soTimeframeId: soTimeframeId || 0,
 			});
 		}
+		setIsDetailsEdited(true);
 	};
 	const handleSONameChange = (event: any) => {
 		try {
 			const { name, value } = event.target;
 			setSOAttributeDetails({ ...soAttributeDetails, [name]: value });
+			setIsDetailsEdited(true);
 		} catch (error) {
 			console.error(error);
 		}
@@ -467,6 +493,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				return item;
 			});
 			setPerspectiveList(updatedPerspectiveList);
+			setIsDetailsEdited(true);
 		} catch (error) {
 			console.error(error);
 		}
@@ -527,9 +554,50 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const handleTimeFrameChange = (timeFrame: any, event: any) => {
 		setSelectedTimeFrame(timeFrame);
 	};
-	//console.log('ss', selectedTimeFrame && selectedTimeFrame.soTimeframeId);
-	// console.log('soAttributeDetails ===>', soAttributeDetails, checkAttributesValidation('save'));
-	// console.log('StrategicObjectives ===> ', objectiveListMyTab);
+	const clickSOAttributeClick = (event: any, selectedSODetail: any) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			setShowDrawerLoader(true);
+			getAllPerspectiveList(selectedSODetail);
+			getSOLinkedOKRListDetails(selectedSODetail?.soDetailsId || 0);
+			const { startDate, endDate, soTimeframeId } = selectedTimeFrame || {};
+			setSOAttributeDetails({
+				soDetailsId: selectedSODetail?.soDetailsId || 0,
+				soTimeframeId: selectedSODetail?.soTimeframeId || soTimeframeId || 0,
+				strategicObjectiveName: selectedSODetail?.soName || '',
+				timeFrameStartDate: startDate || '',
+				timeFrameEndDate: endDate || '',
+				perspectiveTags: selectedSODetail?.perspectiveTags || [],
+			});
+			setSODetailsDrawer({ open: true, type: 'Edit' });
+		} catch (error) {
+			console.info(error);
+		}
+	};
+	const getSOLinkedOKRListDetails = async (soDetailsId: any) => {
+		try {
+			if (soDetailsId) {
+				setShowDrawerLoader(true);
+				const requestParam = `soDetailsId=${soDetailsId}`;
+				const response: any = await dispatch(getSOLinkedOKRList(requestParam));
+				if (response && response?.data && response.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data || {};
+					const { getSoKr, getSoOkr } = entity || {};
+					console.log('getSOLinkedOKRListDetails ===> ', getSoKr, getSoOkr);
+				}
+				setShowDrawerLoader(false);
+			} else {
+				enqueueSnackbar('Error occurred while fetching linked objective', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<>
 			{loader && (
@@ -608,7 +676,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='so-obj-listing pad-container'>
 					{soList && soList.length ? (
-						<SoListing soList={soList} {...props} />
+						<SoListing {...props} soList={soList} clickSOAttributeClick={clickSOAttributeClick} />
 					) : soList && soList.length === 0 ? (
 						<SoOkrNotCreated />
 					) : (
@@ -658,17 +726,19 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									showPastTimeFrameLink={showPastTimeFrameLink}
 									handleTimeFrameChange={handleTimeFrameChange}
 									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
+									isDetailsEdited={isDetailsEdited}
+									setIsDetailsEdited={setIsDetailsEdited}
 								/>
 							</Box>
 						}
 						rightCloseBtn={false}
 						isSaveButtonVisible={true}
-						isSaveButtonDisabled={checkAttributesValidation('save')}
+						isSaveButtonDisabled={soDetailsDrawer?.type === 'Add' ? checkAttributesValidation('save') : false}
 						saveButtonText={soObjCreateTabSelected !== 2 && soDetailsDrawer?.type === 'Add' ? 'Next' : 'Submit SO'}
 						isSaveDraft={soDetailsDrawer?.type === 'Add'}
 						isDraftButtonDisabled={checkAttributesValidation('draft')}
 						draftButtonText={'Save as Draft'}
-						isShowSeparator={true}
+						isShowSeparator={soDetailsDrawer?.type === 'Add' ? true : false}
 						separatorContent={'or'}
 						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}

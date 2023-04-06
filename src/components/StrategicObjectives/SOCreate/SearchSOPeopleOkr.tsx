@@ -26,6 +26,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 		okrMasterData,
 		getObjectiveListForPeopleSearch,
 		getLinkedKeyResultCount,
+		setIsDetailsEdited,
 	} = props;
 	const dispatch = useDispatch();
 
@@ -163,6 +164,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 						: objectiveListPeopleTab;
 			}
 			setObjectiveListPeopleTab(updatedMainList);
+			setIsDetailsEdited(true);
 		} catch (error) {
 			console.error(error);
 		}

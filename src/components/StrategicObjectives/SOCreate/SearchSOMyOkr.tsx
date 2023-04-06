@@ -12,6 +12,7 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 		getObjectiveListBasedOnCycleChange,
 		okrMasterData,
 		getLinkedKeyResultCount,
+		setIsDetailsEdited,
 	} = props;
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
@@ -115,6 +116,7 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 					objectiveListMyTab && objectiveListMyTab.length ? [...objectiveListMyTab] : objectiveListMyTab;
 			}
 			setObjectiveListMyTab(updatedMainList);
+			setIsDetailsEdited(true);
 		} catch (error) {
 			console.error(error);
 		}

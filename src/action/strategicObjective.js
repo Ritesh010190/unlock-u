@@ -7,6 +7,7 @@ import {
 	createSoAPI,
 	updateSoAPI,
 	deleteSoAPI,
+	getSOLinkedOKRListAPI,
 } from '../services/strategicObjective';
 
 export const getAllPerspective = (payload) => {
@@ -53,5 +54,11 @@ export const updateSo = (payload) => {
 export const deleteSo = (payload) => {
 	return () => {
 		return deleteSoAPI(payload);
+	};
+};
+
+export const getSOLinkedOKRList = (payload) => {
+	return () => {
+		return getSOLinkedOKRListAPI(payload);
 	};
 };

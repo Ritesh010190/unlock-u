@@ -28,20 +28,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 
-	// const [open, setOpen] = React.useState<Boolean>(false);
-
-	// useEffect(() => {
-	// 	if (soDetailsDrawer && soDetailsDrawer.type === 'Add') {
-	// 	}
-	// }, [soDetailsDrawer]);
-
-	// const handleClick = () => {
-	// 	setOpen((prev: Boolean) => !prev);
-	// };
-	// const handleClickAway = () => {
-	// 	setOpen(false);
-	// };
-	// console.log('soAttributeDetails ===> ', soAttributeDetails);
+	console.log('soAttributeDetails ===> ', soAttributeDetails, perspectiveList);
 
 	return (
 		<Box className='so-attributes'>

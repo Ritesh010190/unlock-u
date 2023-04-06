@@ -9,74 +9,75 @@ import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const SoListing: React.FC<any> = (props: any) => {
-	const { soList } = props;
+	const { soList, clickSOAttributeClick } = props;
 	const { t } = useTranslation();
+
 	return (
 		<Box className='so-okr-card-list'>
-			{soList.length > 0 &&
-				soList.map((item: any) => {
-					return (
-						<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
-							<Box className='so-okr-card'>
-								<Box className='so-okr-card-top'>
-									<Box className='so-okr-card-info'>
-										<Box className='so-okr-icon'>
-											<StrategicGoalIcon />
-										</Box>
-										<Box className='so-okr-title'>
-											<Typography variant='h4'>{item?.soName}</Typography>
-										</Box>
+			{soList &&
+				soList.length > 0 &&
+				soList.map((item: any) => (
+					<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
+						<Box className='so-okr-card'>
+							<Box className='so-okr-card-top'>
+								<Box className='so-okr-card-info'>
+									<Box className='so-okr-icon'>
+										<StrategicGoalIcon />
 									</Box>
-									<Box className='so-progress-chart'>
-										<Box className='circular-progress-chart'>
-											<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
-										</Box>
-									</Box>
-									<Box className='so-okr-card-actions'>
-										<PopperMenu
-											popperClassName={'popper-menu manage-form-popper-menu'}
-											includeKebabMenu={true}
-											//anchorEl={anchorEl}
-											//handleClose={handleClose}
-											//menuClicked={popperMenuClicked}
-											//setPopperMenuClicked={setPopperMenuClicked}
-											{...props}
-											children={
-												<>
-													<ListItem>
-														<ListItemAvatar>
-															<DeleteIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('delete')} />
-													</ListItem>
-												</>
-											}
-										/>
+									<Box className='so-okr-title'>
+										<Typography variant='h4'>{item?.soName}</Typography>
 									</Box>
 								</Box>
-								<Box className='so-okr-card-mid'>
-									<OKRButton
-										className='settings-btn'
-										icon={<SettingsIcon />}
-										title={t('strategicObjAttributesLabel')}
+								<Box className='so-progress-chart'>
+									<Box className='circular-progress-chart'>
+										<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+									</Box>
+								</Box>
+								<Box className='so-okr-card-actions'>
+									<PopperMenu
+										popperClassName={'popper-menu manage-form-popper-menu'}
+										includeKebabMenu={true}
+										//anchorEl={anchorEl}
+										//handleClose={handleClose}
+										//menuClicked={popperMenuClicked}
+										//setPopperMenuClicked={setPopperMenuClicked}
+										{...props}
+										children={
+											<>
+												<ListItem>
+													<ListItemAvatar>
+														<DeleteIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('delete')} />
+												</ListItem>
+											</>
+										}
 									/>
 								</Box>
-								<Box className='so-okr-card-bottom'>
-									<Box className='so-okr-tags'>
-										{item.perspectiveTags &&
-											item.perspectiveTags.length > 0 &&
-											item.perspectiveTags
-												.slice(0, 3)
-												.map((tag: any, index: any) => <Chip label={tag.perspectiveNameTag} />)}
-										{item.perspectiveTags.length > 3 && (
-											<Box className='no-of-tags'>{item.perspectiveTags.length - 3}</Box>
-										)}
-									</Box>
+							</Box>
+							<Box className='so-okr-card-mid'>
+								<OKRButton
+									className='settings-btn'
+									icon={<SettingsIcon />}
+									title={t('strategicObjAttributesLabel')}
+									handleClick={(event) => clickSOAttributeClick(event, item)}
+								/>
+							</Box>
+							<Box className='so-okr-card-bottom'>
+								<Box className='so-okr-tags'>
+									{item.perspectiveTags &&
+										item.perspectiveTags.length > 0 &&
+										item.perspectiveTags
+											.slice(0, 3)
+											.map((tag: any, index: any) => <Chip label={tag.perspectiveNameTag} />)}
+									{item.perspectiveTags.length > 3 && (
+										<Box className='no-of-tags'>{item.perspectiveTags.length - 3}</Box>
+									)}
 								</Box>
 							</Box>
-						</Grow>
-					);
-				})}
+						</Box>
+					</Grow>
+				))}
 			{/* <Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box className='so-okr-card'>
 					<Box className='so-okr-card-top'>
