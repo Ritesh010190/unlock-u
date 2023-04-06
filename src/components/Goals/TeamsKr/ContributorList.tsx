@@ -423,7 +423,7 @@ export const ContributorList: React.FC<any> = (props) => {
 												{selectedUsersData.length > 0 &&
 													selectedUsersData.map((selectedUser: any, index: number) => (
 														<Box
-															className={`kr-contributor-list-row ${!selectedUser.isActive ? 'disabled' : ''}`}
+															className={`kr-contributor-list-row ${selectedUser.isActive === false ? 'disabled' : ''}`}
 															id={`kr-contributors-list-${selectedUser.employeeId}`}
 														>
 															<Box>
@@ -431,7 +431,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																	<ListItem className='user-col1' id={`kr-contributor-list-${selectedUser.employeeId}`}>
 																		<Box className='user-info'>
 																			<Box className='user-img' id={`kr-contributor-avatar-${selectedUser.employeeId}`}>
-																				{!selectedUser.isActive ? (
+																				{selectedUser.isActive === false ? (
 																					<Tooltip
 																						placement='top'
 																						arrow
@@ -764,7 +764,7 @@ export const CurrentInputValue = (props: any) => {
 					''
 				)
 			}
-			disabled={!props.data.isActive ? true : false}
+			disabled={props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -812,7 +812,7 @@ export const TargetInputValue = (props: any) => {
 					''
 				)
 			}
-			disabled={!props.data.isActive ? true : false}
+			disabled={props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -846,7 +846,7 @@ export const DueDateInput = (props: any) => {
 			selectionType={'single'}
 			selectedDateRange={selectedDateRange}
 			setSelectedDateRange={setSelectedDateRange}
-			isDatePickerDisable={!props.data.isActive ? true : false}
+			isDatePickerDisable={props.data.isActive === false ? true : false}
 		/>
 	);
 };
