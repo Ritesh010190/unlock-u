@@ -236,6 +236,7 @@ export default function Login(props) {
 					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 				});
 			}
+			setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 			setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
 			setLocalStorageItem('year', response.data.entity.cycleYear);
 			setLocalStorageItem('currentYear', response.data.entity.cycleYear);
