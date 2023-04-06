@@ -84,6 +84,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 		year,
 		isAddedNew: false,
+		isActive: true,
 	};
 	const staticModalProps: any = {
 		open: false,
@@ -112,6 +113,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [deletedContributor, setDeletedContributor] = React.useState<any>({});
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
+	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -132,7 +134,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	}, [resetTeamListData]);
 
-	const onHandleAddUserClick = (event: any, isUnderAssignedAlertBack: any = false) => {
+	const onHandleAddUserClick = (event: any, isUnderAssignedAlertBack: any = false, isSelectedTeamIds: any = false) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
 			if (!isUnderAssignedAlertBack) {
 				prepareIndividualData();
@@ -142,7 +144,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setAddContributorOpen(true);
 		} else {
 			setShowTeamsOkr(true);
-			callTreeNodes(event);
+			if (!isSelectedTeamIds) {
+				callTreeNodes(event);
+			}
 		}
 	};
 	const getMinDate = (date: any, okrDate: any) => {
@@ -213,7 +217,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: childData.krAssignerMessage,
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
-				isActive: childData.isActive,
+				isActive: childData.isActive || 1,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -328,7 +332,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				}
 			}
 		});
-		let startDate = getMinDate(
+		let startDate: any = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			actionType === 'editKR' ? okr.startDate : objectiveStartDate
 		);
@@ -423,7 +427,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					teamcolorCode: orgData.colorCode,
 					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 					isAlreadyAligned: childData.isAlreadyAligned,
-					isActive: childData.isActive,
+					isActive: childData.isActive || 1,
 				};
 				if (isExists === true) {
 					teamObj.expanded = true;
@@ -445,6 +449,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: nodesData[childKey]['colorCode'],
 						isKrOwner: nodesData[childKey]['isKrOwner'],
 						checkEdited: nodesData[childKey]['checkEdited'],
+						isActive: nodesData[childKey]['isActive'],
 					});
 					teamObj.expanded = true;
 				} else {
@@ -453,6 +458,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						startValue: 0,
 						startDate: teamObj['startDate'],
 						targetValue: 0,
+						isActive: 1,
 					});
 				}
 				childrenData.push(childObj);
@@ -549,6 +555,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
 				isKrOwner: selectedTeam.isKrOwner,
+				isActive: selectedTeam.isActive,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -607,6 +614,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				isAddedNew: selectedTeam.isAddedNew,
 				krAssignerMessage: selectedTeam.krAssignerMessage,
 				isKrOwner: selectedTeam.isKrOwner,
+				isActive: selectedTeam.isActive,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -844,19 +852,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
-		if (type === 1) {
-			if (modalProps.type === 'DeleteKRContributor') {
-				deleteContributorFromKR(modalProps.data);
-			}
-			// if (modalProps.type === 'underAssign') {
-			// 	setCurrentScreen(0);
-			// 	setSelectedUsersData(modalProps.data.contributors);
-
-			// 	onHandleAddUserClick(event, completeOrgData.length > 0);
-			// }
-		} else {
-			if (modalProps.type === 'underAssign') {
-				let contData = modalProps.data.contributors.map((item: any) => item);
+		if (modalProps.type === 'underAssign') {
+			let contData = modalProps.data.contributors.map((item: any) => item);
+			setSelectedUsersData(modalProps.data.contributors);
+			if (type === 1) {
+				setCurrentScreen(0);
+				if (modalProps.data.type === 'manage') {
+					closeDrawer(contData, modalProps.data.type);
+					onHandleAddUserClick(event, completeOrgData.length > 0, selectedTeamIds.length > 0);
+				}
+			} else {
 				if (contData && contData.length > 0 && contData[0].isKrOwner) {
 					if (modalProps.data.deviationOn) {
 						contData[0].startValue = parseInt(contData[0].startValue) + parseInt(modalProps.data.value);
@@ -865,6 +870,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					}
 				}
 				closeDrawer(contData, modalProps.data.type);
+			}
+		} else if (modalProps.type === 'DeleteKRContributor') {
+			if (type === 1) {
+				deleteContributorFromKR(modalProps.data);
 			}
 		}
 		setModalProps(staticModalProps);
@@ -1114,6 +1123,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
 					onDeleteContributor={onDeleteContributor}
+					currentScreen={currentScreen}
+					setCurrentScreen={setCurrentScreen}
+					selectedUsersData={selectedUsersData}
+					setSelectedUsersData={setSelectedUsersData}
+					selectedTeamIds={selectedTeamIds}
+					setSelectedTeamIds={setSelectedTeamIds}
 				/>
 			)}
 
