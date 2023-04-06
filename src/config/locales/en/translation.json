@@ -1490,7 +1490,9 @@
 	"visionLabel":"Vision",
 	"editTimeFrame":"Edit Timeframe",
 	"pastTimeframes":"Past Timeframes",
+	"futureTimeframes":"Future Timeframes",
 	"pastTimeframesHead":"Past SO's Timeframe",
+	"futureTimeframesHead":"Future SO's Timeframe",
 	"deleteTimeFrame":"Delete Timeframe",
 	"pendingTargetDistributionMsg":"Please distribute the pending target of this contributor among others or delete it from list",
 	"backYourMap":"Back to your map"

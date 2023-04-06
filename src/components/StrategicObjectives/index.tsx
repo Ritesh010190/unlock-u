@@ -504,7 +504,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				if (entityList) {
 					setSoOkrTimeFrameList(entityList);
 					const currentTimeFrame =
-						entityList && entityList.length > 0 ? entityList.find((item: any) => item.isCurrentFrame) : {};
+						entityList && entityList.length > 0 ? entityList.find((item: any) => item.isSelectedTimeFrame) : {};
 					setSelectedTimeFrame(currentTimeFrame);
 				} else {
 					setSoOkrTimeFrameList([]);

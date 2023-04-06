@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Typography, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, EditIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { BottomArrowIcon, CalendarIcon } from '../../config/svg/CommonSvgIcon';
@@ -28,7 +28,8 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
-	const [pastCycles, setPastCycles] = React.useState<Boolean>(false);
+	const [pastTimeFrame, setPastTimeFrame] = React.useState<Boolean>(false);
+	const [futureTimeFrame, setFutureTimeFrame] = React.useState<Boolean>(false);
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
@@ -36,8 +37,12 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
-	const handlePastCycles = () => {
-		setPastCycles(!pastCycles);
+	const handlePastTimeFrame = () => {
+		setPastTimeFrame(!pastTimeFrame);
+		setFutureTimeFrame(false);
+	};
+	const handleFutureTimeFrame = () => {
+		setFutureTimeFrame(!futureTimeFrame);
 	};
 
 	return (
@@ -64,10 +69,10 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>
 						<Box className='team-dropdown-inner'>
-							{pastCycles && (
+							{pastTimeFrame && (
 								<Box className='dropdown-multi-list-sub-panel'>
 									<Box className='back-to-main'>
-										<Typography variant='body2' onClick={handlePastCycles}>
+										<Typography variant='body2' onClick={handlePastTimeFrame}>
 											<Link id='back-btn'>
 												<BackArrow /> {t('back')}
 											</Link>
@@ -78,7 +83,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 										{soOkrTimeframeList && soOkrTimeframeList.length ? (
 											soOkrTimeframeList.map(
 												(item: any) =>
-													item.isPastTimeFrame === true && (
+													item.status === 1 && (
 														<ListItem
 															component='div'
 															key={`key-past-${item.soTimeframeId}`}
@@ -102,13 +107,51 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 									</List>
 								</Box>
 							)}
-							{!pastCycles && (
+							{futureTimeFrame && (
+								<Box className='dropdown-multi-list-sub-panel'>
+									<Box className='back-to-main'>
+										<Typography variant='body2' onClick={handleFutureTimeFrame}>
+											<Link id='back-btn'>
+												<BackArrow /> {t('back')}
+											</Link>
+											{t('futureTimeframesHead')}
+										</Typography>
+									</Box>
+									<List component='div' disablePadding>
+										{soOkrTimeframeList && soOkrTimeframeList.length ? (
+											soOkrTimeframeList.map(
+												(item: any) =>
+													item.status === 3 && (
+														<ListItem
+															component='div'
+															key={`key-past-${item.soTimeframeId}`}
+															id={`time-frame-past-${item.soTimeframeId}`}
+															onClick={(event) => {
+																handleTimeFrameChange && handleTimeFrameChange(item, event);
+																handleClickAway();
+															}}
+														>
+															<ListItemText>
+																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
+															</ListItemText>
+															<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
+															<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+														</ListItem>
+													)
+											)
+										) : (
+											<></>
+										)}
+									</List>
+								</Box>
+							)}
+							{!pastTimeFrame && !futureTimeFrame ? (
 								<>
 									<List component='div' disablePadding>
 										{soOkrTimeframeList && soOkrTimeframeList.length ? (
 											soOkrTimeframeList.map(
 												(item: any) =>
-													item.isPastTimeFrame === false && (
+													item.status === 2 && (
 														<ListItem
 															component='div'
 															key={`key-current-${item.soTimeframeId}`}
@@ -130,59 +173,78 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 											<></>
 										)}
 									</List>
-									<Box className='dropdown-bottom-link'>
-										<OKRButton
-											id={'create-timeframe-btn'}
-											className={'btn-link-type1'}
-											icon={<CalendarIcon />}
-											text={t('pastTimeframes')}
-											handleClick={handlePastCycles}
-										/>
-									</Box>
-									{isCalenderVisible ? (
-										<Box className='dropdown-bottom-link'>
-											{/* <OKRButton
+									<List component='div' disablePadding className='bottom-links'>
+										<ListItem component='div'>
+											<Box className='dropdown-bottom-link'>
+												<OKRButton
+													id={'create-timeframe-btn'}
+													className={'btn-link-type1'}
+													icon={<PastCycleIcon />}
+													text={t('pastTimeframes')}
+													handleClick={handlePastTimeFrame}
+												/>
+											</Box>
+										</ListItem>
+										<ListItem component='div'>
+											<Box className='dropdown-bottom-link'>
+												<OKRButton
+													id={'create-timeframe-btn'}
+													className={'btn-link-type1'}
+													icon={<PastCycleIcon />}
+													text={t('futureTimeframes')}
+													handleClick={handleFutureTimeFrame}
+												/>
+											</Box>
+										</ListItem>
+										{isCalenderVisible ? (
+											<ListItem component='div'>
+												<Box className='dropdown-bottom-link'>
+													{/* <OKRButton
 												id={'create-timeframe-btn'}
 												className={'btn-link-type1'}
 												icon={<CalendarIcon />}
 												text={t('createTimeframe')}
 												handleClick={handleCalenderOpenClick}
 											/> */}
-											<ReactDateRangePicker
-												type={'SO'}
-												selectedCycleDetails={{}}
-												startDateValue={soAttributeDetails?.timeFrameStartDate || null}
-												endDateValue={soAttributeDetails?.timeFrameEndDate || null}
-												minimumDate={startDateValue || new Date()}
-												maximumDate={maxDateValue || new Date()}
-												isDateRangeTextFieldVisible={true}
-												isOnlyDueDateVisible={false}
-												allCycleDetails={[]}
-												isCycleVisible={false}
-												isEndOfMonthVisible={false}
-												numberOfCalendars={Enums.TWO}
-												selectionType={'range'}
-												handleDateSelection={(
-													range: any,
-													start: any,
-													end: any,
-													selectionType: any,
-													isCycleChanged: any
-												) => {
-													handleTimeFrameSelection(range, start, end);
-													handleClickAway();
-												}}
-												selectedDateRange={selectedDateRange}
-												setSelectedDateRange={setSelectedDateRange}
-												placeholderText={t('createTimeframe')}
-												isDatePickerDisable={false}
-												customClassName={'btn-link-type1'}
-											/>
-										</Box>
-									) : (
-										<></>
-									)}
+													<ReactDateRangePicker
+														type={'SO'}
+														selectedCycleDetails={{}}
+														startDateValue={soAttributeDetails?.timeFrameStartDate || null}
+														endDateValue={soAttributeDetails?.timeFrameEndDate || null}
+														minimumDate={startDateValue || new Date()}
+														maximumDate={maxDateValue || new Date()}
+														isDateRangeTextFieldVisible={true}
+														isOnlyDueDateVisible={false}
+														allCycleDetails={[]}
+														isCycleVisible={false}
+														isEndOfMonthVisible={false}
+														numberOfCalendars={Enums.TWO}
+														selectionType={'range'}
+														handleDateSelection={(
+															range: any,
+															start: any,
+															end: any,
+															selectionType: any,
+															isCycleChanged: any
+														) => {
+															handleTimeFrameSelection(range, start, end);
+															handleClickAway();
+														}}
+														selectedDateRange={selectedDateRange}
+														setSelectedDateRange={setSelectedDateRange}
+														placeholderText={t('createTimeframe')}
+														isDatePickerDisable={false}
+														customClassName={'btn-link-type1'}
+													/>
+												</Box>
+											</ListItem>
+										) : (
+											<></>
+										)}
+									</List>
 								</>
+							) : (
+								<></>
 							)}
 						</Box>
 					</Box>
