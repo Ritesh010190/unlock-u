@@ -51,6 +51,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 		setMyGoalKRList,
 	} = props;
 	const { t } = useTranslation();
+	const selectedKRCount = getLinkedKeyResultCount(myGoalList);
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
@@ -81,7 +82,11 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 					<Box className='drawer-input-field'>
 						<Box className='src-okr-head'>
 							<Box className='selected-obj-count'>
-								<Typography variant='h6'>{`Selected ${getLinkedKeyResultCount(myGoalList)} Key Results`}</Typography>
+								{Boolean(selectedKRCount) ? (
+									<Typography variant='h6'>{`Selected ${selectedKRCount} Key Results`}</Typography>
+								) : (
+									<></>
+								)}
 							</Box>
 							{/* <SearchField
 							{...props}

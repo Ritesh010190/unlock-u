@@ -24,9 +24,12 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { TimeFrameDropdown } from './TimeFrameDropdown';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
+	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,7 +55,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [perspectiveList, setPerspectiveList] = useState<any>(null);
 	const [showDrawerLoader, setShowDrawerLoader] = useState<boolean>(false);
 	const [soDetailsDrawer, setSODetailsDrawer] = useState<any>({ open: false, type: '' });
-	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [soAttributeDetails, setSOAttributeDetails] = useState<any>({ ...staticFormDetails });
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [objectiveListMyTab, setObjectiveListMyTab] = useState<any>(null);
@@ -374,7 +377,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				});
 			const requestPayload = {
 				soDetailsId: 0,
-				soTimeframeId: 0,
+				soTimeframeId: soAttributeDetails?.soTimeframeId || 0,
 				timeFrameStartDate: soAttributeDetails?.timeFrameStartDate
 					? formatFeedbackDate(soAttributeDetails?.timeFrameStartDate)
 					: '',
@@ -428,6 +431,19 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		range && setSelectedDateRange(range);
 		if (start && end) {
 			setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
+		}
+	};
+	const handleTimeFrameChangeFromDrawer = (item: any, event: any) => {
+		const { startDate, endDate, soTimeframeId } = item;
+		if (startDate && endDate) {
+			const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
+			range && setSelectedDateRange(range);
+			setSOAttributeDetails({
+				...soAttributeDetails,
+				timeFrameStartDate: startDate,
+				timeFrameEndDate: endDate,
+				soTimeframeId: soTimeframeId || 0,
+			});
 		}
 	};
 	const handleSONameChange = (event: any) => {
@@ -631,6 +647,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									soOkrTimeframeList={soOkrTimeframeList}
 									setSelectedTimeFrame={setSelectedTimeFrame}
 									handleTimeFrameChange={handleTimeFrameChange}
+									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
 								/>
 							</Box>
 						}

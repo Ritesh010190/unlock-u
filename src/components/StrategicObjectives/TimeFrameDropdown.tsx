@@ -10,9 +10,22 @@ import List from '@material-ui/core/List/List';
 import ListItem from '@material-ui/core/ListItem/ListItem';
 import ListItemText from '@material-ui/core/ListItemText/ListItemText';
 import { getMonthDateYear } from '../../config/utils';
+import ReactDateRangePicker from '../Common/ReactDateRangePicker';
+import { Enums } from '../../config/enums';
 
 export const TimeFrameDropdown: React.FC<any> = (props: any) => {
-	const { isCalenderVisible, soOkrTimeframeList, setSelectedTimeFrame, handleTimeFrameChange } = props;
+	const {
+		isCalenderVisible,
+		soOkrTimeframeList,
+		setSelectedTimeFrame,
+		handleTimeFrameChange,
+		handleTimeFrameSelection,
+		selectedDateRange,
+		setSelectedDateRange,
+		soAttributeDetails,
+		startDateValue,
+		maxDateValue,
+	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [pastCycles, setPastCycles] = React.useState<Boolean>(false);
@@ -26,6 +39,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	const handlePastCycles = () => {
 		setPastCycles(!pastCycles);
 	};
+
 	return (
 		<Box
 			className={`okr-team-dropdown ${open ? 'active' : ''} ${
@@ -36,7 +50,15 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={!isCalenderVisible ? '' : '8 Jan, 2023 - 31 Dec, 2024'}
+				text={
+					!isCalenderVisible
+						? ''
+						: soAttributeDetails?.timeFrameStartDate && soAttributeDetails?.timeFrameEndDate
+						? `${getMonthDateYear(soAttributeDetails?.timeFrameStartDate)} - ${getMonthDateYear(
+								soAttributeDetails?.timeFrameEndDate
+						  )}`
+						: ''
+				}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
@@ -119,11 +141,42 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 									</Box>
 									{isCalenderVisible ? (
 										<Box className='dropdown-bottom-link'>
-											<OKRButton
+											{/* <OKRButton
 												id={'create-timeframe-btn'}
 												className={'btn-link-type1'}
 												icon={<CalendarIcon />}
 												text={t('createTimeframe')}
+												handleClick={handleCalenderOpenClick}
+											/> */}
+											<ReactDateRangePicker
+												type={'SO'}
+												selectedCycleDetails={{}}
+												startDateValue={soAttributeDetails?.timeFrameStartDate || null}
+												endDateValue={soAttributeDetails?.timeFrameEndDate || null}
+												minimumDate={startDateValue || new Date()}
+												maximumDate={maxDateValue || new Date()}
+												isDateRangeTextFieldVisible={true}
+												isOnlyDueDateVisible={false}
+												allCycleDetails={[]}
+												isCycleVisible={false}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={Enums.TWO}
+												selectionType={'range'}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: any,
+													isCycleChanged: any
+												) => {
+													handleTimeFrameSelection(range, start, end);
+													handleClickAway();
+												}}
+												selectedDateRange={selectedDateRange}
+												setSelectedDateRange={setSelectedDateRange}
+												placeholderText={t('createTimeframe')}
+												isDatePickerDisable={false}
+												customClassName={'btn-link-type1'}
 											/>
 										</Box>
 									) : (

@@ -24,6 +24,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 		perspectiveList,
 		soOkrTimeframeList,
 		setSelectedTimeFrame,
+		handleTimeFrameChangeFromDrawer,
 	} = props;
 	const { t } = useTranslation();
 
@@ -41,7 +42,6 @@ export const Attributes: React.FC<any> = (props: any) => {
 	// 	setOpen(false);
 	// };
 	// console.log('soAttributeDetails ===> ', soAttributeDetails);
-	const handleTimeFrameChange = (item: any, event: any) => {};
 
 	return (
 		<Box className='so-attributes'>
@@ -50,7 +50,21 @@ export const Attributes: React.FC<any> = (props: any) => {
 					<CalendarIcon />
 					{t('timeframeLabel')}
 				</FormLabel>
-				{soDetailsDrawer && soDetailsDrawer.type === 'Add' ? (
+				{soDetailsDrawer && soOkrTimeframeList && soOkrTimeframeList.length ? (
+					<TimeFrameDropdown
+						{...props}
+						isCalenderVisible={true}
+						soOkrTimeframeList={soOkrTimeframeList}
+						setSelectedTimeFrame={setSelectedTimeFrame}
+						handleTimeFrameChange={handleTimeFrameChangeFromDrawer}
+						selectedDateRange={selectedDateRange}
+						setSelectedDateRange={setSelectedDateRange}
+						soAttributeDetails={soAttributeDetails}
+						startDateValue={startDateValue}
+						maxDateValue={maxDateValue}
+						handleTimeFrameSelection={handleTimeFrameSelection}
+					/>
+				) : (
 					<ReactDateRangePicker
 						type={'ContributorList'}
 						selectedCycleDetails={{}}
@@ -73,22 +87,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 						placeholderText={t('timeFramePlaceholdar')}
 						isDatePickerDisable={false}
 					/>
-				) : (
-					<TimeFrameDropdown
-						{...props}
-						isCalenderVisible={true}
-						soOkrTimeframeList={soOkrTimeframeList}
-						setSelectedTimeFrame={setSelectedTimeFrame}
-						handleTimeFrameChange={handleTimeFrameChange}
-					/>
 				)}
-				<TimeFrameDropdown
-					{...props}
-					isCalenderVisible={true}
-					soOkrTimeframeList={soOkrTimeframeList}
-					setSelectedTimeFrame={setSelectedTimeFrame}
-					handleTimeFrameChange={handleTimeFrameChange}
-				/>
 			</Box>
 			<Box className='drawer-blue-bg-full'>
 				<Box className='drawer-form-fields-group'>

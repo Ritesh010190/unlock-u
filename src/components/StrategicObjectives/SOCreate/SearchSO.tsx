@@ -13,9 +13,21 @@ export const SearchSO: React.FC<any> = (props: any) => {
 		setSearchSoTabSelected(newValue);
 	};
 	const getLinkedKeyResultCount = (list: any) => {
-		let selectedKRCount = 10;
-		console.log(list);
-		return selectedKRCount;
+		try {
+			let selectedKRCount = 0;
+			if (list && list.length) {
+				list?.forEach((item: any) => {
+					if (item?.linkedKrResponses && item?.linkedKrResponses.length) {
+						const count = item?.linkedKrResponses?.filter((rec: any) => rec.isSelected);
+						selectedKRCount = selectedKRCount + count?.length;
+					}
+				});
+			}
+
+			return selectedKRCount;
+		} catch (error) {
+			return 0;
+		}
 	};
 
 	return (
