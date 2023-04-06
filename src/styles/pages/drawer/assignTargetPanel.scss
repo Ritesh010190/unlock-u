@@ -161,7 +161,9 @@
 						.MuiTypography-h4,
 						.MuiTypography-subtitle2,
 						p,
-						h6 {
+						h6,
+						.MuiTypography-h6,
+						.MuiTypography-body1 {
 							color: rgba($color-primary2, 0.6);
 						}
 						.teams-chips {
