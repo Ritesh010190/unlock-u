@@ -11,6 +11,12 @@
 	.wrapper-container {
 		padding-bottom: 10px;
 	}
+	.back-to-main {
+		&.cycle-back {
+			width: auto;
+			top: 130px;
+		}
+	}
 }
 /**alignment chart head css start here**/
 .alignment-chart-head {
@@ -215,18 +221,7 @@
 			text-align: center;
 		}
 	}
-	.back-to-main {
-		margin-bottom: 0px;
-		position: relative;
-		padding: 0px;
-		width: auto;
-		z-index: 9;
-		.back-btn {
-			position: absolute;
-			top: 0px;
-			left: 0;
-		}
-	}
+
 	.alignment-logged-in-profile {
 		text-align: center;
 		margin-bottom: 15px;
@@ -265,6 +260,27 @@
 			&.team-avatar-small {
 				width: 48px;
 				height: 40px;
+			}
+		}
+		.selected-user-box {
+			position: relative;
+			width: 40px;
+			height: 40px;
+			margin: 0 auto;
+			.back-alignment-map {
+				margin-bottom: 0px;
+				position: absolute;
+				right: -7px;
+				top: -12px;
+				z-index: 9;
+				.blue-filled-btn {
+					width: 18px;
+					height: 18px;
+					svg {
+						width: 9px;
+						height: 9px;
+					}
+				}
 			}
 		}
 	}
