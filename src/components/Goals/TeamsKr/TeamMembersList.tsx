@@ -175,6 +175,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			startValue: 0,
 			targetValue: 0,
 			isAddedNew: true,
+			isActive: true,
 		};
 	};
 	const removeChild = (user: any) => {
@@ -211,6 +212,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					user = element;
 					parentId = parent.id;
 					user.isAddedNew = true;
+					user.isActive = true;
 				}
 			});
 			if (parent.id === 'external') {
