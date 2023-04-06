@@ -12,7 +12,7 @@ import ListItemText from '@material-ui/core/ListItemText/ListItemText';
 import { getMonthDateYear } from '../../config/utils';
 
 export const TimeFrameDropdown: React.FC<any> = (props: any) => {
-	const { subPanel, soOkrTimeframeList, setSelectedTimeFrame, handleTimeFrameChange } = props;
+	const { isCalenderVisible, soOkrTimeframeList, setSelectedTimeFrame, handleTimeFrameChange } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [pastCycles, setPastCycles] = React.useState<Boolean>(false);
@@ -29,14 +29,14 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	return (
 		<Box
 			className={`okr-team-dropdown ${open ? 'active' : ''} ${
-				subPanel ? 'dropdown-multilist-item' : 'dropdown-list-item'
+				!isCalenderVisible ? 'dropdown-multilist-item' : 'dropdown-list-item'
 			}`}
 		>
 			<OKRButton
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={subPanel ? '' : '8 Jan, 2023 - 31 Dec, 2024'}
+				text={!isCalenderVisible ? '' : '8 Jan, 2023 - 31 Dec, 2024'}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
@@ -53,25 +53,29 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 										</Typography>
 									</Box>
 									<List component='div' disablePadding>
-										{soOkrTimeframeList.map(
-											(item: any) =>
-												item.isPastTimeFrame === true && (
-													<ListItem
-														component='div'
-														key={`key-past-${item.soTimeframeId}`}
-														id={`time-frame-past-${item.soTimeframeId}`}
-														onClick={() => {
-															handleTimeFrameChange(item);
-															handleClickAway();
-														}}
-													>
-														<ListItemText>
-															{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
-														</ListItemText>
-														<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-														<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
-													</ListItem>
-												)
+										{soOkrTimeframeList && soOkrTimeframeList.length ? (
+											soOkrTimeframeList.map(
+												(item: any) =>
+													item.isPastTimeFrame === true && (
+														<ListItem
+															component='div'
+															key={`key-past-${item.soTimeframeId}`}
+															id={`time-frame-past-${item.soTimeframeId}`}
+															onClick={(event) => {
+																handleTimeFrameChange && handleTimeFrameChange(item, event);
+																handleClickAway();
+															}}
+														>
+															<ListItemText>
+																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
+															</ListItemText>
+															<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
+															<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+														</ListItem>
+													)
+											)
+										) : (
+											<></>
 										)}
 									</List>
 								</Box>
@@ -79,40 +83,41 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 							{!pastCycles && (
 								<>
 									<List component='div' disablePadding>
-										{soOkrTimeframeList.map(
-											(item: any) =>
-												item.isPastTimeFrame === false && (
-													<ListItem
-														component='div'
-														key={`key-current-${item.soTimeframeId}`}
-														id={`time-frame-current-${item.soTimeframeId}`}
-														onClick={() => {
-															handleTimeFrameChange(item);
-															handleClickAway();
-														}}
-													>
-														<ListItemText>
-															{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
-														</ListItemText>
-														<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-														<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
-													</ListItem>
-												)
+										{soOkrTimeframeList && soOkrTimeframeList.length ? (
+											soOkrTimeframeList.map(
+												(item: any) =>
+													item.isPastTimeFrame === false && (
+														<ListItem
+															component='div'
+															key={`key-current-${item.soTimeframeId}`}
+															id={`time-frame-current-${item.soTimeframeId}`}
+															onClick={(event) => {
+																handleTimeFrameChange && handleTimeFrameChange(item, event);
+																handleClickAway();
+															}}
+														>
+															<ListItemText>
+																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
+															</ListItemText>
+															<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
+															<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+														</ListItem>
+													)
+											)
+										) : (
+											<></>
 										)}
 									</List>
-									{subPanel ? (
-										<>
-											<Box className='dropdown-bottom-link'>
-												<OKRButton
-													id={'create-timeframe-btn'}
-													className={'btn-link-type1'}
-													icon={<CalendarIcon />}
-													text={t('pastTimeframes')}
-													handleClick={handlePastCycles}
-												/>
-											</Box>
-										</>
-									) : (
+									<Box className='dropdown-bottom-link'>
+										<OKRButton
+											id={'create-timeframe-btn'}
+											className={'btn-link-type1'}
+											icon={<CalendarIcon />}
+											text={t('pastTimeframes')}
+											handleClick={handlePastCycles}
+										/>
+									</Box>
+									{isCalenderVisible ? (
 										<Box className='dropdown-bottom-link'>
 											<OKRButton
 												id={'create-timeframe-btn'}
@@ -121,6 +126,8 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 												text={t('createTimeframe')}
 											/>
 										</Box>
+									) : (
+										<></>
 									)}
 								</>
 							)}

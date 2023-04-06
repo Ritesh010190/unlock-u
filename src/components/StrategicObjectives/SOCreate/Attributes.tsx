@@ -22,6 +22,8 @@ export const Attributes: React.FC<any> = (props: any) => {
 		handleSONameChange,
 		handlePerspectiveOfSOChange,
 		perspectiveList,
+		soOkrTimeframeList,
+		setSelectedTimeFrame,
 	} = props;
 	const { t } = useTranslation();
 
@@ -39,6 +41,8 @@ export const Attributes: React.FC<any> = (props: any) => {
 	// 	setOpen(false);
 	// };
 	// console.log('soAttributeDetails ===> ', soAttributeDetails);
+	const handleTimeFrameChange = (item: any, event: any) => {};
+
 	return (
 		<Box className='so-attributes'>
 			<Box className='drawer-input-field helperText-bottom drawer-date-field'>
@@ -70,8 +74,21 @@ export const Attributes: React.FC<any> = (props: any) => {
 						isDatePickerDisable={false}
 					/>
 				) : (
-					<TimeFrameDropdown {...props} subPanel={false} />
+					<TimeFrameDropdown
+						{...props}
+						isCalenderVisible={true}
+						soOkrTimeframeList={soOkrTimeframeList}
+						setSelectedTimeFrame={setSelectedTimeFrame}
+						handleTimeFrameChange={handleTimeFrameChange}
+					/>
 				)}
+				<TimeFrameDropdown
+					{...props}
+					isCalenderVisible={true}
+					soOkrTimeframeList={soOkrTimeframeList}
+					setSelectedTimeFrame={setSelectedTimeFrame}
+					handleTimeFrameChange={handleTimeFrameChange}
+				/>
 			</Box>
 			<Box className='drawer-blue-bg-full'>
 				<Box className='drawer-form-fields-group'>
