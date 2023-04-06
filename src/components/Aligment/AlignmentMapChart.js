@@ -534,7 +534,7 @@ const AlignmentMapChart = (props) => {
 										setSearchSelectedUser({});
 									}}
 									icon={<CancelIcon />}
-									title={'Back'}
+									title={t('backYourMap')}
 								/>
 							</Box>
 						) : (

@@ -518,13 +518,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 						placeholder={t('typeToLinkKrLevel')}
 						value={editorText}
 						onChange={handleTaskOnChange}
-						InputProps={{
-							endAdornment: linkedKr?.keyDescription ? (
-								''
-							) : (
-								<InputAdornment position='start'>{t('typeToLinkLevel')}</InputAdornment>
-							),
-						}}
+						// InputProps={{
+						// 	endAdornment: linkedKr?.keyDescription ? (
+						// 		''
+						// 	) : (
+						// 		<InputAdornment position='start'>{t('typeToLinkLevel')}</InputAdornment>
+						// 	),
+						// }}
 						onKeyDown={handleEnterClick}
 						// onFocus={checkIfEditMode}
 					/>
@@ -702,14 +702,15 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												value={task.taskName}
 												multiline
 												onChange={(e) => handleTaskChange(e, index)}
-												InputProps={{
-													endAdornment:
-														task?.krLinked?.keyDescription || task?.isCompleted || !task?.isEditMode ? (
-															''
-														) : (
-															<InputAdornment position='start'>{t('typeToLinkLevel')}</InputAdornment>
-														),
-												}}
+												// InputProps={{
+												// 	endAdornment:
+												// 		task?.krLinked?.keyDescription || task?.isCompleted || !task?.isEditMode ? (
+												// 			''
+												// 		) : (
+												// 			''
+												// 			// <InputAdornment position='start'>{t('typeToLinkLevel')}</InputAdornment>
+												// 		),
+												// }}
 												onBlur={(e) => handleBlurTask(e, index)}
 												onKeyDown={(e) => handleTaskOnEnter(e, task, index)}
 											/>
