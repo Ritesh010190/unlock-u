@@ -66,6 +66,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [missionVisionDetails, setMissionVisionDetails] = useState<any>(null);
 	const [soOkrTimeframeList, setSoOkrTimeFrameList] = useState<any>(null);
 	const [selectedTimeFrame, setSelectedTimeFrame] = useState<any>(null);
+	const [showPastTimeFrameLink, setShowPastTimeFrameLink] = useState<boolean>(false);
 	const [soList, setSoList] = useState<any>(null);
 
 	useEffect(() => {
@@ -506,6 +507,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					const currentTimeFrame =
 						entityList && entityList.length > 0 ? entityList.find((item: any) => item.isSelectedTimeFrame) : {};
 					setSelectedTimeFrame(currentTimeFrame);
+					if (entityList && entityList.length > 0 && entityList.find((item: any) => item.status === 1)) {
+						setShowPastTimeFrameLink(true);
+					} else {
+						setShowPastTimeFrameLink(false);
+					}
 				} else {
 					setSoOkrTimeFrameList([]);
 					setSelectedTimeFrame({});
@@ -584,6 +590,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								soOkrTimeframeList={soOkrTimeframeList}
 								setSelectedTimeFrame={setSelectedTimeFrame}
 								selectedTimeFrame={selectedTimeFrame}
+								showPastTimeFrameLink={showPastTimeFrameLink}
 								handleTimeFrameChange={handleTimeFrameChange}
 							/>
 						) : (
@@ -647,6 +654,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									soOkrTimeframeList={soOkrTimeframeList}
 									setSelectedTimeFrame={setSelectedTimeFrame}
 									selectedTimeFrame={selectedTimeFrame}
+									showPastTimeFrameLink={showPastTimeFrameLink}
 									handleTimeFrameChange={handleTimeFrameChange}
 									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
 								/>

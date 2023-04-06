@@ -25,6 +25,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 		soAttributeDetails,
 		startDateValue,
 		maxDateValue,
+		showPastTimeFrameLink,
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -173,17 +174,21 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 										)}
 									</List>
 									<List component='div' disablePadding className='bottom-links'>
-										<ListItem component='div'>
-											<Box className='dropdown-bottom-link'>
-												<OKRButton
-													id={'create-timeframe-btn'}
-													className={'btn-link-type1'}
-													icon={<PastCycleIcon />}
-													text={t('pastTimeframes')}
-													handleClick={handlePastTimeFrame}
-												/>
-											</Box>
-										</ListItem>
+										{showPastTimeFrameLink ? (
+											<ListItem component='div'>
+												<Box className='dropdown-bottom-link'>
+													<OKRButton
+														id={'create-timeframe-btn'}
+														className={'btn-link-type1'}
+														icon={<PastCycleIcon />}
+														text={t('pastTimeframes')}
+														handleClick={handlePastTimeFrame}
+													/>
+												</Box>
+											</ListItem>
+										) : (
+											<></>
+										)}
 										{isCalenderVisible ? (
 											<ListItem component='div'>
 												<Box className='dropdown-bottom-link'>
