@@ -304,7 +304,12 @@ export const EmployeeAssessment = (props: any) => {
 											isFormEdited={isFormEdited}
 											setIsFormEdited={setIsFormEdited}
 											canEditQuestionsWithRating={
-												!performanceCycle?.isCycleCompleted && employeeAssessmentResponse?.isSelfVisibleEnabled
+												(props.fromTeamAssessment &&
+													!performanceCycle?.isCycleCompleted &&
+													employeeAssessmentResponse?.isSelfVisibleEnabled) ||
+												(!performanceCycle?.isCycleCompleted &&
+													employeeAssessmentResponse?.isManagerRatingEnabled &&
+													props.fromTeamAssessment)
 											}
 											performanceRatings={performanceRatings}
 										/>
