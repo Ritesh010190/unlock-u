@@ -4,6 +4,9 @@ import {
 	getAllSoOkrListAPI,
 	getAllSoTimeFrameAPI,
 	landingMissionVisionAPI,
+	createSoAPI,
+	updateSoAPI,
+	deleteSoAPI,
 } from '../services/strategicObjective';
 
 export const getAllPerspective = (payload) => {
@@ -33,5 +36,22 @@ export const getAllSoTimeFrame = (payload) => {
 export const landingMissionVision = (payload) => {
 	return () => {
 		return landingMissionVisionAPI(payload);
+	};
+};
+
+export const createSo = (payload) => {
+	return () => {
+		return createSoAPI(payload);
+	};
+};
+export const updateSo = (payload) => {
+	return () => {
+		return updateSoAPI(payload);
+	};
+};
+
+export const deleteSo = (payload) => {
+	return () => {
+		return deleteSoAPI(payload);
 	};
 };

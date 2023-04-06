@@ -15,6 +15,7 @@ import {
 	searchObjectiveForSO,
 	landingMissionVision,
 	getAllSoTimeFrame,
+	createSo,
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
@@ -22,11 +23,16 @@ import { formatFeedbackDate, getMonthDateYear, getUserDetails } from '../../conf
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TimeFrameDropdown } from './TimeFrameDropdown';
 import LinearLoader from '../Common/Loader';
+import { useSnackbar } from 'notistack';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
+	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const startDateValue = new Date();
@@ -49,7 +55,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [perspectiveList, setPerspectiveList] = useState<any>(null);
 	const [showDrawerLoader, setShowDrawerLoader] = useState<boolean>(false);
 	const [soDetailsDrawer, setSODetailsDrawer] = useState<any>({ open: false, type: '' });
-	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [soAttributeDetails, setSOAttributeDetails] = useState<any>({ ...staticFormDetails });
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [objectiveListMyTab, setObjectiveListMyTab] = useState<any>(null);
@@ -235,26 +241,106 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			handleCancelClick();
 		}
 	};
-	const handleSaveClick = () => {
+	const handleSaveClick = async () => {
 		if (soDetailsDrawer.type === 'Add') {
-			const nextTabValue = soObjCreateTabSelected === 0 ? 1 : soObjCreateTabSelected === 1 ? 2 : soObjCreateTabSelected;
+			const nextTabValue: any =
+				soObjCreateTabSelected === 0 ? 1 : soObjCreateTabSelected === 1 ? 2 : soObjCreateTabSelected;
 			nextTabValue === 1 && setShowDrawerLoader(true);
-			setSoObjCreateTabSelected(nextTabValue);
-			setSearchSoTabSelected(0);
+			if (soObjCreateTabSelected === 2) {
+				console.log(soAttributeDetails, perspectiveList);
+				const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
+				if ((okrList && okrList.length) || (krList && krList.length)) {
+					callStrategicObjectives(okrList, krList, 'save');
+				} else {
+					enqueueSnackbar('Please link atleast one objective or key result', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				setSoObjCreateTabSelected(nextTabValue);
+				setSearchSoTabSelected(0);
+			}
 		} else {
 			//
 		}
-		// setSODetailsDrawer({ open: false, type: '' });
+	};
+	const getGoalMappingList = (list: any, type: string) => {
+		let refinedList: any[] = [];
+		if (type === 'OKR') {
+			list &&
+				list.length &&
+				list.forEach((item: any) => {
+					if (item.isSelected) {
+						refinedList.push({
+							goalTypeId: Enums.ONE,
+							goalId: item?.goalObjectiveId || 0,
+							employeeId: item?.customDetails?.employeeId || 0,
+							isNewlyAdded: true,
+						});
+					}
+				});
+		} else if (type === 'KR') {
+			list &&
+				list.length &&
+				list.forEach((item: any) => {
+					if (item.isSelected) {
+						refinedList.push({
+							goalTypeId: Enums.TWO,
+							goalId: item?.goalkeyId || 0,
+							employeeId: item?.employeeId || item?.customDetails?.employeeId || 0,
+							isNewlyAdded: true,
+						});
+					}
+				});
+		}
+		return [...refinedList];
+	};
+	const getLinkedObjectiveAndKeyResultList = (myOkrList: any, peopleOkrList: any) => {
+		try {
+			let completeList: any = [];
+			if (myOkrList && myOkrList.length) {
+				completeList = [...completeList, ...myOkrList];
+			}
+			if (peopleOkrList && peopleOkrList.length) {
+				completeList = [...completeList, ...peopleOkrList];
+			}
+			const selectedIndividualKRList = getSelectedIndividualKRList(
+				completeList && completeList.length ? [...completeList] : []
+			);
+			const filterData =
+				completeList && completeList.length ? [...completeList].filter((item: any) => item?.isSelected) : [];
+
+			return { okrList: filterData, krList: selectedIndividualKRList };
+		} catch (error) {
+			console.error(error);
+			return { okrList: [], krList: [] };
+		}
+	};
+	const getSelectedIndividualKRList = (list: any) => {
+		let selectedKRList: any = [];
+		list.forEach((item: any) => {
+			if (!item?.isSelected) {
+				const krItems =
+					item?.linkedKrResponses && item?.linkedKrResponses.length
+						? item?.linkedKrResponses
+								.filter((kr: any) => kr?.isSelected)
+								.map((record: any) => {
+									return { ...record, okrDetails: item };
+								})
+						: [];
+				selectedKRList = [...selectedKRList, ...krItems];
+			}
+		});
+
+		return selectedKRList;
 	};
 	const handleDraftClick = () => {
-		// setShowDrawerLoader(true);
-		setSoObjCreateTabSelected(0);
-		setSearchSoTabSelected(0);
-		setSODetailsDrawer({ open: false, type: '' });
+		const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
+		callStrategicObjectives(okrList, krList, 'draft');
 	};
 	const handleCancelClick = () => {
 		setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
-		// setSODetailsDrawer({ open: false, type: '' });
 	};
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		try {
@@ -276,11 +362,88 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '' });
 		}
 	};
+	const callStrategicObjectives = async (okrList: any, krList: any, saveType: string) => {
+		try {
+			setShowDrawerLoader(true);
+			const soPerspectiveMappingRequests: any[] = [];
+			perspectiveList &&
+				perspectiveList.length &&
+				perspectiveList.forEach((rec: any) => {
+					if (rec?.perspectiveNameValue) {
+						soPerspectiveMappingRequests.push({
+							perspectiveTagId: rec?.perspectiveTagId,
+						});
+					}
+				});
+			const requestPayload = {
+				soDetailsId: 0,
+				soTimeframeId: soAttributeDetails?.soTimeframeId || 0,
+				timeFrameStartDate: soAttributeDetails?.timeFrameStartDate
+					? formatFeedbackDate(soAttributeDetails?.timeFrameStartDate)
+					: '',
+				timeFrameEndDate: soAttributeDetails?.timeFrameEndDate
+					? formatFeedbackDate(soAttributeDetails?.timeFrameEndDate)
+					: '',
+				status: saveType === 'draft' ? Enums.ONE : Enums.TWO,
+				soName: soAttributeDetails?.strategicObjectiveName || '',
+				soPerspectiveMappingRequests: [...soPerspectiveMappingRequests],
+				soGoalMappingRequests: [...getGoalMappingList(okrList, 'OKR'), ...getGoalMappingList(krList, 'KR')],
+			};
+
+			const response: any = await dispatch(createSo(requestPayload));
+
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Rating form created successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				setSOAttributeDetails({ ...staticFormDetails });
+				setObjectiveListMyTab(null);
+				setObjectiveListPeopleTab(null);
+				setPerspectiveList(null);
+
+				setSoObjCreateTabSelected(0);
+				setSearchSoTabSelected(0);
+				setSODetailsDrawer({ open: false, type: '' });
+
+				getSoOkrList();
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while creating SO', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setShowDrawerLoader(false);
+		} catch (error) {
+			console.log(error);
+			setShowDrawerLoader(false);
+		}
+	};
 	const handleTimeFrameSelection = (range: any, start: any, end: any) => {
 		// console.log('handleTimeFrameSelection ===> ', range, start, end);
 		range && setSelectedDateRange(range);
 		if (start && end) {
 			setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
+		}
+	};
+	const handleTimeFrameChangeFromDrawer = (item: any, event: any) => {
+		const { startDate, endDate, soTimeframeId } = item;
+		if (startDate && endDate) {
+			const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
+			range && setSelectedDateRange(range);
+			setSOAttributeDetails({
+				...soAttributeDetails,
+				timeFrameStartDate: startDate,
+				timeFrameEndDate: endDate,
+				soTimeframeId: soTimeframeId || 0,
+			});
 		}
 	};
 	const handleSONameChange = (event: any) => {
@@ -314,10 +477,18 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			}&pageSize=${Enums.MAX_USER_SIZE}`;
 			const response: any = await dispatch(getAllSoOkrList(queryParams));
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-				const { entityList } = response.data || {};
-				setSoList(entityList && entityList.length ? entityList : []);
+				const { entity } = response.data || {};
+				const { soResponses } = entity || 0;
+				setSoList(soResponses && soResponses.length ? soResponses : []);
 			} else {
 				setSoList([]);
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while fetching SO', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
 			}
 			setLoader(false);
 		} catch (error) {
@@ -333,7 +504,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				if (entityList) {
 					setSoOkrTimeFrameList(entityList);
 					const currentTimeFrame =
-						entityList && entityList.length > 0 ? entityList.find((item: any) => item.isCurrentFrame) : {};
+						entityList && entityList.length > 0 ? entityList.find((item: any) => item.isSelectedTimeFrame) : {};
 					setSelectedTimeFrame(currentTimeFrame);
 				} else {
 					setSoOkrTimeFrameList([]);
@@ -346,7 +517,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleTimeFrameChange = (timeFrame: any) => {
+	const handleTimeFrameChange = (timeFrame: any, event: any) => {
 		setSelectedTimeFrame(timeFrame);
 	};
 	//console.log('ss', selectedTimeFrame && selectedTimeFrame.soTimeframeId);
@@ -410,7 +581,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						{soOkrTimeframeList && soOkrTimeframeList.length > 0 ? (
 							<TimeFrameDropdown
 								{...props}
-								subPanel={true}
+								isCalenderVisible={false}
 								soOkrTimeframeList={soOkrTimeframeList}
 								setSelectedTimeFrame={setSelectedTimeFrame}
 								handleTimeFrameChange={handleTimeFrameChange}
@@ -473,6 +644,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									setObjectiveListPeopleTab={setObjectiveListPeopleTab}
 									okrMasterData={okrMasterData}
 									getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
+									soOkrTimeframeList={soOkrTimeframeList}
+									setSelectedTimeFrame={setSelectedTimeFrame}
+									handleTimeFrameChange={handleTimeFrameChange}
+									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
 								/>
 							</Box>
 						}
