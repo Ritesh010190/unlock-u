@@ -33,6 +33,7 @@ import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../con
 import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
 import { getUserById, updatePage } from '../../action/common';
 import AssignContributor from '../OkrAction/AssignContributor';
+import { CancelIcon } from '../../config/svg/Action';
 
 const styles = {
 	orgChart: {
@@ -523,25 +524,42 @@ const AlignmentMapChart = (props) => {
 					) : (
 						''
 					)}
-					<Tooltip arrow title={selectedData.fullName}>
-						{selectedData.imagePath ? (
-							<Avatar src={selectedData.imagePath} className={`${avatarClass}`} />
+					<Box className='selected-user-box'>
+						{searchSelectedUser && searchSelectedUser?.employeeId ? (
+							<Box className='back-alignment-map'>
+								<OKRButton
+									className='blue-filled-btn '
+									handleClick={(e) => {
+										loadTeamData({ teamId: 0 });
+										setSearchSelectedUser({});
+									}}
+									icon={<CancelIcon />}
+									title={'Back'}
+								/>
+							</Box>
 						) : (
-							<Avatar
-								style={{
-									backgroundColor: getRandomBackgroundColor(selectedData.backGroundColorCode),
-									color: getRandomColor(selectedData.colorCode),
-								}}
-								className={`${avatarClass}`}
-							>
-								{getUserName({
-									fullName: selectedData.fullName,
-									firstName: '',
-									lastName: '',
-								})}
-							</Avatar>
+							''
 						)}
-					</Tooltip>
+						<Tooltip arrow title={selectedData.fullName}>
+							{selectedData.imagePath ? (
+								<Avatar src={selectedData.imagePath} className={`${avatarClass}`} />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(selectedData.backGroundColorCode),
+										color: getRandomColor(selectedData.colorCode),
+									}}
+									className={`${avatarClass}`}
+								>
+									{getUserName({
+										fullName: selectedData.fullName,
+										firstName: '',
+										lastName: '',
+									})}
+								</Avatar>
+							)}
+						</Tooltip>
+					</Box>
 				</Box>
 			</>
 		);
@@ -736,21 +754,7 @@ const AlignmentMapChart = (props) => {
 			</Box>
 			<Box className='alignment-chart-content'>
 				<AlignmentMapTabPanel value={tabValue} index={0}></AlignmentMapTabPanel>
-				{searchSelectedUser && searchSelectedUser?.employeeId ? (
-					<Box className=' back-to-main back-alignment-map'>
-						<OKRButton
-							className='back-btn'
-							handleClick={(e) => {
-								loadTeamData({ teamId: 0 });
-								setSearchSelectedUser({});
-							}}
-							icon={<BackArrow />}
-							text={'Back'}
-						/>
-					</Box>
-				) : (
-					''
-				)}
+
 				{getAvatar()}
 				{completeData.length > 0 ? (
 					<div style={styles.orgChart} ref={d3Container}></div>
