@@ -693,7 +693,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				getSoOkrList();
+				getSoTimeFrameList();
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
