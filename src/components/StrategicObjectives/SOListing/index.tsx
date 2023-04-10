@@ -1,5 +1,15 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Avatar, Box, Chip, Grow, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Chip,
+	Grow,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { SettingsIcon, StrategicGoalIcon } from '../../../config/svg/MyGoalSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { Skeleton } from '@material-ui/lab';
@@ -52,37 +62,52 @@ export const SoListing: React.FC<any> = (props: any) => {
 					<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 						<Box className='so-okr-card'>
 							<Box className='so-okr-card-top'>
-								<Box className='so-okr-card-info'>
-									<Box className='so-okr-icon'>
-										<StrategicGoalIcon />
-									</Box>
-									<Box className='so-okr-title'>
-										<Typography variant='h4'>{item?.soName}</Typography>
-									</Box>
+								<Box className='okr-status-info'>
+									{item?.status === Enums.GOAL_STATUS_DRAFT ? (
+										<Chip className='draft-chip' label={t('draft')} />
+									) : (
+										<></>
+									)}
 								</Box>
-								{soPermission?.isSoProgressVisibilityRights ? (
-									<Box className='so-progress-chart'>
-										<Box className='circular-progress-chart'>
-											<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+								<Box className='so-okr-card-top-inner'>
+									<Box className='so-okr-card-info'>
+										<Box className='so-okr-icon'>
+											<StrategicGoalIcon />
+										</Box>
+										<Box className='so-okr-title'>
+											{item?.soName.length > 70 ? (
+												<Tooltip title={item?.soName} arrow>
+													<Typography variant='h4'>{item?.soName.substring(0, 70) + '...'}</Typography>
+												</Tooltip>
+											) : (
+												<Typography variant='h4'>{item?.soName}</Typography>
+											)}
 										</Box>
 									</Box>
-								) : soPermission?.calculationTechnique === Enums.TWO ? (
-									<Box className='so-progress-chart'>
-										<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item, 'expand')}>
-											<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
-											<SOProgress
-												{...props}
-												setOpenProgressDetail={setOpenProgressDetail}
-												openProgressDetail={openProgressDetail}
-												setAnchorEl={setAnchorEl}
-												anchorEl={anchorEl}
-												openPopper={item.expand}
-											/>
+									{soPermission?.isSoProgressVisibilityRights ? (
+										<Box className='so-progress-chart'>
+											<Box className='circular-progress-chart'>
+												<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+											</Box>
 										</Box>
-									</Box>
-								) : (
-									<></>
-								)}
+									) : soPermission?.calculationTechnique === Enums.TWO ? (
+										<Box className='so-progress-chart'>
+											<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item, 'expand')}>
+												<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+												<SOProgress
+													{...props}
+													setOpenProgressDetail={setOpenProgressDetail}
+													openProgressDetail={openProgressDetail}
+													setAnchorEl={setAnchorEl}
+													anchorEl={anchorEl}
+													openPopper={item.expand}
+												/>
+											</Box>
+										</Box>
+									) : ( 
+										<></>
+									)}
+								</Box>
 								{soPermission?.isCreatorRights ? (
 									<Box className='so-okr-card-actions'>
 										<PopperMenu
@@ -125,9 +150,19 @@ export const SoListing: React.FC<any> = (props: any) => {
 								<Box className='so-okr-tags'>
 									{item.perspectiveTags &&
 										item.perspectiveTags.length > 0 &&
-										item.perspectiveTags
-											.slice(0, 3)
-											.map((tag: any, index: any) => <Chip label={tag.perspectiveNameTag} />)}
+										item.perspectiveTags.slice(0, 3).map((tag: any, index: any) => {
+											return (
+												<>
+													{tag?.perspectiveNameTag.length > 10 ? (
+														<Tooltip title={tag?.perspectiveNameTag} arrow>
+															<Chip label={tag?.perspectiveNameTag.substring(0, 10) + '...'} />
+														</Tooltip>
+													) : (
+														<Chip label={tag?.perspectiveNameTag} />
+													)}
+												</>
+											);
+										})}
 									{item.perspectiveTags.length > 3 && (
 										<Box className='no-of-tags'>{item.perspectiveTags.length - 3}</Box>
 									)}
