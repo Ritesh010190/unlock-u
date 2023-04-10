@@ -1,6 +1,12 @@
 @import '../../sass-utils/variables';
 .strategic-obj-wrap {
 	background: url(../../../images/bg-with-mission-vision.svg) -55px -45px no-repeat;
+	&.no-mission-vision-wrap {
+		background: url(../../../images/bg-with-mission-vision.svg) -55px -45px / cover no-repeat;
+		.so-mv-area {
+			min-height: 260px;
+		}
+	}
 	.back-to-main {
 		padding-top: 20px;
 	}
@@ -45,15 +51,11 @@
 	.so-obj-listing {
 		.so-okr-card-list {
 			width: 100%;
-			grid-template-columns: repeat(4, 1fr);
-			grid-column-gap: 20px;
+			display: -ms-grid;
 			display: grid;
-			@media screen and (min-width: 2000px) {
-				grid-template-columns: repeat(5, 1fr);
-			}
-			@media screen and (max-width: 1600px) {
-				grid-template-columns: repeat(3, 1fr);
-			}
+			-ms-grid-columns: repeat(auto-fill, minmax(400px, 1fr));
+			grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+			grid-gap: 20px;
 			.so-okr-card {
 				margin-top: 10px;
 				min-height: 150px;
@@ -66,9 +68,32 @@
 				.so-okr-card-top {
 					position: relative;
 					padding: 20px 25px;
-					@include flex;
-					@include justify-content(space-between);
-					@include align-items(flex-start);
+					.so-okr-card-top-inner {
+						@include flex;
+						@include justify-content(space-between);
+						@include align-items(flex-start);
+					}
+					.okr-status-info {
+						position: absolute;
+						left: 56px;
+						top: 8px;
+						@include flex;
+						@include align-items(center);
+						.draft-chip {
+							margin-right: 7px;
+							height: auto;
+							padding: 0px;
+							background: $color-okr-highlighter;
+							border: 1px solid $color-border-info;
+							.MuiChip-label {
+								font-size: $font-size-subtitle2 !important;
+								font-weight: $font-weight-bold;
+								color: $color-tags;
+								line-height: $line-height5;
+								text-transform: uppercase;
+							}
+						}
+					}
 					.so-okr-card-info {
 						@include flex;
 						@include align-items(flex-start);
@@ -96,6 +121,8 @@
 						}
 					}
 					.so-progress-chart {
+						min-width: 56px;
+						max-width: 56px;
 						.circular-progress-chart {
 							max-width: 56px;
 							.CircularProgressbar {
