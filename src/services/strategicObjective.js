@@ -9,6 +9,8 @@ import {
 	GET_SO_LINKED_OKR_LIST,
 	DELETE_SO_TIME_FRAME,
 	GET_ALL_SO_PERMISSION,
+	GET_CYCLE_DETAIL_FOR_SO,
+	UPDATE_SO_PROGRESS,
 } from '../config/api-url';
 
 export const getAllPerspectiveAPI = (data) => getRequest(`${GET_ALL_PERSPECTIVE}`, data);
@@ -22,3 +24,5 @@ export const updateSoAPI = (data) => putRequest(`${SO_OKR_CREATE_DELETE_UPDATE}`
 export const getSOLinkedOKRListAPI = (data) => getRequest(`${GET_SO_LINKED_OKR_LIST}?${data}`, data);
 export const deleteSoTimeFrameAPI = (data) => deleteRequest(`${DELETE_SO_TIME_FRAME}?${data}`, data);
 export const getSoALllPermissionAPI = (data) => getRequest(`${GET_ALL_SO_PERMISSION}`, data);
+export const getCycleDetailForSoAPI = (data) => getRequest(`${GET_CYCLE_DETAIL_FOR_SO}?${data}`, data);
+export const updateSoProgressAPI = (data, queryParam) => putRequest(`${UPDATE_SO_PROGRESS}${queryParam}`, data);

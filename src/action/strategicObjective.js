@@ -10,6 +10,8 @@ import {
 	getSOLinkedOKRListAPI,
 	deleteSoTimeFrameAPI,
 	getSoALllPermissionAPI,
+	getCycleDetailForSoAPI,
+	updateSoProgressAPI,
 } from '../services/strategicObjective';
 import { GET_SO_PERMISSION_FAILED, GET_SO_PERMISSION_SUCCESS, OPEN_SO_CREATE_DRAWER } from './actionTypes';
 
@@ -99,5 +101,17 @@ export const getAllSoPermission = () => {
 			.catch((error) => {
 				dispatch(isSoPermissionFailed(error));
 			});
+	};
+};
+
+export const getCycleDetailForSo = (payload) => {
+	return () => {
+		return getCycleDetailForSoAPI(payload);
+	};
+};
+
+export const updateSoProgress = (payload, queryParam) => {
+	return () => {
+		return updateSoProgressAPI(payload, queryParam);
 	};
 };
