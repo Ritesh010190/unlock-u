@@ -19,6 +19,7 @@ import {
 	getSOLinkedOKRList,
 	deleteSo,
 	deleteSoTimeFrame,
+	openSoCreateDrawer,
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
@@ -39,6 +40,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const { isSoDrawerOpen, soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 
 	const startDateValue = new Date();
 	const userDetail: any = getUserDetails();
@@ -67,6 +69,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [objectiveListMyTab, setObjectiveListMyTab] = useState<any>(null);
 	const [objectiveListPeopleTab, setObjectiveListPeopleTab] = useState<any>(null);
 	const [isDetailsEdited, setIsDetailsEdited] = useState<boolean>(false);
+	const [editableSoLinkedDetails, setEditableSoLinkedDetails] = useState<any>(null);
 
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
@@ -78,6 +81,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [soPermission, setSoPermission] = useState<any>(null);
 
 	useEffect(() => {
+		if (isSoDrawerOpen) {
+			handleDrawerOpen({});
+			dispatch(openSoCreateDrawer(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isSoDrawerOpen]);
+	useEffect(() => {
 		getSoTimeFrameList();
 		getLandingMissionVisionList();
 	}, []);
@@ -85,6 +95,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		if (selectedTimeFrame) {
 			getSoOkrList();
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTimeFrame]);
 	useEffect(() => {
 		if (soObjCreateTabSelected === 1) {
@@ -99,7 +110,19 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			};
 			getObjectiveList(requestPayload, 'MyTab');
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [soObjCreateTabSelected]);
+	useEffect(() => {
+		// setEditableSoLinkedDetails({ getSoKr: getSoKr ? getSoKr : [], getSoOkr: getSoOkr ? getSoOkr : [] });
+		if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+			if (editableSoLinkedDetails && editableSoLinkedDetails?.getSoOkr && editableSoLinkedDetails?.linkedKrResponses) {
+				console.log(soDetailsDrawer.type); // Edit
+				console.log('Objective List', objectiveListMyTab, objectiveListPeopleTab);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [editableSoLinkedDetails]);
+
 	const checkAttributesValidation = (type?: string | null) => {
 		if (
 			soAttributeDetails.timeFrameStartDate &&
@@ -605,16 +628,18 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				const requestParam = `soDetailsId=${soDetailsId}`;
 				const response: any = await dispatch(getSOLinkedOKRList(requestParam));
 				if (response && response?.data && response.status === Enums.STATUS_SUCCESS) {
-					// debugger;
 					const { entity } = response?.data || {};
-					const { getSoKr, getSoOkr } = entity || {};
-					console.log('getSOLinkedOKRListDetails ===> ', getSoKr, getSoOkr);
+					const { linkedKrResponses, getSoOkr } = entity || {};
+					setEditableSoLinkedDetails({
+						linkedKrResponses: linkedKrResponses ? linkedKrResponses : [],
+						getSoOkr: getSoOkr ? getSoOkr : [],
+					});
 				}
 				setShowDrawerLoader(false);
 			} else {
-				// setObjectiveListMyTab([]);
-				// setObjectiveListPeopleTab([]);
-
+				setObjectiveListMyTab([]);
+				setObjectiveListPeopleTab([]);
+				setEditableSoLinkedDetails(null);
 				// enqueueSnackbar('Error occurred while fetching linked objective', {
 				// 	variant: 'error',
 				// 	autoHideDuration: 3000,
@@ -743,7 +768,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 	};
 
-	console.log('Objective List', objectiveListMyTab, objectiveListPeopleTab);
 	return (
 		<>
 			{loader && (
@@ -761,30 +785,38 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					</Typography>
 				</Box>
 				<Box className='so-mv-area pad-container'>
-					{missionVisionDetails && (
+					{missionVisionDetails && soPermissionDetails && soPermissionDetails?.isSoVisibilityRights && (
 						<>
-							<Box className='so-mv-tile'>
-								<Box className='so-mv-tile-head'>
-									<Box className='so-mv-icon'>
-										<MissionIcon />
+							{missionVisionDetails?.missionDescription ? (
+								<Box className='so-mv-tile'>
+									<Box className='so-mv-tile-head'>
+										<Box className='so-mv-icon'>
+											<MissionIcon />
+										</Box>
+										<Typography>{t('missionLabel')}</Typography>
 									</Box>
-									<Typography>{t('missionLabel')}</Typography>
-								</Box>
-								<Box className='so-mv-tile-content'>
-									<Typography>{missionVisionDetails?.missionDescription}</Typography>
-								</Box>
-							</Box>
-							<Box className='so-mv-tile'>
-								<Box className='so-mv-tile-head'>
-									<Box className='so-mv-icon'>
-										<VisionIcon />
+									<Box className='so-mv-tile-content'>
+										<Typography>{missionVisionDetails?.missionDescription}</Typography>
 									</Box>
-									<Typography>{t('visionLabel')}</Typography>
 								</Box>
-								<Box className='so-mv-tile-content'>
-									<Typography>{missionVisionDetails?.visionDescription}</Typography>
+							) : (
+								<></>
+							)}
+							{missionVisionDetails?.visionDescription ? (
+								<Box className='so-mv-tile'>
+									<Box className='so-mv-tile-head'>
+										<Box className='so-mv-icon'>
+											<VisionIcon />
+										</Box>
+										<Typography>{t('visionLabel')}</Typography>
+									</Box>
+									<Box className='so-mv-tile-content'>
+										<Typography>{missionVisionDetails?.visionDescription}</Typography>
+									</Box>
 								</Box>
-							</Box>
+							) : (
+								<></>
+							)}
 						</>
 					)}
 				</Box>
@@ -792,13 +824,16 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					<Box className='okr-listing-head-left'>
 						<Typography className='sort-obj-title' variant='h2'>
 							{t('strategicObjLabel')}{' '}
-							{selectedTimeFrame && (
+							{selectedTimeFrame && soPermissionDetails && soPermissionDetails?.isSoVisibilityRights && (
 								<>
 									({getMonthDateYear(selectedTimeFrame?.startDate)} - {getMonthDateYear(selectedTimeFrame?.endDate)})
 								</>
 							)}
 						</Typography>
-						{soOkrTimeframeList && soOkrTimeframeList.length > 1 ? (
+						{soOkrTimeframeList &&
+						soOkrTimeframeList.length > 1 &&
+						soPermissionDetails &&
+						soPermissionDetails?.isSoVisibilityRights ? (
 							<TimeFrameDropdown
 								{...props}
 								isCalenderVisible={false}
@@ -815,16 +850,20 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Box>
-					<Box className='okr-listing-head-right'>
-						<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
-							<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
-								<AddIconSvg />
-							</Button>
-						</Tooltip>
-					</Box>
+					{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights && soPermissionDetails?.isCreatorRights ? (
+						<Box className='okr-listing-head-right'>
+							<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
+								<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
+									<AddIconSvg />
+								</Button>
+							</Tooltip>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 				<Box className='so-obj-listing pad-container'>
-					{soList && soList.length ? (
+					{soList && soList.length && soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
 						<SoListing
 							{...props}
 							soList={soList}

@@ -9,7 +9,9 @@ import {
 	deleteSoAPI,
 	getSOLinkedOKRListAPI,
 	deleteSoTimeFrameAPI,
+	getSoALllPermissionAPI,
 } from '../services/strategicObjective';
+import { GET_SO_PERMISSION_FAILED, GET_SO_PERMISSION_SUCCESS, OPEN_SO_CREATE_DRAWER } from './actionTypes';
 
 export const getAllPerspective = (payload) => {
 	return () => {
@@ -67,5 +69,35 @@ export const getSOLinkedOKRList = (payload) => {
 export const deleteSoTimeFrame = (payload) => {
 	return () => {
 		return deleteSoTimeFrameAPI(payload);
+	};
+};
+
+export const openSoCreateDrawer = (payload) => ({
+	type: OPEN_SO_CREATE_DRAWER,
+	payload,
+});
+
+const isSoPermissionCompleted = (payload) => ({
+	type: GET_SO_PERMISSION_SUCCESS,
+	payload,
+});
+const isSoPermissionFailed = (error) => ({
+	type: GET_SO_PERMISSION_FAILED,
+	error,
+});
+export const getAllSoPermission = () => {
+	return (dispatch) => {
+		return getSoALllPermissionAPI()
+			.then((response) => {
+				if (response && response?.data?.status === 200) {
+					const { entity } = response?.data || {};
+					dispatch(isSoPermissionCompleted(entity || {}));
+				} else {
+					dispatch(isSoPermissionFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(isSoPermissionFailed(error));
+			});
 	};
 };

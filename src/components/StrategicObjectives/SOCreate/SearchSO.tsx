@@ -15,16 +15,26 @@ export const SearchSO: React.FC<any> = (props: any) => {
 	const getLinkedKeyResultCount = (list: any) => {
 		try {
 			let selectedKRCount = 0;
+			let selectedOKRCount = 0;
 			if (list && list.length) {
-				list?.forEach((item: any) => {
-					if (item?.linkedKrResponses && item?.linkedKrResponses.length) {
-						const count = item?.linkedKrResponses?.filter((rec: any) => rec.isSelected);
-						selectedKRCount = selectedKRCount + count?.length;
-					}
-				});
+				list
+					?.filter((itm: any) => !itm.isSelected)
+					.forEach((item: any) => {
+						if (item?.linkedKrResponses && item?.linkedKrResponses.length) {
+							const count = item?.linkedKrResponses?.filter((rec: any) => rec.isSelected);
+							selectedKRCount = selectedKRCount + count?.length;
+						}
+					});
+				selectedOKRCount = list?.filter((itm: any) => itm.isSelected)?.length;
 			}
 
-			return selectedKRCount;
+			return selectedOKRCount && selectedKRCount
+				? `Selected ${selectedOKRCount} Objective(s) and ${selectedKRCount} Key Result(s)`
+				: selectedOKRCount && !selectedKRCount
+				? `Selected ${selectedOKRCount} Objective(s)`
+				: !selectedOKRCount && selectedKRCount
+				? `Selected ${selectedKRCount} Key Result(s)`
+				: '';
 		} catch (error) {
 			return 0;
 		}

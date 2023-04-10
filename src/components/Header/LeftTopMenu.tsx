@@ -49,6 +49,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { currentEngageTab, dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
+	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
 	const currentUser: any = getCurrentUserDetails();
@@ -56,7 +57,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const userDetail = getUserDetails();
 
-	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
+	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (routeToOpen === 'REPORTS') {
 			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(tabToOpen);
@@ -79,7 +80,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.switchUser(e, 'user', RECOGNIZE);
 		} else {
 			removeLocalStorageItem('backUrl');
-			dispatch(currentDashboardTabForSO(true));
+			if (tabToOpen === 0 && routeToOpen === HOME && typeForSO === 'SO') {
+				dispatch(currentDashboardTabForSO(true));
+			} else {
+				dispatch(currentDashboardTabForSO(false));
+			}
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(HOME);
 			props.switchUser(e, 'user', HOME);
@@ -242,13 +247,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
 										</ListItem>
 									)}
-									<ListItem
-										className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
-										onClick={(e) => handleMenuClick(e, 0, HOME)}
-									>
-										<StrategicObjIcon />
-										<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
-									</ListItem>
+									{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+										<ListItem
+											className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+											onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
+										>
+											<StrategicObjIcon />
+											<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
+										</ListItem>
+									) : (
+										<></>
+									)}
 								</List>
 							}
 						/>
