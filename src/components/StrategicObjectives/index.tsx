@@ -892,7 +892,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			<Box className='strategic-obj-wrap'>
+			<Box
+				className={`strategic-obj-wrap ${
+					soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? '' : 'no-mission-vision-wrap'
+				}`}
+			>
 				<Box className='back-to-main pad-container'>
 					<Typography variant='body2'>
 						<Link id='back-btn' onClick={handleBackButtonOnClick}>
