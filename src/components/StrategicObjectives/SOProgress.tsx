@@ -20,21 +20,13 @@ import { TickIcon } from '../../config/svg/CommonSvgIcon';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 
 export const SOProgress: React.FC<any> = (props: any) => {
-	const { openProgressDetail, setOpenProgressDetail, anchorEl, setAnchorEl, openPopper } = props;
+	const { openProgressDetail, anchorEl, openPopper, handleCloseProgressBar } = props;
 	const { t } = useTranslation();
+	console.log('SOProgress ===> openProgressDetail===>', openProgressDetail);
 
-	const handleClose = (event: any) => {
-		if (event) {
-			event.preventDefault();
-			event.stopPropagation();
-		}
-		// setProgressValue(0);
-		setAnchorEl(null);
-		setOpenProgressDetail(false);
-	};
 	return (
 		<>
-			{openProgressDetail && (
+			{openPopper && (
 				<Popper
 					className='popper-progress-bar popper-progress-bar-bottom popper-so-progress'
 					open={openPopper}
@@ -53,7 +45,7 @@ export const SOProgress: React.FC<any> = (props: any) => {
 				>
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>
-							<ClickAwayListener onClickAway={handleClose}>
+							<ClickAwayListener onClickAway={handleCloseProgressBar}>
 								<Box>
 									<Paper>
 										<Box className='popup-progress-top'>
@@ -125,9 +117,7 @@ export const SOProgress: React.FC<any> = (props: any) => {
 												className='progress-cancel'
 												id={'progress-cancel'}
 												icon={<CancelIcon />}
-												handleClick={(e) => {
-													//handleCloseProgressPopper(e, 1);
-												}}
+												handleClick={handleCloseProgressBar}
 												// disabled={checkDisable()}
 											/>
 											<OKRButton

@@ -25,7 +25,7 @@ export const SoListing: React.FC<any> = (props: any) => {
 	const { soList, clickSOAttributeClick, userDetail, soPermission, deleteSOAttributeClick } = props;
 	const { t } = useTranslation();
 	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
-	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
+	const [openProgressDetail, setOpenProgressDetail] = useState<any>(null);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	/**
 		soPermission?.calculationTechnique
@@ -33,27 +33,39 @@ export const SoListing: React.FC<any> = (props: any) => {
 		soPermission?.isSoProgressVisibilityRights
 		soPermission?.isSoVisibilityRights
 	 */
-	const handleOpenProgress = (e: any, soID: any, expand: any) => {
+	const handleOpenProgress = (e: any, selectedItem: any) => {
 		if (e) {
 			e.preventDefault();
 			e.stopPropagation();
 		}
-		showActionProgress(e, soID, expand);
+		handleCloseProgressBar(e);
+		setOpenProgressDetail(selectedItem);
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		// showActionProgress(e, selectedItem);
 	};
-	const showActionProgress = (e: any, soOkr: any, key: any) => {
-		const updatedList = soList.map((item: any) => {
-			if (item.soDetailsId === soOkr.soDetailsId) {
-				if (item[key]) {
-					item[key] = false;
-				} else {
-					item[key] = true;
-				}
-			}
-			return item;
-		});
-		setOpenProgressDetail(updatedList);
+	const showActionProgress = (e: any, selectedItem: any) => {
+		// const updatedList = soList.map((item: any) => {
+		// 	if (item.soDetailsId === selectedItem.soDetailsId) {
+		// 		if (item[key]) {
+		// 			item[key] = false;
+		// 		} else {
+		// 			item[key] = true;
+		// 		}
+		// 	}
+		// 	return item;
+		// });
+		setOpenProgressDetail(selectedItem);
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 	};
+	const handleCloseProgressBar = (event: any) => {
+		if (event) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
+		setAnchorEl(null);
+		setOpenProgressDetail(null);
+	};
+
 	return (
 		<Box className='so-okr-card-list'>
 			{soList &&
@@ -84,27 +96,26 @@ export const SoListing: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									{soPermission?.isSoProgressVisibilityRights ? (
+									{soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique !== Enums.TWO ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart'>
 												<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
 											</Box>
 										</Box>
-									) : soPermission?.calculationTechnique === Enums.TWO ? (
+									) : soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique === Enums.TWO ? (
 										<Box className='so-progress-chart'>
-											<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item, 'expand')}>
+											<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item)}>
 												<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
 												<SOProgress
 													{...props}
-													setOpenProgressDetail={setOpenProgressDetail}
 													openProgressDetail={openProgressDetail}
-													setAnchorEl={setAnchorEl}
 													anchorEl={anchorEl}
-													openPopper={item.expand}
+													openPopper={openProgressDetail ? true : false}
+													handleCloseProgressBar={handleCloseProgressBar}
 												/>
 											</Box>
 										</Box>
-									) : ( 
+									) : (
 										<></>
 									)}
 								</Box>
