@@ -273,7 +273,9 @@ const AlignmentMapChart = (props) => {
 			const data = kr.parent;
 			if (kr.parent.parentChildContributors && kr.parent.parentChildContributors.length > 0) {
 				data.tileType = 3;
-				data.okrViewKeyResults = kr.parent.parentChildContributors;
+				data.okrViewKeyResults = kr.parent.parentChildContributors.map((item) => {
+					return { ...item, id: 'parent_' + item.goalKeyId+'_cont' };
+				});
 				if (kr.parent.parentChildContributors.length === 0) {
 					data.isNoParent = true;
 					data.isNoParentType = 'parent';

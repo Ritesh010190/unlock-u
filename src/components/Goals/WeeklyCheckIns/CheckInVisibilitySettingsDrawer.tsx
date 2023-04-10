@@ -13,11 +13,6 @@ import {
 } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../Common/OKRButton';
-import { SearchUserPopover } from '../../Common/SearchUserPopover';
-import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { getUserDetails } from '../../../config/utils';
@@ -44,13 +39,6 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		setAddUserOpen(true);
 	};
 	useEffect(() => {
-		setCheckinSettingList([
-			{
-				employeeId: userDetail.reportingTo,
-				fullName: userDetail.reportingName,
-				isReportingTo: true,
-			},
-		]);
 		checkinSettingData();
 	}, []);
 
