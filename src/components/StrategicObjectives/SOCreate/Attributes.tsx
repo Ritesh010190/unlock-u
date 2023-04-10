@@ -89,7 +89,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 							label={
 								<Fragment>
 									<StrategicObjIcon />
-									{t('strategicObjNameLabel')} <span className='asterisk'>*</span>
+									{t('strategicObjectiveLabel')} <span className='asterisk'>*</span>
 								</Fragment>
 							}
 							placeholder={t('strategicObjPlaceholder')}
