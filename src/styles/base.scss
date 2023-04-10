@@ -1081,6 +1081,13 @@ body {
 							height: 100%;
 						}
 					}
+					.contributor-name {
+						.MuiListItemText-secondary {
+							svg {
+								opacity: 0.5;
+							}
+						}
+					}
 				}
 				.contributor-info {
 					h4,
