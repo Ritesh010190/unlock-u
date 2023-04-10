@@ -427,6 +427,7 @@ export const GET_ALL_SO_TIME_FRAME = `${UserManagement}/StrategicObjective/getal
 export const SO_OKR_CREATE_DELETE_UPDATE = `${OkrManagement}/StrategicObjective/SoDetail`;
 export const GET_SO_LINKED_OKR_LIST = `${OkrManagement}/StrategicObjective/LinkedOkrs`;
 export const DELETE_SO_TIME_FRAME = `${OkrManagement}/StrategicObjective/soTimeframe`;
+export const GET_ALL_SO_PERMISSION = `${UserManagement}/StrategicObjective/AdminSoPermission`;
 
 /**
  * Landing Mission Vision

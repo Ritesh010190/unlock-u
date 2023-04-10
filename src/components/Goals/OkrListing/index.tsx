@@ -51,6 +51,7 @@ import Header from '../../../containers/Header';
 import { StrategicObjectives } from '../../StrategicObjectives';
 import { currentDashboardTabForSO } from '../../../action/common';
 import { AlignmentRoot } from '../../Aligment';
+import { openSoCreateDrawer } from '../../../action/strategicObjective';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -93,6 +94,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
+	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
@@ -2163,6 +2165,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleBackButtonOnClick = () => {
 		dispatch(currentDashboardTabForSO(false));
 	};
+	const handleSoCreateDrawerOpen = (event: any) => {
+		dispatch(openSoCreateDrawer(true));
+	};
 
 	return (
 		<Fragment>
@@ -2271,7 +2276,9 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									{/* <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} /> */}
-									{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+									{!dashboardCurrentTabForSO &&
+									getPermissionResult &&
+									checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 										tabValue === 0 || tabValue === 1 ? (
 											<CreateAlignOkr
 												{...props}
@@ -2293,11 +2300,23 @@ export const OkrListing: React.FC<any> = (props) => {
 									) : (
 										<></>
 									)}
-									<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
-										<Button className={'add-btn'} color='primary' id='create-okr-bn'>
-											<AddIconSvg />
-										</Button>
-									</Tooltip>
+									{dashboardCurrentTabForSO &&
+									soPermissionDetails &&
+									soPermissionDetails?.isSoVisibilityRights &&
+									soPermissionDetails?.isCreatorRights ? (
+										<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
+											<Button
+												className={'add-btn'}
+												color='primary'
+												id='create-okr-bn'
+												onClick={handleSoCreateDrawerOpen}
+											>
+												<AddIconSvg />
+											</Button>
+										</Tooltip>
+									) : (
+										<></>
+									)}
 								</Box>
 							</Box>
 						</Box>

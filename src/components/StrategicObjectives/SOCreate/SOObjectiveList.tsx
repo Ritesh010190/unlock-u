@@ -82,11 +82,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 					<Box className='drawer-input-field src-okr-head-wrap'>
 						<Box className='src-okr-head'>
 							<Box className='selected-obj-count'>
-								{Boolean(selectedKRCount) ? (
-									<Typography variant='h6'>{`Selected ${selectedKRCount} Key Results`}</Typography>
-								) : (
-									<></>
-								)}
+								{Boolean(selectedKRCount) ? <Typography variant='h6'>{`${selectedKRCount}`}</Typography> : <></>}
 							</Box>
 							{/* <SearchField
 							{...props}

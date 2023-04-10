@@ -103,9 +103,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 	};
 
 	const getLinkedKeyResultCount = (list: any) => {
-		let selectedKRCount = 10;
-		console.log(list);
-		return selectedKRCount;
+		return 0;
 	};
 
 	const handleObjectiveKRLinkingChange = (event: any, linkingType: string, okr: any, kr: any) => {
