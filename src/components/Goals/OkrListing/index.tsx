@@ -1269,7 +1269,12 @@ export const OkrListing: React.FC<any> = (props) => {
 											</>
 										) : (
 											<Box className='create-align-link-area'>
-												<Box className='create-align-card so-obj-crd'>
+												<Box
+													className='create-align-card so-obj-crd'
+													onClick={(e) => {
+														dispatch(currentDashboardTabForSO(true));
+													}}
+												>
 													<Box className='card-left'>
 														<StrategicObjColorIcon />
 														<Box>

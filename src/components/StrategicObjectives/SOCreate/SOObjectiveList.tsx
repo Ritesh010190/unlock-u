@@ -218,7 +218,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 												/>
 											</Box>
 											<Box className='link-toggle'>
-												<Tooltip arrow title={t('switchToLink')}>
+												<Tooltip arrow title={Boolean(obj?.isSelected) ? t('switchToUnLink') : t('switchToLink')}>
 													<FormControlLabel
 														control={
 															<Switch
@@ -322,7 +322,10 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																	/>
 																</Box>
 																<Box className='link-toggle'>
-																	<Tooltip arrow title={t('switchToLink')}>
+																	<Tooltip
+																		arrow
+																		title={Boolean(kr?.isSelected) ? t('switchToUnLink') : t('switchToLink')}
+																	>
 																		<FormControlLabel
 																			control={
 																				<Switch
@@ -569,7 +572,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 														/>
 													</Box>
 													<Box className='link-toggle'>
-														<Tooltip arrow title={t('switchToLink')}>
+														<Tooltip arrow title={Boolean(kr?.isSelected) ? t('switchToUnLink') : t('switchToLink')}>
 															<FormControlLabel
 																control={
 																	<Switch
