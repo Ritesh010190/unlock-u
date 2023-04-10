@@ -17,6 +17,8 @@ import {
 	getAllSoTimeFrame,
 	createSo,
 	getSOLinkedOKRList,
+	deleteSo,
+	deleteSoTimeFrame,
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
@@ -28,6 +30,7 @@ import { useSnackbar } from 'notistack';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { SoOkrNotCreated } from './SOListing/SOOkrNotCreated';
+import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
@@ -60,6 +63,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [soAttributeDetails, setSOAttributeDetails] = useState<any>({ ...staticFormDetails });
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 	const [objectiveListMyTab, setObjectiveListMyTab] = useState<any>(null);
 	const [objectiveListPeopleTab, setObjectiveListPeopleTab] = useState<any>(null);
 	const [isDetailsEdited, setIsDetailsEdited] = useState<boolean>(false);
@@ -71,6 +75,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [selectedTimeFrame, setSelectedTimeFrame] = useState<any>(null);
 	const [showPastTimeFrameLink, setShowPastTimeFrameLink] = useState<boolean>(false);
 	const [soList, setSoList] = useState<any>(null);
+	const [soPermission, setSoPermission] = useState<any>(null);
 
 	useEffect(() => {
 		getSoTimeFrameList();
@@ -507,10 +512,28 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			const response: any = await dispatch(getAllSoOkrList(queryParams));
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response.data || {};
-				const { soResponses } = entity || 0;
+				const {
+					soResponses,
+					calculationTechnique,
+					isCreatorRights,
+					isSoProgressVisibilityRights,
+					isSoVisibilityRights,
+				} = entity || 0;
 				setSoList(soResponses && soResponses.length ? soResponses : []);
+				setSoPermission({
+					calculationTechnique: calculationTechnique || 0,
+					isCreatorRights: isCreatorRights || false,
+					isSoProgressVisibilityRights: isSoProgressVisibilityRights || false,
+					isSoVisibilityRights: isSoVisibilityRights || false,
+				});
 			} else {
 				setSoList([]);
+				setSoPermission({
+					calculationTechnique: 0,
+					isCreatorRights: false,
+					isSoProgressVisibilityRights: false,
+					isSoVisibilityRights: false,
+				});
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
 				const messages = keys.map((item) => messageList[item]);
@@ -582,22 +605,145 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				const requestParam = `soDetailsId=${soDetailsId}`;
 				const response: any = await dispatch(getSOLinkedOKRList(requestParam));
 				if (response && response?.data && response.status === Enums.STATUS_SUCCESS) {
+					// debugger;
 					const { entity } = response?.data || {};
 					const { getSoKr, getSoOkr } = entity || {};
 					console.log('getSOLinkedOKRListDetails ===> ', getSoKr, getSoOkr);
 				}
 				setShowDrawerLoader(false);
 			} else {
-				enqueueSnackbar('Error occurred while fetching linked objective', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				// setObjectiveListMyTab([]);
+				// setObjectiveListPeopleTab([]);
+
+				// enqueueSnackbar('Error occurred while fetching linked objective', {
+				// 	variant: 'error',
+				// 	autoHideDuration: 3000,
+				// });
+				setShowDrawerLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
+	const deleteSOAttributeClick = (event: any, selectedSODetail: any) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			if (selectedSODetail?.soDetailsId) {
+				setDeleteModalProps({
+					open: true,
+					message: {
+						msg1: t('soDeleteMsg1'),
+						msg2: t('soDeleteMsg2'),
+					},
+					details: selectedSODetail,
+					type: 'SO',
+				});
+			}
+		} catch (error) {
+			console.info(error);
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		if (type === 1) {
+			if (deleteModalProps?.type === 'SO') {
+				callDeleteSOAPI();
+			} else if (deleteModalProps?.type === 'TimeFrame') {
+				callDeleteTimeFrameAPI();
+			}
+		} else {
+			setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+		}
+	};
+	const callDeleteSOAPI = async () => {
+		if (deleteModalProps?.details && deleteModalProps?.details?.soDetailsId) {
+			setLoader(true);
+			const requestParam = `soDetailsId=${deleteModalProps?.details?.soDetailsId}`;
+			const response: any = await dispatch(deleteSo(requestParam));
 
+			if (response && response?.data && response.data.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response.data;
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys.map((item: any) => messageList[item]);
+				enqueueSnackbar(messages || 'Strategic Objectives deleted successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				getSoOkrList();
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys.map((item: any) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while deleting Strategic Objectives', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setLoader(false);
+			setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+		}
+	};
+	const callDeleteTimeFrameAPI = async () => {
+		if (deleteModalProps?.details && deleteModalProps?.details?.soTimeframeId) {
+			setLoader(true);
+			const requestParam = `soTimeframeId=${deleteModalProps?.details?.soTimeframeId}`;
+			const response: any = await dispatch(deleteSoTimeFrame(requestParam));
+
+			if (response && response?.data && response.data.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response.data;
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys.map((item: any) => messageList[item]);
+				enqueueSnackbar(messages || 'Timeframe deleted successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				getSoTimeFrameList();
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys.map((item: any) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while deleting Timeframe', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setLoader(false);
+			setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+		}
+	};
+	const handleTimeFrameEditClick = (event: any, selectedTimeFrameDetail: any) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			console.log('handleTimeFrameEditClick ===> ', selectedTimeFrameDetail);
+		} catch (error) {
+			console.info(error);
+		}
+	};
+	const handleTimeFrameDeleteClick = (event: any, selectedTimeFrameDetail: any) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			console.log('handleTimeFrameDeleteClick ===> ', selectedTimeFrameDetail);
+			if (selectedTimeFrameDetail?.soTimeframeId) {
+				setDeleteModalProps({
+					open: true,
+					message: {
+						msg1: t('soTimeFrameDeleteMsg1'),
+						msg2: t('soTimeFrameDeleteMsg2'),
+					},
+					details: selectedTimeFrameDetail,
+					type: 'TimeFrame',
+				});
+			}
+		} catch (error) {
+			console.info(error);
+		}
+	};
+
+	console.log('Objective List', objectiveListMyTab, objectiveListPeopleTab);
 	return (
 		<>
 			{loader && (
@@ -661,6 +807,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								selectedTimeFrame={selectedTimeFrame}
 								showPastTimeFrameLink={showPastTimeFrameLink}
 								handleTimeFrameChange={handleTimeFrameChange}
+								handleTimeFrameDeleteClick={handleTimeFrameDeleteClick}
+								isTimeFrameEdit={false}
+								isTimeFrameDelete={true}
 							/>
 						) : (
 							<></>
@@ -676,7 +825,14 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='so-obj-listing pad-container'>
 					{soList && soList.length ? (
-						<SoListing {...props} soList={soList} clickSOAttributeClick={clickSOAttributeClick} />
+						<SoListing
+							{...props}
+							soList={soList}
+							clickSOAttributeClick={clickSOAttributeClick}
+							userDetail={userDetail}
+							soPermission={soPermission}
+							deleteSOAttributeClick={deleteSOAttributeClick}
+						/>
 					) : soList && soList.length === 0 ? (
 						<SoOkrNotCreated />
 					) : (
@@ -728,6 +884,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
 									isDetailsEdited={isDetailsEdited}
 									setIsDetailsEdited={setIsDetailsEdited}
+									handleTimeFrameEditClick={handleTimeFrameEditClick}
 								/>
 							</Box>
 						}
@@ -748,16 +905,27 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{modalProps && modalProps.open && (
-					<AlertDialog
-						module='PerformanceReviewList'
-						isCancel={false}
-						message={modalProps?.message || ''}
-						handleCloseModal={handlePerformanceCloseModal}
-						modalOpen={modalProps.open}
-					/>
-				)}
 			</Box>
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+			{deleteModalProps && deleteModalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={deleteModalProps.open}
+					handleCloseModal={(e: any) => handleCloseModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
+					headingText={deleteModalProps?.message?.msg1 || t('soDeleteMsg1')}
+					subHeading={deleteModalProps?.message?.msg2 || t('soDeleteMsg2')}
+				/>
+			)}
 		</>
 	);
 };

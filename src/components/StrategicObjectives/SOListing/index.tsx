@@ -9,8 +9,14 @@ import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const SoListing: React.FC<any> = (props: any) => {
-	const { soList, clickSOAttributeClick } = props;
+	const { soList, clickSOAttributeClick, userDetail, soPermission, deleteSOAttributeClick } = props;
 	const { t } = useTranslation();
+	/**
+		soPermission?.calculationTechnique
+		soPermission?.isCreatorRights
+		soPermission?.isSoProgressVisibilityRights
+		soPermission?.isSoVisibilityRights
+	 */
 
 	return (
 		<Box className='so-okr-card-list'>
@@ -28,41 +34,53 @@ export const SoListing: React.FC<any> = (props: any) => {
 										<Typography variant='h4'>{item?.soName}</Typography>
 									</Box>
 								</Box>
-								<Box className='so-progress-chart'>
-									<Box className='circular-progress-chart'>
-										<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+								{soPermission?.isSoProgressVisibilityRights ? (
+									<Box className='so-progress-chart'>
+										<Box className='circular-progress-chart'>
+											<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+										</Box>
 									</Box>
-								</Box>
-								<Box className='so-okr-card-actions'>
-									<PopperMenu
-										popperClassName={'popper-menu manage-form-popper-menu'}
-										includeKebabMenu={true}
-										//anchorEl={anchorEl}
-										//handleClose={handleClose}
-										//menuClicked={popperMenuClicked}
-										//setPopperMenuClicked={setPopperMenuClicked}
-										{...props}
-										children={
-											<>
-												<ListItem>
-													<ListItemAvatar>
-														<DeleteIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('delete')} />
-												</ListItem>
-											</>
-										}
+								) : (
+									<></>
+								)}
+								{soPermission?.isCreatorRights ? (
+									<Box className='so-okr-card-actions'>
+										<PopperMenu
+											popperClassName={'popper-menu manage-form-popper-menu'}
+											includeKebabMenu={true}
+											//anchorEl={anchorEl}
+											//handleClose={handleClose}
+											//menuClicked={popperMenuClicked}
+											//setPopperMenuClicked={setPopperMenuClicked}
+											{...props}
+											children={
+												<>
+													<ListItem onClick={(event) => deleteSOAttributeClick(event, item)}>
+														<ListItemAvatar>
+															<DeleteIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('delete')} />
+													</ListItem>
+												</>
+											}
+										/>
+									</Box>
+								) : (
+									<></>
+								)}
+							</Box>
+							{soPermission?.isCreatorRights ? (
+								<Box className='so-okr-card-mid'>
+									<OKRButton
+										className='settings-btn'
+										icon={<SettingsIcon />}
+										title={t('strategicObjAttributesLabel')}
+										handleClick={(event) => clickSOAttributeClick(event, item)}
 									/>
 								</Box>
-							</Box>
-							<Box className='so-okr-card-mid'>
-								<OKRButton
-									className='settings-btn'
-									icon={<SettingsIcon />}
-									title={t('strategicObjAttributesLabel')}
-									handleClick={(event) => clickSOAttributeClick(event, item)}
-								/>
-							</Box>
+							) : (
+								<></>
+							)}
 							<Box className='so-okr-card-bottom'>
 								<Box className='so-okr-tags'>
 									{item.perspectiveTags &&

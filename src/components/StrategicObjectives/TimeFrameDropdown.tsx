@@ -26,6 +26,10 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 		startDateValue,
 		maxDateValue,
 		showPastTimeFrameLink,
+		handleTimeFrameEditClick,
+		handleTimeFrameDeleteClick,
+		isTimeFrameEdit = false,
+		isTimeFrameDelete = false,
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -96,8 +100,30 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															<ListItemText>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
-															<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-															<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+															{isTimeFrameEdit ? (
+																<OKRButton
+																	title={t('editTimeFrame')}
+																	icon={<EditIcon />}
+																	className={'editIcon'}
+																	handleClick={(event) =>
+																		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
+																	}
+																/>
+															) : (
+																<></>
+															)}
+															{isTimeFrameDelete ? (
+																<OKRButton
+																	title={t('deleteTimeFrame')}
+																	icon={<DeleteIcon />}
+																	className={'editIcon'}
+																	handleClick={(event) =>
+																		handleTimeFrameDeleteClick && handleTimeFrameDeleteClick(event, item)
+																	}
+																/>
+															) : (
+																<></>
+															)}
 														</ListItem>
 													)
 											)
@@ -135,8 +161,30 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															<ListItemText>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
-															<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-															<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+															{isTimeFrameEdit ? (
+																<OKRButton
+																	title={t('editTimeFrame')}
+																	icon={<EditIcon />}
+																	className={'editIcon'}
+																	handleClick={(event) =>
+																		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
+																	}
+																/>
+															) : (
+																<></>
+															)}
+															{isTimeFrameDelete ? (
+																<OKRButton
+																	title={t('deleteTimeFrame')}
+																	icon={<DeleteIcon />}
+																	className={'editIcon'}
+																	handleClick={(event) =>
+																		handleTimeFrameDeleteClick && handleTimeFrameDeleteClick(event, item)
+																	}
+																/>
+															) : (
+																<></>
+															)}
 														</ListItem>
 													)
 											)
@@ -164,8 +212,30 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															<ListItemText>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
-															<OKRButton title={t('editTimeFrame')} icon={<EditIcon />} className={'editIcon'} />
-															<OKRButton title={t('deleteTimeFrame')} icon={<DeleteIcon />} className={'editIcon'} />
+															{isTimeFrameEdit ? (
+																<OKRButton
+																	title={t('editTimeFrame')}
+																	icon={<EditIcon />}
+																	className={'editIcon'}
+																	handleClick={(event) =>
+																		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
+																	}
+																/>
+															) : (
+																<></>
+															)}
+															{isTimeFrameDelete ? (
+																<OKRButton
+																	title={t('deleteTimeFrame')}
+																	icon={<DeleteIcon />}
+																	className={'editIcon'}
+																	handleClick={(event) =>
+																		handleTimeFrameDeleteClick && handleTimeFrameDeleteClick(event, item)
+																	}
+																/>
+															) : (
+																<></>
+															)}
 														</ListItem>
 													)
 											)

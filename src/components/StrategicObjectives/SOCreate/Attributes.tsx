@@ -25,6 +25,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 		soOkrTimeframeList,
 		setSelectedTimeFrame,
 		handleTimeFrameChangeFromDrawer,
+		handleTimeFrameEditClick,
 	} = props;
 	const { t } = useTranslation();
 
@@ -50,6 +51,9 @@ export const Attributes: React.FC<any> = (props: any) => {
 						startDateValue={startDateValue}
 						maxDateValue={maxDateValue}
 						handleTimeFrameSelection={handleTimeFrameSelection}
+						handleTimeFrameEditClick={handleTimeFrameEditClick}
+						isTimeFrameEdit={false}
+						isTimeFrameDelete={false}
 					/>
 				) : (
 					<ReactDateRangePicker
