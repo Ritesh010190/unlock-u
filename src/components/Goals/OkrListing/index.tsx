@@ -1271,28 +1271,32 @@ export const OkrListing: React.FC<any> = (props) => {
 											</>
 										) : (
 											<Box className='create-align-link-area'>
-												<Box
-													className='create-align-card so-obj-crd'
-													onClick={(e) => {
-														dispatch(currentDashboardTabForSO(true));
-													}}
-												>
-													<Box className='card-left'>
-														<StrategicObjColorIcon />
-														<Box>
-															<Typography variant='h2'>{t('strategicObjLabel')}</Typography>
-															<Typography>{t('orgStrategicObjLabel')}</Typography>
+												{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+													<Box
+														className='create-align-card so-obj-crd'
+														onClick={(e) => {
+															dispatch(currentDashboardTabForSO(true));
+														}}
+													>
+														<Box className='card-left'>
+															<StrategicObjColorIcon />
+															<Box>
+																<Typography variant='h2'>{t('strategicObjLabel')}</Typography>
+																<Typography>{t('orgStrategicObjLabel')}</Typography>
+															</Box>
+														</Box>
+														<Box className='card-right'>
+															<OKRButton
+																title={t('strategicObjLabel')}
+																className='add-btn-white'
+																id='create-new-so'
+																icon={<BigBackArrowIcon />}
+															/>
 														</Box>
 													</Box>
-													<Box className='card-right'>
-														<OKRButton
-															title={t('strategicObjLabel')}
-															className='add-btn-white'
-															id='create-new-so'
-															icon={<BigBackArrowIcon />}
-														/>
-													</Box>
-												</Box>
+												) : (
+													<></>
+												)}
 												<Box
 													className='create-align-card create-new-obj-card'
 													onClick={(e) => {
