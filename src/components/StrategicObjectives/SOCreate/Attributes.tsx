@@ -52,7 +52,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 						maxDateValue={maxDateValue}
 						handleTimeFrameSelection={handleTimeFrameSelection}
 						handleTimeFrameEditClick={handleTimeFrameEditClick}
-						isTimeFrameEdit={true}
+						isTimeFrameEdit={false}
 						isTimeFrameDelete={false}
 					/>
 				) : (
