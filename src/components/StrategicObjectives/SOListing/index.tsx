@@ -8,18 +8,42 @@ import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import { useSelector } from 'react-redux';
+import { SOProgress } from '../SOProgress';
+import { Enums } from '../../../config/enums';
 
 export const SoListing: React.FC<any> = (props: any) => {
 	const { soList, clickSOAttributeClick, userDetail, soPermission, deleteSOAttributeClick } = props;
 	const { t } = useTranslation();
 	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
+	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	/**
 		soPermission?.calculationTechnique
 		soPermission?.isCreatorRights
 		soPermission?.isSoProgressVisibilityRights
 		soPermission?.isSoVisibilityRights
 	 */
-
+	const handleOpenProgress = (e: any, soID: any, expand: any) => {
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
+		showActionProgress(e, soID, expand);
+	};
+	const showActionProgress = (e: any, soOkr: any, key: any) => {
+		const updatedList = soList.map((item: any) => {
+			if (item.soDetailsId === soOkr.soDetailsId) {
+				if (item[key]) {
+					item[key] = false;
+				} else {
+					item[key] = true;
+				}
+			}
+			return item;
+		});
+		setOpenProgressDetail(updatedList);
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+	};
 	return (
 		<Box className='so-okr-card-list'>
 			{soList &&
@@ -40,6 +64,20 @@ export const SoListing: React.FC<any> = (props: any) => {
 									<Box className='so-progress-chart'>
 										<Box className='circular-progress-chart'>
 											<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+										</Box>
+									</Box>
+								) : soPermission?.calculationTechnique === Enums.TWO ? (
+									<Box className='so-progress-chart'>
+										<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item, 'expand')}>
+											<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+											<SOProgress
+												{...props}
+												setOpenProgressDetail={setOpenProgressDetail}
+												openProgressDetail={openProgressDetail}
+												setAnchorEl={setAnchorEl}
+												anchorEl={anchorEl}
+												openPopper={item.expand}
+											/>
 										</Box>
 									</Box>
 								) : (

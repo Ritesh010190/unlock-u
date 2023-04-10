@@ -1633,3 +1633,10 @@ body {
 		}
 	}
 }
+
+.popper-so-progress {
+	&::before {
+		left: 100%;
+		margin-left: -38px;
+	}
+}
