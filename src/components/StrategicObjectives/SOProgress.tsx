@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
 	Box,
 	Typography,
-	Link,
 	Popper,
 	ClickAwayListener,
 	Grow,
@@ -20,16 +19,24 @@ import { TickIcon } from '../../config/svg/CommonSvgIcon';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 
 export const SOProgress: React.FC<any> = (props: any) => {
-	const { openProgressDetail, anchorEl, openPopper, handleCloseProgressBar } = props;
+	const {
+		openProgressDetail,
+		anchorEl,
+		isAPIPending,
+		handleSaveProgress,
+		handleCloseProgressBar,
+		handleSliderChange,
+		handleFieldChange,
+		calculateScorePercent,
+	} = props;
 	const { t } = useTranslation();
-	console.log('SOProgress ===> openProgressDetail===>', openProgressDetail);
 
 	return (
 		<>
-			{openPopper && (
+			{openProgressDetail && (
 				<Popper
 					className='popper-progress-bar popper-progress-bar-bottom popper-so-progress'
-					open={openPopper}
+					open={openProgressDetail ? true : false}
 					anchorEl={anchorEl}
 					placement='bottom-end'
 					modifiers={{
@@ -41,11 +48,11 @@ export const SOProgress: React.FC<any> = (props: any) => {
 							enabled: false, // true by default
 						},
 					}}
-					id={`kr-popper-}`}
+					id={`so-progress-popper}`}
 				>
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>
-							<ClickAwayListener onClickAway={handleCloseProgressBar}>
+							<ClickAwayListener onClickAway={(event) => handleCloseProgressBar(event, 'cancel')}>
 								<Box>
 									<Paper>
 										<Box className='popup-progress-top'>
@@ -54,28 +61,22 @@ export const SOProgress: React.FC<any> = (props: any) => {
 													{t('updateProgressLabel')}
 												</Typography>
 												<Box className='popup-progress-box'>
-													<Typography variant='h6'>{100}%</Typography>
+													<Typography variant='h6'>
+														{calculateScorePercent(openProgressDetail?.updatedScore)}%
+													</Typography>
 													<Box className='popup-progress-track'>
 														<Box className='popup-progress-value'>
-															<Typography variant='subtitle2'>%{'60'}</Typography>
-															<Typography variant='subtitle2'>%{'70'}</Typography>
+															<Typography variant='subtitle2'>%{'0'}</Typography>
+															<Typography variant='subtitle2'>%{'100'}</Typography>
 														</Box>
 														<Box className='popup-progress-rail'>
 															<Slider
-																aria-label={t('MyGoalProgressSlider')}
-																//style={{ color }}
-																// value={okr.currentValue || okr.krCurrentValue}
-																value={70}
+																aria-label={t('openProgressDetail')}
+																style={{ color: openProgressDetail?.progressCode || '' }}
+																value={openProgressDetail?.updatedScore || 0}
 																min={0}
 																max={100}
-																// valueLabelDisplay='off'
-																// marks={false}
-																// step={10}
-																// onChangeCommitted={handleSliderChange}
-																// onChange={(e, val) => {
-																// 	setProgressValue(val);
-																// 	handleSliderChange(e, val);
-																// }}
+																onChange={(e, val) => handleSliderChange(e, val)}
 																className={'show-blue-slider'}
 															/>
 														</Box>
@@ -86,14 +87,12 @@ export const SOProgress: React.FC<any> = (props: any) => {
 													<Box className='progress-input-box'>
 														<TextField
 															placeholder={'100.00'}
-															//value={scoreInNumber}
+															value={openProgressDetail?.updatedScore || 0}
 															inputProps={{
 																maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
 																inputType: 'numberFieldProgress',
 															}}
-															onChange={(e: any) => {
-																//handleFieldChange(e.target.value);
-															}}
+															onChange={(e: any) => handleFieldChange(e.target.value)}
 															name='percentage'
 															InputProps={{
 																inputComponent: NumberFormatComponent,
@@ -104,31 +103,32 @@ export const SOProgress: React.FC<any> = (props: any) => {
 												</Box>
 											</Box>
 
-											<Box className='progress-save-loader'>
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
+											{isAPIPending ? (
+												<Box className='progress-save-loader'>
+													<Box className='spinner'>
+														<Box className='bounce1'></Box>
+														<Box className='bounce2'></Box>
+														<Box className='bounce3'></Box>
+													</Box>
 												</Box>
-											</Box>
+											) : (
+												<></>
+											)}
 										</Box>
 										<Box className='progress-popup-actions'>
 											<OKRButton
 												className='progress-cancel'
-												id={'progress-cancel'}
+												id={'so-progress-cancel'}
 												icon={<CancelIcon />}
-												handleClick={handleCloseProgressBar}
-												// disabled={checkDisable()}
+												handleClick={(event) => handleCloseProgressBar(event, 'cancel')}
+												disabled={isAPIPending}
 											/>
 											<OKRButton
 												className={`progress-save }`}
-												id={'progress-save'}
+												id={'so-progress-save'}
 												icon={<TickIcon />}
-												//disabled={checkDisable()}
-												handleClick={(e: any) => {
-													//notesContent && handleSaveNotes(e);
-													//saveProgress();
-												}}
+												disabled={isAPIPending}
+												handleClick={(e: any) => handleSaveProgress(e, openProgressDetail)}
 											/>
 										</Box>
 									</Paper>

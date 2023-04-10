@@ -1,32 +1,25 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Avatar,
-	Box,
-	Chip,
-	Grow,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import React, { Fragment, useState } from 'react';
+import { Box, Chip, Grow, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import { SettingsIcon, StrategicGoalIcon } from '../../../config/svg/MyGoalSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';
-import { Skeleton } from '@material-ui/lab';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
-import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { SOProgress } from '../SOProgress';
 import { Enums } from '../../../config/enums';
+import { updateSoProgress } from '../../../action/strategicObjective';
+import { useSnackbar } from 'notistack';
 
 export const SoListing: React.FC<any> = (props: any) => {
-	const { soList, clickSOAttributeClick, userDetail, soPermission, deleteSOAttributeClick } = props;
+	const { soList, clickSOAttributeClick, soPermission, deleteSOAttributeClick, getSoOkrList } = props;
 	const { t } = useTranslation();
-	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
+	const { enqueueSnackbar } = useSnackbar();
+	const dispatch = useDispatch();
 	const [openProgressDetail, setOpenProgressDetail] = useState<any>(null);
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [isAPIPending, setIsAPIPending] = useState<boolean>(false);
 	/**
 		soPermission?.calculationTechnique
 		soPermission?.isCreatorRights
@@ -34,30 +27,51 @@ export const SoListing: React.FC<any> = (props: any) => {
 		soPermission?.isSoVisibilityRights
 	 */
 	const handleOpenProgress = (e: any, selectedItem: any) => {
-		if (e) {
-			e.preventDefault();
-			e.stopPropagation();
+		setOpenProgressDetail(
+			openProgressDetail ? openProgressDetail : { ...selectedItem, updatedScore: selectedItem?.score }
+		);
+		setAnchorEl({ [selectedItem?.soDetailsId]: e.currentTarget });
+	};
+
+	const handleSaveProgress = async (e: any, details: any) => {
+		try {
+			setIsAPIPending(true);
+			const requestParam = `soDetailsId=${details?.soDetailsId}&score=${details?.updatedScore || details?.score}`;
+			const requestPayload = null; // { soDetailsId: details?.soDetailsId, score: details?.updatedScore };
+			const response: any = await dispatch(updateSoProgress(requestPayload, requestParam));
+			if (response && response?.data && response?.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys?.map((item: any) => messageList[item]) : '';
+				enqueueSnackbar(messages || 'Progress updated successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				setAnchorEl(null);
+				setOpenProgressDetail(null);
+				getSoOkrList();
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys?.map((item: any) => messageList[item]) : '';
+				enqueueSnackbar(messages || 'Error occurred while updating progress', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setIsAPIPending(false);
+		} catch (error) {
+			console.error(error);
+			enqueueSnackbar('Error occurred while updating progress', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setIsAPIPending(false);
 		}
-		handleCloseProgressBar(e);
-		setOpenProgressDetail(selectedItem);
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		// showActionProgress(e, selectedItem);
 	};
-	const showActionProgress = (e: any, selectedItem: any) => {
-		// const updatedList = soList.map((item: any) => {
-		// 	if (item.soDetailsId === selectedItem.soDetailsId) {
-		// 		if (item[key]) {
-		// 			item[key] = false;
-		// 		} else {
-		// 			item[key] = true;
-		// 		}
-		// 	}
-		// 	return item;
-		// });
-		setOpenProgressDetail(selectedItem);
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-	};
-	const handleCloseProgressBar = (event: any) => {
+
+	const handleCloseProgressBar = (event: any, type: string) => {
 		if (event) {
 			event.preventDefault();
 			event.stopPropagation();
@@ -66,12 +80,37 @@ export const SoListing: React.FC<any> = (props: any) => {
 		setOpenProgressDetail(null);
 	};
 
+	const handleFieldChange = (value: any) => {
+		const regexp = /^[0-9\\.b]+$/;
+		if (value === '' || regexp.test(value)) {
+			let valueVal = !Boolean(value) ? '' : value;
+			updateSOProgress(valueVal);
+		}
+	};
+	const handleSliderChange = (event: any, newValue: any) => {
+		updateSOProgress(newValue);
+	};
+	const updateSOProgress = (value: any) => {
+		const updatedSoDetail = { ...openProgressDetail };
+		const score = value ? parseFloat(value) : openProgressDetail.score;
+		updatedSoDetail.updatedScore = score;
+		setOpenProgressDetail(updatedSoDetail);
+	};
+	const calculateScorePercent = (score: number) => {
+		return score && score >= 100 ? 100 : score || 0;
+	};
+
 	return (
 		<Box className='so-okr-card-list'>
 			{soList &&
 				soList.length > 0 &&
 				soList.map((item: any) => (
-					<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
+					<Grow
+						key={`SO_Listing_Index_${item?.soDetailsId}`}
+						in={true}
+						style={{ transformOrigin: '0 0 0' }}
+						{...(true ? { timeout: 1500 } : {})}
+					>
 						<Box className='so-okr-card'>
 							<Box className='so-okr-card-top'>
 								<Box className='okr-status-info'>
@@ -96,23 +135,38 @@ export const SoListing: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									{soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique !== Enums.TWO ? (
+									{soPermission?.isSoProgressVisibilityRights &&
+									item?.status !== Enums.GOAL_STATUS_DRAFT &&
+									soPermission?.calculationTechnique !== Enums.TWO ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart'>
 												<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
 											</Box>
 										</Box>
-									) : soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique === Enums.TWO ? (
+									) : soPermission?.isSoProgressVisibilityRights &&
+									  item?.status !== Enums.GOAL_STATUS_DRAFT &&
+									  soPermission?.calculationTechnique === Enums.TWO ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item)}>
-												<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
-												<SOProgress
-													{...props}
-													openProgressDetail={openProgressDetail}
-													anchorEl={anchorEl}
-													openPopper={openProgressDetail ? true : false}
-													handleCloseProgressBar={handleCloseProgressBar}
+												<CircularProgress
+													percentage={calculateScorePercent(item?.score)}
+													colorCode={'#ff0000'}
+													score={calculateScorePercent(item?.score)?.toString()}
 												/>
+												{openProgressDetail && anchorEl && anchorEl[item.soDetailsId] ? (
+													<SOProgress
+														openProgressDetail={openProgressDetail}
+														setOpenProgressDetail={setOpenProgressDetail}
+														anchorEl={anchorEl[item.soDetailsId]}
+														setAnchorEl={setAnchorEl}
+														isAPIPending={isAPIPending}
+														handleSaveProgress={handleSaveProgress}
+														handleCloseProgressBar={handleCloseProgressBar}
+														handleSliderChange={handleSliderChange}
+														handleFieldChange={handleFieldChange}
+														calculateScorePercent={calculateScorePercent}
+													/>
+												) : null}
 											</Box>
 										</Box>
 									) : (
@@ -124,11 +178,6 @@ export const SoListing: React.FC<any> = (props: any) => {
 										<PopperMenu
 											popperClassName={'popper-menu manage-form-popper-menu'}
 											includeKebabMenu={true}
-											//anchorEl={anchorEl}
-											//handleClose={handleClose}
-											//menuClicked={popperMenuClicked}
-											//setPopperMenuClicked={setPopperMenuClicked}
-											{...props}
 											children={
 												<>
 													<ListItem onClick={(event) => deleteSOAttributeClick(event, item)}>

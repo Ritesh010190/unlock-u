@@ -733,6 +733,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				perspectiveTags: selectedSODetail?.perspectiveTags || [],
 				score: selectedSODetail?.score || 0,
 			});
+			// if (selectedSODetail === Enums.GOAL_STATUS_DRAFT) {
+			// }
 			setSODetailsDrawer({ open: true, type: 'Edit' });
 		} catch (error) {
 			console.info(error);
@@ -1001,6 +1003,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									userDetail={userDetail}
 									soPermission={soPermission}
 									deleteSOAttributeClick={deleteSOAttributeClick}
+									getSoOkrList={getSoOkrList}
 								/>
 							) : soList && soList.length === 0 ? (
 								<SoOkrNotCreated />
