@@ -1499,6 +1499,6 @@
 	"backYourMap":"Back to your map",
 	"soDeleteMsg1": "Trying to delete a Strategic Objectives?",
 	"soDeleteMsg2": "All OKRs mapped under it will also be removed/unlinked.",
-	"soTimeFrameDeleteMsg1": "Trying to delete a Strategic Objectives?",
-	"soTimeFrameDeleteMsg2": "All OKRs mapped under it will also be removed/unlinked."
+	"soTimeFrameDeleteMsg1": "Trying to delete a Timeframe?",
+	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted."
 }
