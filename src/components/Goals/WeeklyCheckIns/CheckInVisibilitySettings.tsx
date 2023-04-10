@@ -14,7 +14,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
@@ -146,7 +146,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								<Typography variant='body2' className={`sort-title  asc`} id={'name-sort'}>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>
-											{t('nameLabel')} <SortingIcon />
+											{t('nameLabel')} 
 										</span>
 									</span>
 								</Typography>
@@ -155,7 +155,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								<Typography variant='body2' className={`sort-title asc`} id={'emailid-sort'}>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>
-											{t('emailLabel')} <SortingIcon />
+											{t('emailLabel')} 
 										</span>
 									</span>
 								</Typography>

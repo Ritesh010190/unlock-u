@@ -27,7 +27,7 @@ export class OrgChart {
 			firstDraw: true,
 			svgWidth: 800,
 			svgHeight: '100%',
-			scaleExtent: [0.001, 20],
+			scaleExtent: [0.3, 2],
 			container: 'body',
 			defaultTextFill: '#292929',
 			defaultFont: 'Lato',
