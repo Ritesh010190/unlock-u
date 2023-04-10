@@ -88,8 +88,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isSoDrawerOpen]);
 	useEffect(() => {
-		getSoTimeFrameList();
-		getLandingMissionVisionList();
+		if (soPermissionDetails && soPermissionDetails?.isSoVisibilityRights) {
+			getSoTimeFrameList();
+		}
+		if (soPermissionDetails && soPermissionDetails?.isMissionVissionAdded) {
+			getLandingMissionVisionList();
+		}
 	}, []);
 	useEffect(() => {
 		if (selectedTimeFrame) {
@@ -781,11 +785,15 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						<Link id='back-btn' onClick={handleBackButtonOnClick}>
 							<BackArrow /> {t('back')}
 						</Link>
-						{t('watchingOrgStrategicObj')}
+						{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights
+							? t('watchingOrgStrategicObj')
+							: soPermissionDetails && soPermissionDetails?.isMissionVissionAdded
+							? t('soMessageWithBackButton')
+							: ''}
 					</Typography>
 				</Box>
 				<Box className='so-mv-area pad-container'>
-					{missionVisionDetails && soPermissionDetails && soPermissionDetails?.isSoVisibilityRights && (
+					{missionVisionDetails && soPermissionDetails && soPermissionDetails?.isMissionVissionAdded && (
 						<>
 							{missionVisionDetails?.missionDescription ? (
 								<Box className='so-mv-tile'>
@@ -820,66 +828,75 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						</>
 					)}
 				</Box>
-				<Box className='so-obj-list-head okr-listing-head pad-container'>
-					<Box className='okr-listing-head-left'>
-						<Typography className='sort-obj-title' variant='h2'>
-							{t('strategicObjLabel')}{' '}
-							{selectedTimeFrame && soPermissionDetails && soPermissionDetails?.isSoVisibilityRights && (
-								<>
-									({getMonthDateYear(selectedTimeFrame?.startDate)} - {getMonthDateYear(selectedTimeFrame?.endDate)})
-								</>
+				{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+					<>
+						<Box className='so-obj-list-head okr-listing-head pad-container'>
+							<Box className='okr-listing-head-left'>
+								<Typography className='sort-obj-title' variant='h2'>
+									{t('strategicObjLabel')}{' '}
+									{selectedTimeFrame && (
+										<>
+											({getMonthDateYear(selectedTimeFrame?.startDate)} - {getMonthDateYear(selectedTimeFrame?.endDate)}
+											)
+										</>
+									)}
+								</Typography>
+								{soOkrTimeframeList &&
+								soOkrTimeframeList.length > 1 &&
+								soPermissionDetails &&
+								soPermissionDetails?.isSoVisibilityRights ? (
+									<TimeFrameDropdown
+										{...props}
+										isCalenderVisible={false}
+										soOkrTimeframeList={soOkrTimeframeList}
+										setSelectedTimeFrame={setSelectedTimeFrame}
+										selectedTimeFrame={selectedTimeFrame}
+										showPastTimeFrameLink={showPastTimeFrameLink}
+										handleTimeFrameChange={handleTimeFrameChange}
+										handleTimeFrameDeleteClick={handleTimeFrameDeleteClick}
+										isTimeFrameEdit={false}
+										isTimeFrameDelete={true}
+									/>
+								) : (
+									<></>
+								)}
+							</Box>
+							{soPermissionDetails &&
+							soPermissionDetails?.isSoVisibilityRights &&
+							soPermissionDetails?.isCreatorRights ? (
+								<Box className='okr-listing-head-right'>
+									<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
+										<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
+											<AddIconSvg />
+										</Button>
+									</Tooltip>
+								</Box>
+							) : (
+								<></>
 							)}
-						</Typography>
-						{soOkrTimeframeList &&
-						soOkrTimeframeList.length > 1 &&
-						soPermissionDetails &&
-						soPermissionDetails?.isSoVisibilityRights ? (
-							<TimeFrameDropdown
-								{...props}
-								isCalenderVisible={false}
-								soOkrTimeframeList={soOkrTimeframeList}
-								setSelectedTimeFrame={setSelectedTimeFrame}
-								selectedTimeFrame={selectedTimeFrame}
-								showPastTimeFrameLink={showPastTimeFrameLink}
-								handleTimeFrameChange={handleTimeFrameChange}
-								handleTimeFrameDeleteClick={handleTimeFrameDeleteClick}
-								isTimeFrameEdit={false}
-								isTimeFrameDelete={true}
-							/>
-						) : (
-							<></>
-						)}
-					</Box>
-					{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights && soPermissionDetails?.isCreatorRights ? (
-						<Box className='okr-listing-head-right'>
-							<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
-								<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
-									<AddIconSvg />
-								</Button>
-							</Tooltip>
 						</Box>
-					) : (
-						<></>
-					)}
-				</Box>
-				<Box className='so-obj-listing pad-container'>
-					{soList && soList.length && soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
-						<SoListing
-							{...props}
-							soList={soList}
-							clickSOAttributeClick={clickSOAttributeClick}
-							userDetail={userDetail}
-							soPermission={soPermission}
-							deleteSOAttributeClick={deleteSOAttributeClick}
-						/>
-					) : soList && soList.length === 0 ? (
-						<SoOkrNotCreated />
-					) : (
-						<Box className='loading-center-global'>
-							<Typography>Loading...</Typography>
+						<Box className='so-obj-listing pad-container'>
+							{soList && soList.length && soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+								<SoListing
+									{...props}
+									soList={soList}
+									clickSOAttributeClick={clickSOAttributeClick}
+									userDetail={userDetail}
+									soPermission={soPermission}
+									deleteSOAttributeClick={deleteSOAttributeClick}
+								/>
+							) : soList && soList.length === 0 ? (
+								<SoOkrNotCreated />
+							) : (
+								<Box className='loading-center-global'>
+									<Typography>Loading...</Typography>
+								</Box>
+							)}
 						</Box>
-					)}
-				</Box>
+					</>
+				) : (
+					<></>
+				)}
 				{soDetailsDrawer && soDetailsDrawer.open ? (
 					<MainDrawer
 						open={soDetailsDrawer?.open || false}

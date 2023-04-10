@@ -7,10 +7,12 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { useSelector } from 'react-redux';
 
 export const SoListing: React.FC<any> = (props: any) => {
 	const { soList, clickSOAttributeClick, userDetail, soPermission, deleteSOAttributeClick } = props;
 	const { t } = useTranslation();
+	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 	/**
 		soPermission?.calculationTechnique
 		soPermission?.isCreatorRights

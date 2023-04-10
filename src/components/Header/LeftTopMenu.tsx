@@ -255,6 +255,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<StrategicObjIcon />
 											<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
 										</ListItem>
+									) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+										<ListItem
+											className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+											onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
+										>
+											<StrategicObjIcon />
+											<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
+										</ListItem>
 									) : (
 										<></>
 									)}
