@@ -18,6 +18,7 @@ import { parentTeamIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { CycleDropdown } from '../../Common/CycleDropdown';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
@@ -25,6 +26,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import OkrNature from '../../Common/OkrNature';
 import { SearchField } from '../../Common/SearchField';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import NouserImg from '../../../images/search-placeholder.svg';
 
 export const SOObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -598,7 +600,11 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 							<Typography>{t('loading')}</Typography>
 						</Box>
 					) : myGoalList && myGoalList.length === 0 ? (
-						<NoSearchRecord />
+						!isLinkingTab ? (
+							<NoRecord noRecordMessage={t('NoRecord')} subHead={' '} noImg={NouserImg} />
+						) : (
+							<NoRecord noRecordMessage={t('linkSoHead')} subHead={t('linkSoSubHead')} />
+						)
 					) : (
 						<></>
 					)}

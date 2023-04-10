@@ -1294,6 +1294,29 @@ export const OkrListing: React.FC<any> = (props) => {
 															/>
 														</Box>
 													</Box>
+												) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+													<Box
+														className='create-align-card so-obj-crd'
+														onClick={(e) => {
+															dispatch(currentDashboardTabForSO(true));
+														}}
+													>
+														<Box className='card-left'>
+															<StrategicObjColorIcon />
+															<Box>
+																<Typography variant='h2'>{t('missionVisionLabel')}</Typography>
+																<Typography>{t('cardMissionSubHead')}</Typography>
+															</Box>
+														</Box>
+														<Box className='card-right'>
+															<OKRButton
+																title={t('missionVisionLabel')}
+																className='add-btn-white'
+																id='create-new-so'
+																icon={<BigBackArrowIcon />}
+															/>
+														</Box>
+													</Box>
 												) : (
 													<></>
 												)}
