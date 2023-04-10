@@ -528,6 +528,9 @@
 								.recog-post-comment-list {
 									margin-bottom: 10px;
 									@include flex;
+									.recog-user-info {
+										margin-top: 5px;
+									}
 									.recog-post-box {
 										border: none;
 										.recog-post-box-inner {
