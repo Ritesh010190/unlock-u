@@ -85,7 +85,7 @@ const CustomNodeContent = (props: any) => {
 				return (
 					<Box
 						className={`kr-list-item ${
-							(props.data.type === 2 || props.data.type === 4) &&
+							(props.data.type === 2 || props.data.type === 4 || props.data.type === 3) &&
 							props.activeKrId &&
 							props.activeKrId.includes(krData.id)
 								? 'active'
