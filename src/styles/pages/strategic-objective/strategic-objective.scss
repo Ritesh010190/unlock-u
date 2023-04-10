@@ -56,6 +56,12 @@
 			-ms-grid-columns: repeat(auto-fill, minmax(400px, 1fr));
 			grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
 			grid-gap: 20px;
+			@media screen and (max-width: 1400px) {
+				grid-template-columns: repeat(300, 1fr);
+			}
+			@media screen and (max-width: 1600px) {
+				grid-template-columns: repeat(350, 1fr);
+			}
 			.so-okr-card {
 				margin-top: 10px;
 				min-height: 150px;
