@@ -18,6 +18,7 @@ import {
 	createSo,
 	getSOLinkedOKRList,
 	deleteSo,
+	deleteSoTimeFrame,
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
@@ -604,16 +605,21 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				const requestParam = `soDetailsId=${soDetailsId}`;
 				const response: any = await dispatch(getSOLinkedOKRList(requestParam));
 				if (response && response?.data && response.status === Enums.STATUS_SUCCESS) {
+					// debugger;
 					const { entity } = response?.data || {};
 					const { getSoKr, getSoOkr } = entity || {};
 					console.log('getSOLinkedOKRListDetails ===> ', getSoKr, getSoOkr);
 				}
 				setShowDrawerLoader(false);
 			} else {
-				enqueueSnackbar('Error occurred while fetching linked objective', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				// setObjectiveListMyTab([]);
+				// setObjectiveListPeopleTab([]);
+
+				// enqueueSnackbar('Error occurred while fetching linked objective', {
+				// 	variant: 'error',
+				// 	autoHideDuration: 3000,
+				// });
+				setShowDrawerLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
@@ -682,7 +688,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		if (deleteModalProps?.details && deleteModalProps?.details?.soTimeframeId) {
 			setLoader(true);
 			const requestParam = `soTimeframeId=${deleteModalProps?.details?.soTimeframeId}`;
-			const response: any = null; // await dispatch(deleteTimeFrame(requestParam));
+			const response: any = await dispatch(deleteSoTimeFrame(requestParam));
 
 			if (response && response?.data && response.data.status === Enums.STATUS_SUCCESS) {
 				const { messageList } = response.data;
@@ -737,6 +743,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 	};
 
+	console.log('Objective List', objectiveListMyTab, objectiveListPeopleTab);
 	return (
 		<>
 			{loader && (
