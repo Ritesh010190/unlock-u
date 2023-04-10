@@ -1496,5 +1496,7 @@
 	"deleteTimeFrame":"Delete Timeframe",
 	"pendingTargetDistributionMsg":"Please distribute the pending target of this contributor among others or delete it from list",
 	"strategicObjAttributesLabel":"Strategic Objectives Attributes",
-	"backYourMap":"Back to your map"
+	"backYourMap":"Back to your map",
+	"soDeleteMainHead":"Trying to delete a Strategic Objectives?",
+	"soDeleteMainSubHead":"All OKRs mapped under it will also be removed/unlinked."
 }
