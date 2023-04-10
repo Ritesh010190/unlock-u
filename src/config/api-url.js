@@ -429,6 +429,7 @@ export const GET_SO_LINKED_OKR_LIST = `${OkrManagement}/StrategicObjective/Linke
 export const DELETE_SO_TIME_FRAME = `${OkrManagement}/StrategicObjective/soTimeframe`;
 export const GET_ALL_SO_PERMISSION = `${UserManagement}/StrategicObjective/AdminSoPermission`;
 export const GET_CYCLE_DETAIL_FOR_SO = `${UserManagement}/StrategicObjective/gettimeframecycle`;
+export const UPDATE_SO_PROGRESS = `${OkrManagement}/StrategicObjective/ScoreManual`;
 
 /**
  * Landing Mission Vision

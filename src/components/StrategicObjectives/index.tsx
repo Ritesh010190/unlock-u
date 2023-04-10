@@ -548,6 +548,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					: '',
 				status: saveType === 'draft' ? Enums.ONE : Enums.TWO,
 				soName: soAttributeDetails?.strategicObjectiveName || '',
+				score: soAttributeDetails?.score || 0,
 				soPerspectiveMappingRequests: [...soPerspectiveMappingRequests],
 				soGoalMappingRequests: [...getGoalMappingList(okrList, 'OKR'), ...getGoalMappingList(krList, 'KR')],
 			};
@@ -731,6 +732,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				timeFrameStartDate: startDate || '',
 				timeFrameEndDate: endDate || '',
 				perspectiveTags: selectedSODetail?.perspectiveTags || [],
+				score: selectedSODetail?.score || 0,
 			});
 			setSODetailsDrawer({ open: true, type: 'Edit' });
 		} catch (error) {
