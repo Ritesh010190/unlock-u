@@ -132,7 +132,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [soObjCreateTabSelected]);
 	useEffect(() => {
-		// setEditableSoLinkedDetails({ getSoKr: getSoKr ? getSoKr : [], getSoOkr: getSoOkr ? getSoOkr : [] });
 		if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
 			if (editableSoLinkedDetails && editableSoLinkedDetails?.getSoOkr && editableSoLinkedDetails?.linkedKrResponses) {
 				const { getSoOkr, linkedKrResponses } = editableSoLinkedDetails;
@@ -173,7 +172,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				? formatFeedbackDate(soAttributeDetails.timeFrameEndDate)
 				: '';
 			if (soStartDate && soEndDate) {
-				const requestParam = `StartDate=${soStartDate}&EndDate=${soEndDate}&EmployeeId=${userDetail?.employeeId || 0}`;
+				const requestParam = { startDate: soStartDate, endDate: soEndDate };
 				const response: any = await dispatch(getCycleDetailForSo(requestParam));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
