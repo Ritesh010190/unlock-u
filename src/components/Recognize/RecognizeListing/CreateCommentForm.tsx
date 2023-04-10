@@ -118,10 +118,11 @@ export const CreateCommentForm = (props: any) => {
 			{!showEditor && (
 				<>
 					<TextField
-						id='cfr-add-field'
+						id='add-comment-field'
+						className='add-comment-field'
 						value={''}
 						fullWidth
-						placeholder={''}
+						placeholder={t('praiseCommentPlaceholder')}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>

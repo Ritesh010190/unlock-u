@@ -531,6 +531,13 @@
 									.recog-user-info {
 										margin-top: 5px;
 									}
+									.add-comment-field {
+										svg {
+											path {
+												fill: $color-primary1;
+											}
+										}
+									}
 									.recog-post-box {
 										border: none;
 										.recog-post-box-inner {
