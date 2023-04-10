@@ -1271,7 +1271,12 @@ export const OkrListing: React.FC<any> = (props) => {
 											</>
 										) : (
 											<Box className='create-align-link-area'>
-												<Box className='create-align-card so-obj-crd'>
+												<Box
+													className='create-align-card so-obj-crd'
+													onClick={(e) => {
+														dispatch(currentDashboardTabForSO(true));
+													}}
+												>
 													<Box className='card-left'>
 														<StrategicObjColorIcon />
 														<Box>
@@ -2213,7 +2218,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && (
+			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && !dashboardCurrentTabForSO && (
 				<>
 					<Box className='back-to-main cycle-back'>
 						<Typography variant='body2'>

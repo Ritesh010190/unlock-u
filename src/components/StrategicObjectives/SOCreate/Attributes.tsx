@@ -36,7 +36,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 			<Box className='drawer-input-field helperText-bottom drawer-date-field'>
 				<FormLabel id='set-a-duration' component='legend'>
 					<CalendarIcon />
-					{t('timeframeLabel')}
+					{t('timeframeLabel')} <span className='asterisk'>*</span>
 				</FormLabel>
 				{soDetailsDrawer && soOkrTimeframeList && soOkrTimeframeList.length ? (
 					<TimeFrameDropdown
@@ -89,7 +89,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 							label={
 								<Fragment>
 									<StrategicObjIcon />
-									{t('strategicObjNameLabel')}
+									{t('strategicObjNameLabel')} <span className='asterisk'>*</span>
 								</Fragment>
 							}
 							placeholder={t('strategicObjPlaceholder')}
@@ -105,7 +105,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 					<Box className='drawer-input-field '>
 						<FormLabel id='perspective-so' component='legend'>
 							<PerspectiveSOIcon />
-							{t('perspectiveSO')}
+							{t('perspectiveSO')} <span className='asterisk'>*</span>
 						</FormLabel>
 						<FormGroup aria-label='position' row className='checkbox-btn-style'>
 							{perspectiveList && perspectiveList.length ? (
