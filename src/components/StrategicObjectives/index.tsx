@@ -73,6 +73,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [isDetailsEdited, setIsDetailsEdited] = useState<boolean>(false);
 	const [editableSoLinkedDetails, setEditableSoLinkedDetails] = useState<any>(null);
 	const [cycleDetail, setCycleDetail] = useState<any>(null);
+	const [linkedKREdit, seLinkedKREdit] = useState<any>(null);
 
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
@@ -157,6 +158,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					}
 				});
 			}
+			seLinkedKREdit(krList && krList.length ? krList : []);
 			setObjectiveListMyTab([...myLinkedObjList]);
 			setObjectiveListPeopleTab([...peopleLinkedObjList]);
 		} catch (error) {
@@ -267,6 +269,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			const response: any = await dispatch(searchObjectiveForSO(requestPayload));
 			if (response && response?.data && response?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response.data;
+
 				const updatedEntityList =
 					entityList && entityList.length
 						? entityList.map((item: any) => ({
@@ -274,23 +277,52 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								customDetails: { cycleId: requestPayload?.cycleId || 0, employeeId: requestPayload?.employeeId || 0 },
 						  }))
 						: [];
+
 				if (selectedTabName === 'MyTab') {
 					if (objectiveListMyTab && objectiveListMyTab.length) {
 						const updatedObjList = removeDuplicateObjective(objectiveListMyTab, updatedEntityList);
-						setObjectiveListMyTab([...updatedObjList]);
+						let updatedListForEdit = updatedObjList;
+						if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+							if (linkedKREdit && linkedKREdit.length) {
+								updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+							}
+						}
+						setObjectiveListMyTab([...updatedListForEdit]);
 					} else {
-						updatedEntityList && updatedEntityList.length
-							? setObjectiveListMyTab([...updatedEntityList])
-							: setObjectiveListMyTab([]);
+						if (updatedEntityList && updatedEntityList.length) {
+							let updatedListForEdit = updatedEntityList;
+							if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+								if (linkedKREdit && linkedKREdit.length) {
+									updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+								}
+							}
+							setObjectiveListMyTab([...updatedListForEdit]);
+						} else {
+							setObjectiveListMyTab([]);
+						}
 					}
 				} else {
 					if (objectiveListPeopleTab && objectiveListPeopleTab.length) {
 						const updatedObjList = removeDuplicateObjective(objectiveListPeopleTab, updatedEntityList);
-						setObjectiveListPeopleTab([...updatedObjList]);
+						let updatedListForEdit = updatedObjList;
+						if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+							if (linkedKREdit && linkedKREdit.length) {
+								updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+							}
+						}
+						setObjectiveListPeopleTab([...updatedListForEdit]);
 					} else {
-						updatedEntityList && updatedEntityList.length
-							? setObjectiveListPeopleTab([...updatedEntityList])
-							: setObjectiveListPeopleTab([]);
+						if (updatedEntityList && updatedEntityList.length) {
+							let updatedListForEdit = updatedEntityList;
+							if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+								if (linkedKREdit && linkedKREdit.length) {
+									updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+								}
+							}
+							setObjectiveListPeopleTab([...updatedListForEdit]);
+						} else {
+							setObjectiveListPeopleTab([]);
+						}
 					}
 				}
 			} else {
@@ -300,6 +332,39 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		} catch (error) {
 			console.error(error);
 		}
+	};
+	const linkedAlreadyLinkKR = (completeList: any, linkedKRDetail: any) => {
+		let mappedKR: any = [];
+		const updatedCompleteList = [...completeList].map((objItem: any) => {
+			const item = { ...objItem };
+			if (item.linkedKrResponses && item.linkedKrResponses.length && linkedKRDetail && linkedKRDetail.length) {
+				item.linkedKrResponses = item.linkedKrResponses.map((rec: any) => {
+					const isExist = [...linkedKRDetail].find((itm: any) => itm.goalkeyId === rec.goalkeyId);
+					if (isExist) {
+						rec.isSelected = true;
+						mappedKR.push({ ...isExist });
+					}
+					return rec;
+				});
+			}
+			return item;
+		});
+		const pendingKR = removeDuplicateKR(linkedKRDetail, mappedKR);
+		seLinkedKREdit([...pendingKR]);
+
+		return updatedCompleteList;
+	};
+	const removeDuplicateKR = (currentList: any, newList: any) => {
+		const arrayUniqueByKey: any = [];
+		currentList.forEach((krItem: any) => {
+			const item = { ...krItem };
+			const isExist = newList.find((rec: any) => rec.goalkeyId === item.goalkeyId);
+			if (!isExist) {
+				arrayUniqueByKey.push({ ...item });
+			}
+		});
+
+		return [...arrayUniqueByKey];
 	};
 	const removeDuplicateObjective = (currentList: any, newList: any) => {
 		const key = 'goalObjectiveId';
@@ -327,7 +392,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const getObjectiveListBasedOnCycleChange = (selectedCycleDetail: any, tabName: string) => {
 		try {
-			console.log('getObjectiveListBasedOnCycleChange ===> ', tabName);
+			// console.log('getObjectiveListBasedOnCycleChange ===> ', tabName);
 			setShowDrawerLoader(true);
 			const requestPayload = {
 				employeeId: userDetail?.employeeId || 0,
@@ -352,7 +417,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setSODetailsDrawer({ open: true, type: 'Add' });
 	};
 	const handleDrawerClose = (event: any, actionType: string) => {
-		console.log('handleDrawerClose ===> ', actionType);
+		// console.log('handleDrawerClose ===> ', actionType);
 		event.preventDefault();
 		event.stopPropagation();
 		if (actionType === 'save') {
@@ -592,7 +657,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			}
 			setShowDrawerLoader(false);
 		} catch (error) {
-			console.log(error);
+			console.error(error);
 			setShowDrawerLoader(false);
 		}
 	};
@@ -861,7 +926,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			console.log('handleTimeFrameEditClick ===> ', selectedTimeFrameDetail);
+			// console.log('handleTimeFrameEditClick ===> ', selectedTimeFrameDetail);
 		} catch (error) {
 			console.info(error);
 		}
@@ -870,7 +935,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			console.log('handleTimeFrameDeleteClick ===> ', selectedTimeFrameDetail);
+			// console.log('handleTimeFrameDeleteClick ===> ', selectedTimeFrameDetail);
 			if (selectedTimeFrameDetail?.soTimeframeId) {
 				setDeleteModalProps({
 					open: true,

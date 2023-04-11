@@ -29,7 +29,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 
-	console.log('soAttributeDetails ===> ', soAttributeDetails, perspectiveList);
+	// console.log('soAttributeDetails ===> ', soAttributeDetails, perspectiveList);
 
 	return (
 		<Box className='so-attributes'>
