@@ -1487,8 +1487,8 @@
 	"createTimeframe":"Create Timeframe",
 	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
-	"switchToLink":"Switch to Link",
-	"switchToUnLink":"Switch to UnLink",
+	"switchToLink":"Link",
+	"switchToUnLink":"Unlink",
 	"linkSoHead":"Search and Link your or Colleagues OKRs",
 	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives",
 	"missionLabel":"Mission",
@@ -1505,5 +1505,6 @@
 	"soDeleteMsg1": "Trying to delete a Strategic Objectives?",
 	"soDeleteMsg2": "All OKRs mapped under it will also be removed/unlinked.",
 	"soTimeFrameDeleteMsg1": "Trying to delete a Timeframe?",
-	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted."
+	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
+	"timeFrameChange": "Are you sure you want to change timeframe?"
 }

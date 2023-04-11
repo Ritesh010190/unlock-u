@@ -135,22 +135,18 @@ export const SoListing: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									{soPermission?.isSoProgressVisibilityRights &&
-									item?.status !== Enums.GOAL_STATUS_DRAFT &&
-									soPermission?.calculationTechnique !== Enums.TWO ? (
+									{soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique !== Enums.TWO ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart'>
-												<CircularProgress percentage={item?.score} colorCode={'#ff0000'} score={item?.score} />
+												<CircularProgress percentage={item?.score} colorCode={item?.progressCode} score={item?.score} />
 											</Box>
 										</Box>
-									) : soPermission?.isSoProgressVisibilityRights &&
-									  item?.status !== Enums.GOAL_STATUS_DRAFT &&
-									  soPermission?.calculationTechnique === Enums.TWO ? (
+									) : soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique === Enums.TWO ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item)}>
 												<CircularProgress
 													percentage={calculateScorePercent(item?.score)}
-													colorCode={'#ff0000'}
+													colorCode={item?.progressCode}
 													score={calculateScorePercent(item?.score)?.toString()}
 												/>
 												{openProgressDetail && anchorEl && anchorEl[item.soDetailsId] ? (

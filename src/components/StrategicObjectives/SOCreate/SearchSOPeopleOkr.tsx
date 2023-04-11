@@ -220,7 +220,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 					<Box className='drawer-input-field '>
 						<GlobalSearch
 							{...props}
-							module={'peopleSearch'}
+							module={'myGoal'}
 							customClass={'user-quick-search-type2'}
 							placeHolderText={t('srcUser')}
 							customId={'import-user-src'}
