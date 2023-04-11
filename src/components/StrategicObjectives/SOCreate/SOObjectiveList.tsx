@@ -326,7 +326,13 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																<Box className='link-toggle'>
 																	<Tooltip
 																		arrow
-																		title={Boolean(kr?.isSelected) ? t('switchToUnLink') : t('switchToLink')}
+																		title={
+																			isLinkingTab
+																				? ''
+																				: Boolean(kr?.isSelected)
+																				? t('switchToUnLink')
+																				: t('switchToLink')
+																		}
 																	>
 																		<FormControlLabel
 																			control={
@@ -335,6 +341,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																					onChange={(event: any) =>
 																						handleObjectiveKRLinkingChange(event, 'KR', obj, kr)
 																					}
+																					disabled={isLinkingTab}
 																				/>
 																			}
 																			label={''}
