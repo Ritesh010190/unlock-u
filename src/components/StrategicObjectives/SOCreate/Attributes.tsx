@@ -86,7 +86,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 					<Box className='drawer-input-field '>
 						<TextField
 							fullWidth
-							className='helperText-bottom'
+							className='helperText-bottom so-name-obj'
 							label={
 								<Fragment>
 									<StrategicObjIcon />
