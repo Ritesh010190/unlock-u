@@ -120,13 +120,28 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (soObjCreateTabSelected === 1) {
 			setShowDrawerLoader(true);
+			let currentQuarterDetails: any = {};
+			if (cycleDetail && cycleDetail.cycleDetails && cycleDetail.cycleDetails.length) {
+				cycleDetail.cycleDetails.forEach((cycleDetails: any) => {
+					currentQuarterDetails = cycleDetails.quarterDetails.find((item: any) => item.organisationCycleId === cycleId);
+					if (currentQuarterDetails) {
+						currentQuarterDetails = { ...currentQuarterDetails, year: cycleDetails?.year };
+					} else {
+						const defaultCycle =
+							cycleDetails?.quarterDetails && cycleDetails.quarterDetails.length > 0
+								? cycleDetails.quarterDetails[0]
+								: {};
+						currentQuarterDetails = defaultCycle ? { ...defaultCycle, year: cycleDetails?.year } : {};
+					}
+				});
+			}
 			const requestPayload = {
 				employeeId: userDetail?.employeeId || 0,
 				soStartDate: soAttributeDetails.timeFrameStartDate
 					? formatFeedbackDate(soAttributeDetails.timeFrameStartDate)
 					: '',
 				soEndDate: soAttributeDetails.timeFrameEndDate ? formatFeedbackDate(soAttributeDetails.timeFrameEndDate) : '',
-				cycleId: cycleId || 0,
+				cycleId: currentQuarterDetails?.organisationCycleId || cycleId || 0,
 			};
 			getObjectiveList(requestPayload, 'MyTab');
 		}

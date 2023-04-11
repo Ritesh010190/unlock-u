@@ -24,22 +24,23 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (cycleDetail && cycleDetail.cycleDetails && cycleDetail.cycleDetails.length) {
+			let currentQuarterDetails = {};
 			cycleDetail.cycleDetails.forEach((cycleDetails: any) => {
-				const currentQuarterDetails = cycleDetails.quarterDetails.find(
-					(item: any) => item.organisationCycleId === cycleId
-				);
+				currentQuarterDetails = cycleDetails.quarterDetails.find((item: any) => item.organisationCycleId === cycleId);
 				if (currentQuarterDetails) {
-					setSelectedCycleDetails({ ...currentQuarterDetails, year: cycleDetails?.year });
-					setIsCurrentCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
+					currentQuarterDetails = { ...currentQuarterDetails, year: cycleDetails?.year };
 				} else {
 					const defaultCycle =
 						cycleDetails?.quarterDetails && cycleDetails.quarterDetails.length > 0
 							? cycleDetails.quarterDetails[0]
 							: {};
-					setSelectedCycleDetails({ ...defaultCycle, year: cycleDetails?.year });
-					setIsCurrentCycle({ ...defaultCycle, year: cycleDetails?.year });
+					currentQuarterDetails = defaultCycle ? { ...defaultCycle, year: cycleDetails?.year } : {};
 				}
 			});
+			if (currentQuarterDetails) {
+				setSelectedCycleDetails({ ...currentQuarterDetails });
+				setIsCurrentCycle({ ...currentQuarterDetails });
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
