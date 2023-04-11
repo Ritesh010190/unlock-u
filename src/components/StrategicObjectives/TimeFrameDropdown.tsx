@@ -89,7 +89,10 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															key={`key-past-${item.soTimeframeId}`}
 															id={`time-frame-past-${item.soTimeframeId}`}
 															className={
-																selectedTimeFrame && selectedTimeFrame?.soTimeframeId === item.soTimeframeId
+																(!isCalenderVisible &&
+																	selectedTimeFrame &&
+																	selectedTimeFrame?.soTimeframeId === item.soTimeframeId) ||
+																(isCalenderVisible && soAttributeDetails?.soTimeframeId === item.soTimeframeId)
 																	? 'active'
 																	: ''
 															}
@@ -201,7 +204,10 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															key={`key-past-${item.soTimeframeId}`}
 															id={`time-frame-past-${item.soTimeframeId}`}
 															className={
-																selectedTimeFrame && selectedTimeFrame?.soTimeframeId === item.soTimeframeId
+																(!isCalenderVisible &&
+																	selectedTimeFrame &&
+																	selectedTimeFrame?.soTimeframeId === item.soTimeframeId) ||
+																(isCalenderVisible && soAttributeDetails?.soTimeframeId === item.soTimeframeId)
 																	? 'active'
 																	: ''
 															}
