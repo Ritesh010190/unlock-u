@@ -118,11 +118,15 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 				<Box className='drawer-input-field'>
 					{myGoalList && myGoalList.length ? (
 						<Box className='department-content'>
-							<Box className='department-title'>
-								<Typography variant='h6'>
-									<Typography component={'span'}>{`Objectives(${myGoalList.length})`}</Typography>
-								</Typography>
-							</Box>
+							{isLinkingTab ? (
+								<Box className='department-title'>
+									<Typography variant='h6'>
+										<Typography component={'span'}>{`Objectives(${myGoalList.length})`}</Typography>
+									</Typography>
+								</Box>
+							) : (
+								<></>
+							)}
 							{myGoalList.map((obj: any) => (
 								<Box className={`import-okr-list import-myokr-list ${obj.expand ? 'expanded-okr' : ''}`}>
 									<Box className='okr-status-info'>
