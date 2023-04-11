@@ -607,7 +607,13 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 						!isLinkingTab ? (
 							<NoRecord noRecordMessage={t('NoRecord')} subHead={' '} noImg={NouserImg} />
 						) : (
-							<NoRecord noRecordMessage={t('linkSoHead')} subHead={t('linkSoSubHead')} />
+							<>
+								{myGoalKRList && myGoalKRList.length === 0 ? (
+									<NoRecord noRecordMessage={t('linkSoHead')} subHead={t('linkSoSubHead')} />
+								) : (
+									<></>
+								)}
+							</>
 						)
 					) : (
 						<></>
