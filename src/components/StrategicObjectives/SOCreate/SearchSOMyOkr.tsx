@@ -31,6 +31,13 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 				if (currentQuarterDetails) {
 					setSelectedCycleDetails({ ...currentQuarterDetails, year: cycleDetails?.year });
 					setIsCurrentCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
+				} else {
+					const defaultCycle =
+						cycleDetails?.quarterDetails && cycleDetails.quarterDetails.length > 0
+							? cycleDetails.quarterDetails[0]
+							: {};
+					setSelectedCycleDetails({ ...defaultCycle, year: cycleDetails?.year });
+					setIsCurrentCycle({ ...defaultCycle, year: cycleDetails?.year });
 				}
 			});
 		}
