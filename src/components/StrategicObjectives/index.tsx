@@ -66,7 +66,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [soDetailsDrawer, setSODetailsDrawer] = useState<any>({ open: false, type: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [soAttributeDetails, setSOAttributeDetails] = useState<any>({ ...staticFormDetails });
-	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 	const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 	const [objectiveListMyTab, setObjectiveListMyTab] = useState<any>(null);
 	const [objectiveListPeopleTab, setObjectiveListPeopleTab] = useState<any>(null);
@@ -174,7 +174,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				? formatFeedbackDate(soAttributeDetails.timeFrameEndDate)
 				: '';
 			if (soStartDate && soEndDate) {
-				const requestParam = { startDate: soStartDate, endDate: soEndDate };
+				const requestParam = { timeFrameStartDate: soStartDate, timeFrameEndDate: soEndDate };
 				const response: any = await dispatch(getCycleDetailForSo(requestParam));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
@@ -448,14 +448,22 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				setSearchSoTabSelected(0);
 			}
 		} else if (soDetailsDrawer.type === 'Edit') {
-			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
-			if ((okrList && okrList.length) || (krList && krList.length)) {
-				callStrategicObjectives(okrList, krList, 'update');
+			const nextTabValue: any =
+				soObjCreateTabSelected === 0 ? 1 : soObjCreateTabSelected === 1 ? 2 : soObjCreateTabSelected;
+			nextTabValue === 1 && setShowDrawerLoader(true);
+			if (soObjCreateTabSelected === 2) {
+				const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
+				if ((okrList && okrList.length) || (krList && krList.length)) {
+					callStrategicObjectives(okrList, krList, 'update');
+				} else {
+					enqueueSnackbar('Please link atleast one objective or key result', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
 			} else {
-				enqueueSnackbar('Please link atleast one objective or key result', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				setSoObjCreateTabSelected(nextTabValue);
+				setSearchSoTabSelected(0);
 			}
 		}
 	};
@@ -555,12 +563,24 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		return selectedKRList;
 	};
 	const handleDraftClick = () => {
-		const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
-		callStrategicObjectives(okrList, krList, 'draft');
+		if (soDetailsDrawer.type === 'Edit') {
+			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
+			if ((okrList && okrList.length) || (krList && krList.length)) {
+				callStrategicObjectives(okrList, krList, 'update');
+			} else {
+				enqueueSnackbar('Please link atleast one objective or key result', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		} else {
+			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
+			callStrategicObjectives(okrList, krList, 'draft');
+		}
 	};
 	const handleCancelClick = () => {
 		if (isDetailsEdited) {
-			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'unSaved' });
 		} else {
 			hideResetAndAttributeDrawer();
 		}
@@ -578,8 +598,24 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		try {
 			e.preventDefault();
 			if (type === 1) {
-				hideResetAndAttributeDrawer();
-				setModalProps({ open: false, message: '', details: '' });
+				if (modalProps?.type === 'unSaved') {
+					hideResetAndAttributeDrawer();
+					setModalProps({ open: false, message: '', details: '', type: '' });
+				} else if (modalProps?.type === 'timeFrameChange') {
+					const { range, startDate, endDate, soTimeframeId } = modalProps?.details;
+					range && setSelectedDateRange(range);
+					setSOAttributeDetails({
+						...soAttributeDetails,
+						timeFrameStartDate: startDate,
+						timeFrameEndDate: endDate,
+						soTimeframeId: soTimeframeId || 0,
+					});
+
+					setObjectiveListMyTab([]);
+					setObjectiveListPeopleTab([]);
+
+					setModalProps({ open: false, message: '', details: '', type: '' });
+				}
 			} else {
 				setModalProps({ open: false, message: '', details: '' });
 			}
@@ -662,23 +698,54 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleTimeFrameSelection = (range: any, start: any, end: any) => {
-		range && setSelectedDateRange(range);
 		if (start && end) {
-			setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
+			if (soAttributeDetails?.timeFrameStartDate && soAttributeDetails?.timeFrameEndDate) {
+				const details = {
+					range: range,
+					startDate: start,
+					endDate: end,
+					soTimeframeId: 0,
+				};
+				setModalProps({
+					open: true,
+					message: `${t('timeFrameChange')}<br /> ${t('soDeleteMsg2')}`,
+					details: details,
+					type: 'timeFrameChange',
+				});
+			} else {
+				range && setSelectedDateRange(range);
+				setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
+			}
 		}
 		setIsDetailsEdited(true);
 	};
 	const handleTimeFrameChangeFromDrawer = (item: any, event: any) => {
 		const { startDate, endDate, soTimeframeId } = item;
 		if (startDate && endDate) {
-			const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
-			range && setSelectedDateRange(range);
-			setSOAttributeDetails({
-				...soAttributeDetails,
-				timeFrameStartDate: startDate,
-				timeFrameEndDate: endDate,
-				soTimeframeId: soTimeframeId || 0,
-			});
+			if (soAttributeDetails?.timeFrameStartDate && soAttributeDetails?.timeFrameEndDate) {
+				const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
+				const details = {
+					range: range,
+					startDate: startDate,
+					endDate: endDate,
+					soTimeframeId: soTimeframeId | 0,
+				};
+				setModalProps({
+					open: true,
+					message: `${t('timeFrameChange')}<br /> ${t('soDeleteMsg2')}`,
+					details: details,
+					type: 'timeFrameChange',
+				});
+			} else {
+				const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
+				range && setSelectedDateRange(range);
+				setSOAttributeDetails({
+					...soAttributeDetails,
+					timeFrameStartDate: startDate,
+					timeFrameEndDate: endDate,
+					soTimeframeId: soTimeframeId || 0,
+				});
+			}
 		}
 		setIsDetailsEdited(true);
 	};
@@ -1135,11 +1202,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						isSaveButtonDisabled={
 							soDetailsDrawer?.type === 'Add' ? checkAttributesValidation('save') : checkAttributesValidation('update')
 						}
-						saveButtonText={soObjCreateTabSelected !== 2 && soDetailsDrawer?.type === 'Add' ? 'Next' : 'Submit SO'}
-						isSaveDraft={soDetailsDrawer?.type === 'Add'}
+						saveButtonText={soObjCreateTabSelected !== 2 ? 'Next' : 'Submit'}
+						isSaveDraft={soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit' ? false : true}
 						isDraftButtonDisabled={checkAttributesValidation('draft')}
-						draftButtonText={'Save as Draft'}
-						isShowSeparator={soDetailsDrawer?.type === 'Add' ? true : false}
+						draftButtonText={soDetailsDrawer?.type === 'Add' ? 'Save as Draft' : 'Save SO'}
+						isShowSeparator={soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit' ? false : true}
 						separatorContent={'or'}
 						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
