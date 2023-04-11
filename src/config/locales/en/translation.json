@@ -1505,5 +1505,6 @@
 	"soDeleteMsg1": "Trying to delete a Strategic Objectives?",
 	"soDeleteMsg2": "All OKRs mapped under it will also be removed/unlinked.",
 	"soTimeFrameDeleteMsg1": "Trying to delete a Timeframe?",
-	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted."
+	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
+	"timeFrameChange": "Are you sure you want to change timeframe?"
 }
