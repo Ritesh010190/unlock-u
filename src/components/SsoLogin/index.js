@@ -4,7 +4,12 @@ import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from
 import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS, PERFORM, RECOGNIZE } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { currentDashboardTab, setNomineeDetailsForRedirection, updateRoute } from '../../action/common';
+import {
+	currentDashboardTab,
+	currentDashboardTabForSO,
+	setNomineeDetailsForRedirection,
+	updateRoute,
+} from '../../action/common';
 
 export default function SsoLogin(props) {
 	const { t } = useTranslation();
@@ -68,6 +73,7 @@ export default function SsoLogin(props) {
 								nomineeForEmpId,
 							};
 							setTimeout(() => {
+								dispatch(currentDashboardTabForSO(false));
 								threeSixtyStatus === 3 && dispatch(setNomineeDetailsForRedirection(payload));
 								dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
 								dispatch(updateRoute(PERFORM));

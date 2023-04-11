@@ -15,11 +15,14 @@ import '../Goals/style.scss';
 import clone from 'clone';
 import { HOME } from '../../config/app-url';
 import Header from '../../containers/Header';
+import { currentDashboardTabForSO } from '../../action/common';
+import { useDispatch } from 'react-redux';
 
 export const TeamView: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [listTeamResult, setListTeamResult] = useState<any>({});
 
 	const [openDialog, setOpenDialog] = useState<boolean>(false);
@@ -103,6 +106,7 @@ export const TeamView: React.FC<any> = (props) => {
 	});
 
 	useEffect(() => {
+		dispatch(currentDashboardTabForSO(false));
 		props.currentDashboardTab(0);
 	}, []);
 

@@ -9,7 +9,7 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
-import { currentDashboardTab, currentEngageTabs, updateRoute } from '../../action/common';
+import { currentDashboardTab, currentDashboardTabForSO, currentEngageTabs, updateRoute } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
 import { getEmployeeAssesmentPending, resetTeamAssessmentList } from '../../action/perform';
 import { EmployeeAssessment } from './EmployeeAssessment';
@@ -50,6 +50,7 @@ export const Perform = (props: any) => {
 	);
 
 	const handleTabChange = (event: any, newValue: any) => {
+		dispatch(currentDashboardTabForSO(false));
 		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);
 		dispatch(resetTeamAssessmentList());

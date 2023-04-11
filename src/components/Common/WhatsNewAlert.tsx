@@ -11,6 +11,7 @@ import { useLocation } from 'react-router-dom';
 import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
 import { useAuth } from 'react-oidc-context';
 import { LOGOUT_INITIATOR_URL } from '../../config/app-url';
+import { getAllSoPermission } from '../../action/strategicObjective';
 
 export const WhatsNewAlert: React.FC<any> = (props) => {
 	const auth = useAuth();
@@ -22,6 +23,7 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (handleWhatIsNewPopupCondition()) {
 			dispatch(getUserVersion());
+			dispatch(getAllSoPermission());
 		}
 		// userVersion?.isVersionVisible &&
 		// eslint-disable-next-line react-hooks/exhaustive-deps
