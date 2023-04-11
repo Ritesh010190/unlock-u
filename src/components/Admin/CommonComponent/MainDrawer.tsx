@@ -152,7 +152,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 									text={draftButtonText || t('saveDraft')}
 								/>
 							)}
-							{isShowSeparator ? separatorContent : <></>}
+							{isShowSeparator ? <span className='sep-or'>{separatorContent}</span> : <></>}
 							{isSaveButtonVisible ? (
 								<OKRButton
 									disabled={isSaveButtonDisabled || false}
