@@ -30,6 +30,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 		handleTimeFrameDeleteClick,
 		isTimeFrameEdit = false,
 		isTimeFrameDelete = false,
+		soPermissionDetails,
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -112,7 +113,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															) : (
 																<></>
 															)}
-															{isTimeFrameDelete ? (
+															{isTimeFrameDelete && soPermissionDetails?.isCreatorRights ? (
 																<OKRButton
 																	title={t('deleteTimeFrame')}
 																	icon={<DeleteIcon />}
@@ -173,7 +174,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															) : (
 																<></>
 															)}
-															{isTimeFrameDelete ? (
+															{isTimeFrameDelete && soPermissionDetails?.isCreatorRights ? (
 																<OKRButton
 																	title={t('deleteTimeFrame')}
 																	icon={<DeleteIcon />}
@@ -224,7 +225,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															) : (
 																<></>
 															)}
-															{isTimeFrameDelete ? (
+															{isTimeFrameDelete && soPermissionDetails?.isCreatorRights ? (
 																<OKRButton
 																	title={t('deleteTimeFrame')}
 																	icon={<DeleteIcon />}

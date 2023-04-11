@@ -975,6 +975,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										handleTimeFrameDeleteClick={handleTimeFrameDeleteClick}
 										isTimeFrameEdit={false}
 										isTimeFrameDelete={true}
+										soPermissionDetails={soPermissionDetails}
 									/>
 								) : (
 									<></>
