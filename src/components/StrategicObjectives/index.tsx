@@ -1199,6 +1199,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									soPermission={soPermission}
 									deleteSOAttributeClick={deleteSOAttributeClick}
 									getSoOkrList={getSoOkrList}
+									soPermissionDetails={soPermissionDetails}
 								/>
 							) : soList && soList.length === 0 ? (
 								<SoOkrNotCreated />
@@ -1257,11 +1258,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									setIsDetailsEdited={setIsDetailsEdited}
 									handleTimeFrameEditClick={handleTimeFrameEditClick}
 									disableLinkOkr={disableLinkOkr}
+									soPermissionDetails={soPermissionDetails}
 								/>
 							</Box>
 						}
 						rightCloseBtn={false}
-						isSaveButtonVisible={true}
+						isSaveButtonVisible={soPermissionDetails?.isCreatorRights ? true : false}
 						isSaveButtonDisabled={
 							soDetailsDrawer?.type === 'Add'
 								? checkAttributesValidation('save') || soObjCreateTabSelected === 1
@@ -1272,10 +1274,22 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								: false
 						}
 						saveButtonText={soObjCreateTabSelected !== 2 ? 'Next' : 'Submit'}
-						isSaveDraft={soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit' ? false : true}
+						isSaveDraft={
+							soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit'
+								? false
+								: soPermissionDetails?.isCreatorRights
+								? true
+								: false
+						}
 						isDraftButtonDisabled={checkAttributesValidation('draft')}
 						draftButtonText={soDetailsDrawer?.type === 'Add' ? 'Save as Draft' : 'Save SO'}
-						isShowSeparator={soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit' ? false : true}
+						isShowSeparator={
+							soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit'
+								? false
+								: soPermissionDetails?.isCreatorRights
+								? true
+								: false
+						}
 						separatorContent={'or'}
 						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}

@@ -16,6 +16,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 		cycleDuration,
 		getObjectiveListBasedOnCycleChange,
 		okrMasterData,
+		soPermissionDetails,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -207,6 +208,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 				isLinkingTab={true}
 				myGoalKRList={myGoalKRList}
 				setMyGoalKRList={setMyGoalKRList}
+				soPermissionDetails={soPermissionDetails}
 			/>
 			{/* <NoRecord noRecordMessage={t('linkSoHead')} subHead={t('linkSoSubHead')} /> */}
 		</Fragment>

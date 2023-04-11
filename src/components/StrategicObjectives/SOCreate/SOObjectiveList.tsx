@@ -51,6 +51,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 		isLinkingTab = false,
 		myGoalKRList,
 		setMyGoalKRList,
+		soPermissionDetails,
 	} = props;
 	const { t } = useTranslation();
 	const selectedKRCount = getLinkedKeyResultCount(myGoalList);
@@ -220,10 +221,20 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 												/>
 											</Box>
 											<Box className='link-toggle'>
-												<Tooltip arrow title={Boolean(obj?.isSelected) ? t('switchToUnLink') : t('switchToLink')}>
+												<Tooltip
+													arrow
+													title={
+														!soPermissionDetails?.isCreatorRights
+															? ''
+															: Boolean(obj?.isSelected)
+															? t('switchToUnLink')
+															: t('switchToLink')
+													}
+												>
 													<FormControlLabel
 														control={
 															<Switch
+																disabled={!soPermissionDetails?.isCreatorRights}
 																checked={Boolean(obj?.isSelected)}
 																onChange={(event: any) => handleObjectiveKRLinkingChange(event, 'OKR', obj, null)}
 															/>
@@ -581,10 +592,20 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 														/>
 													</Box>
 													<Box className='link-toggle'>
-														<Tooltip arrow title={Boolean(kr?.isSelected) ? t('switchToUnLink') : t('switchToLink')}>
+														<Tooltip
+															arrow
+															title={
+																!soPermissionDetails?.isCreatorRights
+																	? ''
+																	: Boolean(kr?.isSelected)
+																	? t('switchToUnLink')
+																	: t('switchToLink')
+															}
+														>
 															<FormControlLabel
 																control={
 																	<Switch
+																		disabled={!soPermissionDetails?.isCreatorRights}
 																		checked={Boolean(kr?.isSelected)}
 																		onChange={(event: any) =>
 																			handleObjectiveKRLinkingChange(event, 'KR', kr?.okrDetails, kr)
