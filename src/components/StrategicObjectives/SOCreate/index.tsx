@@ -13,6 +13,7 @@ export const SoCreate: React.FC<any> = (props: any) => {
 		searchSoTabSelected,
 		setSearchSoTabSelected,
 		disableLinkOkr,
+		soPermissionDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -34,7 +35,9 @@ export const SoCreate: React.FC<any> = (props: any) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('attributesLabel')} value={0} {...a11yProps(0)} />
-				<Tab label={t('srcLinkOkrs')} disabled={checkAttributesValidation('save')} value={1} {...a11yProps(1)} />
+				{soPermissionDetails?.isCreatorRights ? (
+					<Tab label={t('srcLinkOkrs')} disabled={checkAttributesValidation('save')} value={1} {...a11yProps(1)} />
+				) : null}
 				<Tab
 					label={t('linkedOKRs')}
 					disabled={checkAttributesValidation('save') || !disableLinkOkr}
@@ -49,7 +52,7 @@ export const SoCreate: React.FC<any> = (props: any) => {
 							<Attributes {...props} />
 						</>
 					)}
-					{soObjCreateTabSelected === 1 && (
+					{soPermissionDetails?.isCreatorRights && soObjCreateTabSelected === 1 && (
 						<>
 							<SearchSO {...props} />
 						</>
