@@ -110,7 +110,8 @@ export const LinkSO: React.FC<any> = (props: any) => {
 		try {
 			const { checked } = event?.target || {};
 			const item = linkingType === 'OKR' ? okr : kr;
-			const okrType = item?.customDetails?.employeeId === userDetail?.employeeId ? 'my' : 'people';
+			const empId = item?.customDetails?.employeeId || item?.employeeId || 0;
+			const okrType = empId ? 'my' : 'people';
 
 			let updatedMainList = objectiveListPeopleTab && objectiveListPeopleTab.length ? [...objectiveListPeopleTab] : [];
 			if (okrType === 'my') {
