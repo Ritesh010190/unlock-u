@@ -177,6 +177,15 @@ body {
 				}
 			}
 		}
+		&.add-button-tooltip {
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					bottom: 1px !important;
+					left: 109px !important;
+					margin-left: 0;
+				}
+			}
+		}
 	}
 
 	/**tooltip html css start here**/

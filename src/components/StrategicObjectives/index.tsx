@@ -1179,7 +1179,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							soPermissionDetails?.isSoVisibilityRights &&
 							soPermissionDetails?.isCreatorRights ? (
 								<Box className='okr-listing-head-right'>
-									<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
+									<Tooltip
+										classes={{ popper: 'add-button-tooltip' }}
+										title={`${t('createStrategicObjLabel')}`}
+										arrow
+										placement='bottom'
+									>
 										<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
 											<AddIconSvg />
 										</Button>
