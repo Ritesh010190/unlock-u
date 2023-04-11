@@ -121,6 +121,11 @@
 			@include flex;
 			@include align-items(center);
 			@include justify-content(space-between);
+			.sep-or {
+				font-style: italic;
+				font-size: $font-size-h5;
+				color: $color-input-field;
+			}
 		}
 	}
 
@@ -225,6 +230,23 @@
 		.drawer-form-fields {
 			.drawer-input-field {
 				padding: 0 0 1.875em;
+			}
+		}
+	}
+
+	/**alignment map dr drawer css start here**/
+	&.alignment-dr-drawer {
+		.MuiDrawer-paper {
+			width: 400px;
+		}
+		.drawer-area {
+			.drawer-content {
+				.drawer-inner-content {
+					.drawer-content-panel {
+						max-height: calc(100vh - 54px);
+						min-height: calc(100vh - 54px);
+					}
+				}
 			}
 		}
 	}

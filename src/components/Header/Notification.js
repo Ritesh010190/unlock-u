@@ -47,7 +47,12 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
-import { currentDashboardTab, setNomineeDetailsForRedirection, updateRoute } from '../../action/common';
+import {
+	currentDashboardTab,
+	currentDashboardTabForSO,
+	setNomineeDetailsForRedirection,
+	updateRoute,
+} from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
@@ -388,6 +393,7 @@ export default function Notification(props) {
 			};
 			dispatch(setNomineeDetailsForRedirection(payload));
 		}
+		dispatch(currentDashboardTabForSO(false));
 		dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
 		dispatch(updateRoute(PERFORM));
 		history.push(PERFORM);
@@ -800,6 +806,7 @@ export default function Notification(props) {
 				setLocalStorageItem('highlightGoalKey', objId);
 				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();
+				dispatch(currentDashboardTabForSO(false));
 				dispatch(currentDashboardTab(0));
 				dispatch(updateRoute(HOME));
 				history.push(HOME);

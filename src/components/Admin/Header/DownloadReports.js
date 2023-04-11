@@ -1,7 +1,8 @@
+/* eslint-disable no-unused-expressions */
 import React, { useRef, useState, useEffect } from 'react';
-import { Box, MenuItem, Typography, MenuList, Tooltip } from '@material-ui/core';
+import { Box, MenuItem, Typography, MenuList, Tooltip, FormLabel, FormControl, Select } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { getQuarterStartEnd, formatDate } from '../../../config/utils';
+import { getQuarterStartEnd, formatDate, getDownloadableReportStartDate } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
@@ -16,6 +17,12 @@ import {
 	checkInReport,
 } from '../../../action/common';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
+import { OKRButton } from '../../Common/OKRButton';
+import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
+import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadReport';
+import { downloadReportsDropdownText } from '../../../config/constant';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -23,16 +30,21 @@ export default function DownloadReports(props) {
 	const dispatch = useDispatch();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const currentCycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { directReports, roleId, isTeamLeader } = userDetail || {};
-	const endDate = new Date();
-	const startDate = new Date();
-	startDate.setMonth(startDate.getMonth() - 3);
-
+	let userCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const progressRef = useRef();
 	const quarterRef = useRef();
 	const statusRef = useRef();
 
+	const reportEndDate = new Date();
+	const [feedBackReportStartDate, setFeedBackReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [orgFeedBackReportStartDate, setOrgFeedBackReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [orgUserListReportStartDate, setOrgUserListReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [oneOnOneReportStartDate, setOneOnOneReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [recognitionReportStartDate, setRecognitionReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [checkInReportStartDate, setCheckInReportStartDate] = useState(new Date().setMonth(new Date().getMonth() - 1));
 	const [progressLoader, setProgressLoader] = useState(false);
 	const [feedbackLoader, setFeedbackLoader] = useState(0);
 	const [quarterLoader, setQuarterLoader] = useState(false);
@@ -46,11 +58,158 @@ export default function DownloadReports(props) {
 	const [oneOnOneLoader, setOneOnOneLoader] = useState(false);
 	const [recognitionLoader, setRecognitionLoader] = useState(false);
 	const [checkInLoader, setCheckInLoader] = useState(false);
+	const [cycleDetails, setCycleDetails] = useState({});
+	const [futureCycles, setFutureCycles] = useState([]);
+	const [pastCycles, setPastCycles] = useState([]);
+	const [performanceCycleList, setPerformanceCycleList] = useState([]);
+	const [performanceCycleQuickReportList, setPerformanceCycleQuickReportList] = useState([]);
+	const [performanceCycleReportList, setPerformanceCycleReportList] = useState([]);
+	const [assessmentQuickReportFilterValue, setAssessmentQuickReportFilterValue] = useState(0);
+	const [assessmentReportFilterValue, setAssessmentReportFilterValue] = useState(0);
+	const [statusReportCycleSelectionData, setStatusReportCycleSelectionData] = useState({
+		type: 0,
+		cycleId: cycleId,
+		cycleLabel: '',
+		cycleYear: currentYear,
+	});
+	const [quarterReportCycleSelectionData, setQuarterReportCycleSelectionData] = useState({
+		type: 0,
+		cycleId: cycleId,
+		cycleLabel: '',
+		cycleYear: currentYear,
+	});
+
+	const [performList, setPerformList] = useState();
+	const [performNameQuickSelectionData, setPerformNameQuickSelectionData] = useState({
+		performanceCycleId: 0,
+		empId: 0,
+	});
+	const [performDetailList, setPerformDetailList] = useState();
+	const [performNameDetailSelectionData, setPerformNameDetailSelectionData] = useState({
+		performanceCycleId: 0,
+		empId: 0,
+	});
+
+	const [daysSelectionList, setDaysSelectionList] = useState();
+	const [directPersonalFeedbackReportData, setDirectPersonalFeedbackReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
+	const [orgPersonalFeedbackReportData, setOrgPersonalFeedbackReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
+	const [orgUserListReportData, setOrgUserListReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
+	const [oneOnOneReportData, setOneOnOneReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
+	const [recognitionReportData, setRecognitionReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
+	const [checkInReportData, setCheckInReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
 
 	useEffect(() => {
+		if (performanceCycleReportList && performanceCycleReportList.length > 0) {
+			setPerformList(performanceCycleReportList[0]);
+			setPerformDetailList(performanceCycleReportList[0]);
+			setPerformNameQuickSelectionData({
+				...performNameQuickSelectionData,
+				performanceCycleId: performanceCycleReportList[0].performanceCycleId,
+			});
+			setPerformNameDetailSelectionData({
+				...performNameDetailSelectionData,
+				performanceCycleId: performanceCycleReportList[0].performanceCycleId,
+			});
+		}
+	}, [performanceCycleReportList]);
+
+	useEffect(() => {
+		daysList();
 		checkCycleDetails();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
+		setCycleDetails(userCycleDetails);
 	}, []);
+
+	useEffect(() => {
+		if (cycleDetails && Object.keys(cycleDetails).length > 0) {
+			let dataFound = false;
+			let past = [];
+			let future = [];
+			cycleDetails?.cycleDetails?.forEach((cycleData) => {
+				let yearCycleData = { ...cycleData, quarterDetails: [] };
+				cycleData.quarterDetails.reverse()?.forEach((cycleOkrData) => {
+					if (cycleOkrData.isCurrentQuarter === true) {
+						dataFound = true;
+						past.push({ ...yearCycleData });
+						yearCycleData.quarterDetails = [];
+					} else {
+						yearCycleData.quarterDetails.push(cycleOkrData);
+					}
+				});
+				if (!dataFound) {
+					past.push(yearCycleData);
+				} else {
+					if (yearCycleData.quarterDetails.length > 0) {
+						future.push(yearCycleData);
+					}
+				}
+			});
+			setFutureCycles(future);
+			setPastCycles(past.reverse());
+		}
+	}, [cycleDetails]);
+
+	const daysList = async () => {
+		var list = [];
+		Object.values(downloadReportsDropdownText).map((value, index) => {
+			list.push({ performanceCycleId: index, name: value });
+		});
+		setDirectPersonalFeedbackReportData({
+			...directPersonalFeedbackReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+
+		setOrgPersonalFeedbackReportData({
+			...orgPersonalFeedbackReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+
+		setOrgUserListReportData({
+			...orgUserListReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+
+		setOneOnOneReportData({
+			...oneOnOneReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+
+		setRecognitionReportData({
+			...recognitionReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+
+		setCheckInReportData({
+			...checkInReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+
+		setDaysSelectionList(list);
+	};
 
 	const checkCycleDetails = async () => {
 		const response = await dispatch(getPerfomanceCycleListForDownloadReports());
@@ -58,7 +217,13 @@ export default function DownloadReports(props) {
 			const { entityList } = response?.data || {};
 			const list =
 				entityList && entityList.length ? entityList.filter((item) => item.status === 2 || item.status === 3) : [];
+			setPerformanceCycleList(list);
+			setPerformanceCycleQuickReportList(list);
+			setPerformanceCycleReportList(list);
+
 			if (list && list.length) {
+				setAssessmentQuickReportFilterValue(list[0].performanceCycleId);
+				setAssessmentReportFilterValue(list[0].performanceCycleId);
 				setIsAssessmentReportsShow(true);
 			} else {
 				setIsAssessmentReportsShow(false);
@@ -68,10 +233,26 @@ export default function DownloadReports(props) {
 		}
 	};
 
+	/* Status report Start*/
+	const handleStatusReportCycleClick = (type, cycleId = 0, cycleLabel) => {
+		let cycleYear = statusReportCycleSelectionData.cycleYear;
+		if (cycleLabel.split(',')[1]) {
+			cycleYear = cycleLabel.split(',')[1].trim();
+		}
+		setStatusReportCycleSelectionData({
+			type,
+			cycleId: cycleId === 0 ? currentCycleId : cycleId,
+			cycleLabel,
+			cycleYear,
+		});
+	};
+
 	const statusReport = async () => {
 		if (!statusLoader) {
 			setStatusLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
+			const data = `cycle=${statusReportCycleSelectionData.cycleId}&year=${
+				statusReportCycleSelectionData.cycleYear
+			}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.getStatusReport(data)
 				.then((r) => {
@@ -89,11 +270,28 @@ export default function DownloadReports(props) {
 			setStatusLoader(false);
 		}
 	};
+	/* Status report end*/
+
+	/* quarter report Start*/
+	const handleQuarterReportCycleClick = (type, cycleId = 0, cycleLabel) => {
+		let cycleYear = quarterReportCycleSelectionData.cycleYear;
+		if (cycleLabel.split(',')[1]) {
+			cycleYear = cycleLabel.split(',')[1].trim();
+		}
+		setQuarterReportCycleSelectionData({
+			type,
+			cycleId: cycleId === 0 ? currentCycleId : cycleId,
+			cycleLabel,
+			cycleYear,
+		});
+	};
 
 	const quarterReport = async () => {
 		if (!quarterLoader) {
 			setQuarterLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
+			const data = `cycle=${quarterReportCycleSelectionData.cycleId}&year=${
+				quarterReportCycleSelectionData.cycleYear
+			}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchQuarterReport(data)
 				.then((r) => {
@@ -113,6 +311,8 @@ export default function DownloadReports(props) {
 		}
 	};
 
+	/* quarter report end*/
+
 	const progressReport = async () => {
 		if (!progressLoader) {
 			setProgressLoader(true);
@@ -126,11 +326,37 @@ export default function DownloadReports(props) {
 		}
 	};
 
+	/* DirectPersonalFeedback report start*/
+	const handleDirectPersonalFeedbackReportClick = async (performanceCycleId, name) => {
+		setFeedBackReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+
+		setDirectPersonalFeedbackReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+
+	const handleOrgPersonalFeedbackReportClick = async (performanceCycleId, name) => {
+		setOrgFeedBackReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+
+		setOrgPersonalFeedbackReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+
 	const feedbackReport = async (type) => {
 		if (!feedbackLoader) {
 			setFeedbackLoader(type);
 			await props
-				.fetchFeedbackReport(`empId=0&type=` + type)
+				.fetchFeedbackReport(
+					`empId=0&type=` +
+						type +
+						`&startDate=` +
+						(type === 1 ? formatDate(feedBackReportStartDate) : formatDate(orgFeedBackReportStartDate)) +
+						`&endDate=` +
+						formatDate(reportEndDate)
+				)
 				.then((r) => {
 					const url = window.URL.createObjectURL(new Blob([r.data]));
 					const link = document.createElement('a');
@@ -146,12 +372,170 @@ export default function DownloadReports(props) {
 				.catch((e) => console.log(e));
 		}
 	};
+	/* DirectPersonalFeedback report end*/
+
+	/* userList report start*/
+	const handleOrgUserListReportClick = async (performanceCycleId, name) => {
+		setOrgUserListReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+
+		setOrgUserListReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+
+	const userListReportDownload = async () => {
+		try {
+			setUserListLoader(true);
+			const response = await dispatch(
+				userListReport(`startDate=` + formatDate(orgUserListReportStartDate) + `&endDate=` + formatDate(reportEndDate))
+			);
+			if (response) {
+				const defaultName = 'UserListReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setUserListLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	/* userList report end*/
+
+	/* oneOnOne report start*/
+	const handleOneOnOneReportClick = async (performanceCycleId, name) => {
+		setOneOnOneReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+
+		setOneOnOneReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+
+	const oneOnOneReportDownload = async () => {
+		try {
+			setOneOnOneLoader(true);
+			const requestParam = `employeeId=0&startDate=${formatDate(oneOnOneReportStartDate)}&endDate=${formatDate(
+				reportEndDate
+			)}`;
+			const response = await dispatch(oneOnOneReport(requestParam));
+			if (response) {
+				const defaultName = 'OneOnOneReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setOneOnOneLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	/* oneOnOne report end*/
+
+	/* recognition report start*/
+	const handleRecognitionReportClick = async (performanceCycleId, name) => {
+		setRecognitionReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+
+		setRecognitionReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+
+	const recognitionReportDownload = async () => {
+		try {
+			setRecognitionLoader(true);
+			const requestParam = `employeeId=0&startDate=${formatDate(recognitionReportStartDate)}&endDate=${formatDate(
+				reportEndDate
+			)}`;
+			const response = await dispatch(recognitionReport(requestParam));
+			if (response) {
+				const defaultName = 'RecognitionReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setRecognitionLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	/* recognition report end*/
+
+	/* checkIn report start*/
+	const handleCheckInReportClick = async (performanceCycleId, name) => {
+		setCheckInReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+
+		setCheckInReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+
+	const checkInReportDownload = async () => {
+		try {
+			setCheckInLoader(true);
+			const requestParam = `employeeId=0&startDate=${formatDate(checkInReportStartDate)}&endDate=${formatDate(
+				reportEndDate
+			)}`;
+			const response = await dispatch(checkInReport(requestParam));
+			if (response) {
+				const defaultName = 'CheckInReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setCheckInLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	/* checkIn report end*/
+
+	/* perform quick report Start*/
+	const handlePerformReportQuickClick = (cycleId) => {
+		setPerformNameQuickSelectionData({
+			performanceCycleId: cycleId,
+			empId: 0,
+		});
+	};
 
 	const performanceAssessmentReport = async (type) => {
 		try {
 			setAssessmentLoader(type);
 			const performanceCycleId = 0;
-			const requestParam = `empId=0&performanceCycleId=${performanceCycleId}`;
+			const requestParam = `empId=0&performanceCycleId=${
+				type === 1
+					? performNameQuickSelectionData.performanceCycleId
+					: type === 2
+					? performNameDetailSelectionData.performanceCycleId
+					: 0
+			}`;
 			let response = null;
 			if (type === 1) {
 				response = await dispatch(performanceAssessmentQuickStatusReport(requestParam));
@@ -177,96 +561,13 @@ export default function DownloadReports(props) {
 		}
 	};
 
-	const userListReportDownload = async () => {
-		try {
-			setUserListLoader(true);
-			const response = await dispatch(userListReport());
-			if (response) {
-				const defaultName = 'UserListReport.xlsx';
-				const url = window.URL.createObjectURL(new Blob([response.data]));
-				const link = document.createElement('a');
-				link.href = url;
-				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-				const matches = filenameRegex.exec(response.headers['content-disposition']);
-				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-			}
-			setUserListLoader(false);
-		} catch (error) {
-			console.error(error);
-		}
+	const handlePerformReportDetailClick = (cycleId) => {
+		setPerformNameDetailSelectionData({
+			performanceCycleId: cycleId,
+			empId: 0,
+		});
 	};
-
-	const oneOnOneReportDownload = async () => {
-		try {
-			setOneOnOneLoader(true);
-			const requestParam = `employeeId=0&startDate=${formatDate(startDate)}&endDate=${formatDate(endDate)}`;
-			const response = await dispatch(oneOnOneReport(requestParam));
-			if (response) {
-				const defaultName = 'OneOnOneReport.xlsx';
-				const url = window.URL.createObjectURL(new Blob([response.data]));
-				const link = document.createElement('a');
-				link.href = url;
-				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-				const matches = filenameRegex.exec(response.headers['content-disposition']);
-				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-			}
-			setOneOnOneLoader(false);
-		} catch (error) {
-			console.error(error);
-		}
-	};
-
-	const recognitionReportDownload = async () => {
-		try {
-			setRecognitionLoader(true);
-			const requestParam = `employeeId=0&startDate=${formatDate(startDate)}&endDate=${formatDate(endDate)}`;
-			const response = await dispatch(recognitionReport(requestParam));
-			if (response) {
-				const defaultName = 'RecognitionReport.xlsx';
-				const url = window.URL.createObjectURL(new Blob([response.data]));
-				const link = document.createElement('a');
-				link.href = url;
-				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-				const matches = filenameRegex.exec(response.headers['content-disposition']);
-				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-			}
-			setRecognitionLoader(false);
-		} catch (error) {
-			console.error(error);
-		}
-	};
-
-	const checkInReportDownload = async () => {
-		try {
-			setCheckInLoader(true);
-			const requestParam = `employeeId=0&startDate=${formatDate(startDate)}&endDate=${formatDate(endDate)}`;
-			const response = await dispatch(checkInReport(requestParam));
-			if (response) {
-				const defaultName = 'CheckInReport.xlsx';
-				const url = window.URL.createObjectURL(new Blob([response.data]));
-				const link = document.createElement('a');
-				link.href = url;
-				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-				const matches = filenameRegex.exec(response.headers['content-disposition']);
-				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-			}
-			setCheckInLoader(false);
-		} catch (error) {
-			console.error(error);
-		}
-	};
+	/* perform quick report end*/
 
 	return (
 		<Fragment>
@@ -274,268 +575,487 @@ export default function DownloadReports(props) {
 				<></>
 			) : ( */}
 			<>
-				<Box className='reports-head'>
+				{/* <Box className='reports-head'>
 					<Box className='reports-head-left'>
 						<Typography variant='h2'>{t('downloadReport')}</Typography>
 					</Box>
-				</Box>
-				<Box className='reports-card col-full'>
+				</Box> */}
+				<Box className='downloadable-report-content col-full'>
 					<MenuList className='download-report-menu'>
 						{roleId === 1 || directReports || isTeamLeader ? (
-							<MenuItem className='reports-download' onClick={statusReport}>
-								<DownloadReportIcon />
-								{statusLoader && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('statusReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('engSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											futureCyclesList={futureCycles}
+											pastCyclesList={pastCycles}
+											className={'cycle-dropdown-dl-report'}
+											isCycleDisable={false}
+											handleCycleClick={handleStatusReportCycleClick}
+											currentCycleSelectionData={statusReportCycleSelectionData}
+										/>
 									</Box>
-								)}
-								<Typography variant='button'>{t('statusReport')}</Typography>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton text={'Download'} className='btn-primary' handleClick={statusReport} />
+									{statusLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
 							</MenuItem>
 						) : (
 							<></>
 						)}
 						{userDetail.roleId === 2 || userDetail.roleId === 1 ? (
-							<MenuItem className='reports-download' onClick={quarterReport}>
-								<DownloadReportIcon />
-								{quarterLoader && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('quarterReport')}</Typography>
+									<CSVLink
+										data={quarterReportData}
+										headers={[
+											{ key: 'employeeId', label: 'Employee ID' },
+											{ key: 'firstName', label: 'Employee First Name' },
+											{ key: 'lastName', label: 'Employee Last Name' },
+											{ key: 'emailId', label: 'Email ID' },
+											{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
+											{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
+											{ key: 'objectiveName', label: 'Objective Name' },
+											{ key: 'objectiveScore', label: 'Objective Score' },
+											{ key: 'keyDescription', label: 'Key Description' },
+											{ key: 'keyStartDate', label: 'Key Start Date' },
+											{ key: 'keyDueDate', label: 'Key Due Date' },
+											{ key: 'keyScore', label: 'Key Score' },
+										]}
+										filename='Org_Progress_Report.csv'
+										style={{ display: 'none' }}
+										ref={quarterRef}
+										target='_blank'
+									/>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('orgSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											futureCyclesList={futureCycles}
+											pastCyclesList={pastCycles}
+											className={'cycle-dropdown-dl-report'}
+											isCycleDisable={false}
+											handleCycleClick={handleQuarterReportCycleClick}
+											currentCycleSelectionData={quarterReportCycleSelectionData}
+										/>
 									</Box>
-								)}
-								<Typography variant='button'>{t('quarterReport')}</Typography>
-								<CSVLink
-									data={quarterReportData}
-									headers={[
-										{ key: 'employeeId', label: 'Employee ID' },
-										{ key: 'firstName', label: 'Employee First Name' },
-										{ key: 'lastName', label: 'Employee Last Name' },
-										{ key: 'emailId', label: 'Email ID' },
-										{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
-										{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
-										{ key: 'objectiveName', label: 'Objective Name' },
-										{ key: 'objectiveScore', label: 'Objective Score' },
-										{ key: 'keyDescription', label: 'Key Description' },
-										{ key: 'keyStartDate', label: 'Key Start Date' },
-										{ key: 'keyDueDate', label: 'Key Due Date' },
-										{ key: 'keyScore', label: 'Key Score' },
-									]}
-									filename='Org_Progress_Report.csv'
-									style={{ display: 'none' }}
-									ref={quarterRef}
-									target='_blank'
-								/>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton text={'Download'} className='btn-primary' handleClick={quarterReport} />
+									{quarterLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{directReports ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('directPersonalFeedbackReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('drSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleDirectPersonalFeedbackReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setDirectPersonalFeedbackReportData}
+											performList={directPersonalFeedbackReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											feedbackReport(1);
+										}}
+									/>
+									{feedbackLoader === 1 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{roleId === 1 ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('orgPersonalFeedbackReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('feedbackSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOrgPersonalFeedbackReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOrgPersonalFeedbackReportData}
+											performList={orgPersonalFeedbackReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											feedbackReport(2);
+										}}
+									/>
+									{feedbackLoader === 2 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('assessmentQuickReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performQuickSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handlePerformReportQuickClick}
+											performanceCycleReportList={performanceCycleQuickReportList}
+											dropdownType={'performReport'}
+											setPerformList={setPerformList}
+											performList={performList}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											performanceAssessmentReport(1);
+										}}
+									/>
+									{assessmentLoader === 1 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Tooltip title={t('assessmentReportMessage')} arrow>
+										<span className='disabled-reports'>
+											<Typography variant='body1' className='disabled-text'>
+												{t('assessmentQuickReport')}
+											</Typography>
+										</span>
+									</Tooltip>
+									<Typography variant='h6' className='font-weight-normal disabled-text'>
+										{t('performQuickSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<FormControl></FormControl>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										title={t('assessmentReportMessage')}
+										className='btn-primary'
+										disabled={true}
+										buttonType={'disableButtonTooltip'}
+									/>
+								</Box>
 							</MenuItem>
 						) : (
 							<></>
 						)}
 
-						{/* <MenuItem className='reports-download' onClick={progressReport}>
-							<DownloadReportIcon />
-							{progressLoader && (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+						{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('assessmentDetailedReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performDetailSubhead')}
+									</Typography>
 								</Box>
-							)}
-							<Typography variant='button'>{t('progressReport')}</Typography>
-							<CSVLink
-								data={progressReportData}
-								headers={[
-									{ key: 'employeeID', label: 'Employee ID' },
-									{ key: 'firstName', label: 'Employee First Name' },
-									{ key: 'lastName', label: 'Employee Last Name' },
-									{ key: 'emailId', label: 'Email ID' },
-									{ key: 'objectiveCount', label: 'Objective Count' },
-									{ key: 'krCount', label: 'KR Count' },
-									{ key: 'progressScore', label: 'Progress Score' },
-								]}
-								filename='Status_Overview.csv'
-								style={{ display: 'none' }}
-								ref={progressRef}
-								target='_blank'
-							/>
-						</MenuItem> */}
-						{directReports ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									feedbackReport(1);
-								}}
-							>
-								<DownloadReportIcon />
-								{feedbackLoader === 1 && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handlePerformReportDetailClick}
+											performanceCycleReportList={performanceCycleReportList}
+											dropdownType={'performReport'}
+											setPerformList={setPerformDetailList}
+											performList={performDetailList}
+										/>
 									</Box>
-								)}
-								<Typography variant='button'>{t('directPersonalFeedbackReport')}</Typography>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											performanceAssessmentReport(2);
+										}}
+									/>
+									{assessmentLoader === 2 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Tooltip title={t('assessmentReportMessage')} arrow>
+										<span className='disabled-reports'>
+											<Typography variant='body1' className='disabled-text'>
+												{t('assessmentDetailedReport')}
+											</Typography>
+										</span>
+									</Tooltip>
+									<Typography variant='h6' className='font-weight-normal disabled-text'>
+										{t('performDetailSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'></Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										title={t('assessmentReportMessage')}
+										className='btn-primary'
+										disabled={true}
+										buttonType={'disableButtonTooltip'}
+									/>
+								</Box>
 							</MenuItem>
 						) : (
 							<></>
 						)}
 						{roleId === 1 ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									feedbackReport(2);
-								}}
-							>
-								<DownloadReportIcon />
-								{feedbackLoader === 2 && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('orgUserListReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('userListSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOrgUserListReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOrgUserListReportData}
+											performList={orgUserListReportData}
+										/>
 									</Box>
-								)}
-								<Typography variant='button'>{t('orgPersonalFeedbackReport')}</Typography>
-							</MenuItem>
-						) : (
-							<></>
-						)}
-						{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									performanceAssessmentReport(1);
-								}}
-							>
-								<DownloadReportIcon />
-								{assessmentLoader === 1 && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
-									</Box>
-								)}
-								<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
-							</MenuItem>
-						) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
-							<Tooltip title={t('assessmentReportMessage')} arrow>
-								<span className='disabled-reports'>
-									<MenuItem className='reports-download' disabled={true}>
-										<DownloadReportIcon />
-										<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
-									</MenuItem>
-								</span>
-							</Tooltip>
-						) : (
-							<></>
-						)}
-						{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									performanceAssessmentReport(2);
-								}}
-							>
-								<DownloadReportIcon />
-								{assessmentLoader === 2 && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
-									</Box>
-								)}
-								<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
-							</MenuItem>
-						) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
-							<Tooltip title={t('assessmentReportMessage')} arrow>
-								<span className='disabled-reports'>
-									<MenuItem className='reports-download' disabled={true}>
-										<DownloadReportIcon />
-										<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
-									</MenuItem>
-								</span>
-							</Tooltip>
-						) : (
-							<></>
-						)}
-						{roleId === 1 ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									userListReportDownload();
-								}}
-							>
-								<DownloadReportIcon />
-								{userListLoader ? (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
-									</Box>
-								) : (
-									<></>
-								)}
-								<Typography variant='button'>{t('orgUserListReport')}</Typography>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											userListReportDownload();
+										}}
+									/>
+									{userListLoader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
 							</MenuItem>
 						) : (
 							<></>
 						)}
 						{directReports || roleId === 1 || roleId === 2 ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									oneOnOneReportDownload();
-								}}
-							>
-								<DownloadReportIcon />
-								{oneOnOneLoader && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('oneOnOneReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('requestSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOneOnOneReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOneOnOneReportData}
+											performList={oneOnOneReportData}
+										/>
 									</Box>
-								)}
-								<Typography variant='button'>{t('oneOnOneReport')}</Typography>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											oneOnOneReportDownload();
+										}}
+									/>
+									{oneOnOneLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
 							</MenuItem>
 						) : (
 							<></>
 						)}
 						{directReports || roleId === 1 || roleId === 2 ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									recognitionReportDownload();
-								}}
-							>
-								<DownloadReportIcon />
-								{recognitionLoader && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('recognitionReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('recogSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleRecognitionReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setRecognitionReportData}
+											performList={recognitionReportData}
+										/>
 									</Box>
-								)}
-								<Typography variant='button'>{t('recognitionReport')}</Typography>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											recognitionReportDownload();
+										}}
+									/>
+									{recognitionLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
 							</MenuItem>
 						) : (
 							<></>
 						)}
 						{directReports || roleId === 1 || roleId === 2 ? (
-							<MenuItem
-								className='reports-download'
-								onClick={() => {
-									checkInReportDownload();
-								}}
-							>
-								<DownloadReportIcon />
-								{checkInLoader && (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('checkInReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('checkSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleCheckInReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setCheckInReportData}
+											performList={checkInReportData}
+										/>
 									</Box>
-								)}
-								<Typography variant='button'>{t('checkInReport')}</Typography>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											checkInReportDownload();
+										}}
+									/>
+									{checkInLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
 							</MenuItem>
 						) : (
 							<></>

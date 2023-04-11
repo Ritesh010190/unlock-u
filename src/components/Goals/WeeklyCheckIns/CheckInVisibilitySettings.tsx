@@ -14,7 +14,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
@@ -50,8 +50,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		setCheckinSettingList([...checkinSettingList, selected[0]]);
 		setAddUserOpen(false);
 	};
-	
-	
+
 	const handleDeleteCheckin = (handleDeleteCheckin: any) => {
 		setModalProps({
 			open: true,
@@ -77,13 +76,23 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						</FormLabel>
 					</Box>
 					<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-						<OKRButton icon={<NameIcon />} text={t('Visible to all')} id={'visible-btn'} className={`${selectedTab === 1 ? 'active' : ''}`} handleClick={()=> {setSelectedTab(1)}}/>
+						<OKRButton
+							icon={<NameIcon />}
+							text={t('Visible to all')}
+							id={'visible-btn'}
+							className={`${selectedTab === 1 ? 'active' : ''}`}
+							handleClick={() => {
+								setSelectedTab(1);
+							}}
+						/>
 						<OKRButton
 							icon={<ReportingToIcon />}
 							text={t('Visible to Reporting Manager')}
 							className={`${selectedTab === 2 ? 'active' : ''}`}
 							id={'manager-btn'}
-							handleClick={()=> {setSelectedTab(2)}}
+							handleClick={() => {
+								setSelectedTab(2);
+							}}
 						/>
 					</ButtonGroup>
 				</Box>
@@ -137,7 +146,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								<Typography variant='body2' className={`sort-title  asc`} id={'name-sort'}>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>
-											{t('nameLabel')} <SortingIcon />
+											{t('nameLabel')} 
 										</span>
 									</span>
 								</Typography>
@@ -146,7 +155,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								<Typography variant='body2' className={`sort-title asc`} id={'emailid-sort'}>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>
-											{t('emailLabel')} <SortingIcon />
+											{t('emailLabel')} 
 										</span>
 									</span>
 								</Typography>
@@ -154,7 +163,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						</List>
 					</Box>
 					<Box className='users-list-content'>
-						{checkinSettingList.map((item: any, index:number) => (
+						{checkinSettingList.map((item: any, index: number) => (
 							<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
@@ -173,16 +182,34 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 												</Avatar>
 											</Box>
 											<Box className='user-info-details'>
-												<Typography variant='h4'>
-													{item.firstName} {item.lastName}
-												</Typography>
+												<Box className='user-name'>
+													<Typography variant='h4'>
+														{item.firstName} {item.lastName}
+													</Typography>
+
+													{index === 0 && (
+														<Box className='owner-tag'>
+															<span className='owner-chip'>{t('reportingManager')}</span>
+														</Box>
+													)}
+												</Box>
+
 												<Typography variant='subtitle2'>{item.designation}</Typography>
 											</Box>
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
 										<Typography variant='h4'>{item.emailId}</Typography>
-										{index !== 0 && <OKRButton handleClick={() => {handleDeleteCheckin(item)}} icon={<CrossIcon />} className={'btn-cross'} id={'btn-close'} />}
+										{index !== 0 && (
+											<OKRButton
+												handleClick={() => {
+													handleDeleteCheckin(item);
+												}}
+												icon={<CrossIcon />}
+												className={'btn-cross'}
+												id={'btn-close'}
+											/>
+										)}
 									</ListItem>
 								</List>
 							</Box>
@@ -203,7 +230,6 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 					)}
 				</Box>
 			</Box>
-			
 
 			{modalProps.open && (
 				<AlertDialog

@@ -728,7 +728,7 @@ export const ThreeSixtyList = (props: any) => {
 								<Typography variant='h2'>
 									<span dangerouslySetInnerHTML={{ __html: t('noDataMsg360degree') }}></span>
 								</Typography>
-								<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentNodata} />
+								<img width='470' alt={t('noDataMsg360degree')} src={assessmentNodata} />
 							</Box>
 						</Box>
 					) : isThreeSixtyEnabledValue === false ? (
@@ -739,13 +739,13 @@ export const ThreeSixtyList = (props: any) => {
 										dangerouslySetInnerHTML={{
 											__html: performanceCycle?.isCycleCompleted
 												? t('noMsg360degreeForPast')
-												: t('assessmentYetToBegin1'),
+												: t('noMsg360degree'),
 										}}
 									></span>
 								</Typography>
 								<img
 									width='470'
-									alt={performanceCycle?.isCycleCompleted ? t('noMsg360degreeForPast') : t('assessmentYetToBegin1')}
+									alt={performanceCycle?.isCycleCompleted ? t('noMsg360degreeForPast') : t('noMsg360degree')}
 									src={assessmentNodata}
 								/>
 							</Box>

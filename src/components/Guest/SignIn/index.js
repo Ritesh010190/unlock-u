@@ -15,7 +15,12 @@ import { WithoutHttpDefaultOrigin } from '../../../config/constant';
 import { getDecryptString, getEncryptString, getLastParamFromCurrentUrl } from '../../../config/utils';
 import { useAuth } from 'react-oidc-context';
 import { useDispatch } from 'react-redux';
-import { currentDashboardTab, setNomineeDetailsForRedirection, updateRoute } from '../../../action/common';
+import {
+	currentDashboardTab,
+	currentDashboardTabForSO,
+	setNomineeDetailsForRedirection,
+	updateRoute,
+} from '../../../action/common';
 
 export default function Login(props) {
 	const history = useHistory();
@@ -236,6 +241,7 @@ export default function Login(props) {
 					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 				});
 			}
+			setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 			setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
 			setLocalStorageItem('year', response.data.entity.cycleYear);
 			setLocalStorageItem('currentYear', response.data.entity.cycleYear);
@@ -272,6 +278,7 @@ export default function Login(props) {
 					};
 					setTimeout(() => {
 						threeSixtyStatus === 3 && dispatch(setNomineeDetailsForRedirection(payload));
+						dispatch(currentDashboardTabForSO(false));
 						dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
 						dispatch(updateRoute(PERFORM));
 					}, 3000);

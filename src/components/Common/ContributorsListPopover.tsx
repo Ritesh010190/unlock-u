@@ -1,6 +1,7 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import {
 	Avatar,
+	Badge,
 	Box,
 	Chip,
 	ClickAwayListener,
@@ -24,6 +25,7 @@ import {
 	getUserName,
 } from '../../config/utils';
 import {
+	AlertInfoIcon,
 	ClapAnimationIcon,
 	ClapIcon,
 	EditIcon,
@@ -68,6 +70,7 @@ interface ContributorDetailsProps {
 	fullEmailId?: boolean;
 	ownStartValue?: string;
 	ownTargetValue?: string;
+	isActive?: boolean;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -184,7 +187,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										{(props.showTarget && kr.metricId === Enums.ONE) ||
 										(props.showTarget && kr.metricId === Enums.TWO) ||
 										(props.showTarget && kr.metricId === Enums.THREE)
-											? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
+											? getKrContributionValueFormated(kr.myScore || 0, kr.metricId, kr.currencyId)
 											: ''}
 									</Typography>
 									<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
@@ -236,14 +239,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			</>
 		);
 	};
-	const getKrContributionValueFormated = (currentValue: any, metricId: any, currencyId: any) => {
+	const getKrContributionValueFormated = (myScore: any, metricId: any, currencyId: any) => {
 		return (
 			<>
 				{' '}
 				({metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
-				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE
-					? abbreviateNumber(currentValue)
-					: ''}
+				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE ? abbreviateNumber(myScore) : ''}
 				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''})
 			</>
 		);
@@ -337,12 +338,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 							<Box className='col-2'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('startTarget')}</Typography>
+									<Typography variant='body2'>{t('startTargetHyphen')}</Typography>
 								</Box>
 							</Box>
 							<Box className='col-3'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('progress')}</Typography>
+									<Typography variant='body2'>{t('progress')} (Solo)</Typography>
 								</Box>
 							</Box>
 						</Box>
@@ -355,30 +356,56 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							}`}
 						>
 							{loginUserAvatar && (
-								<MenuItem id={`login-contributor-${loginUserAvatar.employeeId}`}>
-									<Box className='contributordetails-left ' onClick={() => onSelectedUser(loginUserAvatar)}>
+								<MenuItem
+									id={`login-contributor-${loginUserAvatar.employeeId}`}
+									className={`${loginUserAvatar.isActive === false ? 'disabled-row' : ''}`}
+								>
+									<Box className='contributordetails-left' onClick={() => onSelectedUser(loginUserAvatar)}>
 										<ListItemAvatar
 											className={
 												loginUserAvatar.employeeId === userDetail.employeeId ? 'owner-avatar' : 'parent-avatar'
 											}
 										>
-											{loginUserAvatar.imagePath || loginUserAvatar.image ? (
-												<Avatar
-													className='avatar-default'
-													alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-													src={loginUserAvatar.imagePath || loginUserAvatar.image}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
-													{getUserName({
-														firstName: loginUserAvatar.firstName || '',
-														lastName: loginUserAvatar.lastName || '',
-														fullName: loginUserAvatar.fullName || '',
-													})}
-												</Avatar>
-											)}
+											<>
+												{loginUserAvatar.imagePath || loginUserAvatar.image ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+														src={loginUserAvatar.imagePath || loginUserAvatar.image}
+													/>
+												) : (
+													<Avatar className='avatar-default'>
+														{getUserName({
+															firstName: loginUserAvatar.firstName || '',
+															lastName: loginUserAvatar.lastName || '',
+															fullName: loginUserAvatar.fullName || '',
+														})}
+													</Avatar>
+												)}
+
+												{loginUserAvatar.isActive === false ? (
+													<Tooltip
+														placement='top'
+														arrow
+														classes={{ popper: 'tooltip-alert' }}
+														title={t('pendingTargetDistributionMsg')}
+													>
+														<Badge
+															className={'badge-icon okr-badge-icon'}
+															overlap='rectangular'
+															badgeContent={<AlertInfoIcon />}
+														></Badge>
+													</Tooltip>
+												) : (
+													<></>
+												)}
+											</>
 										</ListItemAvatar>
-										<Box className='contributor-info'>
+										<Box
+											className={`${
+												loginUserAvatar?.isActive === false ? 'contributor-info disabled-row' : 'contributor-info'
+											}`}
+										>
 											<ListItemText
 												className='contributor-name'
 												primary={
@@ -457,7 +484,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
-												<span className='slash'>/</span>
+												<span className='slash'>-</span>
 												{getTargetValueFormated(
 													loginUserAvatar?.ownTargetValue,
 													loginUserAvatar?.metricId,
@@ -481,24 +508,49 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								contributorDetails.map(
 									(item: ContributorDetailsProps) =>
 										item && (
-											<MenuItem key={`cd${item.employeeId}`} id={`contributor-detail-${item.employeeId}`}>
-												<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
+											<MenuItem
+												key={`cd${item.employeeId}`}
+												id={`contributor-detail-${item.employeeId}`}
+												className={`${item.isActive === false ? 'disabled-row' : ''}`}
+											>
+												<Box
+													className={`contributordetails-left ${item.isActive === false ? 'disabled' : ''}`}
+													onClick={() => onSelectedUser(item)}
+												>
 													<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
-														{item.imagePath || item.image ? (
-															<Avatar
-																className='avatar-default'
-																alt={`${item.firstName} ${item.lastName}`}
-																src={item.imagePath || item.image}
-															/>
-														) : (
-															<Avatar className='avatar-default'>
-																{getUserName({
-																	firstName: item.firstName || '',
-																	lastName: item.lastName || '',
-																	fullName: item.fullName || '',
-																})}
-															</Avatar>
-														)}
+														<>
+															{item.imagePath || item.image ? (
+																<Avatar
+																	className='avatar-default'
+																	alt={`${item.firstName} ${item.lastName}`}
+																	src={item.imagePath || item.image}
+																/>
+															) : (
+																<Avatar className='avatar-default'>
+																	{getUserName({
+																		firstName: item.firstName || '',
+																		lastName: item.lastName || '',
+																		fullName: item.fullName || '',
+																	})}
+																</Avatar>
+															)}
+															{item.isActive === false ? (
+																<Tooltip
+																	placement='top'
+																	arrow
+																	classes={{ popper: 'tooltip-alert' }}
+																	title={t('pendingTargetDistributionMsg')}
+																>
+																	<Badge
+																		className={'badge-icon okr-badge-icon'}
+																		overlap='rectangular'
+																		badgeContent={<AlertInfoIcon />}
+																	></Badge>
+																</Tooltip>
+															) : (
+																<></>
+															)}
+														</>
 													</ListItemAvatar>
 													{fullEmailId === true ? (
 														<Box className='contributor-info'>
@@ -617,7 +669,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
 															{getTargetValueFormated(item?.ownStartValue, item?.metricId, item?.currencyId)}
-															<span className='slash'>/</span>
+															<span className='slash'>-</span>
 															{getTargetValueFormated(item?.ownTargetValue, item?.metricId, item?.currencyId)}
 														</Typography>
 													</Box>
@@ -645,24 +697,49 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										(item: any, index: any) =>
 											item && (
 												<MenuItem id={`virtual-card-${index}`}>
-													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
+													<Box
+														className={`${
+															item.isActive === false
+																? ' contributordetails-left disabled-row'
+																: 'contributordetails-left'
+														}`}
+														onClick={() => onSelectedUser(item)}
+													>
 														<Box className='user-info'>
 															<Box className='user-img'>
-																{item.imagePath || item.image ? (
-																	<Avatar
-																		className='avatar-default'
-																		alt={`${item.firstName} ${item.lastName}`}
-																		src={item.imagePath || item.image}
-																	/>
-																) : (
-																	<Avatar className='avatar-default'>
-																		{getUserName({
-																			firstName: item.firstName || '',
-																			lastName: item.lastName || '',
-																			fullName: item.fullName || '',
-																		})}
-																	</Avatar>
-																)}
+																<>
+																	{item.imagePath || item.image ? (
+																		<Avatar
+																			className='avatar-default'
+																			alt={`${item.firstName} ${item.lastName}`}
+																			src={item.imagePath || item.image}
+																		/>
+																	) : (
+																		<Avatar className='avatar-default'>
+																			{getUserName({
+																				firstName: item.firstName || '',
+																				lastName: item.lastName || '',
+																				fullName: item.fullName || '',
+																			})}
+																		</Avatar>
+																	)}
+																	{item.isActive === false ? (
+																		<Tooltip
+																			placement='top'
+																			arrow
+																			classes={{ popper: 'tooltip-alert' }}
+																			title={t('pendingTargetDistributionMsg')}
+																		>
+																			<Badge
+																				className={'badge-icon okr-badge-icon'}
+																				overlap='rectangular'
+																				badgeContent={<AlertInfoIcon />}
+																			></Badge>
+																		</Tooltip>
+																	) : (
+																		<></>
+																	)}
+																</>
 															</Box>
 															{fullEmailId === true ? (
 																<Box className='user-info-details'>

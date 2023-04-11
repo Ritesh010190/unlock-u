@@ -292,9 +292,6 @@ export const EmployeeAssessment = (props: any) => {
 											ref1={ref1}
 											ref2={ref2}
 										/>
-										{console.log(
-											!performanceCycle?.isCycleCompleted && !employeeAssessmentResponse?.isSelfVisibleEnabled
-										)}
 										<AssessmentQuestion
 											employeeAssessmentResponse={employeeAssessmentResponse}
 											employeeAssessment={assesmentData}
@@ -307,7 +304,12 @@ export const EmployeeAssessment = (props: any) => {
 											isFormEdited={isFormEdited}
 											setIsFormEdited={setIsFormEdited}
 											canEditQuestionsWithRating={
-												!performanceCycle?.isCycleCompleted && employeeAssessmentResponse?.isSelfVisibleEnabled
+												(!props.fromTeamAssessment &&
+													!performanceCycle?.isCycleCompleted &&
+													employeeAssessmentResponse?.isSelfVisibleEnabled) ||
+												(!performanceCycle?.isCycleCompleted &&
+													employeeAssessmentResponse?.isManagerRatingEnabled &&
+													props.fromTeamAssessment)
 											}
 											performanceRatings={performanceRatings}
 										/>

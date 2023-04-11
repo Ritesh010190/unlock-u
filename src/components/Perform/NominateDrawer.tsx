@@ -288,27 +288,21 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 															id='sort-name'
 														>
 															<span className='sortable-label'>
-																<span className='txt-wrap'>
-																	{t('nameLabel')} <SortingIcon />
-																</span>
+																<span className='txt-wrap'>{t('nameLabel')}</span>
 															</span>
 														</Typography>
 													</ListItem>
 													<ListItem className='user-col2'>
 														<Typography variant='body2' className={'sort-title'} id='sort-role'>
 															<span className={`sortable-label `}>
-																<span className='txt-wrap'>
-																	{t('Status')} <SortingIcon />
-																</span>
+																<span className='txt-wrap'>{t('Status')}</span>
 															</span>
 														</Typography>
 													</ListItem>
 													<ListItem className='user-col3'>
 														<Typography variant='body2' className={'sort-title'} id='sort-email'>
 															<span className={`sortable-label `}>
-																<span className='txt-wrap'>
-																	{t('emailLabel')} <SortingIcon />
-																</span>
+																<span className='txt-wrap'>{t('emailLabel')}</span>
 															</span>
 														</Typography>
 													</ListItem>

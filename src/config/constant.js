@@ -489,3 +489,9 @@ export const openIdConnectType = {
 	3: 'Google',
 	4: 'Okta',
 };
+
+export const downloadReportsDropdownText = {
+	0: 'Current Month',
+	1: 'Last 2 Months',
+	2: 'Last 3 Months',
+};

@@ -1523,7 +1523,7 @@ export const Request1on1 = (props: any) => {
 						!noShowAddIcon &&
 						!filterBoxData?.completed &&
 						!filterBoxData?.notCompleted ? (
-							<Box className={`no-records-area`}>
+							<Box className={`no-records-area request-no-record`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
 										<Box className='no-record-head'>

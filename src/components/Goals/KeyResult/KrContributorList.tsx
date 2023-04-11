@@ -12,9 +12,10 @@ import {
 	Tooltip,
 	MenuList,
 	MenuItem,
+	Badge,
 } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -227,10 +228,26 @@ export const KrContributorList: React.FC<any> = (props) => {
 											className={`kr-contributor-list-row`}
 											id={`kr-contributor-list-${item.employeeId}`}
 										>
-											<Box className='contributor-expand-collapse-view'>
+											<Box className={`contributor-expand-collapse-view ${item.isActive === false ? 'disabled' : ''}`}>
 												<List component='ul'>
 													<ListItem className='user-col1'>
 														<Box className='user-info'>
+															{item.isActive === false ? (
+																<Tooltip
+																	placement='top'
+																	arrow
+																	classes={{ popper: 'tooltip-alert' }}
+																	title={t('pendingTargetDistributionMsg')}
+																>
+																	<Badge
+																		className={'badge-icon okr-badge-icon'}
+																		overlap='rectangular'
+																		badgeContent={<AlertInfoIcon />}
+																	></Badge>
+																</Tooltip>
+															) : (
+																<></>
+															)}
 															<UserAvatarGroup
 																contributorDetails={[{ ...item }]}
 																avatarClassName=''
@@ -389,6 +406,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																					</>
 																				)
 																			}
+																			disabled={item.isActive === false ? true : false}
 																		/>
 																		<Box className='matrics-field-seprator' component='span'>
 																			{'/'}
@@ -418,6 +436,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																					</>
 																				)
 																			}
+																			disabled={item.isActive === false ? true : false}
 																		/>
 																	</Box>
 																</Box>

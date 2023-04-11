@@ -48,10 +48,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 		message: '',
 	});
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
-	// const [currentScreen, setCurrentScreen] = useState<number>(0);
-	// const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
-
 	useEffect(() => {
 		if (deletedContributor && deletedContributor.employeeId) {
 			let sTeams: any = [];

@@ -44,15 +44,19 @@ export const TeamsKr: React.FC<any> = (props) => {
 		onDeleteContributor,
 		deletedContributor,
 		setDeletedContributor,
+		currentScreen,
+		setCurrentScreen,
+		selectedUsersData,
+		setSelectedUsersData,
+		selectedTeamIds,
+		setSelectedTeamIds,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
 		data: null,
 		message: '',
 	});
-	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
-	const [currentScreen, setCurrentScreen] = useState<number>(0);
-	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
+	// const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
 	const [selectedParents, setSelectedParents] = useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>({});
@@ -66,17 +70,17 @@ export const TeamsKr: React.FC<any> = (props) => {
 	}, [completeOrgData]);
 
 	useEffect(() => {
-		if(deletedContributor && deletedContributor.employeeId) {
-			let sTeams: any = []
-			let extstingList = selectedUsersData.filter((item:any) => {
-				if(item.employeeId !== deletedContributor.employeeId) {
+		if (deletedContributor && deletedContributor.employeeId) {
+			let sTeams: any = [];
+			let extstingList = selectedUsersData.filter((item: any) => {
+				if (item.employeeId !== deletedContributor.employeeId) {
 					sTeams.push(item.id);
 				}
-				return item.employeeId !== deletedContributor.employeeId
+				return item.employeeId !== deletedContributor.employeeId;
 			});
 			setSelectedTeamIds(sTeams);
 			setSelectedUsersData(extstingList);
-			setDeletedContributor({})
+			setDeletedContributor({});
 		}
 	}, [deletedContributor]);
 
@@ -212,7 +216,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				// if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 				if (selectedT.indexOf(child.id.toString()) !== -1) {
 					// in case AlreadyAligned user not requred in list
-					if (child.isKrOwner){
+					if (child.isKrOwner) {
 						ownerData.push(child);
 					} else {
 						nonOwnerData.push(child);
@@ -220,7 +224,18 @@ export const TeamsKr: React.FC<any> = (props) => {
 				}
 			});
 		});
-		selectedTeamsData = [...ownerData, ...nonOwnerData]
+		selectedTeamsData = [...ownerData, ...nonOwnerData];
+		//update contributor start and target value
+		if (selectedUsersData.length > 0) {
+			selectedUsersData.forEach((usersData: any) => {
+				selectedTeamsData.forEach((teamsData: any) => {
+					if (teamsData.employeeId === usersData.employeeId) {
+						teamsData.startValue = usersData.startValue;
+						teamsData.targetValue = usersData.targetValue;
+					}
+				});
+			});
+		}
 		setSelectedUsersData(selectedTeamsData);
 	};
 
@@ -263,9 +278,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 				dueDate: teamDetailData.dueDate,
 				startValue: teamDetailData.startValue,
 				targetValue: teamDetailData.targetValue,
+				isActive: true,
 			});
 			selectedContributorDetails.isAddedNew = true;
-			
 		}
 		setCurrentScreen(screenNumber);
 	};
@@ -321,8 +336,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							handleBack={handleBack}
 							handleNext={() => {
 								onSaveContributorDetailClick({}, selectedContributorDetails);
-								}
-							}
+							}}
 							handleCancel={handleCancel}
 							onDeleteContributor={onDeleteContributor}
 							contributorList={selectedUsersData}

@@ -104,6 +104,14 @@ export const currentDashboardTab = (currentTab) => {
 	};
 };
 
+/**current dashboard tab For SO  */
+export const currentDashboardTabForSO = (currentTab) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO,
+		currentTab,
+	};
+};
+
 /**Guided Tour Data */
 
 export const showGuidedTour = (guideTourVisible) => {

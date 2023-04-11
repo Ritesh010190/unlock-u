@@ -29,17 +29,18 @@ import { SettingIcon } from '../../config/svg/CommonSvgIcon';
 import { useAuth } from 'react-oidc-context';
 import { useDispatch } from 'react-redux';
 import { currentOrgTabs } from '../../action/common';
+import { currentDashboardTabForSO } from '../../action/common';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [loader, setLoader] = useState(false);
 	const [showGlobalSearch, setShowGlobalSearch] = useState<boolean>(false);
 	const userDetail = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 	const history = useHistory();
 	const auth = useAuth();
-	const dispatch = useDispatch();
 	useEffect(() => {
 		if (!open) {
 			setShowGlobalSearch(false);
@@ -88,6 +89,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			removeLocalStorageItem('currentUser');
 			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
+			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(0);
 			props.addAlignmentFilter([]);
 			props.resetOkr();
@@ -131,6 +133,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			props.resetOkr();
 			props.addAlignmentFilter([]);
 			setLocalStorageItem('currentRoute', DASHBOARD);
+			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(0);
 			history.push(DASHBOARD);
 			props.updateRoute(DASHBOARD);
@@ -157,6 +160,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	}
 
 	const handleAdminMenu = (e: any, tabToOpen: number) => {
+		dispatch(currentDashboardTabForSO(false));
 		props.currentDashboardTab(tabToOpen);
 		props.updateRoute('/admin');
 		props.switchUser(e, 'admin', ADMIN);

@@ -41,6 +41,7 @@ const INITIAL_STATE = {
 	globalTaskAutoFocus: false,
 	redirectedNomineeDetails: null,
 	currentOrgTab: null,
+	dashboardCurrentTabForSO: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -194,6 +195,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, redirectedNomineeDetails: action.payload };
 		case actionTypes.CURRENT_ORG_TAB:
 			return { ...state, currentOrgTab: action.payload };
+		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO:
+			return { ...state, dashboardCurrentTabForSO: action.currentTab };
 		default:
 			return { ...state };
 	}
