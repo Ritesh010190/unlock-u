@@ -121,6 +121,11 @@
 			@include flex;
 			@include align-items(center);
 			@include justify-content(space-between);
+			.sep-or {
+				font-style: italic;
+				font-size: $font-size-h5;
+				color: $color-input-field;
+			}
 		}
 	}
 
