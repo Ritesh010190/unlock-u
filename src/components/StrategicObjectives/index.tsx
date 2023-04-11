@@ -83,6 +83,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [showPastTimeFrameLink, setShowPastTimeFrameLink] = useState<boolean>(false);
 	const [soList, setSoList] = useState<any>(null);
 	const [soPermission, setSoPermission] = useState<any>(null);
+	const [disableLinkOkr, setDisableLinkOkr] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (isSoDrawerOpen) {
@@ -120,13 +121,28 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (soObjCreateTabSelected === 1) {
 			setShowDrawerLoader(true);
+			let currentQuarterDetails: any = {};
+			if (cycleDetail && cycleDetail.cycleDetails && cycleDetail.cycleDetails.length) {
+				cycleDetail.cycleDetails.forEach((cycleDetails: any) => {
+					currentQuarterDetails = cycleDetails.quarterDetails.find((item: any) => item.organisationCycleId === cycleId);
+					if (currentQuarterDetails) {
+						currentQuarterDetails = { ...currentQuarterDetails, year: cycleDetails?.year };
+					} else {
+						const defaultCycle =
+							cycleDetails?.quarterDetails && cycleDetails.quarterDetails.length > 0
+								? cycleDetails.quarterDetails[0]
+								: {};
+						currentQuarterDetails = defaultCycle ? { ...defaultCycle, year: cycleDetails?.year } : {};
+					}
+				});
+			}
 			const requestPayload = {
 				employeeId: userDetail?.employeeId || 0,
 				soStartDate: soAttributeDetails.timeFrameStartDate
 					? formatFeedbackDate(soAttributeDetails.timeFrameStartDate)
 					: '',
 				soEndDate: soAttributeDetails.timeFrameEndDate ? formatFeedbackDate(soAttributeDetails.timeFrameEndDate) : '',
-				cycleId: cycleId || 0,
+				cycleId: currentQuarterDetails?.organisationCycleId || cycleId || 0,
 			};
 			getObjectiveList(requestPayload, 'MyTab');
 		}
@@ -141,7 +157,24 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [editableSoLinkedDetails]);
+	useEffect(() => {
+		if (
+			(objectiveListMyTab && objectiveListMyTab.length) ||
+			(objectiveListPeopleTab && objectiveListPeopleTab.length)
+		) {
+			const finalList =
+				objectiveListMyTab && objectiveListMyTab.length && objectiveListPeopleTab && objectiveListPeopleTab.length
+					? [...objectiveListMyTab, ...objectiveListPeopleTab]
+					: objectiveListMyTab && objectiveListMyTab.length
+					? [...objectiveListMyTab]
+					: objectiveListPeopleTab && objectiveListPeopleTab.length
+					? [...objectiveListPeopleTab]
+					: [];
+			checkAttributesOkrOrKr(finalList);
+		}
 
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveListMyTab, objectiveListPeopleTab]);
 	const renderAlreadyLinkedObjectiveAndKR = (callType: string, objList: any, krList: any) => {
 		try {
 			let myLinkedObjList: any[] = [];
@@ -151,6 +184,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				objList?.forEach((item: any) => {
 					item.customDetails = { cycleId: item?.objectiveCycleId || 0, employeeId: item?.employeeId || 0 };
 					item.isSelected = true;
+					item.linkedKrResponses = item?.linkedKrResponses.map((rec: any) => {
+						const data = { ...rec };
+						data.isSelected = true;
+
+						return data;
+					});
 					if (item.employeeId === userDetail?.employeeId) {
 						myLinkedObjList.push(item);
 					} else {
@@ -220,6 +259,29 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			return true;
 		}
 	};
+
+	const checkAttributesOkrOrKr = (list: any) => {
+		try {
+			let selectedKRCount = 0;
+			let selectedOKRCount = 0;
+			if (list && list.length) {
+				list
+					?.filter((itm: any) => !itm.isSelected)
+					.forEach((item: any) => {
+						if (item?.linkedKrResponses && item?.linkedKrResponses.length) {
+							const count = item?.linkedKrResponses?.filter((rec: any) => rec.isSelected);
+							selectedKRCount = selectedKRCount + count?.length;
+						}
+					});
+				selectedOKRCount = list?.filter((itm: any) => itm.isSelected)?.length;
+			}
+
+			selectedOKRCount || selectedKRCount ? setDisableLinkOkr(true) : setDisableLinkOkr(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	const getLandingMissionVisionList = async () => {
 		try {
 			const response: any = await dispatch(landingMissionVision());
@@ -1194,13 +1256,20 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									isDetailsEdited={isDetailsEdited}
 									setIsDetailsEdited={setIsDetailsEdited}
 									handleTimeFrameEditClick={handleTimeFrameEditClick}
+									disableLinkOkr={disableLinkOkr}
 								/>
 							</Box>
 						}
 						rightCloseBtn={false}
 						isSaveButtonVisible={true}
 						isSaveButtonDisabled={
-							soDetailsDrawer?.type === 'Add' ? checkAttributesValidation('save') : checkAttributesValidation('update')
+							soDetailsDrawer?.type === 'Add'
+								? checkAttributesValidation('save') || soObjCreateTabSelected === 1
+									? !disableLinkOkr
+									: false
+								: checkAttributesValidation('update') || soObjCreateTabSelected === 1
+								? !disableLinkOkr
+								: false
 						}
 						saveButtonText={soObjCreateTabSelected !== 2 ? 'Next' : 'Submit'}
 						isSaveDraft={soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit' ? false : true}
