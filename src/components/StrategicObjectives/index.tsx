@@ -169,6 +169,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				objList?.forEach((item: any) => {
 					item.customDetails = { cycleId: item?.objectiveCycleId || 0, employeeId: item?.employeeId || 0 };
 					item.isSelected = true;
+					item.linkedKrResponses = item?.linkedKrResponses.map((rec: any) => {
+						const data = { ...rec };
+						data.isSelected = true;
+
+						return data;
+					});
 					if (item.employeeId === userDetail?.employeeId) {
 						myLinkedObjList.push(item);
 					} else {
