@@ -50,11 +50,12 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
-				setCheckinSettingList(response.data.entityList);
+				setSelectedTab(response.data.entity.checkInVisibilty || 2)
+				setCheckinSettingList(response.data.entity.employeeCheckInVisibles);
 			} else {
-				if (response.data.entityList && response.data.pagingInfo?.pageIndex > 1) {
-					setCheckinSettingList([...checkinSettingList, ...response.data.entityList]);
-				} else if (response.data.entityList === null || response.data.entityList.length === 0) {
+				if (response.data.entity.employeeCheckInVisibles && response.data.pagingInfo?.pageIndex > 1) {
+					setCheckinSettingList([...checkinSettingList, ...response.data.entity.employeeCheckInVisibles]);
+				} else if (response.data.entity.employeeCheckInVisibles === null || response.data.entity.employeeCheckInVisibles.length === 0) {
 					setCheckinSettingList([]);
 				}
 			}
