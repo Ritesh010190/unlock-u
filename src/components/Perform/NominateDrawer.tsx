@@ -104,6 +104,8 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 					});
 				}
 			}
+		} else {
+			setSelectedUser([]);
 		}
 	};
 
