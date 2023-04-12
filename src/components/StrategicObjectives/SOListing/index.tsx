@@ -190,18 +190,18 @@ export const SoListing: React.FC<any> = (props: any) => {
 									<></>
 								)}
 							</Box>
-							{soPermission?.isCreatorRights ? (
-								<Box className='so-okr-card-mid'>
-									<OKRButton
-										className='settings-btn'
-										icon={<SettingsIcon />}
-										title={t('strategicObjAttributesLabel')}
-										handleClick={(event) => clickSOAttributeClick(event, item)}
-									/>
-								</Box>
-							) : (
+							{/* {soPermission?.isCreatorRights ? ( */}
+							<Box className='so-okr-card-mid'>
+								<OKRButton
+									className='settings-btn'
+									icon={<SettingsIcon />}
+									title={t('strategicObjAttributesLabel')}
+									handleClick={(event) => clickSOAttributeClick(event, item)}
+								/>
+							</Box>
+							{/* ) : (
 								<></>
-							)}
+							)} */}
 							<Box className='so-okr-card-bottom'>
 								<Box className='so-okr-tags'>
 									{item.perspectiveTags &&

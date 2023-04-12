@@ -52,6 +52,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 			}`}
 		>
 			<OKRButton
+				disabled={isCalenderVisible ? !soPermissionDetails?.isCreatorRights : false}
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}

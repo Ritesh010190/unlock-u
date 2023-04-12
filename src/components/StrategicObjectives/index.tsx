@@ -115,6 +115,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (selectedTimeFrame) {
 			getSoOkrList();
+		} else {
+			setSoList([]);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTimeFrame]);
@@ -1090,8 +1092,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			)}
 			<Box
 				className={`strategic-obj-wrap ${
-					soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? '' : 'no-mission-vision-wrap'
-				}`}
+					missionVisionDetails && soPermissionDetails && soPermissionDetails?.isMissionVissionAdded
+						? ''
+						: 'no-mission-vision-wrap'
+				} ${soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? '' : 'so-mv-fullscreen-area'}`}
 			>
 				<Box className='back-to-main pad-container'>
 					<Typography variant='body2'>
@@ -1107,7 +1111,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='so-mv-area pad-container'>
 					{missionVisionDetails && soPermissionDetails && soPermissionDetails?.isMissionVissionAdded && (
-						<>
+						<Box>
 							{missionVisionDetails?.missionDescription ? (
 								<Box className='so-mv-tile'>
 									<Box className='so-mv-tile-head'>
@@ -1138,7 +1142,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
-						</>
+						</Box>
 					)}
 				</Box>
 				{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
@@ -1204,6 +1208,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									soPermission={soPermission}
 									deleteSOAttributeClick={deleteSOAttributeClick}
 									getSoOkrList={getSoOkrList}
+									soPermissionDetails={soPermissionDetails}
 								/>
 							) : soList && soList.length === 0 ? (
 								<SoOkrNotCreated />
@@ -1262,11 +1267,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									setIsDetailsEdited={setIsDetailsEdited}
 									handleTimeFrameEditClick={handleTimeFrameEditClick}
 									disableLinkOkr={disableLinkOkr}
+									soPermissionDetails={soPermissionDetails}
 								/>
 							</Box>
 						}
 						rightCloseBtn={false}
-						isSaveButtonVisible={true}
+						isSaveButtonVisible={soPermissionDetails?.isCreatorRights ? true : false}
 						isSaveButtonDisabled={
 							soDetailsDrawer?.type === 'Add'
 								? checkAttributesValidation('save') || soObjCreateTabSelected === 1
@@ -1277,10 +1283,22 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								: false
 						}
 						saveButtonText={soObjCreateTabSelected !== 2 ? 'Next' : 'Submit'}
-						isSaveDraft={soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit' ? false : true}
+						isSaveDraft={
+							soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit'
+								? false
+								: soPermissionDetails?.isCreatorRights
+								? true
+								: false
+						}
 						isDraftButtonDisabled={checkAttributesValidation('draft')}
 						draftButtonText={soDetailsDrawer?.type === 'Add' ? 'Save as Draft' : 'Save SO'}
-						isShowSeparator={soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit' ? false : true}
+						isShowSeparator={
+							soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit'
+								? false
+								: soPermissionDetails?.isCreatorRights
+								? true
+								: false
+						}
 						separatorContent={'or'}
 						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}

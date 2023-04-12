@@ -26,6 +26,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 		setSelectedTimeFrame,
 		handleTimeFrameChangeFromDrawer,
 		handleTimeFrameEditClick,
+		soPermissionDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -76,7 +77,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 						selectedDateRange={selectedDateRange}
 						setSelectedDateRange={setSelectedDateRange}
 						placeholderText={t('timeFramePlaceholdar')}
-						isDatePickerDisable={false}
+						isDatePickerDisable={!soPermissionDetails?.isCreatorRights}
 					/>
 				)}
 			</Box>
@@ -85,7 +86,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 					<Box className='drawer-input-field '>
 						<TextField
 							fullWidth
-							className='helperText-bottom'
+							className='helperText-bottom so-name-obj'
 							label={
 								<Fragment>
 									<StrategicObjIcon />
@@ -99,6 +100,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 							InputLabelProps={{
 								shrink: true,
 							}}
+							disabled={!soPermissionDetails?.isCreatorRights}
 							InputProps={{ 'aria-label': t('strategicObjPlaceholder'), disableUnderline: true }}
 						/>
 					</Box>
@@ -112,6 +114,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 								perspectiveList.map((rec: any) => (
 									<>
 										<FormControlLabel
+											disabled={!soPermissionDetails?.isCreatorRights}
 											value={rec?.perspectiveNameValue || false}
 											control={
 												<Checkbox
