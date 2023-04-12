@@ -73,7 +73,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [isDetailsEdited, setIsDetailsEdited] = useState<boolean>(false);
 	const [editableSoLinkedDetails, setEditableSoLinkedDetails] = useState<any>(null);
 	const [cycleDetail, setCycleDetail] = useState<any>(null);
-	const [linkedKREdit, seLinkedKREdit] = useState<any>(null);
+	// const [linkedKREdit, seLinkedKREdit] = useState<any>(null);
 
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
 	const [searchSoTabSelected, setSearchSoTabSelected] = React.useState<Number>(0);
@@ -153,9 +153,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	}, [soObjCreateTabSelected]);
 	useEffect(() => {
 		if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
-			if (editableSoLinkedDetails && editableSoLinkedDetails?.getSoOkr && editableSoLinkedDetails?.linkedKrResponses) {
-				const { getSoOkr, linkedKrResponses } = editableSoLinkedDetails;
-				renderAlreadyLinkedObjectiveAndKR('direct', getSoOkr, linkedKrResponses);
+			if (
+				editableSoLinkedDetails &&
+				editableSoLinkedDetails?.getSoOkr &&
+				editableSoLinkedDetails?.linkedIndividualKrResponses
+			) {
+				const { getSoOkr, linkedIndividualKrResponses } = editableSoLinkedDetails;
+				renderAlreadyLinkedObjectiveAndKR('direct', getSoOkr, linkedIndividualKrResponses);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -178,6 +182,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveListMyTab, objectiveListPeopleTab]);
+
 	const renderAlreadyLinkedObjectiveAndKR = (callType: string, objList: any, krList: any) => {
 		try {
 			let myLinkedObjList: any[] = [];
@@ -200,7 +205,23 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					}
 				});
 			}
-			seLinkedKREdit(krList && krList.length ? krList : []);
+			if (krList && krList.length) {
+				krList?.forEach((item: any) => {
+					item.customDetails = { cycleId: item?.objectiveCycleId || 0, employeeId: item?.employeeId || 0 };
+					item.linkedKrResponses = item?.linkedKrResponses.map((rec: any) => {
+						const data = { ...rec };
+						data.customDetails = { cycleId: data?.objectiveCycleId || 0, employeeId: data?.employeeId || 0 };
+
+						return data;
+					});
+					if (item.employeeId === userDetail?.employeeId) {
+						myLinkedObjList.push(item);
+					} else {
+						peopleLinkedObjList.push(item);
+					}
+				});
+			}
+			// seLinkedKREdit(krList && krList.length ? krList : []);
 			setObjectiveListMyTab([...myLinkedObjList]);
 			setObjectiveListPeopleTab([...peopleLinkedObjList]);
 		} catch (error) {
@@ -347,20 +368,20 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					if (objectiveListMyTab && objectiveListMyTab.length) {
 						const updatedObjList = removeDuplicateObjective(objectiveListMyTab, updatedEntityList);
 						let updatedListForEdit = updatedObjList;
-						if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
-							if (linkedKREdit && linkedKREdit.length) {
-								updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
-							}
-						}
+						// if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+						// 	if (linkedKREdit && linkedKREdit.length) {
+						// 		updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+						// 	}
+						// }
 						setObjectiveListMyTab([...updatedListForEdit]);
 					} else {
 						if (updatedEntityList && updatedEntityList.length) {
 							let updatedListForEdit = updatedEntityList;
-							if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
-								if (linkedKREdit && linkedKREdit.length) {
-									updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
-								}
-							}
+							// if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+							// 	if (linkedKREdit && linkedKREdit.length) {
+							// 		updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+							// 	}
+							// }
 							setObjectiveListMyTab([...updatedListForEdit]);
 						} else {
 							setObjectiveListMyTab([]);
@@ -370,20 +391,20 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					if (objectiveListPeopleTab && objectiveListPeopleTab.length) {
 						const updatedObjList = removeDuplicateObjective(objectiveListPeopleTab, updatedEntityList);
 						let updatedListForEdit = updatedObjList;
-						if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
-							if (linkedKREdit && linkedKREdit.length) {
-								updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
-							}
-						}
+						// if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+						// 	if (linkedKREdit && linkedKREdit.length) {
+						// 		updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+						// 	}
+						// }
 						setObjectiveListPeopleTab([...updatedListForEdit]);
 					} else {
 						if (updatedEntityList && updatedEntityList.length) {
 							let updatedListForEdit = updatedEntityList;
-							if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
-								if (linkedKREdit && linkedKREdit.length) {
-									updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
-								}
-							}
+							// if (soDetailsDrawer && soDetailsDrawer?.type === 'Edit') {
+							// 	if (linkedKREdit && linkedKREdit.length) {
+							// 		updatedListForEdit = linkedAlreadyLinkKR(updatedListForEdit, linkedKREdit);
+							// 	}
+							// }
 							setObjectiveListPeopleTab([...updatedListForEdit]);
 						} else {
 							setObjectiveListPeopleTab([]);
@@ -398,6 +419,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	/*
 	const linkedAlreadyLinkKR = (completeList: any, linkedKRDetail: any) => {
 		let mappedKR: any = [];
 		const updatedCompleteList = [...completeList].map((objItem: any) => {
@@ -431,6 +453,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 		return [...arrayUniqueByKey];
 	};
+	*/
 	const removeDuplicateObjective = (currentList: any, newList: any) => {
 		const key = 'goalObjectiveId';
 		const combineList = [...newList, ...currentList];
@@ -548,11 +571,21 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			}
 		} else if (type === 'KR') {
 			if (editableSoLinkedDetails) {
-				const { linkedKrResponses } = editableSoLinkedDetails;
-				const isExist =
-					linkedKrResponses && linkedKrResponses.length
-						? linkedKrResponses.find((rec: any) => rec?.goalkeyId === item?.goalkeyId)
-						: null;
+				const { linkedIndividualKrResponses } = editableSoLinkedDetails;
+				let isExist = null;
+
+				if (linkedIndividualKrResponses && linkedIndividualKrResponses.length) {
+					linkedIndividualKrResponses.forEach((objItem: any) => {
+						const obj = { ...objItem };
+						const isKRSelected = obj?.linkedKrResponses.find(
+							(rec: any) => rec.isSelected && rec?.goalkeyId === item?.goalkeyId
+						);
+						if (isKRSelected) {
+							isExist = isKRSelected;
+						}
+					});
+					// linkedKrResponses.find((rec: any) => rec?.goalkeyId === item?.goalkeyId)
+				}
 				return isExist ? false : true;
 			} else {
 				return true;
@@ -947,9 +980,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				const response: any = await dispatch(getSOLinkedOKRList(requestParam));
 				if (response && response?.data && response.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
-					const { linkedKrResponses, getSoOkr } = entity || {};
+					const { linkedIndividualKrResponses, getSoOkr } = entity || {};
 					setEditableSoLinkedDetails({
-						linkedKrResponses: linkedKrResponses ? linkedKrResponses : [],
+						linkedIndividualKrResponses: linkedIndividualKrResponses ? linkedIndividualKrResponses : [],
 						getSoOkr: getSoOkr ? getSoOkr : [],
 					});
 				}
