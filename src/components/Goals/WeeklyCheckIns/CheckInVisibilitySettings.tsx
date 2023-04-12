@@ -22,13 +22,12 @@ import { getUserDetails, getUserName } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
-	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData, deleteCheckin } = props;
+	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData, deleteCheckin, selectedTab, setSelectedTab } = props;
 	const { t } = useTranslation();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const userDetail: any = getUserDetails();
-	const [selectedTab, setSelectedTab] = React.useState<Number>(2);
 	const [modalProps, setModalProps] = React.useState<any>({
 		open: false,
 		data: {},
