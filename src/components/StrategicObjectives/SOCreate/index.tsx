@@ -14,6 +14,7 @@ export const SoCreate: React.FC<any> = (props: any) => {
 		setSearchSoTabSelected,
 		disableLinkOkr,
 		soPermissionDetails,
+		totalSelectedCount,
 	} = props;
 	const { t } = useTranslation();
 
@@ -39,7 +40,12 @@ export const SoCreate: React.FC<any> = (props: any) => {
 					<Tab label={t('srcLinkOkrs')} disabled={checkAttributesValidation('save')} value={1} {...a11yProps(1)} />
 				) : null}
 				<Tab
-					label={t('linkedOKRs')}
+					label={
+						<>
+							{t('linkedOKRs')}
+							{!totalSelectedCount ? '' : <>({totalSelectedCount})</>}
+						</>
+					}
 					disabled={checkAttributesValidation('save') || !disableLinkOkr}
 					value={2}
 					{...a11yProps(1)}
