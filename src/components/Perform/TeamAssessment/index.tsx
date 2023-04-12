@@ -102,7 +102,7 @@ export const TeamsAssessment = (props: any) => {
 	const [nominatedUser, setNominatedUser] = React.useState<any>({});
 
 	useEffect(() => {
-		if (performanceCycle?.performanceCycleId || reloadRequired) {
+		if (performanceCycle?.performanceCycleId) {
 			dispatch(resetTeamAssessmentList());
 			handleBack();
 			dispatch(showLoader(true));
@@ -113,7 +113,20 @@ export const TeamsAssessment = (props: any) => {
 			}
 			setReloadRequired(false);
 		}
-	}, [performanceCycle, reloadRequired]);
+	}, [performanceCycle]);
+	useEffect(() => {
+		if (reloadRequired) {
+			dispatch(resetTeamAssessmentList());
+			handleBack();
+			dispatch(showLoader(true));
+			// setUserList([]);
+			getTeamAssessList();
+			if (!Boolean(okrMasterData)) {
+				dispatch(getOkrMasterData());
+			}
+			setReloadRequired(false);
+		}
+	}, [ reloadRequired]);
 
 	useEffect(() => {
 		if (okrMasterData?.performanceRatings) {
