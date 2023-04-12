@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { checkDetailsDashboard } from '../../action/myGoal';
 import {
 	currentDashboardTab,
+	currentDashboardTabForSO,
 	currentEngageTabs,
 	getDashboardWidgetsData,
 	getLandingFeedbackRequest1On1Count,
@@ -114,36 +115,43 @@ const Home: React.FC<any> = (props: any) => {
 
 	const handleCardClick = (e: any, route: any) => {
 		if (route === 'reports') {
+			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentDashboardTab(0));
 			dispatch(updateRoute('/reports'));
 			props.switchUser(e, 'user', REPORTS);
 		} else if (route === 'myOkrs') {
 			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentDashboardTab(0));
 			dispatch(updateRoute(HOME));
 			props.switchUser(e, 'user', HOME);
 		} else if (route === 'checkins') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			dispatch(currentEngageTabs(2));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
 		} else if (route === 'feedBackRequest') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			setLocalStorageItem('activeFeedbackStateBox', 4);
 			dispatch(currentEngageTabs(1));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
 		} else if (route === 'assessment') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			dispatch(currentDashboardTab(0));
 			dispatch(updateRoute(PERFORM));
 			props.switchUser(e, 'user', PERFORM);
 		} else if (route === 'teamAssessment') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			dispatch(currentDashboardTab(1));
 			dispatch(updateRoute(PERFORM));
 			props.switchUser(e, 'user', PERFORM);
 		} else if (route === 'requestOneOnOne') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			const { reportingTo } = loginUser || {};
 			const redirectInfo = { employeeId: reportingTo || 0, employeeInfo: null, redirectFrom: 'Dashboard' };

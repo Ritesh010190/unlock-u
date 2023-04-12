@@ -14,12 +14,15 @@ import TeamLoadDistribution from './TeamLoadDistribution';
 import { GAevent, isTrialVersion } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import DownloadReports from '../Admin/Header/DownloadReports';
+import { currentDashboardTabForSO } from '../../action/common';
+import { useDispatch } from 'react-redux';
 // import { ReportsPart2 } from './ReportsPart2';
 
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue === 1) {
@@ -28,6 +31,7 @@ const Reports = (props: any) => {
 			isTrialVersion() && GAevent('OrgReports', 'Clicked Org Reports Inside Reports Section', 'Org Reports');
 		}
 		setTabSelected(newValue);
+		dispatch(currentDashboardTabForSO(false));
 		props.currentDashboardTab(newValue);
 	};
 

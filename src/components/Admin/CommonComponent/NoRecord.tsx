@@ -6,7 +6,7 @@ import NouserImg from '../../../images/search-no-colleagues.svg';
 
 export const NoRecord: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { noRecordMessage, subHead } = props;
+	const { noRecordMessage, subHead, noImg } = props;
 
 	return (
 		<Box className='user-no-record'>
@@ -25,7 +25,7 @@ export const NoRecord: React.FC<any> = (props) => {
 				</Typography>
 			)}
 
-			<AnimatedIcon className='' width='250' type='image/svg+xml' alt='No user' imagePath={NouserImg} />
+			<AnimatedIcon className='' width='250' type='image/svg+xml' alt='No user' imagePath={noImg ? noImg : NouserImg} />
 		</Box>
 	);
 };

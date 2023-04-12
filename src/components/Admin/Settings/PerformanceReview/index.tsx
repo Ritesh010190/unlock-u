@@ -208,7 +208,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	// }, [isPerformanceFormEdited]);
 	const handleClickOutside = (event: any) => {
-		
 		if (
 			refObject.current &&
 			!refObject.current?.contains(event.target) &&

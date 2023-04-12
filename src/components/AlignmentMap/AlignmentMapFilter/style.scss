@@ -161,6 +161,13 @@
 			}
 		}
 	}
+	&.okr-filter {
+		ul {
+			li {
+				padding: 0px;
+			}
+		}
+	}
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
 		//font-weight: $font-weight-bold;
