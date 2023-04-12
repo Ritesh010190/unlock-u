@@ -426,6 +426,14 @@
 	@include align-items(center);
 	@include justify-content(space-between);
 	margin-top: 20px;
+	background: $color-white;
+	position: fixed;
+	bottom: 0px;
+	width: calc(100% - 65px);
+	left: 65px;
+	padding: 10px 25px;
+	z-index: 99;
+	@include box-shadow(0px 4px 18px rgba($color-primary2, 0.25));
 }
 
 /**team list right panel css start here**/
