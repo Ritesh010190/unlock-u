@@ -277,6 +277,30 @@
 			max-width: 268px;
 		}
 	}
+	// .disable-label {
+	// 	opacity: 0.8;
+	// 	color: rgba($color-primary2, 0.5);
+	// 	svg {
+	// 		path {
+	// 			fill: rgba($color-primary2, 0.5);
+	// 		}
+	// 	}
+	// }
+
+	.drawer-input-field {
+		.so-name-obj {
+			.MuiInputLabel-root.Mui-disabled {
+				opacity: 1 !important;
+				color: rgba($color-primary2, 1) !important;
+				svg {
+					opacity: 1 !important;
+					path {
+						fill: rgba($color-primary2, 1) !important;
+					}
+				}
+			}
+		}
+	}
 }
 
 /**search so tab drawer css start here**/
