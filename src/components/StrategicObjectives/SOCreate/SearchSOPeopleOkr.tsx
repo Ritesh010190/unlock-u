@@ -27,6 +27,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 		getObjectiveListForPeopleSearch,
 		getLinkedKeyResultCount,
 		setIsDetailsEdited,
+		soPermissionDetails,
 	} = props;
 	const dispatch = useDispatch();
 
@@ -265,6 +266,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 							setMyGoalList={setMyGoalList}
 							handleObjectiveKRLinkingChange={handleObjectiveKRLinkingChange}
 							getLinkedKeyResultCount={getLinkedKeyResultCount}
+							soPermissionDetails={soPermissionDetails}
 						/>
 					) : myGoalList && myGoalList.length === 0 ? (
 						<Box className='search-no-record-global'>

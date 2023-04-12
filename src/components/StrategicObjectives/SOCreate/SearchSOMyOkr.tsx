@@ -13,6 +13,7 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 		okrMasterData,
 		getLinkedKeyResultCount,
 		setIsDetailsEdited,
+		soPermissionDetails,
 	} = props;
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
@@ -157,6 +158,7 @@ export const SearchSOMyOkr: React.FC<any> = (props) => {
 				setMyGoalList={setMyGoalList}
 				handleObjectiveKRLinkingChange={handleObjectiveKRLinkingChange}
 				getLinkedKeyResultCount={getLinkedKeyResultCount}
+				soPermissionDetails={soPermissionDetails}
 			/>
 		</>
 	);
