@@ -293,7 +293,6 @@ export const CHECKINSETTINGLIST = `${okrCheckins}/checkIn/employeecheckinvisible
 export const SAVECHECKINDATA = `${okrCheckins}/checkIn/addemployeecheckin`;
 export const DELETE_CHECKINDATA = `${okrCheckins}/checkIn/employeecheckinvisible`;
 
-
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
 export const GET_WEEKLY_TREND_DETAILS = `${OkrManagement}/Report/AuditWeeklyTrend`;
@@ -418,6 +417,24 @@ export const ONE_ON_ONE_REPORT = `${FEEDBACK_BASE_URL}/Export/oneonone-report`;
 export const RECOGNITION_REPORT = `${FEEDBACK_BASE_URL}/Export/recognition-report`;
 export const CHECK_IN_REPORT = `${FEEDBACK_BASE_URL}/Export/check-in-report`;
 
+/**
+ * Strategic Objective API details
+ */
+export const GET_ALL_PERSPECTIVE = `${UserManagement}/StrategicObjective/getallperspective`;
+export const SO_LINKED_OJB_KR = `${OkrManagement}/StrategicObjective/SearchSoLinked`;
+export const GET_ALL_SO_OKR_LIST = `${OkrManagement}/StrategicObjective/SoDetails`;
+export const GET_ALL_SO_TIME_FRAME = `${UserManagement}/StrategicObjective/getalltimeframe`;
+export const SO_OKR_CREATE_DELETE_UPDATE = `${OkrManagement}/StrategicObjective/SoDetail`;
+export const GET_SO_LINKED_OKR_LIST = `${OkrManagement}/StrategicObjective/LinkedOkrs`;
+export const DELETE_SO_TIME_FRAME = `${OkrManagement}/StrategicObjective/soTimeframe`;
+export const GET_ALL_SO_PERMISSION = `${UserManagement}/StrategicObjective/AdminSoPermission`;
+export const GET_CYCLE_DETAIL_FOR_SO = `${UserManagement}/StrategicObjective/gettimeframecycle`;
+export const UPDATE_SO_PROGRESS = `${OkrManagement}/StrategicObjective/ScoreManual`;
+
+/**
+ * Landing Mission Vision
+ */
+export const GET_MISSION_VISION = `${UserManagement}/StrategicObjective/landingmissionvision`;
 //Aliognment map
 export const GET_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentView`;
 export const GET_ALL_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AllKrList`;

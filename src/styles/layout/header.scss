@@ -1056,6 +1056,17 @@ body {
 					}
 				}
 			}
+			&.so-obj-link {
+				position: relative;
+				&::before {
+					content: '';
+					border-top: 1px solid rgba($color-primary2, 0.2);
+					width: calc(100% - 32px);
+					height: 1.4px;
+					position: absolute;
+					top: 0px;
+				}
+			}
 		}
 	}
 }
