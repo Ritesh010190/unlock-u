@@ -76,7 +76,14 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 		}
 		showActionButton(e, okr, expand);
 	};
-	// console.log('SOObjectiveList ===> ', myGoalList, selectedCycleDetails);
+
+	const getCycleInfo = (item: any) => {
+		return item?.dueCycle
+			? item?.dueCycle
+			: selectedCycleDetails
+			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
+			: '';
+	};
 
 	return (
 		<Box className='so-objective-list'>
@@ -193,9 +200,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 												</Box>
 												{isLinkingTab ? (
 													<Typography variant='h6' className='cycle-info'>
-														{`${getMonthDate(obj.dueDate)} (${selectedCycleDetails?.symbol}, ${
-															selectedCycleDetails?.year
-														})`}
+														{`${getMonthDate(obj.dueDate)} (${getCycleInfo(obj)})`}
 													</Typography>
 												) : (
 													<></>
@@ -306,9 +311,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																	</Box>
 																	{isLinkingTab ? (
 																		<Typography variant='h6' className='cycle-info'>
-																			{`${getMonthDate(kr.dueDate)} (${selectedCycleDetails?.symbol}, ${
-																				selectedCycleDetails?.year
-																			})`}
+																			{`${getMonthDate(kr.dueDate)} (${getCycleInfo(kr)})`}
 																		</Typography>
 																	) : (
 																		<></>
@@ -563,9 +566,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 														</Box>
 														{isLinkingTab ? (
 															<Typography variant='h6' className='cycle-info'>
-																{`${getMonthDate(kr.dueDate)} (${selectedCycleDetails?.symbol}, ${
-																	selectedCycleDetails?.year
-																})`}
+																{`${getMonthDate(kr.dueDate)} (${getCycleInfo(kr)})`}
 															</Typography>
 														) : (
 															<></>

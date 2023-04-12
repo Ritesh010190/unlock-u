@@ -737,9 +737,7 @@ export const ThreeSixtyList = (props: any) => {
 								<Typography variant='h2'>
 									<span
 										dangerouslySetInnerHTML={{
-											__html: performanceCycle?.isCycleCompleted
-												? t('noMsg360degreeForPast')
-												: t('noMsg360degree'),
+											__html: performanceCycle?.isCycleCompleted ? t('noMsg360degreeForPast') : t('noMsg360degree'),
 										}}
 									></span>
 								</Typography>
