@@ -234,11 +234,12 @@ export const AssessmentQuestion = (props: any) => {
 							{t('selfAssessment')} {props.showManagerEvaluation && t('vsManager')}
 						</Typography>
 					)}
-					{performanceAlert?.isAlert ? (
+					{performanceAlert?.isSelfAssessmentAlert ? (
 						<Typography className='alert-text' variant='h6'>
-							{performanceAlert.remainingDaysMessage && (
+							{performanceAlert.selfRemainingDaysMessage && (
 								<>
-									<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
+									<AlertInfoIcon /> {performanceAlert.selfRemainingDaysMessage
+}
 								</>
 							)}
 						</Typography>

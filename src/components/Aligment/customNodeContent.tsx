@@ -2,7 +2,13 @@ import React from 'react';
 import { Typography, Avatar, Tooltip, Box, Chip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ProgressBar } from '../Common/ProgressBar';
-import { confidenceIcon, getOkrProgressDetails, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import {
+	confidenceIcon,
+	getOkrProgressDetails,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserName,
+} from '../../config/utils';
 import { KrConfidence } from '../Common/KrConfidence';
 import { OKRButton } from '../Common/OKRButton';
 import { AlignOKRIcon } from '../../config/svg/CommonSvg';
@@ -68,15 +74,13 @@ const CustomNodeContent = (props: any) => {
 		);
 	};
 
-
-	const getProgressColor = (krData : any) => {
-		const {color} = getOkrProgressDetails({
+	const getProgressColor = (krData: any) => {
+		const { color } = getOkrProgressDetails({
 			value: krData.krScore,
 			dueDate: krData.dueDate,
 		});
 		return color;
-	}
-
+	};
 
 	const getKrOrcontributorList = () => {
 		let nameKey = props.data.nameKey ? props.data.nameKey : 'keyDescription';
@@ -151,63 +155,25 @@ const CustomNodeContent = (props: any) => {
 							)}
 						</Box>
 						<Box className='kr-col2'>
-							{props.data.type === 2 ? (
-								<Box className='teams-avatars teams-chips'>
-									{props.data.teamName && props.data.teamId ? (
-										<>
-											<Tooltip title={props.data.teamName} arrow>
-												<Chip
-													avatar={
-														<>
-															{props.data.teamLogoImagePath ? (
-																<Avatar src={props.data.teamLogoImagePath} className='team-avatar-smaller' />
-															) : (
-																<Avatar
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(props.data.backGroundColorCode),
-																		color: getRandomColor(props.data.colorCode),
-																	}}
-																	className='team-avatar-smaller'
-																>
-																	{getUserName({
-																		fullName: props.data.teamName,
-																		firstName: '',
-																		lastName: '',
-																	})}
-																</Avatar>
-															)}
-														</>
-													}
-													style={{
-														backgroundColor: getRandomBackgroundColor(props.data.backGroundColorCode),
-														color: getRandomColor(props.data.colorCode),
-													}}
-												/>
-											</Tooltip>
-										</>
-									) : ''}
-									{props.data.parentTeamDetails && props.data.parentTeamDetails.teamId ? (
-										<Tooltip arrow title={props.data.parentTeamDetails.teamName}>
+							<Box className='teams-avatars teams-chips'>
+								{krData.teamName && krData.teamId ? (
+									<>
+										<Tooltip title={krData.teamName} arrow>
 											<Chip
 												avatar={
 													<>
-														{props.data.parentTeamDetails.teamLogoImagePath ? (
-															<Avatar
-																src={props.data.parentTeamDetails.teamLogoImagePath}
-																className='team-avatar-smaller'
-															/>
+														{krData.teamLogoImagePath ? (
+															<Avatar src={krData.teamLogoImagePath} className='team-avatar-smaller' />
 														) : (
 															<Avatar
 																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		props.data.parentTeamDetails.backGroundColorCode
-																	),
-																	color: getRandomColor(props.data.parentTeamDetails.colorCode),
+																	backgroundColor: getRandomBackgroundColor(krData.backGroundColorCode),
+																	color: getRandomColor(krData.colorCode),
 																}}
-																className='team-avatar-smaller parent-link'
+																className='team-avatar-smaller'
 															>
 																{getUserName({
-																	fullName: props.data.parentTeamDetails.teamName,
+																	fullName: krData.teamName,
 																	firstName: '',
 																	lastName: '',
 																})}
@@ -216,90 +182,49 @@ const CustomNodeContent = (props: any) => {
 													</>
 												}
 												style={{
-													backgroundColor: getRandomBackgroundColor(props.data.backGroundColorCode),
-													color: getRandomColor(props.data.colorCode),
+													backgroundColor: getRandomBackgroundColor(krData.backGroundColorCode),
+													color: getRandomColor(krData.colorCode),
 												}}
 											/>
 										</Tooltip>
-									) : (
-										''
-									)}
-								</Box>
-							) : (
-								<Box className='teams-avatars teams-chips'>
-									{props.data.teamName && props.data.teamId ? (
-										<>
-											<Tooltip title={props.data.teamName} arrow>
-												<Chip
-													avatar={
-														<>
-															{props.data.teamLogoImagePath ? (
-																<Avatar src={props.teamLogoImagePath} className='team-avatar-smaller' />
-															) : (
-																<Avatar
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(props.data.backGroundColorCode),
-																		color: getRandomColor(props.data.colorCode),
-																	}}
-																	className='team-avatar-smaller'
-																>
-																	{getUserName({
-																		fullName: props.data.teamName,
-																		firstName: '',
-																		lastName: '',
-																	})}
-																</Avatar>
-															)}
-														</>
-													}
-													style={{
-														backgroundColor: getRandomBackgroundColor(props.data.backGroundColorCode),
-														color: getRandomColor(props.data.colorCode),
-													}}
-												/>
-											</Tooltip>
-										</>
-									) : ''}
-									{props.data.parentTeamDetails && props.data.parentTeamDetails.teamId ? (
-										<Tooltip arrow title={props.data.parentTeamDetails.teamName}>
-											<Chip
-												avatar={
-													<>
-														{props.data.parentTeamDetails.teamLogoImagePath ? (
-															<Avatar
-																src={props.data.parentTeamDetails.teamLogoImagePath}
-																className='team-avatar-smaller'
-															/>
-														) : (
-															<Avatar
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		props.data.parentTeamDetails.backGroundColorCode
-																	),
-																	color: getRandomColor(props.data.parentTeamDetails.colorCode),
-																}}
-																className='team-avatar-smaller parent-link'
-															>
-																{getUserName({
-																	fullName: props.data.parentTeamDetails.teamName,
-																	firstName: '',
-																	lastName: '',
-																})}
-															</Avatar>
-														)}
-													</>
-												}
-												style={{
-													backgroundColor: getRandomBackgroundColor(props.data.backGroundColorCode),
-													color: getRandomColor(props.data.colorCode),
-												}}
-											/>
-										</Tooltip>
-									) : (
-										''
-									)}
-								</Box>
-							)}
+									</>
+								) : (
+									''
+								)}
+								{krData.parentTeamDetails && krData.parentTeamDetails.teamId ? (
+									<Tooltip arrow title={krData.parentTeamDetails.teamName}>
+										<Chip
+											avatar={
+												<>
+													{krData.parentTeamDetails.teamLogoImagePath ? (
+														<Avatar src={krData.parentTeamDetails.teamLogoImagePath} className='team-avatar-smaller' />
+													) : (
+														<Avatar
+															style={{
+																backgroundColor: getRandomBackgroundColor(krData.parentTeamDetails.backGroundColorCode),
+																color: getRandomColor(krData.parentTeamDetails.colorCode),
+															}}
+															className='team-avatar-smaller parent-link'
+														>
+															{getUserName({
+																fullName: krData.parentTeamDetails.teamName,
+																firstName: '',
+																lastName: '',
+															})}
+														</Avatar>
+													)}
+												</>
+											}
+											style={{
+												backgroundColor: getRandomBackgroundColor(krData.backGroundColorCode),
+												color: getRandomColor(krData.colorCode),
+											}}
+										/>
+									</Tooltip>
+								) : (
+									''
+								)}
+							</Box>
 						</Box>
 						<Box className='kr-col3'>
 							<Tooltip title={props.okrMasterData.confidenceMapping[krData.confidenceId].name} arrow>
@@ -307,7 +232,9 @@ const CustomNodeContent = (props: any) => {
 							</Tooltip>
 
 							<Box className='progress-value'>
-								<Typography variant='body2'  style={{ color: getProgressColor(krData) }}>{krData.krScore || 0}%</Typography>
+								<Typography variant='body2' style={{ color: getProgressColor(krData) }}>
+									{krData.krScore || 0}%
+								</Typography>
 							</Box>
 						</Box>
 					</Box>
@@ -370,7 +297,9 @@ const CustomNodeContent = (props: any) => {
 										/>
 									</Tooltip>
 								</Box>
-							) : ''}
+							) : (
+								''
+							)}
 							{props.data.type !== 1 && props.data.parentTeamDetails && props.data.parentTeamDetails.teamId ? (
 								<Box className='teams-avatars teams-chips'>
 									<Tooltip arrow title={props.data.parentTeamDetails.teamName}>
@@ -408,7 +337,9 @@ const CustomNodeContent = (props: any) => {
 										/>
 									</Tooltip>
 								</Box>
-							) : ''}
+							) : (
+								''
+							)}
 							{props.data.type === 5 && props.data.virtualOwnerName && (
 								<Box className='virtual-avatar'>
 									<Box className='user-info'>
