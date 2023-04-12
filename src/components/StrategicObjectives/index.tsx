@@ -84,6 +84,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [soList, setSoList] = useState<any>(null);
 	const [soPermission, setSoPermission] = useState<any>(null);
 	const [disableLinkOkr, setDisableLinkOkr] = useState<boolean>(false);
+	const [totalSelectedCount, setTotalSelectedCount] = useState<any>(null);
 
 	useEffect(() => {
 		if (isSoDrawerOpen) {
@@ -277,7 +278,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					});
 				selectedOKRCount = list?.filter((itm: any) => itm.isSelected)?.length;
 			}
-
+			setTotalSelectedCount(selectedOKRCount + selectedKRCount);
 			selectedOKRCount || selectedKRCount ? setDisableLinkOkr(true) : setDisableLinkOkr(false);
 		} catch (error) {
 			console.error(error);
@@ -479,6 +480,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setShowDrawerLoader(true);
 		getAllPerspectiveList();
 		setSODetailsDrawer({ open: true, type: 'Add' });
+		setDisableLinkOkr(false);
+		setTotalSelectedCount(null);
 	};
 	const handleDrawerClose = (event: any, actionType: string) => {
 		// console.log('handleDrawerClose ===> ', actionType);
@@ -1267,6 +1270,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									setIsDetailsEdited={setIsDetailsEdited}
 									handleTimeFrameEditClick={handleTimeFrameEditClick}
 									disableLinkOkr={disableLinkOkr}
+									totalSelectedCount={totalSelectedCount}
 									soPermissionDetails={soPermissionDetails}
 								/>
 							</Box>
