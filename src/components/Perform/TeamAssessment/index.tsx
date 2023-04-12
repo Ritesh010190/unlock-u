@@ -515,11 +515,11 @@ export const TeamsAssessment = (props: any) => {
 								<>
 									<Box className='my-teams-assessment-head'>
 										<Box className='my-teams-assessment-head-left'>
-											{performanceAlert?.isAlert ? (
+											{performanceAlert?.isManagerAssessmentAlert ? (
 												<Typography className='alert-text' variant='h6'>
-													{performanceAlert.remainingDaysMessage && (
+													{performanceAlert.managerRemainingDaysMessage && (
 														<>
-															<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
+															<AlertInfoIcon /> {performanceAlert.managerRemainingDaysMessage}
 														</>
 													)}
 												</Typography>

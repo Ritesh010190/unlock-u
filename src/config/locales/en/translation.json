@@ -1398,7 +1398,7 @@
 	"completedDate":"Completed on",
 	"aspirationalOKRs":"Aspirational OKRs",
 	"recognizedBy":"Recognized by",
-	"checkinSettingHead":"Who can view my check-ins in their team members list",
+	"checkinSettingHead":" Add the external member(s) who can view your Check-ins.",
 	"checkinSettingSubHead":"Below users will have your name in their team member list to view your check-ins",
 	"reportingManager":"Reporting Manager",
 	"recognizedTo":"Recognized to",
@@ -1469,7 +1469,7 @@
 	"startValueCannotBeGreater":"Start value cannot be greater than the target value",
 	"startValueCannotBeLesser":"Start value cannot be lesser than the target value",
 	"deleteNonNominee": "Are you sure you want to delete this nominee?",
-	"deleteCheckin": "Are you sure you want to delete this employee to view your check-ins?",
+	"deleteCheckin": "Are you sure you want to remove this user from your check-in viewer list",
 	"pendingTargetDistributionMsg":"Please distribute the pending target of this contributor among others or delete it from list",
 	"backYourMap":"Back to your map"
 }

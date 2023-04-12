@@ -27,6 +27,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
 	const { enqueueSnackbar } = useSnackbar();
+	const [selectedTab, setSelectedTab] = React.useState<Number>(2);
 
 	const [pagingInfo, setPagingInfo] = useState<any>({
 		pageIndex: 1,
@@ -74,32 +75,31 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	};
 
 	const saveCheckin = async () => {
-		let postData: any = [];
+		let postData: any = {
+			employeeIds: [],
+			checkInVisibilty: selectedTab,
+		};
 		let list: any[] = checkinSettingList.forEach((data: any) => {
 			if (data.isNew) {
-				postData.push({ employeeId: data.employeeId });
+				postData.employeeIds.push({ employeeId: data.employeeId });
 			}
 		});
-		if (postData.length > 0) {
-			const response: any = await props.saveCheckInSettingList(postData);
-			if (Boolean(response) && response.data.status === 200) {
-				checkinSettingData();
-				setOpenSettingDrawer(false);
-				const responseAPI = response.data.messageList;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(messages, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-			} else {
-				enqueueSnackbar(t('someErrorOccurred'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
-		} else {
+		const response: any = await props.saveCheckInSettingList(postData);
+		if (Boolean(response) && response.data.status === 200) {
+			checkinSettingData();
 			setOpenSettingDrawer(false);
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(messages, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
 		}
 	};
 
@@ -146,6 +146,8 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 							pagingInfo={pagingInfo}
 							checkinSettingData={checkinSettingData}
 							deleteCheckin={deleteCheckin}
+							selectedTab={selectedTab}
+							setSelectedTab={setSelectedTab}
 						/>
 					</Box>
 				</Box>
