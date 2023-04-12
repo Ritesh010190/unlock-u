@@ -115,6 +115,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (selectedTimeFrame) {
 			getSoOkrList();
+		} else {
+			setSoList([]);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedTimeFrame]);
@@ -1090,8 +1092,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			)}
 			<Box
 				className={`strategic-obj-wrap ${
-					soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? '' : 'no-mission-vision-wrap'
-				}`}
+					missionVisionDetails && soPermissionDetails && soPermissionDetails?.isMissionVissionAdded
+						? ''
+						: 'no-mission-vision-wrap'
+				} ${soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? '' : 'so-mv-fullscreen-area'}`}
 			>
 				<Box className='back-to-main pad-container'>
 					<Typography variant='body2'>
@@ -1107,7 +1111,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='so-mv-area pad-container'>
 					{missionVisionDetails && soPermissionDetails && soPermissionDetails?.isMissionVissionAdded && (
-						<>
+						<Box>
 							{missionVisionDetails?.missionDescription ? (
 								<Box className='so-mv-tile'>
 									<Box className='so-mv-tile-head'>
@@ -1138,7 +1142,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
-						</>
+						</Box>
 					)}
 				</Box>
 				{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
