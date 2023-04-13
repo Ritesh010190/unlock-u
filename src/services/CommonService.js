@@ -18,6 +18,7 @@ import {
 	ONE_ON_ONE_REPORT,
 	RECOGNITION_REPORT,
 	CHECK_IN_REPORT,
+	EXPORT_MY_OKR_REPORT,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -55,3 +56,4 @@ export const userListReportAPI = (data) => downloadXLSFile(`${USER_LIST_REPORT}?
 export const oneOnOneReportAPI = (data) => downloadXLSFile(`${ONE_ON_ONE_REPORT}?${data}`, data);
 export const recognitionReportAPI = (data) => downloadXLSFile(`${RECOGNITION_REPORT}?${data}`, data);
 export const checkInReportAPI = (data) => downloadXLSFile(`${CHECK_IN_REPORT}?${data}`, data);
+export const exportMyOkrReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_OKR_REPORT}?${data}`, data);
