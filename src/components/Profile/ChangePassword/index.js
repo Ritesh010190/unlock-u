@@ -18,8 +18,11 @@ import { LockIcon } from '../../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { validatePassword } from '../../../config/utils';
+import { useAuth } from 'react-oidc-context';
+import { LOGOUT_INITIATOR_URL } from '../../../config/app-url';
 
 export default function ChangePassword(props) {
+	const auth = useAuth();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [showOldPassword, setShowOldPassword] = useState(false);
 	const [showNewPassword, setShowNewPassword] = useState(false);
@@ -120,9 +123,7 @@ export default function ChangePassword(props) {
 				enqueueSnackbar(t('successfullyUpdatedPassword'), { variant: 'success', autoHideDuration: 5000 });
 				props.setProfileOpen(false);
 				/*=== Logout User =====*/
-				clearLocalStorage();
-				sessionStorage.clear();
-				window.location.href = AZURE_LOGOUTURI;
+				logoutUser();
 			} else {
 				props.setLoader(false);
 				const responseAPI = resp.data.messageList;
@@ -131,6 +132,25 @@ export default function ChangePassword(props) {
 				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
+	};
+
+	const logoutUser = () => {
+		const isSSO = getLocalStorageItem('isSSO');
+		const idpId = getLocalStorageItem('idpId');
+		if (isSSO === 'false') {
+			window.location.href = window.location.origin + LOGOUT_INITIATOR_URL;
+		} else if (idpId === '3') {
+			//Google Login
+			clearLocalStorage();
+			sessionStorage.clear();
+			window.open('https://accounts.google.com/logout', '', 'width=100,height=100');
+			window.location.href = window.location.origin + LOGOUT_INITIATOR_URL;
+		} else {
+			auth.removeUser();
+			auth.signoutRedirect();
+		}
+		clearLocalStorage();
+		sessionStorage.clear();
 	};
 
 	return (

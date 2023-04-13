@@ -45,7 +45,6 @@ export const AssessmentQuestion = (props: any) => {
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 	const [buttonDisabled, setButtonDisabled] = React.useState<boolean>(false);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-
 	useEffect(() => {
 		if (employeeAssessment) {
 			let ratingQuestions: any = [];
@@ -235,11 +234,12 @@ export const AssessmentQuestion = (props: any) => {
 							{t('selfAssessment')} {props.showManagerEvaluation && t('vsManager')}
 						</Typography>
 					)}
-					{performanceAlert?.isAlert ? (
+					{performanceAlert?.isSelfAssessmentAlert ? (
 						<Typography className='alert-text' variant='h6'>
-							{performanceAlert.remainingDaysMessage && (
+							{performanceAlert.selfRemainingDaysMessage && (
 								<>
-									<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
+									<AlertInfoIcon /> {performanceAlert.selfRemainingDaysMessage
+}
 								</>
 							)}
 						</Typography>

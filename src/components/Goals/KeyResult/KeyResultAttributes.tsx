@@ -471,7 +471,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const handelTargetValueChange = (event: any) => {
 		let { value } = event.target;
-		if (value == 0) {
+		if (value === '0') {
 			value = 0;
 		}
 		checkNumber(value, 'targetValue');
@@ -811,13 +811,24 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		// setIsUpdated(true);
 	};
 	const checkTargetValue = () => {
-		return keyAttribute.targetValue
+		let targetValue = keyAttribute.targetValue
 			? keyAttribute.targetValue
 			: isTargetValueUpdated
-			? keyAttribute.targetValue
+			? keyAttribute.targetValue || keyAttribute.targetValue === 0
 				? keyAttribute.targetValue
 				: ''
 			: keyAttribute.targetValue || '';
+
+		let startValue = keyAttribute.startValue
+			? keyAttribute.startValue
+			: isStartValueUpdated
+			? keyAttribute.startValue
+				? keyAttribute.startValue
+				: ''
+			: keyAttribute.startValue || '';
+
+		//return keyAttribute.targetValue === 0 ? true : targetValue;
+		return startValue > 0 || targetValue > 0 ? true : false;
 	};
 
 	return (
@@ -1154,7 +1165,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
-														? keyAttribute.targetValue
+														? keyAttribute.targetValue || keyAttribute.targetValue === 0
 															? keyAttribute.targetValue
 															: ''
 														: keyAttribute.targetValue || ''

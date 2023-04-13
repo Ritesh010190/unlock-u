@@ -25,7 +25,7 @@ import {
 } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
@@ -54,6 +54,8 @@ import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
+import { TeamNomineeeAssessment } from '../ThreeSixtyAssessment/TeamNomineeeAssessment';
+import { NominateMainDrawer } from '../NominateMainDrawer';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -66,6 +68,7 @@ export const TeamsAssessment = (props: any) => {
 		performanceAlert,
 		teamAssessmentResponseStatus,
 	} = useSelector((state: any) => state.performReducer);
+
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const { t } = useTranslation();
@@ -92,6 +95,12 @@ export const TeamsAssessment = (props: any) => {
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
+	const [showNomineeThreeSixty, setShowNomineeThreeSixty] = useState<boolean>(false);
+	const [threeSixtyNominee, setThreeSixtyNominee] = useState<any>({});
+	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
+	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
+	const [nominatedUser, setNominatedUser] = React.useState<any>({});
+
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
 			dispatch(resetTeamAssessmentList());
@@ -102,8 +111,22 @@ export const TeamsAssessment = (props: any) => {
 			if (!Boolean(okrMasterData)) {
 				dispatch(getOkrMasterData());
 			}
+			setReloadRequired(false);
 		}
 	}, [performanceCycle]);
+	useEffect(() => {
+		if (reloadRequired) {
+			dispatch(resetTeamAssessmentList());
+			handleBack();
+			dispatch(showLoader(true));
+			// setUserList([]);
+			getTeamAssessList();
+			if (!Boolean(okrMasterData)) {
+				dispatch(getOkrMasterData());
+			}
+			setReloadRequired(false);
+		}
+	}, [ reloadRequired]);
 
 	useEffect(() => {
 		if (okrMasterData?.performanceRatings) {
@@ -171,6 +194,10 @@ export const TeamsAssessment = (props: any) => {
 		}
 	}, [userList]);
 
+	const showThreeSixtyForUser = (user: any) => {
+		setThreeSixtyNominee(user);
+		setShowNomineeThreeSixty(true);
+	};
 	const checkSupportPermission = (moduleId: any) => {
 		const permission =
 			tenantData && tenantData.modules.length && tenantData.modules.filter((item: any) => item === moduleId);
@@ -419,10 +446,17 @@ export const TeamsAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleClickNominate = (event: any, user: any, isManaged: boolean) => {
+		setOpenNominateDrawer(true);
+		setNominatedUser({ ...user, isManaged });
+	};
 
+	const handleBackClicked = () => {
+		setShowNomineeThreeSixty(false);
+	};
 	return (
 		<>
-			{!showAssessment && showMultipleFinalAssessment && (
+			{!showNomineeThreeSixty && !showAssessment && showMultipleFinalAssessment && (
 				<MultipleFinalAssessment
 					teamAssessmentResponse={teamAssessmentResponse}
 					getTeamAssessList={getTeamAssessList}
@@ -433,7 +467,7 @@ export const TeamsAssessment = (props: any) => {
 					{...props}
 				/>
 			)}
-			{showAssessment && (
+			{!showNomineeThreeSixty && showAssessment && (
 				<>
 					<EmployeeAssessment
 						{...props}
@@ -449,7 +483,25 @@ export const TeamsAssessment = (props: any) => {
 				</>
 			)}
 
-			{!showAssessment && showTeamAssessment && (
+			{showNomineeThreeSixty && (
+				<>
+					<TeamNomineeeAssessment
+						{...props}
+						employeeId={threeSixtyNominee?.employeeId}
+						fromTeamAssessment={true}
+						showNomineeThreeSixty={showNomineeThreeSixty}
+						backClicked={backClicked}
+						setLoader={setLoader}
+						handleBackClicked={handleBackClicked}
+						isFinalRating={isFinalRating}
+						handleOneOnOneClick={handleOneOnOneClick}
+						performanceRoleId={performanceRoleId}
+						getTeamAssessList={getTeamAssessList}
+						selectedUserAssessment={selectedUserAssessment}
+					/>
+				</>
+			)}
+			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
 				<>
 					{showManagerAssessment ? (
 						<MultipleAssessment
@@ -476,11 +528,11 @@ export const TeamsAssessment = (props: any) => {
 								<>
 									<Box className='my-teams-assessment-head'>
 										<Box className='my-teams-assessment-head-left'>
-											{performanceAlert?.isAlert ? (
+											{performanceAlert?.isManagerAssessmentAlert ? (
 												<Typography className='alert-text' variant='h6'>
-													{performanceAlert.remainingDaysMessage && (
+													{performanceAlert.managerRemainingDaysMessage && (
 														<>
-															<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
+															<AlertInfoIcon /> {performanceAlert.managerRemainingDaysMessage}
 														</>
 													)}
 												</Typography>
@@ -524,7 +576,7 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</Box>
-									<TableContainer className='team-assessment-listing'>
+									<TableContainer className='team-assessment-listing my-team-assessment-listing'>
 										{userList && userList.length > 0 ? (
 											<Table>
 												<TableHead>
@@ -563,7 +615,7 @@ export const TeamsAssessment = (props: any) => {
 															</Box>
 														</TableCell>
 														{teamAssessmentResponse?.isSelfRatingPercentage && (
-															<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2'>
+															<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2 col-small'>
 																<Box className='cell-wrap'>
 																	<Typography
 																		variant='body2'
@@ -600,9 +652,29 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
+														{(teamAssessmentResponse?.isThreeSixtyEnabled ||
+															teamAssessmentResponse?.isThreeSixtyVisible) && (
+															<TableCell
+																align='center'
+																id={`team-assessment-cell-3-1`}
+																className='user-col3-1 col-small'
+															>
+																<Box className='cell-wrap'>
+																	<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
+																		<span className='sortable-label'>
+																			<span
+																				className='txt-wrap'
+																				dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+																			></span>
+																			<SortingIcon />
+																		</span>
+																	</Typography>
+																</Box>
+															</TableCell>
+														)}
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
-																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
+																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
 																	<Box className='cell-wrap'>
 																		<Typography
 																			variant='body2'
@@ -619,7 +691,7 @@ export const TeamsAssessment = (props: any) => {
 																	</Box>
 																</TableCell>
 															)}
-														<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5'>
+														<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5 col-small'>
 															<Box className='cell-wrap'>
 																<Typography
 																	variant='body2'
@@ -707,7 +779,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Box>
 																	</TableCell>
 																	{teamAssessmentResponse?.isSelfRatingPercentage && (
-																		<TableCell className='user-col2'>
+																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
 																				<Typography>
 																					{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
@@ -745,7 +817,11 @@ export const TeamsAssessment = (props: any) => {
 																										handleClick={(e: any) => {
 																											teamTakeAssessment(e, user);
 																										}}
+																										disabled={!teamAssessmentResponse?.isManagerRatingEnabled}
 																									/>
+																								) : performanceCycle?.isCycleCompleted ||
+																								  !teamAssessmentResponse?.isManagerRatingEnabled ? (
+																									<></>
 																								) : (
 																									<OKRButton
 																										className={'btn-link edit-button'}
@@ -753,92 +829,172 @@ export const TeamsAssessment = (props: any) => {
 																										handleClick={(e: any) => {
 																											teamTakeAssessment(e, user);
 																										}}
+																										disabled={!teamAssessmentResponse?.isManagerRatingEnabled}
 																									/>
 																								))}
 																						</>
 																					) : (
 																						<OKRButton
-																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																							className={`${
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'grey-btn'
+																									: ''
+																							} btn-link`}
 																							text={t('takeAssessment')}
 																							buttonType={
-																								performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'disableButtonTooltip'
+																									: null
 																							}
 																							handleClick={(e: any) => {
 																								teamTakeAssessment(e, user);
 																							}}
 																							icon={''}
-																							title={'Cannot take assessment as the performance cycle is over'}
-																							disabled={performanceCycle?.isCycleCompleted}
+																							title={
+																								performanceCycle?.isCycleCompleted
+																									? 'Cannot take assessment as the performance cycle is over'
+																									: !teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'Cannot take assessment as the last day for manager assessment is over'
+																									: null
+																							}
+																							disabled={
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																							}
 																						/>
 																					)}
 																				</>
 																			)}
 																		</Box>
 																	</TableCell>
+																	{(teamAssessmentResponse?.isThreeSixtyEnabled ||
+																		teamAssessmentResponse?.isThreeSixtyVisible) && (
+																		<TableCell className='user-col3-1 three-sixty-column col-small'>
+																			<Box className='cell-wrap'>
+																				<Box className='inner-wrap'>
+																					<Box className='btn-wrap-box'>
+																						{user?.threeSixtyScore > 0 ? (
+																							<Typography>{user?.threeSixtyScore}</Typography>
+																						) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
+																							'--'
+																						) : (
+																							<OKRButton
+																								className={'btn-link'}
+																								text={t('Nominate')}
+																								buttonType={
+																									!teamAssessmentResponse?.isThreeSixtyVisible ||
+																									performanceCycle?.isCycleCompleted
+																										? 'disableButtonTooltip'
+																										: null
+																								}
+																								title={
+																									performanceCycle?.isCycleCompleted
+																										? 'Cannot nominate as the performance cycle is over'
+																										: !teamAssessmentResponse?.isThreeSixtyVisible
+																										? 'Cannot nominate as the last day for 360 assessment is over'
+																										: null
+																								}
+																								disabled={
+																									!teamAssessmentResponse?.isThreeSixtyVisible ||
+																									performanceCycle?.isCycleCompleted
+																								}
+																								handleClick={(e: any) => handleClickNominate(e, user, false)}
+																							/>
+																						)}
+																					</Box>
+																					{user?.nomineeTotalCount && user?.nomineeTotalCount > 0 ? (
+																						<Box className='btn-wrap-box'>
+																							<OKRButton
+																								className={'btn-link view-button'}
+																								title={
+																									<>
+																										<span
+																											dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																										></span>
+																									</>
+																								}
+																								handleClick={(e: any) => {
+																									showThreeSixtyForUser(user.employeeDetailsResponse);
+																								}}
+																								icon={<AssessedIcon />}
+																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
+																							/>
+																							{teamAssessmentResponse?.isThreeSixtyVisible &&
+																							!performanceCycle?.isCycleCompleted ? (
+																								<OKRButton
+																									className={'btn-link edit-button'}
+																									text={t('manageText')}
+																									handleClick={(e: any) => handleClickNominate(e, user, true)}
+																								/>
+																							) : (
+																								''
+																							)}
+																						</Box>
+																					) : (
+																						<></>
+																					)}
+																				</Box>
+																			</Box>
+																		</TableCell>
+																	)}
 																	{checkSupportPermission(supportModuleAlign) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
-																			<TableCell className='user-col4 blue-color-column'>
+																			<TableCell className='user-col4 blue-color-column col-small'>
 																				<Box className='cell-wrap'>
 																					<Typography>{user.okrScore}%</Typography>
 																				</Box>
 																			</TableCell>
 																		)}
-																	<TableCell className='user-col5'>
+																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
-																			{teamAssessmentResponse?.isSelfRatingPercentage ? (
-																				<>
-																					{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
-																						user.finalRatingId <= 0 ? (
-																							<OKRButton
-																								handleClick={(e: any) => {
-																									teamTakeAssessment(e, user, true);
-																								}}
-																								className={`${
-																									performanceCycle?.isCycleCompleted && 'grey-btn'
-																								} btn-link`}
-																								text={t('takeFinalAssessment')}
-																								buttonType={
-																									performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
-																								}
-																								icon={''}
-																								title={'Cannot take assessment as the performance cycle is over'}
-																								disabled={performanceCycle?.isCycleCompleted}
-																							/>
-																						) : (
-																							<>
-																								<Typography>
-																									{user.finalScore}{' '}
-																									<span className='short-text'>{user.finalRating}</span>
-																								</Typography>
-																							</>
-																						)
+																			{teamAssessmentResponse.isFinalRatingEnabled ? (
+																				user.isManagerAssessmentCompleted ? (
+																					user.finalRatingId <= 0 ? (
+																						<OKRButton
+																							handleClick={(e: any) => {
+																								teamTakeAssessment(e, user, true);
+																							}}
+																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																							text={t('takeFinalAssessment')}
+																							buttonType={
+																								performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																							}
+																							icon={''}
+																							title={
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isFinalRatingEnabled
+																									? 'Cannot take assessment as the performance cycle is over'
+																									: null
+																							}
+																							disabled={
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isFinalRatingEnabled
+																							}
+																						/>
 																					) : (
-																						''
-																					)}
-																				</>
+																						<Box className='text-wrap-box'>
+																							<Box className='btn-wrap-box '>
+																								<Typography>{user.finalScore} </Typography>
+																							</Box>
+																							<Box className='btn-wrap-box '>
+																								<span className='short-text'>{user.finalRating}</span>
+																							</Box>
+																						</Box>
+																					)
+																				) : (
+																					''
+																				)
 																			) : (
-																				<>
-																					{user.isManagerAssessmentCompleted ? (
-																						user.finalRatingId <= 0 ? (
-																							<OKRButton
-																								className={'btn-link'}
-																								text={t('takeFinalAssessment')}
-																								handleClick={(e: any) => {
-																									teamTakeAssessment(e, user, true);
-																								}}
-																							/>
-																						) : (
-																							<>
-																								<Typography>
-																									{user.finalScore}{' '}
-																									<span className='short-text'>{user.finalRating}</span>
-																								</Typography>
-																							</>
-																						)
-																					) : (
-																						''
-																					)}
-																				</>
+																				<OKRButton
+																					className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																					text={t('takeFinalAssessment')}
+																					buttonType={'disableButtonTooltip'}
+																					icon={''}
+																					title={'Cannot take assessment as the last day for final assessment is over'}
+																					disabled={true}
+																				/>
 																			)}
 																		</Box>
 																	</TableCell>
@@ -931,6 +1087,18 @@ export const TeamsAssessment = (props: any) => {
 						</>
 					)}
 				</>
+			)}
+
+			{openNominateDrawer && (
+				<NominateMainDrawer
+					{...props}
+					setNominatedUser={setNominatedUser}
+					nominatedUser={nominatedUser}
+					performanceNomineeId={performanceCycle?.performanceCycleId}
+					setOpenNominateDrawer={setOpenNominateDrawer}
+					setReloadRequired={setReloadRequired}
+					openNominateDrawer={openNominateDrawer}
+				/>
 			)}
 			<UserSnapshotDrawer
 				openSnapshot={openSnapshot}

@@ -18,7 +18,7 @@ import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 
 export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
-	const { handleCycleClick, futureCyclesList, pastCyclesList, currentCycleSelectionData } = props
+	const { handleCycleClick, futureCyclesList, pastCyclesList, currentCycleSelectionData } = props;
 	const { t } = useTranslation();
 	const [expanded, setExpanded] = useState<Boolean>(false);
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -51,12 +51,12 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 		setFutureCycles(false);
 	};
 	const handlePastCycles = () => {
-		setCycleList(pastCyclesList)
+		setCycleList(pastCyclesList);
 		setPastCycles(!pastCycles);
 	};
 	const handleFutureCycles = () => {
 		setFutureCycles(!futureCycles);
-		setCycleList(futureCyclesList)
+		setCycleList(futureCyclesList);
 	};
 	return (
 		<Box className='cycle-dropdown'>
@@ -73,16 +73,24 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 						{!pastCycles && !futureCycles && (
 							<Box className='cycle-quick-links'>
 								<List>
-									<ListItem id='last-two-cycle' className={`${currentCycleSelectionData?.type === 1 ? 'active' : ''}`} onClick={() => {
-										handleClickAway();
-										handleCycleClick(1, 0, t('lastTwoCycles'))
-									}}>
+									<ListItem
+										id='last-two-cycle'
+										className={`${currentCycleSelectionData?.type === 1 ? 'active' : ''}`}
+										onClick={() => {
+											handleClickAway();
+											handleCycleClick(1, 0, t('lastTwoCycles'));
+										}}
+									>
 										<ListItemText primary={t('lastTwoCycles')} />
 									</ListItem>
-									<ListItem id='current-cycle-link' className={`${currentCycleSelectionData?.type === 2 ? 'active' : ''}`} onClick={() => {
-										handleClickAway();
-										handleCycleClick(2, 0, t('currentCycle'))
-									}}>
+									<ListItem
+										id='current-cycle-link'
+										className={`${currentCycleSelectionData?.type === 2 ? 'active' : ''}`}
+										onClick={() => {
+											handleClickAway();
+											handleCycleClick(2, 0, t('currentCycle'));
+										}}
+									>
 										<ListItemText primary={t('currentCycle')} />
 									</ListItem>
 									<ListItem id='past-cycle-link' onClick={handlePastCycles}>
@@ -108,15 +116,16 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 									<ExpansionPanel
 										key={`cycle-panel-`}
 										expanded={
-											currentCycleSelectionData?.cycleId.length > 0 && cycleYears.quarterDetails.find(
-												(item: any) =>
-													item.organisationCycleId === currentCycleSelectionData?.cycleId
+											currentCycleSelectionData?.cycleId.length > 0 &&
+											cycleYears.quarterDetails.find(
+												(item: any) => item.organisationCycleId === currentCycleSelectionData?.cycleId
 											)
 												? true
 												: expanded === cycleYears
 										}
 										onChange={handleChange(cycleYears)}
-										id={`cycle-panel-`}>
+										id={`cycle-panel-`}
+									>
 										<ExpansionPanelSummary
 											expandIcon={<RightArrowIcon />}
 											aria-controls='panel1a-content'
@@ -132,13 +141,29 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 													<ListItem
 														button
 														key={`cycle-list-item`}
-														className={`${currentCycleSelectionData?.cycleId.length > 0 && currentCycleSelectionData?.cycleId[0] === QuaterDetails.organisationCycleId ? 'active' : ''}`}
-														id={`cycle-list-item`} onClick={() => {
+														className={`${
+															currentCycleSelectionData?.cycleId.length > 0 &&
+															currentCycleSelectionData?.cycleId[0] === QuaterDetails.organisationCycleId
+																? 'active'
+																: ''
+														}`}
+														id={`cycle-list-item`}
+														onClick={() => {
 															handleClickAway();
-															handleCycleClick(pastCycles ? 3 : 4, QuaterDetails.organisationCycleId, `${QuaterDetails.symbol}, ${cycleYears.year}`)
-														}}>
+															handleCycleClick(
+																pastCycles ? 3 : 4,
+																QuaterDetails.organisationCycleId,
+																`${QuaterDetails.symbol}, ${cycleYears.year}`
+															);
+														}}
+													>
 														<ListItemText
-															className={`${currentCycleSelectionData?.cycleId.length > 0 && currentCycleSelectionData?.cycleId[0] === QuaterDetails.organisationCycleId ? 'active' : ''}`}
+															className={`${
+																currentCycleSelectionData?.cycleId.length > 0 &&
+																currentCycleSelectionData?.cycleId[0] === QuaterDetails.organisationCycleId
+																	? 'active'
+																	: ''
+															}`}
 															primary={`${QuaterDetails.symbol}, ${cycleYears.year}`}
 															secondary={QuaterDetails.isOkrAvailable && <CycleIcon />}
 														/>

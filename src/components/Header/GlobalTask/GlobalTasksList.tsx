@@ -188,7 +188,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 													onChange={(e: any) => handleCompleteTask(e, item)}
 												/>
 												<Box
-													className='task-name'
+													className={`task-name ${item.isEditMode && item.isEditEnable ? 'edit-mode-on' : ''}`}
 													onClick={(event) => {
 														handleEditTaskOpen(event, index, formDetails?.tasksDetails);
 													}}
@@ -196,6 +196,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 													{item.isEditMode && item.isEditEnable ? (
 														<Box className='edit-task-field'>
 															<TextField
+																ref={(ref) => ref && ref.focus()}
 																rows={2}
 																multiline
 																disabled={!item.isEditEnable || item.isCompleted}
@@ -204,6 +205,13 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 																fullWidth
 																onChange={(e) => handleTaskChange(e, index, formDetails?.tasksDetails)}
 																onKeyDown={(e) => handleTaskOnEnterEdit(e, index, item, formDetails?.tasksDetails)}
+																onFocus={(e) => {
+																	e.currentTarget.setSelectionRange(
+																		e.currentTarget.value.length,
+																		e.currentTarget.value.length
+																	);
+																	e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
+																}}
 															/>
 															<Box className='edit-task-actions'>
 																<OKRButton
@@ -272,13 +280,45 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 												) : item.taskType === 3 ? (
 													<Box className='task-link'>
 														<Box className='task-1-on-1-list'>
-															<span className='requested-by'>{item.requestLinkDetails.senderName}</span>
+															{item.requestLinkDetails.senderName.length > 14 ? (
+																<Tooltip arrow title={item.requestLinkDetails.senderName}>
+																	<span className='requested-by'>
+																		{item.requestLinkDetails.senderName.substring(0, 14)}...
+																	</span>
+																</Tooltip>
+															) : (
+																<span className='requested-by'>{item.requestLinkDetails.senderName}</span>
+															)}
+
 															<span className='request-arrow arrow-left'>
 																<BackArrow />
 															</span>
-															<span className='requested-to'>{item.requestLinkDetails.reciverName}</span>
-															{item.requestLinkDetails.oneToOneTitel}
+															{item.requestLinkDetails.reciverName.length > 14 ? (
+																<Tooltip arrow title={item.requestLinkDetails.reciverName}>
+																	<span className='requested-to'>
+																		{item.requestLinkDetails.reciverName.substring(0, 14)}...
+																	</span>
+																</Tooltip>
+															) : (
+																<span className='requested-to'>{item.requestLinkDetails.reciverName}</span>
+															)}
+															{item.requestLinkDetails.oneToOneTitel.length > 30 ? (
+																<Tooltip arrow title={item.requestLinkDetails.oneToOneTitel}>
+																	<span>{item.requestLinkDetails.oneToOneTitel.substring(0, 30)}...</span>
+																</Tooltip>
+															) : (
+																<span>{item.requestLinkDetails.oneToOneTitel}</span>
+															)}
 														</Box>
+														{item?.assignedTo !== item?.assignedBy && (
+															<Box className='assigned-by-box'>
+																<Typography variant='body2'>
+																	<>
+																		{t('assignedBy')}: {item?.assignedByFirstName} {item?.assignedByLastName}
+																	</>
+																</Typography>
+															</Box>
+														)}
 													</Box>
 												) : (
 													<></>

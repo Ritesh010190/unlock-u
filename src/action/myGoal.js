@@ -81,6 +81,10 @@ import {
 	fetchEngagementReportAPI,
 	underAssignAPI,
 	checkInDetailsDashboardAPI,
+	getRecentSearchAndDirectReporterListAPI,
+	checkinSettingData,
+	saveSettingCheckInAPI,
+	deleteSettingCheckInAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -952,6 +956,24 @@ export const getCheckInWeeklyDates = (data) => {
 	};
 };
 
+export const getCheckInSettingList = (data) => {
+	return () => {
+		return checkinSettingData(data);
+	};
+};
+
+export const saveCheckInSettingList = (data) => {
+	return () => {
+		return saveSettingCheckInAPI(data);
+	};
+};
+
+export const deleteCheckInSettingList = (data) => {
+	return () => {
+		return deleteSettingCheckInAPI(data);
+	};
+};
+
 export const getCheckInData = (data) => {
 	return () => {
 		return checkInData(data);
@@ -1127,7 +1149,6 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 		});
 };
 
-
 //Import Okrs
 const getOkrImportPending = () => ({
 	type: actionTypes.OKR_IMPORT_PENDING,
@@ -1275,3 +1296,8 @@ export const checkDetailsDashboard = (data) => {
 	};
 };
 
+export const getRecentSearchAndDirectReporterList = (data) => {
+	return () => {
+		return getRecentSearchAndDirectReporterListAPI(data);
+	};
+};

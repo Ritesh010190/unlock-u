@@ -1,0 +1,243 @@
+import {
+	Avatar,
+	Box,
+	FormControlLabel,
+	FormLabel,
+	List,
+	ListItem,
+	RadioGroup,
+	Radio,
+	Tooltip,
+	Typography,
+	ButtonGroup,
+} from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
+import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
+import { getUserDetails, getUserName } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
+
+export const CheckInVisibilitySettings: React.FC<any> = (props) => {
+	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData, deleteCheckin, selectedTab, setSelectedTab } = props;
+	const { t } = useTranslation();
+	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
+	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const userDetail: any = getUserDetails();
+	const [modalProps, setModalProps] = React.useState<any>({
+		open: false,
+		data: {},
+	});
+	const handleAddUsersClick = (event: any) => {
+		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
+		setAddUserOpen(true);
+	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+
+	const onSelectedUser = async (selected: any) => {
+		selected[0].isNew = true;
+		setCheckinSettingList([...checkinSettingList, selected[0]]);
+		setAddUserOpen(false);
+	};
+
+	const handleDeleteCheckin = (handleDeleteCheckin: any) => {
+		setModalProps({
+			open: true,
+			data: handleDeleteCheckin,
+		});
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		if (type === 1) {
+			deleteCheckin(modalProps.data);
+		}
+		setModalProps({
+			open: false,
+			data: {},
+		});
+	};
+	return (
+		<Box className='drawer-form-fields checkins-drawer-setting'>
+			<Box className='drawer-field-row'>
+				<Box className='okr-assign-btn-grp helperText-bottom'>
+					<Box className='assigned-btn'>
+						<FormLabel id='nature-of-okr' component='legend'>
+							{t('myCheckinsVisibility')}
+						</FormLabel>
+					</Box>
+					<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+						<OKRButton
+							icon={<NameIcon />}
+							text={t('Visible to all')}
+							id={'visible-btn'}
+							className={`${selectedTab === 1 ? 'active' : ''}`}
+							handleClick={() => {
+								setSelectedTab(1);
+							}}
+						/>
+						<OKRButton
+							icon={<ReportingToIcon />}
+							text={t('Visible to Reporting Manager')}
+							className={`${selectedTab === 2 ? 'active' : ''}`}
+							id={'manager-btn'}
+							handleClick={() => {
+								setSelectedTab(2);
+							}}
+						/>
+					</ButtonGroup>
+				</Box>
+			</Box>
+			<Box className='drawer-blue-bg-full'>
+				<Box className='checkins-add-member-sec'>
+					<Box className='checkins-des'>
+						<Typography variant='h4'>{t('checkinSettingHead')}</Typography>
+						<Typography variant='h6'>{t('checkinSettingSubHead')}</Typography>
+					</Box>
+					<Box className='checkins-add-btn-wrap'>
+						<Box className='checkins-add-btn' onClick={handleAddUsersClick}>
+							<OKRButton
+								id='add-member'
+								className='add-btn2'
+								icon={<AddIconSvg />}
+								//handleClick={handleAddUsersClick}
+								//disabled={isDisabled}
+							/>
+							<Typography variant='subtitle1'>
+								<em>{t('addMembersLabel')}</em>
+							</Typography>
+						</Box>
+
+						{addUserOpen && (
+							<SearchUserPopover
+								{...props}
+								addContributorAnchorEl={addUserAnchorEl}
+								addContributorOpen={addUserOpen}
+								setAddContributorOpen={setAddUserOpen}
+								setAddContributorAnchorEl={setAddUserAnchorEl}
+								isCustomStyle={customStyle}
+								onSelectedUser={onSelectedUser}
+								handleSearchUserInputChange={handleSearchUserInputChange}
+								addUserInRole={true} //Flag to role only
+								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
+								customId={'role-card-src-field'}
+							/>
+						)}
+					</Box>
+				</Box>
+			</Box>
+			<Box className='drawer-field-row'>
+				<Box className='users-listing'>
+					<Box className='userCount'>
+						<Typography variant='subtitle2'>{`(${pagingInfo.totalRecords} ${t('membersLabel')})`}</Typography>
+					</Box>
+					<Box className='okr-list-panel-head'>
+						<List component='ul' disablePadding>
+							<ListItem className='user-col1'>
+								<Typography variant='body2' className={`sort-title  asc`} id={'name-sort'}>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>
+											{t('nameLabel')} 
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='user-col2'>
+								<Typography variant='body2' className={`sort-title asc`} id={'emailid-sort'}>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>
+											{t('emailLabel')} 
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+						</List>
+					</Box>
+					<Box className='users-list-content'>
+						{checkinSettingList.map((item: any, index: number) => (
+							<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
+								<List component='ul' disablePadding>
+									<ListItem className='user-col1'>
+										<Box className='user-info'>
+											<Box className='user-img'>
+												<Avatar
+													className='avatar-default'
+													key={`user-icon-${item.employeeId}`}
+													src={item.imagePath || ''}
+												>
+													{getUserName({
+														firstName: item.firstName || '',
+														lastName: item.lastName || '',
+														fullName: item.fullName || '',
+													})}
+												</Avatar>
+											</Box>
+											<Box className='user-info-details'>
+												<Box className='user-name'>
+													<Typography variant='h4'>
+														{item.firstName} {item.lastName}
+													</Typography>
+
+													{index === 0 && (
+														<Box className='owner-tag'>
+															<span className='owner-chip'>{t('reportingManager')}</span>
+														</Box>
+													)}
+												</Box>
+
+												<Typography variant='subtitle2'>{item.designation}</Typography>
+											</Box>
+										</Box>
+									</ListItem>
+									<ListItem className='user-col2'>
+										<Typography variant='h4'>{item.emailId}</Typography>
+										{index !== 0 && (
+											<OKRButton
+												handleClick={() => {
+													handleDeleteCheckin(item);
+												}}
+												icon={<CrossIcon />}
+												className={'btn-cross'}
+												id={'btn-close'}
+											/>
+										)}
+									</ListItem>
+								</List>
+							</Box>
+						))}
+					</Box>
+					{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
+						<List className='load-more-ul' disablePadding>
+							<ListItem className='load-more'>
+								<OKRButton
+									handleClick={(e) => {
+										checkinSettingData(pagingInfo.pageIndex + 1 || 1, 10);
+									}}
+									className={`load-more-btn btn-small-text`}
+									text={t('loadMore')}
+								/>
+							</ListItem>
+						</List>
+					)}
+				</Box>
+			</Box>
+
+			{modalProps.open && (
+				<AlertDialog
+					module='information'
+					message={t('deleteCheckin')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</Box>
+	);
+};

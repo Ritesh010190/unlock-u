@@ -2,45 +2,43 @@ export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
 export const BaseUnlockU = process.env.REACT_APP_UNLOCK_U_SERVER;
 export const BaseUnlockUToken = process.env.REACT_APP_UNLOCK_U_TOKEN;
+export const apiEndpointSuffix = process.env.REACT_APP_API_END_POINT_SUFFIX || '';
 
 export const TrialEnvApiUrl = 'https://unlockokr-apim-trial.azure-api.net';
 /** notification */
-export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`;
+export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification${apiEndpointSuffix}/api/v2/OkrNotifications`;
 
 /** user management  */
-export const OkrUserManagement = `${BaseUrl}/user`;
-export const OkrAuth = `${BaseUrl}/auth`;
-export const UserManagement = `${BaseUrl}/admin/api`;
-export const TeamManagement = `${BaseUrl}/team`;
+export const OkrUserManagement = `${BaseUrl}/user${apiEndpointSuffix}`;
+export const OkrAuth = `${BaseUrl}/auth${apiEndpointSuffix}`;
+export const UserManagement = `${BaseUrl}/admin${apiEndpointSuffix}/api`;
+export const TeamManagement = `${BaseUrl}/team${apiEndpointSuffix}`;
 export const UnlockUServer = `${BaseUnlockU}`;
 
 /** okr management  */
-export const OkrManagement = `${BaseUrl}/okr/api`;
+export const OkrManagement = `${BaseUrl}/okr${apiEndpointSuffix}/api`;
 export const OkrDBLogin = `${BaseUrl}?/Identity?`;
 
 /** report  */
 export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
 
 /** feedback */
-export const FEEDBACK_BASE_URL = `${BaseUrl}/feedback/api`;
+export const FEEDBACK_BASE_URL = `${BaseUrl}/feedback${apiEndpointSuffix}/api`;
 
 /** alignment */
-export const AlignmentMap = `${BaseUrl}/okr/api`;
+export const AlignmentMap = `${BaseUrl}/okr${apiEndpointSuffix}/api`;
 
 /** tenant */
-export const Tenant = `${BaseUrl}/tenant`;
+export const Tenant = `${BaseUrl}/tenant${apiEndpointSuffix}`;
 
 /**Guided Tour */
-export const GuideTour = `${BaseUrl}/guidedtour/api/GuidedTour`;
+export const GuideTour = `${BaseUrl}/guidedtour${apiEndpointSuffix}/api/GuidedTour`;
 
 /**Onboarding */
-export const Onboarding = `${BaseUrl}/guidedtour/api/OnBoarding`;
-
-/**Okrtrail */
-export const OkrTrial = `${BaseUrl}/okrtrial`;
+export const Onboarding = `${BaseUrl}/guidedtour${apiEndpointSuffix}/api/OnBoarding`;
 
 /** Admin */
-export const AdminRoles = `${BaseUrl}/auth`;
+export const AdminRoles = `${BaseUrl}/auth${apiEndpointSuffix}`;
 
 /**Bilk CSV Template url */
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
@@ -52,25 +50,25 @@ export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdateTem
 export const BulkTeamCsvTemplateUrl = `${BaseBlobUrl}/common/TeamBulkUploadTemplate.csv`;
 
 /** team management  */
-export const OkrTeamManagement = `${BaseUrl}/team`;
+export const OkrTeamManagement = `${BaseUrl}/team${apiEndpointSuffix}`;
 
 /** okr reports  */
-export const OkrReports = `${BaseUrl}/report`;
+export const OkrReports = `${BaseUrl}/report${apiEndpointSuffix}`;
 
 /** Task */
-export const OkrTask = `${BaseUrl}/task`;
+export const OkrTask = `${BaseUrl}/task${apiEndpointSuffix}`;
 
 /** Notes */
-export const okrNote = `${BaseUrl}/note`;
+export const okrNote = `${BaseUrl}/note${apiEndpointSuffix}`;
 
 /** Conversations */
-export const okrConversation = `${BaseUrl}/conversation`;
+export const okrConversation = `${BaseUrl}/conversation${apiEndpointSuffix}`;
 
 /** Checkins */
-export const okrCheckins = `${BaseUrl}/checkin`;
+export const okrCheckins = `${BaseUrl}/checkin${apiEndpointSuffix}`;
 
 // Trial Env Api
-export const OkrTrialEnv = `${BaseUrl}/okrtrial`;
+export const OkrTrialEnv = `${BaseUrl}/okrtrial${apiEndpointSuffix}`;
 
 // Get about us details
 export const versionDetails = `${UserManagement}/Master`;

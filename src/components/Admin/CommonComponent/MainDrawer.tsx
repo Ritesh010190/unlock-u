@@ -16,7 +16,7 @@ interface MainDrawerProps {
 	drawerClassName?: string;
 	open?: boolean;
 	transitionDuration?: TransitionDurationProps;
-	headerTitle?: String;
+	headerTitle?: any;
 	children?: React.ReactNode;
 	handleDrawerClose?: (event: any) => void;
 	handleSaveClick?: (event: any) => void;
@@ -40,6 +40,8 @@ interface MainDrawerProps {
 	isDraftButtonDisabled?: boolean;
 	draftButtonText?: String;
 	draftButtonIcon?: any;
+	isShowSeparator?: boolean | false;
+	separatorContent?: any;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -70,6 +72,8 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		isDraftButtonDisabled,
 		draftButtonText,
 		draftButtonIcon,
+		isShowSeparator,
+		separatorContent,
 	} = props;
 	const { t } = useTranslation();
 
@@ -148,6 +152,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 									text={draftButtonText || t('saveDraft')}
 								/>
 							)}
+							{isShowSeparator ? <span className='sep-or'>{separatorContent}</span> : <></>}
 							{isSaveButtonVisible ? (
 								<OKRButton
 									disabled={isSaveButtonDisabled || false}
