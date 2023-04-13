@@ -181,9 +181,9 @@ export const getPerfomanceCycleList = () => {
 				if (response.status === 200) {
 					response.data.entityList = response.data.entityList.map((data) => {
 						var d1 = new Date();
-						d1.setHours(0,0,0,0);
+						d1.setHours(0, 0, 0, 0);
 						var d2 = new Date(data.reviewDate);
-						d2.setHours(23,59,59,999)
+						d2.setHours(23, 59, 59, 999);
 						if (d2.getTime() < d1.getTime()) {
 							data.isCycleCompleted = true;
 						}
