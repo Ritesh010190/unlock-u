@@ -85,17 +85,25 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
 			: '';
 	};
+
 	const userInfo = (item: any) => {
-		return (
+		return item?.firstName ? (
 			<Box className='user-info'>
 				<Box className='user-img'>
-					<Avatar className='avatar-default' key={`user-icon-`}>
-						SD
-					</Avatar>
+					{item?.imagePath && item?.imagePath.trim() !== '' ? (
+						<Avatar className='avatar-default' src={item.imagePath} />
+					) : item.firstName ? (
+						<Avatar className='avatar-default'>{getUserName(item)}</Avatar>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
+		) : (
+			<></>
 		);
 	};
+
 	return (
 		<Box className='so-objective-list'>
 			<Box className='drawer-form-fields'>
