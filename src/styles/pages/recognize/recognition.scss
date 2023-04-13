@@ -821,6 +821,9 @@
 	min-width: 150px;
 	.MuiPaper-root {
 		padding: 15px;
+		max-height: 216px;
+		overflow-y: auto;
+		@include custom-scrollbar;
 		.MuiTypography-h6 {
 			color: $color-primary2;
 		}
