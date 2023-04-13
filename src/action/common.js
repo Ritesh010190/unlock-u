@@ -19,6 +19,7 @@ import {
 	oneOnOneReportAPI,
 	recognitionReportAPI,
 	checkInReportAPI,
+	exportMyOkrReportAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -394,6 +395,11 @@ export const recognitionReport = (data) => {
 export const checkInReport = (data) => {
 	return () => {
 		return checkInReportAPI(data);
+	};
+};
+export const exportMyOkrReport = (data) => {
+	return () => {
+		return exportMyOkrReportAPI(data);
 	};
 };
 /**current dashboard tab  */

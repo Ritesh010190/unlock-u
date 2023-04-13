@@ -23,7 +23,7 @@ import { DraftIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessment, saveSelfAssessment } from '../../../action/perform';
 import { Enums } from '../../../config/enums';
-import { checkUnSavePopUpVisible, getPerformanceRatings, getRatingDetails, getUserName } from '../../../config/utils';
+import { checkUnSavePopUpVisible, getPerformanceRatings, getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 
@@ -359,7 +359,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 																							<>Rating Not Done</>
 																						) : rec.ratingValue ? (
 																							<Typography variant='h5' className='font-weight-normal'>
-																								{getRatingDetails(rec.ratingValue)}
+																								{getPerformanceRatings(performanceRatings, rec.ratingValue)}
 																							</Typography>
 																						) : (
 																							<></>

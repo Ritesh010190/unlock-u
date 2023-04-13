@@ -8,16 +8,17 @@ import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { SECRET_LOGIN } from '../../../config/app-url';
-import {
-	clearLocalStorage,
-	getLocalStorageItem
-} from '../../../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
+import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { exportMyOkrReport } from '../../../action/common';
+import { useDispatch } from 'react-redux';
+import { getUserDetails } from '../../../config/utils';
 
 export const OkrListingHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	// Check whether Token is Expired or not
 	const isAuthenticated = getLocalStorageItem('isAuthenticated');
-	if(!isAuthenticated){
+	if (!isAuthenticated) {
 		clearLocalStorage();
 		props.history.push(SECRET_LOGIN);
 	}
@@ -44,6 +45,33 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		tabValue,
 		currentRoute,
 	} = props;
+	const dispatch = useDispatch();
+	const userDetail: any = getUserDetails();
+
+	const handleExportMyOkrReport = async () => {
+		try {
+			if (cycleId && userDetail?.employeeId) {
+				setLoader(true);
+				const requestParam = `cycleId=${cycleId}&employeeId=${userDetail?.employeeId}`;
+				const response: any = await dispatch(exportMyOkrReport(requestParam));
+				if (response) {
+					const defaultName = 'myOkrReport.xlsx';
+					const url = window.URL.createObjectURL(new Blob([response.data]));
+					const link = document.createElement('a');
+					link.href = url;
+					const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					const matches = filenameRegex.exec(response.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+				}
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	return (
 		<Box className='okr-listing-head pad-container'>
 			<Box className='okr-listing-head-left'>
@@ -73,6 +101,12 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 					</Box>
 				)}
+				<OKRButton
+					handleClick={handleExportMyOkrReport}
+					className='btn-circle-white download-btn'
+					icon={<DownloadIcon />}
+					title={'Download'}
+				></OKRButton>
 
 				{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 					currentRoute !== '/team-view' && (
