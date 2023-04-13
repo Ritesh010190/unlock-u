@@ -416,6 +416,7 @@ export const MANAGER_ACCESSOR_VIEW = `${UserManagement}/Nominee/ManagerAccessorV
 export const ONE_ON_ONE_REPORT = `${FEEDBACK_BASE_URL}/Export/oneonone-report`;
 export const RECOGNITION_REPORT = `${FEEDBACK_BASE_URL}/Export/recognition-report`;
 export const CHECK_IN_REPORT = `${FEEDBACK_BASE_URL}/Export/check-in-report`;
+export const EXPORT_MY_OKR_REPORT = `${FEEDBACK_BASE_URL}/Export/MyOKRReport`;
 
 /**
  * Strategic Objective API details

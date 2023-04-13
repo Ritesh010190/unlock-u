@@ -23,7 +23,7 @@ import { DraftIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessment, saveSelfAssessment } from '../../../action/perform';
 import { Enums } from '../../../config/enums';
-import { checkUnSavePopUpVisible, getRatingDetails, getUserName } from '../../../config/utils';
+import { checkUnSavePopUpVisible, getPerformanceRatings, getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 
@@ -37,7 +37,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 		// getThreeSixtyAssessment,
 		selectedUserAssessment,
 		// okrMasterData,
-		// performanceRatings,
+		performanceRatings,
 		// setPerformanceRatings,
 		canEditQuestionsWithRating,
 		assessmentType,
@@ -352,14 +352,14 @@ export const ThreeSixtyAssessment = (props: any) => {
 																									disabled={performanceCycle.status === 3}
 																								/>
 																								<Typography variant='h6'>
-																									{getRatingDetails(rec.ratingValue)}
+																									{getPerformanceRatings(performanceRatings, rec.ratingValue)}
 																								</Typography>
 																							</>
 																						) : !canEditQuestionsWithRating ? (
 																							<>Rating Not Done</>
 																						) : rec.ratingValue ? (
 																							<Typography variant='h5' className='font-weight-normal'>
-																								{getRatingDetails(rec.ratingValue)}
+																								{getPerformanceRatings(performanceRatings, rec.ratingValue)}
 																							</Typography>
 																						) : (
 																							<></>
