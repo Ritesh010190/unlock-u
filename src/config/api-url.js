@@ -399,3 +399,5 @@ export const GET_GLOBAL_TASK = `${OkrTask}/task/GlobalTask`;
 export const GET_GLOBAL_TASK_SOURCE_LIST = `${OkrTask}/task/TaskSourceList`;
 
 export const USER_LIST_REPORT = `${FEEDBACK_BASE_URL}/Export/users-report`;
+
+export const EXPORT_MY_OKR_REPORT = `${FEEDBACK_BASE_URL}/Export/MyOKRReport`;
