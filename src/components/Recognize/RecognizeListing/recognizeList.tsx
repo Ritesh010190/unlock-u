@@ -581,10 +581,10 @@ export const RecognizeList = (props: any) => {
 																											<Typography>{likeList.fullName}</Typography>
 																										)}
 
-																										{likeList.emailId.length > 35 ? (
+																										{likeList.emailId.length > 28 ? (
 																											<Tooltip title={likeList.emailId} arrow>
 																												<Typography variant='subtitle2'>
-																													{likeList.emailId.substring(0, 35)}
+																													{likeList.emailId.substring(0, 28)}
 																													...
 																												</Typography>
 																											</Tooltip>
