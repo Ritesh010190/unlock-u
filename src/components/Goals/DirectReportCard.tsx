@@ -117,7 +117,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			setIsFilterApplied(false);
 			removeLocalStorageItem('backUrl');
 		}
-	}, [alignmentFilterData]);
+	}, [alignmentFilterData, cycleId]);
 
 	/**
 	 * return request data based on filters selected
