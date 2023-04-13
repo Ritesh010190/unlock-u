@@ -425,3 +425,9 @@ export const currentOrgTabs = (payload) => {
 		payload,
 	};
 };
+export const currentSettingTabs = (payload) => {
+	return {
+		type: actionTypes.CURRENT_SETTING_TAB,
+		payload,
+	};
+};

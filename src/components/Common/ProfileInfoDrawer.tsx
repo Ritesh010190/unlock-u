@@ -28,7 +28,7 @@ import { RoleIcon } from '../../config/svg/formElementIcons';
 import { SettingIcon } from '../../config/svg/CommonSvgIcon';
 import { useAuth } from 'react-oidc-context';
 import { useDispatch } from 'react-redux';
-import { currentOrgTabs } from '../../action/common';
+import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { currentDashboardTabForSO } from '../../action/common';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
@@ -324,7 +324,13 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								<ListItem className={handleActiveAdminClass(3)} onClick={(e) => handleAdminMenu(e, 3)}>
+								<ListItem
+									className={handleActiveAdminClass(3)}
+									onClick={(e) => {
+										handleAdminMenu(e, 3);
+										dispatch(currentSettingTabs('strategicObj'));
+									}}
+								>
 									<Box className='link-txt'>
 										<SettingIcon />
 										<Typography>{t('settingsLabel')}</Typography>

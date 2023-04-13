@@ -13,7 +13,7 @@ import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanc
 import { Settings } from './Settings';
 import { updateCurrenTabSelection } from '../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
-import { currentOrgTabs } from '../../action/common';
+import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 
 interface SettingDropdownSelected {
 	open: boolean;
@@ -53,7 +53,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	}, [props.getPermissionResult?.employeePermissions]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
-		if (newValue === 2) {
+		if (newValue === 2 || newValue === 3) {
 			return false;
 		} else {
 			setTabSelected(newValue);
@@ -64,6 +64,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
 		dispatch(updateCurrenTabSelection(newValue));
 		dispatch(currentOrgTabs(null));
+		dispatch(currentSettingTabs(null));
 	};
 	const handleTabMenuChange = (newValue: Number) => {
 		setTabSelected(newValue);

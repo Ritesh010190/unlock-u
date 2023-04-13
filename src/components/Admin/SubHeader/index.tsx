@@ -36,6 +36,7 @@ export const SubHeader: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const { selectionValue } = useSelector((state: any) => state?.adminSettingReducer);
+	const { currentSettingTab } = useSelector((state: any) => state.commonReducer);
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -176,11 +177,11 @@ export const SubHeader: React.FC<any> = (props) => {
 					)}
 					{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerform) && (
 						<>
-							{selectionValue === 'recognize' ? (
+							{currentSettingTab === 'recognition' ? (
 								<Button className={'add-btn'} color='primary' onClick={handleClickRecognize} id={'add-badge-link'}>
 									<AddIconSvg />
 								</Button>
-							) : (
+							) : currentSettingTab === 'performReview' ? (
 								<Button
 									className={open ? 'add-btn active' : 'add-btn'}
 									color='primary'
@@ -189,6 +190,8 @@ export const SubHeader: React.FC<any> = (props) => {
 								>
 									<AddIconSvg />
 								</Button>
+							) : (
+								<></>
 							)}
 							<PopperMenu
 								{...props}
