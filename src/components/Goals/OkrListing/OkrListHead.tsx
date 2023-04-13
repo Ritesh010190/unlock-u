@@ -8,16 +8,14 @@ import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { SECRET_LOGIN } from '../../../config/app-url';
-import {
-	clearLocalStorage,
-	getLocalStorageItem
-} from '../../../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
+import { DownloadIcon } from '../../../config/svg/CommonSvg';
 
 export const OkrListingHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	// Check whether Token is Expired or not
 	const isAuthenticated = getLocalStorageItem('isAuthenticated');
-	if(!isAuthenticated){
+	if (!isAuthenticated) {
 		clearLocalStorage();
 		props.history.push(SECRET_LOGIN);
 	}
@@ -73,6 +71,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 					</Box>
 				)}
+				<OKRButton className='btn-circle-white download-btn' icon={<DownloadIcon />} title={'Download'}></OKRButton>
 
 				{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 					currentRoute !== '/team-view' && (
