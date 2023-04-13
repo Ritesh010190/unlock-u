@@ -24,7 +24,7 @@ import {
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
-import { formatFeedbackDate, getMonthDateYear, getUserDetails } from '../../config/utils';
+import { formatFeedbackDate, getCycleDefaultSelection, getMonthDateYear, getUserDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TimeFrameDropdown } from './TimeFrameDropdown';
 import LinearLoader from '../Common/Loader';
@@ -124,20 +124,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (soObjCreateTabSelected === 1) {
 			setShowDrawerLoader(true);
-			let currentQuarterDetails: any = {};
+			let currentQuarterDetails: any = null;
 			if (cycleDetail && cycleDetail.cycleDetails && cycleDetail.cycleDetails.length) {
-				cycleDetail.cycleDetails.forEach((cycleDetails: any) => {
-					currentQuarterDetails = cycleDetails.quarterDetails.find((item: any) => item.organisationCycleId === cycleId);
-					if (currentQuarterDetails) {
-						currentQuarterDetails = { ...currentQuarterDetails, year: cycleDetails?.year };
-					} else {
-						const defaultCycle =
-							cycleDetails?.quarterDetails && cycleDetails.quarterDetails.length > 0
-								? cycleDetails.quarterDetails[0]
-								: {};
-						currentQuarterDetails = defaultCycle ? { ...defaultCycle, year: cycleDetails?.year } : {};
-					}
-				});
+				currentQuarterDetails = getCycleDefaultSelection(cycleDetail.cycleDetails, cycleId);
 			}
 			const requestPayload = {
 				employeeId: userDetail?.employeeId || 0,
@@ -145,7 +134,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					? formatFeedbackDate(soAttributeDetails.timeFrameStartDate)
 					: '',
 				soEndDate: soAttributeDetails.timeFrameEndDate ? formatFeedbackDate(soAttributeDetails.timeFrameEndDate) : '',
-				cycleId: currentQuarterDetails?.organisationCycleId || cycleId || 0,
+				cycleId:
+					currentQuarterDetails && currentQuarterDetails?.organisationCycleId
+						? currentQuarterDetails?.organisationCycleId
+						: cycleId || 0,
 			};
 			getObjectiveList(requestPayload, 'MyTab');
 		}
@@ -266,16 +258,16 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				perspectiveList.length &&
 				perspectiveList.find((item: any) => item?.perspectiveNameValue)
 			) {
-				if (type === 'update') {
-					// const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
-					// if ((okrList && okrList.length) || (krList && krList.length)) {
-					// 	return true;
-					// } else {
-					return false;
-					// }
-				} else {
-					return false;
-				}
+				// if (type === 'update') {
+				// 	// const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
+				// 	// if ((okrList && okrList.length) || (krList && krList.length)) {
+				// 	// 	return true;
+				// 	// } else {
+				// 	return false;
+				// 	// }
+				// } else {
+				return false;
+				// }
 			} else {
 				return true;
 			}
@@ -526,7 +518,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			if (soObjCreateTabSelected === 2) {
 				const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
 				if ((okrList && okrList.length) || (krList && krList.length)) {
-					callStrategicObjectives(okrList, krList, 'save');
+					callStrategicObjectives(okrList, krList, 'save', soAttributeDetails?.status || Enums.TWO);
 				} else {
 					enqueueSnackbar('Please link atleast one objective or key result', {
 						variant: 'error',
@@ -544,7 +536,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			if (soObjCreateTabSelected === 2) {
 				const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
 				if ((okrList && okrList.length) || (krList && krList.length)) {
-					callStrategicObjectives(okrList, krList, 'update');
+					callStrategicObjectives(okrList, krList, 'update', Enums.TWO);
 				} else {
 					enqueueSnackbar('Please link atleast one objective or key result', {
 						variant: 'error',
@@ -666,7 +658,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		if (soDetailsDrawer.type === 'Edit') {
 			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
 			if ((okrList && okrList.length) || (krList && krList.length)) {
-				callStrategicObjectives(okrList, krList, 'update');
+				callStrategicObjectives(okrList, krList, 'update', soAttributeDetails?.status || Enums.TWO);
 			} else {
 				enqueueSnackbar('Please link atleast one objective or key result', {
 					variant: 'error',
@@ -675,7 +667,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			}
 		} else {
 			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
-			callStrategicObjectives(okrList, krList, 'draft');
+			callStrategicObjectives(okrList, krList, 'draft', Enums.ONE);
 		}
 	};
 	const handleCancelClick = () => {
@@ -724,7 +716,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '' });
 		}
 	};
-	const callStrategicObjectives = async (okrList: any, krList: any, saveType: string) => {
+	const callStrategicObjectives = async (okrList: any, krList: any, saveType: string, soStatus?: any) => {
 		try {
 			setShowDrawerLoader(true);
 			const soPerspectiveMappingRequests: any[] = [];
@@ -746,7 +738,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				timeFrameEndDate: soAttributeDetails?.timeFrameEndDate
 					? formatFeedbackDate(soAttributeDetails?.timeFrameEndDate)
 					: '',
-				status: saveType === 'draft' ? Enums.ONE : Enums.TWO,
+				status: soStatus ? soStatus : Enums.ONE,
 				soName: soAttributeDetails?.strategicObjectiveName || '',
 				score: soAttributeDetails?.score || 0,
 				soPerspectiveMappingRequests: [...soPerspectiveMappingRequests],
@@ -964,9 +956,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				timeFrameEndDate: endDate || '',
 				perspectiveTags: selectedSODetail?.perspectiveTags || [],
 				score: selectedSODetail?.score || 0,
+				status: selectedSODetail?.status || 0,
 			});
 			// if (selectedSODetail === Enums.GOAL_STATUS_DRAFT) {
 			// }
+
 			setSODetailsDrawer({ open: true, type: 'Edit' });
 		} catch (error) {
 			console.info(error);
@@ -1311,26 +1305,33 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						rightCloseBtn={false}
 						isSaveButtonVisible={soPermissionDetails?.isCreatorRights ? true : false}
 						isSaveButtonDisabled={
-							soDetailsDrawer?.type === 'Add'
-								? checkAttributesValidation('save') || soObjCreateTabSelected === 1
-									? !disableLinkOkr
-									: false
-								: checkAttributesValidation('update') || soObjCreateTabSelected === 1
+							checkAttributesValidation('save')
+								? checkAttributesValidation('save')
+								: soObjCreateTabSelected === 1
 								? !disableLinkOkr
 								: false
 						}
 						saveButtonText={soObjCreateTabSelected !== 2 ? 'Next' : 'Submit'}
 						isSaveDraft={
-							soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit'
+							soObjCreateTabSelected === 2 &&
+							soDetailsDrawer?.type === 'Edit' &&
+							soAttributeDetails?.status !== Enums.GOAL_STATUS_DRAFT
 								? false
 								: soPermissionDetails?.isCreatorRights
 								? true
 								: false
 						}
 						isDraftButtonDisabled={checkAttributesValidation('draft')}
-						draftButtonText={soDetailsDrawer?.type === 'Add' ? 'Save as Draft' : 'Save SO'}
+						draftButtonText={
+							soDetailsDrawer?.type === 'Add' ||
+							(soAttributeDetails?.status === Enums.GOAL_STATUS_DRAFT && soDetailsDrawer?.type === 'Edit')
+								? 'Save as Draft'
+								: 'Save SO'
+						}
 						isShowSeparator={
-							soObjCreateTabSelected === 2 && soDetailsDrawer?.type === 'Edit'
+							soObjCreateTabSelected === 2 &&
+							soDetailsDrawer?.type === 'Edit' &&
+							soAttributeDetails?.status !== Enums.GOAL_STATUS_DRAFT
 								? false
 								: soPermissionDetails?.isCreatorRights
 								? true

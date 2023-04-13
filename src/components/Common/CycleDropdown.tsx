@@ -30,6 +30,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		isCycleDisable,
 		resToUseInCalendar,
 		editModee,
+		isSoObj,
 	} = props;
 	const { t } = useTranslation();
 
@@ -125,7 +126,9 @@ export const CycleDropdown: React.FC<any> = (props) => {
 							allCycleDetails.cycleDetails &&
 							allCycleDetails.cycleDetails.map((keys: any, idx: Number) => {
 								return (
-									(keys.cycleStatus === Enums.CURRENT_CYCLE_ID || keys.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
+									(keys.cycleStatus === Enums.CURRENT_CYCLE_ID ||
+										keys.cycleStatus === Enums.FUTURE_CYCLE_ID ||
+										(isSoObj && keys.cycleStatus === Enums.PAST_CYCLE_ID)) && (
 										<ExpansionPanel
 											key={`navigation-${idx}`}
 											// expanded={
@@ -153,7 +156,9 @@ export const CycleDropdown: React.FC<any> = (props) => {
 														keys.quarterDetails
 															.map((quarter: any, qid: any) => {
 																return (
-																	(quarter.cycleStatus === 2 || quarter.cycleStatus === 3) && (
+																	(quarter.cycleStatus === 2 ||
+																		quarter.cycleStatus === 3 ||
+																		(isSoObj && quarter.cycleStatus === 1)) && (
 																		<ListItem
 																			className={
 																				selectedCycle &&
