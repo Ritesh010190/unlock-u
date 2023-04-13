@@ -266,16 +266,16 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				perspectiveList.length &&
 				perspectiveList.find((item: any) => item?.perspectiveNameValue)
 			) {
-				if (type === 'update') {
-					// const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
-					// if ((okrList && okrList.length) || (krList && krList.length)) {
-					// 	return true;
-					// } else {
-					return false;
-					// }
-				} else {
-					return false;
-				}
+				// if (type === 'update') {
+				// 	// const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
+				// 	// if ((okrList && okrList.length) || (krList && krList.length)) {
+				// 	// 	return true;
+				// 	// } else {
+				// 	return false;
+				// 	// }
+				// } else {
+				return false;
+				// }
 			} else {
 				return true;
 			}
@@ -1311,11 +1311,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						rightCloseBtn={false}
 						isSaveButtonVisible={soPermissionDetails?.isCreatorRights ? true : false}
 						isSaveButtonDisabled={
-							soDetailsDrawer?.type === 'Add'
-								? checkAttributesValidation('save') || soObjCreateTabSelected === 1
-									? !disableLinkOkr
-									: false
-								: checkAttributesValidation('update') || soObjCreateTabSelected === 1
+							checkAttributesValidation('save')
+								? checkAttributesValidation('save')
+								: soObjCreateTabSelected === 1
 								? !disableLinkOkr
 								: false
 						}
