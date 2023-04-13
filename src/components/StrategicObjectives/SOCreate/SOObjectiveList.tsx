@@ -125,6 +125,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 									currentCycleYear={currentCycleYear}
 									isCurrentCycle={isCurrentCycle}
 									isCycleDisable={false}
+									isSoObj={true}
 								/>
 							) : (
 								<></>
