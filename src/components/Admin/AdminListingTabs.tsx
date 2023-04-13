@@ -16,9 +16,21 @@ import {
 import { useTranslation } from 'react-i18next';
 import { OrgIcon, EditUserIcon, TeamUserIcon, BottomArrowIcon, ManageOrgIcon } from '../../config/svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
-import { supportModulePerform, viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
+import {
+	supportModulePerform,
+	viewOrganizationManagementPage,
+	viewRoleManagement,
+	viewUserManagementPage,
+} from './AdminConstant';
 import { PopperMenu } from './CommonComponent/PopperMenu';
-import { OrgChartIcon, PerformanceIcon, RewardsIcon, StrategicObjIcon } from '../../config/svg/CommonSvg';
+import {
+	AlignIcon,
+	EngageIcon,
+	OrgChartIcon,
+	PerformanceIcon,
+	RewardsIcon,
+	StrategicObjIcon,
+} from '../../config/svg/CommonSvg';
 import { useSelector, useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
@@ -221,6 +233,34 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<StrategicObjIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('strategicObjLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentSettingTab === 'align' ? 'active' : ''}
+												id='strategic-obj-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('align'));
+													handleClose(e);
+													handleTabMenuChange(3);
+												}}
+											>
+												<ListItemAvatar>
+													<AlignIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('alignLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentSettingTab === 'engage' ? 'active' : ''}
+												id='strategic-obj-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('engage'));
+													handleClose(e);
+													handleTabMenuChange(3);
+												}}
+											>
+												<ListItemAvatar>
+													<EngageIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('engageLabel')} />
 											</ListItem>
 
 											{checkSupportPermissionType(supportModulePerform) ? (

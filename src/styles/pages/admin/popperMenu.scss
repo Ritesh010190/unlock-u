@@ -207,6 +207,7 @@
 	}
 	&.tabs-dropdown-menu {
 		margin-left: 0px;
+		margin-right: -28px;
 		max-width: 240px;
 		margin-top: -18px;
 		.MuiPaper-root {
@@ -230,7 +231,8 @@
 		.MuiPaper-root {
 			&::after,
 			&:before {
-				left: 142px;
+				left: auto;
+				right: 10px;
 			}
 		}
 	}

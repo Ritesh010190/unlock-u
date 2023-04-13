@@ -10,6 +10,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { checkSupportPermissionType } from '../../../config/utils';
 import { supportModulePerform } from '../AdminConstant';
 import { StrategicObjectiveSetting } from './StrategicObjective';
+import { AlignSetting } from './AlignSetting';
+import { EngageSetting } from './EngageSetting';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -79,6 +81,8 @@ export const Settings: React.FC<any> = (props: any) => {
 			)} */}
 			<Box className='competency-tab-panel-wrap'>
 				{currentSettingTab === 'strategicObj' ? <StrategicObjectiveSetting {...props} /> : <></>}
+				{currentSettingTab === 'align' ? <AlignSetting {...props} /> : <></>}
+				{currentSettingTab === 'engage' ? <EngageSetting {...props} /> : <></>}
 
 				{checkSupportPermissionType(supportModulePerform) ? (
 					currentSettingTab === 'performReview' ? (
