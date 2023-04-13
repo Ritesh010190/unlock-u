@@ -215,7 +215,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 								handleClick={handlePeopleEdit}
 								className='editIcon'
 								icon={<CancelIcon />}
-								title={t('editLabel')}
+								title={t('cancelBtn')}
 								tooltipPlacement={'top'}
 							/>
 						</Box>
