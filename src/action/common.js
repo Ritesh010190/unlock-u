@@ -16,6 +16,7 @@ import {
 	performanceAssessmentDetailedStatusReportAPI,
 	userListReportAPI,
 	updateUserForceLogoutAPI,
+	exportMyOkrReportAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -381,5 +382,11 @@ export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
 export const updateUserForceLogout = (data) => {
 	return () => {
 		return updateUserForceLogoutAPI(data);
+	};
+};
+
+export const exportMyOkrReport = (data) => {
+	return () => {
+		return exportMyOkrReportAPI(data);
 	};
 };

@@ -15,6 +15,7 @@ import {
 	ASSESSMENT_DETAILED_STATUS_REPORT,
 	USER_LIST_REPORT,
 	USER_FORCE_LOGOUT,
+	EXPORT_MY_OKR_REPORT,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -48,3 +49,5 @@ export const performanceAssessmentQuickStatusReportAPI = (data) =>
 export const performanceAssessmentDetailedStatusReportAPI = (data) =>
 	downloadXLSFile(`${ASSESSMENT_DETAILED_STATUS_REPORT}?${data}`, data);
 export const userListReportAPI = (data) => downloadXLSFile(`${USER_LIST_REPORT}`, data);
+
+export const exportMyOkrReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_OKR_REPORT}?${data}`, data);
