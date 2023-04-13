@@ -938,10 +938,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{!settingDropdownSelected?.open ? (
-				<Box className='settings-page-area'>
+				<Box className='settings-page-area perform-settings'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
+								<Typography variant='h2'>{t('performReviewLevel')}</Typography>
 								<Box className='setting-header-actions'>
 									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
 									{checkSupportPermissionType(supportModulePerform) ? (
