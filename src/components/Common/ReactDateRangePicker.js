@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, Typography, Tooltip } from '@material-ui/core';
 import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
@@ -87,6 +87,8 @@ export default function ReactDateRangePicker(props) {
 		isResetButtonVisible = false,
 		handleResetButtonClick,
 		calendarTitle,
+		isTooltip = false,
+		customClassName,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -279,11 +281,22 @@ export default function ReactDateRangePicker(props) {
 
 	return (
 		<>
+			{type === 'SO' && (
+				<OKRButton
+					className={customClassName || ''}
+					icon={<CalendarIcon />}
+					title={placeholderText ? placeholderText : ''}
+					text={placeholderText ? placeholderText : ''}
+					handleClick={(e) => {
+						handleCalenderToggle(e);
+					}}
+				/>
+			)}
 			{type === 'GlobalTask' && (
 				<OKRButton
 					icon={<CalendarIcon />}
-					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
-					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
+					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
 					handleClick={(e) => {
 						handleCalenderToggle(e);
 					}}
@@ -299,7 +312,7 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type === 'WeeklyTrend' && (
+			{type !== 'SO' && type !== 'GlobalTask' && type !== 'OneOnOneTask' && type === 'WeeklyTrend' && (
 				<Box className='timeline-field wt-timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
@@ -322,36 +335,35 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</Box>
 			)}
-			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
-				<input
-					id='date-range-inputfield'
-					placeholder={placeholderText ? placeholderText : ''}
-					type='text'
-					className='form-control'
-					readOnly={true}
-					disabled={isDatePickerDisable || false}
-					value={
-						selectionType === 'range'
-							? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-								? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+			{type !== 'SO' &&
+				type !== 'GlobalTask' &&
+				type !== 'OneOnOneTask' &&
+				type !== 'WeeklyTrend' &&
+				isDateRangeTextFieldVisible && (
+					<Tooltip
+						title={`${
+							isTooltip
+								? selectionType === 'range'
+									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+										: ''
+									: selectedDateRange
+									? `${getMonthDateYear(selectedDateRange)}`
+									: ''
 								: ''
-							: selectedDateRange
-							? `${getMonthDateYear(selectedDateRange)}`
-							: ''
-					}
-					onClick={handleCalenderToggle}
-					aria-label='CalenderDate'
-				/>
-			)}
-			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
-				<Box className='timeline-field'>
-					<Box className='calendar-btn'>
-						<OKRButton
+						}`}
+						classes={{ popper: `tooltip-layout9` }}
+						arrow
+					>
+						<input
+							id='date-range-inputfield'
+							placeholder={placeholderText ? placeholderText : ''}
+							type='text'
+							className='form-control'
+							readOnly={true}
 							disabled={isDatePickerDisable || false}
-							title={
-								props.isCreationFlow
-									? t('blankSelection')
-									: selectionType === 'range'
+							value={
+								selectionType === 'range'
 									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
 										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
 										: ''
@@ -359,26 +371,53 @@ export default function ReactDateRangePicker(props) {
 									? `${getMonthDateYear(selectedDateRange)}`
 									: ''
 							}
-							text={
-								selectionType === 'range'
-									? selectedDateRange
-										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${
+							onClick={handleCalenderToggle}
+							aria-label='CalenderDate'
+						/>
+					</Tooltip>
+				)}
+			{type !== 'SO' &&
+				type !== 'GlobalTask' &&
+				type !== 'OneOnOneTask' &&
+				type !== 'WeeklyTrend' &&
+				isOnlyDueDateVisible && (
+					<Box className='timeline-field'>
+						<Box className='calendar-btn'>
+							<OKRButton
+								disabled={isDatePickerDisable || false}
+								title={
+									props.isCreationFlow
+										? t('blankSelection')
+										: selectionType === 'range'
+										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+											? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+											: ''
+										: selectedDateRange
+										? `${getMonthDateYear(selectedDateRange)}`
+										: ''
+								}
+								text={
+									selectionType === 'range'
+										? selectedDateRange
+											? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${
+													selectedCycleDetails?.year
+											  })`
+											: ''
+										: selectedDateRange
+										? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${
 												selectedCycleDetails?.year
 										  })`
 										: ''
-									: selectedDateRange
-									? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${selectedCycleDetails?.year})`
-									: ''
-							}
-							icon={<CalendarIcon />}
-							handleClick={(e) => {
-								handleCalenderToggle(e);
-							}}
-						/>
+								}
+								icon={<CalendarIcon />}
+								handleClick={(e) => {
+									handleCalenderToggle(e);
+								}}
+							/>
+						</Box>
+						<Typography variant='h6'>{bottomChildComponent}</Typography>
 					</Box>
-					<Typography variant='h6'>{bottomChildComponent}</Typography>
-				</Box>
-			)}
+				)}
 			{openCalender && (
 				<OKRPopover
 					open={openCalender}

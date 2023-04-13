@@ -11,6 +11,7 @@ import {
 	Chip,
 	Popover,
 	Tooltip,
+	Badge,
 } from '@material-ui/core';
 import {
 	getUserName,
@@ -20,7 +21,13 @@ import {
 	abbreviateNumber,
 	getCurrentQuarterAndYear,
 } from '../../../config/utils';
-import { AddIconSvg, DeleteIcon, EditIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
+import {
+	AddIconSvg,
+	AlertInfoIcon,
+	DeleteIcon,
+	EditIcon,
+	ExternalContributorIcon,
+} from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
@@ -202,12 +209,26 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			const selectedUsersDataList = selectedUsersData.map((item: any) => item);
+			let isPositiveFlow = parseInt(keyAttribute.startValue || 0) < parseInt(keyAttribute.targetValue || 0);
+
 			selectedUsersDataList.forEach((item: any) => {
 				const start = parseInt(item.startValue === '' ? 0 : item.startValue);
 				const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
 				if ((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
 					item['invalid'] = {};
 					item['invalid']['targetValue'] = t('startTargetSame');
+					isError = true;
+				}
+				if (
+					(isPositiveFlow && item.startValue > item.targetValue) ||
+					(!isPositiveFlow && item.startValue < item.targetValue)
+				) {
+					item['invalid'] = {};
+					if (isPositiveFlow) {
+						item['invalid']['targetValue'] = t('startValueCannotBeGreater');
+					} else {
+						item['invalid']['startValue'] = t('startValueCannotBeLesser');
+					}
 					isError = true;
 				}
 			});
@@ -402,7 +423,7 @@ export const ContributorList: React.FC<any> = (props) => {
 												{selectedUsersData.length > 0 &&
 													selectedUsersData.map((selectedUser: any, index: number) => (
 														<Box
-															className='kr-contributor-list-row'
+															className={`kr-contributor-list-row ${selectedUser.isActive === false ? 'disabled' : ''}`}
 															id={`kr-contributors-list-${selectedUser.employeeId}`}
 														>
 															<Box>
@@ -410,6 +431,23 @@ export const ContributorList: React.FC<any> = (props) => {
 																	<ListItem className='user-col1' id={`kr-contributor-list-${selectedUser.employeeId}`}>
 																		<Box className='user-info'>
 																			<Box className='user-img' id={`kr-contributor-avatar-${selectedUser.employeeId}`}>
+																				{selectedUser.isActive === false ? (
+																					<Tooltip
+																						placement='top'
+																						arrow
+																						classes={{ popper: 'tooltip-alert' }}
+																						title={t('pendingTargetDistributionMsg')}
+																					>
+																						<Badge
+																							className={'badge-icon okr-badge-icon'}
+																							overlap='rectangular'
+																							badgeContent={<AlertInfoIcon />}
+																						></Badge>
+																					</Tooltip>
+																				) : (
+																					<></>
+																				)}
+
 																				{selectedUser && selectedUser.imagePath ? (
 																					<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
 																				) : (
@@ -726,6 +764,7 @@ export const CurrentInputValue = (props: any) => {
 					''
 				)
 			}
+			disabled={props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -773,6 +812,7 @@ export const TargetInputValue = (props: any) => {
 					''
 				)
 			}
+			disabled={props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -806,6 +846,7 @@ export const DueDateInput = (props: any) => {
 			selectionType={'single'}
 			selectedDateRange={selectedDateRange}
 			setSelectedDateRange={setSelectedDateRange}
+			isDatePickerDisable={props.data.isActive === false ? true : false}
 		/>
 	);
 };

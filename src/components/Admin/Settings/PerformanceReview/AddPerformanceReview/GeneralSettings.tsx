@@ -237,8 +237,10 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
-					<NameIcon />
-					<Typography>{t('excludeUsers')}</Typography>
+					<Box className='head-left'>
+						<NameIcon />
+						<Typography>{t('excludeUsers')}</Typography>
+					</Box>
 				</Box>
 				<UserAvatarGroup
 					{...props}
@@ -265,8 +267,10 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
-					<RequestOneOnOneIcon />
-					<Typography>{t('requestOnetoOne')}</Typography>
+					<Box className='head-left'>
+						<RequestOneOnOneIcon />
+						<Typography>{t('requestOnetoOne')}</Typography>
+					</Box>
 				</Box>
 				<Box className='setting-user-action'>
 					<FormControlLabel

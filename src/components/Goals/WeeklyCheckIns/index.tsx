@@ -24,11 +24,14 @@ import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
 import { OKRButton } from '../../Common/OKRButton';
-import { LeftArrow } from '../../../config/svg/ArrowSvg';
-import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { CrossIcon, SettingIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { TeamIcon } from '../../../config/svg/CommonSvg';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
+import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -65,6 +68,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [allTasks, setAllTasks] = useState<any>([]);
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
+	const [openSettingDrawer, setOpenSettingDrawer] = useState<any>(false);
 
 	const showApiMsgs = (msg: any, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -99,7 +103,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [currentDate, setCurrentDate] = useState<any>({});
 	const [selectedDate, setSelectedDate] = useState<any>({});
-	const [directReportees, setDirectReportees] = useState<any>([]);
+	const [directReportees, setDirectReportees] = useState<any>({directReports:[], otherReports:[]});
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 	const [isEdit, setIsEdit] = useState<boolean>(false);
 	const [viewToShow, setViewToShow] = useState<string>('');
@@ -138,7 +142,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (selectedUser.employeeId) {
 			getCheckInDates();
-			if (!directReportees.length) {
+			if (!directReportees.directReports.length && !directReportees.otherReports.length) {
 				fetchDirectReportees();
 			}
 		}
@@ -192,7 +196,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}, [selectedDate, krListDataStatus, krList]);
 
 	const handleSelectedReportee = (reporteeData: any) => {
-		let directReporteesData = reporteeData.map((item: any) => {
+		let directReporteesData = reporteeData.directReports.map((item: any) => {
 			if (item.employeeId === selectedUser.employeeId && selectedUser.employeeId !== userDetail.employeeId) {
 				item.isSelected = true;
 			} else {
@@ -200,7 +204,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			}
 			return item;
 		});
-		return directReporteesData;
+		return {directReports: directReporteesData,otherReports: reporteeData.otherReports};
 	};
 
 	const fetchDirectReportees = async () => {
@@ -210,8 +214,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (directEmployeeRes.data.status === Enums.STATUS_SUCCESS) {
 			setIsDataLoaded(() => true);
 			setDirectReporteesLoaded(true);
-			if (directEmployeeRes.data.entityList.length) {
-				setDirectReportees(handleSelectedReportee(directEmployeeRes.data.entityList));
+			if (directEmployeeRes.data.entity.directReports.length || directEmployeeRes.data.entity.otherReports.length) {
+				setDirectReportees(handleSelectedReportee(directEmployeeRes.data.entity));
 			}
 		}
 	};
@@ -465,6 +469,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	// 	}
 	// }, [createTaskValue]);
 
+	const handleOpenSettingDrawer = (event: any) => {
+		setOpenSettingDrawer(true);
+	};
+
+	const handleSettingDrawerAction = (event: any, type: string) => {
+		setOpenSettingDrawer(false);
+	};
+
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
@@ -475,21 +487,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							{checkInResult.remainingDays}
 						</Typography>
 					</Box>
-					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility && (
+					{(checkInResult?.isChangeCheckInVisibilty && checkinVisibility) ? (
 						<Box className='check-ins-head-right'>
-							<Typography variant='h5'>{t('myCheckinsVisibility')}</Typography>
-							<Select
-								isMulti={false}
-								id='myCheckinsVisibility'
-								value={checkinVisibility}
-								options={checkinVisibilityList}
-								onChange={handleCheckInChange}
-								className='okr-select-dropdown'
-								classNamePrefix='okr-select'
-								isSearchable={false}
+							<OKRButton
+								icon={<SettingIcon />}
+								title={t('checkInsSettingLabel')}
+								className={'btn-circle-white'}
+								handleClick={handleOpenSettingDrawer}
 							/>
 						</Box>
-					)}
+					) : ''}
 				</Box>
 				{/* <Box>
 					<TextField value={createTaskValue} onChange={handleTaskChange} />
@@ -590,18 +597,24 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					</Box>
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className={`check-ins-right-sidebar`}>
-							<OKRButton
-								icon={open ? <CrossIcon /> : <TeamIcon />}
-								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
-								handleClick={handleClick}
-								title={`${open ? t('closeLabel') : t('checkInsArrow')}`}
-								tooltipPlacement={`${open ? 'top' : 'right'}`}
-								tooltipClassName={`${open ? '' : 'tooltip-layout4'}`}
-							/>
-
+							{!open && (
+								<OKRButton
+									icon={open ? <CrossIcon /> : <TeamIcon />}
+									className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
+									handleClick={handleClick}
+									title={t('checkInsArrow')}
+									tooltipPlacement={'right'}
+									//tooltipOpen={`${open ? 'false' : ''}`}
+									//tooltipClassName={`${open ? '' : 'tooltip-layout2'}`}
+								/>
+							)}
+							{open && <OKRButton icon={<RightArrowIcon />} className={`drawer-close-btn`} handleClick={handleClick} />}
 							<Box
 								className={`check-ins-direct-reportees ${open ? 'active' : ''} ${activeClass ? 'redirect-active' : ''}`}
 							>
+								<Typography variant='h4' className='checkins-head'>
+									{t('checkInsArrow')}
+								</Typography>
 								<Box className='member-list-wrap'>
 									<GlobalSearch
 										{...props}
@@ -637,6 +650,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>
+			)}
+			{openSettingDrawer && (
+				<CheckInVisibilitySettingsDrawer {...props} openSettingDrawer={openSettingDrawer} setOpenSettingDrawer={setOpenSettingDrawer}/>
 			)}
 		</>
 	);

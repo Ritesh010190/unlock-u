@@ -272,8 +272,8 @@ export const Conversations: React.FC<any> = (props) => {
 			conversationId: conversation.conversationId,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: !conversation.isLiked,
-			ModuleDetailsId:conversation.conversationId,
-			ModuleId:1
+			ModuleDetailsId: conversation.conversationId,
+			ModuleId: 1,
 		};
 		let response = await props.likeConversation(payload);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -415,7 +415,7 @@ export const Conversations: React.FC<any> = (props) => {
 													<Box className='cfr-list-content'>
 														<Typography className='author-name'>{item.fullName}</Typography>
 														<Box className='timestamp'>
-															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
 															{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
 														</Box>
 														<Box className='collapse-content'>

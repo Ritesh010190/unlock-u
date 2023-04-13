@@ -635,7 +635,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 					<Tab
 						label={
 							<>
-								{t('toDosText')}({toDoTaskCount || 0})
+								{t('toDosText')} ({toDoTaskCount || 0})
 							</>
 						}
 						value={0}
@@ -644,7 +644,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 					<Tab
 						label={
 							<>
-								{t('CompletedText')}({completedTaskCount || 0})
+								{t('CompletedText')} ({completedTaskCount || 0})
 							</>
 						}
 						value={1}

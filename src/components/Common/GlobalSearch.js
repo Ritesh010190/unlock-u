@@ -213,6 +213,9 @@ const GlobalSearch = (props) => {
 		setSearchTyped(true);
 		setSearchClass(true);
 		delayedQuery(value);
+		if (props?.addKey?.type === 'map') {
+			props.handleGlobalSearchClick(false);
+		}
 	};
 	const delayedQuery = useCallback(
 		_.debounce((q) => _handleSearch(q), 500),
@@ -373,7 +376,15 @@ const GlobalSearch = (props) => {
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
-					inputProps={{ id: customId ? customId : 'src-input-field', 'aria-label': 'search' }}
+					inputProps={{
+						id: customId ? customId : 'src-input-field',
+						'aria-label': 'search',
+						onClick: () => {
+							if (props?.addKey?.type === 'map') {
+								props.handleGlobalSearchClick(true);
+							}
+						},
+					}}
 					renderMenuItemChildren={(option, props) => {
 						if (option.length === 0) {
 							return null;

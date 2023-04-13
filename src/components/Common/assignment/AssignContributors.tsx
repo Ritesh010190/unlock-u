@@ -84,6 +84,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 		year,
 		isAddedNew: false,
+		isActive: true,
 	};
 	const staticModalProps: any = {
 		open: false,
@@ -110,6 +111,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
 	const [deletedContributor, setDeletedContributor] = React.useState<any>({});
+	const [currentScreen, setCurrentScreen] = useState<number>(0);
+	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
+	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -130,15 +134,19 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	}, [resetTeamListData]);
 
-	const onHandleAddUserClick = (event: any) => {
+	const onHandleAddUserClick = (event: any, isUnderAssignedAlertBack: any = false, isSelectedTeamIds: any = false) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
-			prepareIndividualData();
+			if (!isUnderAssignedAlertBack) {
+				prepareIndividualData();
+			}
 			// setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
 		} else {
 			setShowTeamsOkr(true);
-			callTreeNodes(event);
+			if (!isSelectedTeamIds) {
+				callTreeNodes(event);
+			}
 		}
 	};
 	const getMinDate = (date: any, okrDate: any) => {
@@ -209,6 +217,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: childData.krAssignerMessage,
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
+				isActive: childData.isActive || 1,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -266,6 +275,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			isExternal: true,
 			teamId: childData.teamId,
 			isAlreadyAligned: childData.isAlreadyAligned,
+			isActive: childData.isActive,
 		};
 	};
 
@@ -298,6 +308,15 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 		let externalContributors: any[] = [];
 		contributorDetails.forEach((contributor: any) => {
+			//assign isActive in teamEmployee data
+			if (data && data.teamEmployees) {
+				data.teamEmployees.forEach((teamEmp: any) => {
+					if (teamEmp.employeeId === contributor.employeeId) {
+						teamEmp.isActive = contributor.isActive;
+					}
+				});
+			}
+
 			if (data && data.teamEmployees && contributor.isExternal === true) {
 				externalContributors.push(prepareTreeChild(data, contributor));
 				//data.teamEmployees.push(prepareTreeChild(data, contributor));
@@ -313,7 +332,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				}
 			}
 		});
-		let startDate = getMinDate(
+		let startDate: any = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			actionType === 'editKR' ? okr.startDate : objectiveStartDate
 		);
@@ -408,6 +427,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					teamcolorCode: orgData.colorCode,
 					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 					isAlreadyAligned: childData.isAlreadyAligned,
+					isActive: childData.isActive || 1,
 				};
 				if (isExists === true) {
 					teamObj.expanded = true;
@@ -429,6 +449,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: nodesData[childKey]['colorCode'],
 						isKrOwner: nodesData[childKey]['isKrOwner'],
 						checkEdited: nodesData[childKey]['checkEdited'],
+						isActive: nodesData[childKey]['isActive'] || true,
 					});
 					teamObj.expanded = true;
 				} else {
@@ -437,6 +458,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						startValue: 0,
 						startDate: teamObj['startDate'],
 						targetValue: 0,
+						isActive: 1,
 					});
 				}
 				childrenData.push(childObj);
@@ -533,6 +555,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
 				isKrOwner: selectedTeam.isKrOwner,
+				isActive: selectedTeam.isActive,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -591,6 +614,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				isAddedNew: selectedTeam.isAddedNew,
 				krAssignerMessage: selectedTeam.krAssignerMessage,
 				isKrOwner: selectedTeam.isKrOwner,
+				isActive: selectedTeam.isActive,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -606,34 +630,59 @@ export const AssignContributors: React.FC<any> = (props) => {
 	) => {
 		const { isAddedNew, employeeId, goalId, targetValue, startValue } = contributor;
 		setDeletedContributor(contributor);
+
+		let ownStartValue = parseInt(keyAttribute.startValue || 0);
+		let ownTargetValue = parseInt(keyAttribute.targetValue || 0);
+		let isPositiveFlow = ownStartValue < ownTargetValue;
+		let differenceValue = isPositiveFlow ? ownTargetValue - ownStartValue : ownStartValue - ownTargetValue;
+
+		const updatedContributorDetails =
+			contributorDetails && contributorDetails.length
+				? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
+				: [];
+
+		updatedContributorDetails.forEach((item: any) => {
+			const start = parseInt(item.startValue === '' ? 0 : item.startValue);
+			const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
+			if (isPositiveFlow) {
+				differenceValue = differenceValue - (target - start);
+			} else {
+				differenceValue = differenceValue - (start - target);
+			}
+		});
+
+		//Formula: {|main start-target|- Summation of the absolute target of the contributors}= +ve value will get added to the owner's target value. If the value is 0/-ve nothing will be added
+		differenceValue = differenceValue <= 0 ? 0 : differenceValue;
+
 		if (isAddedNew) {
 			if (updateContributor) {
-				const updatedContributorDetails =
-					contributorDetails && contributorDetails.length
-						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
-						: [];
-
 				if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
-					updatedContributorDetails[0].targetValue =
-						parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
-					updatedContributorDetails[0].startValue =
-						parseInt(updatedContributorDetails[0].startValue) + parseInt(startValue);
+					if (isPositiveFlow) {
+						updatedContributorDetails[0].targetValue =
+							parseInt(updatedContributorDetails[0].targetValue) + differenceValue;
+					} else {
+						updatedContributorDetails[0].startValue =
+							parseInt(updatedContributorDetails[0].startValue) + differenceValue;
+					}
 				}
 				if (treeNodesData) {
 					let treeNodesDataCp: any = treeNodesData.map((item: any) => item);
 					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
-						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + parseInt(targetValue);
-						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + parseInt(startValue);
+						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + differenceValue;
+						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + differenceValue;
 					} else if (goalTypeId === 1) {
 						if (
 							treeNodesDataCp.length > 0 &&
 							treeNodesDataCp?.children?.length > 0 &&
 							treeNodesDataCp?.children[0].isKrOwner
 						) {
-							treeNodesDataCp.children[0].targetValue =
-								parseInt(treeNodesDataCp.children[0].targetValue) + parseInt(targetValue);
-							treeNodesDataCp.children[0].startValue =
-								parseInt(treeNodesDataCp.children[0].startValue) + parseInt(startValue);
+							if (isPositiveFlow) {
+								treeNodesDataCp.children[0].targetValue =
+									parseInt(treeNodesDataCp.children[0].targetValue) + differenceValue;
+							} else {
+								treeNodesDataCp.children[0].startValue =
+									parseInt(treeNodesDataCp.children[0].startValue) + differenceValue;
+							}
 						}
 					}
 					setTreeNodesData(treeNodesDataCp);
@@ -650,13 +699,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				/** Remove Contributor from List */
 				if (updateContributor) {
-					const updatedContributorDetails =
-						contributorDetails && contributorDetails.length
-							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
-							: [];
 					if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
-						updatedContributorDetails[0].targetValue =
-							parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+						if (isPositiveFlow) {
+							updatedContributorDetails[0].targetValue =
+								parseInt(updatedContributorDetails[0].targetValue) + differenceValue;
+						} else {
+							updatedContributorDetails[0].startValue =
+								parseInt(updatedContributorDetails[0].startValue) + differenceValue;
+						}
 					}
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
@@ -802,13 +852,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
-		if (type === 1) {
-			if (modalProps.type === 'DeleteKRContributor') {
-				deleteContributorFromKR(modalProps.data);
-			}
-		} else {
-			if (modalProps.type === 'underAssign') {
-				let contData = modalProps.data.contributors.map((item: any) => item);
+		if (modalProps.type === 'underAssign') {
+			let contData = modalProps.data.contributors.map((item: any) => item);
+			setSelectedUsersData(modalProps.data.contributors);
+			if (type === 1) {
+				setCurrentScreen(0);
+				if (modalProps.data.type === 'manage') {
+					closeDrawer(contData, modalProps.data.type);
+					onHandleAddUserClick(event, completeOrgData.length > 0, selectedTeamIds.length > 0);
+				}
+			} else {
 				if (contData && contData.length > 0 && contData[0].isKrOwner) {
 					if (modalProps.data.deviationOn) {
 						contData[0].startValue = parseInt(contData[0].startValue) + parseInt(modalProps.data.value);
@@ -817,6 +870,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					}
 				}
 				closeDrawer(contData, modalProps.data.type);
+			}
+		} else if (modalProps.type === 'DeleteKRContributor') {
+			if (type === 1) {
+				deleteContributorFromKR(modalProps.data);
 			}
 		}
 		setModalProps(staticModalProps);
@@ -859,7 +916,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						data: {
 							value: Math.abs(apiRes.data.entity.deviationValue),
 							contributors: updatedContributorList,
-							deviationOn: apiRes.data.entity.IsReverseProgress,
+							deviationOn: apiRes.data.entity.isReverseProgress,
 							type,
 						},
 					});
@@ -1066,6 +1123,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
 					onDeleteContributor={onDeleteContributor}
+					currentScreen={currentScreen}
+					setCurrentScreen={setCurrentScreen}
+					selectedUsersData={selectedUsersData}
+					setSelectedUsersData={setSelectedUsersData}
+					selectedTeamIds={selectedTeamIds}
+					setSelectedTeamIds={setSelectedTeamIds}
 				/>
 			)}
 
@@ -1110,6 +1173,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
 					onDeleteContributor={onDeleteContributor}
+					currentScreen={currentScreen}
+					setCurrentScreen={setCurrentScreen}
+					selectedUsersData={selectedUsersData}
+					setSelectedUsersData={setSelectedUsersData}
 				/>
 			) : (
 				<></>

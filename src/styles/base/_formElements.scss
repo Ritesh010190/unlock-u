@@ -887,3 +887,27 @@ body {
 	vertical-align: middle;
 	margin-top: 4px;
 }
+
+/**checkbox button style css start here**/
+.checkbox-btn-style {
+	.MuiCheckbox-root {
+		display: none;
+	}
+	.Mui-checked + .MuiFormControlLabel-label {
+		border: 1.4px solid $color-primary1;
+	}
+	label {
+		margin: 0 10px 0 0;
+		.MuiFormControlLabel-label {
+			background: $color-white;
+			padding: 4px 10px;
+			@include border-radius(100px);
+			border: 1.4px solid transparent;
+			font-size: $font-size-subtitle2;
+			line-height: $line-height5;
+			color: $color-primary2;
+			font-weight: $font-weight-bold;
+			text-transform: uppercase;
+		}
+	}
+}

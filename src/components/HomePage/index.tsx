@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { checkDetailsDashboard } from '../../action/myGoal';
 import {
 	currentDashboardTab,
+	currentDashboardTabForSO,
 	currentEngageTabs,
 	getDashboardWidgetsData,
 	getLandingFeedbackRequest1On1Count,
@@ -49,7 +50,7 @@ const Home: React.FC<any> = (props: any) => {
 	const [checkInData, setCheckInData] = useState<any>({});
 	const [badges, setBadges] = useState([]);
 	const [widgetData, setWidgetData] = useState<any>({});
-	const [feebackData, setFeebackData] = useState({});
+	const [feebackData, setFeebackData] = useState<any>({});
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
@@ -114,36 +115,43 @@ const Home: React.FC<any> = (props: any) => {
 
 	const handleCardClick = (e: any, route: any) => {
 		if (route === 'reports') {
+			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentDashboardTab(0));
 			dispatch(updateRoute('/reports'));
 			props.switchUser(e, 'user', REPORTS);
 		} else if (route === 'myOkrs') {
 			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentDashboardTab(0));
 			dispatch(updateRoute(HOME));
 			props.switchUser(e, 'user', HOME);
 		} else if (route === 'checkins') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			dispatch(currentEngageTabs(2));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
 		} else if (route === 'feedBackRequest') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			setLocalStorageItem('activeFeedbackStateBox', 4);
 			dispatch(currentEngageTabs(1));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
 		} else if (route === 'assessment') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			dispatch(currentDashboardTab(0));
 			dispatch(updateRoute(PERFORM));
 			props.switchUser(e, 'user', PERFORM);
 		} else if (route === 'teamAssessment') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			dispatch(currentDashboardTab(1));
 			dispatch(updateRoute(PERFORM));
 			props.switchUser(e, 'user', PERFORM);
 		} else if (route === 'requestOneOnOne') {
+			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			const { reportingTo } = loginUser || {};
 			const redirectInfo = { employeeId: reportingTo || 0, employeeInfo: null, redirectFrom: 'Dashboard' };
@@ -245,7 +253,6 @@ const Home: React.FC<any> = (props: any) => {
 			});
 		}
 	};
-
 	return (
 		<Box key={userDetail?.employeeId}>
 			<Box className='page-subheader page-subheader-dashboard'>
@@ -317,9 +324,9 @@ const Home: React.FC<any> = (props: any) => {
 						>
 							<DashboardPillerBox
 								icon={<FeedbackColorIcon />}
-								mainHead={t('feedbackRequestLabel')}
+								mainHead={feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')}
 								subHead={''}
-								description={t('feedbackRequestBoxDes')}
+								description={''}
 								feebackData={feebackData}
 								isAssessment={false}
 								type={'feedBackRequest'}
@@ -328,9 +335,9 @@ const Home: React.FC<any> = (props: any) => {
 							/>
 							<DashboardPillerBox
 								icon={<RequestColorIcon />}
-								mainHead={t('1on1RequestLabel')}
+								mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
 								subHead={''}
-								description={t('requestBoxDes')}
+								description={''}
 								feebackData={feebackData}
 								isAssessment={false}
 								type={'requestOneOnOne'}
@@ -369,7 +376,7 @@ const Home: React.FC<any> = (props: any) => {
 												: ''
 										}
 										subHead={''} //widgetData?.performanceCycleName
-										description={t('performDes')}
+										description={''}
 										bgColor={'white-color'}
 										feebackData={feebackData}
 										isAssessment={true}
@@ -386,7 +393,7 @@ const Home: React.FC<any> = (props: any) => {
 											icon={<DirectReportColorIcon />}
 											mainHead={t('directReportPending')}
 											subHead={''} //t('performanceAssessment')
-											description={t('directReportDes')}
+											description={''}
 											bgColor={'white-color'}
 											feebackData={feebackData}
 											isAssessment={true}
@@ -402,7 +409,7 @@ const Home: React.FC<any> = (props: any) => {
 									icon={<FinalAssessmentIcon />}
 									mainHead={t('performanceAssessment') || ''}
 									subHead={''} //widgetData?.performanceCycleName
-									description={t('performDes')}
+									description={''}
 									bgColor={'white-color'}
 									feebackData={feebackData}
 									isAssessment={true}
@@ -417,7 +424,7 @@ const Home: React.FC<any> = (props: any) => {
 								<>
 									<DashboardPillerBox
 										mainHead={t('finalAssessmentHead')}
-										description={t('finalAssessmentDes')}
+										description={''}
 										bgColor={'white-color box-two-col'}
 										tileImg={AssessmentImg}
 										type={'assessment'}
@@ -428,7 +435,7 @@ const Home: React.FC<any> = (props: any) => {
 											icon={<DirectReportColorIcon />}
 											mainHead={t('directReportPending')}
 											subHead={''} //t('performanceAssessment')
-											description={t('directReportDes')}
+											description={''}
 											bgColor={'white-color'}
 											feebackData={feebackData}
 											isAssessment={true}
@@ -453,16 +460,12 @@ const Home: React.FC<any> = (props: any) => {
 				>
 					<Box className='col-left recommended-courses white-box'>
 						<Box className='recommended-head'>
-							<Typography variant='h6' className='text-upper-case'>
-								{t('recommendedCourses')}
-							</Typography>
+							<Typography variant='h6'>{t('recommendedCourses')}</Typography>
 						</Box>
 						<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
 					</Box>
 					<Box className='col-right to-do-courses white-box'>
-						<Typography variant='h6' className='text-upper-case'>
-							{t('toDoCourses')}
-						</Typography>
+						<Typography variant='h6'>{t('toDoCourses')}</Typography>
 						<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
 					</Box>
 				</Box>

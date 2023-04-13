@@ -25,3 +25,11 @@
 		z-index: 99;
 	}
 }
+.list-loader-wrap {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(center);
+	.btn-link {
+		height: auto;
+	}
+}

@@ -103,6 +103,19 @@ import {
 	GET_SNAPSHOT_DATA,
 	IS_USER_EXLUDED,
 	DASHBOARD_CHECKIN_DETAILS,
+	CHECKINSETTINGLIST,
+	SAVECHECKINDATA,
+	GET_THREE_SIXTY_ASSESSMENT_LIST,
+	GET_NOMINEE_LIST,
+	ADD_NOMINEE,
+	DELETE_NOMINEE,
+	NOMINEE_CHECK,
+	MANAGER_ACCESSOR_VIEW,
+	VALIDATE_IS_NOMINEE_DELETED,
+	GET_ALIGNMENT_LIST,
+	GET_ALL_ALIGNMENT_LIST,
+	GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST,
+	DELETE_CHECKINDATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -199,6 +212,10 @@ export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
 export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
 export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
 export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VISIBILTY_UPDATE_DATA}?${data}`, data);
+export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}?${data}`, data);
+export const saveSettingCheckInAPI = (data) => postRequest(`${SAVECHECKINDATA}`, data);
+export const deleteSettingCheckInAPI = (data) => deleteRequest(`${DELETE_CHECKINDATA}?${data}`, data);
+
 
 //Confidence
 export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);
@@ -234,8 +251,21 @@ export const getPerformAlertAPI = () => getRequest(`${GET_PERFORMANCE_ALERT}`);
 export const getFinalRatingMasterDataAPI = () => getRequest(`${GET_FINAL_RATING}`);
 export const getEmployeesFinalRatingAPI = (data) => postRequest(`${GET_EMPLOYEES_FINAL_RATING}`, data);
 export const updateEmployeesFinalRatingAPI = (data) => postRequest(`${SAVE_EMPLOYEES_FINAL_RATING}`, data);
+export const getThreeSixtyAssessmentListAPI = (data) => postRequest(`${GET_THREE_SIXTY_ASSESSMENT_LIST}`, data);
+export const validateIsNomineeDeletedAPI = (data) => getRequest(`${VALIDATE_IS_NOMINEE_DELETED}?${data}`, data);
 
-export const multipleEmployeesManagerRatingAPI = (data) => postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);
+export const multipleEmployeesManagerRatingAPI = (data) =>
+	postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);
 export const getSnapshotDataAPI = (data) => postRequest(`${GET_SNAPSHOT_DATA}`, data);
 export const saveSelfAssessmentAPI = (data) => postRequest(`${SAVE_SELF_ASSESSMENT}`, data);
 export const isUserExludedAPI = (data) => getRequest(`${IS_USER_EXLUDED}?${data}`);
+export const getNomineeList = (data) => getRequest(`${GET_NOMINEE_LIST}?${data}`);
+export const saveNomineeApi = (data) => postRequest(`${ADD_NOMINEE}`, data);
+export const deleteNomineeApi = (data) => deleteRequest(`${DELETE_NOMINEE}?${data}`, data);
+export const validateNomineeApi = (data) => getRequest(`${NOMINEE_CHECK}?${data}`);
+export const ManagerNomineeApi = (data) => getRequest(`${MANAGER_ACCESSOR_VIEW}?${data}`);
+export const getAlignmentListData = (data) => getRequest(`${GET_ALIGNMENT_LIST}?${data}`);
+export const getAllAlignmentListData = (data) => getRequest(`${GET_ALL_ALIGNMENT_LIST}?${data}`);
+
+export const getRecentSearchAndDirectReporterListAPI = (data) =>
+	getRequest(`${GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST}?${data}`);

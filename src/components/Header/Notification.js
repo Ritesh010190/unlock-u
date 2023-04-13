@@ -47,7 +47,12 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
-import { currentDashboardTab, updateRoute } from '../../action/common';
+import {
+	currentDashboardTab,
+	currentDashboardTabForSO,
+	setNomineeDetailsForRedirection,
+	updateRoute,
+} from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
@@ -370,10 +375,27 @@ export default function Notification(props) {
 	};
 
 	const handlePerformNotification = (item) => {
+		const { url } = item || {};
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const cycleId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const employeeId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const threeSixtyStatus = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		const nomineeForEmpId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+
 		handleReadNotification(item);
-		dispatch(currentDashboardTab(0));
+
+		if (threeSixtyStatus === 3) {
+			const payload = {
+				cycleId,
+				employeeId,
+				threeSixtyStatus,
+				nomineeForEmpId,
+			};
+			dispatch(setNomineeDetailsForRedirection(payload));
+		}
+		dispatch(currentDashboardTabForSO(false));
+		dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
 		dispatch(updateRoute(PERFORM));
-		// dispatch(currentDashboardTab(0));
 		history.push(PERFORM);
 	};
 	const handleRecognizeNotification = (item) => {
@@ -784,6 +806,7 @@ export default function Notification(props) {
 				setLocalStorageItem('highlightGoalKey', objId);
 				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();
+				dispatch(currentDashboardTabForSO(false));
 				dispatch(currentDashboardTab(0));
 				dispatch(updateRoute(HOME));
 				history.push(HOME);

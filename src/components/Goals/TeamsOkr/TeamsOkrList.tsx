@@ -243,7 +243,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			}
 			props.setIsProgressUpdate(true);
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, okrScore } = respData;
+			const { employeeId, score, updatedOn, okrScore, actualValue } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -259,6 +259,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
+						item.actualValue = actualValue;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
@@ -284,6 +285,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							}
 							goalData = item;
 							keys.currentValue = value;
+							keys.actualValue = actualValue;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
@@ -443,7 +445,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
@@ -461,7 +465,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 												isContributorOnly:
 													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
-													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+													(items: any) =>
+														(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+														(items.employeeId === userDetail.employeeId && items.isKrOwner)
 												),
 											};
 									  })
@@ -475,7 +481,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
@@ -493,7 +501,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 												isContributorOnly:
 													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
-													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+													(items: any) =>
+														(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+														(items.employeeId === userDetail.employeeId && items.isKrOwner)
 												),
 											};
 									  })
@@ -515,7 +525,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							...kr,
 							isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
 							contributors: kr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 					  }
 					: kr;
@@ -684,7 +696,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				? {
 						...data,
 						contributors: data.contributors.filter(
-							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							(item: any) =>
+								(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+								(item.employeeId === userDetail.employeeId && item.isKrOwner)
 						),
 						myGoalsDetails:
 							data?.myGoalsDetails.length > 0
@@ -692,7 +706,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 										return {
 											...item,
 											contributors: item.contributors.filter(
-												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+												(items: any) =>
+													(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+													(items.employeeId === userDetail.employeeId && items.isKrOwner)
 											),
 										};
 								  })

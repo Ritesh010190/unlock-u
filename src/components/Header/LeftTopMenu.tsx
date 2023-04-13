@@ -14,6 +14,7 @@ import {
 	ReportsLinkIcon,
 	RewardsIcon,
 	SelfReviewIcon,
+	StrategicObjIcon,
 	TeamIcon,
 	TeamReviewIcon,
 } from '../../config/svg/CommonSvg';
@@ -32,13 +33,13 @@ import {
 	RECOGNIZE,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
-import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
+import { OrgReportsIcon, Perform360Icon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { currentEngageTabs } from '../../action/common';
+import { currentDashboardTabForSO, currentEngageTabs } from '../../action/common';
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
@@ -47,7 +48,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const { currentEngageTab } = useSelector((state: any) => state.commonReducer);
+	const { currentEngageTab, dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
+	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
 	const currentUser: any = getCurrentUserDetails();
@@ -55,25 +57,34 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const userDetail = getUserDetails();
 
-	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
+	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (routeToOpen === 'REPORTS') {
+			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute('/reports');
 			props.switchUser(e, 'user', REPORTS);
 		} else if (routeToOpen === ENGAGE) {
+			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentEngageTabs(tabToOpen));
 			props.updateRoute(ENGAGE);
 			props.switchUser(e, 'user', ENGAGE);
 		} else if (routeToOpen === PERFORM) {
+			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(PERFORM);
 			props.switchUser(e, 'user', PERFORM);
 		} else if (routeToOpen === RECOGNIZE) {
+			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(RECOGNIZE);
 			props.switchUser(e, 'user', RECOGNIZE);
 		} else {
 			removeLocalStorageItem('backUrl');
+			if (tabToOpen === 0 && routeToOpen === HOME && typeForSO === 'SO') {
+				dispatch(currentDashboardTabForSO(true));
+			} else {
+				dispatch(currentDashboardTabForSO(false));
+			}
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(HOME);
 			props.switchUser(e, 'user', HOME);
@@ -133,6 +144,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				<ListItem>
 					<OKRButton
 						handleClick={(e) => {
+							dispatch(currentDashboardTabForSO(false));
 							props.currentDashboardTab(0);
 							props.updateRoute(DASHBOARD);
 							history.push(DASHBOARD);
@@ -234,6 +246,25 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<DirectReportsIcon />
 											<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
 										</ListItem>
+									)}
+									{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+										<ListItem
+											className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+											onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
+										>
+											<StrategicObjIcon />
+											<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
+										</ListItem>
+									) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+										<ListItem
+											className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+											onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
+										>
+											<StrategicObjIcon />
+											<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
+										</ListItem>
+									) : (
+										<></>
 									)}
 								</List>
 							}
@@ -355,6 +386,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											></Badge>
 										</ListItem>
 									)}
+									<ListItem
+										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
+										id='assessment-three-sixty-link'
+										onClick={(e) => handleMenuClick(e, 2, PERFORM)}
+									>
+										<Perform360Icon />
+										<Typography
+											variant='h5'
+											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+										></Typography>
+									</ListItem>
 								</List>
 							}
 						/>

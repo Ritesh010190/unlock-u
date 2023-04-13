@@ -16,6 +16,9 @@ import {
 	performanceAssessmentDetailedStatusReportAPI,
 	userListReportAPI,
 	updateUserForceLogoutAPI,
+	oneOnOneReportAPI,
+	recognitionReportAPI,
+	checkInReportAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -97,6 +100,14 @@ export const updateGoalType = (data) => {
 export const currentDashboardTab = (currentTab) => {
 	return {
 		type: actionTypes.CURRENT_DASHBOARD_TAB,
+		currentTab,
+	};
+};
+
+/**current dashboard tab For SO  */
+export const currentDashboardTabForSO = (currentTab) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO,
 		currentTab,
 	};
 };
@@ -368,6 +379,23 @@ export const userListReport = (data) => {
 	};
 };
 
+export const oneOnOneReport = (data) => {
+	return () => {
+		return oneOnOneReportAPI(data);
+	};
+};
+
+export const recognitionReport = (data) => {
+	return () => {
+		return recognitionReportAPI(data);
+	};
+};
+
+export const checkInReport = (data) => {
+	return () => {
+		return checkInReportAPI(data);
+	};
+};
 /**current dashboard tab  */
 export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
 	return {
@@ -381,5 +409,12 @@ export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
 export const updateUserForceLogout = (data) => {
 	return () => {
 		return updateUserForceLogoutAPI(data);
+	};
+};
+
+export const setNomineeDetailsForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
+		payload,
 	};
 };

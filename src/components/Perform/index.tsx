@@ -9,7 +9,7 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
-import { currentDashboardTab, currentEngageTabs, updateRoute } from '../../action/common';
+import { currentDashboardTab, currentDashboardTabForSO, currentEngageTabs, updateRoute } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
 import { getEmployeeAssesmentPending, resetTeamAssessmentList } from '../../action/perform';
 import { EmployeeAssessment } from './EmployeeAssessment';
@@ -21,6 +21,11 @@ import { globalSearchAPIWithTeam } from '../../action/search';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
+import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
+import { NominateDrawer } from './NominateDrawer';
+import { ThreeSixtyList } from './ThreeSixtyAssessment';
+import { NominateMainDrawer } from './NominateMainDrawer';
+import { TeamNomineeeAssessment } from './ThreeSixtyAssessment/TeamNomineeeAssessment';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -36,10 +41,16 @@ export const Perform = (props: any) => {
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
+	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
+	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
+	const [nominatedUser, setNominatedUser] = React.useState<any>({});
 
-	const { performanceCycle, performanceAlert, employeeAssessmentCycleListStatus } = useSelector((state: any) => state.performReducer);
+	const { performanceCycle, performanceAlert, employeeAssessmentCycleListStatus } = useSelector(
+		(state: any) => state.performReducer
+	);
 
 	const handleTabChange = (event: any, newValue: any) => {
+		dispatch(currentDashboardTabForSO(false));
 		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);
 		dispatch(resetTeamAssessmentList());
@@ -112,7 +123,23 @@ export const Perform = (props: any) => {
 	const handleClickRequestOneOnOneCreate = (event: any) => {
 		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
 	};
+	/**
+	 * Handle Nominate drawer actions
+	 */
 
+	const handleNominateDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		event.preventDefault();
+		setOpenNominateDrawer(false);
+	};
+
+	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged: boolean) => {
+		setOpenNominateDrawer(true);
+		setNominatedUser({ ...user, isManaged });
+	};
+	const showThreeSixtyForUser = (user: any) => {
+		//setThreeSixtyNominee(user);
+		//setShowNomineeThreeSixty(true);
+	};
 	return (
 		<>
 			{loader && (
@@ -159,11 +186,24 @@ export const Perform = (props: any) => {
 							tabSelected={tabSelected}
 							handleOneOnOneClick={handleOneOnOneClick}
 							setLoader={setLoader}
+							reloadRequired={reloadRequired}
+							setReloadRequired={setReloadRequired}
+							setOpenNominateDrawer={handleNominateDrawerOpen}
+							showThreeSixtyForUser={showThreeSixtyForUser}
 						/>
 					)}
 				</PerformTabPanel>
+				<PerformTabPanel value={tabSelected} index={2}>
+					<ThreeSixtyList
+						{...props}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+						handleOneOnOneClick={handleOneOnOneClick}
+						setLoader={setLoader}
+						loader={loader}
+					/>
+				</PerformTabPanel>
 			</Box>
-
 			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
 				<CreateOneOnOne
 					requestOneOnOneDrawer={requestOneOnOneDrawer}

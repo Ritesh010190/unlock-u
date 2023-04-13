@@ -140,6 +140,12 @@ body {
 				min-width: 175px;
 			}
 		}
+		&.tooltip-layout10 {
+			.MuiTooltip-tooltip {
+				max-width: 185px;
+				min-width: 185px;
+			}
+		}
 		&.add-another-tooltip {
 			.MuiTooltip-tooltip {
 				margin: 0px 0 0px -46px;
@@ -168,6 +174,15 @@ body {
 					position: relative;
 					display: list-item;
 					list-style-type: disc;
+				}
+			}
+		}
+		&.add-button-tooltip {
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					bottom: 1px !important;
+					left: 109px !important;
+					margin-left: 0;
 				}
 			}
 		}

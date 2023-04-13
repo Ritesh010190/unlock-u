@@ -49,7 +49,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
 import { HayHandIcon, LockIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateUserVersion } from '../../action/common';
+import { currentDashboardTabForSO, updateUserVersion } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
 import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
@@ -241,6 +241,7 @@ export default function Header(props) {
 		props.resetOkr();
 		// history.push(HOME);
 		// props.updateRoute(HOME);
+		dispatch(currentDashboardTabForSO(false));
 		props.currentDashboardTab(0);
 		props.updateRoute(DASHBOARD);
 		history.push(DASHBOARD);

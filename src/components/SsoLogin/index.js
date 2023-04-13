@@ -3,9 +3,17 @@ import { useHistory } from 'react-router-dom';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS, PERFORM, RECOGNIZE } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import {
+	currentDashboardTab,
+	currentDashboardTabForSO,
+	setNomineeDetailsForRedirection,
+	updateRoute,
+} from '../../action/common';
 
 export default function SsoLogin(props) {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	let history = useHistory();
 	useEffect(() => {
 		//clearLocalStorage();
@@ -54,6 +62,22 @@ export default function SsoLogin(props) {
 							empId &&
 							parseInt(empId) === resp.data.entity.employeeId
 						) {
+							const urlItem = redirectUrl?.url.split('/');
+							const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+							const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
+							const nomineeForEmpId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+							const payload = {
+								cycleId: performanceCycleId,
+								employeeId: empId,
+								threeSixtyStatus,
+								nomineeForEmpId,
+							};
+							setTimeout(() => {
+								dispatch(currentDashboardTabForSO(false));
+								threeSixtyStatus === 3 && dispatch(setNomineeDetailsForRedirection(payload));
+								dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
+								dispatch(updateRoute(PERFORM));
+							}, 3000);
 							history.push(PERFORM);
 						} else if (
 							redirectUrl.url.includes('recognize') &&
