@@ -11,7 +11,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { useDispatch } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { getUserById, updatePage } from '../../../action/common';
-import { getFullName, getUserName } from '../../../config/utils';
+import { getCycleDefaultSelection, getFullName, getUserName } from '../../../config/utils';
 
 export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -42,22 +42,12 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (cycleDetail && cycleDetail.cycleDetails && cycleDetail.cycleDetails.length) {
-			let currentQuarterDetails = {};
-			cycleDetail.cycleDetails.forEach((cycleDetails: any) => {
-				currentQuarterDetails = cycleDetails.quarterDetails.find((item: any) => item.organisationCycleId === cycleId);
-				if (currentQuarterDetails) {
-					currentQuarterDetails = { ...currentQuarterDetails, year: cycleDetails?.year };
-				} else {
-					const defaultCycle =
-						cycleDetails?.quarterDetails && cycleDetails.quarterDetails.length > 0
-							? cycleDetails.quarterDetails[0]
-							: {};
-					currentQuarterDetails = defaultCycle ? { ...defaultCycle, year: cycleDetails?.year } : {};
-				}
-			});
+			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetail.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
 				setSelectedCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
+				setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
+				setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps

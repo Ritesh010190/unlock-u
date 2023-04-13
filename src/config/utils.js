@@ -1255,3 +1255,31 @@ export const getDownloadableReportStartDate = (id) => {
 	// downloadReportsDropdownText
 	return new Date().setMonth(new Date().getMonth() - (id === 0 ? 1 : id === 1 ? 2 : 3));
 };
+
+export const getCycleDefaultSelection = (cycleInfo, cycleId) => {
+	try {
+		let currentQuarterDetails = {};
+		cycleInfo &&
+			cycleInfo.length &&
+			cycleInfo.forEach((cycleDetails) => {
+				currentQuarterDetails = cycleDetails.quarterDetails.find((item) => item.organisationCycleId === cycleId);
+				if (currentQuarterDetails) {
+					currentQuarterDetails = { ...currentQuarterDetails, year: cycleDetails?.year };
+				}
+			});
+		if (currentQuarterDetails) {
+			return currentQuarterDetails;
+		} else {
+			const cycleDetailsData = cycleInfo && cycleInfo.length ? cycleInfo[0] : {};
+			const defaultCycle =
+				cycleDetailsData?.quarterDetails && cycleDetailsData?.quarterDetails.length > 0
+					? cycleDetailsData?.quarterDetails[0]
+					: {};
+			currentQuarterDetails = defaultCycle ? { ...defaultCycle, year: cycleDetailsData?.year } : {};
+			return currentQuarterDetails;
+		}
+	} catch (error) {
+		console.error(error);
+		return null;
+	}
+};

@@ -9,6 +9,7 @@ import { updateCurrenTabSelection } from '../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
 import { checkSupportPermissionType } from '../../../config/utils';
 import { supportModulePerform } from '../AdminConstant';
+import { StrategicObjectivesSettings } from './StrategicObjectives';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -73,6 +74,7 @@ export const Settings: React.FC<any> = (props: any) => {
 						<></>
 					)}
 					<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
+					<Tab label={t('strategicObjectivesSettings')} value={2} {...a11yProps(2)} />
 				</Tabs>
 			)}
 			<Box className='competency-tab-panel-wrap'>
@@ -98,6 +100,9 @@ export const Settings: React.FC<any> = (props: any) => {
 						setOpenRecognizeDrawer={setOpenRecognizeDrawer}
 						openRecognizeDrawer={openRecognizeDrawer}
 					/>
+				</SettingsTabPanel>
+				<SettingsTabPanel value={tabSelected} index={2}>
+					<StrategicObjectivesSettings />
 				</SettingsTabPanel>
 			</Box>
 		</Box>
