@@ -66,10 +66,11 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(currentOrgTabs(null));
 		dispatch(currentSettingTabs(null));
 	};
-	const handleTabMenuChange = (newValue: Number) => {
+	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 		props.refetchUserDetails();
 		props.currentDashboardTab(newValue);
+		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
 		dispatch(updateCurrenTabSelection(newValue));
 	};
 	useEffect(() => {

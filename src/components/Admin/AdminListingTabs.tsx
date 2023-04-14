@@ -172,7 +172,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												onClick={(e) => {
 													dispatch(currentOrgTabs(0));
 													handleClose(e);
-													handleTabMenuChange(2);
+													handleTabMenuChange(e, 2);
 												}}
 											>
 												<ListItemAvatar>
@@ -186,7 +186,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												onClick={(e) => {
 													dispatch(currentOrgTabs(1));
 													handleClose(e);
-													handleTabMenuChange(2);
+													handleTabMenuChange(e, 2);
 												}}
 											>
 												<ListItemAvatar>
@@ -226,7 +226,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												onClick={(e) => {
 													dispatch(currentSettingTabs('strategicObj'));
 													handleClose(e);
-													handleTabMenuChange(3);
+													handleTabMenuChange(e, 3);
 												}}
 											>
 												<ListItemAvatar>
@@ -240,7 +240,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												onClick={(e) => {
 													dispatch(currentSettingTabs('align'));
 													handleClose(e);
-													handleTabMenuChange(3);
+													handleTabMenuChange(e, 3);
 												}}
 											>
 												<ListItemAvatar>
@@ -254,7 +254,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												onClick={(e) => {
 													dispatch(currentSettingTabs('engage'));
 													handleClose(e);
-													handleTabMenuChange(3);
+													handleTabMenuChange(e, 3);
 												}}
 											>
 												<ListItemAvatar>
@@ -270,7 +270,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													onClick={(e) => {
 														dispatch(currentSettingTabs('performReview'));
 														handleClose(e);
-														handleTabMenuChange(3);
+														handleTabMenuChange(e, 3);
 													}}
 												>
 													<ListItemAvatar>
@@ -287,7 +287,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												onClick={(e) => {
 													dispatch(currentSettingTabs('recognition'));
 													handleClose(e);
-													handleTabMenuChange(3);
+													handleTabMenuChange(e, 3);
 												}}
 											>
 												<ListItemAvatar>
