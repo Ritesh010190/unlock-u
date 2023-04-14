@@ -135,7 +135,13 @@ export const SoListing: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									{soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique !== Enums.TWO ? (
+									{soPermission?.isSoProgressVisibilityRights && item?.status === Enums.GOAL_STATUS_DRAFT ? (
+										<Box className='so-progress-chart'>
+											<Box className='circular-progress-chart'>
+												<CircularProgress percentage={0} colorCode={item?.progressCode} score={'0'} />
+											</Box>
+										</Box>
+									) : soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique !== Enums.TWO ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart'>
 												<CircularProgress percentage={item?.score} colorCode={item?.progressCode} score={item?.score} />
