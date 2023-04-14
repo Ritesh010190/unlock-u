@@ -87,6 +87,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						orgDropdownSelected={orgDropdownSelected}
 						handleClose={handleClose}
 						handleTabMenuChange={handleTabMenuChange}
+						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
 						{...props}
 					/>
 				</Box>
