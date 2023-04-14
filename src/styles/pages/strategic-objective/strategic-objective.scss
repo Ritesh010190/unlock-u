@@ -367,6 +367,50 @@
 				vertical-align: initial;
 			}
 		}
+		.import-obj-row {
+			.import-obj-col {
+				@include flex-direction(row);
+				max-width: 422px;
+				.obj-title-section {
+					width: calc(100% - 10px);
+					@include flex;
+					@include flex-direction(column);
+				}
+			}
+		}
+		.import-kr-row {
+			.import-kr-col {
+				@include flex;
+				width: 60%;
+				max-width: 408px;
+				.kr-title-section {
+					width: calc(100% - 10px);
+				}
+			}
+			&.import-kr-row-linked {
+				.import-kr-col {
+					max-width: 423px;
+					width: 60.23%;
+				}
+			}
+		}
+
+		.import-obj-col,
+		.import-kr-col {
+			.user-info {
+				margin-left: 10px;
+				.user-img {
+					margin: 0px 0 0 0px;
+					.MuiAvatar-root {
+						margin: 0px;
+						width: 40px;
+						height: 40px;
+						min-width: 40px;
+						min-height: 40px;
+					}
+				}
+			}
+		}
 		.import-kr-progress-col {
 			.link-toggle {
 				margin-right: 0px;
