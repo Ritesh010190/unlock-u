@@ -1,29 +1,166 @@
-import * as React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
 import { MissionIcon, VisionIcon } from '../../../../config/svg/MyGoalSvg';
 import '../../../../styles/pages/admin/settings/strategicObjective.scss';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { OKRButton } from '../../../Common/OKRButton';
 import { PastCycleIcon } from '../../../../config/svg/CommonSvg';
 import { roleRemovePlugin } from '../../../Common/CkEditor/CkEditorEnums';
+import { useDispatch } from 'react-redux';
+import {
+	CreateUpdateAdminSOMissionVision,
+	getAdminSOMissionVisionDetails,
+	getAdminSOMissionVisionHistory,
+} from '../../../../action/strategicObjective';
+import { Enums } from '../../../../config/enums';
 
+interface MissionVisionInfo {
+	type: string | '';
+	soMissionVisionId: number | 0;
+	missionDescription: string | '';
+	visionDescription: string | '';
+}
 export const MissionVision: React.FC<any> = (props: any) => {
+	const { loader, setLoader } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
+	const missionVisionStaticInfo = {
+		type: 'add',
+		soMissionVisionId: 0,
+		missionDescription: '',
+		visionDescription: '',
+	};
+	const [missionVisionInfo, setMissionVisionInfo] = useState<MissionVisionInfo>(missionVisionStaticInfo);
+	const [missionVisionEditInfo, setMissionVisionEditInfo] = useState<MissionVisionInfo>(missionVisionStaticInfo);
+	const [missionVisionHistory, setMissionVisionHistory] = useState<any>(null);
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 
+	useEffect(() => {
+		renderMissionVisionInitial();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const renderMissionVisionInitial = () => {
+		getMissionVisionDetails();
+		getMissionVisionHistory();
+	};
+	const getMissionVisionDetails = async () => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getAdminSOMissionVisionDetails());
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data || {};
+				const detailsInfo = {
+					missionDescription: entity?.missionDescription || '',
+					visionDescription: entity?.visionDescription || '',
+					type: 'edit',
+				};
+				setMissionVisionInfo({ ...missionVisionInfo, ...detailsInfo });
+				setMissionVisionEditInfo({ ...missionVisionEditInfo, ...detailsInfo });
+			} else {
+				setMissionVisionInfo({ ...missionVisionInfo, type: 'edit' });
+				setMissionVisionEditInfo({ ...missionVisionEditInfo, type: 'edit' });
+				// const { messageList } = response.data;
+				// const keys = Object.keys(messageList);
+				// const messages = keys.map((item) => messageList[item]);
+				// enqueueSnackbar(messages || `Some error occurred`, {
+				// 	variant: 'error',
+				// 	autoHideDuration: 3000,
+				// });
+			}
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const getMissionVisionHistory = async () => {
+		try {
+			setLoader(true);
+			const requestParam = `pageIndex=0&pageSize=99999&sortingText=''&order=''`;
+			const response: any = await dispatch(getAdminSOMissionVisionHistory(requestParam));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data || {};
+				const { records } = entity || {};
+				setMissionVisionHistory(records && records.length ? records : []);
+			} else {
+				// const { messageList } = response.data;
+				// const keys = Object.keys(messageList);
+				// const messages = keys.map((item) => messageList[item]);
+				// enqueueSnackbar(messages || `Some error occurred`, {
+				// 	variant: 'error',
+				// 	autoHideDuration: 3000,
+				// });
+				setMissionVisionHistory([]);
+			}
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
 	const handleMissionChange = (value: any) => {
-		// if (
-		// 	(value && isEdit && value !== editableDetails?.oneToOneRemark) ||
-		// 	(value && value !== formData?.onetoOneRemark)
-		// ) {
-		// 	setIsFormEdited(true);
-		// }
-		// setFormData({ ...formData, onetoOneRemark: value });
-		console.log('handleMissionChange ===>', value);
+		if (value && value !== missionVisionInfo?.missionDescription) {
+			setIsFormEdited(true);
+		}
+		setMissionVisionInfo({ ...missionVisionInfo, missionDescription: value });
 	};
 	const handleVisionChange = (value: any) => {
-		console.log(' handleVisionChange ===>', value);
+		if (value && value !== missionVisionInfo?.visionDescription) {
+			setIsFormEdited(true);
+		}
+		setMissionVisionInfo({ ...missionVisionInfo, visionDescription: value });
 	};
+	const handleResetMissionVisionData = (event: any) => {
+		setMissionVisionInfo({ ...missionVisionEditInfo, type: 'edit' });
+		setIsFormEdited(false);
+	};
+	const handleSaveMissionVisionData = async (event: any) => {
+		try {
+			setLoader(true);
+			const requestPayload = {
+				soMissionVisionId: missionVisionInfo?.soMissionVisionId || 0,
+				missionDescription: missionVisionInfo?.missionDescription || '',
+				visionDescription: missionVisionInfo?.visionDescription || '',
+			};
+			const response: any = await dispatch(CreateUpdateAdminSOMissionVision(requestPayload));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				// const { entity, entityList } = response?.data || {};
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				const defaultMessage = `Strategic Objective ${
+					missionVisionInfo?.soMissionVisionId ? 'updated' : 'created'
+				} successfully`;
+				enqueueSnackbar(messages || defaultMessage, {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				renderMissionVisionInitial();
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				const defaultMessage = `Error occurred while ${
+					missionVisionInfo?.soMissionVisionId ? 'updating' : 'creating'
+				} mission and vision`;
+				enqueueSnackbar(messages || defaultMessage, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+
+	console.log('missionVisionHistory ===>', missionVisionHistory);
 
 	return (
 		<>
@@ -35,11 +172,10 @@ export const MissionVision: React.FC<any> = (props: any) => {
 							<Typography>{t('missionLabel')}</Typography>
 						</Box>
 						<Box className='so-mv-tile-content'>
-							{/* <CkEditor {...props} /> */}
 							<CkEditor
 								{...props}
 								className={'inactive' || ''}
-								value={''}
+								value={missionVisionInfo?.missionDescription}
 								skipBlankCheck={true}
 								handleEditorChange={(value: string) => {
 									handleMissionChange(value);
@@ -56,11 +192,10 @@ export const MissionVision: React.FC<any> = (props: any) => {
 							<Typography>{t('visionLabel')}</Typography>
 						</Box>
 						<Box className='so-mv-tile-content'>
-							{/* <CkEditor {...props} /> */}
 							<CkEditor
 								{...props}
 								className={'inactive' || ''}
-								value={''}
+								value={missionVisionInfo?.visionDescription}
 								skipBlankCheck={true}
 								handleEditorChange={(value: string) => {
 									handleVisionChange(value);
@@ -77,8 +212,18 @@ export const MissionVision: React.FC<any> = (props: any) => {
 						<OKRButton className='btn-link' text={t('historyLabel')} icon={<PastCycleIcon />} />
 					</Box>
 					<Box className='so-setting-card-btm-right'>
-						<OKRButton className='btn-link' text={t('resetLabel')} />
-						<OKRButton className='btn-primary' text={t('saveBtn')} />
+						<OKRButton
+							disabled={!isFormEdited}
+							handleClick={handleResetMissionVisionData}
+							className='btn-link'
+							text={t('resetLabel')}
+						/>
+						<OKRButton
+							disabled={loader || !isFormEdited}
+							handleClick={handleSaveMissionVisionData}
+							className='btn-primary'
+							text={t('saveBtn')}
+						/>
 					</Box>
 				</Box>
 			</Box>

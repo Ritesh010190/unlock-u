@@ -39,8 +39,7 @@ export const updateSoProgressAPI = (data, queryParam) => putRequest(`${UPDATE_SO
 export const CreateUpdateAdminSOMissionVisionAPI = (data) => postRequest(`${ADMIN_SO_MISSION_VISION}`, data);
 export const getAdminSOMissionVisionHistoryAPI = (data) =>
 	getRequest(`${ADMIN_SO_MISSION_VISION_HISTORY}?${data}`, data);
-export const getAdminSOMissionVisionDetailsAPI = (data) =>
-	getRequest(`${ADMIN_SO_GET_MISSION_VISION_DETAILS}?${data}`, data);
+export const getAdminSOMissionVisionDetailsAPI = (data) => getRequest(`${ADMIN_SO_GET_MISSION_VISION_DETAILS}`, data);
 export const getAdminSOSettingsAPI = (data) => getRequest(`${ADMIN_SO_SETTINGS}?${data}`, data);
 export const CreateUpdateAdminSOSettingsAPI = (data) => postRequest(`${ADMIN_SO_SETTINGS}`, data);
 export const isPerspectiveVisibleAPI = (data) => getRequest(`${IS_ADMIN_SO_PERSPECTIVE}?${data}`, data);
