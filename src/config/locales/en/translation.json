@@ -1508,5 +1508,6 @@
 	"soTimeFrameDeleteMsg1": "Trying to delete a Timeframe?",
 	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
 	"timeFrameChange": "Are you sure you want to change timeframe?",
-	"historyLabel": "History"
+	"historyLabel": "History",
+	"strategicObjectivesSettings": "Strategic Objectives Settings"
 }

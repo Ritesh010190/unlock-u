@@ -101,12 +101,16 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 					</Box>
 				)}
-				<OKRButton
-					handleClick={handleExportMyOkrReport}
-					className='btn-circle-white download-btn'
-					icon={<DownloadIcon />}
-					title={'Download'}
-				></OKRButton>
+				{tabValue === 0 && (!window.location.href.includes('people-view') || !props?.currentUser) ? (
+					<OKRButton
+						handleClick={handleExportMyOkrReport}
+						className='btn-circle-white download-btn'
+						icon={<DownloadIcon />}
+						title={'Download'}
+					></OKRButton>
+				) : (
+					<></>
+				)}
 
 				{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 					currentRoute !== '/team-view' && (

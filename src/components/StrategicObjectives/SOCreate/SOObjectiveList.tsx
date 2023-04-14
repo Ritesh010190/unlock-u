@@ -1,4 +1,5 @@
 import {
+	Avatar,
 	Box,
 	Checkbox,
 	Chip,
@@ -85,6 +86,26 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 			: '';
 	};
 
+	const userInfo = (item: any) => {
+		return item?.firstName ? (
+			<Box className='user-info'>
+				<Box className='user-img'>
+					<Tooltip arrow title={`${item?.firstName} ${item?.lastName}`}>
+						{item?.imagePath && item?.imagePath.trim() !== '' ? (
+							<Avatar className='avatar-default' src={item.imagePath} />
+						) : item.firstName ? (
+							<Avatar className='avatar-default'>{getUserName(item)}</Avatar>
+						) : (
+							<></>
+						)}
+					</Tooltip>
+				</Box>
+			</Box>
+		) : (
+			<></>
+		);
+	};
+
 	return (
 		<Box className='so-objective-list'>
 			<Box className='drawer-form-fields'>
@@ -114,6 +135,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 									currentCycleYear={currentCycleYear}
 									isCurrentCycle={isCurrentCycle}
 									isCycleDisable={false}
+									isSoObj={true}
 								/>
 							) : (
 								<></>
@@ -149,63 +171,66 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 									</Box>
 									<Box className='import-obj-row'>
 										<Box className='import-obj-col'>
-											<Box className='import-obj-title'>
-												<Typography variant='h4'>{obj?.objectiveName || ''}</Typography>
-											</Box>
-											<Box className='import-okr-actions'>
-												<OKRButton
-													className={obj?.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
-													icon={<RightArrowIcon />}
-													text={`${obj?.linkedKrResponses?.length ? obj?.linkedKrResponses?.length : 0} Key Results`}
-													handleClick={(e) => expandKeyResult(e, obj, 'expand')}
-												/>
-												<Box className='teams-info-chip'>
-													{obj.teamName && obj.teamName.length > 0 ? (
-														<Tooltip title={obj.teamName} arrow>
-															<Chip
-																className='team-avatar-smaller'
-																style={{
-																	backgroundColor: getRandomBackgroundColor(obj?.backGroundColorCode),
-																	color: getRandomColor(obj?.colorCode),
-																}}
-																label={getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: obj.teamName || '',
-																})}
-															/>
-														</Tooltip>
-													) : (
-														<></>
-													)}
-													{obj.parentTeamDetail && obj.parentTeamDetail.teamName ? (
-														<Tooltip title={obj.parentTeamDetail.teamName} arrow>
-															<Chip
-																className='team-avatar-smaller'
-																style={{
-																	backgroundColor: getRandomBackgroundColor(obj.parentTeamDetail.backGroundColorCode),
-																	color: getRandomColor(obj.parentTeamDetail.colorCode),
-																}}
-																icon={parentTeamIcon(obj.parentTeamDetail.colorCode)}
-																label={getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: obj.parentTeamDetail.teamName || '',
-																})}
-															/>
-														</Tooltip>
+											<Box className='obj-title-section'>
+												<Box className='import-obj-title'>
+													<Typography variant='h4'>{obj?.objectiveName || ''}</Typography>
+												</Box>
+												<Box className='import-okr-actions'>
+													<OKRButton
+														className={obj?.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
+														icon={<RightArrowIcon />}
+														text={`${obj?.linkedKrResponses?.length ? obj?.linkedKrResponses?.length : 0} Key Results`}
+														handleClick={(e) => expandKeyResult(e, obj, 'expand')}
+													/>
+													<Box className='teams-info-chip'>
+														{obj.teamName && obj.teamName.length > 0 ? (
+															<Tooltip title={obj.teamName} arrow>
+																<Chip
+																	className='team-avatar-smaller'
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(obj?.backGroundColorCode),
+																		color: getRandomColor(obj?.colorCode),
+																	}}
+																	label={getUserName({
+																		firstName: '',
+																		lastName: '',
+																		fullName: obj.teamName || '',
+																	})}
+																/>
+															</Tooltip>
+														) : (
+															<></>
+														)}
+														{obj.parentTeamDetail && obj.parentTeamDetail.teamName ? (
+															<Tooltip title={obj.parentTeamDetail.teamName} arrow>
+																<Chip
+																	className='team-avatar-smaller'
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(obj.parentTeamDetail.backGroundColorCode),
+																		color: getRandomColor(obj.parentTeamDetail.colorCode),
+																	}}
+																	icon={parentTeamIcon(obj.parentTeamDetail.colorCode)}
+																	label={getUserName({
+																		firstName: '',
+																		lastName: '',
+																		fullName: obj.parentTeamDetail.teamName || '',
+																	})}
+																/>
+															</Tooltip>
+														) : (
+															<></>
+														)}
+													</Box>
+													{isLinkingTab ? (
+														<Typography variant='h6' className='cycle-info'>
+															{`${getMonthDate(obj.dueDate)} (${getCycleInfo(obj)})`}
+														</Typography>
 													) : (
 														<></>
 													)}
 												</Box>
-												{isLinkingTab ? (
-													<Typography variant='h6' className='cycle-info'>
-														{`${getMonthDate(obj.dueDate)} (${getCycleInfo(obj)})`}
-													</Typography>
-												) : (
-													<></>
-												)}
 											</Box>
+											{isLinkingTab ? userInfo(obj) : <></>}
 										</Box>
 										<Box className='import-obj-progress-col'>
 											<Box className='import-progress '>
@@ -258,65 +283,68 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 													<Box className='import-kr-content'>
 														<Box className='import-kr-row'>
 															<Box className='import-kr-col'>
-																<Typography>{kr?.keyDescription || ''}</Typography>
-																<Box className='import-kr-actions'>
-																	<OKRButton
-																		title={t('weightHover')}
-																		className='btn-oval-shape'
-																		text={`${kr.krWeight}x`}
-																		buttonType={'disableButtonTooltip'}
-																		wrapClassName='btn-weight'
-																		disabled={true}
-																	/>
-																	<Box className='teams-info-chip'>
-																		{kr.teamName && kr.teamName.length > 0 ? (
-																			<Tooltip title={kr.teamName} arrow>
-																				<Chip
-																					className='team-avatar-smaller'
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
-																						color: getRandomColor(kr?.colorCode),
-																					}}
-																					label={getUserName({
-																						firstName: '',
-																						lastName: '',
-																						fullName: kr.teamName || '',
-																					})}
-																				/>
-																			</Tooltip>
-																		) : (
-																			<></>
-																		)}
-																		{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
-																			<Tooltip title={kr.parentTeamDetail.teamName} arrow>
-																				<Chip
-																					className='team-avatar-smaller'
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(
-																							kr.parentTeamDetail.backGroundColorCode
-																						),
-																						color: getRandomColor(kr.parentTeamDetail.colorCode),
-																					}}
-																					icon={parentTeamIcon(kr.parentTeamDetail.colorCode)}
-																					label={getUserName({
-																						firstName: '',
-																						lastName: '',
-																						fullName: kr.parentTeamDetail.teamName || '',
-																					})}
-																				/>
-																			</Tooltip>
+																<Box className='kr-title-section'>
+																	<Typography>{kr?.keyDescription || ''}</Typography>
+																	<Box className='import-kr-actions'>
+																		<OKRButton
+																			title={t('weightHover')}
+																			className='btn-oval-shape'
+																			text={`${kr.krWeight}x`}
+																			buttonType={'disableButtonTooltip'}
+																			wrapClassName='btn-weight'
+																			disabled={true}
+																		/>
+																		<Box className='teams-info-chip'>
+																			{kr.teamName && kr.teamName.length > 0 ? (
+																				<Tooltip title={kr.teamName} arrow>
+																					<Chip
+																						className='team-avatar-smaller'
+																						style={{
+																							backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																							color: getRandomColor(kr?.colorCode),
+																						}}
+																						label={getUserName({
+																							firstName: '',
+																							lastName: '',
+																							fullName: kr.teamName || '',
+																						})}
+																					/>
+																				</Tooltip>
+																			) : (
+																				<></>
+																			)}
+																			{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
+																				<Tooltip title={kr.parentTeamDetail.teamName} arrow>
+																					<Chip
+																						className='team-avatar-smaller'
+																						style={{
+																							backgroundColor: getRandomBackgroundColor(
+																								kr.parentTeamDetail.backGroundColorCode
+																							),
+																							color: getRandomColor(kr.parentTeamDetail.colorCode),
+																						}}
+																						icon={parentTeamIcon(kr.parentTeamDetail.colorCode)}
+																						label={getUserName({
+																							firstName: '',
+																							lastName: '',
+																							fullName: kr.parentTeamDetail.teamName || '',
+																						})}
+																					/>
+																				</Tooltip>
+																			) : (
+																				<></>
+																			)}
+																		</Box>
+																		{isLinkingTab ? (
+																			<Typography variant='h6' className='cycle-info'>
+																				{`${getMonthDate(kr.dueDate)} (${getCycleInfo(kr)})`}
+																			</Typography>
 																		) : (
 																			<></>
 																		)}
 																	</Box>
-																	{isLinkingTab ? (
-																		<Typography variant='h6' className='cycle-info'>
-																			{`${getMonthDate(kr.dueDate)} (${getCycleInfo(kr)})`}
-																		</Typography>
-																	) : (
-																		<></>
-																	)}
 																</Box>
+																{isLinkingTab ? userInfo(kr) : <></>}
 															</Box>
 															<Box className='import-kr-progress-col'>
 																<Box className='import-progress import-kr-progress'>
@@ -509,69 +537,72 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 									</Box>
 								</Box> */}
 								{myGoalKRList.map((kr: any) => (
-									<Box className='import-kr-list'>
+									<Box className='import-kr-list '>
 										<Box className='import-kr-content'>
-											<Box className='import-kr-row'>
+											<Box className='import-kr-row import-kr-row-linked'>
 												<Box className='import-kr-col'>
-													<Typography>{kr?.keyDescription || ''}</Typography>
-													<Box className='import-kr-actions'>
-														<OKRButton
-															title={t('weightHover')}
-															className='btn-oval-shape'
-															text={`${kr.krWeight}x`}
-															buttonType={'disableButtonTooltip'}
-															wrapClassName='btn-weight'
-															disabled={true}
-														/>
-														<Box className='teams-info-chip'>
-															{kr.teamName && kr.teamName.length > 0 ? (
-																<Tooltip title={kr.teamName} arrow>
-																	<Chip
-																		className='team-avatar-smaller'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
-																			color: getRandomColor(kr?.colorCode),
-																		}}
-																		label={getUserName({
-																			firstName: '',
-																			lastName: '',
-																			fullName: kr.teamName || '',
-																		})}
-																	/>
-																</Tooltip>
-															) : (
-																<></>
-															)}
-															{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
-																<Tooltip title={kr.parentTeamDetail.teamName} arrow>
-																	<Chip
-																		className='team-avatar-smaller'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(
-																				kr.parentTeamDetail.backGroundColorCode
-																			),
-																			color: getRandomColor(kr.parentTeamDetail.colorCode),
-																		}}
-																		icon={parentTeamIcon(kr.parentTeamDetail.colorCode)}
-																		label={getUserName({
-																			firstName: '',
-																			lastName: '',
-																			fullName: kr.parentTeamDetail.teamName || '',
-																		})}
-																	/>
-																</Tooltip>
+													<Box className='kr-title-section'>
+														<Typography>{kr?.keyDescription || ''}</Typography>
+														<Box className='import-kr-actions'>
+															<OKRButton
+																title={t('weightHover')}
+																className='btn-oval-shape'
+																text={`${kr.krWeight}x`}
+																buttonType={'disableButtonTooltip'}
+																wrapClassName='btn-weight'
+																disabled={true}
+															/>
+															<Box className='teams-info-chip'>
+																{kr.teamName && kr.teamName.length > 0 ? (
+																	<Tooltip title={kr.teamName} arrow>
+																		<Chip
+																			className='team-avatar-smaller'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																				color: getRandomColor(kr?.colorCode),
+																			}}
+																			label={getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: kr.teamName || '',
+																			})}
+																		/>
+																	</Tooltip>
+																) : (
+																	<></>
+																)}
+																{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
+																	<Tooltip title={kr.parentTeamDetail.teamName} arrow>
+																		<Chip
+																			className='team-avatar-smaller'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(
+																					kr.parentTeamDetail.backGroundColorCode
+																				),
+																				color: getRandomColor(kr.parentTeamDetail.colorCode),
+																			}}
+																			icon={parentTeamIcon(kr.parentTeamDetail.colorCode)}
+																			label={getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: kr.parentTeamDetail.teamName || '',
+																			})}
+																		/>
+																	</Tooltip>
+																) : (
+																	<></>
+																)}
+															</Box>
+															{isLinkingTab ? (
+																<Typography variant='h6' className='cycle-info'>
+																	{`${getMonthDate(kr.dueDate)} (${getCycleInfo(kr)})`}
+																</Typography>
 															) : (
 																<></>
 															)}
 														</Box>
-														{isLinkingTab ? (
-															<Typography variant='h6' className='cycle-info'>
-																{`${getMonthDate(kr.dueDate)} (${getCycleInfo(kr)})`}
-															</Typography>
-														) : (
-															<></>
-														)}
 													</Box>
+													{isLinkingTab ? userInfo(kr) : <></>}
 												</Box>
 												<Box className='import-kr-progress-col'>
 													<Box className='import-progress import-kr-progress'>
