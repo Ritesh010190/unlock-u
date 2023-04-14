@@ -265,6 +265,7 @@ const AlignmentMapChart = (props) => {
 	};
 
 	const toggleKrDetailsCard = (nodeId, kr, nodeData) => {
+		setVirtualLink(false);
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
 		const data1 = dataKr.map((item) => ({ ...item }));
 		if (data1.length > 0 && nodeData.type === 2) {
@@ -274,7 +275,7 @@ const AlignmentMapChart = (props) => {
 			if (kr.parent.parentChildContributors && kr.parent.parentChildContributors.length > 0) {
 				data.tileType = 3;
 				data.okrViewKeyResults = kr.parent.parentChildContributors.map((item) => {
-					return { ...item, id: 'parent_' + item.goalKeyId+'_cont' };
+					return { ...item, id: 'parent_' + item.goalKeyId + '_cont' };
 				});
 				if (kr.parent.parentChildContributors.length === 0) {
 					data.isNoParent = true;
@@ -592,35 +593,45 @@ const AlignmentMapChart = (props) => {
 										checkedIcon={<CheckedIcon />}
 										id={'is-virtual-link'}
 										disabled={treeData.screenLevel === 1}
+										checked={virtualLink}
 										onChange={(e) => {
 											let isChecked = e.target.checked ? true : false;
 											setVirtualLink(isChecked);
 											if (isChecked) {
+												let tData = treeData.data.filter((item) => item.type === 2);
+												if (tData.length > 0) {
+													tData[0].parentId = '';
+												}
+												console.log('tData1', tData);
 												setTreeData({
 													...treeData,
+													data: [...tData],
 													isVirtual: isChecked,
+													activeKrId: [],
 												});
 											} else {
 												let tData = [];
 												if (treeData.data.length === 1) {
 													tData = treeData.data.map((item) => ({ ...item }));
-
 													setTreeData({
 														...treeData,
 														data: [...tData],
 														isVirtual: isChecked,
+														activeKrId: [],
 													});
 												} else {
 													tData = treeData.data.filter((item) => item.type === 2);
 													if (tData.length > 0) {
 														tData[0].parentId = '';
 													}
+													console.log('tData', tData);
 													setTreeData({
 														...treeData,
 														data: [...tData],
 														isVirtual: isChecked,
 														rootMargin: 400,
 														rootOtherMargin: 100,
+														activeKrId: [],
 													});
 												}
 											}
