@@ -11,7 +11,7 @@ import {
 } from '../../config/utils';
 import { KrConfidence } from '../Common/KrConfidence';
 import { OKRButton } from '../Common/OKRButton';
-import { AlignOKRIcon } from '../../config/svg/CommonSvg';
+import { AlignOKRIcon, parentTeamIcon } from '../../config/svg/CommonSvg';
 
 const nodeWidth = 340;
 const nodeHeight = 150;
@@ -196,6 +196,7 @@ const CustomNodeContent = (props: any) => {
 										<Chip
 											avatar={
 												<>
+												{parentTeamIcon(krData.parentTeamDetails.colorCode)}
 													{krData.parentTeamDetails.teamLogoImagePath ? (
 														<Avatar src={krData.parentTeamDetails.teamLogoImagePath} className='team-avatar-smaller' />
 													) : (
@@ -216,8 +217,8 @@ const CustomNodeContent = (props: any) => {
 												</>
 											}
 											style={{
-												backgroundColor: getRandomBackgroundColor(krData.backGroundColorCode),
-												color: getRandomColor(krData.colorCode),
+												backgroundColor: getRandomBackgroundColor(krData.parentTeamDetails.backGroundColorCode),
+												color: getRandomColor(krData.parentTeamDetails.colorCode),
 											}}
 										/>
 									</Tooltip>
@@ -306,6 +307,7 @@ const CustomNodeContent = (props: any) => {
 										<Chip
 											avatar={
 												<>
+												{parentTeamIcon(props.data.parentTeamDetails.colorCode)}
 													{props.data.parentTeamDetails.teamLogoImagePath ? (
 														<Avatar
 															src={props.data.parentTeamDetails.teamLogoImagePath}
@@ -331,8 +333,8 @@ const CustomNodeContent = (props: any) => {
 												</>
 											}
 											style={{
-												backgroundColor: getRandomBackgroundColor(props.data.backGroundColorCode),
-												color: getRandomColor(props.data.colorCode),
+												backgroundColor: getRandomBackgroundColor(props.data.parentTeamDetails.backGroundColorCode),
+												color: getRandomColor(props.data.parentTeamDetails.colorCode),
 											}}
 										/>
 									</Tooltip>
