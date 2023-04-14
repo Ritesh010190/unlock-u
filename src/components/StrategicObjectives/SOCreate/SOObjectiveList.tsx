@@ -90,13 +90,15 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 		return item?.firstName ? (
 			<Box className='user-info'>
 				<Box className='user-img'>
-					{item?.imagePath && item?.imagePath.trim() !== '' ? (
-						<Avatar className='avatar-default' src={item.imagePath} />
-					) : item.firstName ? (
-						<Avatar className='avatar-default'>{getUserName(item)}</Avatar>
-					) : (
-						<></>
-					)}
+					<Tooltip arrow title={`${item?.firstName} ${item?.lastName}`}>
+						{item?.imagePath && item?.imagePath.trim() !== '' ? (
+							<Avatar className='avatar-default' src={item.imagePath} />
+						) : item.firstName ? (
+							<Avatar className='avatar-default'>{getUserName(item)}</Avatar>
+						) : (
+							<></>
+						)}
+					</Tooltip>
 				</Box>
 			</Box>
 		) : (
