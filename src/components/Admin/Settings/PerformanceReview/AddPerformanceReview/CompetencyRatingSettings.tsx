@@ -144,7 +144,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 					{...a11yProps(1)}
 				/>
 			</Tabs>
-			<Box className='competency-tab-panel-wrap'>
+			<Box className='settings-tab-panel-wrap'>
 				<CompetencyTabPanel value={competencyRatingSettingTabValue} index={0}>
 					<Box className='perform-review-role-listing'>
 						{Boolean(performanceReviewRoleList) &&

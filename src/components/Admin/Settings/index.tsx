@@ -79,7 +79,7 @@ export const Settings: React.FC<any> = (props: any) => {
 					<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
 				</Tabs>
 			)} */}
-			<Box className='competency-tab-panel-wrap'>
+			<Box className='settings-tab-panel-wrap'>
 				{currentSettingTab === 'strategicObj' ? <StrategicObjectiveSetting {...props} /> : <></>}
 				{currentSettingTab === 'align' ? <AlignSetting {...props} /> : <></>}
 				{currentSettingTab === 'engage' ? <EngageSetting {...props} /> : <></>}

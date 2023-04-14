@@ -1482,6 +1482,7 @@
 	"createStrategicObjLabel":"Create Strategic Objective",
 	"strategicObjNameLabel":"Strategic Objective Name",
 	"strategicObjPlaceholder":"Add Strategic Objective Name",
+	"strategicObjectiveSetting":"Strategic Objectives Settings",
 	"perspectiveSO":"Perspective",
 	"timeframeLabel":"Timeframe",
 	"createTimeframe":"Create Timeframe",
@@ -1506,5 +1507,6 @@
 	"soDeleteMsg2": "All OKRs mapped under it will also be removed/unlinked.",
 	"soTimeFrameDeleteMsg1": "Trying to delete a Timeframe?",
 	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
-	"timeFrameChange": "Are you sure you want to change timeframe?"
+	"timeFrameChange": "Are you sure you want to change timeframe?",
+	"historyLabel": "History"
 }

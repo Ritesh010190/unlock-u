@@ -1,0 +1,29 @@
+@import '../../../sass-utils/variables';
+
+.so-setting-card {
+	margin-top: 20px;
+	.so-setting-card-top,
+	.so-setting-card-btm {
+		@include flex;
+		@include justify-content(space-between);
+	}
+	.so-mission-create-card,
+	.so-vision-create-card {
+		width: calc(50% - 20px);
+		.so-mv-tile-head {
+			padding-bottom: 25px;
+			@include flex;
+			@include align-items(center);
+			svg {
+				width: 20px;
+				height: 20px;
+				margin-right: 7px;
+			}
+		}
+	}
+	.so-setting-card-btm {
+		margin-top: 20px;
+		@include flex;
+		@include justify-content(space-between);
+	}
+}
