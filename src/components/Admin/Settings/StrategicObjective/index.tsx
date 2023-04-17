@@ -10,6 +10,7 @@ import { AddIconSvg, SortingIcon, UserIcon } from '../../../../config/svg/Common
 import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { MissionVision } from './MissionVision';
 import LinearLoader from '../../../Common/Loader';
+import { PerspectiveList } from './PerspectiveList';
 
 export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -138,78 +139,7 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='so-setting-card full-rectangular-card'>
-				<Box className='so-setting-head'>
-					<Typography variant='h4' className='font-weight-normal'>
-						{t('perspectiveSO')}
-					</Typography>
-					<Typography variant='subtitle2' className='subtitle3'>
-						{t('perspectiveSubHead')}
-					</Typography>
-				</Box>
-				<Box className='perspective-listing-area'>
-					<Box className='okr-list-panel-head'>
-						<List component='ul'>
-							<ListItem className='perspective-col1'>
-								<Typography variant='body2' className='sort-title asc' id='perspective-name'>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('perspectiveNameLabel')}</span> <SortingIcon />
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='perspective-col2'>
-								<Typography variant='body2' className='sort-title' id='perspective-cat'>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('categoryLevel')}</span> <SortingIcon />
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='perspective-col3'>
-								<Typography variant='body2' className='sort-title' id='perspective-status'>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
-									</span>
-								</Typography>
-							</ListItem>
-						</List>
-					</Box>
-
-					<Box className='perspective-listing-content'>
-						<List component='ul'>
-							<ListItem className='perspective-col1'>
-								<Typography>Finance</Typography>
-							</ListItem>
-							<ListItem className='perspective-col2'>
-								<Box className='perspective-cat-chip'>
-									<Chip label={t('defaultLable')} />
-								</Box>
-							</ListItem>
-							<ListItem className='perspective-col3'>
-								<Box className='status-switch'>
-									<FormControlLabel control={<Switch name='Perspective Status' />} label={''} />
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
-					<Box className='perspective-listing-content'>
-						<List component='ul'>
-							<ListItem className='perspective-col1'>
-								<Typography>Customer</Typography>
-							</ListItem>
-							<ListItem className='perspective-col2'>
-								<Box className='perspective-cat-chip'>
-									<Chip label={t('addedByAdmin')} />
-								</Box>
-							</ListItem>
-							<ListItem className='perspective-col3'>
-								<Box className='status-switch'>
-									<FormControlLabel control={<Switch name='Perspective Status' />} label={''} />
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
-				</Box>
-			</Box>
+			<PerspectiveList t={t} loader={loader} setLoader={setLoader} />
 		</>
 	);
 };
