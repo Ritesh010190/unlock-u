@@ -313,7 +313,14 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const getAllPerspectiveList = async (selectedSOData?: any) => {
 		try {
-			const response: any = await dispatch(getAllPerspective());
+			const requestParam = {
+				pageIndex: Enums.ZERO,
+				pageSize: Enums.MAX_USER_SIZE,
+				sortingText: '',
+				order: '',
+				finder: [],
+			};
+			const response: any = await dispatch(getAllPerspective(requestParam));
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response.data;
 				const { records } = entity || {};
@@ -705,6 +712,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 					setObjectiveListMyTab([]);
 					setObjectiveListPeopleTab([]);
+					setTotalSelectedCount(null);
 
 					setModalProps({ open: false, message: '', details: '', type: '' });
 				}
