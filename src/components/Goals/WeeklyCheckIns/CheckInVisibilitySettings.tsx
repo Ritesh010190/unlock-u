@@ -23,7 +23,15 @@ import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
-	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData, deleteCheckin, selectedTab, setSelectedTab } = props;
+	const {
+		checkinSettingList,
+		setCheckinSettingList,
+		pagingInfo,
+		checkinSettingData,
+		deleteCheckin,
+		selectedTab,
+		setSelectedTab,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
@@ -48,9 +56,10 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 
 	const onSelectedUser = async (user: any) => {
 		setAddUserOpen(false);
-        setAddUserAnchorEl(null);
+		setAddUserAnchorEl(null);
+		setCustomStyle(false);
 		const index = checkinSettingList.findIndex((item: any) => item.employeeId === user[0].employeeId);
-		if (0 && index > -1) {
+		if (index > -1) {
 			enqueueSnackbar(t('addedEmployee'), {
 				variant: 'error',
 				autoHideDuration: 5000,
@@ -77,7 +86,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 			}
 		}
 	};
-	
+
 	const handleDeleteCheckin = (handleDeleteCheckin: any) => {
 		setModalProps({
 			open: true,
@@ -144,22 +153,22 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 
-						{addUserOpen && (
-							<SearchUserPopover
-								{...props}
-								addContributorAnchorEl={addUserAnchorEl}
-								addContributorOpen={addUserOpen}
-								setAddContributorOpen={setAddUserOpen}
-								setAddContributorAnchorEl={setAddUserAnchorEl}
-								isCustomStyle={customStyle}
-								onSelectedUser={onSelectedUser}
-								handleSearchUserInputChange={handleSearchUserInputChange}
-								addUserInRole={true} //Flag to role only
-								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
-								customId={'role-card-src-field'}
-								skipLoggedInUser={true}
-							/>
-						)}
+						<SearchUserPopover
+							{...props}
+							popperAddClassName={'search-add-contributor-popup user-quick-search-popover check-ins-quick-search'}
+							addContributorAnchorEl={addUserAnchorEl}
+							addContributorOpen={addUserOpen}
+							setAddContributorOpen={(isopen:any) => {
+								setAddUserOpen(isopen);
+								setCustomStyle(false);
+							}}
+							setAddContributorAnchorEl={setAddUserAnchorEl}
+							isCustomStyle={customStyle}
+							setCustomStyle={setCustomStyle}
+							onSelectedUser={onSelectedUser}
+							handleSearchUserInputChange={handleSearchUserInputChange}
+							customId={'checkins-card-src-field'}
+						/>
 					</Box>
 				</Box>
 			</Box>
@@ -173,18 +182,14 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							<ListItem className='user-col1'>
 								<Typography variant='body2' className={`sort-title  asc`} id={'name-sort'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>
-											{t('nameLabel')} 
-										</span>
+										<span className='txt-wrap'>{t('nameLabel')}</span>
 									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
 								<Typography variant='body2' className={`sort-title asc`} id={'emailid-sort'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>
-											{t('emailLabel')} 
-										</span>
+										<span className='txt-wrap'>{t('emailLabel')}</span>
 									</span>
 								</Typography>
 							</ListItem>
@@ -215,7 +220,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 														{item.firstName} {item.lastName}
 													</Typography>
 
-													{index === 0 && (
+													{item.isReportingManger && (
 														<Box className='owner-tag'>
 															<span className='owner-chip'>{t('reportingManager')}</span>
 														</Box>

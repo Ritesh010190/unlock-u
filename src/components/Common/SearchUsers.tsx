@@ -33,7 +33,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 		globalSearchAPIWithTeam,
 		searchEmployeeInRole,
 		customId,
-		skipLoggedInUser,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -139,8 +138,6 @@ export const SearchUsers: React.FC<any> = (props) => {
 			list =
 				entityList &&
 				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
-		} else if (skipLoggedInUser) {
-			list = entityList && entityList.filter((item: any) => item.employeeId !== userDetail.employeeId);
 		}
 		setLoading(false);
 		setSearchTyped(false);
