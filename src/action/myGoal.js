@@ -85,6 +85,7 @@ import {
 	checkinSettingData,
 	saveSettingCheckInAPI,
 	deleteSettingCheckInAPI,
+	checkinAlreadyAdded,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -959,6 +960,12 @@ export const getCheckInWeeklyDates = (data) => {
 export const getCheckInSettingList = (data) => {
 	return () => {
 		return checkinSettingData(data);
+	};
+};
+
+export const getCheckInAlreadyAdded = (data) => {
+	return () => {
+		return checkinAlreadyAdded(data);
 	};
 };
 
