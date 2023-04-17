@@ -1509,5 +1509,14 @@
 	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
 	"timeFrameChange": "Are you sure you want to change timeframe?",
 	"historyLabel": "History",
-	"strategicObjectivesSettings": "Strategic Objectives Settings"
+	"strategicObjectivesSettings": "Strategic Objectives Settings",
+	"soSettingSubHead":"Setting based on which a user can add strategic objectives",
+	"setStrategicObjectiveLabel":"Allow organisation to set strategic objectives",
+	"addCreatorSoLabel":"Add Creator of Strategic Objective",
+	"addCreatorSoNotes":"The creator will have full rights, including the ability to add, update, and view strategic objectives, progress and notes.",
+	"visibiltySoSettingLabel":"Visibility of the Strategic Objectives",
+	"setProgressLabel":"Allow progress to the strategic objectives.",
+	"visibiltyProgresLabel":"Visibility of the Progress",
+	"perspectiveSubHead":"Setting based on the creator of the objective can tag.",
+	"perspectiveNameLabel":"Perspective Name"
 }
