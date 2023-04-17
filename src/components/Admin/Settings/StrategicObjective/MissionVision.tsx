@@ -80,8 +80,13 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	const getMissionVisionHistory = async () => {
 		try {
 			setLoader(true);
-			const requestParam = `pageIndex=0&pageSize=99999&sortingText=''&order=''`;
-			const response: any = await dispatch(getAdminSOMissionVisionHistory(requestParam));
+			const requestPayload = {
+				pageIndex: 0,
+				pageSize: 99999,
+				sortingText: '',
+				order: '',
+			};
+			const response: any = await dispatch(getAdminSOMissionVisionHistory(requestPayload));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response?.data || {};
 				const { records } = entity || {};
