@@ -20,10 +20,12 @@ import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
+import { useSnackbar } from 'notistack';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData, deleteCheckin, selectedTab, setSelectedTab } = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
@@ -44,12 +46,38 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		}
 	};
 
-	const onSelectedUser = async (selected: any) => {
-		selected[0].isNew = true;
-		setCheckinSettingList([...checkinSettingList, selected[0]]);
+	const onSelectedUser = async (user: any) => {
 		setAddUserOpen(false);
+        setAddUserAnchorEl(null);
+		const index = checkinSettingList.findIndex((item: any) => item.employeeId === user[0].employeeId);
+		if (0 && index > -1) {
+			enqueueSnackbar(t('addedEmployee'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+			return;
+		} else {
+			const response: any = await props.getCheckInAlreadyAdded(`empId=${user[0].employeeId}`);
+			if (Boolean(response) && response.data.status === 200) {
+				if (!response.data.entity.isAdded) {
+					enqueueSnackbar(response.data.messageList.message, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				} else {
+					user[0].isNew = true;
+					setCheckinSettingList([...checkinSettingList, user[0]]);
+					setAddUserOpen(false);
+				}
+			} else {
+				enqueueSnackbar(t('someErrorOccurred'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		}
 	};
-
+	
 	const handleDeleteCheckin = (handleDeleteCheckin: any) => {
 		setModalProps({
 			open: true,
@@ -129,6 +157,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								addUserInRole={true} //Flag to role only
 								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 								customId={'role-card-src-field'}
+								skipLoggedInUser={true}
 							/>
 						)}
 					</Box>

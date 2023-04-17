@@ -195,6 +195,7 @@ const AlignmentMapChart = (props) => {
 				.rootMargin(treeData.rootMargin)
 				.rootOtherMargin(treeData.rootOtherMargin)
 				.compactMarginBetween((d) => 50)
+				.firstDraw(treeData.screenLevel !== 2)
 				.nodeContent((d) => {
 					return (
 						<CustomNodeContent
@@ -307,7 +308,7 @@ const AlignmentMapChart = (props) => {
 				setTreeData({
 					data: newChartData,
 					expand: false,
-					nodeId: 0, //treeD.id,
+					nodeId: treeD.id,
 					activeNodeId: treeD.id,
 					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
@@ -337,7 +338,7 @@ const AlignmentMapChart = (props) => {
 				setTreeData({
 					data: newChartData,
 					expand: true,
-					nodeId: 0, //treeD.id,
+					nodeId: treeD.id,
 					activeNodeId: treeD.id,
 					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
@@ -423,7 +424,7 @@ const AlignmentMapChart = (props) => {
 					setTreeData({
 						...treeData,
 						data: newChartData,
-						nodeId: 0, // newChartData[existingChartData.length - 1].id,
+						nodeId: newChartData[1].id,
 						activeKrId: newActiveIds, // check here
 						rootMargin: 10,
 						rootOtherMargin: 100,

@@ -50,12 +50,15 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
-				setSelectedTab(response.data.entity.checkInVisibilty || 2)
+				setSelectedTab(response.data.entity.checkInVisibilty || 2);
 				setCheckinSettingList(response.data.entity.employeeCheckInVisibles);
 			} else {
 				if (response.data.entity.employeeCheckInVisibles && response.data.pagingInfo?.pageIndex > 1) {
 					setCheckinSettingList([...checkinSettingList, ...response.data.entity.employeeCheckInVisibles]);
-				} else if (response.data.entity.employeeCheckInVisibles === null || response.data.entity.employeeCheckInVisibles.length === 0) {
+				} else if (
+					response.data.entity.employeeCheckInVisibles === null ||
+					response.data.entity.employeeCheckInVisibles.length === 0
+				) {
 					setCheckinSettingList([]);
 				}
 			}
@@ -113,6 +116,15 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	};
 
 	const deleteCheckin = async (data: any) => {
+		if (data.isNew) {
+			let selectedIds = [...checkinSettingList];
+			const index = selectedIds.findIndex((item) => item.employeeId === data.employeeId);
+			if (index > -1) {
+				selectedIds.splice(index, 1);
+			}
+			setCheckinSettingList(selectedIds);
+			return;
+		}
 		const response: any = await props.deleteCheckInSettingList(`employeeId=${data.employeeId}`);
 		if (Boolean(response) && response.data.status === 200) {
 			checkinSettingData();
