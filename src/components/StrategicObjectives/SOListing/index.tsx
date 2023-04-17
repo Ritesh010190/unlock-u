@@ -50,7 +50,7 @@ export const SoListing: React.FC<any> = (props: any) => {
 
 				setAnchorEl(null);
 				setOpenProgressDetail(null);
-				getSoOkrList();
+				getSoOkrList(0, 'direct');
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
