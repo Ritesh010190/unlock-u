@@ -535,8 +535,10 @@ export class OrgChart {
 				});
 			});
 		}
-
-		svg.transition().duration(750).call(attrs.zoomBehavior.transform, d3.zoomIdentity);
+		console.log("attrs.firstDraw", attrs.firstDraw);
+		if (attrs.firstDraw) {
+			svg.transition().duration(750).call(attrs.zoomBehavior.transform, d3.zoomIdentity);
+		}
 		attrs.chart = chart;
 
 		// Display tree contenrs
