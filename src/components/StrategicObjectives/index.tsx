@@ -1002,7 +1002,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			if (type === 'redirect') {
 				setTimeout(() => {
 					setSoObjCreateTabSelected(2);
-				}, 3000);
+				}, 2000);
 			}
 		} catch (error) {
 			console.info(error);
