@@ -8,9 +8,12 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { PastCycleIcon, TeamIcon, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { AddIconSvg, SortingIcon, UserIcon } from '../../../../config/svg/CommonSvgIcon';
 import { SearchUserPopover } from '../../../Common/SearchUserPopover';
+import { MissionVision } from './MissionVision';
+import LinearLoader from '../../../Common/Loader';
 
 export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const [loader, setLoader] = useState<boolean>(false);
 	const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addCreatorOpen, setAddCreatorOpen] = React.useState<boolean>(false);
 	const handleAddCreatorClick = (event: any) => {
@@ -19,40 +22,15 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
 			<Typography variant='h4' className='font-weight-normal'>
 				{t('strategicObjectiveSetting')}
 			</Typography>
-			<Box className='so-mv-setting-card full-rectangular-card'>
-				<Box className='so-setting-card-top so-setting-card-row'>
-					<Box className='so-setting-card-col'>
-						<Box className='so-mv-tile-head'>
-							<MissionIcon />
-							<Typography>{t('missionLabel')}</Typography>
-						</Box>
-						<Box className='so-mv-tile-content'>
-							<CkEditor {...props} />
-						</Box>
-					</Box>
-					<Box className='so-setting-card-col'>
-						<Box className='so-mv-tile-head'>
-							<VisionIcon />
-							<Typography>{t('visionLabel')}</Typography>
-						</Box>
-						<Box className='so-mv-tile-content'>
-							<CkEditor {...props} />
-						</Box>
-					</Box>
-				</Box>
-				<Box className='so-setting-card-actions'>
-					<Box className='so-setting-card-actions-left'>
-						<OKRButton className='btn-link' text={t('historyLabel')} icon={<PastCycleIcon />} />
-					</Box>
-					<Box className='so-setting-card-actions-right'>
-						<OKRButton className='btn-link' text={t('resetLabel')} />
-						<OKRButton className='btn-primary' text={t('saveBtn')} />
-					</Box>
-				</Box>
-			</Box>
+			<MissionVision loader={loader} setLoader={setLoader} />
 			<Box className='so-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
 					<Typography variant='h4' className='font-weight-normal'>

@@ -50,6 +50,7 @@ import {
 import {
 	currentDashboardTab,
 	currentDashboardTabForSO,
+	currentDashboardTabForSONotificationRedirection,
 	setNomineeDetailsForRedirection,
 	updateRoute,
 } from '../../action/common';
@@ -955,6 +956,21 @@ export default function Notification(props) {
 						setOpenNotification(false);
 					}
 				}
+			} else if (item.url && item.url.includes('StrategicObjective')) {
+				const itemArray = item.url && item.url.split('/');
+				const soDetailsId = itemArray[1] ? itemArray[1].trim() : 0;
+				const timeFrameId = itemArray[2] ? itemArray[2].trim() : 0;
+				handleNotificationClose();
+				setLocalStorageItem('notificationRedirection', soDetailsId);
+				dispatch(
+					currentDashboardTabForSONotificationRedirection({
+						soDetailsId: soDetailsId || 0,
+						timeFrameId: timeFrameId || 0,
+					})
+				);
+				dispatch(currentDashboardTabForSO(true));
+				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 		} catch (err) {}
 	};

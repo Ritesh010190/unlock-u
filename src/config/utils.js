@@ -1258,13 +1258,15 @@ export const getDownloadableReportStartDate = (id) => {
 
 export const getCycleDefaultSelection = (cycleInfo, cycleId) => {
 	try {
-		let currentQuarterDetails = {};
+		let currentQuarterDetails = null;
 		cycleInfo &&
 			cycleInfo.length &&
 			cycleInfo.forEach((cycleDetails) => {
-				currentQuarterDetails = cycleDetails.quarterDetails.find((item) => item.organisationCycleId === cycleId);
-				if (currentQuarterDetails) {
-					currentQuarterDetails = { ...currentQuarterDetails, year: cycleDetails?.year };
+				const currentQuarterDetailsValue = cycleDetails.quarterDetails.find(
+					(item) => item.organisationCycleId === cycleId
+				);
+				if (currentQuarterDetailsValue) {
+					currentQuarterDetails = { ...currentQuarterDetailsValue, year: cycleDetails?.year };
 				}
 			});
 		if (currentQuarterDetails) {

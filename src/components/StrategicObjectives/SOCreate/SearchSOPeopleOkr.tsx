@@ -81,7 +81,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 			...quarterData,
 			year,
 		};
-		getObjectiveListForPeopleSearch(selectedCycleDetail, 'MyTab', selectedUseDetail?.employeeId || 0);
+		getObjectiveListForPeopleSearch(selectedCycleDetail, 'PeopleTab', selectedUseDetail?.employeeId || 0);
 	};
 
 	const handlePeopleEdit = () => {

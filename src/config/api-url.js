@@ -292,6 +292,7 @@ export const DASHBOARD_CHECKIN_DETAILS = `${okrCheckins}/checkIn/DashboardCheckI
 export const CHECKINSETTINGLIST = `${okrCheckins}/checkIn/employeecheckinvisible`;
 export const SAVECHECKINDATA = `${okrCheckins}/checkIn/addemployeecheckin`;
 export const DELETE_CHECKINDATA = `${okrCheckins}/checkIn/employeecheckinvisible`;
+export const CHECKINALREADY_ADDED = `${okrCheckins}/checkIn/isaddedemployeecheckin`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
@@ -431,6 +432,15 @@ export const DELETE_SO_TIME_FRAME = `${OkrManagement}/StrategicObjective/soTimef
 export const GET_ALL_SO_PERMISSION = `${UserManagement}/StrategicObjective/AdminSoPermission`;
 export const GET_CYCLE_DETAIL_FOR_SO = `${UserManagement}/StrategicObjective/gettimeframecycle`;
 export const UPDATE_SO_PROGRESS = `${OkrManagement}/StrategicObjective/ScoreManual`;
+/**
+ * SO Admin Related API Endpoints
+ */
+export const ADMIN_SO_MISSION_VISION = `${UserManagement}/StrategicObjective/missionvision`;
+export const ADMIN_SO_MISSION_VISION_HISTORY = `${UserManagement}/StrategicObjective/getallmissionvision`;
+export const ADMIN_SO_GET_MISSION_VISION_DETAILS = `${UserManagement}/StrategicObjective/landingmissionvision`;
+export const ADMIN_SO_SETTINGS = `${UserManagement}/StrategicObjective/settings`;
+export const ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/perspective`;
+export const IS_ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/isperspective`;
 
 /**
  * Landing Mission Vision

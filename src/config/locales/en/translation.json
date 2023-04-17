@@ -1518,5 +1518,6 @@
 	"setProgressLabel":"Allow progress to the strategic objectives.",
 	"visibiltyProgresLabel":"Visibility of the Progress",
 	"perspectiveSubHead":"Setting based on the creator of the objective can tag.",
-	"perspectiveNameLabel":"Perspective Name"
+	"perspectiveNameLabel":"Perspective Name",
+	"addedEmployee":"User is already added in the list."
 }
