@@ -125,7 +125,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				open={openImportDrawer}
 				loader={loader}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
+				drawerClassName={`main-drawer-panel ${tabSelected === 0 ? 'main-drawer-no-footer' : ''}`}
 				headerTitle={
 					<>
 						{t('importObjLevel')}
@@ -152,6 +152,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				isSaveButtonDisabled={Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled}
 				moreButton={false}
 				saveButtonText={t('importBtnLevel')}
+				isFooterVisible={tabSelected === 0 ? false : true}
 				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}
 				handleSaveClick={(event) => handleImportDrawerAction(event, 'save')}
 				handleCancelClick={(event) => handleImportDrawerAction(event, 'cancel')}

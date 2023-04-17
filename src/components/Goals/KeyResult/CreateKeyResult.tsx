@@ -4,7 +4,7 @@ import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { DeleteIcon, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
 import {
 	formatDate,
@@ -509,6 +509,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 					{!Boolean(goalDetail.okr) && (
 						<Box className='create-kr'>
+							<OKRButton
+								icon={<GenerateOKRColorIcon />}
+								title={t('generateKeyResult')}
+								className={'generate-okr-btn'}
+							/>
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>
 									<TextField

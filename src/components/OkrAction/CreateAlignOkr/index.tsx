@@ -189,7 +189,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 										}}
 									>
 										<ImportOkrsIcon />
-										<ListItemText primary={t('importOkrsLevel')} />
+										<ListItemText primary={t('importObjLevel')} />
 									</ListItem>
 								</List>
 							</ClickAwayListener>

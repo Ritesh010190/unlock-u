@@ -1046,8 +1046,7 @@
 	"assessmentDetailedReport": "Performance Assessment Detailed Status Report",
 	"assessmentReportMessage": "Reports will be enabled once a performance cycle kicks off",
 	"peoplePersonalFeedback": "{{name}}'s Feedback",
-	"importOkrsLevel": "Copy OKRs",
-	"importObjLevel": "Copy OKRs",
+	"importObjLevel": "Generate & Copy OKRs",
 	"peopleSearchLevel": "People Search",
 	"okrLibraryLevel": "OKR Library",
 	"startImportOKRMsg": "Copy your own or your colleagues' OKRs",
@@ -1507,5 +1506,12 @@
 	"soTimeFrameDeleteMsg1": "Trying to delete a Timeframe?",
 	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
 	"timeFrameChange": "Are you sure you want to change timeframe?",
-	"strategicObjectivesSettings": "Strategic Objectives Settings"
+	"strategicObjectivesSettings": "Strategic Objectives Settings",
+	"generateOKRs":"Generate OKRs",
+	"designationText":"Designation",
+	"departmentLabel":"Department",
+	"industryLabel":"Industry",
+	"generateMoreOKRs":"Generate More OKRs",
+	"generateKeyResult": "Generate Key Results",
+	"generateOkrs": "Generate OKRs"
 }

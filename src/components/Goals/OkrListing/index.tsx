@@ -1377,13 +1377,13 @@ export const OkrListing: React.FC<any> = (props) => {
 													<Box className='card-left'>
 														<ImportOkrsIcon />
 														<Box>
-															<Typography variant='h2'>{t('importOkrsLevel')}</Typography>
+															<Typography variant='h2'>{t('importObjLevel')}</Typography>
 															<Typography>{t('startImportOKRMsg')}</Typography>
 														</Box>
 													</Box>
 													<Box className='card-right'>
 														<OKRButton
-															title={t('importOkrsLevel')}
+															title={t('importObjLevel')}
 															className='add-btn-white'
 															id='contri-to-collegue'
 															icon={<AddIconSvg />}

@@ -349,3 +349,114 @@
 		}
 	}
 }
+/**generate okr tabpanel css start here**/
+.generate-okr-tabpanel {
+	.okr-tab-button {
+		padding: 0 3.75em 1.25em;
+		.MuiTab-root.Mui-selected {
+			svg {
+				circle {
+					fill: $color-primary1;
+				}
+			}
+		}
+	}
+	.generate-okr-src-head {
+		.generate-okr-action {
+			text-align: right;
+		}
+		.okr-team-dropdown {
+			&.dropdown-list-item {
+				max-width: 100%;
+				.team-dropdown {
+					.team-dropdown-inner {
+						@include border-radius(0 0 6px 6px);
+						overflow: hidden;
+					}
+				}
+			}
+		}
+	}
+	.generate-okr-list {
+		padding: 0 3.75em;
+		.generate-okr-row {
+			margin-bottom: 24px;
+		}
+		.generate-section-head {
+			margin-bottom: 14px;
+			.MuiAvatar-root.recommended-default {
+				background: $color-border-tile;
+				svg {
+					width: 16px;
+					height: 16px;
+				}
+			}
+		}
+		.generate-section-content {
+			padding-left: 40px;
+			.gen-more-okr {
+				margin-bottom: 10px;
+				@include flex;
+				@include align-items(center);
+				width: 100%;
+				.user-list-pagination {
+					.MuiTablePagination-toolbar {
+						margin-top: 0px;
+						padding-left: 20px;
+					}
+				}
+			}
+		}
+		.import-okr-list {
+			.import-okr-actions {
+				margin-left: 0px;
+			}
+			.link-toggle {
+				margin-right: 15px;
+				label {
+					margin: 7px 0 0 0;
+					vertical-align: initial;
+				}
+			}
+			.import-obj-progress-col {
+				width: 40px;
+			}
+			.import-obj-row {
+				@include flex;
+				@include justify-content(space-between);
+				width: 100%;
+				.import-obj-col {
+					width: calc(100% - 75px);
+					max-width: calc(100% - 75px);
+					.obj-title-section {
+						width: 100%;
+						@include flex;
+						@include flex-direction(column);
+					}
+				}
+			}
+			.import-kr-row {
+				@include flex;
+				@include justify-content(space-between);
+				.import-kr-col {
+					@include flex;
+					width: calc(100% - 55px);
+					max-width: calc(100% - 55px);
+					.kr-title-section {
+						width: 100%;
+					}
+				}
+			}
+
+			.import-kr-progress-col {
+				width: 40px;
+				.link-toggle {
+					margin-right: 0px;
+					label {
+						margin-top: 0px;
+					}
+				}
+			}
+		}
+	}
+}
