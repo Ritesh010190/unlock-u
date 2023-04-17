@@ -112,6 +112,12 @@ export const currentDashboardTabForSO = (currentTab) => {
 		currentTab,
 	};
 };
+export const currentDashboardTabForSONotificationRedirection = (payload) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION,
+		payload,
+	};
+};
 
 /**Guided Tour Data */
 
