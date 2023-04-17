@@ -22,8 +22,8 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const [organisations, setOrganisations] = useState<any[]>([]);
 	const [selectedYear, setSelectedYear] = useState<any>(getLocalStorageItem('year') || year);
 	const { alignmentStatus, alignDataResult, alignDataAllResult } = useSelector((state: any) => state.alignReducer);
-	const [selectedTeamDetails, setSelectedTeamDetails] = useState({});
-	const [searchSelectedUser, setSearchSelectedUser] = useState({});
+	const [selectedTeamDetails, setSelectedTeamDetails] = useState<any>({});
+	const [searchSelectedUser, setSearchSelectedUser] = useState<any>({});
 	const [tabValue, setTabValue] = useState(0);
 	/**
 	 * Added code for RecentSearch
@@ -33,9 +33,16 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const [selectedUserDetails, setSelectedUserDetails] = useState(userDetail);
 
 	useEffect(() => {
-		setSelectedTeamDetails({});
-		getAlignment(0, userDetail.employeeId);
-		getTeamDetails(userDetail.employeeId);
+		let userId = userDetail.employeeId;
+		let teamId = 0;
+		if (searchSelectedUser && searchSelectedUser.employeeId) {
+			userId = searchSelectedUser.employeeId;
+		}
+		if (selectedTeamDetails && selectedTeamDetails.teamId) {
+			teamId = selectedTeamDetails.teamId;
+		}
+		getAlignment(teamId, userId);
+		getTeamDetails(userId);
 	}, [cycleId]);
 
 	useEffect(() => {
