@@ -50,7 +50,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		setAddUserOpen(false);
         setAddUserAnchorEl(null);
 		const index = checkinSettingList.findIndex((item: any) => item.employeeId === user[0].employeeId);
-		if (0 && index > -1) {
+		if (index > -1) {
 			enqueueSnackbar(t('addedEmployee'), {
 				variant: 'error',
 				autoHideDuration: 5000,
