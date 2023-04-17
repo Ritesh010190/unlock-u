@@ -147,32 +147,33 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 						{t('perspectiveSubHead')}
 					</Typography>
 				</Box>
-				<Box className='okr-list-panel-head'>
-					<List component='ul'>
-						<ListItem className='perspective-col1'>
-							<Typography variant='body2' className='sort-title asc' id='perspective-name'>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('perspectiveNameLabel')}</span> <SortingIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='perspective-col2'>
-							<Typography variant='body2' className='sort-title' id='perspective-cat'>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('categoryLevel')}</span> <SortingIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='perspective-col3'>
-							<Typography variant='body2' className='sort-title' id='perspective-status'>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
-								</span>
-							</Typography>
-						</ListItem>
-					</List>
-				</Box>
 				<Box className='perspective-listing-area'>
+					<Box className='okr-list-panel-head'>
+						<List component='ul'>
+							<ListItem className='perspective-col1'>
+								<Typography variant='body2' className='sort-title asc' id='perspective-name'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('perspectiveNameLabel')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='perspective-col2'>
+								<Typography variant='body2' className='sort-title' id='perspective-cat'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('categoryLevel')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='perspective-col3'>
+								<Typography variant='body2' className='sort-title' id='perspective-status'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+						</List>
+					</Box>
+
 					<Box className='perspective-listing-content'>
 						<List component='ul'>
 							<ListItem className='perspective-col1'>
