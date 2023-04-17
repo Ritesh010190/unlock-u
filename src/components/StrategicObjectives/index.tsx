@@ -791,7 +791,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const handleTimeFrameSelection = (range: any, start: any, end: any) => {
 		if (start && end) {
-			if (soAttributeDetails?.timeFrameStartDate && soAttributeDetails?.timeFrameEndDate) {
+			if (soAttributeDetails?.timeFrameStartDate && soAttributeDetails?.timeFrameEndDate && totalSelectedCount) {
 				const details = {
 					range: range,
 					startDate: start,
@@ -814,7 +814,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const handleTimeFrameChangeFromDrawer = (item: any, event: any) => {
 		const { startDate, endDate, soTimeframeId } = item;
 		if (startDate && endDate) {
-			if (soAttributeDetails?.timeFrameStartDate && soAttributeDetails?.timeFrameEndDate) {
+			if (soAttributeDetails?.timeFrameStartDate && soAttributeDetails?.timeFrameEndDate && totalSelectedCount) {
 				const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
 				const details = {
 					range: range,
