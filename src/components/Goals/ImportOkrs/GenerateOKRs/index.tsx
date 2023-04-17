@@ -202,7 +202,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 								</Box>
 								<Box className='import-obj-progress-col'>
 									<Box className='link-toggle'>
-										<Tooltip arrow title={t('switchToLink')}>
+										<Tooltip arrow title={t('addDashboard')}>
 											<FormControlLabel control={<Switch checked={Boolean(true)} />} label={''} />
 										</Tooltip>
 									</Box>
@@ -220,7 +220,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 											</Box>
 											<Box className='import-kr-progress-col'>
 												<Box className='link-toggle'>
-													<Tooltip arrow title={t('switchToLink')}>
+													<Tooltip arrow title={t('addDashboard')}>
 														<FormControlLabel
 															control={
 																<Switch
@@ -259,7 +259,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 								</Box>
 								<Box className='import-obj-progress-col'>
 									<Box className='link-toggle'>
-										<Tooltip arrow title={t('switchToLink')}>
+										<Tooltip arrow title={t('addDashboard')}>
 											<FormControlLabel control={<Switch checked={Boolean(true)} />} label={''} />
 										</Tooltip>
 									</Box>
@@ -277,7 +277,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 											</Box>
 											<Box className='import-kr-progress-col'>
 												<Box className='link-toggle'>
-													<Tooltip arrow title={t('switchToLink')}>
+													<Tooltip arrow title={t('addDashboard')}>
 														<FormControlLabel
 															control={
 																<Switch
@@ -355,7 +355,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 								</Box>
 								<Box className='import-obj-progress-col'>
 									<Box className='link-toggle'>
-										<Tooltip arrow title={t('switchToLink')}>
+										<Tooltip arrow title={t('addDashboard')}>
 											<FormControlLabel control={<Switch checked={Boolean(true)} />} label={''} />
 										</Tooltip>
 									</Box>
@@ -373,7 +373,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 											</Box>
 											<Box className='import-kr-progress-col'>
 												<Box className='link-toggle'>
-													<Tooltip arrow title={t('switchToLink')}>
+													<Tooltip arrow title={t('addDashboard')}>
 														<FormControlLabel
 															control={
 																<Switch
@@ -412,7 +412,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 								</Box>
 								<Box className='import-obj-progress-col'>
 									<Box className='link-toggle'>
-										<Tooltip arrow title={t('switchToLink')}>
+										<Tooltip arrow title={t('addDashboard')}>
 											<FormControlLabel control={<Switch checked={Boolean(true)} />} label={''} />
 										</Tooltip>
 									</Box>
@@ -430,7 +430,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 											</Box>
 											<Box className='import-kr-progress-col'>
 												<Box className='link-toggle'>
-													<Tooltip arrow title={t('switchToLink')}>
+													<Tooltip arrow title={t('addDashboard')}>
 														<FormControlLabel
 															control={
 																<Switch

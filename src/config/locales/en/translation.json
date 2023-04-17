@@ -1513,5 +1513,6 @@
 	"industryLabel":"Industry",
 	"generateMoreOKRs":"Generate More OKRs",
 	"generateKeyResult": "Generate Key Results",
-	"generateOkrs": "Generate OKRs"
+	"generateOkrs": "Generate OKRs",
+	"addDashboard":"Add to Dashboard"
 }

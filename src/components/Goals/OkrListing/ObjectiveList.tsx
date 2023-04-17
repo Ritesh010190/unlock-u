@@ -8,6 +8,7 @@ import {
 	AlignedAsContributor,
 	teamTooltipIcon,
 	parentTeamIcon,
+	GenerateOKRColorIcon,
 } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
@@ -1006,6 +1007,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-col1-left'>
 									<Box className='okr-status-info'>
+										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+											<OKRButton
+												icon={<GenerateOKRColorIcon />}
+												title={t('generateOkrs')}
+												className={'generate-okr-btn'}
+											/>
+										) : (
+											<></>
+										)}
 										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											<Chip className='draft-chip' label={t('draft')} />
 										) : // </Tooltip>

@@ -146,6 +146,11 @@
 					.okr-status-info {
 						@include flex;
 						@include align-items(center);
+						position: relative;
+						.generate-okr-btn {
+							left: -37px;
+							top: -1px;
+						}
 						.draft-chip {
 							margin-right: 7px;
 							height: auto;
