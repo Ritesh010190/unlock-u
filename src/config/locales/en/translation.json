@@ -1509,5 +1509,6 @@
 	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
 	"timeFrameChange": "Are you sure you want to change timeframe?",
 	"historyLabel": "History",
-	"strategicObjectivesSettings": "Strategic Objectives Settings"
+	"strategicObjectivesSettings": "Strategic Objectives Settings",
+	"addedEmployee":"User is already added in the list."
 }
