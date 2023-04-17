@@ -222,6 +222,13 @@ export const ThreeSixtyAssessment = (props: any) => {
 			return !isFormEdited || buttonDisabled;
 		}
 	};
+	const isQuestionAvailable = (statusType: number) => {
+		const isExist =
+			employeeAssessmentQuestionsDetails && employeeAssessmentQuestionsDetails?.length
+				? [...employeeAssessmentQuestionsDetails]?.find((record: any) => record?.questionsType === statusType)
+				: null;
+		return isExist ? true : false;
+	};
 
 	return (
 		<>
@@ -308,13 +315,17 @@ export const ThreeSixtyAssessment = (props: any) => {
 										<Fragment>
 											<TableRow className='assessment-ques-header'>
 												<TableCell colSpan={nomineeDetails.length + 2}>
-													<TableRow>
-														<TableCell>
-															<Box className='cell-wrap'>
-																<Typography variant='subtitle1'>Performance Evaluation Questions</Typography>
-															</Box>
-														</TableCell>
-													</TableRow>
+													{isQuestionAvailable(Enums.ONE) ? (
+														<TableRow>
+															<TableCell>
+																<Box className='cell-wrap'>
+																	<Typography variant='subtitle1'>Performance Evaluation Questions</Typography>
+																</Box>
+															</TableCell>
+														</TableRow>
+													) : (
+														<></>
+													)}
 												</TableCell>
 											</TableRow>
 											<TableRow className='assessment-ques-list'>
@@ -382,13 +393,17 @@ export const ThreeSixtyAssessment = (props: any) => {
 											<>
 												<TableRow className='assessment-ques-header'>
 													<TableCell colSpan={nomineeDetails.length + 2}>
-														<TableRow>
-															<TableCell>
-																<Box className='cell-wrap'>
-																	<Typography variant='subtitle1'>Performance Feedback Questions</Typography>
-																</Box>
-															</TableCell>
-														</TableRow>
+														{isQuestionAvailable(Enums.TWO) ? (
+															<TableRow>
+																<TableCell>
+																	<Box className='cell-wrap'>
+																		<Typography variant='subtitle1'>Performance Feedback Questions</Typography>
+																	</Box>
+																</TableCell>
+															</TableRow>
+														) : (
+															<></>
+														)}
 													</TableCell>
 												</TableRow>
 												<TableRow className='assessment-ques-list'>
