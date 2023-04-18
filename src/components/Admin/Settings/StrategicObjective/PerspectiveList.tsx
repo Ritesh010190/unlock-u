@@ -345,7 +345,11 @@ export const PerspectiveList: FC<any> = (props: any) => {
 									key={`perspective_${record?.perspectiveTagId}_item_${index}`}
 								>
 									<List component='ul'>
-										<ListItem className={`perspective-col1 ${record?.isEdit ? 'perspective-edit-col' : ''}`}>
+										<ListItem
+											className={`perspective-col1 ${
+												record?.isDefault && !record?.isEdit ? 'perspective-edit-col' : ''
+											}`}
+										>
 											{record?.isEdit ? (
 												<>
 													<TextField
