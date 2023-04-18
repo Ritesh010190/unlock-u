@@ -16,12 +16,16 @@ import { SortingIcon, TickIcon } from '../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../config/enums';
 import {
 	CreateAdminSOPerspective,
+	deleteAdminSOPerspective,
 	getAllPerspective,
 	isPerspectiveVisible,
 } from '../../../../action/strategicObjective';
 import { OKRButton } from '../../../Common/OKRButton';
 import { AddIconSvg, DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../../config/svg/Action';
+import AlertDialog from '../../../Common/Dialog';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 
 export const PerspectiveList: FC<any> = (props: any) => {
 	const { t, loader, setLoader } = props;
@@ -33,6 +37,14 @@ export const PerspectiveList: FC<any> = (props: any) => {
 	// const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [showDialog, setShowDialog] = useState<any>({
+		open: false,
+		message: '',
+		isCancel: true,
+		tagData: null,
+		type: '',
+	});
+	const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 
 	useEffect(() => {
 		const requestParam = {
@@ -129,7 +141,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		getAllPerspectiveList(requestParam);
 		setSortingColumn(column);
 	};
-	const editSelectBadge = (e: any, item: any) => {
+	const editSelectedTag = (e: any, item: any) => {
 		e.preventDefault();
 		let list = perspectiveList && perspectiveList.length ? [...perspectiveList] : [];
 		list = [...list]?.map((rec: any) => {
@@ -145,10 +157,97 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		setPerspectiveList([...list]);
 		setIsCreateDisabled(true);
 	};
-	const deleteSelectBadge = (e: any, item: any) => {
-		e.preventDefault();
-		// Need to show confirmation
-		// This perspective will be visible on strategic objectives where this was already tagged. You can un-tag from the strategic objectives directly if needed. However, for any new Strategic Objective creation, this will not be visible.
+	const handleCloseModal = (e: any, type: number) => {
+		if (type === 1) {
+			if (showDialog && showDialog?.type === 'Delete') {
+				callDeletePerspectiveTagAPI();
+			} else {
+				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+			}
+		} else {
+			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+		}
+	};
+	const handleCloseDeleteModal = (e: any, type: any) => {
+		if (type === 1) {
+			if (deleteModalProps?.type === 'Perspective') {
+				setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+			}
+		} else {
+			setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+		}
+	};
+	const deleteSelectedTag = async (e: any, item: any) => {
+		try {
+			e.preventDefault();
+			if (item && item?.isSoLinked) {
+				setShowDialog({
+					open: true,
+					type: 'NotDelete',
+					message:
+						'This perspective will be visible on strategic objectives where this was already tagged. You can un-tag from the strategic objectives directly if needed. However, for any new Strategic Objective creation, this will not be visible.',
+					isCancel: true,
+					tagData: null,
+				});
+			} else {
+				setShowDialog({
+					open: true,
+					type: 'Delete',
+					message: 'Are you sure you want to delete this perspective tag?',
+					isCancel: false,
+					tagData: item,
+				});
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const callDeletePerspectiveTagAPI = async () => {
+		try {
+			if (showDialog && showDialog?.tagData && showDialog?.tagData?.perspectiveTagId) {
+				setLoader(true);
+				const requestParam = `perspectiveTagId=${showDialog?.tagData?.perspectiveTagId || 0}`;
+				const response: any = await dispatch(deleteAdminSOPerspective(requestParam));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || `Perspective Tag deleted successfully.`, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+
+					const requestParam = {
+						pageIndex: Enums.ZERO,
+						pageSize: Enums.MAX_USER_SIZE,
+						finder: [],
+						sortingText: sortingColumn,
+						order: sortOrder,
+					};
+					getAllPerspectiveList(requestParam);
+					setIsCreateDisabled(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || `Error occurred while deleting perspective tag.`, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				setLoader(false);
+				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+			}
+		} catch (error) {
+			console.error(error);
+			enqueueSnackbar(`Error occurred while deleting perspective tag.`, {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setLoader(false);
+			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+		}
 	};
 	const handleTagNameChange = (e: any, item: any) => {
 		e.preventDefault();
@@ -157,7 +256,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		list = [...list]?.map((rec: any) => {
 			const data = { ...rec };
 			if (data?.perspectiveTagId === item?.perspectiveTagId) {
-				data.perspectiveNameTag = value || data?.perspectiveNameTag;
+				data.perspectiveNameTag = value;
 				data.errorMessage = '';
 			}
 
@@ -191,13 +290,19 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		getAllPerspectiveList(requestParam);
 		setIsCreateDisabled(false);
 	};
-	const handleSaveNewRecClick = async (e: any, item: any) => {
+	const handleSaveNewRecClick = async (e: any, item: any, callType: string) => {
 		try {
 			setLoader(true);
 			e.preventDefault();
 			if (item?.perspectiveNameTag && item?.perspectiveNameTag.trim()) {
+				let perspectiveTagId = 0;
+				if (callType === 'direct') {
+					perspectiveTagId = 0;
+				} else {
+					perspectiveTagId = item?.perspectiveTagId || 0;
+				}
 				const requestPayload = {
-					perspectiveTagId: 0,
+					perspectiveTagId: perspectiveTagId,
 					perspectiveNameTag: item?.perspectiveNameTag || '',
 					isActive: true,
 				};
@@ -232,7 +337,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 				}
 				setLoader(false);
 			} else {
-				// Need to Show Error Message
+				setLoader(false);
 				let list = perspectiveList && perspectiveList.length ? [...perspectiveList] : [];
 				list = [...list]?.map((rec: any) => {
 					const data = { ...rec };
@@ -263,18 +368,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		setIsCreateDisabled(false);
 	};
 	const updateEditTagClick = (e: any, record: any) => {
-		e.preventDefault();
-		const requestParam = {
-			pageIndex: Enums.ZERO,
-			pageSize: Enums.MAX_USER_SIZE,
-			finder: [],
-			sortingText: sortingColumn,
-			order: sortOrder,
-		};
-		// Need to show Confirmation message
-		// Changes made in the name will be updated on all SO's where this perspective is linked
-		getAllPerspectiveList(requestParam);
-		setIsCreateDisabled(false);
+		handleSaveNewRecClick(e, record, 'editFlow');
 	};
 
 	return (
@@ -359,6 +453,13 @@ export const PerspectiveList: FC<any> = (props: any) => {
 														value={record?.perspectiveNameTag || ''}
 														onChange={(e) => handleTagNameChange(e, record)}
 													/>
+													{record?.errorMessage ? (
+														<Typography className='error-field'>
+															<ErrorIcon /> {record?.errorMessage}
+														</Typography>
+													) : (
+														<></>
+													)}
 													{!record?.isNewRecord ? (
 														<Box className='edit-perspective-actions'>
 															<OKRButton
@@ -370,6 +471,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 																className={`perspective-save-btn`}
 																icon={<TickIcon />}
 																handleClick={(e) => updateEditTagClick(e, record)}
+																disabled={record?.perspectiveNameTag ? false : true}
 															/>
 														</Box>
 													) : (
@@ -379,15 +481,15 @@ export const PerspectiveList: FC<any> = (props: any) => {
 											) : (
 												<Typography>{record?.perspectiveNameTag || ''}</Typography>
 											)}
-											{!record?.isDefault && !record?.isEdit ? (
+											{!record?.isDefault && !record?.isEdit && !isCreateDisabled ? (
 												<Box className='perspective-listing-actions'>
 													<OKRButton
-														handleClick={(e) => editSelectBadge(e, record)}
+														handleClick={(e) => editSelectedTag(e, record)}
 														icon={<EditIcon />}
 														title={t('editLabel')}
 													/>
 													<OKRButton
-														handleClick={(e) => deleteSelectBadge(e, record)}
+														handleClick={(e) => deleteSelectedTag(e, record)}
 														icon={<DeleteIcon />}
 														title={t('delete')}
 													/>
@@ -430,11 +532,13 @@ export const PerspectiveList: FC<any> = (props: any) => {
 													handleClick={(e) => handleCancelNewRecClick(e, record)}
 													className='btn-link'
 													text={t('cancelBtn')}
+													disabled={loader}
 												/>
 												<OKRButton
-													handleClick={(e) => handleSaveNewRecClick(e, record)}
+													handleClick={(e) => handleSaveNewRecClick(e, record, 'direct')}
 													className='btn-primary'
 													text={t('addBtn')}
+													disabled={loader || record?.perspectiveNameTag ? false : true}
 												/>
 											</Box>
 										</Box>
@@ -466,6 +570,27 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					</Box> */}
 				</Box>
 			</Box>
+			{showDialog && showDialog?.open ? (
+				<AlertDialog
+					message={showDialog?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={showDialog?.open}
+					isCancel={showDialog?.isCancel}
+				/>
+			) : (
+				<></>
+			)}
+			{deleteModalProps && deleteModalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={deleteModalProps.open}
+					handleCloseModal={(e: any) => handleCloseDeleteModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleCloseDeleteModal(e, 1)}
+					headingText={deleteModalProps?.message?.msg1 || t('soDeleteMsg1')}
+					subHeading={deleteModalProps?.message?.msg2 || t('soDeleteMsg2')}
+				/>
+			)}
 		</>
 	);
 };
