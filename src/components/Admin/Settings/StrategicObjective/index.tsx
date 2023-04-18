@@ -40,7 +40,7 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 			<Typography variant='h4' className='font-weight-normal'>
 				{t('strategicObjectiveSetting')}
 			</Typography>
-			<MissionVision loader={loader} setLoader={setLoader} />
+			<MissionVision t={t} loader={loader} setLoader={setLoader} />
 			<StrategicObjectiveSettingDetails t={t} loader={loader} setLoader={setLoader} />
 			<PerspectiveList t={t} loader={loader} setLoader={setLoader} />
 
