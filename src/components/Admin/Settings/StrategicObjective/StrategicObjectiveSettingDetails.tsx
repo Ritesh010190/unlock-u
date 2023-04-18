@@ -7,22 +7,57 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { NoUnitsIcon, TeamIcon } from '../../../../config/svg/MyGoalSvg';
 import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
 import { SearchUserPopover } from '../../../Common/SearchUserPopover';
+import { useTranslation } from 'react-i18next';
+import LinearLoader from '../../../Common/Loader';
 
 export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
-	const { t, loader, setLoader } = props;
+	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 
+	const [loader, setLoader] = useState<boolean>(false);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addCreatorOpen, setAddCreatorOpen] = useState<boolean>(false);
+	const [selectedUser, setSelectedUser] = useState<any>({});
 
 	const handleAddCreatorClick = (event: any) => {
 		setAddCreatorAnchorEl(addCreatorAnchorEl ? null : event.currentTarget);
 		setAddCreatorOpen(true);
 	};
 
+	const onSelectedUser = async (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			const selectedUserDetails = selected[0];
+			const contributors: any = selectedUser && selectedUser.length ? selectedUser : [];
+			const isExist =
+				contributors && contributors.length
+					? contributors.find((item: any) => item.employeeId === selectedUser.employeeId)
+					: null;
+			if (!isExist) {
+				setSelectedUser([{ ...selectedUserDetails }]);
+			}
+			setAddCreatorOpen(false);
+			setAddCreatorAnchorEl(null);
+			setCustomStyle(false);
+		}
+	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+	console.log(selectedUser);
+
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
 			<Box className='so-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
 					<Typography variant='h4' className='font-weight-normal'>
@@ -64,9 +99,10 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									addContributorOpen={addCreatorOpen}
 									setAddContributorOpen={setAddCreatorOpen}
 									setAddContributorAnchorEl={setAddCreatorAnchorEl}
-									//isCustomStyle={customStyle}
-									//onSelectedUser={onSelectedUser}
-									//handleSearchUserInputChange={handleSearchUserInputChange}
+									isCustomStyle={customStyle}
+									onSelectedUser={onSelectedUser}
+									handleSearchUserInputChange={handleSearchUserInputChange}
+									currentObjective={{}}
 									popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 									customId={'role-card-src-field'}
 								/>

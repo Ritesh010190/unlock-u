@@ -14,6 +14,7 @@ import { PerspectiveList } from './PerspectiveList';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { Enums } from '../../../../config/enums';
 import { StrategicObjectiveSettingDetails } from './StrategicObjectiveSettingDetails';
+import SoAdminSetting from '../../../../containers/SoAdminSetting';
 
 export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -41,7 +42,7 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 				{t('strategicObjectiveSetting')}
 			</Typography>
 			<MissionVision t={t} loader={loader} setLoader={setLoader} />
-			<StrategicObjectiveSettingDetails t={t} loader={loader} setLoader={setLoader} />
+			<SoAdminSetting />
 			<PerspectiveList t={t} loader={loader} setLoader={setLoader} />
 
 			{deleteModalProps && deleteModalProps.open && (
