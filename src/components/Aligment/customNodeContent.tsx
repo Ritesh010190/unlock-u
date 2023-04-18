@@ -105,7 +105,7 @@ const CustomNodeContent = (props: any) => {
 						<Box className='kr-col1'>
 							<Tooltip arrow title={'Aligned'}>
 								<Typography component={'span'} className={'align-icon'}>
-									{props.data.isAligned && <AlignOKRIcon />}
+									{krData.isAligned && <AlignOKRIcon />}
 								</Typography>
 							</Tooltip>
 							{props.data.type === 2 ? (
@@ -124,8 +124,8 @@ const CustomNodeContent = (props: any) => {
 										) : (
 											<Avatar
 												style={{
-													backgroundColor: getRandomBackgroundColor(krData.backGroundColorCode),
-													color: getRandomColor(krData.colorCode),
+													backgroundColor: getRandomBackgroundColor(null),
+													color: getRandomColor(null),
 												}}
 												className='team-avatar-smaller'
 											>
