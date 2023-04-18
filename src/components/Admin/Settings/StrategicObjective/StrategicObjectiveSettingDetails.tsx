@@ -1,6 +1,7 @@
 import React, { FC, useState } from 'react';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { Box, Chip, FormControlLabel, List, ListItem, Switch, Typography } from '@material-ui/core';
 import { AddIconSvg, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -9,7 +10,8 @@ import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
 import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 
 export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
-	const { t, loader, setLoader } = props;
+	const { loader, setLoader } = props;
+	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 
