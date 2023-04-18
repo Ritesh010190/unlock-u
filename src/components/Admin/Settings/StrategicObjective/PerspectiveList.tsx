@@ -445,7 +445,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 									<List component='ul'>
 										<ListItem
 											className={`perspective-col1 ${
-												record?.isDefault && !record?.isEdit ? 'perspective-edit-col' : ''
+												record?.isEdit && !record?.isNewRecord ? 'perspective-edit-col' : ''
 											}`}
 										>
 											{record?.isEdit ? (
