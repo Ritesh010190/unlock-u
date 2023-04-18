@@ -161,7 +161,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			if (!isCheckinPermission) {
 				setCheckInData([]);
 				setTimeout(() => {
-					setModalOpen(true);
+					if (krListDataStatus === 'success'){
+						setModalOpen(true);
+					}
 				}, 10);
 				showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
@@ -434,8 +436,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const handleCloseModal = () => {
-		setModalOpen(false);
+		setIsCheckinPermission(true);
 		handleGoBack();
+		setModalOpen(false);
 	};
 
 	// const handleTaskChange = (e: any) => {
