@@ -38,6 +38,8 @@
 		@include flex;
 		@include align-items(flex-start);
 		@include justify-content(space-between);
+		.add-perspective-btn {
+		}
 	}
 	.so-setting-switch {
 		padding: 15px 15px 30px;
@@ -258,5 +260,32 @@
 	}
 	.so-setting-card-actions {
 		padding: 0 20px;
+	}
+}
+.align-setting-card {
+	margin: 20px 0;
+	.so-setting-head {
+		padding-bottom: 30px;
+	}
+	.grace-period-notes {
+		padding-top: 5px;
+	}
+}
+.engage-setting-card {
+	margin: 20px 0;
+	.so-setting-head {
+		padding-bottom: 30px;
+	}
+	.cadencs-notes-txt {
+		padding-top: 5px;
+	}
+	.engage-setting-switch {
+		padding: 15px 15px 30px;
+		.MuiFormControlLabel-label {
+			margin-left: 10px;
+		}
+	}
+	.trigger-for-email {
+		@include flex;
 	}
 }

@@ -147,6 +147,8 @@ export const PerspectiveList: FC<any> = (props: any) => {
 	};
 	const deleteSelectBadge = (e: any, item: any) => {
 		e.preventDefault();
+		// Need to show confirmation
+		// This perspective will be visible on strategic objectives where this was already tagged. You can un-tag from the strategic objectives directly if needed. However, for any new Strategic Objective creation, this will not be visible.
 	};
 	const handleTagNameChange = (e: any, item: any) => {
 		e.preventDefault();
@@ -269,6 +271,8 @@ export const PerspectiveList: FC<any> = (props: any) => {
 			sortingText: sortingColumn,
 			order: sortOrder,
 		};
+		// Need to show Confirmation message
+		// Changes made in the name will be updated on all SO's where this perspective is linked
 		getAllPerspectiveList(requestParam);
 		setIsCreateDisabled(false);
 	};
