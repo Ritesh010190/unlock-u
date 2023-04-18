@@ -14,7 +14,11 @@ import {
 } from '@material-ui/core';
 import { SortingIcon, TickIcon } from '../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../config/enums';
-import { getAllPerspective, isPerspectiveVisible } from '../../../../action/strategicObjective';
+import {
+	CreateAdminSOPerspective,
+	getAllPerspective,
+	isPerspectiveVisible,
+} from '../../../../action/strategicObjective';
 import { OKRButton } from '../../../Common/OKRButton';
 import { AddIconSvg, DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../../config/svg/Action';
@@ -92,9 +96,9 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					};
 					getAllPerspectiveList(requestParam);
 				} else {
-					const { messageList } = response.data;
-					const keys = Object.keys(messageList);
-					const messages = keys.map((item) => messageList[item]);
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 					enqueueSnackbar(messages || `Error occurred while updating perspective.`, {
 						variant: 'error',
 						autoHideDuration: 3000,
@@ -104,6 +108,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 			}
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 		}
 	};
 	const sortUserList = (e: any, column: any) => {
@@ -142,7 +147,6 @@ export const PerspectiveList: FC<any> = (props: any) => {
 	};
 	const deleteSelectBadge = (e: any, item: any) => {
 		e.preventDefault();
-		// setModalProps({ open: true, message: '', details: item });
 	};
 	const handleTagNameChange = (e: any, item: any) => {
 		e.preventDefault();
@@ -152,6 +156,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 			const data = { ...rec };
 			if (data?.perspectiveTagId === item?.perspectiveTagId) {
 				data.perspectiveNameTag = value || data?.perspectiveNameTag;
+				data.errorMessage = '';
 			}
 
 			return data;
@@ -184,17 +189,64 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		getAllPerspectiveList(requestParam);
 		setIsCreateDisabled(false);
 	};
-	const handleSaveNewRecClick = (e: any, item: any) => {
-		e.preventDefault();
-		const requestParam = {
-			pageIndex: Enums.ZERO,
-			pageSize: Enums.MAX_USER_SIZE,
-			finder: [],
-			sortingText: sortingColumn,
-			order: sortOrder,
-		};
-		getAllPerspectiveList(requestParam);
-		setIsCreateDisabled(false);
+	const handleSaveNewRecClick = async (e: any, item: any) => {
+		try {
+			setLoader(true);
+			e.preventDefault();
+			if (item?.perspectiveNameTag && item?.perspectiveNameTag.trim()) {
+				const requestPayload = {
+					perspectiveTagId: 0,
+					perspectiveNameTag: item?.perspectiveNameTag || '',
+					isActive: true,
+				};
+				const response: any = await dispatch(CreateAdminSOPerspective(requestPayload));
+
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || `Perspective Tag created successfully.`, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+
+					const requestParam = {
+						pageIndex: Enums.ZERO,
+						pageSize: Enums.MAX_USER_SIZE,
+						finder: [],
+						sortingText: sortingColumn,
+						order: sortOrder,
+					};
+					getAllPerspectiveList(requestParam);
+					setIsCreateDisabled(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || `Error occurred while updating perspective.`, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				setLoader(false);
+			} else {
+				// Need to Show Error Message
+				let list = perspectiveList && perspectiveList.length ? [...perspectiveList] : [];
+				list = [...list]?.map((rec: any) => {
+					const data = { ...rec };
+					if (data?.perspectiveTagId === item?.perspectiveTagId) {
+						data.errorMessage = 'Please enter perspective tag name.';
+					}
+
+					return data;
+				});
+				setPerspectiveList([...list]);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+			setIsCreateDisabled(false);
+		}
 	};
 	const cancelEditTagClick = (e: any, record: any) => {
 		e.preventDefault();

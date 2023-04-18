@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
+// import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { MissionIcon, VisionIcon } from '../../../../config/svg/MyGoalSvg';
 import '../../../../styles/pages/admin/settings/strategicObjective.scss';
@@ -23,8 +23,8 @@ interface MissionVisionInfo {
 	visionDescription: string | '';
 }
 export const MissionVision: React.FC<any> = (props: any) => {
-	const { loader, setLoader } = props;
-	const { t } = useTranslation();
+	const { t, loader, setLoader } = props;
+	// const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const missionVisionStaticInfo = {
