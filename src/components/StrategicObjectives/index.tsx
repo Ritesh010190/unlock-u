@@ -34,6 +34,7 @@ import { extendMoment } from 'moment-range';
 import { SoOkrNotCreated } from './SOListing/SOOkrNotCreated';
 import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 import { updateSo } from '../../action/strategicObjective';
+import { currentDashboardTabForSONotificationRedirection } from '../../action/common';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
@@ -43,6 +44,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { isSoDrawerOpen, soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
+	const { dashboardCurrentTabForSO, dashboardCurrentTabForSORedirectionSoDetailsId } = useSelector(
+		(state: any) => state.commonReducer
+	);
 
 	const startDateValue = new Date();
 	const userDetail: any = getUserDetails();
@@ -115,7 +119,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	}, [soAttributeDetails]);
 	useEffect(() => {
 		if (selectedTimeFrame) {
-			getSoOkrList();
+			getSoOkrList(0, 'direct');
 		} else {
 			setSoList([]);
 		}
@@ -174,7 +178,19 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveListMyTab, objectiveListPeopleTab]);
+	useEffect(() => {
+		if (dashboardCurrentTabForSO && dashboardCurrentTabForSORedirectionSoDetailsId && selectedTimeFrame) {
+			dispatch(currentDashboardTabForSONotificationRedirection(null));
+			getNotificationRedirectionSoDetail();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dashboardCurrentTabForSORedirectionSoDetailsId, selectedTimeFrame]);
 
+	const getNotificationRedirectionSoDetail = () => {
+		const { soDetailsId } = dashboardCurrentTabForSORedirectionSoDetailsId || {};
+		// const ssd = dashboardCurrentTabForSORedirectionSoDetailsId && dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId ? {soTimeframeId : dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId} : {}
+		getSoOkrList(soDetailsId || 0, 'redirect');
+	};
 	const renderAlreadyLinkedObjectiveAndKR = (callType: string, objList: any, krList: any) => {
 		try {
 			let myLinkedObjList: any[] = [];
@@ -874,12 +890,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const getSoOkrList = async () => {
+	const getSoOkrList = async (soDetailId: number, type: string) => {
 		try {
 			setLoader(true);
-			const queryParams = `timeFrameId=${selectedTimeFrame ? selectedTimeFrame?.soTimeframeId : 0}&pageIndex=${
-				Enums.ONE
-			}&pageSize=${Enums.MAX_USER_SIZE}`;
+			const queryParams = `timeFrameId=${
+				type === 'redirect' ? 1 : selectedTimeFrame ? selectedTimeFrame?.soTimeframeId : 0
+			}&pageIndex=${Enums.ONE}&pageSize=${Enums.MAX_USER_SIZE}&soDetailsId=${soDetailId || 0}`;
 			const response: any = await dispatch(getAllSoOkrList(queryParams));
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response.data || {};
@@ -890,13 +906,24 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					isSoProgressVisibilityRights,
 					isSoVisibilityRights,
 				} = entity || 0;
-				setSoList(soResponses && soResponses.length ? soResponses : []);
-				setSoPermission({
-					calculationTechnique: calculationTechnique || 0,
-					isCreatorRights: isCreatorRights || false,
-					isSoProgressVisibilityRights: isSoProgressVisibilityRights || false,
-					isSoVisibilityRights: isSoVisibilityRights || false,
-				});
+				if (type === 'redirect') {
+					if (soResponses && soResponses.length) {
+						clickSOAttributeClick(null, soResponses[0], type);
+					} else {
+						enqueueSnackbar('Error occurred while fetching SO Details', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				} else {
+					setSoList(soResponses && soResponses.length ? soResponses : []);
+					setSoPermission({
+						calculationTechnique: calculationTechnique || 0,
+						isCreatorRights: isCreatorRights || false,
+						isSoProgressVisibilityRights: isSoProgressVisibilityRights || false,
+						isSoVisibilityRights: isSoVisibilityRights || false,
+					});
+				}
 			} else {
 				setSoList([]);
 				setSoPermission({
@@ -948,10 +975,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const handleTimeFrameChange = (timeFrame: any, event: any) => {
 		setSelectedTimeFrame(timeFrame);
 	};
-	const clickSOAttributeClick = (event: any, selectedSODetail: any) => {
+	const clickSOAttributeClick = (event: any, selectedSODetail: any, type?: string | '') => {
 		try {
-			event.preventDefault();
-			event.stopPropagation();
+			if (event) {
+				event.preventDefault();
+				event.stopPropagation();
+			}
 			setShowDrawerLoader(true);
 			getAllPerspectiveList(selectedSODetail);
 			getSOLinkedOKRListDetails(selectedSODetail?.soDetailsId || 0);
@@ -970,6 +999,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			// }
 
 			setSODetailsDrawer({ open: true, type: 'Edit' });
+			if (type === 'redirect') {
+				setTimeout(() => {
+					setSoObjCreateTabSelected(2);
+				}, 2000);
+			}
 		} catch (error) {
 			console.info(error);
 		}
@@ -1048,7 +1082,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				getSoOkrList();
+				getSoOkrList(0, 'direct');
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -1297,7 +1331,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
 									soOkrTimeframeList={soOkrTimeframeList}
 									setSelectedTimeFrame={setSelectedTimeFrame}
-									selectedTimeFrame={selectedTimeFrame}
+									selectedTimeFrame={
+										dashboardCurrentTabForSORedirectionSoDetailsId &&
+										dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId
+											? { soTimeframeId: dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId }
+											: selectedTimeFrame
+									}
 									showPastTimeFrameLink={showPastTimeFrameLink}
 									handleTimeFrameChange={handleTimeFrameChange}
 									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
