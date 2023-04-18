@@ -91,6 +91,18 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setCustomStyle(true);
 		}
 	};
+	const handleChangeSoVisibility = (event: any) => {
+		//
+	};
+	const handleChangeSoVisibilityForUser = (event: any) => {
+		//
+	};
+	const handleChangeSoProgressForUser = (event: any) => {
+		//
+	};
+	const handleChangeSoVisibilityProgressForUser = (event: any) => {
+		//
+	};
 	console.log('StrategicObjectiveSettingDetails ===> ', selectedUser, initialSoSettings);
 
 	return (
@@ -117,7 +129,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 							<Switch
 								name='Set Strategic Objective'
 								checked={initialSoSettings?.isSofeature || false}
-								onChange={(event) => {}}
+								onChange={handleChangeSoVisibility}
 							/>
 						}
 						label={t('setStrategicObjectiveLabel')}
@@ -178,16 +190,19 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 								icon={<NoUnitsIcon />}
 								text={'None'}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event)}
 							/>
 							<OKRButton
 								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
 								icon={<TeamIcon />}
 								text={'All Users'}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event)}
 							/>
 							<OKRButton
 								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
 								icon={<UserIcon />}
 								text={'Specific Users'}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event)}
 							/>
 						</Box>
 					</Box>
@@ -214,6 +229,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<NoUnitsIcon />}
 									text={'Auto Roll-up'}
+									handleClick={(event) => handleChangeSoProgressForUser(event)}
 								/>
 								<OKRButton
 									className={`setting-box ${
@@ -221,6 +237,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'Manual Update'}
+									handleClick={(event) => handleChangeSoProgressForUser(event)}
 								/>
 							</Box>
 						</Box>
@@ -233,6 +250,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={'None'}
+									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event)}
 								/>
 								<OKRButton
 									className={`setting-box  ${
@@ -240,6 +258,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'All Users'}
+									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event)}
 								/>
 							</Box>
 						</Box>
