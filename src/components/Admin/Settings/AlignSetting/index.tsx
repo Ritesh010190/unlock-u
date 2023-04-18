@@ -13,9 +13,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			</Typography>
 			<Box className='align-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
-					<Typography variant='h4' className='font-weight-normal'>
-						{t('alignSettingsLabel')}
-					</Typography>
+					<Box>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('alignSettingsLabel')}
+						</Typography>
+					</Box>
 				</Box>
 			</Box>
 		</>
