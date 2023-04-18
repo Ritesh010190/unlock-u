@@ -1508,5 +1508,6 @@
 	"soTimeFrameDeleteMsg2": "All Strategic Objectives mapped under it will also be deleted.",
 	"timeFrameChange": "Are you sure you want to change timeframe?",
 	"strategicObjectivesSettings": "Strategic Objectives Settings",
+	"startTargetValueBlankMsg":"Current and Target value is blank.",
 	"addedEmployee":"User is already added in the list."
 }
