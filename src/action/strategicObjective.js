@@ -160,11 +160,11 @@ export const isPerspectiveVisible = (payload) => {
 		return isPerspectiveVisibleAPI(payload);
 	};
 };
-export const getAdminSOPerspective = (payload) => {
-	return () => {
-		return getAdminSOPerspectiveAPI(payload);
-	};
-};
+// export const getAdminSOPerspective = (payload) => {
+// 	return () => {
+// 		return getAdminSOPerspectiveAPI(payload);
+// 	};
+// };
 export const CreateAdminSOPerspective = (payload) => {
 	return () => {
 		return CreateAdminSOPerspectiveAPI(payload);
