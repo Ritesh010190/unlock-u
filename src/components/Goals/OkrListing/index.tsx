@@ -187,6 +187,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [editModee, setEditModee] = useState(false);
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
+	const [directReportStateChange, setDirectReportStateChange] = useState<Boolean>(false);
 	const dispatch = useDispatch();
 
 	useEffect(() => {
@@ -2086,6 +2087,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('directReports');
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
+			setDirectReportStateChange(!directReportStateChange);
 		} else if (newValue === 4) {
 			props.updateGoalType('organisation');
 		} else if (newValue === 5) {
@@ -2463,6 +2465,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										userDetail={userDetail}
 										year={year}
 										cycleId={cycleId}
+										directReportStateChange={directReportStateChange}
 										{...props}
 									/>
 								</Box>

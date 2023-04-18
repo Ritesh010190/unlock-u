@@ -603,6 +603,7 @@ export const Request1on1 = (props: any) => {
 					momentDueDate: moment(new Date(rec?.dueDate)),
 					historyDate: rec?.dueDate,
 					history: rec.taskName,
+					historyAssignedBy: rec?.assignedBy,
 				};
 			});
 			let requestedToTasks =
@@ -615,6 +616,7 @@ export const Request1on1 = (props: any) => {
 					momentDueDate: moment(new Date(rec?.dueDate)),
 					historyDate: rec?.dueDate,
 					history: rec.taskName,
+					historyAssignedBy: rec?.assignedBy,
 				};
 			});
 

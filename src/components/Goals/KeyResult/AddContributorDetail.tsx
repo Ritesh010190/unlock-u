@@ -104,6 +104,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				goalObjectiveId: Enums.ZERO,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				startValue: '',
+				targetValue: '',
 			});
 			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
@@ -114,6 +116,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					assignmentTypeId: Enums.TWO,
 					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					startValue: '',
+					targetValue: '',
 				});
 				//Do not set assignment in case of team objective
 			} else {
@@ -125,6 +129,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						//assignmentTypeId: Enums.ONE,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+						startValue: '',
+						targetValue: '',
 					});
 					setAssignmentTypeId(Enums.ONE);
 					setAssignmentTypeId(Enums.TWO);
@@ -134,6 +140,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						...myObj,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+						startValue: '',
+						targetValue: '',
 					});
 				}
 			}
@@ -145,6 +153,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				//assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				startValue: '',
+				targetValue: '',
 			});
 		}
 
@@ -153,6 +163,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			...myObj,
 			metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			startValue: '',
+			targetValue: '',
 		});
 
 		if (okrMasterData) {
@@ -174,6 +186,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...krContributorDetail,
 				//assignmentTypeId: selectedContributorDetails.assignmentTypeId,
 				assignmentTypeId: Enums.TWO,
+				startValue: '',
+				targetValue: '',
 			});
 			setIsWithParentObjective(true);
 		}

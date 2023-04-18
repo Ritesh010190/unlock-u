@@ -23,7 +23,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addCreatorOpen, setAddCreatorOpen] = useState<boolean>(false);
-	const [selectedUser, setSelectedUser] = useState<any>({});
+	const [selectedUser, setSelectedUser] = useState<any>(null);
 
 	useEffect(() => {
 		getSoBaseSettings();
@@ -162,7 +162,6 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									isCustomStyle={customStyle}
 									onSelectedUser={onSelectedUser}
 									handleSearchUserInputChange={handleSearchUserInputChange}
-									currentObjective={{}}
 									popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 									customId={'role-card-src-field'}
 								/>
