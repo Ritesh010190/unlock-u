@@ -124,8 +124,8 @@ const CustomNodeContent = (props: any) => {
 										) : (
 											<Avatar
 												style={{
-													backgroundColor: getRandomBackgroundColor(krData.backGroundColorCode),
-													color: getRandomColor(krData.colorCode),
+													backgroundColor: getRandomBackgroundColor(null),
+													color: getRandomColor(null),
 												}}
 												className='team-avatar-smaller'
 											>
