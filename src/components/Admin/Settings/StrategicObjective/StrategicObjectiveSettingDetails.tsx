@@ -1,7 +1,7 @@
-import React, { FC, useState } from 'react';
+import React, { FC, useState, useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
-import { Box, Chip, FormControlLabel, List, ListItem, Switch, Typography } from '@material-ui/core';
+import { Box, Chip, FormControlLabel, List, ListItem, Switch, Typography, Tooltip, Avatar } from '@material-ui/core';
 import { AddIconSvg, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { NoUnitsIcon, TeamIcon } from '../../../../config/svg/MyGoalSvg';
@@ -9,18 +9,60 @@ import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
 import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../../Common/Loader';
+import { getUserName } from '../../../../config/utils';
+import { getAdminSOSettings } from '../../../../action/strategicObjective';
+import { Enums } from '../../../../config/enums';
 
 export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 
+	const [initialSoSettings, setInitialSoSettings] = useState<any>(null);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addCreatorOpen, setAddCreatorOpen] = useState<boolean>(false);
 	const [selectedUser, setSelectedUser] = useState<any>({});
 
+	useEffect(() => {
+		getSoBaseSettings();
+	}, []);
+
+	const getSoBaseSettings = async () => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getAdminSOSettings());
+
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data || {};
+				const { firstName, lastName, fullName, emailId, imagePath, soCreatorEmployeeId } = entity || {};
+				setInitialSoSettings(entity || null);
+				setSelectedUser([
+					{
+						firstName: firstName || '',
+						lastName: lastName || '',
+						fullName: fullName || '',
+						emailId: emailId || '',
+						imagePath: imagePath || '',
+						employeeId: soCreatorEmployeeId || 0,
+					},
+				]);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while updating perspective.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
 	const handleAddCreatorClick = (event: any) => {
 		setAddCreatorAnchorEl(addCreatorAnchorEl ? null : event.currentTarget);
 		setAddCreatorOpen(true);
@@ -49,7 +91,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setCustomStyle(true);
 		}
 	};
-	console.log(selectedUser);
+	console.log('StrategicObjectiveSettingDetails ===> ', selectedUser, initialSoSettings);
 
 	return (
 		<>
@@ -74,8 +116,8 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='Set Strategic Objective'
-								//disabled={!performanceFormData?.isThreeSixtyEnabled}
-								//checked={}
+								checked={initialSoSettings?.isSofeature || false}
+								onChange={(event) => {}}
 							/>
 						}
 						label={t('setStrategicObjectiveLabel')}
@@ -87,7 +129,23 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 							{t('addCreatorSoLabel')}
 						</Typography>
 						<Box className='creator-info'>
-							<UserCirclePlaceholderIcon />
+							{selectedUser && selectedUser.length ? (
+								<Box className='user-info'>
+									<Box className='user-img'>
+										<Tooltip arrow title={`${selectedUser[0]?.firstName} ${selectedUser[0]?.lastName}`}>
+											{selectedUser[0]?.imagePath && selectedUser[0]?.imagePath.trim() !== '' ? (
+												<Avatar className='avatar-default' src={selectedUser[0].imagePath} />
+											) : selectedUser[0].firstName ? (
+												<Avatar className='avatar-default'>{getUserName(selectedUser[0])}</Avatar>
+											) : (
+												<></>
+											)}
+										</Tooltip>
+									</Box>
+								</Box>
+							) : (
+								<UserCirclePlaceholderIcon />
+							)}
 							<OKRButton
 								id='add-creator'
 								className='add-btn2'
@@ -117,9 +175,21 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 							{t('visibiltySoSettingLabel')}
 						</Typography>
 						<Box className='setting-box-list'>
-							<OKRButton className={`setting-box active`} icon={<NoUnitsIcon />} text={'None'} />
-							<OKRButton className={`setting-box`} icon={<TeamIcon />} text={'All Users'} />
-							<OKRButton className={`setting-box`} icon={<UserIcon />} text={'Specific Users'} />
+							<OKRButton
+								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
+								icon={<NoUnitsIcon />}
+								text={'None'}
+							/>
+							<OKRButton
+								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
+								icon={<TeamIcon />}
+								text={'All Users'}
+							/>
+							<OKRButton
+								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
+								icon={<UserIcon />}
+								text={'Specific Users'}
+							/>
 						</Box>
 					</Box>
 				</Box>
@@ -132,21 +202,27 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 					</Box>
 					<Box className='so-setting-switch'>
 						<FormControlLabel
-							control={
-								<Switch
-									name='Set Strategic Objective'
-									//disabled={!performanceFormData?.isThreeSixtyEnabled}
-									//checked={}
-								/>
-							}
+							control={<Switch name='Set Strategic Objective' disabled={true} checked={true} />}
 							label={t('setProgressLabel')}
 						/>
 					</Box>
 					<Box className='so-setting-card-row'>
 						<Box className='so-setting-card-col so-creator-col'>
 							<Box className='setting-box-list'>
-								<OKRButton className={`setting-box active`} icon={<NoUnitsIcon />} text={'Auto Roll-up'} />
-								<OKRButton className={`setting-box`} icon={<TeamIcon />} text={'Manual Update'} />
+								<OKRButton
+									className={`setting-box ${
+										initialSoSettings?.calculationTechniqueTypeId === Enums.ONE ? 'active' : ''
+									}`}
+									icon={<NoUnitsIcon />}
+									text={'Auto Roll-up'}
+								/>
+								<OKRButton
+									className={`setting-box ${
+										initialSoSettings?.calculationTechniqueTypeId === Enums.TWO ? 'active' : ''
+									}`}
+									icon={<TeamIcon />}
+									text={'Manual Update'}
+								/>
 							</Box>
 						</Box>
 						<Box className='so-setting-card-col'>
@@ -154,8 +230,18 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								{t('visibiltyProgresLabel')}
 							</Typography>
 							<Box className='setting-box-list'>
-								<OKRButton className={`setting-box`} icon={<NoUnitsIcon />} text={'None'} />
-								<OKRButton className={`setting-box active`} icon={<TeamIcon />} text={'All Users'} />
+								<OKRButton
+									className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
+									icon={<NoUnitsIcon />}
+									text={'None'}
+								/>
+								<OKRButton
+									className={`setting-box  ${
+										initialSoSettings?.progressVisibilityTypeId === Enums.TWO ? 'active' : ''
+									}`}
+									icon={<TeamIcon />}
+									text={'All Users'}
+								/>
 							</Box>
 						</Box>
 					</Box>
