@@ -103,6 +103,12 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const handleChangeSoVisibilityProgressForUser = (event: any) => {
 		//
 	};
+	const handleResetSoSettingsForUser = (event: any) => {
+		//
+	};
+	const handleSaveSoSettingsForUser = (event: any) => {
+		//
+	};
 	console.log('StrategicObjectiveSettingDetails ===> ', selectedUser, initialSoSettings);
 
 	return (
@@ -267,8 +273,8 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				<Box className='so-setting-card-actions'>
 					<Box className='so-setting-card-actions-left'></Box>
 					<Box className='so-setting-card-actions-right'>
-						<OKRButton className='btn-link' text={t('resetLabel')} />
-						<OKRButton className='btn-primary' text={t('saveBtn')} />
+						<OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetSoSettingsForUser} />
+						<OKRButton className='btn-primary' text={t('saveBtn')} handleClick={handleSaveSoSettingsForUser} />
 					</Box>
 				</Box>
 			</Box>
