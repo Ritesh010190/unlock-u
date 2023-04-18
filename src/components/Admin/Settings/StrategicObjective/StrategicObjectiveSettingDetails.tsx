@@ -60,12 +60,14 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			)}
 			<Box className='so-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
-					<Typography variant='h4' className='font-weight-normal'>
-						{t('strategicObjectiveLabel')}
-					</Typography>
-					<Typography variant='subtitle2' className='subtitle3'>
-						{t('soSettingSubHead')}
-					</Typography>
+					<Box>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('strategicObjectiveLabel')}
+						</Typography>
+						<Typography variant='subtitle2' className='subtitle3'>
+							{t('soSettingSubHead')}
+						</Typography>
+					</Box>
 				</Box>
 				<Box className='so-setting-switch'>
 					<FormControlLabel

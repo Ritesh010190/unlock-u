@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-// import { MissionIcon, NoUnitsIcon, VisionIcon } from '../../../../config/svg/MyGoalSvg';
 import '../../../../styles/pages/admin/settings/strategicObjective.scss';
-// import CkEditor from '../../../Common/CkEditor/CkEditor';
-// import { OKRButton } from '../../../Common/OKRButton';
-// import { PastCycleIcon, TeamIcon, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
-// import { AddIconSvg, SortingIcon, UserIcon } from '../../../../config/svg/CommonSvgIcon';
-// import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { MissionVision } from './MissionVision';
 import LinearLoader from '../../../Common/Loader';
 import { PerspectiveList } from './PerspectiveList';

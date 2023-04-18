@@ -20,7 +20,7 @@ import {
 	isPerspectiveVisible,
 } from '../../../../action/strategicObjective';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../../config/svg/Action';
 
 export const PerspectiveList: FC<any> = (props: any) => {
@@ -281,15 +281,18 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		<>
 			<Box className='so-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
-					<Typography variant='h4' className='font-weight-normal'>
-						{t('perspectiveSO')}
-					</Typography>
-					<Typography variant='subtitle2' className='subtitle3'>
-						{t('perspectiveSubHead')}
-					</Typography>
+					<Box>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('perspectiveSO')}
+						</Typography>
+						<Typography variant='subtitle2' className='subtitle3'>
+							{t('perspectiveSubHead')}
+						</Typography>
+					</Box>
 					<OKRButton
+						className='btn-link add-perspective-btn'
 						handleClick={(e) => createNewTag(e)}
-						icon={<EditIcon />}
+						icon={<AddIconSvg />}
 						text={'Add Perspective'}
 						title={'Add Perspective'}
 						disabled={isCreateDisabled}
@@ -340,97 +343,106 @@ export const PerspectiveList: FC<any> = (props: any) => {
 
 					{perspectiveList && perspectiveList.length ? (
 						perspectiveList?.map((record: any, index: number) => (
-							<Box
-								className='perspective-listing-content'
-								key={`perspective_${record?.perspectiveTagId}_item_${index}`}
-							>
-								<List component='ul'>
-									<ListItem className='perspective-col1'>
-										{record?.isEdit ? (
-											<>
-												<TextField
-													className='search-text-field'
-													placeholder={'Perspective Name'}
-													fullWidth
-													value={record?.perspectiveNameTag || ''}
-													onChange={(e) => handleTagNameChange(e, record)}
-												/>
-												{!record?.isNewRecord ? (
-													<Box className='accomplish-task-actions'>
-														<OKRButton
-															className='acc-task-cancel-btn'
-															icon={<CancelIcon />}
-															handleClick={(e) => cancelEditTagClick(e, record)}
-														/>
-														<OKRButton
-															className={`acc-task-save-btn`}
-															icon={<TickIcon />}
-															handleClick={(e) => updateEditTagClick(e, record)}
-														/>
-													</Box>
-												) : (
-													<></>
-												)}
-											</>
-										) : (
-											<Typography>{record?.perspectiveNameTag || ''}</Typography>
-										)}
-										{record?.isDefault && !record?.isEdit ? (
-											<Box className='recognize-badge-actions'>
-												<OKRButton
-													handleClick={(e) => editSelectBadge(e, record)}
-													icon={<EditIcon />}
-													title={t('editLabel')}
-												/>
-												<OKRButton
-													handleClick={(e) => deleteSelectBadge(e, record)}
-													icon={<DeleteIcon />}
-													title={t('delete')}
-												/>
-											</Box>
-										) : (
-											<></>
-										)}
-									</ListItem>
-									<ListItem className='perspective-col2'>
-										{record?.isDefault ? (
-											<Box className='perspective-cat-chip'>
-												<Chip label={t('defaultLable')} />
-											</Box>
-										) : (
-											<Box className='perspective-cat-chip'>
-												<Chip label={t('addedByAdmin')} />
-											</Box>
-										)}
-									</ListItem>
-									<ListItem className='perspective-col3'>
-										<Box className='status-switch'>
-											<FormControlLabel
-												label={''}
-												control={
-													<Switch
-														disabled={record?.isEdit || isCreateDisabled}
-														checked={record?.isActive}
-														onChange={(event: any) => handleStatusChangeClick(event, record)}
+							<>
+								<Box
+									className='perspective-listing-content'
+									key={`perspective_${record?.perspectiveTagId}_item_${index}`}
+								>
+									<List component='ul'>
+										<ListItem className={`perspective-col1 ${record?.isEdit ? 'perspective-edit-col' : ''}`}>
+											{record?.isEdit ? (
+												<>
+													<TextField
+														className='perspective-text-field'
+														placeholder={'Perspective Name'}
+														fullWidth
+														value={record?.perspectiveNameTag || ''}
+														onChange={(e) => handleTagNameChange(e, record)}
 													/>
-												}
-											/>
-										</Box>
-									</ListItem>
-								</List>
-								{record?.isNewRecord ? (
-									<List>
+													{!record?.isNewRecord ? (
+														<Box className='edit-perspective-actions'>
+															<OKRButton
+																className='perspective-cancel-btn'
+																icon={<CancelIcon />}
+																handleClick={(e) => cancelEditTagClick(e, record)}
+															/>
+															<OKRButton
+																className={`perspective-save-btn`}
+																icon={<TickIcon />}
+																handleClick={(e) => updateEditTagClick(e, record)}
+															/>
+														</Box>
+													) : (
+														<></>
+													)}
+												</>
+											) : (
+												<Typography>{record?.perspectiveNameTag || ''}</Typography>
+											)}
+											{record?.isDefault && !record?.isEdit ? (
+												<Box className='perspective-listing-actions'>
+													<OKRButton
+														handleClick={(e) => editSelectBadge(e, record)}
+														icon={<EditIcon />}
+														title={t('editLabel')}
+													/>
+													<OKRButton
+														handleClick={(e) => deleteSelectBadge(e, record)}
+														icon={<DeleteIcon />}
+														title={t('delete')}
+													/>
+												</Box>
+											) : (
+												<></>
+											)}
+										</ListItem>
+										<ListItem className='perspective-col2'>
+											{record?.isDefault ? (
+												<Box className='perspective-cat-chip'>
+													<Chip label={t('defaultLable')} />
+												</Box>
+											) : (
+												<Box className='perspective-cat-chip'>
+													<Chip label={t('addedByAdmin')} />
+												</Box>
+											)}
+										</ListItem>
 										<ListItem className='perspective-col3'>
 											<Box className='status-switch'>
-												<OKRButton handleClick={(e) => handleCancelNewRecClick(e, record)} text={'Cancel'} />
-												<OKRButton handleClick={(e) => handleSaveNewRecClick(e, record)} text={'Save'} />
+												<FormControlLabel
+													label={''}
+													control={
+														<Switch
+															disabled={record?.isEdit || isCreateDisabled}
+															checked={record?.isActive}
+															onChange={(event: any) => handleStatusChangeClick(event, record)}
+														/>
+													}
+												/>
 											</Box>
 										</ListItem>
 									</List>
-								) : (
-									<></>
-								)}
-							</Box>
+									{record?.isNewRecord ? (
+										<Box className='so-setting-card-actions'>
+											<Box className='so-setting-card-actions-left'></Box>
+											<Box className='so-setting-card-actions-right'>
+												<OKRButton
+													handleClick={(e) => handleCancelNewRecClick(e, record)}
+													className='btn-link'
+													text={t('cancelBtn')}
+												/>
+												<OKRButton
+													handleClick={(e) => handleSaveNewRecClick(e, record)}
+													className='btn-primary'
+													text={t('addBtn')}
+												/>
+											</Box>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							</>
 						))
 					) : (
 						<></>
