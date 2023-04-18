@@ -379,7 +379,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 											) : (
 												<Typography>{record?.perspectiveNameTag || ''}</Typography>
 											)}
-											{record?.isDefault && !record?.isEdit ? (
+											{!record?.isDefault && !record?.isEdit ? (
 												<Box className='perspective-listing-actions'>
 													<OKRButton
 														handleClick={(e) => editSelectBadge(e, record)}
