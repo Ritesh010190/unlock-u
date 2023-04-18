@@ -13,17 +13,17 @@ import SoAdminSetting from '../../../../containers/SoAdminSetting';
 export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [loader, setLoader] = useState<boolean>(false);
-	const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
+	// const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 
-	const handleCloseModal = async (e: any, type: any) => {
-		if (type === 1) {
-			if (deleteModalProps?.type === 'Perspective') {
-				setDeleteModalProps({ open: false, message: '', details: '', type: '' });
-			}
-		} else {
-			setDeleteModalProps({ open: false, message: '', details: '', type: '' });
-		}
-	};
+	// const handleCloseModal = async (e: any, type: any) => {
+	// 	if (type === 1) {
+	// 		if (deleteModalProps?.type === 'Perspective') {
+	// 			setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+	// 		}
+	// 	} else {
+	// 		setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+	// 	}
+	// };
 
 	return (
 		<>
@@ -39,7 +39,7 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 			<SoAdminSetting />
 			<PerspectiveList t={t} loader={loader} setLoader={setLoader} />
 
-			{deleteModalProps && deleteModalProps.open && (
+			{/* {deleteModalProps && deleteModalProps.open && (
 				<DialogComponent
 					module='confirmation'
 					modalOpen={deleteModalProps.open}
@@ -49,7 +49,7 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 					headingText={deleteModalProps?.message?.msg1 || t('soDeleteMsg1')}
 					subHeading={deleteModalProps?.message?.msg2 || t('soDeleteMsg2')}
 				/>
-			)}
+			)} */}
 		</>
 	);
 };
