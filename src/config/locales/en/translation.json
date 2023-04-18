@@ -1527,5 +1527,6 @@
 	"triggerForEmail":"Trigger for Email",
 	"setDaysLabel":"Set Days",
 	"planningPeriod":"Planning Period",
-	"executionPeriod":"Execution Period"
+	"executionPeriod":"Execution Period",
+	"startTargetValueBlankMsg":"Current and Target value is blank.",
 }
