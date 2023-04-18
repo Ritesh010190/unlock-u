@@ -88,6 +88,7 @@ interface CreateKeyResultProps {
 	editModee?: any;
 	setEditModee?: any;
 	currentCycleId?: any;
+	handleOpenGenerateKrDrawer?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -120,6 +121,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		currentCycleEndDate,
 		dateCycle,
 		setEditModee,
+		handleOpenGenerateKrDrawer,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -513,6 +515,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								icon={<GenerateOKRColorIcon />}
 								title={t('generateKeyResult')}
 								className={'generate-okr-btn'}
+								handleClick={(e) => {
+									//alert('ss');
+									handleOpenGenerateKrDrawer(e);
+								}}
 							/>
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>

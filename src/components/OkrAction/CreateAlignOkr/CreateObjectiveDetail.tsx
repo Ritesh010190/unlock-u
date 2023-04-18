@@ -43,6 +43,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		editModee,
 		setEditModee,
 		currentCycleId,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -585,6 +586,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								krFocus={props.krFocus}
 								editModee={editModee}
 								setEditModee={setEditModee}
+								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 								{...props}
 							/>
 						</Fragment>

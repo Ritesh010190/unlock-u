@@ -1,0 +1,65 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Box, ClickAwayListener, List, ListItem, Popper, Tooltip, Typography } from '@material-ui/core';
+
+import { OKRButton } from '../../../Common/OKRButton';
+import { ReportsTooltipIcon } from '../../../../config/svg/CommonSvgIcon';
+
+export const SelectedParameterTooltip: React.FC<any> = (props) => {
+	const { t } = useTranslation();
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
+	return (
+		<>
+			<Box
+				aria-owns={open ? 'mouse-over-popover' : undefined}
+				aria-haspopup='true'
+				onClick={handleOpen}
+				//onMouseLeave={handleClose}
+				component={'span'}
+				className='filter-info-box'
+			>
+				<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
+				<Popper
+					className={'role-description-popup report-header-tooltip'}
+					open={open}
+					anchorEl={anchorEl}
+					transition
+					placement={'bottom-start'}
+				>
+					<ClickAwayListener onClickAway={handleClose}>
+						<Box className='textarea-expand generate-okr-filter-selected'>
+							<List component='div' disablePadding>
+								<ListItem component='div'>
+									<Typography variant='h5'>{t('strategicObjLabel')}: </Typography>
+									<Typography variant='body1'>CFR Redirectin NON Contributor Case</Typography>
+								</ListItem>
+								<ListItem component='div'>
+									<Typography variant='h5'>{t('designationText')}: </Typography>
+									<Typography variant='body1'>Software Developer</Typography>
+								</ListItem>
+								<ListItem component='div'>
+									<Typography variant='h5'>{t('departmentLabel')}: </Typography>
+									<Typography variant='body1'>Software</Typography>
+								</ListItem>
+								<ListItem component='div'>
+									<Typography variant='h5'>{t('industryLabel')}: </Typography>
+									<Typography variant='body1'>Team</Typography>
+								</ListItem>
+							</List>
+						</Box>
+					</ClickAwayListener>
+				</Popper>
+			</Box>
+		</>
+	);
+};

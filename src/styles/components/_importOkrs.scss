@@ -351,6 +351,9 @@
 }
 /**generate okr tabpanel css start here**/
 .generate-okr-tabpanel {
+	.okr-oval-tabs {
+		padding-top: 0px;
+	}
 	.okr-tab-button {
 		padding: 0 3.75em 1.25em;
 		.MuiTab-root.Mui-selected {
@@ -361,29 +364,95 @@
 			}
 		}
 	}
+	/** search head css start here**/
 	.generate-okr-src-head {
+		.search-action-field {
+			.MuiInputBase-root {
+				&.MuiInputBase-adornedStart {
+					padding: 0 0 0 10px;
+					@include align-items(flex-start);
+					.MuiInputAdornment-positionStart {
+						margin-top: 19px;
+						margin-left: 0px;
+					}
+					.MuiInputBase-input {
+						padding: 0.69em 0.69em 0.69em 0;
+					}
+				}
+			}
+		}
 		.generate-okr-action {
 			text-align: right;
 		}
 		.okr-team-dropdown {
 			&.dropdown-list-item {
 				max-width: 100%;
+				min-width: 25%;
 				.team-dropdown {
+					min-width: 400px;
+					padding-top: 0px;
+					top: 42px;
+					overflow: hidden;
 					.team-dropdown-inner {
 						@include border-radius(0 0 6px 6px);
 						overflow: hidden;
 					}
 				}
 			}
+			&.active {
+				.dropdown-button {
+					border-color: $color-primary1;
+					@include border-radius(6px);
+					z-index: initial;
+					@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
+				}
+			}
+		}
+		.advanced-src {
+			margin: 5px 0 0;
+			.drawer-input-field-col4 {
+				padding: 0px;
+			}
+			.toggle-wrap-field {
+				margin-top: 15px;
+			}
 		}
 	}
+	/** generate okr css start here**/
 	.generate-okr-list {
-		padding: 0 3.75em;
 		.generate-okr-row {
-			margin-bottom: 24px;
+			padding: 24px 3.75em 10px;
+			//margin-bottom: 24px;
+			&:nth-child(odd) {
+				background: $color-bg-form;
+			}
+			&:nth-child(even) {
+				background: $color-white;
+			}
 		}
 		.generate-section-head {
 			margin-bottom: 14px;
+			.user-info {
+				.filter-info-box {
+					margin-left: 10px;
+				}
+				.info-icon {
+					padding: 3px 0;
+					background: none;
+					margin-top: -2px;
+					margin-left: 0px;
+					svg {
+						width: 16px;
+						height: 16px;
+						path {
+							fill: $color-primary1;
+						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+			}
 			.MuiAvatar-root.recommended-default {
 				background: $color-border-tile;
 				svg {
@@ -408,6 +477,7 @@
 			}
 		}
 		.import-okr-list {
+			background: $color-white;
 			.import-okr-actions {
 				margin-left: 0px;
 			}
@@ -458,5 +528,32 @@
 				}
 			}
 		}
+		&.generate-kr-list {
+			.import-okr-list {
+				padding: 0px;
+				box-shadow: none;
+			}
+		}
 	}
+}
+
+.generate-okr-filter-selected {
+	.MuiList-root {
+		padding: 0px;
+		.MuiListItem-root {
+			padding: 0px;
+			margin-bottom: 6px;
+			display: block;
+			.MuiTypography-h5 {
+				//color: $color-secondary1;
+			}
+			.MuiTypography-body1 {
+				font-size: $font-size-h5;
+				margin-left: 0px;
+			}
+		}
+	}
+}
+.generate-okr-loader {
+	text-align: center;
 }

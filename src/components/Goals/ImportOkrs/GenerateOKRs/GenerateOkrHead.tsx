@@ -1,108 +1,29 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, FormLabel, InputAdornment, TextField } from '@material-ui/core';
-import { NameIcon } from '../../../../config/svg/formElementIcons';
-import { SearchIcon, StrategicObjIcon } from '../../../../config/svg/CommonSvg';
+import { Box, Collapse, FormLabel, InputAdornment, TextField, Tooltip } from '@material-ui/core';
+import { TeamsIcon } from '../../../../config/svg/formElementIcons';
+import {
+	AddIconSvg,
+	DashIcon,
+	DepartmentIcon,
+	DesignationIcon,
+	SearchIcon,
+	StrategicObjIcon,
+} from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { SODropdown } from './SODropdown';
 
 export const GenerateOkrHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-
+	const [collapse, setCollapse] = useState<boolean>(true);
+	const handleToggle = (e: any) => {
+		setCollapse(!collapse);
+	};
 	return (
 		<>
 			<Box className='generate-okr-src-head'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					<Box className='drawer-form-fields-group'>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<TextField
-								id='firstName'
-								className='field-col2 helperText-bottom'
-								label={
-									<>
-										<NameIcon />
-										{t('designationText')}
-									</>
-								}
-								placeholder={t('designationText')}
-								//value={}
-								name={t('designationText')}
-								//error={''}
-								// helperText={
-								// 	<>
-								// 		<ErrorIcon />
-								// 	</>
-								// }
-								onChange={(e: any) => {
-									e.preventDefault();
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('designationText'), disableUnderline: true }}
-							/>
-							<TextField
-								id='firstName'
-								className='field-col2 helperText-bottom'
-								label={
-									<>
-										<NameIcon />
-										{t('departmentLabel')}
-									</>
-								}
-								placeholder={t('departmentLabel')}
-								//value={}
-								name={t('departmentLabel')}
-								//error={''}
-								// helperText={
-								// 	<>
-								// 		<ErrorIcon />
-								// 	</>
-								// }
-								onChange={(e: any) => {
-									e.preventDefault();
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('departmentLabel'), disableUnderline: true }}
-							/>
-						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<TextField
-								id='firstName'
-								className='field-col2 helperText-bottom'
-								label={
-									<>
-										<NameIcon />
-										{t('industryLabel')}
-									</>
-								}
-								placeholder={t('industryLabel')}
-								//value={}
-								name={t('industryLabel')}
-								//error={''}
-								// helperText={
-								// 	<>
-								// 		<ErrorIcon />
-								// 	</>
-								// }
-								onChange={(e: any) => {
-									e.preventDefault();
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('industryLabel'), disableUnderline: true }}
-							/>
-							<Box className='field-col2 helperText-bottom'>
-								<FormLabel id='set-a-duration' component='legend'>
-									<StrategicObjIcon />
-									{t('strategicObjLabel')}
-								</FormLabel>
-								<SODropdown {...props} />
-							</Box>
-						</Box>
 						<Box className='drawer-input-field'>
 							<Box className='search-action-field'>
 								<TextField
@@ -110,6 +31,8 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 									id='src-field-okr'
 									placeholder={t('Eg. Improve annual fiscal and business planning')}
 									fullWidth
+									multiline
+									maxRows={3}
 									//onChange={(e) => handleInputThrottled(e.target.value, currentCycleSelection)}
 									//value={searchText}
 									//onClick={(e) => checkSelection(e, currentCycleSelection)}
@@ -122,9 +45,113 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 									}}
 								/>
 							</Box>
+							<Box className='advanced-src'>
+								<OKRButton
+									className='btn-toggle'
+									text={t('Advanced Search')}
+									icon={collapse ? <DashIcon /> : <AddIconSvg />}
+									handleClick={(e) => handleToggle(e)}
+								/>
+								<Collapse in={collapse} className='toggle-wrap-field '>
+									<Box className='drawer-input-field drawer-input-field-col4'>
+										<Box className='field-col2 helperText-bottom'>
+											<FormLabel id='set-a-duration' component='legend'>
+												<StrategicObjIcon />
+												{t('strategicObjLabel')}
+											</FormLabel>
+											<SODropdown {...props} />
+										</Box>
+										<Tooltip arrow title={'Full Text'}>
+											<TextField
+												id='firstName'
+												className='field-col2 helperText-bottom'
+												label={
+													<>
+														<DesignationIcon />
+														{t('designationText')}
+													</>
+												}
+												placeholder={t('designationText')}
+												//value={}
+												name={t('designationText')}
+												//error={''}
+												// helperText={
+												// 	<>
+												// 		<ErrorIcon />
+												// 	</>
+												// }
+												onChange={(e: any) => {
+													e.preventDefault();
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('designationText'), disableUnderline: true }}
+											/>
+										</Tooltip>
+										<Tooltip arrow title={'Full Text'}>
+											<TextField
+												id='firstName'
+												className='field-col2 helperText-bottom'
+												label={
+													<>
+														<DepartmentIcon />
+														{t('departmentLabel')}
+													</>
+												}
+												placeholder={t('departmentLabel')}
+												//value={}
+												name={t('departmentLabel')}
+												//error={''}
+												// helperText={
+												// 	<>
+												// 		<ErrorIcon />
+												// 	</>
+												// }
+												onChange={(e: any) => {
+													e.preventDefault();
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('departmentLabel'), disableUnderline: true }}
+											/>
+										</Tooltip>
+										<Tooltip arrow title={'Full Text'}>
+											<TextField
+												id='firstName'
+												className='field-col2 helperText-bottom'
+												label={
+													<>
+														<TeamsIcon />
+														{t('industryLabel')}
+													</>
+												}
+												placeholder={t('industryLabel')}
+												//value={}
+												name={t('industryLabel')}
+												//error={''}
+												// helperText={
+												// 	<>
+												// 		<ErrorIcon />
+												// 	</>
+												// }
+												onChange={(e: any) => {
+													e.preventDefault();
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('industryLabel'), disableUnderline: true }}
+											/>
+										</Tooltip>
+									</Box>
+								</Collapse>
+							</Box>
 						</Box>
+
 						<Box className='drawer-input-field generate-okr-action'>
-							<OKRButton className={'btn-link'} text={t('cancelBtn')} id='cancel-btn' />
+							{/* <OKRButton className={'btn-link'} text={t('cancelBtn')} id='cancel-btn' /> */}
 							<OKRButton className='btn-primary' text={t('generateOKRs')} id='generate-btn' />
 						</Box>
 					</Box>

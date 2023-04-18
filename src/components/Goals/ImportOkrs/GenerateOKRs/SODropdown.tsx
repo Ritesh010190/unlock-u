@@ -22,10 +22,11 @@ export const SODropdown: React.FC<any> = (props: any) => {
 	return (
 		<Box className={`okr-team-dropdown dropdown-list-item ${open ? 'active' : ''} `}>
 			<OKRButton
-				className={'dropdown-button'}
+				className={'dropdown-button placeholder-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={'Select Strategic Objectives'}
+				text={'--Select--'}
+				title={'Full text'}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>

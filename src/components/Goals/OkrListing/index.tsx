@@ -52,6 +52,7 @@ import { StrategicObjectives } from '../../StrategicObjectives';
 import { currentDashboardTabForSO } from '../../../action/common';
 import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
+import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -186,6 +187,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
+	const [openGenerateKrDrawer, setOpenGenerateKrDrawer] = useState<any>(false);
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
 	const dispatch = useDispatch();
 
@@ -1108,7 +1110,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleOpenImportDrawer = (event: any) => {
 		setOpenImportDrawer(true);
 	};
-
+	const handleOpenGenerateKrDrawer = (event: any) => {
+		setOpenGenerateKrDrawer(true);
+	};
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
@@ -2402,6 +2406,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}
 								setEditModee={setEditModee}
+								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 							/>
 						</>
 					)}
@@ -2524,6 +2529,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					feedbackObj={feedback}
 					{...{ ...props, type: feedback.goalType }}
 				/>
+			)}
+			{openGenerateKrDrawer && (
+				<GenerateKrDrawer {...props} open={openGenerateKrDrawer} setOpenGenerateKrDrawer={setOpenGenerateKrDrawer} />
 			)}
 		</Fragment>
 	);

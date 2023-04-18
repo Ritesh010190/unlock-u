@@ -455,6 +455,18 @@ body {
 				}
 			}
 		}
+		&.drawer-input-field-col4 {
+			@include flex;
+
+			.field-col2 {
+				width: auto;
+				flex: 1;
+				margin-right: 10px;
+				&:last-child {
+					margin-right: 0px;
+				}
+			}
+		}
 		&.drawer-field-col1-bigsize {
 			@include flex;
 			@include justify-content(space-between);

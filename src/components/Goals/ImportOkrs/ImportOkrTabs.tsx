@@ -34,13 +34,12 @@ function a11yProps(index: number) {
 }
 
 export const ImportOkrTabs: React.FC<any> = (props) => {
-	const { t, handleTabChange = {}, tabSelected = 3 } = props;
+	const { t, handleTabChange = {}, tabSelected = 2 } = props;
 	return (
-		<Tabs className='okr-tab-button' value={tabSelected} onChange={handleTabChange} aria-label='Import OKR Tabs'>
-			<Tab icon={<GenerateOKRIcon />} label={t('generateOKRs')} value={0} {...a11yProps(0)} />
-			<Tab icon={<ImportMyOkrsIcon />} label={t('myOkrsLabel')} value={1} {...a11yProps(1)} />
-			<Tab icon={<SearchPeopleIcon />} label={t('peopleSearchLevel')} value={2} {...a11yProps(2)} />
-			<Tab icon={<OkrLibraryIcon />} label={t('okrLibraryLevel')} value={3} {...a11yProps(3)} />
+		<Tabs className='okr-oval-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Import OKR Tabs'>
+			<Tab icon={<ImportMyOkrsIcon />} label={t('myOkrsLabel')} value={0} {...a11yProps(0)} />
+			<Tab icon={<SearchPeopleIcon />} label={t('peopleSearchLevel')} value={1} {...a11yProps(1)} />
+			<Tab icon={<OkrLibraryIcon />} label={t('okrLibraryLevel')} value={2} {...a11yProps(2)} />
 		</Tabs>
 	);
 };
