@@ -105,7 +105,7 @@ const CustomNodeContent = (props: any) => {
 						<Box className='kr-col1'>
 							<Tooltip arrow title={'Aligned'}>
 								<Typography component={'span'} className={'align-icon'}>
-									{props.data.isAligned && <AlignOKRIcon />}
+									{krData.isAligned && <AlignOKRIcon />}
 								</Typography>
 							</Tooltip>
 							{props.data.type === 2 ? (

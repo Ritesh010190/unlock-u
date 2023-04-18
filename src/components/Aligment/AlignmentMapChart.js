@@ -234,8 +234,7 @@ const AlignmentMapChart = (props) => {
 				rootMargin: 10,
 				rootOtherMargin: 10,
 			});
-		}
-	};
+		}	};
 
 	const toggleVirtualLink = (nodeData) => {
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeData.id) : [];
