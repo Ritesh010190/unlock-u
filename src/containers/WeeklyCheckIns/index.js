@@ -80,6 +80,7 @@ import {
 	getCheckInSettingList,
 	saveCheckInSettingList,
 	deleteCheckInSettingList,
+	getCheckInAlreadyAdded,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -403,6 +404,7 @@ const mapDispatchToProps = (dispatch) =>
 			getCheckInSettingList,
 			saveCheckInSettingList,
 			deleteCheckInSettingList,
+			getCheckInAlreadyAdded,
 		},
 		dispatch
 	);

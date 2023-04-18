@@ -116,6 +116,7 @@ import {
 	GET_ALL_ALIGNMENT_LIST,
 	GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST,
 	DELETE_CHECKINDATA,
+	CHECKINALREADY_ADDED,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -215,6 +216,7 @@ export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VI
 export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}?${data}`, data);
 export const saveSettingCheckInAPI = (data) => postRequest(`${SAVECHECKINDATA}`, data);
 export const deleteSettingCheckInAPI = (data) => deleteRequest(`${DELETE_CHECKINDATA}?${data}`, data);
+export const checkinAlreadyAdded = (data) => getRequest(`${CHECKINALREADY_ADDED}?${data}`, data);
 
 
 //Confidence

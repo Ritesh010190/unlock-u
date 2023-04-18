@@ -43,6 +43,7 @@ export const CreateCommentForm = (props: any) => {
 	useEffect(() => {
 		if (props.commentsData && props.commentsData.commentDetailsId) {
 			setPostText(props.commentsData.comments);
+			setShowEditor(true);
 		}
 	}, [props.commentsData]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {

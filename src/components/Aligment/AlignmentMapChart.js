@@ -195,6 +195,7 @@ const AlignmentMapChart = (props) => {
 				.rootMargin(treeData.rootMargin)
 				.rootOtherMargin(treeData.rootOtherMargin)
 				.compactMarginBetween((d) => 50)
+				.firstDraw(treeData.screenLevel !== 2)
 				.nodeContent((d) => {
 					return (
 						<CustomNodeContent
@@ -213,26 +214,27 @@ const AlignmentMapChart = (props) => {
 		}
 	};
 	const toggleDetailsCard = (nodeId) => {
-		const data = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
-		const copy = data.map((item) => ({ ...item }));
-		let treeData = [];
-		if (data.length > 0) {
-			treeData = Object.assign([], [...copy]);
-			treeData[0].parentId = '';
-			treeData[0].type = 2;
-		}
-		//chart.data(treeData).updateNodesState().setCentered(treeData[0].id);;
-		setTreeData({
-			data: treeData,
-			expand: false,
-			activeNodeId: treeData.length > 0 ? treeData[0].id : 0,
-			nodeId: 0,
-			screenLevel: 2,
-			treeType: 'top',
-			rootMargin: 10,
-			rootOtherMargin: 10,
-		});
-	};
+		if (treeData.screenLevel === 1) {
+			const data = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
+			const copy = data.map((item) => ({ ...item }));
+			let treeData1 = [];
+			if (data.length > 0) {
+				treeData1 = Object.assign([], [...copy]);
+				treeData1[0].parentId = '';
+				treeData1[0].type = 2;
+			}
+			//chart.data(treeData).updateNodesState().setCentered(treeData[0].id);;
+			setTreeData({
+				data: treeData1,
+				expand: false,
+				activeNodeId: treeData1.length > 0 ? treeData1[0].id : 0,
+				nodeId: 0,
+				screenLevel: 2,
+				treeType: 'top',
+				rootMargin: 10,
+				rootOtherMargin: 10,
+			});
+		}	};
 
 	const toggleVirtualLink = (nodeData) => {
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeData.id) : [];
@@ -265,6 +267,7 @@ const AlignmentMapChart = (props) => {
 	};
 
 	const toggleKrDetailsCard = (nodeId, kr, nodeData) => {
+		setVirtualLink(false);
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
 		const data1 = dataKr.map((item) => ({ ...item }));
 		if (data1.length > 0 && nodeData.type === 2) {
@@ -274,7 +277,7 @@ const AlignmentMapChart = (props) => {
 			if (kr.parent.parentChildContributors && kr.parent.parentChildContributors.length > 0) {
 				data.tileType = 3;
 				data.okrViewKeyResults = kr.parent.parentChildContributors.map((item) => {
-					return { ...item, id: 'parent_' + item.goalKeyId+'_cont' };
+					return { ...item, id: 'parent_' + item.goalKeyId + '_cont' };
 				});
 				if (kr.parent.parentChildContributors.length === 0) {
 					data.isNoParent = true;
@@ -306,7 +309,7 @@ const AlignmentMapChart = (props) => {
 				setTreeData({
 					data: newChartData,
 					expand: false,
-					nodeId: 0, //treeD.id,
+					nodeId: treeD.id,
 					activeNodeId: treeD.id,
 					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
@@ -336,7 +339,7 @@ const AlignmentMapChart = (props) => {
 				setTreeData({
 					data: newChartData,
 					expand: true,
-					nodeId: 0, //treeD.id,
+					nodeId: treeD.id,
 					activeNodeId: treeD.id,
 					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
@@ -422,7 +425,7 @@ const AlignmentMapChart = (props) => {
 					setTreeData({
 						...treeData,
 						data: newChartData,
-						nodeId: 0, // newChartData[existingChartData.length - 1].id,
+						nodeId: newChartData[1].id,
 						activeKrId: newActiveIds, // check here
 						rootMargin: 10,
 						rootOtherMargin: 100,
@@ -534,6 +537,7 @@ const AlignmentMapChart = (props) => {
 									handleClick={(e) => {
 										loadTeamData({ teamId: 0 });
 										setSearchSelectedUser({});
+										setTabValue(0);
 									}}
 									icon={<CancelIcon />}
 									title={t('backYourMap')}
@@ -592,35 +596,45 @@ const AlignmentMapChart = (props) => {
 										checkedIcon={<CheckedIcon />}
 										id={'is-virtual-link'}
 										disabled={treeData.screenLevel === 1}
+										checked={virtualLink}
 										onChange={(e) => {
 											let isChecked = e.target.checked ? true : false;
 											setVirtualLink(isChecked);
 											if (isChecked) {
+												let tData = treeData.data.filter((item) => item.type === 2);
+												if (tData.length > 0) {
+													tData[0].parentId = '';
+												}
+												console.log('tData1', tData);
 												setTreeData({
 													...treeData,
+													data: [...tData],
 													isVirtual: isChecked,
+													activeKrId: [],
 												});
 											} else {
 												let tData = [];
 												if (treeData.data.length === 1) {
 													tData = treeData.data.map((item) => ({ ...item }));
-
 													setTreeData({
 														...treeData,
 														data: [...tData],
 														isVirtual: isChecked,
+														activeKrId: [],
 													});
 												} else {
 													tData = treeData.data.filter((item) => item.type === 2);
 													if (tData.length > 0) {
 														tData[0].parentId = '';
 													}
+													console.log('tData', tData);
 													setTreeData({
 														...treeData,
 														data: [...tData],
 														isVirtual: isChecked,
 														rootMargin: 400,
 														rootOtherMargin: 100,
+														activeKrId: [],
 													});
 												}
 											}

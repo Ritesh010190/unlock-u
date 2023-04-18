@@ -275,7 +275,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 								{checkinSettingList && checkinSettingList.length > 0 ? (
 									<Box className={'users-listing users-listing-three-col'}>
 										<Box className='userCount'>
-											<Typography variant='subtitle2'>{`(${paggingInfo.totalRecords}/${
+											<Typography variant='subtitle2'>{`(${nominatedUser.nomineeApproveCount}/${
 												paggingInfo.totalRecords + selectedUserList.length
 											} ${t('assessed')})`}</Typography>
 										</Box>

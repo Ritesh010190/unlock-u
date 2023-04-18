@@ -292,6 +292,7 @@ export const DASHBOARD_CHECKIN_DETAILS = `${okrCheckins}/checkIn/DashboardCheckI
 export const CHECKINSETTINGLIST = `${okrCheckins}/checkIn/employeecheckinvisible`;
 export const SAVECHECKINDATA = `${okrCheckins}/checkIn/addemployeecheckin`;
 export const DELETE_CHECKINDATA = `${okrCheckins}/checkIn/employeecheckinvisible`;
+export const CHECKINALREADY_ADDED = `${okrCheckins}/checkIn/isaddedemployeecheckin`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;

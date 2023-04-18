@@ -20,10 +20,20 @@ import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
+import { useSnackbar } from 'notistack';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
-	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData, deleteCheckin, selectedTab, setSelectedTab } = props;
+	const {
+		checkinSettingList,
+		setCheckinSettingList,
+		pagingInfo,
+		checkinSettingData,
+		deleteCheckin,
+		selectedTab,
+		setSelectedTab,
+	} = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
@@ -44,10 +54,37 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		}
 	};
 
-	const onSelectedUser = async (selected: any) => {
-		selected[0].isNew = true;
-		setCheckinSettingList([...checkinSettingList, selected[0]]);
+	const onSelectedUser = async (user: any) => {
 		setAddUserOpen(false);
+		setAddUserAnchorEl(null);
+		setCustomStyle(false);
+		const index = checkinSettingList.findIndex((item: any) => item.employeeId === user[0].employeeId);
+		if (index > -1) {
+			enqueueSnackbar(t('addedEmployee'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+			return;
+		} else {
+			const response: any = await props.getCheckInAlreadyAdded(`empId=${user[0].employeeId}`);
+			if (Boolean(response) && response.data.status === 200) {
+				if (!response.data.entity.isAdded) {
+					enqueueSnackbar(response.data.messageList.message, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				} else {
+					user[0].isNew = true;
+					setCheckinSettingList([...checkinSettingList, user[0]]);
+					setAddUserOpen(false);
+				}
+			} else {
+				enqueueSnackbar(t('someErrorOccurred'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		}
 	};
 
 	const handleDeleteCheckin = (handleDeleteCheckin: any) => {
@@ -116,21 +153,22 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 
-						{addUserOpen && (
-							<SearchUserPopover
-								{...props}
-								addContributorAnchorEl={addUserAnchorEl}
-								addContributorOpen={addUserOpen}
-								setAddContributorOpen={setAddUserOpen}
-								setAddContributorAnchorEl={setAddUserAnchorEl}
-								isCustomStyle={customStyle}
-								onSelectedUser={onSelectedUser}
-								handleSearchUserInputChange={handleSearchUserInputChange}
-								addUserInRole={true} //Flag to role only
-								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
-								customId={'role-card-src-field'}
-							/>
-						)}
+						<SearchUserPopover
+							{...props}
+							popperAddClassName={'search-add-contributor-popup user-quick-search-popover check-ins-quick-search'}
+							addContributorAnchorEl={addUserAnchorEl}
+							addContributorOpen={addUserOpen}
+							setAddContributorOpen={(isopen:any) => {
+								setAddUserOpen(isopen);
+								setCustomStyle(false);
+							}}
+							setAddContributorAnchorEl={setAddUserAnchorEl}
+							isCustomStyle={customStyle}
+							setCustomStyle={setCustomStyle}
+							onSelectedUser={onSelectedUser}
+							handleSearchUserInputChange={handleSearchUserInputChange}
+							customId={'checkins-card-src-field'}
+						/>
 					</Box>
 				</Box>
 			</Box>
@@ -144,18 +182,14 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							<ListItem className='user-col1'>
 								<Typography variant='body2' className={`sort-title  asc`} id={'name-sort'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>
-											{t('nameLabel')} 
-										</span>
+										<span className='txt-wrap'>{t('nameLabel')}</span>
 									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
 								<Typography variant='body2' className={`sort-title asc`} id={'emailid-sort'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>
-											{t('emailLabel')} 
-										</span>
+										<span className='txt-wrap'>{t('emailLabel')}</span>
 									</span>
 								</Typography>
 							</ListItem>
@@ -186,7 +220,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 														{item.firstName} {item.lastName}
 													</Typography>
 
-													{index === 0 && (
+													{item.isReportingManger && (
 														<Box className='owner-tag'>
 															<span className='owner-chip'>{t('reportingManager')}</span>
 														</Box>

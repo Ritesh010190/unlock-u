@@ -48,7 +48,7 @@ export const SoCreate: React.FC<any> = (props: any) => {
 					}
 					disabled={checkAttributesValidation('save') || !disableLinkOkr}
 					value={2}
-					{...a11yProps(1)}
+					{...a11yProps(2)}
 				/>
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
