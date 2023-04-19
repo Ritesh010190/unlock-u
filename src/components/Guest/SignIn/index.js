@@ -184,9 +184,11 @@ export default function Login(props) {
 									//avoid multiple calls
 									const isAuthUserValidate = resp.data.entity.isSSO;
 									//const isAuthUserValidate = true ;
-									setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+									if (!resp.data.entity.isSSO) {
+										setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+										setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
+									}
 									setLocalStorageItem('TenantId', resp.data.entity.tenant);
-									setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
 									setLocalStorageItem('isSSO', resp.data.entity.isSSO);
 									setLocalStorageItem('subDomain', resp.data.entity.subDomain);
 									setLocalStorageItem('isResetLink', emailID);
@@ -292,10 +294,11 @@ export default function Login(props) {
 						if (resp.data.isSuccess) {
 							//avoid multiple calls
 							console.log('resp=>', resp);
-							setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+							if (!resp.data.entity.isSSO) {
+								setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+								setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
+							}
 							setLocalStorageItem('TenantId', resp.data.entity.tenant);
-							setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
-
 							setLocalStorageItem('isSSO', resp.data.entity.isSSO);
 							setLocalStorageItem('subDomain', resp.data.entity.subDomain);
 
