@@ -143,6 +143,12 @@
 				width: 25%;
 			}
 		}
+		&.no-self-report {
+			.box-rectangle-info {
+				max-width: 50%;
+				width: 50%;
+			}
+		}
 	}
 	.box-rectangle-info {
 		@include flex-item(1 1);

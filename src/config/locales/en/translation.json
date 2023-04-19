@@ -1509,5 +1509,7 @@
 	"timeFrameChange": "Are you sure you want to change timeframe?",
 	"strategicObjectivesSettings": "Strategic Objectives Settings",
 	"startTargetValueBlankMsg":"Current and Target value is blank.",
-	"addedEmployee":"User is already added in the list."
+	"addedEmployee":"User is already added in the list.",
+	"ownerStartLabel":"owner start",
+	"ownerTargetLabel":"owner target"
 }
