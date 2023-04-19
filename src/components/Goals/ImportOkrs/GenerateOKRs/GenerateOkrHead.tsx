@@ -14,6 +14,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { SODropdown } from './SODropdown';
 
 export const GenerateOkrHead: React.FC<any> = (props) => {
+	const { type } = props;
 	const { t } = useTranslation();
 	const [collapse, setCollapse] = useState<boolean>(true);
 	const handleToggle = (e: any) => {
@@ -152,7 +153,11 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 
 						<Box className='drawer-input-field generate-okr-action'>
 							{/* <OKRButton className={'btn-link'} text={t('cancelBtn')} id='cancel-btn' /> */}
-							<OKRButton className='btn-primary' text={t('generateOKRs')} id='generate-btn' />
+							<OKRButton
+								className='btn-primary'
+								text={type === 'kr' ? t('generateKRs') : t('generateOKRs')}
+								id='generate-btn'
+							/>
 						</Box>
 					</Box>
 				</form>

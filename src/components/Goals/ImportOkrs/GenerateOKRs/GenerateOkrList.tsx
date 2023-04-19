@@ -34,7 +34,9 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 						</Box>
 						<Box className='user-info-details'>
 							<Typography variant='body2'>
-								<span>Outcome-driven leadership method</span>
+								<Tooltip title={'Full Text'} arrow>
+									<span>Outcome-driven leadership method</span>
+								</Tooltip>
 								<SelectedParameterTooltip {...props} />
 							</Typography>
 						</Box>

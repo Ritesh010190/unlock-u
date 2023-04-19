@@ -40,6 +40,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		enqueueSnackbar,
 		setNewKeyList,
 		selectedCycleDetails,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
@@ -78,6 +79,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 								icon={<GenerateOKRColorIcon />}
 								title={t('generateKeyResult')}
 								className={'generate-okr-btn'}
+								handleClick={(e) => handleOpenGenerateKrDrawer(e)}
 							/>
 							<Box className='my-obj-listing-inner'>
 								<List component='ul'>

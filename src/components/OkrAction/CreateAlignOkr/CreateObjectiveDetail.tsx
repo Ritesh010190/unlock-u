@@ -295,7 +295,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
 				/> */}
 				<Box className='create-obj'>
-					<OKRButton icon={<GenerateOKRColorIcon />} title={t('generateOkrs')} className={'generate-okr-btn'} />
+					<OKRButton icon={<GenerateOKRColorIcon />} title={t('generateOKRs')} className={'generate-okr-btn'} />
 					<Box className='create-obj-col'>
 						<Box className='okr-col1'>
 							<TextField

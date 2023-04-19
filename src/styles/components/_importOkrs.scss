@@ -366,6 +366,15 @@
 	}
 	/** search head css start here**/
 	.generate-okr-src-head {
+		.drawer-form-fields {
+			.drawer-form-fields-group {
+				> .drawer-input-field {
+					&:first-child {
+						padding-bottom: 20px;
+					}
+				}
+			}
+		}
 		.search-action-field {
 			.MuiInputBase-root {
 				&.MuiInputBase-adornedStart {
@@ -373,7 +382,7 @@
 					@include align-items(flex-start);
 					.MuiInputAdornment-positionStart {
 						margin-top: 19px;
-						margin-left: 0px;
+						//margin-left: 0px;
 					}
 					.MuiInputBase-input {
 						padding: 0.69em 0.69em 0.69em 0;
@@ -414,12 +423,15 @@
 				padding: 0px;
 			}
 			.toggle-wrap-field {
-				margin-top: 15px;
+				.drawer-input-field-col4 {
+					margin-top: 15px;
+				}
 			}
 		}
 	}
 	/** generate okr css start here**/
 	.generate-okr-list {
+		padding-top: 15px;
 		.generate-okr-row {
 			padding: 24px 3.75em 10px;
 			//margin-bottom: 24px;
@@ -532,6 +544,10 @@
 			.import-okr-list {
 				padding: 0px;
 				box-shadow: none;
+				background: none;
+				.import-kr-list {
+					padding: 0px 0 5px;
+				}
 			}
 		}
 	}
@@ -556,4 +572,29 @@
 }
 .generate-okr-loader {
 	text-align: center;
+}
+
+/**generate okr title css start here**/
+.generate-okr-title {
+	padding: 0 3.75em 20px;
+	.okr-title-name {
+		//border: 1.4px solid rgba(161, 171, 185, 0.5);
+		//padding: 9px 14px;
+		@include border-radius(6px);
+		@include flex;
+		@include align-items(flex-start);
+		span {
+			margin-right: 12px;
+		}
+		svg {
+			width: 16px;
+			height: 16px;
+
+			min-width: 16px;
+			margin-top: 3px;
+		}
+	}
+}
+.selected-tooltip-wrap {
+	box-shadow: 0px 3px 30px rgba($color-primary2, 0.25);
 }

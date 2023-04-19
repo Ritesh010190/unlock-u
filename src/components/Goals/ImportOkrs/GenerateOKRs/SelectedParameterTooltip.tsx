@@ -30,7 +30,7 @@ export const SelectedParameterTooltip: React.FC<any> = (props) => {
 			>
 				<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
 				<Popper
-					className={'role-description-popup report-header-tooltip'}
+					className={'role-description-popup report-header-tooltip selected-tooltip-wrap'}
 					open={open}
 					anchorEl={anchorEl}
 					transition

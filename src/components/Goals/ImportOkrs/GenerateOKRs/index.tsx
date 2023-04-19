@@ -12,7 +12,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		<>
 			<GenerateOkrHead {...props} />
 			<Box className='generate-okr-list'>
-				<GenerateOkrList {...props} /> 
+				<GenerateOkrList {...props} />
 				<Box className='generate-okr-loader'>
 					<AnimatedIcon
 						className=''

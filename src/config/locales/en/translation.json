@@ -1514,5 +1514,7 @@
 	"generateMoreOKRs":"Generate More OKRs",
 	"generateKeyResult": "Generate Key Results",
 	"addDashboard":"Add to Dashboard",
-	"copyOKRs":"Copy OKRs"
+	"copyOKRs":"Copy OKRs",
+	"generateMoreKRs":"Generate More KRs",
+	"generateKRs":"Generate KRs"
 }

@@ -93,6 +93,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		isPastCycle,
 		updateConfidence,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -1010,7 +1011,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											<OKRButton
 												icon={<GenerateOKRColorIcon />}
-												title={t('generateOkrs')}
+												title={t('generateOKRs')}
 												className={'generate-okr-btn'}
 											/>
 										) : (
@@ -1842,6 +1843,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							allCycleDetails={allCycleDetails}
 							isCurrectCycle={isCurrectCycle}
 							selectedCycleDetails={selectedCycleDetails}
+							handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 						/>
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (

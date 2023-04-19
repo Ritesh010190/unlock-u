@@ -1198,6 +1198,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	updateConfidence={updateConfidence}
 																	isKrAchievedKr={isKrAchievedKr}
 																	handlePraise={handlePraise}
+																	handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 																/>
 															</Fragment>
 														)}
