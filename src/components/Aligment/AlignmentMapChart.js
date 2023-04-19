@@ -214,26 +214,27 @@ const AlignmentMapChart = (props) => {
 		}
 	};
 	const toggleDetailsCard = (nodeId) => {
-		const data = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
-		const copy = data.map((item) => ({ ...item }));
-		let treeData = [];
-		if (data.length > 0) {
-			treeData = Object.assign([], [...copy]);
-			treeData[0].parentId = '';
-			treeData[0].type = 2;
-		}
-		//chart.data(treeData).updateNodesState().setCentered(treeData[0].id);;
-		setTreeData({
-			data: treeData,
-			expand: false,
-			activeNodeId: treeData.length > 0 ? treeData[0].id : 0,
-			nodeId: 0,
-			screenLevel: 2,
-			treeType: 'top',
-			rootMargin: 10,
-			rootOtherMargin: 10,
-		});
-	};
+		if (treeData.screenLevel === 1) {
+			const data = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
+			const copy = data.map((item) => ({ ...item }));
+			let treeData1 = [];
+			if (data.length > 0) {
+				treeData1 = Object.assign([], [...copy]);
+				treeData1[0].parentId = '';
+				treeData1[0].type = 2;
+			}
+			//chart.data(treeData).updateNodesState().setCentered(treeData[0].id);;
+			setTreeData({
+				data: treeData1,
+				expand: false,
+				activeNodeId: treeData1.length > 0 ? treeData1[0].id : 0,
+				nodeId: 0,
+				screenLevel: 2,
+				treeType: 'top',
+				rootMargin: 10,
+				rootOtherMargin: 10,
+			});
+		}	};
 
 	const toggleVirtualLink = (nodeData) => {
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeData.id) : [];
@@ -536,6 +537,7 @@ const AlignmentMapChart = (props) => {
 									handleClick={(e) => {
 										loadTeamData({ teamId: 0 });
 										setSearchSelectedUser({});
+										setTabValue(0);
 									}}
 									icon={<CancelIcon />}
 									title={t('backYourMap')}

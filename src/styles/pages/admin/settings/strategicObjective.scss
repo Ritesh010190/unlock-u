@@ -57,7 +57,6 @@
 				@include flex;
 				@include align-items(center);
 				.add-btn2 {
-					margin-left: 5px;
 					width: 20px;
 					height: 20px;
 					svg {
@@ -102,6 +101,31 @@
 							path {
 								fill: $color-primary1;
 							}
+						}
+					}
+				}
+			}
+			.assign-users {
+				margin-top: 10px;
+				.assign-users-inner {
+					.user-avatar-group {
+						.user-avatar.user-avatar-placeholder {
+							border: none;
+							text-align: center;
+							opacity: 1;
+							background-color: transparent;
+							svg {
+								width: auto;
+								height: auto;
+							}
+						}
+					}
+					.add-btn2 {
+						width: 20px;
+						height: 20px;
+						svg {
+							width: 10px;
+							height: 10px;
 						}
 					}
 				}
