@@ -115,8 +115,8 @@
 							opacity: 1;
 							background-color: transparent;
 							svg {
-								width: auto;
-								height: auto;
+								max-width: 100%;
+								max-height: 100%;
 							}
 						}
 					}
