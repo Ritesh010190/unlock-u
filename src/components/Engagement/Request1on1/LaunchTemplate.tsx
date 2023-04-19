@@ -341,11 +341,7 @@ export const LaunchTemplate = (props: any) => {
 				: openLaunchForm?.details?.requestedTo
 			: userDetail?.employeeId;
 		tasksCopy[index].assignedBy =
-			isUserAssigned || tasksCopy[index].isTaskAddedNew
-				? userDetail?.employeeId
-				: openLaunchForm?.details?.isReciver
-				? openLaunchForm?.details?.requestedFrom
-				: openLaunchForm?.details?.requestedTo;
+			isUserAssigned || tasksCopy[index].isTaskAddedNew ? userDetail?.employeeId : tasksCopy[index].historyAssignedBy;
 		tasksCopy[index].assignedByEmailId = isUserAssigned ? openLaunchForm?.details?.emailId : userDetail?.emailId;
 		tasksCopy[index].assignedByImagePath = isUserAssigned ? openLaunchForm?.details?.imagePath : userDetail?.imagePath;
 		tasksCopy[index].assignedByFirstName = isUserAssigned ? openLaunchForm?.details?.firstName : userDetail?.firstName;

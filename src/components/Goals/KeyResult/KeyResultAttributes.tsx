@@ -828,7 +828,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			: keyAttribute.startValue || '';
 
 		//return keyAttribute.targetValue === 0 ? true : targetValue;
-		return startValue > 0 || targetValue > 0 ? true : false;
+		return (startValue > 0 || targetValue > 0) && startValue !== targetValue ? true : false;
 	};
 
 	return (

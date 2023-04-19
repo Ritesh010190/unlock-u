@@ -122,6 +122,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		setSearchSelectedUser(record);
 		record && record?.employeeId && getAlignment(0, record?.employeeId);
 		setSelectedTeamDetails({});
+		setTabValue(2);
 	};
 
 	return (
