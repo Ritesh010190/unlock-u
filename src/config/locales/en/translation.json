@@ -1528,5 +1528,7 @@
 	"setDaysLabel":"Set Days",
 	"planningPeriod":"Planning Period",
 	"executionPeriod":"Execution Period",
-	"startTargetValueBlankMsg":"Current and Target value is blank."
+	"startTargetValueBlankMsg":"Current and Target value is blank.",
+	"ownerStartLabel":"owner start",
+	"ownerTargetLabel":"owner target"
 }
