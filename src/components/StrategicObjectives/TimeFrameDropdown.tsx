@@ -280,8 +280,12 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 													<ReactDateRangePicker
 														type={'SO'}
 														selectedCycleDetails={{}}
-														startDateValue={soAttributeDetails?.timeFrameStartDate || null}
-														endDateValue={soAttributeDetails?.timeFrameEndDate || null}
+														startDateValue={
+															soAttributeDetails?.soTimeframeId ? null : soAttributeDetails?.timeFrameStartDate || null
+														}
+														endDateValue={
+															soAttributeDetails?.soTimeframeId ? null : soAttributeDetails?.timeFrameEndDate || null
+														}
 														minimumDate={startDateValue || new Date()}
 														maximumDate={maxDateValue || new Date()}
 														isDateRangeTextFieldVisible={true}
