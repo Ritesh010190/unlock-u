@@ -1,7 +1,7 @@
 import React, { FC, useState, useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
-import { Box, Chip, FormControlLabel, List, ListItem, Switch, Typography, Tooltip, Avatar } from '@material-ui/core';
+import { Box, FormControlLabel, Switch, Typography, Tooltip, Avatar } from '@material-ui/core';
 import { AddIconSvg, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { NoUnitsIcon, TeamIcon } from '../../../../config/svg/MyGoalSvg';
@@ -19,6 +19,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [initialSoSettings, setInitialSoSettings] = useState<any>(null);
+	const [initialDefaultSoSettings, setInitialDefaultSoSettings] = useState<any>(null);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
@@ -27,6 +28,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 
 	useEffect(() => {
 		getSoBaseSettings();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const getSoBaseSettings = async () => {
@@ -38,6 +40,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				const { entity } = response?.data || {};
 				const { firstName, lastName, fullName, emailId, imagePath, soCreatorEmployeeId } = entity || {};
 				setInitialSoSettings(entity || null);
+				setInitialDefaultSoSettings(entity || null);
 				setSelectedUser([
 					{
 						firstName: firstName || '',
@@ -91,20 +94,43 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setCustomStyle(true);
 		}
 	};
-	const handleChangeSoVisibility = (event: any) => {
-		//
+	const updateInitialSetting = (keyName: string, value: any) => {
+		debugger;
+		let updatedInitialSoSettings = { ...initialSoSettings };
+		updatedInitialSoSettings = { ...updatedInitialSoSettings, [keyName]: value };
+		setInitialSoSettings(updatedInitialSoSettings);
 	};
-	const handleChangeSoVisibilityForUser = (event: any) => {
-		//
+	const handleChangeSoVisibility = (event: any, keyName: string, value: any) => {
+		updateInitialSetting(keyName, value);
 	};
-	const handleChangeSoProgressForUser = (event: any) => {
-		//
+	const handleChangeSoVisibilityForUser = (event: any, keyName: string, value: number) => {
+		if (keyName) {
+			updateInitialSetting(keyName, value);
+		}
 	};
-	const handleChangeSoVisibilityProgressForUser = (event: any) => {
-		//
+	const handleChangeSoProgressForUser = (event: any, keyName: string, value: number) => {
+		if (keyName) {
+			updateInitialSetting(keyName, value);
+		}
+	};
+	const handleChangeSoVisibilityProgressForUser = (event: any, keyName: string, value: number) => {
+		if (keyName) {
+			updateInitialSetting(keyName, value);
+		}
 	};
 	const handleResetSoSettingsForUser = (event: any) => {
-		//
+		const { firstName, lastName, fullName, emailId, imagePath, soCreatorEmployeeId } = initialDefaultSoSettings || {};
+		setInitialSoSettings({ ...initialDefaultSoSettings });
+		setSelectedUser([
+			{
+				firstName: firstName || '',
+				lastName: lastName || '',
+				fullName: fullName || '',
+				emailId: emailId || '',
+				imagePath: imagePath || '',
+				employeeId: soCreatorEmployeeId || 0,
+			},
+		]);
 	};
 	const handleSaveSoSettingsForUser = (event: any) => {
 		//
@@ -133,9 +159,9 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 					<FormControlLabel
 						control={
 							<Switch
-								name='Set Strategic Objective'
+								name='isSofeature'
 								checked={initialSoSettings?.isSofeature || false}
-								onChange={handleChangeSoVisibility}
+								onChange={(event) => handleChangeSoVisibility(event, 'isSofeature', event?.target?.checked)}
 							/>
 						}
 						label={t('setStrategicObjectiveLabel')}
@@ -196,19 +222,19 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 								icon={<NoUnitsIcon />}
 								text={'None'}
-								handleClick={(event) => handleChangeSoVisibilityForUser(event)}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 1)}
 							/>
 							<OKRButton
 								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
 								icon={<TeamIcon />}
 								text={'All Users'}
-								handleClick={(event) => handleChangeSoVisibilityForUser(event)}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 2)}
 							/>
 							<OKRButton
 								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
 								icon={<UserIcon />}
 								text={'Specific Users'}
-								handleClick={(event) => handleChangeSoVisibilityForUser(event)}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 3)}
 							/>
 						</Box>
 					</Box>
@@ -226,7 +252,9 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								<Switch
 									name='Set Strategic Objective'
 									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? true : false}
-									onChange={(event) => handleChangeSoProgressForUser(event)}
+									onChange={(event) =>
+										handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', event?.target?.checked ? 0 : 1)
+									}
 								/>
 							}
 							label={t('setProgressLabel')}
@@ -241,7 +269,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<NoUnitsIcon />}
 									text={'Auto Roll-up'}
-									handleClick={(event) => handleChangeSoProgressForUser(event)}
+									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
 								/>
 								<OKRButton
 									className={`setting-box ${
@@ -249,7 +277,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'Manual Update'}
-									handleClick={(event) => handleChangeSoProgressForUser(event)}
+									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
 								/>
 							</Box>
 						</Box>
@@ -262,7 +290,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={'None'}
-									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event)}
+									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 1)}
 								/>
 								<OKRButton
 									className={`setting-box  ${
@@ -270,7 +298,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'All Users'}
-									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event)}
+									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 2)}
 								/>
 							</Box>
 						</Box>
