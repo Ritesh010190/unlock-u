@@ -136,7 +136,27 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 		]);
 	};
 	const handleSaveSoSettingsForUser = (event: any) => {
-		//
+		try {
+			setLoader(true);
+			console.log(initialSoSettings);
+			const requestPayload = {
+				isSofeature: initialSoSettings?.isSofeature || false,
+				soCreatorEmployeeId:
+					selectedUser && selectedUser.length ? selectedUser[0]?.employeeId : initialSoSettings?.soCreatorEmployeeId,
+				progressVisibilityTypeId: initialSoSettings?.progressVisibilityTypeId || Enums.TWO,
+				progressVisibilityUsers: initialSoSettings?.progressVisibilityUsers || [],
+				notesVisibilityTypeId: initialSoSettings?.notesVisibilityTypeId || Enums.ONE,
+				notesVisibilityUsers: initialSoSettings?.notesVisibilityUsers || [],
+				soVisibilityTypeId: initialSoSettings?.soVisibilityTypeId || Enums.TWO,
+				soVisibilityUsers: initialSoSettings?.soVisibilityTypeId === Enums.THREE ? [] : [],
+				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId || Enums.ONE,
+			};
+			console.log(requestPayload);
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
 	};
 	const handleAddUserClick = (event: any) => {
 		setOpenUserDrawer({ open: true });

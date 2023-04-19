@@ -7,7 +7,6 @@ import '../../../../styles/pages/admin/settings/strategicObjective.scss';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { OKRButton } from '../../../Common/OKRButton';
 import { PastCycleIcon } from '../../../../config/svg/CommonSvg';
-import { roleRemovePlugin } from '../../../Common/CkEditor/CkEditorEnums';
 import { useDispatch } from 'react-redux';
 import {
 	CreateUpdateAdminSOMissionVision,
@@ -186,7 +185,9 @@ export const MissionVision: React.FC<any> = (props: any) => {
 									handleMissionChange(value);
 								}}
 								editorId={`requestOneOnOneAgenda`}
-								removedPlugins={roleRemovePlugin}
+								extraConfig={{ toolbar: ['bold', 'italic'] }}
+								uploadImage={false}
+								removedPlugins={[]}
 								placeHolderText={t('writeAgendaLabel')}
 							/>
 						</Box>
@@ -206,7 +207,9 @@ export const MissionVision: React.FC<any> = (props: any) => {
 									handleVisionChange(value);
 								}}
 								editorId={`requestOneOnOneAgenda`}
-								removedPlugins={roleRemovePlugin}
+								extraConfig={{ toolbar: ['bold', 'italic'] }}
+								uploadImage={false}
+								removedPlugins={[]}
 								placeHolderText={t('writeAgendaLabel')}
 							/>
 						</Box>
