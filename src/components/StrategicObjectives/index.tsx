@@ -682,6 +682,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
 			if ((okrList && okrList.length) || (krList && krList.length)) {
 				callStrategicObjectives(okrList, krList, 'update', soAttributeDetails?.status || Enums.TWO);
+			} else if (soAttributeDetails?.status === Enums.ONE) {
+				callStrategicObjectives(okrList, krList, 'update', soAttributeDetails?.status || Enums.TWO);
 			} else {
 				enqueueSnackbar('Please link atleast one objective or key result', {
 					variant: 'error',
