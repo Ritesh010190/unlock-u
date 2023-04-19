@@ -224,7 +224,13 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 					</Box>
 					<Box className='so-setting-switch'>
 						<FormControlLabel
-							control={<Switch name='Set Strategic Objective' disabled={true} checked={true} />}
+							control={
+								<Switch
+									name='Set Strategic Objective'
+									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? true : false}
+									onChange={(event) => handleChangeSoProgressForUser(event)}
+								/>
+							}
 							label={t('setProgressLabel')}
 						/>
 					</Box>
