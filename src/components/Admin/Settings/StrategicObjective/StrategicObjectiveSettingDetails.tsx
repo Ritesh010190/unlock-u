@@ -13,6 +13,8 @@ import { getUserName } from '../../../../config/utils';
 import { getAdminSOSettings } from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
+import { MainDrawer } from '../../CommonComponent/MainDrawer';
+import { SoAddUserDrawer } from './SoAddUserDrawer';
 
 export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -26,6 +28,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addCreatorOpen, setAddCreatorOpen] = useState<boolean>(false);
 	const [selectedUser, setSelectedUser] = useState<any>(null);
+	const [openUserDrawer, setOpenUserDrawer] = useState<any>(null);
 
 	useEffect(() => {
 		getSoBaseSettings();
@@ -136,7 +139,10 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 		//
 	};
 	const handleAddUserClick = (event: any) => {
-		console.log('handleAddUserClick ===>');
+		setOpenUserDrawer({ open: true });
+	};
+	const handleDrawerClose = (event: any, type: string) => {
+		setOpenUserDrawer({ open: false });
 	};
 
 	console.log('StrategicObjectiveSettingDetails ===> ', selectedUser, initialSoSettings);
@@ -253,6 +259,25 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 							/>
 						) : (
 							<></>
+						)}
+						{openUserDrawer && openUserDrawer?.open && (
+							<MainDrawer
+								open={openUserDrawer?.open || false}
+								transitionDuration={{ enter: 500, exit: 1000 }}
+								headerTitle={t('addUserLabel')}
+								children={
+									<Box className='drawer-inner-content'>
+										<SoAddUserDrawer {...props} />
+									</Box>
+								}
+								saveButtonText={t('saveBtn')}
+								rightCloseBtn={false}
+								drawerClassName={'main-drawer-panel '}
+								isSaveButtonVisible={false}
+								handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+								handleSaveClick={(event: any) => handleDrawerClose(event, 'exclude')}
+								handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+							/>
 						)}
 					</Box>
 				</Box>
