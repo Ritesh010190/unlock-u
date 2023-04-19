@@ -96,7 +96,6 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 		}
 	};
 	const updateInitialSetting = (keyName: string, value: any) => {
-		debugger;
 		let updatedInitialSoSettings = { ...initialSoSettings };
 		updatedInitialSoSettings = { ...updatedInitialSoSettings, [keyName]: value };
 		setInitialSoSettings(updatedInitialSoSettings);
@@ -136,6 +135,10 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const handleSaveSoSettingsForUser = (event: any) => {
 		//
 	};
+	const handleAddUserClick = (event: any) => {
+		console.log('handleAddUserClick ===>');
+	};
+
 	console.log('StrategicObjectiveSettingDetails ===> ', selectedUser, initialSoSettings);
 
 	return (
@@ -238,7 +241,19 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 3)}
 							/>
 						</Box>
-						<UserAvatarGroup {...props} isUserPlaceholder={true} subTitle={' '} helpText={' '} max={6} />
+						{initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? (
+							<UserAvatarGroup
+								{...props}
+								assignedUserDetails={initialSoSettings?.progressVisibilityUsers}
+								isUserPlaceholder={true}
+								subTitle={' '}
+								helpText={' '}
+								max={6}
+								handleAddUserClick={handleAddUserClick}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
 				<Box className='so-setting-card-separator'></Box>

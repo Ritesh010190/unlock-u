@@ -44,7 +44,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		tagData: null,
 		type: '',
 	});
-	const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
+	const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', tagData: '', type: '' });
 
 	useEffect(() => {
 		const requestParam = {
@@ -161,7 +161,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 		if (type === 1) {
 			if (showDialog && showDialog?.type === 'Delete') {
 				callDeletePerspectiveTagAPI();
-			} else {
+			} else if (showDialog && showDialog?.type === 'NotDelete') {
 				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
 			}
 		} else {
@@ -170,11 +170,12 @@ export const PerspectiveList: FC<any> = (props: any) => {
 	};
 	const handleCloseDeleteModal = (e: any, type: any) => {
 		if (type === 1) {
-			if (deleteModalProps?.type === 'Perspective') {
-				setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+			if (deleteModalProps?.type === 'PerspectiveDelete') {
+				callDeletePerspectiveTagAPI();
+				// setDeleteModalProps({ open: false, message: '', tagData: '', type: '' });
 			}
 		} else {
-			setDeleteModalProps({ open: false, message: '', details: '', type: '' });
+			setDeleteModalProps({ open: false, message: '', tagData: '', type: '' });
 		}
 	};
 	const deleteSelectedTag = async (e: any, item: any) => {
@@ -190,12 +191,21 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					tagData: null,
 				});
 			} else {
-				setShowDialog({
+				// setShowDialog({
+				// 	open: true,
+				// 	type: 'Delete',
+				// 	message: 'Are you sure you want to delete this perspective tag?',
+				// 	isCancel: false,
+				// 	tagData: item,
+				// });
+				setDeleteModalProps({
 					open: true,
-					type: 'Delete',
-					message: 'Are you sure you want to delete this perspective tag?',
-					isCancel: false,
+					message: {
+						msg1: 'Trying to delete the perspective?',
+						msg2: 'To confirm, please enter the name of the perspective',
+					},
 					tagData: item,
+					type: 'PerspectiveDelete',
 				});
 			}
 		} catch (error) {
@@ -205,9 +215,11 @@ export const PerspectiveList: FC<any> = (props: any) => {
 	};
 	const callDeletePerspectiveTagAPI = async () => {
 		try {
-			if (showDialog && showDialog?.tagData && showDialog?.tagData?.perspectiveTagId) {
+			// const { tagData } = showDialog;
+			const { tagData } = deleteModalProps;
+			if (tagData && tagData?.perspectiveTagId) {
 				setLoader(true);
-				const requestParam = `perspectiveTagId=${showDialog?.tagData?.perspectiveTagId || 0}`;
+				const requestParam = `perspectiveTagId=${tagData?.perspectiveTagId || 0}`;
 				const response: any = await dispatch(deleteAdminSOPerspective(requestParam));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { messageList } = response?.data || {};
@@ -238,6 +250,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 				}
 				setLoader(false);
 				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+				setDeleteModalProps({ open: false, message: '', tagData: '', type: '' });
 			}
 		} catch (error) {
 			console.error(error);
