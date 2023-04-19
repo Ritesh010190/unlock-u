@@ -12,6 +12,7 @@ import LinearLoader from '../../../Common/Loader';
 import { getUserName } from '../../../../config/utils';
 import { getAdminSOSettings } from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
+import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 
 export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -237,6 +238,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 3)}
 							/>
 						</Box>
+						<UserAvatarGroup {...props} isUserPlaceholder={true} subTitle={' '} helpText={' '} max={6} />
 					</Box>
 				</Box>
 				<Box className='so-setting-card-separator'></Box>

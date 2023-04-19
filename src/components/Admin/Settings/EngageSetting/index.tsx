@@ -138,7 +138,6 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 								<TextField
 									fullWidth
 									className='helperText-bottom'
-									placeholder={t('percentScore')}
 									label={
 										<>
 											<CalendarIcon /> {t('setDaysLabel')}
@@ -190,7 +189,6 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 								<TextField
 									fullWidth
 									className='helperText-bottom'
-									placeholder={t('percentScore')}
 									label={
 										<>
 											<CalendarIcon /> {t('setDaysLabel')}
