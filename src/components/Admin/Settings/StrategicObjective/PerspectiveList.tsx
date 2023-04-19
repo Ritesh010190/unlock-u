@@ -202,7 +202,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					open: true,
 					message: {
 						msg1: 'Trying to delete the perspective?',
-						msg2: 'To confirm, please enter the name of the perspective',
+						msg2: '',
 					},
 					tagData: item,
 					type: 'PerspectiveDelete',
@@ -604,8 +604,8 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					handleCloseModal={(e: any) => handleCloseDeleteModal(e, 2)}
 					matchString={Enums.DELETE_TEXT}
 					handleConfirmClick={(e: any) => handleCloseDeleteModal(e, 1)}
-					headingText={deleteModalProps?.message?.msg1 || t('soDeleteMsg1')}
-					subHeading={deleteModalProps?.message?.msg2 || t('soDeleteMsg2')}
+					headingText={deleteModalProps?.message?.msg1 || ''}
+					subHeading={deleteModalProps?.message?.msg2 || ''}
 				/>
 			)}
 		</>
