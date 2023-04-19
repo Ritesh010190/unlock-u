@@ -293,9 +293,9 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 							control={
 								<Switch
 									name='Set Strategic Objective'
-									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? true : false}
+									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? false : true}
 									onChange={(event) =>
-										handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', event?.target?.checked ? 0 : 1)
+										handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', event?.target?.checked ? 1 : 0)
 									}
 								/>
 							}
@@ -311,6 +311,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<NoUnitsIcon />}
 									text={'Auto Roll-up'}
+									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
 								/>
 								<OKRButton
@@ -319,6 +320,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'Manual Update'}
+									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
 								/>
 							</Box>
