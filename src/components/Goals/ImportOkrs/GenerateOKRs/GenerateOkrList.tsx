@@ -115,6 +115,32 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
+							<Box className='import-kr-list'>
+								<Box className='import-kr-content'>
+									<Box className='import-kr-row'>
+										<Box className='import-kr-col'>
+											<Box className='kr-title-section'>
+												<Typography>{'keyDescription'}</Typography>
+											</Box>
+										</Box>
+										<Box className='import-kr-progress-col'>
+											<Box className='link-toggle'>
+												<Tooltip arrow title={t('addDashboard')}>
+													<FormControlLabel
+														control={
+															<Switch
+																checked={Boolean(true)}
+																//onChange={(event: any) => handleObjectiveKRLinkingChange(event, 'KR', obj, kr)}
+															/>
+														}
+														label={''}
+													/>
+												</Tooltip>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 						</Collapse>
 					</Box>
 					{/* okr row repeat end */}
