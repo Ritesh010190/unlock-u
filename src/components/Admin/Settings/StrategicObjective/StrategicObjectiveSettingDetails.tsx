@@ -2,7 +2,7 @@ import React, { FC, useState, useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
 import { Box, FormControlLabel, Switch, Typography, Tooltip, Avatar } from '@material-ui/core';
-import { AddIconSvg, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, AutoRollUp, ManualUpdate, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { NoUnitsIcon, TeamIcon } from '../../../../config/svg/MyGoalSvg';
 import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
@@ -329,7 +329,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									className={`setting-box ${
 										initialSoSettings?.calculationTechniqueTypeId === Enums.ONE ? 'active' : ''
 									}`}
-									icon={<NoUnitsIcon />}
+									icon={<AutoRollUp />}
 									text={'Auto Roll-up'}
 									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
@@ -338,7 +338,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									className={`setting-box ${
 										initialSoSettings?.calculationTechniqueTypeId === Enums.TWO ? 'active' : ''
 									}`}
-									icon={<TeamIcon />}
+									icon={<ManualUpdate />}
 									text={'Manual Update'}
 									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
