@@ -1640,3 +1640,64 @@ body {
 		margin-left: -38px;
 	}
 }
+/**okr blank popup css start here**/
+.wrapper-container {
+	&.blank-wrap-content {
+		padding-bottom: 0px;
+		.welcome-content.dashboard {
+			margin-bottom: 0px;
+		}
+		.no-records-area {
+			padding-top: 20px;
+			padding-bottom: 30px;
+			.no-record-message {
+				@include flex-direction(initial);
+			}
+		}
+	}
+}
+
+.okr-blank-popup {
+	@include box-shadow(0px 10px 60px rgba($color-primary2, 0.2));
+	@include border-radius(6px);
+	max-width: 1000px;
+	min-height: 430px;
+	padding: 30px 40px;
+	background-image: url(../images/bg-with-mission-vision.svg);
+	background-color: linear-gradient(0deg, #ffffff 9.97%, #cbe9ff 102.63%);
+	background-repeat: no-repeat;
+	background-position: -55px 69px;
+	.okr-blank-head {
+		padding-bottom: 20px;
+		max-width: 60%;
+	}
+	.okr-popup-link {
+		@include flex;
+		.create-align-card {
+			@include align-items(center);
+			@include flex-direction(column);
+			max-width: 170px;
+			min-width: 170px;
+			min-height: 146px;
+			flex: auto;
+			text-align: center;
+			background: $color-white;
+			padding: 32px 24px;
+			margin: 0 5px;
+			@include flex;
+			@include justify-content(space-between);
+			border: 1.4px solid #cee3ff;
+			@include border-radius(6px);
+			cursor: pointer;
+			svg {
+				margin-bottom: 16px;
+			}
+			&:hover {
+				@include box-shadow(2px 0px 10px rgba(41, 41, 41, 0.12));
+			}
+			&.active {
+				border: 1.4px solid $color-primary1;
+			}
+		}
+	}
+}
