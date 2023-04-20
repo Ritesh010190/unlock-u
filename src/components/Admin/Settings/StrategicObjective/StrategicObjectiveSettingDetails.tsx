@@ -136,7 +136,27 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 		]);
 	};
 	const handleSaveSoSettingsForUser = (event: any) => {
-		//
+		try {
+			setLoader(true);
+			console.log(initialSoSettings);
+			const requestPayload = {
+				isSofeature: initialSoSettings?.isSofeature || false,
+				soCreatorEmployeeId:
+					selectedUser && selectedUser.length ? selectedUser[0]?.employeeId : initialSoSettings?.soCreatorEmployeeId,
+				progressVisibilityTypeId: initialSoSettings?.progressVisibilityTypeId || Enums.TWO,
+				progressVisibilityUsers: initialSoSettings?.progressVisibilityUsers || [],
+				notesVisibilityTypeId: initialSoSettings?.notesVisibilityTypeId || Enums.ONE,
+				notesVisibilityUsers: initialSoSettings?.notesVisibilityUsers || [],
+				soVisibilityTypeId: initialSoSettings?.soVisibilityTypeId || Enums.TWO,
+				soVisibilityUsers: initialSoSettings?.soVisibilityTypeId === Enums.THREE ? [] : [],
+				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId || Enums.ONE,
+			};
+			console.log(requestPayload);
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
 	};
 	const handleAddUserClick = (event: any) => {
 		setOpenUserDrawer({ open: true });
@@ -293,9 +313,9 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 							control={
 								<Switch
 									name='Set Strategic Objective'
-									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? true : false}
+									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? false : true}
 									onChange={(event) =>
-										handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', event?.target?.checked ? 0 : 1)
+										handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', event?.target?.checked ? 1 : 0)
 									}
 								/>
 							}
@@ -311,6 +331,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<NoUnitsIcon />}
 									text={'Auto Roll-up'}
+									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
 								/>
 								<OKRButton
@@ -319,6 +340,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'Manual Update'}
+									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
 								/>
 							</Box>

@@ -154,6 +154,16 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 					open={open.show ? true : false}
 					anchorEl={anchorEl}
 					placement={'bottom-end'}
+					modifiers={{
+						preventOverflow: {
+							enabled: false,
+							boundariesElement: window,
+						},
+
+						flip: {
+							enabled: false, // true by default
+						},
+					}}
 					transition
 				>
 					{({ TransitionProps }) => (
@@ -208,6 +218,16 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 					open={open.show ? true : false}
 					anchorEl={anchorEl}
 					placement={'bottom-end'}
+					modifiers={{
+						preventOverflow: {
+							enabled: false,
+							boundariesElement: window,
+						},
+
+						flip: {
+							enabled: false, // true by default
+						},
+					}}
 					transition
 				>
 					{({ TransitionProps }) => (
