@@ -1,12 +1,39 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs } from '@material-ui/core';
+import {
+	Box,
+	ClickAwayListener,
+	Grow,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Paper,
+	Popper,
+	Tab,
+	Tabs,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OrgIcon, EditUserIcon, TeamUserIcon, BottomArrowIcon, ManageOrgIcon } from '../../config/svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
-import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
+import {
+	supportModulePerform,
+	viewOrganizationManagementPage,
+	viewRoleManagement,
+	viewUserManagementPage,
+} from './AdminConstant';
 import { PopperMenu } from './CommonComponent/PopperMenu';
-import { OrgChartIcon } from '../../config/svg/CommonSvg';
+import {
+	AlignIcon,
+	EngageIcon,
+	OrgChartIcon,
+	PerformanceIcon,
+	RewardsIcon,
+	StrategicObjIcon,
+} from '../../config/svg/CommonSvg';
+import { useSelector, useDispatch } from 'react-redux';
+import { currentOrgTabs, currentSettingTabs } from '../../action/common';
+import { checkSupportPermissionType } from '../../config/utils';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -44,22 +71,29 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		getPermissionResult,
 		setOrgDropdownSelected,
 		orgDropdownSelected,
+		handleTabMenuChange,
 	} = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
-	const [open, setOpen] = useState<boolean>(false);
-	const handleClick = (event: any) => {
+	const [open, setOpen] = useState<any>({ show: false, type: null });
+	const dispatch = useDispatch();
+	const handleClick = (event: any, tabId: any) => {
+		event.stopPropagation();
+		setOpen({ show: true, type: tabId });
+		setAnchorEl(event.currentTarget);
 		if (tabSelected === 2) {
-			event.stopPropagation();
+			dispatch(currentSettingTabs(null));
 		}
-		setAnchorEl(anchorEl ? null : divRef.current);
-		setOpen(true);
+		if (tabSelected === 3) {
+			dispatch(currentOrgTabs(null));
+		}
 	};
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
-		setOpen(false);
+		setOpen({ show: false, type: null });
 	};
+	const { currentOrgTab, currentSettingTab } = useSelector((state: any) => state.commonReducer);
 	return (
 		<>
 			<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
@@ -82,63 +116,213 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 				{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
 					<Tab
 						//icon={<OrgChartIcon />}
-						className='org-tab'
+						className='arrow-tab'
 						label={
 							<>
-								<span ref={divRef}>{t('organizationLabel')}</span>
-								<span className='arrowIcon' onClick={handleClick} id='org-dropdown-icon'>
+								<span>{t('organizationLabel')}</span>
+								<span className='arrowIcon' id='org-dropdown-icon'>
 									<BottomArrowIcon />
 								</span>
 							</>
 						}
 						value={2}
+						onClick={(e) => handleClick(e, 2)}
 						{...a11yProps(2)}
 					/>
 				)}
-				<Tab label={t('settingsLabel')} value={3} {...a11yProps(3)} />
+				<Tab
+					className='arrow-tab'
+					label={
+						<>
+							<span>{t('settingsLabel')}</span>
+							<span className='arrowIcon' id='setting-dropdown-icon'>
+								<BottomArrowIcon />
+							</span>
+						</>
+					}
+					value={3}
+					{...a11yProps(3)}
+					onClick={(e) => handleClick(e, 3)}
+				/>
 				{/* {checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
 					<Tab icon={<OrgIcon />} label={'Org Chart POC'} value={3} {...a11yProps(3)} />
 				)} */}
 			</Tabs>
-			<PopperMenu
-				anchorEl={anchorEl}
-				open={open}
-				handleClose={handleClose}
-				connectorIcon={false}
-				popperClassName={'popper-menu tabs-dropdown-menu'}
-				popperPlacement={'bottom-start'}
-				{...props}
-				children={
-					<>
-						<ListItem
-							className={orgDropdownSelected === 0 ? 'active' : ''}
-							id='org-chart'
-							onClick={(e) => {
-								setOrgDropdownSelected(0);
-								handleClose(e);
-							}}
-						>
-							<ListItemAvatar>
-								<OrgIcon />
-							</ListItemAvatar>
-							<ListItemText primary={t('orgStructure')} />
-						</ListItem>
-						<ListItem
-							className={orgDropdownSelected === 1 ? 'active' : ''}
-							id='manage-org'
-							onClick={(e) => {
-								setOrgDropdownSelected(1);
-								handleClose(e);
-							}}
-						>
-							<ListItemAvatar>
-								<ManageOrgIcon />
-							</ListItemAvatar>
-							<ListItemText primary={t('manageOrganizationLabel')} />
-						</ListItem>
-					</>
-				}
-			></PopperMenu>
+			{open.show && open.type === 2 ? (
+				<Popper
+					className={'popper-menu tabs-dropdown-menu'}
+					open={open.show ? true : false}
+					anchorEl={anchorEl}
+					placement={'bottom-end'}
+					modifiers={{
+						preventOverflow: {
+							enabled: false,
+							boundariesElement: window,
+						},
+
+						flip: {
+							enabled: false, // true by default
+						},
+					}}
+					transition
+				>
+					{({ TransitionProps }) => (
+						<Grow {...TransitionProps}>
+							<Paper>
+								<ClickAwayListener
+									onClickAway={(e) => {
+										handleClose(e);
+									}}
+								>
+									<Box className='popper-menu-inner'>
+										<List>
+											<ListItem
+												className={currentOrgTab === 0 ? 'active' : ''}
+												id='org-chart'
+												onClick={(e) => {
+													dispatch(currentOrgTabs(0));
+													handleClose(e);
+													handleTabMenuChange(e, 2);
+												}}
+											>
+												<ListItemAvatar>
+													<OrgIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('orgStructure')} />
+											</ListItem>
+											<ListItem
+												className={currentOrgTab === 1 ? 'active' : ''}
+												id='manage-org'
+												onClick={(e) => {
+													dispatch(currentOrgTabs(1));
+													handleClose(e);
+													handleTabMenuChange(e, 2);
+												}}
+											>
+												<ListItemAvatar>
+													<ManageOrgIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('manageOrganizationLabel')} />
+											</ListItem>
+										</List>
+									</Box>
+								</ClickAwayListener>
+							</Paper>
+						</Grow>
+					)}
+				</Popper>
+			) : null}
+			{open.show && open.type === 3 ? (
+				<Popper
+					className={'popper-menu tabs-dropdown-menu'}
+					open={open.show ? true : false}
+					anchorEl={anchorEl}
+					placement={'bottom-end'}
+					modifiers={{
+						preventOverflow: {
+							enabled: false,
+							boundariesElement: window,
+						},
+
+						flip: {
+							enabled: false, // true by default
+						},
+					}}
+					transition
+				>
+					{({ TransitionProps }) => (
+						<Grow {...TransitionProps}>
+							<Paper>
+								<ClickAwayListener
+									onClickAway={(e) => {
+										handleClose(e);
+									}}
+								>
+									<Box className='popper-menu-inner'>
+										<List>
+											<ListItem
+												className={currentSettingTab === 'strategicObj' ? 'active' : ''}
+												id='strategic-obj-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('strategicObj'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<StrategicObjIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('strategicObjLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentSettingTab === 'align' ? 'active' : ''}
+												id='strategic-obj-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('align'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<AlignIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('alignLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentSettingTab === 'engage' ? 'active' : ''}
+												id='strategic-obj-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('engage'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<EngageIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('engageLabel')} />
+											</ListItem>
+
+											{checkSupportPermissionType(supportModulePerform) ? (
+												<ListItem
+													className={currentSettingTab === 'performReview' ? 'active' : ''}
+													id='perform-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('performReview'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<PerformanceIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('performReviewLevel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
+											<ListItem
+												className={currentSettingTab === 'recognition' ? 'active' : ''}
+												id='recognition-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('recognition'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<RewardsIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('recognition')} />
+											</ListItem>
+										</List>
+									</Box>
+								</ClickAwayListener>
+							</Paper>
+						</Grow>
+					)}
+				</Popper>
+			) : null}
 		</>
 	);
 };
