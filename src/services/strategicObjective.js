@@ -17,6 +17,7 @@ import {
 	ADMIN_SO_MISSION_VISION_HISTORY,
 	ADMIN_SO_GET_MISSION_VISION_DETAILS,
 	ADMIN_SO_SETTINGS,
+	SO_VISIBILITY_USERS,
 } from '../config/api-url';
 
 export const getAllPerspectiveAPI = (data) => postRequest(`${GET_ALL_PERSPECTIVE}`, data);
@@ -46,3 +47,4 @@ export const isPerspectiveVisibleAPI = (data) => postRequest(`${IS_ADMIN_SO_PERS
 export const CreateAdminSOPerspectiveAPI = (data) => postRequest(`${ADMIN_SO_PERSPECTIVE}`, data);
 export const updateAdminSOPerspectiveAPI = (data) => putRequest(`${ADMIN_SO_PERSPECTIVE}?${data}`, data);
 export const deleteAdminSOPerspectiveAPI = (data) => deleteRequest(`${ADMIN_SO_PERSPECTIVE}?${data}`, data);
+export const deleteSoVisibilityUserAPI = (data) => deleteRequest(`${SO_VISIBILITY_USERS}`, data);

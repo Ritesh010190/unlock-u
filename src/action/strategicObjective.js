@@ -22,6 +22,7 @@ import {
 	CreateAdminSOPerspectiveAPI,
 	updateAdminSOPerspectiveAPI,
 	deleteAdminSOPerspectiveAPI,
+	deleteSoVisibilityUserAPI,
 } from '../services/strategicObjective';
 import { GET_SO_PERMISSION_FAILED, GET_SO_PERMISSION_SUCCESS, OPEN_SO_CREATE_DRAWER } from './actionTypes';
 
@@ -178,5 +179,10 @@ export const updateAdminSOPerspective = (payload) => {
 export const deleteAdminSOPerspective = (payload) => {
 	return () => {
 		return deleteAdminSOPerspectiveAPI(payload);
+	};
+};
+export const deleteSoVisibilityUser = (payload) => {
+	return () => {
+		return deleteSoVisibilityUserAPI(payload);
 	};
 };

@@ -5,16 +5,19 @@ import { SoManageUser } from './SoManageUser';
 
 export const SoAddUserDrawer: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
-	function a11yProps(index: number) {
+	const a11yProps = (index: number) => {
 		return {
 			id: `exclude-tabpanel-${index}`,
 			'aria-controls': `exclude-tabpanel-${index}`,
 		};
-	}
+	};
+
 	return (
 		<Fragment>
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
