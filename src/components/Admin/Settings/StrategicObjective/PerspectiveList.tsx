@@ -80,7 +80,6 @@ export const PerspectiveList: FC<any> = (props: any) => {
 	};
 	const handleStatusChangeClick = async (event: any, item: any) => {
 		try {
-			console.log('handleStatusChangeClick ===>', item);
 			if (item && item?.perspectiveTagId) {
 				const { checked } = event?.target || {};
 				setLoader(true);

@@ -172,7 +172,6 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	const handleDrawerClose = (event: any, type: string) => {
 		setOpenUserDrawer({ open: false });
 	};
-	console.log('missionVisionHistory ===>', missionVisionHistory);
 
 	return (
 		<>
