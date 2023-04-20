@@ -1794,6 +1794,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 	const addClassWelcome = () => {
+		let appDiv = document.getElementById('okr-app');
 		const welcomeDiv = document.getElementById('welcome-id');
 		let welcomeContainer = document.getElementById('wrap-container');
 		if (welcomeDiv?.classList.contains('welcome-content')) {
@@ -1804,8 +1805,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		const blankDiv = document.getElementById('no-okr-blank-page');
 		if (blankDiv?.classList.contains('okr-blank-popup')) {
 			welcomeContainer?.classList.add('blank-wrap-content');
+			appDiv?.classList.add('okr-blank-wrap');
 		} else {
 			welcomeContainer?.classList.remove('blank-wrap-content');
+			appDiv?.classList.remove('okr-blank-wrap');
 		}
 	};
 	const scrollList = (e: any) => {
