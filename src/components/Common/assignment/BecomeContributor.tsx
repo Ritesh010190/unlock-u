@@ -40,6 +40,8 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	} = props;
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>({
 		...selectedContributorDetails,
+		historyStartValue: selectedContributorDetails.historyStartValue || selectedContributorDetails.startValue,
+		historyTargetValue: selectedContributorDetails.historyTargetValue || selectedContributorDetails.targetValue,
 		startValue: 0,
 		targetValue: 0,
 	});
