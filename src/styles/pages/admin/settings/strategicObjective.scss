@@ -70,7 +70,7 @@
 					margin-right: 10px;
 					width: 120px;
 					max-width: 120px;
-					min-height: 90px;
+					min-height: 100px;
 					border: 1.4px solid rgba($color-input-field, 0.5);
 					@include border-radius(6px);
 					font-size: $font-size-h5;
@@ -84,7 +84,7 @@
 						svg {
 							width: 20px;
 							height: 20px;
-							margin: 5px 0;
+							margin: 5px 0 10px;
 						}
 					}
 					&:hover {
@@ -317,5 +317,51 @@
 	}
 	.trigger-for-email {
 		@include flex;
+	}
+}
+.mv-his-listing-drawer {
+	.mv-his-listing-drawer-inner {
+		padding: 0 60px 30px;
+		.mv-his-tile {
+			padding-bottom: 25px;
+			margin-bottom: 25px;
+			@include flex;
+			@include align-items(flex-start);
+			border-bottom: 1.4px solid $color-expanded-tiles;
+			.mv-his-tile-left {
+				width: 45px;
+			}
+			.mv-his-tile-right {
+				width: calc(100% - 45px);
+				.mv-his-tile-right-top {
+					padding-bottom: 12px;
+					@include flex;
+					.user-info {
+						min-width: 265px;
+						max-width: calc(100% - 140px);
+						@include flex-direction(column);
+					}
+				}
+				.mv-his-tile-right-btm {
+					.mission-txt {
+						padding-bottom: 15px;
+						.MuiTypography-root {
+							@include flex;
+							strong {
+								margin-right: 5px;
+							}
+						}
+					}
+					.vision-txt {
+						.MuiTypography-root {
+							@include flex;
+							strong {
+								margin-right: 5px;
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }

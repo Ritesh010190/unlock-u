@@ -15,6 +15,8 @@ import {
 	getAdminSOMissionVisionHistory,
 } from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
+import { MainDrawer } from '../../CommonComponent/MainDrawer';
+import { MissionVisionHistoryDrawer } from './MissionVisionHistoryDrawer';
 
 interface MissionVisionInfo {
 	type: string | '';
@@ -37,6 +39,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	const [missionVisionEditInfo, setMissionVisionEditInfo] = useState<MissionVisionInfo>(missionVisionStaticInfo);
 	const [missionVisionHistory, setMissionVisionHistory] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [openUserDrawer, setOpenUserDrawer] = useState<any>(null);
 
 	useEffect(() => {
 		renderMissionVisionInitial();
@@ -164,7 +167,12 @@ export const MissionVision: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
-
+	const handleOpenHistoryDrawer = (event: any) => {
+		setOpenUserDrawer({ open: true });
+	};
+	const handleDrawerClose = (event: any, type: string) => {
+		setOpenUserDrawer({ open: false });
+	};
 	console.log('missionVisionHistory ===>', missionVisionHistory);
 
 	return (
@@ -187,7 +195,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 								}}
 								editorId={`requestOneOnOneAgenda`}
 								removedPlugins={roleRemovePlugin}
-								placeHolderText={t('writeAgendaLabel')}
+								placeHolderText={t('missionPlaceholder')}
 							/>
 						</Box>
 					</Box>
@@ -207,14 +215,19 @@ export const MissionVision: React.FC<any> = (props: any) => {
 								}}
 								editorId={`requestOneOnOneAgenda`}
 								removedPlugins={roleRemovePlugin}
-								placeHolderText={t('writeAgendaLabel')}
+								placeHolderText={t('visionPlaceholder')}
 							/>
 						</Box>
 					</Box>
 				</Box>
 				<Box className='so-setting-card-actions'>
 					<Box className='so-setting-card-actions-left'>
-						<OKRButton className='btn-link' text={t('historyLabel')} icon={<PastCycleIcon />} />
+						<OKRButton
+							handleClick={handleOpenHistoryDrawer}
+							className='btn-link'
+							text={t('historyLabel')}
+							icon={<PastCycleIcon />}
+						/>
 					</Box>
 					<Box className='so-setting-card-actions-right'>
 						<OKRButton
@@ -231,6 +244,25 @@ export const MissionVision: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				</Box>
+				{openUserDrawer && openUserDrawer?.open && (
+					<MainDrawer
+						open={openUserDrawer?.open || false}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={t('missionVissionLabel')}
+						children={
+							<Box className='drawer-inner-content'>
+								<MissionVisionHistoryDrawer {...props} missionVisionHistory={missionVisionHistory} />
+							</Box>
+						}
+						saveButtonText={t('saveBtn')}
+						rightCloseBtn={false}
+						drawerClassName={'main-drawer-panel '}
+						isSaveButtonVisible={false}
+						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleDrawerClose(event, 'exclude')}
+						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					/>
+				)}
 			</Box>
 		</>
 	);

@@ -1193,7 +1193,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('missionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content'>
-										<Typography>{missionVisionDetails?.missionDescription}</Typography>
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.missionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
@@ -1208,7 +1211,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('visionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content'>
-										<Typography>{missionVisionDetails?.visionDescription}</Typography>
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.visionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
