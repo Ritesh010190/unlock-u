@@ -480,13 +480,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
 												{getTargetValueFormated(
-													loginUserAvatar?.ownStartValue,
+													loginUserAvatar?.startValue,
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
 												<span className='slash'>-</span>
 												{getTargetValueFormated(
-													loginUserAvatar?.ownTargetValue,
+													loginUserAvatar?.targetValue,
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
@@ -668,9 +668,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
-															{getTargetValueFormated(item?.ownStartValue, item?.metricId, item?.currencyId)}
+															{getTargetValueFormated(item?.startValue, item?.metricId, item?.currencyId)}
 															<span className='slash'>-</span>
-															{getTargetValueFormated(item?.ownTargetValue, item?.metricId, item?.currencyId)}
+															{getTargetValueFormated(item?.targetValue, item?.metricId, item?.currencyId)}
 														</Typography>
 													</Box>
 												)}

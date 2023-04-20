@@ -682,6 +682,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
 			if ((okrList && okrList.length) || (krList && krList.length)) {
 				callStrategicObjectives(okrList, krList, 'update', soAttributeDetails?.status || Enums.TWO);
+			} else if (soAttributeDetails?.status === Enums.ONE) {
+				callStrategicObjectives(okrList, krList, 'update', soAttributeDetails?.status || Enums.TWO);
 			} else {
 				enqueueSnackbar('Please link atleast one objective or key result', {
 					variant: 'error',
@@ -718,7 +720,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					setModalProps({ open: false, message: '', details: '', type: '' });
 				} else if (modalProps?.type === 'timeFrameChange') {
 					const { range, startDate, endDate, soTimeframeId } = modalProps?.details;
-					range && setSelectedDateRange(range);
+					range && !soTimeframeId ? setSelectedDateRange(range) : setSelectedDateRange(null);
 					setSOAttributeDetails({
 						...soAttributeDetails,
 						timeFrameStartDate: startDate,
@@ -830,7 +832,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				});
 			} else {
 				range && setSelectedDateRange(range);
-				setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
+				setSOAttributeDetails({
+					...soAttributeDetails,
+					timeFrameStartDate: start,
+					timeFrameEndDate: end,
+					soTimeframeId: 0,
+				});
 			}
 		}
 		setIsDetailsEdited(true);
@@ -853,8 +860,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					type: 'timeFrameChange',
 				});
 			} else {
-				const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
-				range && setSelectedDateRange(range);
+				// const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
+				setSelectedDateRange(null);
 				setSOAttributeDetails({
 					...soAttributeDetails,
 					timeFrameStartDate: startDate,
