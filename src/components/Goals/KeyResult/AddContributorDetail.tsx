@@ -450,13 +450,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					<Box className='drawer-input-field kr-measure-unit'>
+					<Box className='drawer-input-field kr-measure-unit become-measure-unit'>
 						<FormLabel component='legend'>
 							{t('manageProgress')}
-							<strong>
+							<Typography className='short-des-text'>
 								({t('ownerStartLabel')} : {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')} :
 								{krContributorDetail.historyTargetValue})
-							</strong>
+							</Typography>
 						</FormLabel>
 						<Box display='flex'>
 							<OKRButton
