@@ -54,6 +54,16 @@ export const oidcConfigData = () => {
 			authority: process.env.REACT_APP_AUTHORITY_COMPUNNEL,
 			post_logout_redirect_uri: `${window.location.origin}/logout`,
 		};
+	} else if (window.location.host.split('.')[0] === 'innovant') {
+		return {
+			client_id: process.env.REACT_APP_CLIENT_ID_INNOVANT,
+			redirect_uri: `${window.location.origin}/secretlogin`,
+			silent_redirect_uri: `${window.location.origin}/secretlogin`,
+			scope: process.env.REACT_APP_SSO_SCOPE,
+			authority: process.env.REACT_APP_AUTHORITY_INNOVANT, // https://accounts.google.com/o/oauth2/auth,
+			client_secret: process.env.REACT_APP_SECRET_KEY_INNOVANT,
+			post_logout_redirect_uri: `${window.location.origin}/logout`,
+		};
 	} else {
 		return {
 			client_id: process.env.REACT_APP_CLIENT_ID_COMPUNNEL,
