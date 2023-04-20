@@ -1533,5 +1533,6 @@
 	"missionVissionLabel":"Mission & Vision",
 	"addedEmployee":"User is already added in the list.",
 	"ownerStartLabel":"parent start",
-	"ownerTargetLabel":"parent target"
+	"ownerTargetLabel":"parent target",
+	"downloadOKRs":"Download OKRs"
 }
