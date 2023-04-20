@@ -1275,10 +1275,6 @@ export const OkrListing: React.FC<any> = (props) => {
 												<Box className='okr-popup-inner'>
 													<Box className='okr-blank-head'>
 														<Typography variant='h2'>Welcome to Unlock:Talent</Typography>
-														<Typography>
-															Strategic goals in neque sapien pellentesque amet at tristique. Pellentesque ullamcorper
-															mauris eleifend condimentum sed massa phasellus lorem. Eget nec purus odio dolor vitae.
-														</Typography>
 													</Box>
 													<Box className='okr-popup-link'>
 														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
