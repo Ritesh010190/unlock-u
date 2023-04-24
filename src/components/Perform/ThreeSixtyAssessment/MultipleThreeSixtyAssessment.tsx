@@ -222,7 +222,7 @@ export const MultipleThreeSixtyAssessment = (props: any) => {
 			return questionData;
 		});
 		if (isShowAlert && isShowAlert.length) {
-			setModalManagerAssessmentProps({ open: true, message: t('isManagerGaveRating'), saveDataObj, type });
+			setModalManagerAssessmentProps({ open: true, message: t('isManagerGaveRatingThreeSixty'), saveDataObj, type });
 		} else {
 			dispatch(showLoader(true));
 			handleAPICall(saveDataObj, type);

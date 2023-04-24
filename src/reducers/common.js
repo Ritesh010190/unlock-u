@@ -40,6 +40,7 @@ const INITIAL_STATE = {
 	globalTaskDrawerOpen: false,
 	globalTaskAutoFocus: false,
 	redirectedNomineeDetails: null,
+	currentOrgTab: null,
 	dashboardCurrentTabForSO: false,
 	dashboardCurrentTabForSORedirectionSoDetailsId: null,
 };
@@ -193,6 +194,10 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION:
 			return { ...state, redirectedNomineeDetails: action.payload };
+		case actionTypes.CURRENT_ORG_TAB:
+			return { ...state, currentOrgTab: action.payload };
+		case actionTypes.CURRENT_SETTING_TAB:
+			return { ...state, currentSettingTab: action.payload };
 		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO:
 			return { ...state, dashboardCurrentTabForSO: action.currentTab };
 		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION:
