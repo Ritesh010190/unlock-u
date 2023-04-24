@@ -27,6 +27,8 @@ import {
 	badgesStatusApi,
 	deleteBadgesApi,
 	updatedManageBadgesAPI,
+	updateAlignSettingsAPI,
+	updateEngageSettingsAPI
 } from '../services/OrgService';
 import { showLoader } from './common';
 
@@ -330,6 +332,20 @@ export const resetParentOrganisation = () => {
 export const updateParentOrganisation = (data) => {
 	return () => {
 		return updateParentOrganizationAPI(data);
+	};
+};
+
+/** Save Align Settings */
+export const updateAlignSettings = (data) => {
+	return () => {
+		return updateAlignSettingsAPI(data);
+	};
+};
+
+/** Save Engage Settings */
+export const updateEngageSettings = (data) => {
+	return () => {
+		return updateEngageSettingsAPI(data);
 	};
 };
 
