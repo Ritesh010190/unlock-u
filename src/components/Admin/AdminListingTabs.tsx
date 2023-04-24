@@ -254,7 +254,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('strategicObjLabel')} />
 											</ListItem>
-											{/* <ListItem
+											<ListItem
 												className={currentSettingTab === 'align' ? 'active' : ''}
 												id='strategic-obj-link'
 												onClick={(e) => {
@@ -281,7 +281,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<EngageIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('engageLabel')} />
-											</ListItem> */}
+											</ListItem>
 
 											{checkSupportPermissionType(supportModulePerform) ? (
 												<ListItem
