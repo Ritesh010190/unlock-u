@@ -300,7 +300,7 @@ export const ThreeSixtyList = (props: any) => {
 		setThreeSixtyAssessmentUserList(updateCheck);
 		let checkedLength = updateCheck.filter((user: any) => user.isChecked);
 		setCheckedUser(checkedLength.length);
-		if (checked && threeSixtyAssessmentUserList.length >= 2) {
+		if (checked && checkedLength.length >= 2) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);

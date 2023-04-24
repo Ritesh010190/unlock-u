@@ -36,7 +36,7 @@ export const SoListing: React.FC<any> = (props: any) => {
 	const handleSaveProgress = async (e: any, details: any) => {
 		try {
 			setIsAPIPending(true);
-			const requestParam = `soDetailsId=${details?.soDetailsId}&score=${details?.updatedScore || details?.score}`;
+			const requestParam = `soDetailsId=${details?.soDetailsId}&score=${details?.updatedScore}`;
 			const requestPayload = null; // { soDetailsId: details?.soDetailsId, score: details?.updatedScore };
 			const response: any = await dispatch(updateSoProgress(requestPayload, requestParam));
 			if (response && response?.data && response?.status === Enums.STATUS_SUCCESS) {
@@ -141,13 +141,17 @@ export const SoListing: React.FC<any> = (props: any) => {
 												<CircularProgress percentage={0} colorCode={item?.progressCode} score={'0'} />
 											</Box>
 										</Box>
-									) : soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique !== Enums.TWO ? (
+									) : soPermission?.isSoProgressVisibilityRights &&
+									  (soPermission?.calculationTechnique !== Enums.TWO ||
+											(!soPermission?.isCreatorRights && soPermission?.calculationTechnique === Enums.TWO)) ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart'>
 												<CircularProgress percentage={item?.score} colorCode={item?.progressCode} score={item?.score} />
 											</Box>
 										</Box>
-									) : soPermission?.isSoProgressVisibilityRights && soPermission?.calculationTechnique === Enums.TWO ? (
+									) : soPermission?.isSoProgressVisibilityRights &&
+									  soPermission?.isCreatorRights &&
+									  soPermission?.calculationTechnique === Enums.TWO ? (
 										<Box className='so-progress-chart'>
 											<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item)}>
 												<CircularProgress

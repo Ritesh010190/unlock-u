@@ -77,6 +77,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [isDetailsEdited, setIsDetailsEdited] = useState<boolean>(false);
 	const [editableSoLinkedDetails, setEditableSoLinkedDetails] = useState<any>(null);
 	const [cycleDetail, setCycleDetail] = useState<any>(null);
+	const [existingSoStatus, setExistingSoStatus] = useState<any>(0);
 	// const [linkedKREdit, seLinkedKREdit] = useState<any>(null);
 
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
@@ -518,6 +519,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setShowDrawerLoader(true);
 		getAllPerspectiveList();
 		setSODetailsDrawer({ open: true, type: 'Add' });
+		setExistingSoStatus(0);
 		setDisableLinkOkr(false);
 		setTotalSelectedCount(null);
 	};
@@ -607,7 +609,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-	const getGoalMappingList = (list: any, type: string) => {
+	const getGoalMappingList = (list: any, type: string, soStatus: any) => {
 		let refinedList: any[] = [];
 		if (type === 'OKR') {
 			list &&
@@ -618,7 +620,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							goalTypeId: Enums.ONE,
 							goalId: item?.goalObjectiveId || 0,
 							employeeId: item?.customDetails?.employeeId || 0,
-							isNewlyAdded: checkNewLinked(item, type),
+							isNewlyAdded:
+								existingSoStatus !== soStatus || existingSoStatus === Enums.ONE ? true : checkNewLinked(item, type),
 						});
 					}
 				});
@@ -631,7 +634,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							goalTypeId: Enums.TWO,
 							goalId: item?.goalkeyId || 0,
 							employeeId: item?.employeeId || item?.customDetails?.employeeId || 0,
-							isNewlyAdded: checkNewLinked(item, type),
+							isNewlyAdded:
+								existingSoStatus !== soStatus || existingSoStatus === Enums.ONE ? true : checkNewLinked(item, type),
 						});
 					}
 				});
@@ -708,6 +712,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setSelectedDateRange(null);
 		setSOAttributeDetails(staticFormDetails);
 		setSODetailsDrawer({ open: false, type: '' });
+		setExistingSoStatus(0);
 		setObjectiveListMyTab(null);
 		setObjectiveListPeopleTab(null);
 	};
@@ -768,7 +773,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				soName: soAttributeDetails?.strategicObjectiveName || '',
 				score: soAttributeDetails?.score || 0,
 				soPerspectiveMappingRequests: [...soPerspectiveMappingRequests],
-				soGoalMappingRequests: [...getGoalMappingList(okrList, 'OKR'), ...getGoalMappingList(krList, 'KR')],
+				soGoalMappingRequests: [
+					...getGoalMappingList(okrList, 'OKR', soStatus),
+					...getGoalMappingList(krList, 'KR', soStatus),
+				],
 			};
 			let response: any = null;
 			if (saveType === 'update') {
@@ -797,6 +805,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				setSoObjCreateTabSelected(0);
 				setSearchSoTabSelected(0);
 				setSODetailsDrawer({ open: false, type: '' });
+				setExistingSoStatus(0);
 
 				// getSoOkrList();
 				getSoTimeFrameList();
@@ -988,6 +997,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				event.preventDefault();
 				event.stopPropagation();
 			}
+			setTotalSelectedCount(null);
 			setShowDrawerLoader(true);
 			getAllPerspectiveList(selectedSODetail);
 			getSOLinkedOKRListDetails(selectedSODetail?.soDetailsId || 0);
@@ -1002,6 +1012,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				score: selectedSODetail?.score || 0,
 				status: selectedSODetail?.status || 0,
 			});
+			setExistingSoStatus(selectedSODetail?.status || 0);
 			// if (selectedSODetail === Enums.GOAL_STATUS_DRAFT) {
 			// }
 
@@ -1200,7 +1211,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('missionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content'>
-										<Typography>{missionVisionDetails?.missionDescription}</Typography>
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.missionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
@@ -1215,7 +1229,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('visionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content'>
-										<Typography>{missionVisionDetails?.visionDescription}</Typography>
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.visionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
