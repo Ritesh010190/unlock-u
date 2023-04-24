@@ -29,6 +29,8 @@ import {
 	assignedEmployeeTeam,
 	getCheckinMasterData,
 	getManageOrgList,
+	updateAlignSettings,
+	updateEngageSettings,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -240,6 +242,8 @@ const mapDispatchToProps = (dispatch) =>
 			getCyclesData,
 			getParentOrganization,
 			updateParentOrganisation,
+			updateAlignSettings,
+			updateEngageSettings,
 			resetParentOrganisation,
 			addTeam,
 			updateTeam,

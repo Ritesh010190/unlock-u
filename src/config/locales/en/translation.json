@@ -1519,6 +1519,10 @@
 	"visibiltyProgresLabel":"Visibility of the Progress",
 	"perspectiveSubHead":"Setting based on the creator of the objective can tag.",
 	"perspectiveNameLabel":"Perspective Name",
+	"addedEmployee":"User is already added in the list.",
+	"ownerStartLabel":"parent start",
+	"ownerTargetLabel":"parent target",
+	"downloadOKRs":"Download OKRs",
 	"alignSettingsLabel":"Align Settings",
 	"gracePeriodNotes":"Users can trigger next cycle planning emails in the current cycle itself",
 	"engageSettingsLabel":"Engage Settings",
@@ -1531,10 +1535,8 @@
 	"missionPlaceholder":"Type Organization’s Mission Statement.",
 	"visionPlaceholder":"Type Organization’s Vision Statement.",
 	"missionVissionLabel":"Mission & Vision",
-	"addedEmployee":"User is already added in the list.",
-	"ownerStartLabel":"parent start",
-	"ownerTargetLabel":"parent target",
-	"downloadOKRs":"Download OKRs",
 	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
-	"visibiltySoUserMessg":"Add members who should be able to see the Strategic Objectives"
+	"visibiltySoUserMessg":"Add members who should be able to see the Strategic Objectives",
+	"engageSettingsUpdatedSuccess": "Engage settings updated successfully!",
+	"alignSettingsUpdatedSuccess": "Align settings updated successfully!"
 }

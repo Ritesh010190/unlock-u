@@ -3,7 +3,6 @@ import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
-import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { Enums } from '../../../../config/enums';
@@ -14,9 +13,10 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
-		props;
+	const { openEditOrgDrawer, handleClose, cycleMasterData, parentOrganisation } = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	const [assignedUser, setAssignedUser] = useState<any>([]);
@@ -25,7 +25,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [userList, setUserList] = useState<any>([]);
-	const { enqueueSnackbar } = useSnackbar();
 	const [employeeList, setEmployeeList] = useState<any>([]);
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 	const [currentSort, setCurrentSort] = useState<any>('');
@@ -33,14 +32,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
 	const [isImageEditor, setIsImageEditor] = useState(false);
 	const [showLoader, setShowLoader] = useState(false);
-	const [cycleList, setCycleList] = useState([]);
-	const [checkinVisiblityList, setCheckinVisiblityList] = useState([]);
-	const [selectedCheckinVisiblityOption, setSelectedCheckinVisiblityOption] = useState<any>({});
-	const [checkinsVisible, setCheckinsVisible] = useState(false);
-	const [selectedCycle, setSelectedCycle] = useState({});
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
-	const [selectedDate, setDate] = useState(moment('2020-12-12'));
 	const [errors, setErrors] = useState<any>({});
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 
@@ -52,22 +45,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
-	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
-	const [cadenceDaysError, setCadenceDaysError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-	const [emailPlanningPeriodError, setEmailPlanningPeriodError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-	const [emailExecutionPeriodError, setEmailExecutionPeriodError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
 
 	useEffect(() => {
 		props.getParentOrganization();
@@ -166,39 +143,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 	};
 	//=================================//
-
-	useEffect(() => {
-		if (!cycleMasterData.length || !props.checkinMasterData.length) {
-			setShowLoader(true);
-			getCyclesData();
-			getCheckinMasterData();
-		} else {
-			setShowLoader(false);
-		}
-	}, []);
-
-	useEffect(() => {
-		if (parentOrganisation.teamId && props.checkinMasterData.length) {
-			let data = props.checkinMasterData.map((data: any) => {
-				return {
-					...data,
-					label: data.checkInVisibilityName,
-					value: data.checkInVisibilityId,
-				};
-			});
-			let selectedCheckinOption = data.filter(
-				(item: any) => item.checkInVisibilityId === parentOrganisation.checkInVisibilty
-			);
-			setCheckinVisiblityList(data);
-			setSelectedCheckinVisiblityOption(selectedCheckinOption[0]);
-		}
-	}, [props.checkinMasterData, parentOrganisation]);
-
 	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
 			setOrganisationDetails(parentOrganisation);
 			setOrgOriginalData(parentOrganisation);
-			setCheckinsVisible(parentOrganisation.isChangeCheckInVisibilty);
 			let updateList = [];
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
@@ -209,59 +157,13 @@ export const EditOrganization: React.FC<any> = (props) => {
 			if (parentOrganisation.logoImagePath) {
 				setImage(parentOrganisation.logoImagePath);
 			}
-			setDate(parentOrganisation.cycleStartDate);
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
-		} else {
-			setShowLoader(true);
 		}
 	}, [parentOrganisation]);
 
-	useEffect(() => {
-		if (cycleMasterData.length && parentOrganisation.teamId) {
-			setShowLoader(false);
-			let cycles = cycleMasterData.map((cycle: any) => {
-				return {
-					...cycle,
-					label: cycle.cycleName,
-					value: cycle.cycleId,
-				};
-			});
-			let currentCycle = cycles.filter((item: any) => item.cycleId === parentOrganisation.cycleId);
-			setCycleList(cycles);
-			setSelectedCycle(currentCycle[0]);
-		}
-	}, [cycleMasterData, parentOrganisation]);
-
 	const handleOrgSave = async () => {
 		if (validateForm()) {
-			if (organisationDetails?.cadenceDays === 0) {
-				setZeroNotAllowed(true);
-				setCadenceDaysError({
-					error: t('zeroNotAllowedText'),
-					helperText: t('zeroNotAllowedText'),
-					type: 'cadenceDays',
-				});
-
-				return false;
-			} else if (organisationDetails?.emailExecutionPeriod === 0 && organisationDetails?.isEmailExecutionPeriod) {
-				setZeroNotAllowed(true);
-				setEmailExecutionPeriodError({
-					error: t('zeroNotAllowedText'),
-					helperText: t('zeroNotAllowedText'),
-					type: 'emailExecutionPeriod',
-				});
-
-				return false;
-			}
-			// else {
-			// 	setZeroNotAllowed(false)
-			// 	setCadenceDaysError({
-			// 		error: '',
-			// 		helperText: '',
-			// 		type: '',
-			// 	})
-			// }
 			setShowLoader(true);
 			try {
 				let data = organisationDetails;
@@ -285,17 +187,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 					teamName: organisationDetails.teamName,
 					teamHeadId: organisationDetails.teamHeadId,
 					logoImagePath: organisationDetails.logoImagePath,
-					cycleId: organisationDetails.cycleId,
-					gracePeriod: organisationDetails.gracePeriod,
-					cycleStartDate: organisationDetails.cycleStartDate,
-					cadenceDays: organisationDetails.cadenceDays,
-					emailPlanningPeriod: organisationDetails.emailPlanningPeriod,
-					emailExecutionPeriod: organisationDetails.emailExecutionPeriod,
-					isEmailPlanningPeriod: organisationDetails.isEmailPlanningPeriod,
-					isEmailExecutionPeriod: organisationDetails.isEmailExecutionPeriod,
 					assignedUsers: usersList,
-					checkInVisibilty: organisationDetails.checkInVisibilty,
-					isChangeCheckInVisibilty: organisationDetails?.isChangeCheckInVisibilty,
 				};
 
 				const response = await props.updateParentOrganisation(orgData);
@@ -531,54 +423,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 		return isValidForm;
 	};
 
-	const handleOrganisationFieldsChange = (e: any) => {
-		const { name, value } = e.target;
-		if (e.target.value !== 0) {
-			setZeroNotAllowed(false);
-		}
-		let organisation = { ...organisationDetails };
-		organisation[name] = parseInt(value);
-		setOrganisationDetails(organisation);
-		setFormEdited(true);
-	};
-
-	const handleOrganisationToggleChange = (e: any) => {
-		const { name, checked } = e.target;
-		let organisation = { ...organisationDetails };
-		organisation[name] = checked;
-		setOrganisationDetails(organisation);
-		setFormEdited(true);
-	};
-
-	const handleOrganisationFieldsBlur = (e: any) => {
-		const { name, value } = e.target;
-		let organisation = { ...organisationDetails };
-		if (!value) {
-			organisation[name] = 0;
-		}
-		setOrganisationDetails(organisation);
-		setFormEdited(true);
-	};
-
-	const onCycleSelect = (value: any) => {
-		setSelectedCycle(value);
-	};
-
-	const onCheckinSettingChange = (value: any) => {
-		setSelectedCheckinVisiblityOption(value);
-		setOrganisationDetails({
-			...organisationDetails,
-			checkInVisibilty: value[0].value,
-			isChangeCheckInVisibilty:
-				organisationDetails.checkInVisibilty === value[0].value ? organisationDetails.isChangeCheckInVisibilty : false,
-		});
-		setFormEdited(true);
-	};
-
-	const onDateChange = (date: any, value: any) => {
-		setDate(date);
-	};
-
 	/**
 	 * Handle alert dialog box
 	 * @param e HTMLInputElement
@@ -652,8 +496,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<EditOrganizationForm
 							{...props}
 							parentOrganisation={parentOrganisation}
-							selectedDate={selectedDate}
-							onDateChange={onDateChange}
 							assignedUser={assignedUser}
 							selectedAddNewUserTab={selectedAddNewUserTab}
 							handleTabChange={handleTabChange}
@@ -661,30 +503,14 @@ export const EditOrganization: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleAssignModal={handleAssignModal}
 							showImageEditor={showImageEditor}
-							handleOrganisationFieldsChange={handleOrganisationFieldsChange}
-							onCycleSelect={onCycleSelect}
-							cycleList={cycleList}
-							selectedCycle={selectedCycle}
 							organisationDetails={organisationDetails}
 							handleRemoveOrgHead={handleRemoveOrgHead}
 							handleOrgHead={handleOrgHead}
 							errors={errors}
 							uploadedImage={uploadedImage}
-							handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
 							handleOrgNameChange={handleOrgNameChange}
 							handleSortManageUsers={handleSortManageUsers}
 							sortOrder={sortOrder}
-							zeroNotAllowed={zeroNotAllowed}
-							setZeroNotAllowed={setZeroNotAllowed}
-							cadenceDaysError={cadenceDaysError}
-							emailPlanningPeriodError={emailPlanningPeriodError}
-							emailExecutionPeriodError={emailExecutionPeriodError}
-							handleOrganisationToggleChange={handleOrganisationToggleChange}
-							checkinVisiblityList={checkinVisiblityList}
-							selectedCheckinVisiblityOption={selectedCheckinVisiblityOption}
-							setCheckinsVisible={setCheckinsVisible}
-							checkinsVisible={checkinsVisible}
-							onCheckinSettingChange={onCheckinSettingChange}
 						/>
 					</Box>
 				}
