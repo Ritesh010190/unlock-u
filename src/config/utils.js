@@ -132,7 +132,7 @@ export const getMonthDateYear = (date) => {
 };
 
 export const getMonthDateYearTime = (date) => {
-	return moment(new Date(date)).format('MMM D, YYYY hh:mm');
+	return moment(new Date(date)).format('MMM D, YYYY');
 };
 
 export const formatDate = (date) => {

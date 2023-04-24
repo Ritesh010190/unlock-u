@@ -109,7 +109,7 @@ export const SoListing: React.FC<any> = (props: any) => {
 	};
 	const updateSOProgress = (value: any) => {
 		const updatedSoDetail = { ...openProgressDetail };
-		const score = value ? parseFloat(value) : openProgressDetail.score;
+		const score = value ? parseFloat(value) : 0;
 		updatedSoDetail.updatedScore = score;
 		setOpenProgressDetail(updatedSoDetail);
 	};
@@ -180,7 +180,10 @@ export const SoListing: React.FC<any> = (props: any) => {
 									  soPermission?.isCreatorRights &&
 									  soPermission?.calculationTechnique === Enums.TWO ? (
 										<Box className='so-progress-chart'>
-											<Box className='circular-progress-chart' onClick={(e) => handleOpenProgress(e, item)}>
+											<Box
+												className='circular-progress-chart cursor-pointer'
+												onClick={(e) => handleOpenProgress(e, item)}
+											>
 												<CircularProgress
 													percentage={calculateScorePercent(item?.score)}
 													colorCode={item?.progressCode}

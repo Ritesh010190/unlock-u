@@ -10,7 +10,11 @@ import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../../Common/Loader';
 import { getUserName } from '../../../../config/utils';
-import { CreateUpdateAdminSOSettings, getAdminSOSettings } from '../../../../action/strategicObjective';
+import {
+	CreateUpdateAdminSOSettings,
+	getAdminSOSettings,
+	getAllSoPermission,
+} from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -175,7 +179,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						: [],
 				soVisibilityTypeId: initialSoSettings?.soVisibilityTypeId || Enums.TWO,
 				soVisibilityUsers: initialSoSettings?.soVisibilityTypeId === Enums.THREE ? soVisibilityUsersList : [],
-				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId || Enums.ONE,
+				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId,
 			};
 			const response: any = await dispatch(CreateUpdateAdminSOSettings(requestPayload));
 
@@ -189,6 +193,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				});
 
 				getSoBaseSettings();
+				dispatch(getAllSoPermission());
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
