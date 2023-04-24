@@ -77,7 +77,7 @@ export const MissionVisionHistoryList: React.FC<any> = (props: any) => {
 						);
 					})
 			) : (
-				<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} />
+				<></>
 			)}
 		</Box>
 	);

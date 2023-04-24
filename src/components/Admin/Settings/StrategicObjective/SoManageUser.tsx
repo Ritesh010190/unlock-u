@@ -366,7 +366,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 							</Box>
 							{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) ||
 							!localArrList ? (
-								<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} />
+								<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('visibiltySoUserMessg')} {...props} />
 							) : (
 								<></>
 							)}
