@@ -175,7 +175,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						: [],
 				soVisibilityTypeId: initialSoSettings?.soVisibilityTypeId || Enums.TWO,
 				soVisibilityUsers: initialSoSettings?.soVisibilityTypeId === Enums.THREE ? soVisibilityUsersList : [],
-				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId || Enums.ONE,
+				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId,
 			};
 			const response: any = await dispatch(CreateUpdateAdminSOSettings(requestPayload));
 
