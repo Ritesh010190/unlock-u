@@ -10,7 +10,11 @@ import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../../Common/Loader';
 import { getUserName } from '../../../../config/utils';
-import { CreateUpdateAdminSOSettings, getAdminSOSettings } from '../../../../action/strategicObjective';
+import {
+	CreateUpdateAdminSOSettings,
+	getAdminSOSettings,
+	getAllSoPermission,
+} from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -189,6 +193,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				});
 
 				getSoBaseSettings();
+				dispatch(getAllSoPermission());
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
