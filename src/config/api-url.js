@@ -455,3 +455,4 @@ export const GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST = `${OkrManagement
 //AI
 export const GET_RECOMMENDATION_FILTER = `${OkrManagement}/MyGoals/recommendationFilter`;
 export const AI_OKR_LIST = `${OkrManagement}/Recommendation/objectiverecommendation`;
+export const GENERATE_MORE_OKR = `${OkrManagement}/Recommendation/GenerateMoreOkr`;

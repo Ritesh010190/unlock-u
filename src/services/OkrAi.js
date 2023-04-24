@@ -1,9 +1,12 @@
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 import {
 	GET_RECOMMENDATION_FILTER,
-	AI_OKR_LIST
+	AI_OKR_LIST,
+	GENERATE_MORE_OKR
 	
 } from '../config/api-url';
 
 export const getRecommendationFilterAPI = (data) => getRequest(`${GET_RECOMMENDATION_FILTER}`, data);
 export const aiOkrListingApi = (data) => postRequest(`${AI_OKR_LIST}`, data);
+export const generateMoreOkrApi = (data) => postRequest(`${GENERATE_MORE_OKR}`, data);
+

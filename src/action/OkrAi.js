@@ -1,6 +1,7 @@
 import {
 	getRecommendationFilterAPI,
-	aiOkrListingApi
+	aiOkrListingApi,
+	generateMoreOkrApi
 	
 } from '../services/OkrAi';
 
@@ -16,3 +17,8 @@ export const aiOkrData = (payload) => {
 	};
 };
 
+export const generateMoreOkrData = (payload) => {
+	return () => {
+		return generateMoreOkrApi(payload);
+	};
+};

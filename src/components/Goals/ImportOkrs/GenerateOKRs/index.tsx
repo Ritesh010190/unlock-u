@@ -6,7 +6,7 @@ import { GenerateOkrList } from './GenerateOkrList';
 import noRecordFound from '../../../../images/ChatLoader.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { useDispatch } from 'react-redux';
-import { aiOkrData, getAiFilter } from '../../../../action/OkrAi';
+import { aiOkrData, generateMoreOkrData, getAiFilter } from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
 
 export const GenerateOKRs: React.FC<any> = (props) => {
@@ -17,11 +17,11 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		industry: '',
 		soDetails: [],
 		selectedSo: {},
+		userInput: '',
 	});
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [okrListData, setOkrListData] = useState<any[]>([]);
-
 
 	useEffect(() => {
 		loadSearchCriteria();
@@ -38,34 +38,60 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			getTeamDetailsRecognition(response.data.entity);
 		}
 	};
-	
+
 	const getTeamDetailsRecognition = async (apiData: any) => {
 		let data: any = {
-			
-				sectionName: '',
-				userInput: '',
-				designation: apiData.designation,
-				department: apiData.department,
-				industry: apiData.industry,
-				so: '',
-				objective: '',
-				recommendationType: 1,
-				isUserGeneration: apiData.isUserGeneration ? true : false
-			
+			sectionName: '',
+			userInput: apiData.userInput ? apiData.userInput : '',
+			designation: apiData.designation,
+			department: apiData.department,
+			industry: apiData.industry,
+			so: apiData.so ? apiData.so : '',
+			objective: '',
+			recommendationType: 1,
+			isUserGeneration: apiData.isUserGeneration ? true : false,
 		};
 		const response: any = await dispatch(aiOkrData(data));
 		if (Boolean(response) && response.data.status === 200) {
-			setOkrListData(response.data.entity.sectionDatas)
+			setOkrListData(response.data.entity.sectionDatas);
 		} else {
-			
+		}
+	};
+
+	const generateOkr = async () => {
+		
+		let generateOkrData = { ...advanceSearchData, isUserGeneration: true };
+		if (advanceSearchData?.selectedSo?.soDetailsId) {
+			generateOkrData.so = advanceSearchData.selectedSo.soName;
+		}
+		getTeamDetailsRecognition(generateOkrData)
+	};
+
+	const getMoreOkrData = async (sectionId: any) => {
+		let requestPayload: any = {
+			sectionId:sectionId
+		};
+		const response: any = await dispatch(generateMoreOkrData(requestPayload));
+		if (Boolean(response) && response.data.status === 200) {
+			let list: any[] = Object.assign([], okrListData);
+			const index = list.findIndex((ele: any) => ele.sectionId === sectionId);
+			list[index] = response.data.entity;
+			setOkrListData(list);
+		} else {
 		}
 	};
 
 	return (
 		<>
-			<GenerateOkrHead {...props} advanceSearchData={advanceSearchData} setAdvanceSearchData={setAdvanceSearchData} />
+			<GenerateOkrHead
+				{...props}
+				advanceSearchData={advanceSearchData}
+				setAdvanceSearchData={setAdvanceSearchData}
+				generateOkr={generateOkr}
+				
+			/>
 			<Box className='generate-okr-list'>
-				<GenerateOkrList {...props} okrListData={okrListData}/>
+				<GenerateOkrList {...props} okrListData={okrListData} getMoreOkrData={getMoreOkrData}/>
 				<Box className='generate-okr-loader'>
 					<AnimatedIcon
 						className=''
