@@ -2,7 +2,8 @@
 .admin-tabpanel-head {
 	.admin-tabpanel-head-left {
 		.setting-header-actions {
-			padding-top: 15px;
+			//padding-top: 15px;
+			margin-left: 20px;
 			button {
 				font-size: $font-size-h5 !important;
 				&.btn-link {
@@ -13,6 +14,13 @@
 		}
 	}
 	.admin-tabpanel-head-right {
+	}
+}
+.perform-settings {
+	.admin-tabpanel-head {
+		.admin-tabpanel-head-left {
+			@include align-items(center!important);
+		}
 	}
 }
 .performance-listing-content {

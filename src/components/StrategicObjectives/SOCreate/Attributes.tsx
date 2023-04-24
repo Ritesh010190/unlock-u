@@ -60,8 +60,8 @@ export const Attributes: React.FC<any> = (props: any) => {
 					<ReactDateRangePicker
 						type={'ContributorList'}
 						selectedCycleDetails={{}}
-						startDateValue={soAttributeDetails?.timeFrameStartDate || null}
-						endDateValue={soAttributeDetails?.timeFrameEndDate || null}
+						startDateValue={soAttributeDetails?.soTimeframeId ? null : soAttributeDetails?.timeFrameStartDate || null}
+						endDateValue={soAttributeDetails?.soTimeframeId ? null : soAttributeDetails?.timeFrameEndDate || null}
 						minimumDate={startDateValue || new Date()}
 						maximumDate={maxDateValue || new Date()}
 						isDateRangeTextFieldVisible={true}
@@ -111,22 +111,24 @@ export const Attributes: React.FC<any> = (props: any) => {
 						</FormLabel>
 						<FormGroup aria-label='position' row className='checkbox-btn-style'>
 							{perspectiveList && perspectiveList.length ? (
-								perspectiveList.map((rec: any) => (
-									<>
-										<FormControlLabel
-											disabled={!soPermissionDetails?.isCreatorRights}
-											value={rec?.perspectiveNameValue || false}
-											control={
-												<Checkbox
-													checked={rec?.perspectiveNameValue || false}
-													onChange={(event) => handlePerspectiveOfSOChange(event, rec)}
-													name={rec?.perspectiveTagId}
-												/>
-											}
-											label={rec?.perspectiveNameTag || ''}
-										/>
-									</>
-								))
+								perspectiveList
+									.filter((ite: any) => ite?.isActive)
+									.map((rec: any) => (
+										<>
+											<FormControlLabel
+												disabled={!soPermissionDetails?.isCreatorRights}
+												value={rec?.perspectiveNameValue || false}
+												control={
+													<Checkbox
+														checked={rec?.perspectiveNameValue || false}
+														onChange={(event) => handlePerspectiveOfSOChange(event, rec)}
+														name={rec?.perspectiveTagId}
+													/>
+												}
+												label={rec?.perspectiveNameTag || ''}
+											/>
+										</>
+									))
 							) : (
 								<></>
 							)}

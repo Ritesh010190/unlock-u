@@ -38,7 +38,13 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		alignmentMap,
 		alignedStatusData,
 	} = props;
-	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
+	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>({
+		...selectedContributorDetails,
+		historyStartValue: selectedContributorDetails.historyStartValue || selectedContributorDetails.startValue,
+		historyTargetValue: selectedContributorDetails.historyTargetValue || selectedContributorDetails.targetValue,
+		startValue: 0,
+		targetValue: 0,
+	});
 	const [parentData, setParentData] = useState<any>({});
 	const loggedInUserDetail = getUserDetails();
 	const [modalProps, setModalProps] = useState<any>({
@@ -193,6 +199,18 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				type: 'keyResult',
 			});
 			return false;
+		}
+		if (formData.metricId > 0 && formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
+			formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
+			formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
+			if (formData.startValue === formData.targetValue) {
+				setKRAttrDateError({
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
 			formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);

@@ -112,6 +112,12 @@ export const currentDashboardTabForSO = (currentTab) => {
 		currentTab,
 	};
 };
+export const currentDashboardTabForSONotificationRedirection = (payload) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION,
+		payload,
+	};
+};
 
 /**Guided Tour Data */
 
@@ -421,6 +427,19 @@ export const updateUserForceLogout = (data) => {
 export const setNomineeDetailsForRedirection = (payload) => {
 	return {
 		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
+		payload,
+	};
+};
+
+export const currentOrgTabs = (payload) => {
+	return {
+		type: actionTypes.CURRENT_ORG_TAB,
+		payload,
+	};
+};
+export const currentSettingTabs = (payload) => {
+	return {
+		type: actionTypes.CURRENT_SETTING_TAB,
 		payload,
 	};
 };

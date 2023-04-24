@@ -131,6 +131,10 @@ export const getMonthDateYear = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
 };
 
+export const getMonthDateYearTime = (date) => {
+	return moment(new Date(date)).format('MMM D, YYYY hh:mm');
+};
+
 export const formatDate = (date) => {
 	return moment(new Date(date)).format('MM/DD/YYYY');
 };
@@ -1258,7 +1262,7 @@ export const getDownloadableReportStartDate = (id) => {
 
 export const getCycleDefaultSelection = (cycleInfo, cycleId) => {
 	try {
-		let currentQuarterDetails = {};
+		let currentQuarterDetails = null;
 		cycleInfo &&
 			cycleInfo.length &&
 			cycleInfo.forEach((cycleDetails) => {

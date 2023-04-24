@@ -13,7 +13,8 @@ import { useEffect } from 'react';
 import { removeLocalStorageItem } from '../../../services/StorageService';
 
 export const Cfr: React.FC<any> = (props) => {
-	const { okr, kr, type, selectTab, isCfrUpdated, setIsTaskModified, setShowDialog, showDialog } = props;
+	const { okr, kr, type, selectTab, isCfrUpdated, setIsTaskModified, setShowDialog, showDialog, openCFR, setOpenCFR } =
+		props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
 	const [loader, setLoader] = React.useState<boolean>(false);
@@ -92,8 +93,13 @@ export const Cfr: React.FC<any> = (props) => {
 		}
 	}, [tabSelected]);
 
-	const handleCloseModal = () => {
-		setShowDialog(false);
+	const handleCloseModal = (event: any, type: number) => {
+		if (type === 1) {
+			setOpenCFR(false);
+			setShowDialog(false);
+		} else {
+			setShowDialog(false);
+		}
 	};
 
 	return (
@@ -163,12 +169,7 @@ export const Cfr: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			{showDialog && (
-				<AlertDialog
-					message={t('taskUnsavedChanges')}
-					handleCloseModal={handleCloseModal}
-					modalOpen={showDialog}
-					isCancel={true}
-				/>
+				<AlertDialog message={t('taskUnsavedChanges')} handleCloseModal={handleCloseModal} modalOpen={showDialog} />
 			)}
 		</>
 	);
