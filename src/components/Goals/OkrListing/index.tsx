@@ -1326,7 +1326,7 @@ export const OkrListing: React.FC<any> = (props) => {
 															<Box className='module-icon'>
 																<ImportOkrsIcon />
 															</Box>
-															<Typography variant='h5'>{t('Generate and Copy OKRs')}</Typography>
+															<Typography variant='h5'>{t('importObjLevel')}</Typography>
 														</Box>
 														<Box
 															className={`create-align-card contribute-to-colleague-card ${
