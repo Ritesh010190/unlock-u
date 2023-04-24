@@ -319,6 +319,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									handleSearchUserInputChange={handleSearchUserInputChange}
 									popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 									customId={'role-card-src-field'}
+									isOwnerSearch={true}
 								/>
 							)}
 						</Box>
