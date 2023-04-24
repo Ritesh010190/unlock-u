@@ -22,7 +22,7 @@ import {
 	isTrialVersion,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AddIconSvg, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -1380,7 +1380,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													}}
 												>
 													<Box className='card-left'>
-														<ImportOkrsIcon />
+														<GenerateOKRColorIcon />
 														<Box>
 															<Typography variant='h2'>{t('importObjLevel')}</Typography>
 															<Typography>{t('startImportOKRMsg')}</Typography>
