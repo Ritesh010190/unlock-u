@@ -78,7 +78,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 			});
 			return false;
 		}
-		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
+		if (formData.metricId > 0 && formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
 			if (formData.startValue === formData.targetValue) {

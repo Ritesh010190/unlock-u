@@ -34,6 +34,7 @@ import { extendMoment } from 'moment-range';
 import { SoOkrNotCreated } from './SOListing/SOOkrNotCreated';
 import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 import { updateSo } from '../../action/strategicObjective';
+import { currentDashboardTabForSONotificationRedirection } from '../../action/common';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
@@ -43,6 +44,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { isSoDrawerOpen, soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
+	const { dashboardCurrentTabForSO, dashboardCurrentTabForSORedirectionSoDetailsId } = useSelector(
+		(state: any) => state.commonReducer
+	);
 
 	const startDateValue = new Date();
 	const userDetail: any = getUserDetails();
@@ -73,6 +77,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [isDetailsEdited, setIsDetailsEdited] = useState<boolean>(false);
 	const [editableSoLinkedDetails, setEditableSoLinkedDetails] = useState<any>(null);
 	const [cycleDetail, setCycleDetail] = useState<any>(null);
+	const [existingSoStatus, setExistingSoStatus] = useState<any>(0);
 	// const [linkedKREdit, seLinkedKREdit] = useState<any>(null);
 
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
@@ -115,7 +120,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	}, [soAttributeDetails]);
 	useEffect(() => {
 		if (selectedTimeFrame) {
-			getSoOkrList();
+			getSoOkrList(0, 'direct');
 		} else {
 			setSoList([]);
 		}
@@ -174,7 +179,19 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveListMyTab, objectiveListPeopleTab]);
+	useEffect(() => {
+		if (dashboardCurrentTabForSO && dashboardCurrentTabForSORedirectionSoDetailsId && selectedTimeFrame) {
+			dispatch(currentDashboardTabForSONotificationRedirection(null));
+			getNotificationRedirectionSoDetail();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dashboardCurrentTabForSORedirectionSoDetailsId, selectedTimeFrame]);
 
+	const getNotificationRedirectionSoDetail = () => {
+		const { soDetailsId } = dashboardCurrentTabForSORedirectionSoDetailsId || {};
+		// const ssd = dashboardCurrentTabForSORedirectionSoDetailsId && dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId ? {soTimeframeId : dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId} : {}
+		getSoOkrList(soDetailsId || 0, 'redirect');
+	};
 	const renderAlreadyLinkedObjectiveAndKR = (callType: string, objList: any, krList: any) => {
 		try {
 			let myLinkedObjList: any[] = [];
@@ -313,7 +330,14 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const getAllPerspectiveList = async (selectedSOData?: any) => {
 		try {
-			const response: any = await dispatch(getAllPerspective());
+			const requestParam = {
+				pageIndex: Enums.ZERO,
+				pageSize: Enums.MAX_USER_SIZE,
+				sortingText: '',
+				order: '',
+				finder: [],
+			};
+			const response: any = await dispatch(getAllPerspective(requestParam));
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response.data;
 				const { records } = entity || {};
@@ -495,6 +519,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setShowDrawerLoader(true);
 		getAllPerspectiveList();
 		setSODetailsDrawer({ open: true, type: 'Add' });
+		setExistingSoStatus(0);
 		setDisableLinkOkr(false);
 		setTotalSelectedCount(null);
 	};
@@ -584,7 +609,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-	const getGoalMappingList = (list: any, type: string) => {
+	const getGoalMappingList = (list: any, type: string, soStatus: any) => {
 		let refinedList: any[] = [];
 		if (type === 'OKR') {
 			list &&
@@ -595,7 +620,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							goalTypeId: Enums.ONE,
 							goalId: item?.goalObjectiveId || 0,
 							employeeId: item?.customDetails?.employeeId || 0,
-							isNewlyAdded: checkNewLinked(item, type),
+							isNewlyAdded:
+								existingSoStatus !== soStatus || existingSoStatus === Enums.ONE ? true : checkNewLinked(item, type),
 						});
 					}
 				});
@@ -608,7 +634,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							goalTypeId: Enums.TWO,
 							goalId: item?.goalkeyId || 0,
 							employeeId: item?.employeeId || item?.customDetails?.employeeId || 0,
-							isNewlyAdded: checkNewLinked(item, type),
+							isNewlyAdded:
+								existingSoStatus !== soStatus || existingSoStatus === Enums.ONE ? true : checkNewLinked(item, type),
 						});
 					}
 				});
@@ -659,6 +686,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			const { okrList, krList } = getLinkedObjectiveAndKeyResultList(objectiveListMyTab, objectiveListPeopleTab);
 			if ((okrList && okrList.length) || (krList && krList.length)) {
 				callStrategicObjectives(okrList, krList, 'update', soAttributeDetails?.status || Enums.TWO);
+			} else if (soAttributeDetails?.status === Enums.ONE) {
+				callStrategicObjectives(okrList, krList, 'update', soAttributeDetails?.status || Enums.TWO);
 			} else {
 				enqueueSnackbar('Please link atleast one objective or key result', {
 					variant: 'error',
@@ -683,6 +712,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setSelectedDateRange(null);
 		setSOAttributeDetails(staticFormDetails);
 		setSODetailsDrawer({ open: false, type: '' });
+		setExistingSoStatus(0);
 		setObjectiveListMyTab(null);
 		setObjectiveListPeopleTab(null);
 	};
@@ -695,7 +725,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					setModalProps({ open: false, message: '', details: '', type: '' });
 				} else if (modalProps?.type === 'timeFrameChange') {
 					const { range, startDate, endDate, soTimeframeId } = modalProps?.details;
-					range && setSelectedDateRange(range);
+					range && !soTimeframeId ? setSelectedDateRange(range) : setSelectedDateRange(null);
 					setSOAttributeDetails({
 						...soAttributeDetails,
 						timeFrameStartDate: startDate,
@@ -705,6 +735,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 					setObjectiveListMyTab([]);
 					setObjectiveListPeopleTab([]);
+					setTotalSelectedCount(null);
 
 					setModalProps({ open: false, message: '', details: '', type: '' });
 				}
@@ -742,7 +773,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				soName: soAttributeDetails?.strategicObjectiveName || '',
 				score: soAttributeDetails?.score || 0,
 				soPerspectiveMappingRequests: [...soPerspectiveMappingRequests],
-				soGoalMappingRequests: [...getGoalMappingList(okrList, 'OKR'), ...getGoalMappingList(krList, 'KR')],
+				soGoalMappingRequests: [
+					...getGoalMappingList(okrList, 'OKR', soStatus),
+					...getGoalMappingList(krList, 'KR', soStatus),
+				],
 			};
 			let response: any = null;
 			if (saveType === 'update') {
@@ -771,6 +805,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				setSoObjCreateTabSelected(0);
 				setSearchSoTabSelected(0);
 				setSODetailsDrawer({ open: false, type: '' });
+				setExistingSoStatus(0);
 
 				// getSoOkrList();
 				getSoTimeFrameList();
@@ -806,7 +841,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				});
 			} else {
 				range && setSelectedDateRange(range);
-				setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
+				setSOAttributeDetails({
+					...soAttributeDetails,
+					timeFrameStartDate: start,
+					timeFrameEndDate: end,
+					soTimeframeId: 0,
+				});
 			}
 		}
 		setIsDetailsEdited(true);
@@ -829,8 +869,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					type: 'timeFrameChange',
 				});
 			} else {
-				const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
-				range && setSelectedDateRange(range);
+				// const range = startDate && endDate ? moment().range(new Date(startDate), new Date(endDate)) : null;
+				setSelectedDateRange(null);
 				setSOAttributeDetails({
 					...soAttributeDetails,
 					timeFrameStartDate: startDate,
@@ -866,12 +906,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const getSoOkrList = async () => {
+	const getSoOkrList = async (soDetailId: number, type: string) => {
 		try {
 			setLoader(true);
-			const queryParams = `timeFrameId=${selectedTimeFrame ? selectedTimeFrame?.soTimeframeId : 0}&pageIndex=${
-				Enums.ONE
-			}&pageSize=${Enums.MAX_USER_SIZE}`;
+			const queryParams = `timeFrameId=${
+				type === 'redirect' ? 1 : selectedTimeFrame ? selectedTimeFrame?.soTimeframeId : 0
+			}&pageIndex=${Enums.ONE}&pageSize=${Enums.MAX_USER_SIZE}&soDetailsId=${soDetailId || 0}`;
 			const response: any = await dispatch(getAllSoOkrList(queryParams));
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response.data || {};
@@ -882,13 +922,24 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					isSoProgressVisibilityRights,
 					isSoVisibilityRights,
 				} = entity || 0;
-				setSoList(soResponses && soResponses.length ? soResponses : []);
-				setSoPermission({
-					calculationTechnique: calculationTechnique || 0,
-					isCreatorRights: isCreatorRights || false,
-					isSoProgressVisibilityRights: isSoProgressVisibilityRights || false,
-					isSoVisibilityRights: isSoVisibilityRights || false,
-				});
+				if (type === 'redirect') {
+					if (soResponses && soResponses.length) {
+						clickSOAttributeClick(null, soResponses[0], type);
+					} else {
+						enqueueSnackbar('Error occurred while fetching SO Details', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				} else {
+					setSoList(soResponses && soResponses.length ? soResponses : []);
+					setSoPermission({
+						calculationTechnique: calculationTechnique || 0,
+						isCreatorRights: isCreatorRights || false,
+						isSoProgressVisibilityRights: isSoProgressVisibilityRights || false,
+						isSoVisibilityRights: isSoVisibilityRights || false,
+					});
+				}
 			} else {
 				setSoList([]);
 				setSoPermission({
@@ -940,10 +991,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const handleTimeFrameChange = (timeFrame: any, event: any) => {
 		setSelectedTimeFrame(timeFrame);
 	};
-	const clickSOAttributeClick = (event: any, selectedSODetail: any) => {
+	const clickSOAttributeClick = (event: any, selectedSODetail: any, type?: string | '') => {
 		try {
-			event.preventDefault();
-			event.stopPropagation();
+			if (event) {
+				event.preventDefault();
+				event.stopPropagation();
+			}
+			setTotalSelectedCount(null);
 			setShowDrawerLoader(true);
 			getAllPerspectiveList(selectedSODetail);
 			getSOLinkedOKRListDetails(selectedSODetail?.soDetailsId || 0);
@@ -958,10 +1012,16 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				score: selectedSODetail?.score || 0,
 				status: selectedSODetail?.status || 0,
 			});
+			setExistingSoStatus(selectedSODetail?.status || 0);
 			// if (selectedSODetail === Enums.GOAL_STATUS_DRAFT) {
 			// }
 
 			setSODetailsDrawer({ open: true, type: 'Edit' });
+			if (type === 'redirect') {
+				setTimeout(() => {
+					setSoObjCreateTabSelected(2);
+				}, 2000);
+			}
 		} catch (error) {
 			console.info(error);
 		}
@@ -1040,7 +1100,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				getSoOkrList();
+				getSoOkrList(0, 'direct');
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -1151,7 +1211,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('missionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content'>
-										<Typography>{missionVisionDetails?.missionDescription}</Typography>
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.missionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
@@ -1166,7 +1229,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('visionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content'>
-										<Typography>{missionVisionDetails?.visionDescription}</Typography>
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.visionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
@@ -1289,7 +1355,12 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
 									soOkrTimeframeList={soOkrTimeframeList}
 									setSelectedTimeFrame={setSelectedTimeFrame}
-									selectedTimeFrame={selectedTimeFrame}
+									selectedTimeFrame={
+										dashboardCurrentTabForSORedirectionSoDetailsId &&
+										dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId
+											? { soTimeframeId: dashboardCurrentTabForSORedirectionSoDetailsId?.timeFrameId }
+											: selectedTimeFrame
+									}
 									showPastTimeFrameLink={showPastTimeFrameLink}
 									handleTimeFrameChange={handleTimeFrameChange}
 									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}

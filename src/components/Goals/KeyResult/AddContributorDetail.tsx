@@ -104,6 +104,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				goalObjectiveId: Enums.ZERO,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+				historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
+				startValue: 0,
+				targetValue: 0,
 			});
 			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
@@ -114,6 +118,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					assignmentTypeId: Enums.TWO,
 					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+					historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
+					startValue: 0,
+					targetValue: 0,
 				});
 				//Do not set assignment in case of team objective
 			} else {
@@ -125,6 +133,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						//assignmentTypeId: Enums.ONE,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+						historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+						historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
+						startValue: 0,
+						targetValue: 0,
 					});
 					setAssignmentTypeId(Enums.ONE);
 					setAssignmentTypeId(Enums.TWO);
@@ -134,6 +146,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						...myObj,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+						historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+						historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
+						startValue: 0,
+						targetValue: 0,
 					});
 				}
 			}
@@ -145,6 +161,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				//assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+				historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
+				startValue: 0,
+				targetValue: 0,
 			});
 		}
 
@@ -153,6 +173,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			...myObj,
 			metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+			historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
+			startValue: 0,
+			targetValue: 0,
 		});
 
 		if (okrMasterData) {
@@ -174,6 +198,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...krContributorDetail,
 				//assignmentTypeId: selectedContributorDetails.assignmentTypeId,
 				assignmentTypeId: Enums.TWO,
+				historyStartValue: krContributorDetail.historyStartValue || krContributorDetail.startValue,
+				historyTargetValue: krContributorDetail.historyTargetValue || krContributorDetail.targetValue,
+				startValue: 0,
+				targetValue: 0,
 			});
 			setIsWithParentObjective(true);
 		}
@@ -422,8 +450,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					<Box className='drawer-input-field kr-measure-unit'>
-						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
+					<Box className='drawer-input-field kr-measure-unit become-measure-unit'>
+						<FormLabel component='legend'>
+							{t('manageProgress')}
+							<Typography className='short-des-text'>
+								({t('ownerStartLabel')} : {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')} :
+								{krContributorDetail.historyTargetValue})
+							</Typography>
+						</FormLabel>
 						<Box display='flex'>
 							<OKRButton
 								className={`measure-btn active`}

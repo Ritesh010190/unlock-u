@@ -106,7 +106,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						handleClick={handleExportMyOkrReport}
 						className='btn-circle-white download-btn'
 						icon={<DownloadIcon />}
-						title={'Download'}
+						title={t('downloadOKRs')}
 					></OKRButton>
 				) : (
 					<></>

@@ -145,10 +145,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleCfrDrawerClose = (event: any) => {
-		if (isTaskModified) {
-			setShowDialog(true);
-		} else {
+	const handleCfrDrawerClose = (event: any, type: string) => {
+		if (type === 'save') {
 			event.preventDefault();
 			setOpenCFR(false);
 			if (modalCfrData.type === 1 && modalCfrData?.okr?.isUnreadConversation === true) {
@@ -158,6 +156,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			}
 			props.resetConversation();
 			props.resetNotes();
+		} else if (type === 'cancel') {
+			if (isTaskModified) {
+				setShowDialog(true);
+			} else {
+				setOpenCFR(false);
+				setShowDialog(false);
+			}
 		}
 	};
 
@@ -1991,12 +1996,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							setIsTaskModified={setIsTaskModified}
 							setShowDialog={setShowDialog}
 							showDialog={showDialog}
+							openCFR={openCFR}
+							setOpenCFR={setOpenCFR}
 						/>
 					}
 					moreButton={false}
-					handleDrawerClose={(event: any) => handleCfrDrawerClose(event)}
-					handleSaveClick={(event: any) => handleCfrDrawerClose(event)}
-					handleCancelClick={(event: any) => handleCfrDrawerClose(event)}
+					handleDrawerClose={(event: any) => handleCfrDrawerClose(event, 'cancel')}
+					handleSaveClick={(event: any) => handleCfrDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleCfrDrawerClose(event, 'cancel')}
 					hideDefaultButton={true}
 					isAnyDrawerOpened={props.isAnyDrawerOpened}
 					appDrawerInfo={props.appDrawerInfo}

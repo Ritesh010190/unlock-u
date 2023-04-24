@@ -160,7 +160,7 @@ export class OrgChart {
 				left: {
 					nodeLeftX: (node) => 0,
 					nodeRightX: (node) => node.width,
-					nodeTopY: (node) => -node.height / 2,
+					nodeTopY: (node) => -node.height - 20,
 					nodeBottomY: (node) => node.height / 2,
 					nodeJoinX: (node) => node.x + node.width,
 					nodeJoinY: (node) => node.y - node.height / 2,
@@ -535,8 +535,10 @@ export class OrgChart {
 				});
 			});
 		}
-
-		svg.transition().duration(750).call(attrs.zoomBehavior.transform, d3.zoomIdentity);
+		console.log("attrs.firstDraw", attrs.firstDraw);
+		if (attrs.firstDraw) {
+			svg.transition().duration(750).call(attrs.zoomBehavior.transform, d3.zoomIdentity);
+		}
 		attrs.chart = chart;
 
 		// Display tree contenrs

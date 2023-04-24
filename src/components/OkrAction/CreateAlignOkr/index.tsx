@@ -12,7 +12,7 @@ import {
 	Tooltip,
 	Box,
 } from '@material-ui/core';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
@@ -188,7 +188,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											closePopup();
 										}}
 									>
-										<ImportOkrsIcon />
+										<GenerateOKRColorIcon />
 										<ListItemText primary={t('importObjLevel')} />
 									</ListItem>
 								</List>
