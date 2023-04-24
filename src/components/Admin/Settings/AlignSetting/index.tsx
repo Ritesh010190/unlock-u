@@ -1,12 +1,12 @@
 import React, { Fragment } from 'react';
-import { Box, FormLabel, InputAdornment, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, InputAdornment, Switch, TextField, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
-import { TimerIcon } from '../../../../config/svg/formElementIcons';
+import { EmailTriggerIcon, TimerIcon } from '../../../../config/svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
@@ -103,6 +103,119 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='so-setting-card-col'></Box>
+			</Box>
+			<Box className='engage-setting-card full-rectangular-card'>
+				<Box className='so-setting-head'>
+					<Box>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('triggerForEmail')}
+						</Typography>
+					</Box>
+				</Box>
+				<Box className='trigger-for-email'>
+					<Box className='setting-blue-box committed-okr-box'>
+						<Box className='setting-blue-box-head'>
+							<Box className='head-left'>
+								<EmailTriggerIcon />
+								{t('planningPeriod')}
+							</Box>
+							<FormControlLabel
+								control={
+									<Switch
+										id='isEmailPlanningPeriod'
+										name='isEmailPlanningPeriod'
+										inputProps={{ 'aria-label': 'controlled' }}
+									/>
+								}
+								label={''}
+							/>
+						</Box>
+
+						<Box className='setting-user-action'>
+							<Box className='setting-des perform-txt-field'>
+								<TextField
+									fullWidth
+									className='helperText-bottom'
+									label={
+										<>
+											<CalendarIcon /> {t('setDaysLabel')}
+										</>
+									}
+									name='email-trigger'
+									InputLabelProps={{
+										shrink: true,
+									}}
+									type='number'
+									InputProps={{
+										endAdornment: (
+											<InputAdornment position='end'>
+												{
+													<>
+														<span className='days-short-text'>{t('max30Days')}</span>
+													</>
+												}
+											</InputAdornment>
+										),
+									}}
+								/>
+							</Box>
+						</Box>
+						<Box className='committed-okr-des-box'>
+							<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+						</Box>
+					</Box>
+					<Box className='setting-blue-box committed-okr-box'>
+						<Box className='setting-blue-box-head'>
+							<Box className='head-left'>
+								<EmailTriggerIcon />
+								{t('executionPeriod')}
+							</Box>
+							<FormControlLabel
+								control={
+									<Switch
+										id='isEmailPlanningPeriod'
+										name='isEmailPlanningPeriod'
+										inputProps={{ 'aria-label': 'controlled' }}
+									/>
+								}
+								label={''}
+							/>
+						</Box>
+
+						<Box className='setting-user-action'>
+							<Box className='setting-des perform-txt-field'>
+								<TextField
+									fullWidth
+									className='helperText-bottom'
+									label={
+										<>
+											<CalendarIcon /> {t('setDaysLabel')}
+										</>
+									}
+									name='email-trigger'
+									InputLabelProps={{
+										shrink: true,
+									}}
+									type='number'
+									InputProps={{
+										endAdornment: (
+											<InputAdornment position='end'>
+												{
+													<>
+														<span className='days-short-text'>{t('max30Days')}</span>
+													</>
+												}
+											</InputAdornment>
+										),
+									}}
+								/>
+							</Box>
+						</Box>
+						<Box className='committed-okr-des-box'>
+							<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+						</Box>
+					</Box>
+				</Box>
 			</Box>
 			<Box className='so-setting-card-actions'>
 				<Box className='so-setting-card-actions-left'></Box>
