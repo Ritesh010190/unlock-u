@@ -1271,145 +1271,96 @@ export const OkrListing: React.FC<any> = (props) => {
 												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</>
 										) : (
-											<Box className='create-align-link-area'>
-												{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
-													<Box
-														className='create-align-card so-obj-crd'
-														onClick={(e) => {
-															dispatch(currentDashboardTabForSO(true));
-														}}
-													>
-														<Box className='card-left'>
-															<StrategicObjColorIcon />
-															<Box>
-																<Typography variant='h2'>{t('strategicObjLabel')}</Typography>
-																<Typography>{t('orgStrategicObjLabel')}</Typography>
+											<Box className='okr-blank-popup' id='no-okr-blank-page'>
+												<Box className='okr-popup-inner'>
+													<Box className='okr-blank-head'>
+														<Typography variant='h2'>Welcome to Unlock:Talent</Typography>
+													</Box>
+													<Box className='okr-popup-link'>
+														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
 															</Box>
-														</Box>
-														<Box className='card-right'>
-															<OKRButton
-																title={t('strategicObjLabel')}
-																className='add-btn-white'
-																id='create-new-so'
-																icon={<BigBackArrowIcon />}
-															/>
-														</Box>
-													</Box>
-												) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
-													<Box
-														className='create-align-card so-obj-crd'
-														onClick={(e) => {
-															dispatch(currentDashboardTabForSO(true));
-														}}
-													>
-														<Box className='card-left'>
-															<StrategicObjColorIcon />
-															<Box>
-																<Typography variant='h2'>{t('missionVisionLabel')}</Typography>
-																<Typography>{t('cardMissionSubHead')}</Typography>
+														) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
 															</Box>
+														) : (
+															<></>
+														)}
+														<Box
+															className='create-align-card create-new-obj-card'
+															onClick={(e) => {
+																showAddGoalForm(true);
+																setShowProgressCard(true);
+																scrollToTop(e);
+															}}
+														>
+															<Box className='module-icon'>
+																<ObjectiveIcon />
+															</Box>
+															<Typography variant='h5'>{t('createGoalLabel')}</Typography>
 														</Box>
-														<Box className='card-right'>
-															<OKRButton
-																title={t('missionVisionLabel')}
-																className='add-btn-white'
-																id='create-new-so'
-																icon={<BigBackArrowIcon />}
-															/>
+														<Box
+															className={`create-align-card import-okr-card `}
+															onClick={(e) => {
+																handleOpenImportDrawer(e);
+															}}
+														>
+															<Box className='module-icon'>
+																<ImportOkrsIcon />
+															</Box>
+															<Typography variant='h5'>{t('importObjLevel')}</Typography>
+														</Box>
+														<Box
+															className={`create-align-card contribute-to-colleague-card ${
+																addContributorAnchorEl1 ? 'active' : ''
+															}`}
+															onClick={(e) => {
+																onHandleAddUserClick(e);
+															}}
+														>
+															<Box className='module-icon'>
+																<AlignObjectiveIcon />
+															</Box>
+															<Typography variant='h5'>{t('contributeToColleague')}</Typography>
 														</Box>
 													</Box>
-												) : (
-													<></>
-												)}
-												<Box
-													className='create-align-card create-new-obj-card'
-													onClick={(e) => {
-														showAddGoalForm(true);
-														setShowProgressCard(true);
-														scrollToTop(e);
-													}}
-												>
-													<Box className='card-left'>
-														<ObjectiveIcon />
-														<Box>
-															<Typography variant='h2'>{t('createGoalLabel')}</Typography>
-															<Typography>{t('letsStartOKRMsg')}</Typography>
-														</Box>
-													</Box>
-													<Box className='card-right'>
-														<OKRButton
-															title={t('createGoalLabel')}
-															className='add-btn-white'
-															id='create-new-obj'
-															icon={<AddIconSvg />}
-														/>
-													</Box>
+													<SearchUserPopover
+														{...props}
+														popperAddClassName={'popperPosition'}
+														addContributorAnchorEl={addContributorAnchorEl1}
+														addContributorOpen={addContributorOpen1}
+														setAddContributorOpen={setAddContributorOpen1}
+														setAddContributorAnchorEl={setAddContributorAnchorEl1}
+														isCustomStyle={customStyle1}
+														onSelectedUser={onSelectedUser1}
+														popperAnchorOrigin={{
+															vertical: 'center',
+															horizontal: 'left',
+														}}
+														searchPlaceHolderText={t('SearchTeamColleague')}
+														handleSearchUserInputChange={handleSearchUserInputChange1}
+														isTeamSearch={true}
+														customId={'align-okr-src-field1'}
+													/>
 												</Box>
-												<Box
-													className={`create-align-card contribute-to-colleague-card ${
-														addContributorAnchorEl1 ? 'active' : ''
-													}`}
-													onClick={(e) => {
-														onHandleAddUserClick(e);
-													}}
-												>
-													<Box className='card-left'>
-														<AlignObjectiveIcon />
-														<Box>
-															<Typography variant='h2'>{t('contributeToColleague')}</Typography>
-															<Typography>{t('startAlignOKRMsg')}</Typography>
-														</Box>
-													</Box>
-													<Box className='card-right'>
-														<OKRButton
-															title={t('contributeToColleague')}
-															className='add-btn-white'
-															id='contri-to-collegue'
-															icon={<AddIconSvg />}
-														/>
-													</Box>
-												</Box>
-												<Box
-													className={`create-align-card import-okr-card ${addContributorAnchorEl1 ? 'active' : ''}`}
-													onClick={(e) => {
-														handleOpenImportDrawer(e);
-													}}
-												>
-													<Box className='card-left'>
-														<ImportOkrsIcon />
-														<Box>
-															<Typography variant='h2'>{t('importOkrsLevel')}</Typography>
-															<Typography>{t('startImportOKRMsg')}</Typography>
-														</Box>
-													</Box>
-													<Box className='card-right'>
-														<OKRButton
-															title={t('importOkrsLevel')}
-															className='add-btn-white'
-															id='contri-to-collegue'
-															icon={<AddIconSvg />}
-														/>
-													</Box>
-												</Box>
-
-												<SearchUserPopover
-													{...props}
-													popperAddClassName={'popperPosition'}
-													addContributorAnchorEl={addContributorAnchorEl1}
-													addContributorOpen={addContributorOpen1}
-													setAddContributorOpen={setAddContributorOpen1}
-													setAddContributorAnchorEl={setAddContributorAnchorEl1}
-													isCustomStyle={customStyle1}
-													onSelectedUser={onSelectedUser1}
-													popperAnchorOrigin={{
-														vertical: 'center',
-														horizontal: 'left',
-													}}
-													searchPlaceHolderText={t('SearchTeamColleague')}
-													handleSearchUserInputChange={handleSearchUserInputChange1}
-													isTeamSearch={true}
-													customId={'align-okr-src-field1'}
-												/>
 											</Box>
 										)}
 									</Box>
@@ -1843,12 +1794,21 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 	const addClassWelcome = () => {
+		let appDiv = document.getElementById('okr-app');
 		const welcomeDiv = document.getElementById('welcome-id');
 		let welcomeContainer = document.getElementById('wrap-container');
 		if (welcomeDiv?.classList.contains('welcome-content')) {
 			welcomeContainer?.classList.add('welcome-wrap-content');
 		} else {
 			welcomeContainer?.classList.remove('welcome-wrap-content');
+		}
+		const blankDiv = document.getElementById('no-okr-blank-page');
+		if (blankDiv?.classList.contains('okr-blank-popup')) {
+			welcomeContainer?.classList.add('blank-wrap-content');
+			appDiv?.classList.add('okr-blank-wrap');
+		} else {
+			welcomeContainer?.classList.remove('blank-wrap-content');
+			appDiv?.classList.remove('okr-blank-wrap');
 		}
 	};
 	const scrollList = (e: any) => {
@@ -2334,7 +2294,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									) : (
 										<></>
 									)}
-									{dashboardCurrentTabForSO &&
+									{/* {dashboardCurrentTabForSO &&
 									soPermissionDetails &&
 									soPermissionDetails?.isSoVisibilityRights &&
 									soPermissionDetails?.isCreatorRights ? (
@@ -2350,7 +2310,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Tooltip>
 									) : (
 										<></>
-									)}
+									)} */}
 								</Box>
 							</Box>
 						</Box>
