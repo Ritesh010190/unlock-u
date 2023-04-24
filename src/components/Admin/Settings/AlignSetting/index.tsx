@@ -11,16 +11,13 @@ import moment from 'moment';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { Enums } from '../../../../config/enums';
 import { MeetingDays } from '../../../../config/svg/CommonSvg';
+import LinearLoader from '../../../Common/Loader';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
-	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
-		props;
+	const { getCyclesData, cycleMasterData, parentOrganisation } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [showLoader, setShowLoader] = useState(false);
-	const [checkinVisiblityList, setCheckinVisiblityList] = useState([]);
-	const [selectedCheckinVisiblityOption, setSelectedCheckinVisiblityOption] = useState<any>({});
-	const [checkinsVisible, setCheckinsVisible] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [cycleList, setCycleList] = useState([]);
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
@@ -45,7 +42,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (!cycleMasterData.length) {
-			setShowLoader(true);
+			setShowLoader(false);
 			getCyclesData();
 		} else {
 			setShowLoader(false);
@@ -57,8 +54,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			setOrganisationDetails(parentOrganisation);
 			setOrgOriginalData(parentOrganisation);
 			setDate(parentOrganisation.cycleStartDate);
-		} else {
-			setShowLoader(true);
 		}
 	}, [parentOrganisation]);
 
@@ -86,7 +81,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	};
 
 	const handleAlignSettingsSave = async () => {
-		debugger;
 		setShowLoader(true);
 		if (organisationDetails?.emailExecutionPeriod === 0 && organisationDetails?.isEmailExecutionPeriod) {
 			setZeroNotAllowed(true);
@@ -161,6 +155,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 	return (
 		<>
+			{showLoader && (
+				<Box className='loader-wrap-type1'>
+					<LinearLoader />
+				</Box>
+			)}
 			<Box className='align-settings'>
 				<Box className='admin-tabpanel-inner'>
 					<Box className='admin-tabpanel-head'>

@@ -9,6 +9,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { CheckInsIcon } from '../../../../config/svg/MyGoalSvg';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { Enums } from '../../../../config/enums';
+import LinearLoader from '../../../Common/Loader';
 
 export const EngageSetting: React.FC<any> = (props: any) => {
 	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
@@ -20,14 +21,8 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	const [checkinVisiblityList, setCheckinVisiblityList] = useState([]);
 	const [selectedCheckinVisiblityOption, setSelectedCheckinVisiblityOption] = useState<any>({});
 	const [checkinsVisible, setCheckinsVisible] = useState(false);
-	const [selectedCycle, setSelectedCycle] = useState({});
-	const [cycleList, setCycleList] = useState([]);
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
-	const [selectedDate, setDate] = useState(moment('2020-12-12'));
-	const [image, setImage] = useState<any>(null);
-	const [assignedUser, setAssignedUser] = useState<any>([]);
-	const [assignedUsersCopy, setAssignedUsersCopy] = useState<any>([]);
 	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [cadenceDaysError, setCadenceDaysError] = useState<any>({
@@ -42,9 +37,8 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (!cycleMasterData.length || !props.checkinMasterData.length) {
-			setShowLoader(true);
-			getCyclesData();
 			getCheckinMasterData();
+			setShowLoader(false);
 		} else {
 			setShowLoader(false);
 		}
@@ -72,50 +66,8 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 			setOrganisationDetails(parentOrganisation);
 			setOrgOriginalData(parentOrganisation);
 			setCheckinsVisible(parentOrganisation.isChangeCheckInVisibilty);
-			let updateList = [];
-			updateList =
-				parentOrganisation.assignedUsers.length > 0
-					? parentOrganisation.assignedUsers.map((item: any) => {
-							return { ...item, alreadyAssigned: true };
-					  })
-					: [];
-			if (parentOrganisation.logoImagePath) {
-				setImage(parentOrganisation.logoImagePath);
-			}
-			setDate(parentOrganisation.cycleStartDate);
-			setAssignedUser(updateList);
-			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
-		} else {
-			setShowLoader(true);
 		}
 	}, [parentOrganisation]);
-
-	useEffect(() => {
-		if (cycleMasterData.length && parentOrganisation.teamId) {
-			setShowLoader(false);
-			let cycles = cycleMasterData.map((cycle: any) => {
-				return {
-					...cycle,
-					label: cycle.cycleName,
-					value: cycle.cycleId,
-				};
-			});
-			let currentCycle = cycles.filter((item: any) => item.cycleId === parentOrganisation.cycleId);
-			setCycleList(cycles);
-			setSelectedCycle(currentCycle[0]);
-		}
-	}, [cycleMasterData, parentOrganisation]);
-
-	const checkinVisibilityList = [
-		{
-			checkInVisibilityId: 1,
-			checkInVisibilityName: 'Visible to All',
-		},
-		{
-			checkInVisibilityId: 2,
-			checkInVisibilityName: 'Visible to Reporting Manager',
-		},
-	];
 
 	const onCheckinSettingChange = (value: any) => {
 		setSelectedCheckinVisiblityOption(value);
@@ -165,8 +117,6 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	};
 
 	const handleEngageSettingsSave = async () => {
-		debugger;
-
 		if (organisationDetails?.cadenceDays === 0) {
 			setZeroNotAllowed(true);
 			setCadenceDaysError({
@@ -174,7 +124,6 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 				helperText: t('zeroNotAllowedText'),
 				type: 'cadenceDays',
 			});
-
 			return false;
 		}
 		setShowLoader(true);
@@ -205,6 +154,11 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 
 	return (
 		<>
+			{showLoader && (
+				<Box className='loader-wrap-type1'>
+					<LinearLoader />
+				</Box>
+			)}
 			<Box className='align-settings'>
 				<Box className='admin-tabpanel-inner'>
 					<Box className='admin-tabpanel-head'>
