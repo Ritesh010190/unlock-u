@@ -10,6 +10,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import moment from 'moment';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { Enums } from '../../../../config/enums';
+import { MeetingDays } from '../../../../config/svg/CommonSvg';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
@@ -309,7 +310,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									className='helperText-bottom'
 									label={
 										<>
-											<CalendarIcon /> {t('setDaysLabel')}
+											<MeetingDays /> {t('setDaysLabel')}
 										</>
 									}
 									name='emailPlanningPeriod'
@@ -390,7 +391,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									className='helperText-bottom'
 									label={
 										<>
-											<CalendarIcon /> {t('setDaysLabel')}
+											<MeetingDays /> {t('setDaysLabel')}
 										</>
 									}
 									placeholder={t('ExecutionPeriodLabel')}

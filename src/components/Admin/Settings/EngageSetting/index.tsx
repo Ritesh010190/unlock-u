@@ -330,7 +330,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 											/>
 										}
 										label={t('checkinsVisibilitySwitch')}
-										labelPlacement='start'
+										labelPlacement='end'
 									/>
 								</Box>
 							</Box>
