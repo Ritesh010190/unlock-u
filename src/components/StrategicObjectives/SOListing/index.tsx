@@ -1,5 +1,19 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Chip, Grow, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
+import {
+	Box,
+	Chip,
+	ClickAwayListener,
+	Grow,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { SettingsIcon, StrategicGoalIcon } from '../../../config/svg/MyGoalSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { OKRButton } from '../../Common/OKRButton';
@@ -20,6 +34,9 @@ export const SoListing: React.FC<any> = (props: any) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<any>(null);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [isAPIPending, setIsAPIPending] = useState<boolean>(false);
+	const [openPerspectiveMenu, setOpenPerspectiveMenu] = useState<boolean>(false);
+	const [anchorElPerspective, setAnchorElPerspective] = useState<HTMLElement | null>(null);
+	const [hoverIndex, setHoverIndex] = useState<any>(null);
 	/**
 		soPermission?.calculationTechnique
 		soPermission?.isCreatorRights
@@ -99,12 +116,22 @@ export const SoListing: React.FC<any> = (props: any) => {
 	const calculateScorePercent = (score: number) => {
 		return score && score >= 100 ? 100 : score || 0;
 	};
+	const handleOpenPerspective = (event: any, index: any) => {
+		setAnchorElPerspective(event.currentTarget);
+		setOpenPerspectiveMenu(true);
+		setHoverIndex(index);
+	};
+	const handleClosePerspective = (event: any) => {
+		setAnchorElPerspective(null);
+		setOpenPerspectiveMenu(false);
+		setHoverIndex(null);
+	};
 
 	return (
 		<Box className='so-okr-card-list'>
 			{soList &&
 				soList.length > 0 &&
-				soList.map((item: any) => (
+				soList.map((item: any, index: any) => (
 					<Grow
 						key={`SO_Listing_Index_${item?.soDetailsId}`}
 						in={true}
@@ -219,9 +246,9 @@ export const SoListing: React.FC<any> = (props: any) => {
 										item.perspectiveTags.slice(0, 3).map((tag: any, index: any) => {
 											return (
 												<>
-													{tag?.perspectiveNameTag.length > 10 ? (
+													{tag?.perspectiveNameTag.length > 8 ? (
 														<Tooltip title={tag?.perspectiveNameTag} arrow>
-															<Chip label={tag?.perspectiveNameTag.substring(0, 10) + '...'} />
+															<Chip label={tag?.perspectiveNameTag.substring(0, 8) + '...'} />
 														</Tooltip>
 													) : (
 														<Chip label={tag?.perspectiveNameTag} />
@@ -230,7 +257,58 @@ export const SoListing: React.FC<any> = (props: any) => {
 											);
 										})}
 									{item.perspectiveTags.length > 3 && (
-										<Box className='no-of-tags'>{item.perspectiveTags.length - 3}</Box>
+										<Box
+											className='no-of-tags'
+											aria-owns={openPerspectiveMenu ? 'mouse-over-popover' : undefined}
+											aria-haspopup='true'
+											onMouseOver={(e: any) => {
+												handleOpenPerspective(e, index);
+											}}
+											onMouseLeave={handleClosePerspective}
+										>
+											<OKRButton className={'btn-count'} text={`+${item.perspectiveTags.length - 3}`} />
+
+											{openPerspectiveMenu && index === hoverIndex && (
+												<Popper
+													className='popper-menu-list team-filter-list-menu perspectiveTags-list-menu'
+													transition
+													open={openPerspectiveMenu}
+													anchorEl={anchorElPerspective}
+													placement='bottom-start'
+												>
+													<Paper>
+														<ClickAwayListener onClickAway={handleClosePerspective}>
+															<MenuList id='direct-report-team-list'>
+																{item.perspectiveTags.length > 0 &&
+																	item.perspectiveTags.map((tag: any, index: number) => (
+																		<>
+																			{index >= 3 && (
+																				<MenuItem key={tag?.teamId} id={`team-name-${tag?.perspectiveNameTag}`}>
+																					<ListItemText
+																						primary={
+																							<Typography variant='h5' className='team-filter-txt'>
+																								{tag?.perspectiveNameTag && tag?.perspectiveNameTag.length > 32 ? (
+																									<Tooltip arrow title={tag?.perspectiveNameTag} aria-label='Teams'>
+																										<Typography>
+																											{tag?.perspectiveNameTag.substring(0, 32)}...
+																										</Typography>
+																									</Tooltip>
+																								) : (
+																									<Typography>{tag?.perspectiveNameTag}</Typography>
+																								)}
+																							</Typography>
+																						}
+																					/>
+																				</MenuItem>
+																			)}
+																		</>
+																	))}
+															</MenuList>
+														</ClickAwayListener>
+													</Paper>
+												</Popper>
+											)}
+										</Box>
 									)}
 								</Box>
 							</Box>
