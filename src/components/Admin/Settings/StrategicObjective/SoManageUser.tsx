@@ -15,7 +15,8 @@ import { Enums } from '../../../../config/enums';
 import { getFullName, getUserName } from '../../../../config/utils';
 
 export const SoManageUser: React.FC<any> = (props: any) => {
-	const { selectedUserDetails, includedUseList, setIncludedUseList, type, localArrList, setLocalArrList } = props;
+	const { selectedUserDetails, includedUseList, setIncludedUseList, type, localArrList, setLocalArrList, setLoader } =
+		props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -67,7 +68,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 			localArrList.selectedUser &&
 			localArrList.selectedUser.find((item: any) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
-			const allUser = [...localArrList.selectedUser, { ...selected[0], newRecord: true }];
+			const allUser = [...localArrList.selectedUser, { ...selected[0], newRecord: true, soUserSettingId: 0 }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 
 			setLocalArrList({
@@ -108,33 +109,40 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps && modalProps?.details) {
-				const { employeeId } = modalProps?.details;
-				const requestPayload = [employeeId];
-				const response: any = await dispatch(deleteSoVisibilityUser(requestPayload));
+				const { soUserSettingId } = modalProps?.details;
+				if (soUserSettingId) {
+					setLoader(true);
+					const requestPayload = [soUserSettingId];
+					const response: any = await dispatch(deleteSoVisibilityUser(requestPayload));
 
-				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response.data;
-					const keys = Object.keys(messageList);
-					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Employee deleted from strategic objective visibility setting', {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
-					// Remove User from local state
-					removeSelectedUser(modalProps.details);
-				} else {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(
-						messages || 'Error occurred while deleting included employee from strategic objective visibility setting',
-						{
-							variant: 'error',
+					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response.data;
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						enqueueSnackbar(messages || 'Employee deleted from strategic objective visibility setting', {
+							variant: 'success',
 							autoHideDuration: 3000,
-						}
-					);
+						});
+						// Remove User from local state
+						removeSelectedUser(modalProps.details);
+					} else {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						enqueueSnackbar(
+							messages || 'Error occurred while deleting included employee from strategic objective visibility setting',
+							{
+								variant: 'error',
+								autoHideDuration: 3000,
+							}
+						);
+					}
+					setLoader(false);
+					setModalProps({ open: false, message: '', details: '' });
+				} else {
+					removeSelectedUser(modalProps.details);
+					setModalProps({ open: false, message: '', details: '' });
 				}
-				setModalProps({ open: false, message: '', details: '' });
 			}
 		} else {
 			setModalProps({ open: false, message: '', details: '' });

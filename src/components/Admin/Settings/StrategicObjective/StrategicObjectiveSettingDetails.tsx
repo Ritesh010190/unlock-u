@@ -373,6 +373,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						{openUserDrawer && openUserDrawer?.open && (
 							<MainDrawer
 								open={openUserDrawer?.open || false}
+								loader={loader}
 								transitionDuration={{ enter: 500, exit: 1000 }}
 								headerTitle={t('addUserLabel')}
 								children={
@@ -386,6 +387,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 												setIncludedUseList={setIncludedUseList}
 												localArrList={localArrList}
 												setLocalArrList={setLocalArrList}
+												setLoader={setLoader}
 											/>
 										) : (
 											<></>

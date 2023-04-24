@@ -1534,5 +1534,6 @@
 	"addedEmployee":"User is already added in the list.",
 	"ownerStartLabel":"parent start",
 	"ownerTargetLabel":"parent target",
-	"downloadOKRs":"Download OKRs"
+	"downloadOKRs":"Download OKRs",
+	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them"
 }
