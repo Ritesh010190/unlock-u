@@ -32,24 +32,31 @@ export const StrategicObjectiveSetting: React.FC<any> = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			<Typography variant='h4' className='font-weight-normal'>
-				{t('strategicObjectiveSetting')}
-			</Typography>
-			<MissionVision t={t} loader={loader} setLoader={setLoader} />
-			<SoAdminSetting />
-			<PerspectiveList t={t} loader={loader} setLoader={setLoader} />
+			<Box className='so-admin-settings'>
+				<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-head'>
+						<Box className='admin-tabpanel-head-left'>
+							<Typography variant='h2'>{t('strategicObjectiveSetting')}</Typography>
+						</Box>
+						<Box className='admin-tabpanel-head-right'></Box>
+					</Box>
+					<MissionVision t={t} loader={loader} setLoader={setLoader} />
+					<SoAdminSetting />
+					<PerspectiveList t={t} loader={loader} setLoader={setLoader} />
 
-			{/* {deleteModalProps && deleteModalProps.open && (
-				<DialogComponent
-					module='confirmation'
-					modalOpen={deleteModalProps.open}
-					handleCloseModal={(e: any) => handleCloseModal(e, 2)}
-					matchString={Enums.DELETE_TEXT}
-					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
-					headingText={deleteModalProps?.message?.msg1 || t('soDeleteMsg1')}
-					subHeading={deleteModalProps?.message?.msg2 || t('soDeleteMsg2')}
-				/>
-			)} */}
+					{/* {deleteModalProps && deleteModalProps.open && (
+						<DialogComponent
+							module='confirmation'
+							modalOpen={deleteModalProps.open}
+							handleCloseModal={(e: any) => handleCloseModal(e, 2)}
+							matchString={Enums.DELETE_TEXT}
+							handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
+							headingText={deleteModalProps?.message?.msg1 || t('soDeleteMsg1')}
+							subHeading={deleteModalProps?.message?.msg2 || t('soDeleteMsg2')}
+						/>
+					)} */}
+				</Box>
+			</Box>
 		</>
 	);
 };

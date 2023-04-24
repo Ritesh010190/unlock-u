@@ -938,7 +938,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{!settingDropdownSelected?.open ? (
-				<Box className='settings-page-area perform-settings'>
+				<Box className='perform-settings'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>

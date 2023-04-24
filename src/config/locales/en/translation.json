@@ -1522,5 +1522,19 @@
 	"addedEmployee":"User is already added in the list.",
 	"ownerStartLabel":"parent start",
 	"ownerTargetLabel":"parent target",
-	"downloadOKRs":"Download OKRs"
+	"downloadOKRs":"Download OKRs",
+	"alignSettingsLabel":"Align Settings",
+	"gracePeriodNotes":"Users can trigger next cycle planning emails in the current cycle itself",
+	"engageSettingsLabel":"Engage Settings",
+	"checkinsVisibilitySwitch":"Allow individual to make their check-ins visible to all",
+	"triggerForEmail":"Trigger for Email",
+	"setDaysLabel":"Set Days",
+	"planningPeriod":"Planning Period",
+	"executionPeriod":"Execution Period",
+	"startTargetValueBlankMsg":"Current and Target value is blank.",
+	"missionPlaceholder":"Type Organization’s Mission Statement.",
+	"visionPlaceholder":"Type Organization’s Vision Statement.",
+	"missionVissionLabel":"Mission & Vision",
+	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
+	"visibiltySoUserMessg":"Add members who should be able to see the Strategic Objectives"
 }

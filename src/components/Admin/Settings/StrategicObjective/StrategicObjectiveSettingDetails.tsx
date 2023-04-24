@@ -2,7 +2,7 @@ import React, { FC, useState, useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
 import { Box, FormControlLabel, Switch, Typography, Tooltip, Avatar } from '@material-ui/core';
-import { AddIconSvg, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, AutoRollUp, ManualUpdate, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { NoUnitsIcon, TeamIcon } from '../../../../config/svg/MyGoalSvg';
 import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
@@ -10,7 +10,7 @@ import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../../Common/Loader';
 import { getUserName } from '../../../../config/utils';
-import { getAdminSOSettings } from '../../../../action/strategicObjective';
+import { CreateUpdateAdminSOSettings, getAdminSOSettings } from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -20,6 +20,10 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const staticData = {
+		selectedUser: [],
+		raisedForId: [],
+	};
 
 	const [initialSoSettings, setInitialSoSettings] = useState<any>(null);
 	const [initialDefaultSoSettings, setInitialDefaultSoSettings] = useState<any>(null);
@@ -28,7 +32,9 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addCreatorOpen, setAddCreatorOpen] = useState<boolean>(false);
 	const [selectedUser, setSelectedUser] = useState<any>(null);
-	const [openUserDrawer, setOpenUserDrawer] = useState<any>(null);
+	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '', selectedUserDetails: null });
+	const [includedUseList, setIncludedUseList] = useState<any>(staticData);
+	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
 
 	useEffect(() => {
 		getSoBaseSettings();
@@ -42,7 +48,17 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response?.data || {};
-				const { firstName, lastName, fullName, emailId, imagePath, soCreatorEmployeeId } = entity || {};
+				const {
+					firstName,
+					lastName,
+					fullName,
+					emailId,
+					imagePath,
+					soCreatorEmployeeId,
+					soVisibilityTypeId,
+					soVisibilityUsers,
+				} = entity || {};
+				const selectedUserDetails = soVisibilityTypeId === Enums.THREE ? soVisibilityUsers : [];
 				setInitialSoSettings(entity || null);
 				setInitialDefaultSoSettings(entity || null);
 				setSelectedUser([
@@ -55,6 +71,10 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						employeeId: soCreatorEmployeeId || 0,
 					},
 				]);
+				setIncludedUseList({
+					selectedUser: [...selectedUserDetails],
+					raisedForId: [...selectedUserDetails.map((item: any) => item.employeeId)],
+				});
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -135,10 +155,13 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			},
 		]);
 	};
-	const handleSaveSoSettingsForUser = (event: any) => {
+	const handleSaveSoSettingsForUser = async (event: any) => {
 		try {
 			setLoader(true);
-			console.log(initialSoSettings);
+			const soVisibilityUsersList =
+				includedUseList && includedUseList?.raisedForId && includedUseList?.raisedForId.length
+					? [...includedUseList?.raisedForId]
+					: [];
 			const requestPayload = {
 				isSofeature: initialSoSettings?.isSofeature || false,
 				soCreatorEmployeeId:
@@ -146,12 +169,35 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				progressVisibilityTypeId: initialSoSettings?.progressVisibilityTypeId || Enums.TWO,
 				progressVisibilityUsers: initialSoSettings?.progressVisibilityUsers || [],
 				notesVisibilityTypeId: initialSoSettings?.notesVisibilityTypeId || Enums.ONE,
-				notesVisibilityUsers: initialSoSettings?.notesVisibilityUsers || [],
+				notesVisibilityUsers:
+					initialSoSettings?.notesVisibilityUsers && initialSoSettings?.notesVisibilityUsers?.length
+						? [...initialSoSettings?.notesVisibilityUsers.map((item: any) => item.employeeId)]
+						: [],
 				soVisibilityTypeId: initialSoSettings?.soVisibilityTypeId || Enums.TWO,
-				soVisibilityUsers: initialSoSettings?.soVisibilityTypeId === Enums.THREE ? [] : [],
-				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId || Enums.ONE,
+				soVisibilityUsers: initialSoSettings?.soVisibilityTypeId === Enums.THREE ? soVisibilityUsersList : [],
+				calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId,
 			};
-			console.log(requestPayload);
+			const response: any = await dispatch(CreateUpdateAdminSOSettings(requestPayload));
+
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Strategic Objectives permission updated successfully.`, {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				getSoBaseSettings();
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while updating strategic objective settings.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
 			setLoader(false);
 		} catch (error) {
 			console.error(error);
@@ -159,13 +205,55 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 		}
 	};
 	const handleAddUserClick = (event: any) => {
-		setOpenUserDrawer({ open: true });
+		const selectedUserDetails =
+			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
+		setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
 	};
 	const handleDrawerClose = (event: any, type: string) => {
-		setOpenUserDrawer({ open: false });
+		if (type === 'include') {
+			let updatedData = {
+				raisedForId: [...includedUseList?.raisedForId, ...localArrList?.raisedForId],
+				selectedUser: [...includedUseList?.selectedUser, ...localArrList?.selectedUser],
+			};
+			const uniqueValue =
+				updatedData?.raisedForId && updatedData?.raisedForId.length
+					? Array.from(new Set([...updatedData.raisedForId]))
+					: [];
+			const finalData: any = [];
+			uniqueValue &&
+				uniqueValue.length &&
+				uniqueValue.forEach((item: any) => {
+					const data =
+						updatedData.selectedUser && updatedData.selectedUser.length
+							? updatedData.selectedUser.find((rec: any) => rec?.employeeId === item)
+							: null;
+					if (data) {
+						finalData.push({ ...data });
+					}
+				});
+			updatedData = {
+				raisedForId: [...uniqueValue],
+				selectedUser: [...finalData],
+			};
+			setIncludedUseList(updatedData);
+			setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
+		} else if (type === 'cancel') {
+			setIncludedUseList(includedUseList);
+			setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
+		}
 	};
-
-	console.log('StrategicObjectiveSettingDetails ===> ', selectedUser, initialSoSettings);
+	const handleUserAvatarClick = (event: any) => {
+		const selectedUserDetails =
+			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
+		setOpenUserDrawer({ open: true, type: 'viewSoVisibilitySpecificUsers', selectedUserDetails });
+	};
+	const handleSOProgressCheckDisabled = () => {
+		if (!initialSoSettings?.isSofeature) {
+			return true;
+		} else {
+			return initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO;
+		}
+	};
 
 	return (
 		<>
@@ -224,6 +312,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								id='add-creator'
 								className='add-btn2'
 								icon={<AddIconSvg />}
+								disabled={!initialSoSettings?.isSofeature}
 								handleClick={handleAddCreatorClick}
 							/>
 							{addCreatorOpen && (
@@ -238,6 +327,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									handleSearchUserInputChange={handleSearchUserInputChange}
 									popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 									customId={'role-card-src-field'}
+									isOwnerSearch={true}
 								/>
 							)}
 						</Box>
@@ -249,33 +339,45 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						</Typography>
 						<Box className='setting-box-list'>
 							<OKRButton
-								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
+								className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 								icon={<NoUnitsIcon />}
 								text={'None'}
-								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 1)}
+								disabled={!initialSoSettings?.isSofeature}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 1)}
 							/>
 							<OKRButton
-								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
+								className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
 								icon={<TeamIcon />}
 								text={'All Users'}
-								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 2)}
+								disabled={!initialSoSettings?.isSofeature}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 2)}
 							/>
 							<OKRButton
-								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
+								className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
 								icon={<UserIcon />}
 								text={'Specific Users'}
-								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'progressVisibilityTypeId', 3)}
+								disabled={!initialSoSettings?.isSofeature}
+								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 3)}
 							/>
 						</Box>
-						{initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? (
+						{initialSoSettings?.soVisibilityTypeId === Enums.THREE ? (
 							<UserAvatarGroup
 								{...props}
-								assignedUserDetails={initialSoSettings?.progressVisibilityUsers}
+								assignedUserDetails={
+									includedUseList && includedUseList?.selectedUser && includedUseList?.selectedUser.length > 0
+										? includedUseList?.selectedUser.map((item: any) => item)
+										: []
+								}
 								isUserPlaceholder={true}
 								subTitle={' '}
 								helpText={' '}
 								max={6}
 								handleAddUserClick={handleAddUserClick}
+								// handleAddUserClick={handleExcludeUserClick}
+								isOnHoverVisible={false}
+								isUserAvatarClick={true}
+								handleUserAvatarClick={handleUserAvatarClick}
+								isDisabled={!initialSoSettings?.isSofeature}
 							/>
 						) : (
 							<></>
@@ -283,19 +385,33 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						{openUserDrawer && openUserDrawer?.open && (
 							<MainDrawer
 								open={openUserDrawer?.open || false}
+								loader={loader}
 								transitionDuration={{ enter: 500, exit: 1000 }}
 								headerTitle={t('addUserLabel')}
 								children={
 									<Box className='drawer-inner-content'>
-										<SoAddUserDrawer {...props} />
+										{openUserDrawer?.type === 'SoVisibilitySpecificUsers' ||
+										openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? (
+											<SoAddUserDrawer
+												type={openUserDrawer?.type || ''}
+												selectedUserDetails={openUserDrawer?.selectedUserDetails}
+												includedUseList={includedUseList}
+												setIncludedUseList={setIncludedUseList}
+												localArrList={localArrList}
+												setLocalArrList={setLocalArrList}
+												setLoader={setLoader}
+											/>
+										) : (
+											<></>
+										)}
 									</Box>
 								}
 								saveButtonText={t('saveBtn')}
 								rightCloseBtn={false}
 								drawerClassName={'main-drawer-panel '}
-								isSaveButtonVisible={false}
-								handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-								handleSaveClick={(event: any) => handleDrawerClose(event, 'exclude')}
+								isSaveButtonVisible={openUserDrawer?.type !== 'viewSoVisibilitySpecificUsers' ? true : false}
+								handleDrawerClose={(event: any) => handleDrawerClose(event, 'cancel')}
+								handleSaveClick={(event: any) => handleDrawerClose(event, 'include')}
 								handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 							/>
 						)}
@@ -312,6 +428,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						<FormControlLabel
 							control={
 								<Switch
+									disabled={!initialSoSettings?.isSofeature}
 									name='Set Strategic Objective'
 									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? false : true}
 									onChange={(event) =>
@@ -329,18 +446,18 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									className={`setting-box ${
 										initialSoSettings?.calculationTechniqueTypeId === Enums.ONE ? 'active' : ''
 									}`}
-									icon={<NoUnitsIcon />}
+									icon={<AutoRollUp />}
 									text={'Auto Roll-up'}
-									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
+									disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
 								/>
 								<OKRButton
 									className={`setting-box ${
 										initialSoSettings?.calculationTechniqueTypeId === Enums.TWO ? 'active' : ''
 									}`}
-									icon={<TeamIcon />}
+									icon={<ManualUpdate />}
 									text={'Manual Update'}
-									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
+									disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
 								/>
 							</Box>
@@ -354,6 +471,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={'None'}
+									disabled={!initialSoSettings?.isSofeature}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 1)}
 								/>
 								<OKRButton
@@ -362,6 +480,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'All Users'}
+									disabled={!initialSoSettings?.isSofeature}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 2)}
 								/>
 							</Box>

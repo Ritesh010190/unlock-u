@@ -443,6 +443,7 @@ export const ADMIN_SO_GET_MISSION_VISION_DETAILS = `${UserManagement}/StrategicO
 export const ADMIN_SO_SETTINGS = `${UserManagement}/StrategicObjective/settings`;
 export const ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/perspective`;
 export const IS_ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/isperspective`;
+export const SO_VISIBILITY_USERS = `${UserManagement}/StrategicObjective/sovisibilityUsers`;
 
 /**
  * Landing Mission Vision

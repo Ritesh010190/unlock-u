@@ -18,6 +18,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		customId,
 		popperTransformOrigin,
 		popperAnchorPosition,
+		isOwnerSearch = false,
 	} = props;
 	return (
 		<OKRPopover
@@ -47,6 +48,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 				onInputChange={handleSearchUserInputChange}
 				placeHolderText={searchPlaceHolderText}
 				customId={customId}
+				isOwnerSearch={isOwnerSearch}
 			/>
 		</OKRPopover>
 	);
