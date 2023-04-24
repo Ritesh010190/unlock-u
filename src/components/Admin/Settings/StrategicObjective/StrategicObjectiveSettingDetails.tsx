@@ -247,6 +247,13 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
 		setOpenUserDrawer({ open: true, type: 'viewSoVisibilitySpecificUsers', selectedUserDetails });
 	};
+	const handleSOProgressCheckDisabled = () => {
+		if (!initialSoSettings?.isSofeature) {
+			return true;
+		} else {
+			return initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO;
+		}
+	};
 
 	return (
 		<>
@@ -305,6 +312,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								id='add-creator'
 								className='add-btn2'
 								icon={<AddIconSvg />}
+								disabled={!initialSoSettings?.isSofeature}
 								handleClick={handleAddCreatorClick}
 							/>
 							{addCreatorOpen && (
@@ -319,6 +327,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									handleSearchUserInputChange={handleSearchUserInputChange}
 									popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 									customId={'role-card-src-field'}
+									isOwnerSearch={true}
 								/>
 							)}
 						</Box>
@@ -333,18 +342,21 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 								icon={<NoUnitsIcon />}
 								text={'None'}
+								disabled={!initialSoSettings?.isSofeature}
 								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 1)}
 							/>
 							<OKRButton
 								className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
 								icon={<TeamIcon />}
 								text={'All Users'}
+								disabled={!initialSoSettings?.isSofeature}
 								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 2)}
 							/>
 							<OKRButton
 								className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
 								icon={<UserIcon />}
 								text={'Specific Users'}
+								disabled={!initialSoSettings?.isSofeature}
 								handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 3)}
 							/>
 						</Box>
@@ -365,7 +377,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								isOnHoverVisible={false}
 								isUserAvatarClick={true}
 								handleUserAvatarClick={handleUserAvatarClick}
-								isDisabled={false}
+								isDisabled={!initialSoSettings?.isSofeature}
 							/>
 						) : (
 							<></>
@@ -416,6 +428,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 						<FormControlLabel
 							control={
 								<Switch
+									disabled={!initialSoSettings?.isSofeature}
 									name='Set Strategic Objective'
 									checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? false : true}
 									onChange={(event) =>
@@ -435,7 +448,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<AutoRollUp />}
 									text={'Auto Roll-up'}
-									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
+									disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
 								/>
 								<OKRButton
@@ -444,7 +457,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<ManualUpdate />}
 									text={'Manual Update'}
-									disabled={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO}
+									disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
 								/>
 							</Box>
@@ -458,6 +471,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={'None'}
+									disabled={!initialSoSettings?.isSofeature}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 1)}
 								/>
 								<OKRButton
@@ -466,6 +480,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'All Users'}
+									disabled={!initialSoSettings?.isSofeature}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 2)}
 								/>
 							</Box>

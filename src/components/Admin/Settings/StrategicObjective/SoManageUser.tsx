@@ -111,6 +111,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 			if (modalProps && modalProps?.details) {
 				const { soUserSettingId } = modalProps?.details;
 				if (soUserSettingId) {
+					setModalProps({ open: false, message: '', details: '' });
 					setLoader(true);
 					const requestPayload = [soUserSettingId];
 					const response: any = await dispatch(deleteSoVisibilityUser(requestPayload));
@@ -138,7 +139,6 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 						);
 					}
 					setLoader(false);
-					setModalProps({ open: false, message: '', details: '' });
 				} else {
 					removeSelectedUser(modalProps.details);
 					setModalProps({ open: false, message: '', details: '' });
