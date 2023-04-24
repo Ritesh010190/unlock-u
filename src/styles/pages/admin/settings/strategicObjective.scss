@@ -45,6 +45,15 @@
 		.MuiFormControlLabel-label {
 			margin-left: 10px;
 		}
+		.MuiSwitch-root {
+			.MuiSwitch-track {
+				opacity: 1;
+				background: rgba($color-primary2, 0.5);
+			}
+			.Mui-checked + .MuiSwitch-track {
+				background: $color-completed;
+			}
+		}
 	}
 	.so-setting-card-row {
 		.so-setting-card-col {
@@ -283,7 +292,7 @@
 								background: rgba($color-primary2, 0.5);
 							}
 							.Mui-checked + .MuiSwitch-track {
-								background: $color-primary1;
+								background: $color-completed;
 							}
 						}
 						.MuiTypography-body1 {
