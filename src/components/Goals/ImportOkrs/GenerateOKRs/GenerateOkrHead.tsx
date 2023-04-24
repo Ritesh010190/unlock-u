@@ -14,11 +14,23 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { SODropdown } from './SODropdown';
 
 export const GenerateOkrHead: React.FC<any> = (props) => {
-	const { type } = props;
+	const { type, advanceSearchData, setAdvanceSearchData } = props;
 	const { t } = useTranslation();
 	const [collapse, setCollapse] = useState<boolean>(true);
 	const handleToggle = (e: any) => {
 		setCollapse(!collapse);
+	};
+	const setSoItem = (item: any) => {
+		setAdvanceSearchData({
+			...advanceSearchData,
+			selectedSo: item
+		});
+	};
+	const updateSearch = (key:string, value: any) => {
+		setAdvanceSearchData({
+			...advanceSearchData,
+			[key]: value
+		});
 	};
 	return (
 		<>
@@ -60,7 +72,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												<StrategicObjIcon />
 												{t('strategicObjLabel')}
 											</FormLabel>
-											<SODropdown {...props} />
+											<SODropdown {...props} soDetails={advanceSearchData.soDetails} selectedSo={advanceSearchData.selectedSo} setSoItem={setSoItem}/>
 										</Box>
 										<Tooltip arrow title={'Full Text'}>
 											<TextField
@@ -73,7 +85,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 													</>
 												}
 												placeholder={t('designationText')}
-												//value={}
+												value={advanceSearchData.designation}
 												name={t('designationText')}
 												//error={''}
 												// helperText={
@@ -83,6 +95,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												// }
 												onChange={(e: any) => {
 													e.preventDefault();
+													updateSearch('designation', e.target.value)
 												}}
 												InputLabelProps={{
 													shrink: true,
@@ -101,7 +114,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 													</>
 												}
 												placeholder={t('departmentLabel')}
-												//value={}
+												value={advanceSearchData.department}
 												name={t('departmentLabel')}
 												//error={''}
 												// helperText={
@@ -111,6 +124,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												// }
 												onChange={(e: any) => {
 													e.preventDefault();
+													updateSearch('department', e.target.value)
 												}}
 												InputLabelProps={{
 													shrink: true,
@@ -129,7 +143,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 													</>
 												}
 												placeholder={t('industryLabel')}
-												//value={}
+												value={advanceSearchData.industry}
 												name={t('industryLabel')}
 												//error={''}
 												// helperText={
@@ -139,6 +153,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												// }
 												onChange={(e: any) => {
 													e.preventDefault();
+													updateSearch('industry', e.target.value)
 												}}
 												InputLabelProps={{
 													shrink: true,

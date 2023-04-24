@@ -9,6 +9,7 @@ import ListItem from '@material-ui/core/ListItem/ListItem';
 import ListItemText from '@material-ui/core/ListItemText/ListItemText';
 
 export const SODropdown: React.FC<any> = (props: any) => {
+	const { soDetails, setSoItem, selectedSo } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 
@@ -18,14 +19,17 @@ export const SODropdown: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
-
+	const selectSoItem = (item: any) => {
+		setSoItem(item);
+		handleClick();
+	}
 	return (
 		<Box className={`okr-team-dropdown dropdown-list-item ${open ? 'active' : ''} `}>
 			<OKRButton
 				className={'dropdown-button placeholder-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={'--Select--'}
+				text={selectedSo && selectedSo.soName ? selectedSo.soName : '--Select--'}
 				title={'Full text'}
 			/>
 			{open && (
@@ -33,39 +37,21 @@ export const SODropdown: React.FC<any> = (props: any) => {
 					<Box className='team-dropdown'>
 						<Box className='team-dropdown-inner'>
 							<List component='div' disablePadding>
-								<ListItem
-									component='div'
-									key={`key-current-`}
-									id={`time-frame-current-`}
-									className={'active'}
-									onClick={(event) => {
-										handleClickAway();
-									}}
-								>
-									<ListItemText>So Name 1</ListItemText>
-								</ListItem>
-								<ListItem
-									component='div'
-									key={`key-current-`}
-									id={`time-frame-current-`}
-									className={''}
-									onClick={(event) => {
-										handleClickAway();
-									}}
-								>
-									<ListItemText>So Name 2</ListItemText>
-								</ListItem>
-								<ListItem
-									component='div'
-									key={`key-current-`}
-									id={`time-frame-current-`}
-									className={''}
-									onClick={(event) => {
-										handleClickAway();
-									}}
-								>
-									<ListItemText>So Name 3</ListItemText>
-								</ListItem>
+								{soDetails.map((item: any) => {
+									return (
+										<ListItem
+											component='div'
+											key={`key-current-`}
+											id={`time-frame-current-`}
+											className={item.soDetailsId === selectedSo?.soDetailsId ? 'active' : ''}
+											onClick={(event) => {
+												selectSoItem(item);
+											}}
+										>
+											<ListItemText>{item.soName}</ListItemText>
+										</ListItem>
+									);
+								})}
 							</List>
 						</Box>
 					</Box>

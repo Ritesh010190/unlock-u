@@ -440,3 +440,7 @@ export const GET_MISSION_VISION = `${UserManagement}/StrategicObjective/landingm
 export const GET_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentView`;
 export const GET_ALL_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AllKrList`;
 export const GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST = `${OkrManagement}/Alignment/AlignmentReportees`;
+
+//AI
+export const GET_RECOMMENDATION_FILTER = `${OkrManagement}/MyGoals/recommendationFilter`;
+export const AI_OKR_LIST = `${OkrManagement}/Recommendation/objectiverecommendation`;

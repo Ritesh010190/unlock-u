@@ -35,6 +35,7 @@ export const ImportOKR: React.FC<any> = (props) => {
 		}
 	};
 	const handleMainTabChange = (event: any, newValue: Number) => {
+		console.log('sdsf');
 		setMainTabSelected(newValue);
 	};
 	function a11yMainProps(index: number) {
@@ -55,8 +56,9 @@ export const ImportOKR: React.FC<any> = (props) => {
 				<Tab label={t('copyOKRs')} value={1} {...a11yMainProps(1)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel generate-okr-tabpanel'>
+				{console.log(mainTabSelected)}
 				{mainTabSelected === 0 ? (
-					<GenerateOKRs {...props} />
+					<GenerateOKRs {...props} mainTabSelected={mainTabSelected}/>
 				) : mainTabSelected === 1 ? (
 					<>
 						<ImportOkrTabs t={t} tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
