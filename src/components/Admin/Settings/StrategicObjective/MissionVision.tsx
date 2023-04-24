@@ -12,6 +12,7 @@ import {
 	CreateUpdateAdminSOMissionVision,
 	getAdminSOMissionVisionDetails,
 	getAdminSOMissionVisionHistory,
+	getAllSoPermission,
 } from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -148,6 +149,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 				});
 
 				renderMissionVisionInitial();
+				dispatch(getAllSoPermission());
 			} else {
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
@@ -195,7 +197,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 								extraConfig={{ toolbar: ['bold', 'italic'] }}
 								uploadImage={false}
 								removedPlugins={[]}
-								placeHolderText={t('writeAgendaLabel')}
+								placeHolderText={t('missionPlaceholder')}
 							/>
 						</Box>
 					</Box>
@@ -217,7 +219,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 								extraConfig={{ toolbar: ['bold', 'italic'] }}
 								uploadImage={false}
 								removedPlugins={[]}
-								placeHolderText={t('writeAgendaLabel')}
+								placeHolderText={t('visionPlaceholder')}
 							/>
 						</Box>
 					</Box>
