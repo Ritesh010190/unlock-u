@@ -1535,5 +1535,6 @@
 	"ownerStartLabel":"parent start",
 	"ownerTargetLabel":"parent target",
 	"downloadOKRs":"Download OKRs",
-	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them"
+	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
+	"visibiltySoUserMessg":"Add members who should be able to see the Strategic Objectives"
 }

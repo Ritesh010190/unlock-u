@@ -16,7 +16,6 @@
 	@include justify-content(space-between);
 }
 .so-mv-setting-card {
-	margin-top: 20px;
 	.so-mv-tile-head {
 		padding-bottom: 25px;
 		@include flex;
@@ -45,6 +44,15 @@
 		padding: 15px 15px 30px;
 		.MuiFormControlLabel-label {
 			margin-left: 10px;
+		}
+		.MuiSwitch-root {
+			.MuiSwitch-track {
+				opacity: 1;
+				background: rgba($color-primary2, 0.5);
+			}
+			.Mui-checked + .MuiSwitch-track {
+				background: $color-completed;
+			}
 		}
 	}
 	.so-setting-card-row {
@@ -106,7 +114,7 @@
 				}
 			}
 			.assign-users {
-				margin-top: 10px;
+				margin-top: 15px;
 				.assign-users-inner {
 					.user-avatar-group {
 						.user-avatar.user-avatar-placeholder {
@@ -136,6 +144,22 @@
 		padding-top: 20px;
 	}
 }
+.okr-list-panel-head,
+.perspective-listing-content {
+	ul {
+		li {
+			&.perspective-col1 {
+				width: 40%;
+			}
+			&.perspective-col2 {
+				width: 25%;
+			}
+			&.perspective-col3 {
+				width: 35%;
+			}
+		}
+	}
+}
 .perspective-listing-content {
 	@include flex;
 	@include justify-content(center);
@@ -159,9 +183,15 @@
 			padding: 0 20px;
 			flex: auto;
 			&.perspective-col1 {
+				width: 40%;
 				@include flex;
 				@include align-items(center);
 				@include justify-content(space-between);
+				.perspective-text-field {
+					.MuiInputBase-root {
+						max-width: 360px;
+					}
+				}
 				.perspective-listing-actions {
 					@include flex;
 					@include align-items(center);
@@ -185,7 +215,7 @@
 				}
 				.edit-perspective-actions {
 					position: absolute;
-					right: 20px;
+					left: 314px;
 					top: 100%;
 					z-index: 1;
 					button {
@@ -262,7 +292,7 @@
 								background: rgba($color-primary2, 0.5);
 							}
 							.Mui-checked + .MuiSwitch-track {
-								background: $color-primary1;
+								background: $color-completed;
 							}
 						}
 						.MuiTypography-body1 {
@@ -293,7 +323,6 @@
 	}
 }
 .align-setting-card {
-	margin: 20px 0;
 	.so-setting-head {
 		padding-bottom: 30px;
 	}
@@ -302,7 +331,6 @@
 	}
 }
 .engage-setting-card {
-	margin: 20px 0;
 	.so-setting-head {
 		padding-bottom: 30px;
 	}
