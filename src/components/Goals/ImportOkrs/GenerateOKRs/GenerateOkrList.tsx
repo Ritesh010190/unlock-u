@@ -14,6 +14,8 @@ import { GenerateOKRColorIcon, UpdateIcon } from '../../../../config/svg/CommonS
 import { OKRButton } from '../../../Common/OKRButton';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { SelectedParameterTooltip } from './SelectedParameterTooltip';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import noRecordFound from '../../../../images/ChatLoader.svg';
 
 export const GenerateOkrList: React.FC<any> = (props) => {
 	const { okrListData, getMoreOkrData, pageNumbers, pageSize, handlePageChange } = props;
@@ -70,7 +72,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 									className='user-list-pagination'
 									count={section.objectives.length}
 									page={pageNumber - 1}
-									onPageChange={(e, newPage:number) => {
+									onPageChange={(e, newPage: number) => {
 										handlePageChange(newPage + 1, index);
 									}}
 									rowsPerPage={pageSize}
@@ -82,6 +84,15 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 									// 		PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
 									// 	},
 									// }}
+								/>
+							</Box>
+							<Box className='generate-okr-loader'>
+								<AnimatedIcon
+									className=''
+									width='300'
+									type='image/svg+xml'
+									alt={t('globalSearchNoRecord')}
+									imagePath={noRecordFound}
 								/>
 							</Box>
 							{items.map((item: any) => (
