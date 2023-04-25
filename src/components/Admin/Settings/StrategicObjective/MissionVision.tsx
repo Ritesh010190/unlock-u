@@ -184,7 +184,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 							<MissionIcon />
 							<Typography>{t('missionLabel')}</Typography>
 						</Box>
-						<Box className='so-mv-tile-content'>
+						<Box className='so-mv-tile-content long-text'>
 							<CkEditor
 								{...props}
 								className={'inactive' || ''}
