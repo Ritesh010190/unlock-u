@@ -444,6 +444,7 @@ export const ADMIN_SO_SETTINGS = `${UserManagement}/StrategicObjective/settings`
 export const ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/perspective`;
 export const IS_ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/isperspective`;
 export const SO_VISIBILITY_USERS = `${UserManagement}/StrategicObjective/sovisibilityUsers`;
+export const SO_EDIT_TIME_FRAME = `${OkrManagement}/StrategicObjective/EditTimeFrame`;
 
 /**
  * Landing Mission Vision
