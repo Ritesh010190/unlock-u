@@ -238,7 +238,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 							// disabled={!isFormEdited}
 							handleClick={handleResetMissionVisionData}
 							className='btn-link'
-							text={t('resetLabel')}
+							text={t('cancelBtn')}
 						/>
 						<OKRButton
 							disabled={loader}
