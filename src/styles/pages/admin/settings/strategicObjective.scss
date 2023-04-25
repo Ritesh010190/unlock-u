@@ -329,6 +329,16 @@
 	.grace-period-notes {
 		padding-top: 5px;
 	}
+	.trigger-for-email {
+		@include flex;
+		.setting-blue-box {
+			&.committed-okr-box {
+				.committed-okr-des-box {
+					margin-top: 20px;
+				}
+			}
+		}
+	}
 }
 .engage-setting-card {
 	.so-setting-head {
@@ -343,14 +353,17 @@
 			margin-left: 10px;
 		}
 	}
-	.trigger-for-email {
-		@include flex;
-		.setting-blue-box {
-			&.committed-okr-box {
-				.committed-okr-des-box {
-					margin-top: 20px;
+	.dropdown-default-wrapper {
+		.dropdown-default__menu {
+			width: 100%;
+			.dropdown-default__menu-list {
+				.dropdown-default__option {
+					padding: 10px 20px;
 				}
 			}
+		}
+		&.checkin-visibility-dropdown {
+			width: 100%;
 		}
 	}
 }
