@@ -161,7 +161,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 			if (showDialog && showDialog?.type === 'Delete') {
 				callDeletePerspectiveTagAPI();
 			} else if (showDialog && showDialog?.type === 'NotDelete') {
-				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+				callDeletePerspectiveTagAPI();
 			}
 		} else {
 			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
@@ -190,13 +190,6 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					tagData: null,
 				});
 			} else {
-				// setShowDialog({
-				// 	open: true,
-				// 	type: 'Delete',
-				// 	message: 'Are you sure you want to delete this perspective tag?',
-				// 	isCancel: false,
-				// 	tagData: item,
-				// });
 				setDeleteModalProps({
 					open: true,
 					message: {
