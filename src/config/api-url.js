@@ -253,6 +253,8 @@ export const GET_PARENT_ORGANSATION = `${TeamManagement}/organization/parent`;
 export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;
 export const DELETE_TEAM = `${TeamManagement}/teams`;
 export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
+export const UPDATE_ALIGN_SETTINGS = `${TeamManagement}/organization/AlignSettings`;
+export const UPDATE_ENGAGE_SETTINGS = `${TeamManagement}/organization/EngageSettings`;
 
 export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
