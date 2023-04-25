@@ -21,10 +21,17 @@ import {
 	deleteSoTimeFrame,
 	openSoCreateDrawer,
 	getCycleDetailForSo,
+	editSoTimeFrame,
 } from '../../action/strategicObjective';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
-import { formatFeedbackDate, getCycleDefaultSelection, getMonthDateYear, getUserDetails } from '../../config/utils';
+import {
+	formatFeedbackDate,
+	formatOneOnOneRequestDate,
+	getCycleDefaultSelection,
+	getMonthDateYear,
+	getUserDetails,
+} from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TimeFrameDropdown } from './TimeFrameDropdown';
 import LinearLoader from '../Common/Loader';
@@ -69,6 +76,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [showDrawerLoader, setShowDrawerLoader] = useState<boolean>(false);
 	const [soDetailsDrawer, setSODetailsDrawer] = useState<any>({ open: false, type: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [selectedEditTimeFrameDateRange, setSelectedEditTimeFrameDateRange] = useState<any>(null);
+	const [isEditTimeFrameCalenderVisible, setIsEditTimeFrameCalenderVisible] = useState<boolean>(false);
 	const [soAttributeDetails, setSOAttributeDetails] = useState<any>({ ...staticFormDetails });
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 	const [deleteModalProps, setDeleteModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
@@ -121,6 +130,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (selectedTimeFrame) {
 			getSoOkrList(0, 'direct');
+			setIsEditTimeFrameCalenderVisible(true);
 		} else {
 			setSoList([]);
 		}
@@ -738,6 +748,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					setTotalSelectedCount(null);
 
 					setModalProps({ open: false, message: '', details: '', type: '' });
+				} else if (modalProps?.type === 'editTimeFrame') {
+					editTimeFrameAPICall(modalProps?.details || {});
 				}
 			} else {
 				setModalProps({ open: false, message: '', details: '' });
@@ -1147,9 +1159,64 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			// console.log('handleTimeFrameEditClick ===> ', selectedTimeFrameDetail);
 		} catch (error) {
 			console.info(error);
+		}
+	};
+	const handleEditTieFrameDateRangeSelection = (range: any, start: any, end: any, selectedTimeFrameDetail: any) => {
+		if (start && end) {
+			const details = {
+				range: range,
+				startDate: start,
+				endDate: end,
+				soTimeframeId: selectedTimeFrameDetail?.soTimeframeId || 0,
+			};
+			setModalProps({
+				open: true,
+				message: `All the OKRs falling outside the timeframe will be unlinked and strategic objectives without any OKRs linked will be moved to draft state Are you sure you want to proceed?`,
+				details: details,
+				type: 'editTimeFrame',
+			});
+		}
+	};
+	const editTimeFrameAPICall = async (record: any) => {
+		try {
+			if (record?.soTimeframeId && record?.startDate && record?.endDate) {
+				setLoader(true);
+				const requestPayload = {
+					soTimeframeId: record?.soTimeframeId || 0,
+					timeFrameStartDate: formatOneOnOneRequestDate(record?.startDate),
+					timeFrameEndDate: formatOneOnOneRequestDate(record?.endDate),
+				};
+				setModalProps({ open: false, message: '', details: '' });
+				const response: any = await dispatch(editSoTimeFrame(requestPayload));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response.data;
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || 'Timeframe updated successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+					if (soPermissionDetails && soPermissionDetails?.isSoVisibilityRights) {
+						getSoTimeFrameList();
+					}
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || `Error occurred while updating timeframe`, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				setIsEditTimeFrameCalenderVisible(true);
+				setSelectedEditTimeFrameDateRange(null);
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
 		}
 	};
 	const handleTimeFrameDeleteClick = (event: any, selectedTimeFrameDetail: any) => {
@@ -1260,6 +1327,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								soPermissionDetails?.isSoVisibilityRights ? (
 									<TimeFrameDropdown
 										{...props}
+										startDateValue={startDateValue}
+										maxDateValue={maxDateValue}
 										isCalenderVisible={false}
 										soOkrTimeframeList={soOkrTimeframeList}
 										setSelectedTimeFrame={setSelectedTimeFrame}
@@ -1267,9 +1336,15 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										showPastTimeFrameLink={showPastTimeFrameLink}
 										handleTimeFrameChange={handleTimeFrameChange}
 										handleTimeFrameDeleteClick={handleTimeFrameDeleteClick}
-										isTimeFrameEdit={false}
+										isTimeFrameEdit={true}
 										isTimeFrameDelete={true}
 										soPermissionDetails={soPermissionDetails}
+										handleTimeFrameEditClick={handleTimeFrameEditClick}
+										isEditTimeFrameCalenderVisible={isEditTimeFrameCalenderVisible}
+										setIsEditTimeFrameCalenderVisible={setIsEditTimeFrameCalenderVisible}
+										handleEditTieFrameDateRangeSelection={handleEditTieFrameDateRangeSelection}
+										selectedEditTimeFrameDateRange={selectedEditTimeFrameDateRange}
+										setSelectedEditTimeFrameDateRange={setSelectedEditTimeFrameDateRange}
 									/>
 								) : (
 									<></>
@@ -1366,7 +1441,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 									handleTimeFrameChangeFromDrawer={handleTimeFrameChangeFromDrawer}
 									isDetailsEdited={isDetailsEdited}
 									setIsDetailsEdited={setIsDetailsEdited}
-									handleTimeFrameEditClick={handleTimeFrameEditClick}
 									disableLinkOkr={disableLinkOkr}
 									totalSelectedCount={totalSelectedCount}
 									soPermissionDetails={soPermissionDetails}

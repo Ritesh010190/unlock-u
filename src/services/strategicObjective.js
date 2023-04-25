@@ -18,6 +18,7 @@ import {
 	ADMIN_SO_GET_MISSION_VISION_DETAILS,
 	ADMIN_SO_SETTINGS,
 	SO_VISIBILITY_USERS,
+	SO_EDIT_TIME_FRAME,
 } from '../config/api-url';
 
 export const getAllPerspectiveAPI = (data) => postRequest(`${GET_ALL_PERSPECTIVE}`, data);
@@ -33,6 +34,7 @@ export const deleteSoTimeFrameAPI = (data) => deleteRequest(`${DELETE_SO_TIME_FR
 export const getSoALllPermissionAPI = (data) => getRequest(`${GET_ALL_SO_PERMISSION}`, data);
 export const getCycleDetailForSoAPI = (data) => postRequest(`${GET_CYCLE_DETAIL_FOR_SO}`, data);
 export const updateSoProgressAPI = (data, queryParam) => putRequest(`${UPDATE_SO_PROGRESS}?${queryParam}`, data);
+export const editSoTimeFrameAPI = (data) => putRequest(`${SO_EDIT_TIME_FRAME}`, data);
 
 /**
  * SO Admin Related API Calls
