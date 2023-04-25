@@ -480,7 +480,7 @@
 	"notSubmitted": "Not Yet Submitted",
 	"objectiveNameError": "Objective Name is empty.",
 	"keyResultError": "Key Result is empty.",
-	"deleteKeyResultConfirmation": "Are you sure you want to delete this Key Result",
+	"deleteKeyResultConfirmation": "Are you sure you want to delete this Key Result?",
 	"notYetAccepted": "Not Yet Accepted",
 	"startCurrentSameError": "Current and Target value is same",
 	"noMetricSelected": "No Metric Selected",

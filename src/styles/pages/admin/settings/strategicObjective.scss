@@ -367,6 +367,30 @@
 		}
 	}
 }
+.align-setting-card,
+.engage-setting-card {
+	.so-setting-card-row {
+		.so-setting-card-col {
+			width: 60%;
+			.settings-fields {
+				@include flex;
+				@include justify-content(space-between);
+				margin-bottom: 30px;
+				.settings-fields-col {
+					width: calc(50% - 10px);
+					max-width: calc(50% - 10px);
+					.MuiFormLabel-root {
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 5px;
+						}
+					}
+				}
+			}
+		}
+	}
+}
 .mv-his-listing-drawer {
 	.mv-his-listing-drawer-inner {
 		padding: 0 60px 30px;
