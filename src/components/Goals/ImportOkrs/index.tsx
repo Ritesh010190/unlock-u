@@ -10,7 +10,6 @@ import { GenerateOKRs } from './GenerateOKRs';
 export const ImportOKR: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const {
-		okrKrSelectionData,
 		tabSelected,
 		setTabSelected,
 		setModalProps,
@@ -20,19 +19,7 @@ export const ImportOKR: React.FC<any> = (props) => {
 	} = props;
 
 	const handleTabChange = (event: any, newValue: any) => {
-		if (Object.keys(okrKrSelectionData).length > 0) {
-			setModalProps({
-				...modalProps,
-				open: true,
-				message: t('unSavedImportAlert'),
-				type: 'import',
-				openType: 'tab',
-				tabToOpen: newValue,
-			});
-			setTabSelected(tabSelected);
-		} else {
-			setTabSelected(newValue);
-		}
+		setTabSelected(newValue);
 	};
 	const handleMainTabChange = (event: any, newValue: Number) => {
 		console.log('sdsf');

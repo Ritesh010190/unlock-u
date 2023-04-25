@@ -139,7 +139,4 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 		</>
 	);
 };
-function enqueueSnackbar(arg0: any, arg1: { variant: string; autoHideDuration: number; }) {
-	throw new Error('Function not implemented.');
-}
 

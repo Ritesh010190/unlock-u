@@ -22,6 +22,8 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [okrListData, setOkrListData] = useState<any[]>([]);
+	const [generateDisabled, setGenerateDisabled] = useState<boolean>(false);
+	const [isListApiPending, setIsListApiPending] = useState<boolean>(true);
 
 	useEffect(() => {
 		loadSearchCriteria();
@@ -40,6 +42,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	};
 
 	const getTeamDetailsRecognition = async (apiData: any) => {
+		setIsListApiPending(true);
 		let data: any = {
 			sectionName: '',
 			userInput: apiData.userInput ? apiData.userInput : '',
@@ -54,12 +57,14 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		const response: any = await dispatch(aiOkrData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setOkrListData(response.data.entity.sectionDatas);
+			setGenerateDisabled(false)
+			setIsListApiPending(false)
 		} else {
 		}
 	};
 
 	const generateOkr = async () => {
-		
+		setGenerateDisabled(true)
 		let generateOkrData = { ...advanceSearchData, isUserGeneration: true };
 		if (advanceSearchData?.selectedSo?.soDetailsId) {
 			generateOkrData.so = advanceSearchData.selectedSo.soName;
@@ -88,10 +93,12 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				advanceSearchData={advanceSearchData}
 				setAdvanceSearchData={setAdvanceSearchData}
 				generateOkr={generateOkr}
+				generateDisabled={generateDisabled}
 				
 			/>
 			<Box className='generate-okr-list'>
-				<GenerateOkrList {...props} okrListData={okrListData} getMoreOkrData={getMoreOkrData}/>
+				{!isListApiPending ? <GenerateOkrList {...props} okrListData={okrListData} getMoreOkrData={getMoreOkrData}/>
+				:
 				<Box className='generate-okr-loader'>
 					<AnimatedIcon
 						className=''
@@ -100,7 +107,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 						alt={t('globalSearchNoRecord')}
 						imagePath={noRecordFound}
 					/>
-				</Box>
+				</Box>}
 			</Box>
 		</>
 	);

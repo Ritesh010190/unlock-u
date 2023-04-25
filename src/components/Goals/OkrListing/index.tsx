@@ -53,6 +53,7 @@ import { currentDashboardTabForSO } from '../../../action/common';
 import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
+import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2492,6 +2493,24 @@ export const OkrListing: React.FC<any> = (props) => {
 					resetDecline={resetDecline}
 					feedbackObj={feedback}
 					{...{ ...props, type: feedback.goalType }}
+				/>
+			)}
+
+			{openImportDrawer && (
+				<ImportOkrsDrawer
+					{...props}
+					openImportDrawer={openImportDrawer}
+					loader={loader}
+					setOpenImportDrawer={setOpenImportDrawer}
+					year={props.year}
+					cycleId={props.cycleId}
+					showApiMsgs={props.showApiMsgs}
+					setLoader={props.setLoader}
+					setTabValue={setTabValue}
+					t={t}
+					handleImportDrawerClose={(event: any, type: string) => {
+
+					}}
 				/>
 			)}
 			{openGenerateKrDrawer && (

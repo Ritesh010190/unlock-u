@@ -605,7 +605,6 @@ const AlignmentMapChart = (props) => {
 												if (tData.length > 0) {
 													tData[0].parentId = '';
 												}
-												console.log('tData1', tData);
 												setTreeData({
 													...treeData,
 													data: [...tData],
@@ -627,7 +626,6 @@ const AlignmentMapChart = (props) => {
 													if (tData.length > 0) {
 														tData[0].parentId = '';
 													}
-													console.log('tData', tData);
 													setTreeData({
 														...treeData,
 														data: [...tData],

@@ -14,11 +14,16 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { SODropdown } from './SODropdown';
 
 export const GenerateOkrHead: React.FC<any> = (props) => {
-	const { type, advanceSearchData, setAdvanceSearchData, generateOkr } = props;
+	const { type, advanceSearchData, setAdvanceSearchData, generateOkr,generateDisabled } = props;
 	const { t } = useTranslation();
 	const [collapse, setCollapse] = useState<boolean>(true);
+
 	const handleToggle = (e: any) => {
 		setCollapse(!collapse);
+	};
+	const generateOkrClick = (e: any) => {
+		setCollapse(false);
+		generateOkr()
 	};
 	const setSoItem = (item: any) => {
 		setAdvanceSearchData({
@@ -177,7 +182,8 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								className='btn-primary'
 								text={type === 'kr' ? t('generateKRs') : t('generateOKRs')}
 								id='generate-btn'
-								handleClick={generateOkr}
+								handleClick={generateOkrClick}
+								disabled={generateDisabled}
 
 							/>
 						</Box>
