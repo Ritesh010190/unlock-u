@@ -177,8 +177,8 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='so-setting-card-row'>
 							<Box className='so-setting-card-col'>
-								<Box className='perform-txt-field drawer-date-field'>
-									<Box className='field-col-2'>
+								<Box className='settings-fields'>
+									<Box className='settings-fields-col'>
 										<TextField
 											id='cadencsNotification'
 											className=''
@@ -239,7 +239,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 											{t('cadencsNotificationShortText')}
 										</Typography>
 									</Box>
-									<Box className='field-col-2'>
+									<Box className='settings-fields-col'>
 										<FormLabel>
 											<CheckInsIcon />
 											{t('checkinVisibilitySetting')}
@@ -289,7 +289,6 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
-						<Box className='so-setting-card-col'></Box>
 					</Box>
 					<Box className='so-setting-card-actions'>
 						<Box className='so-setting-card-actions-left'></Box>
