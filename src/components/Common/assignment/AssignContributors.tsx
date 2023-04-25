@@ -400,6 +400,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 			orgEmpData?.forEach((childData: any) => {
 				let childKey = orgData.organisationId + '_' + childData.employeeId;
 				let isExists = selValChild.indexOf(childKey) !== -1;
+				const contribObj = keyAttribute.contributors.filter((item: any) => item.employeeId === childData.employeeId);
+
 				let childObj = {
 					id: orgData.organisationId + '_' + childData.employeeId,
 					isChecked: isExists,
@@ -428,6 +430,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 					isAlreadyAligned: childData.isAlreadyAligned,
 					isActive: childData.isActive || 1,
+					goalId: contribObj && contribObj[0] ? contribObj[0].goalId : 0,
 				};
 				if (isExists === true) {
 					teamObj.expanded = true;
@@ -694,9 +697,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			const details = kr ? kr : okr;
-			const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
-			const data = `goalKeyId=${goalId || goalKeyId}&employeeId=${employeeId}`;
+			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
 			const response = await deleteContributor(data);
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				/** Remove Contributor from List */

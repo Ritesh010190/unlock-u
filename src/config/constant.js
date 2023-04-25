@@ -491,7 +491,7 @@ export const openIdConnectType = {
 };
 
 export const downloadReportsDropdownText = {
-	0: 'Current Month',
-	1: 'Last 2 Months',
-	2: 'Last 3 Months',
+	0: 'Last 30 Days',
+	1: 'Last 60 Days',
+	2: 'Last 90 Days',
 };
