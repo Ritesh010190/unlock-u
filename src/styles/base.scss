@@ -451,6 +451,22 @@ body {
 			}
 		}
 	}
+	&.perspectiveTags-list-menu {
+		ul {
+			max-height: 210px;
+			li {
+				.team-filter-txt {
+					p {
+						width: 100%;
+						max-width: 100%;
+					}
+				}
+			}
+		}
+		.MuiPaper-elevation1 {
+			@include box-shadow(0px 0 15px rgba($color-primary2, 0.25));
+		}
+	}
 	.MuiPaper-elevation1 {
 		@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
 		border-radius: 6px;
