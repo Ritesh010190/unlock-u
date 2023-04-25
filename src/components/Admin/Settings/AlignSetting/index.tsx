@@ -156,7 +156,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{showLoader && (
-				<Box className='loader-wrap-type1'>
+				<Box className='loader-wrap'>
 					<LinearLoader />
 				</Box>
 			)}
