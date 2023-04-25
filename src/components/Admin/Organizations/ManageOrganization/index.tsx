@@ -527,7 +527,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															id={`edit-org-btn-${item?.teamId}`}
 															handleClick={() => {
 																setDrawerProps({
-																	createType: item.parentId === 0 ? 'editOrg' : 'editChild',
+																	createType: 'editChild', //item.parentId === 0 ? 'editOrg' : 'editChild',
 																	header: 'Edit Child',
 																	currentItem: item,
 																});

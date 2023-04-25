@@ -47,6 +47,7 @@ import LinearLoader from '../../../Common/Loader';
 import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { getOkrMasterData } from '../../../../action/myGoal';
+import { setLocalStorageItem } from '../../../../services/StorageService';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -250,6 +251,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							const updatedData = { records: records };
 							setPerformanceReviewList(updatedData);
 							setTotalUser(entity && entity.totalRecords);
+							setLocalStorageItem('performanceCycleDetails', JSON.stringify(records));
 						} else {
 							setPerformanceReviewList({ records: [] });
 						}

@@ -178,8 +178,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='so-setting-card-row'>
 							<Box className='so-setting-card-col'>
-								<Box className='perform-txt-field drawer-date-field'>
-									<Box className='field-col-2'>
+								<Box className='settings-fields'>
+									<Box className='settings-fields-col'>
 										<FormLabel id='set-a-duration' component='legend'>
 											<CalendarIcon />
 											{t('timeFrameLabel')}
@@ -211,7 +211,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 											disableSearch={true}
 										/>
 									</Box>
-									<Box className='field-col-2'>
+									<Box className='settings-fields-col'>
 										{/* <FormLabel id='set-a-duration' component='legend'>
 											<CalendarIcon />
 											{t('okrStartFrom')}
@@ -220,8 +220,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										<DatePickerField {...props} selectedDate={selectedDate} label={t('okrStartFrom')} disabled={true} />
 									</Box>
 								</Box>
-								<Box className='perform-txt-field drawer-date-field'>
-									<Box className='field-col-2'>
+								<Box className='settings-fields'>
+									<Box className='settings-fields-col'>
 										<TextField
 											id='gracePeriod'
 											className=''
@@ -263,10 +263,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 											{t('gracePeriodNotes')}
 										</Typography>
 									</Box>
-									<Box className='field-col-2'></Box>
+									<Box className='settings-fields-col'></Box>
 								</Box>
 							</Box>
-							<Box className='so-setting-card-col'></Box>
 						</Box>
 					</Box>
 					<Box className='align-setting-card full-rectangular-card'>
