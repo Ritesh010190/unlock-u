@@ -1832,7 +1832,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{checkIfOkrList() && !isCollaboratorOkr(okr) && !props.readOnlyView && (
+								 {checkIfOkrList() && !isCollaboratorOkr(okr) && ((checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr))) && !props.readOnlyView && (
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'
