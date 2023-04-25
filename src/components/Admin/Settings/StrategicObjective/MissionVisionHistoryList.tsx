@@ -48,11 +48,11 @@ export const MissionVisionHistoryList: React.FC<any> = (props: any) => {
 									</Box>
 									<Box className='mv-his-tile-right-btm'>
 										{item.missionDescription ? (
-											<Box className='mission-txt'>
+											<Box className='mission-txt long-text'>
 												<Typography
 													variant='body1'
 													dangerouslySetInnerHTML={{
-														__html: `<strong>${t('missionLabel')}:</strong>${item.missionDescription}`,
+														__html: `<strong>${t('missionLabel')}:</strong><span>${item.missionDescription}</span>`,
 													}}
 												></Typography>
 											</Box>
@@ -60,11 +60,11 @@ export const MissionVisionHistoryList: React.FC<any> = (props: any) => {
 											<></>
 										)}
 										{item.visionDescription ? (
-											<Box className='vision-txt'>
+											<Box className='vision-txt long-text'>
 												<Typography
 													variant='body1'
 													dangerouslySetInnerHTML={{
-														__html: `<strong>${t('visionLabel')}:</strong>${item.visionDescription}`,
+														__html: `<strong>${t('visionLabel')}:</strong><span>${item.visionDescription}</span>`,
 													}}
 												></Typography>
 											</Box>
