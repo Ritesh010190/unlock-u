@@ -25,6 +25,8 @@ import {
 	ADD_BADGES,
 	BADGES_STATUS,
 	DELETE_BADGES,
+	UPDATE_ALIGN_SETTINGS,
+	UPDATE_ENGAGE_SETTINGS
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
@@ -54,3 +56,5 @@ export const addBadgesAPI = (data) => postRequest(`${ADD_BADGES}`, data);
 export const badgesStatusApi = (data) => postRequest(`${BADGES_STATUS}`, data);
 export const deleteBadgesApi = (data) => deleteRequest(`${DELETE_BADGES}?${data}`, data);
 export const updatedManageBadgesAPI = (data) => putRequest(`${ADD_BADGES}`, data);
+export const updateAlignSettingsAPI = (data) => putRequest(`${UPDATE_ALIGN_SETTINGS}`, data);
+export const updateEngageSettingsAPI = (data) => putRequest(`${UPDATE_ENGAGE_SETTINGS}`, data);

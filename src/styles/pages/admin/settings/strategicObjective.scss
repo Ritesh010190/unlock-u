@@ -345,6 +345,13 @@
 	}
 	.trigger-for-email {
 		@include flex;
+		.setting-blue-box {
+			&.committed-okr-box {
+				.committed-okr-des-box {
+					margin-top: 20px;
+				}
+			}
+		}
 	}
 }
 .mv-his-listing-drawer {
