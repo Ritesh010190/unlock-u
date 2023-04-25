@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, Typography, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, EditIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { OKRButton } from '../Common/OKRButton';
-import { BottomArrowIcon, CalendarIcon } from '../../config/svg/CommonSvgIcon';
+import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import ClickAwayListener from '@material-ui/core/ClickAwayListener';
 import List from '@material-ui/core/List/List';
 import ListItem from '@material-ui/core/ListItem/ListItem';
@@ -31,10 +31,23 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 		isTimeFrameEdit = false,
 		isTimeFrameDelete = false,
 		soPermissionDetails,
+		isEditTimeFrameCalenderVisible = false,
+		setIsEditTimeFrameCalenderVisible = () => {},
+		handleEditTieFrameDateRangeSelection,
+		selectedEditTimeFrameDateRange = null,
+		setSelectedEditTimeFrameDateRange = () => {},
 	} = props;
 	const { t } = useTranslation();
-	const [open, setOpen] = React.useState<Boolean>(false);
-	const [pastTimeFrame, setPastTimeFrame] = React.useState<Boolean>(false);
+	const [open, setOpen] = useState<Boolean>(false);
+	const [pastTimeFrame, setPastTimeFrame] = useState<Boolean>(false);
+
+	useEffect(() => {
+		if (isEditTimeFrameCalenderVisible) {
+			handleClickAway();
+			setIsEditTimeFrameCalenderVisible(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isEditTimeFrameCalenderVisible]);
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
@@ -45,6 +58,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	const handlePastTimeFrame = () => {
 		setPastTimeFrame(!pastTimeFrame);
 	};
+
 	return (
 		<Box
 			className={`okr-team-dropdown ${open ? 'active' : ''} ${
@@ -97,22 +111,53 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	? 'active'
 																	: ''
 															}
-															onClick={(event) => {
-																handleTimeFrameChange && handleTimeFrameChange(item, event);
-																handleClickAway();
-															}}
 														>
-															<ListItemText>
+															<ListItemText
+																onClick={(event) => {
+																	handleTimeFrameChange && handleTimeFrameChange(item, event);
+																	!isTimeFrameEdit && handleClickAway();
+																}}
+															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
 															{isTimeFrameEdit ? (
-																<OKRButton
-																	title={t('editTimeFrame')}
-																	icon={<EditIcon />}
-																	className={'editIcon'}
-																	handleClick={(event) =>
-																		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
-																	}
+																// <OKRButton
+																// 	title={t('editTimeFrame')}
+																// 	icon={<EditIcon />}
+																// 	className={'editIcon'}
+																// 	handleClick={(event) =>
+																// 		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
+																// 	}
+																// />
+																<ReactDateRangePicker
+																	type={'EditSOTimeFrame'}
+																	selectedCycleDetails={{}}
+																	startDateValue={null}
+																	endDateValue={null}
+																	minimumDate={startDateValue || new Date()}
+																	maximumDate={maxDateValue || new Date()}
+																	isDateRangeTextFieldVisible={true}
+																	isOnlyDueDateVisible={false}
+																	allCycleDetails={[]}
+																	isCycleVisible={false}
+																	isEndOfMonthVisible={false}
+																	numberOfCalendars={Enums.TWO}
+																	selectionType={'range'}
+																	handleDateSelection={(
+																		range: any,
+																		start: any,
+																		end: any,
+																		selectionType: any,
+																		isCycleChanged: any
+																	) => {
+																		handleEditTieFrameDateRangeSelection &&
+																			handleEditTieFrameDateRangeSelection(range, start, end, item);
+																	}}
+																	selectedDateRange={selectedEditTimeFrameDateRange}
+																	setSelectedDateRange={setSelectedEditTimeFrameDateRange}
+																	placeholderText={t('createTimeframe')}
+																	isDatePickerDisable={false}
+																	customClassName={'btn-link-type1'}
 																/>
 															) : (
 																<></>
@@ -158,22 +203,53 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	? 'active'
 																	: ''
 															}
-															onClick={(event) => {
-																handleTimeFrameChange && handleTimeFrameChange(item, event);
-																handleClickAway();
-															}}
 														>
-															<ListItemText>
+															<ListItemText
+																onClick={(event) => {
+																	handleTimeFrameChange && handleTimeFrameChange(item, event);
+																	!isTimeFrameEdit && handleClickAway();
+																}}
+															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
 															{isTimeFrameEdit ? (
-																<OKRButton
-																	title={t('editTimeFrame')}
-																	icon={<EditIcon />}
-																	className={'editIcon'}
-																	handleClick={(event) =>
-																		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
-																	}
+																// <OKRButton
+																// 	title={t('editTimeFrame')}
+																// 	icon={<EditIcon />}
+																// 	className={'editIcon'}
+																// 	handleClick={(event) =>
+																// 		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
+																// 	}
+																// />
+																<ReactDateRangePicker
+																	type={'EditSOTimeFrame'}
+																	selectedCycleDetails={{}}
+																	startDateValue={null}
+																	endDateValue={null}
+																	minimumDate={startDateValue || new Date()}
+																	maximumDate={maxDateValue || new Date()}
+																	isDateRangeTextFieldVisible={true}
+																	isOnlyDueDateVisible={false}
+																	allCycleDetails={[]}
+																	isCycleVisible={false}
+																	isEndOfMonthVisible={false}
+																	numberOfCalendars={Enums.TWO}
+																	selectionType={'range'}
+																	handleDateSelection={(
+																		range: any,
+																		start: any,
+																		end: any,
+																		selectionType: any,
+																		isCycleChanged: any
+																	) => {
+																		handleEditTieFrameDateRangeSelection &&
+																			handleEditTieFrameDateRangeSelection(range, start, end, item);
+																	}}
+																	selectedDateRange={selectedEditTimeFrameDateRange}
+																	setSelectedDateRange={setSelectedEditTimeFrameDateRange}
+																	placeholderText={t('createTimeframe')}
+																	isDatePickerDisable={false}
+																	customClassName={'btn-link-type1'}
 																/>
 															) : (
 																<></>
@@ -212,22 +288,53 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	? 'active'
 																	: ''
 															}
-															onClick={(event) => {
-																handleTimeFrameChange && handleTimeFrameChange(item, event);
-																handleClickAway();
-															}}
 														>
-															<ListItemText>
+															<ListItemText
+																onClick={(event) => {
+																	handleTimeFrameChange && handleTimeFrameChange(item, event);
+																	!isTimeFrameEdit && handleClickAway();
+																}}
+															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
 															{isTimeFrameEdit ? (
-																<OKRButton
-																	title={t('editTimeFrame')}
-																	icon={<EditIcon />}
-																	className={'editIcon'}
-																	handleClick={(event) =>
-																		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
-																	}
+																// <OKRButton
+																// 	title={t('editTimeFrame')}
+																// 	icon={<EditIcon />}
+																// 	className={'editIcon'}
+																// 	handleClick={(event) =>
+																// 		handleTimeFrameEditClick && handleTimeFrameEditClick(event, item)
+																// 	}
+																// />
+																<ReactDateRangePicker
+																	type={'EditSOTimeFrame'}
+																	selectedCycleDetails={{}}
+																	startDateValue={null}
+																	endDateValue={null}
+																	minimumDate={startDateValue || new Date()}
+																	maximumDate={maxDateValue || new Date()}
+																	isDateRangeTextFieldVisible={true}
+																	isOnlyDueDateVisible={false}
+																	allCycleDetails={[]}
+																	isCycleVisible={false}
+																	isEndOfMonthVisible={false}
+																	numberOfCalendars={Enums.TWO}
+																	selectionType={'range'}
+																	handleDateSelection={(
+																		range: any,
+																		start: any,
+																		end: any,
+																		selectionType: any,
+																		isCycleChanged: any
+																	) => {
+																		handleEditTieFrameDateRangeSelection &&
+																			handleEditTieFrameDateRangeSelection(range, start, end, item);
+																	}}
+																	selectedDateRange={selectedEditTimeFrameDateRange}
+																	setSelectedDateRange={setSelectedEditTimeFrameDateRange}
+																	placeholderText={t('createTimeframe')}
+																	isDatePickerDisable={false}
+																	customClassName={'btn-link-type1'}
 																/>
 															) : (
 																<></>
@@ -303,7 +410,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															isCycleChanged: any
 														) => {
 															handleTimeFrameSelection(range, start, end);
-															handleClickAway();
+															!isTimeFrameEdit && handleClickAway();
 														}}
 														selectedDateRange={selectedDateRange}
 														setSelectedDateRange={setSelectedDateRange}

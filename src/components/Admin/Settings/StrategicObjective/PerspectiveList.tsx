@@ -554,7 +554,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 													handleClick={(e) => handleSaveNewRecClick(e, record, 'direct')}
 													className='btn-primary'
 													text={t('addBtn')}
-													disabled={loader || record?.perspectiveNameTag ? false : true}
+													disabled={record?.perspectiveNameTag ? (loader ? true : false) : true}
 												/>
 											</Box>
 										</Box>

@@ -235,13 +235,13 @@ export const MissionVision: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='so-setting-card-actions-right'>
 						<OKRButton
-							disabled={!isFormEdited}
+							// disabled={!isFormEdited}
 							handleClick={handleResetMissionVisionData}
 							className='btn-link'
 							text={t('resetLabel')}
 						/>
 						<OKRButton
-							disabled={loader || !isFormEdited}
+							disabled={loader}
 							handleClick={handleSaveMissionVisionData}
 							className='btn-primary'
 							text={t('saveBtn')}

@@ -694,7 +694,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
+			const details = kr ? kr : okr;
+			const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
+			const data = `goalKeyId=${goalId || goalKeyId}&employeeId=${employeeId}`;
 			const response = await deleteContributor(data);
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				/** Remove Contributor from List */
