@@ -26,6 +26,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	const [okrListData, setOkrListData] = useState<any[]>([]);
 	const [generateDisabled, setGenerateDisabled] = useState<boolean>(false);
 	const [isListApiPending, setIsListApiPending] = useState<boolean>(true);
+	const [moreOkrApiPending, setMoreOkrApiPending] = useState<string>('');
 
 	useEffect(() => {
 		loadSearchCriteria();
@@ -46,7 +47,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	const getTeamDetailsRecognition = async (apiData: any) => {
 		setIsListApiPending(true);
 		let data: any = {
-			sectionName: '',
+			sectionName: apiData.userInput ? apiData.userInput : '',
 			userInput: apiData.userInput ? apiData.userInput : '',
 			designation: apiData.designation,
 			department: apiData.department,
@@ -63,6 +64,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			setGenerateDisabled(false);
 			setIsListApiPending(false);
 		} else {
+			setIsListApiPending(false);
 		}
 	};
 
@@ -76,6 +78,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	};
 
 	const getMoreOkrData = async (sectionId: any) => {
+		setMoreOkrApiPending(sectionId);
 		let requestPayload: any = {
 			sectionId: sectionId,
 		};
@@ -85,6 +88,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			const index = list.findIndex((ele: any) => ele.sectionId === sectionId);
 			list[index] = response.data.entity;
 			setOkrListData(list);
+			setMoreOkrApiPending('');
 		} else {
 		}
 	};
@@ -103,7 +107,15 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			/>
 			<Box className='generate-okr-list'>
 				{!isListApiPending ? (
-					<GenerateOkrList {...props} okrListData={okrListData} getMoreOkrData={getMoreOkrData} pageNumbers={pageNumbers} pageSize={pageSize} handlePageChange={handlePageChange}/>
+					<GenerateOkrList
+						{...props}
+						okrListData={okrListData}
+						getMoreOkrData={getMoreOkrData}
+						pageNumbers={pageNumbers}
+						pageSize={pageSize}
+						handlePageChange={handlePageChange}
+						moreOkrApiPending={moreOkrApiPending}
+					/>
 				) : (
 					<Box className='generate-okr-loader'>
 						<AnimatedIcon

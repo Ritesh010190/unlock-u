@@ -16,9 +16,10 @@ import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { SelectedParameterTooltip } from './SelectedParameterTooltip';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import noRecordFound from '../../../../images/ChatLoader.svg';
+import { getUserDetails, getUserName } from '../../../../config/utils';
 
 export const GenerateOkrList: React.FC<any> = (props) => {
-	const { okrListData, getMoreOkrData, pageNumbers, pageSize, handlePageChange } = props;
+	const { okrListData, getMoreOkrData, pageNumbers, pageSize, handlePageChange, moreOkrApiPending } = props;
 	const { t } = useTranslation();
 	const [expandedKr, setExpandedKr] = useState<any[]>([]);
 	const handleExpandKr = (e: any, item: any) => {
@@ -31,6 +32,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 		}
 		setExpandedKr(list);
 	};
+	const loggedInUserDetail = getUserDetails();
 
 	return (
 		<>
@@ -47,13 +49,45 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 						<Box className='generate-section-head'>
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
-									<Avatar className='recommended-default'>
-										<GenerateOKRColorIcon />
-									</Avatar>
+									{section.isDefaultSection ? (
+										<Avatar className='recommended-default'>
+											<GenerateOKRColorIcon />
+										</Avatar>
+									) : (
+										<>
+											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													src={loggedInUserDetail.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: loggedInUserDetail.firstName,
+														lastName: loggedInUserDetail.lastName,
+														fullName: loggedInUserDetail.fullname,
+													})}
+												</Avatar>
+											)}
+										</>
+									)}
 								</Box>
 								<Box className='user-info-details'>
 									<Typography variant='body2'>
-										<span>Unlock Recommended</span>
+										{section.isDefaultSection ? (
+											<span>Unlock Recommended</span>
+										) : (
+											<>
+												{section.sectionName ? (
+													<span>{section.sectionName}</span>
+												) : (
+													<>
+														<span>Based on searched parameters.</span>
+													</>
+												)}
+											</>
+										)}
 										<SelectedParameterTooltip {...props} />
 									</Typography>
 								</Box>
@@ -86,85 +120,91 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 									// }}
 								/>
 							</Box>
-							<Box className='generate-okr-loader'>
-								<AnimatedIcon
-									className=''
-									width='300'
-									type='image/svg+xml'
-									alt={t('globalSearchNoRecord')}
-									imagePath={noRecordFound}
-								/>
-							</Box>
-							{items.map((item: any) => (
-								<Box
-									className={`import-okr-list import-myokr-list ${
-										expandedKr.indexOf(item.objectiveId) !== -1 ? 'expanded-okr' : ''
-									}`}
-								>
-									<Box className='import-obj-row'>
-										<Box className='import-obj-col'>
-											<Box className='obj-title-section'>
-												<Box className='import-obj-title'>
-													<Typography variant='h4'>{item.objective}</Typography>
-												</Box>
-												<Box className='import-okr-actions'>
-													<OKRButton
-														className={`btn-blue-chip ${
-															expandedKr.indexOf(item.objectiveId) !== -1 ? 'expand' : 'collapse'
-														}`}
-														icon={<RightArrowIcon />}
-														text={`${item.keyResults.length} ${t('keyResultTab')}`}
-														handleClick={(e) => handleExpandKr(e, item)}
-													/>
-												</Box>
-											</Box>
-										</Box>
-										<Box className='import-obj-progress-col'>
-											<Box className='link-toggle'>
-												<Tooltip arrow title={t('addDashboard')}>
-													<FormControlLabel control={<Switch checked={Boolean(true)} />} label={''} />
-												</Tooltip>
-											</Box>
-										</Box>
-									</Box>
 
-									<Collapse
-										className='department-kr-collapsible-content'
-										in={expandedKr.indexOf(item.objectiveId) !== -1}
-										timeout='auto'
-										unmountOnExit
-									>
-										{item.keyResults.map((kr: any, index: any) => (
-											<Box className='import-kr-list'>
-												<Box className='import-kr-content'>
-													<Box className='import-kr-row'>
-														<Box className='import-kr-col'>
-															<Box className='kr-title-section'>
-																<Typography>{kr?.keyResult}</Typography>
-															</Box>
+							{moreOkrApiPending !== section.sectionId ? (
+								<>
+									{items.map((item: any) => (
+										<Box
+											className={`import-okr-list import-myokr-list ${
+												expandedKr.indexOf(item.objectiveId) !== -1 ? 'expanded-okr' : ''
+											}`}
+										>
+											<Box className='import-obj-row'>
+												<Box className='import-obj-col'>
+													<Box className='obj-title-section'>
+														<Box className='import-obj-title'>
+															<Typography variant='h4'>{item.objective}</Typography>
 														</Box>
-														<Box className='import-kr-progress-col'>
-															<Box className='link-toggle'>
-																<Tooltip arrow title={t('addObj')}>
-																	<FormControlLabel
-																		control={
-																			<Switch
-																				checked={Boolean(true)}
-																				//onChange={(event: any) => handleObjectiveKRLinkingChange(event, 'KR', obj, kr)}
-																			/>
-																		}
-																		label={''}
-																	/>
-																</Tooltip>
-															</Box>
+														<Box className='import-okr-actions'>
+															<OKRButton
+																className={`btn-blue-chip ${
+																	expandedKr.indexOf(item.objectiveId) !== -1 ? 'expand' : 'collapse'
+																}`}
+																icon={<RightArrowIcon />}
+																text={`${item.keyResults.length} ${t('keyResultTab')}`}
+																handleClick={(e) => handleExpandKr(e, item)}
+															/>
 														</Box>
 													</Box>
 												</Box>
+												<Box className='import-obj-progress-col'>
+													<Box className='link-toggle'>
+														<Tooltip arrow title={t('addDashboard')}>
+															<FormControlLabel control={<Switch checked={Boolean(true)} />} label={''} />
+														</Tooltip>
+													</Box>
+												</Box>
 											</Box>
-										))}
-									</Collapse>
+
+											<Collapse
+												className='department-kr-collapsible-content'
+												in={expandedKr.indexOf(item.objectiveId) !== -1}
+												timeout='auto'
+												unmountOnExit
+											>
+												{item.keyResults.map((kr: any, index: any) => (
+													<Box className='import-kr-list'>
+														<Box className='import-kr-content'>
+															<Box className='import-kr-row'>
+																<Box className='import-kr-col'>
+																	<Box className='kr-title-section'>
+																		<Typography>{kr?.keyResult}</Typography>
+																	</Box>
+																</Box>
+																<Box className='import-kr-progress-col'>
+																	<Box className='link-toggle'>
+																		<Tooltip arrow title={t('addObj')}>
+																			<FormControlLabel
+																				control={
+																					<Switch
+																						checked={Boolean(true)}
+																						//onChange={(event: any) => handleObjectiveKRLinkingChange(event, 'KR', obj, kr)}
+																					/>
+																				}
+																				label={''}
+																			/>
+																		</Tooltip>
+																	</Box>
+																</Box>
+															</Box>
+														</Box>
+													</Box>
+												))}
+											</Collapse>
+										</Box>
+									))}
+								</>
+							) : (
+								<Box className='generate-okr-loader'>
+									<AnimatedIcon
+										className=''
+										width='300'
+										type='image/svg+xml'
+										alt={t('globalSearchNoRecord')}
+										imagePath={noRecordFound}
+									/>
 								</Box>
-							))}
+							)}
 						</Box>
 					</Box>
 				);
