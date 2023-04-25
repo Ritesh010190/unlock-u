@@ -19,6 +19,8 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		selectedSo: {},
 		userInput: '',
 	});
+	const [pageNumbers, setPageNumbers] = useState<any[]>([]);
+	const pageSize = 5;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [okrListData, setOkrListData] = useState<any[]>([]);
@@ -57,24 +59,25 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		const response: any = await dispatch(aiOkrData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setOkrListData(response.data.entity.sectionDatas);
-			setGenerateDisabled(false)
-			setIsListApiPending(false)
+			setPageNumbers(response.data.entity.sectionDatas.map(() => 1));
+			setGenerateDisabled(false);
+			setIsListApiPending(false);
 		} else {
 		}
 	};
 
 	const generateOkr = async () => {
-		setGenerateDisabled(true)
+		setGenerateDisabled(true);
 		let generateOkrData = { ...advanceSearchData, isUserGeneration: true };
 		if (advanceSearchData?.selectedSo?.soDetailsId) {
 			generateOkrData.so = advanceSearchData.selectedSo.soName;
 		}
-		getTeamDetailsRecognition(generateOkrData)
+		getTeamDetailsRecognition(generateOkrData);
 	};
 
 	const getMoreOkrData = async (sectionId: any) => {
 		let requestPayload: any = {
-			sectionId:sectionId
+			sectionId: sectionId,
 		};
 		const response: any = await dispatch(generateMoreOkrData(requestPayload));
 		if (Boolean(response) && response.data.status === 200) {
@@ -86,6 +89,9 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		}
 	};
 
+	const handlePageChange = (newPageNumber: number, index: number) => {
+		setPageNumbers(pageNumbers.map((pageNumber, i) => (i === index ? newPageNumber : pageNumber)));
+	};
 	return (
 		<>
 			<GenerateOkrHead
@@ -94,20 +100,21 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				setAdvanceSearchData={setAdvanceSearchData}
 				generateOkr={generateOkr}
 				generateDisabled={generateDisabled}
-				
 			/>
 			<Box className='generate-okr-list'>
-				{!isListApiPending ? <GenerateOkrList {...props} okrListData={okrListData} getMoreOkrData={getMoreOkrData}/>
-				:
-				<Box className='generate-okr-loader'>
-					<AnimatedIcon
-						className=''
-						width='300'
-						type='image/svg+xml'
-						alt={t('globalSearchNoRecord')}
-						imagePath={noRecordFound}
-					/>
-				</Box>}
+				{!isListApiPending ? (
+					<GenerateOkrList {...props} okrListData={okrListData} getMoreOkrData={getMoreOkrData} pageNumbers={pageNumbers} pageSize={pageSize} handlePageChange={handlePageChange}/>
+				) : (
+					<Box className='generate-okr-loader'>
+						<AnimatedIcon
+							className=''
+							width='300'
+							type='image/svg+xml'
+							alt={t('globalSearchNoRecord')}
+							imagePath={noRecordFound}
+						/>
+					</Box>
+				)}
 			</Box>
 		</>
 	);
