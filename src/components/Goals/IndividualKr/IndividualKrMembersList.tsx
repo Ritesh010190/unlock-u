@@ -55,6 +55,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	};
 
 	const prepareTreeChild = (childData: any) => {
+		const contribObj = keyAttribute.contributors.filter((item: any) => item.employeeId === childData.employeeId);
 		return {
 			id: childData.employeeId,
 			employeeId: childData.employeeId,
@@ -82,6 +83,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			isAddedNew: true,
 			krAssignerMessage: krMsg,
 			isActive: 1,
+			goalId: contribObj && contribObj[0] ? contribObj[0].goalId : 0,
 		};
 	};
 
