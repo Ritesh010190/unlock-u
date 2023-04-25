@@ -73,7 +73,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 							/>
 						</Box>
 						{section.objectives.map((item: any) => (
-							<Box className={`import-okr-list import-myokr-list`}>
+							<Box className={`import-okr-list import-myokr-list ${expandedKr.indexOf(item.objectiveId) !== -1 ? 'expanded-okr' : ''}`}>
 								<Box className='import-obj-row'>
 									<Box className='import-obj-col'>
 										<Box className='obj-title-section'>
@@ -82,7 +82,9 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 											</Box>
 											<Box className='import-okr-actions'>
 												<OKRButton
-													className={'btn-blue-chip expand'}
+													className={`btn-blue-chip ${
+														expandedKr.indexOf(item.objectiveId) !== -1 ? 'expand' : 'collapse'
+													}`}
 													icon={<RightArrowIcon />}
 													text={`${item.keyResults.length} ${t('keyResultTab')}`}
 													handleClick={(e) => handleExpandKr(e, item)}
@@ -111,7 +113,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 													</Box>
 													<Box className='import-kr-progress-col'>
 														<Box className='link-toggle'>
-															<Tooltip arrow title={t('addDashboard')}>
+															<Tooltip arrow title={t('addObj')}>
 																<FormControlLabel
 																	control={
 																		<Switch

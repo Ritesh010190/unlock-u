@@ -1545,5 +1545,6 @@
 	"addDashboard":"Add to Dashboard",
 	"copyOKRs":"Copy OKRs",
 	"generateMoreKRs":"Generate More KRs",
-	"generateKRs":"Generate KRs"
+	"generateKRs":"Generate KRs",
+	"addObj":"Add to Objective"
 }

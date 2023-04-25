@@ -79,7 +79,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 											</FormLabel>
 											<SODropdown {...props} soDetails={advanceSearchData.soDetails} selectedSo={advanceSearchData.selectedSo} setSoItem={setSoItem}/>
 										</Box>
-										<Tooltip arrow title={'Full Text'}>
+										<Tooltip arrow title={advanceSearchData.designation || ''}>
 											<TextField
 												id='firstName'
 												className='field-col2 helperText-bottom'
@@ -108,7 +108,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												InputProps={{ 'aria-label': t('designationText'), disableUnderline: true }}
 											/>
 										</Tooltip>
-										<Tooltip arrow title={'Full Text'}>
+										<Tooltip arrow title={advanceSearchData.department || ''}>
 											<TextField
 												id='firstName'
 												className='field-col2 helperText-bottom'
@@ -137,7 +137,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												InputProps={{ 'aria-label': t('departmentLabel'), disableUnderline: true }}
 											/>
 										</Tooltip>
-										<Tooltip arrow title={'Full Text'}>
+										<Tooltip arrow title={advanceSearchData.industry || ''}>
 											<TextField
 												id='firstName'
 												className='field-col2 helperText-bottom'
