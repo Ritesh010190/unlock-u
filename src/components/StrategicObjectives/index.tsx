@@ -130,7 +130,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (selectedTimeFrame) {
 			getSoOkrList(0, 'direct');
-			// setIsEditTimeFrameCalenderVisible(true);
+			setIsEditTimeFrameCalenderVisible(true);
 		} else {
 			setSoList([]);
 		}

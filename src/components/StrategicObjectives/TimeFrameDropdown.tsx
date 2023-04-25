@@ -111,12 +111,13 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	? 'active'
 																	: ''
 															}
-															onClick={(event) => {
-																handleTimeFrameChange && handleTimeFrameChange(item, event);
-																!isTimeFrameEdit && handleClickAway();
-															}}
 														>
-															<ListItemText>
+															<ListItemText
+																onClick={(event) => {
+																	handleTimeFrameChange && handleTimeFrameChange(item, event);
+																	!isTimeFrameEdit && handleClickAway();
+																}}
+															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
 															{isTimeFrameEdit ? (
@@ -202,12 +203,13 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	? 'active'
 																	: ''
 															}
-															onClick={(event) => {
-																handleTimeFrameChange && handleTimeFrameChange(item, event);
-																!isTimeFrameEdit && handleClickAway();
-															}}
 														>
-															<ListItemText>
+															<ListItemText
+																onClick={(event) => {
+																	handleTimeFrameChange && handleTimeFrameChange(item, event);
+																	!isTimeFrameEdit && handleClickAway();
+																}}
+															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
 															{isTimeFrameEdit ? (
@@ -286,12 +288,13 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	? 'active'
 																	: ''
 															}
-															onClick={(event) => {
-																handleTimeFrameChange && handleTimeFrameChange(item, event);
-																!isTimeFrameEdit && handleClickAway();
-															}}
 														>
-															<ListItemText>
+															<ListItemText
+																onClick={(event) => {
+																	handleTimeFrameChange && handleTimeFrameChange(item, event);
+																	!isTimeFrameEdit && handleClickAway();
+																}}
+															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
 															{isTimeFrameEdit ? (
