@@ -19,6 +19,7 @@ import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { SoAddUserDrawer } from './SoAddUserDrawer';
+import AlertDialog from '../../../Common/Dialog';
 
 export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -39,6 +40,22 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '', selectedUserDetails: null });
 	const [includedUseList, setIncludedUseList] = useState<any>(staticData);
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
+	const [isSoUsersEdited, setIsSoUsersEdited] = useState<boolean>(false);
+	const [isProgressUsersEdited, setIsProgressUsersEdited] = useState<boolean>(false);
+	const [openProgressUserDrawer, setOpenProgressUserDrawer] = useState<any>({
+		open: false,
+		type: '',
+		selectedUserDetails: null,
+	});
+	const [includedProgressUseList, setIncludedProgressUseList] = useState<any>(staticData);
+	const [localArrProgressList, setLocalArrProgressArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
+	const [showDialog, setShowDialog] = useState<any>({
+		open: false,
+		message: '',
+		isCancel: true,
+		tagData: null,
+		type: '',
+	});
 
 	useEffect(() => {
 		getSoBaseSettings();
@@ -61,8 +78,21 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 					soCreatorEmployeeId,
 					soVisibilityTypeId,
 					soVisibilityUsers,
+					progressVisibilityTypeId,
+					progressVisibilityUsers,
 				} = entity || {};
 				const selectedUserDetails = soVisibilityTypeId === Enums.THREE ? soVisibilityUsers : [];
+				const selectedProgressVisibilityUsers =
+					progressVisibilityTypeId === Enums.THREE
+						? progressVisibilityUsers && progressVisibilityUsers.length
+							? progressVisibilityUsers.map((item: any) => {
+									if (!item?.designation) {
+										item.designation = '';
+									}
+									return item;
+							  })
+							: []
+						: [];
 				setInitialSoSettings(entity || null);
 				setInitialDefaultSoSettings(entity || null);
 				setSelectedUser([
@@ -78,6 +108,10 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				setIncludedUseList({
 					selectedUser: [...selectedUserDetails],
 					raisedForId: [...selectedUserDetails.map((item: any) => item.employeeId)],
+				});
+				setIncludedProgressUseList({
+					selectedUser: [...selectedProgressVisibilityUsers],
+					raisedForId: [...selectedProgressVisibilityUsers.map((item: any) => item.employeeId)],
 				});
 			} else {
 				const { messageList } = response?.data || {};
@@ -166,12 +200,17 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				includedUseList && includedUseList?.raisedForId && includedUseList?.raisedForId.length
 					? [...includedUseList?.raisedForId]
 					: [];
+			const soProgressVisibilityUsersList =
+				includedProgressUseList && includedProgressUseList?.raisedForId && includedProgressUseList?.raisedForId.length
+					? [...includedProgressUseList?.raisedForId]
+					: [];
 			const requestPayload = {
 				isSofeature: initialSoSettings?.isSofeature || false,
 				soCreatorEmployeeId:
 					selectedUser && selectedUser.length ? selectedUser[0]?.employeeId : initialSoSettings?.soCreatorEmployeeId,
 				progressVisibilityTypeId: initialSoSettings?.progressVisibilityTypeId || Enums.TWO,
-				progressVisibilityUsers: initialSoSettings?.progressVisibilityUsers || [],
+				progressVisibilityUsers:
+					initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? soProgressVisibilityUsersList : [],
 				notesVisibilityTypeId: initialSoSettings?.notesVisibilityTypeId || Enums.ONE,
 				notesVisibilityUsers:
 					initialSoSettings?.notesVisibilityUsers && initialSoSettings?.notesVisibilityUsers?.length
@@ -209,10 +248,58 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const handleAddUserClick = (event: any) => {
+	const handleAddProgressUserClick = () => {
 		const selectedUserDetails =
 			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
+		setOpenProgressUserDrawer({ open: true, type: 'progressVisibilitySpecificUsers', selectedUserDetails });
+	};
+	const handleAddUserClick = (event: any) => {
+		const selectedUserDetails =
+			initialSoSettings?.soVisibilityTypeId === Enums.THREE ? initialSoSettings?.soVisibilityUsers : [];
 		setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
+	};
+	const handleProgressDrawerClose = (event: any, type: string) => {
+		if (type === 'include') {
+			let updatedData = {
+				raisedForId: [...includedProgressUseList?.raisedForId, ...localArrProgressList?.raisedForId],
+				selectedUser: [...includedProgressUseList?.selectedUser, ...localArrProgressList?.selectedUser],
+			};
+			const uniqueValue =
+				updatedData?.raisedForId && updatedData?.raisedForId.length
+					? Array.from(new Set([...updatedData.raisedForId]))
+					: [];
+			const finalData: any = [];
+			uniqueValue &&
+				uniqueValue.length &&
+				uniqueValue.forEach((item: any) => {
+					const data =
+						updatedData.selectedUser && updatedData.selectedUser.length
+							? updatedData.selectedUser.find((rec: any) => rec?.employeeId === item)
+							: null;
+					if (data) {
+						finalData.push({ ...data });
+					}
+				});
+			updatedData = {
+				raisedForId: [...uniqueValue],
+				selectedUser: [...finalData],
+			};
+			setIncludedProgressUseList(updatedData);
+			setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
+		} else if (type === 'cancel') {
+			if (isProgressUsersEdited) {
+				setShowDialog({
+					open: true,
+					type: 'ProgressVisibility',
+					message: t('taskUnsavedChanges'),
+					isCancel: false,
+					tagData: null,
+				});
+			} else {
+				setIncludedProgressUseList(includedProgressUseList);
+				setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
+			}
+		}
 	};
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'include') {
@@ -243,13 +330,28 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setIncludedUseList(updatedData);
 			setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
 		} else if (type === 'cancel') {
-			setIncludedUseList(includedUseList);
-			setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
+			if (isSoUsersEdited) {
+				setShowDialog({
+					open: true,
+					type: 'SoVisibility',
+					message: t('taskUnsavedChanges'),
+					isCancel: false,
+					tagData: null,
+				});
+			} else {
+				setIncludedUseList(includedUseList);
+				setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
+			}
 		}
+	};
+	const handleProgressUserAvatarClick = (event: any) => {
+		const selectedUserDetails =
+			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
+		setOpenProgressUserDrawer({ open: true, type: 'viewProgressVisibilitySpecificUsers', selectedUserDetails });
 	};
 	const handleUserAvatarClick = (event: any) => {
 		const selectedUserDetails =
-			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
+			initialSoSettings?.soVisibilityTypeId === Enums.THREE ? initialSoSettings?.soVisibilityUsers : [];
 		setOpenUserDrawer({ open: true, type: 'viewSoVisibilitySpecificUsers', selectedUserDetails });
 	};
 	const handleSOProgressCheckDisabled = () => {
@@ -257,6 +359,22 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			return true;
 		} else {
 			return initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO;
+		}
+	};
+	const handleCloseModal = (e: any, type: number) => {
+		if (type === 1) {
+			if (showDialog && showDialog?.type === 'SoVisibility') {
+				setIncludedUseList(includedUseList);
+				setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
+				setIsSoUsersEdited(false);
+			} else if (showDialog && showDialog?.type === 'ProgressVisibility') {
+				setIncludedProgressUseList(includedProgressUseList);
+				setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
+				setIsProgressUsersEdited(false);
+			}
+			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+		} else {
+			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
 		}
 	};
 
@@ -392,12 +510,15 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								open={openUserDrawer?.open || false}
 								loader={loader}
 								transitionDuration={{ enter: 500, exit: 1000 }}
-								headerTitle={t('addUserLabel')}
+								headerTitle={
+									openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? 'Selected Users' : t('addUserLabel')
+								}
 								children={
 									<Box className='drawer-inner-content'>
 										{openUserDrawer?.type === 'SoVisibilitySpecificUsers' ||
 										openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? (
 											<SoAddUserDrawer
+												settingType={'soVisibility'}
 												type={openUserDrawer?.type || ''}
 												selectedUserDetails={openUserDrawer?.selectedUserDetails}
 												includedUseList={includedUseList}
@@ -405,6 +526,8 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 												localArrList={localArrList}
 												setLocalArrList={setLocalArrList}
 												setLoader={setLoader}
+												isEdited={isSoUsersEdited}
+												setIsEdited={setIsSoUsersEdited}
 											/>
 										) : (
 											<></>
@@ -488,7 +611,82 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									disabled={!initialSoSettings?.isSofeature}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 2)}
 								/>
+								<OKRButton
+									className={`setting-box  ${
+										initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? 'active' : ''
+									}`}
+									icon={<UserIcon />}
+									text={'Specific Users'}
+									disabled={!initialSoSettings?.isSofeature}
+									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 3)}
+								/>
 							</Box>
+
+							{initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? (
+								<UserAvatarGroup
+									{...props}
+									assignedUserDetails={
+										includedProgressUseList &&
+										includedProgressUseList?.selectedUser &&
+										includedProgressUseList?.selectedUser.length > 0
+											? includedProgressUseList?.selectedUser.map((item: any) => item)
+											: []
+									}
+									isUserPlaceholder={true}
+									subTitle={' '}
+									helpText={' '}
+									max={6}
+									handleAddUserClick={handleAddProgressUserClick}
+									isOnHoverVisible={false}
+									isUserAvatarClick={true}
+									handleUserAvatarClick={handleProgressUserAvatarClick}
+									isDisabled={!initialSoSettings?.isSofeature}
+								/>
+							) : (
+								<></>
+							)}
+							{openProgressUserDrawer && openProgressUserDrawer?.open && (
+								<MainDrawer
+									open={openProgressUserDrawer?.open || false}
+									loader={loader}
+									transitionDuration={{ enter: 500, exit: 1000 }}
+									headerTitle={
+										openProgressUserDrawer?.type === 'viewProgressVisibilitySpecificUsers'
+											? 'Selected Users'
+											: t('addUserLabel')
+									}
+									children={
+										<Box className='drawer-inner-content'>
+											{openProgressUserDrawer?.type === 'progressVisibilitySpecificUsers' ||
+											openProgressUserDrawer?.type === 'viewProgressVisibilitySpecificUsers' ? (
+												<SoAddUserDrawer
+													settingType={'progressVisibility'}
+													type={openProgressUserDrawer?.type || ''}
+													selectedUserDetails={openProgressUserDrawer?.selectedUserDetails}
+													includedUseList={includedProgressUseList}
+													setIncludedUseList={setIncludedProgressUseList}
+													localArrList={localArrProgressList}
+													setLocalArrList={setLocalArrProgressArrList}
+													setLoader={setLoader}
+													isEdited={isProgressUsersEdited}
+													setIsEdited={setIsProgressUsersEdited}
+												/>
+											) : (
+												<></>
+											)}
+										</Box>
+									}
+									saveButtonText={t('saveBtn')}
+									rightCloseBtn={false}
+									drawerClassName={'main-drawer-panel '}
+									isSaveButtonVisible={
+										openProgressUserDrawer?.type !== 'viewProgressVisibilitySpecificUsers' ? true : false
+									}
+									handleDrawerClose={(event: any) => handleProgressDrawerClose(event, 'cancel')}
+									handleSaveClick={(event: any) => handleProgressDrawerClose(event, 'include')}
+									handleCancelClick={(event: any) => handleProgressDrawerClose(event, 'cancel')}
+								/>
+							)}
 						</Box>
 					</Box>
 				</Box>
@@ -500,6 +698,16 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
+			{showDialog && showDialog?.open ? (
+				<AlertDialog
+					message={showDialog?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={showDialog?.open}
+					isCancel={showDialog?.isCancel}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };
