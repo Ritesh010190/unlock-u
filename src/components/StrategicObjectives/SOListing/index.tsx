@@ -286,7 +286,10 @@ export const SoListing: React.FC<any> = (props: any) => {
 																	item.perspectiveTags.map((tag: any, index: number) => (
 																		<>
 																			{index >= 3 && (
-																				<MenuItem key={tag?.teamId} id={`team-name-${tag?.perspectiveNameTag}`}>
+																				<MenuItem
+																					key={tag?.perspectiveNameTag}
+																					id={`team-name-${tag?.perspectiveNameTag}`}
+																				>
 																					<ListItemText
 																						primary={
 																							<Typography variant='h5' className='team-filter-txt'>
