@@ -130,7 +130,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (selectedTimeFrame) {
 			getSoOkrList(0, 'direct');
-			setIsEditTimeFrameCalenderVisible(true);
+			// setIsEditTimeFrameCalenderVisible(true);
 		} else {
 			setSoList([]);
 		}
@@ -1001,7 +1001,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleTimeFrameChange = (timeFrame: any, event: any) => {
-		setSelectedTimeFrame(timeFrame);
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			setSelectedTimeFrame(timeFrame);
+		} catch (error) {
+			console.info(error);
+		}
 	};
 	const clickSOAttributeClick = (event: any, selectedSODetail: any, type?: string | '') => {
 		try {
