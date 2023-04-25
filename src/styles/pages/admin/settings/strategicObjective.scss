@@ -420,6 +420,7 @@
 						.MuiTypography-root {
 							@include flex;
 							strong {
+								min-width: 60px;
 								margin-right: 5px;
 							}
 						}
@@ -428,6 +429,7 @@
 						.MuiTypography-root {
 							@include flex;
 							strong {
+								min-width: 50px;
 								margin-right: 5px;
 							}
 						}
