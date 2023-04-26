@@ -164,7 +164,11 @@ export const PerspectiveList: FC<any> = (props: any) => {
 				callDeletePerspectiveTagAPI();
 			}
 		} else {
-			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+			if (showDialog && showDialog?.type === 'NotDelete') {
+				callDeletePerspectiveTagAPI();
+			} else {
+				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+			}
 		}
 	};
 	const handleCloseDeleteModal = (e: any, type: any) => {
@@ -187,7 +191,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					message:
 						'This perspective will be visible on strategic objectives where this was already tagged. You can un-tag from the strategic objectives directly if needed. However, for any new Strategic Objective creation, this will not be visible.',
 					isCancel: true,
-					tagData: null,
+					tagData: item,
 				});
 			} else {
 				setDeleteModalProps({
@@ -207,9 +211,9 @@ export const PerspectiveList: FC<any> = (props: any) => {
 	};
 	const callDeletePerspectiveTagAPI = async () => {
 		try {
-			// const { tagData } = showDialog;
-			const { tagData } = deleteModalProps;
+			const tagData = deleteModalProps?.tagData || showDialog?.tagData;
 			if (tagData && tagData?.perspectiveTagId) {
+				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
 				setLoader(true);
 				const requestParam = `perspectiveTagId=${tagData?.perspectiveTagId || 0}`;
 				const response: any = await dispatch(deleteAdminSOPerspective(requestParam));

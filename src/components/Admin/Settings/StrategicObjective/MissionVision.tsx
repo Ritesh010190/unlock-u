@@ -119,15 +119,19 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	const handleMissionChange = (value: any) => {
 		if (value && value !== missionVisionInfo?.missionDescription) {
 			setIsFormEdited(true);
+			setInitialRender(false);
+		} else if (!value) {
+			setInitialRender(false);
 		}
-		setInitialRender(false);
 		setMissionVisionInfo({ ...missionVisionInfo, missionDescription: value });
 	};
 	const handleVisionChange = (value: any) => {
 		if (value && value !== missionVisionInfo?.visionDescription) {
 			setIsFormEdited(true);
+			setInitialRender(false);
+		} else if (!value) {
+			setInitialRender(false);
 		}
-		setInitialRender(false);
 		setMissionVisionInfo({ ...missionVisionInfo, visionDescription: value });
 	};
 	const handleResetMissionVisionData = (event: any) => {
