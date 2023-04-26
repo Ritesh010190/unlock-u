@@ -1283,11 +1283,21 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										</Box>
 										<Typography>{t('missionLabel')}</Typography>
 									</Box>
-									<Box className='so-mv-tile-content'>
-										<Typography
-											variant='body1'
-											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.missionDescription }}
-										></Typography>
+									<Box className='so-mv-tile-content long-text'>
+										{missionVisionDetails?.missionDescription &&
+										missionVisionDetails?.missionDescription.length > 200 ? (
+											<Typography
+												variant='body1'
+												dangerouslySetInnerHTML={{
+													__html: `${missionVisionDetails?.missionDescription.substring(0, 200)}...`,
+												}}
+											></Typography>
+										) : (
+											<Typography
+												variant='body1'
+												dangerouslySetInnerHTML={{ __html: missionVisionDetails?.missionDescription }}
+											></Typography>
+										)}
 									</Box>
 								</Box>
 							) : (
@@ -1301,11 +1311,20 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										</Box>
 										<Typography>{t('visionLabel')}</Typography>
 									</Box>
-									<Box className='so-mv-tile-content'>
-										<Typography
-											variant='body1'
-											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.visionDescription }}
-										></Typography>
+									<Box className='so-mv-tile-content long-text'>
+										{missionVisionDetails?.visionDescription && missionVisionDetails?.visionDescription.length > 200 ? (
+											<Typography
+												variant='body1'
+												dangerouslySetInnerHTML={{
+													__html: `${missionVisionDetails?.visionDescription.substring(0, 200)}...`,
+												}}
+											></Typography>
+										) : (
+											<Typography
+												variant='body1'
+												dangerouslySetInnerHTML={{ __html: missionVisionDetails?.visionDescription }}
+											></Typography>
+										)}
 									</Box>
 								</Box>
 							) : (
