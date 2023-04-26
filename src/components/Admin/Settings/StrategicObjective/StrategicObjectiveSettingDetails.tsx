@@ -287,7 +287,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setIncludedProgressUseList(updatedData);
 			setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
 		} else if (type === 'cancel') {
-			if (isProgressUsersEdited) {
+			if (isProgressUsersEdited && openProgressUserDrawer?.type !== 'viewProgressVisibilitySpecificUsers') {
 				setShowDialog({
 					open: true,
 					type: 'ProgressVisibility',
@@ -330,7 +330,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setIncludedUseList(updatedData);
 			setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
 		} else if (type === 'cancel') {
-			if (isSoUsersEdited) {
+			if (isSoUsersEdited && openUserDrawer?.type !== 'viewSoVisibilitySpecificUsers') {
 				setShowDialog({
 					open: true,
 					type: 'SoVisibility',
