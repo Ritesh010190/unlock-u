@@ -120,7 +120,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
-															{isTimeFrameEdit ? (
+															{isTimeFrameEdit && soPermissionDetails?.isCreatorRights ? (
 																// <OKRButton
 																// 	title={t('editTimeFrame')}
 																// 	icon={<EditIcon />}
@@ -132,8 +132,8 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																<ReactDateRangePicker
 																	type={'EditSOTimeFrame'}
 																	selectedCycleDetails={{}}
-																	startDateValue={null}
-																	endDateValue={null}
+																	startDateValue={item?.startDate || null}
+																	endDateValue={item?.endDate || null}
 																	minimumDate={startDateValue || new Date()}
 																	maximumDate={maxDateValue || new Date()}
 																	isDateRangeTextFieldVisible={true}
@@ -212,7 +212,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
-															{isTimeFrameEdit ? (
+															{isTimeFrameEdit && soPermissionDetails?.isCreatorRights ? (
 																// <OKRButton
 																// 	title={t('editTimeFrame')}
 																// 	icon={<EditIcon />}
@@ -224,8 +224,8 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																<ReactDateRangePicker
 																	type={'EditSOTimeFrame'}
 																	selectedCycleDetails={{}}
-																	startDateValue={null}
-																	endDateValue={null}
+																	startDateValue={item?.startDate || null}
+																	endDateValue={item?.endDate || null}
 																	minimumDate={startDateValue || new Date()}
 																	maximumDate={maxDateValue || new Date()}
 																	isDateRangeTextFieldVisible={true}
@@ -297,7 +297,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 															>
 																{getMonthDateYear(item.startDate)} - {getMonthDateYear(item.endDate)}
 															</ListItemText>
-															{isTimeFrameEdit ? (
+															{isTimeFrameEdit && soPermissionDetails?.isCreatorRights ? (
 																// <OKRButton
 																// 	title={t('editTimeFrame')}
 																// 	icon={<EditIcon />}
@@ -309,8 +309,8 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																<ReactDateRangePicker
 																	type={'EditSOTimeFrame'}
 																	selectedCycleDetails={{}}
-																	startDateValue={null}
-																	endDateValue={null}
+																	startDateValue={item?.startDate || null}
+																	endDateValue={item?.endDate || null}
 																	minimumDate={startDateValue || new Date()}
 																	maximumDate={maxDateValue || new Date()}
 																	isDateRangeTextFieldVisible={true}

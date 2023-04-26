@@ -153,9 +153,11 @@ export const MultipleThreeSixtyAssessment = (props: any) => {
 		if (type === 1) {
 			await setIsFormEdited(false);
 			const { target } = modalProps.event;
-			const clonedNativeEvent = document.createEvent('HTMLEvents');
-			clonedNativeEvent.initEvent('click', true, false);
-			target.dispatchEvent(clonedNativeEvent);
+			if (target) {
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+			}
 		}
 		setModalProps({ open: false, event: {} });
 	};

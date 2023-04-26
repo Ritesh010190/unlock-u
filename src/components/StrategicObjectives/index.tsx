@@ -99,6 +99,13 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const [soPermission, setSoPermission] = useState<any>(null);
 	const [disableLinkOkr, setDisableLinkOkr] = useState<boolean>(false);
 	const [totalSelectedCount, setTotalSelectedCount] = useState<any>(null);
+	const [showDialog, setShowDialog] = useState<any>({
+		open: false,
+		message: '',
+		isCancel: true,
+		tagData: null,
+		type: '',
+	});
 
 	useEffect(() => {
 		if (isSoDrawerOpen) {
@@ -1200,15 +1207,29 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				setModalProps({ open: false, message: '', details: '' });
 				const response: any = await dispatch(editSoTimeFrame(requestPayload));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response.data;
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || 'Timeframe updated successfully', {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
-					if (soPermissionDetails && soPermissionDetails?.isSoVisibilityRights) {
-						getSoTimeFrameList();
+					const { entity, messageList } = response?.data || {};
+					if (entity) {
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						enqueueSnackbar(messages || 'Timeframe updated successfully', {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+						if (soPermissionDetails && soPermissionDetails?.isSoVisibilityRights) {
+							getSoTimeFrameList();
+						}
+						setIsEditTimeFrameCalenderVisible(true);
+						setSelectedEditTimeFrameDateRange(null);
+						setLoader(false);
+					} else {
+						setShowDialog({
+							open: true,
+							type: 'NoTimeframeChange',
+							message:
+								'A timeline already exists for the new dates selected, hence editing this timeline to the same date is not possible! You can select that timeframe from the dropdown and create the  Strategic Objective in that existing timeline instead.',
+							isCancel: true,
+							tagData: null,
+						});
 					}
 				} else {
 					const { messageList } = response?.data || {};
@@ -1218,10 +1239,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
+					setIsEditTimeFrameCalenderVisible(true);
+					setSelectedEditTimeFrameDateRange(null);
+					setLoader(false);
 				}
-				setIsEditTimeFrameCalenderVisible(true);
-				setSelectedEditTimeFrameDateRange(null);
-				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
@@ -1247,6 +1268,16 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		} catch (error) {
 			console.info(error);
 		}
+	};
+	const handleTimeframeChangeFailCloseModal = (e: any, type: number) => {
+		if (type === 1) {
+			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+		} else {
+			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+		}
+		setIsEditTimeFrameCalenderVisible(true);
+		setSelectedEditTimeFrameDateRange(null);
+		setLoader(false);
 	};
 
 	return (
@@ -1509,6 +1540,18 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					handleCloseModal={handlePerformanceCloseModal}
 					modalOpen={modalProps.open}
 				/>
+			)}
+
+			{showDialog && showDialog?.open ? (
+				<AlertDialog
+					message={showDialog?.message || ''}
+					handleCloseModal={handleTimeframeChangeFailCloseModal}
+					modalOpen={showDialog?.open}
+					isCancel={showDialog?.isCancel}
+					module={'soPerspective'}
+				/>
+			) : (
+				<></>
 			)}
 			{deleteModalProps && deleteModalProps.open && (
 				<DialogComponent
