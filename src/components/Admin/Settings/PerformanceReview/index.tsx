@@ -747,6 +747,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
 						handleAddPerformanceReviewBtnClick({}, false, performanceReviewFormType);
+						setPerformanceReviewFormType('Add');
+						setEditableDetails(null);
+						setSelectedTemplateDetails([]);
+						setSelectedCoreValueTemplateDetails([]);
+						// handleAddPerformanceReviewBtnClick({}, false, 'Add');
+						// handleClickPerformReview();
 					}
 					handleClickPerformReview();
 				} else {
