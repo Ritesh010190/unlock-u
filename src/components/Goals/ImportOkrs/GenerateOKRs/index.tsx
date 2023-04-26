@@ -6,8 +6,9 @@ import { GenerateOkrList } from './GenerateOkrList';
 import noRecordFound from '../../../../images/ChatLoader.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { useDispatch } from 'react-redux';
-import { aiOkrData, generateMoreOkrData, getAiFilter } from '../../../../action/OkrAi';
+import { aiAddKeyResult, aiAddObjective, aiOkrData, generateMoreOkrData, getAiFilter } from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
+import { getUserDetails } from '../../../../config/utils';
 
 export const GenerateOKRs: React.FC<any> = (props) => {
 	const { mainTabSelected } = props;
@@ -27,6 +28,8 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	const [generateDisabled, setGenerateDisabled] = useState<boolean>(false);
 	const [isListApiPending, setIsListApiPending] = useState<boolean>(true);
 	const [moreOkrApiPending, setMoreOkrApiPending] = useState<string>('');
+	const [objectiveToObjectiveIdMapping, setObjectiveToObjectiveIdMapping] = useState<any>({});
+	const [krIdMapping, setKrIdMappingMapping] = useState<any>({});
 
 	useEffect(() => {
 		loadSearchCriteria();
@@ -92,6 +95,78 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		} else {
 		}
 	};
+	const addObjective = async (apiData: any) => {
+		let data: any = {
+			objectiveName: apiData.objective,
+			startDate: props.userSelectedCycle.startDate,
+			endDate: props.userSelectedCycle.endDate,
+			objectiveCycleId: props.userSelectedCycle.organisationCycleId,
+			year: props.userSelectedCycle.year,
+		};
+		const response: any = await dispatch(aiAddObjective(data));
+		if (Boolean(response) && response.data.status === 200) {
+			setObjectiveToObjectiveIdMapping({
+				...objectiveToObjectiveIdMapping,
+				[apiData.objectiveId]: response.data.entity,
+			});
+		} else {
+			setIsListApiPending(false);
+		}
+	};
+	const addKeyResult = async (apiData: any, obj: any) => {
+		let data: any = {
+			objectiveName: obj.objective,
+			krName : apiData.keyResult,
+			startDate: props.userSelectedCycle.startDate,
+			dueDate: props.userSelectedCycle.endDate,
+			objectiveId: objectiveToObjectiveIdMapping[obj.objectiveId] ? objectiveToObjectiveIdMapping[obj.objectiveId] : 0,
+			cycleId: props.userSelectedCycle.organisationCycleId,
+			year: props.userSelectedCycle.year,
+		};
+		const response: any = await dispatch(aiAddKeyResult(data));
+		if (Boolean(response) && response.data.status === 200) {
+			setKrIdMappingMapping({
+				...krIdMapping,
+				[apiData.krId]: response.data.entity,
+			});
+		} else {
+			setIsListApiPending(false);
+		}
+	};
+
+	const removeObjective = async (apiData: any) => {
+		let deleteDataId = objectiveToObjectiveIdMapping[apiData.objectiveId];
+		if (deleteDataId) {
+			const userDetail: any = getUserDetails();
+			const { employeeId } = userDetail;
+			const data = `employeeId=${employeeId}&goalObjectiveId=${deleteDataId}&goalType=${1}`;
+			const response = await props.deleteObjective(data);
+			if (Boolean(response) && response.data.status === 200) {
+				let aiObjList: any = { ...objectiveToObjectiveIdMapping };
+				delete aiObjList[apiData.objectiveId];
+				setObjectiveToObjectiveIdMapping(aiObjList);
+			} else {
+				setIsListApiPending(false);
+			}
+		}
+	};
+
+	const removeKeyResult = async (apiData: any) => {
+		let deleteDataId = krIdMapping[apiData.krId];
+		if (deleteDataId) {
+			const userDetail: any = getUserDetails();
+			const { employeeId } = userDetail;
+			const data = `employeeId=${employeeId}&goalKeyId=${deleteDataId}&goalType=${1}`;
+			const response = await props.deleteContributor(data);
+			if (Boolean(response) && response.data.status === 200) {
+				let aiObjList: any = { ...krIdMapping };
+				delete aiObjList[apiData.krId];
+				setKrIdMappingMapping(aiObjList);
+			} else {
+				setIsListApiPending(false);
+			}
+		}
+	};
 
 	const handlePageChange = (newPageNumber: number, index: number) => {
 		setPageNumbers(pageNumbers.map((pageNumber, i) => (i === index ? newPageNumber : pageNumber)));
@@ -115,6 +190,10 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 						pageSize={pageSize}
 						handlePageChange={handlePageChange}
 						moreOkrApiPending={moreOkrApiPending}
+						addObjective={addObjective}
+						addKeyResult={addKeyResult}
+						removeObjective={removeObjective}
+						removeKeyResult={removeKeyResult}
 					/>
 				) : (
 					<Box className='generate-okr-loader'>

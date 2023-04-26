@@ -19,9 +19,23 @@ import noRecordFound from '../../../../images/ChatLoader.svg';
 import { getUserDetails, getUserName } from '../../../../config/utils';
 
 export const GenerateOkrList: React.FC<any> = (props) => {
-	const { okrListData, getMoreOkrData, pageNumbers, pageSize, handlePageChange, moreOkrApiPending } = props;
+	const {
+		okrListData,
+		getMoreOkrData,
+		pageNumbers,
+		pageSize,
+		handlePageChange,
+		moreOkrApiPending,
+		addObjective,
+		removeObjective,
+		addKeyResult,
+		removeKeyResult,
+	} = props;
 	const { t } = useTranslation();
 	const [expandedKr, setExpandedKr] = useState<any[]>([]);
+	const [okrToggle, setOkrToggle] = useState<any[]>([]);
+	const [krToggle, setKrToggle] = useState<any[]>([]);
+
 	const handleExpandKr = (e: any, item: any) => {
 		let list = Object.assign([], expandedKr);
 		const elementIndex = list.indexOf(item.objectiveId);
@@ -31,6 +45,32 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 			list.push(item.objectiveId);
 		}
 		setExpandedKr(list);
+	};
+
+	const handleOkrToggle = (e: any, item: any) => {
+		let list = Object.assign([], okrToggle);
+		const elementIndex = list.indexOf(item.objectiveId);
+		if (elementIndex !== -1) {
+			removeObjective(item);
+			list.splice(elementIndex, 1);
+		} else {
+			addObjective(item);
+			list.push(item.objectiveId);
+		}
+		setOkrToggle(list);
+	};
+
+	const handleKrToggle = (e: any, item: any,objective: any ) => {
+		let list = Object.assign([], krToggle);
+		const elementIndex = list.indexOf(item.krId);
+		if (elementIndex !== -1) {
+			removeKeyResult(item);
+			list.splice(elementIndex, 1);
+		} else {
+			addKeyResult(item, objective);
+			list.push(item.krId);
+		}
+		setKrToggle(list);
 	};
 	const loggedInUserDetail = getUserDetails();
 
@@ -150,7 +190,15 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 												<Box className='import-obj-progress-col'>
 													<Box className='link-toggle'>
 														<Tooltip arrow title={t('addDashboard')}>
-															<FormControlLabel control={<Switch checked={Boolean(true)} />} label={''} />
+															<FormControlLabel
+																control={
+																	<Switch
+																		checked={okrToggle.indexOf(item.objectiveId) !== -1}
+																		onChange={(e) => handleOkrToggle(e, item)}
+																	/>
+																}
+																label={''}
+															/>
 														</Tooltip>
 													</Box>
 												</Box>
@@ -177,8 +225,8 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 																			<FormControlLabel
 																				control={
 																					<Switch
-																						checked={Boolean(true)}
-																						//onChange={(event: any) => handleObjectiveKRLinkingChange(event, 'KR', obj, kr)}
+																						checked={krToggle.indexOf(kr.krId) !== -1}
+																						onChange={(e) => handleKrToggle(e, kr, item)}
 																					/>
 																				}
 																				label={''}
