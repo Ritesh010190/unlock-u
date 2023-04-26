@@ -40,6 +40,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	const [missionVisionHistory, setMissionVisionHistory] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>(null);
+	const [initialRender, setInitialRender] = useState<boolean>(false);
 
 	useEffect(() => {
 		renderMissionVisionInitial();
@@ -61,6 +62,11 @@ export const MissionVision: React.FC<any> = (props: any) => {
 					visionDescription: entity?.visionDescription || '',
 					type: 'edit',
 				};
+				if (detailsInfo.missionDescription && detailsInfo.visionDescription) {
+					setInitialRender(true);
+				} else if (!detailsInfo.missionDescription && !detailsInfo.visionDescription) {
+					setInitialRender(true);
+				}
 				setMissionVisionInfo({ ...missionVisionInfo, ...detailsInfo });
 				setMissionVisionEditInfo({ ...missionVisionEditInfo, ...detailsInfo });
 			} else {
@@ -113,56 +119,76 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	const handleMissionChange = (value: any) => {
 		if (value && value !== missionVisionInfo?.missionDescription) {
 			setIsFormEdited(true);
+			setInitialRender(false);
+		} else if (!value) {
+			setInitialRender(false);
 		}
 		setMissionVisionInfo({ ...missionVisionInfo, missionDescription: value });
 	};
 	const handleVisionChange = (value: any) => {
 		if (value && value !== missionVisionInfo?.visionDescription) {
 			setIsFormEdited(true);
+			setInitialRender(false);
+		} else if (!value) {
+			setInitialRender(false);
 		}
 		setMissionVisionInfo({ ...missionVisionInfo, visionDescription: value });
 	};
 	const handleResetMissionVisionData = (event: any) => {
 		setMissionVisionInfo({ ...missionVisionEditInfo, type: 'edit' });
 		setIsFormEdited(false);
+		setInitialRender(true);
+	};
+	const checkValidation = () => {
+		if (!missionVisionInfo?.missionDescription && !missionVisionInfo?.visionDescription) {
+			initialRender && setInitialRender(false);
+			return true;
+		} else if (missionVisionInfo?.missionDescription && !missionVisionInfo?.visionDescription) {
+			return false;
+		} else if (!missionVisionInfo?.missionDescription && missionVisionInfo?.visionDescription) {
+			return false;
+		} else if (missionVisionInfo?.missionDescription && missionVisionInfo?.visionDescription) {
+			return true;
+		}
 	};
 	const handleSaveMissionVisionData = async (event: any) => {
 		try {
-			setLoader(true);
-			const requestPayload = {
-				soMissionVisionId: missionVisionInfo?.soMissionVisionId || 0,
-				missionDescription: missionVisionInfo?.missionDescription || '',
-				visionDescription: missionVisionInfo?.visionDescription || '',
-			};
-			const response: any = await dispatch(CreateUpdateAdminSOMissionVision(requestPayload));
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				// const { entity, entityList } = response?.data || {};
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
-				const defaultMessage = `Strategic Objective ${
-					missionVisionInfo?.soMissionVisionId ? 'updated' : 'created'
-				} successfully`;
-				enqueueSnackbar(messages || defaultMessage, {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+			if (checkValidation()) {
+				setLoader(true);
+				const requestPayload = {
+					soMissionVisionId: missionVisionInfo?.soMissionVisionId || 0,
+					missionDescription: missionVisionInfo?.missionDescription || '',
+					visionDescription: missionVisionInfo?.visionDescription || '',
+				};
+				const response: any = await dispatch(CreateUpdateAdminSOMissionVision(requestPayload));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					const defaultMessage = `Strategic Objectives Mission and Vision ${
+						missionVisionInfo?.soMissionVisionId ? 'updated' : 'created'
+					} successfully`;
+					enqueueSnackbar(messages || defaultMessage, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
 
-				renderMissionVisionInitial();
-				dispatch(getAllSoPermission());
-			} else {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
-				const defaultMessage = `Error occurred while ${
-					missionVisionInfo?.soMissionVisionId ? 'updating' : 'creating'
-				} mission and vision`;
-				enqueueSnackbar(messages || defaultMessage, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+					renderMissionVisionInitial();
+					dispatch(getAllSoPermission());
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					const defaultMessage = `Error occurred while ${
+						missionVisionInfo?.soMissionVisionId ? 'updating' : 'creating'
+					} mission and vision`;
+					enqueueSnackbar(messages || defaultMessage, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				setLoader(false);
 			}
-			setLoader(false);
 		} catch (error) {
 			console.error(error);
 			setLoader(false);
@@ -235,13 +261,13 @@ export const MissionVision: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='so-setting-card-actions-right'>
 						<OKRButton
-							// disabled={!isFormEdited}
+							disabled={loader || initialRender || !checkValidation()}
 							handleClick={handleResetMissionVisionData}
 							className='btn-link'
 							text={t('cancelBtn')}
 						/>
 						<OKRButton
-							disabled={loader}
+							disabled={loader || initialRender || !checkValidation()}
 							handleClick={handleSaveMissionVisionData}
 							className='btn-primary'
 							text={t('saveBtn')}

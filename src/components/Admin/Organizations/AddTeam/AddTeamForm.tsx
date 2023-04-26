@@ -182,65 +182,66 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								</Box>
-								<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
-									<Box
-										className={`field-col2 ${
-											formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
-										}`}
-									>
-										<FormLabel>
-											<TeamsIcon />
-											{t('parentTeamLabel')}
-											<span className='asterisk'>*</span>
-										</FormLabel>
-										{
-											<Tooltip
-												arrow
-												classes={{ popper: 'tooltip-layout4' }}
-												title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
-											>
-												<Box>
-													<MultiSelectLoadMore
-														key={'parentId'}
-														id='team-org-dropdown'
-														selectedOptions={teamFormData.parentId}
-														onSelectOption={(value: any) => {
-															setTeamFieldData('parentId', value);
-														}}
-														fieldMap={{
-															label: 'teamName',
-															value: 'teamId',
-															imagePath: 'logoImagePath',
-															secondaryText: 'teamHeadName',
-															count: 'employeeCount',
-														}}
-														placeHolder={t('searcTeamLabel')}
-														isMulti={true}
-														isSingleSelection={true}
-														getOptions={getParentTeam}
-														closeMenuOnSelect={true}
-														selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
-														selectClassNamePrefix={'react-select'}
-														error={formError['parentId'] || ''}
-														helperText={
-															formError['parentId'] && (
-																<>
-																	<ErrorIcon />
-																	{(formError['parentId'] && formError['parentId']) || ''}
-																</>
-															)
-														}
-														disabled={isEditForm === true}
-														isMenuOpen={setIsMenuOpen}
-														hideLoadMore={true}
-													/>
-												</Box>
-											</Tooltip>
-										}
-										<Typography className={`short-des-text `}>{t('parentTeamShortText')}</Typography>
+								{teamFormData.parentId !== 0 && (
+									<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
+										<Box
+											className={`field-col2 ${
+												formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
+											}`}
+										>
+											<FormLabel>
+												<TeamsIcon />
+												{t('parentTeamLabel')}
+												<span className='asterisk'>*</span>
+											</FormLabel>
+											{
+												<Tooltip
+													arrow
+													classes={{ popper: 'tooltip-layout4' }}
+													title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
+												>
+													<Box>
+														<MultiSelectLoadMore
+															key={'parentId'}
+															id='team-org-dropdown'
+															selectedOptions={teamFormData.parentId}
+															onSelectOption={(value: any) => {
+																setTeamFieldData('parentId', value);
+															}}
+															fieldMap={{
+																label: 'teamName',
+																value: 'teamId',
+																imagePath: 'logoImagePath',
+																secondaryText: 'teamHeadName',
+																count: 'employeeCount',
+															}}
+															placeHolder={t('searcTeamLabel')}
+															isMulti={true}
+															isSingleSelection={true}
+															getOptions={getParentTeam}
+															closeMenuOnSelect={true}
+															selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
+															selectClassNamePrefix={'react-select'}
+															error={formError['parentId'] || ''}
+															helperText={
+																formError['parentId'] && (
+																	<>
+																		<ErrorIcon />
+																		{(formError['parentId'] && formError['parentId']) || ''}
+																	</>
+																)
+															}
+															disabled={isEditForm === true}
+															isMenuOpen={setIsMenuOpen}
+															hideLoadMore={true}
+														/>
+													</Box>
+												</Tooltip>
+											}
+											<Typography className={`short-des-text `}>{t('parentTeamShortText')}</Typography>
+										</Box>
 									</Box>
-								</Box>
-
+								)}
 								<Box className='drawer-blue-bg-full'>
 									<Box className='drawer-form-fields-group'>
 										<Box className='drawer-input-field'>

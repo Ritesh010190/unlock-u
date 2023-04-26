@@ -1026,7 +1026,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				strategicObjectiveName: selectedSODetail?.soName || '',
 				timeFrameStartDate: startDate || '',
 				timeFrameEndDate: endDate || '',
-				perspectiveTags: selectedSODetail?.perspectiveTags || [],
+				perspectiveTags:
+					selectedSODetail?.perspectiveTags && selectedSODetail?.perspectiveTags.length
+						? selectedSODetail?.perspectiveTags?.filter((item: any) => !item?.isDeleted)
+						: [],
 				score: selectedSODetail?.score || 0,
 				status: selectedSODetail?.status || 0,
 			});
