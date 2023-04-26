@@ -165,7 +165,8 @@ export const PerspectiveList: FC<any> = (props: any) => {
 			}
 		} else {
 			if (showDialog && showDialog?.type === 'NotDelete') {
-				callDeletePerspectiveTagAPI();
+				// callDeletePerspectiveTagAPI();
+				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
 			} else {
 				setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
 			}
@@ -589,6 +590,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					handleCloseModal={handleCloseModal}
 					modalOpen={showDialog?.open}
 					isCancel={showDialog?.isCancel}
+					module={'soPerspective'}
 				/>
 			) : (
 				<></>
