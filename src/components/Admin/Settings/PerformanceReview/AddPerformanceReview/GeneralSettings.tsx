@@ -39,6 +39,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setOpenUserDrawer,
 		excludedUseList,
 		setExcludedUseList,
+		handleCompleteByDateChange,
 	} = props;
 
 	const { t } = useTranslation();
@@ -205,8 +206,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 											helperText: '',
 											type: '',
 										});
-										setCompleteBy(range);
-										setIsPerformanceFormEdited(true);
+										// setCompleteBy(range);
+										// setIsPerformanceFormEdited(true);
+										handleCompleteByDateChange(range, start);
 									}
 								}}
 								isDateRangeTextFieldVisible={true}
