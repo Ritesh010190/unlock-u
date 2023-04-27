@@ -153,6 +153,15 @@ export default function ReactDateRangePicker(props) {
 	const handleCalenderToggle = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		if (type === 'EditSOTimeFrame') {
+			setSelectedDateRange(
+				selectionType === 'range' && startDateValue && endDateValue
+					? moment().range(new Date(startDateValue), new Date(endDateValue))
+					: startDateValue
+					? moment(new Date(startDateValue))
+					: null
+			);
+		}
 		setCalenderAnchorEl(e.currentTarget);
 		setOpenCalender((prev) => !prev);
 	};
