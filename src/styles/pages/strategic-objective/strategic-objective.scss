@@ -27,6 +27,9 @@
 				}
 			}
 			.so-mv-tile-content {
+				max-height: 90px;
+				overflow-y: auto;
+				@include custom-scrollbar;
 				*,
 				.MuiTypography-body1 {
 					color: $color-secondary1;
