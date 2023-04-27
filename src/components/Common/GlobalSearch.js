@@ -25,6 +25,7 @@ const GlobalSearch = (props) => {
 		updateValue,
 		setUpdateValue,
 		customId,
+		isOwnerSearch = false,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -110,7 +111,9 @@ const GlobalSearch = (props) => {
 			props.module === 'profile' ||
 			props.module === 'peopleSearch'
 		) {
-			list = entityList && entityList.filter((item) => item.employeeId !== loggedInUserDetail.employeeId);
+			if (!isOwnerSearch) {
+				list = entityList && entityList.filter((item) => item.employeeId !== loggedInUserDetail.employeeId);
+			}
 			//removing selected employees from the list
 			if (list && list.length > 0 && props.formData) {
 				list = list.filter(

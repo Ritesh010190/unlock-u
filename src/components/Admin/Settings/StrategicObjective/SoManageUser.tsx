@@ -264,6 +264,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 								globalSearchAPIWithTeam={globalSearchWithTeam}
 								getUserById={getCustomUserById}
 								isChipsHide={true}
+								isOwnerSearch={true}
 							/>
 						</Box>
 					) : null}
