@@ -1189,7 +1189,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			};
 			setModalProps({
 				open: true,
-				message: `All the OKRs falling outside the timeframe will be unlinked and strategic objectives without any OKRs linked will be moved to draft state Are you sure you want to proceed?`,
+				message: `All the OKRs falling outside the timeframe will be unlinked and strategic objectives without any OKRs linked will be moved to draft state! Are you sure you want to proceed?`,
 				details: details,
 				type: 'editTimeFrame',
 			});
@@ -1318,20 +1318,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('missionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content long-text'>
-										{missionVisionDetails?.missionDescription &&
-										missionVisionDetails?.missionDescription.length > 200 ? (
-											<Typography
-												variant='body1'
-												dangerouslySetInnerHTML={{
-													__html: `${missionVisionDetails?.missionDescription.substring(0, 200)}...`,
-												}}
-											></Typography>
-										) : (
-											<Typography
-												variant='body1'
-												dangerouslySetInnerHTML={{ __html: missionVisionDetails?.missionDescription }}
-											></Typography>
-										)}
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.missionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
@@ -1346,19 +1336,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 										<Typography>{t('visionLabel')}</Typography>
 									</Box>
 									<Box className='so-mv-tile-content long-text'>
-										{missionVisionDetails?.visionDescription && missionVisionDetails?.visionDescription.length > 200 ? (
-											<Typography
-												variant='body1'
-												dangerouslySetInnerHTML={{
-													__html: `${missionVisionDetails?.visionDescription.substring(0, 200)}...`,
-												}}
-											></Typography>
-										) : (
-											<Typography
-												variant='body1'
-												dangerouslySetInnerHTML={{ __html: missionVisionDetails?.visionDescription }}
-											></Typography>
-										)}
+										<Typography
+											variant='body1'
+											dangerouslySetInnerHTML={{ __html: missionVisionDetails?.visionDescription }}
+										></Typography>
 									</Box>
 								</Box>
 							) : (
