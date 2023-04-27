@@ -259,6 +259,9 @@ export const AssessmentHeader = (props: any) => {
 									</>
 								) : employeeAssessmentResponse.isVisibleOnlyFinalIfFinalCompleted ? (
 									<>{employeeAssessmentResponse.isManagerAssessmentDone ? 'Done' : '- -'}</>
+								) : employeeAssessmentResponse.isVisibleIfEachCompleted &&
+								  employeeAssessmentResponse.isManagerAssessmentDone ? (
+									employeeAssessmentResponse.managerAssessmentScore
 								) : (
 									<>- -</>
 								)}
@@ -356,7 +359,8 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
 								<Typography variant='h2'>
-									{!props.fromTeamAssessment && !employeeAssessmentResponse.isVisibleIfEachCompleted &&
+									{!props.fromTeamAssessment &&
+									!employeeAssessmentResponse.isVisibleIfEachCompleted &&
 									!employeeAssessmentResponse.isVisibleIfFinalCompleted &&
 									!employeeAssessmentResponse.isVisibleOnlyFinalIfFinalCompleted ? (
 										<>{employeeAssessmentResponse.finalRatingId !== 0 ? 'Done' : '- -'}</>
@@ -366,6 +370,9 @@ export const AssessmentHeader = (props: any) => {
 									  employeeFinalRatingData[0].finalScore ? (
 										employeeFinalRatingData[0].finalScore
 									) : employeeAssessmentResponse.finalRatingId !== 0 ? (
+										employeeAssessmentResponse.finalScore
+									) : employeeAssessmentResponse.isVisibleIfEachCompleted &&
+									  employeeAssessmentResponse.finalRatingId !== 0 ? (
 										employeeAssessmentResponse.finalScore
 									) : (
 										'- -'
