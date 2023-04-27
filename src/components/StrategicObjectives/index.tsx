@@ -1189,7 +1189,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			};
 			setModalProps({
 				open: true,
-				message: `All the OKRs falling outside the timeframe will be unlinked and strategic objectives without any OKRs linked will be moved to draft state Are you sure you want to proceed?`,
+				message: `All the OKRs falling outside the timeframe will be unlinked and strategic objectives without any OKRs linked will be moved to draft state! Are you sure you want to proceed?`,
 				details: details,
 				type: 'editTimeFrame',
 			});
