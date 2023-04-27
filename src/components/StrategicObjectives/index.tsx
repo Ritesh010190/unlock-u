@@ -541,7 +541,6 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setTotalSelectedCount(null);
 	};
 	const handleDrawerClose = (event: any, actionType: string) => {
-		// console.log('handleDrawerClose ===> ', actionType);
 		event.preventDefault();
 		event.stopPropagation();
 		if (actionType === 'save') {
@@ -740,6 +739,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				if (modalProps?.type === 'unSaved') {
 					hideResetAndAttributeDrawer();
 					setModalProps({ open: false, message: '', details: '', type: '' });
+					setIsDetailsEdited(false);
 				} else if (modalProps?.type === 'timeFrameChange') {
 					const { range, startDate, endDate, soTimeframeId } = modalProps?.details;
 					range && !soTimeframeId ? setSelectedDateRange(range) : setSelectedDateRange(null);
@@ -825,6 +825,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				setSearchSoTabSelected(0);
 				setSODetailsDrawer({ open: false, type: '' });
 				setExistingSoStatus(0);
+				setIsDetailsEdited(false);
 
 				// getSoOkrList();
 				getSoTimeFrameList();
