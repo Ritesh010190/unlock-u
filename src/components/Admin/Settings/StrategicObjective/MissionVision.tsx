@@ -17,6 +17,7 @@ import {
 import { Enums } from '../../../../config/enums';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { MissionVisionHistoryDrawer } from './MissionVisionHistoryDrawer';
+import AlertDialog from '../../../Common/Dialog';
 
 interface MissionVisionInfo {
 	type: string | '';
@@ -41,6 +42,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>(null);
 	const [initialRender, setInitialRender] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 
 	useEffect(() => {
 		renderMissionVisionInitial();
@@ -135,9 +137,12 @@ export const MissionVision: React.FC<any> = (props: any) => {
 		setMissionVisionInfo({ ...missionVisionInfo, visionDescription: value });
 	};
 	const handleResetMissionVisionData = (event: any) => {
-		setMissionVisionInfo({ ...missionVisionEditInfo, type: 'edit' });
-		setIsFormEdited(false);
-		setInitialRender(true);
+		setModalProps({
+			open: true,
+			message: 'Changes made will be discarded. Do you wish to proceed?',
+			details: '',
+			type: 'resetMissionVision',
+		});
 	};
 	const checkValidation = () => {
 		if (!missionVisionInfo?.missionDescription && !missionVisionInfo?.visionDescription) {
@@ -187,7 +192,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
-				setLoader(false);
+				// setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
@@ -199,6 +204,26 @@ export const MissionVision: React.FC<any> = (props: any) => {
 	};
 	const handleDrawerClose = (event: any, type: string) => {
 		setOpenUserDrawer({ open: false });
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		try {
+			e.preventDefault();
+			if (type === 1) {
+				if (modalProps?.type === 'resetMissionVision') {
+					setMissionVisionInfo({ ...missionVisionEditInfo, type: 'edit' });
+					setIsFormEdited(false);
+					setInitialRender(true);
+					setModalProps({ open: false, message: '', details: '', type: '' });
+				} else {
+					setModalProps({ open: false, message: '', details: '' });
+				}
+			} else {
+				setModalProps({ open: false, message: '', details: '' });
+			}
+		} catch (error) {
+			console.error(error);
+			setModalProps({ open: false, message: '', details: '' });
+		}
 	};
 
 	return (
@@ -294,6 +319,15 @@ export const MissionVision: React.FC<any> = (props: any) => {
 					/>
 				)}
 			</Box>
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };
