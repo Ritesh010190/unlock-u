@@ -813,7 +813,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					(item: any) => item.performanceRoleLinkedFormId
 				);
 				const requestPayload = {
-					cycleStatus: 0,
+					cycleStatus: cycleDetails?.status || 0,
 					performanceRoleLinkedFormIds: formIds || [],
 				};
 				const response: any = await dispatch(performanceCycleLinkedForm(requestPayload));
