@@ -832,6 +832,30 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '' });
 		}
 	};
+	const handleCompleteByDateChange = (range: any, start: any) => {
+		setCompleteBy(range);
+		setIsPerformanceFormEdited(true);
+		const finalRatingDiff =
+			moment(new Date(formatDate(finalRatingDuration?.end))).diff(new Date(formatDate(new Date(start)))) > 0;
+		if (finalRatingDiff) {
+			setFinalRatingDuration(moment().range(new Date(finalRatingDuration?.start), new Date(start)));
+		}
+		const threeSixtyRatingDiff =
+			moment(new Date(formatDate(threeSixtyRatingDuration?.end))).diff(new Date(formatDate(new Date(start)))) > 0;
+		if (threeSixtyRatingDiff) {
+			setThreeSixtyRatingDuration(moment().range(new Date(threeSixtyRatingDuration?.start), new Date(start)));
+		}
+		const managerRatingDiff =
+			moment(new Date(formatDate(managerRatingDuration?.end))).diff(new Date(formatDate(new Date(start)))) > 0;
+		if (managerRatingDiff) {
+			setManagerRatingDuration(moment().range(new Date(managerRatingDuration?.start), new Date(start)));
+		}
+		const selfRatingDiff =
+			moment(new Date(formatDate(selfRatingDuration?.end))).diff(new Date(formatDate(new Date(start)))) > 0;
+		if (selfRatingDiff) {
+			setSelfRatingDuration(moment().range(new Date(selfRatingDuration?.start), new Date(start)));
+		}
+	};
 
 	return (
 		<>
@@ -884,6 +908,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 								excludedUseList={excludedUseList}
 								setExcludedUseList={setExcludedUseList}
+								handleCompleteByDateChange={handleCompleteByDateChange}
 							/>
 						</Box>
 						<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
