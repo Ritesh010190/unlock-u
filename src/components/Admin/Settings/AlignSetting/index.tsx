@@ -101,6 +101,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			emailExecutionPeriod: organisationDetails.emailExecutionPeriod,
 			isEmailPlanningPeriod: organisationDetails.isEmailPlanningPeriod,
 			isEmailExecutionPeriod: organisationDetails.isEmailExecutionPeriod,
+			industryType: organisationDetails.industryType,
 		};
 
 		const response = await props.updateAlignSettings(orgData);
@@ -122,6 +123,14 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
+	};
+
+	const handleOrganisationIndustryChange = (e: any) => {
+		const { name, value } = e.target;
+		let organisation = { ...organisationDetails };
+		organisation[name] = value;
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
 	};
 
 	const handleOrganisationFieldsChange = (e: any) => {
@@ -149,6 +158,15 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		const { name, checked } = e.target;
 		let organisation = { ...organisationDetails };
 		organisation[name] = checked;
+
+		if (name === 'isEmailPlanningPeriod' && !checked) {
+			organisation['emailPlanningPeriod'] = 0;
+		}
+
+		if (name === 'isEmailExecutionPeriod' && !checked) {
+			organisation['emailExecutionPeriod'] = 0;
+		}
+
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
@@ -263,7 +281,29 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 											{t('gracePeriodNotes')}
 										</Typography>
 									</Box>
-									<Box className='settings-fields-col'></Box>
+									<Box className='settings-fields-col'>
+										<TextField
+											id='industryType'
+											className=''
+											fullWidth
+											label={
+												<Fragment>
+													<TimerIcon />
+													{t('industryLabel')}
+												</Fragment>
+											}
+											placeholder={t('industryLabelPlaceholdar')}
+											value={organisationDetails.industryType}
+											name='industryType'
+											InputLabelProps={{
+												shrink: true,
+											}}
+											type='string'
+											onChange={(e) => {
+												handleOrganisationIndustryChange(e);
+											}}
+										/>
+									</Box>
 								</Box>
 							</Box>
 						</Box>
@@ -390,7 +430,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 												</>
 											}
 											placeholder={t('ExecutionPeriodLabel')}
-											value={organisationDetails?.emailExecutionPeriod || Enums.ONE}
+											value={organisationDetails?.emailExecutionPeriod || Enums.ZERO}
 											name='emailExecutionPeriod'
 											InputLabelProps={{
 												shrink: true,
@@ -407,8 +447,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 												),
 											}}
 											onChange={(e) => {
-												let value = parseInt(e.target.value) || Enums.ONE;
-												value >= Enums.ONE &&
+												let value = parseInt(e.target.value) || Enums.ZERO;
+												value >= Enums.ZERO &&
 													value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
 													handleOrganisationFieldsChange(e);
 											}}
