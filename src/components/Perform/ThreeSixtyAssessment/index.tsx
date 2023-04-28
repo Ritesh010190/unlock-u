@@ -416,18 +416,21 @@ export const ThreeSixtyList = (props: any) => {
 									{dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
 										<Box className='days-remaining alert-with-due-text'>
 											<Typography className='alert-text' variant='h6'>
+												{dueDateDetails?.daysRemaining !== 1 ? (
+													<>
+														<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
+													</>
+												) : null}
+											</Typography>
+											<Typography className='due-date' variant='h6'>
+												{`Due Date: ${dueDateDetails?.dueDate}`}
+											</Typography>
+											<Typography className='alert-text' variant='h6'>
 												{dueDateDetails?.daysRemaining === 1 ? (
 													<>
 														<AlertInfoIcon /> {'Last day to submit 360 assessment'}
 													</>
-												) : (
-													<>
-														<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
-													</>
-												)}
-											</Typography>
-											<Typography className='due-date' variant='h6'>
-												{`Due Date: ${dueDateDetails?.dueDate}`}
+												) : null}
 											</Typography>
 										</Box>
 									) : (
