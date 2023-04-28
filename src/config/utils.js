@@ -1257,7 +1257,7 @@ export const getPerformanceRatings = (performanceRating, ratingValue) => {
 
 export const getDownloadableReportStartDate = (id) => {
 	// downloadReportsDropdownText
-	return new Date().setDate(new Date().getDate() - (id === 0 ? 30 : id === 60 ? 2 : 90));
+	return new Date().setDate(new Date().getDate() - (id === 0 ? 30 : id === 1 ? 60 : 90));
 };
 
 export const getCycleDefaultSelection = (cycleInfo, cycleId) => {
