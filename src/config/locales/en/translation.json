@@ -1540,5 +1540,7 @@
 	"engageSettingsUpdatedSuccess": "Engage settings updated successfully!",
 	"alignSettingsUpdatedSuccess": "Align settings updated successfully!",
 	"industryLabel":"Industry",
-	"industryLabelPlaceholdar":"Industry the organization belongs to"
+	"industryLabelPlaceholdar":"Industry the organization belongs to",
+	"departmentLabel":"Department",
+	"departmentPlaceholdar":"Enter department"
 }

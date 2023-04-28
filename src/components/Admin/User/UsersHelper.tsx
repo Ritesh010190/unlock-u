@@ -15,6 +15,7 @@ export const userDataFields = {
 	isEmailSend: 'isEmailSend',
 	performanceRoleName: 'performanceRoleName',
 	isExcludeFromCurrentPerformanceCycle: 'isExcludeFromCurrentPerformanceCycle',
+	department: 'department',
 };
 
 export interface UserDataProps {
@@ -30,6 +31,7 @@ export interface UserDataProps {
 	isEmailSend?: any;
 	performanceRoleName?: '';
 	isExcludeFromCurrentPerformanceCycle?: false;
+	department: string;
 }
 
 /** users section default values */
@@ -108,6 +110,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.isEmailSend = payload.isEmailSend;
 	createUserPayload.performanceRoleName = payload.performanceRoleName || '';
 	createUserPayload.isExcludeFromCurrentPerformanceCycle = payload.isExcludeFromCurrentPerformanceCycle || false;
+	createUserPayload.department = payload.department;
 	if (payload.roleId && payload.roleId.length > 0) {
 		createUserPayload.roleId = payload.roleId[0].value;
 	}
@@ -139,7 +142,9 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.designation = userData.designation;
 	formDefaultData.performanceRoleName = userData.performanceRoleName || '';
 	formDefaultData.isExcludeFromCurrentPerformanceCycle = userData.isExcludeFromCurrentPerformanceCycle || false;
-	if (userData.reportingManagerResponse.reportingManagerId) { //test
+	formDefaultData.department = userData.department;
+	if (userData.reportingManagerResponse.reportingManagerId) {
+		//test
 		formDefaultData.reportingTo = [
 			{
 				label: userData.reportingManagerResponse.firstName + ' ' + userData.reportingManagerResponse.lastName,
