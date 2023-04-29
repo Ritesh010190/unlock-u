@@ -93,6 +93,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		getPermissionResult,
 		readOnlyView,
 		isFutureCycle = true,
+		isPastCycle
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
@@ -2215,7 +2216,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && !dashboardCurrentTabForSO && (
+			{props.userSelectedCycle.label && (isFutureCycle === true || isPastCycle) && !currentUser && !dashboardCurrentTabForSO && (
 				<>
 					<Box className='back-to-main cycle-back'>
 						<Typography variant='body2'>
