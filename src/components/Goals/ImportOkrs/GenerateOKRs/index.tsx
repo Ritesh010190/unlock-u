@@ -158,7 +158,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		if (deleteDataId) {
 			const userDetail: any = getUserDetails();
 			const { employeeId } = userDetail;
-			const data = `employeeId=${employeeId}&goalKeyId=${deleteDataId}&goalType=${1}`;
+			const data = `employeeId=${employeeId}&goalKeyId=${deleteDataId}&isDeleteFromAI=true`;
 			const response = await props.deleteContributor(data);
 			if (Boolean(response) && response.data.status === 200) {
 				let aiObjList: any = { ...krIdMapping };
