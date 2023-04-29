@@ -192,6 +192,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
 	const [directReportStateChange, setDirectReportStateChange] = useState<Boolean>(false);
 	const dispatch = useDispatch();
+	const [fromCreateImport, setFromCreateImport] = useState<any>(false);
 
 	useEffect(() => {
 		if (isKrAchievedKr > 0) {
@@ -1109,8 +1110,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		setAddContributorOpen(false);
 		setAddContributorOpen1(true);
 	};
-	const handleOpenImportDrawer = (event: any) => {
+	const handleOpenImportDrawer = (event: any, fromCreate = false) => {
 		setOpenImportDrawer(true);
+		setFromCreateImport(fromCreate)
 	};
 	const handleOpenGenerateKrDrawer = (event: any) => {
 		setOpenGenerateKrDrawer(true);
@@ -2371,6 +2373,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								editModee={editModee}
 								setEditModee={setEditModee}
 								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
+								handleOpenImportDrawer={handleOpenImportDrawer}
 							/>
 						</>
 					)}
@@ -2511,6 +2514,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					handleImportDrawerClose={(event: any, type: string) => {
 
 					}}
+					fromCreateImport={fromCreateImport}
 				/>
 			)}
 			{openGenerateKrDrawer && (

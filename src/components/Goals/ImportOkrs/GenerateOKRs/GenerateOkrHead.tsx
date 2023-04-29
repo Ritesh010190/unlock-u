@@ -14,7 +14,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { SODropdown } from './SODropdown';
 
 export const GenerateOkrHead: React.FC<any> = (props) => {
-	const { type, advanceSearchData, setAdvanceSearchData, generateOkr,generateDisabled } = props;
+	const { type, advanceSearchData, setAdvanceSearchData, generateOkr,generateDisabled, moreOkrApiPending } = props;
 	const { t } = useTranslation();
 	const [collapse, setCollapse] = useState<boolean>(true);
 
@@ -77,13 +77,13 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								/>
 								<Collapse in={collapse} className='toggle-wrap-field '>
 									<Box className='drawer-input-field drawer-input-field-col4'>
-										<Box className='field-col2 helperText-bottom'>
+										{advanceSearchData.isSoVisible && <Box className='field-col2 helperText-bottom'>
 											<FormLabel id='set-a-duration' component='legend'>
 												<StrategicObjIcon />
 												{t('strategicObjLabel')}
 											</FormLabel>
 											<SODropdown {...props} soDetails={advanceSearchData.soDetails} selectedSo={advanceSearchData.selectedSo} setSoItem={setSoItem}/>
-										</Box>
+										</Box>}
 										<Tooltip arrow title={advanceSearchData.designation || ''}>
 											<TextField
 												id='firstName'
@@ -183,7 +183,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								text={type === 'kr' ? t('generateKRs') : t('generateOKRs')}
 								id='generate-btn'
 								handleClick={generateOkrClick}
-								disabled={generateDisabled}
+								disabled={generateDisabled || moreOkrApiPending !== ''}
 
 							/>
 						</Box>

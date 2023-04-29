@@ -7,7 +7,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getUserDetails } from '../../../config/utils';
 
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
-	const { t, openImportDrawer, loader, handleImportDrawerClose, setTabValue } = props;
+	const { t, openImportDrawer, loader, handleImportDrawerClose, setTabValue, fromCreateImport } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
@@ -129,7 +129,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				drawerClassName={`main-drawer-panel ${mainTabSelected === 0 ? 'main-drawer-no-footer' : ''}`}
 				headerTitle={
 					<>
-						{t('importObjLevel')}
+						{fromCreateImport ? t('generateOKRs') : t('importObjLevel')}
 						{(titleValue.okrCount > 0 || titleValue.krCount > 0) && (
 							<span className='import-okr-count'>{`(Selected ${titleValue.okrCount} Objectives and ${titleValue.krCount} Key Results)`}</span>
 						)}
@@ -148,6 +148,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 								modalProps={modalProps}
 								setMainTabSelected={setMainTabSelected}
 								mainTabSelected={mainTabSelected}
+								fromCreateImport={fromCreateImport}
 							/>
 						</Box>
 					</Box>

@@ -47,15 +47,23 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 		setExpandedKr(list);
 	};
 
-	const handleOkrToggle = (e: any, item: any) => {
+	const handleOkrToggle = (e: any, item: any, noApi=false) => {
 		let list = Object.assign([], okrToggle);
 		const elementIndex = list.indexOf(item.objectiveId);
 		if (elementIndex !== -1) {
-			removeObjective(item);
+			if(!noApi){
+				removeObjective(item);
 			list.splice(elementIndex, 1);
+		}
 		} else {
-			addObjective(item);
+			if(!noApi){
+				addObjective(item);
+			}
 			list.push(item.objectiveId);
+		    if( expandedKr.indexOf(item.objectiveId) === -1){
+		  
+			handleExpandKr(e,item);
+		}
 		}
 		setOkrToggle(list);
 	};
@@ -68,6 +76,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 			list.splice(elementIndex, 1);
 		} else {
 			addKeyResult(item, objective);
+			handleOkrToggle(e,objective,true)
 			list.push(item.krId);
 		}
 		setKrToggle(list);
@@ -140,6 +149,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 									text={t('generateMoreOKRs')}
 									icon={<UpdateIcon />}
 									handleClick={(e) => getMoreOkrData(section.sectionId)}
+									disabled={moreOkrApiPending !== ''}
 								/>
 								<TablePagination
 									component='div'
@@ -189,7 +199,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='import-obj-progress-col'>
 													<Box className='link-toggle'>
-														<Tooltip arrow title={t('addDashboard')}>
+														<Tooltip arrow title={okrToggle.indexOf(item.objectiveId) !== -1 ? 'Remove' : 'Add'}>
 															<FormControlLabel
 																control={
 																	<Switch
@@ -221,7 +231,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 																</Box>
 																<Box className='import-kr-progress-col'>
 																	<Box className='link-toggle'>
-																		<Tooltip arrow title={t('addObj')}>
+																		<Tooltip arrow title={krToggle.indexOf(kr.krId) !== -1 ? 'Remove' : 'Add'}>
 																			<FormControlLabel
 																				control={
 																					<Switch

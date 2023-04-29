@@ -39,7 +39,7 @@ export const SODropdown: React.FC<any> = (props: any) => {
 							<span>{selectedSo.soName}</span>
 						)
 					) : (
-						'--Select--'
+						'Select'
 					)
 				}
 				//title={'Full text'}
@@ -49,6 +49,18 @@ export const SODropdown: React.FC<any> = (props: any) => {
 					<Box className='team-dropdown'>
 						<Box className='team-dropdown-inner'>
 							<List component='div' disablePadding>
+							<ListItem
+											component='div'
+											key={`key-current-`}
+											id={`time-frame-current-`}
+											onClick={(event) => {
+												selectSoItem({});
+											}}
+										>
+											
+												<ListItemText>Select</ListItemText>
+										
+										</ListItem>
 								{soDetails.map((item: any) => {
 									return (
 										<ListItem

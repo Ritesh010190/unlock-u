@@ -1546,5 +1546,6 @@
 	"copyOKRs":"Copy OKRs",
 	"generateMoreKRs":"Generate More KRs",
 	"generateKRs":"Generate KRs",
-	"addObj":"Add to Objective"
+	"addObj":"Add to Objective",
+	"aiNoResponse":"Please refine your search criteria, we are unable to provide you a relevant suggestion based on current query."
 }

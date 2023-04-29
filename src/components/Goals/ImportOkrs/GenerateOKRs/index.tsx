@@ -9,6 +9,7 @@ import { useDispatch } from 'react-redux';
 import { aiAddKeyResult, aiAddObjective, aiOkrData, generateMoreOkrData, getAiFilter } from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
 import { getUserDetails } from '../../../../config/utils';
+import { NoRecord } from '../../Cfr/NoRecord';
 
 export const GenerateOKRs: React.FC<any> = (props) => {
 	const { mainTabSelected } = props;
@@ -127,7 +128,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		if (Boolean(response) && response.data.status === 200) {
 			setKrIdMappingMapping({
 				...krIdMapping,
-				[apiData.krId]: response.data.entity,
+				[apiData.krId]: response.data.entity.goalKeyId,
 			});
 		} else {
 			setIsListApiPending(false);
@@ -152,6 +153,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	};
 
 	const removeKeyResult = async (apiData: any) => {
+		
 		let deleteDataId = krIdMapping[apiData.krId];
 		if (deleteDataId) {
 			const userDetail: any = getUserDetails();
@@ -179,9 +181,10 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				setAdvanceSearchData={setAdvanceSearchData}
 				generateOkr={generateOkr}
 				generateDisabled={generateDisabled}
+				moreOkrApiPending={moreOkrApiPending}
 			/>
 			<Box className='generate-okr-list'>
-				{!isListApiPending ? (
+				{!isListApiPending ? okrListData.length === 0 ? <span>{t('aiNoResponse')}</span>: (
 					<GenerateOkrList
 						{...props}
 						okrListData={okrListData}
