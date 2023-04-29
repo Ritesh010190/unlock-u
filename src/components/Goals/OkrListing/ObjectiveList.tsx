@@ -1736,7 +1736,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																krIndex={krIndex}
 																type={okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ? 3 : 2}
 																canUpdateConfidence={
-																	!currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && !props.isPastCycle
+																	!currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && !listOkrResult.isScoreLocked
 																}
 																currentUser={currentUser}
 																handleOpenWeeklyTrend={(event: any) =>

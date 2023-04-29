@@ -15,8 +15,17 @@ import { Enums } from '../../../../config/enums';
 import { getFullName, getUserName } from '../../../../config/utils';
 
 export const SoManageUser: React.FC<any> = (props: any) => {
-	const { selectedUserDetails, includedUseList, setIncludedUseList, type, localArrList, setLocalArrList, setLoader } =
-		props;
+	const {
+		selectedUserDetails,
+		includedUseList,
+		setIncludedUseList,
+		type,
+		localArrList,
+		setLocalArrList,
+		setLoader,
+		isEdited,
+		setIsEdited,
+	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -76,6 +85,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 				selectedUser: allUser,
 				raisedForId: allUserIds,
 			});
+			setIsEdited(true);
 		}
 	};
 	const removeUser = async (e: any, record: any) => {
@@ -95,13 +105,30 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 	};
 	const removeSelectedUser = (record: any) => {
 		const { employeeId } = record || {};
-		const user = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
-		const userIds = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+		if (record?.newRecord) {
+			const user = localArrList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+			const userIds = localArrList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 
-		setIncludedUseList({
-			selectedUser: user,
-			raisedForId: [...userIds.map((item: any) => item.employeeId)],
-		});
+			setLocalArrList({
+				selectedUser: user,
+				raisedForId: [...userIds.map((item: any) => item.employeeId)],
+			});
+		} else {
+			const user = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+			const userIds = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+
+			setIncludedUseList({
+				selectedUser: user,
+				raisedForId: [...userIds.map((item: any) => item.employeeId)],
+			});
+			const user1 = localArrList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+			const userIds1 = localArrList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+
+			setLocalArrList({
+				selectedUser: user1,
+				raisedForId: [...userIds1.map((item: any) => item.employeeId)],
+			});
+		}
 		setPageIndex(0);
 	};
 
@@ -216,28 +243,31 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 		<>
 			<Box className='manage-user-drawer'>
 				<Fragment>
-					<Box className='drawer-input-field drawer-user-search-field'>
-						<AssignContributor
-							{...props}
-							goal={{ selectedUser: [], raisedForId: [] }}
-							addKey={''}
-							fieldLabel={''}
-							fetchCycleUsers={true}
-							customClass={'user-quick-search-type2'}
-							customId={'give-pf-src'}
-							multiple={false}
-							defaultValue={null}
-							defaultFocus={null}
-							placeHolderText={null}
-							onSelectedUser={onSelectedUser}
-							removeUser={removeUser}
-							searchEmployee={searchCustomEmployee}
-							updatePage={updateCustomPage}
-							globalSearchAPIWithTeam={globalSearchWithTeam}
-							getUserById={getCustomUserById}
-							isChipsHide={true}
-						/>
-					</Box>
+					{type !== 'viewSoVisibilitySpecificUsers' ? (
+						<Box className='drawer-input-field drawer-user-search-field'>
+							<AssignContributor
+								{...props}
+								goal={{ selectedUser: [], raisedForId: [] }}
+								addKey={''}
+								fieldLabel={''}
+								fetchCycleUsers={true}
+								customClass={'user-quick-search-type2'}
+								customId={'give-pf-src'}
+								multiple={false}
+								defaultValue={null}
+								defaultFocus={null}
+								placeHolderText={null}
+								onSelectedUser={onSelectedUser}
+								removeUser={removeUser}
+								searchEmployee={searchCustomEmployee}
+								updatePage={updateCustomPage}
+								globalSearchAPIWithTeam={globalSearchWithTeam}
+								getUserById={getCustomUserById}
+								isChipsHide={true}
+								isOwnerSearch={true}
+							/>
+						</Box>
+					) : null}
 					<Box className='users-listing'>
 						{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) ||
 						!localArrList ? (

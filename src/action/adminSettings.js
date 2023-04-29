@@ -11,6 +11,7 @@ import {
 	performanceCycleListAPI,
 	performanceRoleAssignedAPI,
 	performanceRoleDetailAPI,
+	userDepartmentListAPI,
 	publishPerformanceCycleAPI,
 	ratingFormCreateAPI,
 	ratingFormDeleteAPI,
@@ -143,6 +144,12 @@ export const performanceCycleIncludeEmployee = (data) => {
 export const performanceRoleDetail = (data) => {
 	return () => {
 		return performanceRoleDetailAPI(data);
+	};
+};
+
+export const userDepartmentList = (data) => {
+	return () => {
+		return userDepartmentListAPI(data);
 	};
 };
 

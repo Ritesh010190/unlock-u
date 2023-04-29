@@ -219,6 +219,7 @@
 			text-transform: uppercase;
 			border: 1.4px solid $color-bg-teamstag;
 			margin-right: 8px;
+			padding: 0px;
 			img {
 				@include border-radius(100px);
 			}

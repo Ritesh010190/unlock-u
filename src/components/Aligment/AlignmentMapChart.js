@@ -234,7 +234,8 @@ const AlignmentMapChart = (props) => {
 				rootMargin: 10,
 				rootOtherMargin: 10,
 			});
-		}	};
+		}
+	};
 
 	const toggleVirtualLink = (nodeData) => {
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeData.id) : [];
@@ -574,13 +575,15 @@ const AlignmentMapChart = (props) => {
 		<>
 			<Box className='alignment-chart-head'>
 				<Box className='col-left'>
-					<AlignmentMapTabs
-						{...props}
-						loadTeamData={loadTeamData}
-						organisations={organisations}
-						handleTabChange={handleTabChange}
-						tabValue={tabValue}
-					/>
+					{!searchSelectedUser?.employeeId && (
+						<AlignmentMapTabs
+							{...props}
+							loadTeamData={loadTeamData}
+							organisations={organisations}
+							handleTabChange={handleTabChange}
+							tabValue={tabValue}
+						/>
+					)}
 				</Box>
 				<Box className='col-right'>
 					{treeData.screenLevel !== 1 ? (

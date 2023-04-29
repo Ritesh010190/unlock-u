@@ -45,6 +45,15 @@
 		.MuiFormControlLabel-label {
 			margin-left: 10px;
 		}
+		.MuiSwitch-root {
+			.MuiSwitch-track {
+				opacity: 1;
+				background: rgba($color-primary2, 0.5);
+			}
+			.Mui-checked + .MuiSwitch-track {
+				background: $color-completed;
+			}
+		}
 	}
 	.so-setting-card-row {
 		.so-setting-card-col {
@@ -283,7 +292,7 @@
 								background: rgba($color-primary2, 0.5);
 							}
 							.Mui-checked + .MuiSwitch-track {
-								background: $color-primary1;
+								background: $color-completed;
 							}
 						}
 						.MuiTypography-body1 {
@@ -320,6 +329,16 @@
 	.grace-period-notes {
 		padding-top: 5px;
 	}
+	.trigger-for-email {
+		@include flex;
+		.setting-blue-box {
+			&.committed-okr-box {
+				.committed-okr-des-box {
+					margin-top: 20px;
+				}
+			}
+		}
+	}
 }
 .engage-setting-card {
 	.so-setting-head {
@@ -334,8 +353,42 @@
 			margin-left: 10px;
 		}
 	}
-	.trigger-for-email {
-		@include flex;
+	.dropdown-default-wrapper {
+		.dropdown-default__menu {
+			width: 100%;
+			.dropdown-default__menu-list {
+				.dropdown-default__option {
+					padding: 10px 20px;
+				}
+			}
+		}
+		&.checkin-visibility-dropdown {
+			width: 100%;
+		}
+	}
+}
+.align-setting-card,
+.engage-setting-card {
+	.so-setting-card-row {
+		.so-setting-card-col {
+			width: 60%;
+			.settings-fields {
+				@include flex;
+				@include justify-content(space-between);
+				margin-bottom: 30px;
+				.settings-fields-col {
+					width: calc(50% - 10px);
+					max-width: calc(50% - 10px);
+					.MuiFormLabel-root {
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 5px;
+						}
+					}
+				}
+			}
+		}
 	}
 }
 .mv-his-listing-drawer {
@@ -367,6 +420,7 @@
 						.MuiTypography-root {
 							@include flex;
 							strong {
+								min-width: 60px;
 								margin-right: 5px;
 							}
 						}
@@ -375,6 +429,7 @@
 						.MuiTypography-root {
 							@include flex;
 							strong {
+								min-width: 50px;
 								margin-right: 5px;
 							}
 						}

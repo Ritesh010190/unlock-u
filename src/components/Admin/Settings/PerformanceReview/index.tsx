@@ -47,6 +47,7 @@ import LinearLoader from '../../../Common/Loader';
 import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { getOkrMasterData } from '../../../../action/myGoal';
+import { setLocalStorageItem } from '../../../../services/StorageService';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -250,6 +251,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							const updatedData = { records: records };
 							setPerformanceReviewList(updatedData);
 							setTotalUser(entity && entity.totalRecords);
+							setLocalStorageItem('performanceCycleDetails', JSON.stringify(records));
 						} else {
 							setPerformanceReviewList({ records: [] });
 						}
@@ -747,6 +749,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
 						handleAddPerformanceReviewBtnClick({}, false, performanceReviewFormType);
+						setPerformanceReviewFormType('Add');
+						setEditableDetails(null);
+						setSelectedTemplateDetails([]);
+						setSelectedCoreValueTemplateDetails([]);
+						// handleAddPerformanceReviewBtnClick({}, false, 'Add');
+						// handleClickPerformReview();
 					}
 					handleClickPerformReview();
 				} else {
@@ -807,7 +815,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					(item: any) => item.performanceRoleLinkedFormId
 				);
 				const requestPayload = {
-					cycleStatus: 0,
+					cycleStatus: cycleDetails?.status || 0,
 					performanceRoleLinkedFormIds: formIds || [],
 				};
 				const response: any = await dispatch(performanceCycleLinkedForm(requestPayload));

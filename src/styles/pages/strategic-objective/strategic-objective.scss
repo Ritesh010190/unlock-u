@@ -27,6 +27,9 @@
 				}
 			}
 			.so-mv-tile-content {
+				max-height: 90px;
+				overflow-y: auto;
+				@include custom-scrollbar;
 				*,
 				.MuiTypography-body1 {
 					color: $color-secondary1;
@@ -228,13 +231,13 @@
 							@include flex;
 							@include align-items(center);
 							@include justify-content(center);
-							width: 16px;
-							height: 16px;
+							// width: 16px;
+							// height: 16px;
 							color: $color-white;
 							font-size: $font-size-subtitle2;
 							font-weight: $font-weight-bold;
-							@include border-radius(16px);
-							background: $color-primary1;
+							// @include border-radius(16px);
+							// background: $color-primary1;
 						}
 					}
 				}

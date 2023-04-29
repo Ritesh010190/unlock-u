@@ -56,6 +56,7 @@ export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
 export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
 export const IMPERSONATE_USER = `${OkrUserManagement}/Identity/ImpersonateUserByToken`;
+export const USER_DEPARTMENT_LIST = `${OkrUserManagement}/users/Department`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -253,6 +254,8 @@ export const GET_PARENT_ORGANSATION = `${TeamManagement}/organization/parent`;
 export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;
 export const DELETE_TEAM = `${TeamManagement}/teams`;
 export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
+export const UPDATE_ALIGN_SETTINGS = `${TeamManagement}/organization/AlignSettings`;
+export const UPDATE_ENGAGE_SETTINGS = `${TeamManagement}/organization/EngageSettings`;
 
 export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
@@ -442,6 +445,7 @@ export const ADMIN_SO_SETTINGS = `${UserManagement}/StrategicObjective/settings`
 export const ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/perspective`;
 export const IS_ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/isperspective`;
 export const SO_VISIBILITY_USERS = `${UserManagement}/StrategicObjective/sovisibilityUsers`;
+export const SO_EDIT_TIME_FRAME = `${OkrManagement}/StrategicObjective/EditTimeFrame`;
 
 /**
  * Landing Mission Vision
