@@ -7,7 +7,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { GAevent, isTrialVersion } from '../../../config/utils';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
-import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -43,6 +43,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		editModee,
 		setEditModee,
 		currentCycleId,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -294,6 +295,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
 				/> */}
 				<Box className='create-obj'>
+					<OKRButton icon={<GenerateOKRColorIcon />} title={t('generateOKRs')} className={'generate-okr-btn'} handleClick={()=>{props.handleOpenImportDrawer({},true)}}/>
 					<Box className='create-obj-col'>
 						<Box className='okr-col1'>
 							<TextField
@@ -584,6 +586,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								krFocus={props.krFocus}
 								editModee={editModee}
 								setEditModee={setEditModee}
+								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 								{...props}
 							/>
 						</Fragment>
