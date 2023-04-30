@@ -47,6 +47,7 @@ export const defaultUserData: UserDataProps = {
 	isEmailSend: false,
 	performanceRoleName: '',
 	isExcludeFromCurrentPerformanceCycle: false,
+	department:'',
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId', 'performanceRoleName'];
