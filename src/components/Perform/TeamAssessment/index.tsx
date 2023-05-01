@@ -593,7 +593,7 @@ export const TeamsAssessment = (props: any) => {
 																			checked={handleAllChecked()}
 																			onChange={onSelectAllClick}
 																			inputProps={{ 'aria-label': 'select Name' }}
-																			disabled={performanceCycle?.isCycleCompleted}
+																			disabled={performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isManagerRatingEnabled}
 																		/>
 																	}
 																	label=''
@@ -730,7 +730,7 @@ export const TeamsAssessment = (props: any) => {
 																						checked={user?.isChecked === undefined ? false : user?.isChecked}
 																						onChange={(e) => onUserSelect(e, index)}
 																						key={index}
-																						disabled={user.finalRatingId > 0 || performanceCycle?.isCycleCompleted}
+																						disabled={user.finalRatingId > 0 || performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isManagerRatingEnabled}
 																					/>
 																				}
 																				label=''
