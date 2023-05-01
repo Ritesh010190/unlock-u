@@ -2334,7 +2334,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									) : (
 										<></>
 									)}
-									{dashboardCurrentTabForSO &&
+									{/* {dashboardCurrentTabForSO &&
 									soPermissionDetails &&
 									soPermissionDetails?.isSoVisibilityRights &&
 									soPermissionDetails?.isCreatorRights ? (
@@ -2350,7 +2350,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Tooltip>
 									) : (
 										<></>
-									)}
+									)} */}
 								</Box>
 							</Box>
 						</Box>

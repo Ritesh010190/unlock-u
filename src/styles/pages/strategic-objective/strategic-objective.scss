@@ -52,7 +52,7 @@
 	}
 	.so-obj-list-head {
 		.add-btn {
-			//@include flex;
+			@include flex;
 		}
 		.okr-listing-head-left {
 			@include flex;
