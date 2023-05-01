@@ -49,7 +49,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 	return (
 		<Box
 			className={`confi-action-btn ${
-				props.currentUser || props.isTeamView || props.isPastCycle ? 'people-confi-btn' : ''
+				props.currentUser || props.isTeamView || !canUpdateConfidence ? 'people-confi-btn' : ''
 			}`}
 		>
 			{ keyData?.isConfidenceAlert && <Tooltip
@@ -72,7 +72,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					<Tooltip arrow={true} title={''} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className='confi-label'>
 							{confidenceIcon(confidenceValue)}
-							<Typography component='span' variant='h6' className={`confi-text ${(props.currentUser || props.isTeamView || props.isPastCycle) && !confidenceValue ? 'disabled-text' : ''}`}>
+							<Typography component='span' variant='h6' className={`confi-text ${(props.currentUser || props.isTeamView || !canUpdateConfidence) && !confidenceValue ? 'disabled-text' : ''}`}>
 
 								{props.okrMasterData.confidenceMapping && props.okrMasterData.confidenceMapping[confidenceValue].name}
 
@@ -86,7 +86,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
-						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${!showWeekelyTrend ? 'confidence-no-trend' : props.currentUser || props.isTeamView || props.isPastCycle ? 'confidence-people-popper' : ''}`}
+						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${!showWeekelyTrend ? 'confidence-no-trend' : props.currentUser || props.isTeamView || !canUpdateConfidence ? 'confidence-people-popper' : ''}`}
 						placement='top-start'
 					>
 						<ClickAwayListener onClickAway={handleClose}>
@@ -105,7 +105,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 
 								}}
 								showWeekelyTrend={showWeekelyTrend}
-								showOnlySelected={props.currentUser || props.isTeamView || props.isPastCycle}
+								showOnlySelected={props.currentUser || props.isTeamView || !props.canUpdateConfidence}
 							/>
 						</ClickAwayListener>
 					</Popper>

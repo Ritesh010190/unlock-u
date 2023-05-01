@@ -15,6 +15,7 @@ import {
 	PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE,
 	PERFORMANCE_ROLE_DETAIL,
 	IS_NEW_PERFORMANCE_ROLE,
+	USER_DEPARTMENT_LIST,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -23,6 +24,7 @@ export const updatePerformanceCycleAPI = (data) => putRequest(`${ADD_PERFORMANCE
 export const deletePerformanceCycleAPI = (data) => deleteRequest(`${ADD_PERFORMANCE_CYCLE}?${data}`, data);
 export const performanceRoleAssignedAPI = (data) => getRequest(`${PERFORMANCE_ROLE_ASSIGNED}?${data}`, data);
 export const performanceRoleDetailAPI = (data) => getRequest(`${PERFORMANCE_ROLE_DETAIL}?${data}`, data);
+export const userDepartmentListAPI = (data) => getRequest(`${USER_DEPARTMENT_LIST}?${data}`, data);
 export const performanceCycleExcludeEmployeeListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_EMPLOYEE}`, data);
 export const performanceCycleIncludeEmployeeAPI = (data) => putRequest(`${PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE}`, data);
 export const performanceCycleLinkedFormAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LINKED_FORM}`, data);

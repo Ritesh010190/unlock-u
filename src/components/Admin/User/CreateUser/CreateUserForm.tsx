@@ -37,7 +37,7 @@ import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { PerformanceIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
-import { performanceRoleDetail } from '../../../../action/adminSettings';
+import { performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -72,6 +72,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const [isEditField, setIsEditField] = useState<boolean>(false);
+	const [departmentList, setDepartmentList] = useState<string[]>([]);
+
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
@@ -176,6 +178,31 @@ export const CreateUserForm: React.FC<any> = (props) => {
 					roleName = entityList.map((item: any) => item.performanceRoleName);
 				}
 				setPerformanceRoleName(roleName || []);
+			}
+		}
+	};
+
+	const handleDepartmentThrottled = (e: any) => {
+		e.preventDefault();
+		const { value } = e.target;
+		delayedDepartmentQuery(value);
+	};
+
+	const delayedDepartmentQuery = useCallback(
+		_.debounce((q) => onDepartmentChange(q), 500),
+		[]
+	);
+
+	const onDepartmentChange = async (value: string) => {
+		if (value) {
+			const resp: any = await dispatch(userDepartmentList(`department=${value}`));
+			if (resp && resp?.data && resp?.data?.status === 200) {
+				const { entityList } = resp.data || {};
+				let department = [];
+				if (entityList && entityList.length > 0) {
+					department = entityList.map((item: any) => item);
+				}
+				setDepartmentList(department || []);
 			}
 		}
 	};
@@ -553,6 +580,48 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
+							</Box>
+							<Box className='field-col2 '>
+								<Autocomplete
+									freeSolo
+									className='autocomplete-text helperText-bottom'
+									classes={{ popper: 'autocomplete-popper' }}
+									disableClearable
+									options={departmentList}
+									value={getUserFieldData(userDataFields.department)}
+									onChange={(e, newValue) => {
+										setUserFieldData(userDataFields.department, newValue);
+									}}
+									renderInput={(params: any) => (
+										<TextField
+											{...params}
+											label={
+												<Fragment>
+													<JobTitleIcon />
+													{t('departmentLabel')}
+												</Fragment>
+											}
+											onChange={(e) => {
+												handleDepartmentThrottled(e);
+												setUserFieldData(userDataFields.department, e.target.value);
+											}}
+											error={(formError[userDataFields.department] && formError[userDataFields.department]) || ''}
+											helperText={
+												formError[userDataFields.department] &&
+												formError[userDataFields.department] && (
+													<>
+														<ErrorIcon />
+														{(formError[userDataFields.department] && formError[userDataFields.department]) || ''}
+													</>
+												)
+											}
+											placeholder={t('departmentPlaceholdar')}
+											InputLabelProps={{
+												shrink: true,
+											}}
+										/>
+									)}
+								/>
 							</Box>
 						</Box>
 						{(!isTrialVersion() || isEditForm === true) && (
