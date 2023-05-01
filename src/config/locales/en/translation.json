@@ -1538,5 +1538,7 @@
 	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
 	"visibiltySoUserMessg":"Add members who should be able to see the Strategic Objectives",
 	"engageSettingsUpdatedSuccess": "Engage settings updated successfully!",
-	"alignSettingsUpdatedSuccess": "Align settings updated successfully!"
+	"alignSettingsUpdatedSuccess": "Align settings updated successfully!",
+	"groupTargetLabel":"Group Target",
+	"krTargetLabel":"KR Target:"
 }

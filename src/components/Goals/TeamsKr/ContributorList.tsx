@@ -12,6 +12,8 @@ import {
 	Popover,
 	Tooltip,
 	Badge,
+	FormControlLabel,
+	Switch,
 } from '@material-ui/core';
 import {
 	getUserName,
@@ -388,12 +390,21 @@ export const ContributorList: React.FC<any> = (props) => {
 					<OKRDrawer
 						open={open}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('AssignTarget')}
+						headerTitle={t('contributorsLabel')}
 						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
 						children={
 							<Box className='drawer-inner-content'>
 								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
+										<Box className='group-target-switch'>
+											<FormControlLabel
+												control={
+													<Switch id='' name='isChangeCheckInVisibilty' inputProps={{ 'aria-label': 'controlled' }} />
+												}
+												label={t('groupTargetLabel')}
+												labelPlacement='end'
+											/>
+										</Box>
 										<Box className='target-assignment-msg'>
 											{/* <Typography variant='h5' className='under-assigned'>
 												{t('underAssigned')}

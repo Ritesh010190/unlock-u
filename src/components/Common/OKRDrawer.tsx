@@ -49,6 +49,7 @@ interface OKRDrawerProps {
 	nextButtonTooltip?: any;
 	drawerHead?: any;
 	apiCallComplete?: any;
+	headerAction?: React.ReactNode;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -157,8 +158,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								{headerTitle || ''}
 								{headerPostFix && (
 									<span id='assign-target-value'>
-										({headerPostFix.icon}
-										{headerPostFix.value})
+										({headerPostFix.icon} {t('krTargetLabel')} {headerPostFix.value})
 									</span>
 								)}
 							</Typography>
