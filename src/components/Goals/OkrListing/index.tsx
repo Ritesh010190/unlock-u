@@ -22,7 +22,7 @@ import {
 	isTrialVersion,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AddIconSvg, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -52,6 +52,8 @@ import { StrategicObjectives } from '../../StrategicObjectives';
 import { currentDashboardTabForSO } from '../../../action/common';
 import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
+import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
+import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -91,6 +93,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		getPermissionResult,
 		readOnlyView,
 		isFutureCycle = true,
+		isPastCycle
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
@@ -186,9 +189,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
+	const [openGenerateKrDrawer, setOpenGenerateKrDrawer] = useState<any>(false);
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
 	const [directReportStateChange, setDirectReportStateChange] = useState<Boolean>(false);
 	const dispatch = useDispatch();
+	const [fromCreateImport, setFromCreateImport] = useState<any>(false);
 
 	useEffect(() => {
 		if (isKrAchievedKr > 0) {
@@ -1106,10 +1111,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		setAddContributorOpen(false);
 		setAddContributorOpen1(true);
 	};
-	const handleOpenImportDrawer = (event: any) => {
+	const handleOpenImportDrawer = (event: any, fromCreate = false) => {
 		setOpenImportDrawer(true);
+		setFromCreateImport(fromCreate)
 	};
-
+	const handleOpenGenerateKrDrawer = (event: any) => {
+		setOpenGenerateKrDrawer(true);
+	};
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
@@ -1195,6 +1203,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	updateConfidence={updateConfidence}
 																	isKrAchievedKr={isKrAchievedKr}
 																	handlePraise={handlePraise}
+																	handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 																/>
 															</Fragment>
 														)}
@@ -1324,7 +1333,7 @@ export const OkrListing: React.FC<any> = (props) => {
 															}}
 														>
 															<Box className='module-icon'>
-																<ImportOkrsIcon />
+																<GenerateOKRColorIcon />
 															</Box>
 															<Typography variant='h5'>{t('importObjLevel')}</Typography>
 														</Box>
@@ -2207,7 +2216,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && !dashboardCurrentTabForSO && (
+			{props.userSelectedCycle.label && (isFutureCycle === true || isPastCycle) && !currentUser && !dashboardCurrentTabForSO && (
 				<>
 					<Box className='back-to-main cycle-back'>
 						<Typography variant='body2'>
@@ -2364,6 +2373,8 @@ export const OkrListing: React.FC<any> = (props) => {
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}
 								setEditModee={setEditModee}
+								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
+								handleOpenImportDrawer={handleOpenImportDrawer}
 							/>
 						</>
 					)}
@@ -2487,6 +2498,28 @@ export const OkrListing: React.FC<any> = (props) => {
 					feedbackObj={feedback}
 					{...{ ...props, type: feedback.goalType }}
 				/>
+			)}
+
+			{openImportDrawer && (
+				<ImportOkrsDrawer
+					{...props}
+					openImportDrawer={openImportDrawer}
+					loader={loader}
+					setOpenImportDrawer={setOpenImportDrawer}
+					year={props.year}
+					cycleId={props.cycleId}
+					showApiMsgs={props.showApiMsgs}
+					setLoader={props.setLoader}
+					setTabValue={setTabValue}
+					t={t}
+					handleImportDrawerClose={(event: any, type: string) => {
+
+					}}
+					fromCreateImport={fromCreateImport}
+				/>
+			)}
+			{openGenerateKrDrawer && (
+				<GenerateKrDrawer {...props} open={openGenerateKrDrawer} setOpenGenerateKrDrawer={setOpenGenerateKrDrawer} />
 			)}
 		</Fragment>
 	);

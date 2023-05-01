@@ -8,6 +8,7 @@ import {
 	AlignedAsContributor,
 	teamTooltipIcon,
 	parentTeamIcon,
+	GenerateOKRColorIcon,
 } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
@@ -92,6 +93,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		isPastCycle,
 		updateConfidence,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -1012,6 +1014,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box className='okr-col1-left'>
 									<Box className='okr-status-info'>
 										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+											<OKRButton
+												icon={<GenerateOKRColorIcon />}
+												title={t('generateOKRs')}
+												className={'generate-okr-btn'}
+											/>
+										) : (
+											<></>
+										)}
+										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											<Chip className='draft-chip' label={t('draft')} />
 										) : // </Tooltip>
 										!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
@@ -1837,6 +1848,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							allCycleDetails={allCycleDetails}
 							isCurrectCycle={isCurrectCycle}
 							selectedCycleDetails={selectedCycleDetails}
+							handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 						/>
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (

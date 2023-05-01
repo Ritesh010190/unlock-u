@@ -69,7 +69,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 						allCycleDetails={[]}
 						isCycleVisible={false}
 						isEndOfMonthVisible={false}
-						numberOfCalendars={Enums.TWO}
+						numberOfCalendars={Enums.ONE}
 						selectionType={'range'}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							handleTimeFrameSelection(range, start, end);

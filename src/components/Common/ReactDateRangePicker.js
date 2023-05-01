@@ -434,7 +434,7 @@ export default function ReactDateRangePicker(props) {
 											  })`
 											: ''
 										: selectedDateRange
-										? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${
+										? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol}, ${
 												selectedCycleDetails?.year
 										  })`
 										: ''

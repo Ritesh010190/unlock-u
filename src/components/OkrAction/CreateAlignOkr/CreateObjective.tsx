@@ -47,6 +47,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		resToUseInCalendar,
 		editModee,
 		setEditModee,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -1156,6 +1157,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				editModee={editModee}
 				setEditModee={setEditModee}
 				goalsAttribute={goalsAttribute}
+				handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 			/>
 			{openDrawer && (
 				<GoalAttributes
