@@ -733,4 +733,22 @@ body {
 			}
 		}
 	}
+	.generate-okr-btn {
+		width: 30px;
+		height: 30px;
+		@include border-radius(100%);
+		padding: 0px;
+		background: $color-border-tile;
+		cursor: pointer;
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+		&:hover {
+			background: $color-border-tile;
+		}
+	}
 }

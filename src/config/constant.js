@@ -494,4 +494,10 @@ export const downloadReportsDropdownText = {
 	0: 'Last 30 Days',
 	1: 'Last 60 Days',
 	2: 'Last 90 Days',
+	3: 'Last 120 Days',
+	4: 'Last 150 Days',
+	5: 'Last 6 months',
+	6: 'Last 9 months',
+	7: 'Last 1 Year',
+	8: 'From inception',
 };

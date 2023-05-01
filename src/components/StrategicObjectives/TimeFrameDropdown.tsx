@@ -141,7 +141,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	allCycleDetails={[]}
 																	isCycleVisible={false}
 																	isEndOfMonthVisible={false}
-																	numberOfCalendars={Enums.TWO}
+																	numberOfCalendars={Enums.ONE}
 																	selectionType={'range'}
 																	handleDateSelection={(
 																		range: any,
@@ -233,7 +233,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	allCycleDetails={[]}
 																	isCycleVisible={false}
 																	isEndOfMonthVisible={false}
-																	numberOfCalendars={Enums.TWO}
+																	numberOfCalendars={Enums.ONE}
 																	selectionType={'range'}
 																	handleDateSelection={(
 																		range: any,
@@ -318,7 +318,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 																	allCycleDetails={[]}
 																	isCycleVisible={false}
 																	isEndOfMonthVisible={false}
-																	numberOfCalendars={Enums.TWO}
+																	numberOfCalendars={Enums.ONE}
 																	selectionType={'range'}
 																	handleDateSelection={(
 																		range: any,
@@ -400,7 +400,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 														allCycleDetails={[]}
 														isCycleVisible={false}
 														isEndOfMonthVisible={false}
-														numberOfCalendars={Enums.TWO}
+														numberOfCalendars={Enums.ONE}
 														selectionType={'range'}
 														handleDateSelection={(
 															range: any,

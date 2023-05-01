@@ -359,7 +359,11 @@ export const ImportList: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 								{myCycleData.importOkrResponses.map((myOkrData: any) => (
-									<Box className={`import-okr-list import-myokr-list ${expandedKrList ? 'expanded-okr' : ''}`}>
+									<Box
+										className={`import-okr-list import-myokr-list ${
+											expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expanded-okr' : ''
+										}`}
+									>
 										<Box className='okr-status-info'>
 											{myOkrData.isDraft && <Chip className='draft-chip' label={t('draft')} />}
 											<Box className='okr-nature-type-tag'>

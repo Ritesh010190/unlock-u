@@ -50,6 +50,7 @@ interface OKRDrawerProps {
 	drawerHead?: any;
 	apiCallComplete?: any;
 	headerAction?: React.ReactNode;
+	isFooterVisible?: boolean;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -87,6 +88,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		isAnyDrawerOpened,
 		appDrawerInfo,
 		apiCallComplete,
+		isFooterVisible = true,
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
@@ -188,28 +190,12 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					{/* Need to render children */}
 					{children}
 				</Box>
-				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-					<Box>
-						{Boolean(showBackButton) && backButton}
-						<>
-							{!Boolean(hideDefaultButton) && !Boolean(showBackButton) ? (
-								<OKRButton
-									icon={cancelBtnIcon}
-									disabled={isCancelButtonDisabled || false}
-									className={cancelBtnClass || 'btn-link'}
-									id={'btn-cancel'}
-									text={cancelBtnText || 'Cancel'}
-									handleClick={handleCancelClick}
-								/>
-							) : (
-								<></>
-							)}
-						</>
-					</Box>
-					<Box className='display-flex'>
-						{Boolean(showBackButton) && (
+				{isFooterVisible && (
+					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						<Box>
+							{Boolean(showBackButton) && backButton}
 							<>
-								{!Boolean(hideDefaultButton) ? (
+								{!Boolean(hideDefaultButton) && !Boolean(showBackButton) ? (
 									<OKRButton
 										icon={cancelBtnIcon}
 										disabled={isCancelButtonDisabled || false}
@@ -222,37 +208,55 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 									<></>
 								)}
 							</>
-						)}
-						{/* Two button will be default */}
-						{!Boolean(hideDefaultButton) ? (
-							<Box {...({ ref: saveButtonRef } as any)}>
-								<OKRButton
-									disabled={isSaveButtonDisabled || false}
-									title={
-										activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
-											? nextButtonTooltip
-											: ''
-									}
-									className='btn-primary'
-									id={'btn-save'}
-									text={saveButtonText || 'Save'}
-									handleClick={handleSaveClick}
-									//handleOver={callOutSaveButton}
-									//handleLeave={callOutClose}
-									buttonType={
-										activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
-											? 'disableButtonTooltip'
-											: ''
-									}
-								/>
-							</Box>
-						) : (
-							<></>
-						)}
-						{/* Add more button */}
-						{moreButton}
+						</Box>
+						<Box className='display-flex'>
+							{Boolean(showBackButton) && (
+								<>
+									{!Boolean(hideDefaultButton) ? (
+										<OKRButton
+											icon={cancelBtnIcon}
+											disabled={isCancelButtonDisabled || false}
+											className={cancelBtnClass || 'btn-link'}
+											id={'btn-cancel'}
+											text={cancelBtnText || 'Cancel'}
+											handleClick={handleCancelClick}
+										/>
+									) : (
+										<></>
+									)}
+								</>
+							)}
+							{/* Two button will be default */}
+							{!Boolean(hideDefaultButton) ? (
+								<Box {...({ ref: saveButtonRef } as any)}>
+									<OKRButton
+										disabled={isSaveButtonDisabled || false}
+										title={
+											activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+												? nextButtonTooltip
+												: ''
+										}
+										className='btn-primary'
+										id={'btn-save'}
+										text={saveButtonText || 'Save'}
+										handleClick={handleSaveClick}
+										//handleOver={callOutSaveButton}
+										//handleLeave={callOutClose}
+										buttonType={
+											activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+												? 'disableButtonTooltip'
+												: ''
+										}
+									/>
+								</Box>
+							) : (
+								<></>
+							)}
+							{/* Add more button */}
+							{moreButton}
+						</Box>
 					</Box>
-				</Box>
+				)}
 			</Box>
 
 			<CallOutTooltip
