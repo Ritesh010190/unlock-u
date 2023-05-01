@@ -19,6 +19,7 @@ import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { EditIcon, EditTemplateIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
+import MeetingNotesDownload from './MeetingNotesDownload';
 
 export const MeetingList = (props: any) => {
 	const {
@@ -101,6 +102,7 @@ export const MeetingList = (props: any) => {
 					>
 						<List component='ul'>
 							<ListItem className='meeting-col1'>
+								<MeetingNotesDownload />
 								<Box className='user-info'>
 									<Box className='user-img'>
 										{Boolean(item.imagePath) ? (
