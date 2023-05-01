@@ -1,7 +1,7 @@
 import React, { useState, useRef, Fragment, useEffect } from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import { OkrDetailPdf } from './OkrDetailPdf';
-import { Button } from '@material-ui/core';
+import { MeetingDetailPdf } from './MeetingDetailPdf';
+import { Button, Tooltip } from '@material-ui/core';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
 
 export default function MeetingNotesDownload(props) {
@@ -39,20 +39,23 @@ export default function MeetingNotesDownload(props) {
 		<Fragment>
 			{/* {loader && <LinearLoader />} */}
 			<Fragment>
-				{/* { !isDashboard && ( */}
-				<Button className='download-btn' onClick={() => downloadPdf()}>
-					<DownloadIcon />
-				</Button>
-				{/* )} */}
+				<Tooltip title={'Download MOM'} arrow>
+					<Button className='download-btn btn-link' onClick={() => downloadPdf()}>
+						<DownloadIcon />
+					</Button>
+				</Tooltip>
+
 				{show && (
 					<PDFDownloadLink
-						document={okrDetail && <OkrDetailPdf data={okrDetail} />}
+						document={okrDetail && <MeetingDetailPdf data={okrDetail} />}
 						fileName={'test.pdf'}
 						style={{ display: 'none' }}
 					>
-						<Button className='download-btn' ref={textInput}>
-							<DownloadIcon />
-						</Button>
+						<Tooltip title={'Download MOM'} arrow>
+							<Button className='download-btn' ref={textInput}>
+								<DownloadIcon />
+							</Button>
+						</Tooltip>
 					</PDFDownloadLink>
 				)}
 			</Fragment>

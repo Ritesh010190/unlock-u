@@ -102,7 +102,6 @@ export const MeetingList = (props: any) => {
 					>
 						<List component='ul'>
 							<ListItem className='meeting-col1'>
-								<MeetingNotesDownload />
 								<Box className='user-info'>
 									<Box className='user-img'>
 										{Boolean(item.imagePath) ? (
@@ -175,12 +174,13 @@ export const MeetingList = (props: any) => {
 								{!item?.isLaunched ? (
 									<Box className='user-actions'>
 										<OKRButton
-											className='btn-link'
+											className='btn-link btn-edit-link'
 											text={t('launch')}
 											icon={<MissionVisionIcon />}
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
 										/>
+										<MeetingNotesDownload />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
@@ -211,12 +211,13 @@ export const MeetingList = (props: any) => {
 								) : (
 									<Box className='user-actions'>
 										<OKRButton
-											className='btn-link'
+											className='btn-link btn-edit-link'
 											text={t('editLabel')}
 											icon={<EditTemplateIcon />}
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
 										/>
+										<MeetingNotesDownload />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
