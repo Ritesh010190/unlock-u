@@ -131,6 +131,10 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				...krIdMapping,
 				[apiData.krId]: response.data.entity.goalKeyId,
 			});
+			setObjectiveToObjectiveIdMapping({
+				...objectiveToObjectiveIdMapping,
+				[obj.objectiveId]: response.data.entity.goalObjectiveId,
+			});
 		} else {
 			setIsListApiPending(false);
 		}
