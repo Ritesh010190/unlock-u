@@ -112,8 +112,18 @@ const Home: React.FC<any> = (props: any) => {
 			setIsDataLoaded(true);
 		}
 	};
+	const resetCycleDetails = () => {
+		const curCycle = localStorage.getItem('currentCycle');
+		const curCycleData = curCycle ? JSON.parse(curCycle) : null;
 
+		localStorage.setItem('year', curCycleData?.cycleYear || '');
+		localStorage.removeItem('navigationId');
+		localStorage.setItem('cycleId', curCycleData?.organisationCycleId || '');
+		localStorage.setItem('cycleEndDate', curCycleData?.cycleEndDate || '');
+		localStorage.setItem('cycleStartDate', curCycleData?.cycleStartDate || '');
+	};
 	const handleCardClick = (e: any, route: any) => {
+		resetCycleDetails();
 		if (route === 'reports') {
 			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentDashboardTab(0));

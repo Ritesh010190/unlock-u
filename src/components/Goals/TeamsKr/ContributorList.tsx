@@ -728,7 +728,7 @@ export const CurrentInputValue = (props: any) => {
 			id='current-value'
 			//label={'Start'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-			value={props.data['startValue']}
+			value={props.data['startValue'] || ''}
 			fullWidth
 			onChange={(e) => {
 				props.valueChanged('startValue', 'text', e.target.value, props.data);
@@ -776,7 +776,7 @@ export const TargetInputValue = (props: any) => {
 			id='target-value'
 			//label={'Target'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-			value={props.data['targetValue']}
+			value={props.data['targetValue'] || ''}
 			fullWidth
 			onChange={(e: any) => {
 				props.valueChanged('targetValue', 'text', e.target.value, props.data);
