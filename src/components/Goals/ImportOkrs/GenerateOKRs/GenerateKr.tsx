@@ -8,6 +8,9 @@ import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const GenerateKr: React.FC<any> = (props) => {
+	const {
+		advanceSearchData,setAdvanceSearchData
+	} = props;
 	const { t } = useTranslation();
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
 	const handleMainTabChange = (event: any, newValue: Number) => {
@@ -47,7 +50,12 @@ export const GenerateKr: React.FC<any> = (props) => {
 							</Tooltip>
 						</Box>
 					</Box>
-					<GenerateOkrHead {...props} type={'kr'} />
+					<GenerateOkrHead  type={'kr'} 
+				{...props}
+				advanceSearchData={advanceSearchData}
+				setAdvanceSearchData={setAdvanceSearchData}
+			
+			/>
 					<Box className='generate-okr-list generate-kr-list'>
 						<GenerateKrList {...props} />
 						<Box className='generate-okr-loader'>
