@@ -31,6 +31,7 @@
 .landing-page-box {
 	width: 100%;
 	.landing-progress-section {
+		background: $color-secondary1;
 		//width: 75%;
 		// width: calc(70% - 10px);
 		// background: $color-white;
@@ -43,12 +44,16 @@
 		.my-progress-left {
 			@include flex;
 			width: 50%;
-			padding-right: 20px;
+			//padding-right: 20px;
 			cursor: pointer;
 			.col {
-				width: 50%;
+				width: 220px;
 				&:first-child {
-					margin-right: 20px;
+					margin-right: 10px;
+				}
+				&:last-child {
+					width: calc(100% - 245px);
+					margin-right: 15px;
 				}
 			}
 			.highcharts-tooltip {
@@ -71,23 +76,32 @@
 		}
 		h6 {
 			margin-bottom: 15px;
+			color: $color-white;
 			//text-transform: uppercase;
 		}
 		.radial-chart {
 			.radial-chart-area {
-				width: 185px;
+				width: 180px;
 				margin: 0 auto;
 				.highcharts-container {
 					//margin-top: 10px;
 				}
+				.radial-chart-ct-image {
+					background: rgba($color-white, 0.1);
+					color: $color-white;
+					width: 80px;
+					height: 80px;
+				}
 			}
 			.org-okr-count {
-				margin-top: 2px;
+				margin-top: 21px;
+				@include justify-content(flex-start);
 				ul {
-					@include justify-content(center);
+					@include justify-content(flex-start);
+					flex-wrap: nowrap;
 					li {
-						margin-right: 0px;
-						width: 100%;
+						margin-right: 4px;
+						width: auto;
 						@include justify-content(center);
 						svg {
 							width: 18px;
@@ -98,10 +112,27 @@
 						}
 						.MuiTypography-body2 {
 							text-transform: initial;
+							color: $color-white;
 						}
 						&:nth-child(2) {
 							margin-right: 0px;
 						}
+					}
+				}
+			}
+		}
+		.okr-progress-status {
+			ul {
+				li {
+					border-bottom: 1px solid rgba($color-white, 0.2);
+					padding: 8px 0;
+					margin: 0px;
+					.count {
+						background: rgba($color-primary2, 0.1);
+						color: $color-white;
+					}
+					&:last-child {
+						border-bottom: 0px;
 					}
 				}
 			}
@@ -122,6 +153,9 @@
 	}
 	.recommended-head {
 		padding-left: 10px;
+		padding-right: 10px;
+		@include flex;
+		@include justify-content(space-between);
 	}
 	.col-left {
 		width: calc(70% - 10px);
@@ -356,20 +390,25 @@
 	}
 	.slick-arrow {
 		position: absolute;
-		right: 50px;
-		width: 30px;
-		height: 30px;
+		right: 117px;
+		width: 20px;
+		height: 20px;
 		@include border-radius(100%);
-		background: $color-bg-tabscroller;
+		background: transparent;
 		left: auto;
 		top: -22px;
 		padding: 0px;
 		svg {
-			width: 14px;
-			height: 14px;
+			width: 11px;
+			height: 11px;
+			path {
+				fill: $color-primary1;
+				stroke-width: 1.4px;
+				stroke: $color-primary1;
+			}
 		}
 		&.slick-next {
-			right: 10px;
+			right: 92px;
 		}
 		&.slick-prev {
 			svg {
@@ -385,6 +424,12 @@
 			cursor: default;
 			&:hover {
 				background: none;
+			}
+			svg {
+				path {
+					fill: $color-primary2;
+					stroke: $color-primary2;
+				}
 			}
 		}
 	}
@@ -498,7 +543,12 @@
 	// 	}
 	// }
 }
-
+.dashboard-widget-head {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	margin-bottom: 12px;
+}
 /**dashboard task widget css start here**/
 .dashboard-task-widget {
 	height: 100%;
@@ -580,5 +630,17 @@
 		.no-task-img {
 			margin-top: 20px;
 		}
+	}
+}
+
+.landing-col-row {
+	@include flex;
+
+	.col-left {
+		width: calc(50% - 10px);
+		margin-right: 10px;
+	}
+	.col-right {
+		width: 50%;
 	}
 }

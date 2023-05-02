@@ -22,9 +22,21 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='dashboard-task-widget white-box'>
-			<Typography variant='h6'>
-				{t('toDoText')} {t('tasksHeadLabel')}
-			</Typography>
+			<Box className='dashboard-widget-head'>
+				<Typography variant='h6'>
+					{t('toDoText')} {t('tasksHeadLabel')}
+				</Typography>
+				{globalTaskData && globalTaskData.length > 0 ? (
+					<OKRButton
+						className='btn-link-type1 '
+						text={`${t('All Tasks')} (${toDoTaskCount})`}
+						handleClick={handleClick}
+					/>
+				) : (
+					<></>
+				)}
+			</Box>
+
 			<Box className={`task-widget-list ${globalTaskData && globalTaskData.length > 0 ? '' : 'no-task'}`}>
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<List className='task-list'>
@@ -98,7 +110,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 					</>
 				)}
 			</Box>
-			<Box className='task-widget-footer'>
+			{/* <Box className='task-widget-footer'>
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<OKRButton
 						className='btn-primary'
@@ -114,7 +126,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 						)}
 					</>
 				)}
-			</Box>
+			</Box> */}
 		</Box>
 	);
 };

@@ -62,8 +62,8 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		dots: false,
 		infinite: false,
 		speed: 500,
-		slidesToShow: 2,
-		slidesToScroll: 2,
+		slidesToShow: 1,
+		slidesToScroll: 1,
 		cssEase: 'linear',
 		nextArrow: <SampleNextArrow />,
 		prevArrow: <SamplePrevArrow />,
@@ -84,9 +84,13 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
-	
+
 	return (
 		<>
+			<Box className='recommended-head'>
+				<Typography variant='h6'>{t('recommendedCourses')}</Typography>
+				<OKRButton className='btn-link-type1 ' text={`${t('All academies')} `} />
+			</Box>
 			{recommendedCourses && recommendedCourses.length > 0 && (
 				<Box className='course-list'>
 					{recommendedCourses && recommendedCourses.length ? (
@@ -132,7 +136,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							))}
-							{recommendedCourses && recommendedCourses.length === 1 && (
+							{/* {recommendedCourses && recommendedCourses.length === 1 && (
 								<Box className='slider-row coming-soon-row'>
 									<Box className='slider-row-inner'>
 										<Box className='courses-img no-course-img'>
@@ -163,10 +167,39 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 										</Box>
 									</Box>
 								</Box>
-							)}
+							)} */}
 						</Slider>
 					) : (
-						<></>
+						<Box className='slider-row coming-soon-row'>
+							<Box className='slider-row-inner'>
+								<Box className='courses-img no-course-img'>
+									<Box className='no-img-content'>
+										<GreyLogo />
+										<Typography variant='h6'>{t('moreAacademiesText')}</Typography>
+									</Box>
+								</Box>
+								<Box className='courses-content'>
+									<Box className='content-top'>
+										<Typography variant='h4'>
+											<Skeleton animation={false} width='40%'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Typography>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Box className='last-content'>
+											<Skeleton animation={false} width='20%'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
 					)}
 				</Box>
 			)}
