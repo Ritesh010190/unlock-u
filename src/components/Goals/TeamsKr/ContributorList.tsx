@@ -178,17 +178,6 @@ export const ContributorList: React.FC<any> = (props) => {
 	};
 	const handleGroupTargetClick = (e: any) => {
 		const { name, checked } = e?.target || {};
-		console.log('handleGroupTargetClick 1 ===> ', name, checked);
-		// let treeData1 = selectedUsersData.map((item: any) => item);
-		// treeData1.forEach((rec: any) => {
-		// 	const startValueD = checked ? krStartValue : rec?.employeeId === userDetail?.employeeId ? krStartValue : 0;
-		// 	const targetValueD = checked ? targetValue : rec?.employeeId === userDetail?.employeeId ? targetValue : 0;
-		// 	const data = checked
-		// 		? { ...rec, targetValue: targetValue, startValue: krStartValue, [name]: checked }
-		// 		: { ...rec, targetValue: targetValueD, startValue: startValueD, [name]: checked };
-		// 	rec = data;
-		// });
-		// console.log('handleGroupTargetClick 2 ===> ', treeData1);
 		selectedUsersData.length > 0 &&
 			selectedUsersData.forEach((selectedUser: any, index: number) => {
 				const startValueD = checked
@@ -207,10 +196,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					valueChanged('targetValue', 'text', targetValueD, selectedUser);
 				}, 1000);
 			});
-		// setSelectedUsersData([...updatedSelectedUsersData]);
-		// setSelectedUsersData(treeData1);
 		setIsGroupTarget(checked || false);
-		// props.updateKeyAttrDetail(name, checked);
 	};
 
 	const getCurrencyIconSpan = () => {
@@ -417,7 +403,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		return component;
 	};
-	console.log('ContributorList ===>', keyAttribute, selectedUsersData);
 
 	return (
 		<Fragment>
