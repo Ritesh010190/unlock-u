@@ -175,8 +175,8 @@ export const ThreeSixtyList = (props: any) => {
 			isThreeSixtyOpen,
 		} = threeSixtyAssessmentList || {};
 
-		let diff = dueDate ? moment(new Date(formatDate(dueDate))).diff(new Date(formatDate(new Date())), 'days') : null;
-		if (diff && diff === 0) {
+		let diff = dueDate ? moment(new Date(formatDate(dueDate))).diff(new Date(formatDate(new Date())), 'days') : 0;
+		if (dueDate && diff >= 0) {
 			diff = diff + 1;
 		}
 		if (diff && diff > 0 && diff <= 7) {
