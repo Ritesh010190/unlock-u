@@ -462,3 +462,5 @@ export const AI_OKR_LIST = `${OkrManagement}/Recommendation/objectiverecommendat
 export const GENERATE_MORE_OKR = `${OkrManagement}/Recommendation/GenerateMoreOkr`;
 export const AI_ADD_OBJECTIVE = `${OkrManagement}/MyGoals/addobjective`;
 export const AI_ADD_KEYRESULT = `${OkrManagement}/MyGoals/addkeyresult`;
+export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendation`;
+

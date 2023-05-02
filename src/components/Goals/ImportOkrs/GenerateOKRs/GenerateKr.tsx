@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Tab, Tabs, Tooltip, Typography } from '@material-ui/core';
 import { GenerateOkrHead } from './GenerateOkrHead';
@@ -6,12 +6,69 @@ import { GenerateKrList } from './GenerateKrList';
 import noRecordFound from '../../../../images/ChatLoader.svg';
 import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { useDispatch } from 'react-redux';
+import { aiAddKeyResult, aiListKeyResult, getAiFilter } from '../../../../action/OkrAi';
+import { Enums } from '../../../../config/enums';
 
 export const GenerateKr: React.FC<any> = (props) => {
+	const [advanceSearchData, setAdvanceSearchData] = React.useState<any>({
+		department: '',
+		designation: '',
+		industry: '',
+		soDetails: [],
+		selectedSo: {},
+		userInput: '',
+	});
 	const { t } = useTranslation();
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
 	const handleMainTabChange = (event: any, newValue: Number) => {
 		setMainTabSelected(newValue);
+	};
+	const dispatch = useDispatch();
+	const [okrListData, setOkrListData] = useState<any[]>([]);
+	const [generateDisabled, setGenerateDisabled] = useState<boolean>(false);
+	const [isListApiPending, setIsListApiPending] = useState<boolean>(true);
+	const [moreOkrApiPending, setMoreOkrApiPending] = useState<string>('');
+	const [pageNumbers, setPageNumbers] = useState<any[]>([]);
+	const pageSize = 5;
+	useEffect(() => {
+		loadSearchCriteria();
+	}, []);
+
+	const loadSearchCriteria = async () => {
+		let response: any = await dispatch(getAiFilter(''));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			let selectedSo: any[] = response.data.entity.soDetails.filter((item: any) => item.isSelected);
+			setAdvanceSearchData({
+				...response.data.entity,
+				selectedSo: selectedSo.length > 0 ? selectedSo[0] : {},
+			});
+			getKrAi(response.data.entity);
+		}
+	};
+	const getKrAi = async (apiData: any) => {
+		setIsListApiPending(true);
+		let data: any = {
+			sectionName: apiData.userInput ? apiData.userInput : '',
+			userInput: apiData.userInput ? apiData.userInput : '',
+			designation: apiData.designation,
+			department: apiData.department,
+			industry: apiData.industry,
+			so: apiData.so ? apiData.so : '',
+			objective: '',
+			objectiveId: 0,
+			recommendationType: 1,
+			isUserGeneration: apiData.isUserGeneration ? true : false,
+		};
+		const response: any = await dispatch(aiListKeyResult(data));
+		if (Boolean(response) && response.data.status === 200) {
+			setOkrListData(response.data.entity.sectionDatas);
+			setPageNumbers(response.data.entity.sectionDatas.map(() => 1));
+			setGenerateDisabled(false);
+			setIsListApiPending(false);
+		} else {
+			setIsListApiPending(false);
+		}
 	};
 	function a11yProps(index: number) {
 		return {
@@ -47,9 +104,26 @@ export const GenerateKr: React.FC<any> = (props) => {
 							</Tooltip>
 						</Box>
 					</Box>
-					<GenerateOkrHead {...props} type={'kr'} />
-					<Box className='generate-okr-list generate-kr-list'>
-						<GenerateKrList {...props} />
+				{/* 	<GenerateOkrHead
+						type={'kr'}
+						{...props}
+						advanceSearchData={advanceSearchData}
+						setAdvanceSearchData={setAdvanceSearchData}
+					/> */}
+					{/* <Box className='generate-okr-list generate-kr-list'>
+						<GenerateKrList
+							{...props}
+							okrListData={okrListData}
+							//getMoreOkrData={getMoreOkrData}
+							pageNumbers={pageNumbers}
+							pageSize={pageSize}
+							//handlePageChange={handlePageChange}
+							moreOkrApiPending={moreOkrApiPending}
+							//addObjective={addObjective}
+							//addKeyResult={addKeyResult}
+							//removeObjective={removeObjective}
+							//removeKeyResult={removeKeyResult}
+						/>
 						<Box className='generate-okr-loader'>
 							<AnimatedIcon
 								className=''
@@ -59,7 +133,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 								imagePath={noRecordFound}
 							/>
 						</Box>
-					</Box>
+					</Box> */}
 				</Box>
 			</Box>
 		</>

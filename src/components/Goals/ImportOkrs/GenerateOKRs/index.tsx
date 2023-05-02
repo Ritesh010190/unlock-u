@@ -70,6 +70,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			setIsListApiPending(false);
 		} else {
 			setIsListApiPending(false);
+			setGenerateDisabled(false);
 		}
 	};
 
