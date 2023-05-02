@@ -104,13 +104,13 @@ export const GenerateKr: React.FC<any> = (props) => {
 							</Tooltip>
 						</Box>
 					</Box>
-					<GenerateOkrHead
+				{/* 	<GenerateOkrHead
 						type={'kr'}
 						{...props}
 						advanceSearchData={advanceSearchData}
 						setAdvanceSearchData={setAdvanceSearchData}
-					/>
-					<Box className='generate-okr-list generate-kr-list'>
+					/> */}
+					{/* <Box className='generate-okr-list generate-kr-list'>
 						<GenerateKrList
 							{...props}
 							okrListData={okrListData}
@@ -133,7 +133,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 								imagePath={noRecordFound}
 							/>
 						</Box>
-					</Box>
+					</Box> */}
 				</Box>
 			</Box>
 		</>
