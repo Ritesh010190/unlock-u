@@ -1433,18 +1433,18 @@
 		img {
 			order: 2;
 			margin-right: -15px;
-			max-width: 50%;
+			max-width: 40%;
 			width: 100%;
 		}
 	}
 	/**checkin widget css start here**/
 	&.checkin-widget {
 		//background: url(../images/checkins.svg) right 0 no-repeat;
-		background-color: rgba($color-white, 1);
-		padding: 15px;
-		height: 100%;
-		width: 100%;
-		max-width: 100%;
+		//background-color: rgba($color-white, 1);
+		//padding: 15px;
+		//height: 100%;
+		//width: 100%;
+		//max-width: 100%;
 		h5 {
 			margin-top: 8px;
 			line-height: $line-height4;

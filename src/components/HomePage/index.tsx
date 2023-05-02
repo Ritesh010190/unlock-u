@@ -40,6 +40,7 @@ import { getAllGlobalTask, completedGlobalTask } from '../../action/globalTask';
 import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
 import { isDashboardRefresh } from '../../action/signalR';
+import { PraiseWallWidget } from './PraiseWallWidget';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -331,16 +332,22 @@ const Home: React.FC<any> = (props: any) => {
 								}`}
 							>
 								<Box
-									className={`col-left ${
+									className={`middle-widget-wrap ${
 										widgetData?.isActiveCycle && widgetData?.isSelfRatingPercentage && widgetData?.isDirectReportees
 											? 'no-direct-report'
 											: widgetData?.isActiveCycle &&
 											  !widgetData?.isDirectReportees &&
 											  !widgetData?.isSelfRatingPercentage
 											? 'no-self-report'
+											: widgetData?.isActiveCycle && widgetData?.isExcludedUser
+											? 'no-direct-report'
 											: ''
 									}`}
 								>
+									{checkInData && (
+										<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
+									)}
+
 									<DashboardPillerBox
 										icon={<FeedbackColorIcon />}
 										mainHead={feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')}
@@ -363,18 +370,6 @@ const Home: React.FC<any> = (props: any) => {
 										bgColor={'white-color'}
 										handleCardClick={handleCardClick}
 									/>
-									{/* <DashboardPillerBox
-							icon={<TaskColorIcon />}
-							mainHead={t('taskWeekHead')}
-							subHead={checkInData?.displayDate}
-							description={t('taskWeekDes')}
-							feebackData={feebackData}
-							isAssessment={false}
-							type={'taskLeft'}
-							checkInData={checkInData}
-							bgColor={'white-color'}
-							handleCardClick={handleCardClick}
-						/> */}
 
 									{widgetData?.isActiveCycle && !widgetData?.isExcludedUser ? (
 										<>
@@ -470,11 +465,6 @@ const Home: React.FC<any> = (props: any) => {
 										</>
 									)}
 								</Box>
-								<Box className='col-right'>
-									{checkInData && (
-										<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
-									)}
-								</Box>
 							</Box>
 						)}
 
@@ -494,7 +484,9 @@ const Home: React.FC<any> = (props: any) => {
 							{(!coursesDataLoaded || !trendingCoursesLoaded) && <>{t('loading')}</>}
 						</Box>
 					</Box>
-					<Box className='landing-page-middle-right col-right'>Ph</Box>
+					<Box className='landing-page-middle-right col-right'>
+						<PraiseWallWidget />
+					</Box>
 				</Box>
 			</Box>
 		</Box>
