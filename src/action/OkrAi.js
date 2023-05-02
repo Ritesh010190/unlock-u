@@ -3,8 +3,8 @@ import {
 	aiOkrListingApi,
 	generateMoreOkrApi,
 	aiAddObjectiveApi,
-	aiAddKeyResultApi
-	
+	aiAddKeyResultApi,
+	aiKrListingApi,
 } from '../services/OkrAi';
 
 export const getAiFilter = (payload) => {
@@ -34,5 +34,11 @@ export const aiAddObjective = (payload) => {
 export const aiAddKeyResult = (payload) => {
 	return () => {
 		return aiAddKeyResultApi(payload);
+	};
+};
+
+export const aiListKeyResult = (payload) => {
+	return () => {
+		return aiKrListingApi(payload);
 	};
 };
