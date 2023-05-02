@@ -69,6 +69,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 			{newKeyList &&
 				newKeyList.length > 0 &&
 				newKeyList.map((item: any) => (
+					
 					<Box className=''>
 						<Box
 							className='my-obj-listing-content kr-listing-content orphen-kr-content'
@@ -79,7 +80,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 								icon={<GenerateOKRColorIcon />}
 								title={t('generateKeyResult')}
 								className={'generate-okr-btn'}
-								handleClick={(e) => handleOpenGenerateKrDrawer(e)}
+								handleClick={(e) => handleOpenGenerateKrDrawer(e, okr.objectiveName)}
 							/>
 							<Box className='my-obj-listing-inner'>
 								<List component='ul'>

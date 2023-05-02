@@ -19,6 +19,9 @@ export const GenerateKr: React.FC<any> = (props) => {
 		selectedSo: {},
 		userInput: '',
 	});
+	const {
+		aiObjName
+	} = props;
 	const { t } = useTranslation();
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
 	const handleMainTabChange = (event: any, newValue: Number) => {
@@ -55,9 +58,9 @@ export const GenerateKr: React.FC<any> = (props) => {
 			department: apiData.department,
 			industry: apiData.industry,
 			so: apiData.so ? apiData.so : '',
-			objective: '',
+			objective: aiObjName,
 			objectiveId: 0,
-			recommendationType: 1,
+			recommendationType: 2,
 			isUserGeneration: apiData.isUserGeneration ? true : false,
 		};
 		const response: any = await dispatch(aiListKeyResult(data));
@@ -69,6 +72,18 @@ export const GenerateKr: React.FC<any> = (props) => {
 		} else {
 			setIsListApiPending(false);
 		}
+	};
+
+	const handlePageChange = (newPageNumber: number, index: number) => {
+		setPageNumbers(pageNumbers.map((pageNumber, i) => (i === index ? newPageNumber : pageNumber)));
+	};
+	const generateKr = async () => {
+		setGenerateDisabled(true);
+		let generateOkrData = { ...advanceSearchData, isUserGeneration: true };
+		if (advanceSearchData?.selectedSo?.soDetailsId) {
+			generateOkrData.so = advanceSearchData.selectedSo.soName;
+		}
+		getKrAi(generateOkrData);
 	};
 	function a11yProps(index: number) {
 		return {
@@ -97,43 +112,36 @@ export const GenerateKr: React.FC<any> = (props) => {
 							</Tooltip>
 							<Tooltip title={'Full Text'} arrow>
 								<Typography variant='h5' className='font-weight-normal'>
-									Identify and analyze potential markets for expansion Identify and analyze potential markets for
-									expansion Identify and analyze potential markets for expansionIdentify and analyze potential markets
-									for expansion...
+									{aiObjName}
 								</Typography>
 							</Tooltip>
 						</Box>
 					</Box>
-				{/* 	<GenerateOkrHead
+				<GenerateOkrHead
 						type={'kr'}
 						{...props}
 						advanceSearchData={advanceSearchData}
 						setAdvanceSearchData={setAdvanceSearchData}
-					/> */}
-					{/* <Box className='generate-okr-list generate-kr-list'>
+						generateOkr={generateKr}
+						generateDisabled={generateDisabled}
+				moreOkrApiPending={moreOkrApiPending}
+					/> 
+				 <Box className='generate-okr-list generate-kr-list'>
+					
 						<GenerateKrList
 							{...props}
 							okrListData={okrListData}
 							//getMoreOkrData={getMoreOkrData}
 							pageNumbers={pageNumbers}
 							pageSize={pageSize}
-							//handlePageChange={handlePageChange}
+							handlePageChange={handlePageChange}
 							moreOkrApiPending={moreOkrApiPending}
 							//addObjective={addObjective}
 							//addKeyResult={addKeyResult}
 							//removeObjective={removeObjective}
 							//removeKeyResult={removeKeyResult}
 						/>
-						<Box className='generate-okr-loader'>
-							<AnimatedIcon
-								className=''
-								width='300'
-								type='image/svg+xml'
-								alt={t('globalSearchNoRecord')}
-								imagePath={noRecordFound}
-							/>
-						</Box>
-					</Box> */}
+					</Box> 
 				</Box>
 			</Box>
 		</>

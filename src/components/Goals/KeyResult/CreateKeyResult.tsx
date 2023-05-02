@@ -511,15 +511,21 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 					{!Boolean(goalDetail.okr) && (
 						<Box className='create-kr'>
-							<OKRButton
-								icon={<GenerateOKRColorIcon />}
-								title={t('generateKeyResult')}
-								className={'generate-okr-btn'}
-								handleClick={(e) => {
-									//alert('ss');
-									handleOpenGenerateKrDrawer(e);
-								}}
-							/>
+							{!((!objectiveDetail?.objectiveName &&
+								objectiveDetail?.objectiveName?.length === 0 &&
+								!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
+								isAutoSaving ||
+								objectiveDetail?.objectiveName?.trim() === '') && (
+								<OKRButton
+									icon={<GenerateOKRColorIcon />}
+									title={t('generateKeyResult')}
+									className={'generate-okr-btn'}
+									handleClick={(e) => {
+										//alert('ss');
+										handleOpenGenerateKrDrawer(e, objectiveDetail.objectiveName);
+									}}
+								/>
+							)}
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>
 									<TextField

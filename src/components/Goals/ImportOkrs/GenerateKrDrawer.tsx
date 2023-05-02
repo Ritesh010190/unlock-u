@@ -4,12 +4,11 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GenerateKr } from './GenerateOKRs/GenerateKr';
 
 export const GenerateKrDrawer: React.FC<any> = (props) => {
-	const { t, open, setOpenGenerateKrDrawer } = props;
+	const { t, open, setOpenGenerateKrDrawer, aiObjName } = props;
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const handleGenerateDrawerAction = (event: any, type: string) => {
 		setOpenGenerateKrDrawer(false);
 	};
-	console.log('ee', open);
 	return (
 		<>
 			<OKRDrawer
@@ -21,7 +20,7 @@ export const GenerateKrDrawer: React.FC<any> = (props) => {
 				children={
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-panel'>
-							<GenerateKr {...props} />
+							<GenerateKr {...props} aiObjName={aiObjName}/>
 						</Box>
 					</Box>
 				}

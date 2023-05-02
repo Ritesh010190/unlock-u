@@ -111,6 +111,8 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [addContributorOpen1, setAddContributorOpen1] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
+	const [aiObjName, setAiObjName] = useState<string>('');
+
 
 	const contributorObject = {
 		employeeId: 0,
@@ -1115,8 +1117,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenImportDrawer(true);
 		setFromCreateImport(fromCreate)
 	};
-	const handleOpenGenerateKrDrawer = (event: any) => {
+	const handleOpenGenerateKrDrawer = (event: any, objectiveName: string ) => {
 		setOpenGenerateKrDrawer(true);
+		setAiObjName(objectiveName)
 	};
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
@@ -2520,7 +2523,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 			{openGenerateKrDrawer && (
-				<GenerateKrDrawer {...props} open={openGenerateKrDrawer} setOpenGenerateKrDrawer={setOpenGenerateKrDrawer} />
+				<GenerateKrDrawer {...props} open={openGenerateKrDrawer} setOpenGenerateKrDrawer={setOpenGenerateKrDrawer} aiObjName={aiObjName} />
 			)}
 		</Fragment>
 	);
