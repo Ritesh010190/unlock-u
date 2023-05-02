@@ -77,7 +77,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 			getAllAlignmentApiCall(
 				`empId=${empId || userDetail?.employeeId}&cycle=${cycleId}${
 					teamId ? '&isTeams=true&teamId=' + teamId : ''
-				}&year=${year}`
+				}&year=${selectedYear}`
 			)
 		);
 	};
