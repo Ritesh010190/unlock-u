@@ -132,7 +132,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 													<span>{section.sectionName}</span>
 												) : (
 													<>
-														<span>Based on searched parameters.</span>
+														<span>Based on searched parameters</span>
 													</>
 												)}
 											</>
