@@ -274,8 +274,8 @@ export const Conversations: React.FC<any> = (props) => {
 			conversationId: conversation.conversationId,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: !conversation.isLiked,
-			ModuleDetailsId:conversation.conversationId,
-			ModuleId:1
+			ModuleDetailsId: conversation.conversationId,
+			ModuleId: 1,
 		};
 		let response = await props.likeConversation(payload);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -346,41 +346,41 @@ export const Conversations: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{!isPastCycle ? (
-					<AddText
-						{...props}
-						tabSelected={tabSelected}
-						showEditor={showEditor}
-						setShowEditor={setShowEditor}
-						setImageList={setImageList}
-						imageList={imageList}
-						showAvatar={true}
-						avatarUserDetails={loggedInUserDetail}
-						placeholderText={
-							canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')
-						}
-						setEditorText={setConversationContent}
-						editorText={conversationContent}
-						handleSave={createConversation}
-						handleCancel={() => {
-							setConversationContent('');
-							setEditedConversation({});
-						}}
-						errorMessage={t('conversationsRequired')}
-						showHelpText={false}
-						disableBtn={disableBtn}
-						setDisableBtn={setDisableBtn}
-						uploadCase={'CONVERSATION'}
-						isAdded={true}
-						isTaskEdited={isTaskEdited}
-						setIsTaskEdited={setIsTaskEdited}
-						setShowDialog={setShowDialog}
-					/>
-				) : (
-					<Box className='task-help-text'>
-						<Typography className='helper-text'>{t('conversationsNotPermitted')}</Typography>
-					</Box>
-				)}
+				{/* {!isPastCycle ? ( */}
+				<AddText
+					{...props}
+					tabSelected={tabSelected}
+					showEditor={showEditor}
+					setShowEditor={setShowEditor}
+					setImageList={setImageList}
+					imageList={imageList}
+					showAvatar={true}
+					avatarUserDetails={loggedInUserDetail}
+					placeholderText={
+						canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')
+					}
+					setEditorText={setConversationContent}
+					editorText={conversationContent}
+					handleSave={createConversation}
+					handleCancel={() => {
+						setConversationContent('');
+						setEditedConversation({});
+					}}
+					errorMessage={t('conversationsRequired')}
+					showHelpText={false}
+					disableBtn={disableBtn}
+					setDisableBtn={setDisableBtn}
+					uploadCase={'CONVERSATION'}
+					isAdded={true}
+					isTaskEdited={isTaskEdited}
+					setIsTaskEdited={setIsTaskEdited}
+					setShowDialog={setShowDialog}
+				/>
+				{/* // ) : (
+				// 	<Box className='task-help-text'>
+				// 		<Typography className='helper-text'>{t('conversationsNotPermitted')}</Typography>
+				// 	</Box>
+				// )} */}
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{conversationCount} {t('commentsLabel')}
@@ -417,7 +417,7 @@ export const Conversations: React.FC<any> = (props) => {
 													<Box className='cfr-list-content'>
 														<Typography className='author-name'>{item.fullName}</Typography>
 														<Box className='timestamp'>
-															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
 															{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
 														</Box>
 														<Box className='collapse-content'>

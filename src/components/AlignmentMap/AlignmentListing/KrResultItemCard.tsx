@@ -78,7 +78,9 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 						getKRDetail = {
 							...getKRDetail,
 							contributors: getKRDetail.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 						};
 						setKeyRes(true);
@@ -353,8 +355,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 
 					let isAlreadyAlignedContributor = okr.okrViewKeyResults.filter((kr: any) => {
 						let hasContributor = kr?.okrViewKeyContributors.filter(
-							(items: any) =>
-								items.employeeId === loggedInUserDetail.employeeId
+							(items: any) => items.employeeId === loggedInUserDetail.employeeId
 						);
 						return hasContributor.length > 0;
 					});
@@ -445,7 +446,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							userSelectedCycle={props.userSelectedCycle}
 						/>
 
-						{(
+						{
 							<OkrPopperMenu
 								{...props}
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
@@ -476,7 +477,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								apiCallComplete={apiCallComplete}
 								setApiCallComplete={setApiCallComplete}
 							/>
-						)}
+						}
 					</Box>
 				</Box>
 			)}

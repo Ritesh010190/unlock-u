@@ -22,7 +22,7 @@ import {
 	isTrialVersion,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -43,11 +43,15 @@ import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { BackArrow, BigBackArrowIcon, RightArrowIcon } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
+import { StrategicObjectives } from '../../StrategicObjectives';
+import { currentDashboardTabForSO } from '../../../action/common';
+import { AlignmentRoot } from '../../Aligment';
+import { openSoCreateDrawer } from '../../../action/strategicObjective';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -89,6 +93,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		isFutureCycle = true,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
+	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
+	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
@@ -181,6 +187,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [editModee, setEditModee] = useState(false);
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
+	const [directReportStateChange, setDirectReportStateChange] = useState<Boolean>(false);
 	const dispatch = useDispatch();
 
 	useEffect(() => {
@@ -274,6 +281,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(1);
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
@@ -284,6 +292,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			) {
 				addAlignmentFilter([]);
 				setTabValue(2);
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(2);
 			} else if (
 				backUrl.tabToOpen &&
@@ -293,6 +302,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(4);
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(4);
 			} else if (
 				backUrl.tabToOpen &&
@@ -304,6 +314,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setTabValue(3);
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'AlignmentMap') {
 				setTabValue(5);
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(5);
 			}
 		}
@@ -696,7 +707,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } =
+				respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -712,6 +724,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
+						item.actualValue = actualValue;
 						item.isScored = true;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
@@ -741,6 +754,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							goalData = item;
 							keys.isKrAchieved = targetValue === currentValue || currentValue > targetValue ? true : false;
 							keys.currentValue = value;
+							keys.actualValue = actualValue;
 							keys.isScored = true;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
@@ -753,6 +767,7 @@ export const OkrListing: React.FC<any> = (props) => {
 												member.contributorsContribution = score;
 												member.updatedOn = updatedOn;
 												member.currentValue = currentValue;
+												member.actualValue = actualValue;
 												member.metricId = metricId;
 												member.currencyId = currencyId;
 											}
@@ -912,7 +927,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
@@ -946,7 +963,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
@@ -1253,6 +1272,55 @@ export const OkrListing: React.FC<any> = (props) => {
 											</>
 										) : (
 											<Box className='create-align-link-area'>
+												{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+													<Box
+														className='create-align-card so-obj-crd'
+														onClick={(e) => {
+															dispatch(currentDashboardTabForSO(true));
+														}}
+													>
+														<Box className='card-left'>
+															<StrategicObjColorIcon />
+															<Box>
+																<Typography variant='h2'>{t('strategicObjLabel')}</Typography>
+																<Typography>{t('orgStrategicObjLabel')}</Typography>
+															</Box>
+														</Box>
+														<Box className='card-right'>
+															<OKRButton
+																title={t('strategicObjLabel')}
+																className='add-btn-white'
+																id='create-new-so'
+																icon={<BigBackArrowIcon />}
+															/>
+														</Box>
+													</Box>
+												) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+													<Box
+														className='create-align-card so-obj-crd'
+														onClick={(e) => {
+															dispatch(currentDashboardTabForSO(true));
+														}}
+													>
+														<Box className='card-left'>
+															<StrategicObjColorIcon />
+															<Box>
+																<Typography variant='h2'>{t('missionVisionLabel')}</Typography>
+																<Typography>{t('cardMissionSubHead')}</Typography>
+															</Box>
+														</Box>
+														<Box className='card-right'>
+															<OKRButton
+																title={t('missionVisionLabel')}
+																className='add-btn-white'
+																id='create-new-so'
+																icon={<BigBackArrowIcon />}
+															/>
+														</Box>
+													</Box>
+												) : (
+													<></>
+												)}
 												<Box
 													className='create-align-card create-new-obj-card'
 													onClick={(e) => {
@@ -2003,6 +2071,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
+		dispatch(currentDashboardTabForSO(false));
 		currentDashboardTab(newValue);
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
@@ -2018,6 +2087,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('directReports');
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
+			setDirectReportStateChange(!directReportStateChange);
 		} else if (newValue === 4) {
 			props.updateGoalType('organisation');
 		} else if (newValue === 5) {
@@ -2060,6 +2130,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			removeLocalStorageItem('lastSavedGoal');
 			removeLocalStorageItem('teamId');
 			setOpenTeamDetails(null);
+			dispatch(currentDashboardTabForSO(false));
 			currentDashboardTab(0);
 		}
 		setShowProgressCard(true);
@@ -2125,6 +2196,12 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.getConfidenceAlertDetails(data);
 		}
 	};
+	const handleBackButtonOnClick = () => {
+		dispatch(currentDashboardTabForSO(false));
+	};
+	const handleSoCreateDrawerOpen = (event: any) => {
+		dispatch(openSoCreateDrawer(true));
+	};
 
 	return (
 		<Fragment>
@@ -2170,7 +2247,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && (
+			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && !dashboardCurrentTabForSO && (
 				<>
 					<Box className='back-to-main cycle-back'>
 						<Typography variant='body2'>
@@ -2233,7 +2310,9 @@ export const OkrListing: React.FC<any> = (props) => {
 									)}
 
 									{/* <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} /> */}
-									{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+									{!dashboardCurrentTabForSO &&
+									getPermissionResult &&
+									checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 										tabValue === 0 || tabValue === 1 ? (
 											<CreateAlignOkr
 												{...props}
@@ -2255,6 +2334,23 @@ export const OkrListing: React.FC<any> = (props) => {
 									) : (
 										<></>
 									)}
+									{/* {dashboardCurrentTabForSO &&
+									soPermissionDetails &&
+									soPermissionDetails?.isSoVisibilityRights &&
+									soPermissionDetails?.isCreatorRights ? (
+										<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
+											<Button
+												className={'add-btn'}
+												color='primary'
+												id='create-okr-bn'
+												onClick={handleSoCreateDrawerOpen}
+											>
+												<AddIconSvg />
+											</Button>
+										</Tooltip>
+									) : (
+										<></>
+									)} */}
 								</Box>
 							</Box>
 						</Box>
@@ -2267,6 +2363,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				!showArchiveList &&
 				isFutureCycle != true &&
 				tabValue === 0 &&
+				!dashboardCurrentTabForSO &&
 				((myGoalList.length > 0 &&
 					((props.listOkrResult &&
 						props.listOkrResult.myGoalOkrResponses &&
@@ -2319,7 +2416,11 @@ export const OkrListing: React.FC<any> = (props) => {
 					) : (
 						<>
 							<OkrTabPanel value={tabValue} index={0}>
-								{getListing()}
+								{!dashboardCurrentTabForSO ? (
+									getListing()
+								) : (
+									<StrategicObjectives handleBackButtonOnClick={handleBackButtonOnClick} />
+								)}
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={1}>
 								<OkrCard
@@ -2364,6 +2465,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										userDetail={userDetail}
 										year={year}
 										cycleId={cycleId}
+										directReportStateChange={directReportStateChange}
 										{...props}
 									/>
 								</Box>
@@ -2387,13 +2489,14 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<OkrTabPanel value={tabValue} index={5}>
 								<Box className='pad-container'>
-									<AlignmentMap
+									{/* <AlignmentMap
 										directReportFilter={directReportFilter}
 										userDetail={userDetail}
 										year={year}
 										cycleId={cycleId}
 										{...props}
-									/>
+									/> */}
+									<AlignmentRoot tabMainValue={tabValue} />
 								</Box>
 							</OkrTabPanel>
 						</>

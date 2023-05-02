@@ -8,16 +8,16 @@ import {
 import jwtDecode from 'jwt-decode';
 import moment from 'moment';
 import { CYCLE_DETAILS, ORG_CURRENT_CYCLE, TENANT_DATA_OKR } from './api-url';
-import { loginRequest, msalConfig } from '../config/azureAuthConfig';
-import { PublicClientApplication } from '@azure/msal-browser';
+// import { loginRequest, msalConfig } from '../config/azureAuthConfig';
+// import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
-import { userIdentity, currentCycle } from '../config/utils';
+import { userIdentity, currentCycle, getCryptoToken } from '../config/utils';
 import CryptoJS from 'crypto-js';
 import store from '../store/configureStore';
 import { cycleDetailsUpdated, showIdleStatePopup } from '../action/common';
 import { WithoutHttpDefaultOrigin } from '../config/constant';
 
-const msalInstance = new PublicClientApplication(msalConfig);
+// const msalInstance = new PublicClientApplication(msalConfig);
 const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
 let myToken = '';
 
@@ -44,16 +44,9 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
-			const isSSO = getLocalStorageItem('isSSO');
-			if (isSSO === 'false') {
-				return new Promise(function (resolve, reject) {
-					refreshTokenDbLogin(originalRequest, 'resp', resolve, reject);
-				});
-			} else {
-				return new Promise(function (resolve, reject) {
-					refreshToken(originalRequest, 'resp', resolve, reject);
-				});
-			}
+			return new Promise(function (resolve, reject) {
+				refreshTokenDbLogin(originalRequest, 'resp', resolve, reject);
+			});
 		} else if (error.response.status === 400) {
 			return error;
 		} else {
@@ -61,50 +54,50 @@ axios.interceptors.response.use(
 		}
 	}
 );
-const refreshToken = (orgReq, type, resolve, reject) => {
-	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-	msalInstance
-		.acquireTokenSilent({
-			...loginRequest,
-			account: msalAccounts,
-		})
-		.then((response) => {
-			const token = jwtDecode(response.idToken);
-			if (token === null) {
-				clearLocalStorage();
-				sessionStorage.clear();
-				window.location.href = window.location.origin;
-			} else {
-				const tokenExpTime = toDate(token.exp); // get current date
-				if (tokenExpTime <= toDate(Date.now())) {
-					clearLocalStorage();
-					sessionStorage.clear();
-					window.location.href = window.location.origin;
-				} else {
-					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-					if (type === 'resp') {
-						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
-						orgReq.headers['Authorization'] = 'Bearer ' + response.idToken;
-						response.idToken && resolve(axios(orgReq));
-					}
-				}
-			}
-		})
-		.catch((error) => {
-			clearLocalStorage();
-			sessionStorage.clear();
-			window.location.href = window.location.origin;
-		});
-};
-const refreshTokenPreRequest = (req) => {
-	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-	return msalInstance.acquireTokenSilent({
-		...loginRequest,
-		account: msalAccounts,
-		forceRefresh: true,
-	});
-};
+// const refreshToken = (orgReq, type, resolve, reject) => {
+// const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+// msalInstance
+// 	.acquireTokenSilent({
+// 		...loginRequest,
+// 		account: msalAccounts,
+// 	})
+// 	.then((response) => {
+// 		const token = jwtDecode(response.idToken);
+// 		if (token === null) {
+// 			clearLocalStorage();
+// 			sessionStorage.clear();
+// 			window.location.href = window.location.origin;
+// 		} else {
+// 			const tokenExpTime = toDate(token.exp); // get current date
+// 			if (tokenExpTime <= toDate(Date.now())) {
+// 				clearLocalStorage();
+// 				sessionStorage.clear();
+// 				window.location.href = window.location.origin;
+// 			} else {
+// 				setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+// 				setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+// 				if (type === 'resp') {
+// 					axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
+// 					orgReq.headers['Authorization'] = 'Bearer ' + response.idToken;
+// 					response.idToken && resolve(axios(orgReq));
+// 				}
+// 			}
+// 		}
+// 	})
+// 	.catch((error) => {
+// 		clearLocalStorage();
+// 		sessionStorage.clear();
+// 		window.location.href = window.location.origin;
+// 	});
+// };
+// const refreshTokenPreRequest = (req) => {
+// const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+// return msalInstance.acquireTokenSilent({
+// 	...loginRequest,
+// 	account: msalAccounts,
+// 	forceRefresh: true,
+// });
+// };
 
 const refreshTokenDbLogin = (orgReq, type, resolve, reject) => {
 	getTenantDataRequest()
@@ -212,57 +205,57 @@ export const request = async (path, data, method, axiosConfig) => {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
 			try {
 				const isSSO = getLocalStorageItem('isSSO');
-				if (isSSO === 'false') {
-					const response = await refreshTokenDbLoginPreRequest();
-					if (response) {
-						const idToken = response.data.entity.accessToken ? response.data.entity.accessToken : null;
-						const accessToken = response.data.entity.accessToken ? response.data.entity.accessToken : null;
-						if (!Boolean(idToken)) {
-							reloadApplication();
-						} else {
-							if (idToken && accessToken) {
-								myToken = idToken;
-								setLocalStorageItem('tokenId', JSON.stringify(idToken));
-								setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
-								const getCycleDetailResp = await getNextCycleDetails();
-								if (getCycleDetailResp) {
-									return initiateAxiosCall(method, path, headers, data, axiosConfig);
-								}
-							} else {
-								reloadApplication();
-							}
-						}
-					} else {
+				// if (isSSO === 'false') {
+				const response = await refreshTokenDbLoginPreRequest();
+				if (response) {
+					const idToken = response.data.entity.accessToken ? response.data.entity.accessToken : null;
+					const accessToken = response.data.entity.accessToken ? response.data.entity.accessToken : null;
+					if (!Boolean(idToken)) {
 						reloadApplication();
+					} else {
+						if (idToken && accessToken) {
+							myToken = idToken;
+							setLocalStorageItem('tokenId', JSON.stringify(idToken));
+							setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
+							const getCycleDetailResp = await getNextCycleDetails();
+							if (getCycleDetailResp) {
+								return initiateAxiosCall(method, path, headers, data, axiosConfig);
+							}
+						} else {
+							reloadApplication();
+						}
 					}
 				} else {
-					const response = await refreshTokenPreRequest();
-					if (response) {
-						const idToken = response.idToken ? response.idToken : null;
-						const accessToken = response.accessToken ? response.accessToken : null;
-						const token = idToken ? jwtDecode(idToken) : null;
-						if (!Boolean(token)) {
-							reloadApplication();
-						} else {
-							const tokenExpTime = token.exp ? toDate(token.exp) : null;
-							if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
-								reloadApplication();
-							} else if (idToken && accessToken) {
-								myToken = idToken;
-								setLocalStorageItem('tokenId', JSON.stringify(idToken));
-								setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
-								const getCycleDetailResp = await getNextCycleDetails();
-								if (getCycleDetailResp) {
-									return initiateAxiosCall(method, path, headers, data, axiosConfig);
-								}
-							} else {
-								reloadApplication();
-							}
-						}
-					} else {
-						reloadApplication();
-					}
+					reloadApplication();
 				}
+				// } else {
+				// 	const response = await refreshTokenPreRequest();
+				// 	if (response) {
+				// 		const idToken = response.idToken ? response.idToken : null;
+				// 		const accessToken = response.accessToken ? response.accessToken : null;
+				// 		const token = idToken ? jwtDecode(idToken) : null;
+				// 		if (!Boolean(token)) {
+				// 			reloadApplication();
+				// 		} else {
+				// 			const tokenExpTime = token.exp ? toDate(token.exp) : null;
+				// 			if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
+				// 				reloadApplication();
+				// 			} else if (idToken && accessToken) {
+				// 				myToken = idToken;
+				// 				setLocalStorageItem('tokenId', JSON.stringify(idToken));
+				// 				setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
+				// 				const getCycleDetailResp = await getNextCycleDetails();
+				// 				if (getCycleDetailResp) {
+				// 					return initiateAxiosCall(method, path, headers, data, axiosConfig);
+				// 				}
+				// 			} else {
+				// 				reloadApplication();
+				// 			}
+				// 		}
+				// 	} else {
+				// 		reloadApplication();
+				// 	}
+				// }
 			} catch (error) {
 				console.debug(error);
 				store.dispatch(showIdleStatePopup(true));
@@ -312,18 +305,6 @@ const requestImage = (path, data, method, axiosConfig) => {
 		data,
 		...(axiosConfig || {}),
 	});
-};
-
-const getCryptoToken = () => {
-	let key = CryptoJS.enc.Utf8.parse('aB8978GGjkio02K4');
-	let iv = CryptoJS.enc.Utf8.parse('huI5K8o90Lhn4Jel');
-	let encryptedToken = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(new Date().toUTCString()), key, {
-		keySize: 128 / 8,
-		iv: iv,
-		mode: CryptoJS.mode.CBC,
-		padding: CryptoJS.pad.Pkcs7,
-	});
-	return encryptedToken;
 };
 
 export const requestFreeTrial = (path, data, method, axiosConfig) => {

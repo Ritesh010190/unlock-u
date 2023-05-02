@@ -16,6 +16,9 @@ import {
 	performanceAssessmentDetailedStatusReportAPI,
 	userListReportAPI,
 	updateUserForceLogoutAPI,
+	oneOnOneReportAPI,
+	recognitionReportAPI,
+	checkInReportAPI,
 	exportMyOkrReportAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
@@ -99,6 +102,20 @@ export const currentDashboardTab = (currentTab) => {
 	return {
 		type: actionTypes.CURRENT_DASHBOARD_TAB,
 		currentTab,
+	};
+};
+
+/**current dashboard tab For SO  */
+export const currentDashboardTabForSO = (currentTab) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO,
+		currentTab,
+	};
+};
+export const currentDashboardTabForSONotificationRedirection = (payload) => {
+	return {
+		type: actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION,
+		payload,
 	};
 };
 
@@ -369,6 +386,28 @@ export const userListReport = (data) => {
 	};
 };
 
+export const oneOnOneReport = (data) => {
+	return () => {
+		return oneOnOneReportAPI(data);
+	};
+};
+
+export const recognitionReport = (data) => {
+	return () => {
+		return recognitionReportAPI(data);
+	};
+};
+
+export const checkInReport = (data) => {
+	return () => {
+		return checkInReportAPI(data);
+	};
+};
+export const exportMyOkrReport = (data) => {
+	return () => {
+		return exportMyOkrReportAPI(data);
+	};
+};
 /**current dashboard tab  */
 export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
 	return {
@@ -385,8 +424,9 @@ export const updateUserForceLogout = (data) => {
 	};
 };
 
-export const exportMyOkrReport = (data) => {
-	return () => {
-		return exportMyOkrReportAPI(data);
+export const setNomineeDetailsForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
+		payload,
 	};
 };

@@ -208,17 +208,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	// }, [isPerformanceFormEdited]);
 	const handleClickOutside = (event: any) => {
-		console.log('handleClickOutside ==> Event ===> ', refObject, event.target, event.target.tagName);
-		console.log(
-			refObject.current &&
-				!refObject.current?.contains(event.target) &&
-				(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
-				// !openAssessmentForm?.open &&
-				// !openUserDrawer?.open &&
-				// !modalPerformanceProps.open &&
-				// !modalProps.open &&
-				isPerformanceFormEdited
-		);
 		if (
 			refObject.current &&
 			!refObject.current?.contains(event.target) &&
@@ -585,7 +574,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handlePerformNoTemplateClick = (e: any, details: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		console.log('handlePerformNoTemplateClick ===> ', details);
 	};
 	const handleCloseDialog = () => {
 		setAssessmentPreview({ open: false, details: null });
@@ -759,6 +747,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
 						handleAddPerformanceReviewBtnClick({}, false, performanceReviewFormType);
+						setPerformanceReviewFormType('Add');
+						setEditableDetails(null);
+						setSelectedTemplateDetails([]);
+						setSelectedCoreValueTemplateDetails([]);
+						// handleAddPerformanceReviewBtnClick({}, false, 'Add');
+						// handleClickPerformReview();
 					}
 					handleClickPerformReview();
 				} else {
@@ -819,7 +813,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					(item: any) => item.performanceRoleLinkedFormId
 				);
 				const requestPayload = {
-					cycleStatus: 0,
+					cycleStatus: cycleDetails?.status || 0,
 					performanceRoleLinkedFormIds: formIds || [],
 				};
 				const response: any = await dispatch(performanceCycleLinkedForm(requestPayload));
@@ -891,10 +885,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				if (ratingFormDetails && ratingFormDetails.length > 0) {
 					if (tabDefaultValue) {
 						// Core Values
-						setSelectedCoreValueTemplateDetails([...ratingFormDetails]);
+						let filterData = [...ratingFormDetails];
+						filterData = [...ratingFormDetails].filter((item: any) => item.performanceRoleId === 0);
+						setSelectedCoreValueTemplateDetails(filterData);
 					} else {
 						// Performance Review Roles
-						setSelectedTemplateDetails([...ratingFormDetails]);
+						let filterData = [...ratingFormDetails];
+						filterData = [...ratingFormDetails].filter((item: any) => item.performanceRoleId !== 0);
+						setSelectedTemplateDetails([...filterData]);
 					}
 				}
 				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));

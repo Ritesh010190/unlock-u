@@ -20,6 +20,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		t,
 		alignmentFilterData,
 		directReportFilter,
+		directReportStateChange,
 	} = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [organizations, setOrganizations] = useState<any>([]);
@@ -117,7 +118,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			setIsFilterApplied(false);
 			removeLocalStorageItem('backUrl');
 		}
-	}, [alignmentFilterData, cycleId]);
+	}, [alignmentFilterData, cycleId, directReportStateChange]);
 
 	/**
 	 * return request data based on filters selected

@@ -38,7 +38,11 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		alignmentMap,
 		alignedStatusData,
 	} = props;
-	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
+	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>({
+		...selectedContributorDetails,
+		startValue: 0,
+		targetValue: 0,
+	});
 	const [parentData, setParentData] = useState<any>({});
 	const loggedInUserDetail = getUserDetails();
 	const [modalProps, setModalProps] = useState<any>({
@@ -159,6 +163,9 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		}
 	};
 	const validateAddContributorForm = (formData: any) => {
+		let isPositiveFlow =
+			parseInt(objectiveKRDetails.krDetails.startValue || 0) < parseInt(objectiveKRDetails.krDetails.targetValue || 0);
+
 		if (formData.assignmentTypeId === Enums.TWO) {
 			if (!formData.objectiveName) {
 				setKRAttrDateError({
@@ -191,6 +198,18 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			});
 			return false;
 		}
+		if (formData.metricId > 0 && formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
+			formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
+			formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
+			if (formData.startValue === formData.targetValue) {
+				setKRAttrDateError({
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
+		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
 			formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
 			formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
@@ -203,6 +222,26 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				return false;
 			}
 		}
+		if (
+			(isPositiveFlow && formData.startValue > formData.targetValue) ||
+			(!isPositiveFlow && formData.startValue < formData.targetValue)
+		) {
+			if (isPositiveFlow) {
+				setKRAttrDateError({
+					error: t('startValueCannotBeGreater'),
+					helperText: t('startValueCannotBeGreater'),
+					type: 'targetValue',
+				});
+			} else {
+				setKRAttrDateError({
+					error: t('startValueCannotBeLesser'),
+					helperText: t('startValueCannotBeLesser'),
+					type: 'startValue',
+				});
+			}
+			return false;
+		}
+
 		return true;
 	};
 

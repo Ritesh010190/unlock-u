@@ -47,7 +47,13 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
-import { currentDashboardTab, updateRoute } from '../../action/common';
+import {
+	currentDashboardTab,
+	currentDashboardTabForSO,
+	currentDashboardTabForSONotificationRedirection,
+	setNomineeDetailsForRedirection,
+	updateRoute,
+} from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
@@ -370,10 +376,27 @@ export default function Notification(props) {
 	};
 
 	const handlePerformNotification = (item) => {
+		const { url } = item || {};
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const cycleId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const employeeId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const threeSixtyStatus = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		const nomineeForEmpId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+
 		handleReadNotification(item);
-		dispatch(currentDashboardTab(0));
+
+		if (threeSixtyStatus === 3) {
+			const payload = {
+				cycleId,
+				employeeId,
+				threeSixtyStatus,
+				nomineeForEmpId,
+			};
+			dispatch(setNomineeDetailsForRedirection(payload));
+		}
+		dispatch(currentDashboardTabForSO(false));
+		dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
 		dispatch(updateRoute(PERFORM));
-		// dispatch(currentDashboardTab(0));
 		history.push(PERFORM);
 	};
 	const handleRecognizeNotification = (item) => {
@@ -784,6 +807,7 @@ export default function Notification(props) {
 				setLocalStorageItem('highlightGoalKey', objId);
 				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();
+				dispatch(currentDashboardTabForSO(false));
 				dispatch(currentDashboardTab(0));
 				dispatch(updateRoute(HOME));
 				history.push(HOME);
@@ -932,6 +956,21 @@ export default function Notification(props) {
 						setOpenNotification(false);
 					}
 				}
+			} else if (item.url && item.url.includes('StrategicObjective')) {
+				const itemArray = item.url && item.url.split('/');
+				const soDetailsId = itemArray[1] ? itemArray[1].trim() : 0;
+				const timeFrameId = itemArray[2] ? itemArray[2].trim() : 0;
+				handleNotificationClose();
+				setLocalStorageItem('notificationRedirection', soDetailsId);
+				dispatch(
+					currentDashboardTabForSONotificationRedirection({
+						soDetailsId: soDetailsId || 0,
+						timeFrameId: timeFrameId || 0,
+					})
+				);
+				dispatch(currentDashboardTabForSO(true));
+				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 		} catch (err) {}
 	};

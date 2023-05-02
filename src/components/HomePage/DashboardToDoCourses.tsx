@@ -104,7 +104,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 											handleClick={(e) => handleViewCourse(e, course?.redirect_link)}
 											className='btn-link view-course-btn'
 											icon={<BackArrow />}
-											text={'View Course'}
+											text={t('viewCourse')}
 										/>
 										{/* <Typography variant='h6' className='in-lagging-text'>
 											<Box onClick={(e) => handleViewCourse(e, course.redirect_link)}>View Course</Box>

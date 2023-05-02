@@ -6,7 +6,7 @@ import { CancelIcon } from '../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 
 export default function AssignContributor(props) {
-	const { goal, onSelectedUser, removeUser, addKey, fieldLabel, isChipsHide } = props;
+	const { goal, onSelectedUser, removeUser, addKey, fieldLabel, isChipsHide, customClass } = props;
 	const { t } = useTranslation();
 	const [defaultFocus, setDefaultFocus] = useState(false);
 	useEffect(() => {
@@ -29,7 +29,7 @@ export default function AssignContributor(props) {
 				onSelectedUser={onSelectedUser}
 				{...props}
 				defaultFocus={defaultFocus}
-				customClass={'user-quick-search-type2'}
+				customClass={customClass || 'user-quick-search-type2'}
 				customId={'assign-contri-src'}
 				fetchCycleUsers={true}
 			/>

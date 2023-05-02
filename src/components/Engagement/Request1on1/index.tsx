@@ -547,13 +547,14 @@ export const Request1on1 = (props: any) => {
 			setBoxSelected(true);
 		}
 	};
-	const handleBackButtonOnClick = () => {
+	const handleBackButtonOnClick = (event: any) => {
 		if (isLaunchFormEdited) {
 			setModalProps({
 				open: true,
 				type: 'unSaveChange',
 				message: t('unSavedItemAlert'),
 				details: null,
+				event: event,
 			});
 		} else {
 			getOneOnOneListOnBackClick();
@@ -602,6 +603,7 @@ export const Request1on1 = (props: any) => {
 					momentDueDate: moment(new Date(rec?.dueDate)),
 					historyDate: rec?.dueDate,
 					history: rec.taskName,
+					historyAssignedBy: rec?.assignedBy,
 				};
 			});
 			let requestedToTasks =
@@ -614,6 +616,7 @@ export const Request1on1 = (props: any) => {
 					momentDueDate: moment(new Date(rec?.dueDate)),
 					historyDate: rec?.dueDate,
 					history: rec.taskName,
+					historyAssignedBy: rec?.assignedBy,
 				};
 			});
 
@@ -741,9 +744,11 @@ export const Request1on1 = (props: any) => {
 				// setIsLaunchFormEdited(false);
 				await setIsLaunchFormEdited(false);
 				const { target } = modalProps?.event || {};
-				const clonedNativeEvent = document.createEvent('HTMLEvents');
-				clonedNativeEvent.initEvent('click', true, false);
-				target.dispatchEvent(clonedNativeEvent);
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {
@@ -818,6 +823,7 @@ export const Request1on1 = (props: any) => {
 						goalTypeId: task?.goalTypeId || Enums.THREE,
 						taskType: task?.taskType || Enums.THREE,
 						isCompleted: task?.isCompleted || false,
+						assignedTo: task?.assignedTo || Enums.ZERO,
 					};
 					taskCreateRequests.push(newTask);
 				});
@@ -1519,7 +1525,7 @@ export const Request1on1 = (props: any) => {
 						!noShowAddIcon &&
 						!filterBoxData?.completed &&
 						!filterBoxData?.notCompleted ? (
-							<Box className={`no-records-area`}>
+							<Box className={`no-records-area request-no-record`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
 										<Box className='no-record-head'>

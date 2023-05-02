@@ -277,3 +277,16 @@
 		}
 	}
 }
+
+/** progress currency tooltip css start here**/
+.progress-currency-tooltip {
+	@include flex;
+	@include align-items(center);
+	svg {
+		width: 10px;
+		height: 10px;
+		path {
+			fill: $color-white;
+		}
+	}
+}

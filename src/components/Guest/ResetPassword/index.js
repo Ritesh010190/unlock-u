@@ -10,7 +10,12 @@ import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd, validatePassword } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/pages/login/login.scss';
-import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	removeLocalStorageItem,
+	setLocalStorageItem,
+} from '../../../services/StorageService';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { getDecryptString, getEncryptString } from '../../../config/utils';
@@ -29,7 +34,6 @@ export default function ResetPassword(props) {
 	let DecForgetPass = urlParams && urlParams.forgetPassword ? urlParams.forgetPassword : null;
 	const emailID = urlParams && urlParams.emailId ? urlParams.emailId : null;
 
-	let isResetLink = getLocalStorageItem('isResetLink');
 	if (DecForgetPass != null) {
 		DecForgetPass = true;
 	}
@@ -165,6 +169,7 @@ export default function ResetPassword(props) {
 					if (result.status === 200) {
 						setLoader(false);
 						enqueueSnackbar(result.data.messageList.message, { variant: 'success', autoHideDuration: 5000 });
+						removeLocalStorageItem('isResetLink');
 						window.location.href = window.location.href = host + '/custom-login';
 					}
 				})
@@ -220,7 +225,7 @@ export default function ResetPassword(props) {
 							<AnimatedIcon className='' width='404' type='image/svg+xml' alt='' imagePath={CatWalkImage} />
 						</div>
 					</div>
-					{isResetLink != 'false' && (
+					{getLocalStorageItem('isResetLink') && (
 						<div className='inner login-form-area'>
 							<div className='login-inner-wrapper reset-inner-form'>
 								<img src={Logo} className='logo' alt='' />
@@ -346,7 +351,7 @@ export default function ResetPassword(props) {
 							</div>
 						</div>
 					)}
-					{isResetLink == 'false' && (
+					{!getLocalStorageItem('isResetLink') && (
 						<div className='inner login-form-area'>
 							<div className='login-inner-wrapper reset-inner-form'>
 								<img src={Logo} className='logo' alt='' />
