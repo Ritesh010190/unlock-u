@@ -83,9 +83,20 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const [saveClicked, setSaveClicked] = useState<boolean>(false);
-	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(keyAttribute?.isGroupTarget || false);
-	console.log('ContributorList === isGroupTarget ===> ', keyAttribute?.isGroupTarget);
+	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
+		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false
+	);
 
+	useEffect(() => {
+		if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
+			console.log('ContributorList === isGroupTarget ===> ', keyAttribute?.isGroupTarget);
+			setIsGroupTarget(
+				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false
+			);
+		} else {
+			setIsGroupTarget(false);
+		}
+	}, [selectedMetricDetail, keyAttribute]);
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
@@ -423,20 +434,24 @@ export const ContributorList: React.FC<any> = (props) => {
 							<Box className='drawer-inner-content'>
 								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
-										<Box className='group-target-switch'>
-											<FormControlLabel
-												control={
-													<Switch
-														checked={isGroupTarget || false}
-														name='isGroupTarget'
-														inputProps={{ 'aria-label': 'controlled' }}
-														onClick={handleGroupTargetClick}
-													/>
-												}
-												label={t('groupTargetLabel')}
-												labelPlacement='end'
-											/>
-										</Box>
+										{selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE ? (
+											<Box className='group-target-switch'>
+												<FormControlLabel
+													control={
+														<Switch
+															checked={isGroupTarget || false}
+															name='isGroupTarget'
+															inputProps={{ 'aria-label': 'controlled' }}
+															onClick={handleGroupTargetClick}
+														/>
+													}
+													label={t('groupTargetLabel')}
+													labelPlacement='end'
+												/>
+											</Box>
+										) : (
+											<></>
+										)}
 										<Box className='target-assignment-msg'>
 											{/* <Typography variant='h5' className='under-assigned'>
 												{t('underAssigned')}

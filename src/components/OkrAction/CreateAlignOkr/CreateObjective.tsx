@@ -421,6 +421,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.isNewKey = false;
 					element.weightId = keyAttribute.weightId;
 					element.confidenceId = keyAttribute.confidenceId;
+					element.isGroupTarget = keyAttribute?.isGroupTarget || false;
 				}
 				if (resetContribtor === true) {
 					element.contributors = element.contributors.filter((item: any) => item.isKrOwner);
