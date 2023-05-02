@@ -1204,6 +1204,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	isKrAchievedKr={isKrAchievedKr}
 																	handlePraise={handlePraise}
 																	handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
+																	handleOpenImportDrawer={handleOpenImportDrawer}
 																/>
 															</Fragment>
 														)}

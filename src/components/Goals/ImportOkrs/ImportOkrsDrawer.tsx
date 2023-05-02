@@ -7,7 +7,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getUserDetails } from '../../../config/utils';
 
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
-	const { t, openImportDrawer, loader, handleImportDrawerClose, setTabValue, fromCreateImport } = props;
+	const { t, openImportDrawer, loader, isAnyDrawerOpened, setTabValue, fromCreateImport, appDrawerInfo } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
@@ -23,6 +23,15 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const [titleValue, setTitleValue] = useState<any>({ krCount: 0, OkrCount: 0 });
 	const userDetail: any = getUserDetails();
 
+	useEffect(() => {
+		if (openImportDrawer) {
+			isAnyDrawerOpened({
+				...appDrawerInfo,
+				isImportDrawerOpen: true,
+			});
+		}
+	}, [openImportDrawer]);
+	
 	const handleImportDrawerAction = (event: any, type: string) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			if (type === 'cancel') {
@@ -38,6 +47,10 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		} else {
 			handleImportLibraryDrawerClose({}, 'cancel');
 		}
+		isAnyDrawerOpened({
+			...appDrawerInfo,
+			isImportDrawerOpen: false,
+		});
 	};
 
 	const handleImportLibraryDrawerClose = async (data: any, type: string) => {

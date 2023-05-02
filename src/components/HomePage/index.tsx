@@ -280,7 +280,7 @@ const Home: React.FC<any> = (props: any) => {
 						{/* <Typography>We are happy to see you again.</Typography> */}
 					</Box>
 					<Box className='landing-subheader-right'>
-						<Box className='badge-list'>
+						{/* <Box className='badge-list'>
 							{badges && badges.length > 0 ? (
 								<>
 									{badges.map((item: any, index: number) => (
@@ -302,7 +302,7 @@ const Home: React.FC<any> = (props: any) => {
 									<Typography variant='h6'>{t('viewPraiseWall')}</Typography>
 								</Box>
 							</Box>
-						</Box>
+						</Box> */}
 					</Box>
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
