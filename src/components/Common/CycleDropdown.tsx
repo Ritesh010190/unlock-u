@@ -78,7 +78,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						? t('contributorCannot')
 						: parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
 						? `${t('futureCycle')}`
-						: `${t('currentCycle')}`
+						: ''
 				}
 				text={`${t('cycle')} : ${
 					selectedCycleDetails
