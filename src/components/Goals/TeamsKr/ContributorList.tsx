@@ -83,7 +83,8 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const [saveClicked, setSaveClicked] = useState<boolean>(false);
-	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(false);
+	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(keyAttribute?.isGroupTarget || false);
+	console.log('ContributorList === isGroupTarget ===> ', keyAttribute?.isGroupTarget);
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
