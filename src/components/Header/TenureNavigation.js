@@ -79,7 +79,7 @@ const TenureStepper = (props) => {
 						? t('futureCycle')
 						: props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID
 						? t('pastCycle')
-						: ''
+						: t('currentCycle')
 				}`}
 				text={stepper[activeStep] ? stepper[activeStep].label : ''}
 				variant='contained'
