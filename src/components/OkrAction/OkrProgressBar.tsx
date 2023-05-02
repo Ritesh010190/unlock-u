@@ -1371,7 +1371,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Typography variant='h6'>{t('progRestricted')}</Typography>
 				) : showTime || isScoreLocked ? (
 					<Typography className='kr-progress-action' variant='h6'>
-						Updated {getTime(okr.keyProgressTime)}
+						{getTime(okr.keyProgressTime)}
 					</Typography>
 				) : (
 					<Typography className='kr-progress-action' variant='h6'>
@@ -1664,7 +1664,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					time && (
 						<Typography className='kr-progress-action' variant='h6'>
-							Updated {getTime(time)}
+							{getTime(time)}
 						</Typography>
 					)
 				)}
@@ -1852,7 +1852,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 					{okr.goalProgressTime &&
 						props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID &&
-						okr.isAnyNonPendingOkr && <Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+						okr.isAnyNonPendingOkr && <Typography variant='h6'>{getTime(okr.goalProgressTime)}</Typography>}
 				</Box>
 			) : currentUser ||
 			  createKr ||
@@ -1957,7 +1957,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Box>
 							{okr.keyProgressTime && (
 								<Typography className='kr-progress-action' variant='h6'>
-									Updated {getTime(okr.keyProgressTime)}
+									{getTime(okr.keyProgressTime)}
 								</Typography>
 							)}
 						</Box>
