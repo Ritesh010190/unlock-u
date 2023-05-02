@@ -176,7 +176,7 @@ export const ThreeSixtyList = (props: any) => {
 		} = threeSixtyAssessmentList || {};
 
 		const diff = dueDate ? moment(new Date(formatDate(dueDate))).diff(new Date(formatDate(new Date())), 'days') : 0;
-		if (diff > 0) {
+		if (diff > 0 && diff <= 7) {
 			setDueDateDetails({
 				daysRemaining: diff,
 				dueDate: dueDate ? getMonthDateYear(dueDate) : null,
