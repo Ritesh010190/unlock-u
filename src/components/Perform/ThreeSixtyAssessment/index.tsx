@@ -176,7 +176,7 @@ export const ThreeSixtyList = (props: any) => {
 		} = threeSixtyAssessmentList || {};
 
 		const diff = dueDate ? moment(new Date(formatDate(dueDate))).diff(new Date(formatDate(new Date())), 'days') : 0;
-		if (diff > 0) {
+		if (diff > 0 && diff <= 7) {
 			setDueDateDetails({
 				daysRemaining: diff,
 				dueDate: dueDate ? getMonthDateYear(dueDate) : null,
@@ -415,31 +415,23 @@ export const ThreeSixtyList = (props: any) => {
 									)}
 									{dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
 										<Box className='days-remaining alert-with-due-text'>
-											{dueDateDetails?.daysRemaining <= 7 ? (
-												<Typography className='alert-text' variant='h6'>
-													{dueDateDetails?.daysRemaining !== 1 ? (
-														<>
-															<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
-														</>
-													) : null}
-												</Typography>
-											) : (
-												<></>
-											)}
+											<Typography className='alert-text' variant='h6'>
+												{dueDateDetails?.daysRemaining !== 1 ? (
+													<>
+														<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
+													</>
+												) : null}
+											</Typography>
 											<Typography className='due-date' variant='h6'>
 												{`Due Date: ${dueDateDetails?.dueDate}`}
 											</Typography>
-											{dueDateDetails?.daysRemaining <= 7 ? (
-												<Typography className='alert-text' variant='h6'>
-													{dueDateDetails?.daysRemaining === 1 ? (
-														<>
-															<AlertInfoIcon /> {'Last day to submit 360 assessment'}
-														</>
-													) : null}
-												</Typography>
-											) : (
-												<></>
-											)}
+											<Typography className='alert-text' variant='h6'>
+												{dueDateDetails?.daysRemaining === 1 ? (
+													<>
+														<AlertInfoIcon /> {'Last day to submit 360 assessment'}
+													</>
+												) : null}
+											</Typography>
 										</Box>
 									) : (
 										<></>
