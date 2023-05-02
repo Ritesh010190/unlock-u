@@ -160,7 +160,8 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								{headerTitle || ''}
 								{headerPostFix && (
 									<span id='assign-target-value'>
-										({headerPostFix.icon} {t('krTargetLabel')} {headerPostFix.value})
+										({headerPostFix.icon} {t('krTargetLabel')}{' '}
+										{`${headerPostFix?.krStartValue || 0} - ${headerPostFix.value}`})
 									</span>
 								)}
 							</Typography>

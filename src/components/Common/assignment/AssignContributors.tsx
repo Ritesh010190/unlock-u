@@ -218,6 +218,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
 				isActive: childData.isActive || 1,
+				isGroupTarget: childData?.isGroupTarget || false,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -559,12 +560,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				selectedMetric: selectedMetricDetail,
 				isKrOwner: selectedTeam.isKrOwner,
 				isActive: selectedTeam.isActive,
+				isGroupTarget: selectedTeam?.isGroupTarget || false,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
-		console.log(updateContributors);
+		console.log('onSaveTeamContributorsDetailClick ==> ', updateContributors);
 		onSaveContributorDetails(updateContributors, 'team');
 	};
 
@@ -618,11 +620,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: selectedTeam.krAssignerMessage,
 				isKrOwner: selectedTeam.isKrOwner,
 				isActive: selectedTeam.isActive,
+				isGroupTarget: selectedTeam?.isGroupTarget || false,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
+		console.log('onSaveIndividualContributorsDetailClick ==> ', updateContributors);
 		onSaveContributorDetails(updateContributors, 'individual');
 	};
 
