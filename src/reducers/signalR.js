@@ -18,6 +18,7 @@ const INITIAL_STATE = {
 		isOKREdit: false,
 		isNewKRAdded: false,
 		isFilterApplied: false,
+		isImportDrawerOpen: false,
 	},
 };
 
@@ -30,6 +31,12 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SIGNALR_UPDATE_PROGRESS:
 			if (Object.values(state.appDrawerInfo).some((key) => key === true)) {
+				if (state.appDrawerInfo.isNewObjectiveFormOpened === true && state.appDrawerInfo.isImportDrawerOpen === true) {
+					return {
+						...state,
+						updateProgress: action.payload,
+					};
+				}
 				return {
 					...state,
 					showRefreshOptionSnackBar: true,
