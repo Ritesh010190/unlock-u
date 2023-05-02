@@ -958,10 +958,17 @@ export const AssignContributors: React.FC<any> = (props) => {
 		setIsListEnabled(false);
 	};
 	const closeIndividualContributor = (updateContributors: any) => {
+		const isGroupTargetDetails =
+			updateContributors && updateContributors.length
+				? [...updateContributors].find((item: any) => item?.isGroupTarget)
+				: null;
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
 		setAddContributorOpen(false);
 		updateKeyAttrDetail('contributors', updateContributors);
+		if (isGroupTargetDetails && isGroupTargetDetails?.isGroupTarget) {
+			updateKeyAttrDetail('isGroupTarget', isGroupTargetDetails?.isGroupTarget);
+		}
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
 		enqueueSnackbar(t('contributorsAddedMsg'), {
@@ -970,9 +977,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 		});
 	};
 	const closeTeamContributor = (updateContributors: any) => {
+		const isGroupTargetDetails =
+			updateContributors && updateContributors.length
+				? [...updateContributors].find((item: any) => item?.isGroupTarget)
+				: null;
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
 		updateKeyAttrDetail('contributors', updateContributors);
+		if (isGroupTargetDetails && isGroupTargetDetails?.isGroupTarget) {
+			updateKeyAttrDetail('isGroupTarget', isGroupTargetDetails?.isGroupTarget);
+		}
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
 		enqueueSnackbar(t('contributorsAddedMsg'), {
