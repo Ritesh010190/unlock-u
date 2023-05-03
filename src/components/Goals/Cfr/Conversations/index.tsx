@@ -234,10 +234,12 @@ export const Conversations: React.FC<any> = (props) => {
 				}, 5000);
 			}
 			setEditedConversation({});
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			if (!editedConversation.conversationId) {
+                enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+                    variant: 'success',
+                    autoHideDuration: 5000,
+                });
+            }
 			getConversation();
 			hideAddEditor();
 			setDisableBtn(false);

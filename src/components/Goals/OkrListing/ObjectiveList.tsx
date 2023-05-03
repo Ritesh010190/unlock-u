@@ -51,6 +51,8 @@ import AddNewKr from '../../Common/AddNewKr';
 import { KrConfidencePopper } from '../../Common/KrConfidencePopper';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import Confetti from 'react-confetti';
+import { useDispatch, useSelector } from 'react-redux';
+import { removeAiEditKr, updateAiEditKr } from '../../../action/OkrAi';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -122,6 +124,81 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
+
+	const { newKrInOkr, removedKrInOkr } = useSelector((state: any) => state.commonReducer);
+	const dispatch = useDispatch();
+	useEffect(() => {
+		if (newKrInOkr !== null && newKrInOkr.objectiveId === okr.goalObjectiveId) {
+			let myGoalsDetailsList = Object.assign([], newKeyList);
+			let krLength = myGoalsDetailsList.length;
+			let finalKrList = [];
+			myGoalsDetailsList.forEach((element: any, index: number) => {
+				if (index < krLength - 1) {
+					finalKrList.push(element);
+				}
+			});
+			const contData = {
+				employeeId: userDetail.employeeId,
+				assignmentTypeId: 2,
+				isExternal: false,
+				objectiveName: okr.objectiveName,
+				fullName: userDetail.fullName,
+				firstName: userDetail.firstName,
+				lastName: userDetail.lastName,
+				emailId: userDetail.emailId,
+				designation: userDetail.designation,
+				keyResult: '',
+				krStatusId: Enums.TWO,
+				krStatusName: t('acceptedOkr'),
+				isSelfCreation: false,
+				score: 0,
+				startDate: okr.startDate,
+				dueDate: okr.dueDate,
+				startValue: Enums.ZERO,
+				targetValue: Enums.ZERO,
+				krAssignerMessage: '',
+				imagePath: userDetail.imagePath,
+				goalStatusId: 2,
+				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+				year: props.userSelectedCycle?.year,
+				teamId: okr.teamId,
+				teamName: okr.teamName,
+				backGroundColorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.backGroundColorCode : '',
+				colorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.colorCode : '',
+				isTeamSelected: false,
+				selectedMetric: {},
+				isKrOwner: true,
+				checkEdited: true,
+				goalId: okr.goalObjectiveId,
+			};
+			finalKrList.push({
+				...keyDetailObject,
+				id: createUUID(),
+				dueDate: okr.dueDate,
+				startDate: okr.startDate,
+				isNewKey: false,
+				owner: userDetail?.employeeId,
+				keyDescription: newKrInOkr.krName,
+				contributors: [contData],
+			});
+			finalKrList.push(myGoalsDetailsList[krLength - 1]);
+			setNewKeyList(finalKrList);
+			dispatch(updateAiEditKr(null));
+		}
+	}, [newKrInOkr]);
+
+	useEffect(() => {
+		if (removedKrInOkr !== null && removedKrInOkr.objectiveId === okr.goalObjectiveId) {
+			console.log('removedKrInOkr', removedKrInOkr);
+			let myGoalsDetailsList = Object.assign([], newKeyList);
+			const index = myGoalsDetailsList.findIndex((ele: any) => ele.keyDescription === removedKrInOkr.keyResult);
+			if(index > -1) {
+				myGoalsDetailsList.splice(index, 1);
+			}
+			setNewKeyList(myGoalsDetailsList);
+			dispatch(removeAiEditKr(null));
+		}
+	}, [removedKrInOkr]);
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
@@ -1018,6 +1095,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												icon={<GenerateOKRColorIcon />}
 												title={t('generateOKRs')}
 												className={'generate-okr-btn'}
+												handleClick={() => {
+													props.handleOpenImportDrawer({});
+												}}
 											/>
 										) : (
 											<></>
@@ -1736,7 +1816,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																krIndex={krIndex}
 																type={okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ? 3 : 2}
 																canUpdateConfidence={
-																	!currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && !listOkrResult.isScoreLocked
+																	!currentUser &&
+																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
+																	!listOkrResult.isScoreLocked
 																}
 																currentUser={currentUser}
 																handleOpenWeeklyTrend={(event: any) =>
@@ -1853,7 +1935,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{checkIfOkrList() && !isCollaboratorOkr(okr) && !props.readOnlyView && (
+								 {checkIfOkrList() && !isCollaboratorOkr(okr) && ((checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr))) && !props.readOnlyView && (
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'

@@ -51,7 +51,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 									fullWidth
 									multiline
 									maxRows={3}
-									value={advanceSearchData.userInput}
+									value={advanceSearchData?.userInput}
 									onChange={(e: any) => {
 										e.preventDefault();
 										updateSearch('userInput', e.target.value)
@@ -77,14 +77,14 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								/>
 								<Collapse in={collapse} className='toggle-wrap-field '>
 									<Box className='drawer-input-field drawer-input-field-col4'>
-										{advanceSearchData.isSoVisible && <Box className='field-col2 helperText-bottom'>
+										{advanceSearchData?.isSoVisible && <Box className='field-col2 helperText-bottom'>
 											<FormLabel id='set-a-duration' component='legend'>
 												<StrategicObjIcon />
 												{t('strategicObjLabel')}
 											</FormLabel>
-											<SODropdown {...props} soDetails={advanceSearchData.soDetails} selectedSo={advanceSearchData.selectedSo} setSoItem={setSoItem}/>
+											<SODropdown {...props} soDetails={advanceSearchData?.soDetails} selectedSo={advanceSearchData.selectedSo} setSoItem={setSoItem}/>
 										</Box>}
-										<Tooltip arrow title={advanceSearchData.designation || ''}>
+										<Tooltip arrow title={advanceSearchData?.designation || ''}>
 											<TextField
 												id='firstName'
 												className='field-col2 helperText-bottom'
@@ -95,7 +95,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 													</>
 												}
 												placeholder={t('designationText')}
-												value={advanceSearchData.designation}
+												value={advanceSearchData?.designation}
 												name={t('designationText')}
 												//error={''}
 												// helperText={
@@ -113,7 +113,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												InputProps={{ 'aria-label': t('designationText'), disableUnderline: true }}
 											/>
 										</Tooltip>
-										<Tooltip arrow title={advanceSearchData.department || ''}>
+										<Tooltip arrow title={advanceSearchData?.department || ''}>
 											<TextField
 												id='firstName'
 												className='field-col2 helperText-bottom'
@@ -124,7 +124,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 													</>
 												}
 												placeholder={t('departmentLabel')}
-												value={advanceSearchData.department}
+												value={advanceSearchData?.department}
 												name={t('departmentLabel')}
 												//error={''}
 												// helperText={
@@ -142,7 +142,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												InputProps={{ 'aria-label': t('departmentLabel'), disableUnderline: true }}
 											/>
 										</Tooltip>
-										<Tooltip arrow title={advanceSearchData.industry || ''}>
+										<Tooltip arrow title={advanceSearchData?.industry || ''}>
 											<TextField
 												id='firstName'
 												className='field-col2 helperText-bottom'
@@ -153,7 +153,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 													</>
 												}
 												placeholder={t('industryLabel')}
-												value={advanceSearchData.industry}
+												value={advanceSearchData?.industry}
 												name={t('industryLabel')}
 												//error={''}
 												// helperText={
