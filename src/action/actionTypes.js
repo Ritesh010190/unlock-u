@@ -610,4 +610,6 @@ export const OPEN_SO_CREATE_DRAWER = 'OPEN_SO_CREATE_DRAWER';
 //*Ai
 export const UPDATE_AI_KR = 'UPDATE_AI_KR';
 export const REMOVE_AI_KR = 'REMOVE_AI_KR';
+export const UPDATE_AI_EDIT_KR = 'UPDATE_AI_EDIT_KR';
+export const REMOVE_AI_EDIT_KR = 'REMOVE_AI_EDIT_KR';
 

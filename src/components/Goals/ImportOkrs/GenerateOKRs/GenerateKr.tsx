@@ -12,7 +12,9 @@ import {
 	aiListKeyResult,
 	generateMoreKrData,
 	getAiFilter,
+	removeAiEditKr,
 	removeAiKr,
+	updateAiEditKr,
 	updateAiKr,
 } from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
@@ -131,7 +133,8 @@ export const GenerateKr: React.FC<any> = (props) => {
 		if (!aiObjective.goalObjectiveId) {
 			dispatch(updateAiKr(data));
 		} else {
-			const response: any = await dispatch(aiAddKeyResult(data));
+			dispatch(updateAiEditKr({ ...data, goalObjectiveId: aiObjective.goalObjectiveId }));
+			/*const response: any = await dispatch(aiAddKeyResult(data));
 			if (Boolean(response) && response.data.status === 200) {
 				setKrIdMappingMapping({
 					...krIdMapping,
@@ -139,16 +142,16 @@ export const GenerateKr: React.FC<any> = (props) => {
 				});
 			} else {
 				setIsListApiPending(false);
-			}
+			}*/
 		}
 	};
 
 	const removeKeyResult = async (apiData: any) => {
-		let deleteDataId = krIdMapping[apiData.krId];
 		if (!aiObjective.goalObjectiveId) {
 			dispatch(removeAiKr(apiData));
-		} else if (deleteDataId) {
-			const userDetail: any = getUserDetails();
+		} else {
+			dispatch(removeAiEditKr({ ...apiData, objectiveId: aiObjective.goalObjectiveId }));
+			/*const userDetail: any = getUserDetails();
 			const { employeeId } = userDetail;
 			const data = `employeeId=${employeeId}&goalKeyId=${deleteDataId}&isDeleteFromAI=true`;
 			const response = await props.deleteContributor(data);
@@ -158,7 +161,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 				setKrIdMappingMapping(aiObjList);
 			} else {
 				setIsListApiPending(false);
-			}
+			}*/
 		}
 	};
 	return (

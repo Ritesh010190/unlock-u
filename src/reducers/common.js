@@ -43,8 +43,10 @@ const INITIAL_STATE = {
 	currentOrgTab: null,
 	dashboardCurrentTabForSO: false,
 	dashboardCurrentTabForSORedirectionSoDetailsId: null,
-	newKr:null,
-	removedKr:null,
+	newKr: null,
+	removedKr: null,
+	newKrInOkr: null,
+	removedKrInOkr: null,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -205,9 +207,13 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION:
 			return { ...state, dashboardCurrentTabForSORedirectionSoDetailsId: action.payload };
 		case actionTypes.UPDATE_AI_KR:
-			return { ...state, newKr: action.payload };			
+			return { ...state, newKr: action.payload };
 		case actionTypes.REMOVE_AI_KR:
 			return { ...state, removedKr: action.payload };
+		case actionTypes.UPDATE_AI_EDIT_KR:
+			return { ...state, newKrInOkr: action.payload };
+		case actionTypes.REMOVE_AI_EDIT_KR:
+			return { ...state, removedKrInOkr: action.payload };
 		default:
 			return { ...state };
 	}

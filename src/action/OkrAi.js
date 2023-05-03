@@ -61,3 +61,13 @@ export const removeAiKr = (payload) => ({
 	type: actionTypes.REMOVE_AI_KR,
 	payload,
 });
+
+export const updateAiEditKr = (payload) => ({
+	type: actionTypes.UPDATE_AI_EDIT_KR,
+	payload,
+});
+
+export const removeAiEditKr = (payload) => ({
+	type: actionTypes.REMOVE_AI_EDIT_KR,
+	payload,
+});

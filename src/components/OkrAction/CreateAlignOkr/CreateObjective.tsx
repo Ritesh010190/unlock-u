@@ -102,7 +102,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const dispatch = useDispatch();
 	useEffect(() => {
-		console.log(newKr);
 		if (newKr !== null) {
 			const { myGoalsDetails } = objectiveDetail;
 			let myGoalsDetailsList = Object.assign([], myGoalsDetails);
