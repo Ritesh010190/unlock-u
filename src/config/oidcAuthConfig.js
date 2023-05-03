@@ -60,7 +60,7 @@ export const oidcConfigData = () => {
 			redirect_uri: `${window.location.origin}/secretlogin`,
 			silent_redirect_uri: `${window.location.origin}/secretlogin`,
 			scope: process.env.REACT_APP_SSO_SCOPE,
-			authority: process.env.REACT_APP_AUTHORITY_INNOVANT, // https://accounts.google.com/o/oauth2/auth,
+			authority: process.env.REACT_APP_AUTHORITY_INNOVANT, // https://accounts.google.com,
 			client_secret: process.env.REACT_APP_SECRET_KEY_INNOVANT,
 			post_logout_redirect_uri: `${window.location.origin}/logout`,
 		};
