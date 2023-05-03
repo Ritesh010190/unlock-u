@@ -460,6 +460,7 @@ export const GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST = `${OkrManagement
 export const GET_RECOMMENDATION_FILTER = `${OkrManagement}/MyGoals/recommendationFilter`;
 export const AI_OKR_LIST = `${OkrManagement}/Recommendation/objectiverecommendation`;
 export const GENERATE_MORE_OKR = `${OkrManagement}/Recommendation/GenerateMoreOkr`;
+export const GENERATE_MORE_KR = `${OkrManagement}/Recommendation/GenerateMorekr`;
 export const AI_ADD_OBJECTIVE = `${OkrManagement}/MyGoals/addobjective`;
 export const AI_ADD_KEYRESULT = `${OkrManagement}/MyGoals/addkeyresult`;
 export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendation`;

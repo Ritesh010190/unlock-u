@@ -69,7 +69,7 @@ export const CreateComment = (props: any) => {
 	const getComments = async (pageIndex = 1, pageSize = 10) => {
 		setEditEditId(0);
 		const response: any = await dispatch(
-			getCommentsList(`moduleDetailsId=${props.recognitionId}&pageIndex=${pageIndex}&pageSize=${pageSize}`)
+			getCommentsList(`moduleDetailsId=${props.recognitionId}&pageIndex=${pageIndex}&pageSize=${pageSize}&moduleId=1`)
 		);
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo);
