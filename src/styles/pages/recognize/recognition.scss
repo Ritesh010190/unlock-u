@@ -550,7 +550,41 @@
 										margin: 5px 0 15px;
 										@include flex;
 										@include justify-content(space-between);
-										.recog-comment-btm-left,
+										.recog-comment-btm-left {
+											margin-left: 40px;
+											.MuiButton-root {
+												padding: 0;
+												margin: 0 10px;
+												position: relative;
+												font-size: $font-size-h6;
+												color: $color-primary1;
+												font-weight: $font-weight-bold;
+												&.like-btn {
+													margin-left: 25px;
+													.like-animation-img {
+														position: absolute;
+														bottom: -5px;
+														left: -10px;
+													}
+													&:after {
+														margin-right: -12px;
+														position: absolute;
+														right: 0;
+														content: '';
+														width: 3px;
+														height: 3px;
+														background: rgba($color-secondary1, 0.5);
+														border-radius: 100%;
+													}
+												}
+												&:hover {
+													background: transparent;
+												}
+												.MuiTouchRipple-root {
+													display: none;
+												}
+											}
+										}
 										.recog-comment-btm-right {
 											> .MuiList-root {
 												@include flex;
@@ -578,21 +612,6 @@
 														margin: 0 0 0 10px;
 														&:after {
 															display: none;
-														}
-													}
-												}
-											}
-										}
-										.recog-comment-btm-left {
-											margin-left: 40px;
-											> .MuiList-root {
-												> .MuiListItem-root {
-													margin-left: 25px;
-													> .MuiListItemText-root {
-														> .MuiTypography-body1 {
-															cursor: pointer;
-															color: $color-primary1;
-															font-weight: $font-weight-bold;
 														}
 													}
 												}

@@ -9,6 +9,7 @@ import {
 	ListItemText,
 	Switch,
 	Typography,
+	ListItemIcon,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -29,6 +30,8 @@ import { useSnackbar } from 'notistack';
 import { CreateCommentForm } from './CreateCommentForm';
 import AlertDialog from '../../Common/Dialog';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import LikeImg from '../../../images/Like.svg';
 
 export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -293,20 +296,25 @@ export const CreateComment = (props: any) => {
 							</Box>
 							<Box className='recog-comment-btm'>
 								<Box className='recog-comment-btm-left'>
-									<List disablePadding>
-										<ListItem>
-											<ListItemText primary={t('likeLevel')} />
-										</ListItem>
-
-										<ListItem>
-											<ListItemText primary={t('Reply')} />
-										</ListItem>
-									</List>
+									<OKRButton
+										className='like-btn btn-anim'
+										icon={
+											<AnimatedIcon
+												className='like-animation-img'
+												width='60'
+												type='image/svg+xml'
+												alt='No user'
+												imagePath={LikeImg}
+											/>
+										}
+										text={t('likeLevel')}
+									/>
+									<OKRButton className='reply-btn' text={t('reply')} />
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
 										<ListItem>
-											<ListItemText primary={`6 ${t('Liked')}`} />
+											<ListItemText primary={`6 ${t('likedLevel')}`} />
 										</ListItem>
 
 										<ListItem>
@@ -405,20 +413,25 @@ export const CreateComment = (props: any) => {
 									</Box>
 									<Box className='recog-comment-btm'>
 										<Box className='recog-comment-btm-left'>
-											<List disablePadding>
-												<ListItem>
-													<ListItemText primary={t('likeLevel')} />
-												</ListItem>
-
-												<ListItem>
-													<ListItemText primary={t('Reply')} />
-												</ListItem>
-											</List>
+											<OKRButton
+												className='like-btn btn-anim'
+												icon={
+													<AnimatedIcon
+														className='like-animation-img'
+														width='60'
+														type='image/svg+xml'
+														alt='No user'
+														imagePath={LikeImg}
+													/>
+												}
+												text={t('likeLevel')}
+											/>
+											<OKRButton className='reply-btn' text={t('reply')} />
 										</Box>
 										<Box className='recog-comment-btm-right'>
 											<List disablePadding>
 												<ListItem>
-													<ListItemText primary={`6 ${t('Liked')}`} />
+													<ListItemText primary={`6 ${t('likedLevel')}`} />
 												</ListItem>
 											</List>
 										</Box>
