@@ -291,7 +291,7 @@
 .course-list {
 	margin-top: 15px;
 	.view-course-btn {
-		margin-top: 5px;
+		//margin-top: 5px;
 		height: auto;
 		font-size: $font-size-h6;
 		font-weight: $font-weight-bold;
@@ -324,7 +324,7 @@
 		@include flex-direction(column);
 		.courses-status {
 			//@include flex;
-			margin-top: 5px;
+			//margin-top: 5px;
 			h6 {
 				margin-right: 20px;
 				@include flex;
@@ -425,7 +425,7 @@
 	// }
 	.slick-arrow {
 		position: absolute;
-		right: 110px;
+		right: 114px;
 		width: 18px;
 		height: 18px;
 		@include border-radius(100%);
@@ -559,9 +559,9 @@
 		.slick-dots {
 			height: auto;
 			bottom: auto;
-			top: -34px;
+			top: -35px;
 			width: auto;
-			right: 135px;
+			right: 139px;
 			li {
 				position: relative;
 				display: none;
@@ -607,12 +607,22 @@
 	@include align-items(center);
 	@include justify-content(space-between);
 	margin-bottom: 12px;
+	.btn-link-type1 {
+		svg {
+			width: 10px;
+			height: 10px;
+			path {
+				stroke: $color-primary1;
+			}
+		}
+	}
 }
 /**dashboard task widget css start here**/
 .dashboard-task-widget {
 	height: 100%;
 	position: relative;
 	//padding-bottom: 50px !important;
+
 	> h6 {
 		//text-transform: uppercase;
 		margin-bottom: 8px;
@@ -680,7 +690,7 @@
 			@include flex;
 			@include align-items(center);
 			@include justify-content(center);
-			height: 80%;
+			height: 88%;
 		}
 	}
 	.no-todo-task {

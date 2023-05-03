@@ -8,6 +8,7 @@ import noRecordImg from '../../images/no-found-notes.svg';
 import { getMonthDateYear } from '../../config/utils';
 import { globalTaskDrawer } from '../../action/common';
 import { useDispatch } from 'react-redux';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 
 export const TaskWidget: React.FC<any> = (props: any) => {
 	const { globalTaskData, globalTaskLoading, toDoTaskCount, handleCompleteTask } = props;
@@ -28,12 +29,23 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 				</Typography>
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<OKRButton
-						className='btn-link-type1 '
+						className='btn-link-type1'
 						text={`${t('All Tasks')} (${toDoTaskCount})`}
 						handleClick={handleClick}
 					/>
 				) : (
-					<></>
+					<>
+						{globalTaskLoading ? (
+							<></>
+						) : (
+							<OKRButton
+								className='btn-link-type1'
+								text={`${t('createTask')}`}
+								handleClick={handleClickCreate}
+								icon={<AddIconSvg />}
+							/>
+						)}
+					</>
 				)}
 			</Box>
 
@@ -99,7 +111,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 								<Box className='no-task-img'>
 									<AnimatedIcon
 										className='no-record-img'
-										width={'92'}
+										width={'130'}
 										type='image/svg+xml'
 										alt={'No Task'}
 										imagePath={noRecordImg}

@@ -29,7 +29,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const [myProgress, setMyProgress] = React.useState<any>({});
 	const [fourWeeksDetails, setFourWeeksDetails] = React.useState<any>({});
 	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
-	const { organisationCycleId, year } = getCurrentQuarterAndYear();
+	const { organisationCycleId, year, quarterSymbol } = getCurrentQuarterAndYear();
 
 	useEffect(() => {
 		if (cycleId && cycleEndDate && cycleStartDate) {
@@ -67,7 +67,9 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 		<>
 			<Box className='my-progress-left' onClick={(e) => handleCardClick(e, 'myOkrs')}>
 				<Box className='col'>
-					<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+					<Typography variant='h6'>
+						{t('myProgressLabel')} ({quarterSymbol}, {year})
+					</Typography>
 					<ReportsGaugeChart
 						isOrgReport={true}
 						progress={okrData?.avgScore}

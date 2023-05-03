@@ -91,14 +91,32 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
+	const handleNavigateToUnlockU = () => {
+		let username = unlockEncryptString(tenantData.userEmail);
+		if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
+			username = unlockEncryptString(userDetail?.emailId);
+		}
+		const company_identifier = unlockEncryptString(tenantData.tenantId);
+		const static_token = unlockEncryptString(UNLOCKUTOKEN);
+		const app_name = unlockEncryptString(UNLOCKAPPNAME);
 
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
+		const params: any = [];
+
+		params['requestParams'] = payloadToSend;
+		openPost(LEARNINGU, params);
+	};
 	return (
 		<>
 			<Box className='recommended-head'>
 				<Typography variant='h6'>{t('recommendedCourses')}</Typography>
 				<Box className='recommended-head-right'>
 					<span className='dot-sep'></span>
-					<OKRButton className='btn-link-type1 ' text={`${t('All academies')} `} />
+					<OKRButton
+						className='btn-link-type1 '
+						text={`${t('All academies')} `}
+						handleClick={handleNavigateToUnlockU}
+					/>
 				</Box>
 			</Box>
 			{recommendedCourses && recommendedCourses.length > 0 && (
