@@ -1328,6 +1328,24 @@ body {
 			}
 		}
 	}
+	.group-target-details {
+		padding: 12px 14px 0 14px;
+		.group-target-info {
+			@include flex;
+			@include justify-content(space-between);
+		}
+		.group-target-switch {
+			padding: 0px 15px 10px 15px;
+			.MuiSwitch-root {
+				margin-right: 5px;
+			}
+			.MuiTypography-root {
+				font-size: $font-size-h6;
+				color: $color-secondary1;
+				font-weight: $font-weight-bold;
+			}
+		}
+	}
 }
 .users-wrapper {
 	.user-head-action {

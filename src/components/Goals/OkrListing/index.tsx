@@ -93,7 +93,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		getPermissionResult,
 		readOnlyView,
 		isFutureCycle = true,
-		isPastCycle
+		isPastCycle,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
@@ -1113,7 +1113,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const handleOpenImportDrawer = (event: any, fromCreate = false) => {
 		setOpenImportDrawer(true);
-		setFromCreateImport(fromCreate)
+		setFromCreateImport(fromCreate);
 	};
 	const handleOpenGenerateKrDrawer = (event: any) => {
 		setOpenGenerateKrDrawer(true);
@@ -2217,20 +2217,23 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && (isFutureCycle === true || isPastCycle) && !currentUser && !dashboardCurrentTabForSO && (
-				<>
-					<Box className='back-to-main cycle-back'>
-						<Typography variant='body2'>
-							<Link id='back-btn' onClick={handleBackBtn}>
-								<BackArrow />
-								{t('back')}
-							</Link>
+			{props.userSelectedCycle.label &&
+				(isFutureCycle === true || isPastCycle) &&
+				!currentUser &&
+				!dashboardCurrentTabForSO && (
+					<>
+						<Box className='back-to-main cycle-back'>
+							<Typography variant='body2'>
+								<Link id='back-btn' onClick={handleBackBtn}>
+									<BackArrow />
+									{t('back')}
+								</Link>
 
-							{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
-						</Typography>
-					</Box>
-				</>
-			)}
+								{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
+							</Typography>
+						</Box>
+					</>
+				)}
 
 			{!currentUser && currentRoute !== '/team-view' && (
 				<Box
@@ -2513,9 +2516,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					setLoader={props.setLoader}
 					setTabValue={setTabValue}
 					t={t}
-					handleImportDrawerClose={(event: any, type: string) => {
-
-					}}
+					handleImportDrawerClose={(event: any, type: string) => {}}
 					fromCreateImport={fromCreateImport}
 				/>
 			)}
