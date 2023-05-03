@@ -23,7 +23,7 @@ export const EmployeeSearch = (props: any) => {
 
 	const getTeamData = (data: any) => {
 		return dispatch(recognitionSearchWithTeam(data));
-	}
+	};
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
 			const resp = await props.searchCustomEmployee(value, 1, 6);
@@ -34,10 +34,10 @@ export const EmployeeSearch = (props: any) => {
 					list.map((userData: any) => {
 						return {
 							...userData,
-							label:userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
+							label: userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
 							value: userData.teamId ? userData.teamId : userData.employeeId,
-							secondaryText: userData.teamId ? 'Leader Name: '+userData.leaderName : userData.emailId ,
-							imagePath:userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
+							secondaryText: userData.teamId ? 'Leader Name: ' + userData.leaderName : userData.emailId,
+							imagePath: userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
 							emailId: userData.emailId,
 							classList: userData.teamId ? 'user-team-chip' : '',
 						};
@@ -76,7 +76,9 @@ export const EmployeeSearch = (props: any) => {
 				isSingleSelection={false}
 				closeMenuOnSelect={true}
 				labelTemplate={'avatarLabel'}
-				selectClassName={ `select-search-dropdown select-search-icon ${props.selectedUser.length === 0 && props.focussed ? 'error' : ''}`}
+				selectClassName={`select-search-dropdown select-search-icon ${
+					props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+				}`}
 				selectClassNamePrefix={'react-select'}
 				error={(formErrors['receiver'] && formErrors['receiver']) || ''}
 				helperText={
@@ -91,7 +93,8 @@ export const EmployeeSearch = (props: any) => {
 				onInputFocus={onInputFocus}
 				disabled={props.disabled}
 				performSearch={getTeamData}
-
+				hideLoggedIn={true}
+				loggedInUserIds={[userDetail.employeeId]}
 			/>
 		</>
 	);
