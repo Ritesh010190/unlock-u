@@ -234,12 +234,19 @@ export const AssessmentQuestion = (props: any) => {
 							{t('selfAssessment')} {props.showManagerEvaluation && t('vsManager')}
 						</Typography>
 					)}
-					{performanceAlert?.isSelfAssessmentAlert ? (
+					{!props.fromTeamAssessment && performanceAlert?.isSelfAssessmentAlert ? (
 						<Typography className='alert-text' variant='h6'>
 							{performanceAlert.selfRemainingDaysMessage && (
 								<>
-									<AlertInfoIcon /> {performanceAlert.selfRemainingDaysMessage
-}
+									<AlertInfoIcon /> {performanceAlert.selfRemainingDaysMessage}
+								</>
+							)}
+						</Typography>
+					) : props.fromTeamAssessment && performanceAlert?.isManagerAssessmentAlert ? (
+						<Typography className='alert-text' variant='h6'>
+							{performanceAlert.managerRemainingDaysMessage && (
+								<>
+									<AlertInfoIcon /> {performanceAlert.managerRemainingDaysMessage}
 								</>
 							)}
 						</Typography>
@@ -304,7 +311,7 @@ export const AssessmentQuestion = (props: any) => {
 																</Typography>
 															)} */}
 														</Box>
-														{user.employeeId !== loggedInUserDetail.employeeId && !props.isFinalRating ? (
+														{user?.employeeId !== loggedInUserDetail.employeeId && !props.isFinalRating ? (
 															<OKRButton
 																className='cancel-btn'
 																icon={<CancelIcon />}
