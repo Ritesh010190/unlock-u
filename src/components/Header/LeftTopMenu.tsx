@@ -414,6 +414,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							handleClick={(e) => {
 								handleMenuClick(e, 1, RECOGNIZE);
 							}}
+							className={`${props.currentRoute === RECOGNIZE ? 'active' : ''}`}
 						/>
 					</ListItem>
 				) : (

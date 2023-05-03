@@ -262,11 +262,11 @@ export const AddTeam: React.FC<any> = (props) => {
 		/*if (!teamFormData.teamLeaderId || !teamFormData.teamLeaderId.employeeId) {
 			errorList['teamLeaderId'] = 'Please select Team Leader';
 			isValid = false;
-		}*/
+		}
 		if (!teamFormData.parentId || teamFormData.parentId.length === 0) {
 			errorList['parentId'] = 'Please select Parent Team';
 			isValid = false;
-		}
+		}*/
 		setFormError(errorList);
 		return isValid;
 	};

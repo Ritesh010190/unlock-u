@@ -18,10 +18,12 @@ const INITIAL_STATE = {
 		isOKREdit: false,
 		isNewKRAdded: false,
 		isFilterApplied: false,
+		isImportDrawerOpen: false,
 	},
 };
 
 export default function signalRReducer(state = INITIAL_STATE, action) {
+	console.log(action.type, action.payload);
 	switch (action.type) {
 		case actionTypes.HIGHLIGHT_NOTIFICATION:
 			return {
@@ -30,6 +32,13 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SIGNALR_UPDATE_PROGRESS:
 			if (Object.values(state.appDrawerInfo).some((key) => key === true)) {
+				if (state.appDrawerInfo.isImportDrawerOpen === true) {
+					return {
+						...state,
+						updateProgress: action.payload,
+						showRefreshOptionSnackBar: false,
+					};
+				}
 				return {
 					...state,
 					showRefreshOptionSnackBar: true,

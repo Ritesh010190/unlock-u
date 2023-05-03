@@ -69,7 +69,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 						allCycleDetails={[]}
 						isCycleVisible={false}
 						isEndOfMonthVisible={false}
-						numberOfCalendars={Enums.TWO}
+						numberOfCalendars={Enums.ONE}
 						selectionType={'range'}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							handleTimeFrameSelection(range, start, end);
@@ -111,22 +111,24 @@ export const Attributes: React.FC<any> = (props: any) => {
 						</FormLabel>
 						<FormGroup aria-label='position' row className='checkbox-btn-style'>
 							{perspectiveList && perspectiveList.length ? (
-								perspectiveList.map((rec: any) => (
-									<>
-										<FormControlLabel
-											disabled={!soPermissionDetails?.isCreatorRights}
-											value={rec?.perspectiveNameValue || false}
-											control={
-												<Checkbox
-													checked={rec?.perspectiveNameValue || false}
-													onChange={(event) => handlePerspectiveOfSOChange(event, rec)}
-													name={rec?.perspectiveTagId}
-												/>
-											}
-											label={rec?.perspectiveNameTag || ''}
-										/>
-									</>
-								))
+								perspectiveList
+									.filter((ite: any) => ite?.isActive)
+									.map((rec: any) => (
+										<>
+											<FormControlLabel
+												disabled={!soPermissionDetails?.isCreatorRights}
+												value={rec?.perspectiveNameValue || false}
+												control={
+													<Checkbox
+														checked={rec?.perspectiveNameValue || false}
+														onChange={(event) => handlePerspectiveOfSOChange(event, rec)}
+														name={rec?.perspectiveTagId}
+													/>
+												}
+												label={rec?.perspectiveNameTag || ''}
+											/>
+										</>
+									))
 							) : (
 								<></>
 							)}

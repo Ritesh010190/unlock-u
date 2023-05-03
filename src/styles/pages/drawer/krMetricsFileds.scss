@@ -113,4 +113,9 @@
 			margin-bottom: 0.3125em;
 		}
 	}
+	&.become-measure-unit {
+		.MuiFormLabel-root {
+			display: block;
+		}
+	}
 }

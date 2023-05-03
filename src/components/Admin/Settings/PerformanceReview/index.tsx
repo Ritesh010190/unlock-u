@@ -47,6 +47,7 @@ import LinearLoader from '../../../Common/Loader';
 import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { getOkrMasterData } from '../../../../action/myGoal';
+import { setLocalStorageItem } from '../../../../services/StorageService';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -250,6 +251,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							const updatedData = { records: records };
 							setPerformanceReviewList(updatedData);
 							setTotalUser(entity && entity.totalRecords);
+							setLocalStorageItem('performanceCycleDetails', JSON.stringify(records));
 						} else {
 							setPerformanceReviewList({ records: [] });
 						}
@@ -944,10 +946,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{!settingDropdownSelected?.open ? (
-				<Box className='settings-page-area'>
+				<Box className='perform-settings'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
+								<Typography variant='h2'>{t('performReviewLevel')}</Typography>
 								<Box className='setting-header-actions'>
 									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
 									{checkSupportPermissionType(supportModulePerform) ? (

@@ -219,6 +219,7 @@
 			text-transform: uppercase;
 			border: 1.4px solid $color-bg-teamstag;
 			margin-right: 8px;
+			padding: 0px;
 			img {
 				@include border-radius(100px);
 			}
@@ -348,4 +349,257 @@
 			}
 		}
 	}
+}
+/**generate okr tabpanel css start here**/
+.generate-okr-tabpanel {
+	.okr-oval-tabs {
+		padding-top: 0px;
+	}
+	.okr-tab-button {
+		padding: 0 3.75em 1.25em;
+		.MuiTab-root.Mui-selected {
+			svg {
+				circle {
+					fill: $color-primary1;
+				}
+			}
+		}
+	}
+	/** search head css start here**/
+	.generate-okr-src-head {
+		.drawer-form-fields {
+			.drawer-form-fields-group {
+				> .drawer-input-field {
+					&:first-child {
+						padding-bottom: 20px;
+					}
+				}
+			}
+		}
+		.search-action-field {
+			.MuiInputBase-root {
+				&.MuiInputBase-adornedStart {
+					padding: 0 0 0 10px;
+					@include align-items(flex-start);
+					.MuiInputAdornment-positionStart {
+						margin-top: 19px;
+						//margin-left: 0px;
+					}
+					.MuiInputBase-input {
+						padding: 0.69em 0.69em 0.69em 0;
+					}
+				}
+			}
+		}
+		.generate-okr-action {
+			text-align: right;
+		}
+		.okr-team-dropdown {
+			&.dropdown-list-item {
+				max-width: 100%;
+				min-width: 25%;
+				.team-dropdown {
+					min-width: 400px;
+					padding-top: 0px;
+					top: 42px;
+					overflow: hidden;
+					.team-dropdown-inner {
+						@include border-radius(0 0 6px 6px);
+						overflow: hidden;
+					}
+				}
+			}
+			&.active {
+				.dropdown-button {
+					border-color: $color-primary1;
+					@include border-radius(6px);
+					z-index: initial;
+					@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
+				}
+			}
+		}
+		.advanced-src {
+			margin: 5px 0 0;
+			.drawer-input-field-col4 {
+				padding: 0px;
+			}
+			.toggle-wrap-field {
+				.drawer-input-field-col4 {
+					margin-top: 15px;
+				}
+			}
+		}
+	}
+	/** generate okr css start here**/
+	.generate-okr-list {
+		padding-top: 15px;
+		.generate-okr-row {
+			padding: 24px 3.75em 10px;
+			//margin-bottom: 24px;
+			&:nth-child(odd) {
+				background: $color-bg-form;
+			}
+			&:nth-child(even) {
+				background: $color-white;
+			}
+		}
+		.generate-section-head {
+			margin-bottom: 14px;
+			.user-info {
+				.filter-info-box {
+					margin-left: 10px;
+				}
+				.info-icon {
+					padding: 3px 0;
+					background: none;
+					margin-top: -2px;
+					margin-left: 0px;
+					svg {
+						width: 16px;
+						height: 16px;
+						path {
+							fill: $color-primary1;
+						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+			}
+			.MuiAvatar-root.recommended-default {
+				background: $color-border-tile;
+				svg {
+					width: 16px;
+					height: 16px;
+				}
+			}
+		}
+		.generate-section-content {
+			padding-left: 40px;
+			.gen-more-okr {
+				margin-bottom: 10px;
+				@include flex;
+				@include align-items(center);
+				width: 100%;
+				.user-list-pagination {
+					.MuiTablePagination-toolbar {
+						margin-top: 0px;
+						padding-left: 20px;
+					}
+				}
+			}
+		}
+		.import-okr-list {
+			background: $color-white;
+			.import-okr-actions {
+				margin-left: 0px;
+			}
+			.link-toggle {
+				margin-right: 15px;
+				label {
+					margin: 7px 0 0 0;
+					vertical-align: initial;
+				}
+			}
+			.import-obj-progress-col {
+				width: 40px;
+			}
+			.import-obj-row {
+				@include flex;
+				@include justify-content(space-between);
+				width: 100%;
+				.import-obj-col {
+					width: calc(100% - 75px);
+					max-width: calc(100% - 75px);
+					.obj-title-section {
+						width: 100%;
+						@include flex;
+						@include flex-direction(column);
+					}
+				}
+			}
+			.import-kr-row {
+				@include flex;
+				@include justify-content(space-between);
+				.import-kr-col {
+					@include flex;
+					width: calc(100% - 55px);
+					max-width: calc(100% - 55px);
+					.kr-title-section {
+						width: 100%;
+					}
+				}
+			}
+
+			.import-kr-progress-col {
+				width: 40px;
+				.link-toggle {
+					margin-right: 0px;
+					label {
+						margin-top: 0px;
+					}
+				}
+			}
+		}
+		&.generate-kr-list {
+			.import-okr-list {
+				padding: 0px;
+				box-shadow: none;
+				background: none;
+				.import-kr-list {
+					padding: 0px 0 5px;
+				}
+			}
+		}
+		.search-no-record-global {
+			max-width: 368px;
+			margin: 0 auto;
+		}
+	}
+}
+
+.generate-okr-filter-selected {
+	.MuiList-root {
+		padding: 0px;
+		.MuiListItem-root {
+			padding: 0px;
+			margin-bottom: 6px;
+			display: block;
+			.MuiTypography-h5 {
+				//color: $color-secondary1;
+			}
+			.MuiTypography-body1 {
+				font-size: $font-size-h5;
+				margin-left: 0px;
+			}
+		}
+	}
+}
+.generate-okr-loader {
+	text-align: center;
+}
+
+/**generate okr title css start here**/
+.generate-okr-title {
+	padding: 0 3.75em 20px;
+	.okr-title-name {
+		//border: 1.4px solid rgba(161, 171, 185, 0.5);
+		//padding: 9px 14px;
+		@include border-radius(6px);
+		@include flex;
+		@include align-items(flex-start);
+		span {
+			margin-right: 12px;
+		}
+		svg {
+			width: 16px;
+			height: 16px;
+
+			min-width: 16px;
+			margin-top: 3px;
+		}
+	}
+}
+.selected-tooltip-wrap {
+	box-shadow: 0px 3px 30px rgba($color-primary2, 0.25);
 }

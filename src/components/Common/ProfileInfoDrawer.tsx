@@ -27,8 +27,9 @@ import Logo from '../../images/okr-logo.svg';
 import { RoleIcon } from '../../config/svg/formElementIcons';
 import { SettingIcon } from '../../config/svg/CommonSvgIcon';
 import { useAuth } from 'react-oidc-context';
-import { currentDashboardTabForSO } from '../../action/common';
 import { useDispatch } from 'react-redux';
+import { currentOrgTabs, currentSettingTabs } from '../../action/common';
+import { currentDashboardTabForSO } from '../../action/common';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
@@ -40,7 +41,6 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const history = useHistory();
 	const auth = useAuth();
-
 	useEffect(() => {
 		if (!open) {
 			setShowGlobalSearch(false);
@@ -309,7 +309,13 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									<></>
 								)}
 								{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) ? (
-									<ListItem className={handleActiveAdminClass(2)} onClick={(e) => handleAdminMenu(e, 2)}>
+									<ListItem
+										className={handleActiveAdminClass(2)}
+										onClick={(e) => {
+											handleAdminMenu(e, 2);
+											dispatch(currentOrgTabs(0));
+										}}
+									>
 										<Box className='link-txt'>
 											<OrgChartIcon />
 											<Typography>{t('organizationLabel')}</Typography>
@@ -318,7 +324,13 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								<ListItem className={handleActiveAdminClass(3)} onClick={(e) => handleAdminMenu(e, 3)}>
+								<ListItem
+									className={handleActiveAdminClass(3)}
+									onClick={(e) => {
+										handleAdminMenu(e, 3);
+										dispatch(currentSettingTabs('strategicObj'));
+									}}
+								>
 									<Box className='link-txt'>
 										<SettingIcon />
 										<Typography>{t('settingsLabel')}</Typography>

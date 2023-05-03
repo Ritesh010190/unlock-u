@@ -2,7 +2,7 @@
 
 /**landing subheader css start here**/
 .landing-subheader {
-	padding: 10px 0;
+	padding: 0 0 25px 0;
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);
@@ -141,6 +141,12 @@
 			.box-rectangle-info {
 				max-width: 25%;
 				width: 25%;
+			}
+		}
+		&.no-self-report {
+			.box-rectangle-info {
+				max-width: 50%;
+				width: 50%;
 			}
 		}
 	}

@@ -112,8 +112,18 @@ const Home: React.FC<any> = (props: any) => {
 			setIsDataLoaded(true);
 		}
 	};
+	const resetCycleDetails = () => {
+		const curCycle = localStorage.getItem('currentCycle');
+		const curCycleData = curCycle ? JSON.parse(curCycle) : null;
 
+		localStorage.setItem('year', curCycleData?.cycleYear || '');
+		localStorage.removeItem('navigationId');
+		localStorage.setItem('cycleId', curCycleData?.organisationCycleId || '');
+		localStorage.setItem('cycleEndDate', curCycleData?.cycleEndDate || '');
+		localStorage.setItem('cycleStartDate', curCycleData?.cycleStartDate || '');
+	};
 	const handleCardClick = (e: any, route: any) => {
+		resetCycleDetails();
 		if (route === 'reports') {
 			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentDashboardTab(0));
@@ -270,7 +280,7 @@ const Home: React.FC<any> = (props: any) => {
 						{/* <Typography>We are happy to see you again.</Typography> */}
 					</Box>
 					<Box className='landing-subheader-right'>
-						<Box className='badge-list'>
+						{/* <Box className='badge-list'>
 							{badges && badges.length > 0 ? (
 								<>
 									{badges.map((item: any, index: number) => (
@@ -292,7 +302,7 @@ const Home: React.FC<any> = (props: any) => {
 									<Typography variant='h6'>{t('viewPraiseWall')}</Typography>
 								</Box>
 							</Box>
-						</Box>
+						</Box> */}
 					</Box>
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
@@ -319,7 +329,11 @@ const Home: React.FC<any> = (props: any) => {
 					>
 						<Box
 							className={`col-left ${
-								widgetData?.isDirectReportees && widgetData?.isActiveCycle ? 'no-direct-report' : ''
+								widgetData?.isActiveCycle && widgetData?.isSelfRatingPercentage && widgetData?.isDirectReportees
+									? 'no-direct-report'
+									: widgetData?.isActiveCycle && !widgetData?.isDirectReportees && !widgetData?.isSelfRatingPercentage
+									? 'no-self-report'
+									: ''
 							}`}
 						>
 							<DashboardPillerBox
@@ -359,36 +373,35 @@ const Home: React.FC<any> = (props: any) => {
 
 							{widgetData?.isActiveCycle && !widgetData?.isExcludedUser ? (
 								<>
-									{/* {widgetData?.isSelfRatingPercentage ? ( */}
-									<DashboardPillerBox
-										icon={<FinalAssessmentIcon />}
-										mainHead={
-											!widgetData.isSelfAssessmentDone || !widgetData.isManagerAssessmentDone
-												? t('performanceAssessment')
-												: widgetData.isSelfAssessmentDone &&
-												  widgetData.isManagerAssessmentDone &&
-												  !widgetData.finalScore
-												? t('performanceAssessment')
-												: widgetData.isSelfAssessmentDone &&
-												  widgetData.isManagerAssessmentDone &&
-												  widgetData.finalScore > 0
-												? t('performanceAssessment')
-												: ''
-										}
-										subHead={''} //widgetData?.performanceCycleName
-										description={''}
-										bgColor={'white-color'}
-										feebackData={feebackData}
-										isAssessment={true}
-										type={'assessment'}
-										widgetData={widgetData}
-										assessmentText={assessmentType(widgetData)}
-										handleCardClick={handleCardClick}
-									/>
-									{/* ) : (
-									<></>
-								)} */}
-									{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
+									{widgetData?.isSelfRatingPercentage && (
+										<DashboardPillerBox
+											icon={<FinalAssessmentIcon />}
+											mainHead={
+												!widgetData.isSelfAssessmentDone || !widgetData.isManagerAssessmentDone
+													? t('performanceAssessment')
+													: widgetData.isSelfAssessmentDone &&
+													  widgetData.isManagerAssessmentDone &&
+													  !widgetData.finalScore
+													? t('performanceAssessment')
+													: widgetData.isSelfAssessmentDone &&
+													  widgetData.isManagerAssessmentDone &&
+													  widgetData.finalScore > 0
+													? t('performanceAssessment')
+													: ''
+											}
+											subHead={''} //widgetData?.performanceCycleName
+											description={''}
+											bgColor={'white-color'}
+											feebackData={feebackData}
+											isAssessment={true}
+											type={'assessment'}
+											widgetData={widgetData}
+											assessmentText={assessmentType(widgetData)}
+											handleCardClick={handleCardClick}
+										/>
+									)}
+
+									{widgetData?.isDirectReportees && (
 										<DashboardPillerBox
 											icon={<DirectReportColorIcon />}
 											mainHead={t('directReportPending')}
@@ -404,7 +417,10 @@ const Home: React.FC<any> = (props: any) => {
 										/>
 									)}
 								</>
-							) : !widgetData?.isActiveCycle && !widgetData?.isExcludedUser && widgetData?.performanceCycleName ? (
+							) : !widgetData?.isActiveCycle &&
+							  !widgetData?.isExcludedUser &&
+							  widgetData?.performanceCycleName &&
+							  widgetData?.isSelfRatingPercentage ? (
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}
 									mainHead={t('performanceAssessment') || ''}
@@ -430,6 +446,7 @@ const Home: React.FC<any> = (props: any) => {
 										type={'assessment'}
 										handleCardClick={handleCardClick}
 									/>
+
 									{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
 										<DashboardPillerBox
 											icon={<DirectReportColorIcon />}

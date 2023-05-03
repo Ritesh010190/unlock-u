@@ -12,7 +12,8 @@ import { PerformanceReview } from './Settings/PerformanceReview';
 import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanceReview';
 import { Settings } from './Settings';
 import { updateCurrenTabSelection } from '../../action/adminSettings';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 
 interface SettingDropdownSelected {
 	open: boolean;
@@ -25,7 +26,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
-	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
+	const [orgDropdownSelected, setOrgDropdownSelected] = useState<any>();
 	const [settingDropdownSelected, setSettingDropdownSelected] = useState<SettingDropdownSelected>({
 		open: false,
 		formType: '',
@@ -36,7 +37,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	});
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
-
+	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
 			? 0
@@ -52,14 +53,26 @@ export const Admin: React.FC<any> = (props: any) => {
 	}, [props.getPermissionResult?.employeePermissions]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (newValue === 2 || newValue === 3) {
+			return false;
+		} else {
+			setTabSelected(newValue);
+		}
+		props.refetchUserDetails();
+		//setOrgDropdownSelected(null);
+		props.currentDashboardTab(newValue);
+		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
+		dispatch(updateCurrenTabSelection(newValue));
+		dispatch(currentOrgTabs(null));
+		dispatch(currentSettingTabs(null));
+	};
+	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 		props.refetchUserDetails();
-		setOrgDropdownSelected(0);
 		props.currentDashboardTab(newValue);
 		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
 		dispatch(updateCurrenTabSelection(newValue));
 	};
-
 	useEffect(() => {
 		setTabSelected(props.dashboardCurrentTab);
 	}, [props.dashboardCurrentTab]);
@@ -112,6 +125,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				setAssessmentTabSelected={setAssessmentTabSelected}
 				setOpenRecognizeDrawer={setOpenRecognizeDrawer}
 				openRecognizeDrawer={openRecognizeDrawer}
+				handleTabMenuChange={handleTabMenuChange}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -142,7 +156,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						handleMenuClick={handleMenuClick}
 						openAddTeamDrawer={openAddTeamDrawer}
 					/> */}
-					{orgDropdownSelected === 0 ? (
+					{currentOrgTab === 0 ? (
 						<OrgChartWrapper
 							{...props}
 							tabSelected={tabSelected}
