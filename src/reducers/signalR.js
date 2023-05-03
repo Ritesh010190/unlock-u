@@ -23,6 +23,7 @@ const INITIAL_STATE = {
 };
 
 export default function signalRReducer(state = INITIAL_STATE, action) {
+	console.log(action.type, action.payload);
 	switch (action.type) {
 		case actionTypes.HIGHLIGHT_NOTIFICATION:
 			return {
@@ -31,10 +32,11 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SIGNALR_UPDATE_PROGRESS:
 			if (Object.values(state.appDrawerInfo).some((key) => key === true)) {
-				if (state.appDrawerInfo.isNewObjectiveFormOpened === true && state.appDrawerInfo.isImportDrawerOpen === true) {
+				if (state.appDrawerInfo.isImportDrawerOpen === true) {
 					return {
 						...state,
 						updateProgress: action.payload,
+						showRefreshOptionSnackBar: false,
 					};
 				}
 				return {
