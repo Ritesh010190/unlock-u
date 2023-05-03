@@ -351,6 +351,9 @@
 											padding-right: 13px;
 											margin-right: 10px;
 											position: relative;
+											&::first-letter {
+												text-transform: capitalize;
+											}
 											&:after {
 												position: absolute;
 												top: 8px;
@@ -525,6 +528,16 @@
 								.recog-post-comment-list {
 									margin-bottom: 10px;
 									@include flex;
+									.recog-user-info {
+										margin-top: 5px;
+									}
+									.add-comment-field {
+										svg {
+											path {
+												fill: $color-primary1;
+											}
+										}
+									}
 									.recog-post-box {
 										border: none;
 										.recog-post-box-inner {
@@ -588,7 +601,8 @@
 					@include align-items(center);
 					margin-bottom: 15px;
 					.MuiTypography-h6 {
-						text-transform: uppercase;
+						//text-transform: uppercase;
+						font-size: $font-size-h5;
 					}
 					.memberwise-by-switch {
 						position: relative;
@@ -724,7 +738,8 @@
 		@include align-items(center);
 		@include justify-content(space-between);
 		.MuiTypography-h6 {
-			text-transform: uppercase;
+			//text-transform: uppercase;
+			font-size: $font-size-h5;
 		}
 		.given-by-switch {
 			position: relative;
@@ -806,6 +821,9 @@
 	min-width: 150px;
 	.MuiPaper-root {
 		padding: 15px;
+		max-height: 216px;
+		overflow-y: auto;
+		@include custom-scrollbar;
 		.MuiTypography-h6 {
 			color: $color-primary2;
 		}

@@ -60,7 +60,7 @@ export default class OrganizationChart extends React.Component {
 		return (
 			<Box height={'100vh'} className={`org-chart-wrapper ${isOrgChart ? 'org-chart-dashboard' : ''}`}>
 				<Box className='org-chart-head'>
-					<Typography variant='h2'>Organization Structure</Typography>
+					<Typography variant='h2'>{this.props.t('OrganizationStructure')}</Typography>
 				</Box>
 
 				<OrgChart

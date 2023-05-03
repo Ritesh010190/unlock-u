@@ -39,6 +39,9 @@ const INITIAL_STATE = {
 	currentEngageTab: 1,
 	globalTaskDrawerOpen: false,
 	globalTaskAutoFocus: false,
+	redirectedNomineeDetails: null,
+	dashboardCurrentTabForSO: false,
+	dashboardCurrentTabForSORedirectionSoDetailsId: null,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -188,6 +191,12 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 				globalTaskDrawerOpen: action.globalTaskDrawerOpen,
 				globalTaskAutoFocus: action.globalTaskAutoFocus,
 			};
+		case actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION:
+			return { ...state, redirectedNomineeDetails: action.payload };
+		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO:
+			return { ...state, dashboardCurrentTabForSO: action.currentTab };
+		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION:
+			return { ...state, dashboardCurrentTabForSORedirectionSoDetailsId: action.payload };
 		default:
 			return { ...state };
 	}

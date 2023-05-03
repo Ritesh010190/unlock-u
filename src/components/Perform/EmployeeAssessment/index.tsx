@@ -203,6 +203,15 @@ export const EmployeeAssessment = (props: any) => {
 		}
 	}, [performanceCycle]);
 
+	const finalSubmitted = () => {
+		return (
+			(!props.fromTeamAssessment &&
+				!employeeAssessmentResponse?.isSelfRatingPercentage &&
+				employeeAssessmentResponse?.isManagerAssessmentDone) ||
+			(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
+			(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
+		);
+	};
 	return (
 		<>
 			{employeeAssessmentCycleList && employeeAssessmentCycleList.length ? (
@@ -288,19 +297,20 @@ export const EmployeeAssessment = (props: any) => {
 											employeeAssessment={assesmentData}
 											getEmployeeList={getEmployeeList}
 											fromTeamAssessment={props.fromTeamAssessment}
-											finalSubmitted={
-												(!props.fromTeamAssessment &&
-													!employeeAssessmentResponse?.isSelfRatingPercentage &&
-													employeeAssessmentResponse?.isManagerAssessmentDone) ||
-												(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
-												(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
-											}
+											finalSubmitted={finalSubmitted()}
 											showManagerEvaluation={showManagerEvaluation}
 											setShowManagerEvaluation={setShowManagerEvaluation}
 											isFinalRating={props.isFinalRating}
 											isFormEdited={isFormEdited}
 											setIsFormEdited={setIsFormEdited}
-											canEditQuestionsWithRating={!performanceCycle?.isCycleCompleted}
+											canEditQuestionsWithRating={
+												(!props.fromTeamAssessment &&
+													!performanceCycle?.isCycleCompleted &&
+													employeeAssessmentResponse?.isSelfVisibleEnabled) ||
+												(!performanceCycle?.isCycleCompleted &&
+													employeeAssessmentResponse?.isManagerRatingEnabled &&
+													props.fromTeamAssessment)
+											}
 											performanceRatings={performanceRatings}
 										/>
 									</div>

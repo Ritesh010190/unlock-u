@@ -47,6 +47,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail: any = getUserDetails();
+
 	const handleExportMyOkrReport = async () => {
 		try {
 			if (cycleId && userDetail?.employeeId) {

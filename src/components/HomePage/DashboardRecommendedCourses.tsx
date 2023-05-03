@@ -125,7 +125,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 													handleClick={(e) => handleViewCourse(e, course?.redirect_link)}
 													className='btn-link view-course-btn'
 													icon={<BackArrow />}
-													text={'View Course'}
+													text={t('viewCourse')}
 												/>
 											</Box>
 										</Box>

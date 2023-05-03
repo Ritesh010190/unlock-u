@@ -149,6 +149,7 @@
 				.MuiInputAdornment-root {
 					margin-right: 0;
 					margin-left: 8px;
+					//margin-top: 16px;
 					svg {
 						width: 10px;
 						height: 10px;
@@ -369,7 +370,10 @@
 						@include flex;
 						@include align-items(flex-start);
 						.task-name {
-							width: 100%;
+							width: auto;
+							&.edit-mode-on {
+								width: 100%;
+							}
 						}
 						.task-after-edit {
 							.MuiTypography-body1 {
@@ -383,7 +387,13 @@
 						}
 					}
 					.task-link-box {
-						min-height: 26px;
+						//min-height: 26px;
+						.assigned-by-box {
+							margin-top: 3px;
+							p {
+								color: rgba($color-primary2, 0.5);
+							}
+						}
 					}
 					.task-link {
 						margin-top: 8px;
@@ -470,9 +480,10 @@
 							box-shadow: none;
 						}
 						.edit-task-actions {
-							position: absolute;
+							position: relative;
 							right: 0;
 							top: 100%;
+							text-align: right;
 							button {
 								padding: 0.2em;
 								min-width: auto;

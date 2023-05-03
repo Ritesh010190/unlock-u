@@ -68,7 +68,7 @@ export const TeamEmployeeSearch = (props: any) => {
 				blurInputOnSelect={true}
 				//isMulti={true}
 				customFilter={() => {}}
-				placeHolder={t('recognizePostPlaceholder')}
+				placeHolder={t('recognizeSrcPlaceholder')}
 				noOptionsMessage={<NoSearchRecord />}
 				showNoOptions={emptyRecords.reportingTo === true}
 				fetchAsyncData={true}

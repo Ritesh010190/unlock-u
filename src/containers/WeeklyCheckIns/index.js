@@ -77,6 +77,10 @@ import {
 	updateCheckInVisibilityData,
 	checkInImport,
 	underAssign,
+	getCheckInSettingList,
+	saveCheckInSettingList,
+	deleteCheckInSettingList,
+	getCheckInAlreadyAdded,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -101,7 +105,7 @@ import {
 	fetchOrgCompleted,
 	getCheckinMasterData,
 } from '../../action/organization';
-import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
+import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI, searchEmployeeInRole } from '../../action/search';
 import {
 	updatePage,
 	getPreviousCycleDetails,
@@ -396,6 +400,11 @@ const mapDispatchToProps = (dispatch) =>
 			updateCheckInVisibilityData,
 			checkInImport,
 			underAssign,
+			searchEmployeeInRole,
+			getCheckInSettingList,
+			saveCheckInSettingList,
+			deleteCheckInSettingList,
+			getCheckInAlreadyAdded,
 		},
 		dispatch
 	);

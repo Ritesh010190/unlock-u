@@ -21,6 +21,7 @@ import performReducer from '../reducers/perform';
 import recognizeReducer from '../reducers/recognize';
 import oneOnOneRequestReducer from './oneOnOneRequest';
 import globalTaskReducer from '../reducers/globalTask';
+import strategicObjectiveReducer from './strategicObjective';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -45,6 +46,7 @@ const mainReducer = combineReducers({
 	recognizeReducer,
 	oneOnOneRequestReducer,
 	globalTaskReducer,
+	strategicObjectiveReducer,
 });
 
 const rootReducer = (state, action) => {

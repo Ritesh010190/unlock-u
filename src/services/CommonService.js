@@ -15,6 +15,9 @@ import {
 	ASSESSMENT_DETAILED_STATUS_REPORT,
 	USER_LIST_REPORT,
 	USER_FORCE_LOGOUT,
+	ONE_ON_ONE_REPORT,
+	RECOGNITION_REPORT,
+	CHECK_IN_REPORT,
 	EXPORT_MY_OKR_REPORT,
 } from '../config/api-url';
 
@@ -48,6 +51,10 @@ export const performanceAssessmentQuickStatusReportAPI = (data) =>
 	downloadXLSFile(`${ASSESSMENT_QUICK_STATUS_REPORT}?${data}`, data);
 export const performanceAssessmentDetailedStatusReportAPI = (data) =>
 	downloadXLSFile(`${ASSESSMENT_DETAILED_STATUS_REPORT}?${data}`, data);
-export const userListReportAPI = (data) => downloadXLSFile(`${USER_LIST_REPORT}`, data);
 
+export const userListReportAPI = (data) => downloadXLSFile(`${USER_LIST_REPORT}?${data}`, data);
+
+export const oneOnOneReportAPI = (data) => downloadXLSFile(`${ONE_ON_ONE_REPORT}?${data}`, data);
+export const recognitionReportAPI = (data) => downloadXLSFile(`${RECOGNITION_REPORT}?${data}`, data);
+export const checkInReportAPI = (data) => downloadXLSFile(`${CHECK_IN_REPORT}?${data}`, data);
 export const exportMyOkrReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_OKR_REPORT}?${data}`, data);
