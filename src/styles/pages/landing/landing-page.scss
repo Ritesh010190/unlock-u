@@ -378,6 +378,12 @@
 		height: calc(100% - 37px);
 		.courses-img {
 			max-width: 84px;
+			.MuiSkeleton-text {
+				background: rgba($color-secondary2, 0.5);
+				@include border-radius(6px 0px 0 6px);
+				height: 100%;
+				transform: none;
+			}
 		}
 		ul {
 			max-height: 100%;
@@ -398,6 +404,10 @@
 					white-space: nowrap;
 				}
 			}
+		}
+		.MuiSkeleton-text {
+			background: rgba($color-secondary2, 0.5);
+			@include border-radius(9px);
 		}
 	}
 }
