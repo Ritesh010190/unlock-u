@@ -244,7 +244,7 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted && employeeAssessmentResponse.threeSixtyScore
+								{employeeAssessmentResponse.threeSixtyScore
 									? employeeAssessmentResponse.threeSixtyScore
 									: '- -'}
 							</Typography>
