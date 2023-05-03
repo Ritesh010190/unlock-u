@@ -242,11 +242,29 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<ManagerAssessmentIcon />
-						{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
+						{!props.fromTeamAssessment ? (
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.isSelfAssessmentDone
-									? employeeAssessmentResponse.managerAssessmentScore
-									: 'Done'}
+								{!employeeAssessmentResponse.isVisibleIfEachCompleted &&
+								!employeeAssessmentResponse.isVisibleIfFinalCompleted &&
+								!employeeAssessmentResponse.isVisibleOnlyFinalIfFinalCompleted ? (
+									<>{employeeAssessmentResponse.isManagerAssessmentDone ? 'Done' : '- -'}</>
+								) : employeeAssessmentResponse.isVisibleIfFinalCompleted ? (
+									<>
+										{!employeeAssessmentResponse.isManagerAssessmentDone
+											? '- -'
+											: employeeAssessmentResponse.finalRatingId !== 0 &&
+											  employeeAssessmentResponse.isManagerAssessmentDone
+											? employeeAssessmentResponse.managerAssessmentScore
+											: 'Done'}
+									</>
+								) : employeeAssessmentResponse.isVisibleOnlyFinalIfFinalCompleted ? (
+									<>{employeeAssessmentResponse.isManagerAssessmentDone ? 'Done' : '- -'}</>
+								) : employeeAssessmentResponse.isVisibleIfEachCompleted &&
+								  employeeAssessmentResponse.isManagerAssessmentDone ? (
+									employeeAssessmentResponse.managerAssessmentScore
+								) : (
+									<>- -</>
+								)}
 							</Typography>
 						) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
 							<Typography variant='h2'>{employeeAssessmentResponse.managerAssessmentScore}</Typography>
@@ -341,14 +359,24 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
 								<Typography variant='h2'>
-									{props.isFinalRating &&
-									employeeFinalRatingData &&
-									employeeFinalRatingData.length > 0 &&
-									employeeFinalRatingData[0].finalScore
-										? employeeFinalRatingData[0].finalScore
-										: employeeAssessmentResponse.finalRatingId !== 0
-										? employeeAssessmentResponse.finalScore
-										: '- -'}
+									{!props.fromTeamAssessment &&
+									!employeeAssessmentResponse.isVisibleIfEachCompleted &&
+									!employeeAssessmentResponse.isVisibleIfFinalCompleted &&
+									!employeeAssessmentResponse.isVisibleOnlyFinalIfFinalCompleted ? (
+										<>{employeeAssessmentResponse.finalRatingId !== 0 ? 'Done' : '- -'}</>
+									) : props.isFinalRating &&
+									  employeeFinalRatingData &&
+									  employeeFinalRatingData.length > 0 &&
+									  employeeFinalRatingData[0].finalScore ? (
+										employeeFinalRatingData[0].finalScore
+									) : employeeAssessmentResponse.finalRatingId !== 0 ? (
+										employeeAssessmentResponse.finalScore
+									) : employeeAssessmentResponse.isVisibleIfEachCompleted &&
+									  employeeAssessmentResponse.finalRatingId !== 0 ? (
+										employeeAssessmentResponse.finalScore
+									) : (
+										'- -'
+									)}
 								</Typography>
 							</Box>
 							<Box className='box-setting-des'>
