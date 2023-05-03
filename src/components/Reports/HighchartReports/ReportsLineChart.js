@@ -227,6 +227,9 @@ export const ReportsLineChart = (props) => {
 						fontFamily: 'Lato',
 						fontSize: '12px',
 					},
+					itemHoverStyle: {
+						color: isDashboard ? '#ffffff' : '#292929',
+					},
 				},
 				responsive: {
 					rules: [

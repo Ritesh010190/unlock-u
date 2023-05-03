@@ -99,7 +99,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 								<Box className='no-task-img'>
 									<AnimatedIcon
 										className='no-record-img'
-										width={'148'}
+										width={'92'}
 										type='image/svg+xml'
 										alt={'No Task'}
 										imagePath={noRecordImg}

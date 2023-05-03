@@ -75,9 +75,9 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 								<img src={course?.image_path} alt='course-img' />
 							</Box>
 							<Box className='courses-content'>
-								{course?.fullname && course?.fullname?.length > 22 ? (
+								{course?.fullname && course?.fullname?.length > 27 ? (
 									<Tooltip arrow title={course.fullname} aria-label='Course Name'>
-										<Typography variant='h4'>{course?.fullname.substring(0, 22)}...</Typography>
+										<Typography variant='h4'>{course?.fullname.substring(0, 27)}...</Typography>
 									</Tooltip>
 								) : (
 									<Typography variant='h4'>{course?.fullname}</Typography>

@@ -237,7 +237,7 @@ export const ReportsGaugeChart = (props) => {
 					} else if (name === 'My Progress') {
 						pos = {
 							x: r ? Math.round(r - 19) : pos.x,
-							y: r ? Math.round(r - 105) : pos.y,
+							y: r ? Math.round(r - 99) : pos.y,
 						};
 					} else {
 						pos = {

@@ -12,6 +12,12 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 				<Typography variant='h6'>{t('praiseWallLevel')}</Typography>
 				<OKRButton className='btn-link-type1 ' text={`${t('All posts')} `} />
 			</Box>
+			<Box className='praise-wall-widget-content'>
+                 test
+				 <Box className='test'>
+test
+				 </Box>
+			</Box>
 		</Box>
 	);
 };

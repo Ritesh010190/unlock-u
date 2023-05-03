@@ -59,7 +59,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		return <OKRButton icon={<RightArrowIcon />} className={className} handleClick={onClick} />;
 	}
 	const settings = {
-		dots: false,
+		dots: true,
 		infinite: false,
 		speed: 500,
 		slidesToShow: 1,
@@ -67,6 +67,13 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		cssEase: 'linear',
 		nextArrow: <SampleNextArrow />,
 		prevArrow: <SamplePrevArrow />,
+		customPaging: (i: number) => {
+			return (
+				<span>
+					{i + 1} of {recommendedCourses && recommendedCourses.length}
+				</span>
+			);
+		},
 	};
 
 	const handleViewCourse = (e: any, courseLink: any) => {
@@ -89,7 +96,10 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		<>
 			<Box className='recommended-head'>
 				<Typography variant='h6'>{t('recommendedCourses')}</Typography>
-				<OKRButton className='btn-link-type1 ' text={`${t('All academies')} `} />
+				<Box className='recommended-head-right'>
+					<span className='dot-sep'></span>
+					<OKRButton className='btn-link-type1 ' text={`${t('All academies')} `} />
+				</Box>
 			</Box>
 			{recommendedCourses && recommendedCourses.length > 0 && (
 				<Box className='course-list'>

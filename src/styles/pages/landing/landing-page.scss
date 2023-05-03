@@ -41,6 +41,7 @@
 		// margin-bottom: 0px;
 		@include flex;
 		@include flex-item(1);
+		padding-bottom: 5px !important;
 		.my-progress-left {
 			@include flex;
 			width: 50%;
@@ -73,6 +74,11 @@
 			@include flex-item(1 1);
 			width: 50%;
 			cursor: pointer;
+			.org-loading {
+				.MuiTypography-body1 {
+					color: $color-white;
+				}
+			}
 		}
 		h6 {
 			margin-bottom: 15px;
@@ -94,7 +100,7 @@
 				}
 			}
 			.org-okr-count {
-				margin-top: 21px;
+				margin-top: 25px;
 				@include justify-content(flex-start);
 				ul {
 					@include justify-content(flex-start);
@@ -156,6 +162,19 @@
 		// padding-right: 10px;
 		@include flex;
 		@include justify-content(space-between);
+		.recommended-head-right {
+			position: relative;
+			@include flex;
+			@include align-items(center);
+			.dot-sep {
+				width: 3px;
+				height: 3px;
+				@include border-radius(3px);
+				background: $color-bg-dot;
+				opacity: 0.5;
+				margin-right: 9px;
+			}
+		}
 	}
 	.col-left {
 		width: calc(70% - 10px);
@@ -406,20 +425,20 @@
 	// }
 	.slick-arrow {
 		position: absolute;
-		right: 117px;
-		width: 20px;
-		height: 20px;
+		right: 110px;
+		width: 18px;
+		height: 18px;
 		@include border-radius(100%);
 		background: transparent;
 		left: auto;
 		top: -22px;
 		padding: 0px;
 		svg {
-			width: 11px;
+			width: 8px;
 			height: 11px;
 			path {
 				fill: $color-primary1;
-				stroke-width: 1.4px;
+				stroke-width: 2px;
 				stroke: $color-primary1;
 			}
 		}
@@ -537,6 +556,30 @@
 				margin-top: 20px;
 			}
 		}
+		.slick-dots {
+			height: auto;
+			bottom: auto;
+			top: -34px;
+			width: auto;
+			right: 135px;
+			li {
+				position: relative;
+				display: none;
+				height: 20px;
+				margin: 0 5px;
+				padding: 0;
+				cursor: pointer;
+				font-size: $font-size-h6;
+				line-height: $line-height2;
+				color: $color-secondary1;
+				font-weight: $font-weight-bold;
+				&.slick-active {
+					display: inline-block;
+					width: auto;
+					margin: 0px;
+				}
+			}
+		}
 	}
 }
 .not-started-text {
@@ -569,7 +612,7 @@
 .dashboard-task-widget {
 	height: 100%;
 	position: relative;
-	padding-bottom: 50px !important;
+	//padding-bottom: 50px !important;
 	> h6 {
 		//text-transform: uppercase;
 		margin-bottom: 8px;
@@ -637,14 +680,14 @@
 			@include flex;
 			@include align-items(center);
 			@include justify-content(center);
-			height: 95%;
+			height: 80%;
 		}
 	}
 	.no-todo-task {
 		text-align: center;
 		padding: 10px 0;
 		.no-task-img {
-			margin-top: 20px;
+			margin-top: 15px;
 		}
 	}
 }
@@ -658,4 +701,18 @@
 	.col-right {
 		width: calc(50% - 5px);
 	}
+}
+.dashboard-praise-wall-widget {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 9;
+}
+.praise-wall-widget-content {
+	max-height: 420px;
+	overflow-y: auto;
+	@include custom-scrollbar;
+	min-height: 200px;
 }

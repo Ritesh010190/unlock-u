@@ -78,7 +78,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 						radialCount={Enums.ONE}
 						colors={[`#${okrData.progressCode}`]}
 						labels={['My Progress']}
-						chartHight={'140'}
+						chartHight={'145'}
 						paneBackgroundColor={'rgba(255, 255, 255, 0.1)'}
 					/>
 				</Box>
@@ -137,7 +137,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					toolTipPostfix={'%'}
 					//xAxisText={'Weeks'}
 					//yAxisText={'Engagement'}
-					chartHight={'200'}
+					chartHight={'210'}
 					isEngagement={false}
 					isDashboard={true}
 				/>
