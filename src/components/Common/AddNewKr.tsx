@@ -80,7 +80,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 								icon={<GenerateOKRColorIcon />}
 								title={t('generateKeyResult')}
 								className={'generate-okr-btn'}
-								handleClick={(e) => handleOpenGenerateKrDrawer(e, okr.objectiveName)}
+								handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
 							/>
 							<Box className='my-obj-listing-inner'>
 								<List component='ul'>

@@ -522,7 +522,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									className={'generate-okr-btn'}
 									handleClick={(e) => {
 										//alert('ss');
-										handleOpenGenerateKrDrawer(e, objectiveDetail.objectiveName);
+										handleOpenGenerateKrDrawer(e, objectiveDetail);
 									}}
 								/>
 							)}

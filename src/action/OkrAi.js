@@ -1,3 +1,4 @@
+import * as actionTypes from './actionTypes';
 import {
 	getRecommendationFilterAPI,
 	aiOkrListingApi,
@@ -5,6 +6,8 @@ import {
 	aiAddObjectiveApi,
 	aiAddKeyResultApi,
 	aiKrListingApi,
+	generateMoreKrApi,
+	
 } from '../services/OkrAi';
 
 export const getAiFilter = (payload) => {
@@ -25,6 +28,11 @@ export const generateMoreOkrData = (payload) => {
 	};
 };
 
+export const generateMoreKrData = (payload) => {
+	return () => {
+		return generateMoreKrApi(payload);
+	};
+};
 export const aiAddObjective = (payload) => {
 	return () => {
 		return aiAddObjectiveApi(payload);
@@ -42,3 +50,14 @@ export const aiListKeyResult = (payload) => {
 		return aiKrListingApi(payload);
 	};
 };
+
+
+export const updateAiKr = (payload) => ({
+	type: actionTypes.UPDATE_AI_KR,
+	payload,
+});
+
+export const removeAiKr = (payload) => ({
+	type: actionTypes.REMOVE_AI_KR,
+	payload,
+});

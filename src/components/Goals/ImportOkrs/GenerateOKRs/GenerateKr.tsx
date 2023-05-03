@@ -7,8 +7,17 @@ import noRecordFound from '../../../../images/ChatLoader.svg';
 import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { useDispatch } from 'react-redux';
-import { aiAddKeyResult, aiListKeyResult, getAiFilter } from '../../../../action/OkrAi';
+import {
+	aiAddKeyResult,
+	aiListKeyResult,
+	generateMoreKrData,
+	getAiFilter,
+	removeAiKr,
+	updateAiKr,
+} from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
+import noFound from '../../../../images/search-placeholder.svg';
+import { getUserDetails } from '../../../../config/utils';
 
 export const GenerateKr: React.FC<any> = (props) => {
 	const [advanceSearchData, setAdvanceSearchData] = React.useState<any>({
@@ -19,9 +28,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 		selectedSo: {},
 		userInput: '',
 	});
-	const {
-		aiObjName
-	} = props;
+	const { aiObjective } = props;
 	const { t } = useTranslation();
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
 	const handleMainTabChange = (event: any, newValue: Number) => {
@@ -33,6 +40,8 @@ export const GenerateKr: React.FC<any> = (props) => {
 	const [isListApiPending, setIsListApiPending] = useState<boolean>(true);
 	const [moreOkrApiPending, setMoreOkrApiPending] = useState<string>('');
 	const [pageNumbers, setPageNumbers] = useState<any[]>([]);
+	const [krIdMapping, setKrIdMappingMapping] = useState<any>({});
+
 	const pageSize = 5;
 	useEffect(() => {
 		loadSearchCriteria();
@@ -58,8 +67,8 @@ export const GenerateKr: React.FC<any> = (props) => {
 			department: apiData.department,
 			industry: apiData.industry,
 			so: apiData.so ? apiData.so : '',
-			objective: aiObjName,
-			objectiveId: 0,
+			objective: aiObjective.objectiveName,
+			objectiveId: aiObjective.goalObjectiveId,
 			recommendationType: 2,
 			isUserGeneration: apiData.isUserGeneration ? true : false,
 		};
@@ -71,6 +80,23 @@ export const GenerateKr: React.FC<any> = (props) => {
 			setIsListApiPending(false);
 		} else {
 			setIsListApiPending(false);
+		}
+	};
+
+	const getMoreOkrData = async (sectionId: any) => {
+		setMoreOkrApiPending(sectionId);
+		let requestPayload: any = {
+			sectionId: sectionId,
+			objectiveId: aiObjective.goalObjectiveId,
+		};
+		const response: any = await dispatch(generateMoreKrData(requestPayload));
+		if (Boolean(response) && response.data.status === 200) {
+			let list: any[] = Object.assign([], okrListData);
+			const index = list.findIndex((ele: any) => ele.sectionId === sectionId);
+			list[index] = response.data.entity;
+			setOkrListData(list);
+			setMoreOkrApiPending('');
+		} else {
 		}
 	};
 
@@ -91,6 +117,50 @@ export const GenerateKr: React.FC<any> = (props) => {
 			'aria-controls': `gen-okr-tabpanel-${index}`,
 		};
 	}
+
+	const addKeyResult = async (apiData: any) => {
+		let data: any = {
+			objectiveName: aiObjective.objectiveName,
+			krName: apiData.keyResult,
+			startDate: props.userSelectedCycle.startDate,
+			dueDate: props.userSelectedCycle.endDate,
+			objectiveId: aiObjective.goalObjectiveId,
+			cycleId: props.userSelectedCycle.organisationCycleId,
+			year: props.userSelectedCycle.year,
+		};
+		if (!aiObjective.goalObjectiveId) {
+			dispatch(updateAiKr(data));
+		} else {
+			const response: any = await dispatch(aiAddKeyResult(data));
+			if (Boolean(response) && response.data.status === 200) {
+				setKrIdMappingMapping({
+					...krIdMapping,
+					[apiData.krId]: response.data.entity.goalKeyId,
+				});
+			} else {
+				setIsListApiPending(false);
+			}
+		}
+	};
+
+	const removeKeyResult = async (apiData: any) => {
+		let deleteDataId = krIdMapping[apiData.krId];
+		if (!aiObjective.goalObjectiveId) {
+			dispatch(removeAiKr(apiData));
+		} else if (deleteDataId) {
+			const userDetail: any = getUserDetails();
+			const { employeeId } = userDetail;
+			const data = `employeeId=${employeeId}&goalKeyId=${deleteDataId}&isDeleteFromAI=true`;
+			const response = await props.deleteContributor(data);
+			if (Boolean(response) && response.data.status === 200) {
+				let aiObjList: any = { ...krIdMapping };
+				delete aiObjList[apiData.krId];
+				setKrIdMappingMapping(aiObjList);
+			} else {
+				setIsListApiPending(false);
+			}
+		}
+	};
 	return (
 		<>
 			<Tabs
@@ -112,36 +182,63 @@ export const GenerateKr: React.FC<any> = (props) => {
 							</Tooltip>
 							<Tooltip title={'Full Text'} arrow>
 								<Typography variant='h5' className='font-weight-normal'>
-									{aiObjName}
+									{aiObjective.objectiveName}
 								</Typography>
 							</Tooltip>
 						</Box>
 					</Box>
-				<GenerateOkrHead
+					<GenerateOkrHead
 						type={'kr'}
 						{...props}
 						advanceSearchData={advanceSearchData}
 						setAdvanceSearchData={setAdvanceSearchData}
 						generateOkr={generateKr}
 						generateDisabled={generateDisabled}
-				moreOkrApiPending={moreOkrApiPending}
-					/> 
-				 <Box className='generate-okr-list generate-kr-list'>
-					
-						<GenerateKrList
-							{...props}
-							okrListData={okrListData}
-							//getMoreOkrData={getMoreOkrData}
-							pageNumbers={pageNumbers}
-							pageSize={pageSize}
-							handlePageChange={handlePageChange}
-							moreOkrApiPending={moreOkrApiPending}
-							//addObjective={addObjective}
-							//addKeyResult={addKeyResult}
-							//removeObjective={removeObjective}
-							//removeKeyResult={removeKeyResult}
-						/>
-					</Box> 
+						moreOkrApiPending={moreOkrApiPending}
+					/>
+					<Box className='generate-okr-list generate-kr-list'>
+						{!isListApiPending ? (
+							okrListData.length === 0 ? (
+								<Box className='search-no-record-global'>
+									<Box className='no-record-message'>
+										<Typography variant='h5' component='h5'>
+											{t('aiNoResponse')}
+										</Typography>
+
+										<AnimatedIcon
+											className=''
+											width='230'
+											type='image/svg+xml'
+											alt={t('globalSearchNoRecord')}
+											imagePath={noFound}
+										/>
+									</Box>
+								</Box>
+							) : (
+								<GenerateKrList
+									{...props}
+									okrListData={okrListData}
+									getMoreOkrData={getMoreOkrData}
+									pageNumbers={pageNumbers}
+									pageSize={pageSize}
+									handlePageChange={handlePageChange}
+									moreOkrApiPending={moreOkrApiPending}
+									addKeyResult={addKeyResult}
+									removeKeyResult={removeKeyResult}
+								/>
+							)
+						) : (
+							<Box className='generate-okr-loader'>
+								<AnimatedIcon
+									className=''
+									width='300'
+									type='image/svg+xml'
+									alt={t('globalSearchNoRecord')}
+									imagePath={noRecordFound}
+								/>
+							</Box>
+						)}
+					</Box>
 				</Box>
 			</Box>
 		</>
