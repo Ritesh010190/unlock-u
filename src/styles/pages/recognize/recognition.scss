@@ -564,7 +564,7 @@
 													.like-animation-img {
 														position: absolute;
 														bottom: -5px;
-														left: -10px;
+														left: -30px;
 													}
 													&:after {
 														margin-right: -12px;
@@ -625,6 +625,28 @@
 							}
 							.btn-small-text {
 								text-transform: unset !important;
+							}
+							.no-of-replies {
+								margin-bottom: 15px;
+								.no-of-replies-btn {
+									@include flex;
+									@include align-items(center);
+									padding: 0;
+									color: $color-primary1;
+									font-weight: $font-weight-bold;
+									font-size: $font-size-h6;
+									svg {
+										width: 14px;
+										height: 14px;
+										margin-right: 5px;
+										path {
+											fill: $color-primary1;
+										}
+									}
+									&:hover {
+										background: transparent;
+									}
+								}
 							}
 						}
 						&.recog-post-editor-box {

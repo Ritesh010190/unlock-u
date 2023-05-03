@@ -32,6 +32,7 @@ import AlertDialog from '../../Common/Dialog';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
+import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -324,6 +325,9 @@ export const CreateComment = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='recog-replies-trail'>
+								<Box className='no-of-replies'>
+									<OKRButton className='no-of-replies-btn' icon={<ReplyArrow />} text={`5 ${t('Replies')}`} />
+								</Box>
 								<Box className='recog-reply-list'>
 									<Box className='recog-comment-top'>
 										<Box className='recog-user-info'>
@@ -420,7 +424,7 @@ export const CreateComment = (props: any) => {
 														className='like-animation-img'
 														width='60'
 														type='image/svg+xml'
-														alt='No user'
+														alt='Like'
 														imagePath={LikeImg}
 													/>
 												}
