@@ -426,7 +426,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					<OKRDrawer
 						open={open}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('contributorsLabel')}
+						headerTitle={t('contributorsText')}
 						headerPostFix={
 							targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan(), krStartValue: krStartValue }
 						}
@@ -462,7 +462,10 @@ export const ContributorList: React.FC<any> = (props) => {
 												</Typography>
 											)}
 										</Box>
-										<Box className='kr-contributor-listing' onClick={() => {}}>
+										<Box
+											className={`kr-contributor-listing ${isGroupTarget ? 'group-contributor-listing' : ''}`}
+											onClick={() => {}}
+										>
 											<Box className='kr-contributor-list-head'>
 												<List component='ul'>
 													<ListItem className='user-col1'>
@@ -529,7 +532,9 @@ export const ContributorList: React.FC<any> = (props) => {
 																			</Box>
 
 																			<Box className='user-info-details'>
-																				{selectedUser?.fullName && selectedUser?.fullName.length > 15 ? (
+																				{selectedUser?.fullName &&
+																				selectedUser?.fullName.length > 15 &&
+																				!isGroupTarget ? (
 																					<Tooltip title={selectedUser.fullName} arrow>
 																						<Typography
 																							variant='h4'
@@ -547,7 +552,9 @@ export const ContributorList: React.FC<any> = (props) => {
 																					</Typography>
 																				)}
 																				{!selectedUser.isKrOwner &&
-																					(selectedUser?.emailId && selectedUser?.emailId.length > 25 ? (
+																					(selectedUser?.emailId &&
+																					selectedUser?.emailId.length > 25 &&
+																					!isGroupTarget ? (
 																						<Tooltip title={selectedUser.emailId} arrow>
 																							<Typography variant='subtitle2'>
 																								{selectedUser.emailId.substring(0, 25) + '...'}
@@ -581,7 +588,9 @@ export const ContributorList: React.FC<any> = (props) => {
 																				)} */}
 																				{selectedUser.isKrOwner ? (
 																					<>
-																						{userDetail?.emailId && userDetail?.emailId.length > 25 ? (
+																						{userDetail?.emailId &&
+																						userDetail?.emailId.length > 25 &&
+																						!isGroupTarget ? (
 																							<Tooltip title={userDetail.emailId} arrow>
 																								<Typography variant='subtitle2'>
 																									{userDetail.emailId.substring(0, 25) + '...'}
