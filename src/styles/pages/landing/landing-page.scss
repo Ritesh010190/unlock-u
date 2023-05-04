@@ -140,6 +140,9 @@
 					&:last-child {
 						border-bottom: 0px;
 					}
+					.chip-text {
+						cursor: pointer;
+					}
 				}
 			}
 		}

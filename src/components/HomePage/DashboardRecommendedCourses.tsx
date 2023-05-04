@@ -114,7 +114,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 					<span className='dot-sep'></span>
 					<OKRButton
 						className='btn-link-type1 '
-						text={`${t('All academies')} `}
+						text={`${t('allAcademiesLabel')} `}
 						handleClick={handleNavigateToUnlockU}
 					/>
 				</Box>
