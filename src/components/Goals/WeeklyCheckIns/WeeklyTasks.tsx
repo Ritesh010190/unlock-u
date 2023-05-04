@@ -19,6 +19,7 @@ import NotesImg from '../../../images/no-found-notes.svg';
 import AlertDialog from '../../Common/Dialog';
 import {
 	getCurrentUserDetails,
+	getMonthDateYear,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getTime,
@@ -859,6 +860,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 									<></>
 								) : null}
 							</Box>
+							{task?.isImported ? (
+								<Box className='timestamp-weekly-task'>
+									<Typography variant='h6'>Created date: {getMonthDateYear(task?.taskStartedDate)}</Typography>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
 					))}
 				</Box>
