@@ -153,9 +153,11 @@ export const MultipleThreeSixtyAssessment = (props: any) => {
 		if (type === 1) {
 			await setIsFormEdited(false);
 			const { target } = modalProps.event;
-			const clonedNativeEvent = document.createEvent('HTMLEvents');
-			clonedNativeEvent.initEvent('click', true, false);
-			target.dispatchEvent(clonedNativeEvent);
+			if (target) {
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+			}
 		}
 		setModalProps({ open: false, event: {} });
 	};
@@ -222,7 +224,7 @@ export const MultipleThreeSixtyAssessment = (props: any) => {
 			return questionData;
 		});
 		if (isShowAlert && isShowAlert.length) {
-			setModalManagerAssessmentProps({ open: true, message: t('isManagerGaveRating'), saveDataObj, type });
+			setModalManagerAssessmentProps({ open: true, message: t('isManagerGaveRatingThreeSixty'), saveDataObj, type });
 		} else {
 			dispatch(showLoader(true));
 			handleAPICall(saveDataObj, type);
