@@ -15,6 +15,7 @@ export const ReportsLineChart = (props) => {
 		checkedTeam,
 		isEngagement = false,
 		isTeamReport = false,
+		isDashboard = false,
 		// ========
 		toolTipPostfix = '',
 		colors,
@@ -92,6 +93,7 @@ export const ReportsLineChart = (props) => {
 				chart: {
 					type: 'areaspline',
 					height: chartHight || '322',
+					backgroundColor: isDashboard ? 'transparent' : '#ffffff',
 				},
 				credits: {
 					enabled: false,
@@ -107,7 +109,7 @@ export const ReportsLineChart = (props) => {
 					title: {
 						text: xAxisText || null,
 						style: {
-							color: '#416390',
+							color: isDashboard ? 'rgba(255, 255, 255, 0.5)' : '#416390',
 							fontSize: '10px',
 							fontWeight: '700',
 							textTransform: 'uppercase',
@@ -120,7 +122,7 @@ export const ReportsLineChart = (props) => {
 							return categoriesData[detail?.value];
 						},
 						style: {
-							color: '#416390',
+							color: isDashboard ? 'rgba(255, 255, 255, 0.5)' : '#416390',
 							fontSize: '12px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -134,12 +136,13 @@ export const ReportsLineChart = (props) => {
 					tickmarkPlacement: 'on',
 					gridLineWidth: 0,
 					// crosshairs: false,
+					gridLineColor: isDashboard ? 'rgba(161, 171, 185, 0.3)' : '#e6e6e6',
 				},
 				yAxis: {
 					title: {
 						text: yAxisText || null,
 						style: {
-							color: '#416390',
+							color: isDashboard ? 'rgba(255, 255, 255, 0.5)' : '#416390',
 							fontSize: '10px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -150,7 +153,7 @@ export const ReportsLineChart = (props) => {
 						useHTML: true,
 						format: `{value}${toolTipPostfix || ''}`,
 						style: {
-							color: '#416390',
+							color: isDashboard ? 'rgba(255, 255, 255, 0.5)' : '#416390',
 							fontSize: '12px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -164,6 +167,7 @@ export const ReportsLineChart = (props) => {
 						: maxValueRecord.progress + 30,
 					minTickInterval: (Math.ceil(maxValueRecord.progress / 100) * 100) / 5,
 					tickInterval: (Math.ceil(maxValueRecord.progress / 100) * 100) / 5,
+					gridLineColor: isDashboard ? 'rgba(161, 171, 185, 0.3)' : '#e6e6e6',
 				},
 				tooltip: {
 					// crosshairs: true,
@@ -209,6 +213,7 @@ export const ReportsLineChart = (props) => {
 				legend: {
 					enabled: showLegend || false,
 					itemDistance: 13,
+					align: isDashboard ? 'left' : 'center',
 					padding: 2,
 					margin: 0,
 					itemMarginTop: 25,
@@ -217,10 +222,13 @@ export const ReportsLineChart = (props) => {
 					symbolWidth: 8,
 					symbolRadius: 6,
 					itemStyle: {
-						color: '#292929',
+						color: isDashboard ? '#ffffff' : '#292929',
 						fontWeight: 'bold',
 						fontFamily: 'Lato',
 						fontSize: '12px',
+					},
+					itemHoverStyle: {
+						color: isDashboard ? '#ffffff' : '#292929',
 					},
 				},
 				responsive: {
