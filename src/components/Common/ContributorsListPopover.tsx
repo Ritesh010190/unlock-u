@@ -253,6 +253,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			</>
 		);
 	};
+	console.log('ContributorsListPopover ===> ', krObj, okr);
+
 	return (
 		<Popper
 			className={

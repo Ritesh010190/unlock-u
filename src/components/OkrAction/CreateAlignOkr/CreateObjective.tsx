@@ -98,7 +98,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 	const [objectiveExistingData, setObjectiveExistingData] = useState<any>({});
 
-	const { newKr, removedKr} = useSelector((state: any) => state.commonReducer);
+	const { newKr, removedKr } = useSelector((state: any) => state.commonReducer);
 
 	const dispatch = useDispatch();
 	useEffect(() => {
@@ -135,7 +135,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const { myGoalsDetails } = objectiveDetail;
 			let myGoalsDetailsList = Object.assign([], myGoalsDetails);
 			const index = myGoalsDetailsList.findIndex((ele: any) => ele.keyDescription === removedKr.keyResult);
-			if(index > -1) {
+			if (index > -1) {
 				myGoalsDetailsList.splice(index, 1);
 			}
 			setObjectiveDetail({
