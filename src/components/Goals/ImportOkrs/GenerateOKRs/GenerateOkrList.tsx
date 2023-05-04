@@ -36,6 +36,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 	const [okrToggle, setOkrToggle] = useState<any[]>([]);
 	const [krToggle, setKrToggle] = useState<any[]>([]);
 
+
 	const handleExpandKr = (e: any, item: any) => {
 		let list = Object.assign([], expandedKr);
 		const elementIndex = list.indexOf(item.objectiveId);
