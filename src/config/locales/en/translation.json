@@ -1553,5 +1553,6 @@
 	"departmentLabel":"Department",
 	"departmentPlaceholdar":"Enter department",
 	"allTasksLabel":"All Tasks",
-	"allAcademiesLabel":"All academies"
+	"allAcademiesLabel":"All academies",
+	"createdDate":"Created date"
 }
