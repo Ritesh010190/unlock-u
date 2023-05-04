@@ -1330,10 +1330,6 @@ body {
 	}
 	.group-target-details {
 		padding: 12px 14px 0 14px;
-		.group-target-info {
-			@include flex;
-			@include justify-content(space-between);
-		}
 		.group-target-switch {
 			padding: 0px 15px 10px 15px;
 			.MuiSwitch-root {

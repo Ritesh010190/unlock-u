@@ -1554,5 +1554,7 @@
 	"industryLabelPlaceholdar":"Industry the organization belongs to",
 	"departmentLabel":"Department",
 	"departmentPlaceholdar":"Enter department",
-	"contributorsText": "Contributors"
+	"contributorsText": "Contributors",
+	"soloLabel":"(Solo)",
+	"groupLabel":"(Group)"
 }

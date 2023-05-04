@@ -341,34 +341,38 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									labelPlacement='end'
 								/>
 							</Box>
-
-							<Box className='group-target-info'>
-								<Typography variant='h6'># KR Target: 0 - 100</Typography>
-								<Typography variant='h6'>Progress(Group) - 75%</Typography>
-							</Box>
 						</Box>
 					)}
 					{props.showTarget && (
 						<Box className='contributors-details-head contributors-details-targethead'>
 							<Box className='col-1'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('contributorsLabel')}</Typography>
+									<Typography variant='h6'>{`${t('contributorsText')}${
+										isGroupTarget ? '(# KR Target: 0 - 100)' : ''
+									}`}</Typography>
 								</Box>
 							</Box>
 							{isGroupTarget ? null : (
-								<>
-									<Box className='col-2'>
-										<Box className='contributor-label'>
-											<Typography variant='body2'>{t('startTargetHyphen')}</Typography>
-										</Box>
+								<Box className='col-2'>
+									<Box className='contributor-label'>
+										<Typography variant='h6'>{t('startTargetHyphen')}</Typography>
 									</Box>
-									<Box className='col-3'>
-										<Box className='contributor-label'>
-											<Typography variant='body2'>{t('progress')} (Solo)</Typography>
-										</Box>
-									</Box>
-								</>
+								</Box>
 							)}
+							<Box className='col-3'>
+								<Box className='contributor-label'>
+									{isGroupTarget ? (
+										<Typography variant='h6'>
+											{t('progress')} {t('groupLabel')}
+											{' 75%'}
+										</Typography>
+									) : (
+										<Typography variant='h6'>
+											{t('progress')} {t('soloLabel')}
+										</Typography>
+									)}
+								</Box>
+							</Box>
 						</Box>
 					)}
 
