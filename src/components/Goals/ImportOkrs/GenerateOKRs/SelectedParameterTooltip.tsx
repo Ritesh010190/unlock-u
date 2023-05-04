@@ -9,6 +9,9 @@ export const SelectedParameterTooltip: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const {
+		okrRecommendationRequest
+	} = props;
 
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -41,19 +44,19 @@ export const SelectedParameterTooltip: React.FC<any> = (props) => {
 							<List component='div' disablePadding>
 								<ListItem component='div'>
 									<Typography variant='h5'>{t('strategicObjLabel')}: </Typography>
-									<Typography variant='body1'>CFR Redirectin NON Contributor Case</Typography>
+									<Typography variant='body1'>{okrRecommendationRequest.so ? okrRecommendationRequest.so : '--'}</Typography>
 								</ListItem>
 								<ListItem component='div'>
 									<Typography variant='h5'>{t('designationText')}: </Typography>
-									<Typography variant='body1'>Software Developer</Typography>
+									<Typography variant='body1'>{okrRecommendationRequest.designation ? okrRecommendationRequest.designation : '--'}</Typography>
 								</ListItem>
 								<ListItem component='div'>
 									<Typography variant='h5'>{t('departmentLabel')}: </Typography>
-									<Typography variant='body1'>Software</Typography>
+									<Typography variant='body1'>{okrRecommendationRequest.department ? okrRecommendationRequest.department : '--'}</Typography>
 								</ListItem>
 								<ListItem component='div'>
 									<Typography variant='h5'>{t('industryLabel')}: </Typography>
-									<Typography variant='body1'>Team</Typography>
+									<Typography variant='body1'>{okrRecommendationRequest.industry ? okrRecommendationRequest.industry : '--'}</Typography>
 								</ListItem>
 							</List>
 						</Box>

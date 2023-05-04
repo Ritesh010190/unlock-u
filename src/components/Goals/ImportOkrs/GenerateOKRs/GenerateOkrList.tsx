@@ -138,7 +138,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 												)}
 											</>
 										)}
-										<SelectedParameterTooltip {...props} />
+										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest}/>
 									</Typography>
 								</Box>
 							</Box>
