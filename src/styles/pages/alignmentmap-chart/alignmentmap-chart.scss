@@ -24,7 +24,7 @@
 	@include align-items(center);
 	@include justify-content(space-between);
 	position: relative;
-	min-height:50px;
+	min-height: 50px;
 	&::after {
 		content: '';
 		width: 100%;
@@ -570,6 +570,14 @@ foreignObject[class*='alignment-card-wrap_'] {
 						path {
 							fill: $color-secondary1;
 						}
+					}
+				}
+				.align-kr-name {
+					@include flex;
+					p {
+						text-overflow: ellipsis;
+						white-space: nowrap;
+						overflow: hidden;
 					}
 				}
 			}
