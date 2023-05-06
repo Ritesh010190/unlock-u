@@ -1556,5 +1556,8 @@
 	"departmentPlaceholdar":"Enter department",
 	"contributorsText": "Contributors",
 	"soloLabel":"(Solo)",
-	"groupLabel":"(Group)"
+	"groupLabel":"(Group)",
+	"allTasksLabel":"All Tasks",
+	"allAcademiesLabel":"All academies",
+	"createdDate":"Created date"
 }
