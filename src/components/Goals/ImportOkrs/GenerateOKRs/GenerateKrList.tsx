@@ -102,7 +102,7 @@ export const GenerateKrList: React.FC<any> = (props) => {
 												)}
 											</>
 										)}
-										<SelectedParameterTooltip {...props} />
+										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest}/>
 									</Typography>
 								</Box>
 							</Box>
@@ -111,7 +111,7 @@ export const GenerateKrList: React.FC<any> = (props) => {
 							<Box className='gen-more-okr'>
 								<OKRButton
 									className={'btn-link-type1'}
-									text={t('generateMoreOKRs')}
+									text={t('generateMoreKRs')}
 									icon={<UpdateIcon />}
 									handleClick={(e) => getMoreOkrData(section.sectionId)}
 									disabled={moreOkrApiPending !== ''}
@@ -184,7 +184,6 @@ export const GenerateKrList: React.FC<any> = (props) => {
 					</Box>
 				);
 			})}
-			{/* section row repeat end*/}
 		</>
 	);
 };

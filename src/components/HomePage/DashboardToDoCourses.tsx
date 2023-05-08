@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { TimeIcon } from '../../config/svg/CommonSvgIcon';
@@ -9,6 +9,7 @@ import { getUserDetails, openPost, unlockEncryptString } from '../../config/util
 import moment from 'moment';
 import { LEARNINGU, TRENDING_COURSES_UNLOCKU_TOCKEN, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { DashboardToDoCoursesSkeleton } from './DashboardToDoCoursesSkeleton';
 
 export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const { setTrendingCoursesLoaded } = props;
@@ -67,7 +68,8 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	return (
 		<Box className='course-list'>
 			<List disablePadding>
-				{trendingCourses &&
+				{trendingCourses && trendingCourses.length ? (
+					trendingCourses &&
 					trendingCourses.length > 0 &&
 					trendingCourses.map((course: any, index: number) => (
 						<ListItem key={index}>
@@ -75,9 +77,9 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 								<img src={course?.image_path} alt='course-img' />
 							</Box>
 							<Box className='courses-content'>
-								{course?.fullname && course?.fullname?.length > 22 ? (
+								{course?.fullname && course?.fullname?.length > 27 ? (
 									<Tooltip arrow title={course.fullname} aria-label='Course Name'>
-										<Typography variant='h4'>{course?.fullname.substring(0, 22)}...</Typography>
+										<Typography variant='h4'>{course?.fullname.substring(0, 27)}...</Typography>
 									</Tooltip>
 								) : (
 									<Typography variant='h4'>{course?.fullname}</Typography>
@@ -107,13 +109,16 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 											text={t('viewCourse')}
 										/>
 										{/* <Typography variant='h6' className='in-lagging-text'>
-											<Box onClick={(e) => handleViewCourse(e, course.redirect_link)}>View Course</Box>
-										</Typography> */}
+													<Box onClick={(e) => handleViewCourse(e, course.redirect_link)}>View Course</Box>
+												</Typography> */}
 									</Box>
 								</Box>
 							</Box>
 						</ListItem>
-					))}
+					))
+				) : (
+					<DashboardToDoCoursesSkeleton />
+				)}
 			</List>
 			{/* <OKRButton className='btn-primary view-all-courses-btn' text={t('viewAllCourses')} /> */}
 		</Box>
