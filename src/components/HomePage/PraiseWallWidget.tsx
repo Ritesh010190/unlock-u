@@ -50,7 +50,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
-	
+
 	const { enqueueSnackbar } = useSnackbar();
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
 	const [headLineListId, setHeadLineListId] = useState<number>(0);
@@ -148,10 +148,10 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 					}}
 				/>
 			</Box>
-			{recognizeListData?.length > 0 &&
-				recognizeListData?.map((recognizeData: any) => {
-					return (
-						<Box className='praise-wall-widget-content'>
+			<Box className='praise-wall-widget-content'>
+				{recognizeListData?.length > 0 &&
+					recognizeListData?.map((recognizeData: any) => {
+						return (
 							<Box className='recog-posts-list-area'>
 								<Box className='recog-post-list'>
 									<Box className='recog-user-info'>
@@ -430,9 +430,9 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							</Box>
-						</Box>
-					);
-				})}
+						);
+					})}
+			</Box>
 		</Box>
 	);
 };
