@@ -59,7 +59,7 @@ export const CreateCommentForm = (props: any) => {
 				moduleDetailsId: props.recognitionId,
 				recognitionImageRequests: [],
 				recognitionEmployeeTags: [],
-				moduleId: 1,
+				moduleId:1
 			};
 			const elem = document.createElement('span');
 			elem.innerHTML = data.comments;

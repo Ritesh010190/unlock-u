@@ -31,6 +31,7 @@
 .landing-page-box {
 	width: 100%;
 	.landing-progress-section {
+		background: $color-secondary1;
 		//width: 75%;
 		// width: calc(70% - 10px);
 		// background: $color-white;
@@ -40,15 +41,20 @@
 		// margin-bottom: 0px;
 		@include flex;
 		@include flex-item(1);
+		padding-bottom: 5px !important;
 		.my-progress-left {
 			@include flex;
 			width: 50%;
-			padding-right: 20px;
+			//padding-right: 20px;
 			cursor: pointer;
 			.col {
-				width: 50%;
+				width: 220px;
 				&:first-child {
-					margin-right: 20px;
+					margin-right: 10px;
+				}
+				&:last-child {
+					width: calc(100% - 245px);
+					margin-right: 15px;
 				}
 			}
 			.highcharts-tooltip {
@@ -68,26 +74,40 @@
 			@include flex-item(1 1);
 			width: 50%;
 			cursor: pointer;
+			.org-loading {
+				.MuiTypography-body1 {
+					color: $color-white;
+				}
+			}
 		}
 		h6 {
 			margin-bottom: 15px;
+			color: $color-white;
 			//text-transform: uppercase;
 		}
 		.radial-chart {
 			.radial-chart-area {
-				width: 185px;
+				width: 180px;
 				margin: 0 auto;
 				.highcharts-container {
 					//margin-top: 10px;
 				}
+				.radial-chart-ct-image {
+					background: rgba($color-white, 0.1);
+					color: $color-white;
+					width: 80px;
+					height: 80px;
+				}
 			}
 			.org-okr-count {
-				margin-top: 2px;
+				margin-top: 25px;
+				@include justify-content(flex-start);
 				ul {
-					@include justify-content(center);
+					@include justify-content(flex-start);
+					flex-wrap: nowrap;
 					li {
-						margin-right: 0px;
-						width: 100%;
+						margin-right: 4px;
+						width: auto;
 						@include justify-content(center);
 						svg {
 							width: 18px;
@@ -98,10 +118,30 @@
 						}
 						.MuiTypography-body2 {
 							text-transform: initial;
+							color: $color-white;
 						}
 						&:nth-child(2) {
 							margin-right: 0px;
 						}
+					}
+				}
+			}
+		}
+		.okr-progress-status {
+			ul {
+				li {
+					border-bottom: 1px solid rgba($color-white, 0.2);
+					padding: 8px 0;
+					margin: 0px;
+					.count {
+						background: rgba($color-primary2, 0.1);
+						color: $color-white;
+					}
+					&:last-child {
+						border-bottom: 0px;
+					}
+					.chip-text {
+						cursor: pointer;
 					}
 				}
 			}
@@ -121,7 +161,23 @@
 		margin-bottom: 0px;
 	}
 	.recommended-head {
-		padding-left: 10px;
+		// padding-left: 10px;
+		// padding-right: 10px;
+		@include flex;
+		@include justify-content(space-between);
+		.recommended-head-right {
+			position: relative;
+			@include flex;
+			@include align-items(center);
+			.dot-sep {
+				width: 3px;
+				height: 3px;
+				@include border-radius(3px);
+				background: $color-bg-dot;
+				opacity: 0.5;
+				margin-right: 9px;
+			}
+		}
 	}
 	.col-left {
 		width: calc(70% - 10px);
@@ -134,27 +190,43 @@
 		padding: 15px;
 	}
 }
+
 .landing-page-row-2 {
-	.col-left {
-		@include flex;
+	.middle-widget-wrap {
+		display: flex;
+		flex-wrap: wrap;
+		margin: -10px 0 0 -10px;
+		width: calc(100% + 10px);
 		&.no-direct-report {
 			.box-rectangle-info {
-				max-width: 25%;
-				width: 25%;
+				&:nth-child(2),
+				&:nth-child(3) {
+					max-width: calc(25% - 10px);
+					width: calc(25% - 10px);
+					min-width: calc(25% - 10px);
+				}
 			}
 		}
 		&.no-self-report {
 			.box-rectangle-info {
-				max-width: 50%;
-				width: 50%;
+				&:nth-child(2),
+				&:nth-child(3) {
+					max-width: calc(25% - 10px);
+					width: calc(25% - 10px);
+					min-width: calc(25% - 10px);
+				}
 			}
 		}
 	}
 	.box-rectangle-info {
 		@include flex-item(1 1);
-		margin-right: 9px;
-		max-width: 33.33%;
-		width: 33.33%;
+		max-width: calc(50% - 10px);
+		width: calc(50% - 10px);
+		min-width: calc(50% - 10px);
+		margin: 10px 0 0 10px;
+		height: auto;
+		min-height: 136px;
+		background: $color-white;
 		.final-rating-text {
 			padding-left: 29px;
 		}
@@ -222,7 +294,7 @@
 .course-list {
 	margin-top: 15px;
 	.view-course-btn {
-		margin-top: 5px;
+		//margin-top: 5px;
 		height: auto;
 		font-size: $font-size-h6;
 		font-weight: $font-weight-bold;
@@ -255,7 +327,7 @@
 		@include flex-direction(column);
 		.courses-status {
 			//@include flex;
-			margin-top: 5px;
+			//margin-top: 5px;
 			h6 {
 				margin-right: 20px;
 				@include flex;
@@ -309,6 +381,12 @@
 		height: calc(100% - 37px);
 		.courses-img {
 			max-width: 84px;
+			.MuiSkeleton-text {
+				background: rgba($color-secondary2, 0.5);
+				@include border-radius(6px 0px 0 6px);
+				height: 100%;
+				transform: none;
+			}
 		}
 		ul {
 			max-height: 100%;
@@ -330,46 +408,55 @@
 				}
 			}
 		}
+		.MuiSkeleton-text {
+			background: rgba($color-secondary2, 0.5);
+			@include border-radius(9px);
+		}
 	}
 }
 .recommended-courses {
 	margin-right: 10px;
 	max-width: calc(70% - 10px);
 	//width: calc(70% - 10px);
-	padding: 15px 5px !important;
-	.slick-slider {
-		&::before,
-		&::after {
-			content: '';
-			width: 8px;
-			height: 100%;
-			background-color: $color-white;
-			position: absolute;
-			top: 0px;
-			left: 0px;
-			z-index: 9;
-		}
-		&::after {
-			left: auto;
-			right: 0;
-		}
-	}
+	//padding: 15px 5px !important;
+	// .slick-slider {
+	// 	&::before,
+	// 	&::after {
+	// 		content: '';
+	// 		width: 8px;
+	// 		height: 100%;
+	// 		background-color: $color-white;
+	// 		position: absolute;
+	// 		top: 0px;
+	// 		left: 0px;
+	// 		z-index: 9;
+	// 	}
+	// 	&::after {
+	// 		left: auto;
+	// 		right: 0;
+	// 	}
+	// }
 	.slick-arrow {
 		position: absolute;
-		right: 50px;
-		width: 30px;
-		height: 30px;
+		right: 114px;
+		width: 18px;
+		height: 18px;
 		@include border-radius(100%);
-		background: $color-bg-tabscroller;
+		background: transparent;
 		left: auto;
 		top: -22px;
 		padding: 0px;
 		svg {
-			width: 14px;
-			height: 14px;
+			width: 8px;
+			height: 11px;
+			path {
+				fill: $color-primary1;
+				stroke-width: 2px;
+				stroke: $color-primary1;
+			}
 		}
 		&.slick-next {
-			right: 10px;
+			right: 92px;
 		}
 		&.slick-prev {
 			svg {
@@ -386,6 +473,12 @@
 			&:hover {
 				background: none;
 			}
+			svg {
+				path {
+					fill: $color-primary2;
+					stroke: $color-primary2;
+				}
+			}
 		}
 	}
 	.slick-track {
@@ -397,7 +490,7 @@
 			height: 100%;
 		}
 		.slider-row {
-			padding: 0 10px;
+			//padding: 0 10px;
 			height: 100%;
 			.slider-row-inner {
 				height: 100%;
@@ -476,6 +569,30 @@
 				margin-top: 20px;
 			}
 		}
+		.slick-dots {
+			height: auto;
+			bottom: auto;
+			top: -35px;
+			width: auto;
+			right: 139px;
+			li {
+				position: relative;
+				display: none;
+				height: 20px;
+				margin: 0 5px;
+				padding: 0;
+				cursor: pointer;
+				font-size: $font-size-h6;
+				line-height: $line-height2;
+				color: $color-secondary1;
+				font-weight: $font-weight-bold;
+				&.slick-active {
+					display: inline-block;
+					width: auto;
+					margin: 0px;
+				}
+			}
+		}
 	}
 }
 .not-started-text {
@@ -498,12 +615,27 @@
 	// 	}
 	// }
 }
-
+.dashboard-widget-head {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	margin-bottom: 12px;
+	.btn-link-type1 {
+		svg {
+			width: 10px;
+			height: 10px;
+			path {
+				stroke: $color-primary1;
+			}
+		}
+	}
+}
 /**dashboard task widget css start here**/
 .dashboard-task-widget {
 	height: 100%;
 	position: relative;
-	padding-bottom: 50px !important;
+	//padding-bottom: 50px !important;
+
 	> h6 {
 		//text-transform: uppercase;
 		margin-bottom: 8px;
@@ -571,14 +703,318 @@
 			@include flex;
 			@include align-items(center);
 			@include justify-content(center);
-			height: 95%;
+			height: 88%;
 		}
 	}
 	.no-todo-task {
 		text-align: center;
 		padding: 10px 0;
 		.no-task-img {
-			margin-top: 20px;
+			margin-top: 15px;
+		}
+	}
+}
+
+.landing-col-row {
+	@include flex;
+	.col-left {
+		width: calc(50% - 5px);
+		margin-right: 10px;
+	}
+	.col-right {
+		width: calc(50% - 5px);
+	}
+}
+.dashboard-praise-wall-widget {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 9;
+}
+.praise-wall-widget-content {
+	max-height: 420px;
+	overflow-y: auto;
+	@include custom-scrollbar;
+	min-height: 200px;
+	.recog-posts-list-area {
+		margin-top: 15px;
+		.recog-post-list {
+			padding-bottom: 15px;
+			@include flex;
+			margin-bottom: 15px;
+			border-bottom: 1.4px solid $color-hover;
+			.recog-user-info {
+				margin-top: 5px;
+				.common-avatar {
+					background: rgba($color-secondary1, 0.2);
+					border: 1.4px solid transparent;
+					img {
+						width: 16px;
+						height: 16px;
+						@include border-radius(unset);
+					}
+				}
+			}
+			.recog-post-box {
+				flex: 1;
+				background: $color-bg-form;
+				.recog-post-box-inner {
+					padding: 0 10px;
+					background: $color-white;
+					@include border-radius(6px);
+					&.highlight {
+						background: $color-okr-highlighter !important;
+					}
+					.recog-post-head {
+						margin-bottom: 15px;
+						@include flex;
+						@include justify-content(space-between);
+						.recog-post-head-left {
+							.recog-post-head-left-top {
+								@include flex;
+								.recog-post-users {
+									@include flex;
+									.MuiListItem-root {
+										margin-right: 5px;
+										width: auto;
+										flex-grow: 1;
+										padding: 0 3px 0 0;
+										&:after {
+											right: 0;
+											position: absolute;
+											content: ',';
+										}
+										&:last-child {
+											&:after {
+												display: none;
+											}
+										}
+									}
+								}
+								.others-lists {
+									.MuiTypography-body1 {
+										cursor: pointer;
+										color: $color-primary1;
+										padding: 0;
+									}
+								}
+							}
+							.recog-post-head-left-bottom {
+								@include flex;
+								.MuiTypography-h6 {
+									padding-right: 13px;
+									margin-right: 10px;
+									position: relative;
+									&::first-letter {
+										text-transform: capitalize;
+									}
+									&:after {
+										position: absolute;
+										top: 8px;
+										right: 0;
+										content: '';
+										width: 3px;
+										height: 3px;
+										background: rgba($color-secondary1, 0.5);
+										@include border-radius(100%);
+									}
+									&:last-child {
+										&:after {
+											display: none;
+										}
+									}
+								}
+							}
+						}
+						.recog-post-head-right {
+							button {
+								padding: 0;
+								min-width: auto;
+								width: 24px;
+								height: 24px;
+								@include border-radius(100%);
+								@include transition(0.25s);
+								svg {
+									width: 14px;
+									height: 14px;
+								}
+							}
+						}
+					}
+					.recog-post-content {
+						@include flex;
+						@include align-items(flex-start);
+						padding-bottom: 25px;
+						.recognize-badge-box {
+							padding: 8px 5px;
+							width: 80px;
+							min-width: 80px;
+							max-width: 80px;
+							min-height: 90px;
+						}
+						// .post-with-badge {
+						// 	margin-right: 12px;
+						// 	width: 50px;
+						// 	height: 50px;
+						// 	@include border-radius(100%);
+						// }
+					}
+					.recog-post-footer {
+						@include flex;
+						@include justify-content(space-between);
+						@include align-items(center);
+						padding-top: 15px;
+						border-top: 1.4px solid $color-hover;
+						.recog-post-actions-left {
+							@include flex;
+							button {
+								font-size: $font-size-h6;
+								font-weight: $font-weight-bold;
+								padding: 5px 10px;
+								color: $color-primary1;
+								background: $color-bg-form;
+								border: 1.4px solid rgba($color-input-field, 0.5);
+								@include border-radius(20px);
+								min-height: 29px;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+								&.comment-btn {
+									margin-left: 10px;
+									svg {
+										margin-right: 8px;
+									}
+								}
+							}
+							.like-filled-btn {
+								position: relative;
+								.like-animation-img {
+									position: absolute;
+									bottom: -8px;
+									left: -15px;
+								}
+								.like-btn {
+									position: relative;
+									&::after {
+										content: '';
+										position: absolute;
+										top: 0;
+										left: 0;
+										width: 100%;
+										height: 100%;
+									}
+									&.btn-anim {
+										.icon {
+											svg {
+												@include animation(like-anim 1s);
+											}
+										}
+									}
+								}
+							}
+						}
+						.recog-post-actions-right {
+							> .MuiList-root {
+								@include flex;
+								> .MuiListItem-root {
+									width: auto;
+									padding: 0;
+									margin: 0 10px;
+
+									> .MuiListItemText-root {
+										> .MuiTypography-body1 {
+											font-size: $font-size-h6;
+											color: $color-secondary1;
+										}
+										&.like-popup {
+											> .MuiTypography-body1 {
+												cursor: pointer;
+												color: $color-primary1;
+											}
+										}
+									}
+									&:after {
+										margin-right: -12px;
+										position: absolute;
+										right: 0;
+										content: '';
+										width: 3px;
+										height: 3px;
+										background: rgba($color-secondary1, 0.5);
+										@include border-radius(100%);
+									}
+									&:last-child {
+										margin: 0 0 0 10px;
+										&:after {
+											display: none;
+										}
+									}
+									button {
+										padding: 0;
+										font-size: $font-size-h6;
+										color: $color-primary1;
+										background: transparent;
+										cursor: pointer;
+										&:hover {
+											background: transparent;
+										}
+										.MuiTouchRipple-root {
+											display: none;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				.recog-post-note {
+					padding: 5px 25px;
+				}
+				.recog-post-comments-trail {
+					.MuiCollapse-wrapper {
+						padding: 15px 30px 15px 25px;
+						background: $color-white;
+						@include border-radius(0 0 6px 6px);
+						.recog-post-comment-list {
+							margin-bottom: 10px;
+							@include flex;
+							.recog-user-info {
+								margin-top: 5px;
+							}
+							.add-comment-field {
+								svg {
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+							.recog-post-box {
+								border: none;
+								.recog-post-box-inner {
+									background: $color-bg-form;
+								}
+							}
+						}
+					}
+					.btn-small-text {
+						text-transform: unset !important;
+					}
+				}
+				&.recog-post-editor-box {
+					background-color: transparent;
+					.recog-add-post-action {
+						margin-top: 10px;
+						@include flex;
+						@include justify-content(flex-end);
+					}
+				}
+			}
 		}
 	}
 }

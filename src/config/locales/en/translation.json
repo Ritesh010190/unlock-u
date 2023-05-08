@@ -1551,5 +1551,9 @@
 	"industryLabel":"Industry",
 	"industryLabelPlaceholdar":"Industry the organization belongs to",
 	"departmentLabel":"Department",
-	"departmentPlaceholdar":"Enter department"
+	"departmentPlaceholdar":"Enter department",
+	"allTasksLabel":"All Tasks",
+	"allAcademiesLabel":"All academies",
+	"createdDate":"Created date",
+	"dataSizeExceedsMsg":"The data size exceeds the compatible limit please try for lesser duration or contact support"
 }

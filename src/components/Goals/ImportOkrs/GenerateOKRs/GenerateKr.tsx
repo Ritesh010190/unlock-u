@@ -7,8 +7,19 @@ import noRecordFound from '../../../../images/ChatLoader.svg';
 import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { useDispatch } from 'react-redux';
-import { aiAddKeyResult, aiListKeyResult, getAiFilter } from '../../../../action/OkrAi';
+import {
+	aiAddKeyResult,
+	aiListKeyResult,
+	generateMoreKrData,
+	getAiFilter,
+	removeAiEditKr,
+	removeAiKr,
+	updateAiEditKr,
+	updateAiKr,
+} from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
+import noFound from '../../../../images/search-placeholder.svg';
+import { getUserDetails } from '../../../../config/utils';
 
 export const GenerateKr: React.FC<any> = (props) => {
 	const [advanceSearchData, setAdvanceSearchData] = React.useState<any>({
@@ -19,6 +30,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 		selectedSo: {},
 		userInput: '',
 	});
+	const { aiObjective } = props;
 	const { t } = useTranslation();
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
 	const handleMainTabChange = (event: any, newValue: Number) => {
@@ -30,6 +42,10 @@ export const GenerateKr: React.FC<any> = (props) => {
 	const [isListApiPending, setIsListApiPending] = useState<boolean>(true);
 	const [moreOkrApiPending, setMoreOkrApiPending] = useState<string>('');
 	const [pageNumbers, setPageNumbers] = useState<any[]>([]);
+	const [krIdMapping, setKrIdMappingMapping] = useState<any>({});
+	const [recommendationId, setRecommendationId] = useState<number>(0);
+
+
 	const pageSize = 5;
 	useEffect(() => {
 		loadSearchCriteria();
@@ -55,10 +71,11 @@ export const GenerateKr: React.FC<any> = (props) => {
 			department: apiData.department,
 			industry: apiData.industry,
 			so: apiData.so ? apiData.so : '',
-			objective: '',
-			objectiveId: 0,
-			recommendationType: 1,
+			objective: aiObjective.objectiveName,
+			objectiveId: aiObjective.goalObjectiveId,
+			recommendationType: 2,
 			isUserGeneration: apiData.isUserGeneration ? true : false,
+			recommendationId:recommendationId
 		};
 		const response: any = await dispatch(aiListKeyResult(data));
 		if (Boolean(response) && response.data.status === 200) {
@@ -66,9 +83,42 @@ export const GenerateKr: React.FC<any> = (props) => {
 			setPageNumbers(response.data.entity.sectionDatas.map(() => 1));
 			setGenerateDisabled(false);
 			setIsListApiPending(false);
+			setRecommendationId(response.data.entity.recommendationId)
 		} else {
 			setIsListApiPending(false);
 		}
+	};
+
+	const getMoreOkrData = async (sectionId: any) => {
+		setMoreOkrApiPending(sectionId);
+		let requestPayload: any = {
+			sectionId: sectionId,
+			objectiveId: aiObjective.goalObjectiveId,
+			recommendationId:recommendationId
+
+		};
+		const response: any = await dispatch(generateMoreKrData(requestPayload));
+		if (Boolean(response) && response.data.status === 200) {
+			let list: any[] = Object.assign([], okrListData);
+			const index = list.findIndex((ele: any) => ele.sectionId === sectionId);
+			list[index] = response.data.entity;
+			setOkrListData(list);
+			setMoreOkrApiPending('');
+			setRecommendationId(response.data.entity.recommendationId)
+		} else {
+		}
+	};
+
+	const handlePageChange = (newPageNumber: number, index: number) => {
+		setPageNumbers(pageNumbers.map((pageNumber, i) => (i === index ? newPageNumber : pageNumber)));
+	};
+	const generateKr = async () => {
+		setGenerateDisabled(true);
+		let generateOkrData = { ...advanceSearchData, isUserGeneration: true };
+		if (advanceSearchData?.selectedSo?.soDetailsId) {
+			generateOkrData.so = advanceSearchData.selectedSo.soName;
+		}
+		getKrAi(generateOkrData);
 	};
 	function a11yProps(index: number) {
 		return {
@@ -76,6 +126,51 @@ export const GenerateKr: React.FC<any> = (props) => {
 			'aria-controls': `gen-okr-tabpanel-${index}`,
 		};
 	}
+
+	const addKeyResult = async (apiData: any) => {
+		let data: any = {
+			objectiveName: aiObjective.objectiveName,
+			krName: apiData.keyResult,
+			startDate: props.userSelectedCycle.startDate,
+			dueDate: props.userSelectedCycle.endDate,
+			objectiveId: aiObjective.goalObjectiveId,
+			cycleId: props.userSelectedCycle.organisationCycleId,
+			year: props.userSelectedCycle.year,
+		};
+		if (!aiObjective.goalObjectiveId) {
+			dispatch(updateAiKr(data));
+		} else {
+			dispatch(updateAiEditKr({ ...data, goalObjectiveId: aiObjective.goalObjectiveId }));
+			/*const response: any = await dispatch(aiAddKeyResult(data));
+			if (Boolean(response) && response.data.status === 200) {
+				setKrIdMappingMapping({
+					...krIdMapping,
+					[apiData.krId]: response.data.entity.goalKeyId,
+				});
+			} else {
+				setIsListApiPending(false);
+			}*/
+		}
+	};
+
+	const removeKeyResult = async (apiData: any) => {
+		if (!aiObjective.goalObjectiveId) {
+			dispatch(removeAiKr(apiData));
+		} else {
+			dispatch(removeAiEditKr({ ...apiData, objectiveId: aiObjective.goalObjectiveId }));
+			/*const userDetail: any = getUserDetails();
+			const { employeeId } = userDetail;
+			const data = `employeeId=${employeeId}&goalKeyId=${deleteDataId}&isDeleteFromAI=true`;
+			const response = await props.deleteContributor(data);
+			if (Boolean(response) && response.data.status === 200) {
+				let aiObjList: any = { ...krIdMapping };
+				delete aiObjList[apiData.krId];
+				setKrIdMappingMapping(aiObjList);
+			} else {
+				setIsListApiPending(false);
+			}*/
+		}
+	};
 	return (
 		<>
 			<Tabs
@@ -97,43 +192,63 @@ export const GenerateKr: React.FC<any> = (props) => {
 							</Tooltip>
 							<Tooltip title={'Full Text'} arrow>
 								<Typography variant='h5' className='font-weight-normal'>
-									Identify and analyze potential markets for expansion Identify and analyze potential markets for
-									expansion Identify and analyze potential markets for expansionIdentify and analyze potential markets
-									for expansion...
+									{aiObjective.objectiveName}
 								</Typography>
 							</Tooltip>
 						</Box>
 					</Box>
-				{/* 	<GenerateOkrHead
+					<GenerateOkrHead
 						type={'kr'}
 						{...props}
 						advanceSearchData={advanceSearchData}
 						setAdvanceSearchData={setAdvanceSearchData}
-					/> */}
-					{/* <Box className='generate-okr-list generate-kr-list'>
-						<GenerateKrList
-							{...props}
-							okrListData={okrListData}
-							//getMoreOkrData={getMoreOkrData}
-							pageNumbers={pageNumbers}
-							pageSize={pageSize}
-							//handlePageChange={handlePageChange}
-							moreOkrApiPending={moreOkrApiPending}
-							//addObjective={addObjective}
-							//addKeyResult={addKeyResult}
-							//removeObjective={removeObjective}
-							//removeKeyResult={removeKeyResult}
-						/>
-						<Box className='generate-okr-loader'>
-							<AnimatedIcon
-								className=''
-								width='300'
-								type='image/svg+xml'
-								alt={t('globalSearchNoRecord')}
-								imagePath={noRecordFound}
-							/>
-						</Box>
-					</Box> */}
+						generateOkr={generateKr}
+						generateDisabled={generateDisabled}
+						moreOkrApiPending={moreOkrApiPending}
+					/>
+					<Box className='generate-okr-list generate-kr-list'>
+						{!isListApiPending ? (
+							okrListData.length === 0 ? (
+								<Box className='search-no-record-global'>
+									<Box className='no-record-message'>
+										<Typography variant='h5' component='h5'>
+											{t('aiNoResponse')}
+										</Typography>
+
+										<AnimatedIcon
+											className=''
+											width='230'
+											type='image/svg+xml'
+											alt={t('globalSearchNoRecord')}
+											imagePath={noFound}
+										/>
+									</Box>
+								</Box>
+							) : (
+								<GenerateKrList
+									{...props}
+									okrListData={okrListData}
+									getMoreOkrData={getMoreOkrData}
+									pageNumbers={pageNumbers}
+									pageSize={pageSize}
+									handlePageChange={handlePageChange}
+									moreOkrApiPending={moreOkrApiPending}
+									addKeyResult={addKeyResult}
+									removeKeyResult={removeKeyResult}
+								/>
+							)
+						) : (
+							<Box className='generate-okr-loader'>
+								<AnimatedIcon
+									className=''
+									width='300'
+									type='image/svg+xml'
+									alt={t('globalSearchNoRecord')}
+									imagePath={noRecordFound}
+								/>
+							</Box>
+						)}
+					</Box>
 				</Box>
 			</Box>
 		</>
