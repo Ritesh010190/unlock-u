@@ -194,75 +194,76 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 																onMouseOver={(e: any) => {
 																	handleOthersListOpen(e, recognizeData);
 																}}
+																onMouseLeave={handleOthersListClose}
 															>
 																<Typography>
 																	{'+ '}
 																	{recognizeData.receiverDetails.length - 2} others
 																</Typography>
-															</Box>
-														)}
-														{openOthersList && recognizeData.recognitionId === headLineListId && (
-															<Box onMouseLeave={handleOthersListClose}>
-																<PopperMenu
-																	{...props}
-																	children={
-																		<>
-																			<Typography variant='h6' className='font-weight-normal'>
-																				{t('recognizedTo')}:
-																			</Typography>
-																			{recognizeData.receiverDetails.map((headList: any, index: number) => {
-																				return (
-																					index > 1 && (
-																						<ListItem>
-																							<Chip
-																								className={`${
-																									headList.searchType === 2 ? 'user-team-chip' : 'user-chip'
-																								}`}
-																								style={{
-																									backgroundColor: getRandomBackgroundColor(
-																										headList?.backGroundColorCode
-																									),
-																									color: getRandomColor(headList?.colorCode),
-																								}}
-																								avatar={
-																									headList?.receiverImagePath ? (
-																										<Avatar
-																											className='avatar-default'
-																											alt={headList?.receiverName}
-																											src={headList?.receiverImagePath}
-																										/>
-																									) : (
-																										<Avatar
-																											style={{
-																												backgroundColor: getRandomBackgroundColor(
-																													headList?.backGroundColorCode
-																												),
-																												color: getRandomColor(headList?.colorCode),
-																											}}
-																											src={headList?.receiverImagePath}
-																										>
-																											{getUserName({
-																												firstName: '',
-																												lastName: '',
-																												fullName: headList?.receiverName,
-																											})}
-																										</Avatar>
-																									)
-																								}
-																								label={headList?.receiverName}
-																							/>
-																						</ListItem>
-																					)
-																				);
-																			})}
-																		</>
-																	}
-																	popperClassName={'others-lists-popup'}
-																	anchorEl={anchorEl}
-																	handleClose={handleOthersListClose}
-																	open={openOthersList}
-																	popperPlacement={'bottom-start'}
-																/>
+																{openOthersList && recognizeData.recognitionId === headLineListId && (
+																	<Box>
+																		<PopperMenu
+																			{...props}
+																			children={
+																				<>
+																					<Typography variant='h6' className='font-weight-normal'>
+																						{t('recognizedTo')}:
+																					</Typography>
+																					{recognizeData.receiverDetails.map((headList: any, index: number) => {
+																						return (
+																							index > 1 && (
+																								<ListItem>
+																									<Chip
+																										className={`${
+																											headList.searchType === 2 ? 'user-team-chip' : 'user-chip'
+																										}`}
+																										style={{
+																											backgroundColor: getRandomBackgroundColor(
+																												headList?.backGroundColorCode
+																											),
+																											color: getRandomColor(headList?.colorCode),
+																										}}
+																										avatar={
+																											headList?.receiverImagePath ? (
+																												<Avatar
+																													className='avatar-default'
+																													alt={headList?.receiverName}
+																													src={headList?.receiverImagePath}
+																												/>
+																											) : (
+																												<Avatar
+																													style={{
+																														backgroundColor: getRandomBackgroundColor(
+																															headList?.backGroundColorCode
+																														),
+																														color: getRandomColor(headList?.colorCode),
+																													}}
+																													src={headList?.receiverImagePath}
+																												>
+																													{getUserName({
+																														firstName: '',
+																														lastName: '',
+																														fullName: headList?.receiverName,
+																													})}
+																												</Avatar>
+																											)
+																										}
+																										label={headList?.receiverName}
+																									/>
+																								</ListItem>
+																							)
+																						);
+																					})}
+																				</>
+																			}
+																			popperClassName={'others-lists-popup'}
+																			anchorEl={anchorEl}
+																			handleClose={handleOthersListClose}
+																			open={openOthersList}
+																			popperPlacement={'bottom-start'}
+																		/>
+																	</Box>
+																)}
 															</Box>
 														)}
 													</Box>
@@ -353,78 +354,81 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 												<Box className='recog-post-actions-right'>
 													<List disablePadding>
 														<ListItem>
-															<ListItemText
+															<Box
 																aria-owns={open ? 'mouse-over-popover' : undefined}
 																aria-haspopup='true'
 																onMouseEnter={(e: any) => {
 																	recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
 																}}
 																onMouseLeave={handleClose}
-																primary={`${recognizeData.totalLikeCount} ${
-																	recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
-																}`}
-															/>
-															{open && recognizeData.recognitionId === likedId && (
-																<Box>
-																	<PopperMenu
-																		{...props}
-																		children={
-																			<>
-																				{likeData.length > 0 &&
-																					likeData.map((likeList: any) => {
-																						return (
-																							<ListItem>
-																								<Box className='user-info'>
-																									<Box className='user-img'>
-																										{likeList?.imagePath ? (
-																											<Avatar src={likeList?.imagePath} />
-																										) : (
-																											<Avatar>
-																												{getUserName({
-																													fullName: '',
-																													firstName: likeList?.firstName,
-																													lastName: likeList?.lastName,
-																												})}
-																											</Avatar>
-																										)}
-																									</Box>
-																									<Box className='user-info-details'>
-																										{likeList.fullName.length > 30 ? (
-																											<Tooltip title={likeList.fullName} arrow>
-																												<Typography variant='subtitle2'>
-																													{likeList.fullName.substring(0, 30)}
-																													...
-																												</Typography>
-																											</Tooltip>
-																										) : (
-																											<Typography>{likeList.fullName}</Typography>
-																										)}
+															>
+																<ListItemText
+																	primary={`${recognizeData.totalLikeCount} ${
+																		recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+																	}`}
+																/>
+																{open && recognizeData.recognitionId === likedId && (
+																	<Box>
+																		<PopperMenu
+																			{...props}
+																			children={
+																				<>
+																					{likeData.length > 0 &&
+																						likeData.map((likeList: any) => {
+																							return (
+																								<ListItem>
+																									<Box className='user-info'>
+																										<Box className='user-img'>
+																											{likeList?.imagePath ? (
+																												<Avatar src={likeList?.imagePath} />
+																											) : (
+																												<Avatar>
+																													{getUserName({
+																														fullName: '',
+																														firstName: likeList?.firstName,
+																														lastName: likeList?.lastName,
+																													})}
+																												</Avatar>
+																											)}
+																										</Box>
+																										<Box className='user-info-details'>
+																											{likeList.fullName.length > 30 ? (
+																												<Tooltip title={likeList.fullName} arrow>
+																													<Typography variant='subtitle2'>
+																														{likeList.fullName.substring(0, 30)}
+																														...
+																													</Typography>
+																												</Tooltip>
+																											) : (
+																												<Typography>{likeList.fullName}</Typography>
+																											)}
 
-																										{likeList.emailId.length > 28 ? (
-																											<Tooltip title={likeList.emailId} arrow>
-																												<Typography variant='subtitle2'>
-																													{likeList.emailId.substring(0, 28)}
-																													...
-																												</Typography>
-																											</Tooltip>
-																										) : (
-																											<Typography variant='subtitle2'>{likeList.emailId}</Typography>
-																										)}
+																											{likeList.emailId.length > 28 ? (
+																												<Tooltip title={likeList.emailId} arrow>
+																													<Typography variant='subtitle2'>
+																														{likeList.emailId.substring(0, 28)}
+																														...
+																													</Typography>
+																												</Tooltip>
+																											) : (
+																												<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																											)}
+																										</Box>
 																									</Box>
-																								</Box>
-																							</ListItem>
-																						);
-																					})}
-																			</>
-																		}
-																		popperClassName={'recog-liked-by-dropdown'}
-																		anchorEl={anchorEl}
-																		handleClose={handleClose}
-																		popperPlacement={'bottom'}
-																		open={open}
-																	/>
-																</Box>
-															)}
+																								</ListItem>
+																							);
+																						})}
+																				</>
+																			}
+																			popperClassName={'recog-liked-by-dropdown'}
+																			anchorEl={anchorEl}
+																			handleClose={handleClose}
+																			popperPlacement={'bottom'}
+																			open={open}
+																		/>
+																	</Box>
+																)}
+															</Box>
 														</ListItem>
 
 														<ListItem>

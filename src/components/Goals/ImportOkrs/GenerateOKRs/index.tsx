@@ -194,6 +194,17 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				generateDisabled={generateDisabled}
 				moreOkrApiPending={moreOkrApiPending}
 			/>
+			{!isListApiPending ? (
+				okrListData.length === 0 ? (
+					<></>
+				) : (
+					<Box className='generate-okr-note'>
+						<Typography variant='h6'>{t('generateOkrNote')}</Typography>
+					</Box>
+				)
+			) : (
+				<></>
+			)}
 			<Box className='generate-okr-list'>
 				{!isListApiPending ? (
 					okrListData.length === 0 ? (
