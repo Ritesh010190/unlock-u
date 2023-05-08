@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { EmailTriggerIcon, ErrorIcon, TimerIcon } from '../../../../config/svg/formElementIcons';
+import { EmailTriggerIcon, ErrorIcon, TeamsIcon, TimerIcon } from '../../../../config/svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
 import moment from 'moment';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
@@ -288,7 +288,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 											fullWidth
 											label={
 												<Fragment>
-													<TimerIcon />
+													<TeamsIcon />
 													{t('industryLabel')}
 												</Fragment>
 											}
