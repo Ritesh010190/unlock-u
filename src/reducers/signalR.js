@@ -23,7 +23,6 @@ const INITIAL_STATE = {
 };
 
 export default function signalRReducer(state = INITIAL_STATE, action) {
-	console.log(action.type, action.payload);
 	switch (action.type) {
 		case actionTypes.HIGHLIGHT_NOTIFICATION:
 			return {

@@ -47,71 +47,37 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 	const userDetail = getUserDetails();
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [pageIndex, setPageIndex] = useState(1);
-	const [isMyPost, setIsMyPost] = useState(false);
+
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [modalProps, setModalProps] = React.useState<any>({
-		open: false,
-		data: {},
-	});
+	
 	const { enqueueSnackbar } = useSnackbar();
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
 	const [headLineListId, setHeadLineListId] = useState<number>(0);
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 
-	const [selectedUser, setSelectedUser] = useState<any>({});
-	const [searchedType, setSearchedType] = useState<Number>(0);
 	const { recognizePostResponse } = useSelector((state: any) => state.recognizeReducer);
 	useEffect(() => {
 		getAllOrgRecognize();
-		//setRecognizeListData(recognizePostResponse);
 	}, []);
 
 	useEffect(() => {
 		setRecognizeListData(recognizePostResponse);
 	}, [recognizePostResponse]);
-	const getAllOrgRecognize = (
-		pageIndex = 1,
-		pageSize = 10,
-		isMyPost = false,
-		employeeId = 0,
-		employeeSearch = false,
-		searchType = 1
-	) => {
+
+	const getAllOrgRecognize = () => {
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
-
-		//notification highlight
-		let recognitionId: any = 0;
-		let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
-		if (Boolean(recognitionHighlight)) {
-			recognitionHighlight = JSON.parse(recognitionHighlight);
-			if (recognitionHighlight.recognitionId > 0) {
-				recognitionId = recognitionHighlight.recognitionId;
-			}
-		} else {
-			removeLocalStorageItem('isAllLinkShow');
-		}
-
-		setPageIndex(pageIndex);
-		setIsMyPost(isMyPost);
 		dispatch(
 			getRecognizationPostListing({
-				id: employeeSearch
-					? employeeId
-					: selectedUser?.teamId
-					? selectedUser.teamId
-					: selectedUser.employeeId
-					? selectedUser?.employeeId
-					: 0,
-				recognitionId: recognitionId,
+				id: 0,
+				recognitionId: 0,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
-				isMyPost: isMyPost,
-				pageIndex: pageIndex,
-				pageSize: pageSize,
-				searchType: employeeSearch ? searchType : searchedType,
+				isMyPost: false,
+				pageIndex: 1,
+				pageSize: 10,
+				searchType: 0,
 			})
 		);
 	};
@@ -137,14 +103,13 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 		setLikeData([]);
 		setLikedId(0);
 	};
-	const handleCloseMenu = () => {
-		setAnchorEl(null);
-	};
+
 	const handleOthersListOpen = (event: any, recognizeData: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpenOthersList(true);
 		setHeadLineListId(recognizeData.recognitionId);
 	};
+
 	const handleOthersListClose = () => {
 		setOpenOthersList(false);
 		setAnchorEl(null);
@@ -163,7 +128,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
+			getAllOrgRecognize();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -223,12 +188,12 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														</List>
 														{recognizeData.receiverDetails.length > 2 && (
 															<Box
-															className='others-lists'
-															aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
-															aria-haspopup='true'
-															onMouseOver={(e: any) => {
-																handleOthersListOpen(e, recognizeData);
-															}}
+																className='others-lists'
+																aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
+																aria-haspopup='true'
+																onMouseOver={(e: any) => {
+																	handleOthersListOpen(e, recognizeData);
+																}}
 															>
 																<Typography>
 																	{'+ '}
@@ -314,20 +279,22 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='recog-post-content long-text'>
-												{recognizeData.attachmentImagePath && <Box className='recognize-badge-box'>
-													<Box className='recognize-badge-icon'>
-														<Badge
-															anchorOrigin={{
-																vertical: 'bottom',
-																horizontal: 'right',
-															}}
-															className={'badge-anchor-bottom'}
-														>
-															<img src={recognizeData.attachmentImagePath} alt={recognizeData.AttachmentName} />
-														</Badge>
+												{recognizeData.attachmentImagePath && (
+													<Box className='recognize-badge-box'>
+														<Box className='recognize-badge-icon'>
+															<Badge
+																anchorOrigin={{
+																	vertical: 'bottom',
+																	horizontal: 'right',
+																}}
+																className={'badge-anchor-bottom'}
+															>
+																<img src={recognizeData.attachmentImagePath} alt={recognizeData.AttachmentName} />
+															</Badge>
+														</Box>
+														<Typography variant='h6'>{recognizeData.attachmentName}</Typography>{' '}
 													</Box>
-													<Typography variant='h6'>{recognizeData.attachmentName}</Typography>{' '}
-												</Box>}
+												)}
 												<Typography variant='h5' className='font-weight-normal'>
 													<Typography
 														variant='h5'
@@ -338,39 +305,41 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='recog-post-footer'>
 												<Box className='recog-post-actions-left'>
-												{!recognizeData.isLiked ? (
-													<OKRButton
-														className='like-btn'
-														icon={<LikeIcon />}
-														handleClick={() => {
-															likeRecognizationList(recognizeData, true);
-														}}
-													/>
-												) : (
-													<Box className='like-filled-btn'>
+													{!recognizeData.isLiked ? (
 														<OKRButton
-															className={`like-btn ${likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''}`}
-															icon={
-																<>
-																	{likeAnimation === recognizeData.recognitionId && (
-																		<AnimatedIcon
-																			className='like-animation-img'
-																			width='60'
-																			type='image/svg+xml'
-																			alt='No user'
-																			imagePath={LikeImg}
-																		/>
-																	)}
-																	<LikeFilledIcon />
-																</>
-															}
+															className='like-btn'
+															icon={<LikeIcon />}
 															handleClick={() => {
-																likeRecognizationList(recognizeData, false);
-																setLikeAnimation(0);
+																likeRecognizationList(recognizeData, true);
 															}}
 														/>
-													</Box>
-												)}
+													) : (
+														<Box className='like-filled-btn'>
+															<OKRButton
+																className={`like-btn ${
+																	likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''
+																}`}
+																icon={
+																	<>
+																		{likeAnimation === recognizeData.recognitionId && (
+																			<AnimatedIcon
+																				className='like-animation-img'
+																				width='60'
+																				type='image/svg+xml'
+																				alt='No user'
+																				imagePath={LikeImg}
+																			/>
+																		)}
+																		<LikeFilledIcon />
+																	</>
+																}
+																handleClick={() => {
+																	likeRecognizationList(recognizeData, false);
+																	setLikeAnimation(0);
+																}}
+															/>
+														</Box>
+													)}
 
 													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('commentLabel')} />
 												</Box>
@@ -382,7 +351,6 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 																aria-haspopup='true'
 																onMouseEnter={(e: any) => {
 																	recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
-																	
 																}}
 																onMouseLeave={handleClose}
 																primary={`${recognizeData.totalLikeCount} ${
