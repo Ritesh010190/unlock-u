@@ -1559,6 +1559,10 @@
 	"groupLabel":"(Group)",
 	"allTasksLabel":"All Tasks",
 	"allAcademiesLabel":"All academies",
+<<<<<<< HEAD
 	"createdDate":"Created date",
 	"dataSizeExceedsMsg":"The data size exceeds the compatible limit please try for lesser duration or contact support"
+=======
+	"createdDate":"Created date"
+>>>>>>> f0091420f67ca2c77acf6951a1977f1bb702dd75
 }
