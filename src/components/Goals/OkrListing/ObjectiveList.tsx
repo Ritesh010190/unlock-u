@@ -192,7 +192,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			console.log('removedKrInOkr', removedKrInOkr);
 			let myGoalsDetailsList = Object.assign([], newKeyList);
 			const index = myGoalsDetailsList.findIndex((ele: any) => ele.keyDescription === removedKrInOkr.keyResult);
-			if(index > -1) {
+			if (index > -1) {
 				myGoalsDetailsList.splice(index, 1);
 			}
 			setNewKeyList(myGoalsDetailsList);
@@ -1935,23 +1935,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								 {checkIfOkrList() && !isCollaboratorOkr(okr) && ((checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr))) && !props.readOnlyView && (
-									<Fragment>
-										<OKRButton
-											className='btn-add-key'
-											handleClick={(e: any) => {
-												addNewKeyResult(e, okr);
-												props.isAnyDrawerOpened({
-													...props.appDrawerInfo,
-													isDrawerOpened: true,
-												});
-											}}
-											icon={<AddIconSvg />}
-											text={'Add Key Result'}
-											id={`add-key-btn-${okr.goalObjectiveId}`}
-										/>
-									</Fragment>
-								)}
+								{checkIfOkrList() &&
+									!isCollaboratorOkr(okr) &&
+									(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) &&
+									!props.readOnlyView && (
+										<Fragment>
+											<OKRButton
+												className='btn-add-key'
+												handleClick={(e: any) => {
+													addNewKeyResult(e, okr);
+													props.isAnyDrawerOpened({
+														...props.appDrawerInfo,
+														isDrawerOpened: true,
+													});
+												}}
+												icon={<AddIconSvg />}
+												text={'Add Key Result'}
+												id={`add-key-btn-${okr.goalObjectiveId}`}
+											/>
+										</Fragment>
+									)}
 							</Box>
 						) : (
 							<></>

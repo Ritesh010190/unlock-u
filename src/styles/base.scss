@@ -1329,16 +1329,20 @@ body {
 		}
 	}
 	.group-target-details {
-		padding: 12px 14px 0 14px;
-		.group-target-switch {
-			padding: 0px 15px 10px 15px;
-			.MuiSwitch-root {
-				margin-right: 5px;
-			}
-			.MuiTypography-root {
-				font-size: $font-size-h6;
-				color: $color-secondary1;
-				font-weight: $font-weight-bold;
+		padding: 12px 0 0 0;
+		.group-target-info {
+			padding: 0px 15px;
+			.MuiTypography-h6 {
+				@include flex;
+				@include align-items(center);
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+					path {
+						stroke: $color-secondary1;
+					}
+				}
 			}
 		}
 	}

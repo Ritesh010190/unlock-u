@@ -43,6 +43,7 @@ import { Enums } from '../../config/enums';
 import { start } from 'repl';
 import { AnimatedIcon } from './AnimatedIcon';
 import clapAnim from '../../images/clapAnim.svg';
+import { GroupTargetIcon } from '../../config/svg/MyGoalSvg';
 
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -334,12 +335,20 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					)}
 					{krObj?.isGroupTarget && (
 						<Box className='group-target-details'>
-							<Box className='group-target-switch'>
-								<FormControlLabel
+							<Box className='group-target-info'>
+								<Typography variant='h6'>
+									<GroupTargetIcon />
+									{`${t('groupTargetLabel')} ${
+										krObj?.isGroupTarget ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
+									}`}
+								</Typography>
+								{/* <FormControlLabel
 									control={<Switch checked={true} name='isGroupTarget' inputProps={{ 'aria-label': 'controlled' }} />}
-									label={t('groupTargetLabel')}
+									label={`${t('groupTargetLabel')} ${
+										krObj?.isGroupTarget ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
+									}`}
 									labelPlacement='end'
-								/>
+								/> */}
 							</Box>
 						</Box>
 					)}
@@ -347,9 +356,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						<Box className='contributors-details-head contributors-details-targethead'>
 							<Box className='col-1'>
 								<Box className='contributor-label'>
-									<Typography variant='h6'>{`${t('contributorsText')}${
-										krObj?.isGroupTarget ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
-									}`}</Typography>
+									<Typography variant='h6'>{`${t('contributorsText')}`}</Typography>
 								</Box>
 							</Box>
 							{krObj?.isGroupTarget ? null : (
