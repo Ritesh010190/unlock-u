@@ -317,10 +317,13 @@
 			li {
 				&.task-col1 {
 					padding-left: 34px;
-					width: 60%;
+					width: 47%;
 				}
 				&.task-col2 {
-					width: 20%;
+					width: 15%;
+				}
+				&.task-col21 {
+					width: 18%;
 				}
 				&.task-col3 {
 					width: 20%;
@@ -578,7 +581,7 @@
 				li {
 					&.task-col1 {
 						padding-left: 34px;
-						width: 80%;
+						width: 62%;
 					}
 					&.task-col3 {
 						width: 20%;

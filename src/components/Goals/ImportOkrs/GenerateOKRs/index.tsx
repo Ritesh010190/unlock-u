@@ -32,6 +32,8 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	const [moreOkrApiPending, setMoreOkrApiPending] = useState<string>('');
 	const [objectiveToObjectiveIdMapping, setObjectiveToObjectiveIdMapping] = useState<any>({});
 	const [krIdMapping, setKrIdMappingMapping] = useState<any>({});
+	const [recommendationId, setRecommendationId] = useState<number>(0);
+
 
 	useEffect(() => {
 		loadSearchCriteria();
@@ -61,6 +63,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			objective: '',
 			recommendationType: 1,
 			isUserGeneration: apiData.isUserGeneration ? true : false,
+            recommendationId:recommendationId
 		};
 		const response: any = await dispatch(aiOkrData(data));
 		if (Boolean(response) && response.data.status === 200) {
@@ -68,8 +71,10 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			setPageNumbers(response.data.entity.sectionDatas.map(() => 1));
 			setGenerateDisabled(false);
 			setIsListApiPending(false);
+			setRecommendationId(response.data.entity.recommendationId)
 		} else {
 			setIsListApiPending(false);
+			setGenerateDisabled(false);
 		}
 	};
 
@@ -86,6 +91,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		setMoreOkrApiPending(sectionId);
 		let requestPayload: any = {
 			sectionId: sectionId,
+			recommendationId:recommendationId
 		};
 		const response: any = await dispatch(generateMoreOkrData(requestPayload));
 		if (Boolean(response) && response.data.status === 200) {
@@ -94,6 +100,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			list[index] = response.data.entity;
 			setOkrListData(list);
 			setMoreOkrApiPending('');
+			setRecommendationId(response.data.entity.recommendationId)
 		} else {
 		}
 	};

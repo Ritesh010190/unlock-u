@@ -36,6 +36,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 	const [okrToggle, setOkrToggle] = useState<any[]>([]);
 	const [krToggle, setKrToggle] = useState<any[]>([]);
 
+
 	const handleExpandKr = (e: any, item: any) => {
 		let list = Object.assign([], expandedKr);
 		const elementIndex = list.indexOf(item.objectiveId);
@@ -132,12 +133,12 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 													<span>{section.sectionName}</span>
 												) : (
 													<>
-														<span>Based on searched parameters.</span>
+														<span>Based on searched parameters</span>
 													</>
 												)}
 											</>
 										)}
-										<SelectedParameterTooltip {...props} />
+										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest}/>
 									</Typography>
 								</Box>
 							</Box>

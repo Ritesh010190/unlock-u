@@ -353,7 +353,7 @@ export const Goals: React.FC<any> = (props) => {
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean, type?: any) => {
 		setGoalDetail({});
-		setShowAddGoal(false);
+		!props.appDrawerInfo.isImportDrawerOpen && setShowAddGoal(false);
 		if (props.showRefreshSnackBar) {
 			props.showRefreshSnackBar(false);
 		}
