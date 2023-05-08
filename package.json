@@ -118,6 +118,7 @@
 		"react-native-base64": "^0.2.1",
 		"react-number-format": "^4.6.4",
 		"react-oidc-context": "^2.2.2",
+		"react-pdf-html": "^1.1.18",
 		"react-phone-number-input": "^3.0.25",
 		"react-product-fruits": "^1.4.5",
 		"react-redux": "^7.0.2",

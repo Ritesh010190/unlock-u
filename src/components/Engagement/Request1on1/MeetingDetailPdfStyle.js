@@ -157,4 +157,85 @@ export const styles = StyleSheet.create({
 		paddingTop: 20,
 		paddingBottom: 10,
 	},
+	h1: {
+		fontSize: 20,
+		fontWeight: 'bold',
+		backgroundColor: 'red',
+		margin: 0,
+		fontStyle: 'italic',
+	},
+	h2: {
+		fontSize: 18,
+		fontWeight: 'bold',
+		backgroundColor: 'red',
+		margin: 0,
+	},
+	h3: {
+		fontSize: 16,
+		fontWeight: 'bold',
+		backgroundColor: 'red',
+		margin: 0,
+	},
+	h4: {
+		fontSize: 14,
+		fontWeight: 'bold',
+		backgroundColor: 'red',
+		margin: 0,
+	},
+	h5: {
+		fontSize: 12,
+		fontWeight: 'bold',
+		backgroundColor: 'red',
+		margin: 0,
+		fontStyle: 'italic',
+	},
+	p: {
+		margin: 0,
+		padding: 0,
+		fontSize: 14,
+	},
+
+	a: {
+		color: '#292929',
+		cursor: 'pointer',
+	},
+	b: {
+		fontWeight: '700',
+		fontFamily: 'Times-Bold',
+	},
+	strong: {
+		fontWeight: 700,
+		fontFamily: 'Times-Bold',
+	},
+	i: {
+		fontStyle: 'italic',
+		fontFamily: 'Times-Italic',
+	},
+	ul: {
+		margin: '0 0 0 10px',
+		padding: 0,
+		fontSize: 14,
+	},
+	ol: {
+		margin: '0 0 0 10px',
+		fontSize: 14,
+		padding: 0,
+	},
+	table: {
+		borderCollapse: 'collapse',
+		width: '100%',
+	},
+
+	td: {
+		border: '1px solid rgba(#292929, 0.5)',
+		padding: '8px',
+		borderCollapse: 'collapse',
+		fontSize: 14,
+	},
+	th: {
+		border: '1px solid rgba(#292929, 0.5)',
+		padding: '8px',
+		borderCollapse: 'collapse',
+		fontSize: 14,
+	},
 });

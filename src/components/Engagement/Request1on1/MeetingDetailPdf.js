@@ -8,6 +8,7 @@ import OKR_FontLight from '../../../fonts/Roboto-Light.ttf';
 import OKR_FontBold from '../../../fonts/Roboto-Bold.ttf';
 import OKR_FontMedium from '../../../fonts/Roboto-Medium.ttf';
 import { styles } from './MeetingDetailPdfStyle';
+import Html from 'react-pdf-html';
 
 Font.register({
 	family: 'Roboto',
@@ -27,7 +28,48 @@ const getSource = (imagePath, type) =>
 				method: 'GET',
 		  }
 		: imagePath;
-
+const html = `<h1>Heading 1</h1>
+		<h2 style="background-color: pink">Heading 2</h2>
+		<h3>Heading 3</h3>
+		<h4 class="my-heading4">Heading 4</h4>
+		<p>
+		  Paragraph with <strong>bold</strong>, <i style="font-style: italic">italic</i>, <u>underline</u>,
+		  <s>strikethrough</s>,
+		  <strong><u><s><i>and all of the above</i></s></u></strong>
+		</p>
+		<ul>
+		  <li>Unordered item</li>
+		  <li>Unordered item</li>
+		</ul>
+		<ol>
+		  <li>Ordered item</li>
+		  <li>Ordered item</li>
+		</ol>
+		<table>
+		  <thead>
+			<tr>
+			  <th>Column 1</th>
+			  <th>Column 2</th>
+			  <th>Column 3</th>
+			</tr>
+		  </thead>
+		  <tbody>
+			<tr>
+			  <td>Foo</td>
+			  <td>Bar</td>
+			  <td>Foobar</td>
+			</tr>
+			<tr>
+			  <td colspan="2">Foo</td>
+			  <td>Bar</td>
+			</tr>
+			<tr>
+			  <td>Some longer thing</td>
+			  <td>Even more content than before!</td>
+			  <td>Even more content than before!</td>
+			</tr>
+		  </tbody>
+		</table>`;
 export function MeetingDetailPdf(props) {
 	const userData = props.data;
 	let { quarter, currentYear } = getQuarterStartEnd();
@@ -56,7 +98,7 @@ export function MeetingDetailPdf(props) {
 							</View>
 							<View style={styles.meeting_agenda}>
 								<Text style={styles.meeting_title_text}>Agenda</Text>
-								<Text style={styles.text1}>1-on-1 Meeting start 1</Text>
+								<Html stylesheet={styles}>{html}</Html>
 							</View>
 						</View>
 						<View style={styles.meeting_section}>
