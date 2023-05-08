@@ -181,12 +181,12 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														<List className='recog-post-users' disablePadding>
 															{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
 																<>
-																	{index <= 1 && <ListItem> {recieverData.receiverName}</ListItem>}
-																	{recognizeData.receiverDetails.length > 2 && ''}
+																	{index < 1 && <ListItem> {recieverData.receiverName}</ListItem>}
+																	{recognizeData.receiverDetails.length > 1 && ''}
 																</>
 															))}
 														</List>
-														{recognizeData.receiverDetails.length > 2 && (
+														{recognizeData.receiverDetails.length > 1 && (
 															<Box
 																className='others-lists'
 																aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
@@ -198,7 +198,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 															>
 																<Typography>
 																	{'+ '}
-																	{recognizeData.receiverDetails.length - 2} others
+																	{recognizeData.receiverDetails.length - 1} others
 																</Typography>
 																{openOthersList && recognizeData.recognitionId === headLineListId && (
 																	<Box>
@@ -211,7 +211,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 																					</Typography>
 																					{recognizeData.receiverDetails.map((headList: any, index: number) => {
 																						return (
-																							index > 1 && (
+																							index >= 1 && (
 																								<ListItem>
 																									<Chip
 																										className={`${
