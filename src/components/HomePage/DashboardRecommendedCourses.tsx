@@ -111,7 +111,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 			<Box className='recommended-head'>
 				<Typography variant='h6'>{t('recommendedCourses')}</Typography>
 				<Box className='recommended-head-right'>
-					<span className='dot-sep'></span>
+					{recommendedCourses && recommendedCourses.length > 1 ? <span className='dot-sep'></span> : <></>}
 					<OKRButton
 						className='btn-link-type1 '
 						text={`${t('allAcademiesLabel')} `}
