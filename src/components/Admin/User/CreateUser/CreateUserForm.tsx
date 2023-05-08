@@ -35,7 +35,7 @@ import { USER_ROLE_ID } from '../../../../config/users';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-import { PerformanceIcon } from '../../../../config/svg/CommonSvg';
+import { DepartmentIcon, PerformanceIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
 import { performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 
@@ -597,7 +597,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											{...params}
 											label={
 												<Fragment>
-													<JobTitleIcon />
+													<DepartmentIcon />
 													{t('departmentLabel')}
 												</Fragment>
 											}
