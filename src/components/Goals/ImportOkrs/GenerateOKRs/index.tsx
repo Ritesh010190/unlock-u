@@ -100,7 +100,6 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			list[index] = response.data.entity;
 			setOkrListData(list);
 			setMoreOkrApiPending('');
-			setRecommendationId(response.data.entity.recommendationId)
 		} else {
 		}
 	};
