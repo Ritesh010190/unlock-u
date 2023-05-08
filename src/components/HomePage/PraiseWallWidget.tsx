@@ -33,11 +33,11 @@ import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import LikeImg from '../../images/Like.svg';
 
-//import teamFilledIcon from '../../images/teamFilledIcon';
+import teamFilledIcon from '../../images/team-filled-icon.svg';
 
 export const PraiseWallWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-
+	const { handleCardClick } = props;
 	const [likeData, setLikeData] = useState<any[]>([]);
 	const [likedId, setLikedId] = useState<number>(0);
 	const dispatch = useDispatch();
@@ -76,7 +76,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 				endDate: formatFeedbackDate(endDate),
 				isMyPost: false,
 				pageIndex: 1,
-				pageSize: 10,
+				pageSize: 5,
 				searchType: 0,
 			})
 		);
@@ -143,8 +143,8 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 				<OKRButton
 					className='btn-link-type1 '
 					text={`${t('All posts')} `}
-					handleClick={() => {
-						//handleCardClick(e, directData);
+					handleClick={(e: any) => {
+						handleCardClick(e, 'recognize');
 					}}
 				/>
 			</Box>
@@ -169,7 +169,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 													</Avatar>
 												)
 											) : (
-												<Avatar className='common-avatar' />
+												<Avatar className='common-avatar' src={teamFilledIcon} />
 											)}
 										</Box>
 									</Box>
@@ -341,7 +341,14 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														</Box>
 													)}
 
-													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('commentLabel')} />
+													<OKRButton
+														className='comment-btn'
+														icon={<CommentIcon />}
+														text={t('commentLabel')}
+														handleClick={(e: any) => {
+															handleCardClick(e, 'recognize', { recognitionId: recognizeData.recognitionId });
+														}}
+													/>
 												</Box>
 												<Box className='recog-post-actions-right'>
 													<List disablePadding>
@@ -421,7 +428,12 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														</ListItem>
 
 														<ListItem>
-															<OKRButton text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
+															<OKRButton
+																text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`}
+																handleClick={(e: any) => {
+																	handleCardClick(e, 'recognize', { recognitionId: recognizeData.recognitionId });
+																}}
+															/>
 														</ListItem>
 													</List>
 												</Box>
