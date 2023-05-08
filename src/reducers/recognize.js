@@ -7,6 +7,7 @@ const INITIAL_STATE = {
 	recognizePagingInfo: {},
 	fameWallBadgesResponse: null,
 	fameBadgesBadgesMapping: {},
+	recognizeId: null,
 };
 
 export default function recognizeReducer(state = INITIAL_STATE, action) {
@@ -69,6 +70,8 @@ export default function recognizeReducer(state = INITIAL_STATE, action) {
 				recognizeBadges: [],
 				recognizeBadgesMapping: {},
 			};
+		case actionTypes.PRAISE_RECOGNIZE_ID:
+			return { ...state, recognizeId: action.payload };
 		default:
 			return state;
 	}

@@ -802,10 +802,10 @@
 								}
 							}
 							.recog-post-head-left-bottom {
-								@include flex;
+								//@include flex;
 								.MuiTypography-h6 {
-									padding-right: 13px;
-									margin-right: 10px;
+									//padding-right: 13px;
+									//margin-right: 10px;
 									position: relative;
 									&::first-letter {
 										text-transform: capitalize;
@@ -819,6 +819,7 @@
 										height: 3px;
 										background: rgba($color-secondary1, 0.5);
 										@include border-radius(100%);
+										display: none;
 									}
 									&:last-child {
 										&:after {
@@ -867,6 +868,7 @@
 						@include align-items(center);
 						padding-top: 15px;
 						border-top: 1.4px solid $color-hover;
+						margin-left: -40px;
 						.recog-post-actions-left {
 							@include flex;
 							button {
@@ -927,7 +929,7 @@
 									padding: 0;
 									margin: 0 10px;
 
-									> .MuiListItemText-root {
+									.MuiListItemText-root {
 										> .MuiTypography-body1 {
 											font-size: $font-size-h6;
 											color: $color-secondary1;
