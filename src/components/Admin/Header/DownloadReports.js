@@ -23,10 +23,12 @@ import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadReport';
 import { downloadReportsDropdownText } from '../../../config/constant';
+import { useSnackbar } from 'notistack';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -518,6 +520,11 @@ export default function DownloadReports(props) {
 				document.body.appendChild(link);
 				link.click();
 				document.body.removeChild(link);
+			} else {
+				enqueueSnackbar(
+					'The data size exceeds the compatible limit please try for lesser duration or contact support',
+					{ variant: 'error', autoHideDuration: 5000 }
+				);
 			}
 			setCheckInLoader(false);
 		} catch (error) {
