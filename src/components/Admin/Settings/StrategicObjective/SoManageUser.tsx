@@ -104,8 +104,16 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 		}
 	};
 	const removeSelectedUser = (record: any) => {
-		const { employeeId } = record || {};
-		if (record?.newRecord) {
+		const { employeeId, newRecord } = record || {};
+		if (newRecord) {
+			const user1 = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+			const userIds1 = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+
+			setIncludedUseList({
+				selectedUser: user1,
+				raisedForId: [...userIds1.map((item: any) => item.employeeId)],
+			});
+
 			const user = localArrList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 			const userIds = localArrList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 
