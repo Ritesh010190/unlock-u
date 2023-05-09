@@ -287,19 +287,39 @@ export const ReplyList = (props: any) => {
 							</Box>
 							<Box className='recog-comment-btm'>
 								<Box className='recog-comment-btm-left'>
-									<OKRButton
-										className='like-btn btn-anim'
-										icon={
-											<AnimatedIcon
-												className='like-animation-img'
-												width='60'
-												type='image/svg+xml'
-												alt='No user'
-												imagePath={LikeImg}
+								{!replyData.isLiked ? (
+										<OKRButton
+											className='like-btn'
+											handleClick={() => {
+												likeReplyList(replyData, true);
+											}}
+											text={t('likeLevel')}
+										/>
+									) : (
+										<Box className='like-filled-btn'>
+											<OKRButton
+												className={`like-btn ${likeAnimation === replyData.commentDetailsId ? 'btn-anim' : ''}`}
+												icon={
+													<>
+														{likeAnimation === replyData.commentDetailsId && (
+															<AnimatedIcon
+																className='like-animation-img'
+																width='60'
+																type='image/svg+xml'
+																alt='No user'
+																imagePath={LikeImg}
+															/>
+														)}
+													</>
+												}
+												text={t('likedLevel1')}
+												handleClick={() => {
+													likeReplyList(replyData, false);
+													setLikeAnimation(0);
+												}}
 											/>
-										}
-										text={t('likeLevel')}
-									/>
+										</Box>
+									)}
 									<OKRButton className='reply-btn' text={t('reply')} />
 								</Box>
 								<Box className='recog-comment-btm-right'>
