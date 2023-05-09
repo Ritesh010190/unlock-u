@@ -371,7 +371,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									{krObj?.isGroupTarget ? (
 										<Typography variant='h6'>
 											{t('progress')} {t('groupLabel')}
-											{` ${krObj?.myScore}`}
+											{` ${krObj?.myScore || ''}`}
 										</Typography>
 									) : (
 										<Typography variant='h6'>

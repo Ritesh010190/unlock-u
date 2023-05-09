@@ -71,6 +71,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		calloutsData,
 		saveButtonText,
 		onDeleteContributor,
+		updateGroupTargetValue = () => {},
 	} = props;
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
@@ -89,7 +90,6 @@ export const ContributorList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
-			console.log('ContributorList === isGroupTarget ===> ', keyAttribute?.isGroupTarget);
 			setIsGroupTarget(
 				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false
 			);
@@ -99,7 +99,17 @@ export const ContributorList: React.FC<any> = (props) => {
 	}, [selectedMetricDetail, keyAttribute]);
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
-			setSelectedUsersData(contributorList);
+			const isGroup =
+				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false;
+			const updatedContributorList = contributorList?.map((item: any) => {
+				if (isGroup) {
+					item.targetValue = targetValue;
+					item.startValue = krStartValue;
+					item.isGroupTarget = isGroup;
+				}
+				return item;
+			});
+			setSelectedUsersData(updatedContributorList);
 		}
 	}, [completeOrgData, contributorList]);
 
@@ -208,6 +218,7 @@ export const ContributorList: React.FC<any> = (props) => {
 				}, 1000);
 			});
 		setIsGroupTarget(checked || false);
+		updateGroupTargetValue && updateGroupTargetValue(checked);
 	};
 
 	const getCurrencyIconSpan = () => {

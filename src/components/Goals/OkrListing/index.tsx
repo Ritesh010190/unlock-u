@@ -113,7 +113,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
 	const [aiObjective, setAiObjective] = useState<any>({});
 
-
 	const contributorObject = {
 		employeeId: 0,
 		designation: '',
@@ -134,6 +133,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		metricName: '',
 		currencyName: '',
 		objectiveName: '',
+		isGroupTarget: false,
 	};
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
@@ -1048,6 +1048,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			goalKeyId,
 			source,
 			weightId,
+			isGroupTarget,
 		} = Boolean(krDetails) ? krDetails : okrDetails;
 		const selectedUser = getUserDetails();
 		let sourceType = Enums.TWO;
@@ -1083,6 +1084,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			goalKeyId: goalKeyId || Enums.ZERO,
 			isAddedNew: true,
 			weightId: weightId ? weightId : 1,
+			isGroupTarget: isGroupTarget || false,
 		});
 		setAddContributorAnchorEl(null);
 		setAddContributorAnchorEl1(null);
@@ -1117,9 +1119,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenImportDrawer(true);
 		setFromCreateImport(fromCreate);
 	};
-	const handleOpenGenerateKrDrawer = (event: any, objectiveDetails: any ) => {
+	const handleOpenGenerateKrDrawer = (event: any, objectiveDetails: any) => {
 		setOpenGenerateKrDrawer(true);
-		setAiObjective(objectiveDetails)
+		setAiObjective(objectiveDetails);
 	};
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
@@ -1416,7 +1418,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
+			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue, isGroupTarget } =
 				objectiveKRDetails && objectiveKRDetails.krDetails
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
@@ -1482,6 +1484,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					currencyName: '',
 					objectiveName: objectiveName || '',
 					isAddedNew: true,
+					isGroupTarget: isGroupTarget || false,
 				});
 				setAddContributorAnchorEl(null);
 				setAddContributorAnchorEl1(null);
@@ -2524,7 +2527,12 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 			{openGenerateKrDrawer && (
-				<GenerateKrDrawer {...props} open={openGenerateKrDrawer} setOpenGenerateKrDrawer={setOpenGenerateKrDrawer} aiObjective={aiObjective} />
+				<GenerateKrDrawer
+					{...props}
+					open={openGenerateKrDrawer}
+					setOpenGenerateKrDrawer={setOpenGenerateKrDrawer}
+					aiObjective={aiObjective}
+				/>
 			)}
 		</Fragment>
 	);
