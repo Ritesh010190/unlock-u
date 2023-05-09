@@ -450,6 +450,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
 				GoalTypeId: 2,
 				confidenceId: contributorDetail.confidenceId,
+				isGroupTarget: contributorDetail?.isGroupTarget || false,
 			};
 			if (contributorDetail?.GoalTypeId === 1) {
 				krDetails.IsSelf = false;
