@@ -191,7 +191,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (removedKrInOkr !== null && removedKrInOkr.objectiveId === okr.goalObjectiveId) {
-			console.log('removedKrInOkr', removedKrInOkr);
 			let myGoalsDetailsList = Object.assign([], newKeyList);
 			const index = myGoalsDetailsList.findIndex((ele: any) => ele.keyDescription === removedKrInOkr.keyResult);
 			if (index > -1) {

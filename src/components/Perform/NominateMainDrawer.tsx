@@ -38,7 +38,6 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 		let data = `performanceCycleId=${performanceNomineeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
 		const response: any = await dispatch(getNomineeData(data));
 		if (Boolean(response) && response.data.status === 200) {
-			console.log(response);
 			setPaggingInfo(response.data.paggingInfo);
 			if (response.data.paggingInfo?.page === 1) {
 				setCheckinSettingList(response.data.entityList);
