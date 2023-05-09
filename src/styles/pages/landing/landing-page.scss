@@ -740,11 +740,11 @@
 	min-height: 200px;
 	.recog-posts-list-area {
 		margin-top: 15px;
+		margin-bottom: 15px;
+		padding-bottom: 15px;
+		border-bottom: 1.4px solid $color-hover;
 		.recog-post-list {
-			padding-bottom: 15px;
 			@include flex;
-			margin-bottom: 15px;
-			border-bottom: 1.4px solid $color-hover;
 			.recog-user-info {
 				margin-top: 5px;
 				.common-avatar {
@@ -1016,6 +1016,16 @@
 						@include justify-content(flex-end);
 					}
 				}
+			}
+		}
+		.recog-dashboard-comment {
+			margin-top: 10px;
+			padding-right: 10px;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
+			.MuiAvatar-root {
+				margin-right: 5px;
 			}
 		}
 	}

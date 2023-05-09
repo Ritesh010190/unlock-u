@@ -10,6 +10,7 @@ import {
 	List,
 	ListItem,
 	ListItemText,
+	TextField,
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
@@ -181,7 +182,17 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														<List className='recog-post-users' disablePadding>
 															{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
 																<>
-																	{index < 1 && <ListItem> {recieverData.receiverName}</ListItem>}
+																	{index < 1 && (
+																		<ListItem>
+																			{recieverData?.receiverName?.length > 20 ? (
+																				<Tooltip arrow title={recieverData?.receiverName} aria-label='Reciever Name'>
+																					<span>{recieverData?.receiverName.substring(0, 20)}...</span>
+																				</Tooltip>
+																			) : (
+																				recieverData?.receiverName
+																			)}
+																		</ListItem>
+																	)}
 																	{recognizeData.receiverDetails.length > 1 && ''}
 																</>
 															))}
@@ -444,6 +455,20 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 											</Box>
 										</Box>
 									</Box>
+								</Box>
+								<Box className='recog-dashboard-comment'>
+									<Box className='recog-loggedin-user'>
+										<Avatar />
+									</Box>
+									<TextField
+										className='recog-comment'
+										id='recog-comment'
+										placeholder='Write a Comment...'
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
 								</Box>
 							</Box>
 						);
