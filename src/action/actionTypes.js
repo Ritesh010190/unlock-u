@@ -613,3 +613,5 @@ export const REMOVE_AI_KR = 'REMOVE_AI_KR';
 export const UPDATE_AI_EDIT_KR = 'UPDATE_AI_EDIT_KR';
 export const REMOVE_AI_EDIT_KR = 'REMOVE_AI_EDIT_KR';
 
+
+export const PRAISE_RECOGNIZE_ID = 'PRAISE_RECOGNIZE_ID';
