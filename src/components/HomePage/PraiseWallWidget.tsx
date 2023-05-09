@@ -27,7 +27,7 @@ import {
 } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { extendMoment } from 'moment-range';
-import { getLikesList, getRecognizationPostListing, likeRecognization } from '../../action/recognize';
+import { getLikesList, getRecognizationPostListing, likeRecognization, saveCommentsPost } from '../../action/recognize';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
@@ -37,6 +37,9 @@ import LikeImg from '../../images/Like.svg';
 import teamFilledIcon from '../../images/team-filled-icon.svg';
 import { CancelIcon } from '../../config/svg/Action';
 import { TickIcon } from '../../config/svg/CommonSvgIcon';
+import { Enums } from '../../config/enums';
+import { showLoader } from '../../action/common';
+import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 
 export const PraiseWallWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -53,6 +56,11 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
+	const [postText, setPostText] = React.useState<any>('');
+	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
+	const loggedInUserDetail = getUserDetails();
 
 	const { enqueueSnackbar } = useSnackbar();
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
@@ -131,13 +139,74 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			//getAllOrgRecognize();
+			let counter = like ? 1 : -1;
+			let recognizeListDataCopy = recognizeListData.map((listData: any) => listData);
+			const index = recognizeListDataCopy.findIndex((listData: any) => item.recognitionId === listData.recognitionId);
+			if (index > -1) {
+				recognizeListDataCopy[index].isLiked = like;
+				recognizeListDataCopy[index].totalLikeCount += counter;
+			}
+			setRecognizeListData(recognizeListDataCopy);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
 				autoHideDuration: 5000,
 			});
 		}
+	};
+
+	const getComments = async (data: any) => {
+		setPostText('');
+		if (commentRecognizationId !== 0 && commentRecognizationId === data.recognitionId) {
+			setCommentRecognizationId(0);
+		} else {
+			setCommentRecognizationId(data.recognitionId);
+		}
+	};
+
+	const saveComment = async (item: any) => {
+		if (postText) {
+			setSaveClicked(true);
+			let data: any = {
+				commentDetailsId: 0,
+				comments: postText,
+				moduleDetailsId: item.recognitionId,
+				recognitionImageRequests: [],
+				recognitionEmployeeTags: [],
+				moduleId: 1,
+			};
+			let response: any = await dispatch(saveCommentsPost(data));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				dispatch(showLoader(false));
+				let recognizeListDataCopy = recognizeListData.map((listData: any) => listData);
+				const index = recognizeListDataCopy.findIndex((listData: any) => item.recognitionId === listData.recognitionId);
+				if (index > -1) {
+					recognizeListDataCopy[index].totalCommentCount += 1;
+				}
+				setPostText('');
+				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				setCommentRecognizationId(0);
+				setSaveClicked(false);
+			} else {
+				setSaveClicked(false);
+				if (response?.data?.messageList.BlockedWords) {
+					setModalOpen({ open: true, message: response?.data?.messageList.BlockedWords });
+				} else {
+					enqueueSnackbar(response?.data?.messageList.message, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			}
+		}
+	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+
+		setModalOpen({ open: false, message: '' });
 	};
 	return (
 		<Box className='dashboard-praise-wall-widget white-box'>
@@ -325,7 +394,6 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 															icon={<LikeIcon />}
 															handleClick={() => {
 																likeRecognizationList(recognizeData, true);
-
 															}}
 														/>
 													) : (
@@ -361,7 +429,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														icon={<CommentIcon />}
 														text={t('commentLabel')}
 														handleClick={(e: any) => {
-															handleCardClick(e, 'recognize', { recognitionId: recognizeData.recognitionId });
+															getComments(recognizeData);
 														}}
 													/>
 												</Box>
@@ -459,30 +527,73 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 										</Box>
 									</Box>
 								</Box>
-								<Box className='recog-dashboard-comment'>
-									<Box className='recog-loggedin-user'>
-										<Avatar />
-									</Box>
-									<Box className='recog-comment-box'>
-										<TextField
-											className='recog-comment'
-											id='recog-comment'
-											placeholder='Write a Comment...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-										/>
-										<Box className='recog-comment-actions'>
-											<OKRButton className='comment-cancel-btn' icon={<CancelIcon />} />
-											<OKRButton className='comment-save-btn' icon={<TickIcon />} />
+								{commentRecognizationId === recognizeData.recognitionId && (
+									<Box className='recog-dashboard-comment'>
+										<Box className='recog-loggedin-user'>
+											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													src={loggedInUserDetail.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: loggedInUserDetail.firstName,
+														lastName: loggedInUserDetail.lastName,
+														fullName: loggedInUserDetail.fullname,
+													})}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='recog-comment-box'>
+											<TextField
+												className='recog-comment'
+												id='recog-comment'
+												placeholder='Write a Comment...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={postText}
+												onChange={(e: any) => {
+													setPostText(e.target.value);
+												}}
+											/>
+											<Box className='recog-comment-actions'>
+												<OKRButton
+													className='comment-cancel-btn'
+													icon={<CancelIcon />}
+													handleClick={(e: any) => {
+														setPostText('');
+														setCommentRecognizationId(0);
+													}}
+												/>
+												<OKRButton
+													className='comment-save-btn'
+													icon={<TickIcon />}
+													handleClick={(e: any) => {
+														saveComment(recognizeData);
+													}}
+													disabled={!postText || saveClicked ? true : false}
+												/>
+											</Box>
 										</Box>
 									</Box>
-								</Box>
+								)}
 							</Box>
 						);
 					})}
 			</Box>
+			{modalOpen.open && (
+				<DialogComponent
+					module='information'
+					message={modalOpen.message}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen.open}
+					isCancel={true}
+				/>
+			)}
 		</Box>
 	);
 };
