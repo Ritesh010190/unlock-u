@@ -38,7 +38,6 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 		});
 	};
 	const isButtonEnabled = () => {
-		console.log(advanceSearchData)
 		if (generateDisabled) {
 			return true;
 		}
