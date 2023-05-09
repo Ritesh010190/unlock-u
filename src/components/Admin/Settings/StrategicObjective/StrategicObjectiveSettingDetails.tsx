@@ -347,12 +347,12 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const handleProgressUserAvatarClick = (event: any) => {
 		const selectedUserDetails =
 			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
-		setOpenProgressUserDrawer({ open: true, type: 'viewProgressVisibilitySpecificUsers', selectedUserDetails });
+		setOpenProgressUserDrawer({ open: true, type: 'progressVisibilitySpecificUsers', selectedUserDetails });
 	};
 	const handleUserAvatarClick = (event: any) => {
 		const selectedUserDetails =
 			initialSoSettings?.soVisibilityTypeId === Enums.THREE ? initialSoSettings?.soVisibilityUsers : [];
-		setOpenUserDrawer({ open: true, type: 'viewSoVisibilitySpecificUsers', selectedUserDetails });
+		setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
 	};
 	const handleSOProgressCheckDisabled = () => {
 		if (!initialSoSettings?.isSofeature) {
