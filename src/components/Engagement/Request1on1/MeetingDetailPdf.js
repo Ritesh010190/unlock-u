@@ -7,6 +7,7 @@ import OKR_FontReg from '../../../fonts/Roboto-Regular.ttf';
 import OKR_FontLight from '../../../fonts/Roboto-Light.ttf';
 import OKR_FontBold from '../../../fonts/Roboto-Bold.ttf';
 import OKR_FontMedium from '../../../fonts/Roboto-Medium.ttf';
+import OKR_FontItalic from '../../../fonts/Roboto-Italic.ttf';
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
 
@@ -14,10 +15,11 @@ Font.register({
 	family: 'Roboto',
 	format: 'truetype',
 	fonts: [
-		{ src: OKR_FontReg }, // font-style: normal, font-weight: normal
+		{ src: OKR_FontReg, fontWeight: 400 }, // font-style: normal, font-weight: normal
 		{ src: OKR_FontLight, fontWeight: 300 },
 		{ src: OKR_FontBold, fontWeight: 700 },
 		{ src: OKR_FontMedium, fontWeight: 500 },
+		{ src: OKR_FontItalic, fontStyle: 'italic' },
 	],
 });
 
@@ -28,14 +30,10 @@ const getSource = (imagePath, type) =>
 				method: 'GET',
 		  }
 		: imagePath;
-const html = `<h1>Heading 1</h1>
-		<h2 style="background-color: pink">Heading 2</h2>
-		<h3>Heading 3</h3>
-		<h4 class="my-heading4">Heading 4</h4>
+const html = `
+		<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries,</p>
 		<p>
-		  Paragraph with <strong>bold</strong>, <i style="font-style: italic">italic</i>, <u>underline</u>,
-		  <s>strikethrough</s>,
-		  <strong><u><s><i>and all of the above</i></s></u></strong>
+		  Paragraph with <strong>bold</strong>, <strong><i style="font-style: italic">italic</i></strong>
 		</p>
 		<ul>
 		  <li>Unordered item</li>
@@ -45,31 +43,7 @@ const html = `<h1>Heading 1</h1>
 		  <li>Ordered item</li>
 		  <li>Ordered item</li>
 		</ol>
-		<table>
-		  <thead>
-			<tr>
-			  <th>Column 1</th>
-			  <th>Column 2</th>
-			  <th>Column 3</th>
-			</tr>
-		  </thead>
-		  <tbody>
-			<tr>
-			  <td>Foo</td>
-			  <td>Bar</td>
-			  <td>Foobar</td>
-			</tr>
-			<tr>
-			  <td colspan="2">Foo</td>
-			  <td>Bar</td>
-			</tr>
-			<tr>
-			  <td>Some longer thing</td>
-			  <td>Even more content than before!</td>
-			  <td>Even more content than before!</td>
-			</tr>
-		  </tbody>
-		</table>`;
+		`;
 export function MeetingDetailPdf(props) {
 	const userData = props.data;
 	let { quarter, currentYear } = getQuarterStartEnd();
@@ -83,15 +57,6 @@ export function MeetingDetailPdf(props) {
 							<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 						</View>
 						<View style={styles.header_middle}>
-							{/* <View style={styles.profile_details}>
-								<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
-								<View style={styles.profile_info}>
-									<Text style={styles.user_name}>Smrita Gupta</Text>
-									<View style={styles.users_info}>
-										<Text style={styles.text1_small}>SW</Text>
-									</View>
-								</View>
-							</View> */}
 							<View style={styles.meeting_title}>
 								<Text style={styles.meeting_title_text}>Title</Text>
 								<Text style={styles.text1}>1-on-1 Meeting start 1</Text>
@@ -111,38 +76,41 @@ export function MeetingDetailPdf(props) {
 										</View>
 									</View>
 								</View>
+							</View>
+							<View style={styles.meeting_content}>
+								<View style={styles.meeting_col2}>
+									<View style={styles.meeting_notes}>
+										<Text style={styles.meeting_title_text}>Notes</Text>
+										<View style={styles.meeting_notes_inner}>
+											<Html stylesheet={styles}>{html}</Html>
+										</View>
+									</View>
+									<View style={styles.private_notes}>
+										<Text style={styles.meeting_title_text}>Private Notes</Text>
+										<View style={styles.meeting_notes_inner}>
+											<Html stylesheet={styles}>{html}</Html>
+										</View>
+									</View>
+								</View>
+							</View>
+						</View>
+						<View style={styles.meeting_section}>
+							<View style={styles.meeting_content_head}>
 								<View style={styles.meeting_col2}>
 									<View style={styles.profile_details}>
 										<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
 										<View style={styles.profile_info}>
-											<Text style={styles.user_name}>Smrita Gupta</Text>
+											<Text style={styles.user_name}>Navin</Text>
 										</View>
 									</View>
 								</View>
 							</View>
 							<View style={styles.meeting_content}>
 								<View style={styles.meeting_col2}>
-									<View style={styles.meeting_notes}>
-										<Text style={styles.text1}>Notes</Text>
+									<View style={styles.other_meeting_notes}>
+										<Text style={styles.meeting_title_text}>Notes</Text>
 										<View style={styles.meeting_notes_inner}>
-											<Text style={styles.notes_text}>Notes content</Text>
-										</View>
-									</View>
-									<View style={styles.meeting_notes}>
-										<Text style={styles.text1}>Private Notes</Text>
-										<View style={styles.meeting_notes_inner}>
-											<Text style={styles.notes_text}>Private Notes</Text>
-										</View>
-									</View>
-								</View>
-								<View style={styles.meeting_col2}>
-									<View style={styles.meeting_notes}>
-										<Text style={styles.text1}>Notes</Text>
-										<View style={styles.meeting_notes_inner}>
-											<Text style={styles.notes_text}>Notes content</Text>
-											<ul>
-												<li>hghjhgj</li>
-											</ul>
+											<Html stylesheet={styles}>{html}</Html>
 										</View>
 									</View>
 								</View>
