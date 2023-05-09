@@ -35,6 +35,8 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import LikeImg from '../../images/Like.svg';
 
 import teamFilledIcon from '../../images/team-filled-icon.svg';
+import { CancelIcon } from '../../config/svg/Action';
+import { TickIcon } from '../../config/svg/CommonSvgIcon';
 
 export const PraiseWallWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -460,15 +462,21 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 									<Box className='recog-loggedin-user'>
 										<Avatar />
 									</Box>
-									<TextField
-										className='recog-comment'
-										id='recog-comment'
-										placeholder='Write a Comment...'
-										fullWidth
-										InputLabelProps={{
-											shrink: true,
-										}}
-									/>
+									<Box className='recog-comment-box'>
+										<TextField
+											className='recog-comment'
+											id='recog-comment'
+											placeholder='Write a Comment...'
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+										/>
+										<Box className='recog-comment-actions'>
+											<OKRButton className='comment-cancel-btn' icon={<CancelIcon />} />
+											<OKRButton className='comment-save-btn' icon={<TickIcon />} />
+										</Box>
+									</Box>
 								</Box>
 							</Box>
 						);

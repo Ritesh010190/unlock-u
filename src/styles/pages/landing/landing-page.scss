@@ -1022,10 +1022,59 @@
 			margin-top: 10px;
 			padding-right: 10px;
 			@include flex;
-			@include align-items(center);
 			@include justify-content(space-between);
-			.MuiAvatar-root {
-				margin-right: 5px;
+			.recog-loggedin-user {
+				width: 40px;
+			}
+			.recog-comment-box {
+				width: calc(100% - 40px);
+				@include flex;
+				@include align-items(flex-end);
+				@include flex-direction(column);
+				.recog-comment {
+					.MuiInputBase-root {
+						@include border-radius(6px 6px 0 6px);
+					}
+				}
+				.recog-comment-actions {
+					width: 66px;
+					button {
+						padding-top: 4px;
+						padding-bottom: 4px;
+						min-height: 26px;
+						&:hover {
+							background-color: transparent;
+						}
+						svg {
+							width: 12px;
+							height: 12px;
+						}
+						&.comment-save-btn {
+							padding-left: 12px;
+							padding-right: 12px;
+							@include border-radius(0 0 6px 6px);
+							background-color: $color-primary1;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-white;
+								}
+							}
+						}
+						&.comment-cancel-btn {
+							svg {
+								path {
+									fill: $color-primary1;
+									stroke: $color-primary1;
+								}
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
 			}
 		}
 	}
