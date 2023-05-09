@@ -432,7 +432,6 @@ export default function Notification(props) {
 		} else {
 			history.push(RECOGNIZE);
 		}
-		console.log(history);
 	};
 
 	const handleNotesDifferentCycleItem = async (e, item) => {

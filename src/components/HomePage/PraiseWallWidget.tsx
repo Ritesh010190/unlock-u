@@ -128,7 +128,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			getAllOrgRecognize();
+			//getAllOrgRecognize();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -312,6 +312,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 															icon={<LikeIcon />}
 															handleClick={() => {
 																likeRecognizationList(recognizeData, true);
+
 															}}
 														/>
 													) : (
