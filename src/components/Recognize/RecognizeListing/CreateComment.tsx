@@ -9,6 +9,7 @@ import {
 	ListItemText,
 	Switch,
 	Typography,
+	ListItemIcon,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -17,7 +18,13 @@ import { BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/Commo
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getTime, getUserDetails, getUserName } from '../../../config/utils';
-import { deleteCommentsPost, getCommentsList, saveCommentsPost, saveRecognizePost } from '../../../action/recognize';
+import {
+	deleteCommentsPost,
+	getCommentsList,
+	likeRecognization,
+	saveCommentsPost,
+	saveRecognizePost,
+} from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -29,6 +36,10 @@ import { useSnackbar } from 'notistack';
 import { CreateCommentForm } from './CreateCommentForm';
 import AlertDialog from '../../Common/Dialog';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import LikeImg from '../../../images/Like.svg';
+import { ReplyArrow } from '../../../config/svg/ArrowSvg';
+import { ReplyList } from '../ReplyListing/ReplyList';
 
 export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -46,7 +57,8 @@ export const CreateComment = (props: any) => {
 		totalRecords: 0,
 	});
 	const loggedInUserDetail = getUserDetails();
-
+	const [replyCommentId, setReplyCommentId] = useState<number>(0);
+	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 	const [editCommentId, setEditEditId] = useState<number>(0);
 	const [modalProps, setModalProps] = React.useState<any>({
 		open: false,
@@ -139,151 +151,253 @@ export const CreateComment = (props: any) => {
 	const handleEditComment = (editCommentId: any) => {
 		setEditEditId(editCommentId.commentDetailsId);
 	};
+
+	const setReplyListId = async (data: any) => {
+		if (replyCommentId !== 0 && replyCommentId === data.commentDetailsId) {
+			setReplyCommentId(0);
+		} else {
+			setReplyCommentId(data.commentDetailsId);
+		}
+	};
+
+	const likeCommentList = async (item: any, like: any) => {
+		setLikeAnimation(item.recognitionId);
+		const response: any = await dispatch(
+			likeRecognization({
+				moduleDetailsId: item.commentDetailsId,
+				moduleId: 3,
+				employeeId: userDetail.employeeId,
+				isActive: like,
+			})
+		);
+
+		if (Boolean(response) && response.data.status === 200) {
+			getComments(1, 10);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
 	return (
 		<>
 			{editCommentId === 0 && (
 				<Box className='recog-post-comment-list'>
-					<Box className='recog-user-info'>
-						<Box className='user-img'>
-							{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-								<Avatar
-									className='avatar-default'
-									alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-									src={loggedInUserDetail.imagePath}
-								/>
-							) : (
-								<Avatar className='avatar-default'>
-									{getUserName({
-										firstName: loggedInUserDetail.firstName,
-										lastName: loggedInUserDetail.lastName,
-										fullName: loggedInUserDetail.fullname,
-									})}
-								</Avatar>
-							)}
+					<Box className='recog-comment-top'>
+						<Box className='recog-user-info'>
+							<Box className='user-img'>
+								{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+									<Avatar
+										className='avatar-default'
+										alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+										src={loggedInUserDetail.imagePath}
+									/>
+								) : (
+									<Avatar className='avatar-default'>
+										{getUserName({
+											firstName: loggedInUserDetail.firstName,
+											lastName: loggedInUserDetail.lastName,
+											fullName: loggedInUserDetail.fullname,
+										})}
+									</Avatar>
+								)}
+							</Box>
 						</Box>
+						<CreateCommentForm
+							getComments={getComments}
+							recognitionId={props.recognitionId}
+							getAllOrgRecognize={props.getAllOrgRecognize}
+							isMyPost={props.isMyPost}
+						/>
 					</Box>
-					<CreateCommentForm
-						getComments={getComments}
-						recognitionId={props.recognitionId}
-						getAllOrgRecognize={props.getAllOrgRecognize}
-						isMyPost={props.isMyPost}
-					/>
 				</Box>
 			)}
 			{commentsListData.length > 0 &&
 				commentsListData.map((commentsData: any) => {
 					return commentsData.commentDetailsId === editCommentId ? (
 						<Box className='recog-post-comment-list'>
-							<Box className='recog-user-info'>
-								<Box className='user-img'>
-									{commentsData && commentsData.imagePath ? (
-										<Avatar
-											className='avatar-default'
-											alt={`${commentsData.firstName} ${commentsData.lastName}`}
-											src={commentsData.imagePath}
-										/>
-									) : (
-										<Avatar className='avatar-default'>
-											{getUserName({
-												firstName: commentsData.firstName,
-												lastName: commentsData.lastName,
-												fullName: commentsData.fullname,
-											})}
-										</Avatar>
-									)}
+							<Box className='recog-comment-top'>
+								<Box className='recog-user-info'>
+									<Box className='user-img'>
+										{commentsData && commentsData.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${commentsData.firstName} ${commentsData.lastName}`}
+												src={commentsData.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: commentsData.firstName,
+													lastName: commentsData.lastName,
+													fullName: commentsData.fullname,
+												})}
+											</Avatar>
+										)}
+									</Box>
 								</Box>
+								<CreateCommentForm
+									getComments={getComments}
+									commentsData={commentsData}
+									recognitionId={props.recognitionId}
+									getAllOrgRecognize={props.getAllOrgRecognize}
+									isMyPost={props.isMyPost}
+								/>
 							</Box>
-							<CreateCommentForm
-								getComments={getComments}
-								commentsData={commentsData}
-								recognitionId={props.recognitionId}
-								getAllOrgRecognize={props.getAllOrgRecognize}
-								isMyPost={props.isMyPost}
-							/>
 						</Box>
 					) : (
 						<Box className='recog-post-comment-list'>
-							<Box className='recog-user-info'>
-								<Box className='user-img'>
-									{commentsData?.imagePath ? (
-										<Avatar src={commentsData?.imagePath} />
-									) : (
-										<Avatar>
-											{getUserName({
-												fullName: '',
-												firstName: commentsData?.firstName,
-												lastName: commentsData?.lastName,
-											})}
-										</Avatar>
-									)}
+							<Box className='recog-comment-top'>
+								<Box className='recog-user-info'>
+									<Box className='user-img'>
+										{commentsData?.imagePath ? (
+											<Avatar src={commentsData?.imagePath} />
+										) : (
+											<Avatar>
+												{getUserName({
+													fullName: '',
+													firstName: commentsData?.firstName,
+													lastName: commentsData?.lastName,
+												})}
+											</Avatar>
+										)}
+									</Box>
+								</Box>
+								<Box className='recog-post-box'>
+									<Box
+										className={`${
+											props.savedId === commentsData.commentDetailsId
+												? 'recog-post-box-inner highlight'
+												: 'recog-post-box-inner'
+										}`}
+									>
+										<Box className='recog-post-head'>
+											<Box className='recog-post-head-left'>
+												<Typography>{commentsData.fullName}</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													{commentsData.updatedOn ? getTime(commentsData.updatedOn) : getTime(commentsData.createdOn)}{' '}
+													{commentsData.isEdited ? `(${t('editedLabel')})` : ''}
+												</Typography>
+											</Box>
+											<Box className='recog-post-head-right'>
+												{commentsData.employeeId === userDetail.employeeId && (
+													<PopperMenu
+														popperClassName={'popper-menu recog-post-popper-menu'}
+														anchorEl={anchorEl}
+														handleClose={handleClose}
+														includeKebabMenu={true}
+														menuClicked={popperMenuClicked}
+														setPopperMenuClicked={setPopperMenuClicked}
+														{...props}
+														children={
+															<>
+																<ListItem
+																	onClick={() => {
+																		handleEditComment(commentsData);
+																	}}
+																>
+																	<ListItemAvatar>
+																		<EditIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('editLabel')} />
+																</ListItem>
+
+																<ListItem
+																	onClick={() => {
+																		handleDeleteComment(commentsData);
+																	}}
+																>
+																	<ListItemAvatar>
+																		<DeleteIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('delete')} />
+																</ListItem>
+															</>
+														}
+													/>
+												)}
+											</Box>
+										</Box>
+										<Box
+											className='recog-post-content long-text'
+											id={`${'commentPost-' + commentsData.commentDetailsId}`}
+										>
+											<Typography
+												variant='h5'
+												className='font-weight-normal'
+												dangerouslySetInnerHTML={{ __html: commentsData.comments }}
+											></Typography>
+										</Box>
+									</Box>
 								</Box>
 							</Box>
-							<Box className='recog-post-box'>
-								<Box
-									className={`${
-										props.savedId === commentsData.commentDetailsId
-											? 'recog-post-box-inner highlight'
-											: 'recog-post-box-inner'
-									}`}
-								>
-									<Box className='recog-post-head'>
-										<Box className='recog-post-head-left'>
-											<Typography>{commentsData.fullName}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{commentsData.updatedOn ? getTime(commentsData.updatedOn) : getTime(commentsData.createdOn)}{' '}
-												{commentsData.isEdited ? `(${t('editedLabel')})` : ''}
-											</Typography>
+							<Box className='recog-comment-btm'>
+								<Box className='recog-comment-btm-left'>
+									{!commentsData.isLiked ? (
+										<OKRButton
+											className='like-btn'
+											handleClick={() => {
+												likeCommentList(commentsData, true);
+											}}
+											text={t('likeLevel')}
+										/>
+									) : (
+										<Box className='like-filled-btn'>
+											<OKRButton
+												className={`like-btn ${likeAnimation === commentsData.commentDetailsId ? 'btn-anim' : ''}`}
+												icon={
+													<>
+														{likeAnimation === commentsData.commentDetailsId && (
+															<AnimatedIcon
+																className='like-animation-img'
+																width='60'
+																type='image/svg+xml'
+																alt='No user'
+																imagePath={LikeImg}
+															/>
+														)}
+													</>
+												}
+												text={t('likedLevel1')}
+												handleClick={() => {
+													likeCommentList(commentsData, false);
+													setLikeAnimation(0);
+												}}
+											/>
 										</Box>
-										<Box className='recog-post-head-right'>
-											{commentsData.employeeId === userDetail.employeeId && (
-												<PopperMenu
-													popperClassName={'popper-menu recog-post-popper-menu'}
-													anchorEl={anchorEl}
-													handleClose={handleClose}
-													includeKebabMenu={true}
-													menuClicked={popperMenuClicked}
-													setPopperMenuClicked={setPopperMenuClicked}
-													{...props}
-													children={
-														<>
-															<ListItem
-																onClick={() => {
-																	handleEditComment(commentsData);
-																}}
-															>
-																<ListItemAvatar>
-																	<EditIcon />
-																</ListItemAvatar>
-																<ListItemText primary={t('editLabel')} />
-															</ListItem>
-
-															<ListItem
-																onClick={() => {
-																	handleDeleteComment(commentsData);
-																}}
-															>
-																<ListItemAvatar>
-																	<DeleteIcon />
-																</ListItemAvatar>
-																<ListItemText primary={t('delete')} />
-															</ListItem>
-														</>
-													}
-												/>
-											)}
-										</Box>
-									</Box>
-									<Box
-										className='recog-post-content long-text'
-										id={`${'commentPost-' + commentsData.commentDetailsId}`}
-									>
-										<Typography
-											variant='h5'
-											className='font-weight-normal'
-											dangerouslySetInnerHTML={{ __html: commentsData.comments }}
-										></Typography>
-									</Box>
+									)}
+									
+									<OKRButton className='reply-btn' text={t('reply')} />
 								</Box>
+								<Box className='recog-comment-btm-right'>
+									<List disablePadding>
+										<ListItem>
+											<ListItemText
+												primary={`${commentsData.totalLikes ? commentsData.totalLikes : 0} ${t('likedLevel')}`}
+											/>
+										</ListItem>
+
+										<ListItem>
+											<ListItemText
+												primary={`${commentsData.totalReplies ? commentsData.totalReplies : 0} ${t('Replies')}`}
+												onClick={() => {
+													setReplyListId(commentsData);
+												}}
+											/>
+										</ListItem>
+									</List>
+								</Box>
+							</Box>
+							<Box className='recog-replies-trail'>
+								<Box className='no-of-replies'>
+									<OKRButton className='no-of-replies-btn' icon={<ReplyArrow />} text={` ${t('Replies')}`} />
+								</Box>
+								{replyCommentId === commentsData.commentDetailsId ? (
+									<ReplyList setReplyCommentId={setReplyCommentId} commentDetailsId={commentsData.commentDetailsId} />
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 					);
