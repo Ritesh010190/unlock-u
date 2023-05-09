@@ -149,7 +149,7 @@ export const CreateReply = (props: any) => {
 					<Box className='recog-add-post-action'>
 						<OKRButton
 							className='btn-primary'
-							text={'Post'}
+							text={t('reply')}
 							handleClick={saveReply}
 							disabled={!postText || saveClicked ? true : false}
 						/>
