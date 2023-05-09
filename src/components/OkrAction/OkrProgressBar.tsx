@@ -850,7 +850,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										<Typography variant='subtitle2'>100</Typography> */}
 										</Box>
 										<Box className='popup-progress-rail'>
-											{console.log(progressValue)}
 											<Slider
 												aria-label={t('MyGoalProgressSlider')}
 												style={{ color }}

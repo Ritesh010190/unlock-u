@@ -191,7 +191,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (removedKrInOkr !== null && removedKrInOkr.objectiveId === okr.goalObjectiveId) {
-			console.log('removedKrInOkr', removedKrInOkr);
 			let myGoalsDetailsList = Object.assign([], newKeyList);
 			const index = myGoalsDetailsList.findIndex((ele: any) => ele.keyDescription === removedKrInOkr.keyResult);
 			if (index > -1) {
@@ -1479,12 +1478,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
 								>
-									<OKRButton
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && <OKRButton
 										icon={<GenerateOKRColorIcon />}
 										title={t('generateKeyResult')}
 										className={'generate-okr-btn'}
 										handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
-									/>
+									/>}
 									{kr?.goalKeyId === props.isKrAchievedKr && (
 										<Box className={'confetti'}>
 											<Confetti className='canvas' numberOfPieces={100} gravity={0.17} />

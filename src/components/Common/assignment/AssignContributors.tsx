@@ -564,7 +564,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
-		console.log(updateContributors);
 		onSaveContributorDetails(updateContributors, 'team');
 	};
 

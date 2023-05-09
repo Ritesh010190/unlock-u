@@ -328,11 +328,7 @@ export const ReplyList = (props: any) => {
 											<ListItemText primary={`${replyData.totalLikes ? replyData.totalLikes : 0} ${t('likedLevel')}`} />
 										</ListItem>
 
-										<ListItem>
-											<ListItemText
-												primary={`${replyData.totalReplies ? replyData.totalReplies : 0} ${t('Replies')}`}
-											/>
-										</ListItem>
+									
 									</List>
 								</Box>
 							</Box>
