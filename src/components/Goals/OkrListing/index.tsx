@@ -1008,7 +1008,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					}
 				});
 			}
-			console.log(kr?.contributors);
 			const updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {

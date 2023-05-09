@@ -118,7 +118,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				keyDescription: newKr.krName,
 				dueDate: objectiveDetail.endDate,
 				startDate: objectiveDetail.startDate,
-				isNewKey: true,
+				isNewKey: false,
 				isTyped: true,
 				contributors: [{ ...getOwnerAsContributor(objectiveDetail) }],
 			});

@@ -14,7 +14,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { SODropdown } from './SODropdown';
 
 export const GenerateOkrHead: React.FC<any> = (props) => {
-	const { type, advanceSearchData, setAdvanceSearchData, generateOkr,generateDisabled, moreOkrApiPending } = props;
+	const { type, advanceSearchData, setAdvanceSearchData, generateOkr, generateDisabled, moreOkrApiPending } = props;
 	const { t } = useTranslation();
 	const [collapse, setCollapse] = useState<boolean>(true);
 
@@ -23,19 +23,37 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 	};
 	const generateOkrClick = (e: any) => {
 		setCollapse(false);
-		generateOkr()
+		generateOkr();
 	};
 	const setSoItem = (item: any) => {
 		setAdvanceSearchData({
 			...advanceSearchData,
-			selectedSo: item
+			selectedSo: item,
 		});
 	};
-	const updateSearch = (key:string, value: any) => {
+	const updateSearch = (key: string, value: any) => {
 		setAdvanceSearchData({
 			...advanceSearchData,
-			[key]: value
+			[key]: value,
 		});
+	};
+	const isButtonEnabled = () => {
+		if (generateDisabled) {
+			return true;
+		}
+		if (moreOkrApiPending !== '') {
+			return true;
+		}
+		if (
+			!advanceSearchData?.industry &&
+			!advanceSearchData?.department &&
+			!advanceSearchData?.designation &&
+			!advanceSearchData?.userInput &&
+			!advanceSearchData?.selectedSo?.soName
+		) {
+			return true;
+		}
+		return false;
 	};
 	return (
 		<>
@@ -54,7 +72,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 									value={advanceSearchData?.userInput}
 									onChange={(e: any) => {
 										e.preventDefault();
-										updateSearch('userInput', e.target.value)
+										updateSearch('userInput', e.target.value);
 									}}
 									//onChange={(e) => handleInputThrottled(e.target.value, currentCycleSelection)}
 									//value={searchText}
@@ -77,13 +95,20 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								/>
 								<Collapse in={collapse} className='toggle-wrap-field '>
 									<Box className='drawer-input-field drawer-input-field-col4'>
-										{advanceSearchData?.isSoVisible && <Box className='field-col2 helperText-bottom'>
-											<FormLabel id='set-a-duration' component='legend'>
-												<StrategicObjIcon />
-												{t('strategicObjLabel')}
-											</FormLabel>
-											<SODropdown {...props} soDetails={advanceSearchData?.soDetails} selectedSo={advanceSearchData.selectedSo} setSoItem={setSoItem}/>
-										</Box>}
+										{advanceSearchData?.isSoVisible && (
+											<Box className='field-col2 helperText-bottom'>
+												<FormLabel id='set-a-duration' component='legend'>
+													<StrategicObjIcon />
+													{t('strategicObjLabel')}
+												</FormLabel>
+												<SODropdown
+													{...props}
+													soDetails={advanceSearchData?.soDetails}
+													selectedSo={advanceSearchData.selectedSo}
+													setSoItem={setSoItem}
+												/>
+											</Box>
+										)}
 										<Tooltip arrow title={advanceSearchData?.designation || ''}>
 											<TextField
 												id='firstName'
@@ -105,7 +130,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												// }
 												onChange={(e: any) => {
 													e.preventDefault();
-													updateSearch('designation', e.target.value)
+													updateSearch('designation', e.target.value);
 												}}
 												InputLabelProps={{
 													shrink: true,
@@ -134,7 +159,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												// }
 												onChange={(e: any) => {
 													e.preventDefault();
-													updateSearch('department', e.target.value)
+													updateSearch('department', e.target.value);
 												}}
 												InputLabelProps={{
 													shrink: true,
@@ -163,7 +188,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												// }
 												onChange={(e: any) => {
 													e.preventDefault();
-													updateSearch('industry', e.target.value)
+													updateSearch('industry', e.target.value);
 												}}
 												InputLabelProps={{
 													shrink: true,
@@ -183,8 +208,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								text={type === 'kr' ? t('generateKRs') : t('generateOKRs')}
 								id='generate-btn'
 								handleClick={generateOkrClick}
-								disabled={generateDisabled || moreOkrApiPending !== ''}
-
+								disabled={isButtonEnabled()}
 							/>
 						</Box>
 					</Box>
