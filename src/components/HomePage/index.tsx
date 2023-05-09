@@ -41,6 +41,7 @@ import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
 import { isDashboardRefresh } from '../../action/signalR';
 import { PraiseWallWidget } from './PraiseWallWidget';
+import { praiseRecognizeId } from '../../action/recognize';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -123,7 +124,7 @@ const Home: React.FC<any> = (props: any) => {
 		localStorage.setItem('cycleEndDate', curCycleData?.cycleEndDate || '');
 		localStorage.setItem('cycleStartDate', curCycleData?.cycleStartDate || '');
 	};
-	const handleCardClick = (e: any, route: any) => {
+	const handleCardClick = (e: any, route: any, data: any = {}) => {
 		resetCycleDetails();
 		if (route === 'reports') {
 			dispatch(currentDashboardTabForSO(false));
@@ -170,6 +171,15 @@ const Home: React.FC<any> = (props: any) => {
 			dispatch(currentEngageTabs(3));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
+		} else if (route === 'recognize') {
+			dispatch(currentDashboardTabForSO(false));
+			removeLocalStorageItem('backUrl');
+			//dispatch(currentDashboardTab(1));
+			if(data && data.recognitionId) {
+				dispatch(praiseRecognizeId(data.recognitionId));
+			}
+			dispatch(updateRoute(RECOGNIZE));
+			props.switchUser(e, 'user', RECOGNIZE);
 		}
 	};
 
@@ -485,7 +495,7 @@ const Home: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					<Box className='landing-page-middle-right col-right'>
-						<PraiseWallWidget />
+						<PraiseWallWidget handleCardClick={handleCardClick}/>
 					</Box>
 				</Box>
 			</Box>

@@ -98,6 +98,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		}
 		setTabSelected(newValue);
 		setIsEdit(false);
+		isCheckinSubmitted();
 	};
 
 	const [selectedUser, setSelectedUser] = useState<any>({});
