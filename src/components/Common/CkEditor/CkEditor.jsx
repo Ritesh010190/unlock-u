@@ -15,7 +15,7 @@ function MentionCustomization(editor) {
 			key: 'data-mention',
 			classes: 'mention',
 			attributes: {
-				href: true,
+				//href: true,
 				'data-user-id': true,
 			},
 		},

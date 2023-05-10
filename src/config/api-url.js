@@ -56,6 +56,7 @@ export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
 export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
 export const IMPERSONATE_USER = `${OkrUserManagement}/Identity/ImpersonateUserByToken`;
+export const USER_DEPARTMENT_LIST = `${OkrUserManagement}/users/Department`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -253,6 +254,8 @@ export const GET_PARENT_ORGANSATION = `${TeamManagement}/organization/parent`;
 export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;
 export const DELETE_TEAM = `${TeamManagement}/teams`;
 export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
+export const UPDATE_ALIGN_SETTINGS = `${TeamManagement}/organization/AlignSettings`;
+export const UPDATE_ENGAGE_SETTINGS = `${TeamManagement}/organization/EngageSettings`;
 
 export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
@@ -432,6 +435,17 @@ export const DELETE_SO_TIME_FRAME = `${OkrManagement}/StrategicObjective/soTimef
 export const GET_ALL_SO_PERMISSION = `${UserManagement}/StrategicObjective/AdminSoPermission`;
 export const GET_CYCLE_DETAIL_FOR_SO = `${UserManagement}/StrategicObjective/gettimeframecycle`;
 export const UPDATE_SO_PROGRESS = `${OkrManagement}/StrategicObjective/ScoreManual`;
+/**
+ * SO Admin Related API Endpoints
+ */
+export const ADMIN_SO_MISSION_VISION = `${UserManagement}/StrategicObjective/missionvision`;
+export const ADMIN_SO_MISSION_VISION_HISTORY = `${UserManagement}/StrategicObjective/getallmissionvision`;
+export const ADMIN_SO_GET_MISSION_VISION_DETAILS = `${UserManagement}/StrategicObjective/landingmissionvision`;
+export const ADMIN_SO_SETTINGS = `${UserManagement}/StrategicObjective/settings`;
+export const ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/perspective`;
+export const IS_ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/isperspective`;
+export const SO_VISIBILITY_USERS = `${UserManagement}/StrategicObjective/sovisibilityUsers`;
+export const SO_EDIT_TIME_FRAME = `${OkrManagement}/StrategicObjective/EditTimeFrame`;
 
 /**
  * Landing Mission Vision
@@ -441,3 +455,13 @@ export const GET_MISSION_VISION = `${UserManagement}/StrategicObjective/landingm
 export const GET_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentView`;
 export const GET_ALL_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AllKrList`;
 export const GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST = `${OkrManagement}/Alignment/AlignmentReportees`;
+
+//AI
+export const GET_RECOMMENDATION_FILTER = `${OkrManagement}/MyGoals/recommendationFilter`;
+export const AI_OKR_LIST = `${OkrManagement}/Recommendation/objectiverecommendation`;
+export const GENERATE_MORE_OKR = `${OkrManagement}/Recommendation/GenerateMoreOkr`;
+export const GENERATE_MORE_KR = `${OkrManagement}/Recommendation/GenerateMorekr`;
+export const AI_ADD_OBJECTIVE = `${OkrManagement}/MyGoals/addobjective`;
+export const AI_ADD_KEYRESULT = `${OkrManagement}/MyGoals/addkeyresult`;
+export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendation`;
+

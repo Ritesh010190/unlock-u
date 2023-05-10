@@ -109,13 +109,11 @@ const CustomNodeContent = (props: any) => {
 								</Typography>
 							</Tooltip>
 							{props.data.type === 2 ? (
-								<Tooltip arrow title={krData.keyDescription?.length > 26 ? krData.keyDescription : ''}>
-									<Typography variant='body2'>
-										{krData.keyDescription?.length > 26
-											? `${krData.keyDescription.substring(0, 26)}...`
-											: `${krData.keyDescription}`}
-									</Typography>
-								</Tooltip>
+								<Box className='align-kr-name'>
+									<Tooltip arrow title={`${krData.keyDescription}`}>
+										<Typography variant='body2'>{krData.keyDescription}</Typography>
+									</Tooltip>
+								</Box>
 							) : (
 								<Box className='user-info'>
 									<Box className='user-img'>
@@ -196,7 +194,7 @@ const CustomNodeContent = (props: any) => {
 										<Chip
 											avatar={
 												<>
-												{parentTeamIcon(krData.parentTeamDetails.colorCode)}
+													{parentTeamIcon(krData.parentTeamDetails.colorCode)}
 													{krData.parentTeamDetails.teamLogoImagePath ? (
 														<Avatar src={krData.parentTeamDetails.teamLogoImagePath} className='team-avatar-smaller' />
 													) : (
@@ -307,7 +305,7 @@ const CustomNodeContent = (props: any) => {
 										<Chip
 											avatar={
 												<>
-												{parentTeamIcon(props.data.parentTeamDetails.colorCode)}
+													{parentTeamIcon(props.data.parentTeamDetails.colorCode)}
 													{props.data.parentTeamDetails.teamLogoImagePath ? (
 														<Avatar
 															src={props.data.parentTeamDetails.teamLogoImagePath}

@@ -22,7 +22,7 @@ import {
 	isTrialVersion,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AddIconSvg, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -52,6 +52,8 @@ import { StrategicObjectives } from '../../StrategicObjectives';
 import { currentDashboardTabForSO } from '../../../action/common';
 import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
+import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
+import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -91,6 +93,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		getPermissionResult,
 		readOnlyView,
 		isFutureCycle = true,
+		isPastCycle,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
@@ -108,6 +111,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [addContributorOpen1, setAddContributorOpen1] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
+	const [aiObjective, setAiObjective] = useState<any>({});
 
 	const contributorObject = {
 		employeeId: 0,
@@ -186,9 +190,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
+	const [openGenerateKrDrawer, setOpenGenerateKrDrawer] = useState<any>(false);
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
 	const [directReportStateChange, setDirectReportStateChange] = useState<Boolean>(false);
 	const dispatch = useDispatch();
+	const [fromCreateImport, setFromCreateImport] = useState<any>(false);
 
 	useEffect(() => {
 		if (isKrAchievedKr > 0) {
@@ -1001,7 +1007,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					}
 				});
 			}
-			console.log(kr?.contributors);
 			const updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
@@ -1106,10 +1111,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		setAddContributorOpen(false);
 		setAddContributorOpen1(true);
 	};
-	const handleOpenImportDrawer = (event: any) => {
+	const handleOpenImportDrawer = (event: any, fromCreate = false) => {
 		setOpenImportDrawer(true);
+		setFromCreateImport(fromCreate);
 	};
-
+	const handleOpenGenerateKrDrawer = (event: any, objectiveDetails: any) => {
+		setOpenGenerateKrDrawer(true);
+		setAiObjective(objectiveDetails);
+	};
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
@@ -1195,6 +1204,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	updateConfidence={updateConfidence}
 																	isKrAchievedKr={isKrAchievedKr}
 																	handlePraise={handlePraise}
+																	handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
+																	handleOpenImportDrawer={handleOpenImportDrawer}
 																/>
 															</Fragment>
 														)}
@@ -1271,145 +1282,96 @@ export const OkrListing: React.FC<any> = (props) => {
 												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</>
 										) : (
-											<Box className='create-align-link-area'>
-												{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
-													<Box
-														className='create-align-card so-obj-crd'
-														onClick={(e) => {
-															dispatch(currentDashboardTabForSO(true));
-														}}
-													>
-														<Box className='card-left'>
-															<StrategicObjColorIcon />
-															<Box>
-																<Typography variant='h2'>{t('strategicObjLabel')}</Typography>
-																<Typography>{t('orgStrategicObjLabel')}</Typography>
+											<Box className='okr-blank-popup' id='no-okr-blank-page'>
+												<Box className='okr-popup-inner'>
+													<Box className='okr-blank-head'>
+														<Typography variant='h2'>Welcome to Unlock:Talent</Typography>
+													</Box>
+													<Box className='okr-popup-link'>
+														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
 															</Box>
-														</Box>
-														<Box className='card-right'>
-															<OKRButton
-																title={t('strategicObjLabel')}
-																className='add-btn-white'
-																id='create-new-so'
-																icon={<BigBackArrowIcon />}
-															/>
-														</Box>
-													</Box>
-												) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
-													<Box
-														className='create-align-card so-obj-crd'
-														onClick={(e) => {
-															dispatch(currentDashboardTabForSO(true));
-														}}
-													>
-														<Box className='card-left'>
-															<StrategicObjColorIcon />
-															<Box>
-																<Typography variant='h2'>{t('missionVisionLabel')}</Typography>
-																<Typography>{t('cardMissionSubHead')}</Typography>
+														) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
 															</Box>
+														) : (
+															<></>
+														)}
+														<Box
+															className='create-align-card create-new-obj-card'
+															onClick={(e) => {
+																showAddGoalForm(true);
+																setShowProgressCard(true);
+																scrollToTop(e);
+															}}
+														>
+															<Box className='module-icon'>
+																<ObjectiveIcon />
+															</Box>
+															<Typography variant='h5'>{t('createGoalLabel')}</Typography>
 														</Box>
-														<Box className='card-right'>
-															<OKRButton
-																title={t('missionVisionLabel')}
-																className='add-btn-white'
-																id='create-new-so'
-																icon={<BigBackArrowIcon />}
-															/>
+														<Box
+															className={`create-align-card import-okr-card `}
+															onClick={(e) => {
+																handleOpenImportDrawer(e);
+															}}
+														>
+															<Box className='module-icon'>
+																<GenerateOKRColorIcon />
+															</Box>
+															<Typography variant='h5'>{t('importObjLevel')}</Typography>
+														</Box>
+														<Box
+															className={`create-align-card contribute-to-colleague-card ${
+																addContributorAnchorEl1 ? 'active' : ''
+															}`}
+															onClick={(e) => {
+																onHandleAddUserClick(e);
+															}}
+														>
+															<Box className='module-icon'>
+																<AlignObjectiveIcon />
+															</Box>
+															<Typography variant='h5'>{t('contributeToColleague')}</Typography>
 														</Box>
 													</Box>
-												) : (
-													<></>
-												)}
-												<Box
-													className='create-align-card create-new-obj-card'
-													onClick={(e) => {
-														showAddGoalForm(true);
-														setShowProgressCard(true);
-														scrollToTop(e);
-													}}
-												>
-													<Box className='card-left'>
-														<ObjectiveIcon />
-														<Box>
-															<Typography variant='h2'>{t('createGoalLabel')}</Typography>
-															<Typography>{t('letsStartOKRMsg')}</Typography>
-														</Box>
-													</Box>
-													<Box className='card-right'>
-														<OKRButton
-															title={t('createGoalLabel')}
-															className='add-btn-white'
-															id='create-new-obj'
-															icon={<AddIconSvg />}
-														/>
-													</Box>
+													<SearchUserPopover
+														{...props}
+														popperAddClassName={'popperPosition'}
+														addContributorAnchorEl={addContributorAnchorEl1}
+														addContributorOpen={addContributorOpen1}
+														setAddContributorOpen={setAddContributorOpen1}
+														setAddContributorAnchorEl={setAddContributorAnchorEl1}
+														isCustomStyle={customStyle1}
+														onSelectedUser={onSelectedUser1}
+														popperAnchorOrigin={{
+															vertical: 'center',
+															horizontal: 'left',
+														}}
+														searchPlaceHolderText={t('SearchTeamColleague')}
+														handleSearchUserInputChange={handleSearchUserInputChange1}
+														isTeamSearch={true}
+														customId={'align-okr-src-field1'}
+													/>
 												</Box>
-												<Box
-													className={`create-align-card contribute-to-colleague-card ${
-														addContributorAnchorEl1 ? 'active' : ''
-													}`}
-													onClick={(e) => {
-														onHandleAddUserClick(e);
-													}}
-												>
-													<Box className='card-left'>
-														<AlignObjectiveIcon />
-														<Box>
-															<Typography variant='h2'>{t('contributeToColleague')}</Typography>
-															<Typography>{t('startAlignOKRMsg')}</Typography>
-														</Box>
-													</Box>
-													<Box className='card-right'>
-														<OKRButton
-															title={t('contributeToColleague')}
-															className='add-btn-white'
-															id='contri-to-collegue'
-															icon={<AddIconSvg />}
-														/>
-													</Box>
-												</Box>
-												<Box
-													className={`create-align-card import-okr-card ${addContributorAnchorEl1 ? 'active' : ''}`}
-													onClick={(e) => {
-														handleOpenImportDrawer(e);
-													}}
-												>
-													<Box className='card-left'>
-														<ImportOkrsIcon />
-														<Box>
-															<Typography variant='h2'>{t('importOkrsLevel')}</Typography>
-															<Typography>{t('startImportOKRMsg')}</Typography>
-														</Box>
-													</Box>
-													<Box className='card-right'>
-														<OKRButton
-															title={t('importOkrsLevel')}
-															className='add-btn-white'
-															id='contri-to-collegue'
-															icon={<AddIconSvg />}
-														/>
-													</Box>
-												</Box>
-
-												<SearchUserPopover
-													{...props}
-													popperAddClassName={'popperPosition'}
-													addContributorAnchorEl={addContributorAnchorEl1}
-													addContributorOpen={addContributorOpen1}
-													setAddContributorOpen={setAddContributorOpen1}
-													setAddContributorAnchorEl={setAddContributorAnchorEl1}
-													isCustomStyle={customStyle1}
-													onSelectedUser={onSelectedUser1}
-													popperAnchorOrigin={{
-														vertical: 'center',
-														horizontal: 'left',
-													}}
-													searchPlaceHolderText={t('SearchTeamColleague')}
-													handleSearchUserInputChange={handleSearchUserInputChange1}
-													isTeamSearch={true}
-													customId={'align-okr-src-field1'}
-												/>
 											</Box>
 										)}
 									</Box>
@@ -1582,16 +1544,15 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: props.userSelectedCycle?.organisationCycleId,
 				objectiveName: contributorDetail.objectiveName,
-				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
-				IsSelf: true,
-				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
-				GoalTypeId: 2,
+				teamId: contributorDetail?.teamId ? contributorDetail?.teamId : 0,
+				isSelf: true,
+				contributors: contributorDetail?.contributors ? contributorDetail?.contributors : [],
 				confidenceId: contributorDetail.confidenceId,
 			};
-			if (contributorDetail.GoalTypeId === 1) {
-				krDetails.IsSelf = false;
+			if (contributorDetail.goalTypeId === 1) {
+				krDetails.isSelf = false;
 			}
-			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
+			krDetails.goalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -1843,12 +1804,21 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 	const addClassWelcome = () => {
+		let appDiv = document.getElementById('okr-app');
 		const welcomeDiv = document.getElementById('welcome-id');
 		let welcomeContainer = document.getElementById('wrap-container');
 		if (welcomeDiv?.classList.contains('welcome-content')) {
 			welcomeContainer?.classList.add('welcome-wrap-content');
 		} else {
 			welcomeContainer?.classList.remove('welcome-wrap-content');
+		}
+		const blankDiv = document.getElementById('no-okr-blank-page');
+		if (blankDiv?.classList.contains('okr-blank-popup')) {
+			welcomeContainer?.classList.add('blank-wrap-content');
+			appDiv?.classList.add('okr-blank-wrap');
+		} else {
+			welcomeContainer?.classList.remove('blank-wrap-content');
+			appDiv?.classList.remove('okr-blank-wrap');
 		}
 	};
 	const scrollList = (e: any) => {
@@ -2247,20 +2217,23 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && !dashboardCurrentTabForSO && (
-				<>
-					<Box className='back-to-main cycle-back'>
-						<Typography variant='body2'>
-							<Link id='back-btn' onClick={handleBackBtn}>
-								<BackArrow />
-								{t('back')}
-							</Link>
+			{props.userSelectedCycle.label &&
+				(isFutureCycle === true || isPastCycle) &&
+				!currentUser &&
+				!dashboardCurrentTabForSO && (
+					<>
+						<Box className='back-to-main cycle-back'>
+							<Typography variant='body2'>
+								<Link id='back-btn' onClick={handleBackBtn}>
+									<BackArrow />
+									{t('back')}
+								</Link>
 
-							{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
-						</Typography>
-					</Box>
-				</>
-			)}
+								{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
+							</Typography>
+						</Box>
+					</>
+				)}
 
 			{!currentUser && currentRoute !== '/team-view' && (
 				<Box
@@ -2404,6 +2377,8 @@ export const OkrListing: React.FC<any> = (props) => {
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}
 								setEditModee={setEditModee}
+								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
+								handleOpenImportDrawer={handleOpenImportDrawer}
 							/>
 						</>
 					)}
@@ -2526,6 +2501,31 @@ export const OkrListing: React.FC<any> = (props) => {
 					resetDecline={resetDecline}
 					feedbackObj={feedback}
 					{...{ ...props, type: feedback.goalType }}
+				/>
+			)}
+
+			{openImportDrawer && (
+				<ImportOkrsDrawer
+					{...props}
+					openImportDrawer={openImportDrawer}
+					loader={loader}
+					setOpenImportDrawer={setOpenImportDrawer}
+					year={props.year}
+					cycleId={props.cycleId}
+					showApiMsgs={props.showApiMsgs}
+					setLoader={props.setLoader}
+					setTabValue={setTabValue}
+					t={t}
+					handleImportDrawerClose={(event: any, type: string) => {}}
+					fromCreateImport={fromCreateImport}
+				/>
+			)}
+			{openGenerateKrDrawer && (
+				<GenerateKrDrawer
+					{...props}
+					open={openGenerateKrDrawer}
+					setOpenGenerateKrDrawer={setOpenGenerateKrDrawer}
+					aiObjective={aiObjective}
 				/>
 			)}
 		</Fragment>

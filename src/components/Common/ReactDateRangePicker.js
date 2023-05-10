@@ -13,6 +13,7 @@ import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { ForwardArrow } from '../../config/svg/ArrowSvg';
+import { EditIcon } from '../../config/svg/CommonSvg';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -152,6 +153,15 @@ export default function ReactDateRangePicker(props) {
 	const handleCalenderToggle = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		if (type === 'EditSOTimeFrame') {
+			setSelectedDateRange(
+				selectionType === 'range' && startDateValue && endDateValue
+					? moment().range(new Date(startDateValue), new Date(endDateValue))
+					: startDateValue
+					? moment(new Date(startDateValue))
+					: null
+			);
+		}
 		setCalenderAnchorEl(e.currentTarget);
 		setOpenCalender((prev) => !prev);
 	};
@@ -281,7 +291,17 @@ export default function ReactDateRangePicker(props) {
 
 	return (
 		<>
-			{type === 'SO' && (
+			{type === 'EditSOTimeFrame' && (
+				<OKRButton
+					title={t('editTimeFrame')}
+					icon={<EditIcon />}
+					className={'editIcon'}
+					handleClick={(e) => {
+						handleCalenderToggle(e);
+					}}
+				/>
+			)}
+			{type !== 'EditSOTimeFrame' && type === 'SO' && (
 				<OKRButton
 					className={customClassName || ''}
 					icon={<CalendarIcon />}
@@ -292,7 +312,7 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type === 'GlobalTask' && (
+			{type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
 				<OKRButton
 					icon={<CalendarIcon />}
 					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
@@ -302,7 +322,7 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type === 'OneOnOneTask' && (
+			{type !== 'EditSOTimeFrame' && type === 'OneOnOneTask' && (
 				<OKRButton
 					icon={<CalendarIcon />}
 					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
@@ -312,30 +332,39 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type !== 'SO' && type !== 'GlobalTask' && type !== 'OneOnOneTask' && type === 'WeeklyTrend' && (
-				<Box className='timeline-field wt-timeline-field'>
-					<Box className='calendar-btn'>
-						<OKRButton
-							className='wt-date-btn'
-							title={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
-							text={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
-							handleClick={(e) => {
-								handleCalenderToggle(e);
-							}}
-						/>
-						<ForwardArrow />
-						<OKRButton
-							className='wt-date-btn'
-							title={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
-							text={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
-							handleClick={(e) => {
-								handleCalenderToggle(e);
-							}}
-						/>
+			{type !== 'EditSOTimeFrame' &&
+				type !== 'SO' &&
+				type !== 'GlobalTask' &&
+				type !== 'OneOnOneTask' &&
+				type === 'WeeklyTrend' && (
+					<Box className='timeline-field wt-timeline-field'>
+						<Box className='calendar-btn'>
+							<OKRButton
+								className='wt-date-btn'
+								title={
+									selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''
+								}
+								text={
+									selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''
+								}
+								handleClick={(e) => {
+									handleCalenderToggle(e);
+								}}
+							/>
+							<ForwardArrow />
+							<OKRButton
+								className='wt-date-btn'
+								title={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
+								text={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
+								handleClick={(e) => {
+									handleCalenderToggle(e);
+								}}
+							/>
+						</Box>
 					</Box>
-				</Box>
-			)}
-			{type !== 'SO' &&
+				)}
+			{type !== 'EditSOTimeFrame' &&
+				type !== 'SO' &&
 				type !== 'GlobalTask' &&
 				type !== 'OneOnOneTask' &&
 				type !== 'WeeklyTrend' &&
@@ -376,7 +405,8 @@ export default function ReactDateRangePicker(props) {
 						/>
 					</Tooltip>
 				)}
-			{type !== 'SO' &&
+			{type !== 'EditSOTimeFrame' &&
+				type !== 'SO' &&
 				type !== 'GlobalTask' &&
 				type !== 'OneOnOneTask' &&
 				type !== 'WeeklyTrend' &&
@@ -404,7 +434,7 @@ export default function ReactDateRangePicker(props) {
 											  })`
 											: ''
 										: selectedDateRange
-										? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${
+										? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol}, ${
 												selectedCycleDetails?.year
 										  })`
 										: ''

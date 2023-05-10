@@ -131,6 +131,10 @@ export const getMonthDateYear = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
 };
 
+export const getMonthDateYearTime = (date) => {
+	return moment(new Date(date)).format('MMM D, YYYY');
+};
+
 export const formatDate = (date) => {
 	return moment(new Date(date)).format('MM/DD/YYYY');
 };
@@ -1253,7 +1257,33 @@ export const getPerformanceRatings = (performanceRating, ratingValue) => {
 
 export const getDownloadableReportStartDate = (id) => {
 	// downloadReportsDropdownText
-	return new Date().setMonth(new Date().getMonth() - (id === 0 ? 1 : id === 1 ? 2 : 3));
+	const userDetails = getUserDetails();
+	const orgCreatedDaysDiff = moment(moment(new Date()).format('MM/DD/YYYY')).diff(
+		moment(
+			moment(new Date((userDetails && userDetails?.organisationCreatedOnDate) || new Date())).format('MM/DD/YYYY')
+		),
+		'days'
+	);
+	return new Date().setDate(
+		new Date().getDate() -
+			(id === 0
+				? 30
+				: id === 1
+				? 60
+				: id === 2
+				? 90
+				: id === 3
+				? 120
+				: id === 4
+				? 150
+				: id === 5
+				? 180
+				: id === 6
+				? 270
+				: id === 7
+				? 365
+				: parseInt(orgCreatedDaysDiff || 0))
+	);
 };
 
 export const getCycleDefaultSelection = (cycleInfo, cycleId) => {

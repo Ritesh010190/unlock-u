@@ -6,9 +6,12 @@ import { RecognizeSettings } from './Recognize/RecognizeSettings';
 import PropTypes from 'prop-types';
 import { CoreValuesIcon, PerformReviewRolesIcon } from '../../../config/svg/CommonSvgIcon';
 import { updateCurrenTabSelection } from '../../../action/adminSettings';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { checkSupportPermissionType } from '../../../config/utils';
 import { supportModulePerform } from '../AdminConstant';
+import { StrategicObjectiveSetting } from './StrategicObjective';
+import { AlignSetting } from './AlignSetting';
+import { EngageSetting } from './EngageSetting';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -53,6 +56,7 @@ export const Settings: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
 	const dispatch = useDispatch();
+	const { currentSettingTab } = useSelector((state: any) => state.commonReducer);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -60,7 +64,7 @@ export const Settings: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='settings-page-area'>
-			{!settingDropdownSelected?.open && (
+			{/* {!settingDropdownSelected?.open && (
 				<Tabs
 					className='okr-tab-button settings-grey-tab'
 					value={tabSelected}
@@ -74,10 +78,14 @@ export const Settings: React.FC<any> = (props: any) => {
 					)}
 					<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
 				</Tabs>
-			)}
-			<Box className='competency-tab-panel-wrap'>
+			)} */}
+			<Box className='settings-tab-panel-wrap'>
+				{currentSettingTab === 'strategicObj' ? <StrategicObjectiveSetting {...props} /> : <></>}
+				{currentSettingTab === 'align' ? <AlignSetting {...props} /> : <></>}
+				{currentSettingTab === 'engage' ? <EngageSetting {...props} /> : <></>}
+
 				{checkSupportPermissionType(supportModulePerform) ? (
-					<SettingsTabPanel value={tabSelected} index={0}>
+					currentSettingTab === 'performReview' ? (
 						<PerformanceReview
 							{...props}
 							settingDropdownSelected={settingDropdownSelected}
@@ -88,17 +96,21 @@ export const Settings: React.FC<any> = (props: any) => {
 							assessmentTabSelected={assessmentTabSelected}
 							tabSelected={tabSelected}
 						/>
-					</SettingsTabPanel>
+					) : (
+						<></>
+					)
 				) : (
 					<></>
 				)}
-				<SettingsTabPanel value={tabSelected} index={1}>
+				{currentSettingTab === 'recognition' ? (
 					<RecognizeSettings
 						{...props}
 						setOpenRecognizeDrawer={setOpenRecognizeDrawer}
 						openRecognizeDrawer={openRecognizeDrawer}
 					/>
-				</SettingsTabPanel>
+				) : (
+					<></>
+				)}
 			</Box>
 		</Box>
 	);
