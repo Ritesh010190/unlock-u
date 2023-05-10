@@ -367,10 +367,14 @@ export const CreateComment = (props: any) => {
 											/>
 										</Box>
 									)}
-									
-									<OKRButton className='reply-btn' text={t('reply')} handleClick={() => {
-													setReplyListId(commentsData);
-												}}/>
+
+									<OKRButton
+										className='reply-btn'
+										text={t('reply')}
+										handleClick={() => {
+											setReplyListId(commentsData);
+										}}
+									/>
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
@@ -392,9 +396,12 @@ export const CreateComment = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='recog-replies-trail'>
-								
 								{replyCommentId === commentsData.commentDetailsId ? (
-									<ReplyList setReplyCommentId={setReplyCommentId} commentDetailsId={commentsData.commentDetailsId} />
+									<ReplyList
+										setReplyCommentId={setReplyCommentId}
+										commentDetailsId={commentsData.commentDetailsId}
+										commentsData={commentsData}
+									/>
 								) : (
 									<></>
 								)}
