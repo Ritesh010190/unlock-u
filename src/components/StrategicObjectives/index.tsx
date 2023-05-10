@@ -731,6 +731,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 		setExistingSoStatus(0);
 		setObjectiveListMyTab(null);
 		setObjectiveListPeopleTab(null);
+		setIsDetailsEdited(false);
 	};
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		try {
@@ -827,8 +828,8 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				setExistingSoStatus(0);
 				setIsDetailsEdited(false);
 
-				// getSoOkrList();
-				getSoTimeFrameList();
+				getSoOkrList(0, 'direct');
+				getSoTimeFrameList('direct');
 			} else {
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
@@ -838,9 +839,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					autoHideDuration: 3000,
 				});
 			}
+			setIsDetailsEdited(false);
 			setShowDrawerLoader(false);
 		} catch (error) {
 			console.error(error);
+			setIsDetailsEdited(false);
 			setShowDrawerLoader(false);
 		}
 	};
@@ -982,7 +985,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const getSoTimeFrameList = async () => {
+	const getSoTimeFrameList = async (callType = '') => {
 		try {
 			const response: any = await dispatch(getAllSoTimeFrame());
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -991,7 +994,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					setSoOkrTimeFrameList(entityList);
 					const currentTimeFrame =
 						entityList && entityList.length > 0 ? entityList.find((item: any) => item.isSelectedTimeFrame) : {};
-					setSelectedTimeFrame(currentTimeFrame);
+					if (callType === 'direct' && selectedTimeFrame && selectedTimeFrame?.soTimeframeId) {
+						//
+					} else {
+						setSelectedTimeFrame(currentTimeFrame);
+					}
 					if (entityList && entityList.length > 0 && entityList.find((item: any) => item.status === 1)) {
 						setShowPastTimeFrameLink(true);
 					} else {
