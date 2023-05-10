@@ -155,7 +155,7 @@ export const ReplyList = (props: any) => {
 	};
 
 	const likeReplyList = async (item: any, like: any) => {
-		setLikeAnimation(item.recognitionId);
+		setLikeAnimation(item.commentDetailsId);
 		const response: any = await dispatch(
 			likeRecognization({
 				moduleDetailsId: item.commentDetailsId,
@@ -302,6 +302,19 @@ export const ReplyList = (props: any) => {
 											handleClick={() => {
 												likeReplyList(replyData, true);
 											}}
+											icon={
+												<>
+													{likeAnimation === replyData.commentDetailsId && (
+														<AnimatedIcon
+															className='like-animation-img'
+															width='60'
+															type='image/svg+xml'
+															alt='No user'
+															imagePath={LikeImg}
+														/>
+													)}
+												</>
+											}
 											text={t('likeLevel')}
 										/>
 									) : (

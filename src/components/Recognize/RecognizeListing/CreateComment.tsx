@@ -161,7 +161,7 @@ export const CreateComment = (props: any) => {
 	};
 
 	const likeCommentList = async (item: any, like: any) => {
-		setLikeAnimation(item.recognitionId);
+		setLikeAnimation(item.commentDetailsId);
 		const response: any = await dispatch(
 			likeRecognization({
 				moduleDetailsId: item.commentDetailsId,
@@ -337,6 +337,19 @@ export const CreateComment = (props: any) => {
 									{!commentsData.isLiked ? (
 										<OKRButton
 											className='like-btn'
+											icon={
+												<>
+													{likeAnimation === commentsData.commentDetailsId && (
+														<AnimatedIcon
+															className='like-animation-img'
+															width='60'
+															type='image/svg+xml'
+															alt='No user'
+															imagePath={LikeImg}
+														/>
+													)}
+												</>
+											}
 											handleClick={() => {
 												likeCommentList(commentsData, true);
 											}}
