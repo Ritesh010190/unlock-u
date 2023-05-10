@@ -1,36 +1,19 @@
-import {
-	Box,
-	Avatar,
-	FormControlLabel,
-	Link,
-	List,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Switch,
-	Typography,
-	TextField,
-	InputAdornment,
-} from '@material-ui/core';
+import { Box } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
-import { AddIconSvg, BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
+import { useDispatch } from 'react-redux';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { getTime, getUserDetails, getUserName } from '../../../config/utils';
-import { getCommentsList, saveCommentsPost, saveRecognizePost } from '../../../action/recognize';
+import { saveCommentsPost } from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { globalSearchAPIWithTeam, recognitionSearch, searchEmployee } from '../../../action/search';
-import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
-import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
+import { recognitionSearch } from '../../../action/search';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreateReply = (props: any) => {
+	const { replyUser } = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
@@ -38,14 +21,24 @@ export const CreateReply = (props: any) => {
 	const [imageList, setImageList] = useState<any[]>([]);
 	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
-	const [showEditor, setShowEditor] = React.useState<boolean>(false);
-
 	useEffect(() => {
 		if (props.replyData && props.replyData.commentDetailsId) {
 			setPostText(props.replyData.comments);
-			setShowEditor(true);
+		} else {
+			let userId = replyUser.firstName + '' + replyUser.lastName;
+			setPostText(
+				'<p><a class="mention tagged-name" data-mention="@' +
+					userId +
+					'" data-user-id="' +
+					replyUser.employeeId +
+					'" rel="' +
+					replyUser.employeeId +
+					'">@' +
+					userId +
+					'</a></p>'
+			);
 		}
-	}, [props.replyData]);
+	}, [props.replyData, replyUser]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
@@ -149,7 +142,7 @@ export const CreateReply = (props: any) => {
 					<Box className='recog-add-post-action'>
 						<OKRButton
 							className='btn-primary'
-							text={'Post'}
+							text={t('reply')}
 							handleClick={saveReply}
 							disabled={!postText || saveClicked ? true : false}
 						/>

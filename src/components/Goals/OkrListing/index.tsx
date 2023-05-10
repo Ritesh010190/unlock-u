@@ -1548,17 +1548,16 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: props.userSelectedCycle?.organisationCycleId,
 				objectiveName: contributorDetail.objectiveName,
-				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
-				IsSelf: true,
-				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
-				GoalTypeId: 2,
+				teamId: contributorDetail?.teamId ? contributorDetail?.teamId : 0,
+				isSelf: true,
+				contributors: contributorDetail?.contributors ? contributorDetail?.contributors : [],
 				confidenceId: contributorDetail.confidenceId,
 				isGroupTarget: contributorDetail?.isGroupTarget || false,
 			};
-			if (contributorDetail.GoalTypeId === 1) {
-				krDetails.IsSelf = false;
+			if (contributorDetail.goalTypeId === 1) {
+				krDetails.isSelf = false;
 			}
-			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
+			krDetails.goalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });

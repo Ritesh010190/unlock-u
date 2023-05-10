@@ -18,7 +18,13 @@ import { BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/Commo
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getTime, getUserDetails, getUserName } from '../../../config/utils';
-import { deleteCommentsPost, getCommentsList, likeRecognization, saveCommentsPost, saveRecognizePost } from '../../../action/recognize';
+import {
+	deleteCommentsPost,
+	getCommentsList,
+	likeRecognization,
+	saveCommentsPost,
+	saveRecognizePost,
+} from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -35,6 +41,7 @@ import LikeImg from '../../../images/Like.svg';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
+	const {commentsData} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -43,6 +50,7 @@ export const ReplyList = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [replyListData, setReplyListData] = useState<any[]>([]);
+	const [replyUser, setReplyUser] = useState<any>(commentsData);
 	const [pagingInfo, setPagingInfo] = useState<any>({
 		pageIndex: 1,
 		pageSize: 10,
@@ -147,7 +155,7 @@ export const ReplyList = (props: any) => {
 	};
 
 	const likeReplyList = async (item: any, like: any) => {
-		setLikeAnimation(item.recognitionId);
+		setLikeAnimation(item.commentDetailsId);
 		const response: any = await dispatch(
 			likeRecognization({
 				moduleDetailsId: item.commentDetailsId,
@@ -199,6 +207,7 @@ export const ReplyList = (props: any) => {
 									commentDetailsId={props.commentDetailsId}
 									getAllOrgRecognize={props.getAllOrgRecognize}
 									isMyPost={props.isMyPost}
+									replyUser={replyData}
 								/>
 							</Box>
 						</Box>
@@ -287,12 +296,25 @@ export const ReplyList = (props: any) => {
 							</Box>
 							<Box className='recog-comment-btm'>
 								<Box className='recog-comment-btm-left'>
-								{!replyData.isLiked ? (
+									{!replyData.isLiked ? (
 										<OKRButton
 											className='like-btn'
 											handleClick={() => {
 												likeReplyList(replyData, true);
 											}}
+											icon={
+												<>
+													{likeAnimation === replyData.commentDetailsId && (
+														<AnimatedIcon
+															className='like-animation-img'
+															width='60'
+															type='image/svg+xml'
+															alt='No user'
+															imagePath={LikeImg}
+														/>
+													)}
+												</>
+											}
 											text={t('likeLevel')}
 										/>
 									) : (
@@ -320,53 +342,54 @@ export const ReplyList = (props: any) => {
 											/>
 										</Box>
 									)}
-									<OKRButton className='reply-btn' text={t('reply')} />
+									<OKRButton className='reply-btn' text={t('reply')} handleClick={() => {
+										setReplyUser(replyData);
+									}}/>
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
 										<ListItem>
 											<ListItemText primary={`${replyData.totalLikes ? replyData.totalLikes : 0} ${t('likedLevel')}`} />
 										</ListItem>
-
-									
 									</List>
 								</Box>
 							</Box>
 						</Box>
 					);
 				})}
-				{editCommentId === 0 && (
-					<Box className='recog-post-comment-list'>
-						<Box className='recog-comment-top'>
-							<Box className='recog-user-info'>
-								<Box className='user-img'>
-									{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-										<Avatar
-											className='avatar-default'
-											alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-											src={loggedInUserDetail.imagePath}
-										/>
-									) : (
-										<Avatar className='avatar-default'>
-											{getUserName({
-												firstName: loggedInUserDetail.firstName,
-												lastName: loggedInUserDetail.lastName,
-												fullName: loggedInUserDetail.fullname,
-											})}
-										</Avatar>
-									)}
-								</Box>
+			{editCommentId === 0 && (
+				<Box className='recog-post-comment-list'>
+					<Box className='recog-comment-top'>
+						<Box className='recog-user-info'>
+							<Box className='user-img'>
+								{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+									<Avatar
+										className='avatar-default'
+										alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+										src={loggedInUserDetail.imagePath}
+									/>
+								) : (
+									<Avatar className='avatar-default'>
+										{getUserName({
+											firstName: loggedInUserDetail.firstName,
+											lastName: loggedInUserDetail.lastName,
+											fullName: loggedInUserDetail.fullname,
+										})}
+									</Avatar>
+								)}
 							</Box>
-							<CreateReply
-								getReplies={getReplies}
-								recognitionId={props.recognitionId}
-								commentDetailsId={props.commentDetailsId}
-								getAllOrgRecognize={props.getAllOrgRecognize}
-								isMyPost={props.isMyPost}
-							/>
 						</Box>
+						<CreateReply
+							getReplies={getReplies}
+							recognitionId={props.recognitionId}
+							commentDetailsId={props.commentDetailsId}
+							getAllOrgRecognize={props.getAllOrgRecognize}
+							isMyPost={props.isMyPost}
+							replyUser={replyUser}
+						/>
 					</Box>
-				)}
+				</Box>
+			)}
 			{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 				<List className='load-more-ul' disablePadding>
 					<ListItem className='load-more'>
@@ -378,9 +401,17 @@ export const ReplyList = (props: any) => {
 							text={t('viewMoreReply')}
 						/>
 					</ListItem>
+					<ListItem className='load-more'>
+						<OKRButton
+							handleClick={() => {
+								props.setReplyCommentId(0);
+							}}
+							text={'Hide Replies'}
+						/>
+					</ListItem>
 				</List>
 			)}
-			<span onClick={()=>{props.setReplyCommentId(0)}}> Hide Replies</span>
+
 			{modalProps.open && (
 				<AlertDialog
 					module='information'
