@@ -41,6 +41,7 @@ import LikeImg from '../../../images/Like.svg';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
+	const {commentsData} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -49,6 +50,7 @@ export const ReplyList = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [replyListData, setReplyListData] = useState<any[]>([]);
+	const [replyUser, setReplyUser] = useState<any>(commentsData);
 	const [pagingInfo, setPagingInfo] = useState<any>({
 		pageIndex: 1,
 		pageSize: 10,
@@ -153,7 +155,7 @@ export const ReplyList = (props: any) => {
 	};
 
 	const likeReplyList = async (item: any, like: any) => {
-		setLikeAnimation(item.recognitionId);
+		setLikeAnimation(item.commentDetailsId);
 		const response: any = await dispatch(
 			likeRecognization({
 				moduleDetailsId: item.commentDetailsId,
@@ -205,6 +207,7 @@ export const ReplyList = (props: any) => {
 									commentDetailsId={props.commentDetailsId}
 									getAllOrgRecognize={props.getAllOrgRecognize}
 									isMyPost={props.isMyPost}
+									replyUser={replyData}
 								/>
 							</Box>
 						</Box>
@@ -299,6 +302,19 @@ export const ReplyList = (props: any) => {
 											handleClick={() => {
 												likeReplyList(replyData, true);
 											}}
+											icon={
+												<>
+													{likeAnimation === replyData.commentDetailsId && (
+														<AnimatedIcon
+															className='like-animation-img'
+															width='60'
+															type='image/svg+xml'
+															alt='No user'
+															imagePath={LikeImg}
+														/>
+													)}
+												</>
+											}
 											text={t('likeLevel')}
 										/>
 									) : (
@@ -326,7 +342,9 @@ export const ReplyList = (props: any) => {
 											/>
 										</Box>
 									)}
-									<OKRButton className='reply-btn' text={t('reply')} />
+									<OKRButton className='reply-btn' text={t('reply')} handleClick={() => {
+										setReplyUser(replyData);
+									}}/>
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
@@ -367,6 +385,7 @@ export const ReplyList = (props: any) => {
 							commentDetailsId={props.commentDetailsId}
 							getAllOrgRecognize={props.getAllOrgRecognize}
 							isMyPost={props.isMyPost}
+							replyUser={replyUser}
 						/>
 					</Box>
 				</Box>

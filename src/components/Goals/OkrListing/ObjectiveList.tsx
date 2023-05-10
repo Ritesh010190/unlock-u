@@ -1091,7 +1091,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-col1-left'>
 									<Box className='okr-status-info'>
-										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !currentUser ? (
 											<OKRButton
 												icon={<GenerateOKRColorIcon />}
 												title={t('generateOKRs')}
@@ -1478,12 +1478,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
 								>
-									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && <OKRButton
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !currentUser ? <OKRButton
 										icon={<GenerateOKRColorIcon />}
 										title={t('generateKeyResult')}
 										className={'generate-okr-btn'}
 										handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
-									/>}
+									/> : <></>}
 									{kr?.goalKeyId === props.isKrAchievedKr && (
 										<Box className={'confetti'}>
 											<Confetti className='canvas' numberOfPieces={100} gravity={0.17} />
