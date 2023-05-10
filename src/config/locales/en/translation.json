@@ -1242,6 +1242,7 @@
 	"performanceSnapshot": "Snapshot",
 	"viewPerformanceSnapshot": "View Snapshot",
 	"teamAssessStatus": "One or more users manager assessment was previously submitted, the latest responses would be updated for them.",
+    "isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
 	"takeAssessment": "Take Assessment",
 	"validateAssessment": "All answers are mandatory before submitting",
 	"managerAssessmentSaved": "Manager assessment submitted successfully",
