@@ -93,7 +93,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		getPermissionResult,
 		readOnlyView,
 		isFutureCycle = true,
-		isPastCycle
+		isPastCycle,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
@@ -112,7 +112,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
 	const [aiObjective, setAiObjective] = useState<any>({});
-
 
 	const contributorObject = {
 		employeeId: 0,
@@ -1114,11 +1113,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 	const handleOpenImportDrawer = (event: any, fromCreate = false) => {
 		setOpenImportDrawer(true);
-		setFromCreateImport(fromCreate)
+		setFromCreateImport(fromCreate);
 	};
-	const handleOpenGenerateKrDrawer = (event: any, objectiveDetails: any ) => {
+	const handleOpenGenerateKrDrawer = (event: any, objectiveDetails: any) => {
 		setOpenGenerateKrDrawer(true);
-		setAiObjective(objectiveDetails)
+		setAiObjective(objectiveDetails);
 	};
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
@@ -1545,16 +1544,15 @@ export const OkrListing: React.FC<any> = (props) => {
 				currencyId: contributorDetail.currencyId,
 				ObjectiveCycleId: props.userSelectedCycle?.organisationCycleId,
 				objectiveName: contributorDetail.objectiveName,
-				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
-				IsSelf: true,
-				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
-				GoalTypeId: 2,
+				teamId: contributorDetail?.teamId ? contributorDetail?.teamId : 0,
+				isSelf: true,
+				contributors: contributorDetail?.contributors ? contributorDetail?.contributors : [],
 				confidenceId: contributorDetail.confidenceId,
 			};
-			if (contributorDetail.GoalTypeId === 1) {
-				krDetails.IsSelf = false;
+			if (contributorDetail.goalTypeId === 1) {
+				krDetails.isSelf = false;
 			}
-			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
+			krDetails.goalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
@@ -2219,20 +2217,23 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && (isFutureCycle === true || isPastCycle) && !currentUser && !dashboardCurrentTabForSO && (
-				<>
-					<Box className='back-to-main cycle-back'>
-						<Typography variant='body2'>
-							<Link id='back-btn' onClick={handleBackBtn}>
-								<BackArrow />
-								{t('back')}
-							</Link>
+			{props.userSelectedCycle.label &&
+				(isFutureCycle === true || isPastCycle) &&
+				!currentUser &&
+				!dashboardCurrentTabForSO && (
+					<>
+						<Box className='back-to-main cycle-back'>
+							<Typography variant='body2'>
+								<Link id='back-btn' onClick={handleBackBtn}>
+									<BackArrow />
+									{t('back')}
+								</Link>
 
-							{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
-						</Typography>
-					</Box>
-				</>
-			)}
+								{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
+							</Typography>
+						</Box>
+					</>
+				)}
 
 			{!currentUser && currentRoute !== '/team-view' && (
 				<Box
@@ -2515,14 +2516,17 @@ export const OkrListing: React.FC<any> = (props) => {
 					setLoader={props.setLoader}
 					setTabValue={setTabValue}
 					t={t}
-					handleImportDrawerClose={(event: any, type: string) => {
-
-					}}
+					handleImportDrawerClose={(event: any, type: string) => {}}
 					fromCreateImport={fromCreateImport}
 				/>
 			)}
 			{openGenerateKrDrawer && (
-				<GenerateKrDrawer {...props} open={openGenerateKrDrawer} setOpenGenerateKrDrawer={setOpenGenerateKrDrawer} aiObjective={aiObjective} />
+				<GenerateKrDrawer
+					{...props}
+					open={openGenerateKrDrawer}
+					setOpenGenerateKrDrawer={setOpenGenerateKrDrawer}
+					aiObjective={aiObjective}
+				/>
 			)}
 		</Fragment>
 	);
