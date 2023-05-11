@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment, useRef } from 'react';
+import React, { useState, useEffect, Fragment, useRef, useCallback } from 'react';
 import { Box, FormLabel, InputAdornment, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
@@ -104,6 +104,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				goalObjectiveId: Enums.ZERO,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+				historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
 				startValue: 0,
 				targetValue: 0,
 			});
@@ -116,6 +118,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					assignmentTypeId: Enums.TWO,
 					metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+					historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
 					startValue: 0,
 					targetValue: 0,
 				});
@@ -129,6 +133,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						//assignmentTypeId: Enums.ONE,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+						historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+						historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
 						startValue: 0,
 						targetValue: 0,
 					});
@@ -140,6 +146,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						...myObj,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+						historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+						historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
 						startValue: 0,
 						targetValue: 0,
 					});
@@ -153,6 +161,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				//assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+				historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+				historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
 				startValue: 0,
 				targetValue: 0,
 			});
@@ -163,6 +173,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			...myObj,
 			metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
+			historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
 			startValue: 0,
 			targetValue: 0,
 		});
@@ -186,6 +198,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...krContributorDetail,
 				//assignmentTypeId: selectedContributorDetails.assignmentTypeId,
 				assignmentTypeId: Enums.TWO,
+				historyStartValue: krContributorDetail.historyStartValue || krContributorDetail.startValue,
+				historyTargetValue: krContributorDetail.historyTargetValue || krContributorDetail.targetValue,
 				startValue: 0,
 				targetValue: 0,
 			});
@@ -280,6 +294,47 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
+
+	const handelStartValueChange = (event: any) => {
+		let { value } = event?.target;
+		if (value === '0') {
+			value = 0;
+		}
+		checkNumber(value, 'startValue');
+	};
+
+	const handelTargetValueChange = (event: any) => {
+		let { value } = event?.target;
+		if (value === '0') {
+			value = 0;
+		}
+		checkNumber(value, 'targetValue');
+	};
+
+	const checkNumber = (value: any, keyName: String) => {
+		const regexp = /^[0-9\b]+$/;
+		const regexpWithDecimal = /^[0-9\\.b]+$/;
+		if (selectedMetric.name === 'Percentage') {
+			// this is for decimal
+			if (value === '' || regexpWithDecimal.test(value)) {
+				updateKRContributorDetail(keyName, value);
+			}
+		} else {
+			// this is for number only
+			if (value === '' || regexp.test(value)) {
+				updateKRContributorDetail(keyName, value);
+			}
+		}
+	};
+
+	const updateKRContributorDetail = useCallback((key: any, data: any) => {
+		setKRContributorDetail((attr: any) => {
+			return { ...attr, [key]: data || 0 };
+		});
+		setKRContributorDetailDashboard((attr: any) => {
+			return { ...attr, [key]: data || 0 };
+		});
+	}, []);
 
 	const getBecomeAContributor = () => {
 		return (
@@ -436,8 +491,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					<Box className='drawer-input-field kr-measure-unit'>
-						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
+					<Box className='drawer-input-field kr-measure-unit become-measure-unit'>
+						<FormLabel component='legend'>
+							{t('manageProgress')}
+							<Typography className='short-des-text'>
+								({t('ownerStartLabel')} : {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')} :
+								{krContributorDetail.historyTargetValue})
+							</Typography>
+						</FormLabel>
 						<Box display='flex'>
 							<OKRButton
 								className={`measure-btn active`}
@@ -486,12 +547,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												''
 											}
 											onChange={(event: any) => {
-												const { value } = event?.target;
-												setKRContributorDetail({ ...krContributorDetail, startValue: value });
-												setKRContributorDetailDashboard({
-													...krContributorDetailDashboard,
-													startValue: value,
-												});
+												handelStartValueChange(event);
 											}}
 											InputLabelProps={{
 												shrink: true,
@@ -539,15 +595,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												''
 											}
 											onChange={(event: any) => {
-												// event.preventDefault();
-												// event.stopPropagation();
-												const { value } = event?.target;
-												setKRContributorDetail({ ...krContributorDetail, targetValue: value });
 												setKRAttrDateError(defaultKRDateError);
-												setKRContributorDetailDashboard({
-													...krContributorDetailDashboard,
-													targetValue: value,
-												});
+												handelTargetValueChange(event);
 											}}
 											InputLabelProps={{
 												shrink: true,

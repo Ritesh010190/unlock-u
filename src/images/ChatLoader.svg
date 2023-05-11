@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Keyshape -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 375" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" style="white-space: pre;">
+    <style>
+@keyframes a0_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a1_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a2_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a3_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a4_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 10% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 60% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.836128,1) translateY(-7.50017px); } }
+@keyframes a5_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a6_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a7_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a8_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 10% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 60% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.836128,1) translateY(-7.50017px); } }
+@keyframes a9_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a10_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a11_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a12_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a12_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a13_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a14_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a14_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a15_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a16_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a16_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a17_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a18_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a18_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a19_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a20_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a20_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a21_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a22_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a22_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a23_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a24_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a24_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a25_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a26_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a26_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a27_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a28_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } }
+@keyframes a28_o { 0% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes a29_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a30_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 75% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } }
+@keyframes a30_o { 0% { opacity: 0; } 75% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes a31_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 75% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.590319,1) translateY(-7.50017px); } }
+@keyframes a32_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 50% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 75% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } }
+@keyframes a32_o { 0% { opacity: 0; } 50% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes a33_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } }
+@keyframes a34_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 25% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 50% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } }
+@keyframes a34_o { 0% { opacity: 0; } 25% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes a35_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 25% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 75% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.590319,1) translateY(-7.50017px); } }
+@keyframes a36_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 25% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } }
+@keyframes a36_o { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes a37_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a38_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a39_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a40_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a41_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a42_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 10% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 60% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.836128,1) translateY(-7.50017px); } }
+@keyframes a43_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a44_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a45_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a46_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 10% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 60% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.836128,1) translateY(-7.50017px); } }
+@keyframes a47_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a48_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 5% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 55% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(0.918064,1) translateY(-7.50017px); } }
+@keyframes a49_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a50_t { 0% { transform: translate(299px,34px) scale(0.232823,0.3486) translate(-299px,-34px); } 25% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } 100% { transform: translate(299px,34px) scale(1,1) translate(-299px,-34px); } }
+@keyframes a50_o { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes a51_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a52_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a53_t { 0% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } 50% { transform: translate(10px,16.4998px) scale(0.180639,1) translateY(-7.50017px); } 100% { transform: translate(10px,16.4998px) scale(1,1) translateY(-7.50017px); } }
+@keyframes a54_t { 0% { transform: translate(18.9263px,4.57408px) scale(1,1) translate(-18.9263px,-4.57408px); } 75% { transform: translate(18.9263px,4.57408px) scale(1,1) translate(-18.9263px,-4.57408px); } 90% { transform: translate(18.9263px,4.57408px) scale(1,0.1) translate(-18.9263px,-4.57408px); } 100% { transform: translate(18.9263px,4.57408px) scale(1,0.7) translate(-18.9263px,-4.57408px); } }
+@keyframes a55_t { 0% { transform: translate(18.9263px,4.57408px) scale(1,1) translate(-18.9263px,-4.57408px); } 75% { transform: translate(18.9263px,4.57408px) scale(1,1) translate(-18.9263px,-4.57408px); } 90% { transform: translate(18.9263px,4.57408px) scale(1,0.1) translate(-18.9263px,-4.57408px); } 100% { transform: translate(18.9263px,4.57408px) scale(1,0.7) translate(-18.9263px,-4.57408px); } }
+@keyframes a56_t { 0% { transform: translate(15.2463px,15px) rotate(0deg) translate(-15.2463px,-15px); } 25% { transform: translate(15.2463px,15px) rotate(180deg) translate(-15.2463px,-15px); } 50% { transform: translate(15.2463px,15px) rotate(360deg) translate(-15.2463px,-15px); animation-timing-function: steps(1); } 50.05% { transform: translate(15.2463px,15px) rotate(0deg) translate(-15.2463px,-15px); } 75% { transform: translate(15.2463px,15px) rotate(180deg) translate(-15.2463px,-15px); } 100% { transform: translate(15.2463px,15px) rotate(360deg) translate(-15.2463px,-15px); } }
+@keyframes a57_t { 0% { transform: translate(15.2463px,15px) rotate(0deg) translate(-15.2463px,-15px); } 25% { transform: translate(15.2463px,15px) rotate(180deg) translate(-15.2463px,-15px); } 50% { transform: translate(15.2463px,15px) rotate(360deg) translate(-15.2463px,-15px); } 100% { transform: translate(15.2463px,15px) rotate(360deg) translate(-15.2463px,-15px); } }
+@keyframes a58_t { 0% { transform: translate(63.2654px,71.2187px) scale(0.663609,0.663609) translate(-63.2654px,-63.7187px); } 50% { transform: translate(63.2654px,46.2187px) scale(0.663609,0.663609) translate(-63.2654px,-63.7187px); } 100% { transform: translate(63.2654px,71.2187px) scale(0.663609,0.663609) translate(-63.2654px,-63.7187px); } }
+@keyframes a59_t { 0% { transform: translate(96.5px,381px); animation-timing-function: cubic-bezier(0,0,1,1); } 100% { transform: translate(96.5px,204px); } }
+    </style>
+    <defs>
+        <symbol id="Symbol-17" preserveAspectRatio="none" width="299" height="304" viewBox="0 0 299 304" overflow="visible">
+            <g opacity="1" transform="translate(299,304) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a0_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,259.273) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a1_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,214.545) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a2_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,169.818) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a3_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,125.091) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a4_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,80.3636) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a5_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,35.6364) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a6_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,-9.09091) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a7_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,-53.8182) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a8_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,-98.5455) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a9_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,-143.273) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a10_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+            <g opacity="1" transform="translate(299,-188) translate(-299,-34)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a11_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-16" preserveAspectRatio="none" width="299" height="34" viewBox="0 0 299 34" overflow="visible">
+            <g transform="translate(149.5,378) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a12_t, 2s linear infinite both a12_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a13_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,333) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a14_t, 2s linear infinite both a14_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a15_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,287) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a16_t, 2s linear infinite both a16_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a17_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,241) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a18_t, 2s linear infinite both a18_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a19_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,195) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a20_t, 2s linear infinite both a20_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a21_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,149) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a22_t, 2s linear infinite both a22_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a23_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,149) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a24_t, 2s linear infinite both a24_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a25_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,149) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a26_t, 2s linear infinite both a26_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a27_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,149) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a28_t, 2s linear infinite both a28_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a29_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,149) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a30_t, 2s linear infinite both a30_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a31_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,106) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a32_t, 2s linear infinite both a32_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a33_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,61) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a34_t, 2s linear infinite both a34_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a35_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(149.5,17) translate(-149.5,-17)">
+                <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a36_t, 2s linear infinite both a36_o;">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a37_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g id="Main-group" transform="translate(149.5,-163) translate(-149.5,-152)">
+                <g opacity="1" transform="translate(299,304) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a38_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,259.273) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a39_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,214.545) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a40_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,169.818) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a41_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,125.091) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a42_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,80.3636) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a43_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,35.6364) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a44_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,-9.09091) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a45_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,-53.8182) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a46_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,-98.5455) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a47_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,-143.273) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a48_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+                <g opacity="1" transform="translate(299,-188) translate(-299,-34)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <g transform="translate(149.5,17) translate(-149.5,-17)">
+                            <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                            <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a49_t;">
+                                <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                            </g>
+                            <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                            <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-15" preserveAspectRatio="none" width="299" height="34" viewBox="0 0 299 34" overflow="visible">
+            <g opacity="0" transform="translate(299,34) scale(0.232823,0.3486) translate(-299,-34)" style="animation: 2s linear infinite both a50_t, 2s linear infinite both a50_o;">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <g transform="translate(149.5,17) translate(-149.5,-17)">
+                        <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                        <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a51_t;">
+                            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                        </g>
+                        <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                        <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                    </g>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-14" preserveAspectRatio="none" width="299" height="34" viewBox="0 0 299 34" overflow="visible">
+            <g transform="translate(149.5,17) translate(-149.5,-17)">
+                <g transform="translate(149.5,17) translate(-149.5,-17)">
+                    <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                    <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a52_t;">
+                        <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                    </g>
+                    <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                    <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-13" preserveAspectRatio="none" width="212" height="15.0003" viewBox="0 0 212 15.0003" overflow="visible">
+            <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+        </symbol>
+        <symbol id="Symbol-12" preserveAspectRatio="none" width="299" height="34" viewBox="0 0 299 34" overflow="visible">
+            <g transform="translate(149.5,17) translate(-149.5,-17)">
+                <rect width="299" height="34" fill="#ffffff" stroke="none" rx="3" filter="drop-shadow(0px 1px 3px rgba(0,0,0,0.21))" transform="translate(121,24) translate(-121,-24)"/>
+                <g transform="translate(10,16.4998) translate(0,-7.50017)" style="animation: 2s linear infinite both a53_t;">
+                    <rect width="212" height="15.0003" fill="rgba(41,41,41,0.30)" stroke="none" rx="3" filter="none" transform="translate(121,24) translate(-121,-24)"/>
+                </g>
+                <rect width="15.75" height="7" fill="rgba(41,41,41,0.20)" stroke="none" rx="3.5" filter="none" transform="translate(199,34.5) translate(74,-21)"/>
+                <ellipse rx="2.75" ry="2.75" fill="#ffffff" stroke="none" transform="translate(284.75,17)"/>
+            </g>
+        </symbol>
+        <symbol id="Symbol-11" preserveAspectRatio="none" width="37.8526" height="9.14816" viewBox="0 0 37.8526 9.14816" overflow="visible">
+            <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57408)" style="animation: 2s linear infinite both a54_t;">
+                <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57408)">
+                    <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57407)">
+                        <path d="M11.8795,16.3342C11.1248,16.3342,10.5126,16.9461,10.5126,17.7011C10.5126,18.4562,11.1244,18.5032,11.8795,18.5032C12.6345,18.5032,13.2464,18.4562,13.2464,17.7011C13.2464,16.9461,12.6345,16.3342,11.8795,16.3342Z" fill="#292929" transform="translate(5.76516,4.57407) scale(4.21769,4.21768) translate(-11.8795,-17.4187)"/>
+                        <path d="M18.1205,16.3342C17.3657,16.3342,16.7535,16.9461,16.7535,17.7011C16.7535,18.4562,17.3654,18.5032,18.1205,18.5032C18.8755,18.5032,19.4874,18.4562,19.4874,17.7011C19.4874,16.9461,18.8755,16.3342,18.1205,16.3342Z" fill="#292929" transform="translate(32.0871,4.57407) scale(4.21769,4.21768) translate(-18.1204,-17.4187)"/>
+                    </g>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-10" preserveAspectRatio="none" width="126.531" height="127.437" viewBox="0 0 126.531 127.437" overflow="visible">
+            <g transform="translate(63.2654,63.7187) translate(-63.2654,-63.7187)">
+                <g transform="translate(63.2654,63.7187) translate(-63.2654,-63.7187)">
+                    <g transform="translate(63.2652,63.7186) translate(-63.265,-63.7185)">
+                        <g transform="translate(15,15.1075) scale(4.21768,4.21768) translate(-3.55646,-3.58195)">
+                            <g fill="none" clip-path="url(#clip0_5652_298015)" transform="translate(15,15) translate(-15,-15)">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M27.8592,13.3402C27.9091,13.4813,27.9582,13.6237,28.0059,13.7673C28.0062,13.7684,28.0066,13.7694,28.0069,13.7705C28.0711,13.964,28.1325,14.1596,28.189,14.3572C28.3803,15.0258,28.516,15.7163,28.516,16.4187C28.516,17.1125,28.4396,17.7946,28.2912,18.4555C28.2152,18.7941,28.1202,19.1272,28.0069,19.4534C28.0019,19.4679,27.9968,19.4824,27.9917,19.4968L28.0069,19.4968C28.4332,19.4968,28.8282,19.363,29.1522,19.135C29.6649,18.7744,30,18.1781,30,17.5037L30,15.3333C30,14.5968,29.6005,13.9536,29.0063,13.6087C28.7125,13.4382,28.3711,13.3406,28.0069,13.3406L27.8592,13.3402Z" fill="#292929" transform="translate(28.9296,16.4185) translate(-28.9296,-16.4185)"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M0,15.3336C0,14.233,0.892445,13.3406,1.99307,13.3406L2.12891,13.3406C2.08263,13.4717,2.03714,13.6039,1.99307,13.7372C1.82175,14.2552,1.67179,14.7891,1.57982,15.3336C1.51942,15.6913,1.48403,16.0536,1.48403,16.4191C1.48403,16.7844,1.50516,17.1466,1.54684,17.5041C1.62486,18.1733,1.77488,18.8263,1.99307,19.4538C1.9981,19.4683,2.00317,19.4827,2.00827,19.4972L1.99307,19.4972C0.892083,19.4972,0,18.6047,0,17.5041L0,15.3336Z" fill="#292929" transform="translate(1.06446,16.4189) translate(-1.06446,-16.4189)"/>
+                                <path d="M19.4621,8.86017L20.3686,8.86017C25.0951,8.86017,28.927,12.691,28.927,17.4179C28.927,22.1444,25.0955,25.9763,20.3686,25.9763L9.63105,25.9763C4.90453,25.9763,1.07263,22.1447,1.07263,17.4179C1.07263,12.6913,4.90417,8.85944,9.63105,8.85944L10.5376,8.85944L10.5376,8.81274C10.5376,8.21392,11.0231,7.72805,11.6223,7.72805L13.6585,7.72805C13.6585,7.11112,14.0752,6.59158,14.6429,6.43518L15.3568,6.43591C15.9241,6.59195,16.3412,7.11148,16.3412,7.72877L18.3774,7.72877C18.9762,7.72877,19.4621,8.21428,19.4621,8.81346L19.4621,8.86017Z" fill="#95BBED" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.0621,9.12877L14.9412,9.12877L11.9376,9.12805L11.9376,10.2594L9.63105,10.2594C5.67741,10.2594,2.47263,13.4645,2.47263,17.4179C2.47263,21.3715,5.67769,24.5763,9.63105,24.5763L20.3686,24.5763C24.3223,24.5763,27.5271,21.3712,27.5271,17.4179C27.5271,13.4644,24.3221,10.2602,20.3686,10.2602L18.0621,10.2602L18.0621,9.12877ZM14.6429,6.43518C14.0752,6.59158,13.6585,7.11112,13.6585,7.72805L11.6223,7.72805C11.0231,7.72805,10.5376,8.21392,10.5376,8.81274L10.5376,8.85944L9.63105,8.85944C4.90417,8.85944,1.07263,12.6913,1.07263,17.4179C1.07263,22.1447,4.90453,25.9763,9.63105,25.9763L20.3686,25.9763C25.0955,25.9763,28.927,22.1444,28.927,17.4179C28.927,12.691,25.0951,8.86017,20.3686,8.86017L19.4621,8.86017L19.4621,8.81346C19.4621,8.21428,18.9762,7.72877,18.3774,7.72877L16.3412,7.72877C16.3412,7.11148,15.9241,6.59195,15.3568,6.43591L14.6429,6.43518Z" fill="#292929" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                                <path d="M15.297,29.9165L23.9769,24.7697L16.9445,24.7697L14.5044,29.1447C14.2194,29.6558,14.7937,30.215,15.297,29.9165Z" fill="#292929" transform="translate(19.2027,27.3848) translate(-19.2027,-27.3848)"/>
+                                <path d="M10.139,21.2488L19.8607,21.2488C21.9727,21.2488,23.6907,19.5308,23.6907,17.4188C23.6907,15.3068,21.9724,13.5889,19.8607,13.5889L10.139,13.5889C8.02699,13.5889,6.30902,15.3068,6.30902,17.4188C6.30902,19.5308,8.02732,21.2488,10.139,21.2488Z" fill="white" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.139,20.2488L19.8607,20.2488C21.4204,20.2488,22.6907,18.9785,22.6907,17.4188C22.6907,15.8592,21.4201,14.5889,19.8607,14.5889L10.139,14.5889C8.57928,14.5889,7.30902,15.8591,7.30902,17.4188C7.30902,18.9785,8.57955,20.2488,10.139,20.2488ZM19.8607,21.2488L10.139,21.2488C8.02732,21.2488,6.30902,19.5308,6.30902,17.4188C6.30902,15.3068,8.02699,13.5889,10.139,13.5889L19.8607,13.5889C21.9724,13.5889,23.6907,15.3068,23.6907,17.4188C23.6907,19.5308,21.9727,21.2488,19.8607,21.2488Z" fill="#292929" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3,7.55091L14.3,4.08154L15.7,4.08154L15.7,7.55091L14.3,7.55091Z" fill="#292929" transform="translate(15,5.81622) translate(-15,-5.81622)"/>
+                                <path d="M17.4637,2.46384C17.4637,3.82458,16.3606,4.92768,14.9999,4.92768C13.6391,4.92768,12.536,3.82458,12.536,2.46384C12.536,1.1031,13.6391,0,14.9999,0C16.3606,0,17.4637,1.1031,17.4637,2.46384Z" fill="#FF898C" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9999,3.52768C15.5874,3.52768,16.0637,3.05138,16.0637,2.46384C16.0637,1.8763,15.5874,1.4,14.9999,1.4C14.4123,1.4,13.936,1.8763,13.936,2.46384C13.936,3.05138,14.4123,3.52768,14.9999,3.52768ZM14.9999,4.92768C16.3606,4.92768,17.4637,3.82458,17.4637,2.46384C17.4637,1.1031,16.3606,0,14.9999,0C13.6391,0,12.536,1.1031,12.536,2.46384C12.536,3.82458,13.6391,4.92768,14.9999,4.92768Z" fill="#292929" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(63.2653,73.4665) translate(-18.9263,-4.57408)">
+                <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57408)" style="animation: 2s linear infinite both a55_t;">
+                    <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57408)">
+                        <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57407)">
+                            <path d="M11.8795,16.3342C11.1248,16.3342,10.5126,16.9461,10.5126,17.7011C10.5126,18.4562,11.1244,18.5032,11.8795,18.5032C12.6345,18.5032,13.2464,18.4562,13.2464,17.7011C13.2464,16.9461,12.6345,16.3342,11.8795,16.3342Z" fill="#292929" transform="translate(5.76516,4.57407) scale(4.21769,4.21768) translate(-11.8795,-17.4187)"/>
+                            <path d="M18.1205,16.3342C17.3657,16.3342,16.7535,16.9461,16.7535,17.7011C16.7535,18.4562,17.3654,18.5032,18.1205,18.5032C18.8755,18.5032,19.4874,18.4562,19.4874,17.7011C19.4874,16.9461,18.8755,16.3342,18.1205,16.3342Z" fill="#292929" transform="translate(32.0871,4.57407) scale(4.21769,4.21768) translate(-18.1204,-17.4187)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-9" preserveAspectRatio="none" width="37.8526" height="9.14816" viewBox="0 0 37.8526 9.14816" overflow="visible">
+            <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57408)">
+                <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57407)">
+                    <path d="M11.8795,16.3342C11.1248,16.3342,10.5126,16.9461,10.5126,17.7011C10.5126,18.4562,11.1244,18.5032,11.8795,18.5032C12.6345,18.5032,13.2464,18.4562,13.2464,17.7011C13.2464,16.9461,12.6345,16.3342,11.8795,16.3342Z" fill="#292929" transform="translate(5.76516,4.57407) scale(4.21769,4.21768) translate(-11.8795,-17.4187)"/>
+                    <path d="M18.1205,16.3342C17.3657,16.3342,16.7535,16.9461,16.7535,17.7011C16.7535,18.4562,17.3654,18.5032,18.1205,18.5032C18.8755,18.5032,19.4874,18.4562,19.4874,17.7011C19.4874,16.9461,18.8755,16.3342,18.1205,16.3342Z" fill="#292929" transform="translate(32.0871,4.57407) scale(4.21769,4.21768) translate(-18.1204,-17.4187)"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-8" preserveAspectRatio="none" width="126.531" height="127.437" viewBox="0 0 126.531 127.437" overflow="visible">
+            <g transform="translate(63.2654,63.7187) translate(-63.2654,-63.7187)">
+                <g transform="translate(63.2652,63.7186) translate(-63.265,-63.7185)">
+                    <g transform="translate(15,15.1075) scale(4.21768,4.21768) translate(-3.55646,-3.58195)">
+                        <g fill="none" clip-path="url(#clip0_5652_298015)" transform="translate(15,15) translate(-15,-15)">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M27.8592,13.3402C27.9091,13.4813,27.9582,13.6237,28.0059,13.7673C28.0062,13.7684,28.0066,13.7694,28.0069,13.7705C28.0711,13.964,28.1325,14.1596,28.189,14.3572C28.3803,15.0258,28.516,15.7163,28.516,16.4187C28.516,17.1125,28.4396,17.7946,28.2912,18.4555C28.2152,18.7941,28.1202,19.1272,28.0069,19.4534C28.0019,19.4679,27.9968,19.4824,27.9917,19.4968L28.0069,19.4968C28.4332,19.4968,28.8282,19.363,29.1522,19.135C29.6649,18.7744,30,18.1781,30,17.5037L30,15.3333C30,14.5968,29.6005,13.9536,29.0063,13.6087C28.7125,13.4382,28.3711,13.3406,28.0069,13.3406L27.8592,13.3402Z" fill="#292929" transform="translate(28.9296,16.4185) translate(-28.9296,-16.4185)"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M0,15.3336C0,14.233,0.892445,13.3406,1.99307,13.3406L2.12891,13.3406C2.08263,13.4717,2.03714,13.6039,1.99307,13.7372C1.82175,14.2552,1.67179,14.7891,1.57982,15.3336C1.51942,15.6913,1.48403,16.0536,1.48403,16.4191C1.48403,16.7844,1.50516,17.1466,1.54684,17.5041C1.62486,18.1733,1.77488,18.8263,1.99307,19.4538C1.9981,19.4683,2.00317,19.4827,2.00827,19.4972L1.99307,19.4972C0.892083,19.4972,0,18.6047,0,17.5041L0,15.3336Z" fill="#292929" transform="translate(1.06446,16.4189) translate(-1.06446,-16.4189)"/>
+                            <path d="M19.4621,8.86017L20.3686,8.86017C25.0951,8.86017,28.927,12.691,28.927,17.4179C28.927,22.1444,25.0955,25.9763,20.3686,25.9763L9.63105,25.9763C4.90453,25.9763,1.07263,22.1447,1.07263,17.4179C1.07263,12.6913,4.90417,8.85944,9.63105,8.85944L10.5376,8.85944L10.5376,8.81274C10.5376,8.21392,11.0231,7.72805,11.6223,7.72805L13.6585,7.72805C13.6585,7.11112,14.0752,6.59158,14.6429,6.43518L15.3568,6.43591C15.9241,6.59195,16.3412,7.11148,16.3412,7.72877L18.3774,7.72877C18.9762,7.72877,19.4621,8.21428,19.4621,8.81346L19.4621,8.86017Z" fill="#95BBED" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.0621,9.12877L14.9412,9.12877L11.9376,9.12805L11.9376,10.2594L9.63105,10.2594C5.67741,10.2594,2.47263,13.4645,2.47263,17.4179C2.47263,21.3715,5.67769,24.5763,9.63105,24.5763L20.3686,24.5763C24.3223,24.5763,27.5271,21.3712,27.5271,17.4179C27.5271,13.4644,24.3221,10.2602,20.3686,10.2602L18.0621,10.2602L18.0621,9.12877ZM14.6429,6.43518C14.0752,6.59158,13.6585,7.11112,13.6585,7.72805L11.6223,7.72805C11.0231,7.72805,10.5376,8.21392,10.5376,8.81274L10.5376,8.85944L9.63105,8.85944C4.90417,8.85944,1.07263,12.6913,1.07263,17.4179C1.07263,22.1447,4.90453,25.9763,9.63105,25.9763L20.3686,25.9763C25.0955,25.9763,28.927,22.1444,28.927,17.4179C28.927,12.691,25.0951,8.86017,20.3686,8.86017L19.4621,8.86017L19.4621,8.81346C19.4621,8.21428,18.9762,7.72877,18.3774,7.72877L16.3412,7.72877C16.3412,7.11148,15.9241,6.59195,15.3568,6.43591L14.6429,6.43518Z" fill="#292929" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                            <path d="M15.297,29.9165L23.9769,24.7697L16.9445,24.7697L14.5044,29.1447C14.2194,29.6558,14.7937,30.215,15.297,29.9165Z" fill="#292929" transform="translate(19.2027,27.3848) translate(-19.2027,-27.3848)"/>
+                            <path d="M10.139,21.2488L19.8607,21.2488C21.9727,21.2488,23.6907,19.5308,23.6907,17.4188C23.6907,15.3068,21.9724,13.5889,19.8607,13.5889L10.139,13.5889C8.02699,13.5889,6.30902,15.3068,6.30902,17.4188C6.30902,19.5308,8.02732,21.2488,10.139,21.2488Z" fill="white" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.139,20.2488L19.8607,20.2488C21.4204,20.2488,22.6907,18.9785,22.6907,17.4188C22.6907,15.8592,21.4201,14.5889,19.8607,14.5889L10.139,14.5889C8.57928,14.5889,7.30902,15.8591,7.30902,17.4188C7.30902,18.9785,8.57955,20.2488,10.139,20.2488ZM19.8607,21.2488L10.139,21.2488C8.02732,21.2488,6.30902,19.5308,6.30902,17.4188C6.30902,15.3068,8.02699,13.5889,10.139,13.5889L19.8607,13.5889C21.9724,13.5889,23.6907,15.3068,23.6907,17.4188C23.6907,19.5308,21.9727,21.2488,19.8607,21.2488Z" fill="#292929" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3,7.55091L14.3,4.08154L15.7,4.08154L15.7,7.55091L14.3,7.55091Z" fill="#292929" transform="translate(15,5.81622) translate(-15,-5.81622)"/>
+                            <path d="M17.4637,2.46384C17.4637,3.82458,16.3606,4.92768,14.9999,4.92768C13.6391,4.92768,12.536,3.82458,12.536,2.46384C12.536,1.1031,13.6391,0,14.9999,0C16.3606,0,17.4637,1.1031,17.4637,2.46384Z" fill="#FF898C" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9999,3.52768C15.5874,3.52768,16.0637,3.05138,16.0637,2.46384C16.0637,1.8763,15.5874,1.4,14.9999,1.4C14.4123,1.4,13.936,1.8763,13.936,2.46384C13.936,3.05138,14.4123,3.52768,14.9999,3.52768ZM14.9999,4.92768C16.3606,4.92768,17.4637,3.82458,17.4637,2.46384C17.4637,1.1031,16.3606,0,14.9999,0C13.6391,0,12.536,1.1031,12.536,2.46384C12.536,3.82458,13.6391,4.92768,14.9999,4.92768Z" fill="#292929" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-7" preserveAspectRatio="none" width="30.4926" height="30.0001" viewBox="0 0 30.4926 30.0001" overflow="visible">
+            <g transform="translate(15.2463,15) translate(-15.2463,-15)" style="animation: 2s linear infinite both a56_t;">
+                <g transform="translate(15.2463,15) translate(-15.2463,-15)">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.245,3.07692L12.7703,5.35086C12.6067,6.13471,12.0563,6.73569,11.3796,7.02464C10.757,7.29051,10.1688,7.63092,9.61312,8.0309C9.01685,8.46011,8.21982,8.61533,7.46385,8.36602L5.09426,7.58454L3.34621,10.4671L5.08749,11.9282C5.71385,12.4538,6.01374,13.265,5.8763,14.0651C5.81028,14.4495,5.7706,14.7306,5.7706,14.9999C5.7706,15.2693,5.81029,15.5505,5.87631,15.9349C6.01374,16.735,5.71385,17.5462,5.08749,18.0718L3.34625,19.5329L5.09426,22.4155L7.46385,21.634C8.21982,21.3847,9.01684,21.5399,9.61309,21.9691C10.1687,22.369,10.7569,22.7094,11.3796,22.9752C12.0563,23.2642,12.6067,23.8652,12.7703,24.649L13.245,26.9231L16.7562,26.9231L17.2292,24.6503C17.3924,23.8658,17.943,23.2643,18.6201,22.9751C19.2427,22.7093,19.8309,22.3689,20.3864,21.9691C20.9827,21.5399,21.7797,21.3847,22.5357,21.634L24.9067,22.416L26.6534,19.533L24.9134,18.073C24.2842,17.545,23.9869,16.7314,24.1244,15.9326C24.1898,15.5532,24.2289,15.2704,24.2289,14.9999C24.2289,14.7295,24.1898,14.4468,24.1244,14.0674C23.9868,13.2686,24.2842,12.455,24.9134,11.927L26.6534,10.467L24.9067,7.58405L22.5357,8.36602C21.7797,8.61533,20.9827,8.46011,20.3864,8.0309C19.8308,7.63097,19.2427,7.2906,18.6201,7.02474C17.943,6.73559,17.3924,6.13406,17.2292,5.34962L16.7562,3.07692L13.245,3.07692ZM10.3096,1.86209C10.5257,0.780136,11.4881,0,12.6068,0L17.3942,0C18.511,0,19.4723,0.777517,19.6903,1.85714L19.7341,2.07393L20.2092,4.35689C20.8125,4.63827,21.3801,4.96566,21.9133,5.32669L24.2839,4.54489C24.2948,4.54129,24.3057,4.53782,24.3167,4.53446L24.5667,4.45803C25.6078,4.13972,26.734,4.57172,27.2829,5.49994L27.4052,5.70668L29.5587,9.26113L29.5672,9.27529L29.6815,9.46854C30.2468,10.4248,30.0439,11.642,29.1977,12.3695L29.0418,12.5036L29.0275,12.5157L27.2718,13.9889C27.3155,14.2946,27.3505,14.6369,27.3505,14.9999C27.3505,15.363,27.3155,15.7053,27.2718,16.0111L29.0275,17.4843L29.0418,17.4964L29.1977,17.6304C30.0439,18.358,30.2468,19.5753,29.6813,20.5316L29.5671,20.7247L29.5587,20.7387L27.4056,24.2926L27.2842,24.4984C26.7349,25.4296,25.6051,25.8624,24.5621,25.5411L24.3136,25.4646C24.3037,25.4615,24.2938,25.4584,24.2839,25.4551L21.9133,24.6733C21.3801,25.0343,20.8124,25.3617,20.2092,25.643L19.735,27.9214L19.7332,27.9302L19.6903,28.1428C19.4723,29.2225,18.511,30,17.3942,30L12.6068,30C11.488,30,10.5256,29.2198,10.3096,28.1378L10.2671,27.9246L9.79087,25.6433C9.18742,25.3619,8.61956,25.0344,8.08623,24.6733L5.71563,25.4551C5.70575,25.4584,5.69583,25.4615,5.68588,25.4646L5.43863,25.5407C4.39394,25.8625,3.26252,25.4279,2.7142,24.4942L2.59525,24.2916L0.441097,20.7393C0.437647,20.7336,0.434234,20.7279,0.430859,20.7221L0.316403,20.5277C-0.245693,19.573,-0.0431364,18.3596,0.799676,17.6327L0.955952,17.4979C0.96127,17.4933,0.966619,17.4888,0.972,17.4843L2.7283,16.0106C2.68459,15.7058,2.64902,15.3631,2.64902,14.9999C2.64902,14.6368,2.68459,14.2941,2.72829,13.9894L0.972,12.5157C0.966619,12.5112,0.96127,12.5067,0.955952,12.5021L0.799642,12.3673C-0.0431243,11.6404,-0.245711,10.4271,0.316288,9.47239L0.430806,9.27784C0.434202,9.27207,0.437636,9.26633,0.441108,9.2606L2.59569,5.70767L2.71548,5.50419C3.26344,4.57346,4.39129,4.13958,5.43401,4.45839L5.68281,4.53446C5.69379,4.53782,5.70473,4.54129,5.71563,4.54489L8.08621,5.32669C8.61952,4.96555,9.18739,4.63807,9.79087,4.35663L10.2671,2.07531L10.3096,1.86209ZM15,12.6923C13.7081,12.6923,12.6588,13.7266,12.6588,14.9999C12.6588,16.2734,13.7081,17.3077,15,17.3077C16.2919,17.3077,17.3412,16.2734,17.3412,14.9999C17.3412,13.7266,16.2919,12.6923,15,12.6923ZM9.53723,14.9999C9.53723,12.0272,11.9842,9.61541,15,9.61541C18.0159,9.61541,20.4628,12.0272,20.4628,14.9999C20.4628,17.9727,18.0159,20.3846,15,20.3846C11.9841,20.3846,9.53723,17.9727,9.53723,14.9999Z" fill="#292929" transform="translate(15.2457,15) translate(-15,-15)"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-6" preserveAspectRatio="none" width="30.4925" height="30" viewBox="0 0 30.4925 30" overflow="visible">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.245,3.07692L12.7703,5.35086C12.6067,6.13471,12.0563,6.73569,11.3796,7.02464C10.757,7.29051,10.1688,7.63092,9.61312,8.0309C9.01685,8.46011,8.21982,8.61533,7.46385,8.36602L5.09426,7.58454L3.34621,10.4671L5.08749,11.9282C5.71385,12.4538,6.01374,13.265,5.8763,14.0651C5.81028,14.4495,5.7706,14.7306,5.7706,14.9999C5.7706,15.2693,5.81029,15.5505,5.87631,15.9349C6.01374,16.735,5.71385,17.5462,5.08749,18.0718L3.34625,19.5329L5.09426,22.4155L7.46385,21.634C8.21982,21.3847,9.01684,21.5399,9.61309,21.9691C10.1687,22.369,10.7569,22.7094,11.3796,22.9752C12.0563,23.2642,12.6067,23.8652,12.7703,24.649L13.245,26.9231L16.7562,26.9231L17.2292,24.6503C17.3924,23.8658,17.943,23.2643,18.6201,22.9751C19.2427,22.7093,19.8309,22.3689,20.3864,21.9691C20.9827,21.5399,21.7797,21.3847,22.5357,21.634L24.9067,22.416L26.6534,19.533L24.9134,18.073C24.2842,17.545,23.9869,16.7314,24.1244,15.9326C24.1898,15.5532,24.2289,15.2704,24.2289,14.9999C24.2289,14.7295,24.1898,14.4468,24.1244,14.0674C23.9868,13.2686,24.2842,12.455,24.9134,11.927L26.6534,10.467L24.9067,7.58405L22.5357,8.36602C21.7797,8.61533,20.9827,8.46011,20.3864,8.0309C19.8308,7.63097,19.2427,7.2906,18.6201,7.02474C17.943,6.73559,17.3924,6.13406,17.2292,5.34962L16.7562,3.07692L13.245,3.07692ZM10.3096,1.86209C10.5257,0.780136,11.4881,0,12.6068,0L17.3942,0C18.511,0,19.4723,0.777517,19.6903,1.85714L19.7341,2.07393L20.2092,4.35689C20.8125,4.63827,21.3801,4.96566,21.9133,5.32669L24.2839,4.54489C24.2948,4.54129,24.3057,4.53782,24.3167,4.53446L24.5667,4.45803C25.6078,4.13972,26.734,4.57172,27.2829,5.49994L27.4052,5.70668L29.5587,9.26113L29.5672,9.27529L29.6815,9.46854C30.2468,10.4248,30.0439,11.642,29.1977,12.3695L29.0418,12.5036L29.0275,12.5157L27.2718,13.9889C27.3155,14.2946,27.3505,14.6369,27.3505,14.9999C27.3505,15.363,27.3155,15.7053,27.2718,16.0111L29.0275,17.4843L29.0418,17.4964L29.1977,17.6304C30.0439,18.358,30.2468,19.5753,29.6813,20.5316L29.5671,20.7247L29.5587,20.7387L27.4056,24.2926L27.2842,24.4984C26.7349,25.4296,25.6051,25.8624,24.5621,25.5411L24.3136,25.4646C24.3037,25.4615,24.2938,25.4584,24.2839,25.4551L21.9133,24.6733C21.3801,25.0343,20.8124,25.3617,20.2092,25.643L19.735,27.9214L19.7332,27.9302L19.6903,28.1428C19.4723,29.2225,18.511,30,17.3942,30L12.6068,30C11.488,30,10.5256,29.2198,10.3096,28.1378L10.2671,27.9246L9.79087,25.6433C9.18742,25.3619,8.61956,25.0344,8.08623,24.6733L5.71563,25.4551C5.70575,25.4584,5.69583,25.4615,5.68588,25.4646L5.43863,25.5407C4.39394,25.8625,3.26252,25.4279,2.7142,24.4942L2.59525,24.2916L0.441097,20.7393C0.437647,20.7336,0.434234,20.7279,0.430859,20.7221L0.316403,20.5277C-0.245693,19.573,-0.0431364,18.3596,0.799676,17.6327L0.955952,17.4979C0.96127,17.4933,0.966619,17.4888,0.972,17.4843L2.7283,16.0106C2.68459,15.7058,2.64902,15.3631,2.64902,14.9999C2.64902,14.6368,2.68459,14.2941,2.72829,13.9894L0.972,12.5157C0.966619,12.5112,0.96127,12.5067,0.955952,12.5021L0.799642,12.3673C-0.0431243,11.6404,-0.245711,10.4271,0.316288,9.47239L0.430806,9.27784C0.434202,9.27207,0.437636,9.26633,0.441108,9.2606L2.59569,5.70767L2.71548,5.50419C3.26344,4.57346,4.39129,4.13958,5.43401,4.45839L5.68281,4.53446C5.69379,4.53782,5.70473,4.54129,5.71563,4.54489L8.08621,5.32669C8.61952,4.96555,9.18739,4.63807,9.79087,4.35663L10.2671,2.07531L10.3096,1.86209ZM15,12.6923C13.7081,12.6923,12.6588,13.7266,12.6588,14.9999C12.6588,16.2734,13.7081,17.3077,15,17.3077C16.2919,17.3077,17.3412,16.2734,17.3412,14.9999C17.3412,13.7266,16.2919,12.6923,15,12.6923ZM9.53723,14.9999C9.53723,12.0272,11.9842,9.61541,15,9.61541C18.0159,9.61541,20.4628,12.0272,20.4628,14.9999C20.4628,17.9727,18.0159,20.3846,15,20.3846C11.9841,20.3846,9.53723,17.9727,9.53723,14.9999Z" fill="#292929" transform="translate(15.2457,15) translate(-15,-15)"/>
+        </symbol>
+        <symbol id="Symbol-5" preserveAspectRatio="none" width="30.4925" height="30" viewBox="0 0 30.4925 30" overflow="visible">
+            <g transform="translate(15.2463,15) translate(-15.2463,-15)" style="animation: 2s linear infinite both a57_t;">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M13.245,3.07692L12.7703,5.35086C12.6067,6.13471,12.0563,6.73569,11.3796,7.02464C10.757,7.29051,10.1688,7.63092,9.61312,8.0309C9.01685,8.46011,8.21982,8.61533,7.46385,8.36602L5.09426,7.58454L3.34621,10.4671L5.08749,11.9282C5.71385,12.4538,6.01374,13.265,5.8763,14.0651C5.81028,14.4495,5.7706,14.7306,5.7706,14.9999C5.7706,15.2693,5.81029,15.5505,5.87631,15.9349C6.01374,16.735,5.71385,17.5462,5.08749,18.0718L3.34625,19.5329L5.09426,22.4155L7.46385,21.634C8.21982,21.3847,9.01684,21.5399,9.61309,21.9691C10.1687,22.369,10.7569,22.7094,11.3796,22.9752C12.0563,23.2642,12.6067,23.8652,12.7703,24.649L13.245,26.9231L16.7562,26.9231L17.2292,24.6503C17.3924,23.8658,17.943,23.2643,18.6201,22.9751C19.2427,22.7093,19.8309,22.3689,20.3864,21.9691C20.9827,21.5399,21.7797,21.3847,22.5357,21.634L24.9067,22.416L26.6534,19.533L24.9134,18.073C24.2842,17.545,23.9869,16.7314,24.1244,15.9326C24.1898,15.5532,24.2289,15.2704,24.2289,14.9999C24.2289,14.7295,24.1898,14.4468,24.1244,14.0674C23.9868,13.2686,24.2842,12.455,24.9134,11.927L26.6534,10.467L24.9067,7.58405L22.5357,8.36602C21.7797,8.61533,20.9827,8.46011,20.3864,8.0309C19.8308,7.63097,19.2427,7.2906,18.6201,7.02474C17.943,6.73559,17.3924,6.13406,17.2292,5.34962L16.7562,3.07692L13.245,3.07692ZM10.3096,1.86209C10.5257,0.780136,11.4881,0,12.6068,0L17.3942,0C18.511,0,19.4723,0.777517,19.6903,1.85714L19.7341,2.07393L20.2092,4.35689C20.8125,4.63827,21.3801,4.96566,21.9133,5.32669L24.2839,4.54489C24.2948,4.54129,24.3057,4.53782,24.3167,4.53446L24.5667,4.45803C25.6078,4.13972,26.734,4.57172,27.2829,5.49994L27.4052,5.70668L29.5587,9.26113L29.5672,9.27529L29.6815,9.46854C30.2468,10.4248,30.0439,11.642,29.1977,12.3695L29.0418,12.5036L29.0275,12.5157L27.2718,13.9889C27.3155,14.2946,27.3505,14.6369,27.3505,14.9999C27.3505,15.363,27.3155,15.7053,27.2718,16.0111L29.0275,17.4843L29.0418,17.4964L29.1977,17.6304C30.0439,18.358,30.2468,19.5753,29.6813,20.5316L29.5671,20.7247L29.5587,20.7387L27.4056,24.2926L27.2842,24.4984C26.7349,25.4296,25.6051,25.8624,24.5621,25.5411L24.3136,25.4646C24.3037,25.4615,24.2938,25.4584,24.2839,25.4551L21.9133,24.6733C21.3801,25.0343,20.8124,25.3617,20.2092,25.643L19.735,27.9214L19.7332,27.9302L19.6903,28.1428C19.4723,29.2225,18.511,30,17.3942,30L12.6068,30C11.488,30,10.5256,29.2198,10.3096,28.1378L10.2671,27.9246L9.79087,25.6433C9.18742,25.3619,8.61956,25.0344,8.08623,24.6733L5.71563,25.4551C5.70575,25.4584,5.69583,25.4615,5.68588,25.4646L5.43863,25.5407C4.39394,25.8625,3.26252,25.4279,2.7142,24.4942L2.59525,24.2916L0.441097,20.7393C0.437647,20.7336,0.434234,20.7279,0.430859,20.7221L0.316403,20.5277C-0.245693,19.573,-0.0431364,18.3596,0.799676,17.6327L0.955952,17.4979C0.96127,17.4933,0.966619,17.4888,0.972,17.4843L2.7283,16.0106C2.68459,15.7058,2.64902,15.3631,2.64902,14.9999C2.64902,14.6368,2.68459,14.2941,2.72829,13.9894L0.972,12.5157C0.966619,12.5112,0.96127,12.5067,0.955952,12.5021L0.799642,12.3673C-0.0431243,11.6404,-0.245711,10.4271,0.316288,9.47239L0.430806,9.27784C0.434202,9.27207,0.437636,9.26633,0.441108,9.2606L2.59569,5.70767L2.71548,5.50419C3.26344,4.57346,4.39129,4.13958,5.43401,4.45839L5.68281,4.53446C5.69379,4.53782,5.70473,4.54129,5.71563,4.54489L8.08621,5.32669C8.61952,4.96555,9.18739,4.63807,9.79087,4.35663L10.2671,2.07531L10.3096,1.86209ZM15,12.6923C13.7081,12.6923,12.6588,13.7266,12.6588,14.9999C12.6588,16.2734,13.7081,17.3077,15,17.3077C16.2919,17.3077,17.3412,16.2734,17.3412,14.9999C17.3412,13.7266,16.2919,12.6923,15,12.6923ZM9.53723,14.9999C9.53723,12.0272,11.9842,9.61541,15,9.61541C18.0159,9.61541,20.4628,12.0272,20.4628,14.9999C20.4628,17.9727,18.0159,20.3846,15,20.3846C11.9841,20.3846,9.53723,17.9727,9.53723,14.9999Z" fill="#292929" transform="translate(15.2457,15) translate(-15,-15)"/>
+            </g>
+        </symbol>
+        <symbol id="Symbol-4" preserveAspectRatio="none" width="37.8526" height="9.14816" viewBox="0 0 37.8526 9.14816" overflow="visible">
+            <g transform="translate(18.9263,4.57408) translate(-18.9263,-4.57407)">
+                <path d="M11.8795,16.3342C11.1248,16.3342,10.5126,16.9461,10.5126,17.7011C10.5126,18.4562,11.1244,18.5032,11.8795,18.5032C12.6345,18.5032,13.2464,18.4562,13.2464,17.7011C13.2464,16.9461,12.6345,16.3342,11.8795,16.3342Z" fill="#292929" transform="translate(5.76516,4.57407) scale(4.21769,4.21768) translate(-11.8795,-17.4187)"/>
+                <path d="M18.1205,16.3342C17.3657,16.3342,16.7535,16.9461,16.7535,17.7011C16.7535,18.4562,17.3654,18.5032,18.1205,18.5032C18.8755,18.5032,19.4874,18.4562,19.4874,17.7011C19.4874,16.9461,18.8755,16.3342,18.1205,16.3342Z" fill="#292929" transform="translate(32.0871,4.57407) scale(4.21769,4.21768) translate(-18.1204,-17.4187)"/>
+            </g>
+        </symbol>
+        <symbol id="Symbol-3" preserveAspectRatio="none" width="126.531" height="127.437" viewBox="0 0 126.531 127.437" overflow="visible">
+            <g transform="translate(63.2652,63.7186) translate(-63.265,-63.7185)">
+                <g transform="translate(15,15.1075) scale(4.21768,4.21768) translate(-3.55646,-3.58195)">
+                    <g fill="none" clip-path="url(#clip0_5652_298015)" transform="translate(15,15) translate(-15,-15)">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M27.8592,13.3402C27.9091,13.4813,27.9582,13.6237,28.0059,13.7673C28.0062,13.7684,28.0066,13.7694,28.0069,13.7705C28.0711,13.964,28.1325,14.1596,28.189,14.3572C28.3803,15.0258,28.516,15.7163,28.516,16.4187C28.516,17.1125,28.4396,17.7946,28.2912,18.4555C28.2152,18.7941,28.1202,19.1272,28.0069,19.4534C28.0019,19.4679,27.9968,19.4824,27.9917,19.4968L28.0069,19.4968C28.4332,19.4968,28.8282,19.363,29.1522,19.135C29.6649,18.7744,30,18.1781,30,17.5037L30,15.3333C30,14.5968,29.6005,13.9536,29.0063,13.6087C28.7125,13.4382,28.3711,13.3406,28.0069,13.3406L27.8592,13.3402Z" fill="#292929" transform="translate(28.9296,16.4185) translate(-28.9296,-16.4185)"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0,15.3336C0,14.233,0.892445,13.3406,1.99307,13.3406L2.12891,13.3406C2.08263,13.4717,2.03714,13.6039,1.99307,13.7372C1.82175,14.2552,1.67179,14.7891,1.57982,15.3336C1.51942,15.6913,1.48403,16.0536,1.48403,16.4191C1.48403,16.7844,1.50516,17.1466,1.54684,17.5041C1.62486,18.1733,1.77488,18.8263,1.99307,19.4538C1.9981,19.4683,2.00317,19.4827,2.00827,19.4972L1.99307,19.4972C0.892083,19.4972,0,18.6047,0,17.5041L0,15.3336Z" fill="#292929" transform="translate(1.06446,16.4189) translate(-1.06446,-16.4189)"/>
+                        <path d="M19.4621,8.86017L20.3686,8.86017C25.0951,8.86017,28.927,12.691,28.927,17.4179C28.927,22.1444,25.0955,25.9763,20.3686,25.9763L9.63105,25.9763C4.90453,25.9763,1.07263,22.1447,1.07263,17.4179C1.07263,12.6913,4.90417,8.85944,9.63105,8.85944L10.5376,8.85944L10.5376,8.81274C10.5376,8.21392,11.0231,7.72805,11.6223,7.72805L13.6585,7.72805C13.6585,7.11112,14.0752,6.59158,14.6429,6.43518L15.3568,6.43591C15.9241,6.59195,16.3412,7.11148,16.3412,7.72877L18.3774,7.72877C18.9762,7.72877,19.4621,8.21428,19.4621,8.81346L19.4621,8.86017Z" fill="#95BBED" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M18.0621,9.12877L14.9412,9.12877L11.9376,9.12805L11.9376,10.2594L9.63105,10.2594C5.67741,10.2594,2.47263,13.4645,2.47263,17.4179C2.47263,21.3715,5.67769,24.5763,9.63105,24.5763L20.3686,24.5763C24.3223,24.5763,27.5271,21.3712,27.5271,17.4179C27.5271,13.4644,24.3221,10.2602,20.3686,10.2602L18.0621,10.2602L18.0621,9.12877ZM14.6429,6.43518C14.0752,6.59158,13.6585,7.11112,13.6585,7.72805L11.6223,7.72805C11.0231,7.72805,10.5376,8.21392,10.5376,8.81274L10.5376,8.85944L9.63105,8.85944C4.90417,8.85944,1.07263,12.6913,1.07263,17.4179C1.07263,22.1447,4.90453,25.9763,9.63105,25.9763L20.3686,25.9763C25.0955,25.9763,28.927,22.1444,28.927,17.4179C28.927,12.691,25.0951,8.86017,20.3686,8.86017L19.4621,8.86017L19.4621,8.81346C19.4621,8.21428,18.9762,7.72877,18.3774,7.72877L16.3412,7.72877C16.3412,7.11148,15.9241,6.59195,15.3568,6.43591L14.6429,6.43518Z" fill="#292929" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                        <path d="M15.297,29.9165L23.9769,24.7697L16.9445,24.7697L14.5044,29.1447C14.2194,29.6558,14.7937,30.215,15.297,29.9165Z" fill="#292929" transform="translate(19.2027,27.3848) translate(-19.2027,-27.3848)"/>
+                        <path d="M10.139,21.2488L19.8607,21.2488C21.9727,21.2488,23.6907,19.5308,23.6907,17.4188C23.6907,15.3068,21.9724,13.5889,19.8607,13.5889L10.139,13.5889C8.02699,13.5889,6.30902,15.3068,6.30902,17.4188C6.30902,19.5308,8.02732,21.2488,10.139,21.2488Z" fill="white" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10.139,20.2488L19.8607,20.2488C21.4204,20.2488,22.6907,18.9785,22.6907,17.4188C22.6907,15.8592,21.4201,14.5889,19.8607,14.5889L10.139,14.5889C8.57928,14.5889,7.30902,15.8591,7.30902,17.4188C7.30902,18.9785,8.57955,20.2488,10.139,20.2488ZM19.8607,21.2488L10.139,21.2488C8.02732,21.2488,6.30902,19.5308,6.30902,17.4188C6.30902,15.3068,8.02699,13.5889,10.139,13.5889L19.8607,13.5889C21.9724,13.5889,23.6907,15.3068,23.6907,17.4188C23.6907,19.5308,21.9727,21.2488,19.8607,21.2488Z" fill="#292929" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3,7.55091L14.3,4.08154L15.7,4.08154L15.7,7.55091L14.3,7.55091Z" fill="#292929" transform="translate(15,5.81622) translate(-15,-5.81622)"/>
+                        <path d="M17.4637,2.46384C17.4637,3.82458,16.3606,4.92768,14.9999,4.92768C13.6391,4.92768,12.536,3.82458,12.536,2.46384C12.536,1.1031,13.6391,0,14.9999,0C16.3606,0,17.4637,1.1031,17.4637,2.46384Z" fill="#FF898C" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9999,3.52768C15.5874,3.52768,16.0637,3.05138,16.0637,2.46384C16.0637,1.8763,15.5874,1.4,14.9999,1.4C14.4123,1.4,13.936,1.8763,13.936,2.46384C13.936,3.05138,14.4123,3.52768,14.9999,3.52768ZM14.9999,4.92768C16.3606,4.92768,17.4637,3.82458,17.4637,2.46384C17.4637,1.1031,16.3606,0,14.9999,0C13.6391,0,12.536,1.1031,12.536,2.46384C12.536,3.82458,13.6391,4.92768,14.9999,4.92768Z" fill="#292929" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+                    </g>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="Symbol-2" preserveAspectRatio="none" width="126.53" height="127.437" viewBox="0 0 126.53 127.437" overflow="visible">
+            <use width="126.53" height="127.437" xlink:href="#Symbol-1" transform="translate(15,15.1075) translate(-15,-15.1075)"/>
+        </symbol>
+        <symbol id="Symbol-1" preserveAspectRatio="none" width="30" height="30.215" viewBox="0 0 30 30.215" overflow="visible">
+            <g fill="none" clip-path="url(#clip0_5652_298015-2)" transform="translate(15,15) translate(-15,-15)">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M27.8592,13.3402C27.9091,13.4813,27.9582,13.6237,28.0059,13.7673C28.0062,13.7684,28.0066,13.7694,28.0069,13.7705C28.0711,13.964,28.1325,14.1596,28.189,14.3572C28.3803,15.0258,28.516,15.7163,28.516,16.4187C28.516,17.1125,28.4396,17.7946,28.2912,18.4555C28.2152,18.7941,28.1202,19.1272,28.0069,19.4534C28.0019,19.4679,27.9968,19.4824,27.9917,19.4968L28.0069,19.4968C28.4332,19.4968,28.8282,19.363,29.1522,19.135C29.6649,18.7744,30,18.1781,30,17.5037L30,15.3333C30,14.5968,29.6005,13.9536,29.0063,13.6087C28.7125,13.4382,28.3711,13.3406,28.0069,13.3406L27.8592,13.3402Z" fill="#292929" transform="translate(28.9296,16.4185) translate(-28.9296,-16.4185)"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0,15.3336C0,14.233,0.892445,13.3406,1.99307,13.3406L2.12891,13.3406C2.08263,13.4717,2.03714,13.6039,1.99307,13.7372C1.82175,14.2552,1.67179,14.7891,1.57982,15.3336C1.51942,15.6913,1.48403,16.0536,1.48403,16.4191C1.48403,16.7844,1.50516,17.1466,1.54684,17.5041C1.62486,18.1733,1.77488,18.8263,1.99307,19.4538C1.9981,19.4683,2.00317,19.4827,2.00827,19.4972L1.99307,19.4972C0.892083,19.4972,0,18.6047,0,17.5041L0,15.3336Z" fill="#292929" transform="translate(1.06446,16.4189) translate(-1.06446,-16.4189)"/>
+                <path d="M19.4621,8.86017L20.3686,8.86017C25.0951,8.86017,28.927,12.691,28.927,17.4179C28.927,22.1444,25.0955,25.9763,20.3686,25.9763L9.63105,25.9763C4.90453,25.9763,1.07263,22.1447,1.07263,17.4179C1.07263,12.6913,4.90417,8.85944,9.63105,8.85944L10.5376,8.85944L10.5376,8.81274C10.5376,8.21392,11.0231,7.72805,11.6223,7.72805L13.6585,7.72805C13.6585,7.11112,14.0752,6.59158,14.6429,6.43518L15.3568,6.43591C15.9241,6.59195,16.3412,7.11148,16.3412,7.72877L18.3774,7.72877C18.9762,7.72877,19.4621,8.21428,19.4621,8.81346L19.4621,8.86017Z" fill="#95BBED" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.0621,9.12877L14.9412,9.12877L11.9376,9.12805L11.9376,10.2594L9.63105,10.2594C5.67741,10.2594,2.47263,13.4645,2.47263,17.4179C2.47263,21.3715,5.67769,24.5763,9.63105,24.5763L20.3686,24.5763C24.3223,24.5763,27.5271,21.3712,27.5271,17.4179C27.5271,13.4644,24.3221,10.2602,20.3686,10.2602L18.0621,10.2602L18.0621,9.12877ZM14.6429,6.43518C14.0752,6.59158,13.6585,7.11112,13.6585,7.72805L11.6223,7.72805C11.0231,7.72805,10.5376,8.21392,10.5376,8.81274L10.5376,8.85944L9.63105,8.85944C4.90417,8.85944,1.07263,12.6913,1.07263,17.4179C1.07263,22.1447,4.90453,25.9763,9.63105,25.9763L20.3686,25.9763C25.0955,25.9763,28.927,22.1444,28.927,17.4179C28.927,12.691,25.0951,8.86017,20.3686,8.86017L19.4621,8.86017L19.4621,8.81346C19.4621,8.21428,18.9762,7.72877,18.3774,7.72877L16.3412,7.72877C16.3412,7.11148,15.9241,6.59195,15.3568,6.43591L14.6429,6.43518Z" fill="#292929" transform="translate(14.9998,16.2057) translate(-14.9998,-16.2057)"/>
+                <path d="M15.297,29.9165L23.9769,24.7697L16.9445,24.7697L14.5044,29.1447C14.2194,29.6558,14.7937,30.215,15.297,29.9165Z" fill="#292929" transform="translate(19.2027,27.3848) translate(-19.2027,-27.3848)"/>
+                <path d="M10.139,21.2488L19.8607,21.2488C21.9727,21.2488,23.6907,19.5308,23.6907,17.4188C23.6907,15.3068,21.9724,13.5889,19.8607,13.5889L10.139,13.5889C8.02699,13.5889,6.30902,15.3068,6.30902,17.4188C6.30902,19.5308,8.02732,21.2488,10.139,21.2488Z" fill="white" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.139,20.2488L19.8607,20.2488C21.4204,20.2488,22.6907,18.9785,22.6907,17.4188C22.6907,15.8592,21.4201,14.5889,19.8607,14.5889L10.139,14.5889C8.57928,14.5889,7.30902,15.8591,7.30902,17.4188C7.30902,18.9785,8.57955,20.2488,10.139,20.2488ZM19.8607,21.2488L10.139,21.2488C8.02732,21.2488,6.30902,19.5308,6.30902,17.4188C6.30902,15.3068,8.02699,13.5889,10.139,13.5889L19.8607,13.5889C21.9724,13.5889,23.6907,15.3068,23.6907,17.4188C23.6907,19.5308,21.9727,21.2488,19.8607,21.2488Z" fill="#292929" transform="translate(14.9999,17.4188) translate(-14.9999,-17.4188)"/>
+                <path d="M11.8795,16.3342C11.1248,16.3342,10.5126,16.9461,10.5126,17.7011C10.5126,18.4562,11.1244,18.5032,11.8795,18.5032C12.6345,18.5032,13.2464,18.4562,13.2464,17.7011C13.2464,16.9461,12.6345,16.3342,11.8795,16.3342Z" fill="#292929" transform="translate(11.8795,17.4187) translate(-11.8795,-17.4187)"/>
+                <path d="M18.1205,16.3342C17.3657,16.3342,16.7535,16.9461,16.7535,17.7011C16.7535,18.4562,17.3654,18.5032,18.1205,18.5032C18.8755,18.5032,19.4874,18.4562,19.4874,17.7011C19.4874,16.9461,18.8755,16.3342,18.1205,16.3342Z" fill="#292929" transform="translate(18.1204,17.4187) translate(-18.1204,-17.4187)"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3,7.55091L14.3,4.08154L15.7,4.08154L15.7,7.55091L14.3,7.55091Z" fill="#292929" transform="translate(15,5.81622) translate(-15,-5.81622)"/>
+                <path d="M17.4637,2.46384C17.4637,3.82458,16.3606,4.92768,14.9999,4.92768C13.6391,4.92768,12.536,3.82458,12.536,2.46384C12.536,1.1031,13.6391,0,14.9999,0C16.3606,0,17.4637,1.1031,17.4637,2.46384Z" fill="#FF898C" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9999,3.52768C15.5874,3.52768,16.0637,3.05138,16.0637,2.46384C16.0637,1.8763,15.5874,1.4,14.9999,1.4C14.4123,1.4,13.936,1.8763,13.936,2.46384C13.936,3.05138,14.4123,3.52768,14.9999,3.52768ZM14.9999,4.92768C16.3606,4.92768,17.4637,3.82458,17.4637,2.46384C17.4637,1.1031,16.3606,0,14.9999,0C13.6391,0,12.536,1.1031,12.536,2.46384C12.536,3.82458,13.6391,4.92768,14.9999,4.92768Z" fill="#292929" transform="translate(14.9998,2.46384) translate(-14.9998,-2.46384)"/>
+            </g>
+        </symbol>
+        <filter id="filter0_d_5041_830823" x="0.961426" y="0" width="610" height="102" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB" fill="none">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+            <feOffset/>
+            <feGaussianBlur stdDeviation="2.5"/>
+            <feComposite in2="hardAlpha" operator="out"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0.160784 0 0 0 0 0.160784 0 0 0 0 0.160784 0 0 0 0.1 0"/>
+            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5041_830823"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5041_830823" result="shape"/>
+        </filter>
+        <clipPath id="clip0_5652_298015">
+            <rect width="30" height="30" fill="white" transform="translate(15,15) translate(-15,-15)"/>
+        </clipPath>
+        <clipPath id="clip0_5652_298015">
+            <rect width="30" height="30" fill="white" transform="translate(15,15) translate(-15,-15)"/>
+        </clipPath>
+        <clipPath id="clip0_5652_298015">
+            <rect width="30" height="30" fill="white" transform="translate(15,15) translate(-15,-15)"/>
+        </clipPath>
+        <clipPath id="clip0_5652_298015-2">
+            <rect width="30" height="30" fill="white" transform="translate(15,15) translate(-15,-15)"/>
+        </clipPath>
+    </defs>
+    <g transform="translate(45.265,105.391) translate(-63.2654,-96.6094)">
+        <use width="126.531" height="127.437" xlink:href="#Symbol-10" transform="translate(63.2654,71.2187) scale(0.663609,0.663609) translate(-63.2654,-63.7187)" style="animation: 2s linear infinite both a58_t;"/>
+        <use id="test" width="30.4926" height="30.0001" xlink:href="#Symbol-7" transform="translate(91.2845,178.219) translate(-15.2463,-15)"/>
+    </g>
+    <use width="299" height="34" xlink:href="#Symbol-16" opacity="0.5" transform="translate(246,398) translate(-149.5,-17)" style="animation: 2s linear infinite both a59_t;"/>
+</svg>

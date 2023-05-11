@@ -24,6 +24,7 @@ import {
 	GET_FAME_BADGES_FAILED,
 	GET_FAME_BADGES_PENDING,
 	GET_FAME_BADGES_SUCCESS,
+	PRAISE_RECOGNIZE_ID,
 } from './actionTypes';
 
 const GetRecognizeDataPending = () => ({
@@ -171,3 +172,8 @@ export const getRecognizationBadges = (data) => {
 			});
 	};
 };
+
+export const praiseRecognizeId = (payload) => ({
+	type: PRAISE_RECOGNIZE_ID,
+	payload,
+});

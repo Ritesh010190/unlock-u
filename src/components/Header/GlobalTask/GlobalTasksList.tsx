@@ -157,6 +157,13 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 											</Typography>
 										</ListItem>
 									)}
+									<ListItem className='task-col21'>
+										<Typography variant='body2' id='sort-source' className={`sort-title`}>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('createdDate')}</span>
+											</span>
+										</Typography>
+									</ListItem>
 									<ListItem className='task-col3'>
 										<Typography
 											variant='body2'
@@ -252,9 +259,9 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 														<Box className='task-link'>
 															<Box className='task-link-name'>
 																<LinkIcon />
-																{item.goalLinkDetails.goalName.length > 45 ? (
+																{item.goalLinkDetails.goalName.length > 40 ? (
 																	<Tooltip arrow title={item.goalLinkDetails.goalName}>
-																		<span>{item.goalLinkDetails.goalName.substring(0, 45)}...</span>
+																		<span>{item.goalLinkDetails.goalName.substring(0, 40)}...</span>
 																	</Tooltip>
 																) : (
 																	item.goalLinkDetails.goalName
@@ -267,9 +274,9 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 														<Box className='task-link'>
 															<Box className='task-link-name'>
 																<LinkIcon />
-																{item.checkInLinkDetails.goalName.length > 45 ? (
+																{item.checkInLinkDetails.goalName.length > 40 ? (
 																	<Tooltip arrow title={item.checkInLinkDetails.goalName}>
-																		<span>{item.checkInLinkDetails.goalName.substring(0, 45)}...</span>
+																		<span>{item.checkInLinkDetails.goalName.substring(0, 40)}...</span>
 																	</Tooltip>
 																) : (
 																	item.checkInLinkDetails.goalName
@@ -280,10 +287,10 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 												) : item.taskType === 3 ? (
 													<Box className='task-link'>
 														<Box className='task-1-on-1-list'>
-															{item.requestLinkDetails.senderName.length > 14 ? (
+															{item.requestLinkDetails.senderName.length > 10 ? (
 																<Tooltip arrow title={item.requestLinkDetails.senderName}>
 																	<span className='requested-by'>
-																		{item.requestLinkDetails.senderName.substring(0, 14)}...
+																		{item.requestLinkDetails.senderName.substring(0, 10)}...
 																	</span>
 																</Tooltip>
 															) : (
@@ -293,18 +300,18 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 															<span className='request-arrow arrow-left'>
 																<BackArrow />
 															</span>
-															{item.requestLinkDetails.reciverName.length > 14 ? (
+															{item.requestLinkDetails.reciverName.length > 10 ? (
 																<Tooltip arrow title={item.requestLinkDetails.reciverName}>
 																	<span className='requested-to'>
-																		{item.requestLinkDetails.reciverName.substring(0, 14)}...
+																		{item.requestLinkDetails.reciverName.substring(0, 10)}...
 																	</span>
 																</Tooltip>
 															) : (
 																<span className='requested-to'>{item.requestLinkDetails.reciverName}</span>
 															)}
-															{item.requestLinkDetails.oneToOneTitel.length > 30 ? (
+															{item.requestLinkDetails.oneToOneTitel.length > 20 ? (
 																<Tooltip arrow title={item.requestLinkDetails.oneToOneTitel}>
-																	<span>{item.requestLinkDetails.oneToOneTitel.substring(0, 30)}...</span>
+																	<span>{item.requestLinkDetails.oneToOneTitel.substring(0, 20)}...</span>
 																</Tooltip>
 															) : (
 																<span>{item.requestLinkDetails.oneToOneTitel}</span>
@@ -334,6 +341,11 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 												</Box>
 											</ListItem>
 										)}
+										<ListItem className='task-col21'>
+											<Typography variant='h6' className='btn-link-type1'>
+												{item.taskStartedDate ? getMonthDateYear(item.taskStartedDate) : ' --'}
+											</Typography>
+										</ListItem>
 										<ListItem className='task-col3'>
 											<Box className='set-timeline-area'>
 												<Box className='calender-date'>

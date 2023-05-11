@@ -8,6 +8,7 @@ import noRecordImg from '../../images/no-found-notes.svg';
 import { getMonthDateYear } from '../../config/utils';
 import { globalTaskDrawer } from '../../action/common';
 import { useDispatch } from 'react-redux';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 
 export const TaskWidget: React.FC<any> = (props: any) => {
 	const { globalTaskData, globalTaskLoading, toDoTaskCount, handleCompleteTask } = props;
@@ -22,9 +23,32 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='dashboard-task-widget white-box'>
-			<Typography variant='h6'>
-				{t('toDoText')} {t('tasksHeadLabel')}
-			</Typography>
+			<Box className='dashboard-widget-head'>
+				<Typography variant='h6'>
+					{t('toDoText')} {t('tasksHeadLabel')}
+				</Typography>
+				{globalTaskData && globalTaskData.length > 0 ? (
+					<OKRButton
+						className='btn-link-type1'
+						text={`${t('allTasksLabel')} (${toDoTaskCount})`}
+						handleClick={handleClick}
+					/>
+				) : (
+					<>
+						{globalTaskLoading ? (
+							<></>
+						) : (
+							<OKRButton
+								className='btn-link-type1'
+								text={`${t('createTask')}`}
+								handleClick={handleClickCreate}
+								icon={<AddIconSvg />}
+							/>
+						)}
+					</>
+				)}
+			</Box>
+
 			<Box className={`task-widget-list ${globalTaskData && globalTaskData.length > 0 ? '' : 'no-task'}`}>
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<List className='task-list'>
@@ -87,7 +111,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 								<Box className='no-task-img'>
 									<AnimatedIcon
 										className='no-record-img'
-										width={'148'}
+										width={'130'}
 										type='image/svg+xml'
 										alt={'No Task'}
 										imagePath={noRecordImg}
@@ -98,7 +122,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 					</>
 				)}
 			</Box>
-			<Box className='task-widget-footer'>
+			{/* <Box className='task-widget-footer'>
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<OKRButton
 						className='btn-primary'
@@ -114,7 +138,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 						)}
 					</>
 				)}
-			</Box>
+			</Box> */}
 		</Box>
 	);
 };

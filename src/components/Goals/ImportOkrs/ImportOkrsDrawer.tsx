@@ -7,9 +7,10 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getUserDetails } from '../../../config/utils';
 
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
-	const { t, openImportDrawer, loader, handleImportDrawerClose, setTabValue } = props;
+	const { t, openImportDrawer, loader, isAnyDrawerOpened, setTabValue, fromCreateImport, appDrawerInfo } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
+	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
 	const [importButtonDisabled, setImportButtonDisabled] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState({
 		open: false,
@@ -22,6 +23,15 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const [titleValue, setTitleValue] = useState<any>({ krCount: 0, OkrCount: 0 });
 	const userDetail: any = getUserDetails();
 
+	useEffect(() => {
+		if (openImportDrawer) {
+			isAnyDrawerOpened({
+				...appDrawerInfo,
+				isImportDrawerOpen: true,
+			});
+		}
+	}, [openImportDrawer]);
+	
 	const handleImportDrawerAction = (event: any, type: string) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			if (type === 'cancel') {
@@ -37,6 +47,10 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		} else {
 			handleImportLibraryDrawerClose({}, 'cancel');
 		}
+		isAnyDrawerOpened({
+			...appDrawerInfo,
+			isImportDrawerOpen: false,
+		});
 	};
 
 	const handleImportLibraryDrawerClose = async (data: any, type: string) => {
@@ -125,10 +139,10 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				open={openImportDrawer}
 				loader={loader}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
+				drawerClassName={`main-drawer-panel ${mainTabSelected === 0 ? 'main-drawer-no-footer' : ''}`}
 				headerTitle={
 					<>
-						{t('importObjLevel')}
+						{fromCreateImport ? t('generateOKRs') : t('importObjLevel')}
 						{(titleValue.okrCount > 0 || titleValue.krCount > 0) && (
 							<span className='import-okr-count'>{`(Selected ${titleValue.okrCount} Objectives and ${titleValue.krCount} Key Results)`}</span>
 						)}
@@ -145,6 +159,9 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 								setTabSelected={setTabSelected}
 								setModalProps={setModalProps}
 								modalProps={modalProps}
+								setMainTabSelected={setMainTabSelected}
+								mainTabSelected={mainTabSelected}
+								fromCreateImport={fromCreateImport}
 							/>
 						</Box>
 					</Box>
@@ -152,6 +169,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				isSaveButtonDisabled={Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled}
 				moreButton={false}
 				saveButtonText={t('importBtnLevel')}
+				isFooterVisible={mainTabSelected === 0 ? false : true}
 				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}
 				handleSaveClick={(event) => handleImportDrawerAction(event, 'save')}
 				handleCancelClick={(event) => handleImportDrawerAction(event, 'cancel')}

@@ -40,8 +40,13 @@ const INITIAL_STATE = {
 	globalTaskDrawerOpen: false,
 	globalTaskAutoFocus: false,
 	redirectedNomineeDetails: null,
+	currentOrgTab: null,
 	dashboardCurrentTabForSO: false,
 	dashboardCurrentTabForSORedirectionSoDetailsId: null,
+	newKr: null,
+	removedKr: null,
+	newKrInOkr: null,
+	removedKrInOkr: null,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -193,10 +198,22 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION:
 			return { ...state, redirectedNomineeDetails: action.payload };
+		case actionTypes.CURRENT_ORG_TAB:
+			return { ...state, currentOrgTab: action.payload };
+		case actionTypes.CURRENT_SETTING_TAB:
+			return { ...state, currentSettingTab: action.payload };
 		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO:
 			return { ...state, dashboardCurrentTabForSO: action.currentTab };
 		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION:
 			return { ...state, dashboardCurrentTabForSORedirectionSoDetailsId: action.payload };
+		case actionTypes.UPDATE_AI_KR:
+			return { ...state, newKr: action.payload };
+		case actionTypes.REMOVE_AI_KR:
+			return { ...state, removedKr: action.payload };
+		case actionTypes.UPDATE_AI_EDIT_KR:
+			return { ...state, newKrInOkr: action.payload };
+		case actionTypes.REMOVE_AI_EDIT_KR:
+			return { ...state, removedKrInOkr: action.payload };
 		default:
 			return { ...state };
 	}
