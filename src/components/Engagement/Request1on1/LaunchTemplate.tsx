@@ -1,5 +1,15 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Avatar, Box, Collapse, FormLabel, TextField, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	Collapse,
+	FormLabel,
+	InputAdornment,
+	Popper,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
@@ -8,7 +18,7 @@ import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { formatOneOnOneRequestDate, getMonthDateYear, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
-import { CancelIcon } from '../../../config/svg/Action';
+import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 import { OneOnOneTaskList } from './OneOnOneTaskList';
 import { Enums } from '../../../config/enums';
 import { createTaskForOneOnOne } from '../../../action/oneOnOneRequest';
@@ -17,6 +27,9 @@ import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { ContentCopyIcon, EditIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import Link from '@material-ui/core/Link';
+import Tooltip from '@material-ui/core/Tooltip';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -429,6 +442,43 @@ export const LaunchTemplate = (props: any) => {
 							readOnly: openLaunchForm?.details?.isReciver,
 						}}
 					/>
+				</Box>
+				<Box className='launch-template-row first-row'>
+					<Box className='meeting-link-row'>
+						<TextField
+							className='launch-meeting-link'
+							fullWidth
+							label={
+								<Fragment>
+									<MeetingLinkIcon />
+									{t('meetingLink')}
+								</Fragment>
+							}
+							placeholder={t('addMeetingLink')}
+							value={''}
+							name='addMeetingLink'
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								endAdornment: (
+									<InputAdornment position='end'>
+										{
+											<>
+												<Box className='action-btn'>
+													<OKRButton icon={<ContentCopyIcon />} className={'editIcon copy-btn'} title={t('copyLink')} />
+													<OKRButton text={'Join'} className={'btn-primary join-btn'} />
+												</Box>
+											</>
+										}
+									</InputAdornment>
+								),
+							}}
+						/>
+						<Typography variant='body2' className='copied-text'>
+							{t('copiedText')}
+						</Typography>
+					</Box>
 				</Box>
 				<Box className='launch-template-row '>
 					{openLaunchForm?.details?.isReciver ? (

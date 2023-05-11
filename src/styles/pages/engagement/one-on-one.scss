@@ -189,7 +189,7 @@
 				width: 24px;
 				height: 24px;
 				@include border-radius(100%);
-				margin-left: 0em;
+				margin-left: 5px;
 				@include transition(0.25s);
 				opacity: 0;
 				@include transition(0.3s);
@@ -219,7 +219,7 @@
 				font-size: $font-size-h6;
 				line-height: $line-height5;
 				font-weight: $font-weight-bold;
-				min-width: 58px;
+				//min-width: 58px;
 				@include flex;
 				@include align-items(center);
 				@include justify-content(flex-start);
@@ -1029,4 +1029,74 @@
 }
 .disabled-label {
 	opacity: 0.7 !important;
+}
+// .launch-meeting-link {
+// 	@include flex;
+// 	@include align-items(center);
+// 	.join-link {
+// 		text-align: center;
+// 		line-height: 26px;
+// 	}
+// 	.join-link,
+// 	.editIcon {
+// 		margin-right: 10px;
+// 		margin-left: 0;
+// 	}
+// }
+
+/**edit meeting popup link css start here**/
+.meeting-edit-popup {
+	margin-left: -13px;
+	&::before {
+		right: auto;
+		left: 13px;
+	}
+	.textarea-link {
+		min-width: 300px;
+	}
+	.MuiInputBase-root {
+		@include border-radius(6px 6px 0px 6px);
+	}
+	.action-btn {
+		text-align: right;
+		.save-btn {
+			@include border-radius(0 0 6px 6px);
+			background-color: $color-primary1;
+			svg {
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $color-white;
+				}
+			}
+		}
+		.cancel-btn {
+			//background: $color-bg-form;
+			margin-right: 3px;
+			svg {
+				width: 12px;
+				height: 14px;
+				path {
+					fill: $color-primary1;
+					stroke: $color-primary1;
+				}
+			}
+		}
+	}
+}
+.meeting-link-row {
+	position: relative;
+	.copied-text {
+		position: absolute;
+		right: 5px;
+		top: 72px;
+	}
+	.launch-meeting-link {
+		.join-btn {
+			box-shadow: none;
+			@include border-radius(0 6px 6px 0px);
+			margin-right: -12px;
+			min-width: 80px;
+		}
+	}
 }

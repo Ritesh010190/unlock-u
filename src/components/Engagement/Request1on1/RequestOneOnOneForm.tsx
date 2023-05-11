@@ -14,6 +14,7 @@ import { ErrorIcon, ReportingToIcon, TitleIcon } from '../../../config/svg/formE
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { MeetingLinkIcon } from '../../../config/svg/CommonSvg';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -343,6 +344,25 @@ export const RequestOneOnOneForm = (props: any) => {
 									)) ||
 									''
 								}
+							/>
+						</Box>
+						<Box className='drawer-input-field'>
+							<TextField
+								fullWidth
+								className='helperText-bottom'
+								label={
+									<>
+										<MeetingLinkIcon />
+										{t('meetingLink')}
+									</>
+								}
+								placeholder={t('addMeetingLink')}
+								value={''}
+								name={`addMeetingLink`}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('addMeetingLink'), disableUnderline: true }}
 							/>
 						</Box>
 						<Box className='drawer-input-field helperText-bottom'>
