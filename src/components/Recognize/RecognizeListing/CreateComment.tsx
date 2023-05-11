@@ -391,7 +391,7 @@ export const CreateComment = (props: any) => {
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
-										<ListItem>
+										<ListItem className={commentsData.totalLikes > 0 ? 'active' : ''}>
 											<ListItemText
 												primary={`${commentsData.totalLikes ? commentsData.totalLikes : 0} ${t('likedLevel')}`}
 											/>
