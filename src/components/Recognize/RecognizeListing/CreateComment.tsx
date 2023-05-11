@@ -409,6 +409,9 @@ export const CreateComment = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='recog-replies-trail'>
+							<Box className='no-of-replies'>
+                                    <OKRButton className='no-of-replies-btn' icon={<ReplyArrow />} text={` ${t('Replies')}`} />
+                                </Box>
 								{replyCommentId === commentsData.commentDetailsId ? (
 									<ReplyList
 										setReplyCommentId={setReplyCommentId}
