@@ -45,9 +45,7 @@ const html = `
 		</ol>
 		`;
 export function MeetingDetailPdf(props) {
-	const userData = props.data;
-	let { quarter, currentYear } = getQuarterStartEnd();
-
+	const { data } = props;
 	return (
 		<Fragment>
 			<Document>
@@ -59,11 +57,11 @@ export function MeetingDetailPdf(props) {
 						<View style={styles.header_middle}>
 							<View style={styles.meeting_title}>
 								<Text style={styles.meeting_title_text}>Title</Text>
-								<Text style={styles.text1}>1-on-1 Meeting start 1</Text>
+								<Text style={styles.text1}>{data && data.oneToOneTitle}</Text>
 							</View>
 							<View style={styles.meeting_agenda}>
 								<Text style={styles.meeting_title_text}>Agenda</Text>
-								<Html stylesheet={styles}>{html}</Html>
+								<Html stylesheet={styles}>{data && data.oneToOneRemark}</Html>
 							</View>
 						</View>
 						<View style={styles.meeting_section}>
@@ -72,7 +70,7 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.profile_details}>
 										<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
 										<View style={styles.profile_info}>
-											<Text style={styles.user_name}>Smrita Gupta</Text>
+											<Text style={styles.user_name}>{data && data.requestedFromEmployee.employeeName}</Text>
 										</View>
 									</View>
 								</View>
@@ -82,7 +80,13 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.meeting_notes}>
 										<Text style={styles.meeting_title_text}>Notes</Text>
 										<View style={styles.meeting_notes_inner}>
-											<Html stylesheet={styles}>{html}</Html>
+											{data.requestedFromNotes.map((item, index) =>
+												item.isPrivate === false ? (
+													<Html stylesheet={styles}>{item.description}</Html>
+												) : (
+													<Html stylesheet={styles}>{'no'}</Html>
+												)
+											)}
 										</View>
 									</View>
 									<View style={styles.private_notes}>
@@ -100,7 +104,7 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.profile_details}>
 										<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
 										<View style={styles.profile_info}>
-											<Text style={styles.user_name}>Navin</Text>
+											<Text style={styles.user_name}>{data && data.requestedToEmployee.employeeName}</Text>
 										</View>
 									</View>
 								</View>

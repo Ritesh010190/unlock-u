@@ -3,26 +3,27 @@ import { PDFDownloadLink } from '@react-pdf/renderer';
 import { MeetingDetailPdf } from './MeetingDetailPdf';
 import { Button, Tooltip } from '@material-ui/core';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
-
+import { getMeetingNotes } from '../../../action/oneOnOneRequest';
+import { useDispatch } from 'react-redux';
 export default function MeetingNotesDownload(props) {
+	const { itemDetail } = props;
 	const textInput = useRef();
-	const [okrDetail, setOkrDetail] = useState(undefined);
+	const [meetingDetail, setMeetingDetail] = useState(undefined);
 	const [show, setShow] = useState(false);
 	// const [loader, setLoader] = useState(false);
-	const { userDetail, cycleId, currentYear } = props;
-
+	const dispatch = useDispatch();
 	useEffect(() => {
 		return () => {
 			clearTimeout();
 		};
 	}, []);
 
-	const fetchOkrDetail = async () => {
+	const fetchOkrDetail = async (e, item) => {
 		try {
-			// const requestData = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${currentYear}`;
-			// let res = await props.downloadPdf(requestData);
+			const requestParams = `OneToOneDetailId=${item?.oneToOneDetailId}`;
+			const res = await dispatch(getMeetingNotes(requestParams));
 			setShow(true);
-			setOkrDetail({});
+			setMeetingDetail(res.data.entity);
 			setTimeout(() => {
 				textInput.current.click();
 				// setLoader(false);
@@ -30,9 +31,9 @@ export default function MeetingNotesDownload(props) {
 		} catch (error) {}
 	};
 
-	const downloadPdf = () => {
+	const downloadPdf = (e, item) => {
 		// setLoader(true);
-		fetchOkrDetail();
+		fetchOkrDetail(e, item);
 	};
 
 	return (
@@ -40,15 +41,15 @@ export default function MeetingNotesDownload(props) {
 			{/* {loader && <LinearLoader />} */}
 			<Fragment>
 				<Tooltip title={'Download MOM'} arrow>
-					<Button className='download-btn btn-link' onClick={() => downloadPdf()}>
+					<Button className='download-btn btn-link' onClick={(e) => downloadPdf(e, itemDetail)}>
 						<DownloadIcon />
 					</Button>
 				</Tooltip>
 
 				{show && (
 					<PDFDownloadLink
-						document={okrDetail && <MeetingDetailPdf data={okrDetail} />}
-						fileName={'test.pdf'}
+						document={meetingDetail && <MeetingDetailPdf data={meetingDetail} />}
+						fileName={meetingDetail && `${'Meeting Notes'}.pdf`}
 						style={{ display: 'none' }}
 					>
 						<Tooltip title={'Download MOM'} arrow>

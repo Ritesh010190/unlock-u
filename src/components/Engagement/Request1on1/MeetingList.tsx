@@ -180,7 +180,7 @@ export const MeetingList = (props: any) => {
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
 										/>
-										<MeetingNotesDownload />
+										<MeetingNotesDownload itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
@@ -217,7 +217,7 @@ export const MeetingList = (props: any) => {
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
 										/>
-										<MeetingNotesDownload />
+										<MeetingNotesDownload itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
