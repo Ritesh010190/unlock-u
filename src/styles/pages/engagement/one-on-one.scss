@@ -1100,3 +1100,11 @@
 		}
 	}
 }
+.copy-meeting-link {
+	.MuiTypography-body2 {
+		position: absolute;
+		right: 5px;
+		top: 10px;
+		font-size: $font-size-h6 !important;
+	}
+}

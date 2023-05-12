@@ -222,11 +222,11 @@ export const MeetingList = (props: any) => {
 														</ListItemAvatar>
 														<ListItemText primary={t('updateRequest')} />
 													</ListItem>
-													<ListItem>
+													<ListItem className='copy-meeting-link'>
 														<ListItemAvatar>
 															<ContentCopyIcon />
 														</ListItemAvatar>
-														<ListItemText primary={t('copyMeetingLink')} />
+														<ListItemText primary={t('copyMeetingLink')} secondary={t('copiedText')} />
 													</ListItem>
 													<ListItem onClick={(e: any) => handleOpen(e)}>
 														<ListItemAvatar>
