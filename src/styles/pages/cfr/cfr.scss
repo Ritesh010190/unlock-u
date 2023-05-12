@@ -696,12 +696,36 @@
 	}
 	&.comment-list {
 		> li {
-			@include flex;
-			@include align-items(flex-start);
 			border-bottom: 0;
 			margin-bottom: 1.5625em;
+			.conversation-list-content {
+				@include flex;
+				@include align-items(flex-start);
+			}
 			.comment-section {
 				width: 100%;
+				.like-btn,
+				.comment-btn {
+					font-size: $font-size-h6;
+					font-weight: $font-weight-bold;
+					padding: 5px 10px;
+					color: $color-primary1;
+					background: $color-bg-form;
+					border: 1.4px solid rgba($color-input-field, 0.5);
+					@include border-radius(20px);
+					min-height: 29px;
+					&.like-btn {
+						margin-right: 10px;
+					}
+					svg {
+						margin-right: 5px;
+						width: 14px;
+						height: 14px;
+						path {
+							fill: $color-primary1;
+						}
+					}
+				}
 			}
 			.MuiAvatar-root {
 				margin-right: 1.125em;
@@ -721,6 +745,7 @@
 				}
 			}
 			.cfr-list-inner {
+				margin-bottom: 10px;
 				background: $color-bg-form;
 				@include border-radius(6px);
 				padding: 0.9375em 0.625em 1.25em 1.25em;
@@ -731,28 +756,28 @@
 			button.menu-btn {
 				margin-top: -2px;
 			}
-			.like-btn {
-				margin-top: 0.625em;
-				border: 1.4px solid rgba($color-input-field, 0.5);
-				background: $color-white;
-				height: auto;
-				min-height: 26px;
-				min-width: 54px;
-				@include border-radius(100px);
-				padding: 0px 0.78em;
-				line-height: 26px;
-				color: $color-primary1;
-				font-size: $font-size-h5;
-				font-weight: $font-weight-bold;
-				svg {
-					width: 16px;
-					height: 16px;
-					margin-right: 5px;
-					path {
-						fill: $color-primary1;
-					}
-				}
-			}
+			// .like-btn {
+			// 	margin-top: 0.625em;
+			// 	border: 1.4px solid rgba($color-input-field, 0.5);
+			// 	background: $color-white;
+			// 	height: auto;
+			// 	min-height: 26px;
+			// 	min-width: 54px;
+			// 	@include border-radius(100px);
+			// 	padding: 0px 0.78em;
+			// 	line-height: 26px;
+			// 	color: $color-primary1;
+			// 	font-size: $font-size-h5;
+			// 	font-weight: $font-weight-bold;
+			// 	svg {
+			// 		width: 16px;
+			// 		height: 16px;
+			// 		margin-right: 5px;
+			// 		path {
+			// 			fill: $color-primary1;
+			// 		}
+			// 	}
+			// }
 			.progress-notes {
 				background: rgba($color-primary2, 0.1);
 				@include border-radius(6px);

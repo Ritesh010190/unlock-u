@@ -4,7 +4,7 @@ import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../images/no-found-conversation.svg';
 import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
+import { CommentIcon, KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
@@ -24,6 +24,7 @@ import {
 import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../Common/Dialog';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { CreateComment } from '../../../Recognize/RecognizeListing/CreateComment';
 
 export const Conversations: React.FC<any> = (props) => {
 	const {
@@ -235,11 +236,11 @@ export const Conversations: React.FC<any> = (props) => {
 			}
 			setEditedConversation({});
 			if (!editedConversation.conversationId) {
-                enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-                    variant: 'success',
-                    autoHideDuration: 5000,
-                });
-            }
+				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			}
 			getConversation();
 			hideAddEditor();
 			setDisableBtn(false);
@@ -399,89 +400,93 @@ export const Conversations: React.FC<any> = (props) => {
 								<List className='cfr-list comment-list' disablePadding>
 									{listData.map((item: any, index: any) => (
 										<ListItem className={`${savedId === item.conversationId ? 'highlight' : ''}`}>
-											{item.imagePath ? (
-												<Avatar className={'user-avtar'} src={item.imagePath} />
-											) : (
-												<Avatar
-													className={'user-avtar'}
-													style={{
-														backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-														color: getRandomColor(item.colorCode),
-													}}
-												>
-													{getUserName(item)}
-												</Avatar>
-											)}
-											<Box className='comment-section'>
-												<Box className='cfr-list-inner'>
-													<Box className='cfr-list-content'>
-														<Typography className='author-name'>{item.fullName}</Typography>
-														<Box className='timestamp'>
-															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
-															{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-														</Box>
-														<Box className='collapse-content'>
+											<Box className='conversation-list-content'>
+												{item.imagePath ? (
+													<Avatar className={'user-avtar'} src={item.imagePath} />
+												) : (
+													<Avatar
+														className={'user-avtar'}
+														style={{
+															backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+															color: getRandomColor(item.colorCode),
+														}}
+													>
+														{getUserName(item)}
+													</Avatar>
+												)}
+												<Box className='comment-section'>
+													<Box className='cfr-list-inner'>
+														<Box className='cfr-list-content'>
+															<Typography className='author-name'>{item.fullName}</Typography>
+															<Box className='timestamp'>
+																<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
+																{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+															</Box>
+															<Box className='collapse-content'>
+																{editedConversation.conversationId &&
+																item.conversationId === editedConversation.conversationId &&
+																conversationAction !== 'delete' ? (
+																	<EditConversations
+																		{...props}
+																		canEditOrModify={canEditOrModify}
+																		createConversation={createConversation}
+																		description={item.description}
+																		editedConversation={editedConversation}
+																		setEditedConversation={setEditedConversation}
+																		isTaskEdited={isTaskEdited}
+																		setIsTaskEdited={setIsTaskEdited}
+																		setShowDialog={setShowDialog}
+																	/>
+																) : (
+																	<ReadMore {...props} text={item.description} isHtmlContent={true} />
+																)}
+															</Box>
 															{editedConversation.conversationId &&
 															item.conversationId === editedConversation.conversationId &&
 															conversationAction !== 'delete' ? (
-																<EditConversations
-																	{...props}
-																	canEditOrModify={canEditOrModify}
-																	createConversation={createConversation}
-																	description={item.description}
-																	editedConversation={editedConversation}
-																	setEditedConversation={setEditedConversation}
-																	isTaskEdited={isTaskEdited}
-																	setIsTaskEdited={setIsTaskEdited}
-																	setShowDialog={setShowDialog}
-																/>
+																<></>
+															) : item.type === 2 ? (
+																<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 															) : (
-																<ReadMore {...props} text={item.description} isHtmlContent={true} />
+																<></>
 															)}
 														</Box>
-														{editedConversation.conversationId &&
-														item.conversationId === editedConversation.conversationId &&
-														conversationAction !== 'delete' ? (
-															<></>
-														) : item.type === 2 ? (
-															<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
-														) : (
-															<></>
+														{loggedInUserDetail.employeeId === item.createdBy && !isPastCycle && (
+															<OKRButton
+																title={t('moreOptions')}
+																className={`menu-btn ${
+																	open && clickedData.conversationId === item.conversationId ? 'active' : ''
+																}`}
+																handleClick={(e: any) => {
+																	handleClick(e, item);
+																}}
+																icon={<KebabIcon />}
+															/>
 														)}
 													</Box>
-													{loggedInUserDetail.employeeId === item.createdBy && !isPastCycle && (
-														<OKRButton
-															title={t('moreOptions')}
-															className={`menu-btn ${
-																open && clickedData.conversationId === item.conversationId ? 'active' : ''
-															}`}
-															handleClick={(e: any) => {
-																handleClick(e, item);
-															}}
-															icon={<KebabIcon />}
-														/>
-													)}
+													<OKRButton
+														className={`like-btn ${item.isLiked ? 'active' : ''}`}
+														text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
+														handleClick={(e: any) => {
+															!isPastCycle && likeConversationClicked(item);
+														}}
+														icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+														title={
+															item.conversationReactions.length > 0 ? (
+																<List disablePadding>
+																	{item.conversationReactions.map((element: any) => {
+																		return <ListItem>{element.fullName}</ListItem>;
+																	})}
+																</List>
+															) : undefined
+														}
+														tooltipClassName={'tooltip-html'}
+														disableRipple={isPastCycle}
+													/>
+													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('reply')} />
 												</Box>
-												<OKRButton
-													className={`like-btn ${item.isLiked ? 'active' : ''}`}
-													text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
-													handleClick={(e: any) => {
-														!isPastCycle && likeConversationClicked(item);
-													}}
-													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
-													title={
-														item.conversationReactions.length > 0 ? (
-															<List disablePadding>
-																{item.conversationReactions.map((element: any) => {
-																	return <ListItem>{element.fullName}</ListItem>;
-																})}
-															</List>
-														) : undefined
-													}
-													tooltipClassName={'tooltip-html'}
-													disableRipple={isPastCycle}
-												/>
 											</Box>
+											<CreateComment />
 										</ListItem>
 									))}
 								</List>
