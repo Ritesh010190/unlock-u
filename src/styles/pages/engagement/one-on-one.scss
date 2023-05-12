@@ -129,6 +129,9 @@
 				&.meeting-col2 {
 					width: 28%;
 				}
+				&.meeting-col2-link {
+					@include justify-content(space-between);
+				}
 				&.meeting-col3 {
 					width: 18%;
 				}
@@ -1062,11 +1065,15 @@
 		}
 	}
 }
-.copy-meeting-link {
-	.MuiTypography-body2 {
-		position: absolute;
-		right: 5px;
-		top: 10px;
-		font-size: $font-size-h6 !important;
+.meeting-btn {
+	width: 24px;
+	height: 24px;
+	margin-left: 5px !important;
+	margin-right: -5px !important;
+	@include border-radius(50%!important);
+	cursor: default;
+	svg {
+		width: 14px;
+		height: 14px;
 	}
 }

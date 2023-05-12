@@ -5,7 +5,13 @@ import '../../../styles/pages/engagement/one-on-one.scss';
 import { DeleteIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
-import { EditIcon, EditTemplateIcon, LinkIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
+import {
+	EditIcon,
+	EditTemplateIcon,
+	LinkIcon,
+	MeetingLinkIcon,
+	MissionVisionIcon,
+} from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
 
@@ -138,7 +144,7 @@ export const MeetingList = (props: any) => {
 									</Box>
 								</Box>
 							</ListItem>
-							<ListItem className='meeting-col2'>
+							<ListItem className='meeting-col2 meeting-col2-link'>
 								{/* {item?.title && item?.title.length > 25 ? (
 									<Tooltip arrow title={item?.title || ''}>
 										<Typography>{item?.title.substring(0, 25)}...</Typography>
@@ -148,6 +154,11 @@ export const MeetingList = (props: any) => {
 									<Typography className='title-name'>{item?.title || ''}</Typography>
 								</Tooltip>
 								{/* )} */}
+								{item?.meetingLink.length > 0 ? (
+									<OKRButton className='meeting-btn' icon={<MeetingLinkIcon />} title={t('meeting link')} />
+								) : (
+									<></>
+								)}
 							</ListItem>
 							<ListItem className='meeting-col3'>
 								<Box className='date-txt'>
@@ -163,7 +174,7 @@ export const MeetingList = (props: any) => {
 										<OKRButton
 											className='btn-link'
 											text={t('launch')}
-											icon={item?.meetingLink.length > 0 ? <LinkIcon /> : <MissionVisionIcon />}
+											icon={<MissionVisionIcon />}
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
 										/>
@@ -199,7 +210,7 @@ export const MeetingList = (props: any) => {
 										<OKRButton
 											className='btn-link'
 											text={t('editLabel')}
-											icon={item?.meetingLink.length > 0 ? <LinkIcon /> : <EditTemplateIcon />}
+											icon={<EditTemplateIcon />}
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
 										/>
