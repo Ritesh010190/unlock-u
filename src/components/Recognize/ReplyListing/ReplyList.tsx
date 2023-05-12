@@ -43,11 +43,13 @@ import LikeImg from '../../../images/Like.svg';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
-	const { commentsData, updateCount } = props;
+	const { commentsData, updateCount, showReplyBox, setShowReplyBox } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
+	const [apiLoading, setApiLoading] = useState<boolean>(false);
+
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -82,6 +84,7 @@ export const ReplyList = (props: any) => {
 
 	const getReplies = async (pageIndex = 1, pageSize = 5) => {
 		setEditEditId(0);
+		setApiLoading(true);
 		const response: any = await dispatch(
 			getCommentsList(
 				`moduleDetailsId=${props.commentDetailsId}&pageIndex=${pageIndex}&pageSize=${pageSize}&moduleId=2`
@@ -111,6 +114,11 @@ export const ReplyList = (props: any) => {
 					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 				}
 			}
+			setApiLoading(false);
+			if (showReplyBox) {
+				scrollTo('create-reply-box');
+				setShowReplyBox(false);
+			}
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -135,7 +143,6 @@ export const ReplyList = (props: any) => {
 		handleClose();
 	};
 	const handleConfirmClick = async () => {
-		debugger;
 		let data = `commentDetailsId=${modalProps.data.commentDetailsId}`;
 		const response: any = await dispatch(deleteCommentsPost(data));
 
@@ -204,7 +211,6 @@ export const ReplyList = (props: any) => {
 		setAnchorEl(null);
 	};
 
-	
 	const scrollTo = (elementId: string) => {
 		setTimeout(function () {
 			let element = document.getElementById(elementId);
@@ -345,19 +351,6 @@ export const ReplyList = (props: any) => {
 											handleClick={() => {
 												likeReplyList(replyData, true);
 											}}
-											icon={
-												<>
-													{likeAnimation === replyData.commentDetailsId && (
-														<AnimatedIcon
-															className='like-animation-img'
-															width='60'
-															type='image/svg+xml'
-															alt='No user'
-															imagePath={LikeImg}
-														/>
-													)}
-												</>
-											}
 											text={t('likeLevel')}
 										/>
 									) : (
@@ -394,6 +387,7 @@ export const ReplyList = (props: any) => {
 											} else {
 												setReplyUser(replyData);
 												scrollTo('create-reply-box');
+												setShowReplyBox(true);
 											}
 										}}
 									/>
@@ -408,7 +402,7 @@ export const ReplyList = (props: any) => {
 													replyData.totalLikes > 0 && handleOpen(e, replyData);
 												}}
 												onMouseLeave={handleClose}
-												className={commentsData.totalLikes > 0 ? 'active' : ''}
+												className={replyData.totalLikes > 0 ? 'active' : ''}
 											>
 												<ListItemText
 													className={replyData.totalLikes > 0 ? 'like-popup' : ''}
@@ -485,7 +479,7 @@ export const ReplyList = (props: any) => {
 						</Box>
 					);
 				})}
-			{editCommentId === 0 && (
+			{(editCommentId === 0 && !apiLoading) && (
 				<Box className='recog-post-comment-list'>
 					<Box className='recog-comment-top'>
 						<Box className='recog-user-info'>
@@ -507,6 +501,7 @@ export const ReplyList = (props: any) => {
 								)}
 							</Box>
 						</Box>
+
 						<CreateReply
 							getReplies={getReplies}
 							recognitionId={props.recognitionId}
@@ -520,8 +515,8 @@ export const ReplyList = (props: any) => {
 				</Box>
 			)}
 			{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
-				<List className='load-more-ul' disablePadding>
-					<ListItem className='load-more'>
+				<Box className='load-more-area'>
+					<Box className='load-more'>
 						<OKRButton
 							handleClick={(e) => {
 								getReplies(pagingInfo.pageIndex + 1 || 1, 5);
@@ -529,16 +524,17 @@ export const ReplyList = (props: any) => {
 							className={`load-more-btn btn-small-text`}
 							text={t('viewMoreReply')}
 						/>
-					</ListItem>
-					<ListItem className='load-more'>
+					</Box>
+					<Box className='view-less'>
 						<OKRButton
 							handleClick={() => {
 								props.setReplyCommentId(0);
 							}}
-							text={'Hide Replies'}
+							className={`load-more-btn btn-small-text`}
+							text={t('hideReply')}
 						/>
-					</ListItem>
-				</List>
+					</Box>
+				</Box>
 			)}
 
 			{modalProps.open && (
