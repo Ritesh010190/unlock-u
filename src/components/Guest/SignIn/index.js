@@ -66,6 +66,7 @@ export default function Login(props) {
 					isImpersonateDetail.password = urlParams.get('password');
 					isImpersonateDetail.isSSO = urlParams.get('IsSSO');
 					isImpersonateDetail.forgetPassword = urlParams.get('ForgetPassword');
+					isImpersonateDetail.isResetPassword = urlParams.get('isResetPassword');
 				}
 				setLocalStorageItem('impersonateUserDetail', getEncryptString(JSON.stringify(isImpersonateDetail)));
 			} else {
@@ -73,7 +74,10 @@ export default function Login(props) {
 			}
 		}
 
-		if (isImpersonateDetail.forgetPassword === 'true' && isImpersonateDetail.isSSO === 'false') {
+		if (
+			(isImpersonateDetail.isResetPassword === 'true' || isImpersonateDetail.forgetPassword === 'true') &&
+			isImpersonateDetail.isSSO === 'false'
+		) {
 			setLocalStorageItem('isResetLink', isImpersonateDetail.emailId);
 			props.history.push('/reset-password');
 			removeLocalStorageItem('isStorageClear');

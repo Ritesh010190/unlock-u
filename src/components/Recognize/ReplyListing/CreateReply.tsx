@@ -13,7 +13,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreateReply = (props: any) => {
-	const { replyUser } = props;
+	const { replyUser, updateCount } = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
@@ -25,18 +25,22 @@ export const CreateReply = (props: any) => {
 		if (props.replyData && props.replyData.commentDetailsId) {
 			setPostText(props.replyData.comments);
 		} else {
-			let userId = replyUser.firstName + '' + replyUser.lastName;
-			setPostText(
-				'<p><a class="mention tagged-name" data-mention="@' +
-					userId +
-					'" data-user-id="' +
-					replyUser.employeeId +
-					'" rel="' +
-					replyUser.employeeId +
-					'">@' +
-					userId +
-					'</a></p>'
-			);
+			if (replyUser !== null) {
+				let userId = replyUser.firstName + '' + replyUser.lastName;
+				setPostText(
+					'<p><a class="mention tagged-name" data-mention="@' +
+						userId +
+						'" data-user-id="' +
+						replyUser.employeeId +
+						'" rel="' +
+						replyUser.employeeId +
+						'">@' +
+						userId +
+						'</a></p>'
+				);
+			} else {
+				setPostText('');
+			}
 		}
 	}, [props.replyData, replyUser]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
@@ -81,7 +85,7 @@ export const CreateReply = (props: any) => {
 			let response: any = await dispatch(saveCommentsPost(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				//props.getAllOrgRecognize(1, 10, props.isMyPost);
+				updateCount(props.commentDetailsId, true, 'comment');
 				props.getReplies();
 				setPostText('');
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
@@ -110,7 +114,7 @@ export const CreateReply = (props: any) => {
 	return (
 		<>
 			<>
-				<Box className='recog-post-box recog-post-editor-box'>
+				<Box className='recog-post-box recog-post-editor-box' id='create-reply-box'>
 					{' '}
 					<Box className='editor-pane'>
 						<Box className='cfr-control-section' id='rteImage'>
