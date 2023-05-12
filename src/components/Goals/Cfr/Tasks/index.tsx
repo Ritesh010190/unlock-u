@@ -288,7 +288,7 @@ export const Tasks: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{canEditOrModify() && !isPastCycle ? (
+				{canEditOrModify() ? (
 					<>
 						<AddText
 							{...props}
@@ -312,10 +312,6 @@ export const Tasks: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</>
-				) : isPastCycle ? (
-					<Box className='task-help-text'>
-						<Typography className='helper-text'>{t('tasksNotPermitted')}</Typography>
-					</Box>
 				) : null}
 
 				<Box className='count-head'>
@@ -337,41 +333,35 @@ export const Tasks: React.FC<any> = (props) => {
 										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
 									}`}
 								>
-									<Box className={`task-text-field ${!isPastCycle && 'quick-hover'}`}>
-										{!isPastCycle && (
-											<Checkbox
-												className='task-checkbox'
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												aria-label='Task Checkbox'
-												checked={task.isCompleted}
-												disabled={!canEditOrModify() || task.isEditMode || task.disabled}
-												onChange={(e) => handleCompleteTask(e, task)}
-											/>
-										)}
+									<Box className={`task-text-field ${'quick-hover'}`}>
+										<Checkbox
+											className='task-checkbox'
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											aria-label='Task Checkbox'
+											checked={task.isCompleted}
+											disabled={!canEditOrModify() || task.isEditMode || task.disabled}
+											onChange={(e) => handleCompleteTask(e, task)}
+										/>
+
 										{!task.openEditMode && (
 											<Typography onClick={(e) => handleEditMode(e, index)}>{task.taskName}</Typography>
 										)}
 										{task.openEditMode && (
 											<>
-												{!isPastCycle ? (
-													<TextField
-														disabled={!canEditOrModify() || task.isCompleted}
-														onChange={(e) => handleTaskChange(e, index)}
-														value={task.taskName}
-														autoFocus
-														multiline
-														rows={2}
-														inputProps={{ maxLength: 150 }}
-														onBlur={(e) => handleBlurTask(e, index)}
-														onKeyDown={(e) => handleTaskOnEnter(e, task)}
-													/>
-												) : (
-													<Box>
-														<Typography>{task.taskName}</Typography>
-													</Box>
-												)}
-												{canEditOrModify() && !isPastCycle ? (
+												<TextField
+													disabled={!canEditOrModify() || task.isCompleted}
+													onChange={(e) => handleTaskChange(e, index)}
+													value={task.taskName}
+													autoFocus
+													multiline
+													rows={2}
+													inputProps={{ maxLength: 150 }}
+													onBlur={(e) => handleBlurTask(e, index)}
+													onKeyDown={(e) => handleTaskOnEnter(e, task)}
+												/>
+
+												{canEditOrModify() ? (
 													<Box className='task-edit-actions'>
 														<OKRButton
 															className='task-edit-cancel'
@@ -390,8 +380,6 @@ export const Tasks: React.FC<any> = (props) => {
 															}}
 														/>
 													</Box>
-												) : isPastCycle ? (
-													<></>
 												) : null}
 											</>
 										)}
@@ -410,14 +398,12 @@ export const Tasks: React.FC<any> = (props) => {
 										</Typography>
 									</Box>
 								</Box>
-								{canEditOrModify() && !task.disabled && !isPastCycle ? (
+								{canEditOrModify() && !task.disabled ? (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
 										icon={<DeleteIcon />}
 									/>
-								) : isPastCycle ? (
-									<></>
 								) : null}
 							</ListItem>
 						))}

@@ -186,7 +186,6 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 										<ListItem className='task-col1'>
 											<Box className='task-name-box'>
 												<Checkbox
-													disabled={!item.isEditEnable}
 													className='task-checkbox'
 													icon={<BorderCheckboxIcon />}
 													checkedIcon={<CheckedIcon />}
@@ -195,18 +194,18 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 													onChange={(e: any) => handleCompleteTask(e, item)}
 												/>
 												<Box
-													className={`task-name ${item.isEditMode && item.isEditEnable ? 'edit-mode-on' : ''}`}
+													className={`task-name ${item.isEditMode ? 'edit-mode-on' : ''}`}
 													onClick={(event) => {
 														handleEditTaskOpen(event, index, formDetails?.tasksDetails);
 													}}
 												>
-													{item.isEditMode && item.isEditEnable ? (
+													{item.isEditMode ? (
 														<Box className='edit-task-field'>
 															<TextField
 																ref={(ref) => ref && ref.focus()}
 																rows={2}
 																multiline
-																disabled={!item.isEditEnable || item.isCompleted}
+																disabled={item.isCompleted}
 																value={item.taskName}
 																autoFocus
 																fullWidth
@@ -399,7 +398,6 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 										</ListItem>
 									</List>
 									<OKRButton
-										disabled={!item.isEditEnable}
 										handleClick={(e: any) => {
 											handleDeleteTask(e, item);
 										}}
