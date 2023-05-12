@@ -79,14 +79,14 @@ export const CreateComment = (props: any) => {
 		}
 	}, []);
 
-	const updateCount = async (itemId: any, add:boolean, updateColumn='') => {
+	const updateCount = async (itemId: any, add: boolean, updateColumn = '') => {
 		let counter = add ? 1 : -1;
-		console.log(itemId);
-		debugger;
+		// console.log(itemId);
+		// debugger;
 		let commentsListDataCopy = commentsListData.map((listData: any) => listData);
 		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.commentDetailsId);
 		if (index > -1) {
-			if(updateColumn === 'like') {
+			if (updateColumn === 'like') {
 				commentsListDataCopy[index].isLiked = add;
 				commentsListDataCopy[index].totalLikeCount += counter;
 			} else {
@@ -432,7 +432,6 @@ export const CreateComment = (props: any) => {
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
-										
 										{
 											<ListItem
 												aria-owns={open ? 'mouse-over-popover' : undefined}
@@ -515,8 +514,9 @@ export const CreateComment = (props: any) => {
 
 										<ListItem className={commentsData.totalReplies > 0 ? 'active' : ''}>
 											<ListItemText
-				
-												primary={`${commentsData.totalReplies} ${commentsData.totalReplies > 1 ? t('Replies') : t('reply')}`}
+												primary={`${commentsData.totalReplies} ${
+													commentsData.totalReplies > 1 ? t('Replies') : t('reply')
+												}`}
 												onClick={() => {
 													setReplyListId(commentsData);
 												}}
