@@ -60,7 +60,6 @@ export default function Feedback(props: any) {
 
 	// useEffect(() => {
 	// 	if (feedbackRedirectionDetails) {
-	// 		debugger;
 	// 		const { showPersonalFeedback, pfRedirection, feedbackData } = feedbackRedirectionDetails || {};
 	// 		if (pfRedirection && Boolean(showPersonalFeedback)) {
 	// 			if (showPersonalFeedback === 'give') {
