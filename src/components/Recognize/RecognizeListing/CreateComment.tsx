@@ -10,6 +10,7 @@ import {
 	Switch,
 	Typography,
 	ListItemIcon,
+	Tooltip,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,6 +22,7 @@ import { getTime, getUserDetails, getUserName } from '../../../config/utils';
 import {
 	deleteCommentsPost,
 	getCommentsList,
+	getLikesList,
 	likeRecognization,
 	saveCommentsPost,
 	saveRecognizePost,
@@ -56,6 +58,9 @@ export const CreateComment = (props: any) => {
 		totalPages: 1,
 		totalRecords: 0,
 	});
+	const [likeData, setLikeData] = useState<any[]>([]);
+	const [likedId, setLikedId] = useState<number>(0);
+
 	const loggedInUserDetail = getUserDetails();
 	const [replyCommentId, setReplyCommentId] = useState<number>(0);
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
@@ -66,10 +71,6 @@ export const CreateComment = (props: any) => {
 	});
 	let userDetail = getUserDetails();
 
-	const handleClose = () => {
-		setOpen(false);
-		setAnchorEl(null);
-	};
 	useEffect(() => {
 		if (props.savedId > 0) {
 			getComments(1, 99999);
@@ -78,6 +79,22 @@ export const CreateComment = (props: any) => {
 		}
 	}, []);
 
+	const updateCount = async (itemId: any, add:boolean, updateColumn='') => {
+		let counter = add ? 1 : -1;
+		console.log(itemId);
+		debugger;
+		let commentsListDataCopy = commentsListData.map((listData: any) => listData);
+		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.commentDetailsId);
+		if (index > -1) {
+			if(updateColumn === 'like') {
+				commentsListDataCopy[index].isLiked = add;
+				commentsListDataCopy[index].totalLikeCount += counter;
+			} else {
+				commentsListDataCopy[index].totalReplies += counter;
+			}
+		}
+		setCommentsListData(commentsListDataCopy);
+	};
 	const getComments = async (pageIndex = 1, pageSize = 10) => {
 		setEditEditId(0);
 		const response: any = await dispatch(
@@ -179,6 +196,30 @@ export const CreateComment = (props: any) => {
 				autoHideDuration: 5000,
 			});
 		}
+	};
+	const handleOpen = async (event: any, item: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+		let data = `moduleDetailsId=${item.commentDetailsId}&moduleId=3`;
+		const response: any = await dispatch(getLikesList(data));
+		if (Boolean(response) && response.data.status === 200) {
+			setLikeData(response.data.entity.recognitionLikeResponses);
+			setLikedId(item.commentDetailsId);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+		setLikeData([]);
+		setLikedId(0);
+	};
+	const handleCloseMenu = () => {
+		setAnchorEl(null);
 	};
 	return (
 		<>
@@ -391,15 +432,91 @@ export const CreateComment = (props: any) => {
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
-										<ListItem className={commentsData.totalLikes > 0 ? 'active' : ''}>
-											<ListItemText
-												primary={`${commentsData.totalLikes ? commentsData.totalLikes : 0} ${t('likedLevel')}`}
-											/>
-										</ListItem>
+										
+										{
+											<ListItem
+												aria-owns={open ? 'mouse-over-popover' : undefined}
+												aria-haspopup='true'
+												onMouseEnter={(e: any) => {
+													commentsData.totalLikes > 0 && handleOpen(e, commentsData);
+												}}
+												onMouseLeave={handleClose}
+												className={commentsData.totalLikes > 0 ? 'active' : ''}
+											>
+												<ListItemText
+													className={commentsData.totalLikes > 0 ? 'like-popup' : ''}
+													primary={`${commentsData.totalLikes} ${
+														commentsData.totalLikes > 1 ? t('likedLevel') : t('likeLevel')
+													}`}
+												/>
+												{open && commentsData.commentDetailsId === likedId && (
+													<Box>
+														<PopperMenu
+															{...props}
+															children={
+																<>
+																	{likeData.length > 0 &&
+																		likeData.map((likeList: any) => {
+																			return (
+																				<ListItem>
+																					<Box className='user-info'>
+																						<Box className='user-img'>
+																							{likeList?.imagePath ? (
+																								<Avatar src={likeList?.imagePath} />
+																							) : (
+																								<Avatar>
+																									{getUserName({
+																										fullName: '',
+																										firstName: likeList?.firstName,
+																										lastName: likeList?.lastName,
+																									})}
+																								</Avatar>
+																							)}
+																						</Box>
+																						<Box className='user-info-details'>
+																							{likeList.fullName.length > 30 ? (
+																								<Tooltip title={likeList.fullName} arrow>
+																									<Typography variant='subtitle2'>
+																										{likeList.fullName.substring(0, 30)}
+																										...
+																									</Typography>
+																								</Tooltip>
+																							) : (
+																								<Typography>{likeList.fullName}</Typography>
+																							)}
 
-										<ListItem>
+																							{likeList.emailId.length > 28 ? (
+																								<Tooltip title={likeList.emailId} arrow>
+																									<Typography variant='subtitle2'>
+																										{likeList.emailId.substring(0, 28)}
+																										...
+																									</Typography>
+																								</Tooltip>
+																							) : (
+																								<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																							)}
+																						</Box>
+																					</Box>
+																				</ListItem>
+																			);
+																		})}
+																</>
+															}
+															popperClassName={'recog-liked-by-dropdown'}
+															anchorEl={anchorEl}
+															handleClose={handleClose}
+															popperPlacement={'bottom'}
+															open={open}
+														/>
+													</Box>
+												)}
+											</ListItem>
+										}
+
+										<ListItem className={commentsData.totalReplies > 0 ? 'active' : ''}>
 											<ListItemText
-												primary={`${commentsData.totalReplies ? commentsData.totalReplies : 0} ${t('Replies')}`}
+				
+												primary={`${commentsData.totalReplies} ${commentsData.totalReplies > 1 ? t('Replies') : t('reply')}`}
 												onClick={() => {
 													setReplyListId(commentsData);
 												}}
@@ -409,14 +526,15 @@ export const CreateComment = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='recog-replies-trail'>
-							<Box className='no-of-replies'>
-                                    <OKRButton className='no-of-replies-btn' icon={<ReplyArrow />} text={` ${t('Replies')}`} />
-                                </Box>
+								{/* <Box className='no-of-replies'>
+									<OKRButton className='no-of-replies-btn' icon={<ReplyArrow />} text={` ${t('Replies')}`} />
+								</Box> */}
 								{replyCommentId === commentsData.commentDetailsId ? (
 									<ReplyList
 										setReplyCommentId={setReplyCommentId}
 										commentDetailsId={commentsData.commentDetailsId}
-										commentsData={commentsData}
+										commentsData={commentsData.employeeId !== loggedInUserDetail.employeeId ? commentsData : null}
+										updateCount={updateCount}
 									/>
 								) : (
 									<></>
