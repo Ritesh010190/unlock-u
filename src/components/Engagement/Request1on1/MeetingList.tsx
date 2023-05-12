@@ -50,17 +50,6 @@ export const MeetingList = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const [anchorElMeeting, setAnchorElMeeting] = useState<any>(null);
-	const [openMeeting, setOpenMeeting] = useState<boolean>(false);
-
-	const handleOpen = (event: any) => {
-		setAnchorElMeeting(anchorElMeeting ? null : anchorEl || event.currentTarget);
-		setOpenMeeting(true);
-	};
-	const handleCloseMeeting = () => {
-		setOpenMeeting(false);
-		setAnchorElMeeting(null);
-	};
 	return oneOnOneList && oneOnOneList.length > 0 ? (
 		<Box className='meeting-listing'>
 			<Box className='okr-list-panel-head'>
@@ -193,17 +182,11 @@ export const MeetingList = (props: any) => {
 								{!item?.isLaunched ? (
 									<Box className='user-actions'>
 										<OKRButton
-											className='editIcon'
-											//text={t('launch')}
-											icon={<MissionVisionIcon />}
+											className='btn-link'
+											text={t('launch')}
+											icon={item?.meetingLink.length > 0 ? <LinkIcon /> : <MissionVisionIcon />}
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
-										/>
-										<OKRButton
-											className='editIcon'
-											//text={t('launch')}
-											icon={<MeetingLinkIcon />}
-											title={t('Join Via Link')}
 										/>
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
@@ -222,18 +205,6 @@ export const MeetingList = (props: any) => {
 														</ListItemAvatar>
 														<ListItemText primary={t('updateRequest')} />
 													</ListItem>
-													<ListItem className='copy-meeting-link'>
-														<ListItemAvatar>
-															<ContentCopyIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('copyMeetingLink')} secondary={t('copiedText')} />
-													</ListItem>
-													<ListItem onClick={(e: any) => handleOpen(e)}>
-														<ListItemAvatar>
-															<EditIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('editMeetingLink')} />
-													</ListItem>
 													<ListItem onClick={(e: any) => handleClickRequestOneOnOneDelete(e, item)}>
 														<ListItemAvatar>
 															<DeleteIcon />
@@ -243,48 +214,15 @@ export const MeetingList = (props: any) => {
 												</>
 											}
 										></PopperMenu>
-										<Popper
-											className={'role-description-popup meeting-edit-popup'}
-											open={openMeeting}
-											anchorEl={anchorElMeeting}
-											transition
-											placement={'bottom-start'}
-										>
-											<ClickAwayListener onClickAway={handleCloseMeeting}>
-												<Box className='textarea-link'>
-													<TextField
-														fullWidth
-														className='helperText-bottom'
-														placeholder={t('addMeetingLink')}
-														value={''}
-														name={`addMeetingLink`}
-														InputLabelProps={{
-															shrink: true,
-														}}
-														InputProps={{ 'aria-label': t('addMeetingLink'), disableUnderline: true }}
-													/>
-													<Box className='action-btn'>
-														<OKRButton icon={<CancelIcon />} className={'cancel-btn'} />
-														<OKRButton icon={<TickIcon />} className={'save-btn'} />
-													</Box>
-												</Box>
-											</ClickAwayListener>
-										</Popper>
 									</Box>
 								) : (
 									<Box className='user-actions'>
 										<OKRButton
-											className='editIcon'
-											//text={t('editLabel')}
-											icon={<EditTemplateIcon />}
+											className='btn-link'
+											text={t('editLabel')}
+											icon={item?.meetingLink.length > 0 ? <LinkIcon /> : <EditTemplateIcon />}
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
-										/>
-										<OKRButton
-											className='editIcon'
-											//text={t('launch')}
-											icon={<MeetingLinkIcon />}
-											title={t('Join Via Link')}
 										/>
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
