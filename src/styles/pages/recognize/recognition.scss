@@ -551,7 +551,12 @@
 										@include flex;
 										@include justify-content(space-between);
 										.recog-comment-btm-left {
+											@include flex;
+											@include align-items(center);
 											margin-left: 40px;
+											.like-filled-btn {
+												@include flex;
+											}
 											.MuiButton-root {
 												padding: 0;
 												margin: 0 10px;
@@ -592,6 +597,15 @@
 													width: auto;
 													padding: 0;
 													margin: 0 10px;
+													&.active {
+														cursor: pointer;
+														> .MuiListItemText-root {
+															> .MuiTypography-body1 {
+																color: $color-primary1;
+																cursor:pointer;
+															}
+														}
+													}
 													> .MuiListItemText-root {
 														> .MuiTypography-body1 {
 															font-size: $font-size-p-body2;
