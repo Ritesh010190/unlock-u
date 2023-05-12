@@ -1,34 +1,13 @@
 import React, { useState } from 'react';
-import {
-	Avatar,
-	Box,
-	ClickAwayListener,
-	InputAdornment,
-	List,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Popper,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { DeleteIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
-import {
-	ContentCopyIcon,
-	EditIcon,
-	EditTemplateIcon,
-	LinkIcon,
-	MeetingLinkIcon,
-	MissionVisionIcon,
-} from '../../../config/svg/CommonSvg';
+import { EditIcon, EditTemplateIcon, LinkIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
-import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 
 export const MeetingList = (props: any) => {
 	const {
