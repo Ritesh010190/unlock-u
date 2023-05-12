@@ -515,8 +515,8 @@ export const ReplyList = (props: any) => {
 				</Box>
 			)}
 			{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
-				<List className='load-more-ul' disablePadding>
-					<ListItem className='load-more'>
+				<Box className='load-more-area'>
+					<Box className='load-more'>
 						<OKRButton
 							handleClick={(e) => {
 								getReplies(pagingInfo.pageIndex + 1 || 1, 5);
@@ -524,16 +524,17 @@ export const ReplyList = (props: any) => {
 							className={`load-more-btn btn-small-text`}
 							text={t('viewMoreReply')}
 						/>
-					</ListItem>
-					<ListItem className='load-more'>
+					</Box>
+					<Box className='view-less'>
 						<OKRButton
 							handleClick={() => {
 								props.setReplyCommentId(0);
 							}}
-							text={'Hide Replies'}
+							className={`load-more-btn btn-small-text`}
+							text={t('hideReply')}
 						/>
-					</ListItem>
-				</List>
+					</Box>
+				</Box>
 			)}
 
 			{modalProps.open && (
