@@ -1181,6 +1181,7 @@
 				.participants-user-head {
 					@include flex;
 					@include justify-content(space-between);
+					@include align-items(center);
 					margin-bottom: 10px;
 					.owner-chip {
 						background: rgba($color-white, 0.5);
