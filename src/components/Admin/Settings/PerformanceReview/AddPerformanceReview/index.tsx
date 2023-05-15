@@ -188,7 +188,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	}, [performanceFormData]);
 
 	useEffect(() => {
-		const isPublish = checkIsPublishEnableOrNot();
+		const isPublish = true; //checkIsPublishEnableOrNot();
 		const onGoingRec =
 			performanceReviewList && performanceReviewList.length > 0
 				? performanceReviewList.find((item: any) => item.status === Enums.TWO)
@@ -584,34 +584,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		// if (statusType !== 1 && totalValueCount !== 100) {
 		// 	return false;
 		// }
-
-		if (
-			statusType !== 1 &&
-			competencyRatingSettingTabValue === 0 &&
-			selectedTemplateDetails.length !== performanceReviewRoleList?.entityList?.length
-		) {
-			setCompetencyRatingFormError({
-				error: t('competencyRatingFormErrorMsg'),
-				helperText: t('competencyRatingFormErrorMsg'),
-				type: 'ratingForm',
-			});
-			return false;
-		}
-
-		if (
-			statusType !== 1 &&
-			competencyRatingSettingTabValue === 1 &&
-			selectedCoreValueTemplateDetails.length !== performanceReviewCoreValueList?.entityList?.length
-		) {
-			setCompetencyRatingFormError({
-				error: t('competencyRatingFormErrorMsg'),
-				helperText: t('competencyRatingFormErrorMsg'),
-				type: 'ratingForm',
-			});
-			return false;
-		} else {
-			return true;
-		}
 	};
 	const validateAssessmentDuration = (statusType: number) => {
 		if (statusType !== 1 && !selfRatingDuration && performanceFormData?.isSelfRatingPercentage) {
@@ -640,6 +612,41 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				helperText: t('finalRatingDurationErrorMsg'),
 				type: 'finalRatingDate',
 			});
+			return false;
+		}
+		//  else {
+		// 	return true;
+		// }
+
+		if (
+			statusType !== 1 &&
+			competencyRatingSettingTabValue === 0 &&
+			selectedTemplateDetails.length !== performanceReviewRoleList?.entityList?.length
+		) {
+			setCompetencyRatingFormError({
+				error: t('competencyRatingFormErrorMsg'),
+				helperText: t('competencyRatingFormErrorMsg'),
+				type: 'ratingForm',
+			});
+			setTimeout(() => {
+				setCompetencyRatingFormError(staticErrorObj);
+			}, 5000);
+			return false;
+		}
+
+		if (
+			statusType !== 1 &&
+			competencyRatingSettingTabValue === 1 &&
+			selectedCoreValueTemplateDetails.length !== performanceReviewCoreValueList?.entityList?.length
+		) {
+			setCompetencyRatingFormError({
+				error: t('competencyRatingFormErrorMsg'),
+				helperText: t('competencyRatingFormErrorMsg'),
+				type: 'ratingForm',
+			});
+			setTimeout(() => {
+				setCompetencyRatingFormError(staticErrorObj);
+			}, 5000);
 			return false;
 		} else {
 			return true;
@@ -1022,7 +1029,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='perform-card perform-input-stream'>
 							<Box className='perform-card-head'>
 								<Box>
-									<Typography>{t('competencySettings')}</Typography>
+									<Typography>
+										<>
+											{t('competencySettings')}
+											<span>*</span>
+										</>
+									</Typography>
 									<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
 								</Box>
 

@@ -191,6 +191,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
+						<span>*</span>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -297,6 +298,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
+						<span>*</span>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -404,6 +406,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
+						<span>*</span>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -504,6 +507,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
+						<span>*</span>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}

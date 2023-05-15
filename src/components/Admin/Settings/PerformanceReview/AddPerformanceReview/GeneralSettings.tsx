@@ -151,6 +151,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							<FormLabel id='set-a-duration' component='legend'>
 								<CalendarIcon />
 								{t('setaDuration')}
+								<span>*</span>
 							</FormLabel>
 							<ReactDateRangePicker
 								type={'ContributorList'}
@@ -192,6 +193,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							<FormLabel id='set-a-duration' component='legend'>
 								<CalendarIcon />
 								{t('completeBy')}
+								<span>*</span>
 							</FormLabel>
 							<ReactDateRangePicker
 								type={'ContributorList'}
