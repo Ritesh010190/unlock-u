@@ -36,6 +36,11 @@
 		h6 {
 			text-transform: initial !important;
 		}
+		.form-label-required {
+			sup {
+				margin-left: 2px;
+			}
+		}
 	}
 	.col-full {
 		width: 100%;
@@ -133,6 +138,9 @@
 			height: 14px;
 			margin-right: 5px;
 			vertical-align: middle;
+		}
+		sup {
+			margin-left: 2px;
 		}
 	}
 	.field-col-2 {
