@@ -46,6 +46,7 @@ import { ReplyList } from '../ReplyListing/ReplyList';
 export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [postText, setPostText] = React.useState<any>('');
@@ -79,14 +80,12 @@ export const CreateComment = (props: any) => {
 		}
 	}, []);
 
-	const updateCount = async (itemId: any, add:boolean, updateColumn='') => {
+	const updateCount = async (itemId: any, add: boolean, updateColumn = '') => {
 		let counter = add ? 1 : -1;
-		console.log(itemId);
-		debugger;
 		let commentsListDataCopy = commentsListData.map((listData: any) => listData);
 		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.commentDetailsId);
 		if (index > -1) {
-			if(updateColumn === 'like') {
+			if (updateColumn === 'like') {
 				commentsListDataCopy[index].isLiked = add;
 				commentsListDataCopy[index].totalLikeCount += counter;
 			} else {
@@ -172,6 +171,7 @@ export const CreateComment = (props: any) => {
 	const setReplyListId = async (data: any) => {
 		if (replyCommentId !== 0 && replyCommentId === data.commentDetailsId) {
 			setReplyCommentId(0);
+			setShowReplyBox(false);
 		} else {
 			setReplyCommentId(data.commentDetailsId);
 		}
@@ -378,19 +378,6 @@ export const CreateComment = (props: any) => {
 									{!commentsData.isLiked ? (
 										<OKRButton
 											className='like-btn'
-											icon={
-												<>
-													{likeAnimation === commentsData.commentDetailsId && (
-														<AnimatedIcon
-															className='like-animation-img'
-															width='60'
-															type='image/svg+xml'
-															alt='No user'
-															imagePath={LikeImg}
-														/>
-													)}
-												</>
-											}
 											handleClick={() => {
 												likeCommentList(commentsData, true);
 											}}
@@ -426,13 +413,13 @@ export const CreateComment = (props: any) => {
 										className='reply-btn'
 										text={t('reply')}
 										handleClick={() => {
-											setReplyListId(commentsData);
+											setShowReplyBox(true);
+											setReplyCommentId(commentsData.commentDetailsId);
 										}}
 									/>
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
-										
 										{
 											<ListItem
 												aria-owns={open ? 'mouse-over-popover' : undefined}
@@ -515,8 +502,9 @@ export const CreateComment = (props: any) => {
 
 										<ListItem className={commentsData.totalReplies > 0 ? 'active' : ''}>
 											<ListItemText
-				
-												primary={`${commentsData.totalReplies} ${commentsData.totalReplies > 1 ? t('Replies') : t('reply')}`}
+												primary={`${commentsData.totalReplies} ${
+													commentsData.totalReplies > 1 ? t('Replies') : t('reply')
+												}`}
 												onClick={() => {
 													setReplyListId(commentsData);
 												}}
@@ -535,6 +523,8 @@ export const CreateComment = (props: any) => {
 										commentDetailsId={commentsData.commentDetailsId}
 										commentsData={commentsData.employeeId !== loggedInUserDetail.employeeId ? commentsData : null}
 										updateCount={updateCount}
+										showReplyBox={showReplyBox}
+										setShowReplyBox={setShowReplyBox}
 									/>
 								) : (
 									<></>

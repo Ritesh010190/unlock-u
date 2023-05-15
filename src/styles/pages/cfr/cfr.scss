@@ -702,6 +702,111 @@
 				@include flex;
 				@include align-items(flex-start);
 			}
+			.cfr-reply-list-info {
+				margin-top: 15px;
+				padding-left: 40px;
+				@include flex;
+				@include flex-direction(column);
+				.cfr-reply-list-content {
+					@include flex;
+					@include justify-content(space-between);
+					.MuiAvatar-root {
+						margin-top: 5px;
+					}
+				}
+				.cfr-add-post-action {
+					margin-top: 15px;
+					@include flex;
+					@include justify-content(flex-end);
+				}
+				.cfr-reply-action {
+					margin: 5px 0 15px;
+					@include flex;
+					@include justify-content(space-between);
+					.cfr-reply-btm-left {
+						@include flex;
+						@include align-items(center);
+						margin-left: 10px;
+						.like-filled-btn {
+							@include flex;
+						}
+						.MuiButton-root {
+							padding: 0;
+							margin: 0 10px;
+							position: relative;
+							font-size: $font-size-h6;
+							color: $color-primary1;
+							font-weight: $font-weight-bold;
+							border: 1.4px solid transparent;
+							background: transparent;
+							&.like-btn {
+								.like-animation-img {
+									position: absolute;
+									bottom: -5px;
+									left: -30px;
+								}
+								&:after {
+									margin-right: -12px;
+									position: absolute;
+									right: 0;
+									content: '';
+									width: 3px;
+									height: 3px;
+									background: rgba($color-secondary1, 0.5);
+									border-radius: 100%;
+								}
+							}
+							&:hover {
+								background: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+					}
+					.cfr-reply-btm-right {
+						> .MuiList-root {
+							@include flex;
+							> .MuiListItem-root {
+								width: auto;
+								padding: 0;
+								margin: 0 10px;
+								&.active {
+									cursor: pointer;
+									> .MuiListItemText-root {
+										> .MuiTypography-body1 {
+											color: $color-primary1;
+											cursor: pointer;
+										}
+									}
+								}
+								> .MuiListItemText-root {
+									> .MuiTypography-body1 {
+										font-size: $font-size-p-body2;
+										color: $color-secondary1;
+									}
+								}
+								&:after {
+									margin-right: -12px;
+									position: absolute;
+									right: 0;
+									content: '';
+									width: 3px;
+									height: 3px;
+									background: rgba($color-secondary1, 0.5);
+									border-radius: 100%;
+								}
+								&:last-child {
+									margin: 0 0 0 10px;
+									&:after {
+										display: none;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
 			.comment-section {
 				width: 100%;
 				.like-btn,

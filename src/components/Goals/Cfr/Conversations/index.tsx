@@ -25,6 +25,9 @@ import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../Common/Dialog';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { CreateComment } from '../../../Recognize/RecognizeListing/CreateComment';
+import CkEditor from '../../../Common/CkEditor/CkEditor';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import LikeImg from '../../../../images/Like.svg';
 
 export const Conversations: React.FC<any> = (props) => {
 	const {
@@ -486,7 +489,156 @@ export const Conversations: React.FC<any> = (props) => {
 													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('reply')} />
 												</Box>
 											</Box>
-											<CreateComment />
+											<Box className='cfr-reply-list-info'>
+												<Box className='cfr-reply-list-content'>
+													{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+															src={loggedInUserDetail.imagePath}
+														/>
+													) : (
+														<Avatar className='avatar-default'>
+															{getUserName({
+																firstName: loggedInUserDetail.firstName,
+																lastName: loggedInUserDetail.lastName,
+																fullName: loggedInUserDetail.fullname,
+															})}
+														</Avatar>
+													)}
+
+													<Box className='comment-section'>
+														<CkEditor {...props} enableTagging={true} focusOnLoad={true} placeholder={''} />
+													</Box>
+												</Box>
+												<Box className='cfr-add-post-action'>
+													<OKRButton className='btn-primary' text={'Post'} />
+												</Box>
+											</Box>
+											<Box className='cfr-reply-list-info'>
+												<Box className='cfr-reply-list-content'>
+													{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+															src={loggedInUserDetail.imagePath}
+														/>
+													) : (
+														<Avatar className='avatar-default'>
+															{getUserName({
+																firstName: loggedInUserDetail.firstName,
+																lastName: loggedInUserDetail.lastName,
+																fullName: loggedInUserDetail.fullname,
+															})}
+														</Avatar>
+													)}
+													<Box className='comment-section'>
+														<Box className='cfr-list-inner'>
+															<Box className='cfr-list-content'>
+																<Typography className='author-name'>{item.fullName}</Typography>
+																<Box className='timestamp'>
+																	<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
+																	{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+																</Box>
+																<Box className='collapse-content'>
+																	{editedConversation.conversationId &&
+																	item.conversationId === editedConversation.conversationId &&
+																	conversationAction !== 'delete' ? (
+																		<EditConversations
+																			{...props}
+																			canEditOrModify={canEditOrModify}
+																			createConversation={createConversation}
+																			description={item.description}
+																			editedConversation={editedConversation}
+																			setEditedConversation={setEditedConversation}
+																			isTaskEdited={isTaskEdited}
+																			setIsTaskEdited={setIsTaskEdited}
+																			setShowDialog={setShowDialog}
+																		/>
+																	) : (
+																		<ReadMore {...props} text={item.description} isHtmlContent={true} />
+																	)}
+																</Box>
+															</Box>
+														</Box>
+														<Box className='cfr-reply-action'>
+															<Box className='cfr-reply-btm-left'>
+																<OKRButton className='like-btn' text={t('likeLevel')} />
+																<Box className='like-filled-btn'>
+																	<OKRButton
+																		className='like-btn'
+																		icon={
+																			<AnimatedIcon
+																				className='like-animation-img'
+																				width='60'
+																				type='image/svg+xml'
+																				alt='No user'
+																				imagePath={LikeImg}
+																			/>
+																		}
+																		text={t('likedLevel1')}
+																	/>
+																</Box>
+																<OKRButton className='reply-btn' text={t('reply')} />
+															</Box>
+															<Box className='cfr-reply-btm-right'>
+																<List disablePadding>
+																	{
+																		<ListItem aria-owns={open ? 'mouse-over-popover' : undefined} aria-haspopup='true'>
+																			<ListItemText primary={`5 ${t('likedLevel')}`} />
+																			{open && (
+																				// && replyData.commentDetailsId === likedId && (
+																				<Box>
+																					<PopperMenu
+																						{...props}
+																						children={
+																							<>
+																								<ListItem>
+																									<Box className='user-info'>
+																										<Box className='user-img'>
+																											<Avatar />
+																										</Box>
+																										<Box className='user-info-details'>
+																											<Typography>Aashish Juyal</Typography>
+
+																											<Typography variant='subtitle2'>
+																												aashish.juyal@unlockokr.com
+																											</Typography>
+																										</Box>
+																									</Box>
+																								</ListItem>
+																								<ListItem>
+																									<Box className='user-info'>
+																										<Box className='user-img'>
+																											<Avatar />
+																										</Box>
+																										<Box className='user-info-details'>
+																											<Typography>Navin Pratap Sengar</Typography>
+
+																											<Typography variant='subtitle2'>
+																												navin.sengar@unlockokr.com
+																											</Typography>
+																										</Box>
+																									</Box>
+																								</ListItem>
+																							</>
+																						}
+																						popperClassName={'recog-liked-by-dropdown'}
+																						anchorEl={anchorEl}
+																						handleClose={handleClose}
+																						popperPlacement={'bottom'}
+																						open={open}
+																					/>
+																				</Box>
+																			)}
+																		</ListItem>
+																	}
+																</List>
+															</Box>
+														</Box>
+													</Box>
+												</Box>
+											</Box>
 										</ListItem>
 									))}
 								</List>
