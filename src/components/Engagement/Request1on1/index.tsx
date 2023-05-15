@@ -15,7 +15,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { OKRButton } from '../../Common/OKRButton';
-import { AddIconSvg, SearchIcon, DraftIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, SearchIcon, DraftIcon, MissionVisionIcon, MOMIcon } from '../../../config/svg/CommonSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { FilterBox } from './FilterBox';
@@ -65,6 +65,8 @@ import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { globalSearchAPIWithTeam } from '../../../action/search';
 import moment from 'moment';
 import { isOneOnOneRefresh } from '../../../action/signalR';
+import { MomDrawer } from './MomDrawer';
+import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged, tabSelected } = props;
@@ -128,6 +130,8 @@ export const Request1on1 = (props: any) => {
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+
+	const [momDrawer, setMomDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
@@ -1199,6 +1203,14 @@ export const Request1on1 = (props: any) => {
 		});
 	};
 	/** Task Related Methods End */
+	/**mom drawer  */
+	const handleClickMom = (event: any) => {
+		setMomDrawer(true);
+	};
+	const handleMomDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		setMomDrawer(false);
+	};
 
 	return (
 		<>
@@ -1298,18 +1310,31 @@ export const Request1on1 = (props: any) => {
 							)}
 						</>
 					)}
-					<div ref={ref1}>
-						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+					<Box className='request-sub-head-right'>
+						{openLaunchForm && openLaunchForm?.open ? (
 							<OKRButton
-								handleClick={handleClickRequestOneOnOneCreate}
-								icon={<AddIconSvg />}
-								className={'add-btn'}
-								title={t('requestOnetoOneText')}
+								icon={<MOMIcon />}
+								tooltipClassName={'tooltip-layout4'}
+								className={'btn-circle-white'}
+								title={t('momBtnTooltip')}
+								handleClick={handleClickMom}
 							/>
 						) : (
 							<></>
 						)}
-					</div>
+						<div ref={ref1}>
+							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+								<OKRButton
+									handleClick={handleClickRequestOneOnOneCreate}
+									icon={<AddIconSvg />}
+									className={'add-btn'}
+									title={t('requestOnetoOneText')}
+								/>
+							) : (
+								<></>
+							)}
+						</div>
+					</Box>
 				</Box>
 				{openLaunchForm && openLaunchForm?.open ? (
 					<div ref={ref}>
@@ -1616,6 +1641,29 @@ export const Request1on1 = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{momDrawer && (
+				<MainDrawer
+					open={momDrawer}
+					drawerClassName={`main-drawer-panel main-drawer-no-footer`}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('Minutes of Meetings')}
+					loader={loader}
+					children={
+						<Box className='drawer-inner-content'>
+							<MomDrawer {...props} />
+							
+						</Box>
+					}
+					isFooterVisible={false}
+					rightCloseBtn={true}
+					isSaveButtonVisible={true}
+					isSaveButtonDisabled={loader}
+					handleDrawerClose={(event: any) => handleMomDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleMomDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleMomDrawerClose(event, 'cancel')}
+					handleDraftButtonClick={(event: any) => handleMomDrawerClose(event, 'launch')}
 				/>
 			)}
 		</>

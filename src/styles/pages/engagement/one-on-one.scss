@@ -79,6 +79,13 @@
 			}
 		}
 	}
+	.request-sub-head-right {
+		@include flex;
+		.btn-circle-white {
+			margin-right: 10px;
+			margin-top: 5px;
+		}
+	}
 }
 .request-filter-box {
 	@include flex;
@@ -219,7 +226,7 @@
 				font-size: $font-size-h6;
 				line-height: $line-height5;
 				font-weight: $font-weight-bold;
-				min-width: 58px;
+				min-width: 45px;
 				@include flex;
 				@include align-items(center);
 				@include justify-content(flex-start);
@@ -1029,4 +1036,250 @@
 }
 .disabled-label {
 	opacity: 0.7 !important;
+}
+
+/**mom drawer panel css start here**/
+.drawer-mom-meeting-panel {
+	.search-no-record-global {
+		padding-top: 50px;
+	}
+	.scroll-to-top {
+		width: 40px;
+		height: 40px;
+		background: $color-primary1;
+		@include border-radius(50%);
+		position: fixed;
+		right: 10px;
+		bottom: 5px;
+		font-size: $font-size-subtitle2;
+		font-weight: bold;
+		text-transform: uppercase !important;
+		color: $color-white !important;
+		&:hover {
+			background: $color-primary1;
+		}
+		svg {
+			path {
+				fill: $color-white;
+			}
+		}
+		.MuiButton-label {
+			@include flex;
+			@include flex-direction(column);
+		}
+		.icon {
+			margin-bottom: 2px;
+		}
+	}
+	.mom-head {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.user-search {
+			margin-left: 15px;
+			.MuiInputBase-root {
+				border-color: rgba($color-input-field, 0.5);
+				background: $color-white;
+				max-width: 150px;
+				min-width: 150px;
+				&.Mui-focused {
+					border-color: $color-primary1;
+				}
+				.MuiInputBase-input {
+					padding: 5px 0;
+				}
+			}
+		}
+
+		.range-selector-calender {
+			margin: 0;
+			position: relative;
+			display: flex;
+			align-items: center;
+			.form-control {
+				width: 195px;
+				cursor: pointer;
+				height: 30px;
+				padding: 0 10px 0 28px;
+				font-size: $font-size-h6;
+				font-weight: $font-weight-bold;
+				border: 1.4px solid rgba($color-border-tile, 1);
+				@include border-radius(30px);
+				background-color: rgba($color-bg-form, 1);
+				background-image: url(../../../images/calendarSmall.svg);
+				background-repeat: no-repeat;
+				background-position: 10px center;
+				background-size: 14px;
+			}
+		}
+
+		.mom-head-right {
+			@include flex;
+			@include align-items(center);
+		}
+	}
+	.mom-meeting-list {
+		padding: 30px 0 0;
+		.mom-meeting-list-row {
+			margin-bottom: 10px;
+			.mom-meeting-list-head {
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(0.375em);
+				position: relative;
+				background-color: $color-white;
+				@include border-radius(0.375em);
+				transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+				transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+				transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+
+				&.expand-head {
+					.mom-meeting-list-head-inner {
+						@include box-shadow(2px 0 20px rgba(41, 41, 41, 0.12));
+					}
+				}
+			}
+			.mom-meeting-list-head-inner {
+				position: relative;
+				padding: 12px 40px;
+				cursor: pointer;
+
+				.rotating-arrow {
+					cursor: pointer;
+					position: absolute;
+					width: 22px;
+					height: 100%;
+					left: -1.4px;
+					top: 0px;
+					background: rgba($color-secondary2, 0.5);
+					opacity: 1;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(center);
+					@include transition(0.5s);
+					svg {
+						@include transition(0.5s);
+					}
+					&.expand {
+						svg {
+							@include transform(rotate(90deg));
+						}
+					}
+				}
+				.mom-meeting-title {
+					.MuiTypography-body1 {
+						margin-bottom: 8px;
+					}
+				}
+			}
+			.meeting-participant-info {
+				padding-top: 30px;
+				padding-bottom: 20px;
+				border-bottom: 1.4px solid $color-border-tile;
+				&:last-child {
+					border-bottom: 0px;
+				}
+				.participants-user-head {
+					@include flex;
+					@include justify-content(space-between);
+					margin-bottom: 10px;
+					.owner-chip {
+						background: rgba($color-white, 0.5);
+						@include border-radius(100px);
+						color: $color-secondary1 !important;
+						text-transform: uppercase;
+						margin: 0 10px 0 5px;
+					}
+				}
+				.participants-private-head {
+					@include flex;
+					@include justify-content(space-between);
+					padding: 30px 0 10px;
+				}
+				.participants-user-notes,
+				.participants-private-notes {
+					max-height: 107px;
+					overflow: auto;
+					@include custom-scrollbar;
+				}
+				.participants-task-section {
+					padding-top: 30px;
+					.task-count-head {
+						padding-bottom: 6px;
+					}
+					.task-row {
+						padding: 15px 0;
+						@include flex;
+						position: relative;
+						&:hover {
+							background: $color-hover;
+						}
+						&:last-child {
+							&::after {
+								display: none;
+							}
+						}
+						&::after {
+							content: '';
+							background: #cee3ff;
+							width: calc(100% - 35px);
+							height: 1px;
+							position: absolute;
+							bottom: 0;
+							left: 35px;
+						}
+						.col-1 {
+							width: calc(100% - 96px);
+							padding-right: 55px;
+						}
+						.col-2 {
+							width: 62px;
+							padding-right: 32px;
+						}
+						.col-3 {
+							width: 34px;
+							padding-right: 10px;
+						}
+						.task-title {
+							@include flex;
+							@include align-items(flex-start);
+							.MuiTypography-subtitle1 {
+								padding-top: 6px;
+								font-weight: normal;
+								color: $color-primary2;
+							}
+							.MuiCheckbox-root {
+								.MuiTouchRipple-root {
+									display: none;
+								}
+								&:hover {
+									background-color: initial !important;
+								}
+							}
+						}
+						.task-due-date {
+							margin-top: 14px;
+							margin-left: 35px;
+							.MuiTypography-h6 {
+								@include flex;
+								@include align-items(center);
+								svg {
+									width: 14px;
+									height: 14px;
+									margin-right: 5px;
+									path {
+										fill: $color-secondary1;
+									}
+								}
+							}
+						}
+						.task-copy {
+							.MuiFormControlLabel-root {
+								margin: 0px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }
