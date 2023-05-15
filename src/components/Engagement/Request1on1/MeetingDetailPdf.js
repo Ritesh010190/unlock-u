@@ -47,14 +47,18 @@ const html = `
 export function MeetingDetailPdf(props) {
 	const { data } = props;
 	const [noteDetail, setNoteDetail] = useState({});
+	const [privateNoteDetail, setPrivateNoteDetail] = useState({});
 	useEffect(() => {
-		getNotesAndTaskDetails();
+		getNoteskDetails();
 	}, []);
-	const getNotesAndTaskDetails = () => {
+	const getNoteskDetails = () => {
 		const notesEntityList = data?.requestedFromNotes || [];
 		const requestedFromNotes =
 			notesEntityList && notesEntityList.length > 0 ? notesEntityList.filter((item) => item.isPrivate === false) : [];
+		const requestedFromPrivateNotes =
+			notesEntityList && notesEntityList.length > 0 ? notesEntityList.filter((item) => item.isPrivate === true) : [];
 		setNoteDetail(requestedFromNotes);
+		setPrivateNoteDetail(requestedFromPrivateNotes);
 	};
 	console.log('hh', noteDetail);
 	return (
@@ -68,11 +72,11 @@ export function MeetingDetailPdf(props) {
 						<View style={styles.header_middle}>
 							<View style={styles.meeting_title}>
 								<Text style={styles.meeting_title_text}>Title</Text>
-								<Text style={styles.text1}>{data && data.oneToOneTitle}</Text>
+								<Text style={styles.text1}>{data?.oneToOneTitle}</Text>
 							</View>
 							<View style={styles.meeting_agenda}>
 								<Text style={styles.meeting_title_text}>Agenda</Text>
-								<Html stylesheet={styles}>{data && data.oneToOneRemark}</Html>
+								<Html stylesheet={styles}>{data?.oneToOneRemark}</Html>
 							</View>
 						</View>
 						<View style={styles.meeting_section}>
@@ -81,7 +85,7 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.profile_details}>
 										<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
 										<View style={styles.profile_info}>
-											<Text style={styles.user_name}>{data && data.requestedFromEmployee.employeeName}</Text>
+											<Text style={styles.user_name}>{data?.requestedFromEmployee.employeeName}</Text>
 										</View>
 									</View>
 								</View>
@@ -91,19 +95,21 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.meeting_notes}>
 										<Text style={styles.meeting_title_text}>Notes</Text>
 										<View style={styles.meeting_notes_inner}>
-											{data.requestedFromNotes.map((item, index) =>
-												item.isPrivate === false ? (
-													<Html stylesheet={styles}>{item.description}</Html>
-												) : (
-													<Html stylesheet={styles}>{'no'}</Html>
-												)
+											{noteDetail && noteDetail.length > 0 ? (
+												noteDetail.map((item, index) => <Html stylesheet={styles}>{item.description}</Html>)
+											) : (
+												<Text style={styles.not_found}>No tasks have been created yet</Text>
 											)}
 										</View>
 									</View>
 									<View style={styles.private_notes}>
 										<Text style={styles.meeting_title_text}>Private Notes</Text>
 										<View style={styles.meeting_notes_inner}>
-											<Html stylesheet={styles}>{html}</Html>
+											{privateNoteDetail && privateNoteDetail.length > 0 ? (
+												privateNoteDetail.map((item, index) => <Html stylesheet={styles}>{item.description}</Html>)
+											) : (
+												<Html stylesheet={styles}>{'No tasks have been created yet'}</Html>
+											)}
 										</View>
 									</View>
 								</View>
@@ -115,7 +121,7 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.profile_details}>
 										<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
 										<View style={styles.profile_info}>
-											<Text style={styles.user_name}>{data && data.requestedToEmployee.employeeName}</Text>
+											<Text style={styles.user_name}>{data?.requestedToEmployee.employeeName}</Text>
 										</View>
 									</View>
 								</View>

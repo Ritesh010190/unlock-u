@@ -168,6 +168,9 @@ export const styles = StyleSheet.create({
 		color: '#292929',
 		fontFamily: 'Roboto',
 	},
+	not_found: {
+		padding: 10,
+	},
 	meeting_private_notes: {
 		paddingTop: 20,
 		paddingBottom: 10,
