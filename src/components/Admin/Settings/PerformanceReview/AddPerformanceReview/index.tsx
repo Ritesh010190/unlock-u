@@ -550,15 +550,23 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 	const validateForm = (statusType: number) => {
+		let returnFlag: boolean = false;
 		if (!performanceFormData?.performanceReviewName) {
 			setPerformanceReviewError({
 				error: t('performanceReviewErrorMsg'),
 				helperText: t('performanceReviewErrorMsg'),
 				type: 'performanceReviewName',
 			});
+			moveScrollToBox('general_setting_scroll');
 
-			return false;
+			returnFlag = false;
 		}
 		// statusType !== 1 &&
 		if (!selectedDateRange) {
@@ -567,8 +575,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				helperText: t('cycleDurationErrorMsg'),
 				type: 'startDate',
 			});
+			moveScrollToBox('general_setting_scroll');
 
-			return false;
+			returnFlag = false;
 		}
 		// statusType !== 1 &&
 		if (!completeByDate) {
@@ -577,47 +586,60 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				helperText: t('completeByErrorMsg'),
 				type: 'reviewDate',
 			});
+			moveScrollToBox('general_setting_scroll');
 
-			return false;
+			returnFlag = false;
+		} else {
+			returnFlag = true;
 		}
 
+		return returnFlag;
 		// if (statusType !== 1 && totalValueCount !== 100) {
 		// 	return false;
 		// }
 	};
 	const validateAssessmentDuration = (statusType: number) => {
+		let returnFlag: boolean = false;
 		if (statusType !== 1 && !selfRatingDuration && performanceFormData?.isSelfRatingPercentage) {
 			setSelfRatingDurationError({
 				helperText: t('selfRatingDurationErrorMsg'),
 				type: 'selfAssessmentDate',
 			});
-			return false;
+			moveScrollToBox('performance_input_stream_scroll');
+
+			returnFlag = false;
 		}
 		if (statusType !== 1 && !managerRatingDuration) {
 			setManagerRatingDurationError({
 				helperText: t('managerRatingDurationErrorMsg'),
 				type: 'managerAssessmentDate',
 			});
-			return false;
+			returnFlag = false;
 		}
 		if (statusType !== 1 && !threeSixtyRatingDuration && performanceFormData?.isThreeSixtyEnabled) {
 			setThreeSixtyRatingDurationError({
 				helperText: t('threeSixtyRatingDurationErrorMsg'),
 				type: 'threeSixtyAssessmentDate',
 			});
-			return false;
+			moveScrollToBox('performance_input_stream_scroll');
+
+			returnFlag = false;
 		}
 		if (statusType !== 1 && !finalRatingDuration) {
 			setFinalRatingDurationError({
 				helperText: t('finalRatingDurationErrorMsg'),
 				type: 'finalRatingDate',
 			});
-			return false;
-		}
-		//  else {
-		// 	return true;
-		// }
+			moveScrollToBox('performance_input_stream_scroll');
 
+			returnFlag = false;
+		} else {
+			returnFlag = true;
+		}
+		return returnFlag;
+	};
+
+	const validateCompetencyRatingForm = (statusType: number) => {
 		if (
 			statusType !== 1 &&
 			competencyRatingSettingTabValue === 0 &&
@@ -631,6 +653,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setTimeout(() => {
 				setCompetencyRatingFormError(staticErrorObj);
 			}, 5000);
+			moveScrollToBox('competency_rating_form_scroll');
+
 			return false;
 		}
 
@@ -657,7 +681,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			validateForm(statusType) &&
 			totalValueCount === 100 &&
 			!isAssessmentVisibilitySettingSelected &&
-			validateAssessmentDuration(statusType)
+			validateAssessmentDuration(statusType) &&
+			validateCompetencyRatingForm(statusType)
 		) {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
@@ -864,6 +889,49 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const isGeneralSettingError = () => {
+		if (performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText) {
+			return true;
+		}
+		if (cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText) {
+			return true;
+		}
+		if (completeByError?.type === 'reviewDate' && completeByError?.helperText) {
+			return true;
+		}
+
+		return false;
+	};
+	const isPerformanceInputStreamError = () => {
+		if (selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText) {
+			return true;
+		}
+		if (managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText) {
+			return true;
+		}
+		if (
+			threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
+			threeSixtyRatingDurationError?.helperText
+		) {
+			return true;
+		}
+		if (finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText) {
+			return true;
+		}
+
+		return false;
+	};
+	const isCompetencyRatingFormError = () => {
+		if (
+			competencyRatingFormError &&
+			competencyRatingFormError?.type === 'ratingForm' &&
+			competencyRatingFormError?.helperText
+		) {
+			return true;
+		}
+		return false;
+	};
+
 	return (
 		<>
 			<div ref={refObject}>
@@ -917,6 +985,18 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setExcludedUseList={setExcludedUseList}
 								handleCompleteByDateChange={handleCompleteByDateChange}
 							/>
+							<Box id='general_setting_scroll'>
+								{isGeneralSettingError() ? (
+									<Typography>
+										<>
+											<span>*</span>
+											{t('generalSettingErrorMsg')}
+										</>
+									</Typography>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 						<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
 							<Box className='perform-card-head'>
@@ -951,6 +1031,18 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setThreeSixtyRatingDurationError={setThreeSixtyRatingDurationError}
 								setFinalRatingDurationError={setFinalRatingDurationError}
 							/>
+							<Box id='performance_input_stream_scroll'>
+								{isPerformanceInputStreamError() ? (
+									<Typography>
+										<>
+											<span>*</span>
+											{t('finalRatingDurationErrorMsg')}
+										</>
+									</Typography>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 						<Box className={`perform-card perform-input-stream perform-visibility`}>
 							<Box className='perform-card-head'>
@@ -1046,13 +1138,13 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									text={t('mngRatingForm')}
 								/>
 							</Box>
-							{competencyRatingFormError &&
+							{/* {competencyRatingFormError &&
 							competencyRatingFormError?.type === 'ratingForm' &&
 							competencyRatingFormError?.helperText ? (
 								<InformationMessage messageText={competencyRatingFormError?.helperText} icon={true} />
 							) : (
 								<></>
-							)}
+							)} */}
 							<CompetencyRatingSettings
 								{...props}
 								performanceFormData={performanceFormData}
@@ -1064,6 +1156,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								performanceReviewCoreValueError={performanceReviewCoreValueError}
 								competencyRatingFormError={competencyRatingFormError}
 							/>
+
+							<Box id='competency_rating_form_scroll'>
+								{isCompetencyRatingFormError() ? (
+									<Typography>
+										<>
+											<span>*</span>
+											{t('competencyRatingFormErrorMsg')}
+										</>
+									</Typography>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 						<Box className='add-perform-action'>
 							{type !== 'Edit' ? (
