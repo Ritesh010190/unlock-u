@@ -44,6 +44,7 @@ import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 import { ReplyList } from '../ReplyListing/ReplyList';
 
 export const CreateComment = (props: any) => {
+	const { setHighlightComment, highlightComment } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
@@ -71,10 +72,14 @@ export const CreateComment = (props: any) => {
 		data: {},
 	});
 	let userDetail = getUserDetails();
+	const [replyHighlight, setReplyHighlight] = useState(false);
+	const [savedId, setSavedId] = useState(0);
+
 
 	useEffect(() => {
-		if (props.savedId > 0) {
+		if (highlightComment) {
 			getComments(1, 99999);
+			setHighlightComment(false);
 		} else {
 			getComments();
 		}
@@ -118,10 +123,20 @@ export const CreateComment = (props: any) => {
 			let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
 			if (Boolean(recognitionCommentHighlight)) {
 				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
+				if (recognitionCommentHighlight.replyDetailsId) {
+					setReplyCommentId(recognitionCommentHighlight.commentDetailsId);
+					setReplyHighlight(true)
+				} else {
+					setSavedId(recognitionCommentHighlight.commentDetailsId);
+				}
 				const selectedEl = document.getElementById(`${'commentPost-' + recognitionCommentHighlight.commentDetailsId}`);
 				if (selectedEl) {
 					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 				}
+
+				setTimeout(() => {
+					setSavedId(0);
+				}, 7000);
 			}
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -308,7 +323,7 @@ export const CreateComment = (props: any) => {
 								<Box className='recog-post-box'>
 									<Box
 										className={`${
-											props.savedId === commentsData.commentDetailsId
+											savedId === commentsData.commentDetailsId
 												? 'recog-post-box-inner highlight'
 												: 'recog-post-box-inner'
 										}`}
@@ -400,7 +415,7 @@ export const CreateComment = (props: any) => {
 														)}
 													</>
 												}
-												text={t('likedLevel1')}
+												text={<span className='remove-img'>{t('likedLevel1')}</span>}
 												handleClick={() => {
 													likeCommentList(commentsData, false);
 													setLikeAnimation(0);
@@ -525,6 +540,8 @@ export const CreateComment = (props: any) => {
 										updateCount={updateCount}
 										showReplyBox={showReplyBox}
 										setShowReplyBox={setShowReplyBox}
+										replyHighlight={replyHighlight}
+										setReplyHighlight={setReplyHighlight}
 									/>
 								) : (
 									<></>
