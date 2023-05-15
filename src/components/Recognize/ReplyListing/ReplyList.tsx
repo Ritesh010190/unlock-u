@@ -15,7 +15,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
 
 export const ReplyList = (props: any) => {
-	const { commentsData, updateCount, showReplyBox, setShowReplyBox } = props;
+	const { commentsData, updateCount, showReplyBox, setShowReplyBox, setReplyHighlight, replyHighlight } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -43,12 +43,14 @@ export const ReplyList = (props: any) => {
 		data: {},
 	});
 	const [likeData, setLikeData] = useState<any[]>([]);
+	const [savedId, setSavedId] = useState(0);
 
 	let userDetail = getUserDetails();
 
 	useEffect(() => {
-		if (props.savedId > 0) {
+		if (replyHighlight) {
 			getReplies(1, 99999);
+			setReplyHighlight(false);
 		} else {
 			getReplies();
 		}
@@ -79,9 +81,11 @@ export const ReplyList = (props: any) => {
 
 			//comment highlight
 			let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
+			
 			if (Boolean(recognitionCommentHighlight)) {
 				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
-				const selectedEl = document.getElementById(`${'commentPost-' + recognitionCommentHighlight.commentDetailsId}`);
+				setSavedId(recognitionCommentHighlight.replyDetailsId);
+				const selectedEl = document.getElementById(`${'commentPost-' + recognitionCommentHighlight.replyDetailsId}`);
 				if (selectedEl) {
 					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 				}
@@ -91,6 +95,10 @@ export const ReplyList = (props: any) => {
 				scrollTo('create-reply-box');
 				setShowReplyBox(false);
 			}
+			
+			setTimeout(() => {
+				setSavedId(0);
+			}, 7000);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -253,7 +261,7 @@ export const ReplyList = (props: any) => {
 								<Box className='recog-post-box'>
 									<Box
 										className={`${
-											props.savedId === replyData.commentDetailsId
+											savedId === replyData.commentDetailsId
 												? 'recog-post-box-inner highlight'
 												: 'recog-post-box-inner'
 										}`}
@@ -342,7 +350,7 @@ export const ReplyList = (props: any) => {
 														)}
 													</>
 												}
-												text={t('likedLevel1')}
+												text={<span className='remove-img'>{t('likedLevel1')}</span>}
 												handleClick={() => {
 													likeReplyList(replyData, false);
 													setLikeAnimation(0);
