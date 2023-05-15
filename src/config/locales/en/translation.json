@@ -1559,11 +1559,12 @@
 	"createdDate":"Created date",
 	"dataSizeExceedsMsg":"The data size exceeds the compatible limit please try for lesser duration or contact support",
 	"generateOkrNote":"Note: You can always edit the Objectives and KRs added from here.",
-	"viewMoreReply":"View more replies",
 	"momBtnTooltip":"Previous minutes of the meetings",
 	"copyCurrentMeeting":"Copy to current meeting",
 	"removeCurrentMeeting":"Remove from current meeting",
 	"copyNotesClipboard":"Copy notes to clipboard",
 	"copyClipboard":"Copy to Clipboard",
-	"searchHighlightNotFound":"However, you may expand the date range for an exact match"
+	"searchHighlightNotFound":"However, you may expand the date range for an exact match",
+	"viewMoreReply":"View More Replies",
+	"hideReply":"Hide Replies"
 }

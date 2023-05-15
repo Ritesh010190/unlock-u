@@ -602,7 +602,7 @@
 														> .MuiListItemText-root {
 															> .MuiTypography-body1 {
 																color: $color-primary1;
-																cursor:pointer;
+																cursor: pointer;
 															}
 														}
 													}
@@ -671,6 +671,32 @@
 								@include justify-content(flex-end);
 							}
 						}
+					}
+				}
+				.load-more-area {
+					position: relative;
+					@include flex;
+					@include justify-content(space-between);
+					margin: 25px 0;
+					&:after {
+						position: absolute;
+						top: 13px;
+						content: '';
+						height: 1.4px;
+						width: 100%;
+						background: $color-hover;
+					}
+					.load-more,
+					.view-less {
+						position: relative;
+						z-index: 1;
+						background: $color-white;
+					}
+					.load-more {
+						padding-right: 10px;
+					}
+					.view-less {
+						padding-left: 10px;
 					}
 				}
 			}
