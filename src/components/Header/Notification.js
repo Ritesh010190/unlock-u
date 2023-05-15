@@ -414,8 +414,18 @@ export default function Notification(props) {
 					recognitionId: recognitionId,
 				})
 			);
-
-			if (itemArray.length > 1) {
+			if (itemArray.length > 2) {
+				let commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				let replyDetailsId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+				setLocalStorageItem(
+					'recognitionCommentHighlight',
+					JSON.stringify({
+						recognitionId: recognitionId,
+						commentDetailsId: commentDetailsId,
+						replyDetailsId: replyDetailsId,
+					})
+				);
+			} else if (itemArray.length > 1) {
 				let commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				setLocalStorageItem(
 					'recognitionCommentHighlight',

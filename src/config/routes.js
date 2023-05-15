@@ -274,6 +274,7 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'recognize') {
 			let recognitionId = 0;
 			let commentDetailsId = 0;
+			let replyDetailsId = 0;
 			if (urlItem.length > 0) {
 				recognitionId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 				setLocalStorageItem(
@@ -283,7 +284,18 @@ export default function AppRoutes(props) {
 					})
 				);
 
-				if (urlItem.length > 1) {
+				if (urlItem.length > 2) {
+					let commentDetailsId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					let replyDetailsId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					setLocalStorageItem(
+						'recognitionCommentHighlight',
+						JSON.stringify({
+							recognitionId: recognitionId,
+							commentDetailsId: commentDetailsId,
+							replyDetailsId: replyDetailsId,
+						})
+					);
+				} else if (urlItem.length > 1) {
 					commentDetailsId = urlItem[2] ? parseInt(urlItem[2]) : 0;
 					setLocalStorageItem(
 						'recognitionCommentHighlight',

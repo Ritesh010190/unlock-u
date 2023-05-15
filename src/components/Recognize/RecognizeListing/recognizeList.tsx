@@ -72,7 +72,7 @@ export const RecognizeList = (props: any) => {
 	const [savedId, setSavedId] = useState(0);
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
 	const [headLineListId, setHeadLineListId] = useState<number>(0);
-
+	const [highlightComment, setHighlightComment] = useState(false);
 	const {
 		recognizePostResponse,
 		recognizeBadgesMapping,
@@ -112,7 +112,7 @@ export const RecognizeList = (props: any) => {
 						recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
 						if (recognitionCommentHighlight.commentDetailsId > 0) {
 							setCommentRecognizationId(recognitionHighlight.recognitionId);
-							setSavedId(recognitionCommentHighlight.commentDetailsId);
+							setHighlightComment(true);
 						}
 					}
 				}
@@ -671,6 +671,8 @@ export const RecognizeList = (props: any) => {
 													getAllOrgRecognize={props.getAllOrgRecognize}
 													isMyPost={props.isMyPost}
 													savedId={savedId}
+													setHighlightComment={setHighlightComment}
+													highlightComment={highlightComment}
 												/>
 											)}
 										</Box>
