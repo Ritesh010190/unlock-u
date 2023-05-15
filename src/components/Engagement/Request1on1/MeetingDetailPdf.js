@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
@@ -46,6 +46,17 @@ const html = `
 		`;
 export function MeetingDetailPdf(props) {
 	const { data } = props;
+	const [noteDetail, setNoteDetail] = useState({});
+	useEffect(() => {
+		getNotesAndTaskDetails();
+	}, []);
+	const getNotesAndTaskDetails = () => {
+		const notesEntityList = data?.requestedFromNotes || [];
+		const requestedFromNotes =
+			notesEntityList && notesEntityList.length > 0 ? notesEntityList.filter((item) => item.isPrivate === false) : [];
+		setNoteDetail(requestedFromNotes);
+	};
+	console.log('hh', noteDetail);
 	return (
 		<Fragment>
 			<Document>
