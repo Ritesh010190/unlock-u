@@ -6,7 +6,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { useDispatch } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { getUserById, updatePage } from '../../../action/common';
-import { getUserName } from '../../../config/utils';
+import { getUserName, urlPatternValidation } from '../../../config/utils';
 import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
@@ -31,6 +31,8 @@ export const RequestOneOnOneForm = (props: any) => {
 		setOneToOneUserError,
 		staticTitleText,
 		userDetail,
+		oneToOneMeetingLinkError,
+		setOneToOneMeetingLinkError,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -50,6 +52,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				requestId: editableDetails?.oneToOneDetailId || 0,
 				oneToOneTitle: editableDetails?.title || '',
 				onetoOneRemark: editableDetails?.oneToOneRemark || null,
+				meetingLink: editableDetails?.meetingLink || '',
 				// selectedUser: [editableDetails],
 				// requestedTo: editableDetails?.employeeId || 0,
 			});
@@ -60,6 +63,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				onetoOneRemark: null,
 				selectedUser: [directEmpDetails],
 				requestedTo: directEmpDetails?.employeeId || 0,
+				meetingLink: '',
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,6 +130,18 @@ export const RequestOneOnOneForm = (props: any) => {
 			setIsFormEdited(true);
 		}
 		setFormData({ ...formData, onetoOneRemark: value });
+	};
+	const handleMeetingLinkChange = (event: any) => {
+		const { name, value } = event.target;
+		const isTrueVal = !value || urlPatternValidation(value);
+		setIsFormEdited(true);
+		setFormData({ ...formData, [name]: value });
+		isTrueVal &&
+			setOneToOneMeetingLinkError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
 	};
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -357,12 +373,23 @@ export const RequestOneOnOneForm = (props: any) => {
 									</>
 								}
 								placeholder={t('addMeetingLink')}
-								value={''}
-								name={`addMeetingLink`}
+								value={formData?.meetingLink || ''}
+								onChange={handleMeetingLinkChange}
+								name={'meetingLink'}
 								InputLabelProps={{
 									shrink: true,
 								}}
 								InputProps={{ 'aria-label': t('addMeetingLink'), disableUnderline: true }}
+								error={oneToOneMeetingLinkError?.error || false}
+								helperText={
+									(oneToOneMeetingLinkError?.error && (
+										<>
+											<ErrorIcon />
+											{oneToOneMeetingLinkError?.helperText || ''}
+										</>
+									)) ||
+									''
+								}
 							/>
 						</Box>
 						<Box className='drawer-input-field helperText-bottom'>

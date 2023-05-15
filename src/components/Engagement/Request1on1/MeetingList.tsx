@@ -155,7 +155,14 @@ export const MeetingList = (props: any) => {
 								</Tooltip>
 								{/* )} */}
 								{item?.meetingLink.length > 0 ? (
-									<OKRButton className='meeting-btn' icon={<MeetingLinkIcon />} title={t('meeting link')} />
+									<OKRButton
+										className='meeting-btn'
+										icon={<MeetingLinkIcon />}
+										handleClick={() => {
+											window.open(item?.meetingLink, '_blank');
+										}}
+										title={item?.meetingLink || ''}
+									/>
 								) : (
 									<></>
 								)}

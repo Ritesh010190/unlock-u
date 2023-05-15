@@ -1,35 +1,21 @@
-import React, { Fragment, useState, useEffect, useRef } from 'react';
-import {
-	Avatar,
-	Box,
-	ClickAwayListener,
-	Collapse,
-	FormLabel,
-	InputAdornment,
-	Popper,
-	TextField,
-	Typography,
-} from '@material-ui/core';
+import React, { Fragment, useState, useEffect } from 'react';
+import { Avatar, Box, Collapse, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
-import { AddIconSvg, DashIcon, DocumentIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
-import { formatOneOnOneRequestDate, getMonthDateYear, getUserName } from '../../../config/utils';
+import { formatOneOnOneRequestDate, getUserName, urlPatternValidation } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
-import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 import { OneOnOneTaskList } from './OneOnOneTaskList';
 import { Enums } from '../../../config/enums';
-import { createTaskForOneOnOne } from '../../../action/oneOnOneRequest';
 import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { ContentCopyIcon, EditIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
-import Link from '@material-ui/core/Link';
-import Tooltip from '@material-ui/core/Tooltip';
+import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -60,6 +46,8 @@ export const LaunchTemplate = (props: any) => {
 		taskName: '',
 		taskDueDate: null, // new Date(),
 	});
+	const [isMeetingLinkValid, setIsMeetingLinkValid] = useState<boolean>(false);
+	const [isMeetingLinkCopied, setIsMeetingLinkCopied] = useState<{ copied: boolean }>({ copied: false });
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [taskDueDateError, setTaskDueDateError] = useState<any>(staticErrorObj);
 	const [taskNameError, setTaskNameError] = useState<any>(staticErrorObj);
@@ -112,6 +100,10 @@ export const LaunchTemplate = (props: any) => {
 				...notesData,
 				otherNotes: otherNotes && otherNotes.length > 0 ? otherNotes.filter((item: any) => !item?.isPrivate) : [],
 			});
+			const isTrueVal = openLaunchForm?.details?.meetingLink
+				? urlPatternValidation(openLaunchForm?.details?.meetingLink)
+				: false;
+			setIsMeetingLinkValid(isTrueVal);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openLaunchForm]);
@@ -407,6 +399,28 @@ export const LaunchTemplate = (props: any) => {
 
 		return details;
 	};
+
+	const handleMeetingLinkChange = (e: any) => {
+		const { name, value } = e?.target || {};
+		const isTrueVal = value && urlPatternValidation(value);
+		setIsMeetingLinkValid(isTrueVal);
+		setFormDetails({ ...formDetails, [name]: value });
+	};
+	const handleCopyMeetingLinkClick = () => {
+		setIsMeetingLinkCopied({ copied: true });
+		navigator.clipboard.writeText(formDetails?.meetingLink || '');
+		setTimeout(() => {
+			setIsMeetingLinkCopied({ copied: false });
+		}, 10000);
+	};
+
+	const handleJoinMeetingLink = (e: any) => {
+		if (formDetails?.meetingLink) {
+			const isLinkValid = urlPatternValidation(formDetails?.meetingLink);
+			isLinkValid && window.open(formDetails?.meetingLink, '_blank');
+		}
+	};
+
 	return (
 		<>
 			<Box className='launch-template'>
@@ -455,29 +469,47 @@ export const LaunchTemplate = (props: any) => {
 								</Fragment>
 							}
 							placeholder={t('addMeetingLink')}
-							value={''}
-							name='addMeetingLink'
+							value={formDetails?.meetingLink || ''}
+							onChange={handleMeetingLinkChange}
+							name={'meetingLink'}
 							InputLabelProps={{
 								shrink: true,
 							}}
 							InputProps={{
 								endAdornment: (
 									<InputAdornment position='end'>
-										{
+										{isMeetingLinkValid ? (
 											<>
 												<Box className='action-btn'>
-													<OKRButton icon={<ContentCopyIcon />} className={'editIcon copy-btn'} title={t('copyLink')} />
-													<OKRButton text={'Join'} className={'btn-primary join-btn'} />
+													<OKRButton
+														icon={<ContentCopyIcon />}
+														className={'editIcon copy-btn'}
+														title={t('copyLink')}
+														handleClick={handleCopyMeetingLinkClick}
+														disabled={!isMeetingLinkValid}
+													/>
+													<OKRButton
+														text={'Join'}
+														className={'btn-primary join-btn'}
+														handleClick={handleJoinMeetingLink}
+														disabled={!isMeetingLinkValid}
+													/>
 												</Box>
 											</>
-										}
+										) : (
+											<></>
+										)}
 									</InputAdornment>
 								),
 							}}
 						/>
-						<Typography variant='body2' className='copied-text'>
-							{t('copiedText')}
-						</Typography>
+						{isMeetingLinkCopied && isMeetingLinkCopied.copied ? (
+							<Typography variant='body2' className='copied-text'>
+								{t('copiedText')}
+							</Typography>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
 				<Box className='launch-template-row '>
