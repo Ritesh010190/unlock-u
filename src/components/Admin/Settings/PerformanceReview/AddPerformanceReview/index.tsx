@@ -957,7 +957,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								</Typography>
 							</Box>
 						</Box>
-						<Box className='perform-card'>
+						<Box className='perform-card' id='general_setting_scroll'>
 							<Box className='perform-card-head'>
 								<Typography>{t('generalSettings')}</Typography>
 							</Box>
@@ -985,9 +985,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setExcludedUseList={setExcludedUseList}
 								handleCompleteByDateChange={handleCompleteByDateChange}
 							/>
-							<Box id='general_setting_scroll'>
+							<Box  className='setting-box-error'>
 								{isGeneralSettingError() ? (
-									<Typography>
+									<Typography variant='body2'>
 										<>
 											<span>*</span>
 											{t('generalSettingErrorMsg')}
@@ -998,7 +998,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								)}
 							</Box>
 						</Box>
-						<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
+						<Box
+							id='performance_input_stream_scroll'
+							className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}
+						>
 							<Box className='perform-card-head'>
 								<Typography>{t('performanceInputsStream')}</Typography>
 							</Box>
@@ -1031,9 +1034,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setThreeSixtyRatingDurationError={setThreeSixtyRatingDurationError}
 								setFinalRatingDurationError={setFinalRatingDurationError}
 							/>
-							<Box id='performance_input_stream_scroll'>
+							<Box className='setting-box-error'>
 								{isPerformanceInputStreamError() ? (
-									<Typography>
+									<Typography variant='body2'>
 										<>
 											<span>*</span>
 											{t('finalRatingDurationErrorMsg')}
@@ -1121,10 +1124,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='perform-card perform-input-stream'>
 							<Box className='perform-card-head'>
 								<Box>
-									<Typography>
+									<Typography className='form-label-required'>
 										<>
 											{t('competencySettings')}
-											<span>*</span>
+											<sup>*</sup>
 										</>
 									</Typography>
 									<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
@@ -1157,11 +1160,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								competencyRatingFormError={competencyRatingFormError}
 							/>
 
-							<Box id='competency_rating_form_scroll'>
+							<Box id='competency_rating_form_scroll' className='setting-box-error'>
 								{isCompetencyRatingFormError() ? (
-									<Typography>
+									<Typography variant='body2'>
 										<>
-											<span>*</span>
+											<sup>*</sup>
 											{t('competencyRatingFormErrorMsg')}
 										</>
 									</Typography>

@@ -183,7 +183,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
+				<Box
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
+				>
 					<FormLabel
 						id='set-a-duration'
 						component='legend'
@@ -191,7 +197,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
-						<span>*</span>
+						<sup>*</sup>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -290,7 +296,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
+				<Box
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
+				>
 					<FormLabel
 						id='set-a-duration'
 						component='legend'
@@ -298,7 +310,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
-						<span>*</span>
+						<sup>*</sup>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -398,7 +410,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
+				<Box
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
+						threeSixtyRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
+				>
 					<FormLabel
 						id='set-a-duration'
 						component='legend'
@@ -406,7 +425,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
-						<span>*</span>
+						<sup>*</sup>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -499,7 +518,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
+				<Box
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
+				>
 					<FormLabel
 						id='set-a-duration'
 						component='legend'
@@ -507,7 +532,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					>
 						<CalendarIcon />
 						{t('durationLevel')}
-						<span>*</span>
+						<sup>*</sup>
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}

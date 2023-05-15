@@ -152,11 +152,15 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					}`}
 				>
 					<Box className='field-col-2 helperText-bottom'>
-						<Box className='helperText-bottom'>
-							<FormLabel id='set-a-duration' component='legend'>
+						<Box
+							className={`helperText-bottom ${
+								cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? 'custom-error-field' : ''
+							}`}
+						>
+							<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
 								<CalendarIcon />
 								{t('setaDuration')}
-								<span>*</span>
+								<sup>*</sup>
 							</FormLabel>
 							<ReactDateRangePicker
 								type={'ContributorList'}
@@ -194,11 +198,15 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='field-col-2 '>
 						{/* key={`complete_by_date_${new Date().getTime()}`} */}
-						<Box className='helperText-bottom'>
-							<FormLabel id='set-a-duration' component='legend'>
+						<Box
+							className={`helperText-bottom ${
+								completeByError?.type === 'reviewDate' && completeByError?.helperText ? 'custom-error-field' : ''
+							}`}
+						>
+							<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
 								<CalendarIcon />
 								{t('completeBy')}
-								<span>*</span>
+								<sup>*</sup>
 							</FormLabel>
 							<ReactDateRangePicker
 								type={'ContributorList'}
