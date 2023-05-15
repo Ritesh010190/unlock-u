@@ -145,7 +145,7 @@ export const RecognizeList = (props: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
 		setLikedId(recognizeData.recognitionId);
-		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
+		let data = `moduleDetailsId=${recognizeData.recognitionId}&moduleId=2`;
 		const response: any = await dispatch(getLikesList(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setLikeData(response.data.entity.recognitionLikeResponses);

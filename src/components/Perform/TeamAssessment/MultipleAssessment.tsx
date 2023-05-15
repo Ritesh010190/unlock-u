@@ -328,7 +328,7 @@ export const MultipleAssessment = (props: any) => {
 	};
 
 	const handleSaveSubmitLater = () => {
-		console.log('handleSaveSubmitLater');
+		//console.log('handleSaveSubmitLater');
 	};
 
 	return (

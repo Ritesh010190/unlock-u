@@ -286,6 +286,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			};
 			setIncludedProgressUseList(updatedData);
 			setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
+			setIsProgressUsersEdited(false);
 		} else if (type === 'cancel') {
 			if (isProgressUsersEdited && openProgressUserDrawer?.type !== 'viewProgressVisibilitySpecificUsers') {
 				setShowDialog({
@@ -298,6 +299,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			} else {
 				setIncludedProgressUseList(includedProgressUseList);
 				setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
+				setIsProgressUsersEdited(false);
 			}
 		}
 	};
@@ -329,6 +331,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			};
 			setIncludedUseList(updatedData);
 			setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
+			setIsSoUsersEdited(false);
 		} else if (type === 'cancel') {
 			if (isSoUsersEdited && openUserDrawer?.type !== 'viewSoVisibilitySpecificUsers') {
 				setShowDialog({
@@ -341,18 +344,19 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			} else {
 				setIncludedUseList(includedUseList);
 				setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
+				setIsSoUsersEdited(false);
 			}
 		}
 	};
 	const handleProgressUserAvatarClick = (event: any) => {
 		const selectedUserDetails =
 			initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
-		setOpenProgressUserDrawer({ open: true, type: 'viewProgressVisibilitySpecificUsers', selectedUserDetails });
+		setOpenProgressUserDrawer({ open: true, type: 'progressVisibilitySpecificUsers', selectedUserDetails });
 	};
 	const handleUserAvatarClick = (event: any) => {
 		const selectedUserDetails =
 			initialSoSettings?.soVisibilityTypeId === Enums.THREE ? initialSoSettings?.soVisibilityUsers : [];
-		setOpenUserDrawer({ open: true, type: 'viewSoVisibilitySpecificUsers', selectedUserDetails });
+		setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
 	};
 	const handleSOProgressCheckDisabled = () => {
 		if (!initialSoSettings?.isSofeature) {
@@ -375,6 +379,8 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
 		} else {
 			setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
+			setIsSoUsersEdited(false);
+			setIsProgressUsersEdited(false);
 		}
 	};
 
