@@ -10,6 +10,7 @@ import {
 	Switch,
 	Typography,
 	ListItemIcon,
+	Tooltip,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,6 +22,7 @@ import { getTime, getUserDetails, getUserName } from '../../../config/utils';
 import {
 	deleteCommentsPost,
 	getCommentsList,
+	getLikesList,
 	likeRecognization,
 	saveCommentsPost,
 	saveRecognizePost,
@@ -41,16 +43,20 @@ import LikeImg from '../../../images/Like.svg';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
-	const {commentsData} = props;
+	const { commentsData, updateCount, showReplyBox, setShowReplyBox } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
+	const [apiLoading, setApiLoading] = useState<boolean>(false);
+
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [replyListData, setReplyListData] = useState<any[]>([]);
 	const [replyUser, setReplyUser] = useState<any>(commentsData);
+	const [likedId, setLikedId] = useState<number>(0);
+
 	const [pagingInfo, setPagingInfo] = useState<any>({
 		pageIndex: 1,
 		pageSize: 10,
@@ -64,12 +70,10 @@ export const ReplyList = (props: any) => {
 		open: false,
 		data: {},
 	});
+	const [likeData, setLikeData] = useState<any[]>([]);
+
 	let userDetail = getUserDetails();
 
-	const handleClose = () => {
-		setOpen(false);
-		setAnchorEl(null);
-	};
 	useEffect(() => {
 		if (props.savedId > 0) {
 			getReplies(1, 99999);
@@ -80,6 +84,7 @@ export const ReplyList = (props: any) => {
 
 	const getReplies = async (pageIndex = 1, pageSize = 5) => {
 		setEditEditId(0);
+		setApiLoading(true);
 		const response: any = await dispatch(
 			getCommentsList(
 				`moduleDetailsId=${props.commentDetailsId}&pageIndex=${pageIndex}&pageSize=${pageSize}&moduleId=2`
@@ -108,6 +113,11 @@ export const ReplyList = (props: any) => {
 				if (selectedEl) {
 					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 				}
+			}
+			setApiLoading(false);
+			if (showReplyBox) {
+				scrollTo('create-reply-box');
+				setShowReplyBox(false);
 			}
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -141,7 +151,8 @@ export const ReplyList = (props: any) => {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
+			updateCount(props.commentDetailsId, false, 'comment');
+			//props.getAllOrgRecognize(1, 10, props.isMyPost);
 			getReplies();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -173,6 +184,43 @@ export const ReplyList = (props: any) => {
 				autoHideDuration: 5000,
 			});
 		}
+	};
+
+	const handleOpen = async (event: any, item: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+		let data = `moduleDetailsId=${item.commentDetailsId}&moduleId=4`;
+		const response: any = await dispatch(getLikesList(data));
+		if (Boolean(response) && response.data.status === 200) {
+			setLikeData(response.data.entity.recognitionLikeResponses);
+			setLikedId(item.commentDetailsId);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+		setLikeData([]);
+		setLikedId(0);
+	};
+	const handleCloseMenu = () => {
+		setAnchorEl(null);
+	};
+
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 100 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 300);
 	};
 	return (
 		<>
@@ -208,6 +256,7 @@ export const ReplyList = (props: any) => {
 									getAllOrgRecognize={props.getAllOrgRecognize}
 									isMyPost={props.isMyPost}
 									replyUser={replyData}
+									updateCount={updateCount}
 								/>
 							</Box>
 						</Box>
@@ -302,19 +351,6 @@ export const ReplyList = (props: any) => {
 											handleClick={() => {
 												likeReplyList(replyData, true);
 											}}
-											icon={
-												<>
-													{likeAnimation === replyData.commentDetailsId && (
-														<AnimatedIcon
-															className='like-animation-img'
-															width='60'
-															type='image/svg+xml'
-															alt='No user'
-															imagePath={LikeImg}
-														/>
-													)}
-												</>
-											}
 											text={t('likeLevel')}
 										/>
 									) : (
@@ -342,22 +378,108 @@ export const ReplyList = (props: any) => {
 											/>
 										</Box>
 									)}
-									<OKRButton className='reply-btn' text={t('reply')} handleClick={() => {
-										setReplyUser(replyData);
-									}}/>
+									<OKRButton
+										className='reply-btn'
+										text={t('reply')}
+										handleClick={() => {
+											if (replyData.employeeId === loggedInUserDetail.employeeId) {
+												setReplyUser(null);
+											} else {
+												setReplyUser(replyData);
+												scrollTo('create-reply-box');
+												setShowReplyBox(true);
+											}
+										}}
+									/>
 								</Box>
 								<Box className='recog-comment-btm-right'>
 									<List disablePadding>
-										<ListItem>
-											<ListItemText primary={`${replyData.totalLikes ? replyData.totalLikes : 0} ${t('likedLevel')}`} />
-										</ListItem>
+										{
+											<ListItem
+												aria-owns={open ? 'mouse-over-popover' : undefined}
+												aria-haspopup='true'
+												onMouseEnter={(e: any) => {
+													replyData.totalLikes > 0 && handleOpen(e, replyData);
+												}}
+												onMouseLeave={handleClose}
+												className={replyData.totalLikes > 0 ? 'active' : ''}
+											>
+												<ListItemText
+													className={replyData.totalLikes > 0 ? 'like-popup' : ''}
+													primary={`${replyData.totalLikes} ${
+														replyData.totalLikes > 1 ? t('likedLevel') : t('likeLevel')
+													}`}
+												/>
+												{open && replyData.commentDetailsId === likedId && (
+													<Box>
+														<PopperMenu
+															{...props}
+															children={
+																<>
+																	{likeData.length > 0 &&
+																		likeData.map((likeList: any) => {
+																			return (
+																				<ListItem>
+																					<Box className='user-info'>
+																						<Box className='user-img'>
+																							{likeList?.imagePath ? (
+																								<Avatar src={likeList?.imagePath} />
+																							) : (
+																								<Avatar>
+																									{getUserName({
+																										fullName: '',
+																										firstName: likeList?.firstName,
+																										lastName: likeList?.lastName,
+																									})}
+																								</Avatar>
+																							)}
+																						</Box>
+																						<Box className='user-info-details'>
+																							{likeList.fullName.length > 30 ? (
+																								<Tooltip title={likeList.fullName} arrow>
+																									<Typography variant='subtitle2'>
+																										{likeList.fullName.substring(0, 30)}
+																										...
+																									</Typography>
+																								</Tooltip>
+																							) : (
+																								<Typography>{likeList.fullName}</Typography>
+																							)}
+
+																							{likeList.emailId.length > 28 ? (
+																								<Tooltip title={likeList.emailId} arrow>
+																									<Typography variant='subtitle2'>
+																										{likeList.emailId.substring(0, 28)}
+																										...
+																									</Typography>
+																								</Tooltip>
+																							) : (
+																								<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																							)}
+																						</Box>
+																					</Box>
+																				</ListItem>
+																			);
+																		})}
+																</>
+															}
+															popperClassName={'recog-liked-by-dropdown'}
+															anchorEl={anchorEl}
+															handleClose={handleClose}
+															popperPlacement={'bottom'}
+															open={open}
+														/>
+													</Box>
+												)}
+											</ListItem>
+										}
 									</List>
 								</Box>
 							</Box>
 						</Box>
 					);
 				})}
-			{editCommentId === 0 && (
+			{(editCommentId === 0 && !apiLoading) && (
 				<Box className='recog-post-comment-list'>
 					<Box className='recog-comment-top'>
 						<Box className='recog-user-info'>
@@ -379,6 +501,7 @@ export const ReplyList = (props: any) => {
 								)}
 							</Box>
 						</Box>
+
 						<CreateReply
 							getReplies={getReplies}
 							recognitionId={props.recognitionId}
@@ -386,13 +509,14 @@ export const ReplyList = (props: any) => {
 							getAllOrgRecognize={props.getAllOrgRecognize}
 							isMyPost={props.isMyPost}
 							replyUser={replyUser}
+							updateCount={updateCount}
 						/>
 					</Box>
 				</Box>
 			)}
 			{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
-				<List className='load-more-ul' disablePadding>
-					<ListItem className='load-more'>
+				<Box className='load-more-area'>
+					<Box className='load-more'>
 						<OKRButton
 							handleClick={(e) => {
 								getReplies(pagingInfo.pageIndex + 1 || 1, 5);
@@ -400,16 +524,17 @@ export const ReplyList = (props: any) => {
 							className={`load-more-btn btn-small-text`}
 							text={t('viewMoreReply')}
 						/>
-					</ListItem>
-					<ListItem className='load-more'>
+					</Box>
+					<Box className='view-less'>
 						<OKRButton
 							handleClick={() => {
 								props.setReplyCommentId(0);
 							}}
-							text={'Hide Replies'}
+							className={`load-more-btn btn-small-text`}
+							text={t('hideReply')}
 						/>
-					</ListItem>
-				</List>
+					</Box>
+				</Box>
 			)}
 
 			{modalProps.open && (
