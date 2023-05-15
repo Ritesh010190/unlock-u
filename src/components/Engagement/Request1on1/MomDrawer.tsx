@@ -53,11 +53,6 @@ export const MomDrawer = (props: any) => {
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					<Box className='drawer-input-field'>
 						<Box className='mom-head'>
-							<Box className='mom-head-left'>
-								<Typography variant='body2'>
-									System default to last 3 months range, expand view with date range selection
-								</Typography>
-							</Box>
 							<Box className='mom-head-right'>
 								<Box className='range-selector-calender'>
 									<ReactDateRangePicker
@@ -121,6 +116,10 @@ export const MomDrawer = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='mom-meeting-list'>
+								<Box className='mom-meeting-head'>
+									<Typography variant='body2'>{t('momLastMonths')}</Typography>
+									<Typography variant='body2'>{t('momDateSelected')}</Typography>
+								</Box>
 								{/* tile repeat start */}
 								<Box className='mom-meeting-list-row'>
 									<Box
@@ -221,7 +220,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>
@@ -262,7 +263,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>
@@ -342,7 +345,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>
@@ -383,7 +388,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>
@@ -507,7 +514,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>
@@ -548,7 +557,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>
@@ -628,7 +639,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>
@@ -669,7 +682,9 @@ export const MomDrawer = (props: any) => {
 															</Box>
 														</Box>
 														<Box className='col-2 task-assigned-user'>
-															<Avatar>SE</Avatar>
+															<Tooltip arrow title={'user name'}>
+																<Avatar>SE</Avatar>
+															</Tooltip>
 														</Box>
 														<Box className='col-3 task-copy'>
 															<Tooltip arrow title={t('copyCurrentMeeting')}>

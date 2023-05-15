@@ -1566,5 +1566,7 @@
 	"copyClipboard":"Copy to Clipboard",
 	"searchHighlightNotFound":"However, you may expand the date range for an exact match",
 	"viewMoreReply":"View More Replies",
-	"hideReply":"Hide Replies"
+	"hideReply":"Hide Replies",
+	"momLastMonths":"MOMs of last 3 months",
+	"momDateSelected":"Data shown below, based on the selected date range"
 }
