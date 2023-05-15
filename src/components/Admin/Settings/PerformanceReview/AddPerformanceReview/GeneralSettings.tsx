@@ -131,14 +131,19 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							shrink: true,
 						}}
 						InputProps={{ 'aria-label': t('performanceReviewName'), disableUnderline: true }}
+						error={
+							performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText
+								? true
+								: false
+						}
 					/>
-					{performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
+					{/* {performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
 						<Typography className='error-field'>
 							<ErrorIcon /> {performanceReviewError?.helperText}
 						</Typography>
 					) : (
 						<></>
-					)}
+					)} */}
 				</Box>
 
 				<Box
@@ -178,13 +183,13 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								}
 							/>
 
-							{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
+							{/* {cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
 								<Typography className='error-field'>
 									<ErrorIcon /> {cycleDurationError?.helperText}
 								</Typography>
 							) : (
 								<></>
-							)}
+							)} */}
 						</Box>
 					</Box>
 					<Box className='field-col-2 '>
@@ -226,13 +231,13 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								isDatePickerDisable={type === 'View' ? true : false}
 							/>
 
-							{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
+							{/* {completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
 								<Typography className='error-field'>
 									<ErrorIcon /> {completeByError?.helperText}
 								</Typography>
 							) : (
 								<></>
-							)}
+							)} */}
 						</Box>
 						<Typography variant='h6'>{t('completeByNote')}</Typography>
 					</Box>

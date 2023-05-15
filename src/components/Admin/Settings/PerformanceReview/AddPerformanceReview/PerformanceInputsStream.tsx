@@ -221,13 +221,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						isTooltip={true}
 					/>
 
-					{selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText ? (
+					{/* {selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText ? (
 						<Typography className='error-field'>
 							<ErrorIcon /> {selfRatingDurationError?.helperText}
 						</Typography>
 					) : (
 						<></>
-					)}
+					)} */}
 				</Box>
 			</Box>
 			<Box className='setting-blue-box'>
@@ -328,13 +328,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						isTooltip={true}
 					/>
 
-					{managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
+					{/* {managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
 						<Typography className='error-field'>
 							<ErrorIcon /> {managerRatingDurationError?.helperText}
 						</Typography>
 					) : (
 						<></>
-					)}
+					)} */}
 				</Box>
 			</Box>
 			<Box className='setting-blue-box'>
@@ -436,14 +436,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						isTooltip={true}
 					/>
 
-					{threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
+					{/* {threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
 					threeSixtyRatingDurationError?.helperText ? (
 						<Typography className='error-field'>
 							<ErrorIcon /> {threeSixtyRatingDurationError?.helperText}
 						</Typography>
 					) : (
 						<></>
-					)}
+					)} */}
 				</Box>
 			</Box>
 			<Box className='setting-blue-box final-rating-box'>
@@ -544,13 +544,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						// }
 					/>
 
-					{finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText ? (
+					{/* {finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText ? (
 						<Typography className='error-field final-error-field'>
 							<ErrorIcon /> {finalRatingDurationError?.helperText}
 						</Typography>
 					) : (
 						<></>
-					)}
+					)} */}
 				</Box>
 			</Box>
 		</Box>
