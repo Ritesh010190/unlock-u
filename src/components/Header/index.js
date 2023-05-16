@@ -356,7 +356,7 @@ export default function Header(props) {
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
-
+	console.log('ddd', props.listOkrResult);
 	return (
 		<Fragment>
 			{userDetail && (
@@ -484,7 +484,20 @@ export default function Header(props) {
 							<Box className='page-subheader-right-inner'>
 								<PrimarySearch {...props} />
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+									<Tooltip
+										title={`${
+											props.listOkrResult && props.listOkrResult.isScoreLocked === true
+												? t('lockTooltipText')
+												: t('lockTooltipGraceText')
+										}`}
+										classes={{
+											popper:
+												props.listOkrResult && props.listOkrResult.isScoreLocked === true
+													? 'tooltip-layout7'
+													: 'tooltip-layout11',
+										}}
+										arrow
+									>
 										<Button
 											disabled={currentUser ? true : false}
 											className='btn-circle-white lockPurple'
