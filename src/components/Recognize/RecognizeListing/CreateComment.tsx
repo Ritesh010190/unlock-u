@@ -98,6 +98,9 @@ export const CreateComment = (props: any) => {
 		}
 		setCommentsListData(commentsListDataCopy);
 	};
+	const updateCommentCount = (recognitionId: any, add: boolean) => {
+		props.updateRecogCommentCount(recognitionId, add);
+	}
 	const getComments = async (pageIndex = 1, pageSize = 10) => {
 		setEditEditId(0);
 		const response: any = await dispatch(
@@ -169,7 +172,8 @@ export const CreateComment = (props: any) => {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
+			//props.getAllOrgRecognize(1, 10, props.isMyPost);
+			props.updateRecogCommentCount(props.recognitionId, false);
 			getComments();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -264,6 +268,7 @@ export const CreateComment = (props: any) => {
 							recognitionId={props.recognitionId}
 							getAllOrgRecognize={props.getAllOrgRecognize}
 							isMyPost={props.isMyPost}
+							updateCommentCount={updateCommentCount}
 						/>
 					</Box>
 				</Box>
@@ -298,6 +303,7 @@ export const CreateComment = (props: any) => {
 									recognitionId={props.recognitionId}
 									getAllOrgRecognize={props.getAllOrgRecognize}
 									isMyPost={props.isMyPost}
+									updateCommentCount={updateCommentCount}
 								/>
 							</Box>
 						</Box>
