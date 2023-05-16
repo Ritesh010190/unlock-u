@@ -93,6 +93,18 @@ export const CreateComment = (props: any) => {
 				commentsListDataCopy[index].isLiked = add;
 				commentsListDataCopy[index].totalLikeCount += counter;
 			} else {
+				let userDetails = Object.assign({}, userDetail);
+				if (commentsListDataCopy[index].totalReplies === 0 && counter > 0) {
+					commentsListDataCopy[index].replyFirstName = userDetail.firstName;
+					commentsListDataCopy[index].replyLastName = userDetail.lastName;
+					commentsListDataCopy[index].replyFullName = userDetail.firstName + ' ' + userDetail.lastName;
+					commentsListDataCopy[index].replyImagePath = userDetail.imagePath;
+				} else if(commentsListDataCopy[index].totalReplies === 1 && counter < 0) {
+					commentsListDataCopy[index].replyFirstName = null;
+					commentsListDataCopy[index].replyLastName = null;
+					commentsListDataCopy[index].replyFullName = null;
+					commentsListDataCopy[index].replyImagePath = null;
+				}
 				commentsListDataCopy[index].totalReplies += counter;
 			}
 		}
