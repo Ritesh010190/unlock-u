@@ -89,7 +89,8 @@ export const CreateCommentForm = (props: any) => {
 			let response: any = await dispatch(saveCommentsPost(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				props.getAllOrgRecognize(1, 10, props.isMyPost);
+				//props.getAllOrgRecognize(1, 10, props.isMyPost);
+				props.updateCommentCount(props.recognitionId, true);
 				props.getComments();
 				setPostText('');
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
