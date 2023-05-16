@@ -1315,3 +1315,16 @@ export const getCycleDefaultSelection = (cycleInfo, cycleId) => {
 		return null;
 	}
 };
+
+/**
+ *
+ */
+export const urlPatternValidation = (URL = '') => {
+	// const regex = new RegExp('(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?');
+	// return regex.test(URL);
+	const res = URL.match(
+		/(http(s):\/\/.)(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/g
+	);
+
+	return Boolean(res);
+};
