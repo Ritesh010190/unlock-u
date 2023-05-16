@@ -19,6 +19,7 @@ import {
 	ADMIN_SO_SETTINGS,
 	SO_VISIBILITY_USERS,
 	SO_EDIT_TIME_FRAME,
+	SO_PROGRESS_VISIBILITY_USERS,
 } from '../config/api-url';
 
 export const getAllPerspectiveAPI = (data) => postRequest(`${GET_ALL_PERSPECTIVE}`, data);
@@ -50,3 +51,4 @@ export const CreateAdminSOPerspectiveAPI = (data) => postRequest(`${ADMIN_SO_PER
 export const updateAdminSOPerspectiveAPI = (data) => putRequest(`${ADMIN_SO_PERSPECTIVE}?${data}`, data);
 export const deleteAdminSOPerspectiveAPI = (data) => deleteRequest(`${ADMIN_SO_PERSPECTIVE}?${data}`, data);
 export const deleteSoVisibilityUserAPI = (data) => deleteRequest(`${SO_VISIBILITY_USERS}`, data);
+export const deleteSoProgressVisibilityUserAPI = (data) => deleteRequest(`${SO_PROGRESS_VISIBILITY_USERS}`, data);

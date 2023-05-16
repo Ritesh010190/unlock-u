@@ -446,6 +446,7 @@ export const ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/perspe
 export const IS_ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/isperspective`;
 export const SO_VISIBILITY_USERS = `${UserManagement}/StrategicObjective/sovisibilityUsers`;
 export const SO_EDIT_TIME_FRAME = `${OkrManagement}/StrategicObjective/EditTimeFrame`;
+export const SO_PROGRESS_VISIBILITY_USERS = `${OkrManagement}/StrategicObjective/progressvisibilityusers`;
 
 /**
  * Landing Mission Vision
@@ -464,4 +465,3 @@ export const GENERATE_MORE_KR = `${OkrManagement}/Recommendation/GenerateMorekr`
 export const AI_ADD_OBJECTIVE = `${OkrManagement}/MyGoals/addobjective`;
 export const AI_ADD_KEYRESULT = `${OkrManagement}/MyGoals/addkeyresult`;
 export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendation`;
-
