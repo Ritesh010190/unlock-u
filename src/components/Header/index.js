@@ -356,7 +356,7 @@ export default function Header(props) {
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
-	console.log('ddd', props.listOkrResult);
+
 	return (
 		<Fragment>
 			{userDetail && (
