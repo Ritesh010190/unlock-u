@@ -25,6 +25,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 		setLoader,
 		isEdited,
 		setIsEdited,
+		isSoVisibilitySpecificUserSelected,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -251,7 +252,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 		<>
 			<Box className='manage-user-drawer'>
 				<Fragment>
-					{type !== 'viewProgressVisibilitySpecificUsers' ? (
+					{type !== 'viewProgressVisibilitySpecificUsers' && isSoVisibilitySpecificUserSelected ? (
 						<Box className='drawer-input-field drawer-user-search-field'>
 							<AssignContributor
 								{...props}

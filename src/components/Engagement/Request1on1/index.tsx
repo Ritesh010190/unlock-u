@@ -54,6 +54,7 @@ import {
 	getFullName,
 	checkUnSavePopUpVisible,
 	createUUID,
+	urlPatternValidation,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
@@ -95,6 +96,7 @@ export const Request1on1 = (props: any) => {
 		oneToOneTitle: staticTitleText,
 		isQuickLaunch: false,
 		selectedUser: [],
+		meetingLink: '',
 	};
 	const staticErrorObject = {
 		error: '',
@@ -109,6 +111,7 @@ export const Request1on1 = (props: any) => {
 	const [oneToOneTitleError, setOneToOneTitleError] = useState<any>(staticErrorObject);
 	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
 	const [oneToOneTitleOnLaunchError, setOneToOneTitleLaunchError] = useState<any>(staticErrorObject);
+	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObject);
 
 	const [oneOnOneList, setOneOnOneList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
@@ -375,16 +378,24 @@ export const Request1on1 = (props: any) => {
 			const requestPayload = { ...formData, isQuickLaunch: false };
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
 			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
 			setIsFormEdited(false);
 		} else if (type === 'launch') {
 			const requestPayload = { ...formData, isQuickLaunch: true };
-			setModalProps({
-				open: true,
-				type: 'drawerStartLaunch',
-				message: t('alertLaunchStart'),
-				details: { type: type, requestPayload: requestPayload, requestType: requestOneOnOneDrawer?.type },
-			});
+			// setModalProps({
+			// 	open: true,
+			// 	type: 'drawerStartLaunch',
+			// 	message: t('alertLaunchStart'),
+			// 		details: { type: type, requestPayload: requestPayload, requestType: requestOneOnOneDrawer?.type },
+			// });
+			setModalProps({ open: false, type: '', message: '', details: '' });
+			setOneToOneTitleError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
+			setOneToOneUserError(staticErrorObject);
+			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
+			setIsFormEdited(false);
+			// ============================
 			// setOneToOneTitleError(staticErrorObject);
 			// setOneToOneUserError(staticErrorObject);
 			// handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
@@ -400,6 +411,7 @@ export const Request1on1 = (props: any) => {
 			} else {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 				setOneToOneTitleLaunchError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
@@ -425,6 +437,13 @@ export const Request1on1 = (props: any) => {
 				type: 'oneToOneTitle',
 			});
 			return false;
+		}
+		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
+			setOneToOneMeetingLinkError({
+				error: true,
+				helperText: 'Please enter valid meeting link',
+				type: 'oneToOneTitle',
+			});
 		} else {
 			return true;
 		}
@@ -684,20 +703,22 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleClickStartLaunch = (e: any, record: any) => {
-		setModalProps({
-			open: true,
-			type: 'requestStartLaunch',
-			message: t('alertLaunchStart'),
-			details: record,
-		});
+		// setModalProps({
+		// 	open: true,
+		// 	type: 'requestStartLaunch',
+		// 	message: t('alertLaunchStart'),
+		// 	details: record,
+		// });
+		record && handleClickRequestOneOnOneLaunch(e, record);
 	};
 	const handleClickEditLaunch = (e: any, record: any) => {
-		setModalProps({
-			open: true,
-			type: 'requestEditLaunch',
-			message: t('alertLaunchEdit'),
-			details: record,
-		});
+		// setModalProps({
+		// 	open: true,
+		// 	type: 'requestEditLaunch',
+		// 	message: t('alertLaunchEdit'),
+		// 	details: record,
+		// });
+		record && handleClickRequestOneOnOneEditLaunch(e, record);
 	};
 	const handleClickRequestOneOnOneEditLaunch = async (e: any, record: any) => {
 		setModalProps({ open: false, type: '', message: '', details: '' });
@@ -758,6 +779,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
@@ -770,6 +792,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'drawerStartLaunch') {
 				setModalProps({ open: false, type: '', message: '', details: '' });
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 				setOneToOneUserError(staticErrorObject);
 				handleSubmitOneOnOneRequest(
 					modalProps?.details.type,
@@ -781,6 +804,7 @@ export const Request1on1 = (props: any) => {
 		} else {
 			setOneToOneUserError(staticErrorObject);
 			setOneToOneTitleError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
 			setOneToOneTitleLaunchError(staticErrorObject);
 
 			setModalProps({ open: false, type: '', message: '', details: '' });
@@ -919,6 +943,7 @@ export const Request1on1 = (props: any) => {
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
+			meetingLink: requestPayload?.meetingLink || '',
 			taskCreateRequests,
 			noteCreateRequests,
 		};
@@ -1609,6 +1634,8 @@ export const Request1on1 = (props: any) => {
 								directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
 								staticTitleText={staticTitleText}
 								userDetail={userDetail}
+								oneToOneMeetingLinkError={oneToOneMeetingLinkError}
+								setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
 							/>
 						</Box>
 					}
