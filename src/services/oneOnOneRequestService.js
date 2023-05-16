@@ -1,5 +1,6 @@
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 import {
+	GET_ALL_MOM_REQUEST_LIST,
 	GET_NOTES,
 	GET_ONE_ON_ONE_REQUEST_LIST,
 	GET_USER_NOTES,
@@ -30,3 +31,4 @@ export const createTaskAPI = (data) => postRequest(`${ONE_ON_ONE_TASKS}`, data);
 export const updateTaskAPI = (data) => putRequest(`${ONE_ON_ONE_TASKS}`, data);
 export const deleteTaskAPI = (data) => deleteRequest(`${ONE_ON_ONE_TASKS}?${data}`, data);
 export const completedOneOneOneTaskAPI = (data) => putRequest(`${TASK_COMPLETED}`, data);
+export const getAllMomDetailsAPI = (data) => postRequest(GET_ALL_MOM_REQUEST_LIST, data);

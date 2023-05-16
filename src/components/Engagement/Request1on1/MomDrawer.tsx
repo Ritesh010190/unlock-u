@@ -26,23 +26,402 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElement
 import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
+import { getAllMomDetails } from '../../../action/oneOnOneRequest';
+import { useDispatch, useSelector } from 'react-redux';
+import { formatOneOnOneRequestDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 
 export const MomDrawer = (props: any) => {
+	const { loader, setLoader, currentMeetingDetails } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
+	const currentDate = new Date();
+	const startDateValue = new Date();
+	startDateValue.setMonth(startDateValue.getMonth() - 3);
+
+	const userDetail = getUserDetails();
+
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
+	const [momDetails, setMomDetails] = useState<any>(null);
+	const [searchText, setSearchText] = useState<any>('');
+	const [expandedList, setExpandedList] = useState<any[]>([]);
+
+	useEffect(() => {
+		if (selectedDateRange) {
+			getAllMomDetailsAPICall();
+			setSearchText('');
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedDateRange]);
+
+	const getAllMomDetailsAPICall = async (searchTextValue = '') => {
+		try {
+			setLoader(true);
+			const startDate = selectedDateRange?.start?._d || new Date();
+			const endDate = selectedDateRange?.end?._d || new Date();
+			const requestPayload = {
+				pageIndex: 1,
+				pageSize: Enums.MAX_USER_SIZE,
+				sortingText: '',
+				order: '',
+				finder: searchTextValue ? [searchTextValue] : [],
+				startDate: formatOneOnOneRequestDate(startDate),
+				endDate: formatOneOnOneRequestDate(endDate),
+				oneToOneDetailId: currentMeetingDetails?.oneToOneDetailId || 0,
+				employeeId: userDetail?.employeeId || 0,
+			};
+			const resp: any = await dispatch(getAllMomDetails(requestPayload));
+			if (resp && resp?.data && resp?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = resp?.data || {};
+				const { results } = entity || {};
+				setMomDetails(results && results.length ? results : []);
+				setLoader(false);
+			} else {
+				setMomDetails([]);
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setMomDetails([]);
+			setLoader(false);
+		}
+	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setSelect1on1Tab(newValue);
 	};
-	const [collapse, setCollapse] = useState<boolean>(true);
 	function a11yProps(index: number) {
 		return {
 			id: `1-on-1-tab-${index}`,
 			'aria-controls': `1-on-1-tabpanel-${index}`,
 		};
 	}
-	const handleToggle = () => {
-		setCollapse(!collapse);
+	const handleManageDepartment = (e: any, departmentId: number) => {
+		let list = Object.assign([], expandedList);
+		const elementIndex = list.indexOf(departmentId);
+		if (elementIndex !== -1) {
+			list.splice(elementIndex, 1);
+		} else {
+			list.push(departmentId);
+		}
+		setExpandedList(list);
 	};
+	const handleSearchChange = (e: any) => {
+		const { value } = e?.target || {};
+		setSearchText(value && value.trim() ? value : '');
+	};
+	const clearSearchText = (e: any) => {
+		setSearchText('');
+		getAllMomDetailsAPICall();
+	};
+	const handleSearchTextOnEnter = (e: any) => {
+		if (e.keyCode === 13 && searchText && searchText.trim() !== '') {
+			getAllMomDetailsAPICall(searchText);
+		}
+	};
+	const handleCopyToClipBoard = (e: any, text: any, type: string) => {
+		console.log('handleCopyToClipBoard ===> ', text, type);
+	};
+	const handleTaskCopyClick = (e: any, task: any, type: string) => {
+		console.log('handleTaskCopyClick ===> ', task, type);
+	};
+	const RenderSelfDetails = ({ record, type }: any) => {
+		let publicNotes = '';
+		let privateNotes = '';
+		const {
+			requestedTo,
+			requestedToEmployee,
+			requestedToNotes,
+			requestedToTasks,
+			requestedFrom,
+			requestedFromEmployee,
+			requestedFromNotes,
+			requestedFromTasks,
+		} = record || {};
+		let myDetails = requestedFromEmployee;
+		let myNotes = requestedFromNotes;
+		let myTasks = requestedFromTasks;
+		let otherDetails = requestedToEmployee;
+		let otherNotes = requestedToNotes;
+		let otherTasks = requestedToTasks;
+		if (userDetail?.employeeId === requestedTo) {
+			myDetails = requestedToEmployee;
+			myNotes = requestedToNotes;
+			myTasks = requestedToTasks;
+		} else {
+			myDetails = requestedFromEmployee;
+			myNotes = requestedFromNotes;
+			myTasks = requestedFromTasks;
+		}
+		if (userDetail?.employeeId !== requestedTo) {
+			otherDetails = requestedToEmployee;
+			otherNotes = requestedToNotes;
+			otherTasks = requestedToTasks;
+		} else {
+			otherDetails = requestedFromEmployee;
+			otherNotes = requestedFromNotes;
+			otherTasks = requestedFromTasks;
+		}
+
+		myNotes &&
+			myNotes.length &&
+			myNotes.forEach((item: any) => {
+				if (item?.isPrivate) {
+					privateNotes = item?.description;
+				} else {
+					publicNotes = item?.description;
+				}
+			});
+		const completedTasks = myTasks && myTasks.length ? myTasks.filter((item: any) => item?.isCompleted) : [];
+
+		return (
+			<>
+				<Box className='meeting-participant-info'>
+					<Box className='participants-user-head'>
+						<Box className='user-info v-center'>
+							<Box className='user-img'>
+								{Boolean(myDetails?.imagePath) ? (
+									<Avatar className='avatar-default' alt={myDetails?.employeeName} src={myDetails?.imagePath} />
+								) : (
+									<Avatar>{getUserName({ firstName: '', lastName: '', fullName: myDetails?.employeeName })}</Avatar>
+								)}
+							</Box>
+							<Box className='user-info-details'>
+								<Typography variant='h4'>{myDetails?.employeeName || ''}</Typography>
+							</Box>
+							<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
+						</Box>
+						{publicNotes ? (
+							<OKRButton
+								handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
+								className={'btn-link-type1'}
+								title={t('copyNotesClipboard')}
+								text={t('copyClipboard')}
+								icon={''}
+							/>
+						) : null}
+					</Box>
+					<Box className='participants-notes-section'>
+						{publicNotes ? (
+							<Box className='participants-user-notes'>
+								<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
+							</Box>
+						) : null}
+						{privateNotes ? (
+							<Box className='participants-private-head'>
+								<Typography variant='h6'>Private Notes</Typography>
+								<OKRButton
+									handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
+									className={'btn-link-type1'}
+									title={t('copyNotesClipboard')}
+									text={t('copyClipboard')}
+									icon={''}
+								/>
+							</Box>
+						) : null}
+						{privateNotes ? (
+							<Box className='participants-private-notes'>
+								<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+							</Box>
+						) : null}
+					</Box>
+					{myTasks && myTasks?.length ? (
+						<Box className='participants-task-section'>
+							<Box className='task-count-head'>
+								<Typography variant='h6'>
+									{completedTasks?.length || 0} of {myTasks?.length || 0} Task(s) Completed
+								</Typography>
+							</Box>
+							<Box className='participants-task-list'>
+								{myTasks?.map((item: any) => (
+									<Box className='task-row'>
+										<Box className='col-1 task-info'>
+											<Box className='task-title'>
+												<Checkbox
+													disabled
+													checked={item?.isCompleted || false}
+													className='task-checkbox'
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													aria-label='Task Checkbox'
+												/>
+												<Typography variant='subtitle1' component={'p'}>
+													{item?.taskName || ''}
+												</Typography>
+											</Box>
+											<Box className='task-due-date'>
+												<Typography variant='h6'>
+													<DueDateIcon />
+													{getMonthDateYear(item?.dueDate)}
+												</Typography>
+											</Box>
+										</Box>
+										<Box className='col-2 task-assigned-user'>
+											<Tooltip arrow title={item?.employeeName || ''}>
+												{Boolean(item?.imagePath) ? (
+													<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
+												) : (
+													<Avatar>{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}</Avatar>
+												)}
+											</Tooltip>
+										</Box>
+										<Box className='col-3 task-copy'>
+											<Tooltip arrow title={t('copyCurrentMeeting')}>
+												<FormControlLabel
+													control={
+														<Switch
+															//checked={okrToggle.indexOf(item.objectiveId) !== -1}
+															onChange={(e) => handleTaskCopyClick(e, item, type)}
+														/>
+													}
+													label={''}
+												/>
+											</Tooltip>
+										</Box>
+									</Box>
+								))}
+							</Box>
+						</Box>
+					) : null}
+				</Box>
+
+				<RenderOthersDetail
+					record={record}
+					type={'Other'}
+					myDetails={otherDetails}
+					myNotes={otherNotes}
+					myTasks={otherTasks}
+				/>
+			</>
+		);
+	};
+	const RenderOthersDetail = ({ record, type, myDetails, myNotes, myTasks }: any) => {
+		let publicNotes = '';
+		let privateNotes = '';
+
+		myNotes &&
+			myNotes.length &&
+			myNotes.forEach((item: any) => {
+				if (item?.isPrivate) {
+					privateNotes = item?.description;
+				} else {
+					publicNotes = item?.description;
+				}
+			});
+		const completedTasks = myTasks && myTasks.length ? myTasks.filter((item: any) => item?.isCompleted) : [];
+
+		return (
+			<Box className='meeting-participant-info'>
+				<Box className='participants-user-head'>
+					<Box className='user-info v-center'>
+						<Box className='user-img'>
+							{Boolean(myDetails?.imagePath) ? (
+								<Avatar className='avatar-default' alt={myDetails?.employeeName} src={myDetails?.imagePath} />
+							) : (
+								<Avatar>{getUserName({ firstName: '', lastName: '', fullName: myDetails?.employeeName })}</Avatar>
+							)}
+						</Box>
+						<Box className='user-info-details'>
+							<Typography variant='h4'>{myDetails?.employeeName || ''}</Typography>
+						</Box>
+					</Box>
+					{publicNotes ? (
+						<OKRButton
+							handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
+							className={'btn-link-type1'}
+							title={t('copyNotesClipboard')}
+							text={t('copyClipboard')}
+							icon={''}
+						/>
+					) : null}
+				</Box>
+				<Box className='participants-notes-section'>
+					{publicNotes ? (
+						<Box className='participants-user-notes'>
+							<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
+						</Box>
+					) : null}
+					{privateNotes ? (
+						<Box className='participants-private-head'>
+							<Typography variant='h6'>Private Notes</Typography>
+							<OKRButton
+								handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
+								className={'btn-link-type1'}
+								title={t('copyNotesClipboard')}
+								text={t('copyClipboard')}
+								icon={''}
+							/>
+						</Box>
+					) : null}
+					{privateNotes ? (
+						<Box className='participants-private-notes'>
+							<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+						</Box>
+					) : null}
+				</Box>
+				{myTasks && myTasks?.length ? (
+					<Box className='participants-task-section'>
+						<Box className='task-count-head'>
+							<Typography variant='h6'>
+								{completedTasks?.length || 0} of {myTasks?.length || 0} Task(s) Completed
+							</Typography>
+						</Box>
+						<Box className='participants-task-list'>
+							{myTasks?.map((item: any) => (
+								<Box className='task-row'>
+									<Box className='col-1 task-info'>
+										<Box className='task-title'>
+											<Checkbox
+												disabled
+												checked={item?.isCompleted || false}
+												className='task-checkbox'
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+												aria-label='Task Checkbox'
+											/>
+											<Typography variant='subtitle1' component={'p'}>
+												{item?.taskName || ''}
+											</Typography>
+										</Box>
+										<Box className='task-due-date'>
+											<Typography variant='h6'>
+												<DueDateIcon />
+												{getMonthDateYear(item?.dueDate)}
+											</Typography>
+										</Box>
+									</Box>
+									<Box className='col-2 task-assigned-user'>
+										<Tooltip arrow title={item?.employeeName || ''}>
+											{Boolean(item?.imagePath) ? (
+												<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
+											) : (
+												<Avatar>{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}</Avatar>
+											)}
+										</Tooltip>
+									</Box>
+									<Box className='col-3 task-copy'>
+										<Tooltip arrow title={t('copyCurrentMeeting')}>
+											<FormControlLabel
+												control={
+													<Switch
+														//checked={okrToggle.indexOf(item.objectiveId) !== -1}
+														onChange={(e) => handleTaskCopyClick(e, item, type)}
+													/>
+												}
+												label={''}
+											/>
+										</Tooltip>
+									</Box>
+								</Box>
+							))}
+						</Box>
+					</Box>
+				) : null}
+			</Box>
+		);
+	};
+
 	return (
 		<>
 			<Tabs className='okr-tabs drawer-tabs' value={select1on1Tab} onChange={handleTabChange} aria-label='Admin Tabs'>
@@ -57,15 +436,27 @@ export const MomDrawer = (props: any) => {
 								<Box className='range-selector-calender'>
 									<ReactDateRangePicker
 										type={'ContributorList'}
-										selectedCycleDetails={'Feb 14, 2023 - Feb 28, 2023'}
-										startDateValue={new Date()}
-										endDateValue={new Date()}
-										minimumDate={new Date()}
-										maximumDate={new Date()}
-										// handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-										// 	range && setIsDateRangeChanged(true);
-										// 	range && setSelectedDateRange(range);
-										// }}
+										selectedCycleDetails={userSelectedCycle || {}}
+										startDateValue={startDateValue || new Date()}
+										endDateValue={currentDate || new Date()}
+										minimumDate={
+											userDetail && userDetail?.organisationCreatedOnDate
+												? new Date(userDetail?.organisationCreatedOnDate)
+												: startDateValue
+												? new Date(startDateValue)
+												: new Date()
+										}
+										maximumDate={currentDate ? new Date(currentDate) : new Date()}
+										handleDateSelection={(
+											range: any,
+											start: any,
+											end: any,
+											selectionType: any,
+											isCycleChanged: any
+										) => {
+											range && setIsDateRangeChanged(true);
+											range && setSelectedDateRange(range);
+										}}
 										isDateRangeTextFieldVisible={true}
 										isOnlyDueDateVisible={false}
 										allCycleDetails={[]}
@@ -73,17 +464,18 @@ export const MomDrawer = (props: any) => {
 										isEndOfMonthVisible={false}
 										numberOfCalendars={Enums.ONE}
 										selectionType={'range'}
-										selectedDateRange={{}}
-										setSelectedDateRange={(e: any) => {}}
+										selectedDateRange={selectedDateRange}
+										setSelectedDateRange={setSelectedDateRange}
 									/>
 								</Box>
 								<Box className='user-search'>
 									<TextField
 										className='search-text-field'
-										id='user-src-field'
 										placeholder={t('searchPeople')}
 										fullWidth
-										value={''}
+										value={searchText}
+										onChange={handleSearchChange}
+										onKeyDown={handleSearchTextOnEnter}
 										InputProps={{
 											startAdornment: (
 												<InputAdornment position='start'>
@@ -98,617 +490,70 @@ export const MomDrawer = (props: any) => {
 					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-input-field'>
-							<Box className='search-no-record-global'>
-								<Box className='no-record-message'>
-									<Typography variant='h2' component='h2'>
-										{t('NoRecord')}
-									</Typography>
-									<Typography variant='h6' className='no-sentence-case'>
-										{t('searchHighlightNotFound')}
-									</Typography>
-									<AnimatedIcon
-										className=''
-										width='230'
-										type='image/svg+xml'
-										alt={t('globalSearchNoRecord')}
-										imagePath={noRecordFound}
-									/>
-								</Box>
-							</Box>
-							<Box className='mom-meeting-list'>
-								<Box className='mom-meeting-head'>
-									<Typography variant='body2'>{t('momLastMonths')}</Typography>
-									<Typography variant='body2'>{t('momDateSelected')}</Typography>
-								</Box>
-								{/* tile repeat start */}
-								<Box className='mom-meeting-list-row'>
-									<Box
-										className={`mom-meeting-list-head ${collapse ? 'expand-head' : 'collapse-head'}`}
-										onClick={() => handleToggle()}
-									>
-										<Box className='mom-meeting-list-head-inner'>
-											<Box className={`rotating-arrow ${collapse ? 'expand' : 'collapse'}`}>
-												<RightArrowIcon />
-											</Box>
-											<Box className='mom-meeting-title'>
-												<Typography>This plan will give you all the tools</Typography>
-												<Typography variant='h6'>Dec 15, 2022</Typography>
-											</Box>
-										</Box>
+							{momDetails?.length === 0 ? (
+								<Box className='search-no-record-global'>
+									<Box className='no-record-message'>
+										<Typography variant='h2' component='h2'>
+											{t('NoRecord')}
+										</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('searchHighlightNotFound')}
+										</Typography>
+										<AnimatedIcon
+											className=''
+											width='230'
+											type='image/svg+xml'
+											alt={t('globalSearchNoRecord')}
+											imagePath={noRecordFound}
+										/>
 									</Box>
-									<Collapse className='mom-meeting-list-content' in={collapse}>
-										{/* self user start here*/}
-										<Box className='meeting-participant-info'>
-											<Box className='participants-user-head'>
-												<Box className='user-info v-center'>
-													<Box className='user-img'>
-														<Avatar>SG</Avatar>
-													</Box>
-													<Box className='user-info-details'>
-														<Typography variant='h4'>Smrita Gupta</Typography>
-													</Box>
-													<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-												</Box>
-												<OKRButton
-													className={'btn-link-type1'}
-													title={t('copyNotesClipboard')}
-													text={t('copyClipboard')}
-													icon={''}
-												/>
-											</Box>
-											<Box className='participants-notes-section'>
-												{/* user notes start here */}
-												<Box className='participants-user-notes'>
-													<Box className='long-text'>
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-													</Box>
-												</Box>
-												{/* user notes end here */}
-												{/* private notes start here */}
-												<Box className='participants-private-head'>
-													<Typography variant='h6'>Private Notes</Typography>
-													<OKRButton
-														className={'btn-link-type1'}
-														title={t('copyNotesClipboard')}
-														text={t('copyClipboard')}
-														icon={''}
-													/>
-												</Box>
-												<Box className='participants-private-notes'>
-													<Box className='long-text'>
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-													</Box>
-												</Box>
-												{/* private notes start here */}
-											</Box>
-											<Box className='participants-task-section'>
-												<Box className='task-count-head'>
-													<Typography variant='h6'>0 of 1 Task(s) Completed</Typography>
-												</Box>
-												<Box className='participants-task-list'>
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-												</Box>
-											</Box>
-										</Box>
-										{/* self user end here*/}
-										{/* other user start here*/}
-										<Box className='meeting-participant-info'>
-											<Box className='participants-user-head'>
-												<Box className='user-info v-center'>
-													<Box className='user-img'>
-														<Avatar>SG</Avatar>
-													</Box>
-													<Box className='user-info-details'>
-														<Typography variant='h4'>Other user</Typography>
-													</Box>
-												</Box>
-												<OKRButton
-													className={'btn-link-type1'}
-													title={t('copyNotesClipboard')}
-													text={t('copyClipboard')}
-													icon={''}
-												/>
-											</Box>
-											<Box className='participants-notes-section'>
-												{/* user notes start here */}
-												<Box className='participants-user-notes'>
-													<Box className='long-text'>
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-													</Box>
-												</Box>
-												{/* user notes end here */}
-											</Box>
-											<Box className='participants-task-section'>
-												<Box className='task-count-head'>
-													<Typography variant='h6'>0 of 1 Task(s) Completed</Typography>
-												</Box>
-												<Box className='participants-task-list'>
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-												</Box>
-											</Box>
-										</Box>
-										{/* other user end here*/}
-									</Collapse>
 								</Box>
-								{/* tile repeat end */}
-								{/* tile repeat start */}
-								<Box className='mom-meeting-list-row'>
-									<Box
-										className={`mom-meeting-list-head ${collapse ? 'expand-head' : 'collapse-head'}`}
-										onClick={() => handleToggle()}
-									>
-										<Box className='mom-meeting-list-head-inner'>
-											<Box className={`rotating-arrow ${collapse ? 'expand' : 'collapse'}`}>
-												<RightArrowIcon />
-											</Box>
-											<Box className='mom-meeting-title'>
-												<Typography>Feedback and Coaching Session</Typography>
-												<Typography variant='h6'>Dec 15, 2022</Typography>
-											</Box>
-										</Box>
+							) : null}
+							{momDetails && momDetails.length ? (
+								<Box className='mom-meeting-list'>
+									<Box className='mom-meeting-head'>
+										{isDateRangeChanged ? (
+											<Typography variant='body2'>{t('momDateSelected')}</Typography>
+										) : (
+											<Typography variant='body2'>{t('momLastMonths')}</Typography>
+										)}
 									</Box>
-									<Collapse className='mom-meeting-list-content' in={collapse}>
-										{/* self user start here*/}
-										<Box className='meeting-participant-info'>
-											<Box className='participants-user-head'>
-												<Box className='user-info v-center'>
-													<Box className='user-img'>
-														<Avatar>SG</Avatar>
+									{/* tile repeat start */}
+									{momDetails?.map((item: any) => {
+										return (
+											<Box className='mom-meeting-list-row'>
+												<Box
+													className={`mom-meeting-list-head ${
+														expandedList.indexOf(item?.oneToOneDetailId) !== -1 ? 'expand-head' : 'collapse-head'
+													}`}
+												>
+													<Box className='mom-meeting-list-head-inner'>
+														<Box
+															className={`rotating-arrow ${
+																expandedList.indexOf(item?.oneToOneDetailId) !== -1 ? 'expand' : 'collapse'
+															}`}
+															onClick={(e) => handleManageDepartment(e, item?.oneToOneDetailId)}
+														>
+															<RightArrowIcon />
+														</Box>
+														<Box className='mom-meeting-title'>
+															<Typography>{item?.oneToOneTitle}</Typography>
+															<Typography variant='h6'>{getMonthDateYear(item?.createdOn)}</Typography>
+														</Box>
 													</Box>
-													<Box className='user-info-details'>
-														<Typography variant='h4'>Smrita Gupta</Typography>
-													</Box>
-													<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
 												</Box>
-												<OKRButton
-													className={'btn-link-type1'}
-													title={t('copyNotesClipboard')}
-													text={t('copyClipboard')}
-													icon={''}
-												/>
+												<Collapse
+													className='mom-meeting-list-content'
+													in={expandedList.indexOf(item?.oneToOneDetailId) !== -1}
+												>
+													<RenderSelfDetails record={item} type={'Self'} />
+												</Collapse>
 											</Box>
-											<Box className='participants-notes-section'>
-												{/* user notes start here */}
-												<Box className='participants-user-notes'>
-													<Box className='long-text'>
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-													</Box>
-												</Box>
-												{/* user notes end here */}
-												{/* private notes start here */}
-												<Box className='participants-private-head'>
-													<Typography variant='h6'>Private Notes</Typography>
-													<OKRButton
-														className={'btn-link-type1'}
-														title={t('copyNotesClipboard')}
-														text={t('copyClipboard')}
-														icon={''}
-													/>
-												</Box>
-												<Box className='participants-private-notes'>
-													<Box className='long-text'>
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-													</Box>
-												</Box>
-												{/* private notes start here */}
-											</Box>
-											<Box className='participants-task-section'>
-												<Box className='task-count-head'>
-													<Typography variant='h6'>0 of 1 Task(s) Completed</Typography>
-												</Box>
-												<Box className='participants-task-list'>
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-												</Box>
-											</Box>
-										</Box>
-										{/* self user end here*/}
-										{/* other user start here*/}
-										<Box className='meeting-participant-info'>
-											<Box className='participants-user-head'>
-												<Box className='user-info v-center'>
-													<Box className='user-img'>
-														<Avatar>SG</Avatar>
-													</Box>
-													<Box className='user-info-details'>
-														<Typography variant='h4'>Other user</Typography>
-													</Box>
-												</Box>
-												<OKRButton
-													className={'btn-link-type1'}
-													title={t('copyNotesClipboard')}
-													text={t('copyClipboard')}
-													icon={''}
-												/>
-											</Box>
-											<Box className='participants-notes-section'>
-												{/* user notes start here */}
-												<Box className='participants-user-notes'>
-													<Box className='long-text'>
-														Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-														been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
-														galley of type and scrambled it to make a type specimen book. It has survived not only five
-														centuries, but also the leap into electronic typesetting, remaining essentially unchanged
-													</Box>
-												</Box>
-												{/* user notes end here */}
-											</Box>
-											<Box className='participants-task-section'>
-												<Box className='task-count-head'>
-													<Typography variant='h6'>0 of 1 Task(s) Completed</Typography>
-												</Box>
-												<Box className='participants-task-list'>
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-													{/* task row repeat start here */}
-													<Box className='task-row'>
-														<Box className='col-1 task-info'>
-															<Box className='task-title'>
-																<Checkbox
-																	className='task-checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='Task Checkbox'
-																/>
-																<Typography variant='subtitle1' component={'p'}>
-																	{
-																		'Conducting user research through interviews, surveys, and usability tests is a critical part of this process.'
-																	}
-																</Typography>
-															</Box>
-															<Box className='task-due-date'>
-																<Typography variant='h6'>
-																	<DueDateIcon />
-																	Jun 7, 2023
-																</Typography>
-															</Box>
-														</Box>
-														<Box className='col-2 task-assigned-user'>
-															<Tooltip arrow title={'user name'}>
-																<Avatar>SE</Avatar>
-															</Tooltip>
-														</Box>
-														<Box className='col-3 task-copy'>
-															<Tooltip arrow title={t('copyCurrentMeeting')}>
-																<FormControlLabel
-																	control={
-																		<Switch
-																		//checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		//onChange={(e) => handleOkrToggle(e, item)}
-																		/>
-																	}
-																	label={''}
-																/>
-															</Tooltip>
-														</Box>
-													</Box>
-													{/* task row repeat end here */}
-												</Box>
-											</Box>
-										</Box>
-										{/* other user end here*/}
-									</Collapse>
+										);
+									})}
+									{/* tile repeat end */}
 								</Box>
-								{/* tile repeat end */}
-							</Box>
+							) : null}
 						</Box>
 					</Box>
 				</form>

@@ -1679,8 +1679,12 @@ export const Request1on1 = (props: any) => {
 					loader={loader}
 					children={
 						<Box className='drawer-inner-content'>
-							<MomDrawer {...props} />
-							
+							<MomDrawer
+								{...props}
+								loader={loader}
+								setLoader={setLoader}
+								currentMeetingDetails={openLaunchForm && openLaunchForm?.open ? openLaunchForm?.details || null : null}
+							/>
 						</Box>
 					}
 					isFooterVisible={false}

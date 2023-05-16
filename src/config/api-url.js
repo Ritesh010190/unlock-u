@@ -371,6 +371,7 @@ export const VALIDATE_IS_NOMINEE_DELETED = `${UserManagement}/Nominee/IsNomineeD
 /**
  * Request 1-On-1 related API urls
  */
+export const GET_ALL_MOM_REQUEST_LIST = `${FEEDBACK_BASE_URL}/OneToOne/GetAllMoms`;
 export const GET_ONE_ON_ONE_REQUEST_LIST = `${FEEDBACK_BASE_URL}/OneToOne/OneToOne`;
 export const ONE_ON_ONE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne`;
 export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
@@ -464,4 +465,3 @@ export const GENERATE_MORE_KR = `${OkrManagement}/Recommendation/GenerateMorekr`
 export const AI_ADD_OBJECTIVE = `${OkrManagement}/MyGoals/addobjective`;
 export const AI_ADD_KEYRESULT = `${OkrManagement}/MyGoals/addkeyresult`;
 export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendation`;
-
