@@ -1559,6 +1559,12 @@
 	"createdDate":"Created date",
 	"dataSizeExceedsMsg":"The data size exceeds the compatible limit please try for lesser duration or contact support",
 	"generateOkrNote":"Note: You can always edit the Objectives and KRs added from here.",
+	"meetingLink":"Meeting link",
+	"addMeetingLink":"Add Meeting link",
+	"copyMeetingLink":"Copy Meeting link",
+	"editMeetingLink":"Edit Meeting link",
+	"copyLink":"Copy Link",
+	"copiedText":"Copied!",
 	"viewMoreReply":"View More Replies",
 	"hideReply":"Hide Replies"
 }
