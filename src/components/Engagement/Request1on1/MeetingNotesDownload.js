@@ -40,6 +40,7 @@ export default function MeetingNotesDownload(props) {
 			const res = await dispatch(getMeetingNotes(requestParams));
 			if (res) {
 				if (res && res.data && res.data.status === 200) {
+					//setShow(true);
 					setMeetingDetail(res.data.entity);
 					const { requestedToEmployee, requestedToNotes, requestedFromEmployee, requestedFromNotes } = res.data.entity;
 					if (uerDetails?.employeeId === res.data.entity.requestedTo) {
@@ -49,6 +50,11 @@ export default function MeetingNotesDownload(props) {
 						setLoggedInDetail({ myDetail: requestedFromEmployee, myNotes: requestedFromNotes });
 						setOtherDetail({ otherDetail: requestedToEmployee, otherNotes: requestedToNotes });
 					}
+
+					// setTimeout(() => {
+					// 	textInput.current.click();
+					// 	setLoader(false);
+					// }, 1000);
 				} else {
 					setLoader(false);
 					setShow(false);
@@ -93,7 +99,12 @@ export default function MeetingNotesDownload(props) {
 					<PDFDownloadLink
 						document={
 							meetingDetail && (
-								<MeetingDetailPdf data={meetingDetail} loggedInDetail={loggedInDetail} otherDetail={otherDetail} />
+								<MeetingDetailPdf
+									data={meetingDetail}
+									loggedInDetail={loggedInDetail}
+									otherDetail={otherDetail}
+									{...props}
+								/>
 							)
 						}
 						fileName={meetingDetail && `${'Meeting Notes'}.pdf`}
