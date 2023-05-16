@@ -522,8 +522,9 @@ export const ReplyList = (props: any) => {
 					</Box>
 				</Box>
 			)}
-			{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
+			
 				<Box className='load-more-area'>
+				{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 					<Box className='load-more'>
 						<OKRButton
 							handleClick={(e) => {
@@ -532,7 +533,7 @@ export const ReplyList = (props: any) => {
 							className={`load-more-btn btn-small-text`}
 							text={t('viewMoreReply')}
 						/>
-					</Box>
+					</Box>)}
 					<Box className='view-less'>
 						<OKRButton
 							handleClick={() => {
@@ -543,7 +544,7 @@ export const ReplyList = (props: any) => {
 						/>
 					</Box>
 				</Box>
-			)}
+			
 
 			{modalProps.open && (
 				<AlertDialog
