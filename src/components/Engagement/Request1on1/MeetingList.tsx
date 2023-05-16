@@ -27,6 +27,7 @@ export const MeetingList = (props: any) => {
 		sortUserList,
 		sortingColumn,
 		sortOrder,
+		setLoader,
 		handleClickRequestOneOnOneEdit,
 		handleClickRequestOneOnOneDelete,
 		handleClickRequestOneOnOneLaunch,
@@ -180,7 +181,7 @@ export const MeetingList = (props: any) => {
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
 										/>
-										<MeetingNotesDownload itemDetail={item} {...props} />
+										<MeetingNotesDownload setLoader={setLoader} itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
@@ -217,7 +218,7 @@ export const MeetingList = (props: any) => {
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
 										/>
-										<MeetingNotesDownload itemDetail={item} {...props} />
+										<MeetingNotesDownload setLoader={setLoader} itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}

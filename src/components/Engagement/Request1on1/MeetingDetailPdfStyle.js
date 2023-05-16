@@ -88,7 +88,24 @@ export const styles = StyleSheet.create({
 		width: 25,
 		height: 25,
 		borderRadius: 100,
-		marginRight: 10,
+		marginRight: 8,
+	},
+	user_initial: {
+		width: 25,
+		height: 25,
+		borderRadius: 100,
+		marginRight: 8,
+		backgroundColor: '#ffdbdb',
+		display: 'flex',
+		justifyContent: 'center',
+		alignItems: 'center',
+	},
+	user_initial_name: {
+		fontSize: 10,
+		fontFamily: 'Roboto',
+		fontWeight: 500,
+		color: '#b24002',
+		textTransform: 'uppercase',
 	},
 	user_name: {
 		fontSize: 14,
@@ -101,6 +118,9 @@ export const styles = StyleSheet.create({
 	},
 	meeting_title: {
 		paddingTop: 20,
+		paddingBottom: 20,
+	},
+	meeting_agenda: {
 		paddingBottom: 20,
 	},
 	meeting_title_text: {
@@ -126,6 +146,19 @@ export const styles = StyleSheet.create({
 		flexDirection: 'row',
 		alignItems: 'flex-start',
 		width: '100%',
+	},
+	profile_owner: {
+		backgroundColor: '#ffffff',
+		borderRadius: 100,
+		padding: '2px 6px',
+		marginLeft: 5,
+	},
+	profile_owner_name: {
+		color: '#416390',
+		textTransform: 'uppercase',
+		fontSize: 8,
+		fontFamily: 'Roboto',
+		fontWeight: 500,
 	},
 	meeting_notes: {
 		padding: '10px',
@@ -154,6 +187,19 @@ export const styles = StyleSheet.create({
 		padding: '10px',
 		borderRadius: 5,
 		marginTop: 5,
+		fontSize: 12,
+		fontWeight: 300,
+		fontFamily: 'Roboto',
+	},
+	meeting_notes_wrap: {
+		fontSize: 12,
+		fontWeight: 300,
+		fontFamily: 'Roboto',
+	},
+	not_agenda: {
+		fontSize: 12,
+		fontWeight: 300,
+		fontFamily: 'Roboto',
 	},
 	meeting_col2: {
 		paddingTop: 0,
@@ -169,7 +215,12 @@ export const styles = StyleSheet.create({
 		fontFamily: 'Roboto',
 	},
 	not_found: {
-		padding: 10,
+		paddingTop: 20,
+		paddingBottom: 20,
+		fontSize: 12,
+		fontWeight: 300,
+		fontFamily: 'Roboto',
+		textAlign: 'center',
 	},
 	meeting_private_notes: {
 		paddingTop: 20,
