@@ -47,12 +47,13 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 		handleRequestOneOnOneCall(event, empRecord);
 	};
 	const handleClickQuickLink = (e: any, record: any) => {
-		setModalProps({
-			open: true,
-			type: 'requestStartLaunch',
-			message: t('alertLaunchStart'),
-			details: record,
-		});
+		// setModalProps({
+		// 	open: true,
+		// 	type: 'requestStartLaunch',
+		// 	message: t('alertLaunchStart'),
+		// 	details: record,
+		// });
+		record && handleQuickLaunchClick(e, record);
 	};
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();

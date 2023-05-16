@@ -537,25 +537,25 @@ export const CreateComment = (props: any) => {
 								<Box className='no-of-replies'>
 									{commentsData.totalReplies === 1 ? (
 										<>
-											<Box className='user-info'>
-												<Box className='user-img'>
-													{commentsData?.replyImagePath ? (
-														<Avatar src={commentsData?.replyImagePath} />
-													) : (
-														<Avatar>
-															{getUserName({
-																fullName: '',
-																firstName: commentsData?.replyFirstName,
-																lastName: commentsData?.replyLastName,
-															})}
-														</Avatar>
-													)}
-												</Box>
-											</Box>
 											<OKRButton
 												className='no-of-replies-btn'
 												icon={<ReplyArrow />}
-												text={`${commentsData.replyFullName} ${t('Replied')}`}
+												text={
+													<>
+														{commentsData?.replyImagePath ? (
+															<Avatar src={commentsData?.replyImagePath} />
+														) : (
+															<Avatar>
+																{getUserName({
+																	fullName: '',
+																	firstName: commentsData?.replyFirstName,
+																	lastName: commentsData?.replyLastName,
+																})}
+															</Avatar>
+														)}
+														{commentsData.replyFullName} {t('Replied')}
+													</>
+												}
 												handleClick={() => {
 													setReplyListId(commentsData);
 												}}
