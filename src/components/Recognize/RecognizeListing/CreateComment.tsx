@@ -75,7 +75,6 @@ export const CreateComment = (props: any) => {
 	const [replyHighlight, setReplyHighlight] = useState(false);
 	const [savedId, setSavedId] = useState(0);
 
-
 	useEffect(() => {
 		if (highlightComment) {
 			getComments(1, 99999);
@@ -125,7 +124,7 @@ export const CreateComment = (props: any) => {
 				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
 				if (recognitionCommentHighlight.replyDetailsId) {
 					setReplyCommentId(recognitionCommentHighlight.commentDetailsId);
-					setReplyHighlight(true)
+					setReplyHighlight(true);
 				} else {
 					setSavedId(recognitionCommentHighlight.commentDetailsId);
 				}
@@ -529,9 +528,48 @@ export const CreateComment = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='recog-replies-trail'>
-								{/* <Box className='no-of-replies'>
-									<OKRButton className='no-of-replies-btn' icon={<ReplyArrow />} text={` ${t('Replies')}`} />
-								</Box> */}
+								<Box className='no-of-replies'>
+									{commentsData.totalReplies === 1 ? (
+										<>
+											<Box className='user-info'>
+												<Box className='user-img'>
+													{commentsData?.replyImagePath ? (
+														<Avatar src={commentsData?.replyImagePath} />
+													) : (
+														<Avatar>
+															{getUserName({
+																fullName: '',
+																firstName: commentsData?.replyFirstName,
+																lastName: commentsData?.replyLastName,
+															})}
+														</Avatar>
+													)}
+												</Box>
+											</Box>
+											<OKRButton
+												className='no-of-replies-btn'
+												icon={<ReplyArrow />}
+												text={`${commentsData.replyFullName} ${t('Replied')}`}
+												handleClick={() => {
+													setReplyListId(commentsData);
+												}}
+											/>
+										</>
+									) : commentsData.totalReplies > 1 ? (
+										<>
+											<OKRButton
+												className='no-of-replies-btn'
+												icon={<ReplyArrow />}
+												text={`${commentsData.totalReplies} ${t('Replies')}`}
+												handleClick={() => {
+													setReplyListId(commentsData);
+												}}
+											/>
+										</>
+									) : (
+										<></>
+									)}
+								</Box>
 								{replyCommentId === commentsData.commentDetailsId ? (
 									<ReplyList
 										setReplyCommentId={setReplyCommentId}
