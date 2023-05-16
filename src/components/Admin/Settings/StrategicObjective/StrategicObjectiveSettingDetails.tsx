@@ -62,6 +62,13 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	useEffect(() => {
+		if (initialSoSettings?.soVisibilityTypeId === Enums.THREE) {
+			setIncludedProgressUseList(includedUseList);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [includedUseList]);
+
 	const getSoBaseSettings = async () => {
 		try {
 			setLoader(true);
@@ -159,6 +166,9 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 	const updateInitialSetting = (keyName: string, value: any) => {
 		let updatedInitialSoSettings = { ...initialSoSettings };
 		updatedInitialSoSettings = { ...updatedInitialSoSettings, [keyName]: value };
+		if (keyName === 'soVisibilityTypeId' && value === Enums.THREE) {
+			updatedInitialSoSettings = { ...updatedInitialSoSettings, progressVisibilityTypeId: Enums.THREE };
+		}
 		setInitialSoSettings(updatedInitialSoSettings);
 	};
 	const handleChangeSoVisibility = (event: any, keyName: string, value: any) => {
@@ -534,6 +544,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 												setLoader={setLoader}
 												isEdited={isSoUsersEdited}
 												setIsEdited={setIsSoUsersEdited}
+												isSoVisibilitySpecificUserSelected={true}
 											/>
 										) : (
 											<></>
@@ -614,7 +625,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'All Users'}
-									disabled={!initialSoSettings?.isSofeature}
+									disabled={!initialSoSettings?.isSofeature || initialSoSettings?.soVisibilityTypeId === Enums.THREE}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 2)}
 								/>
 								<OKRButton
@@ -646,7 +657,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									isOnHoverVisible={false}
 									isUserAvatarClick={true}
 									handleUserAvatarClick={handleProgressUserAvatarClick}
-									isDisabled={!initialSoSettings?.isSofeature}
+									isDisabled={!initialSoSettings?.isSofeature || initialSoSettings?.soVisibilityTypeId === Enums.THREE}
 								/>
 							) : (
 								<></>
@@ -676,6 +687,9 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 													setLoader={setLoader}
 													isEdited={isProgressUsersEdited}
 													setIsEdited={setIsProgressUsersEdited}
+													isSoVisibilitySpecificUserSelected={
+														initialSoSettings?.soVisibilityTypeId === Enums.THREE ? false : true
+													}
 												/>
 											) : (
 												<></>
