@@ -129,6 +129,9 @@
 				&.meeting-col2 {
 					width: 24%;
 				}
+				&.meeting-col2-link {
+					@include justify-content(space-between);
+				}
 				&.meeting-col3 {
 					width: 18%;
 				}
@@ -189,7 +192,7 @@
 				width: 24px;
 				height: 24px;
 				@include border-radius(100%);
-				margin-left: 0em;
+				margin-left: 5px;
 				@include transition(0.25s);
 				opacity: 0;
 				@include transition(0.3s);
@@ -225,7 +228,8 @@
 				@include justify-content(flex-start);
 				margin-right: 10px;
 				&.btn-edit-link {
-					min-width: 58px;
+					min-width: 45px;
+					margin-right: 20px;
 				}
 				&.download-btn {
 					margin: 0px 5px 0 0px !important;
@@ -1036,4 +1040,48 @@
 }
 .disabled-label {
 	opacity: 0.7 !important;
+}
+// .launch-meeting-link {
+// 	@include flex;
+// 	@include align-items(center);
+// 	.join-link {
+// 		text-align: center;
+// 		line-height: 26px;
+// 	}
+// 	.join-link,
+// 	.editIcon {
+// 		margin-right: 10px;
+// 		margin-left: 0;
+// 	}
+// }
+
+/**edit meeting popup link css start here**/
+
+.meeting-link-row {
+	position: relative;
+	.copied-text {
+		position: absolute;
+		right: 5px;
+		top: 72px;
+	}
+	.launch-meeting-link {
+		.join-btn {
+			box-shadow: none;
+			@include border-radius(0 6px 6px 0px);
+			margin-right: -12px;
+			min-width: 80px;
+		}
+	}
+}
+.meeting-btn {
+	width: 24px;
+	height: 24px;
+	margin-left: 5px !important;
+	margin-right: -5px !important;
+	@include border-radius(50%!important);
+	cursor: default;
+	svg {
+		width: 14px;
+		height: 14px;
+	}
 }

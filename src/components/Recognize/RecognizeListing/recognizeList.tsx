@@ -72,7 +72,7 @@ export const RecognizeList = (props: any) => {
 	const [savedId, setSavedId] = useState(0);
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
 	const [headLineListId, setHeadLineListId] = useState<number>(0);
-
+	const [highlightComment, setHighlightComment] = useState(false);
 	const {
 		recognizePostResponse,
 		recognizeBadgesMapping,
@@ -112,7 +112,7 @@ export const RecognizeList = (props: any) => {
 						recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
 						if (recognitionCommentHighlight.commentDetailsId > 0) {
 							setCommentRecognizationId(recognitionHighlight.recognitionId);
-							setSavedId(recognitionCommentHighlight.commentDetailsId);
+							setHighlightComment(true);
 						}
 					}
 				}
@@ -209,7 +209,15 @@ export const RecognizeList = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
+			let counter = like ? 1 : -1;
+			let recognizeListDataCopy = recognizeListData.map((listData: any) => listData);
+			const index = recognizeListDataCopy.findIndex((listData: any) => item.recognitionId === listData.recognitionId);
+			if (index > -1) {
+				recognizeListDataCopy[index].isLiked = like;
+				recognizeListDataCopy[index].totalLikeCount += counter;
+			}
+			setRecognizeListData(recognizeListDataCopy);
+			//props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -297,6 +305,15 @@ export const RecognizeList = (props: any) => {
 		}, 300);
 	};
 
+	const updateRecogCommentCount = (recognitionId: any, add: boolean) => {
+		let counter = add ? 1 : -1;
+		let recognizeListDataCopy = recognizeListData.map((listData: any) => listData);
+		const index = recognizeListDataCopy.findIndex((listData: any) => recognitionId === listData.recognitionId);
+		if (index > -1) {
+			recognizeListDataCopy[index].totalCommentCount += counter;
+		}
+		setRecognizeListData(recognizeListDataCopy);
+	}
 	return (
 		<>
 			{(!getLocalStorageItem('isAllLinkShow') || getLocalStorageItem('isAllLinkShow') === 'false') && props.canEdit && (
@@ -671,6 +688,9 @@ export const RecognizeList = (props: any) => {
 													getAllOrgRecognize={props.getAllOrgRecognize}
 													isMyPost={props.isMyPost}
 													savedId={savedId}
+													setHighlightComment={setHighlightComment}
+													highlightComment={highlightComment}
+													updateRecogCommentCount={updateRecogCommentCount}
 												/>
 											)}
 										</Box>

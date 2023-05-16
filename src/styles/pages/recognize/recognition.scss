@@ -556,6 +556,19 @@
 											margin-left: 40px;
 											.like-filled-btn {
 												@include flex;
+												.MuiButton-root {
+													position: relative;
+
+													.icon {
+														position: relative;
+
+														z-index: 0;
+													}
+													.remove-img {
+														position: relative;
+														z-index: 1;
+													}
+												}
 											}
 											.MuiButton-root {
 												padding: 0;
@@ -659,6 +672,9 @@
 									}
 									&:hover {
 										background: transparent;
+									}
+									.MuiAvatar-root {
+										margin-right: 3px;
 									}
 								}
 							}
