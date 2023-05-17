@@ -168,6 +168,8 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 		updatedInitialSoSettings = { ...updatedInitialSoSettings, [keyName]: value };
 		if (keyName === 'soVisibilityTypeId' && value === Enums.THREE) {
 			updatedInitialSoSettings = { ...updatedInitialSoSettings, progressVisibilityTypeId: Enums.THREE };
+		} else if (keyName === 'soVisibilityTypeId' && value === Enums.ONE) {
+			updatedInitialSoSettings = { ...updatedInitialSoSettings, progressVisibilityTypeId: Enums.ONE };
 		}
 		setInitialSoSettings(updatedInitialSoSettings);
 	};
@@ -625,7 +627,11 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<TeamIcon />}
 									text={'All Users'}
-									disabled={!initialSoSettings?.isSofeature || initialSoSettings?.soVisibilityTypeId === Enums.THREE}
+									disabled={
+										!initialSoSettings?.isSofeature ||
+										initialSoSettings?.soVisibilityTypeId === Enums.THREE ||
+										initialSoSettings?.soVisibilityTypeId === Enums.ONE
+									}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 2)}
 								/>
 								<OKRButton
@@ -634,7 +640,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									}`}
 									icon={<UserIcon />}
 									text={'Specific Users'}
-									disabled={!initialSoSettings?.isSofeature}
+									disabled={!initialSoSettings?.isSofeature || initialSoSettings?.soVisibilityTypeId === Enums.ONE}
 									handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 3)}
 								/>
 							</Box>
@@ -700,7 +706,11 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 									rightCloseBtn={false}
 									drawerClassName={'main-drawer-panel '}
 									isSaveButtonVisible={
-										openProgressUserDrawer?.type !== 'viewProgressVisibilitySpecificUsers' ? true : false
+										openProgressUserDrawer?.type !== 'viewProgressVisibilitySpecificUsers'
+											? initialSoSettings?.soVisibilityTypeId === Enums.THREE
+												? false
+												: true
+											: false
 									}
 									handleDrawerClose={(event: any) => handleProgressDrawerClose(event, 'cancel')}
 									handleSaveClick={(event: any) => handleProgressDrawerClose(event, 'include')}
