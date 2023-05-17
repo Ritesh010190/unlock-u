@@ -13,8 +13,6 @@ export default function MeetingNotesDownload(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const textInput = useRef();
 	const [meetingDetail, setMeetingDetail] = useState(null);
-	const [loggedInDetail, setLoggedInDetail] = useState(null);
-	const [otherDetail, setOtherDetail] = useState(null);
 	const [show, setShow] = useState(false);
 	// const [loader, setLoader] = useState(false);
 	const dispatch = useDispatch();
@@ -24,16 +22,15 @@ export default function MeetingNotesDownload(props) {
 		};
 	}, []);
 	useEffect(() => {
-		if (meetingDetail && loggedInDetail && otherDetail) {
+		if (meetingDetail) {
 			setShow(true);
 			setTimeout(() => {
 				textInput.current.click();
 				setLoader(false);
 			}, 1000);
 		}
-	}, [meetingDetail, loggedInDetail, otherDetail]);
+	}, [meetingDetail]);
 
-	const uerDetails = getUserDetails();
 	const fetchOkrDetail = async (e, item) => {
 		try {
 			const requestParams = `OneToOneDetailId=${item?.oneToOneDetailId}`;
@@ -42,25 +39,10 @@ export default function MeetingNotesDownload(props) {
 				if (res && res.data && res.data.status === 200) {
 					//setShow(true);
 					setMeetingDetail(res.data.entity);
-					const { requestedToEmployee, requestedToNotes, requestedFromEmployee, requestedFromNotes } = res.data.entity;
-					if (uerDetails?.employeeId === res.data.entity.requestedTo) {
-						setLoggedInDetail({ myDetail: requestedToEmployee, myNotes: requestedToNotes });
-						setOtherDetail({ otherDetail: requestedFromEmployee, otherNotes: requestedFromNotes });
-					} else {
-						setLoggedInDetail({ myDetail: requestedFromEmployee, myNotes: requestedFromNotes });
-						setOtherDetail({ otherDetail: requestedToEmployee, otherNotes: requestedToNotes });
-					}
-
-					// setTimeout(() => {
-					// 	textInput.current.click();
-					// 	setLoader(false);
-					// }, 1000);
 				} else {
 					setLoader(false);
 					setShow(false);
 					setMeetingDetail('');
-					setLoggedInDetail('');
-					setOtherDetail('');
 					enqueueSnackbar('Error occurred while downloading Meeting Notes', {
 						variant: 'error',
 						autoHideDuration: 3000,
@@ -71,8 +53,6 @@ export default function MeetingNotesDownload(props) {
 			setLoader(false);
 			setShow(false);
 			setMeetingDetail('');
-			setLoggedInDetail('');
-			setOtherDetail('');
 			enqueueSnackbar('Error occurred while downloading Meeting Notes', {
 				variant: 'error',
 				autoHideDuration: 3000,
@@ -95,18 +75,9 @@ export default function MeetingNotesDownload(props) {
 					</Button>
 				</Tooltip>
 
-				{show && meetingDetail && loggedInDetail && otherDetail && (
+				{show && meetingDetail && (
 					<PDFDownloadLink
-						document={
-							meetingDetail && (
-								<MeetingDetailPdf
-									data={meetingDetail}
-									loggedInDetail={loggedInDetail}
-									otherDetail={otherDetail}
-									{...props}
-								/>
-							)
-						}
+						document={meetingDetail && <MeetingDetailPdf data={meetingDetail} {...props} />}
 						fileName={meetingDetail && `${'Meeting Notes'}.pdf`}
 						style={{ display: 'none' }}
 					>
