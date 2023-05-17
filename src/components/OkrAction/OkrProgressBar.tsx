@@ -1514,19 +1514,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									<sup>%</sup>
 								</Typography>
 							</Box>
-							<Slider
-								aria-label={t('MyGoalProgressSlider')}
-								style={{ color }}
-								value={okr.score}
-								// valueLabelDisplay='on'
-								// valueLabelFormat={() => {
-								// 	return (
-								// 		<Fragment>
-								// 			<Typography variant='h4'>{okr.score}%</Typography>
-								// 		</Fragment>
-								// 	);
-								// }}
-							/>
+							<Tooltip arrow title={`${okr?.actualValue}%`}>
+								<Slider
+									aria-label={t('MyGoalProgressSlider')}
+									style={{ color }}
+									value={okr.score}
+									// valueLabelDisplay='on'
+									// valueLabelFormat={() => {
+									// 	return (
+									// 		<Fragment>
+									// 			<Typography variant='h4'>{okr.score}%</Typography>
+									// 		</Fragment>
+									// 	);
+									// }}
+								/>
+							</Tooltip>
 						</Box>
 					</Fragment>
 				) : okr.metricId === 2 ? (
@@ -1540,26 +1542,36 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									<sup>%</sup>
 								</Typography>
 							</Box>
-							<Slider
-								aria-label={t('MyGoalProgressSlider')}
-								style={{ color }}
-								value={okr.score}
-								// valueLabelDisplay='on'
-								// valueLabelFormat={() => {
-								// 	return (
-								// 		<Fragment>
-								// 			<Typography variant='h4'>{okr.score}%</Typography>
-								// 			<Typography variant='body2' className='hover-currency-tooltip'>
-								// 				<Typography variant='body2'>(</Typography>
-								// 				<Typography className='hover-currency-icon' variant='body2'>
-								// 					{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-								// 					<Typography variant='body2'>{formatNumberWithCommas(okr.currentValue)})</Typography>
-								// 				</Typography>
-								// 			</Typography>
-								// 		</Fragment>
-								// 	);
-								// }}
-							/>
+							<Tooltip
+								arrow
+								title={
+									<Typography variant='body2' className='progress-currency-tooltip'>
+										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+										{okr?.actualValue}
+									</Typography>
+								}
+							>
+								<Slider
+									aria-label={t('MyGoalProgressSlider')}
+									style={{ color }}
+									value={okr.score}
+									// valueLabelDisplay='on'
+									// valueLabelFormat={() => {
+									// 	return (
+									// 		<Fragment>
+									// 			<Typography variant='h4'>{okr.score}%</Typography>
+									// 			<Typography variant='body2' className='hover-currency-tooltip'>
+									// 				<Typography variant='body2'>(</Typography>
+									// 				<Typography className='hover-currency-icon' variant='body2'>
+									// 					{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+									// 					<Typography variant='body2'>{formatNumberWithCommas(okr.currentValue)})</Typography>
+									// 				</Typography>
+									// 			</Typography>
+									// 		</Fragment>
+									// 	);
+									// }}
+								/>
+							</Tooltip>
 						</Box>
 					</Fragment>
 				) : okr.metricId === 3 ? (
@@ -1573,20 +1585,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									<sup>%</sup>
 								</Typography>
 							</Box>
-							<Slider
-								aria-label={t('MyGoalProgressSlider')}
-								style={{ color }}
-								value={okr.score}
-								// valueLabelDisplay='on'
-								// valueLabelFormat={() => {
-								// 	return (
-								// 		<Fragment>
-								// 			<Typography variant='h4'>{okr.score}%</Typography>
-								// 			<Typography variant='body2'>({abbreviateNumber(okr.currentValue)})</Typography>
-								// 		</Fragment>
-								// 	);
-								// }}
-							/>
+							<Tooltip arrow title={`#${okr?.actualValue}`}>
+								<Slider
+									aria-label={t('MyGoalProgressSlider')}
+									style={{ color }}
+									value={okr.score}
+									// valueLabelDisplay='on'
+									// valueLabelFormat={() => {
+									// 	return (
+									// 		<Fragment>
+									// 			<Typography variant='h4'>{okr.score}%</Typography>
+									// 			<Typography variant='body2'>({abbreviateNumber(okr.currentValue)})</Typography>
+									// 		</Fragment>
+									// 	);
+									// }}
+								/>
+							</Tooltip>
 						</Box>
 					</Fragment>
 				) : okr.metricId === 4 ? (

@@ -379,6 +379,7 @@ export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTe
 export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
 export const GET_USER_TASKS = `${OkrTask}/task/UserTask`;
 export const ONE_ON_ONE_TASKS = `${OkrTask}/task`;
+export const ONE_ON_ONE_MEETING_NOTES = `${FEEDBACK_BASE_URL}/Export/OneToOneReport`;
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
