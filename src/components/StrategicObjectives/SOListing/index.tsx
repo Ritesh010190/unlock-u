@@ -37,16 +37,15 @@ export const SoListing: React.FC<any> = (props: any) => {
 	const [openPerspectiveMenu, setOpenPerspectiveMenu] = useState<boolean>(false);
 	const [anchorElPerspective, setAnchorElPerspective] = useState<HTMLElement | null>(null);
 	const [hoverIndex, setHoverIndex] = useState<any>(null);
-	/**
-		soPermission?.calculationTechnique
-		soPermission?.isCreatorRights
-		soPermission?.isSoProgressVisibilityRights
-		soPermission?.isSoVisibilityRights
-	 */
+
 	const handleOpenProgress = (e: any, selectedItem: any) => {
-		setOpenProgressDetail(
-			openProgressDetail ? openProgressDetail : { ...selectedItem, updatedScore: selectedItem?.score }
-		);
+		if (openProgressDetail && openProgressDetail?.soDetailsId === selectedItem?.soDetailsId) {
+			setOpenProgressDetail(
+				openProgressDetail ? openProgressDetail : { ...selectedItem, updatedScore: selectedItem?.score }
+			);
+		} else {
+			setOpenProgressDetail({ ...selectedItem, updatedScore: selectedItem?.score });
+		}
 		setAnchorEl({ [selectedItem?.soDetailsId]: e.currentTarget });
 	};
 

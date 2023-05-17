@@ -31,6 +31,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreateCommentForm = (props: any) => {
+	const { commentPageIndex } = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
@@ -59,7 +60,7 @@ export const CreateCommentForm = (props: any) => {
 				moduleDetailsId: props.recognitionId,
 				recognitionImageRequests: [],
 				recognitionEmployeeTags: [],
-				moduleId:1
+				moduleId: 1,
 			};
 			const elem = document.createElement('span');
 			elem.innerHTML = data.comments;
@@ -89,8 +90,9 @@ export const CreateCommentForm = (props: any) => {
 			let response: any = await dispatch(saveCommentsPost(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				props.getAllOrgRecognize(1, 10, props.isMyPost);
-				props.getComments();
+				//props.getAllOrgRecognize(1, 10, props.isMyPost);
+				props.updateCommentCount(props.recognitionId, true);
+				props.getComments(1, commentPageIndex * 10);
 				setPostText('');
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',

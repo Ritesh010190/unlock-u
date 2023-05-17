@@ -2276,7 +2276,20 @@ export const OkrListing: React.FC<any> = (props) => {
 							<Box className='page-subheader-btns'>
 								<Box>
 									{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-										<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Tooltip
+											title={`${
+												props.listOkrResult && props.listOkrResult.isScoreLocked === true
+													? t('lockTooltipText')
+													: t('lockTooltipGraceText')
+											}`}
+											classes={{
+												popper:
+													props.listOkrResult && props.listOkrResult.isScoreLocked === true
+														? 'tooltip-layout7'
+														: 'tooltip-layout11',
+											}}
+											arrow
+										>
 											<Button
 												disabled={currentUser ? true : false}
 												className='btn-circle-white lockPurple'

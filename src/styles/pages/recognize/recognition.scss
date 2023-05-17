@@ -556,6 +556,19 @@
 											margin-left: 40px;
 											.like-filled-btn {
 												@include flex;
+												.MuiButton-root {
+													position: relative;
+
+													.icon {
+														position: relative;
+
+														z-index: 0;
+													}
+													.remove-img {
+														position: relative;
+														z-index: 1;
+													}
+												}
 											}
 											.MuiButton-root {
 												padding: 0;
@@ -602,6 +615,7 @@
 														> .MuiListItemText-root {
 															> .MuiTypography-body1 {
 																color: $color-primary1;
+																cursor: pointer;
 															}
 														}
 													}
@@ -659,6 +673,9 @@
 									&:hover {
 										background: transparent;
 									}
+									.MuiAvatar-root {
+										margin-right: 3px;
+									}
 								}
 							}
 						}
@@ -670,6 +687,32 @@
 								@include justify-content(flex-end);
 							}
 						}
+					}
+				}
+				.load-more-area {
+					position: relative;
+					@include flex;
+					@include justify-content(space-between);
+					margin: 25px 0;
+					&:after {
+						position: absolute;
+						top: 13px;
+						content: '';
+						height: 1.4px;
+						width: 100%;
+						background: $color-hover;
+					}
+					.load-more,
+					.view-less {
+						position: relative;
+						z-index: 1;
+						background: $color-white;
+					}
+					.load-more {
+						padding-right: 10px;
+					}
+					.view-less {
+						padding-left: 10px;
 					}
 				}
 			}
