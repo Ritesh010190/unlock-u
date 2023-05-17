@@ -26,11 +26,11 @@ export const styles = StyleSheet.create({
 		fontSize: 11,
 		fontWeight: '300',
 		color: '#292929',
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	text1: {
 		fontSize: 12,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		fontWeight: 300,
 		color: '#292929',
 		paddingRight: 5,
@@ -38,12 +38,12 @@ export const styles = StyleSheet.create({
 	text2: {
 		fontWeight: '600',
 		fontSize: 14,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	text3: {
 		fontWeight: '600',
 		fontSize: 13,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	flex_content: {
 		display: 'flex',
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
 		textAlign: 'center',
 		color: '#848484',
 		fontSize: 12,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		paddingTop: 10,
 		paddingBottom: 10,
 	},
@@ -102,14 +102,14 @@ export const styles = StyleSheet.create({
 	},
 	user_initial_name: {
 		fontSize: 10,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 500,
 		color: '#b24002',
 		textTransform: 'uppercase',
 	},
 	user_name: {
 		fontSize: 14,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		color: '#292929',
 		paddingBottom: 3,
 	},
@@ -125,8 +125,8 @@ export const styles = StyleSheet.create({
 	},
 	meeting_title_text: {
 		paddingBottom: 5,
-		fontSize: 12,
-		fontFamily: 'Roboto',
+		fontSize: 14,
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 	},
 	meeting_content: {
@@ -157,7 +157,7 @@ export const styles = StyleSheet.create({
 		color: '#416390',
 		textTransform: 'uppercase',
 		fontSize: 8,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		fontWeight: 500,
 	},
 	meeting_notes: {
@@ -189,17 +189,17 @@ export const styles = StyleSheet.create({
 		marginTop: 5,
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	meeting_notes_wrap: {
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	not_agenda: {
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	meeting_col2: {
 		paddingTop: 0,
@@ -212,14 +212,14 @@ export const styles = StyleSheet.create({
 		fontSize: 10,
 		fontWeight: '300',
 		color: '#292929',
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	not_found: {
 		paddingTop: 20,
 		paddingBottom: 20,
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		textAlign: 'center',
 	},
 	meeting_private_notes: {
@@ -228,30 +228,30 @@ export const styles = StyleSheet.create({
 	},
 	h1: {
 		fontSize: 18,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 		margin: 0,
 	},
 	h2: {
 		fontSize: 16,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		margin: 0,
 	},
 	h3: {
 		fontSize: 14,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 		margin: 0,
 	},
 	h4: {
 		fontSize: 12,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		margin: 0,
 	},
 	h5: {
 		fontSize: 12,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		margin: 0,
 	},
 	p: {
@@ -259,7 +259,7 @@ export const styles = StyleSheet.create({
 		padding: 0,
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 
 	a: {
@@ -267,35 +267,37 @@ export const styles = StyleSheet.create({
 		cursor: 'pointer',
 	},
 	b: {
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
+		fontSize: 12,
 	},
 	strong: {
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
+		fontSize: 12,
 	},
 	i: {
 		fontStyle: 'italic',
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica-Oblique',
 	},
 	ul: {
 		margin: '0 0 10px 10px',
 		padding: 0,
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	li: {
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	ol: {
 		margin: '0 0 10px 10px',
 		padding: 0,
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 	table: {
 		borderCollapse: 'collapse',
@@ -307,7 +309,7 @@ export const styles = StyleSheet.create({
 		borderCollapse: 'collapse',
 		fontSize: 12,
 		fontWeight: 300,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 		borderColor: '#292929',
 		borderWidth: 1,
 		borderStyle: 'solid',
@@ -317,6 +319,6 @@ export const styles = StyleSheet.create({
 		padding: '8px',
 		borderCollapse: 'collapse',
 		fontSize: 12,
-		fontFamily: 'Roboto',
+		fontFamily: 'Helvetica',
 	},
 });
