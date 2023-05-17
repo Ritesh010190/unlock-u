@@ -2532,7 +2532,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					setOpenImportDrawer={setOpenImportDrawer}
 					year={props.year}
 					cycleId={props.cycleId}
-					showApiMsgs={props.showApiMsgs}
+					showApiMsgs={showApiMsgs}
 					setLoader={props.setLoader}
 					setTabValue={setTabValue}
 					t={t}

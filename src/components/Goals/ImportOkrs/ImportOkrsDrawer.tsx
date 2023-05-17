@@ -66,7 +66,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					employeeId: userDetail.employeeId,
 					year: selectedYear,
 					objectiveName: data[okrKey].okrName,
-					objectiveCycleId: props.cycleId,
+                    objectiveCycleId: props.userSelectedCycle.organisationCycleId,
 					goalNatureId: data[okrKey].goalNatureId,
 					importKeyResults: [],
 				};

@@ -10,7 +10,7 @@ import { globalSearchAPIWithTeam, searchEmployee } from '../../../../action/sear
 import { getUserById, updatePage } from '../../../../action/common';
 import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
-import { deleteSoVisibilityUser } from '../../../../action/strategicObjective';
+import { deleteSoProgressVisibilityUser } from '../../../../action/strategicObjective';
 import { Enums } from '../../../../config/enums';
 import { getFullName, getUserName } from '../../../../config/utils';
 
@@ -150,7 +150,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 					setModalProps({ open: false, message: '', details: '' });
 					setLoader(true);
 					const requestPayload = [soUserSettingId];
-					const response: any = await dispatch(deleteSoVisibilityUser(requestPayload));
+					const response: any = await dispatch(deleteSoProgressVisibilityUser(requestPayload));
 
 					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 						const { messageList } = response.data;
