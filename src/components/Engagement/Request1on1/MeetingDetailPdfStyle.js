@@ -29,21 +29,33 @@ export const styles = StyleSheet.create({
 		fontFamily: 'Helvetica',
 	},
 	text1: {
-		fontSize: 12,
+		fontSize: 11,
 		fontFamily: 'Helvetica',
 		fontWeight: 300,
 		color: '#292929',
 		paddingRight: 5,
 	},
+	meeting_title_content: {
+		fontSize: 11,
+		fontFamily: 'Helvetica',
+		fontWeight: 300,
+		color: '#292929',
+		paddingRight: 5,
+	},
+	meeting_title_wrap: {
+		maxWidth: '95%',
+	},
 	text2: {
 		fontWeight: '600',
 		fontSize: 14,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
 	text3: {
 		fontWeight: '600',
 		fontSize: 13,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
 	flex_content: {
 		display: 'flex',
@@ -128,6 +140,7 @@ export const styles = StyleSheet.create({
 		fontSize: 14,
 		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
+		color: '#292929',
 	},
 	meeting_content: {
 		display: 'flex',
@@ -150,7 +163,7 @@ export const styles = StyleSheet.create({
 	profile_owner: {
 		backgroundColor: '#ffffff',
 		borderRadius: 100,
-		padding: '2px 6px',
+		padding: '2px 5px',
 		marginLeft: 5,
 	},
 	profile_owner_name: {
@@ -187,19 +200,29 @@ export const styles = StyleSheet.create({
 		padding: '10px',
 		borderRadius: 5,
 		marginTop: 5,
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
+	meeting_notes_inner_wrap: {
+		maxWidth: '85%',
+	},
+	meeting_agenda_wrap: {
+		maxWidth: '85%',
+	},
+
 	meeting_notes_wrap: {
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
 	not_agenda: {
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
 	meeting_col2: {
 		paddingTop: 0,
@@ -217,10 +240,11 @@ export const styles = StyleSheet.create({
 	not_found: {
 		paddingTop: 20,
 		paddingBottom: 20,
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
 		textAlign: 'center',
+		color: '#292929',
 	},
 	meeting_private_notes: {
 		paddingTop: 20,
@@ -231,35 +255,41 @@ export const styles = StyleSheet.create({
 		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 		margin: 0,
+		color: '#292929',
 	},
 	h2: {
 		fontSize: 16,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
 		margin: 0,
+		color: '#292929',
 	},
 	h3: {
 		fontSize: 14,
 		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 		margin: 0,
+		color: '#292929',
 	},
 	h4: {
 		fontSize: 12,
 		fontFamily: 'Helvetica',
 		margin: 0,
+		color: '#292929',
 	},
 	h5: {
 		fontSize: 12,
 		fontFamily: 'Helvetica',
 		margin: 0,
+		color: '#292929',
 	},
 	p: {
 		margin: '0 0 10px 0px',
 		padding: 0,
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
 
 	a: {
@@ -269,35 +299,43 @@ export const styles = StyleSheet.create({
 	b: {
 		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
-		fontSize: 12,
+		fontSize: 11,
+		color: '#292929',
 	},
 	strong: {
 		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
-		fontSize: 12,
+		fontSize: 11,
+		color: '#292929',
 	},
 	i: {
 		fontStyle: 'italic',
 		fontFamily: 'Helvetica-Oblique',
+		color: '#292929',
 	},
 	ul: {
-		margin: '0 0 10px 10px',
+		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		color: '#292929',
+		//width: '100px',
 	},
 	li: {
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
 	ol: {
-		margin: '0 0 10px 10px',
+		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		color: '#292929',
+		//width: '100px',
 	},
 	table: {
 		borderCollapse: 'collapse',
@@ -307,18 +345,20 @@ export const styles = StyleSheet.create({
 	td: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
 		borderColor: '#292929',
 		borderWidth: 1,
 		borderStyle: 'solid',
+		color: '#292929',
 	},
 
 	th: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 12,
+		fontSize: 11,
 		fontFamily: 'Helvetica',
+		color: '#292929',
 	},
 });

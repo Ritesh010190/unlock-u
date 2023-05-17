@@ -49,15 +49,19 @@ export function MeetingDetailPdf(props) {
 						<View style={styles.header_middle}>
 							<View style={styles.meeting_title}>
 								<Text style={styles.meeting_title_text}>{t('titleLabel')}</Text>
-								<Text style={styles.text1}>{data?.oneToOneTitle}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>{data?.oneToOneTitle}</Text>
+								</View>
 							</View>
 							<View style={styles.meeting_agenda}>
 								<Text style={styles.meeting_title_text}>{t('agendaLabel')}</Text>
-								{data?.oneToOneRemark ? (
-									<Html stylesheet={styles}>{data?.oneToOneRemark}</Html>
-								) : (
-									<Text style={styles.not_agenda}>{t('noAgendaMentioned')}</Text>
-								)}
+								<View style={styles.meeting_agenda_wrap}>
+									{data?.oneToOneRemark ? (
+										<Html stylesheet={styles}>{data?.oneToOneRemark}</Html>
+									) : (
+										<Text style={styles.not_agenda}>{t('noAgendaMentioned')}</Text>
+									)}
+								</View>
 							</View>
 						</View>
 						<View style={styles.meeting_section}>
@@ -91,22 +95,25 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.meeting_notes}>
 										<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
 										<View style={styles.meeting_notes_inner}>
-											{/* <Html stylesheet={styles}>{noteDetail}</Html> */}
-											{data?.loggedInEmployeeNotes ? (
-												<Html stylesheet={styles}>{data?.loggedInEmployeeNotes?.description}</Html>
-											) : (
-												<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
-											)}
+											<View style={styles.meeting_notes_inner_wrap}>
+												{data?.loggedInEmployeeNotes ? (
+													<Html stylesheet={styles}>{data?.loggedInEmployeeNotes?.description}</Html>
+												) : (
+													<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+												)}
+											</View>
 										</View>
 									</View>
 									<View style={styles.private_notes}>
 										<Text style={styles.meeting_title_text}>{t('privateNotes')}</Text>
 										<View style={styles.meeting_notes_inner}>
-											{data?.loggedInPrivateEmployeeNotes ? (
-												<Html stylesheet={styles}>{data?.loggedInPrivateEmployeeNotes?.description}</Html>
-											) : (
-												<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
-											)}
+											<View style={styles.meeting_notes_inner_wrap}>
+												{data?.loggedInPrivateEmployeeNotes ? (
+													<Html stylesheet={styles}>{data?.loggedInPrivateEmployeeNotes?.description}</Html>
+												) : (
+													<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
+												)}
+											</View>
 										</View>
 									</View>
 								</View>
@@ -140,11 +147,13 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.other_meeting_notes}>
 										<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
 										<View style={styles.meeting_notes_inner}>
-											{data?.otherEmployeeNotes ? (
-												<Html stylesheet={styles}>{data?.otherEmployeeNotes?.description}</Html>
-											) : (
-												<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
-											)}
+											<View style={styles.meeting_notes_inner_wrap}>
+												{data?.otherEmployeeNotes ? (
+													<Html stylesheet={styles}>{data?.otherEmployeeNotes?.description}</Html>
+												) : (
+													<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+												)}
+											</View>
 										</View>
 									</View>
 								</View>
