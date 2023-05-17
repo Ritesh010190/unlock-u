@@ -91,7 +91,7 @@ export const CreateComment = (props: any) => {
 		if (index > -1) {
 			if (updateColumn === 'like') {
 				commentsListDataCopy[index].isLiked = add;
-				commentsListDataCopy[index].totalLikeCount += counter;
+				commentsListDataCopy[index].totalLikes += counter;
 			} else {
 				let userDetails = Object.assign({}, userDetail);
 				if (commentsListDataCopy[index].totalReplies === 0 && counter > 0) {
@@ -186,7 +186,7 @@ export const CreateComment = (props: any) => {
 			});
 			//props.getAllOrgRecognize(1, 10, props.isMyPost);
 			props.updateRecogCommentCount(props.recognitionId, false);
-			getComments();
+			getComments(1, pagingInfo.pageIndex * 10);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -219,7 +219,7 @@ export const CreateComment = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			getComments(1, 10);
+			updateCount(item.commentDetailsId, like, 'like');
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -281,6 +281,7 @@ export const CreateComment = (props: any) => {
 							getAllOrgRecognize={props.getAllOrgRecognize}
 							isMyPost={props.isMyPost}
 							updateCommentCount={updateCommentCount}
+							commentPageIndex={pagingInfo.pageIndex}
 						/>
 					</Box>
 				</Box>
@@ -316,6 +317,7 @@ export const CreateComment = (props: any) => {
 									getAllOrgRecognize={props.getAllOrgRecognize}
 									isMyPost={props.isMyPost}
 									updateCommentCount={updateCommentCount}
+									commentPageIndex={pagingInfo.pageIndex}
 								/>
 							</Box>
 						</Box>
