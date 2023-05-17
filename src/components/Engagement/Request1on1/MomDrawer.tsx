@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { DueDateIcon, SearchIcon } from '../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../..//Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
-import { RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { CrossIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -482,6 +482,7 @@ export const MomDrawer = (props: any) => {
 													<SearchIcon />
 												</InputAdornment>
 											),
+											endAdornment: <OKRButton className='editIcon' icon={<CrossIcon />} title={t('Reset')} />,
 										}}
 									/>
 								</Box>
@@ -513,9 +514,13 @@ export const MomDrawer = (props: any) => {
 								<Box className='mom-meeting-list'>
 									<Box className='mom-meeting-head'>
 										{isDateRangeChanged ? (
-											<Typography variant='body2'>{t('momDateSelected')}</Typography>
+											<Typography variant='body2' className='short-des-text'>
+												{t('momDateSelected')}
+											</Typography>
 										) : (
-											<Typography variant='body2'>{t('momLastMonths')}</Typography>
+											<Typography variant='body2' className='short-des-text'>
+												{t('momLastMonths')}
+											</Typography>
 										)}
 									</Box>
 									{/* tile repeat start */}

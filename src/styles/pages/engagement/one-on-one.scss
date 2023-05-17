@@ -1091,14 +1091,19 @@
 			.MuiInputBase-root {
 				border-color: rgba($color-input-field, 0.5);
 				background: $color-white;
-				max-width: 150px;
-				min-width: 150px;
+				max-width: 170px;
+				min-width: 170px;
 				&.Mui-focused {
 					border-color: $color-primary1;
 				}
 				.MuiInputBase-input {
-					padding: 5px 0;
+					padding: 5px 12px 5px 0;
 				}
+			}
+			.editIcon {
+				position: absolute;
+				right: 5px;
+				margin: 0px;
 			}
 		}
 
@@ -1132,7 +1137,7 @@
 	.mom-meeting-list {
 		padding: 30px 0 0;
 		.mom-meeting-head {
-			margin-bottom: 15px;
+			margin-bottom: 10px;
 		}
 		.mom-meeting-list-row {
 			margin-bottom: 10px;
@@ -1261,6 +1266,7 @@
 								padding-top: 6px;
 								font-weight: normal;
 								color: $color-primary2;
+								word-break: break-word;
 							}
 							.MuiCheckbox-root {
 								.MuiTouchRipple-root {
