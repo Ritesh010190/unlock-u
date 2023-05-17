@@ -102,7 +102,7 @@ export const styles = StyleSheet.create({
 	},
 	user_initial_name: {
 		fontSize: 10,
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 500,
 		color: '#b24002',
 		textTransform: 'uppercase',
@@ -125,8 +125,8 @@ export const styles = StyleSheet.create({
 	},
 	meeting_title_text: {
 		paddingBottom: 5,
-		fontSize: 12,
-		fontFamily: 'Helvetica',
+		fontSize: 14,
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 	},
 	meeting_content: {
@@ -228,7 +228,7 @@ export const styles = StyleSheet.create({
 	},
 	h1: {
 		fontSize: 18,
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 		margin: 0,
 	},
@@ -240,7 +240,7 @@ export const styles = StyleSheet.create({
 	},
 	h3: {
 		fontSize: 14,
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
 		margin: 0,
 	},
@@ -267,16 +267,18 @@ export const styles = StyleSheet.create({
 		cursor: 'pointer',
 	},
 	b: {
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
+		fontSize: 12,
 	},
 	strong: {
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
+		fontSize: 12,
 	},
 	i: {
 		fontStyle: 'italic',
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Oblique',
 	},
 	ul: {
 		margin: '0 0 10px 10px',

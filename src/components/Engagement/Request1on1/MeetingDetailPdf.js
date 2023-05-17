@@ -3,7 +3,7 @@ import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
-import { getUserName } from '../../../config/utils';
+import { getUserDetails, getUserName } from '../../../config/utils';
 import OKR_FontReg from '../../../fonts/Roboto-Regular.ttf';
 import OKR_FontLight from '../../../fonts/Roboto-Light.ttf';
 import OKR_FontBold from '../../../fonts/Roboto-Bold.ttf';
