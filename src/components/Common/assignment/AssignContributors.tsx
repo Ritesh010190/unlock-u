@@ -218,6 +218,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
 				isActive: childData.isActive || 1,
+				isGroupTarget: childData?.isGroupTarget || false,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -559,6 +560,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				selectedMetric: selectedMetricDetail,
 				isKrOwner: selectedTeam.isKrOwner,
 				isActive: selectedTeam.isActive,
+				isGroupTarget: selectedTeam?.isGroupTarget || false,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -617,11 +619,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: selectedTeam.krAssignerMessage,
 				isKrOwner: selectedTeam.isKrOwner,
 				isActive: selectedTeam.isActive,
+				isGroupTarget: selectedTeam?.isGroupTarget || false,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
+		console.log('onSaveIndividualContributorsDetailClick ==> ', updateContributors);
 		onSaveContributorDetails(updateContributors, 'individual');
 	};
 
@@ -953,10 +957,17 @@ export const AssignContributors: React.FC<any> = (props) => {
 		setIsListEnabled(false);
 	};
 	const closeIndividualContributor = (updateContributors: any) => {
+		const isGroupTargetDetails =
+			updateContributors && updateContributors.length
+				? [...updateContributors].find((item: any) => item?.isGroupTarget)
+				: null;
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
 		setAddContributorOpen(false);
 		updateKeyAttrDetail('contributors', updateContributors);
+		if (isGroupTargetDetails && isGroupTargetDetails?.isGroupTarget) {
+			updateKeyAttrDetail('isGroupTarget', isGroupTargetDetails?.isGroupTarget);
+		}
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
 		enqueueSnackbar(t('contributorsAddedMsg'), {
@@ -965,9 +976,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 		});
 	};
 	const closeTeamContributor = (updateContributors: any) => {
+		const isGroupTargetDetails =
+			updateContributors && updateContributors.length
+				? [...updateContributors].find((item: any) => item?.isGroupTarget)
+				: null;
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
 		updateKeyAttrDetail('contributors', updateContributors);
+		if (isGroupTargetDetails && isGroupTargetDetails?.isGroupTarget) {
+			updateKeyAttrDetail('isGroupTarget', isGroupTargetDetails?.isGroupTarget);
+		}
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
 		enqueueSnackbar(t('contributorsAddedMsg'), {

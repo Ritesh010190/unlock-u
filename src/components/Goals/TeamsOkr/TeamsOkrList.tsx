@@ -892,6 +892,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				isSelf: true,
 				contributors: contributorDetail?.contributors ? contributorDetail?.contributors : [],
 				confidenceId: contributorDetail.confidenceId,
+				isGroupTarget: contributorDetail?.isGroupTarget || false,
 			};
 			if (contributorDetail?.goalTypeId === 1) {
 				krDetails.isSelf = false;
