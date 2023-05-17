@@ -1,6 +1,7 @@
 import React, { useState, useRef, Fragment, useEffect } from 'react';
 import { Button, Tooltip } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
+import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
@@ -11,6 +12,7 @@ import { MeetingDetailPdf } from './MeetingDetailPdf';
 export default function MeetingNotesDownload(props) {
 	const { itemDetail, setLoader } = props;
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const textInput = useRef();
 	const [meetingDetail, setMeetingDetail] = useState(null);
 	const [show, setShow] = useState(false);
@@ -69,7 +71,7 @@ export default function MeetingNotesDownload(props) {
 		<Fragment>
 			{/* {loader && <LinearLoader />} */}
 			<Fragment>
-				<Tooltip title={'Download MOM'} arrow>
+				<Tooltip title={t('downloadMOM')} arrow>
 					<Button className='download-btn btn-link' onClick={(e) => downloadPdf(e, itemDetail)}>
 						<DownloadIcon />
 					</Button>
@@ -78,10 +80,10 @@ export default function MeetingNotesDownload(props) {
 				{show && meetingDetail && (
 					<PDFDownloadLink
 						document={meetingDetail && <MeetingDetailPdf data={meetingDetail} {...props} />}
-						fileName={meetingDetail && `${'Meeting Notes'}.pdf`}
+						fileName={meetingDetail && `${'MOM_Notes'}.pdf`}
 						style={{ display: 'none' }}
 					>
-						<Tooltip title={'Download MOM'} arrow>
+						<Tooltip title={t('downloadMOM')} arrow>
 							<Button className='download-btn' ref={textInput}>
 								<DownloadIcon />
 							</Button>
