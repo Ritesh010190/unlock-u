@@ -384,7 +384,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 														) : (
 															<Typography variant='h4'>{record?.emailId || ''}</Typography>
 														)}
-														{type !== 'viewProgressVisibilitySpecificUsers' ? (
+														{type !== 'viewProgressVisibilitySpecificUsers' && isSoVisibilitySpecificUserSelected ? (
 															<OKRButton
 																icon={<CrossIcon />}
 																handleClick={(e: any) => removeUser(e, record)}
