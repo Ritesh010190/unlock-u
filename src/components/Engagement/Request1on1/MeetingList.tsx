@@ -156,7 +156,7 @@ export const MeetingList = (props: any) => {
 									<Typography className='title-name'>{item?.title || ''}</Typography>
 								</Tooltip>
 								{/* )} */}
-								{item?.meetingLink.length > 0 ? (
+								{item?.meetingLink ? (
 									<OKRButton
 										className='meeting-btn'
 										icon={<MeetingLinkIcon />}
