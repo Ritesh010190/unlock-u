@@ -12,17 +12,17 @@ import OKR_FontItalic from '../../../fonts/Roboto-Italic.ttf';
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
 
-Font.register({
-	family: 'Roboto',
-	format: 'truetype',
-	fonts: [
-		{ src: OKR_FontReg, fontWeight: 400 }, // font-style: normal, font-weight: normal
-		{ src: OKR_FontLight, fontWeight: 300 },
-		{ src: OKR_FontBold, fontWeight: 700 },
-		{ src: OKR_FontMedium, fontWeight: 500 },
-		{ src: OKR_FontItalic, fontStyle: 'italic' },
-	],
-});
+// Font.register({
+// 	family: 'Roboto',
+// 	format: 'truetype',
+// 	fonts: [
+// 		{ src: OKR_FontReg, fontWeight: 400 }, // font-style: normal, font-weight: normal
+// 		{ src: OKR_FontLight, fontWeight: 300 },
+// 		{ src: OKR_FontBold, fontWeight: 700 },
+// 		{ src: OKR_FontMedium, fontWeight: 500 },
+// 		{ src: OKR_FontItalic, fontStyle: 'italic' },
+// 	],
+// });
 
 const getSource = (imagePath, type) =>
 	type === 1
