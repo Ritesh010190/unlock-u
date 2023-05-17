@@ -161,7 +161,7 @@ export const ReplyList = (props: any) => {
 			});
 			updateCount(props.commentDetailsId, false, 'comment');
 			//props.getAllOrgRecognize(1, 10, props.isMyPost);
-			getReplies();
+			getReplies(1, pagingInfo.pageIndex * 5);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -185,7 +185,16 @@ export const ReplyList = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			getReplies();
+			let counter = like ? 1 : -1;
+			let replyListDataCopy = replyListData.map((listData: any) => listData);
+			const index = replyListDataCopy.findIndex(
+				(listData: any) => item.commentDetailsId === listData.commentDetailsId
+			);
+			if (index > -1) {
+				replyListDataCopy[index].isLiked = like;
+				replyListDataCopy[index].totalLikes += counter;
+			}
+			setReplyListData(replyListDataCopy);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -265,6 +274,7 @@ export const ReplyList = (props: any) => {
 									isMyPost={props.isMyPost}
 									replyUser={replyData}
 									updateCount={updateCount}
+									replyPageIndex={pagingInfo.pageIndex}
 								/>
 							</Box>
 						</Box>
@@ -289,9 +299,7 @@ export const ReplyList = (props: any) => {
 								<Box className='recog-post-box'>
 									<Box
 										className={`${
-											savedId === replyData.commentDetailsId
-												? 'recog-post-box-inner highlight'
-												: 'recog-post-box-inner'
+											savedId === replyData.commentDetailsId ? 'recog-post-box-inner highlight' : 'recog-post-box-inner'
 										}`}
 									>
 										<Box className='recog-post-head'>
@@ -487,7 +495,7 @@ export const ReplyList = (props: any) => {
 						</Box>
 					);
 				})}
-			{(editCommentId === 0 && !apiLoading) && (
+			{editCommentId === 0 && !apiLoading && (
 				<Box className='recog-post-comment-list'>
 					<Box className='recog-comment-top'>
 						<Box className='recog-user-info'>
@@ -518,12 +526,13 @@ export const ReplyList = (props: any) => {
 							isMyPost={props.isMyPost}
 							replyUser={replyUser}
 							updateCount={updateCount}
+							replyPageIndex={pagingInfo.pageIndex}
 						/>
 					</Box>
 				</Box>
 			)}
-			
-				<Box className='load-more-area'>
+
+			<Box className='load-more-area'>
 				{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 					<Box className='load-more'>
 						<OKRButton
@@ -533,18 +542,18 @@ export const ReplyList = (props: any) => {
 							className={`load-more-btn btn-small-text`}
 							text={t('viewMoreReply')}
 						/>
-					</Box>)}
-					<Box className='view-less'>
-						<OKRButton
-							handleClick={() => {
-								props.setReplyCommentId(0);
-							}}
-							className={`load-more-btn btn-small-text`}
-							text={t('hideReply')}
-						/>
 					</Box>
+				)}
+				<Box className='view-less'>
+					<OKRButton
+						handleClick={() => {
+							props.setReplyCommentId(0);
+						}}
+						className={`load-more-btn btn-small-text`}
+						text={t('hideReply')}
+					/>
 				</Box>
-			
+			</Box>
 
 			{modalProps.open && (
 				<AlertDialog

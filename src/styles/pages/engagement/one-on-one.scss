@@ -134,7 +134,7 @@
 					width: 24%;
 				}
 				&.meeting-col2 {
-					width: 28%;
+					width: 24%;
 				}
 				&.meeting-col2-link {
 					@include justify-content(space-between);
@@ -143,7 +143,7 @@
 					width: 18%;
 				}
 				&.meeting-col4 {
-					width: 30%;
+					width: 34%;
 				}
 			}
 		}
@@ -229,12 +229,20 @@
 				font-size: $font-size-h6;
 				line-height: $line-height5;
 				font-weight: $font-weight-bold;
-				min-width: 45px;
+				//min-width: 58px;
 				@include flex;
 				@include align-items(center);
 				@include justify-content(flex-start);
 				margin-right: 10px;
+				&.btn-edit-link {
+					min-width: 45px;
+					margin-right: 20px;
+				}
+				&.download-btn {
+					margin: 0px 5px 0 0px !important;
+				}
 			}
+
 			&.meeting-col4 {
 				@include justify-content(space-between);
 				.user-actions {

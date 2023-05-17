@@ -15,6 +15,7 @@ import {
 	launchOneOnOneRequestAPI,
 	updateNotesAPI,
 	updateOneOneRequestAPI,
+	getDownloadMeetingNotesAPI,
 } from '../services/oneOnOneRequestService';
 import {
 	GET_ONE_ON_ONE_REQUEST_LIST_PENDING,
@@ -153,5 +154,10 @@ export const deleteTaskForOneOnOne = (data) => {
 export const completedOneOneOneTask = (data) => {
 	return () => {
 		return completedOneOneOneTaskAPI(data);
+	};
+};
+export const getMeetingNotes = (data) => {
+	return () => {
+		return getDownloadMeetingNotesAPI(data);
 	};
 };

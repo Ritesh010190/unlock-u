@@ -1552,10 +1552,15 @@
 	"aiNoResponse":"Please refine your search criteria, we are unable to provide you a relevant suggestion based on current query.",
 	"engageSettingsUpdatedSuccess": "Engage settings updated successfully!",
 	"alignSettingsUpdatedSuccess": "Align settings updated successfully!",
+	"groupTargetLabel":"Group Target",
+	"krTargetLabel":"KR Target:",
 	"industryLabel":"Industry",
 	"industryLabelPlaceholdar":"Industry the organization belongs to",
 	"departmentLabel":"Department",
 	"departmentPlaceholdar":"Enter department",
+	"contributorsText": "Contributors",
+	"soloLabel":"(Solo)",
+	"groupLabel":"(Group)",
 	"allTasksLabel":"All Tasks",
 	"allAcademiesLabel":"All academies",
 	"createdDate":"Created date",
@@ -1576,5 +1581,8 @@
 	"viewMoreReply":"View More Replies",
 	"hideReply":"Hide Replies",
 	"momLastMonths":"MOMs of last 3 months",
-	"momDateSelected":"Data shown below, based on the selected date range"
+	"momDateSelected":"Data shown below, based on the selected date range",
+	"noAgendaMentioned":"No Agenda Mentioned",
+	"downloadMOM":"Download MOM"
+	
 }

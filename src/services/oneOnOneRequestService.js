@@ -11,6 +11,7 @@ import {
 	ONE_ON_ONE_TASKS,
 	ONE_ON_ONE_TEAM_DETAILS,
 	TASK_COMPLETED,
+	ONE_ON_ONE_MEETING_NOTES,
 } from '../config/api-url';
 
 export const getOneOnOneListAPI = (data) => postRequest(`${GET_ONE_ON_ONE_REQUEST_LIST}`, data);
@@ -32,3 +33,4 @@ export const updateTaskAPI = (data) => putRequest(`${ONE_ON_ONE_TASKS}`, data);
 export const deleteTaskAPI = (data) => deleteRequest(`${ONE_ON_ONE_TASKS}?${data}`, data);
 export const completedOneOneOneTaskAPI = (data) => putRequest(`${TASK_COMPLETED}`, data);
 export const getAllMomDetailsAPI = (data) => postRequest(GET_ALL_MOM_REQUEST_LIST, data);
+export const getDownloadMeetingNotesAPI = (data) => getRequest(`${ONE_ON_ONE_MEETING_NOTES}?${data}`, data);
