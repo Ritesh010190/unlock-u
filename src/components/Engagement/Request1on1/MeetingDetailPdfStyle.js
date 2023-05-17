@@ -35,6 +35,16 @@ export const styles = StyleSheet.create({
 		color: '#292929',
 		paddingRight: 5,
 	},
+	meeting_title_content: {
+		fontSize: 12,
+		fontFamily: 'Helvetica',
+		fontWeight: 300,
+		color: '#292929',
+		paddingRight: 5,
+	},
+	meeting_title_wrap: {
+		maxWidth: '95%',
+	},
 	text2: {
 		fontWeight: '600',
 		fontSize: 14,
@@ -191,6 +201,13 @@ export const styles = StyleSheet.create({
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
 	},
+	meeting_notes_inner_wrap: {
+		maxWidth: '85%',
+	},
+	meeting_agenda_wrap: {
+		maxWidth: '85%',
+	},
+
 	meeting_notes_wrap: {
 		fontSize: 12,
 		fontWeight: 300,
@@ -281,11 +298,12 @@ export const styles = StyleSheet.create({
 		fontFamily: 'Helvetica-Oblique',
 	},
 	ul: {
-		margin: '0 0 10px 10px',
+		margin: '5px 0 10px 2px',
 		padding: 0,
 		fontSize: 12,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		//width: '100px',
 	},
 	li: {
 		fontSize: 12,
@@ -293,11 +311,12 @@ export const styles = StyleSheet.create({
 		fontFamily: 'Helvetica',
 	},
 	ol: {
-		margin: '0 0 10px 10px',
+		margin: '5px 0 10px 2px',
 		padding: 0,
 		fontSize: 12,
 		fontWeight: 300,
 		fontFamily: 'Helvetica',
+		//width: '100px',
 	},
 	table: {
 		borderCollapse: 'collapse',
