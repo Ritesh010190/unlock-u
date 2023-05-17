@@ -25,6 +25,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 		setLoader,
 		isEdited,
 		setIsEdited,
+		isSoVisibilitySpecificUserSelected,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -251,7 +252,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 		<>
 			<Box className='manage-user-drawer'>
 				<Fragment>
-					{type !== 'viewProgressVisibilitySpecificUsers' ? (
+					{type !== 'viewProgressVisibilitySpecificUsers' && isSoVisibilitySpecificUserSelected ? (
 						<Box className='drawer-input-field drawer-user-search-field'>
 							<AssignContributor
 								{...props}
@@ -383,7 +384,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 														) : (
 															<Typography variant='h4'>{record?.emailId || ''}</Typography>
 														)}
-														{type !== 'viewProgressVisibilitySpecificUsers' ? (
+														{type !== 'viewProgressVisibilitySpecificUsers' && isSoVisibilitySpecificUserSelected ? (
 															<OKRButton
 																icon={<CrossIcon />}
 																handleClick={(e: any) => removeUser(e, record)}
