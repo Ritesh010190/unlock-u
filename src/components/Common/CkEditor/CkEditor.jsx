@@ -107,7 +107,7 @@ export default class CkEditor extends React.Component {
 		super(props);
 		this.state = {
 			editorValue: props.value,
-			extraConfig:props.extraConfig? props.extraConfig: {},
+			extraConfig: props.extraConfig ? props.extraConfig : {},
 		};
 	}
 
@@ -118,13 +118,13 @@ export default class CkEditor extends React.Component {
 			entityList = entityList.map((data) => {
 				return {
 					...data,
-					id: data.teamId ? '@' + data.teamName : '@' + data.firstName + '' + data.lastName,
-					userId: data.teamId ? data.teamId + '_teamId' : data.employeeId + '',
-					name: data.teamId ? data.teamName : data.firstName + ' ' + data.lastName,
-					value: data.teamId ? data.teamName : data.firstName + ' ' + data.lastName,
-					imagePath:data.teamId ? data.teamLogoImagePath : data.imagePath,
-					emailId:data.emailId ? data.emailId : '',
-					fullName: data.teamId ? data.teamName : data.fullname,
+					id: data.searchType === 2 ? '@' + data.teamName : '@' + data.firstName + '' + data.lastName,
+					userId: data.searchType === 2 ? data.teamId + '_teamId' : data.employeeId + '',
+					name: data.searchType === 2 ? data.teamName : data.firstName + ' ' + data.lastName,
+					value: data.searchType === 2 ? data.teamName : data.firstName + ' ' + data.lastName,
+					imagePath: data.searchType === 2 ? data.teamLogoImagePath : data.imagePath,
+					emailId: data.emailId ? data.emailId : '',
+					fullName: data.searchType === 2 ? data.teamName : data.fullname,
 				};
 			});
 		}
@@ -176,16 +176,16 @@ export default class CkEditor extends React.Component {
 							link: {
 								defaultProtocol: 'http://',
 								decorators: {
-								  addTargetToExternalLinks: {
-									mode: "automatic",
-									callback: (url) => 1===1,
-									attributes: {
-									  target: "_blank",
-									  rel: "noopener noreferrer",
+									addTargetToExternalLinks: {
+										mode: 'automatic',
+										callback: (url) => 1 === 1,
+										attributes: {
+											target: '_blank',
+											rel: 'noopener noreferrer',
+										},
 									},
-								  },
 								},
-							}
+							},
 						}}
 						onChange={(event, editor) => {
 							const data = editor.getData();
@@ -236,7 +236,7 @@ class MyUploadAdapter {
 		// integration to choose the right communication channel. This example uses
 		// a POST request with JSON as a data structure but your configuration
 		// could be different.
-		xhr.open('POST', this.uploadUrl + `${uploadSuccess.uploadType ? '?type='+ uploadSuccess.uploadType : ''}`, true);
+		xhr.open('POST', this.uploadUrl + `${uploadSuccess.uploadType ? '?type=' + uploadSuccess.uploadType : ''}`, true);
 		xhr.responseType = 'json';
 	}
 	_initListeners(resolve, reject, file, uploadSuccess) {

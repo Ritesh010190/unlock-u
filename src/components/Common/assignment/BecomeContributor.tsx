@@ -38,12 +38,15 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		alignmentMap,
 		alignedStatusData,
 	} = props;
+
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>({
 		...selectedContributorDetails,
 		historyStartValue: selectedContributorDetails.historyStartValue || selectedContributorDetails.startValue,
 		historyTargetValue: selectedContributorDetails.historyTargetValue || selectedContributorDetails.targetValue,
-		startValue: 0,
-		targetValue: 0,
+		startValue: selectedContributorDetails?.isGroupTarget ? selectedContributorDetails.startValue || 0 : 0,
+		targetValue: selectedContributorDetails?.isGroupTarget ? selectedContributorDetails.targetValue || 0 : 0,
+		isGroupTarget: selectedContributorDetails?.isGroupTarget || false,
+		isGroupTargetOn: selectedContributorDetails?.isGroupTargetOn || false,
 	});
 	const [parentData, setParentData] = useState<any>({});
 	const loggedInUserDetail = getUserDetails();
@@ -271,6 +274,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			isSelf: data.currentGoalId === 2,
 			teamId: teamId,
 			contributors: data.contributors ? data.contributors : [],
+			isGroupTarget: data?.isGroupTarget || krContributorDetailDashboard?.isGroupTarget || false,
 		});
 	};
 
