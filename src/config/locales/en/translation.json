@@ -943,7 +943,7 @@
 	"conversationsNotPermitted": "You will be able to add/edit/delete Conversation only in active cycle",
 	"tasksNotPermitted": "You will be able to add/edit/delete Tasks only in active cycle",
 	"notesNotPermitted": "You will be able to add/edit/delete Notes only in active cycle",
-	"lockTooltipText": "Locked",
+	"lockTooltipText": "Cycle locked. OKRs cannot be created or edited for this cycle anymore",
 	"authenticating": "Authenticating...",
 	"zeroNotAllowedText": "Cannot be zero days",
 	"pastCycleNotFoundText": "Nothing to see! You are viewing a past cycle where there were no OKRs created.",
@@ -1574,6 +1574,7 @@
 	"copiedText":"Copied!",
 	"viewMoreReply":"View More Replies",
 	"hideReply":"Hide Replies",
+	"lockTooltipGraceText":"Cycle locked. OKRs cannot be created or edited for this cycle anymore. However, OKR progress will be allowed for some duration as defined by your organization",
 	"noAgendaMentioned":"No Agenda Mentioned",
 	"downloadMOM":"Download MOM"
 	
