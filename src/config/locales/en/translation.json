@@ -1552,10 +1552,15 @@
 	"aiNoResponse":"Please refine your search criteria, we are unable to provide you a relevant suggestion based on current query.",
 	"engageSettingsUpdatedSuccess": "Engage settings updated successfully!",
 	"alignSettingsUpdatedSuccess": "Align settings updated successfully!",
+	"groupTargetLabel":"Group Target",
+	"krTargetLabel":"KR Target:",
 	"industryLabel":"Industry",
 	"industryLabelPlaceholdar":"Industry the organization belongs to",
 	"departmentLabel":"Department",
 	"departmentPlaceholdar":"Enter department",
+	"contributorsText": "Contributors",
+	"soloLabel":"(Solo)",
+	"groupLabel":"(Group)",
 	"allTasksLabel":"All Tasks",
 	"allAcademiesLabel":"All academies",
 	"createdDate":"Created date",
@@ -1569,5 +1574,8 @@
 	"copiedText":"Copied!",
 	"viewMoreReply":"View More Replies",
 	"hideReply":"Hide Replies",
-	"lockTooltipGraceText":"Cycle locked. OKRs cannot be created or edited for this cycle anymore. However, OKR progress will be allowed for some duration as defined by your organization"
+	"lockTooltipGraceText":"Cycle locked. OKRs cannot be created or edited for this cycle anymore. However, OKR progress will be allowed for some duration as defined by your organization",
+	"noAgendaMentioned":"No Agenda Mentioned",
+	"downloadMOM":"Download MOM"
+	
 }
