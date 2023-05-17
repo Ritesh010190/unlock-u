@@ -14,6 +14,7 @@ import {
 } from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
+import MeetingNotesDownload from './MeetingNotesDownload';
 
 export const MeetingList = (props: any) => {
 	const {
@@ -21,6 +22,7 @@ export const MeetingList = (props: any) => {
 		sortUserList,
 		sortingColumn,
 		sortOrder,
+		setLoader,
 		handleClickRequestOneOnOneEdit,
 		handleClickRequestOneOnOneDelete,
 		handleClickRequestOneOnOneLaunch,
@@ -179,12 +181,13 @@ export const MeetingList = (props: any) => {
 								{!item?.isLaunched ? (
 									<Box className='user-actions'>
 										<OKRButton
-											className='btn-link'
+											className='btn-link btn-edit-link'
 											text={t('launch')}
 											icon={<MissionVisionIcon />}
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
 										/>
+										<MeetingNotesDownload setLoader={setLoader} itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
@@ -215,12 +218,13 @@ export const MeetingList = (props: any) => {
 								) : (
 									<Box className='user-actions'>
 										<OKRButton
-											className='btn-link'
+											className='btn-link btn-edit-link'
 											text={t('editLabel')}
 											icon={<EditTemplateIcon />}
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
 										/>
+										<MeetingNotesDownload setLoader={setLoader} itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}

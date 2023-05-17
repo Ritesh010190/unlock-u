@@ -1484,6 +1484,7 @@ export const Request1on1 = (props: any) => {
 											sortUserList={sortUserList}
 											sortingColumn={sortingColumn}
 											sortOrder={sortOrder}
+											setLoader={setLoader}
 											handleClickRequestOneOnOneEdit={handleClickRequestOneOnOneEdit}
 											handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
 											handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
