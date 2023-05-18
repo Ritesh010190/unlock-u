@@ -202,18 +202,18 @@ export const Notes: React.FC<any> = (props) => {
 				}, 5000);
 			}
 			setEditedNote({});
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			getNotes();
 			hideAddEditor();
 			setDisableBtn(false);
 		} else {
-			enqueueSnackbar(response?.data?.messageList.message, {
-				variant: 'error',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(response?.data?.messageList.message, {
+			// 	variant: 'error',
+			// 	autoHideDuration: 5000,
+			// });
 		}
 	};
 	const hideAddEditor = () => {
@@ -248,16 +248,16 @@ export const Notes: React.FC<any> = (props) => {
 		const deleteTaskResponse = await props.deleteNotes(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
 			setIsCfrUpdated(true);
-			enqueueSnackbar(t('noteDeleted'), {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(t('noteDeleted'), {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			getNotes();
 		} else {
-			enqueueSnackbar(t('someErrorOccurred'), {
-				variant: 'error',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(t('someErrorOccurred'), {
+			// 	variant: 'error',
+			// 	autoHideDuration: 5000,
+			// });
 		}
 	};
 
