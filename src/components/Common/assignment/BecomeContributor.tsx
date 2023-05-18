@@ -184,7 +184,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('objectiveNameError'),
 					type: 'objectiveName',
 				});
-				moveScrollToBox('obj-name-field');
+				moveScrollToBox('obj-name');
 				return false;
 			} else if (formData.objectiveName.trim() === '') {
 				setKRAttrDateError({
@@ -210,7 +210,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				helperText: t('keyResultError'),
 				type: 'keyResult',
 			});
-			moveScrollToBox('key-result-field');
+			moveScrollToBox('kr-name');
 			return false;
 		}
 		if (formData.metricId > 0 && formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
