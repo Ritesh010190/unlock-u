@@ -1303,6 +1303,22 @@
 			}
 		}
 	}
+	.participants-no-data {
+		padding: 18px 0 0;
+		@include flex;
+		@include justify-content(center);
+		@include align-items(center);
+		.no-task-img {
+			margin-right: 15px;
+		}
+		.no-task-content {
+			h6 {
+				&:first-child {
+					color: $color-primary2;
+				}
+			}
+		}
+	}
 }
 // .launch-meeting-link {
 // 	@include flex;

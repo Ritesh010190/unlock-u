@@ -17,7 +17,7 @@ import {
 	Switch,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DueDateIcon, SearchIcon } from '../../../config/svg/CommonSvg';
+import { ContentCopyIcon, DueDateIcon, SearchIcon } from '../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../..//Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
 import { CrossIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
@@ -29,7 +29,7 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { getAllMomDetails } from '../../../action/oneOnOneRequest';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatOneOnOneRequestDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
-
+import noRecordImg from '../../../images/no-found-notes.svg';
 export const MomDrawer = (props: any) => {
 	const { loader, setLoader, currentMeetingDetails } = props;
 	const { t } = useTranslation();
@@ -198,7 +198,7 @@ export const MomDrawer = (props: any) => {
 								className={'btn-link-type1'}
 								title={t('copyNotesClipboard')}
 								text={t('copyClipboard')}
-								icon={''}
+								icon={<ContentCopyIcon />}
 							/>
 						) : null}
 					</Box>
@@ -207,24 +207,56 @@ export const MomDrawer = (props: any) => {
 							<Box className='participants-user-notes'>
 								<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 							</Box>
-						) : null}
-						{privateNotes ? (
-							<Box className='participants-private-head'>
-								<Typography variant='h6'>Private Notes</Typography>
+						) : (
+							<Box className='participants-no-data'>
+								<Box className='no-task-img'>
+									<AnimatedIcon
+										className='no-record-img'
+										width={'100'}
+										type='image/svg+xml'
+										alt={'No Task'}
+										imagePath={noRecordImg}
+									/>
+								</Box>
+								<Box className='no-task-content'>
+									<Typography variant='h6'>{t('No notes created')}</Typography>
+								</Box>
+							</Box>
+						)}
+
+						<Box className='participants-private-head'>
+							<Typography variant='h6'>Private Notes</Typography>
+							{privateNotes ? (
 								<OKRButton
 									handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
 									className={'btn-link-type1'}
 									title={t('copyNotesClipboard')}
 									text={t('copyClipboard')}
-									icon={''}
+									icon={<ContentCopyIcon />}
 								/>
-							</Box>
-						) : null}
+							) : null}
+						</Box>
+
 						{privateNotes ? (
 							<Box className='participants-private-notes'>
 								<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
 							</Box>
-						) : null}
+						) : (
+							<Box className='participants-no-data'>
+								<Box className='no-task-img'>
+									<AnimatedIcon
+										className='no-record-img'
+										width={'100'}
+										type='image/svg+xml'
+										alt={'No Task'}
+										imagePath={noRecordImg}
+									/>
+								</Box>
+								<Box className='no-task-content'>
+									<Typography variant='h6'>{t('No private notes available')}</Typography>
+								</Box>
+							</Box>
+						)}
 					</Box>
 					{myTasks && myTasks?.length ? (
 						<Box className='participants-task-section'>
@@ -283,7 +315,27 @@ export const MomDrawer = (props: any) => {
 								))}
 							</Box>
 						</Box>
-					) : null}
+					) : (
+						<Box className='participants-task-section'>
+							<Box className='task-count-head'>
+								<Typography variant='h6'>{'Task(s)'}</Typography>
+							</Box>
+							<Box className='participants-no-data'>
+								<Box className='no-task-img'>
+									<AnimatedIcon
+										className='no-record-img'
+										width={'100'}
+										type='image/svg+xml'
+										alt={'No Task'}
+										imagePath={noRecordImg}
+									/>
+								</Box>
+								<Box className='no-task-content'>
+									<Typography variant='h6'>{t('No tasks created')}</Typography>
+								</Box>
+							</Box>
+						</Box>
+					)}
 				</Box>
 
 				<RenderOthersDetail
@@ -332,7 +384,7 @@ export const MomDrawer = (props: any) => {
 							className={'btn-link-type1'}
 							title={t('copyNotesClipboard')}
 							text={t('copyClipboard')}
-							icon={''}
+							icon={<ContentCopyIcon />}
 						/>
 					) : null}
 				</Box>
@@ -341,24 +393,56 @@ export const MomDrawer = (props: any) => {
 						<Box className='participants-user-notes'>
 							<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 						</Box>
-					) : null}
-					{privateNotes ? (
-						<Box className='participants-private-head'>
-							<Typography variant='h6'>Private Notes</Typography>
+					) : (
+						<Box className='participants-no-data'>
+							<Box className='no-task-img'>
+								<AnimatedIcon
+									className='no-record-img'
+									width={'100'}
+									type='image/svg+xml'
+									alt={'No Task'}
+									imagePath={noRecordImg}
+								/>
+							</Box>
+							<Box className='no-task-content'>
+								<Typography variant='h6'>{t('No notes created')}</Typography>
+							</Box>
+						</Box>
+					)}
+
+					{/* <Box className='participants-private-head'>
+						<Typography variant='h6'>Private Notes</Typography>
+						{privateNotes ? (
 							<OKRButton
 								handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
 								className={'btn-link-type1'}
 								title={t('copyNotesClipboard')}
 								text={t('copyClipboard')}
-								icon={''}
+								icon={<ContentCopyIcon />}
 							/>
-						</Box>
-					) : null}
+						) : null}
+					</Box>
+
 					{privateNotes ? (
 						<Box className='participants-private-notes'>
 							<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
 						</Box>
-					) : null}
+					) : (
+						<Box className='participants-no-data'>
+							<Box className='no-task-img'>
+								<AnimatedIcon
+									className='no-record-img'
+									width={'100'}
+									type='image/svg+xml'
+									alt={'No Task'}
+									imagePath={noRecordImg}
+								/>
+							</Box>
+							<Box className='no-task-content'>
+								<Typography variant='h6'>{t('No private notes available')}</Typography>
+							</Box>
+						</Box>
+					)} */}
 				</Box>
 				{myTasks && myTasks?.length ? (
 					<Box className='participants-task-section'>
@@ -417,7 +501,27 @@ export const MomDrawer = (props: any) => {
 							))}
 						</Box>
 					</Box>
-				) : null}
+				) : (
+					<Box className='participants-task-section'>
+						<Box className='task-count-head'>
+							<Typography variant='h6'>{'Task(s)'}</Typography>
+						</Box>
+						<Box className='participants-no-data'>
+							<Box className='no-task-img'>
+								<AnimatedIcon
+									className='no-record-img'
+									width={'100'}
+									type='image/svg+xml'
+									alt={'No Task'}
+									imagePath={noRecordImg}
+								/>
+							</Box>
+							<Box className='no-task-content'>
+								<Typography variant='h6'>{t('No tasks created')}</Typography>
+							</Box>
+						</Box>
+					</Box>
+				)}
 			</Box>
 		);
 	};
@@ -531,13 +635,13 @@ export const MomDrawer = (props: any) => {
 													className={`mom-meeting-list-head ${
 														expandedList.indexOf(item?.oneToOneDetailId) !== -1 ? 'expand-head' : 'collapse-head'
 													}`}
+													onClick={(e) => handleManageDepartment(e, item?.oneToOneDetailId)}
 												>
 													<Box className='mom-meeting-list-head-inner'>
 														<Box
 															className={`rotating-arrow ${
 																expandedList.indexOf(item?.oneToOneDetailId) !== -1 ? 'expand' : 'collapse'
 															}`}
-															onClick={(e) => handleManageDepartment(e, item?.oneToOneDetailId)}
 														>
 															<RightArrowIcon />
 														</Box>

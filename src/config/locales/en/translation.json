@@ -1580,7 +1580,7 @@
 	"copiedText":"Copied!",
 	"viewMoreReply":"View More Replies",
 	"hideReply":"Hide Replies",
-	"momLastMonths":"MOMs of last 3 months",
+	"momLastMonths":"MOM of past 3 months",
 	"momDateSelected":"Data shown below, based on the selected date range",
 	"lockTooltipGraceText":"Cycle locked. OKRs cannot be created or edited for this cycle anymore. However, OKR progress will be allowed for some duration as defined by your organization",
 	"noAgendaMentioned":"No Agenda Mentioned",
