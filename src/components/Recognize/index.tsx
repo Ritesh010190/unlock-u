@@ -64,7 +64,7 @@ export const Recognize = (props: any) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [loader, setLoader] = useState<boolean>(false);
 	const [searchedType, setSearchedType] = useState<Number>(0);
-
+	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
 	useEffect(() => {
 		dispatch(getRecognizationBadges(`empId=${userDetail.employeeId}`));
 	}, []);
@@ -98,6 +98,7 @@ export const Recognize = (props: any) => {
 		employeeSearch = false,
 		searchType = 1
 	) => {
+		setCommentRecognizationId(0);
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
 
@@ -316,6 +317,8 @@ export const Recognize = (props: any) => {
 								canEdit={selectedUser && selectedUser.employeeId ? false : true}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
 								setLoader={setLoader}
+								commentRecognizationId={commentRecognizationId}
+								setCommentRecognizationId={setCommentRecognizationId}
 							/>
 						</Box>
 						<Box className='recog-post-right'>

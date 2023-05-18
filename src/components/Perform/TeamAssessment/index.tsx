@@ -120,7 +120,7 @@ export const TeamsAssessment = (props: any) => {
 			handleBack();
 			dispatch(showLoader(true));
 			// setUserList([]);
-			getTeamAssessList();
+			getTeamAssessList(performanceRoleId);
 			if (!Boolean(okrMasterData)) {
 				dispatch(getOkrMasterData());
 			}
@@ -1098,6 +1098,7 @@ export const TeamsAssessment = (props: any) => {
 					setOpenNominateDrawer={setOpenNominateDrawer}
 					setReloadRequired={setReloadRequired}
 					openNominateDrawer={openNominateDrawer}
+					
 				/>
 			)}
 			<UserSnapshotDrawer
