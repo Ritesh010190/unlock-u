@@ -802,6 +802,19 @@
 										display: none;
 									}
 								}
+								button {
+									padding: 0;
+									font-size: $font-size-h6;
+									color: $color-primary1;
+									background: transparent;
+									cursor: pointer;
+									&:hover {
+										background: transparent;
+									}
+									.MuiTouchRipple-root {
+										display: none;
+									}
+								}
 							}
 						}
 					}
