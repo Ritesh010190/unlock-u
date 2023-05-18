@@ -5,12 +5,14 @@ import {
 	Box,
 	Chip,
 	ClickAwayListener,
+	FormControlLabel,
 	IconButton,
 	ListItemAvatar,
 	ListItemText,
 	MenuItem,
 	MenuList,
 	Popper,
+	Switch,
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
@@ -41,6 +43,7 @@ import { Enums } from '../../config/enums';
 import { start } from 'repl';
 import { AnimatedIcon } from './AnimatedIcon';
 import clapAnim from '../../images/clapAnim.svg';
+import { GroupTargetIcon } from '../../config/svg/MyGoalSvg';
 
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -249,6 +252,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			</>
 		);
 	};
+	// console.log('ContributorsListPopover ===> ', krObj, okr);
+
 	return (
 		<Popper
 			className={
@@ -328,22 +333,51 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-
+					{krObj?.isGroupTargetOn && (
+						<Box className='group-target-details'>
+							<Box className='group-target-info'>
+								<Typography variant='h6'>
+									<GroupTargetIcon />
+									{`${t('groupTargetLabel')} ${
+										krObj?.isGroupTargetOn ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
+									}`}
+								</Typography>
+								{/* <FormControlLabel
+									control={<Switch checked={true} name='isGroupTarget' inputProps={{ 'aria-label': 'controlled' }} />}
+									label={`${t('groupTargetLabel')} ${
+										krObj?.isGroupTarget ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
+									}`}
+									labelPlacement='end'
+								/> */}
+							</Box>
+						</Box>
+					)}
 					{props.showTarget && (
 						<Box className='contributors-details-head contributors-details-targethead'>
 							<Box className='col-1'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('contributorsLabel')}</Typography>
+									<Typography variant='h6'>{`${t('contributorsText')}`}</Typography>
 								</Box>
 							</Box>
-							<Box className='col-2'>
-								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('startTargetHyphen')}</Typography>
+							{krObj?.isGroupTargetOn ? null : (
+								<Box className='col-2'>
+									<Box className='contributor-label'>
+										<Typography variant='h6'>{t('startTargetHyphen')}</Typography>
+									</Box>
 								</Box>
-							</Box>
+							)}
 							<Box className='col-3'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('progress')} (Solo)</Typography>
+									{krObj?.isGroupTargetOn ? (
+										<Typography variant='h6'>
+											{t('progress')} {t('groupLabel')}
+											{` ${krObj?.myScore || ''}`}
+										</Typography>
+									) : (
+										<Typography variant='h6'>
+											{t('progress')} {t('soloLabel')}
+										</Typography>
+									)}
 								</Box>
 							</Box>
 						</Box>
@@ -476,7 +510,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											)}
 										</Box>
 									</Box>
-									{props.showTarget && (
+									{props.showTarget && !krObj?.isGroupTargetOn && (
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
 												{getTargetValueFormated(
@@ -493,15 +527,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 									)}
-									{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-										<Box className='contributordetails-right'>
-											<Typography variant='h6'>{t('notSubmitted')}</Typography>
-										</Box>
-									) : props.viewType !== 'okrList' ? (
-										getScoreDetails(loginUserAvatar)
-									) : (
-										<></>
-									)}
+									{!krObj?.isGroupTargetOn &&
+										(props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+											<Box className='contributordetails-right'>
+												<Typography variant='h6'>{t('notSubmitted')}</Typography>
+											</Box>
+										) : props.viewType !== 'okrList' ? (
+											getScoreDetails(loginUserAvatar)
+										) : (
+											<></>
+										))}
 								</MenuItem>
 							)}
 							{contributorDetails ? (
@@ -665,7 +700,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Box>
 													)}
 												</Box>
-												{props.showTarget && (
+												{props.showTarget && !krObj?.isGroupTargetOn && (
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
 															{getTargetValueFormated(item?.startValue, item?.metricId, item?.currencyId)}
@@ -674,13 +709,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												)}
-												{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-													<Box className='contributordetails-right'>
-														<Typography variant='h6'>{t('notSubmitted')}</Typography>
-													</Box>
-												) : (
-													props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)
-												)}
+												{!krObj?.isGroupTargetOn &&
+													(props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+														<Box className='contributordetails-right'>
+															<Typography variant='h6'>{t('notSubmitted')}</Typography>
+														</Box>
+													) : (
+														props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)
+													))}
 											</MenuItem>
 										)
 								)

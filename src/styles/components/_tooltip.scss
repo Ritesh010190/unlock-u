@@ -146,6 +146,12 @@ body {
 				min-width: 185px;
 			}
 		}
+		&.tooltip-layout11 {
+			.MuiTooltip-tooltip {
+				max-width: 320px;
+				min-width: 320px;
+			}
+		}
 		&.add-another-tooltip {
 			.MuiTooltip-tooltip {
 				margin: 0px 0 0px -46px;

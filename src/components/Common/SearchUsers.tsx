@@ -123,15 +123,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 		let resp;
 		if (props.currentObjective?.teamId && props.currentObjective?.teamId > 0) {
 			// resp = await globalSearchAPIWithTeam(query, page, 6);
-			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
+			resp = await globalSearchAPIWithTeam(query, page, 99999, 1);
 			//resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
 		} else if (isTeamSearch) {
-			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
+			resp = await globalSearchAPIWithTeam(query, page, 99999, 0);
 		} else if (props.addUserInRole) {
-			resp = await searchEmployeeInRole(query, page, 6);
+			resp = await searchEmployeeInRole(query, page, 99999);
 		} else {
 			//resp = await searchEmployee(query, page, 6);
-			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
+			resp = await globalSearchAPIWithTeam(query, page, 99999, 1);
 		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
@@ -140,6 +140,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 				entityList &&
 				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
 		}
+
 		setLoading(false);
 		setSearchTyped(false);
 		setResultResponse(list);
@@ -285,7 +286,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 			if (module === 'myGoal') {
 				if (
 					(!selected.find(
-						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
+						(item: any) =>
+							(item.searchType === 1 || item.searchType === 2 || !item.searchType) &&
+							item.employeeId === userDetail.employeeId
 					) &&
 						!props.addUserInRole) ||
 					isOwnerSearch
