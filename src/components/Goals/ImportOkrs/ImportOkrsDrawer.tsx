@@ -66,7 +66,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					employeeId: userDetail.employeeId,
 					year: selectedYear,
 					objectiveName: data[okrKey].okrName,
-					objectiveCycleId: props.cycleId,
+                    objectiveCycleId: props.userSelectedCycle.organisationCycleId,
 					goalNatureId: data[okrKey].goalNatureId,
 					importKeyResults: [],
 				};
@@ -143,9 +143,9 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				headerTitle={
 					<>
 						{fromCreateImport ? t('generateOKRs') : t('importObjLevel')}
-						{(titleValue.okrCount > 0 || titleValue.krCount > 0) && (
+						{/* {(titleValue.okrCount > 0 || titleValue.krCount > 0) && (
 							<span className='import-okr-count'>{`(Selected ${titleValue.okrCount} Objectives and ${titleValue.krCount} Key Results)`}</span>
-						)}
+						)} */}
 					</>
 				}
 				children={
@@ -162,6 +162,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 								setMainTabSelected={setMainTabSelected}
 								mainTabSelected={mainTabSelected}
 								fromCreateImport={fromCreateImport}
+								titleValue={titleValue}
 							/>
 						</Box>
 					</Box>

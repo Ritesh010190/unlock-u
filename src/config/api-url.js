@@ -379,6 +379,7 @@ export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTe
 export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
 export const GET_USER_TASKS = `${OkrTask}/task/UserTask`;
 export const ONE_ON_ONE_TASKS = `${OkrTask}/task`;
+export const ONE_ON_ONE_MEETING_NOTES = `${FEEDBACK_BASE_URL}/Export/OneToOneReport`;
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
@@ -446,6 +447,7 @@ export const ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/perspe
 export const IS_ADMIN_SO_PERSPECTIVE = `${UserManagement}/StrategicObjective/isperspective`;
 export const SO_VISIBILITY_USERS = `${UserManagement}/StrategicObjective/sovisibilityUsers`;
 export const SO_EDIT_TIME_FRAME = `${OkrManagement}/StrategicObjective/EditTimeFrame`;
+export const SO_PROGRESS_VISIBILITY_USERS = `${UserManagement}/StrategicObjective/progressvisibilityusers`;
 
 /**
  * Landing Mission Vision
@@ -464,4 +466,3 @@ export const GENERATE_MORE_KR = `${OkrManagement}/Recommendation/GenerateMorekr`
 export const AI_ADD_OBJECTIVE = `${OkrManagement}/MyGoals/addobjective`;
 export const AI_ADD_KEYRESULT = `${OkrManagement}/MyGoals/addkeyresult`;
 export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendation`;
-
