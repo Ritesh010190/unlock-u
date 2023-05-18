@@ -1,5 +1,11 @@
 @import '../../sass-utils/variables';
 .contributors-list-panel {
+	.group-target-switch {
+		padding: 0px 15px 10px 28px;
+		.MuiSwitch-root {
+			margin-right: 10px;
+		}
+	}
 	.kr-contributor-listing {
 		.kr-contributor-list-head {
 			.MuiList-root {
@@ -187,6 +193,19 @@
 								}
 							}
 						}
+					}
+				}
+			}
+		}
+		&.group-contributor-listing {
+			.kr-contributor-list-head,
+			.kr-contributor-list-content {
+				.MuiList-root {
+					.user-col1 {
+						width: 80%;
+					}
+					.user-col3 {
+						width: 20%;
 					}
 				}
 			}

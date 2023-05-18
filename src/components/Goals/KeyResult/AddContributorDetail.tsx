@@ -381,7 +381,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{1 && (
-						<Box className='drawer-input-field helperText-bottom'>
+						<Box className='drawer-input-field helperText-bottom' id={'obj-name'}>
 							<TextField
 								value={krContributorDetail?.objectiveName || ''}
 								id={'obj-name-field'}
@@ -414,7 +414,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					<Box className='drawer-input-field helperText-bottom'>
+					<Box className='drawer-input-field helperText-bottom' id={'kr-name'}>
 						<TextField
 							value={krContributorDetail.keyResult}
 							id={'key-result-field'}
@@ -513,7 +513,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<FormLabel component='legend'>
 							{t('manageProgress')}
 							<Typography className='short-des-text'>
-								({t('ownerStartLabel')} : {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')} :
+								({t('ownerStartLabel')}: {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')}:{' '}
 								{krContributorDetail.historyTargetValue})
 							</Typography>
 						</FormLabel>
@@ -542,7 +542,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							{selectedMetric?.name === 'NoUnits' || selectedMetric?.name === 'Boolean' ? (
 								<></>
 							) : (
-								<Box className='kr-metrics-fileds'>
+								<Box className='kr-metrics-fileds' id={'error-occur'}>
 									<Box className='kr-metrics-fileds-inner'>
 										<TextField
 											disabled={isStartTargetDisable()}

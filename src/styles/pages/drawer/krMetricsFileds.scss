@@ -37,7 +37,12 @@
 	.target-txt-column {
 		&.helperText-bottom {
 			.MuiFormHelperText-root {
-				bottom: -50px;
+				bottom: -38px;
+				@include align-items(flex-start);
+				line-height: $line-height5;
+				svg {
+					margin-top: 0px;
+				}
 			}
 		}
 	}

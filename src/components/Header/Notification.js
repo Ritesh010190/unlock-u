@@ -1482,9 +1482,7 @@ export default function Notification(props) {
 										{t('NotificationRejectedDeleted')}
 									</Button>
 								) : (
-									<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
-										{t('NotificationRejected')}
-									</Button>
+									<></>
 								)}
 							</Box>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
