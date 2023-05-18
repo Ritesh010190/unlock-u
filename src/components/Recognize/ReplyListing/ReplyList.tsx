@@ -93,7 +93,7 @@ export const ReplyList = (props: any) => {
 			)
 		);
 		if (Boolean(response) && response.data.status === 200) {
-			setPagingInfo(response.data.pagingInfo);
+			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
 				setReplyListData(response.data.entity.commentDetailResponses);
 			} else {

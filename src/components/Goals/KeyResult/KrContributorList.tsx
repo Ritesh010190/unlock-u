@@ -265,8 +265,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='user-col2'>
-										{isGroupTarget ? null : (
+									{isGroupTarget ? null : (
+										<ListItem className='user-col2'>
 											<Typography
 												variant='body2'
 												className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
@@ -277,8 +277,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 													<SortIcon />
 												</span>
 											</Typography>
-										)}
-									</ListItem>
+										</ListItem>
+									)}
 									<ListItem className='user-col3'>
 										<Typography
 											variant='body2'
@@ -376,7 +376,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																)} */}
 																{item.isKrOwner ? (
 																	<>
-																		{userDetail?.emailId && userDetail?.emailId.length > 25 ? (
+																		{userDetail?.emailId && userDetail?.emailId.length > 25 && !isGroupTarget ? (
 																			<Tooltip title={userDetail.emailId} arrow>
 																				<Typography variant='subtitle2'>
 																					{userDetail.emailId.substring(0, 25) + '...'}
