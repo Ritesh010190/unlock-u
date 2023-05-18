@@ -96,8 +96,10 @@ const GlobalSearch = (props) => {
 			query = ref.current.getInput().value;
 		}
 		let resp;
-		if (fetchCycleUsers === true) {
+		if (fetchCycleUsers === true && props.module !== 'profile') {
 			resp = await props.globalSearchAPIWithTeam(query, page, 99999, 0);
+		} else if (fetchCycleUsers === true && props.module === 'profile') {
+			resp = await props.globalSearchAPIWithTeam(query, page, 99999, 1);
 		} else {
 			resp = await props.searchEmployee(query, page, 99999);
 		}
