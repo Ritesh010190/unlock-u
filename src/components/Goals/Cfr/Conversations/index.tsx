@@ -467,26 +467,85 @@ export const Conversations: React.FC<any> = (props) => {
 															/>
 														)}
 													</Box>
-													<OKRButton
-														className={`like-btn ${item.isLiked ? 'active' : ''}`}
-														text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
-														handleClick={(e: any) => {
-															!isPastCycle && likeConversationClicked(item);
-														}}
-														icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
-														title={
-															item.conversationReactions.length > 0 ? (
-																<List disablePadding>
-																	{item.conversationReactions.map((element: any) => {
-																		return <ListItem>{element.fullName}</ListItem>;
-																	})}
-																</List>
-															) : undefined
-														}
-														tooltipClassName={'tooltip-html'}
-														disableRipple={isPastCycle}
-													/>
-													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('reply')} />
+													<Box className='cfr-conversation-action'>
+														<Box className='cfr-conversation-btm-left'>
+															<OKRButton
+																className={`like-btn ${item.isLiked ? 'active' : ''}`}
+																text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
+																handleClick={(e: any) => {
+																	!isPastCycle && likeConversationClicked(item);
+																}}
+																icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+																title={
+																	item.conversationReactions.length > 0 ? (
+																		<List disablePadding>
+																			{item.conversationReactions.map((element: any) => {
+																				return <ListItem>{element.fullName}</ListItem>;
+																			})}
+																		</List>
+																	) : undefined
+																}
+																tooltipClassName={'tooltip-html'}
+																disableRipple={isPastCycle}
+															/>
+															<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('reply')} />
+														</Box>
+														<Box className='cfr-conversation-btm-right'>
+															<List disablePadding>
+																<ListItem aria-owns={open ? 'mouse-over-popover' : undefined} aria-haspopup='true'>
+																	<ListItemText primary={`5 ${t('likedLevel')}`} />
+																	{open && (
+																		// && replyData.commentDetailsId === likedId && (
+																		<Box>
+																			<PopperMenu
+																				{...props}
+																				children={
+																					<>
+																						<ListItem>
+																							<Box className='user-info'>
+																								<Box className='user-img'>
+																									<Avatar />
+																								</Box>
+																								<Box className='user-info-details'>
+																									<Typography>Aashish Juyal</Typography>
+
+																									<Typography variant='subtitle2'>
+																										aashish.juyal@unlockokr.com
+																									</Typography>
+																								</Box>
+																							</Box>
+																						</ListItem>
+																						<ListItem>
+																							<Box className='user-info'>
+																								<Box className='user-img'>
+																									<Avatar />
+																								</Box>
+																								<Box className='user-info-details'>
+																									<Typography>Navin Pratap Sengar</Typography>
+
+																									<Typography variant='subtitle2'>
+																										navin.sengar@unlockokr.com
+																									</Typography>
+																								</Box>
+																							</Box>
+																						</ListItem>
+																					</>
+																				}
+																				popperClassName={'recog-liked-by-dropdown'}
+																				anchorEl={anchorEl}
+																				handleClose={handleClose}
+																				popperPlacement={'bottom'}
+																				open={open}
+																			/>
+																		</Box>
+																	)}
+																</ListItem>
+																<ListItem>
+																	<OKRButton text={`5 ${t('reply')}`} />
+																</ListItem>
+															</List>
+														</Box>
+													</Box>
 												</Box>
 											</Box>
 											<Box className='cfr-reply-list-info'>
