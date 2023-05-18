@@ -49,6 +49,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 	});
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
+	const [krStartValue, setKRStartValue] = useState<number>(0);
 	useEffect(() => {
 		if (deletedContributor && deletedContributor.employeeId) {
 			let sTeams: any = [];
@@ -72,8 +73,10 @@ export const IndividualKr: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			setTargetValue(keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue);
+			setKRStartValue(keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue);
 		} else {
 			setTargetValue(0);
+			setKRStartValue(0);
 		}
 	}, [keyAttribute, keyData, selectedMetricDetail]);
 
@@ -246,6 +249,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							handleCancel={handleCancel}
 							contributorList={selectedUsersData}
 							targetValue={targetValue}
+							krStartValue={krStartValue}
 							dueCycle={dueCycle}
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}

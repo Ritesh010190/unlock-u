@@ -640,3 +640,23 @@ export const StrategicGoalIcon = () => (
 		/>
 	</svg>
 );
+export const GroupTargetIcon = () => (
+	<svg width='80' height='80' viewBox='0 0 80 80' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			d='M61.0668 13.9332C66.7866 19.6531 70 27.4109 70 35.5C70 43.5891 66.7866 51.3469 61.0668 57.0668C55.3469 62.7866 47.5891 66 39.5 66C31.4109 66 23.6531 62.7866 17.9332 57.0668C12.2134 51.3469 9 43.5891 9 35.5C9 27.4109 12.2134 19.6531 17.9332 13.9332C23.6531 8.21339 31.4109 5 39.5 5C47.5891 5 55.3469 8.21339 61.0668 13.9332L61.0668 13.9332Z'
+			stroke='#626262'
+			stroke-width='8'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+		<path
+			d='M51.8744 23.1256C55.1563 26.4075 57 30.8587 57 35.5C57 40.1413 55.1563 44.5925 51.8744 47.8744C48.5925 51.1563 44.1413 53 39.5 53C34.8587 53 30.4075 51.1563 27.1256 47.8744C23.8437 44.5925 22 40.1413 22 35.5C22 30.8587 23.8437 26.4075 27.1256 23.1256C30.4075 19.8437 34.8587 18 39.5 18C44.1413 18 48.5925 19.8437 51.8744 23.1256L51.8744 23.1256Z'
+			stroke='#626262'
+			stroke-width='8'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+		<path d='M22.5 63L11 74.5' stroke='#626262' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' />
+		<path d='M55.5 63L67 74.5' stroke='#626262' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' />
+	</svg>
+);

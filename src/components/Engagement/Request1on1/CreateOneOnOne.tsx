@@ -7,7 +7,7 @@ import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { RequestOneOnOneForm } from './RequestOneOnOneForm';
 import { MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import AlertDialog from '../../Common/Dialog';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails, urlPatternValidation } from '../../../config/utils';
 import { createOneOneRequest } from '../../../action/oneOnOneRequest';
 
 export const CreateOneOnOne: React.FC<any> = (props) => {
@@ -25,6 +25,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 		oneToOneTitle: staticTitleText,
 		isQuickLaunch: false,
 		selectedUser: [],
+		meetingLink: '',
 	};
 	const staticErrorObject = {
 		error: '',
@@ -36,6 +37,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [oneToOneTitleError, setOneToOneTitleError] = useState<any>(staticErrorObject);
 	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
+	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObject);
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const [formData, setFormData] = useState<any>(staticData);
 	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
@@ -56,6 +58,13 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 				type: 'oneToOneTitle',
 			});
 			return false;
+		}
+		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
+			setOneToOneMeetingLinkError({
+				error: true,
+				helperText: 'Please enter valid meeting link',
+				type: 'oneToOneTitle',
+			});
 		} else {
 			return true;
 		}
@@ -118,6 +127,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 		if (type === 'save') {
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
 			const requestPayload = { ...formData, isQuickLaunch: false };
 			handleSubmitOneOnOneRequest(type, requestPayload, 'Direct');
 			setIsFormEdited(false);
@@ -132,6 +142,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 			} else {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
 			}
@@ -143,6 +154,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 			if (modalProps?.type === 'unSaveChangeOneOnOne') {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
@@ -152,6 +164,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 		} else {
 			setOneToOneUserError(staticErrorObject);
 			setOneToOneTitleError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
 
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
@@ -177,6 +190,8 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 							oneToOneUserError={oneToOneUserError}
 							setOneToOneUserError={setOneToOneUserError}
 							setOneToOneTitleError={setOneToOneTitleError}
+							oneToOneMeetingLinkError={oneToOneMeetingLinkError}
+							setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
 							isEdit={false}
 							editableDetails={null}
 							isDirect={true}

@@ -12,6 +12,8 @@ import {
 	Popover,
 	Tooltip,
 	Badge,
+	FormControlLabel,
+	Switch,
 } from '@material-ui/core';
 import {
 	getUserName,
@@ -55,6 +57,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleNext,
 		handleCancel,
 		targetValue,
+		krStartValue = 0,
 		setCallOut,
 		anchorElCallouts,
 		setAnchorElCallouts,
@@ -68,7 +71,9 @@ export const ContributorList: React.FC<any> = (props) => {
 		calloutsData,
 		saveButtonText,
 		onDeleteContributor,
+		updateGroupTargetValue = () => {},
 	} = props;
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
 	const [openId, setOpenId] = useState<any>(0);
@@ -79,10 +84,32 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const [saveClicked, setSaveClicked] = useState<boolean>(false);
+	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
+		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTargetOn || false
+	);
 
 	useEffect(() => {
+		if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
+			setIsGroupTarget(
+				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTargetOn || false
+			);
+		} else {
+			setIsGroupTarget(false);
+		}
+	}, [selectedMetricDetail, keyAttribute]);
+	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
-			setSelectedUsersData(contributorList);
+			const isGroup =
+				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false;
+			const updatedContributorList = contributorList?.map((item: any) => {
+				if (isGroup) {
+					item.targetValue = targetValue;
+					item.startValue = krStartValue;
+					item.isGroupTarget = isGroup;
+				}
+				return item;
+			});
+			setSelectedUsersData(updatedContributorList);
 		}
 	}, [completeOrgData, contributorList]);
 
@@ -169,6 +196,29 @@ export const ContributorList: React.FC<any> = (props) => {
 			}
 		});
 		setSelectedUsersData(treeData1);
+	};
+	const handleGroupTargetClick = (e: any) => {
+		const { name, checked } = e?.target || {};
+		selectedUsersData.length > 0 &&
+			selectedUsersData.forEach((selectedUser: any, index: number) => {
+				const startValueD = checked
+					? krStartValue
+					: selectedUser?.employeeId === userDetail?.employeeId
+					? krStartValue
+					: 0;
+				const targetValueD = checked
+					? targetValue
+					: selectedUser?.employeeId === userDetail?.employeeId
+					? targetValue
+					: 0;
+				selectedUser[name] = checked;
+				valueChanged('startValue', 'text', startValueD, selectedUser);
+				setTimeout(() => {
+					valueChanged('targetValue', 'text', targetValueD, selectedUser);
+				}, 1000);
+			});
+		setIsGroupTarget(checked || false);
+		updateGroupTargetValue && updateGroupTargetValue(checked);
 	};
 
 	const getCurrencyIconSpan = () => {
@@ -375,7 +425,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		return component;
 	};
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 
 	return (
 		<Fragment>
@@ -388,12 +437,32 @@ export const ContributorList: React.FC<any> = (props) => {
 					<OKRDrawer
 						open={open}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('AssignTarget')}
-						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
+						headerTitle={t('contributorsText')}
+						headerPostFix={
+							targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan(), krStartValue: krStartValue }
+						}
 						children={
 							<Box className='drawer-inner-content'>
 								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
+										{selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE ? (
+											<Box className='group-target-switch'>
+												<FormControlLabel
+													control={
+														<Switch
+															checked={isGroupTarget || false}
+															name='isGroupTarget'
+															inputProps={{ 'aria-label': 'controlled' }}
+															onClick={handleGroupTargetClick}
+														/>
+													}
+													label={t('groupTargetLabel')}
+													labelPlacement='end'
+												/>
+											</Box>
+										) : (
+											<></>
+										)}
 										<Box className='target-assignment-msg'>
 											{/* <Typography variant='h5' className='under-assigned'>
 												{t('underAssigned')}
@@ -404,15 +473,20 @@ export const ContributorList: React.FC<any> = (props) => {
 												</Typography>
 											)}
 										</Box>
-										<Box className='kr-contributor-listing' onClick={() => {}}>
+										<Box
+											className={`kr-contributor-listing ${isGroupTarget ? 'group-contributor-listing' : ''}`}
+											onClick={() => {}}
+										>
 											<Box className='kr-contributor-list-head'>
 												<List component='ul'>
 													<ListItem className='user-col1'>
 														<Typography variant='body2'>{t('nameLabel')}</Typography>
 													</ListItem>
-													<ListItem className='user-col2'>
-														<Typography variant='body2'>{t('startTarget')}</Typography>
-													</ListItem>
+													{isGroupTarget ? null : (
+														<ListItem className='user-col2'>
+															<Typography variant='body2'>{t('startTarget')}</Typography>
+														</ListItem>
+													)}
 													<ListItem className='user-col3'>
 														<Typography variant='body2'>{t('dueDate')}</Typography>
 													</ListItem>
@@ -469,7 +543,9 @@ export const ContributorList: React.FC<any> = (props) => {
 																			</Box>
 
 																			<Box className='user-info-details'>
-																				{selectedUser?.fullName && selectedUser?.fullName.length > 15 ? (
+																				{selectedUser?.fullName &&
+																				selectedUser?.fullName.length > 15 &&
+																				!isGroupTarget ? (
 																					<Tooltip title={selectedUser.fullName} arrow>
 																						<Typography
 																							variant='h4'
@@ -487,7 +563,9 @@ export const ContributorList: React.FC<any> = (props) => {
 																					</Typography>
 																				)}
 																				{!selectedUser.isKrOwner &&
-																					(selectedUser?.emailId && selectedUser?.emailId.length > 25 ? (
+																					(selectedUser?.emailId &&
+																					selectedUser?.emailId.length > 25 &&
+																					!isGroupTarget ? (
 																						<Tooltip title={selectedUser.emailId} arrow>
 																							<Typography variant='subtitle2'>
 																								{selectedUser.emailId.substring(0, 25) + '...'}
@@ -521,7 +599,9 @@ export const ContributorList: React.FC<any> = (props) => {
 																				)} */}
 																				{selectedUser.isKrOwner ? (
 																					<>
-																						{userDetail?.emailId && userDetail?.emailId.length > 25 ? (
+																						{userDetail?.emailId &&
+																						userDetail?.emailId.length > 25 &&
+																						!isGroupTarget ? (
 																							<Tooltip title={userDetail.emailId} arrow>
 																								<Typography variant='subtitle2'>
 																									{userDetail.emailId.substring(0, 25) + '...'}
@@ -601,38 +681,41 @@ export const ContributorList: React.FC<any> = (props) => {
 																			</Box>
 																		</Box>
 																	</ListItem>
-																	<ListItem
-																		className='user-col2'
-																		ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
-																	>
-																		{/* added assign target input field start here*/}
-																		<Box className='assign-target-metric-field'>
-																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																				<Box className='kr-metrics-fileds-inner'>
-																					<Box display='flex'>
-																						<CurrentInputValue
-																							keyAttribute={keyAttribute}
-																							selectedMetricDetail={selectedMetricDetail}
-																							data={selectedUser}
-																							valueChanged={valueChanged}
-																							getCurrencyIcon={getCurrencyIcon}
-																						/>
-																						<Box className='matrics-field-seprator' component='span'>
-																							{'/'}
+																	{isGroupTarget ? null : (
+																		<ListItem
+																			className='user-col2'
+																			ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
+																		>
+																			{/* added assign target input field start here*/}
+																			<Box className='assign-target-metric-field'>
+																				<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																					<Box className='kr-metrics-fileds-inner'>
+																						<Box display='flex'>
+																							<CurrentInputValue
+																								keyAttribute={keyAttribute}
+																								selectedMetricDetail={selectedMetricDetail}
+																								data={selectedUser}
+																								valueChanged={valueChanged}
+																								getCurrencyIcon={getCurrencyIcon}
+																								isGroupTarget={isGroupTarget}
+																							/>
+																							<Box className='matrics-field-seprator' component='span'>
+																								{'/'}
+																							</Box>
+																							<TargetInputValue
+																								keyAttribute={keyAttribute}
+																								selectedMetricDetail={selectedMetricDetail}
+																								data={selectedUser}
+																								valueChanged={valueChanged}
+																								getCurrencyIcon={getCurrencyIcon}
+																								isGroupTarget={isGroupTarget}
+																							/>
 																						</Box>
-																						<TargetInputValue
-																							keyAttribute={keyAttribute}
-																							selectedMetricDetail={selectedMetricDetail}
-																							data={selectedUser}
-																							valueChanged={valueChanged}
-																							getCurrencyIcon={getCurrencyIcon}
-																						/>
 																					</Box>
 																				</Box>
 																			</Box>
-																		</Box>
-																		{/* added assign target input field start here*/}
-																	</ListItem>
+																		</ListItem>
+																	)}
 																	<ListItem
 																		className='user-col3'
 																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
@@ -649,6 +732,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					okrDueDate={keyAttribute?.dueDate}
 																					durationCycleDetail={props.durationCycleDetail}
 																					valueChanged={valueChanged}
+																					isGroupTarget={isGroupTarget}
 																				/>
 																			</Box>
 																		</Box>
@@ -764,7 +848,7 @@ export const CurrentInputValue = (props: any) => {
 					''
 				)
 			}
-			disabled={props.data.isActive === false ? true : false}
+			disabled={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -812,7 +896,7 @@ export const TargetInputValue = (props: any) => {
 					''
 				)
 			}
-			disabled={props.data.isActive === false ? true : false}
+			disabled={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -846,7 +930,7 @@ export const DueDateInput = (props: any) => {
 			selectionType={'single'}
 			selectedDateRange={selectedDateRange}
 			setSelectedDateRange={setSelectedDateRange}
-			isDatePickerDisable={props.data.isActive === false ? true : false}
+			isDatePickerDisable={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
 		/>
 	);
 };

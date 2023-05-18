@@ -62,6 +62,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>({});
 	const [contributorObj, setContributorObj] = useState<any>(selectedContributorDetails);
 	const [targetValue, setTargetValue] = useState<number>(0);
+	const [krStartValue, setKRStartValue] = useState<number>(0);
 
 	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
@@ -92,8 +93,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			setTargetValue(keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue);
+			setKRStartValue(keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue);
 		} else {
 			setTargetValue(0);
+			setKRStartValue(0);
 		}
 	}, [keyAttribute, keyData, selectedMetricDetail]);
 
@@ -342,6 +345,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							contributorList={selectedUsersData}
 							teamDetails={teamDetails}
 							targetValue={targetValue}
+							krStartValue={krStartValue}
 							dueCycle={dueCycle}
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
