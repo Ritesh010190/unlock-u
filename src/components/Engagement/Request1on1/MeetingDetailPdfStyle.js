@@ -259,8 +259,8 @@ export const styles = StyleSheet.create({
 	},
 	h2: {
 		fontSize: 16,
-		fontWeight: 300,
-		fontFamily: 'Helvetica',
+		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
@@ -273,13 +273,13 @@ export const styles = StyleSheet.create({
 	},
 	h4: {
 		fontSize: 12,
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
 	h5: {
 		fontSize: 12,
-		fontFamily: 'Helvetica',
+		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
@@ -299,13 +299,11 @@ export const styles = StyleSheet.create({
 	b: {
 		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
-		fontSize: 11,
 		color: '#292929',
 	},
 	strong: {
 		fontFamily: 'Helvetica-Bold',
 		fontWeight: 700,
-		fontSize: 11,
 		color: '#292929',
 	},
 	i: {

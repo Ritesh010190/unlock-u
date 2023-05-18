@@ -38,12 +38,15 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		alignmentMap,
 		alignedStatusData,
 	} = props;
+
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>({
 		...selectedContributorDetails,
 		historyStartValue: selectedContributorDetails.historyStartValue || selectedContributorDetails.startValue,
 		historyTargetValue: selectedContributorDetails.historyTargetValue || selectedContributorDetails.targetValue,
-		startValue: 0,
-		targetValue: 0,
+		startValue: selectedContributorDetails?.isGroupTarget ? selectedContributorDetails.startValue || 0 : 0,
+		targetValue: selectedContributorDetails?.isGroupTarget ? selectedContributorDetails.targetValue || 0 : 0,
+		isGroupTarget: selectedContributorDetails?.isGroupTarget || false,
+		isGroupTargetOn: selectedContributorDetails?.isGroupTargetOn || false,
 	});
 	const [parentData, setParentData] = useState<any>({});
 	const loggedInUserDetail = getUserDetails();
@@ -164,6 +167,12 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			setSaveEnabled(true);
 		}
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 	const validateAddContributorForm = (formData: any) => {
 		let isPositiveFlow =
 			parseInt(objectiveKRDetails.krDetails.startValue || 0) < parseInt(objectiveKRDetails.krDetails.targetValue || 0);
@@ -175,6 +184,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('objectiveNameError'),
 					type: 'objectiveName',
 				});
+				moveScrollToBox('obj-name');
 				return false;
 			} else if (formData.objectiveName.trim() === '') {
 				setKRAttrDateError({
@@ -182,6 +192,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('objectiveNameError'),
 					type: 'objectiveName',
 				});
+				moveScrollToBox('obj-name');
 				return false;
 			}
 		}
@@ -191,6 +202,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				helperText: t('keyResultError'),
 				type: 'keyResult',
 			});
+			moveScrollToBox('kr-name');
 			return false;
 		} else if (formData.keyResult.trim() === '') {
 			setKRAttrDateError({
@@ -198,6 +210,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				helperText: t('keyResultError'),
 				type: 'keyResult',
 			});
+			moveScrollToBox('kr-name');
 			return false;
 		}
 		if (formData.metricId > 0 && formData.metricId !== Enums.FOUR && formData.metricId !== Enums.FIVE) {
@@ -209,6 +222,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('startCurrentSameError'),
 					type: 'targetValue',
 				});
+				moveScrollToBox('error-occur');
 				return false;
 			}
 		}
@@ -221,6 +235,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('startCurrentSameError'),
 					type: 'targetValue',
 				});
+				moveScrollToBox('error-occur');
 				return false;
 			}
 		}
@@ -234,12 +249,14 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('startValueCannotBeGreater'),
 					type: 'targetValue',
 				});
+				moveScrollToBox('error-occur');
 			} else {
 				setKRAttrDateError({
 					error: t('startValueCannotBeLesser'),
 					helperText: t('startValueCannotBeLesser'),
 					type: 'startValue',
 				});
+				moveScrollToBox('error-occur');
 			}
 			return false;
 		}
@@ -271,6 +288,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			isSelf: data.currentGoalId === 2,
 			teamId: teamId,
 			contributors: data.contributors ? data.contributors : [],
+			isGroupTarget: data?.isGroupTarget || krContributorDetailDashboard?.isGroupTarget || false,
 		});
 	};
 

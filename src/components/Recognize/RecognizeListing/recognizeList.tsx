@@ -47,7 +47,7 @@ import teamFilledIcon from '../../../images/team-filled-icon.svg';
 import { LearningIcon } from '../../../config/svg/DrawerSvg';
 
 export const RecognizeList = (props: any) => {
-	const { setLoader } = props;
+	const { setLoader, commentRecognizationId, setCommentRecognizationId } = props;
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
 	const [postText, setPostText] = React.useState<any>('');
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -63,7 +63,7 @@ export const RecognizeList = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [checked, setChecked] = useState(false);
-	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
+	
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
@@ -120,6 +120,7 @@ export const RecognizeList = (props: any) => {
 
 			if (commentRecognizationId) {
 				scrollTo('recog-post-comments-section-' + commentRecognizationId);
+				setCommentRecognizationId(0);
 			}
 			
 			setTimeout(() => {

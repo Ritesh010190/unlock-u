@@ -119,7 +119,7 @@ export const CreateComment = (props: any) => {
 			getCommentsList(`moduleDetailsId=${props.recognitionId}&pageIndex=${pageIndex}&pageSize=${pageSize}&moduleId=1`)
 		);
 		if (Boolean(response) && response.data.status === 200) {
-			setPagingInfo(response.data.pagingInfo);
+			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
 				setCommentsListData(response.data.entity.commentDetailResponses);
 			} else {
@@ -281,7 +281,7 @@ export const CreateComment = (props: any) => {
 							getAllOrgRecognize={props.getAllOrgRecognize}
 							isMyPost={props.isMyPost}
 							updateCommentCount={updateCommentCount}
-							commentPageIndex={pagingInfo.pageIndex}
+							commentPageIndex={pagingInfo?.pageIndex}
 						/>
 					</Box>
 				</Box>
@@ -317,7 +317,7 @@ export const CreateComment = (props: any) => {
 									getAllOrgRecognize={props.getAllOrgRecognize}
 									isMyPost={props.isMyPost}
 									updateCommentCount={updateCommentCount}
-									commentPageIndex={pagingInfo.pageIndex}
+									commentPageIndex={pagingInfo?.pageIndex}
 								/>
 							</Box>
 						</Box>
