@@ -167,6 +167,12 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			setSaveEnabled(true);
 		}
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 	const validateAddContributorForm = (formData: any) => {
 		let isPositiveFlow =
 			parseInt(objectiveKRDetails.krDetails.startValue || 0) < parseInt(objectiveKRDetails.krDetails.targetValue || 0);
@@ -212,6 +218,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('startCurrentSameError'),
 					type: 'targetValue',
 				});
+				moveScrollToBox('error-occur');
 				return false;
 			}
 		}
@@ -224,6 +231,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('startCurrentSameError'),
 					type: 'targetValue',
 				});
+				moveScrollToBox('error-occur');
 				return false;
 			}
 		}
@@ -237,12 +245,14 @@ export const BecomeContributor: React.FC<any> = (props) => {
 					helperText: t('startValueCannotBeGreater'),
 					type: 'targetValue',
 				});
+				moveScrollToBox('error-occur');
 			} else {
 				setKRAttrDateError({
 					error: t('startValueCannotBeLesser'),
 					helperText: t('startValueCannotBeLesser'),
 					type: 'startValue',
 				});
+				moveScrollToBox('error-occur');
 			}
 			return false;
 		}

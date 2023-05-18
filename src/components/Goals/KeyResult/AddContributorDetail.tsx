@@ -542,7 +542,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							{selectedMetric?.name === 'NoUnits' || selectedMetric?.name === 'Boolean' ? (
 								<></>
 							) : (
-								<Box className='kr-metrics-fileds'>
+								<Box className='kr-metrics-fileds' id={'error-occur'}>
 									<Box className='kr-metrics-fileds-inner'>
 										<TextField
 											disabled={isStartTargetDisable()}
