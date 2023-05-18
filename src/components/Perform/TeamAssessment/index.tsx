@@ -120,13 +120,13 @@ export const TeamsAssessment = (props: any) => {
 			handleBack();
 			dispatch(showLoader(true));
 			// setUserList([]);
-			getTeamAssessList();
+			getTeamAssessList(performanceRoleId);
 			if (!Boolean(okrMasterData)) {
 				dispatch(getOkrMasterData());
 			}
 			setReloadRequired(false);
 		}
-	}, [ reloadRequired]);
+	}, [reloadRequired]);
 
 	useEffect(() => {
 		if (okrMasterData?.performanceRatings) {
@@ -593,7 +593,10 @@ export const TeamsAssessment = (props: any) => {
 																			checked={handleAllChecked()}
 																			onChange={onSelectAllClick}
 																			inputProps={{ 'aria-label': 'select Name' }}
-																			disabled={performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isManagerRatingEnabled}
+																			disabled={
+																				performanceCycle?.isCycleCompleted ||
+																				!teamAssessmentResponse?.isManagerRatingEnabled
+																			}
 																		/>
 																	}
 																	label=''
@@ -730,7 +733,11 @@ export const TeamsAssessment = (props: any) => {
 																						checked={user?.isChecked === undefined ? false : user?.isChecked}
 																						onChange={(e) => onUserSelect(e, index)}
 																						key={index}
-																						disabled={user.finalRatingId > 0 || performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isManagerRatingEnabled}
+																						disabled={
+																							user.finalRatingId > 0 ||
+																							performanceCycle?.isCycleCompleted ||
+																							!teamAssessmentResponse?.isManagerRatingEnabled
+																						}
 																					/>
 																				}
 																				label=''
