@@ -557,7 +557,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const validateForm = (statusType: number) => {
-		let returnFlag: boolean = false;
+		let returnFlag: boolean = true;
 		if (!performanceFormData?.performanceReviewName) {
 			setPerformanceReviewError({
 				error: t('performanceReviewErrorMsg'),
@@ -589,9 +589,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			moveScrollToBox('general_setting_scroll');
 
 			returnFlag = false;
-		} else {
-			returnFlag = true;
 		}
+		// else {
+		// 	returnFlag = true;
+		// }
 
 		return returnFlag;
 		// if (statusType !== 1 && totalValueCount !== 100) {
@@ -599,7 +600,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		// }
 	};
 	const validateAssessmentDuration = (statusType: number) => {
-		let returnFlag: boolean = false;
+		let returnFlag: boolean = true;
 		if (statusType !== 1 && !selfRatingDuration && performanceFormData?.isSelfRatingPercentage) {
 			setSelfRatingDurationError({
 				helperText: t('selfRatingDurationErrorMsg'),
@@ -633,9 +634,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			moveScrollToBox('performance_input_stream_scroll');
 
 			returnFlag = false;
-		} else {
-			returnFlag = true;
 		}
+		// else {
+		// 	returnFlag = true;
+		// }
 		return returnFlag;
 	};
 
@@ -985,7 +987,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setExcludedUseList={setExcludedUseList}
 								handleCompleteByDateChange={handleCompleteByDateChange}
 							/>
-							<Box  className='setting-box-error'>
+							<Box className='setting-box-error'>
 								{isGeneralSettingError() ? (
 									<Typography variant='body2'>
 										<>
