@@ -28,6 +28,7 @@ import { CreateComment } from '../../../Recognize/RecognizeListing/CreateComment
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import LikeImg from '../../../../images/Like.svg';
+import { ReplyList } from '../ReplyListing/ReplyList';
 
 export const Conversations: React.FC<any> = (props) => {
 	const {
@@ -63,7 +64,9 @@ export const Conversations: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
-
+	const [conversationReplyId, setConversationReplyId] = useState<number>(0);
+	let userDetail = getUserDetails();
+	const [replyHighlight, setReplyHighlight] = useState(false);
 	React.useEffect(() => {
 		setListPending(true);
 		getConversation();
@@ -161,6 +164,7 @@ export const Conversations: React.FC<any> = (props) => {
 			setClickedData(data);
 		}
 	};
+
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
@@ -254,6 +258,32 @@ export const Conversations: React.FC<any> = (props) => {
 			});
 		}
 	};
+
+	const updateCount = async (itemId: any, add: boolean, updateColumn = '') => {
+		let counter = add ? 1 : -1;
+		let commentsListDataCopy = listData.map((listData: any) => listData);
+		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.conversationId);
+		if (index > -1) {
+			if (updateColumn === 'like') {
+				commentsListDataCopy[index].isLiked = add;
+				commentsListDataCopy[index].totalLikes += counter;
+			} else {
+				if (commentsListDataCopy[index].totalReplies === 0 && counter > 0) {
+					commentsListDataCopy[index].replyFirstName = userDetail.firstName;
+					commentsListDataCopy[index].replyLastName = userDetail.lastName;
+					commentsListDataCopy[index].replyFullName = userDetail.firstName + ' ' + userDetail.lastName;
+					commentsListDataCopy[index].replyImagePath = userDetail.imagePath;
+				} else if (commentsListDataCopy[index].totalReplies === 1 && counter < 0) {
+					commentsListDataCopy[index].replyFirstName = null;
+					commentsListDataCopy[index].replyLastName = null;
+					commentsListDataCopy[index].replyFullName = null;
+					commentsListDataCopy[index].replyImagePath = null;
+				}
+				commentsListDataCopy[index].totalReplies += counter;
+			}
+		}
+		setListData(commentsListDataCopy);
+	};
 	const hideAddEditor = () => {
 		setConversationContent('');
 		setShowEditor(false);
@@ -344,6 +374,13 @@ export const Conversations: React.FC<any> = (props) => {
 				variant: 'error',
 				autoHideDuration: 5000,
 			});
+		}
+	};
+	const setReplyListId = async (data: any) => {
+		if (conversationReplyId !== 0 && conversationReplyId === data.conversationId) {
+			setConversationReplyId(data.conversationId);
+		} else {
+			setConversationReplyId(data.conversationId);
 		}
 	};
 
@@ -486,159 +523,40 @@ export const Conversations: React.FC<any> = (props) => {
 														tooltipClassName={'tooltip-html'}
 														disableRipple={isPastCycle}
 													/>
-													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('reply')} />
+													<OKRButton
+														className='comment-btn'
+														icon={<CommentIcon />}
+														text={t('reply')}
+														handleClick={() => {
+															setReplyListId(item);
+														}}
+													/>
 												</Box>
 											</Box>
-											<Box className='cfr-reply-list-info'>
-												<Box className='cfr-reply-list-content'>
-													{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-														<Avatar
-															className='avatar-default'
-															alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-															src={loggedInUserDetail.imagePath}
-														/>
-													) : (
-														<Avatar className='avatar-default'>
-															{getUserName({
-																firstName: loggedInUserDetail.firstName,
-																lastName: loggedInUserDetail.lastName,
-																fullName: loggedInUserDetail.fullname,
-															})}
-														</Avatar>
-													)}
-
-													<Box className='comment-section'>
-														<CkEditor {...props} enableTagging={true} focusOnLoad={true} placeholder={''} />
-													</Box>
-												</Box>
-												<Box className='cfr-add-post-action'>
-													<OKRButton className='btn-primary' text={'Post'} />
-												</Box>
-											</Box>
-											<Box className='cfr-reply-list-info'>
-												<Box className='cfr-reply-list-content'>
-													{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-														<Avatar
-															className='avatar-default'
-															alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-															src={loggedInUserDetail.imagePath}
-														/>
-													) : (
-														<Avatar className='avatar-default'>
-															{getUserName({
-																firstName: loggedInUserDetail.firstName,
-																lastName: loggedInUserDetail.lastName,
-																fullName: loggedInUserDetail.fullname,
-															})}
-														</Avatar>
-													)}
-													<Box className='comment-section'>
-														<Box className='cfr-list-inner'>
-															<Box className='cfr-list-content'>
-																<Typography className='author-name'>{item.fullName}</Typography>
-																<Box className='timestamp'>
-																	<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
-																	{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-																</Box>
-																<Box className='collapse-content'>
-																	{editedConversation.conversationId &&
-																	item.conversationId === editedConversation.conversationId &&
-																	conversationAction !== 'delete' ? (
-																		<EditConversations
-																			{...props}
-																			canEditOrModify={canEditOrModify}
-																			createConversation={createConversation}
-																			description={item.description}
-																			editedConversation={editedConversation}
-																			setEditedConversation={setEditedConversation}
-																			isTaskEdited={isTaskEdited}
-																			setIsTaskEdited={setIsTaskEdited}
-																			setShowDialog={setShowDialog}
-																		/>
-																	) : (
-																		<ReadMore {...props} text={item.description} isHtmlContent={true} />
-																	)}
-																</Box>
-															</Box>
-														</Box>
-														<Box className='cfr-reply-action'>
-															<Box className='cfr-reply-btm-left'>
-																<OKRButton className='like-btn' text={t('likeLevel')} />
-																<Box className='like-filled-btn'>
-																	<OKRButton
-																		className='like-btn'
-																		icon={
-																			<AnimatedIcon
-																				className='like-animation-img'
-																				width='60'
-																				type='image/svg+xml'
-																				alt='No user'
-																				imagePath={LikeImg}
-																			/>
-																		}
-																		text={t('likedLevel1')}
-																	/>
-																</Box>
-																<OKRButton className='reply-btn' text={t('reply')} />
-															</Box>
-															<Box className='cfr-reply-btm-right'>
-																<List disablePadding>
-																	{
-																		<ListItem aria-owns={open ? 'mouse-over-popover' : undefined} aria-haspopup='true'>
-																			<ListItemText primary={`5 ${t('likedLevel')}`} />
-																			{open && (
-																				// && replyData.commentDetailsId === likedId && (
-																				<Box>
-																					<PopperMenu
-																						{...props}
-																						children={
-																							<>
-																								<ListItem>
-																									<Box className='user-info'>
-																										<Box className='user-img'>
-																											<Avatar />
-																										</Box>
-																										<Box className='user-info-details'>
-																											<Typography>Aashish Juyal</Typography>
-
-																											<Typography variant='subtitle2'>
-																												aashish.juyal@unlockokr.com
-																											</Typography>
-																										</Box>
-																									</Box>
-																								</ListItem>
-																								<ListItem>
-																									<Box className='user-info'>
-																										<Box className='user-img'>
-																											<Avatar />
-																										</Box>
-																										<Box className='user-info-details'>
-																											<Typography>Navin Pratap Sengar</Typography>
-
-																											<Typography variant='subtitle2'>
-																												navin.sengar@unlockokr.com
-																											</Typography>
-																										</Box>
-																									</Box>
-																								</ListItem>
-																							</>
-																						}
-																						popperClassName={'recog-liked-by-dropdown'}
-																						anchorEl={anchorEl}
-																						handleClose={handleClose}
-																						popperPlacement={'bottom'}
-																						open={open}
-																					/>
-																				</Box>
-																			)}
-																		</ListItem>
-																	}
-																</List>
-															</Box>
+											{conversationReplyId === item.conversationId ? (
+												<>
+													<Box className='cfr-reply-list-content'>
+														<Box className='cfr-reply-list-info'>
+															<ReplyList
+																setReplyCommentId={setConversationReplyId}
+																conversationId={item.conversationId}
+																commentsData={item.employeeId !== loggedInUserDetail.employeeId ? item : null}
+																updateCount={updateCount}
+																showReplyBox={true}
+																//setShowReplyBox={setShowReplyBox}
+																replyHighlight={replyHighlight}
+																setReplyHighlight={setReplyHighlight}
+																getSourceId={getSourceId}
+																setShowDialog={setShowDialog}
+																setIsTaskEdited={setIsTaskEdited}
+																isTaskEdited={isTaskEdited}
+															/>
 														</Box>
 													</Box>
-												</Box>
-											</Box>
+												</>
+											) : (
+												<></>
+											)}
 										</ListItem>
 									))}
 								</List>

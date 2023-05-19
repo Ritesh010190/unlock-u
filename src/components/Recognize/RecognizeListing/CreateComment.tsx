@@ -629,7 +629,6 @@ export const CreateComment = (props: any) => {
 					modalOpen={modalProps.open}
 				/>
 			)}
-			{/* <OKRButton className='btn-small-text' text={t('viewMoreComments')} /> */}
 		</>
 	);
 };

@@ -132,7 +132,6 @@ export const ReplyList = (props: any) => {
 				autoHideDuration: 5000,
 			});
 			updateCount(props.commentDetailsId, false, 'comment');
-			//props.getAllOrgRecognize(1, 10, props.isMyPost);
 			getReplies(1, pagingInfo.pageIndex * 5);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -240,10 +239,7 @@ export const ReplyList = (props: any) => {
 								<CreateReply
 									getReplies={getReplies}
 									replyData={replyData}
-									recognitionId={props.recognitionId}
 									commentDetailsId={props.commentDetailsId}
-									getAllOrgRecognize={props.getAllOrgRecognize}
-									isMyPost={props.isMyPost}
 									replyUser={replyData}
 									updateCount={updateCount}
 									replyPageIndex={pagingInfo.pageIndex}
@@ -492,10 +488,7 @@ export const ReplyList = (props: any) => {
 
 						<CreateReply
 							getReplies={getReplies}
-							recognitionId={props.recognitionId}
 							commentDetailsId={props.commentDetailsId}
-							getAllOrgRecognize={props.getAllOrgRecognize}
-							isMyPost={props.isMyPost}
 							replyUser={replyUser}
 							updateCount={updateCount}
 							replyPageIndex={pagingInfo.pageIndex}
