@@ -534,26 +534,20 @@ export const Conversations: React.FC<any> = (props) => {
 												</Box>
 											</Box>
 											{conversationReplyId === item.conversationId ? (
-												<>
-													<Box className='cfr-reply-list-content'>
-														<Box className='cfr-reply-list-info'>
-															<ReplyList
-																setReplyCommentId={setConversationReplyId}
-																conversationId={item.conversationId}
-																commentsData={item.employeeId !== loggedInUserDetail.employeeId ? item : null}
-																updateCount={updateCount}
-																showReplyBox={true}
-																//setShowReplyBox={setShowReplyBox}
-																replyHighlight={replyHighlight}
-																setReplyHighlight={setReplyHighlight}
-																getSourceId={getSourceId}
-																setShowDialog={setShowDialog}
-																setIsTaskEdited={setIsTaskEdited}
-																isTaskEdited={isTaskEdited}
-															/>
-														</Box>
-													</Box>
-												</>
+												<ReplyList
+													setReplyCommentId={setConversationReplyId}
+													conversationId={item.conversationId}
+													commentsData={item.employeeId !== loggedInUserDetail.employeeId ? item : null}
+													updateCount={updateCount}
+													showReplyBox={true}
+													//setShowReplyBox={setShowReplyBox}
+													replyHighlight={replyHighlight}
+													setReplyHighlight={setReplyHighlight}
+													getSourceId={getSourceId}
+													setShowDialog={setShowDialog}
+													setIsTaskEdited={setIsTaskEdited}
+													isTaskEdited={isTaskEdited}
+												/>
 											) : (
 												<></>
 											)}

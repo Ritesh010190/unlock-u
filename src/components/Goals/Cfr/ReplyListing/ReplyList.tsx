@@ -23,6 +23,7 @@ import { ReadMore } from '../ReadMore';
 import { KebabIcon } from '../../../../config/svg/CommonSvg';
 import { Enums } from '../../../../config/enums';
 import { likeConversation } from '../../../../action/cfr';
+import { ReplyArrow } from '../../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
 	const {
@@ -250,367 +251,232 @@ export const ReplyList = (props: any) => {
 				replyListData.map((item: any) => {
 					return (
 						<>
-							<Box className='comment-section'>
-								<Box className='cfr-list-inner'>
-									<Box className='cfr-list-content'>
-										<Typography className='author-name'>{item.fullName}</Typography>
-										<Box className='timestamp'>
-											<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
-											{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-										</Box>
-										<Box className='collapse-content'>
-											{editCommentId && item.conversationId === editCommentId /*&&
+							<Box className='cfr-reply-list-info'>
+								<Box className='cfr-reply-list-content'>
+									<Box className='comment-section'>
+										<Box className='cfr-list-inner'>
+											<Box className='cfr-list-content'>
+												<Typography className='author-name'>{item.fullName}</Typography>
+												<Box className='timestamp'>
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
+													{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+												</Box>
+												<Box className='collapse-content'>
+													{editCommentId && item.conversationId === editCommentId /*&&
 									conversationAction !== 'delete'*/ ? (
-												<> Edit </>
-											) : (
-												<ReadMore {...props} text={item.description} isHtmlContent={true} />
+														<> Edit </>
+													) : (
+														<ReadMore {...props} text={item.description} isHtmlContent={true} />
+													)}
+												</Box>
+											</Box>
+											{loggedInUserDetail.employeeId === item.createdBy && (
+												<OKRButton
+													title={t('moreOptions')}
+													className={`menu-btn ${
+														open && clickedData.conversationId === item.conversationId ? 'active' : ''
+													}`}
+													handleClick={(e: any) => {
+														handleClick(e, item);
+													}}
+													icon={<KebabIcon />}
+												/>
 											)}
 										</Box>
-									</Box>
-									{loggedInUserDetail.employeeId === item.createdBy && (
-										<OKRButton
-											title={t('moreOptions')}
-											className={`menu-btn ${
-												open && clickedData.conversationId === item.conversationId ? 'active' : ''
-											}`}
-											handleClick={(e: any) => {
-												handleClick(e, item);
-											}}
-											icon={<KebabIcon />}
-										/>
-									)}
-								</Box>
-								<Box className='cfr-reply-action'>
-									<Box className='cfr-reply-btm-left'>
-										{!item.isLiked ? (
-											<OKRButton
-												className='like-btn'
-												handleClick={() => {
-													likeReplyList(item, true);
-												}}
-												title={
-													item.conversationReactions.length > 0 ? (
-														<List disablePadding>
-															{item.conversationReactions.map((element: any) => {
-																return <ListItem>{element.fullName}</ListItem>;
-															})}
-														</List>
-													) : undefined
-												}
-												text={t('likeLevel')}
-											/>
-										) : (
-											<Box className='like-filled-btn'>
-												<OKRButton
-													className={`like-btn ${likeAnimation === item.conversationId ? 'btn-anim' : ''}`}
-													icon={
-														<>
-															{likeAnimation === item.conversationId && (
-																<AnimatedIcon
-																	className='like-animation-img'
-																	width='60'
-																	type='image/svg+xml'
-																	alt='No user'
-																	imagePath={LikeImg}
-																/>
-															)}
-														</>
-													}
-													title={
-														item.conversationReactions.length > 0 ? (
-															<List disablePadding>
-																{item.conversationReactions.map((element: any) => {
-																	return <ListItem>{element.fullName}</ListItem>;
-																})}
-															</List>
-														) : undefined
-													}
-													text={<span className='remove-img'>{t('likedLevel1')}</span>}
-													handleClick={() => {
-														likeReplyList(item, false);
-														setLikeAnimation(0);
-													}}
-												/>
-											</Box>
-										)}
-
-										<OKRButton
-											className='reply-btn'
-											text={t('reply')}
-											handleClick={() => {
-												if (item.employeeId === loggedInUserDetail.employeeId) {
-													setReplyUser(null);
-												} else {
-													setReplyUser(item);
-													scrollTo('create-reply-box');
-													//setShowReplyBox(true);
-												}
-											}}
-										/>
-									</Box>
-									<Box className='cfr-reply-btm-right'>
-										<List disablePadding>
-											{
-												<ListItem
-													aria-owns={open ? 'mouse-over-popover' : undefined}
-													aria-haspopup='true'
-													onMouseEnter={(e: any) => {
-														item.totalLikeCount > 0 && handleOpen(e, item);
-													}}
-													onMouseLeave={handleClose}
-													className={item.totalLikeCount > 0 ? 'active' : ''}
-												>
-													<ListItemText
-														className={item.totalLikeCount > 0 ? 'like-popup' : ''}
-														primary={`${item.totalLikeCount} ${item.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')}`}
+										<Box className='cfr-reply-action'>
+											<Box className='cfr-reply-btm-left'>
+												{!item.isLiked ? (
+													<OKRButton
+														className='like-btn'
+														handleClick={() => {
+															likeReplyList(item, true);
+														}}
+														title={
+															item.conversationReactions.length > 0 ? (
+																<List disablePadding>
+																	{item.conversationReactions.map((element: any) => {
+																		return <ListItem>{element.fullName}</ListItem>;
+																	})}
+																</List>
+															) : undefined
+														}
+														text={t('likeLevel')}
 													/>
-													
-													{openLike && item.conversationId === likedId && (
-														<Box>
-															<PopperMenu
-																{...props}
-																children={
-																	<>
-																		{item?.conversationReactions?.length > 0 &&
-																			item.conversationReactions.map((likeList: any) => {
-																				return (
-																					<ListItem>
-																						<Box className='user-info'>
-																							<Box className='user-img'>
-																								{likeList?.imagePath ? (
-																									<Avatar src={likeList?.imagePath} />
-																								) : (
-																									<Avatar>
-																										{getUserName({
-																											fullName: '',
-																											firstName: likeList?.firstName,
-																											lastName: likeList?.lastName,
-																										})}
-																									</Avatar>
-																								)}
-																							</Box>
-																							<Box className='user-info-details'>
-																								{likeList?.fullName?.length > 30 ? (
-																									<Tooltip title={likeList.fullName} arrow>
-																										<Typography variant='subtitle2'>
-																											{likeList?.fullName.substring(0, 30)}
-																											...
-																										</Typography>
-																									</Tooltip>
-																								) : (
-																									<Typography>{likeList.fullName}</Typography>
-																								)}
-
-																								{likeList?.emailId?.length > 28 ? (
-																									<Tooltip title={likeList.emailId} arrow>
-																										<Typography variant='subtitle2'>
-																											{likeList?.emailId.substring(0, 28)}
-																											...
-																										</Typography>
-																									</Tooltip>
-																								) : (
-																									<Typography variant='subtitle2'>{likeList?.emailId}</Typography>
-																								)}
-																							</Box>
-																						</Box>
-																					</ListItem>
-																				);
-																			})}
-																	</>
-																}
-																popperClassName={'conversation-drawer-like recog-liked-by-dropdown'}
-																anchorEl={anchorEl}
-																handleClose={handleClose}
-																popperPlacement={'bottom'}
-																open={openLike}
-															/>
-														</Box>
-													)}
-												</ListItem>
-											}
-										</List>
-									</Box>
-								</Box>
-							</Box>
-							{/* <Box className='comment-section'>
-							<Box className='recog-comment-top'>
-								<Box className='recog-user-info'>
-									<Box className='user-img'>
-										{replyData?.imagePath ? (
-											<Avatar src={replyData?.imagePath} />
-										) : (
-											<Avatar>
-												{getUserName({
-													fullName: '',
-													firstName: replyData?.firstName,
-													lastName: replyData?.lastName,
-												})}
-											</Avatar>
-										)}
-									</Box>
-								</Box>
-								<Box className='recog-post-box'>
-									<Box
-										className={`${
-											savedId === replyData.conversationId ? 'recog-post-box-inner highlight' : 'recog-post-box-inner'
-										}`}
-									>
-										<Box className='recog-post-head'>
-											<Box className='recog-post-head-left'>
-												<Typography>{replyData.fullName}</Typography>
-												<Typography variant='h6' className='font-weight-normal'>
-													{replyData.updatedOn ? getTime(replyData.updatedOn) : getTime(replyData.createdOn)}{' '}
-													{replyData.isEdited ? `(${t('editedLabel')})` : ''}
-												</Typography>
-											</Box>
-											<Box className='recog-post-head-right'>
-												
-											</Box>
-										</Box>
-										<Box className='recog-post-content long-text' id={`${'commentPost-' + replyData.conversationId}`}>
-											<Typography
-												variant='h5'
-												className='font-weight-normal'
-												dangerouslySetInnerHTML={{ __html: replyData.description }}
-											></Typography>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='recog-comment-btm'>
-								<Box className='recog-comment-btm-left'>
-									{!replyData.isLiked ? (
-										<OKRButton
-											className='like-btn'
-											handleClick={() => {
-												likeReplyList(replyData, true);
-											}}
-											text={t('likeLevel')}
-										/>
-									) : (
-										<Box className='like-filled-btn'>
-											<OKRButton
-												className={`like-btn ${likeAnimation === replyData.conversationId ? 'btn-anim' : ''}`}
-												icon={
-													<>
-														{likeAnimation === replyData.conversationId && (
-															<AnimatedIcon
-																className='like-animation-img'
-																width='60'
-																type='image/svg+xml'
-																alt='No user'
-																imagePath={LikeImg}
-															/>
-														)}
-													</>
-												}
-												text={<span className='remove-img'>{t('likedLevel1')}</span>}
-												handleClick={() => {
-													likeReplyList(replyData, false);
-													setLikeAnimation(0);
-												}}
-											/>
-										</Box>
-									)}
-									<OKRButton
-										className='reply-btn'
-										text={t('reply')}
-										handleClick={() => {
-											if (replyData.employeeId === loggedInUserDetail.employeeId) {
-												setReplyUser(null);
-											} else {
-												setReplyUser(replyData);
-												scrollTo('create-reply-box');
-												//setShowReplyBox(true);
-											}
-										}}
-									/>
-								</Box>
-								<Box className='recog-comment-btm-right'>
-									<List disablePadding>
-										{
-											<ListItem
-												aria-owns={open ? 'mouse-over-popover' : undefined}
-												aria-haspopup='true'
-												onMouseEnter={(e: any) => {
-													replyData.totalLikeCount > 0 && handleOpen(e, replyData);
-												}}
-												onMouseLeave={handleClose}
-												className={replyData.totalLikeCount > 0 ? 'active' : ''}
-											>
-												<ListItemText
-													className={replyData.totalLikeCount > 0 ? 'like-popup' : ''}
-													primary={`${replyData.totalLikeCount} ${
-														replyData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
-													}`}
-												/>
-												{open && replyData.conversationId === likedId && (
-													<Box>
-														<PopperMenu
-															{...props}
-															children={
+												) : (
+													<Box className='like-filled-btn'>
+														<OKRButton
+															className={`like-btn ${likeAnimation === item.conversationId ? 'btn-anim' : ''}`}
+															icon={
 																<>
-																	{likeData.length > 0 &&
-																		likeData.map((likeList: any) => {
-																			return (
-																				<ListItem>
-																					<Box className='user-info'>
-																						<Box className='user-img'>
-																							{likeList?.imagePath ? (
-																								<Avatar src={likeList?.imagePath} />
-																							) : (
-																								<Avatar>
-																									{getUserName({
-																										fullName: '',
-																										firstName: likeList?.firstName,
-																										lastName: likeList?.lastName,
-																									})}
-																								</Avatar>
-																							)}
-																						</Box>
-																						<Box className='user-info-details'>
-																							{likeList.fullName.length > 30 ? (
-																								<Tooltip title={likeList.fullName} arrow>
-																									<Typography variant='subtitle2'>
-																										{likeList.fullName.substring(0, 30)}
-																										...
-																									</Typography>
-																								</Tooltip>
-																							) : (
-																								<Typography>{likeList.fullName}</Typography>
-																							)}
-
-																							{likeList.emailId.length > 28 ? (
-																								<Tooltip title={likeList.emailId} arrow>
-																									<Typography variant='subtitle2'>
-																										{likeList.emailId.substring(0, 28)}
-																										...
-																									</Typography>
-																								</Tooltip>
-																							) : (
-																								<Typography variant='subtitle2'>{likeList.emailId}</Typography>
-																							)}
-																						</Box>
-																					</Box>
-																				</ListItem>
-																			);
-																		})}
+																	{likeAnimation === item.conversationId && (
+																		<AnimatedIcon
+																			className='like-animation-img'
+																			width='60'
+																			type='image/svg+xml'
+																			alt='No user'
+																			imagePath={LikeImg}
+																		/>
+																	)}
 																</>
 															}
-															popperClassName={'recog-liked-by-dropdown'}
-															anchorEl={anchorEl}
-															handleClose={handleClose}
-															popperPlacement={'bottom'}
-															open={open}
+															title={
+																item.conversationReactions.length > 0 ? (
+																	<List disablePadding>
+																		{item.conversationReactions.map((element: any) => {
+																			return <ListItem>{element.fullName}</ListItem>;
+																		})}
+																	</List>
+																) : undefined
+															}
+															text={<span className='remove-img'>{t('likedLevel1')}</span>}
+															handleClick={() => {
+																likeReplyList(item, false);
+																setLikeAnimation(0);
+															}}
 														/>
 													</Box>
 												)}
-											</ListItem>
-										}
-									</List>
+
+												<OKRButton
+													className='reply-btn'
+													text={t('reply')}
+													handleClick={() => {
+														if (item.employeeId === loggedInUserDetail.employeeId) {
+															setReplyUser(null);
+														} else {
+															setReplyUser(item);
+															scrollTo('create-reply-box');
+															//setShowReplyBox(true);
+														}
+													}}
+												/>
+											</Box>
+											<Box className='cfr-reply-btm-right'>
+												<List disablePadding>
+													{
+														<ListItem
+															aria-owns={open ? 'mouse-over-popover' : undefined}
+															aria-haspopup='true'
+															onMouseEnter={(e: any) => {
+																item.totalLikeCount > 0 && handleOpen(e, item);
+															}}
+															onMouseLeave={handleClose}
+															className={item.totalLikeCount > 0 ? 'active' : ''}
+														>
+															<ListItemText
+																className={item.totalLikeCount > 0 ? 'like-popup' : ''}
+																primary={`${item.totalLikeCount} ${
+																	item.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+																}`}
+															/>
+
+															{openLike && item.conversationId === likedId && (
+																<Box>
+																	<PopperMenu
+																		{...props}
+																		children={
+																			<>
+																				{item?.conversationReactions?.length > 0 &&
+																					item.conversationReactions.map((likeList: any) => {
+																						return (
+																							<ListItem>
+																								<Box className='user-info'>
+																									<Box className='user-img'>
+																										{likeList?.imagePath ? (
+																											<Avatar src={likeList?.imagePath} />
+																										) : (
+																											<Avatar>
+																												{getUserName({
+																													fullName: '',
+																													firstName: likeList?.firstName,
+																													lastName: likeList?.lastName,
+																												})}
+																											</Avatar>
+																										)}
+																									</Box>
+																									<Box className='user-info-details'>
+																										{likeList?.fullName?.length > 30 ? (
+																											<Tooltip title={likeList.fullName} arrow>
+																												<Typography variant='subtitle2'>
+																													{likeList?.fullName.substring(0, 30)}
+																													...
+																												</Typography>
+																											</Tooltip>
+																										) : (
+																											<Typography>{likeList.fullName}</Typography>
+																										)}
+
+																										{likeList?.emailId?.length > 28 ? (
+																											<Tooltip title={likeList.emailId} arrow>
+																												<Typography variant='subtitle2'>
+																													{likeList?.emailId.substring(0, 28)}
+																													...
+																												</Typography>
+																											</Tooltip>
+																										) : (
+																											<Typography variant='subtitle2'>{likeList?.emailId}</Typography>
+																										)}
+																									</Box>
+																								</Box>
+																							</ListItem>
+																						);
+																					})}
+																			</>
+																		}
+																		popperClassName={'conversation-drawer-like recog-liked-by-dropdown'}
+																		anchorEl={anchorEl}
+																		handleClose={handleClose}
+																		popperPlacement={'bottom'}
+																		open={openLike}
+																	/>
+																</Box>
+															)}
+														</ListItem>
+													}
+												</List>
+											</Box>
+										</Box>
+									</Box>
 								</Box>
 							</Box>
-						</Box> */}
+							<Box className='cfr-replies-trail'>
+								<Box className='no-of-replies'>
+									{commentsData.totalReplies === 1 ? (
+										<>
+											<OKRButton
+												className='no-of-replies-btn'
+												icon={<ReplyArrow />}
+												text={
+													<>
+														{commentsData?.replyImagePath ? (
+															<Avatar src={commentsData?.replyImagePath} />
+														) : (
+															<Avatar>
+																{getUserName({
+																	fullName: '',
+																	firstName: commentsData?.replyFirstName,
+																	lastName: commentsData?.replyLastName,
+																})}
+															</Avatar>
+														)}
+														{commentsData.replyFullName} {t('Replied')}
+													</>
+												}
+											/>
+										</>
+									) : commentsData.totalReplies > 1 ? (
+										<>
+											<OKRButton
+												className='no-of-replies-btn'
+												icon={<ReplyArrow />}
+												text={`${commentsData.totalReplies} ${t('Replies')}`}
+											/>
+										</>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
 						</>
 					);
 				})}

@@ -820,7 +820,36 @@
 					}
 				}
 				.ck-editor-box {
-					width: 636px;
+					width: 611px;
+				}
+			}
+			.cfr-replies-trail {
+				padding-left: 40px;
+
+				.no-of-replies {
+					margin-bottom: 15px;
+					.no-of-replies-btn {
+						@include flex;
+						@include align-items(center);
+						padding: 0;
+						color: $color-primary1;
+						font-weight: $font-weight-bold;
+						font-size: $font-size-h6;
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 5px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						&:hover {
+							background: transparent;
+						}
+						.MuiAvatar-root {
+							margin: 0 3px 0 0;
+						}
+					}
 				}
 			}
 			.comment-section {
@@ -912,6 +941,35 @@
 					padding-right: 0.58em;
 					opacity: 0.5;
 					letter-spacing: 0.1px;
+				}
+			}
+			.load-more-area {
+				position: relative;
+				@include flex;
+				@include justify-content(space-between);
+				margin: 25px 0;
+				&:after {
+					position: absolute;
+					top: 13px;
+					content: '';
+					height: 1.4px;
+					width: 100%;
+					background: $color-hover;
+				}
+				.load-more,
+				.view-less {
+					position: relative;
+					z-index: 1;
+					background: $color-white;
+					.btn-small-text {
+						text-transform: unset !important;
+					}
+				}
+				.load-more {
+					padding-right: 10px;
+				}
+				.view-less {
+					padding-left: 10px;
 				}
 			}
 		}

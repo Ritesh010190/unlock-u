@@ -121,7 +121,7 @@ export const CreateReply = (props: any) => {
 	return (
 		<>
 			<>
-				<Box className='recog-post-box recog-post-editor-box' id='create-reply-box'>
+				<Box className='cfr-reply-list-content' id='create-reply-box'>
 					{' '}
 					<Box className='editor-pane'>
 						<Box className='cfr-control-section' id='rteImage'>
@@ -150,14 +150,14 @@ export const CreateReply = (props: any) => {
 							/>
 						</Box>
 					</Box>
-					<Box className='recog-add-post-action'>
-						<OKRButton
-							className='btn-primary'
-							text={t('reply')}
-							handleClick={saveReply}
-							disabled={!postText || saveClicked ? true : false}
-						/>
-					</Box>
+				</Box>
+				<Box className='cfr-add-post-action'>
+					<OKRButton
+						className='btn-primary'
+						text={t('reply')}
+						handleClick={saveReply}
+						disabled={!postText || saveClicked ? true : false}
+					/>
 				</Box>
 			</>
 			{modalOpen.open && (
