@@ -299,7 +299,7 @@ export const MomDrawer = (props: any) => {
 									handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
 									className={'btn-link-type1'}
 									title={t('copyNotesClipboard')}
-									text={t('copyClipboard')}
+									//text={t('copyClipboard')}
 									icon={<ContentCopyIcon />}
 								/>
 							</Box>
@@ -336,7 +336,7 @@ export const MomDrawer = (props: any) => {
 										handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
 										className={'btn-link-type1'}
 										title={t('copyNotesClipboard')}
-										text={t('copyClipboard')}
+										//text={t('copyClipboard')}
 										icon={<ContentCopyIcon />}
 									/>
 								</Box>
@@ -498,7 +498,7 @@ export const MomDrawer = (props: any) => {
 								handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
 								className={'btn-link-type1'}
 								title={t('copyNotesClipboard')}
-								text={t('copyClipboard')}
+								//text={t('copyClipboard')}
 								icon={<ContentCopyIcon />}
 							/>
 						</Box>
