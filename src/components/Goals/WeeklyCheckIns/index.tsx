@@ -71,10 +71,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [openSettingDrawer, setOpenSettingDrawer] = useState<any>(false);
 
 	const showApiMsgs = (msg: any, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 2000,
-		});
+		// enqueueSnackbar(msg, {
+		// 	variant: variant,
+		// 	autoHideDuration: 2000,
+		// });
 	};
 
 	const handleClick = () => {

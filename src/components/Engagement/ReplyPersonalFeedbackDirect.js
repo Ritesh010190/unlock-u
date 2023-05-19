@@ -78,10 +78,10 @@ export const ReplyPersonalFeedbackDirect = (props) => {
 			dispatch(requestOneToOnePersonalFeedback(reqData))
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						enqueueSnackbar(t('requestRaisedSuccessfully'), {
-							variant: 'success',
-							autoHideDuration: 3000,
-						});
+						// enqueueSnackbar(t('requestRaisedSuccessfully'), {
+						// 	variant: 'success',
+						// 	autoHideDuration: 3000,
+						// });
 					} else {
 						const responseAPI = Boolean(response) && response.data && response.data.messageList;
 						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
@@ -183,10 +183,10 @@ export const ReplyPersonalFeedbackDirect = (props) => {
 				dispatch(commentFeedback(requestData))
 					.then((response) => {
 						if (Boolean(response) && response.status === 200) {
-							enqueueSnackbar(t('commentAddedSuccess'), {
-								variant: 'success',
-								autoHideDuration: 3000,
-							});
+							// enqueueSnackbar(t('commentAddedSuccess'), {
+							// 	variant: 'success',
+							// 	autoHideDuration: 3000,
+							// });
 							setReplyFormData(defaultData);
 							fetchGiveFeedback(true, '', 0);
 							setIsReply(false);
