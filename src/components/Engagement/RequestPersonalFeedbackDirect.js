@@ -164,10 +164,10 @@ const RequestPersonalFeedbackDirect = (props) => {
 			dispatch(requestOneToOnePersonalFeedback(requestData))
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
-						enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
-							variant: 'success',
-							autoHideDuration: 5000,
-						});
+						// enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
+						// 	variant: 'success',
+						// 	autoHideDuration: 5000,
+						// });
 					} else {
 						enqueueSnackbar(`${t('requestOneOnOneForFail')}`, {
 							variant: 'error',
@@ -193,10 +193,10 @@ const RequestPersonalFeedbackDirect = (props) => {
 			dispatch(requestAgainPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`))
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
-						enqueueSnackbar(`${t('requestAgainForSuccess')}`, {
-							variant: 'success',
-							autoHideDuration: 5000,
-						});
+						// enqueueSnackbar(`${t('requestAgainForSuccess')}`, {
+						// 	variant: 'success',
+						// 	autoHideDuration: 5000,
+						// });
 					} else {
 						enqueueSnackbar(`${t('requestAgainForFail')}`, {
 							variant: 'error',
@@ -222,10 +222,10 @@ const RequestPersonalFeedbackDirect = (props) => {
 			dispatch(cancelRequestPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`))
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
-						enqueueSnackbar(`${t('requestCancelForSuccess')}`, {
-							variant: 'success',
-							autoHideDuration: 5000,
-						});
+						// enqueueSnackbar(`${t('requestCancelForSuccess')}`, {
+						// 	variant: 'success',
+						// 	autoHideDuration: 5000,
+						// });
 						setLoader(true);
 						fetchAskFeedback({
 							sort: sortFeedback,

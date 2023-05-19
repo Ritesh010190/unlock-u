@@ -94,10 +94,10 @@ export const CreateCommentForm = (props: any) => {
 				props.updateCommentCount(props.recognitionId, true);
 				props.getComments(1, commentPageIndex * 10);
 				setPostText('');
-				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
+				// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+				// 	variant: 'success',
+				// 	autoHideDuration: 5000,
+				// });
 				setSaveClicked(false);
 			} else {
 				setSaveClicked(false);

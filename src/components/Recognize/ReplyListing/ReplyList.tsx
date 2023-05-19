@@ -109,7 +109,7 @@ export const ReplyList = (props: any) => {
 
 			//comment highlight
 			let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
-			
+
 			if (Boolean(recognitionCommentHighlight)) {
 				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
 				setSavedId(recognitionCommentHighlight.replyDetailsId);
@@ -123,7 +123,7 @@ export const ReplyList = (props: any) => {
 				scrollTo('create-reply-box');
 				setShowReplyBox(false);
 			}
-			
+
 			setTimeout(() => {
 				setSavedId(0);
 			}, 7000);
@@ -155,10 +155,10 @@ export const ReplyList = (props: any) => {
 		const response: any = await dispatch(deleteCommentsPost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			updateCount(props.commentDetailsId, false, 'comment');
 			//props.getAllOrgRecognize(1, 10, props.isMyPost);
 			getReplies(1, pagingInfo.pageIndex * 5);
@@ -187,9 +187,7 @@ export const ReplyList = (props: any) => {
 		if (Boolean(response) && response.data.status === 200) {
 			let counter = like ? 1 : -1;
 			let replyListDataCopy = replyListData.map((listData: any) => listData);
-			const index = replyListDataCopy.findIndex(
-				(listData: any) => item.commentDetailsId === listData.commentDetailsId
-			);
+			const index = replyListDataCopy.findIndex((listData: any) => item.commentDetailsId === listData.commentDetailsId);
 			if (index > -1) {
 				replyListDataCopy[index].isLiked = like;
 				replyListDataCopy[index].totalLikes += counter;
