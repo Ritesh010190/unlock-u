@@ -460,6 +460,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleMeetingLinkChange = (e: any) => {
 		const { name, value } = e?.target || {};
 		const isTrueVal = value && urlPatternValidation(value);
+		setIsLaunchFormEdited(true);
 		setIsMeetingLinkValid(isTrueVal);
 		setFormDetails({ ...formDetails, [name]: value });
 	};
