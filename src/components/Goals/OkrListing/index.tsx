@@ -2137,7 +2137,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const handleBackBtn = () => {
 		props.resetOkr();
-		let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
+		let cycleObj = JSON.parse(getLocalStorageItem('currentCycle') || '{}');
 		props.updateCurrentCycleId(cycleObj);
 	};
 
