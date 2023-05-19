@@ -56,7 +56,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 			{isOther ? (
 				<></>
 			) : (
-				<Box className='one-on-one-task-row task-head-row assigned-user-task'>
+				<Box className='one-on-one-task-row task-head-row assigned-user-task' >
 					<Box className='ans-box helperText-bottom'>
 						<TextField
 							fullWidth
@@ -254,6 +254,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							formDetails?.tasksDetails?.myTasks && formDetails?.tasksDetails?.myTasks.length > 5 ? 'scroll-active' : ''
 						}`}
 						style={{ maxHeight: taskListHeight.myHeight }}
+						
 					>
 						{formDetails?.tasksDetails?.myTasks.map((record: any, index: number) => (
 							<GenerateTaskList

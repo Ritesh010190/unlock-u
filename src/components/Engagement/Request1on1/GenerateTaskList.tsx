@@ -46,8 +46,8 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 						<Box
 							className={`accomplish-task-box ${
 								task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''
-							} ${task?.isError ? 'show-red' : ''}`}
-							style={task?.isError ? { border: '1px solid red', borderRadius: '6px 6px 0 6px' } : {}}
+							} `}
+							//style={task?.isError ? { border: '1px solid red', borderRadius: '6px 6px 0 6px' } : {}}
 						>
 							<>
 								<Checkbox
@@ -105,7 +105,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 						<Box className={`set-timeline-area ${task.isCompleted || isOther ? 'no-cal-icon' : ''}`}>
 							<Box className='calender-date'>
 								<Box className='timeline-field'>
-									<Box className='calendar-btn'>
+									<Box className={`calendar-btn ${task?.isError ? 'show-red' : ''}`}>
 										{isOther || task.disabled || task.isCompleted ? (
 											<OKRButton
 												disabled={true}

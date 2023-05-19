@@ -514,8 +514,8 @@ export const LaunchTemplate = (props: any) => {
 						}}
 					/>
 				</Box>
-				<Box className='launch-template-row first-row'>
-					<Box className='meeting-link-row'>
+				<Box className='launch-template-row '>
+					<Box className='meeting-link-row helperText-bottom'>
 						<TextField
 							className='launch-meeting-link'
 							fullWidth
@@ -669,7 +669,7 @@ export const LaunchTemplate = (props: any) => {
 					</Box>
 					<Box className='user-content white-box'>
 						<Box className='user-col'>
-							<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`}>
+							<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`} id={'my_task_list'}>
 								<Typography variant='h4'>{t('tasksLabel')}</Typography>
 								<OneOnOneTaskList
 									openLaunchForm={openLaunchForm}

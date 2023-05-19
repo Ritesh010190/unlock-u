@@ -834,6 +834,12 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 	const handleSaveLaunchEditRequestAPICall = async (e: any, requestPayload: any) => {
 		e.preventDefault();
 		setLoader(true);
@@ -846,6 +852,7 @@ export const Request1on1 = (props: any) => {
 				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
 				if (isDueDateRec && !isDueDateRec?.dueDate) {
 					setLoader(false);
+					moveScrollToBox('my_task_list');
 					return;
 				}
 				myTasks?.forEach((task: any) => {
@@ -1344,13 +1351,11 @@ export const Request1on1 = (props: any) => {
 					)}
 					<Box className='request-sub-head-right'>
 						{openLaunchForm && openLaunchForm?.open ? (
-							<OKRButton
-								icon={<MOMIcon />}
-								tooltipClassName={'tooltip-layout4'}
-								className={'btn-circle-white'}
-								title={t('momBtnTooltip')}
-								handleClick={handleClickMom}
-							/>
+							<Tooltip arrow title={t('momBtnTooltip')} classes={{ popper: 'tooltip-layout4' }}>
+								<Typography className={'btn-circle-white mom-btn'} onClick={handleClickMom} component={'span'}>
+									<MOMIcon />
+								</Typography>
+							</Tooltip>
 						) : (
 							<></>
 						)}
