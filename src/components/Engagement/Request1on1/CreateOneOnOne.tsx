@@ -101,10 +101,10 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 						Go to 1-on-1 to start the meeting.
 					</span>
 				);
-				enqueueSnackbar(message, {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(message, {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				setLoader(false);
 			} else {
 				setLoader(false);

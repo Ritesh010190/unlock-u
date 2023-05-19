@@ -242,12 +242,12 @@ export const Conversations: React.FC<any> = (props) => {
 				}, 5000);
 			}
 			setEditedConversation({});
-			if (!editedConversation.conversationId) {
-				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-			}
+			//if (!editedConversation.conversationId) {
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
+			//}
 			getConversation();
 			hideAddEditor();
 			setDisableBtn(false);
@@ -363,11 +363,11 @@ export const Conversations: React.FC<any> = (props) => {
 		let data = `conversationId=${editedConversation.conversationId}`;
 		const deleteTaskResponse = await props.deleteConversation(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
-			// setIsCfrUpdated(true);
-			enqueueSnackbar(t('conversationDeleted'), {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			//setIsCfrUpdated(true);
+			// enqueueSnackbar(t('conversationDeleted'), {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			getConversation();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {

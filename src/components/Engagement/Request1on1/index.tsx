@@ -15,7 +15,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { OKRButton } from '../../Common/OKRButton';
-import { AddIconSvg, SearchIcon, DraftIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, SearchIcon, DraftIcon, MissionVisionIcon, MOMIcon } from '../../../config/svg/CommonSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { FilterBox } from './FilterBox';
@@ -66,6 +66,8 @@ import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { globalSearchAPIWithTeam } from '../../../action/search';
 import moment from 'moment';
 import { isOneOnOneRefresh } from '../../../action/signalR';
+import { MomDrawer } from './MomDrawer';
+import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged, tabSelected } = props;
@@ -128,9 +130,12 @@ export const Request1on1 = (props: any) => {
 	const [boxSelected, setBoxSelected] = useState<boolean>(false);
 	const [noShowAddIcon, setNoShowAddIcon] = useState<boolean>(false);
 	const [activeTabBox, setActiveTabBox] = useState<string>('all');
+	const [copiedTaskList, setCopiedTaskList] = useState<any>([]);
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+
+	const [momDrawer, setMomDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
@@ -438,7 +443,7 @@ export const Request1on1 = (props: any) => {
 			setOneToOneMeetingLinkError({
 				error: true,
 				helperText: 'Please enter valid meeting link',
-				type: 'oneToOneTitle',
+				type: 'oneToOneMeetingLink',
 			});
 		} else {
 			return true;
@@ -491,10 +496,10 @@ export const Request1on1 = (props: any) => {
 						requestType === 'Add' || requestType === 'Direct'
 							? '1-on-1 request has been sent successfully'
 							: 'Updated 1-on-1 request has been sent successfully';
-					enqueueSnackbar(message, {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					// enqueueSnackbar(message, {
+					// 	variant: 'success',
+					// 	autoHideDuration: 3000,
+					// });
 					setLoader(false);
 				}
 			} else {
@@ -829,6 +834,12 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 	const handleSaveLaunchEditRequestAPICall = async (e: any, requestPayload: any) => {
 		e.preventDefault();
 		setLoader(true);
@@ -838,6 +849,12 @@ export const Request1on1 = (props: any) => {
 		if (requestPayload && requestPayload?.tasksDetails && requestPayload?.tasksDetails?.myTasks) {
 			const { myTasks } = requestPayload?.tasksDetails;
 			if (myTasks && myTasks.length) {
+				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
+				if (isDueDateRec && !isDueDateRec?.dueDate) {
+					setLoader(false);
+					moveScrollToBox('my_task_list');
+					return;
+				}
 				myTasks?.forEach((task: any) => {
 					const newTask = {
 						taskId: task?.isTaskAddedNew ? 0 : task?.taskId,
@@ -1060,10 +1077,10 @@ export const Request1on1 = (props: any) => {
 					details: { ...details, isTaskAddUpdated: true },
 				});
 				// taskDeleted
-				enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				return true;
 			} else if (Boolean(response)) {
 				const responseAPI = response?.data?.messageList || {};
@@ -1175,10 +1192,10 @@ export const Request1on1 = (props: any) => {
 				const deleteTaskResponse: any = await dispatch(deleteTaskForOneOnOne(requestParams));
 				if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
 					// const details: any = await getNotesAndTaskDetails(record);
-					enqueueSnackbar(t('taskDeleted'), {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					// enqueueSnackbar(t('taskDeleted'), {
+					// 	variant: 'success',
+					// 	autoHideDuration: 3000,
+					// });
 					// setOpenLaunchForm({
 					// 	...openLaunchForm,
 					// 	details: { ...details, isTaskAddUpdated: true },
@@ -1224,6 +1241,15 @@ export const Request1on1 = (props: any) => {
 		});
 	};
 	/** Task Related Methods End */
+	/**mom drawer  */
+	const handleClickMom = (event: any) => {
+		setMomDrawer(true);
+	};
+	const handleMomDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		setMomDrawer(false);
+		setCopiedTaskList([]);
+	};
 
 	return (
 		<>
@@ -1323,18 +1349,29 @@ export const Request1on1 = (props: any) => {
 							)}
 						</>
 					)}
-					<div ref={ref1}>
-						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
-							<OKRButton
-								handleClick={handleClickRequestOneOnOneCreate}
-								icon={<AddIconSvg />}
-								className={'add-btn'}
-								title={t('requestOnetoOneText')}
-							/>
+					<Box className='request-sub-head-right'>
+						{openLaunchForm && openLaunchForm?.open ? (
+							<Tooltip arrow title={t('momBtnTooltip')} classes={{ popper: 'tooltip-layout4' }}>
+								<Typography className={'btn-circle-white mom-btn'} onClick={handleClickMom} component={'span'}>
+									<MOMIcon />
+								</Typography>
+							</Tooltip>
 						) : (
 							<></>
 						)}
-					</div>
+						<div ref={ref1}>
+							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+								<OKRButton
+									handleClick={handleClickRequestOneOnOneCreate}
+									icon={<AddIconSvg />}
+									className={'add-btn'}
+									title={t('requestOnetoOneText')}
+								/>
+							) : (
+								<></>
+							)}
+						</div>
+					</Box>
 				</Box>
 				{openLaunchForm && openLaunchForm?.open ? (
 					<div ref={ref}>
@@ -1354,6 +1391,8 @@ export const Request1on1 = (props: any) => {
 							handleCompleteTask={handleCompleteTask}
 							handleConfirmDeleteTaskClick={handleConfirmDeleteTaskClick}
 							loader={loader}
+							copiedTaskList={copiedTaskList}
+							setCopiedTaskList={setCopiedTaskList}
 						/>
 					</div>
 				) : (
@@ -1644,6 +1683,35 @@ export const Request1on1 = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{momDrawer && (
+				<MainDrawer
+					open={momDrawer}
+					drawerClassName={`main-drawer-panel main-drawer-no-footer`}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('Minutes of Meetings')}
+					loader={loader}
+					children={
+						<Box className='drawer-inner-content'>
+							<MomDrawer
+								{...props}
+								loader={loader}
+								setLoader={setLoader}
+								currentMeetingDetails={openLaunchForm && openLaunchForm?.open ? openLaunchForm?.details || null : null}
+								copiedTaskList={copiedTaskList}
+								setCopiedTaskList={setCopiedTaskList}
+							/>
+						</Box>
+					}
+					isFooterVisible={false}
+					rightCloseBtn={true}
+					isSaveButtonVisible={true}
+					isSaveButtonDisabled={loader}
+					handleDrawerClose={(event: any) => handleMomDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleMomDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleMomDrawerClose(event, 'cancel')}
+					handleDraftButtonClick={(event: any) => handleMomDrawerClose(event, 'launch')}
 				/>
 			)}
 		</>

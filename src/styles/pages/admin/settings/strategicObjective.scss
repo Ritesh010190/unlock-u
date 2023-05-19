@@ -86,6 +86,9 @@
 					color: $color-primary2;
 					background-color: $color-white;
 					@include transition-default;
+					&.Mui-disabled {
+						color: rgba($color-primary2, 0.5);
+					}
 					.MuiButton-label {
 						@include flex;
 						@include flex-direction(column);

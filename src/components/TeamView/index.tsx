@@ -51,7 +51,7 @@ export const TeamView: React.FC<any> = (props) => {
 			props.history.push(HOME);
 			props.updateRoute(HOME);
 		}
-	}, []);
+	}, [props.location]);
 
 	const handleDialogClose = () => {
 		setOpenDialog(false);

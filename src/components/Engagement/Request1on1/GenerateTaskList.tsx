@@ -37,13 +37,17 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 	// 		setLoadTask(task);
 	// 	}, 800);
 	// });
+
 	return (
 		<Box className={`accomplish-task ${task.isCompleted && task.disabled ? 'edit-mode' : ''}`}>
 			<Box className='one-on-one-task-row'>
 				<Box className={`ans-box`}>
 					<Box className={`accomplish-ans-box ${isOther ? 'not-editable' : ''}`}>
 						<Box
-							className={`accomplish-task-box ${task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}`}
+							className={`accomplish-task-box ${
+								task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''
+							} `}
+							//style={task?.isError ? { border: '1px solid red', borderRadius: '6px 6px 0 6px' } : {}}
 						>
 							<>
 								<Checkbox
@@ -101,7 +105,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 						<Box className={`set-timeline-area ${task.isCompleted || isOther ? 'no-cal-icon' : ''}`}>
 							<Box className='calender-date'>
 								<Box className='timeline-field'>
-									<Box className='calendar-btn'>
+									<Box className={`calendar-btn ${task?.isError ? 'show-red' : ''}`}>
 										{isOther || task.disabled || task.isCompleted ? (
 											<OKRButton
 												disabled={true}

@@ -652,10 +652,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				helperText: t('competencyRatingFormErrorMsg'),
 				type: 'ratingForm',
 			});
-			setTimeout(() => {
-				setCompetencyRatingFormError(staticErrorObj);
-			}, 5000);
-			moveScrollToBox('competency_rating_form_scroll');
 
 			return false;
 		}
@@ -670,9 +666,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				helperText: t('competencyRatingFormErrorMsg'),
 				type: 'ratingForm',
 			});
-			setTimeout(() => {
-				setCompetencyRatingFormError(staticErrorObj);
-			}, 5000);
+
 			return false;
 		} else {
 			return true;

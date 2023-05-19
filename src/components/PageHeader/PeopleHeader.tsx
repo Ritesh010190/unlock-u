@@ -2,13 +2,13 @@ import React, { Fragment, useEffect } from 'react';
 import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENTMAPS, DASHBOARD, HOME, USER_VIEW } from '../../config/app-url';
 import { PersonalFeedbackAction } from '../PersonalFeedback/PersonalFeedbackAction';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { currentDashboardTab, currentDashboardTabForSO } from '../../action/common';
+import { currentDashboardTab, currentDashboardTabForSO, updateCurrentCycleId } from '../../action/common';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -18,14 +18,15 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
+		debugger;
+		removeLocalStorageItem('currentUser');
+		removeLocalStorageItem('currentOrganisation');
 		if (location?.state?.route) {
 			dispatch(currentDashboardTabForSO(false));
 			dispatch(currentDashboardTab(0));
 			props.history.push(location.state.route);
 			props.updateRoute(location.state.route);
 		} else {
-			removeLocalStorageItem('currentUser');
-			removeLocalStorageItem('currentOrganisation');
 			// props.updatedOrganizationList();
 			props.resetOkr();
 			const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -38,6 +39,8 @@ export const PeopleHeader: React.FC<any> = (props) => {
 				props.history.push(HOME);
 				props.updateRoute(HOME);
 			} else {
+				let cycleObj = JSON.parse(getLocalStorageItem('currentCycle') || '{}');
+				dispatch(updateCurrentCycleId(cycleObj));
 				props.history.push(HOME);
 				props.updateRoute(HOME);
 			}

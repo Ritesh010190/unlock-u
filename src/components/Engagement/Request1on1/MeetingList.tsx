@@ -160,9 +160,9 @@ export const MeetingList = (props: any) => {
 									<OKRButton
 										className='meeting-btn'
 										icon={<MeetingLinkIcon />}
-										handleClick={() => {
-											window.open(item?.meetingLink, '_blank');
-										}}
+										// handleClick={() => {
+										// 	window.open(item?.meetingLink, '_blank');
+										// }}
 										title={item?.meetingLink || ''}
 									/>
 								) : (

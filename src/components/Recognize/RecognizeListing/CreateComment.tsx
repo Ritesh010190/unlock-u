@@ -99,7 +99,7 @@ export const CreateComment = (props: any) => {
 					commentsListDataCopy[index].replyLastName = userDetail.lastName;
 					commentsListDataCopy[index].replyFullName = userDetail.firstName + ' ' + userDetail.lastName;
 					commentsListDataCopy[index].replyImagePath = userDetail.imagePath;
-				} else if(commentsListDataCopy[index].totalReplies === 1 && counter < 0) {
+				} else if (commentsListDataCopy[index].totalReplies === 1 && counter < 0) {
 					commentsListDataCopy[index].replyFirstName = null;
 					commentsListDataCopy[index].replyLastName = null;
 					commentsListDataCopy[index].replyFullName = null;
@@ -112,7 +112,7 @@ export const CreateComment = (props: any) => {
 	};
 	const updateCommentCount = (recognitionId: any, add: boolean) => {
 		props.updateRecogCommentCount(recognitionId, add);
-	}
+	};
 	const getComments = async (pageIndex = 1, pageSize = 10) => {
 		setEditEditId(0);
 		const response: any = await dispatch(
@@ -180,10 +180,10 @@ export const CreateComment = (props: any) => {
 		const response: any = await dispatch(deleteCommentsPost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			//props.getAllOrgRecognize(1, 10, props.isMyPost);
 			props.updateRecogCommentCount(props.recognitionId, false);
 			getComments(1, pagingInfo.pageIndex * 10);

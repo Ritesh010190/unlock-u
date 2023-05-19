@@ -68,15 +68,13 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 		const endDate = props.selectedDateRange?.end?._d || new Date();
 		let data: any = {
 			id: props.selectedUserDetail?.teamId
-					? props.selectedUserDetail.teamId
-					: props.selectedUserDetail.employeeId
-					? props.selectedUserDetail?.employeeId
-					: userDetail.employeeId,
+				? props.selectedUserDetail.teamId
+				: props.selectedUserDetail.employeeId
+				? props.selectedUserDetail?.employeeId
+				: userDetail.employeeId,
 			startDate: formatFeedbackDate(startDate),
 			endDate: formatFeedbackDate(endDate),
-			searchType: props.selectedUserDetail?.teamId
-				? 2
-				: 1
+			searchType: props.selectedUserDetail?.teamId ? 2 : 1,
 		};
 		const response: any = await dispatch(getTeamsByEmployeeList(data));
 		if (Boolean(response) && response.data.status === 200) {
@@ -96,14 +94,16 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
 		const endDate = props.selectedDateRange?.end?._d || new Date();
 		let data: any = {
-			id: teamId ? teamId : props.selectedUserDetail?.teamId
-					? props.selectedUserDetail.teamId
-					: props.selectedUserDetail.employeeId
-					? props.selectedUserDetail?.employeeId
-					: userDetail.employeeId,
+			id: teamId
+				? teamId
+				: props.selectedUserDetail?.teamId
+				? props.selectedUserDetail.teamId
+				: props.selectedUserDetail.employeeId
+				? props.selectedUserDetail?.employeeId
+				: userDetail.employeeId,
 			startDate: formatFeedbackDate(startDate),
 			endDate: formatFeedbackDate(endDate),
-			searchType: (teamId || props.selectedUserDetail?.teamId) ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
+			searchType: teamId || props.selectedUserDetail?.teamId ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
 		};
 		const response: any = await dispatch(getAllTeamData(data));
 		if (Boolean(response) && response.data.status === 200) {
@@ -126,13 +126,14 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 		<Box className='team-leaderboard-box'>
 			<Box className='team-leaderboard-head'>
 				<Typography variant='h6'>{t('teamLeaderBoard')}</Typography>
-				{!props.selectedUserDetail.teamId && 
-				<Box className='memberwise-by-switch'>
-					<FormControlLabel
-						control={<Switch checked={isToggle} name='memberViewFilter' onChange={toggleMyPost} />}
-						label={t('memberWiseView')}
-					/>
-				</Box>}
+				{!props.selectedUserDetail.teamId && (
+					<Box className='memberwise-by-switch'>
+						<FormControlLabel
+							control={<Switch checked={isToggle} name='memberViewFilter' onChange={toggleMyPost} />}
+							label={t('memberWiseView')}
+						/>
+					</Box>
+				)}
 			</Box>
 			{isToggle ? (
 				<>

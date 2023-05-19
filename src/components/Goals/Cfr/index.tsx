@@ -67,10 +67,10 @@ export const Cfr: React.FC<any> = (props) => {
 	}, [selectTab]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 5000,
-		});
+		// enqueueSnackbar(msg, {
+		// 	variant: variant,
+		// 	autoHideDuration: 5000,
+		// });
 	};
 
 	React.useEffect(() => {
