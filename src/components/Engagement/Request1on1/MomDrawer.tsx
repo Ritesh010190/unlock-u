@@ -293,13 +293,16 @@ export const MomDrawer = (props: any) => {
 							<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
 						</Box>
 						{publicNotes ? (
-							<OKRButton
-								handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
-								className={'btn-link-type1'}
-								title={t('copyNotesClipboard')}
-								text={t('copyClipboard')}
-								icon={<ContentCopyIcon />}
-							/>
+							<Box className='user-copy-btn'>
+								<Typography variant='h6'>{t('copiedText')}</Typography>
+								<OKRButton
+									handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
+									className={'btn-link-type1'}
+									title={t('copyNotesClipboard')}
+									text={t('copyClipboard')}
+									icon={<ContentCopyIcon />}
+								/>
+							</Box>
 						) : null}
 					</Box>
 					<Box className='participants-notes-section'>
@@ -327,13 +330,16 @@ export const MomDrawer = (props: any) => {
 						<Box className='participants-private-head'>
 							<Typography variant='h6'>Private Notes</Typography>
 							{privateNotes ? (
-								<OKRButton
-									handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
-									className={'btn-link-type1'}
-									title={t('copyNotesClipboard')}
-									text={t('copyClipboard')}
-									icon={<ContentCopyIcon />}
-								/>
+								<Box className='user-copy-btn'>
+									<Typography variant='h6'>{t('copiedText')}</Typography>
+									<OKRButton
+										handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
+										className={'btn-link-type1'}
+										title={t('copyNotesClipboard')}
+										text={t('copyClipboard')}
+										icon={<ContentCopyIcon />}
+									/>
+								</Box>
 							) : null}
 						</Box>
 
@@ -400,7 +406,13 @@ export const MomDrawer = (props: any) => {
 											</Tooltip>
 										</Box>
 										<Box className='col-3 task-copy'>
-											<Tooltip arrow title={t('copyCurrentMeeting')}>
+											<Tooltip
+												classes={{
+													popper: item?.isCopied ? 'tooltip-layout3' : '',
+												}}
+												arrow
+												title={item?.isCopied ? t('removeCurrentMeeting') : t('copyCurrentMeeting')}
+											>
 												<FormControlLabel
 													control={
 														<Switch
@@ -480,13 +492,16 @@ export const MomDrawer = (props: any) => {
 						</Box>
 					</Box>
 					{publicNotes ? (
-						<OKRButton
-							handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
-							className={'btn-link-type1'}
-							title={t('copyNotesClipboard')}
-							text={t('copyClipboard')}
-							icon={<ContentCopyIcon />}
-						/>
+						<Box className='user-copy-btn'>
+							<Typography variant='h6'>{t('copiedText')}</Typography>
+							<OKRButton
+								handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
+								className={'btn-link-type1'}
+								title={t('copyNotesClipboard')}
+								text={t('copyClipboard')}
+								icon={<ContentCopyIcon />}
+							/>
+						</Box>
 					) : null}
 				</Box>
 				<Box className='participants-notes-section'>
@@ -586,7 +601,13 @@ export const MomDrawer = (props: any) => {
 										</Tooltip>
 									</Box>
 									<Box className='col-3 task-copy'>
-										<Tooltip arrow title={t('copyCurrentMeeting')}>
+										<Tooltip
+											arrow
+											classes={{
+												popper: item?.isCopied ? 'tooltip-layout3' : '',
+											}}
+											title={item?.isCopied ? t('removeCurrentMeeting') : t('copyCurrentMeeting')}
+										>
 											<FormControlLabel
 												control={
 													<Switch
