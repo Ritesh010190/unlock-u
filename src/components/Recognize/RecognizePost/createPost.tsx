@@ -193,10 +193,10 @@ export const CreatePost = (props: any) => {
 				response = await dispatch(saveRecognizePost(data));
 			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
-				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
+				// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+				// 	variant: 'success',
+				// 	autoHideDuration: 5000,
+				// });
 				dispatch(showLoader(false));
 				props.getAllOrgRecognize(1, 10, props.isMyPost);
 				resetForm({});

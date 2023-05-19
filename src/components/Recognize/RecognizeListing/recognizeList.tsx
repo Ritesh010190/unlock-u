@@ -63,7 +63,7 @@ export const RecognizeList = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [checked, setChecked] = useState(false);
-	
+
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
@@ -122,7 +122,7 @@ export const RecognizeList = (props: any) => {
 				scrollTo('recog-post-comments-section-' + commentRecognizationId);
 				setCommentRecognizationId(0);
 			}
-			
+
 			setTimeout(() => {
 				setSavedId(0);
 				removeLocalStorageItem('recognitionHighlight');
@@ -186,10 +186,10 @@ export const RecognizeList = (props: any) => {
 		const response: any = await dispatch(deleteRecognizePost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -314,7 +314,7 @@ export const RecognizeList = (props: any) => {
 			recognizeListDataCopy[index].totalCommentCount += counter;
 		}
 		setRecognizeListData(recognizeListDataCopy);
-	}
+	};
 	return (
 		<>
 			{(!getLocalStorageItem('isAllLinkShow') || getLocalStorageItem('isAllLinkShow') === 'false') && props.canEdit && (
