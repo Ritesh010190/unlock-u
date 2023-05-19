@@ -1209,13 +1209,7 @@
 						text-transform: uppercase;
 						margin: 0 10px 0 5px;
 					}
-					.user-copy-btn {
-						@include flex;
-						@include align-items(center);
-						.btn-link-type1 {
-							margin-left: 10px;
-						}
-					}
+					
 				}
 				.participants-private-head {
 					@include flex;
@@ -1369,5 +1363,12 @@
 	svg {
 		width: 14px;
 		height: 14px;
+	}
+}
+.user-copy-btn {
+	@include flex;
+	@include align-items(center);
+	.btn-link-type1 {
+		margin-left: 10px;
 	}
 }
