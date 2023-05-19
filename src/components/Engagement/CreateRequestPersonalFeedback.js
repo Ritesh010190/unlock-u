@@ -106,10 +106,10 @@ const CreateRequestPersonalFeedback = (props) => {
 						.then((response) => {
 							if (response && response.data && response.data.status === 200) {
 								setLoader(false);
-								enqueueSnackbar(t('askingForSuccess'), {
-									variant: 'success',
-									autoHideDuration: 5000,
-								});
+								// enqueueSnackbar(t('askingForSuccess'), {
+								// 	variant: 'success',
+								// 	autoHideDuration: 5000,
+								// });
 
 								setFormData(staticData);
 								setSortFeedback(true);
