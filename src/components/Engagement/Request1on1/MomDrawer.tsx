@@ -2,13 +2,10 @@ import React, { useEffect, useState } from 'react';
 import {
 	Box,
 	Typography,
-	FormControl,
-	InputLabel,
 	Avatar,
 	TextField,
 	Tabs,
 	Tab,
-	FormLabel,
 	InputAdornment,
 	Collapse,
 	Checkbox,
@@ -26,14 +23,17 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElement
 import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { getAllMomDetails } from '../../../action/oneOnOneRequest';
+import { completedOneOneOneTask, getAllMomDetails } from '../../../action/oneOnOneRequest';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatOneOnOneRequestDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import noRecordImg from '../../../images/no-found-notes.svg';
+import { useSnackbar } from 'notistack';
+
 export const MomDrawer = (props: any) => {
-	const { loader, setLoader, currentMeetingDetails } = props;
+	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
 	const currentDate = new Date();
 	const startDateValue = new Date();
@@ -120,11 +120,111 @@ export const MomDrawer = (props: any) => {
 			getAllMomDetailsAPICall(searchText);
 		}
 	};
-	const handleCopyToClipBoard = (e: any, text: any, type: string) => {
-		console.log('handleCopyToClipBoard ===> ', text, type);
+	const handleTaskCompleteFromMom = async (e: any, record: any) => {
+		try {
+			setLoader(true);
+			const { checked } = e?.target || {};
+			if (record?.taskId) {
+				const requestPayload = { taskId: record?.taskId, isCompleted: checked };
+				const taskCompleteResponse: any = await dispatch(completedOneOneOneTask(requestPayload));
+				if (Boolean(taskCompleteResponse) && taskCompleteResponse?.data?.status === Enums.STATUS_SUCCESS) {
+					// getAllMomDetailsAPICall();
+					// setSearchText('');
+					// let updatedMomDetails = momDetails && momDetails.length ? [...momDetails] : [];
+					momDetails &&
+						momDetails.length &&
+						momDetails.forEach((item: any) => {
+							const { requestedFromTasks, requestedToTasks } = item || {};
+							item.requestedFromTasks =
+								requestedFromTasks && requestedFromTasks.length
+									? requestedFromTasks?.map((fromTask: any) => {
+											if (fromTask?.taskId === record?.taskId) {
+												fromTask.isCompleted = checked;
+											}
+											return fromTask;
+									  })
+									: [];
+							item.requestedToTasks =
+								requestedToTasks && requestedToTasks.length
+									? requestedToTasks?.map((toTask: any) => {
+											if (toTask?.taskId === record?.taskId) {
+												toTask.isCompleted = checked;
+											}
+											return toTask;
+									  })
+									: [];
+						});
+
+					enqueueSnackbar(t('taskUpdate'), {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+				} else if (Boolean(taskCompleteResponse)) {
+					const responseAPI = taskCompleteResponse?.data?.messageList || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					enqueueSnackbar(messages, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			}
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setLoader(false);
+		}
 	};
-	const handleTaskCopyClick = (e: any, task: any, type: string) => {
-		console.log('handleTaskCopyClick ===> ', task, type);
+	const handleCopyToClipBoard = (e: any, record: any, type: string) => {
+		navigator.clipboard.writeText(record || '');
+	};
+	const handleTaskCopyClick = (e: any, record: any, type: string) => {
+		try {
+			const { checked } = e?.target || {};
+			if (record?.taskId) {
+				let updatedCopiedTaskList = copiedTaskList && copiedTaskList.length ? [...copiedTaskList] : [];
+				if (updatedCopiedTaskList && updatedCopiedTaskList.length) {
+					if (checked) {
+						setCopiedTaskList([...copiedTaskList, record]);
+					} else {
+						updatedCopiedTaskList = updatedCopiedTaskList.filter((rec: any) => rec?.taskId !== record?.taskId);
+						setCopiedTaskList([...updatedCopiedTaskList]);
+					}
+				} else {
+					checked && setCopiedTaskList([...copiedTaskList, record]);
+				}
+				momDetails &&
+					momDetails.length &&
+					momDetails.forEach((item: any) => {
+						const { requestedFromTasks, requestedToTasks } = item || {};
+						item.requestedFromTasks =
+							requestedFromTasks && requestedFromTasks.length
+								? requestedFromTasks?.map((fromTask: any) => {
+										if (fromTask?.taskId === record?.taskId) {
+											fromTask.isCopied = checked;
+										}
+										return fromTask;
+								  })
+								: [];
+						item.requestedToTasks =
+							requestedToTasks && requestedToTasks.length
+								? requestedToTasks?.map((toTask: any) => {
+										if (toTask?.taskId === record?.taskId) {
+											toTask.isCopied = checked;
+										}
+										return toTask;
+								  })
+								: [];
+					});
+				console.log('updatedMomDetails ===>', momDetails);
+			}
+		} catch (error) {
+			console.error(error);
+		}
 	};
 	const RenderSelfDetails = ({ record, type }: any) => {
 		let publicNotes = '';
@@ -271,12 +371,13 @@ export const MomDrawer = (props: any) => {
 										<Box className='col-1 task-info'>
 											<Box className='task-title'>
 												<Checkbox
-													disabled
+													// disabled
 													checked={item?.isCompleted || false}
 													className='task-checkbox'
 													icon={<BorderCheckboxIcon />}
 													checkedIcon={<CheckedIcon />}
 													aria-label='Task Checkbox'
+													onChange={(e: any) => handleTaskCompleteFromMom(e, item)}
 												/>
 												<Typography variant='subtitle1' component={'p'}>
 													{item?.taskName || ''}
@@ -303,7 +404,7 @@ export const MomDrawer = (props: any) => {
 												<FormControlLabel
 													control={
 														<Switch
-															//checked={okrToggle.indexOf(item.objectiveId) !== -1}
+															checked={item?.isCopied || false}
 															onChange={(e) => handleTaskCopyClick(e, item, type)}
 														/>
 													}
@@ -489,7 +590,7 @@ export const MomDrawer = (props: any) => {
 											<FormControlLabel
 												control={
 													<Switch
-														//checked={okrToggle.indexOf(item.objectiveId) !== -1}
+														checked={item?.isCopied || false}
 														onChange={(e) => handleTaskCopyClick(e, item, type)}
 													/>
 												}
@@ -525,6 +626,12 @@ export const MomDrawer = (props: any) => {
 			</Box>
 		);
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 
 	return (
 		<>
@@ -532,9 +639,14 @@ export const MomDrawer = (props: any) => {
 				<Tab label={t('meetings')} value={0} {...a11yProps(0)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel drawer-mom-meeting-panel'>
-				<OKRButton icon={<UpArrowIcon />} className={'scroll-to-top'} text={'Top'} />
+				<OKRButton
+					handleClick={(e: any) => moveScrollToBox('mom_header_top')}
+					icon={<UpArrowIcon />}
+					className={'scroll-to-top'}
+					text={'Top'}
+				/>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-input-field'>
+					<Box className='drawer-input-field' id={'mom_header_top'}>
 						<Box className='mom-head'>
 							<Box className='mom-head-right'>
 								<Box className='range-selector-calender'>
@@ -586,7 +698,14 @@ export const MomDrawer = (props: any) => {
 													<SearchIcon />
 												</InputAdornment>
 											),
-											endAdornment: <OKRButton className='editIcon' icon={<CrossIcon />} title={t('Reset')} />,
+											endAdornment: searchText ? (
+												<OKRButton
+													handleClick={clearSearchText}
+													className='editIcon'
+													icon={<CrossIcon />}
+													title={t('Reset')}
+												/>
+											) : null,
 										}}
 									/>
 								</Box>

@@ -130,6 +130,7 @@ export const Request1on1 = (props: any) => {
 	const [boxSelected, setBoxSelected] = useState<boolean>(false);
 	const [noShowAddIcon, setNoShowAddIcon] = useState<boolean>(false);
 	const [activeTabBox, setActiveTabBox] = useState<string>('all');
+	const [copiedTaskList, setCopiedTaskList] = useState<any>([]);
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
@@ -842,6 +843,11 @@ export const Request1on1 = (props: any) => {
 		if (requestPayload && requestPayload?.tasksDetails && requestPayload?.tasksDetails?.myTasks) {
 			const { myTasks } = requestPayload?.tasksDetails;
 			if (myTasks && myTasks.length) {
+				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
+				if (isDueDateRec && !isDueDateRec?.dueDate) {
+					setLoader(false);
+					return;
+				}
 				myTasks?.forEach((task: any) => {
 					const newTask = {
 						taskId: task?.isTaskAddedNew ? 0 : task?.taskId,
@@ -1235,6 +1241,7 @@ export const Request1on1 = (props: any) => {
 	const handleMomDrawerClose = (event: any, type: string) => {
 		event.preventDefault();
 		setMomDrawer(false);
+		setCopiedTaskList([]);
 	};
 
 	return (
@@ -1379,6 +1386,8 @@ export const Request1on1 = (props: any) => {
 							handleCompleteTask={handleCompleteTask}
 							handleConfirmDeleteTaskClick={handleConfirmDeleteTaskClick}
 							loader={loader}
+							copiedTaskList={copiedTaskList}
+							setCopiedTaskList={setCopiedTaskList}
 						/>
 					</div>
 				) : (
@@ -1685,6 +1694,8 @@ export const Request1on1 = (props: any) => {
 								loader={loader}
 								setLoader={setLoader}
 								currentMeetingDetails={openLaunchForm && openLaunchForm?.open ? openLaunchForm?.details || null : null}
+								copiedTaskList={copiedTaskList}
+								setCopiedTaskList={setCopiedTaskList}
 							/>
 						</Box>
 					}

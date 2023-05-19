@@ -6,7 +6,7 @@ import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
 import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
-import { formatOneOnOneRequestDate, getUserName, urlPatternValidation } from '../../../config/utils';
+import { createUUID, formatOneOnOneRequestDate, getUserName, urlPatternValidation } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { OneOnOneTaskList } from './OneOnOneTaskList';
 import { Enums } from '../../../config/enums';
@@ -33,6 +33,8 @@ export const LaunchTemplate = (props: any) => {
 		handleCompleteTask,
 		handleConfirmDeleteTaskClick,
 		loader,
+		copiedTaskList,
+		setCopiedTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -107,6 +109,56 @@ export const LaunchTemplate = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openLaunchForm]);
+	useEffect(() => {
+		if (copiedTaskList && copiedTaskList.length) {
+			const record = openLaunchForm?.details || formDetails;
+			let updatedTasksDetails = null;
+			let updatedRecord = { ...record };
+			const allFinalTask: any = [];
+			copiedTaskList?.forEach((copyTask: any) => {
+				const requestPayload = {
+					goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
+					taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
+					dueDate: null, // formatOneOnOneRequestDate(formDetails?.taskDueDate || new Date()),
+					goalTypeId: Enums.THREE,
+					taskType: Enums.THREE,
+					isCompleted: false,
+					assignedTo: userDetail?.employeeId || 0,
+					assignedBy: userDetail?.employeeId || 0,
+					assignedByEmailId: userDetail?.emailId || '',
+					assignedByFirstName: userDetail?.firstName || '',
+					assignedByLastName: userDetail?.lastName || '',
+					assignedByImagePath: userDetail?.imagePath || '',
+					isError: true,
+					copiedTaskId: copyTask?.taskId || null,
+				};
+				const extraParams = {
+					taskId: createUUID(),
+					isTaskAddedNew: true,
+					isEdited: false,
+					disabled: false,
+					dueDate: null,
+					momentDueDate: null,
+				};
+				allFinalTask.push({ ...requestPayload, ...extraParams });
+			});
+			const { tasksDetails } = record || {};
+			if (tasksDetails) {
+				const { myTasks, otherTasks } = tasksDetails || {};
+				const myTasksData = myTasks?.filter((it: any) => !it?.copiedTaskId);
+				updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
+			} else {
+				updatedTasksDetails = { myTasks: [...allFinalTask], otherTasks: [] };
+			}
+			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			const finalDetails = {
+				...openLaunchForm,
+				details: { ...updatedRecord, isTaskAddUpdated: true },
+			};
+			setOpenLaunchForm(finalDetails);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [copiedTaskList]);
 
 	const handleTitleChange = (e: any) => {
 		e.preventDefault();
@@ -358,6 +410,10 @@ export const LaunchTemplate = (props: any) => {
 		tasksCopy[index].dueDate = value;
 		tasksCopy[index].momentDueDate = dateRange || moment(new Date(value));
 		tasksCopy[index].isEditMode = true;
+		tasksCopy[index].isError = false;
+		if (tasksCopy[index].copiedTaskId) {
+			delete tasksCopy[index].copiedTaskId;
+		}
 		tasksCopy.map((task: any) => {
 			if (!task.isEditMode) {
 				task.disabled = true;
