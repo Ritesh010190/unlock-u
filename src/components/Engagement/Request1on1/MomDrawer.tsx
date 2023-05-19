@@ -294,7 +294,7 @@ export const MomDrawer = (props: any) => {
 						</Box>
 						{publicNotes ? (
 							<Box className='user-copy-btn'>
-								<Typography variant='h6'>{t('copiedText')}</Typography>
+								{/* <Typography variant='h6'>{t('copiedText')}</Typography> */}
 								<OKRButton
 									handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
 									className={'btn-link-type1'}
@@ -331,7 +331,7 @@ export const MomDrawer = (props: any) => {
 							<Typography variant='h6'>Private Notes</Typography>
 							{privateNotes ? (
 								<Box className='user-copy-btn'>
-									<Typography variant='h6'>{t('copiedText')}</Typography>
+									{/* <Typography variant='h6'>{t('copiedText')}</Typography> */}
 									<OKRButton
 										handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
 										className={'btn-link-type1'}
@@ -493,7 +493,7 @@ export const MomDrawer = (props: any) => {
 					</Box>
 					{publicNotes ? (
 						<Box className='user-copy-btn'>
-							<Typography variant='h6'>{t('copiedText')}</Typography>
+							{/* <Typography variant='h6'>{t('copiedText')}</Typography> */}
 							<OKRButton
 								handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
 								className={'btn-link-type1'}
