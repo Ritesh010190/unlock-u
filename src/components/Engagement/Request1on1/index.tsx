@@ -496,10 +496,10 @@ export const Request1on1 = (props: any) => {
 						requestType === 'Add' || requestType === 'Direct'
 							? '1-on-1 request has been sent successfully'
 							: 'Updated 1-on-1 request has been sent successfully';
-					enqueueSnackbar(message, {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					// enqueueSnackbar(message, {
+					// 	variant: 'success',
+					// 	autoHideDuration: 3000,
+					// });
 					setLoader(false);
 				}
 			} else {
@@ -1070,10 +1070,10 @@ export const Request1on1 = (props: any) => {
 					details: { ...details, isTaskAddUpdated: true },
 				});
 				// taskDeleted
-				enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				return true;
 			} else if (Boolean(response)) {
 				const responseAPI = response?.data?.messageList || {};
@@ -1185,10 +1185,10 @@ export const Request1on1 = (props: any) => {
 				const deleteTaskResponse: any = await dispatch(deleteTaskForOneOnOne(requestParams));
 				if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
 					// const details: any = await getNotesAndTaskDetails(record);
-					enqueueSnackbar(t('taskDeleted'), {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					// enqueueSnackbar(t('taskDeleted'), {
+					// 	variant: 'success',
+					// 	autoHideDuration: 3000,
+					// });
 					// setOpenLaunchForm({
 					// 	...openLaunchForm,
 					// 	details: { ...details, isTaskAddUpdated: true },

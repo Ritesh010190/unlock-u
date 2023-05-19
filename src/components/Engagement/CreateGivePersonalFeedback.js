@@ -190,10 +190,10 @@ const CreateGivePersonalFeedback = (props) => {
 			.then((response) => {
 				if (Boolean(response) && response.data && response.data.status === 200) {
 					setLoader(false);
-					enqueueSnackbar(t('givePFSuccess'), {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
+					// enqueueSnackbar(t('givePFSuccess'), {
+					// 	variant: 'success',
+					// 	autoHideDuration: 5000,
+					// });
 					if (loggedInUser && !Boolean(currentUser)) {
 						changeTabValue(1);
 						fetchGiveFeedback(true, '', 0);

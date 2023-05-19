@@ -88,10 +88,10 @@ export const CreateReply = (props: any) => {
 				updateCount(props.commentDetailsId, true, 'comment');
 				props.getReplies(1, replyPageIndex * 5);
 				setPostText('');
-				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
+				// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+				// 	variant: 'success',
+				// 	autoHideDuration: 5000,
+				// });
 				setSaveClicked(false);
 			} else {
 				setSaveClicked(false);
