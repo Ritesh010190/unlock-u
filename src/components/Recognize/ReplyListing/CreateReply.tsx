@@ -86,7 +86,7 @@ export const CreateReply = (props: any) => {
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
 				updateCount(props.commentDetailsId, true, 'comment');
-				props.getReplies();
+				props.getReplies(1,9999);
 				setPostText('');
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',

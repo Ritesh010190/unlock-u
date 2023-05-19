@@ -43,7 +43,7 @@ import LikeImg from '../../../images/Like.svg';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
-	const { commentsData, updateCount, showReplyBox, setShowReplyBox, setReplyHighlight, replyHighlight } = props;
+	const { commentsData, updateCount, showReplyBox, setShowReplyBox, setReplyHighlight, replyHighlight, replyUser, setReplyUser } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -54,7 +54,6 @@ export const ReplyList = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [replyListData, setReplyListData] = useState<any[]>([]);
-	const [replyUser, setReplyUser] = useState<any>(commentsData);
 	const [likedId, setLikedId] = useState<number>(0);
 
 	const [pagingInfo, setPagingInfo] = useState<any>({

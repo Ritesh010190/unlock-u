@@ -48,6 +48,7 @@ export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
+	const [replyUser, setReplyUser] = useState<any>({});
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [postText, setPostText] = React.useState<any>('');
@@ -74,7 +75,6 @@ export const CreateComment = (props: any) => {
 	let userDetail = getUserDetails();
 	const [replyHighlight, setReplyHighlight] = useState(false);
 	const [savedId, setSavedId] = useState(0);
-
 
 	useEffect(() => {
 		if (highlightComment) {
@@ -125,7 +125,7 @@ export const CreateComment = (props: any) => {
 				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
 				if (recognitionCommentHighlight.replyDetailsId) {
 					setReplyCommentId(recognitionCommentHighlight.commentDetailsId);
-					setReplyHighlight(true)
+					setReplyHighlight(true);
 				} else {
 					setSavedId(recognitionCommentHighlight.commentDetailsId);
 				}
@@ -190,6 +190,7 @@ export const CreateComment = (props: any) => {
 		} else {
 			setReplyCommentId(data.commentDetailsId);
 		}
+		setReplyUser(data);
 	};
 
 	const likeCommentList = async (item: any, like: any) => {
@@ -430,6 +431,12 @@ export const CreateComment = (props: any) => {
 										handleClick={() => {
 											setShowReplyBox(true);
 											setReplyCommentId(commentsData.commentDetailsId);
+											setReplyUser(commentsData);
+											
+											const selectedEl = document.getElementById(`create-reply-box`);
+											if (selectedEl) {
+												selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+											}
 										}}
 									/>
 								</Box>
@@ -542,6 +549,8 @@ export const CreateComment = (props: any) => {
 										setShowReplyBox={setShowReplyBox}
 										replyHighlight={replyHighlight}
 										setReplyHighlight={setReplyHighlight}
+										setReplyUser={setReplyUser}
+										replyUser={replyUser}
 									/>
 								) : (
 									<></>
