@@ -52,6 +52,7 @@ export const LaunchTemplate = (props: any) => {
 	const [isMeetingLinkCopied, setIsMeetingLinkCopied] = useState<{ copied: boolean }>({ copied: false });
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [taskDueDateError, setTaskDueDateError] = useState<any>(staticErrorObj);
+	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObj);
 	const [taskNameError, setTaskNameError] = useState<any>(staticErrorObj);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 	const [collapse, setCollapse] = useState<boolean>(true);
@@ -173,15 +174,15 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
 	const handleSaveLaunchEditRequestClick = (event: any) => {
-		// if (formDetails?.title) {
-		handleSaveLaunchEditRequestAPICall(event, formDetails);
-		// } else {
-		// 	setOneToOneTitleLaunchError({
-		// 		error: true,
-		// 		helperText: 'Please enter title',
-		// 		type: 'oneToOneLaunchTitle',
-		// 	});
-		// }
+		if (!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink))) {
+			handleSaveLaunchEditRequestAPICall(event, formDetails);
+		} else {
+			setOneToOneMeetingLinkError({
+				error: true,
+				helperText: 'Please enter valid meeting link',
+				type: 'oneToOneMeetingLink',
+			});
+		}
 	};
 	const handleTaskOnEnterCreate = (e: any) => {
 		// e.keyCode === 27 for Esc
@@ -531,6 +532,16 @@ export const LaunchTemplate = (props: any) => {
 							InputLabelProps={{
 								shrink: true,
 							}}
+							error={oneToOneMeetingLinkError?.error || false}
+							helperText={
+								(oneToOneMeetingLinkError?.error && (
+									<>
+										<ErrorIcon />
+										{oneToOneMeetingLinkError?.helperText || ''}
+									</>
+								)) ||
+								''
+							}
 							InputProps={{
 								endAdornment: (
 									<InputAdornment position='end'>

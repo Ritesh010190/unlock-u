@@ -443,7 +443,7 @@ export const Request1on1 = (props: any) => {
 			setOneToOneMeetingLinkError({
 				error: true,
 				helperText: 'Please enter valid meeting link',
-				type: 'oneToOneTitle',
+				type: 'oneToOneMeetingLink',
 			});
 		} else {
 			return true;
