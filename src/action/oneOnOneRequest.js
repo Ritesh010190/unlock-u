@@ -5,6 +5,7 @@ import {
 	createOneOneRequestAPI,
 	createTaskAPI,
 	deleteOneOneRequestAPI,
+	getAllMomDetailsAPI,
 	getNotesListAPI,
 	getOneOnOneListAPI,
 	getOneOnOneTeamDetailsAPI,
@@ -54,6 +55,12 @@ export const getOneOnOneList = (data) => {
 /**
  *
  */
+export const getAllMomDetails = (data) => {
+	return () => {
+		return getAllMomDetailsAPI(data);
+	};
+};
+
 export const getOneOnOneListDirect = (data) => {
 	return () => {
 		return getOneOnOneListAPI(data);
