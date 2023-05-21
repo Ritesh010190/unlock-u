@@ -273,6 +273,7 @@ export const ReplyList = (props: any) => {
 									replyUser={replyData}
 									updateCount={updateCount}
 									replyPageIndex={pagingInfo.pageIndex}
+									setShowReplyBox={setShowReplyBox}
 								/>
 							</Box>
 						</Box>
@@ -396,12 +397,12 @@ export const ReplyList = (props: any) => {
 										className='reply-btn'
 										text={t('reply')}
 										handleClick={() => {
+											setShowReplyBox(true);
 											if (replyData.employeeId === loggedInUserDetail.employeeId) {
 												setReplyUser(null);
 											} else {
 												setReplyUser(replyData);
 												scrollTo('create-reply-box');
-												setShowReplyBox(true);
 											}
 										}}
 									/>
@@ -493,7 +494,7 @@ export const ReplyList = (props: any) => {
 						</Box>
 					);
 				})}
-			{editCommentId === 0 && !apiLoading && (
+			{showReplyBox && editCommentId === 0 && !apiLoading && (
 				<Box className='recog-post-comment-list'>
 					<Box className='recog-comment-top'>
 						<Box className='recog-user-info'>
@@ -525,6 +526,7 @@ export const ReplyList = (props: any) => {
 							replyUser={replyUser}
 							updateCount={updateCount}
 							replyPageIndex={pagingInfo.pageIndex}
+							setShowReplyBox={setShowReplyBox}
 						/>
 					</Box>
 				</Box>

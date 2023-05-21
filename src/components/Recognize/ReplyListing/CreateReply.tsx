@@ -13,7 +13,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreateReply = (props: any) => {
-	const { replyUser, updateCount, replyPageIndex } = props;
+	const { replyUser, updateCount, replyPageIndex, setShowReplyBox } = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
@@ -88,6 +88,7 @@ export const CreateReply = (props: any) => {
 				updateCount(props.commentDetailsId, true, 'comment');
 				props.getReplies(1, replyPageIndex * 5);
 				setPostText('');
+				setShowReplyBox(false);
 				// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				// 	variant: 'success',
 				// 	autoHideDuration: 5000,

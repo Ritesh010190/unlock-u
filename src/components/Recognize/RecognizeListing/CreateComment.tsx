@@ -198,13 +198,13 @@ export const CreateComment = (props: any) => {
 		setEditEditId(editCommentId.commentDetailsId);
 	};
 
-	const setReplyListId = async (data: any) => {
+	const setReplyListId = async (data: any, showReplyBox = false) => {
 		if (replyCommentId !== 0 && replyCommentId === data.commentDetailsId) {
 			setReplyCommentId(0);
-			setShowReplyBox(false);
 		} else {
 			setReplyCommentId(data.commentDetailsId);
 		}
+		setShowReplyBox(showReplyBox);
 	};
 
 	const likeCommentList = async (item: any, like: any) => {
@@ -540,7 +540,7 @@ export const CreateComment = (props: any) => {
 													commentsData.totalReplies > 1 ? t('Replies') : t('reply')
 												}`}
 												onClick={() => {
-													setReplyListId(commentsData);
+													setReplyListId(commentsData, false);
 												}}
 											/>
 										</ListItem>
@@ -582,7 +582,7 @@ export const CreateComment = (props: any) => {
 												icon={<ReplyArrow />}
 												text={`${commentsData.totalReplies} ${t('Replies')}`}
 												handleClick={() => {
-													setReplyListId(commentsData);
+													setReplyListId(commentsData, false);
 												}}
 											/>
 										</>
