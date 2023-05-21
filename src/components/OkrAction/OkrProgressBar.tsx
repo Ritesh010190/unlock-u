@@ -792,7 +792,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									value={notesContent}
 									extraConfig={{ toolbar: 'Custom', toolbar_Custom: [] }}
 									removedPlugins={progressRemovePlugin}
-
+									noToolbar={true}
 									// isDisabled={!showNotes}
 								/>
 							</Box>
@@ -1146,6 +1146,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									}}
 									extraConfig={{ toolbar: 'Custom', toolbar_Custom: [] }}
 									value={notesContent}
+									noToolbar={true}
 									// isDisabled={!showNotes}
 								/>
 							</Box>
