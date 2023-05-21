@@ -65,6 +65,7 @@ export const Conversations: React.FC<any> = (props) => {
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
 	const [conversationReplyId, setConversationReplyId] = useState<number>(0);
+	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
 	let userDetail = getUserDetails();
 	const [replyHighlight, setReplyHighlight] = useState(false);
 	React.useEffect(() => {
@@ -284,6 +285,15 @@ export const Conversations: React.FC<any> = (props) => {
 		}
 		setListData(commentsListDataCopy);
 	};
+
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			const selectedEl = document.getElementById(`${elementId}`);
+			if (selectedEl) {
+				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'end' });
+			}
+		}, 300);
+	};
 	const hideAddEditor = () => {
 		setConversationContent('');
 		setShowEditor(false);
@@ -378,9 +388,10 @@ export const Conversations: React.FC<any> = (props) => {
 	};
 	const setReplyListId = async (data: any) => {
 		if (conversationReplyId !== 0 && conversationReplyId === data.conversationId) {
-			setConversationReplyId(data.conversationId);
+			setConversationReplyId(0);
 		} else {
 			setConversationReplyId(data.conversationId);
+			setShowReplyBox(true);
 		}
 	};
 
@@ -540,13 +551,14 @@ export const Conversations: React.FC<any> = (props) => {
 													commentsData={item.employeeId !== loggedInUserDetail.employeeId ? item : null}
 													updateCount={updateCount}
 													showReplyBox={true}
-													//setShowReplyBox={setShowReplyBox}
+													setShowReplyBox={setShowReplyBox}
 													replyHighlight={replyHighlight}
 													setReplyHighlight={setReplyHighlight}
 													getSourceId={getSourceId}
 													setShowDialog={setShowDialog}
 													setIsTaskEdited={setIsTaskEdited}
 													isTaskEdited={isTaskEdited}
+													scrollTo={scrollTo}
 												/>
 											) : (
 												<></>

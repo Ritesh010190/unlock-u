@@ -38,6 +38,7 @@ export const ReplyList = (props: any) => {
 		setShowDialog,
 		setIsTaskEdited,
 		isTaskEdited,
+		scrollTo,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -112,7 +113,7 @@ export const ReplyList = (props: any) => {
 			setApiLoading(false);
 			if (showReplyBox) {
 				scrollTo('create-reply-box');
-				//setShowReplyBox(false);
+				setShowReplyBox(false);
 			}
 
 			setTimeout(() => {
@@ -203,18 +204,6 @@ export const ReplyList = (props: any) => {
 		setLikedId(0);
 	};
 
-	const scrollTo = (elementId: string) => {
-		setTimeout(function () {
-			let element = document.getElementById(elementId);
-			let topPos = element?.offsetTop;
-			topPos = topPos ? topPos - 100 : 0;
-			if (element) {
-				element.scrollIntoView({ behavior: 'smooth' });
-				window.scroll({ top: topPos, behavior: 'smooth' });
-			}
-		}, 300);
-	};
-
 	const handleClick = (event: any, data: any) => {
 		if (isTaskEdited === true) {
 			setShowDialog(true);
@@ -262,9 +251,21 @@ export const ReplyList = (props: any) => {
 													{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
 												</Box>
 												<Box className='collapse-content'>
-													{editCommentId && item.conversationId === editCommentId /*&&
-									conversationAction !== 'delete'*/ ? (
-														<> Edit </>
+													{editedConversation?.conversationId &&
+													item.conversationId === editedConversation.conversationId &&
+													conversationAction !== 'delete' ? (
+														<>
+															{' '}
+															<CreateReply
+																getReplies={getReplies}
+																conversationId={props.conversationId}
+																replyUser={replyUser}
+																updateCount={updateCount}
+																replyPageIndex={pagingInfo.pageIndex}
+																getSourceId={getSourceId}
+																replyData={editedConversation}
+															/>{' '}
+														</>
 													) : (
 														<ReadMore {...props} text={item.description} isHtmlContent={true} />
 													)}
@@ -343,6 +344,7 @@ export const ReplyList = (props: any) => {
 													handleClick={() => {
 														if (item.employeeId === loggedInUserDetail.employeeId) {
 															setReplyUser(null);
+															scrollTo('create-reply-box');
 														} else {
 															setReplyUser(item);
 															scrollTo('create-reply-box');

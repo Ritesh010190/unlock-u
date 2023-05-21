@@ -53,6 +53,7 @@ export const CreateReply = (props: any) => {
 			let data: any = {
 				description: postText,
 				goalTypeId: 3,
+				//conversationId: props.replyData?.conversationId ? props.replyData?.conversationId : 0,
 				goalId: props.conversationId,
 				assignedFiles: [],
 				employeeTags: [],
@@ -120,8 +121,8 @@ export const CreateReply = (props: any) => {
 	};
 	return (
 		<>
-			<>
-				<Box className='cfr-reply-list-content' id='create-reply-box'>
+			<Box id='create-reply-box'>
+				<Box className='cfr-reply-list-content'>
 					{' '}
 					<Box className='editor-pane'>
 						<Box className='cfr-control-section' id='rteImage'>
@@ -159,7 +160,7 @@ export const CreateReply = (props: any) => {
 						disabled={!postText || saveClicked ? true : false}
 					/>
 				</Box>
-			</>
+			</Box>
 			{modalOpen.open && (
 				<DialogComponent
 					module='information'
