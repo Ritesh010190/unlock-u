@@ -43,7 +43,16 @@ import LikeImg from '../../../images/Like.svg';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
-	const { commentsData, updateCount, showReplyBox, setShowReplyBox, setReplyHighlight, replyHighlight, replyUser, setReplyUser } = props;
+	const {
+		commentsData,
+		updateCount,
+		showReplyBox,
+		setShowReplyBox,
+		setReplyHighlight,
+		replyHighlight,
+		replyUser,
+		setReplyUser,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -83,7 +92,7 @@ export const ReplyList = (props: any) => {
 		}
 	}, []);
 
-	const getReplies = async (pageIndex = 1, pageSize = 5) => {
+	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false) => {
 		setEditEditId(0);
 		setApiLoading(true);
 		const response: any = await dispatch(
@@ -108,7 +117,7 @@ export const ReplyList = (props: any) => {
 
 			//comment highlight
 			let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
-			
+
 			if (Boolean(recognitionCommentHighlight)) {
 				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
 				setSavedId(recognitionCommentHighlight.replyDetailsId);
@@ -121,8 +130,24 @@ export const ReplyList = (props: any) => {
 			if (showReplyBox) {
 				scrollTo('create-reply-box');
 				setShowReplyBox(false);
+			} else if (scrollToEnd) {
+				let responseIndex = response.data.entity.commentDetailResponses.length - 1;
+				if (
+					responseIndex >= 0 &&
+					response?.data?.entity?.commentDetailResponses &&
+					response.data.entity.commentDetailResponses[responseIndex]
+				) {
+					setTimeout(() => {
+						const selectedEl = document.getElementById(
+							`${'commentPost-' + response.data.entity.commentDetailResponses[responseIndex].commentDetailsId}`
+						);
+						if (selectedEl) {
+							selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+						}
+					}, 500);
+				}
 			}
-			
+
 			setTimeout(() => {
 				setSavedId(0);
 			}, 7000);
@@ -288,9 +313,7 @@ export const ReplyList = (props: any) => {
 								<Box className='recog-post-box'>
 									<Box
 										className={`${
-											savedId === replyData.commentDetailsId
-												? 'recog-post-box-inner highlight'
-												: 'recog-post-box-inner'
+											savedId === replyData.commentDetailsId ? 'recog-post-box-inner highlight' : 'recog-post-box-inner'
 										}`}
 									>
 										<Box className='recog-post-head'>
@@ -391,6 +414,7 @@ export const ReplyList = (props: any) => {
 										handleClick={() => {
 											if (replyData.employeeId === loggedInUserDetail.employeeId) {
 												setReplyUser(null);
+												scrollTo('create-reply-box');
 											} else {
 												setReplyUser(replyData);
 												scrollTo('create-reply-box');
@@ -486,7 +510,7 @@ export const ReplyList = (props: any) => {
 						</Box>
 					);
 				})}
-			{(editCommentId === 0 && !apiLoading) && (
+			{editCommentId === 0 && !apiLoading && (
 				<Box className='recog-post-comment-list'>
 					<Box className='recog-comment-top'>
 						<Box className='recog-user-info'>
@@ -521,8 +545,8 @@ export const ReplyList = (props: any) => {
 					</Box>
 				</Box>
 			)}
-			
-				<Box className='load-more-area'>
+
+			<Box className='load-more-area'>
 				{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 					<Box className='load-more'>
 						<OKRButton
@@ -533,18 +557,17 @@ export const ReplyList = (props: any) => {
 							text={t('viewMoreReply')}
 						/>
 					</Box>
-					)}
-					<Box className='view-less'>
-						<OKRButton
-							handleClick={() => {
-								props.setReplyCommentId(0);
-							}}
-							className={`load-more-btn btn-small-text`}
-							text={t('hideReply')}
-						/>
-					</Box>
+				)}
+				<Box className='view-less'>
+					<OKRButton
+						handleClick={() => {
+							props.setReplyCommentId(0);
+						}}
+						className={`load-more-btn btn-small-text`}
+						text={t('hideReply')}
+					/>
 				</Box>
-			
+			</Box>
 
 			{modalProps.open && (
 				<AlertDialog
