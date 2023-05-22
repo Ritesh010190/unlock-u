@@ -30,12 +30,12 @@ export default function PrivacyPolicy() {
 						We may collect personal identification information from Users in a variety of ways, including, but not
 						limited to, when Users visit our site, subscribe to the newsletter, fill out a form, and in connection with
 						other activities, services, features or resources we make available on our Site. Users may be asked for, as
-						appropriate, name, email address, mailing address. We store the data for the duration of the contract term
-						and subsequently, if applicable, for the duration of statutory retention periods. We will delete your
-						account if you wish to do so after cancelling your subscription. Users may, however, visit our Site
-						anonymously. We will collect personal identification information from Users only if they voluntarily submit
-						such information to us. Users can always refuse to supply personally identification information, except that
-						it may prevent them from engaging in certain Site related activities.
+						appropriate, name and email address. We store the data for the duration of the contract term and
+						subsequently, if applicable, for the duration of statutory retention periods. We will delete your account if
+						you wish to do so after cancelling your subscription. Users may, however, visit our Site anonymously. We
+						will collect personal identification information from Users only if they voluntarily submit such information
+						to us. Users can always refuse to supply personally identification information, except that it may prevent
+						them from engaging in certain Site related activities.
 					</Typography>
 					<Typography variant='h3'>Non-personal identification information</Typography>
 					<Typography>
