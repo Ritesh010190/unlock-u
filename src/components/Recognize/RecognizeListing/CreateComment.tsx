@@ -48,7 +48,7 @@ export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
-	const [replyUser, setReplyUser] = useState<any>({});
+	const [replyUser, setReplyUser] = useState<any>(null);
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [postText, setPostText] = React.useState<any>('');
