@@ -74,7 +74,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		if (selectedTeams && selectedTeams.length > 0) {
 			teamId = selectedTeams[0].id;
 		}
-		if (keyData.TeamId !== teamId) {
+		if (keyData.teamId !== teamId) {
 			contributorData = contributorData.filter((contri: any) => contri.employeeId === loggedInUserDetail.employeeId);
 			if (contributorData.length > 0 && contributorData[0].isKrOwner) {
 				contributorData[0].teamId = teamId;

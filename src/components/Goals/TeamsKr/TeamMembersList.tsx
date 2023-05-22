@@ -148,6 +148,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setSelectedParents(selectedParentsL);
 	};
 	const prepareTreeChild = (orgData: any, childData: any) => {
+		const contribObj = keyAttribute.contributors.filter((item: any) => item.employeeId === childData.employeeId);
 		return {
 			id: orgData.id + '_' + childData.employeeId,
 			employeeId: childData.employeeId,
@@ -176,6 +177,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			targetValue: 0,
 			isAddedNew: true,
 			isActive: true,
+			goalId: contribObj && contribObj[0] ? contribObj[0].goalId : 0,
 		};
 	};
 	const removeChild = (user: any) => {

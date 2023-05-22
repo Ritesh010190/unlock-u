@@ -40,6 +40,8 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	} = props;
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>({
 		...selectedContributorDetails,
+		historyStartValue: selectedContributorDetails.historyStartValue || selectedContributorDetails.startValue,
+		historyTargetValue: selectedContributorDetails.historyTargetValue || selectedContributorDetails.targetValue,
 		startValue: 0,
 		targetValue: 0,
 	});
@@ -265,10 +267,10 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		});
 		setKRContributorDetailDashboard({
 			...krContributorDetailDashboard,
-			GoalTypeId: data.currentGoalId,
-			IsSelf: data.currentGoalId === 2,
-			TeamId: teamId,
-			Contributors: data.contributors ? data.contributors : [],
+			goalTypeId: data.currentGoalId,
+			isSelf: data.currentGoalId === 2,
+			teamId: teamId,
+			contributors: data.contributors ? data.contributors : [],
 		});
 	};
 

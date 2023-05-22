@@ -21,6 +21,8 @@ import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getKeyDetailObject, getGoalDetailObject } from '../../Common/OkrUtil';
 import { Box } from '@material-ui/core';
+import { useDispatch, useSelector } from 'react-redux';
+import { removeAiKr, updateAiKr } from '../../../action/OkrAi';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -47,6 +49,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		resToUseInCalendar,
 		editModee,
 		setEditModee,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -94,6 +97,54 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [krFocus, setKrFocus] = useState<Boolean>(false);
 	const userDetail: any = getUserDetails();
 	const [objectiveExistingData, setObjectiveExistingData] = useState<any>({});
+
+	const { newKr, removedKr} = useSelector((state: any) => state.commonReducer);
+
+	const dispatch = useDispatch();
+	useEffect(() => {
+		if (newKr !== null) {
+			const { myGoalsDetails } = objectiveDetail;
+			let myGoalsDetailsList = Object.assign([], myGoalsDetails);
+			let krLength = myGoalsDetailsList.length;
+			let finalKrList = [];
+			myGoalsDetailsList.forEach((element: any, index: number) => {
+				if (index < krLength - 1) {
+					finalKrList.push(element);
+				}
+			});
+			finalKrList.push({
+				...keyDetailObject,
+				id: createUUID(),
+				keyDescription: newKr.krName,
+				dueDate: objectiveDetail.endDate,
+				startDate: objectiveDetail.startDate,
+				isNewKey: false,
+				isTyped: true,
+				contributors: [{ ...getOwnerAsContributor(objectiveDetail) }],
+			});
+			finalKrList.push(myGoalsDetailsList[krLength - 1]);
+			setObjectiveDetail({
+				...objectiveDetail,
+				myGoalsDetails: finalKrList,
+			});
+			dispatch(updateAiKr(null));
+		}
+	}, [newKr]);
+	useEffect(() => {
+		if (removedKr !== null) {
+			const { myGoalsDetails } = objectiveDetail;
+			let myGoalsDetailsList = Object.assign([], myGoalsDetails);
+			const index = myGoalsDetailsList.findIndex((ele: any) => ele.keyDescription === removedKr.keyResult);
+			if(index > -1) {
+				myGoalsDetailsList.splice(index, 1);
+			}
+			setObjectiveDetail({
+				...objectiveDetail,
+				myGoalsDetails: myGoalsDetailsList,
+			});
+			dispatch(removeAiKr(null));
+		}
+	}, [removedKr]);
 
 	useEffect(() => {
 		if (objectiveDetail.myGoalsDetails.length === 0) {
@@ -1156,6 +1207,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				editModee={editModee}
 				setEditModee={setEditModee}
 				goalsAttribute={goalsAttribute}
+				handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 			/>
 			{openDrawer && (
 				<GoalAttributes

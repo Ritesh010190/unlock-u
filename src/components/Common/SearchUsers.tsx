@@ -33,6 +33,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		globalSearchAPIWithTeam,
 		searchEmployeeInRole,
 		customId,
+		isOwnerSearch = false,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -134,7 +135,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
-		if (module === 'myGoal' && !props.addUserInRole) {
+		if (module === 'myGoal' && !props.addUserInRole && !isOwnerSearch) {
 			list =
 				entityList &&
 				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
@@ -283,10 +284,11 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 			if (module === 'myGoal') {
 				if (
-					!selected.find(
+					(!selected.find(
 						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
 					) &&
-					!props.addUserInRole
+						!props.addUserInRole) ||
+					isOwnerSearch
 				) {
 					if (isLeaderClicked === true) {
 						selected.isLeaderClicked = true;

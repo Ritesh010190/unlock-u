@@ -25,6 +25,7 @@ import {
 	getCommentsList,
 	getLikesList,
 	likeRecognization,
+	praiseRecognizeId,
 	saveRecognizePost,
 } from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
@@ -71,9 +72,20 @@ export const RecognizeList = (props: any) => {
 	const [savedId, setSavedId] = useState(0);
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
 	const [headLineListId, setHeadLineListId] = useState<number>(0);
+	const [highlightComment, setHighlightComment] = useState(false);
+	const {
+		recognizePostResponse,
+		recognizeBadgesMapping,
+		recognizePagingInfo,
+		recognizePostResponseStatus,
+		recognizeId,
+	} = useSelector((state: any) => state.recognizeReducer);
 
-	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
-		useSelector((state: any) => state.recognizeReducer);
+	useEffect(() => {
+		if (props.selectedUser || recognizeId) {
+			setCommentRecognizationId(recognizeId ? recognizeId : 0);
+		}
+	}, [recognizeId, props.selectedUser]);
 
 	useEffect(() => {
 		if (recognizePostResponseStatus === 'pending') {
@@ -82,9 +94,7 @@ export const RecognizeList = (props: any) => {
 			setLoader(false);
 		}
 	}, [recognizePostResponseStatus]);
-	useEffect(() => {
-		setCommentRecognizationId(0);
-	}, [props.selectedUser]);
+
 	useEffect(() => {
 		if (recognizePagingInfo?.pageIndex === 1) {
 			setRecognizeListData(recognizePostResponse);
@@ -102,15 +112,21 @@ export const RecognizeList = (props: any) => {
 						recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
 						if (recognitionCommentHighlight.commentDetailsId > 0) {
 							setCommentRecognizationId(recognitionHighlight.recognitionId);
-							setSavedId(recognitionCommentHighlight.commentDetailsId);
+							setHighlightComment(true);
 						}
 					}
 				}
 			}
+
+			if (commentRecognizationId) {
+				scrollTo('recog-post-comments-section-' + commentRecognizationId);
+			}
+			
 			setTimeout(() => {
 				setSavedId(0);
 				removeLocalStorageItem('recognitionHighlight');
 				removeLocalStorageItem('recognitionCommentHighlight');
+				dispatch(praiseRecognizeId(null));
 			}, 7000);
 		} else {
 			if (recognizePostResponse) {
@@ -129,7 +145,7 @@ export const RecognizeList = (props: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
 		setLikedId(recognizeData.recognitionId);
-		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
+		let data = `moduleDetailsId=${recognizeData.recognitionId}&moduleId=2`;
 		const response: any = await dispatch(getLikesList(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setLikeData(response.data.entity.recognitionLikeResponses);
@@ -251,12 +267,13 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const getComments = async (data: any) => {
-		if (commentRecognizationId !== 0) {
+		if (commentRecognizationId !== 0 && commentRecognizationId === data.recognitionId) {
 			setCommentRecognizationId(0);
 		} else {
 			setCommentRecognizationId(data.recognitionId);
 		}
 	};
+
 	const handleOthersListOpen = (event: any, recognizeData: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpenOthersList(true);
@@ -267,6 +284,19 @@ export const RecognizeList = (props: any) => {
 		setAnchorEl(null);
 		setHeadLineListId(0);
 	};
+
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 50 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 300);
+	};
+
 	return (
 		<>
 			{(!getLocalStorageItem('isAllLinkShow') || getLocalStorageItem('isAllLinkShow') === 'false') && props.canEdit && (
@@ -634,14 +664,18 @@ export const RecognizeList = (props: any) => {
 										className='recog-post-comments-trail'
 										in={recognizeData.recognitionId === commentRecognizationId}
 									>
-										{recognizeData.recognitionId === commentRecognizationId && (
-											<CreateComment
-												recognitionId={recognizeData.recognitionId}
-												getAllOrgRecognize={props.getAllOrgRecognize}
-												isMyPost={props.isMyPost}
-												savedId={savedId}
-											/>
-										)}
+										<Box id={`recog-post-comments-section-${recognizeData.recognitionId}`}>
+											{recognizeData.recognitionId === commentRecognizationId && (
+												<CreateComment
+													recognitionId={recognizeData.recognitionId}
+													getAllOrgRecognize={props.getAllOrgRecognize}
+													isMyPost={props.isMyPost}
+													savedId={savedId}
+													setHighlightComment={setHighlightComment}
+													highlightComment={highlightComment}
+												/>
+											)}
+										</Box>
 									</Collapse>
 								</Box>
 							</Box>

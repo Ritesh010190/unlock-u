@@ -4,7 +4,7 @@ import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { DeleteIcon, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
 import {
 	formatDate,
@@ -88,6 +88,7 @@ interface CreateKeyResultProps {
 	editModee?: any;
 	setEditModee?: any;
 	currentCycleId?: any;
+	handleOpenGenerateKrDrawer?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -120,6 +121,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		currentCycleEndDate,
 		dateCycle,
 		setEditModee,
+		handleOpenGenerateKrDrawer,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -509,6 +511,21 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 					{!Boolean(goalDetail.okr) && (
 						<Box className='create-kr'>
+							{!((!objectiveDetail?.objectiveName &&
+								objectiveDetail?.objectiveName?.length === 0 &&
+								!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
+								isAutoSaving ||
+								objectiveDetail?.objectiveName?.trim() === '') && (
+								<OKRButton
+									icon={<GenerateOKRColorIcon />}
+									title={t('generateKeyResult')}
+									className={'generate-okr-btn'}
+									handleClick={(e) => {
+										//alert('ss');
+										handleOpenGenerateKrDrawer(e, objectiveDetail);
+									}}
+								/>
+							)}
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>
 									<TextField

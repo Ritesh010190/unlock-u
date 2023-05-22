@@ -12,16 +12,13 @@ import {
 	Tooltip,
 	Box,
 } from '@material-ui/core';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent, isTrialVersion } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import { ImportOKR } from '../../Goals/ImportOkrs';
-import { ImportOkrsDrawer } from '../../Goals/ImportOkrs/ImportOkrsDrawer';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -188,8 +185,8 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											closePopup();
 										}}
 									>
-										<ImportOkrsIcon />
-										<ListItemText primary={t('importOkrsLevel')} />
+										<GenerateOKRColorIcon />
+										<ListItemText primary={t('importObjLevel')} />
 									</ListItem>
 								</List>
 							</ClickAwayListener>
@@ -214,19 +211,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				handleSearchUserInputChange={handleSearchUserInputChange}
 				isTeamSearch={true}
 				customId={'align-okr-src-field'}
-			/>
-			<ImportOkrsDrawer
-				{...props}
-				open={openImportDrawer}
-				loader={loader}
-				setOpenImportDrawer={props.setOpenImportDrawer}
-				year={props.year}
-				cycleId={props.cycleId}
-				showApiMsgs={props.showApiMsgs}
-				setLoader={props.setLoader}
-				setTabValue={setTabValue}
-				t={t}
-				handleImportDrawerClose={(event: any, type: string) => handleImportDrawerClose(event, type)}
 			/>
 		</React.Fragment>
 	);

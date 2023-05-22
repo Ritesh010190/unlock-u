@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { ImportMyOkrsIcon, SearchPeopleIcon, OkrLibraryIcon } from '../../../config/svg/MyGoalSvg';
+import { GenerateOKRIcon } from '../../../config/svg/CommonSvg';
 
 export const ImportOkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;

@@ -3,7 +3,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Box, MenuItem, Typography, MenuList, Tooltip, FormLabel, FormControl, Select } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { getQuarterStartEnd, formatDate, getDownloadableReportStartDate } from '../../../config/utils';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
 import { Fragment } from 'react';
@@ -23,10 +23,12 @@ import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadReport';
 import { downloadReportsDropdownText } from '../../../config/constant';
+import { useSnackbar } from 'notistack';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -212,22 +214,31 @@ export default function DownloadReports(props) {
 	};
 
 	const checkCycleDetails = async () => {
-		const response = await dispatch(getPerfomanceCycleListForDownloadReports());
-		if (response && response?.data?.status === 200) {
-			const { entityList } = response?.data || {};
-			const list =
-				entityList && entityList.length ? entityList.filter((item) => item.status === 2 || item.status === 3) : [];
+		const performanceCycleDetails = getLocalStorageItem('performanceCycleDetails');
+		let list = [];
+		if (performanceCycleDetails) {
+			const perList = JSON.parse(performanceCycleDetails);
+			list = perList && perList.length ? perList.filter((item) => item.status === 2 || item.status === 3) : [];
+		} else {
+			const response = await dispatch(getPerfomanceCycleListForDownloadReports());
+			if (response && response?.data?.status === 200) {
+				const { entityList } = response?.data || {};
+				list =
+					entityList && entityList.length ? entityList.filter((item) => item.status === 2 || item.status === 3) : [];
+				setLocalStorageItem('performanceCycleDetails', JSON.stringify(list));
+			} else {
+				setIsAssessmentReportsShow(false);
+			}
+		}
+
+		if (list.length > 0) {
 			setPerformanceCycleList(list);
 			setPerformanceCycleQuickReportList(list);
 			setPerformanceCycleReportList(list);
 
-			if (list && list.length) {
-				setAssessmentQuickReportFilterValue(list[0].performanceCycleId);
-				setAssessmentReportFilterValue(list[0].performanceCycleId);
-				setIsAssessmentReportsShow(true);
-			} else {
-				setIsAssessmentReportsShow(false);
-			}
+			setAssessmentQuickReportFilterValue(list[0].performanceCycleId);
+			setAssessmentReportFilterValue(list[0].performanceCycleId);
+			setIsAssessmentReportsShow(true);
 		} else {
 			setIsAssessmentReportsShow(false);
 		}
@@ -509,6 +520,11 @@ export default function DownloadReports(props) {
 				document.body.appendChild(link);
 				link.click();
 				document.body.removeChild(link);
+			} else {
+				enqueueSnackbar(
+					'The data size exceeds the compatible limit please try for lesser duration or contact support',
+					{ variant: 'error', autoHideDuration: 5000 }
+				);
 			}
 			setCheckInLoader(false);
 		} catch (error) {
@@ -903,7 +919,7 @@ export default function DownloadReports(props) {
 									</Typography>
 								</Box>
 								<Box className='col col-2'>
-									<Box className='helperText-bottom drawer-date-field'>
+									{/* <Box className='helperText-bottom drawer-date-field'>
 										<CycleDropdownDownloadReport
 											{...props}
 											className={'cycle-dropdown-dl-report'}
@@ -913,7 +929,7 @@ export default function DownloadReports(props) {
 											setPerformList={setOrgUserListReportData}
 											performList={orgUserListReportData}
 										/>
-									</Box>
+									</Box> */}
 								</Box>
 								<Box className='col col-3'>
 									<OKRButton

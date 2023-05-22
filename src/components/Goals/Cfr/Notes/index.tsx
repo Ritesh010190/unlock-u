@@ -264,7 +264,7 @@ export const Notes: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{canEditOrModify() && !isPastCycle ? (
+				{canEditOrModify() ? (
 					<AddText
 						{...props}
 						tabSelected={tabSelected}
@@ -290,10 +290,6 @@ export const Notes: React.FC<any> = (props) => {
 						setIsTaskEdited={setIsTaskEdited}
 						setShowDialog={setShowDialog}
 					/>
-				) : isPastCycle ? (
-					<Box className='task-help-text'>
-						<Typography className='helper-text'>{t('notesNotPermitted')}</Typography>
-					</Box>
 				) : null}
 				<Box className='count-head'>
 					<Typography variant='body2'>
@@ -343,7 +339,7 @@ export const Notes: React.FC<any> = (props) => {
 															</Box>
 														</Box>
 
-														{canEditOrModify() && !isPastCycle && (
+														{canEditOrModify() && (
 															<OKRButton
 																title={t('moreOptions')}
 																className={`menu-btn ${open && clickedData.noteId === item.noteId ? 'active' : ''}`}

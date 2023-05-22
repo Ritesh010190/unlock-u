@@ -3,7 +3,7 @@ import { Box, Typography, List, ListItem, TextField } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
-import { DeleteIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, GenerateOKRColorIcon } from '../../config/svg/CommonSvg';
 import { UserAvatarGroup } from './UserAvatarGroup';
 import SkeletonAvatar from './SkeletonAvatar';
 import { getDueDaysText, getMonthDate, getMonthDateYear } from '../../config/utils';
@@ -40,6 +40,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		enqueueSnackbar,
 		setNewKeyList,
 		selectedCycleDetails,
+		handleOpenGenerateKrDrawer,
 	} = props;
 
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
@@ -68,12 +69,19 @@ const AddNewKr: React.FC<any> = (props: any) => {
 			{newKeyList &&
 				newKeyList.length > 0 &&
 				newKeyList.map((item: any) => (
+					
 					<Box className=''>
 						<Box
 							className='my-obj-listing-content kr-listing-content orphen-kr-content'
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
+							<OKRButton
+								icon={<GenerateOKRColorIcon />}
+								title={t('generateKeyResult')}
+								className={'generate-okr-btn'}
+								handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
+							/>
 							<Box className='my-obj-listing-inner'>
 								<List component='ul'>
 									<ListItem className='okr-col1'>

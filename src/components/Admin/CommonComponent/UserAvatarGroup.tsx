@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Avatar, Box, Typography } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, UserCirclePlaceholderIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import '../../../styles/pages/admin/assignUser.scss';
 import { AvtarPlaceholderIcon, TeamUserIcon } from '../../../config/svg/CommonSvgIcon';
@@ -30,6 +30,7 @@ interface UserAvatarGroupProps {
 	totalMembers?: number;
 	isUserAvatarClick?: Boolean;
 	handleUserAvatarClick?: (event: any) => void;
+	isUserPlaceholder?: Boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -44,6 +45,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		totalMembers = 0,
 		isUserAvatarClick = false,
 		handleUserAvatarClick,
+		isUserPlaceholder = false,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -108,7 +110,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						</>
 					) : (
 						<Avatar className='user-avatar user-avatar-placeholder' key={`user-icon`}>
-							<AvtarPlaceholderIcon />
+							{isUserPlaceholder === true ? <UserCirclePlaceholderIcon /> : <AvtarPlaceholderIcon />}
 						</Avatar>
 					)}
 					{assignedUserDetails && (

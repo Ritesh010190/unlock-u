@@ -87,7 +87,11 @@ export default function AlertDialog(props) {
 						)}
 					</Fragment>
 				) : (
-					<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+					<Button
+						className='btn-primary'
+						onClick={(e) => handleCloseModal(e, module === 'soPerspective' ? 1 : 2)}
+						color='primary'
+					>
 						{t('okLabel')}
 					</Button>
 				)}
