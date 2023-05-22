@@ -70,6 +70,7 @@ export const Conversations: React.FC<any> = (props) => {
 	let userDetail = getUserDetails();
 	const [replyHighlight, setReplyHighlight] = useState(false);
 	const [replyUser, setReplyUser] = useState<any>(null);
+	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 
 	React.useEffect(() => {
 		setListPending(true);
@@ -317,6 +318,7 @@ export const Conversations: React.FC<any> = (props) => {
 	};
 
 	const likeConversationClicked = async (conversation: any) => {
+		setLikeAnimation(conversation.conversationId);
 		let payload = {
 			conversationId: conversation.conversationId,
 			employeeId: loggedInUserDetail.employeeId,
@@ -396,7 +398,7 @@ export const Conversations: React.FC<any> = (props) => {
 			setConversationReplyId(data.conversationId);
 			setShowReplyBox(true);
 		}
-		
+
 		if (data.createdBy === loggedInUserDetail.employeeId) {
 			setReplyUser(null);
 		} else {
@@ -524,46 +526,112 @@ export const Conversations: React.FC<any> = (props) => {
 															/>
 														)}
 													</Box>
-													<OKRButton
-														className={`like-btn ${item.isLiked ? 'active' : ''}`}
-														text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
-														handleClick={(e: any) => {
-															!isPastCycle && likeConversationClicked(item);
-														}}
-														icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
-														title={
-															item.conversationReactions.length > 0 ? (
-																<List disablePadding>
-																	{item.conversationReactions.map((element: any) => {
-																		return <ListItem>{element.fullName}</ListItem>;
-																	})}
-																</List>
-															) : undefined
-														}
-														tooltipClassName={'tooltip-html'}
-														disableRipple={isPastCycle}
-													/>
-													<OKRButton
-														className='comment-btn'
-														icon={<CommentIcon />}
-														text={t('reply')}
-														handleClick={() => {
-															setReplyListId(item);
-														}}
-													/>
-													<Box className='recog-comment-btm-right'>
-														<List disablePadding>
-															<ListItem className={item.totalReplies > 0 ? 'active' : ''}>
-																<ListItemText
-																	primary={`${item.totalReplies} ${
-																		item.totalReplies > 1 ? t('Replies') : t('reply')
-																	}`}
-																	onClick={() => {
-																		setReplyListId(item);
+													<Box className='cfr-reply-action'>
+														<Box className='cfr-reply-btm-left'>
+															{/* <OKRButton
+																className={`like-border-btn ${item.isLiked ? 'active' : ''}`}
+																text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
+																handleClick={(e: any) => {
+																	!isPastCycle && likeConversationClicked(item);
+																}}
+																icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+																title={
+																	item.conversationReactions.length > 0 ? (
+																		<List disablePadding>
+																			{item.conversationReactions.map((element: any) => {
+																				return <ListItem>{element.fullName}</ListItem>;
+																			})}
+																		</List>
+																	) : undefined
+																}
+																tooltipClassName={'tooltip-html'}
+																disableRipple={isPastCycle}
+															/> */}
+															{!item.isLiked ? (
+																<OKRButton
+																	className='like-border-btn'
+																	icon={<LikeIcon />}
+																	text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
+																	handleClick={(e: any) => {
+																		!isPastCycle && likeConversationClicked(item);
 																	}}
+																	title={
+																		item.conversationReactions.length > 0 ? (
+																			<List disablePadding>
+																				{item.conversationReactions.map((element: any) => {
+																					return <ListItem>{element.fullName}</ListItem>;
+																				})}
+																			</List>
+																		) : undefined
+																	}
+																	tooltipClassName={'tooltip-html'}
+																	disableRipple={isPastCycle}
 																/>
-															</ListItem>
-														</List>
+															) : (
+																<Box className='like-filled-btn'>
+																	<OKRButton
+																		className={`like-border-btn ${
+																			likeAnimation === item.conversationId ? 'btn-anim' : ''
+																		}`}
+																		icon={
+																			<>
+																				{likeAnimation === item.conversationId && (
+																					<AnimatedIcon
+																						className='like-animation-img'
+																						width='60'
+																						type='image/svg+xml'
+																						alt='No user'
+																						imagePath={LikeImg}
+																					/>
+																				)}
+																				<LikeFilledIcon />
+																			</>
+																		}
+																		text={
+																			<span className='remove-img'>
+																				{item.totalLikeCount ? item.totalLikeCount : ' 0'}
+																			</span>
+																		}
+																		handleClick={(e: any) => {
+																			!isPastCycle && likeConversationClicked(item);
+																		}}
+																		title={
+																			item.conversationReactions.length > 0 ? (
+																				<List disablePadding>
+																					{item.conversationReactions.map((element: any) => {
+																						return <ListItem>{element.fullName}</ListItem>;
+																					})}
+																				</List>
+																			) : undefined
+																		}
+																		tooltipClassName={'tooltip-html'}
+																		disableRipple={isPastCycle}
+																	/>
+																</Box>
+															)}
+															<OKRButton
+																className='comment-border-btn'
+																icon={<CommentIcon />}
+																text={t('reply')}
+																handleClick={() => {
+																	setReplyListId(item);
+																}}
+															/>
+														</Box>
+														<Box className='cfr-reply-btm-right'>
+															<List disablePadding>
+																<ListItem className={item.totalReplies > 0 ? 'active' : ''}>
+																	<ListItemText
+																		primary={`${item.totalReplies} ${
+																			item.totalReplies > 1 ? t('Replies') : t('reply')
+																		}`}
+																		onClick={() => {
+																			setReplyListId(item);
+																		}}
+																	/>
+																</ListItem>
+															</List>
+														</Box>
 													</Box>
 												</Box>
 											</Box>

@@ -5,6 +5,12 @@ import { CKEditor } from '@ckeditor/ckeditor5-react';
 import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../config/utils';
 import { UPLOAD_NOTES_FILES, UPLOAD_CONVERSATION_FILES } from '../../../config/api-url';
 import { getHeaders } from '../../../config/auth';
+import * as EmojiJson from './EmojiJson';
+import { defaultToolbar, ImageUploadToolbar, EmoticonsToolbar } from './CkEditorEnums';
+
+function SpecialCharactersEmoji(editor) {
+	editor.plugins.get('SpecialCharacters').addItems('Emoji', EmojiJson.symbolIcons, { label: 'Symbols' });
+}
 
 function MentionCustomization(editor) {
 	// The upcast converter will convert view <a class="mention" href="" data-user-id="">
@@ -105,9 +111,21 @@ function customItemRenderer(item) {
 export default class CkEditor extends React.Component {
 	constructor(props) {
 		super(props);
+		let toolbarOptions = props.toolbar ? props.toolbar : defaultToolbar;
+		if (props.noToolbar) {
+			toolbarOptions = []
+		} else {
+			if (props.uploadImage) {
+				toolbarOptions = [...toolbarOptions, ...ImageUploadToolbar]
+			}
+			if (props.showEmoticons) {
+				toolbarOptions = [...toolbarOptions, ...EmoticonsToolbar]
+			}
+		}
 		this.state = {
 			editorValue: props.value,
 			extraConfig: props.extraConfig ? props.extraConfig : {},
+			toolbar: toolbarOptions
 		};
 	}
 
@@ -152,10 +170,11 @@ export default class CkEditor extends React.Component {
 						data={this.props.value}
 						config={{
 							...this.state.extraConfig,
-							removePlugins: this.props.removedPlugins,
+							toolbar: this.state.toolbar,
+							removePlugins: ['SpecialCharactersEssentials','SpecialCharactersArrows', 'SpecialCharactersCurrency', 'SpecialCharactersLatin', 'SpecialCharactersMathematical', 'SpecialCharactersText'],
 							extraPlugins: this.props.uploadImage
-								? [MentionCustomization, MyCustomUploadAdapterPlugin]
-								: [MentionCustomization],
+								? [MentionCustomization, SpecialCharactersEmoji, MyCustomUploadAdapterPlugin]
+								: [MentionCustomization, SpecialCharactersEmoji],
 							uploadUrl: this.props.uploadCase === 'CONVERSATION' ? UPLOAD_CONVERSATION_FILES : UPLOAD_NOTES_FILES,
 							mention: {
 								feeds: [

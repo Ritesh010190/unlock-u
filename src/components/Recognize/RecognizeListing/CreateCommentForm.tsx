@@ -170,6 +170,7 @@ export const CreateCommentForm = (props: any) => {
 									uploadType={'3'}
 									removedPlugins={enableTaggingWithImage}
 									uploadImage={true}
+									showEmoticons={true}
 									globalSearchAPIWithTeam={searchCustomEmployee}
 								/>
 							</Box>

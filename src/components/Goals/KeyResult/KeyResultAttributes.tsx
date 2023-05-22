@@ -831,6 +831,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		return (startValue > 0 || targetValue > 0) && startValue !== targetValue ? true : false;
 	};
 
+	const updateGroupTargetValue = (checked: boolean) => {
+		updateKeyAttrDetail('isGroupTarget', checked);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -1360,6 +1364,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															: false
 													}
 													checkTargetValue={checkTargetValue}
+													updateGroupTargetValue={updateGroupTargetValue}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>

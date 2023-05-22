@@ -140,6 +140,7 @@ export const CreateReply = (props: any) => {
 								removedPlugins={enableTaggingWithImage}
 								uploadImage={true}
 								globalSearchAPIWithTeam={searchCustomEmployee}
+								showEmoticons={true}
 							/>
 						</Box>
 					</Box>
