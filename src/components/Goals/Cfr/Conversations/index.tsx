@@ -29,6 +29,7 @@ import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import LikeImg from '../../../../images/Like.svg';
 import { ReplyList } from '../ReplyListing/ReplyList';
+import { ReplyArrow } from '../../../../config/svg/ArrowSvg';
 
 export const Conversations: React.FC<any> = (props) => {
 	const {
@@ -68,6 +69,8 @@ export const Conversations: React.FC<any> = (props) => {
 	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
 	let userDetail = getUserDetails();
 	const [replyHighlight, setReplyHighlight] = useState(false);
+	const [replyUser, setReplyUser] = useState<any>(null);
+
 	React.useEffect(() => {
 		setListPending(true);
 		getConversation();
@@ -393,6 +396,12 @@ export const Conversations: React.FC<any> = (props) => {
 			setConversationReplyId(data.conversationId);
 			setShowReplyBox(true);
 		}
+		
+		if (data.createdBy === loggedInUserDetail.employeeId) {
+			setReplyUser(null);
+		} else {
+			setReplyUser(data);
+		}
 	};
 
 	return (
@@ -542,6 +551,64 @@ export const Conversations: React.FC<any> = (props) => {
 															setReplyListId(item);
 														}}
 													/>
+													<Box className='recog-comment-btm-right'>
+														<List disablePadding>
+															<ListItem className={item.totalReplies > 0 ? 'active' : ''}>
+																<ListItemText
+																	primary={`${item.totalReplies} ${
+																		item.totalReplies > 1 ? t('Replies') : t('reply')
+																	}`}
+																	onClick={() => {
+																		setReplyListId(item);
+																	}}
+																/>
+															</ListItem>
+														</List>
+													</Box>
+												</Box>
+											</Box>
+											<Box className='cfr-replies-trail'>
+												<Box className='no-of-replies'>
+													{item.totalReplies === 1 ? (
+														<>
+															<OKRButton
+																className='no-of-replies-btn'
+																icon={<ReplyArrow />}
+																text={
+																	<>
+																		{item?.replyImagePath ? (
+																			<Avatar src={item?.replyImagePath} />
+																		) : (
+																			<Avatar>
+																				{getUserName({
+																					fullName: '',
+																					firstName: item?.replyFirstName,
+																					lastName: item?.replyLastName,
+																				})}
+																			</Avatar>
+																		)}
+																		{item.replyFullName} {t('Replied')}
+																	</>
+																}
+																handleClick={() => {
+																	setReplyListId(item);
+																}}
+															/>
+														</>
+													) : item.totalReplies > 1 ? (
+														<>
+															<OKRButton
+																className='no-of-replies-btn'
+																icon={<ReplyArrow />}
+																text={`${item.totalReplies} ${t('Replies')}`}
+																handleClick={() => {
+																	setReplyListId(item);
+																}}
+															/>
+														</>
+													) : (
+														<></>
+													)}
 												</Box>
 											</Box>
 											{conversationReplyId === item.conversationId ? (
@@ -559,6 +626,8 @@ export const Conversations: React.FC<any> = (props) => {
 													setIsTaskEdited={setIsTaskEdited}
 													isTaskEdited={isTaskEdited}
 													scrollTo={scrollTo}
+													replyUser={replyUser}
+													setReplyUser={setReplyUser}
 												/>
 											) : (
 												<></>
