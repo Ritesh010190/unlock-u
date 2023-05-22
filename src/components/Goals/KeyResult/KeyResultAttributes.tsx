@@ -1129,7 +1129,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																event: event,
 																value: event.target.value,
 																keyName: 'startValue',
-																message: t('changeTargetValue'),
+																message: keyAttribute?.isGroupTarget
+																	? t('changeTargetValueGroupTarget')
+																	: t('changeTargetValue'),
 															});
 														}
 													} else {
@@ -1212,7 +1214,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															setChangeMetricModalProps({
 																open: true,
 																event: event,
-																message: t('changeTargetValue'),
+																message: keyAttribute?.isGroupTarget
+																	? t('changeTargetValueGroupTarget')
+																	: t('changeTargetValue'),
 																value: event.target.value,
 																keyName: 'targetValue',
 															});
