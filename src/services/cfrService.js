@@ -1,5 +1,5 @@
 import { getRequest, postRequest, deleteRequest, putRequest } from '../config/auth';
-import { GET_NOTES, GET_CONVERSATION, LIKE_CONVERSATION, WALL_OF_FAME_DASHBOARD } from '../config/api-url';
+import { GET_NOTES, GET_CONVERSATION, LIKE_CONVERSATION, WALL_OF_FAME_DASHBOARD, GET_CONVERSATION_REPLY } from '../config/api-url';
 
 //CFR
 export const getNotesAPI = (data) => getRequest(`${GET_NOTES}?${data}`, data);
@@ -15,3 +15,5 @@ export const UpdateConversationAPI = (data) => putRequest(`${GET_CONVERSATION}`,
 export const addConversationAPI = (data) => postRequest(`${GET_CONVERSATION}`, data);
 export const likeConversationAPI = (data) => postRequest(`${LIKE_CONVERSATION}`, data);
 export const getMywalloffamedashboardAPI = (data) => getRequest(`${WALL_OF_FAME_DASHBOARD}`);
+export const getConversationReplyAPI = (data) => getRequest(`${GET_CONVERSATION_REPLY}?${data}`, data);
+

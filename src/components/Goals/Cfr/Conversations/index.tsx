@@ -4,7 +4,7 @@ import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../images/no-found-conversation.svg';
 import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
+import { CommentIcon, KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
@@ -24,6 +24,12 @@ import {
 import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../Common/Dialog';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { CreateComment } from '../../../Recognize/RecognizeListing/CreateComment';
+import CkEditor from '../../../Common/CkEditor/CkEditor';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import LikeImg from '../../../../images/Like.svg';
+import { ReplyList } from '../ReplyListing/ReplyList';
+import { ReplyArrow } from '../../../../config/svg/ArrowSvg';
 
 export const Conversations: React.FC<any> = (props) => {
 	const {
@@ -59,6 +65,11 @@ export const Conversations: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
+	const [conversationReplyId, setConversationReplyId] = useState<number>(0);
+	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
+	let userDetail = getUserDetails();
+	const [replyHighlight, setReplyHighlight] = useState(false);
+	const [replyUser, setReplyUser] = useState<any>(null);
 
 	React.useEffect(() => {
 		setListPending(true);
@@ -157,6 +168,7 @@ export const Conversations: React.FC<any> = (props) => {
 			setClickedData(data);
 		}
 	};
+
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
@@ -250,6 +262,41 @@ export const Conversations: React.FC<any> = (props) => {
 			});
 		}
 	};
+
+	const updateCount = async (itemId: any, add: boolean, updateColumn = '') => {
+		let counter = add ? 1 : -1;
+		let commentsListDataCopy = listData.map((listData: any) => listData);
+		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.conversationId);
+		if (index > -1) {
+			if (updateColumn === 'like') {
+				commentsListDataCopy[index].isLiked = add;
+				commentsListDataCopy[index].totalLikes += counter;
+			} else {
+				if (commentsListDataCopy[index].totalReplies === 0 && counter > 0) {
+					commentsListDataCopy[index].replyFirstName = userDetail.firstName;
+					commentsListDataCopy[index].replyLastName = userDetail.lastName;
+					commentsListDataCopy[index].replyFullName = userDetail.firstName + ' ' + userDetail.lastName;
+					commentsListDataCopy[index].replyImagePath = userDetail.imagePath;
+				} else if (commentsListDataCopy[index].totalReplies === 1 && counter < 0) {
+					commentsListDataCopy[index].replyFirstName = null;
+					commentsListDataCopy[index].replyLastName = null;
+					commentsListDataCopy[index].replyFullName = null;
+					commentsListDataCopy[index].replyImagePath = null;
+				}
+				commentsListDataCopy[index].totalReplies += counter;
+			}
+		}
+		setListData(commentsListDataCopy);
+	};
+
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			const selectedEl = document.getElementById(`${elementId}`);
+			if (selectedEl) {
+				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'end' });
+			}
+		}, 300);
+	};
 	const hideAddEditor = () => {
 		setConversationContent('');
 		setShowEditor(false);
@@ -342,6 +389,20 @@ export const Conversations: React.FC<any> = (props) => {
 			});
 		}
 	};
+	const setReplyListId = async (data: any) => {
+		if (conversationReplyId !== 0 && conversationReplyId === data.conversationId) {
+			setConversationReplyId(0);
+		} else {
+			setConversationReplyId(data.conversationId);
+			setShowReplyBox(true);
+		}
+		
+		if (data.createdBy === loggedInUserDetail.employeeId) {
+			setReplyUser(null);
+		} else {
+			setReplyUser(data);
+		}
+	};
 
 	return (
 		<>
@@ -399,89 +460,178 @@ export const Conversations: React.FC<any> = (props) => {
 								<List className='cfr-list comment-list' disablePadding>
 									{listData.map((item: any, index: any) => (
 										<ListItem className={`${savedId === item.conversationId ? 'highlight' : ''}`}>
-											{item.imagePath ? (
-												<Avatar className={'user-avtar'} src={item.imagePath} />
-											) : (
-												<Avatar
-													className={'user-avtar'}
-													style={{
-														backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-														color: getRandomColor(item.colorCode),
-													}}
-												>
-													{getUserName(item)}
-												</Avatar>
-											)}
-											<Box className='comment-section'>
-												<Box className='cfr-list-inner'>
-													<Box className='cfr-list-content'>
-														<Typography className='author-name'>{item.fullName}</Typography>
-														<Box className='timestamp'>
-															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
-															{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-														</Box>
-														<Box className='collapse-content'>
+											<Box className='conversation-list-content'>
+												{item.imagePath ? (
+													<Avatar className={'user-avtar'} src={item.imagePath} />
+												) : (
+													<Avatar
+														className={'user-avtar'}
+														style={{
+															backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+															color: getRandomColor(item.colorCode),
+														}}
+													>
+														{getUserName(item)}
+													</Avatar>
+												)}
+												<Box className='comment-section'>
+													<Box className='cfr-list-inner'>
+														<Box className='cfr-list-content'>
+															<Typography className='author-name'>{item.fullName}</Typography>
+															<Box className='timestamp'>
+																<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
+																{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+															</Box>
+															<Box className='collapse-content'>
+																{editedConversation.conversationId &&
+																item.conversationId === editedConversation.conversationId &&
+																conversationAction !== 'delete' ? (
+																	<EditConversations
+																		{...props}
+																		canEditOrModify={canEditOrModify}
+																		createConversation={createConversation}
+																		description={item.description}
+																		editedConversation={editedConversation}
+																		setEditedConversation={setEditedConversation}
+																		isTaskEdited={isTaskEdited}
+																		setIsTaskEdited={setIsTaskEdited}
+																		setShowDialog={setShowDialog}
+																	/>
+																) : (
+																	<ReadMore {...props} text={item.description} isHtmlContent={true} />
+																)}
+															</Box>
 															{editedConversation.conversationId &&
 															item.conversationId === editedConversation.conversationId &&
 															conversationAction !== 'delete' ? (
-																<EditConversations
-																	{...props}
-																	canEditOrModify={canEditOrModify}
-																	createConversation={createConversation}
-																	description={item.description}
-																	editedConversation={editedConversation}
-																	setEditedConversation={setEditedConversation}
-																	isTaskEdited={isTaskEdited}
-																	setIsTaskEdited={setIsTaskEdited}
-																	setShowDialog={setShowDialog}
-																/>
+																<></>
+															) : item.type === 2 ? (
+																<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 															) : (
-																<ReadMore {...props} text={item.description} isHtmlContent={true} />
+																<></>
 															)}
 														</Box>
-														{editedConversation.conversationId &&
-														item.conversationId === editedConversation.conversationId &&
-														conversationAction !== 'delete' ? (
-															<></>
-														) : item.type === 2 ? (
-															<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
-														) : (
-															<></>
+														{loggedInUserDetail.employeeId === item.createdBy && !isPastCycle && (
+															<OKRButton
+																title={t('moreOptions')}
+																className={`menu-btn ${
+																	open && clickedData.conversationId === item.conversationId ? 'active' : ''
+																}`}
+																handleClick={(e: any) => {
+																	handleClick(e, item);
+																}}
+																icon={<KebabIcon />}
+															/>
 														)}
 													</Box>
-													{loggedInUserDetail.employeeId === item.createdBy && !isPastCycle && (
-														<OKRButton
-															title={t('moreOptions')}
-															className={`menu-btn ${
-																open && clickedData.conversationId === item.conversationId ? 'active' : ''
-															}`}
-															handleClick={(e: any) => {
-																handleClick(e, item);
-															}}
-															icon={<KebabIcon />}
-														/>
+													<OKRButton
+														className={`like-btn ${item.isLiked ? 'active' : ''}`}
+														text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
+														handleClick={(e: any) => {
+															!isPastCycle && likeConversationClicked(item);
+														}}
+														icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+														title={
+															item.conversationReactions.length > 0 ? (
+																<List disablePadding>
+																	{item.conversationReactions.map((element: any) => {
+																		return <ListItem>{element.fullName}</ListItem>;
+																	})}
+																</List>
+															) : undefined
+														}
+														tooltipClassName={'tooltip-html'}
+														disableRipple={isPastCycle}
+													/>
+													<OKRButton
+														className='comment-btn'
+														icon={<CommentIcon />}
+														text={t('reply')}
+														handleClick={() => {
+															setReplyListId(item);
+														}}
+													/>
+													<Box className='recog-comment-btm-right'>
+														<List disablePadding>
+															<ListItem className={item.totalReplies > 0 ? 'active' : ''}>
+																<ListItemText
+																	primary={`${item.totalReplies} ${
+																		item.totalReplies > 1 ? t('Replies') : t('reply')
+																	}`}
+																	onClick={() => {
+																		setReplyListId(item);
+																	}}
+																/>
+															</ListItem>
+														</List>
+													</Box>
+												</Box>
+											</Box>
+											<Box className='cfr-replies-trail'>
+												<Box className='no-of-replies'>
+													{item.totalReplies === 1 ? (
+														<>
+															<OKRButton
+																className='no-of-replies-btn'
+																icon={<ReplyArrow />}
+																text={
+																	<>
+																		{item?.replyImagePath ? (
+																			<Avatar src={item?.replyImagePath} />
+																		) : (
+																			<Avatar>
+																				{getUserName({
+																					fullName: '',
+																					firstName: item?.replyFirstName,
+																					lastName: item?.replyLastName,
+																				})}
+																			</Avatar>
+																		)}
+																		{item.replyFullName} {t('Replied')}
+																	</>
+																}
+																handleClick={() => {
+																	setReplyListId(item);
+																}}
+															/>
+														</>
+													) : item.totalReplies > 1 ? (
+														<>
+															<OKRButton
+																className='no-of-replies-btn'
+																icon={<ReplyArrow />}
+																text={`${item.totalReplies} ${t('Replies')}`}
+																handleClick={() => {
+																	setReplyListId(item);
+																}}
+															/>
+														</>
+													) : (
+														<></>
 													)}
 												</Box>
-												<OKRButton
-													className={`like-btn ${item.isLiked ? 'active' : ''}`}
-													text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
-													handleClick={(e: any) => {
-														!isPastCycle && likeConversationClicked(item);
-													}}
-													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
-													title={
-														item.conversationReactions.length > 0 ? (
-															<List disablePadding>
-																{item.conversationReactions.map((element: any) => {
-																	return <ListItem>{element.fullName}</ListItem>;
-																})}
-															</List>
-														) : undefined
-													}
-													tooltipClassName={'tooltip-html'}
-													disableRipple={isPastCycle}
-												/>
 											</Box>
+											{conversationReplyId === item.conversationId ? (
+												<ReplyList
+													setReplyCommentId={setConversationReplyId}
+													conversationId={item.conversationId}
+													commentsData={item.employeeId !== loggedInUserDetail.employeeId ? item : null}
+													updateCount={updateCount}
+													showReplyBox={true}
+													setShowReplyBox={setShowReplyBox}
+													replyHighlight={replyHighlight}
+													setReplyHighlight={setReplyHighlight}
+													getSourceId={getSourceId}
+													setShowDialog={setShowDialog}
+													setIsTaskEdited={setIsTaskEdited}
+													isTaskEdited={isTaskEdited}
+													scrollTo={scrollTo}
+													replyUser={replyUser}
+													setReplyUser={setReplyUser}
+												/>
+											) : (
+												<></>
+											)}
 										</ListItem>
 									))}
 								</List>
