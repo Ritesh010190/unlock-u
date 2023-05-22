@@ -111,6 +111,10 @@
 						min-height: 270px;
 						overflow: initial;
 					}
+					&.drawer-mom-meeting-panel {
+						overflow-y: auto;
+						overflow-y: overlay;
+					}
 				}
 			}
 		}
