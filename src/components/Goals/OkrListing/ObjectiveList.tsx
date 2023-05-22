@@ -181,8 +181,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				keyDescription: newKrInOkr.krName,
 				contributors: [contData],
 			});
-			if (krLength > 0) {
-				finalKrList.push(myGoalsDetailsList[krLength - 1]);
+			let lastElementIndex = krLength - 1;
+			if (
+				lastElementIndex >= 0 &&
+				myGoalsDetailsList[lastElementIndex] &&
+				myGoalsDetailsList[lastElementIndex].keyDescription &&
+				myGoalsDetailsList[lastElementIndex].keyDescription.trim() !== ''
+			) {
+				finalKrList.push(myGoalsDetailsList[lastElementIndex]);
 			}
 			setNewKeyList(finalKrList);
 			dispatch(updateAiEditKr(null));

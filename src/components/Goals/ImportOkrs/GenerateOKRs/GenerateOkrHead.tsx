@@ -65,7 +65,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								<TextField
 									className='src-field'
 									id='src-field-okr'
-									placeholder={t('Eg. Improve annual fiscal and business planning')}
+									placeholder={t('Add keywords to enhance your results. E.g. Business Planning, Geographical expansion')}
 									fullWidth
 									multiline
 									maxRows={3}
