@@ -121,7 +121,7 @@ export const ReplyList = (props: any) => {
 			setApiLoading(false);
 			if (showReplyBox) {
 				scrollTo('create-reply-box');
-				setShowReplyBox(false);
+				//setShowReplyBox(false);
 			}
 
 			setTimeout(() => {
@@ -494,7 +494,7 @@ export const ReplyList = (props: any) => {
 						</Box>
 					);
 				})}
-			{showReplyBox && editCommentId === 0 && !apiLoading && (
+			{showReplyBox && !apiLoading && (
 				<Box className='recog-post-comment-list'>
 					<Box className='recog-comment-top'>
 						<Box className='recog-user-info'>
