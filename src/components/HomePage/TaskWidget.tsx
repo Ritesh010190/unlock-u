@@ -64,7 +64,6 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 											aria-label='Task Checkbox'
 											checked={item.isCompleted}
 											onChange={(e) => handleCompleteTask(e, item)}
-											disabled={!item.isEditEnable}
 										/>
 
 										<Typography>
