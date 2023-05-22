@@ -12,7 +12,7 @@ import {
 	getAllRecogTeamsApi,
 	getAllTeamDataApi,
 } from '../services/RecognizeService';
-import { likeConversationAPI } from '../services/cfrService';
+import { likeConversationAPI,getConversationReplyAPI } from '../services/cfrService';
 
 import {
 	GET_RECOGNIZE_LIST_PENDING,
@@ -124,6 +124,12 @@ export const updateRecogPost = (data) => {
 export const getCommentsList = (data) => {
 	return () => {
 		return allCommentsListApi(data);
+	};
+};
+
+export const getConversationReplyList = (data) => {
+	return () => {
+		return getConversationReplyAPI(data);
 	};
 };
 
