@@ -18,7 +18,6 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
-		debugger;
 		removeLocalStorageItem('currentUser');
 		removeLocalStorageItem('currentOrganisation');
 		if (location?.state?.route) {
