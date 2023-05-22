@@ -1690,7 +1690,12 @@ export const Request1on1 = (props: any) => {
 					open={momDrawer}
 					drawerClassName={`main-drawer-panel main-drawer-no-footer`}
 					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('Minutes of Meetings')}
+					headerTitle={
+						<>
+							{t('Minutes of Meetings')}
+							<span className='import-okr-count'>{`(Feb 19, 2023 - May 19, 2023)`}</span>
+						</>
+					}
 					loader={loader}
 					children={
 						<Box className='drawer-inner-content'>
