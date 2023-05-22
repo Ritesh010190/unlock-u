@@ -4,7 +4,13 @@ import { useDispatch } from 'react-redux';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { getTime, getUserDetails, getUserName } from '../../../../config/utils';
+import {
+	getRandomBackgroundColor,
+	getRandomColor,
+	getTime,
+	getUserDetails,
+	getUserName,
+} from '../../../../config/utils';
 import {
 	deleteCommentsPost,
 	getCommentsList,
@@ -22,7 +28,7 @@ import LikeImg from '../../../../images/Like.svg';
 import { ReadMore } from '../ReadMore';
 import { KebabIcon } from '../../../../config/svg/CommonSvg';
 import { Enums } from '../../../../config/enums';
-import { likeConversation } from '../../../../action/cfr';
+import { deleteConversation, likeConversation } from '../../../../action/cfr';
 import { ReplyArrow } from '../../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
@@ -39,6 +45,8 @@ export const ReplyList = (props: any) => {
 		setIsTaskEdited,
 		isTaskEdited,
 		scrollTo,
+		replyUser,
+		setReplyUser,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -54,7 +62,6 @@ export const ReplyList = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [replyListData, setReplyListData] = useState<any[]>([]);
-	const [replyUser, setReplyUser] = useState<any>(commentsData);
 	const [likedId, setLikedId] = useState<number>(0);
 
 	const [pagingInfo, setPagingInfo] = useState<any>({
@@ -137,7 +144,7 @@ export const ReplyList = (props: any) => {
 	};
 	const handleConfirmClick = async () => {
 		let data = `conversationId=${editedConversation.conversationId}`;
-		const deleteTaskResponse = await props.deleteConversation(data);
+		const deleteTaskResponse: any = await dispatch(deleteConversation(data));
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
 			updateCount(props.conversationId, false, 'comment');
 			getReplies(1, pagingInfo.pageIndex * 5);
@@ -172,6 +179,8 @@ export const ReplyList = (props: any) => {
 					replyListDataCopy[index].conversationReactions.push({
 						fullName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
 						employeeId: loggedInUserDetail.employeeId,
+						imagePath: loggedInUserDetail.imagePath,
+						emailId: loggedInUserDetail.emailId,
 					});
 				} else {
 					var indexC = replyListDataCopy[index].conversationReactions.findIndex(
@@ -192,7 +201,6 @@ export const ReplyList = (props: any) => {
 	};
 
 	const handleOpen = async (event: any, item: any) => {
-		console.log('infdnfd');
 		setAnchorEl(event.currentTarget);
 		setOpenLike(true);
 		setLikedId(item.conversationId);
@@ -212,6 +220,7 @@ export const ReplyList = (props: any) => {
 			setOpen(true);
 			setClickedData(data);
 		}
+		setLikeAnimation(0);
 	};
 
 	const handleMenuClose = () => {
@@ -242,6 +251,19 @@ export const ReplyList = (props: any) => {
 						<>
 							<Box className='cfr-reply-list-info'>
 								<Box className='cfr-reply-list-content'>
+									{item.imagePath ? (
+										<Avatar className={'user-avtar'} src={item.imagePath} />
+									) : (
+										<Avatar
+											className={'user-avtar'}
+											style={{
+												backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+												color: getRandomColor(item.colorCode),
+											}}
+										>
+											{getUserName(item)}
+										</Avatar>
+									)}
 									<Box className='comment-section'>
 										<Box className='cfr-list-inner'>
 											<Box className='cfr-list-content'>
@@ -264,6 +286,7 @@ export const ReplyList = (props: any) => {
 																replyPageIndex={pagingInfo.pageIndex}
 																getSourceId={getSourceId}
 																replyData={editedConversation}
+																setEditedConversation={setEditedConversation}
 															/>{' '}
 														</>
 													) : (
@@ -342,7 +365,7 @@ export const ReplyList = (props: any) => {
 													className='reply-btn'
 													text={t('reply')}
 													handleClick={() => {
-														if (item.employeeId === loggedInUserDetail.employeeId) {
+														if (item.createdBy === loggedInUserDetail.employeeId) {
 															setReplyUser(null);
 															scrollTo('create-reply-box');
 														} else {
@@ -441,44 +464,6 @@ export const ReplyList = (props: any) => {
 									</Box>
 								</Box>
 							</Box>
-							<Box className='cfr-replies-trail'>
-								<Box className='no-of-replies'>
-									{commentsData.totalReplies === 1 ? (
-										<>
-											<OKRButton
-												className='no-of-replies-btn'
-												icon={<ReplyArrow />}
-												text={
-													<>
-														{commentsData?.replyImagePath ? (
-															<Avatar src={commentsData?.replyImagePath} />
-														) : (
-															<Avatar>
-																{getUserName({
-																	fullName: '',
-																	firstName: commentsData?.replyFirstName,
-																	lastName: commentsData?.replyLastName,
-																})}
-															</Avatar>
-														)}
-														{commentsData.replyFullName} {t('Replied')}
-													</>
-												}
-											/>
-										</>
-									) : commentsData.totalReplies > 1 ? (
-										<>
-											<OKRButton
-												className='no-of-replies-btn'
-												icon={<ReplyArrow />}
-												text={`${commentsData.totalReplies} ${t('Replies')}`}
-											/>
-										</>
-									) : (
-										<></>
-									)}
-								</Box>
-							</Box>
 						</>
 					);
 				})}
@@ -515,7 +500,7 @@ export const ReplyList = (props: any) => {
 					</>
 				}
 			></PopperMenu>
-			{editCommentId === 0 && !apiLoading && (
+			{!editedConversation?.conversationId && !apiLoading && (
 				<>
 					<Box className='cfr-reply-list-info'>
 						<Box className='cfr-reply-list-content'>
@@ -543,6 +528,7 @@ export const ReplyList = (props: any) => {
 									updateCount={updateCount}
 									replyPageIndex={pagingInfo.pageIndex}
 									getSourceId={getSourceId}
+									setEditedConversation={setEditedConversation}
 								/>
 							</Box>
 						</Box>

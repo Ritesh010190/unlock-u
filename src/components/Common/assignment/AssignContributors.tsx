@@ -823,17 +823,18 @@ export const AssignContributors: React.FC<any> = (props) => {
 		return isAligned;
 	};
 
-	const onDeleteContributor = (event: any, contributor: any, type: String) => {
+	const onDeleteContributor = (event: any, contributor: any, type: String, isGroupTarget: boolean) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 'Delete') {
 			setModalProps({
 				open: true,
 				type: 'DeleteKRContributor',
-				message:
-					isBecomeContributor || !contributor.targetValue || contributor.targetValue === ''
-						? t('deleteNewKRContributor')
-						: t('deleteKRContributor', { amount: getMetricCurrencyIcon(contributor.targetValue) }),
+				message: isGroupTarget
+					? t('deleteKRContributorGroupTarget')
+					: isBecomeContributor || !contributor.targetValue || contributor.targetValue === ''
+					? t('deleteNewKRContributor')
+					: t('deleteKRContributor', { amount: getMetricCurrencyIcon(contributor.targetValue) }),
 				module: 'user',
 				event,
 				data: contributor,
