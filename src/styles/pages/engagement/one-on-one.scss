@@ -241,6 +241,25 @@
 				}
 				&.download-btn {
 					margin: 0px 5px 0 0px !important;
+					width: 24px;
+					height: 24px;
+					@include align-items(center);
+					@include justify-content(center);
+					@include border-radius(100%);
+					.MuiTouchRipple-root {
+						display: none;
+					}
+					&:hover {
+						background-color: rgba(0, 0, 0, 0.04);
+					}
+					svg {
+						width: 14px;
+						height: 14px;
+						margin: 0px;
+						path {
+							fill: $color-primary1;
+						}
+					}
 				}
 			}
 
@@ -1359,10 +1378,13 @@
 	margin-left: 5px !important;
 	margin-right: -5px !important;
 	@include border-radius(50%!important);
-	cursor: default;
+	cursor: default !important;
 	svg {
 		width: 14px;
 		height: 14px;
+	}
+	.MuiTouchRipple-root {
+		display: none !important;
 	}
 }
 .user-copy-btn {
