@@ -470,6 +470,7 @@
 	"decline": "Decline",
 	"deleteNewKRContributor": "Are you sure you want to delete this contributor?",
 	"deleteKRContributor": "Respective contributor target will be assigned to you.<br />Are you sure you want to remove the contributor?",
+	"deleteKRContributorGroupTarget": "Are you sure you want to delete the contributor?",
 	"blankValueText": "Please enter objective title",
 	"saved": "Draft Saved",
 	"draft": "Draft",

@@ -71,7 +71,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		calloutsData,
 		saveButtonText,
 		onDeleteContributor,
-		updateGroupTargetValue = () => {},
+		updateGroupTargetValue,
 	} = props;
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
@@ -89,7 +89,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			? false
 			: keyAttribute?.id?.includes('-')
 			? keyAttribute?.isGroupTarget
-			: keyAttribute?.isGroupTargetOn || false
+			: keyAttribute?.isGroupTarget || false
 	);
 
 	useEffect(() => {
@@ -99,7 +99,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					? false
 					: keyAttribute?.id?.includes('-')
 					? keyAttribute?.isGroupTarget
-					: keyAttribute?.isGroupTargetOn || false
+					: keyAttribute?.isGroupTarget || false
 			);
 		} else {
 			setIsGroupTarget(false);
@@ -112,7 +112,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					? false
 					: keyAttribute?.id?.includes('-')
 					? keyAttribute?.isGroupTarget
-					: keyAttribute?.isGroupTargetOn || false;
+					: keyAttribute?.isGroupTarget || false;
 			const updatedContributorList = contributorList?.map((item: any) => {
 				if (isGroup) {
 					item.targetValue = targetValue;
@@ -462,8 +462,7 @@ export const ContributorList: React.FC<any> = (props) => {
 										) : (keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
 										  (keyAttribute?.importedId === Enums.ZERO &&
 												!keyAttribute?.id?.includes('-') &&
-												keyAttribute?.goalKeyId) ||
-										  !isGroupTarget ? (
+												keyAttribute?.goalKeyId) ? (
 											<Box className='group-target-switch'>
 												<FormControlLabel
 													control={
@@ -485,7 +484,7 @@ export const ContributorList: React.FC<any> = (props) => {
 											{/* <Typography variant='h5' className='under-assigned'>
 												{t('underAssigned')}
 											</Typography> */}
-											{keyAttribute?.keyValueDeviation > 0 && (
+											{!isGroupTarget && keyAttribute?.keyValueDeviation > 0 && (
 												<Typography variant='h5' className='over-assigned'>
 													{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
 												</Typography>
@@ -758,7 +757,9 @@ export const ContributorList: React.FC<any> = (props) => {
 																			<OKRButton
 																				className='assign-target-delete'
 																				icon={<DeleteIcon />}
-																				handleClick={(event: any) => onDeleteContributor(event, selectedUser, 'Delete')}
+																				handleClick={(event: any) =>
+																					onDeleteContributor(event, selectedUser, 'Delete', isGroupTarget)
+																				}
 																				title={t('delete')}
 																			/>
 																		)}

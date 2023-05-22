@@ -1093,6 +1093,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															: ''
 														: keyAttribute.startValue || ''
 												}
+												disabled={
+													keyAttribute?.importedId > Enums.ZERO &&
+													keyAttribute?.goalKeyId &&
+													keyAttribute?.isGroupTarget
+														? true
+														: false
+												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
 												label={t('start')}
@@ -1169,6 +1176,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															? keyAttribute.targetValue
 															: ''
 														: keyAttribute.targetValue || ''
+												}
+												disabled={
+													keyAttribute?.importedId > Enums.ZERO &&
+													keyAttribute?.goalKeyId &&
+													keyAttribute?.isGroupTarget
+														? true
+														: false
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}

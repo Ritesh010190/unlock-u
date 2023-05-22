@@ -1048,7 +1048,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			source,
 			weightId,
 			isGroupTarget,
-			isGroupTargetOn,
 		} = Boolean(krDetails) ? krDetails : okrDetails;
 		const selectedUser = getUserDetails();
 		let sourceType = Enums.TWO;
@@ -1085,7 +1084,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			isAddedNew: true,
 			weightId: weightId ? weightId : 1,
 			isGroupTarget: isGroupTarget || false,
-			isGroupTargetOn: isGroupTargetOn || false,
 		});
 		setAddContributorAnchorEl(null);
 		setAddContributorAnchorEl1(null);
