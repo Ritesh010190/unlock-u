@@ -881,7 +881,8 @@
 						font-weight: $font-weight-bold;
 						border: 1.4px solid transparent;
 						background: transparent;
-						&.like-border-btn {
+						&.like-border-btn,
+						&.like-btn {
 							.like-animation-img {
 								position: absolute;
 								bottom: -5px;
