@@ -190,7 +190,11 @@ export const CreateComment = (props: any) => {
 		} else {
 			setReplyCommentId(data.commentDetailsId);
 		}
-		setReplyUser(data);
+		if (data.employeeId === loggedInUserDetail.employeeId) {
+			setReplyUser(null);
+		} else {
+			setReplyUser(data);
+		}
 	};
 
 	const likeCommentList = async (item: any, like: any) => {
@@ -431,8 +435,13 @@ export const CreateComment = (props: any) => {
 										handleClick={() => {
 											setShowReplyBox(true);
 											setReplyCommentId(commentsData.commentDetailsId);
-											setReplyUser(commentsData);
-											
+
+											if (commentsData.employeeId === loggedInUserDetail.employeeId) {
+												setReplyUser(null);
+											} else {
+												setReplyUser(commentsData);
+											}
+
 											const selectedEl = document.getElementById(`create-reply-box`);
 											if (selectedEl) {
 												selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
