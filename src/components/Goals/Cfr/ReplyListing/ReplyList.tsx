@@ -286,6 +286,7 @@ export const ReplyList = (props: any) => {
 																replyPageIndex={pagingInfo.pageIndex}
 																getSourceId={getSourceId}
 																replyData={editedConversation}
+																setEditedConversation={setEditedConversation}
 															/>{' '}
 														</>
 													) : (
@@ -499,7 +500,7 @@ export const ReplyList = (props: any) => {
 					</>
 				}
 			></PopperMenu>
-			{editCommentId === 0 && !apiLoading && (
+			{!editedConversation?.conversationId && !apiLoading && (
 				<>
 					<Box className='cfr-reply-list-info'>
 						<Box className='cfr-reply-list-content'>
@@ -527,6 +528,7 @@ export const ReplyList = (props: any) => {
 									updateCount={updateCount}
 									replyPageIndex={pagingInfo.pageIndex}
 									getSourceId={getSourceId}
+									setEditedConversation={setEditedConversation}
 								/>
 							</Box>
 						</Box>
