@@ -15,7 +15,16 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
 
 export const ReplyList = (props: any) => {
-	const { commentsData, updateCount, showReplyBox, setShowReplyBox, setReplyHighlight, replyHighlight } = props;
+	const {
+		commentsData,
+		updateCount,
+		showReplyBox,
+		setShowReplyBox,
+		setReplyHighlight,
+		replyHighlight,
+		replyUser,
+		setReplyUser,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -26,7 +35,6 @@ export const ReplyList = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [replyListData, setReplyListData] = useState<any[]>([]);
-	const [replyUser, setReplyUser] = useState<any>(commentsData);
 	const [likedId, setLikedId] = useState<number>(0);
 
 	const [pagingInfo, setPagingInfo] = useState<any>({
@@ -56,7 +64,7 @@ export const ReplyList = (props: any) => {
 		}
 	}, []);
 
-	const getReplies = async (pageIndex = 1, pageSize = 5) => {
+	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false) => {
 		setEditEditId(0);
 		setApiLoading(true);
 		const response: any = await dispatch(
@@ -93,7 +101,27 @@ export const ReplyList = (props: any) => {
 			setApiLoading(false);
 			if (showReplyBox) {
 				scrollTo('create-reply-box');
+<<<<<<< HEAD
 				//setShowReplyBox(false);
+=======
+				setShowReplyBox(false);
+			} else if (scrollToEnd) {
+				let responseIndex = response.data.entity.commentDetailResponses.length - 1;
+				if (
+					responseIndex >= 0 &&
+					response?.data?.entity?.commentDetailResponses &&
+					response.data.entity.commentDetailResponses[responseIndex]
+				) {
+					setTimeout(() => {
+						const selectedEl = document.getElementById(
+							`${'commentPost-' + response.data.entity.commentDetailResponses[responseIndex].commentDetailsId}`
+						);
+						if (selectedEl) {
+							selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+						}
+					}, 500);
+				}
+>>>>>>> 00fbc0dde53550627a661acdb526dd4fe4e879a0
 			}
 
 			setTimeout(() => {
@@ -368,6 +396,7 @@ export const ReplyList = (props: any) => {
 											setShowReplyBox(true);
 											if (replyData.employeeId === loggedInUserDetail.employeeId) {
 												setReplyUser(null);
+												scrollTo('create-reply-box');
 											} else {
 												setReplyUser(replyData);
 												scrollTo('create-reply-box');

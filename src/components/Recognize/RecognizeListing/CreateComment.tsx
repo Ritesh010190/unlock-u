@@ -48,6 +48,7 @@ export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
+	const [replyUser, setReplyUser] = useState<any>({});
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [postText, setPostText] = React.useState<any>('');
@@ -205,6 +206,7 @@ export const CreateComment = (props: any) => {
 			setReplyCommentId(data.commentDetailsId);
 		}
 		setShowReplyBox(showReplyBox);
+		setReplyUser(data);
 	};
 
 	const likeCommentList = async (item: any, like: any) => {
@@ -449,6 +451,12 @@ export const CreateComment = (props: any) => {
 										handleClick={() => {
 											setShowReplyBox(true);
 											setReplyCommentId(commentsData.commentDetailsId);
+											setReplyUser(commentsData);
+											
+											const selectedEl = document.getElementById(`create-reply-box`);
+											if (selectedEl) {
+												selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+											}
 										}}
 									/>
 								</Box>
@@ -600,6 +608,8 @@ export const CreateComment = (props: any) => {
 										setShowReplyBox={setShowReplyBox}
 										replyHighlight={replyHighlight}
 										setReplyHighlight={setReplyHighlight}
+										setReplyUser={setReplyUser}
+										replyUser={replyUser}
 									/>
 								) : (
 									<></>
