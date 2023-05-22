@@ -30,12 +30,12 @@ export default function PrivacyPolicy() {
 						We may collect personal identification information from Users in a variety of ways, including, but not
 						limited to, when Users visit our site, subscribe to the newsletter, fill out a form, and in connection with
 						other activities, services, features or resources we make available on our Site. Users may be asked for, as
-						appropriate, name, email address, mailing address, phone number. Users may, however, visit our Site
+						appropriate, name, email address, mailing address. We store the data for the duration of the contract term
+						and subsequently, if applicable, for the duration of statutory retention periods. We will delete your
+						account if you wish to do so after cancelling your subscription. Users may, however, visit our Site
 						anonymously. We will collect personal identification information from Users only if they voluntarily submit
-						such information to us. We will collect payment information necessary to complete transactions, including
-						your credit card information, and billing information. Users can always refuse to supply personally
-						identification information, except that it may prevent them from engaging in certain Site related
-						activities.
+						such information to us. Users can always refuse to supply personally identification information, except that
+						it may prevent them from engaging in certain Site related activities.
 					</Typography>
 					<Typography variant='h3'>Non-personal identification information</Typography>
 					<Typography>
@@ -169,7 +169,7 @@ export default function PrivacyPolicy() {
 						that we may be required to keep such information and not delete it (or to keep this information for a
 						certain time, in which case we will comply with your deletion request only after we have fulfilled such
 						requirements). When we delete any information, it will be deleted from the active database, but may remain
-						in our archives or backups. We may also retain your information for fraud prevention or similar purposes.
+						in our archives or backups and we will maintain your email address in our database for our future reference.
 					</Typography>
 					<Typography variant='h3'>Web Browser Controls</Typography>
 					<Typography>
