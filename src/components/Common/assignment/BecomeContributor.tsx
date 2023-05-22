@@ -46,7 +46,6 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		startValue: selectedContributorDetails?.isGroupTarget ? selectedContributorDetails.startValue || 0 : 0,
 		targetValue: selectedContributorDetails?.isGroupTarget ? selectedContributorDetails.targetValue || 0 : 0,
 		isGroupTarget: selectedContributorDetails?.isGroupTarget || false,
-		isGroupTargetOn: selectedContributorDetails?.isGroupTargetOn || false,
 	});
 	const [parentData, setParentData] = useState<any>({});
 	const loggedInUserDetail = getUserDetails();

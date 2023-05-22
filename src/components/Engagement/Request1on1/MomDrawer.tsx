@@ -30,7 +30,7 @@ import noRecordImg from '../../../images/no-found-notes.svg';
 import { useSnackbar } from 'notistack';
 
 export const MomDrawer = (props: any) => {
-	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList } = props;
+	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,6 +52,7 @@ export const MomDrawer = (props: any) => {
 		if (selectedDateRange) {
 			getAllMomDetailsAPICall();
 			setSearchText('');
+			setHeaderDetails(selectedDateRange);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);

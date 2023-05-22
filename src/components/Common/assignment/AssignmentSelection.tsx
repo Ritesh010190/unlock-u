@@ -102,7 +102,13 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			setContributors(contributorData);
 			setResetTeamsListingData(false);
 		}
-		updateData({ currentGoalId, contributors: contributorData, selectedTeams, isGroupTarget: isGroupTargetChanged });
+
+		updateData({
+			currentGoalId,
+			contributors: contributorData,
+			selectedTeams,
+			isGroupTarget: isGroupTargetChanged,
+		});
 	}, [currentGoalId, contributors, selectedTeams, isGroupTargetChanged]);
 
 	const getUserTeams = async () => {

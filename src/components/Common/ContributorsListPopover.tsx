@@ -333,13 +333,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					{krObj?.isGroupTargetOn && (
+					{krObj?.isGroupTarget && (
 						<Box className='group-target-details'>
 							<Box className='group-target-info'>
 								<Typography variant='h6'>
 									<GroupTargetIcon />
 									{`${t('groupTargetLabel')} ${
-										krObj?.isGroupTargetOn ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
+										krObj?.isGroupTarget ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
 									}`}
 								</Typography>
 								{/* <FormControlLabel
@@ -359,7 +359,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									<Typography variant='h6'>{`${t('contributorsText')}`}</Typography>
 								</Box>
 							</Box>
-							{krObj?.isGroupTargetOn ? null : (
+							{krObj?.isGroupTarget ? null : (
 								<Box className='col-2'>
 									<Box className='contributor-label'>
 										<Typography variant='h6'>{t('startTargetHyphen')}</Typography>
@@ -368,10 +368,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							)}
 							<Box className='col-3'>
 								<Box className='contributor-label'>
-									{krObj?.isGroupTargetOn ? (
+									{krObj?.isGroupTarget ? (
 										<Typography variant='h6'>
 											{t('progress')} {t('groupLabel')}
-											{` ${krObj?.myScore || ''}`}
+											{` ${krObj?.myScore || krObj?.score || ''}`}
 										</Typography>
 									) : (
 										<Typography variant='h6'>
@@ -510,7 +510,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											)}
 										</Box>
 									</Box>
-									{props.showTarget && !krObj?.isGroupTargetOn && (
+									{props.showTarget && !krObj?.isGroupTarget && (
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
 												{getTargetValueFormated(
@@ -527,7 +527,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 									)}
-									{!krObj?.isGroupTargetOn &&
+									{!krObj?.isGroupTarget &&
 										(props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											<Box className='contributordetails-right'>
 												<Typography variant='h6'>{t('notSubmitted')}</Typography>
@@ -700,7 +700,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Box>
 													)}
 												</Box>
-												{props.showTarget && !krObj?.isGroupTargetOn && (
+												{props.showTarget && !krObj?.isGroupTarget && (
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
 															{getTargetValueFormated(item?.startValue, item?.metricId, item?.currencyId)}
@@ -709,7 +709,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												)}
-												{!krObj?.isGroupTargetOn &&
+												{!krObj?.isGroupTarget &&
 													(props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 														<Box className='contributordetails-right'>
 															<Typography variant='h6'>{t('notSubmitted')}</Typography>
