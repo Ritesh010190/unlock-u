@@ -82,6 +82,8 @@ export const CreateReply = (props: any) => {
 					data.assignedFiles.push({
 						fileName: value.fileName,
 						filePath: value.filePath,
+						storageFileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
+
 					});
 				}
 			});
@@ -152,6 +154,7 @@ export const CreateReply = (props: any) => {
 								removedPlugins={enableTaggingWithImage}
 								uploadImage={true}
 								globalSearchAPIWithTeam={searchCustomEmployee}
+								showEmoticons={true}
 							/>
 						</Box>
 					</Box>

@@ -485,7 +485,7 @@ export const ReplyList = (props: any) => {
 								<EditIcon />
 							</ListItemAvatar>
 
-							<ListItemText primary={t('editCommentLabel')} />
+							<ListItemText primary={t('editLabel')} />
 						</ListItem>
 						<ListItem
 							onClick={() => {
@@ -562,7 +562,7 @@ export const ReplyList = (props: any) => {
 			{openDeleteDialog && (
 				<AlertDialog
 					module='information'
-					message={t('deleteConversationPrompt')}
+					message={t('deleteConversationReply')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
 				/>
