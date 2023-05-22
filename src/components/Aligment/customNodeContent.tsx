@@ -382,7 +382,7 @@ const CustomNodeContent = (props: any) => {
 						</Box>
 						{props.data.type !== 3 && props.data.type !== 4 && (
 							<Box className='alignment-card-progress'>
-								<ProgressBar score={props.data.score} t={t} />
+								<ProgressBar score={props.data.score} dueDate={props.data.dueDate} t={t} />
 							</Box>
 						)}
 					</Box>

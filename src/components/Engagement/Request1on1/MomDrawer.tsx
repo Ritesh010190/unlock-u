@@ -30,7 +30,7 @@ import noRecordImg from '../../../images/no-found-notes.svg';
 import { useSnackbar } from 'notistack';
 
 export const MomDrawer = (props: any) => {
-	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList } = props;
+	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,6 +52,7 @@ export const MomDrawer = (props: any) => {
 		if (selectedDateRange) {
 			getAllMomDetailsAPICall();
 			setSearchText('');
+			setHeaderDetails(selectedDateRange);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
@@ -179,8 +180,16 @@ export const MomDrawer = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const handleCopyToClipBoard = (e: any, record: any, type: string) => {
+	const handleCopyToClipBoard = (e: any, record: any, type: string, id: string) => {
 		navigator.clipboard.writeText(record || '');
+
+		const documentEle: any = document.getElementById(id);
+		if (documentEle && documentEle?.style?.display) {
+			documentEle.style.display = '';
+			setTimeout(() => {
+				documentEle.style.display = 'none';
+			}, 5000);
+		}
 	};
 	const handleTaskCopyClick = (e: any, record: any, type: string) => {
 		try {
@@ -226,7 +235,7 @@ export const MomDrawer = (props: any) => {
 			console.error(error);
 		}
 	};
-	const RenderSelfDetails = ({ record, type }: any) => {
+	const RenderSelfDetails = ({ record, type, indexVal }: any) => {
 		let publicNotes = '';
 		let privateNotes = '';
 		const {
@@ -294,9 +303,11 @@ export const MomDrawer = (props: any) => {
 						</Box>
 						{publicNotes ? (
 							<Box className='user-copy-btn'>
-								{/* <Typography variant='h6'>{t('copiedText')}</Typography> */}
+								<Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
+									{t('copiedText')}
+								</Typography>
 								<OKRButton
-									handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
+									handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type, `${type}_${indexVal}_publish`)}
 									className={'btn-link-type1'}
 									title={t('copyNotesClipboard')}
 									//text={t('copyClipboard')}
@@ -331,9 +342,13 @@ export const MomDrawer = (props: any) => {
 							<Typography variant='h6'>Private Notes</Typography>
 							{privateNotes ? (
 								<Box className='user-copy-btn'>
-									{/* <Typography variant='h6'>{t('copiedText')}</Typography> */}
+									<Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
+										{t('copiedText')}
+									</Typography>
 									<OKRButton
-										handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
+										handleClick={(e: any) =>
+											handleCopyToClipBoard(e, privateNotes, type, `${type}_${indexVal}_private`)
+										}
 										className={'btn-link-type1'}
 										title={t('copyNotesClipboard')}
 										//text={t('copyClipboard')}
@@ -457,11 +472,12 @@ export const MomDrawer = (props: any) => {
 					myDetails={otherDetails}
 					myNotes={otherNotes}
 					myTasks={otherTasks}
+					indexVal={indexVal}
 				/>
 			</>
 		);
 	};
-	const RenderOthersDetail = ({ record, type, myDetails, myNotes, myTasks }: any) => {
+	const RenderOthersDetail = ({ record, type, myDetails, myNotes, myTasks, indexVal }: any) => {
 		let publicNotes = '';
 		let privateNotes = '';
 
@@ -493,9 +509,11 @@ export const MomDrawer = (props: any) => {
 					</Box>
 					{publicNotes ? (
 						<Box className='user-copy-btn'>
-							{/* <Typography variant='h6'>{t('copiedText')}</Typography> */}
+							<Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_public`}>
+								{t('copiedText')}
+							</Typography>
 							<OKRButton
-								handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type)}
+								handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type, `${type}_${indexVal}_public`)}
 								className={'btn-link-type1'}
 								title={t('copyNotesClipboard')}
 								//text={t('copyClipboard')}
@@ -768,7 +786,7 @@ export const MomDrawer = (props: any) => {
 										)}
 									</Box>
 									{/* tile repeat start */}
-									{momDetails?.map((item: any) => {
+									{momDetails?.map((item: any, index: number) => {
 										return (
 											<Box className='mom-meeting-list-row'>
 												<Box
@@ -795,7 +813,7 @@ export const MomDrawer = (props: any) => {
 													className='mom-meeting-list-content'
 													in={expandedList.indexOf(item?.oneToOneDetailId) !== -1}
 												>
-													<RenderSelfDetails record={item} type={'Self'} />
+													<RenderSelfDetails record={item} type={'Self'} indexVal={index} />
 												</Collapse>
 											</Box>
 										);

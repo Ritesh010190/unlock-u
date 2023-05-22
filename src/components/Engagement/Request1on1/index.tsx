@@ -68,6 +68,7 @@ import moment from 'moment';
 import { isOneOnOneRefresh } from '../../../action/signalR';
 import { MomDrawer } from './MomDrawer';
 import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { getMonthDateYear } from '../../../config/utils';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged, tabSelected } = props;
@@ -131,6 +132,7 @@ export const Request1on1 = (props: any) => {
 	const [noShowAddIcon, setNoShowAddIcon] = useState<boolean>(false);
 	const [activeTabBox, setActiveTabBox] = useState<string>('all');
 	const [copiedTaskList, setCopiedTaskList] = useState<any>([]);
+	const [momHeaderTitle, setMomHeaderTitle] = useState<string>('');
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
@@ -1250,6 +1252,15 @@ export const Request1on1 = (props: any) => {
 		setMomDrawer(false);
 		setCopiedTaskList([]);
 	};
+	const setHeaderDetails = (selectedDateValue: any) => {
+		const startDate = selectedDateValue?.start?._d || new Date();
+		const endDate = selectedDateValue?.end?._d || new Date();
+		if (startDate && endDate) {
+			const headerTitle = `(${getMonthDateYear(startDate)} - ${getMonthDateYear(endDate)})`;
+
+			setMomHeaderTitle(headerTitle);
+		}
+	};
 
 	return (
 		<>
@@ -1690,7 +1701,12 @@ export const Request1on1 = (props: any) => {
 					open={momDrawer}
 					drawerClassName={`main-drawer-panel main-drawer-no-footer`}
 					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('Minutes of Meetings')}
+					headerTitle={
+						<>
+							{t('Minutes of Meetings')}
+							<span className='import-okr-count'>{momHeaderTitle || ''}</span>
+						</>
+					}
 					loader={loader}
 					children={
 						<Box className='drawer-inner-content'>
@@ -1701,6 +1717,7 @@ export const Request1on1 = (props: any) => {
 								currentMeetingDetails={openLaunchForm && openLaunchForm?.open ? openLaunchForm?.details || null : null}
 								copiedTaskList={copiedTaskList}
 								setCopiedTaskList={setCopiedTaskList}
+								setHeaderDetails={setHeaderDetails}
 							/>
 						</Box>
 					}

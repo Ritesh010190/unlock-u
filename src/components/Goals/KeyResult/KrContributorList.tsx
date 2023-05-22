@@ -57,19 +57,29 @@ export const KrContributorList: React.FC<any> = (props) => {
 		setUpdatedContributorList,
 		targetValue,
 		krStartValue,
-		updateGroupTargetValue = () => {},
+		updateGroupTargetValue,
 	} = props;
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [filteredConList, setFilteredConList] = useState<any[]>([]);
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>(null);
 	const [selectedCurrencyData, setSelectedCurrencyData] = useState<any>([]);
 	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
-		selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTargetOn || false
+		selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTarget || false
 	);
 
 	useEffect(() => {
 		if (selectedMetricDetail?.metricId !== Enums.ONE) {
-			setIsGroupTarget(selectedMetricDetail?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTargetOn || false);
+			setIsGroupTarget(
+				selectedMetricDetail?.metricId === Enums.ONE
+					? false
+					: keyAttribute?.id?.includes('-')
+					? keyAttribute?.isGroupTarget
+					: keyAttribute?.isGroupTarget || false
+			);
 		} else {
 			setIsGroupTarget(false);
 		}
@@ -83,7 +93,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 	useEffect(() => {
 		// setFilteredConList(updatedContributorList);
 		if (updatedContributorList && updatedContributorList.length > 0) {
-			const isGroup = selectedMetricDetail?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false;
+			const isGroup =
+				selectedMetricDetail?.metricId === Enums.ONE
+					? false
+					: keyAttribute?.id?.includes('-')
+					? keyAttribute?.isGroupTarget
+					: keyAttribute?.isGroupTarget || false;
 			const updatedContributorListData = updatedContributorList?.map((item: any) => {
 				if (isGroup) {
 					item.targetValue = targetValue;
@@ -219,7 +234,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 		<Box className='drawer-inner-content'>
 			<Box className='drawer-content-subpanel okr-drawer-form-area'>
 				<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
-					{selectedMetricDetail?.metricId !== Enums.ONE ? (
+					{selectedMetricDetail?.metricId === Enums.ONE ? (
+						<></>
+					) : (keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
+					  (keyAttribute?.importedId === Enums.ZERO && !keyAttribute?.id?.includes('-') && keyAttribute?.goalKeyId) ? (
 						<Box className='group-target-switch'>
 							<FormControlLabel
 								control={
@@ -241,7 +259,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 						{/* <Typography variant='h5' className='under-assigned'>
 							{t('underAssigned')}
 						</Typography> */}
-						{keyAttribute?.keyValueDeviation > 0 && (
+						{!isGroupTarget && keyAttribute?.keyValueDeviation > 0 && (
 							<Typography variant='h5' className='over-assigned'>
 								{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
 							</Typography>
@@ -545,7 +563,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																id={`kr-contributor-delete-${item.employeeId}`}
 																disabled={false}
 																icon={<DeleteIcon />}
-																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete', isGroupTarget)}
 																title={
 																	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
 																}

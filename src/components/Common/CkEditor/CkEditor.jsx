@@ -166,7 +166,7 @@ export default class CkEditor extends React.Component {
 						}}
 						onReady={(a) => {
 							a?.setData && this.props.value && a.setData(this.props.value);
-						}}
+						}} 
 						data={this.props.value}
 						config={{
 							...this.state.extraConfig,
