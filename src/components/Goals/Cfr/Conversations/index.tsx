@@ -70,6 +70,7 @@ export const Conversations: React.FC<any> = (props) => {
 	let userDetail = getUserDetails();
 	const [replyHighlight, setReplyHighlight] = useState(false);
 	const [replyUser, setReplyUser] = useState<any>(null);
+	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 
 	React.useEffect(() => {
 		setListPending(true);
@@ -317,6 +318,7 @@ export const Conversations: React.FC<any> = (props) => {
 	};
 
 	const likeConversationClicked = async (conversation: any) => {
+		setLikeAnimation(conversation.conversationId);
 		let payload = {
 			conversationId: conversation.conversationId,
 			employeeId: loggedInUserDetail.employeeId,
@@ -568,19 +570,20 @@ export const Conversations: React.FC<any> = (props) => {
 															) : (
 																<Box className='like-filled-btn'>
 																	<OKRButton
-																		className={`like-border-btn`}
-																		//{`${likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''}`}
+																		className={`like-border-btn ${
+																			likeAnimation === item.conversationId ? 'btn-anim' : ''
+																		}`}
 																		icon={
 																			<>
-																				{/* {likeAnimation === recognizeData.recognitionId && ( */}
-																				<AnimatedIcon
-																					className='like-animation-img'
-																					width='60'
-																					type='image/svg+xml'
-																					alt='No user'
-																					imagePath={LikeImg}
-																				/>
-																				{/* )} */}
+																				{likeAnimation === item.conversationId && (
+																					<AnimatedIcon
+																						className='like-animation-img'
+																						width='60'
+																						type='image/svg+xml'
+																						alt='No user'
+																						imagePath={LikeImg}
+																					/>
+																				)}
 																				<LikeFilledIcon />
 																			</>
 																		}
