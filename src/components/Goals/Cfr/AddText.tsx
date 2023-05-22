@@ -141,8 +141,8 @@ export const AddText: React.FC<any> = (props) => {
 								uploadType={"1"}
 								imageList={imageList}
 								uploadCase={uploadCase}
-								removedPlugins ={enableTaggingWithImage}
 								uploadImage={true}
+								showEmoticons={true}
 							/>
 						</Box>
 					</Box>
