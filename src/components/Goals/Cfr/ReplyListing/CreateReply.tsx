@@ -53,7 +53,7 @@ export const CreateReply = (props: any) => {
 			let data: any = {
 				description: postText,
 				goalTypeId: 3,
-				//conversationId: props.replyData?.conversationId ? props.replyData?.conversationId : 0,
+				conversationId: props.replyData?.conversationId ? props.replyData?.conversationId : 0,
 				goalId: props.conversationId,
 				assignedFiles: [],
 				employeeTags: [],
