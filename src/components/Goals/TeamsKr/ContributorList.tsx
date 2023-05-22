@@ -85,13 +85,21 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const [saveClicked, setSaveClicked] = useState<boolean>(false);
 	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
-		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTargetOn || false
+		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTargetOn || false
 	);
 
 	useEffect(() => {
 		if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
 			setIsGroupTarget(
-				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTargetOn || false
+				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
+					? false
+					: keyAttribute?.id?.includes('-')
+					? keyAttribute?.isGroupTarget
+					: keyAttribute?.isGroupTargetOn || false
 			);
 		} else {
 			setIsGroupTarget(false);
@@ -100,7 +108,11 @@ export const ContributorList: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			const isGroup =
-				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false;
+				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
+					? false
+					: keyAttribute?.id?.includes('-')
+					? keyAttribute?.isGroupTarget
+					: keyAttribute?.isGroupTargetOn || false;
 			const updatedContributorList = contributorList?.map((item: any) => {
 				if (isGroup) {
 					item.targetValue = targetValue;
@@ -445,7 +457,13 @@ export const ContributorList: React.FC<any> = (props) => {
 							<Box className='drawer-inner-content'>
 								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
-										{selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE ? (
+										{selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE ? (
+											<></>
+										) : (keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
+										  (keyAttribute?.importedId === Enums.ZERO &&
+												!keyAttribute?.id?.includes('-') &&
+												keyAttribute?.goalKeyId) ||
+										  !isGroupTarget ? (
 											<Box className='group-target-switch'>
 												<FormControlLabel
 													control={
