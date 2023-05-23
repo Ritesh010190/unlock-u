@@ -176,6 +176,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleSaveLaunchEditRequestClick = (event: any) => {
 		if (!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink))) {
 			handleSaveLaunchEditRequestAPICall(event, formDetails);
+			setCopiedTaskList([]);
 		} else {
 			setOneToOneMeetingLinkError({
 				error: true,

@@ -136,6 +136,7 @@ export const Request1on1 = (props: any) => {
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+	const ref3 = useRef<any>(null);
 
 	const [momDrawer, setMomDrawer] = useState<boolean>(false);
 
@@ -195,27 +196,31 @@ export const Request1on1 = (props: any) => {
 	};
 
 	const handleClickOutside = (event: any) => {
-		if (
-			ref.current &&
-			// (ref1.current?.contains(event.target) ||
-			// !ref2.current?.contains(event.target) ||
-			(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
-			checkUnSavePopUpVisible(event) &&
-			isLaunchFormEdited
-		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
-				event.preventDefault();
-				event.stopPropagation();
-				setModalProps({
-					open: true,
-					type: 'unSaveChange',
-					message: t('unSavedItemAlert'),
-					details: null,
-					event: event,
-				});
-			}
+		if (ref3?.current?.contains(event?.target)) {
+			//
 		} else {
+			if (
+				ref.current &&
+				// (ref1.current?.contains(event.target) ||
+				// !ref2.current?.contains(event.target) ||
+				(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
+				checkUnSavePopUpVisible(event) &&
+				isLaunchFormEdited
+			) {
+				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+					event.preventDefault();
+					event.stopPropagation();
+					setModalProps({
+						open: true,
+						type: 'unSaveChange',
+						message: t('unSavedItemAlert'),
+						details: null,
+						event: event,
+					});
+				}
+			} else {
+			}
 		}
 	};
 
@@ -471,7 +476,7 @@ export const Request1on1 = (props: any) => {
 			} else {
 				setFormData(staticData);
 				setLoader(false);
-				console.log('No RequestType Found');
+				console.error('No RequestType Found');
 			}
 		}
 	};
@@ -548,7 +553,7 @@ export const Request1on1 = (props: any) => {
 			setRequestOneOnOneDrawer({ open: false, type: '' });
 			setFormData(staticData);
 			setLoader(false);
-			console.log('No RequestType Found');
+			console.error('No RequestType Found');
 		}
 	};
 
@@ -584,6 +589,7 @@ export const Request1on1 = (props: any) => {
 			});
 		} else {
 			getOneOnOneListOnBackClick();
+			setCopiedTaskList([]);
 			setOpenLaunchForm({ open: false, type: '', details: null });
 			setIsLaunchFormEdited(false);
 
@@ -769,6 +775,7 @@ export const Request1on1 = (props: any) => {
 
 				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: null });
+				setCopiedTaskList([]);
 				// setIsLaunchFormEdited(false);
 				await setIsLaunchFormEdited(false);
 				const { target } = modalProps?.event || {};
@@ -852,7 +859,13 @@ export const Request1on1 = (props: any) => {
 			const { myTasks } = requestPayload?.tasksDetails;
 			if (myTasks && myTasks.length) {
 				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
+				const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
 				if (isDueDateRec && !isDueDateRec?.dueDate) {
+					const eleId = `due_date_Copy_Error_${isDueDateRec?.taskId}_${errorTaskIndex}`;
+					const documentEle = document.getElementById(eleId);
+					if (documentEle) {
+						documentEle.style.display = '';
+					}
 					setLoader(false);
 					moveScrollToBox('my_task_list');
 					return;
@@ -1250,7 +1263,17 @@ export const Request1on1 = (props: any) => {
 	const handleMomDrawerClose = (event: any, type: string) => {
 		event.preventDefault();
 		setMomDrawer(false);
-		setCopiedTaskList([]);
+		let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
+		updatedCopiedTaskList = updatedCopiedTaskList.map((rec: any) => {
+			const data = { ...rec };
+			data.isNewItem = true;
+			delete data.recentAdded;
+			delete data.recentTaskId;
+
+			return data;
+		});
+
+		setCopiedTaskList([...updatedCopiedTaskList]);
 	};
 	const setHeaderDetails = (selectedDateValue: any) => {
 		const startDate = selectedDateValue?.start?._d || new Date();
@@ -1361,15 +1384,19 @@ export const Request1on1 = (props: any) => {
 						</>
 					)}
 					<Box className='request-sub-head-right'>
-						{openLaunchForm && openLaunchForm?.open ? (
-							<Tooltip arrow title={t('momBtnTooltip')} classes={{ popper: 'tooltip-layout4' }}>
-								<Typography className={'btn-circle-white mom-btn'} onClick={handleClickMom} component={'span'}>
-									<MOMIcon />
-								</Typography>
-							</Tooltip>
-						) : (
-							<></>
-						)}
+						<div ref={ref3}>
+							{openLaunchForm && openLaunchForm?.open ? (
+								<>
+									<Tooltip arrow title={t('momBtnTooltip')} classes={{ popper: 'tooltip-layout4' }}>
+										<Typography className={'btn-circle-white mom-btn'} onClick={handleClickMom} component={'span'}>
+											<MOMIcon />
+										</Typography>
+									</Tooltip>
+								</>
+							) : (
+								<></>
+							)}
+						</div>
 						<div ref={ref1}>
 							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
 								<OKRButton
