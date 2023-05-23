@@ -446,7 +446,7 @@ export const MomDrawer = (props: any) => {
 					) : (
 						<Box className='participants-task-section'>
 							<Box className='task-count-head'>
-								<Typography variant='h6'>{'Task(s)'}</Typography>
+								<Typography variant='h6'>{'Tasks'}</Typography>
 							</Box>
 							<Box className='participants-no-data'>
 								<Box className='no-task-img'>
@@ -644,7 +644,7 @@ export const MomDrawer = (props: any) => {
 				) : (
 					<Box className='participants-task-section'>
 						<Box className='task-count-head'>
-							<Typography variant='h6'>{'Task(s)'}</Typography>
+							<Typography variant='h6'>{'Tasks'}</Typography>
 						</Box>
 						<Box className='participants-no-data'>
 							<Box className='no-task-img'>
