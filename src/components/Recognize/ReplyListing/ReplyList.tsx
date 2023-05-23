@@ -101,9 +101,6 @@ export const ReplyList = (props: any) => {
 			setApiLoading(false);
 			if (showReplyBox) {
 				scrollTo('create-reply-box');
-<<<<<<< HEAD
-				//setShowReplyBox(false);
-=======
 				setShowReplyBox(false);
 			} else if (scrollToEnd) {
 				let responseIndex = response.data.entity.commentDetailResponses.length - 1;
@@ -121,7 +118,6 @@ export const ReplyList = (props: any) => {
 						}
 					}, 500);
 				}
->>>>>>> 00fbc0dde53550627a661acdb526dd4fe4e879a0
 			}
 
 			setTimeout(() => {
