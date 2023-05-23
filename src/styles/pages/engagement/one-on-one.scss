@@ -1212,7 +1212,7 @@
 			}
 			.meeting-participant-info {
 				padding-top: 30px;
-				padding-bottom: 20px;
+				padding-bottom: 30px;
 				border-bottom: 1.4px solid $color-border-tile;
 				&:last-child {
 					border-bottom: 0px;
@@ -1223,9 +1223,9 @@
 					@include align-items(center);
 					margin-bottom: 10px;
 					.owner-chip {
-						background: rgba($color-white, 0.5);
+						background: $color-bg-tag;
 						@include border-radius(100px);
-						color: $color-secondary1 !important;
+						color: $color-threshold !important;
 						text-transform: uppercase;
 						margin: 0 10px 0 5px;
 					}
@@ -1282,8 +1282,12 @@
 						.task-title {
 							@include flex;
 							@include align-items(flex-start);
+							.MuiCheckbox-root {
+								padding-top: 4px;
+								padding-bottom: 0;
+							}
 							.MuiTypography-subtitle1 {
-								padding-top: 6px;
+								padding-top: 0px;
 								font-weight: normal;
 								color: $color-primary2;
 								word-break: break-word;
