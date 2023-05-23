@@ -38,7 +38,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 				props.history.push(HOME);
 				props.updateRoute(HOME);
 			} else {
-				let cycleObj = JSON.parse(getLocalStorageItem('currentCycle') || '{}');
+				let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
 				dispatch(updateCurrentCycleId(cycleObj));
 				props.history.push(HOME);
 				props.updateRoute(HOME);

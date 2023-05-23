@@ -1101,6 +1101,16 @@
 	}
 }
 /*cfr like popup*/
-.conversation-drawer-like.recog-liked-by-dropdown{
-	z-index:9999;
+.conversation-drawer-like.recog-liked-by-dropdown {
+	z-index: 9999;
+}
+.recog-area {
+	.recog-post-editor-box {
+		width: calc(100% + 3px);
+		.editor-pane {
+			//max-width: calc(100% - 43px);
+			margin-right: -3px;
+			width: 100%;
+		}
+	}
 }

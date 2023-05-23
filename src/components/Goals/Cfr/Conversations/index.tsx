@@ -95,14 +95,19 @@ export const Conversations: React.FC<any> = (props) => {
 				let conversationHighlight: any = getLocalStorageItem('conversationHighlight');
 				if (Boolean(conversationHighlight)) {
 					conversationHighlight = JSON.parse(conversationHighlight);
-					if (conversationHighlight.conversationId > 0) {
+					if (conversationHighlight.conversationsReplyId > 0) {
+						setReplyHighlight(true);
+						setConversationReplyId(conversationHighlight.conversationId)
+					} else if (conversationHighlight.conversationId > 0) {
 						setSavedId(conversationHighlight.conversationId);
+						setTimeout(() => {
+							setSavedId(0);
+							removeLocalStorageItem('conversationHighlight');
+						}, 7000);
 					}
 				}
 				setTimeout(() => {
-					setSavedId(0);
 					removeLocalStorageItem('isNoteRedirection');
-					removeLocalStorageItem('conversationHighlight');
 				}, 7000);
 			} else {
 				if (props.conversationList.entityList) {

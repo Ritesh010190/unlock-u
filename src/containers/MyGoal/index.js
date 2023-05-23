@@ -92,7 +92,6 @@ import {
 	resetFeedback,
 	requestOneToOneFeedback,
 	commentFeedback,
-
 } from '../../action/feedback';
 import {
 	requestOneToOnePersonalFeedback,
@@ -104,7 +103,6 @@ import {
 	cancelRequestPersonalFeedback,
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
-
 } from '../../action/personalFeedback';
 import {
 	getOnboarding,
@@ -196,6 +194,7 @@ const mapStateToProps = (state) => {
 		appDrawerInfo: state.signalRReducer.appDrawerInfo,
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		cycleIdDetails: state.commonReducer.cycleIdDetails,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
 		okrImportData: state.okrReducer.okrImportData,
 		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
@@ -203,7 +202,6 @@ const mapStateToProps = (state) => {
 		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
 		myOkrImportData: state.okrReducer.myOkrImportData,
 		myOkrImportDataStatus: state.okrReducer.myOkrImportDataStatus,
-
 	};
 };
 

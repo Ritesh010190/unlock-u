@@ -22,7 +22,7 @@ import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
 import { CreateReply } from './CreateReply';
 import AlertDialog from '../../../Common/Dialog';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import LikeImg from '../../../../images/Like.svg';
 import { ReadMore } from '../ReadMore';
@@ -106,15 +106,15 @@ export const ReplyList = (props: any) => {
 				}
 			}
 
-			//comment highlight
-			let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
-
-			if (Boolean(recognitionCommentHighlight)) {
-				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
-				setSavedId(recognitionCommentHighlight.replyDetailsId);
-				const selectedEl = document.getElementById(`${'commentPost-' + recognitionCommentHighlight.replyDetailsId}`);
-				if (selectedEl) {
-					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+			let conversationHighlight: any = getLocalStorageItem('conversationHighlight');
+			if (Boolean(conversationHighlight)) {
+				conversationHighlight = JSON.parse(conversationHighlight);
+				if (conversationHighlight.conversationsReplyId > 0) {
+					setSavedId(conversationHighlight.conversationsReplyId);
+					const selectedEl = document.getElementById(`${'commentPost-' + conversationHighlight.conversationsReplyId}`);
+					if (selectedEl) {
+						selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+					}
 				}
 			}
 			setApiLoading(false);
@@ -125,6 +125,7 @@ export const ReplyList = (props: any) => {
 
 			setTimeout(() => {
 				setSavedId(0);
+				removeLocalStorageItem('conversationHighlight');
 			}, 7000);
 		} else {
 			setApiLoading(false);
@@ -249,7 +250,7 @@ export const ReplyList = (props: any) => {
 				replyListData.map((item: any) => {
 					return (
 						<>
-							<Box className='cfr-reply-list-info'>
+							<Box className={`cfr-reply-list-info ${savedId === item.conversationId ? 'highlight' : ''}`} id={`${'commentPost-' + item.conversationId}`}>
 								<Box className='cfr-reply-list-content'>
 									{item.imagePath ? (
 										<Avatar className={'user-avtar'} src={item.imagePath} />
