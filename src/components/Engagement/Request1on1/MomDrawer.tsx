@@ -110,7 +110,7 @@ export const MomDrawer = (props: any) => {
 	};
 	const handleSearchChange = (e: any) => {
 		const { value } = e?.target || {};
-		setSearchText(value && value.trim() ? value : '');
+		setSearchText(value && value.trim() ? value.trim() : '');
 	};
 	const clearSearchText = (e: any) => {
 		setSearchText('');
@@ -118,6 +118,8 @@ export const MomDrawer = (props: any) => {
 	};
 	const handleSearchTextOnEnter = (e: any) => {
 		if (e.keyCode === 13 && searchText && searchText.trim() !== '') {
+			getAllMomDetailsAPICall(searchText);
+		} else if (e.keyCode === 13 && searchText.trim() === '') {
 			getAllMomDetailsAPICall(searchText);
 		}
 	};
@@ -198,9 +200,13 @@ export const MomDrawer = (props: any) => {
 				let updatedCopiedTaskList = copiedTaskList && copiedTaskList.length ? [...copiedTaskList] : [];
 				if (updatedCopiedTaskList && updatedCopiedTaskList.length) {
 					if (checked) {
-						setCopiedTaskList([...copiedTaskList, record]);
+						setCopiedTaskList([...copiedTaskList, { ...record, recentAdded: true, recentTaskId: record?.taskId || 0 }]);
 					} else {
-						updatedCopiedTaskList = updatedCopiedTaskList.filter((rec: any) => rec?.taskId !== record?.taskId);
+						const recIndex = updatedCopiedTaskList.findIndex(
+							(rec: any) => rec?.recentTaskId === record?.taskId && rec?.recentAdded
+						);
+
+						updatedCopiedTaskList = updatedCopiedTaskList.filter((rec: any, index: number) => index !== recIndex);
 						setCopiedTaskList([...updatedCopiedTaskList]);
 					}
 				} else {
@@ -229,7 +235,6 @@ export const MomDrawer = (props: any) => {
 								  })
 								: [];
 					});
-				console.log('updatedMomDetails ===>', momDetails);
 			}
 		} catch (error) {
 			console.error(error);
@@ -728,7 +733,7 @@ export const MomDrawer = (props: any) => {
 										className='search-text-field'
 										placeholder={t('searchPeople')}
 										fullWidth
-										value={searchText}
+										// value={searchText}
 										onChange={handleSearchChange}
 										onKeyDown={handleSearchTextOnEnter}
 										InputProps={{

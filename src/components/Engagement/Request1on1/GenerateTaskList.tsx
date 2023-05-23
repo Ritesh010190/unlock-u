@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Avatar, Box, Button, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
-import { BorderCheckboxIcon, CalendarIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { BorderCheckboxIcon, CalendarIcon, CheckedIcon, ErrorIcon } from '../../../config/svg/formElementIcons';
 import { getMonthDateYear, getTime, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
@@ -41,7 +41,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 	return (
 		<Box className={`accomplish-task ${task.isCompleted && task.disabled ? 'edit-mode' : ''}`}>
 			<Box className='one-on-one-task-row'>
-				<Box className={`ans-box`}>
+				<Box className={`ans-box helperText-bottom`}>
 					<Box className={`accomplish-ans-box ${isOther ? 'not-editable' : ''}`}>
 						<Box
 							className={`accomplish-task-box ${
@@ -103,7 +103,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 						</Box>
 
 						<Box className={`set-timeline-area ${task.isCompleted || isOther ? 'no-cal-icon' : ''}`}>
-							<Box className='calender-date'>
+							<Box className={`calender-date ${task?.isError ? 'eng-calender-date-error' : ''}`}>
 								<Box className='timeline-field'>
 									<Box className={`calendar-btn ${task?.isError ? 'show-red' : ''}`}>
 										{isOther || task.disabled || task.isCompleted ? (
@@ -138,6 +138,15 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 												isDatePickerDisable={false}
 											/>
 										)}
+										{task?.isError ? (
+											<Typography
+												id={`due_date_Copy_Error_${task?.taskId}_${taskIndex}`}
+												style={{ display: 'none' }}
+												className='error-field'
+											>
+												<ErrorIcon /> Please select a due date
+											</Typography>
+										) : null}
 									</Box>
 								</Box>
 							</Box>

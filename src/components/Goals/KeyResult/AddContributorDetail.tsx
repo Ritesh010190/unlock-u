@@ -209,8 +209,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				assignmentTypeId: Enums.TWO,
 				historyStartValue: krContributorDetail.historyStartValue || krContributorDetail.startValue,
 				historyTargetValue: krContributorDetail.historyTargetValue || krContributorDetail.targetValue,
-				startValue: 0,
-				targetValue: 0,
+				startValue: krContributorDetail?.isGroupTarget ? krContributorDetail.startValue : 0,
+				targetValue: krContributorDetail?.isGroupTarget ? krContributorDetail.targetValue : 0,
 			});
 			setIsWithParentObjective(true);
 		}
