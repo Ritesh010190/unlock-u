@@ -23,7 +23,7 @@ export const ReplyList = (props: any) => {
 		setReplyHighlight,
 		replyHighlight,
 		replyUser,
-		setReplyUser,
+		setPrefilledUser,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -99,10 +99,7 @@ export const ReplyList = (props: any) => {
 				}
 			}
 			setApiLoading(false);
-			if (showReplyBox) {
-				scrollTo('create-reply-box');
-				setShowReplyBox(false);
-			} else if (scrollToEnd) {
+			if (scrollToEnd) {
 				let responseIndex = response.data.entity.commentDetailResponses.length - 1;
 				if (
 					responseIndex >= 0 &&
@@ -118,6 +115,8 @@ export const ReplyList = (props: any) => {
 						}
 					}, 500);
 				}
+			} else if (showReplyBox) {
+				scrollTo('create-reply-box');
 			}
 
 			setTimeout(() => {
@@ -390,13 +389,8 @@ export const ReplyList = (props: any) => {
 										text={t('reply')}
 										handleClick={() => {
 											setShowReplyBox(true);
-											if (replyData.employeeId === loggedInUserDetail.employeeId) {
-												setReplyUser(null);
-												scrollTo('create-reply-box');
-											} else {
-												setReplyUser(replyData);
-												scrollTo('create-reply-box');
-											}
+											setPrefilledUser(replyData);
+											scrollTo('create-reply-box');
 										}}
 									/>
 								</Box>
