@@ -206,9 +206,15 @@ export const CreateComment = (props: any) => {
 			setReplyCommentId(data.commentDetailsId);
 		}
 		setShowReplyBox(showReplyBox);
-		setReplyUser(data);
+		setPrefilledUser(data);
 	};
-
+	const setPrefilledUser = (data: any) => {
+		if (loggedInUserDetail.employeeId !== data.employeeId){
+			setReplyUser(data);
+		} else {
+			setReplyUser(null);
+		}
+	}
 	const likeCommentList = async (item: any, like: any) => {
 		setLikeAnimation(item.commentDetailsId);
 		const response: any = await dispatch(
@@ -451,12 +457,15 @@ export const CreateComment = (props: any) => {
 										handleClick={() => {
 											setShowReplyBox(true);
 											setReplyCommentId(commentsData.commentDetailsId);
-											setReplyUser(commentsData);
+											setPrefilledUser(commentsData);
 											
-											const selectedEl = document.getElementById(`create-reply-box`);
-											if (selectedEl) {
-												selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-											}
+										
+											setTimeout(() => {
+												const selectedEl = document.getElementById(`create-reply-box`);
+												if (selectedEl) {
+													selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+												}
+											}, 500);
 										}}
 									/>
 								</Box>
@@ -608,7 +617,7 @@ export const CreateComment = (props: any) => {
 										setShowReplyBox={setShowReplyBox}
 										replyHighlight={replyHighlight}
 										setReplyHighlight={setReplyHighlight}
-										setReplyUser={setReplyUser}
+										setPrefilledUser={setPrefilledUser}
 										replyUser={replyUser}
 									/>
 								) : (
