@@ -722,10 +722,16 @@
 				.ck-editor-box {
 					width: 611px;
 				}
+				&.highlight {
+					.cfr-reply-list-content {
+						.cfr-list-inner {
+							background: $color-okr-highlighter !important;
+						}
+					}
+				}
 			}
 			.cfr-replies-trail {
 				padding-left: 40px;
-
 				.no-of-replies {
 					margin-bottom: 15px;
 					.no-of-replies-btn {

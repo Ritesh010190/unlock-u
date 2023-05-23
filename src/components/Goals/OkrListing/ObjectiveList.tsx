@@ -379,7 +379,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					document.body.appendChild(elem);
 					props.showLoader(true);
 					const getConversationResponse = await props.getConversationById(
-						`conversationId=${hightLightConversation.conversationId}`
+						`conversationId=${hightLightConversation.conversationsReplyId ? hightLightConversation.conversationsReplyId : hightLightConversation.conversationId}`
 					);
 					if (getConversationResponse && getConversationResponse.data && getConversationResponse.data.status === 200) {
 						if (getConversationResponse.data.entity) {
