@@ -1258,11 +1258,13 @@ export const Request1on1 = (props: any) => {
 	/** Task Related Methods End */
 	/**mom drawer  */
 	const handleClickMom = (event: any) => {
+		setIsLaunchFormEdited(false);
 		setMomDrawer(true);
 	};
 	const handleMomDrawerClose = (event: any, type: string) => {
 		event.preventDefault();
 		setMomDrawer(false);
+		setIsLaunchFormEdited(true);
 		let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
 		updatedCopiedTaskList = updatedCopiedTaskList.map((rec: any) => {
 			const data = { ...rec };
