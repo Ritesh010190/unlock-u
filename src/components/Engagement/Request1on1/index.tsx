@@ -510,6 +510,7 @@ export const Request1on1 = (props: any) => {
 					// });
 					setLoader(false);
 				}
+				setCopiedTaskList([]);
 			} else {
 				setLoader(false);
 				// const { messageList } = response.data;
@@ -634,7 +635,7 @@ export const Request1on1 = (props: any) => {
 				return {
 					...rec,
 					momentDueDate: moment(new Date(rec?.dueDate)),
-					historyDate: rec?.dueDate,
+					historyDate: rec?.dueDate || null,
 					history: rec.taskName,
 					historyAssignedBy: rec?.assignedBy,
 				};
@@ -647,7 +648,7 @@ export const Request1on1 = (props: any) => {
 				return {
 					...rec,
 					momentDueDate: moment(new Date(rec?.dueDate)),
-					historyDate: rec?.dueDate,
+					historyDate: rec?.dueDate || null,
 					history: rec.taskName,
 					historyAssignedBy: rec?.assignedBy,
 				};
