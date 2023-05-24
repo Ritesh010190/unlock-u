@@ -237,7 +237,7 @@
 				margin-right: 10px;
 				&.btn-edit-link {
 					min-width: 45px;
-					margin-right: 20px;
+					margin-right: 10px;
 				}
 				&.download-btn {
 					margin: 0px 5px 0 0px !important;
@@ -1415,5 +1415,15 @@
 				}
 			}
 		}
+	}
+}
+.eng-calender-date-error {
+	position: relative;
+	.error-field {
+		width: 175px !important;
+		z-index: 9 !important;
+		left: -45px !important;
+		bottom: auto !important;
+		top: 24px !important;
 	}
 }
