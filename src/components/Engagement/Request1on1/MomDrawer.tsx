@@ -188,6 +188,7 @@ export const MomDrawer = (props: any) => {
 			setLoader(false);
 		}
 	};
+	// TBD - Commented Method call for Copy notes
 	const handleCopyToClipBoard = (e: any, record: any, type: string, id: string) => {
 		// navigator.clipboard.writeText(record || '');
 		copyTextToClipboard(record || '')
@@ -221,7 +222,8 @@ export const MomDrawer = (props: any) => {
 						setCopiedTaskList([...updatedCopiedTaskList]);
 					}
 				} else {
-					checked && setCopiedTaskList([...copiedTaskList, record]);
+					checked &&
+						setCopiedTaskList([...copiedTaskList, { ...record, recentAdded: true, recentTaskId: record?.taskId || 0 }]);
 				}
 				momDetails &&
 					momDetails.length &&
@@ -319,7 +321,7 @@ export const MomDrawer = (props: any) => {
 						</Box>
 						{publicNotes ? (
 							<Box className='user-copy-btn'>
-								<Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
+								{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
 									{t('copiedText')}
 								</Typography>
 								<OKRButton
@@ -328,7 +330,7 @@ export const MomDrawer = (props: any) => {
 									title={t('copyNotesClipboard')}
 									//text={t('copyClipboard')}
 									icon={<ContentCopyIcon />}
-								/>
+								/> */}
 							</Box>
 						) : null}
 					</Box>
@@ -358,7 +360,7 @@ export const MomDrawer = (props: any) => {
 							<Typography variant='h6'>Private Notes</Typography>
 							{privateNotes ? (
 								<Box className='user-copy-btn'>
-									<Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
+									{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
 										{t('copiedText')}
 									</Typography>
 									<OKRButton
@@ -369,7 +371,7 @@ export const MomDrawer = (props: any) => {
 										title={t('copyNotesClipboard')}
 										//text={t('copyClipboard')}
 										icon={<ContentCopyIcon />}
-									/>
+									/> */}
 								</Box>
 							) : null}
 						</Box>
@@ -525,7 +527,7 @@ export const MomDrawer = (props: any) => {
 					</Box>
 					{publicNotes ? (
 						<Box className='user-copy-btn'>
-							<Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_public`}>
+							{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_public`}>
 								{t('copiedText')}
 							</Typography>
 							<OKRButton
@@ -534,7 +536,7 @@ export const MomDrawer = (props: any) => {
 								title={t('copyNotesClipboard')}
 								//text={t('copyClipboard')}
 								icon={<ContentCopyIcon />}
-							/>
+							/> */}
 						</Box>
 					) : null}
 				</Box>
