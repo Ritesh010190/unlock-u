@@ -25,7 +25,13 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { completedOneOneOneTask, getAllMomDetails } from '../../../action/oneOnOneRequest';
 import { useDispatch, useSelector } from 'react-redux';
-import { formatOneOnOneRequestDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	copyTextToClipboard,
+	formatOneOnOneRequestDate,
+	getMonthDateYear,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { useSnackbar } from 'notistack';
 
@@ -183,15 +189,20 @@ export const MomDrawer = (props: any) => {
 		}
 	};
 	const handleCopyToClipBoard = (e: any, record: any, type: string, id: string) => {
-		navigator.clipboard.writeText(record || '');
-
-		const documentEle: any = document.getElementById(id);
-		if (documentEle && documentEle?.style?.display) {
-			documentEle.style.display = '';
-			setTimeout(() => {
-				documentEle.style.display = 'none';
-			}, 5000);
-		}
+		// navigator.clipboard.writeText(record || '');
+		copyTextToClipboard(record || '')
+			.then(() => {
+				const documentEle: any = document.getElementById(id);
+				if (documentEle && documentEle?.style?.display) {
+					documentEle.style.display = '';
+					setTimeout(() => {
+						documentEle.style.display = 'none';
+					}, 5000);
+				}
+			})
+			.catch((err) => {
+				console.error(err);
+			});
 	};
 	const handleTaskCopyClick = (e: any, record: any, type: string) => {
 		try {
