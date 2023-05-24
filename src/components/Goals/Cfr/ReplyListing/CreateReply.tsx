@@ -14,7 +14,7 @@ import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent'
 import { addConversation, UpdateConversation } from '../../../../action/cfr';
 
 export const CreateReply = (props: any) => {
-	const { replyUser, updateCount, replyPageIndex, getSourceId, setEditedConversation } = props;
+	const { replyUser, updateCount, replyPageIndex, getSourceId, setEditedConversation, setShowReplyBox } = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
@@ -100,7 +100,8 @@ export const CreateReply = (props: any) => {
 					updateCount(props.conversationId, true, 'comment');
 				}
 				setEditedConversation({});
-				props.getReplies(1, replyPageIndex * 5);
+				setShowReplyBox(false);
+				props.getReplies(1, 9999, props.replyData?.conversationId ? false : true);
 				setPostText('');
 				/* enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',

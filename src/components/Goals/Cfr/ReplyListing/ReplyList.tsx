@@ -47,6 +47,7 @@ export const ReplyList = (props: any) => {
 		scrollTo,
 		replyUser,
 		setReplyUser,
+		setPrefilledUser,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -88,7 +89,7 @@ export const ReplyList = (props: any) => {
 		}
 	}, []);
 
-	const getReplies = async (pageIndex = 1, pageSize = 5) => {
+	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false) => {
 		setEditEditId(0);
 		setApiLoading(true);
 		const response: any = await dispatch(
@@ -118,9 +119,21 @@ export const ReplyList = (props: any) => {
 				}
 			}
 			setApiLoading(false);
-			if (showReplyBox) {
+
+			if (scrollToEnd) {
+				let responseIndex = response.data.entityList.length - 1;
+				if (responseIndex >= 0 && response.data.entityList && response.data.entityList[responseIndex]) {
+					setTimeout(() => {
+						const selectedEl = document.getElementById(
+							`${'commentPost-' + response.data.entityList[responseIndex].conversationId}`
+						);
+						if (selectedEl) {
+							selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+						}
+					}, 500);
+				}
+			} else if (showReplyBox) {
 				scrollTo('create-reply-box');
-				setShowReplyBox(false);
 			}
 
 			setTimeout(() => {
@@ -250,7 +263,10 @@ export const ReplyList = (props: any) => {
 				replyListData.map((item: any) => {
 					return (
 						<>
-							<Box className={`cfr-reply-list-info ${savedId === item.conversationId ? 'highlight' : ''}`} id={`${'commentPost-' + item.conversationId}`}>
+							<Box
+								className={`cfr-reply-list-info ${savedId === item.conversationId ? 'highlight' : ''}`}
+								id={`${'commentPost-' + item.conversationId}`}
+							>
 								<Box className='cfr-reply-list-content'>
 									{item.imagePath ? (
 										<Avatar className={'user-avtar'} src={item.imagePath} />
@@ -288,6 +304,7 @@ export const ReplyList = (props: any) => {
 																getSourceId={getSourceId}
 																replyData={editedConversation}
 																setEditedConversation={setEditedConversation}
+																setShowReplyBox={setShowReplyBox}
 															/>{' '}
 														</>
 													) : (
@@ -316,15 +333,6 @@ export const ReplyList = (props: any) => {
 														handleClick={() => {
 															likeReplyList(item, true);
 														}}
-														title={
-															item.conversationReactions.length > 0 ? (
-																<List disablePadding>
-																	{item.conversationReactions.map((element: any) => {
-																		return <ListItem>{element.fullName}</ListItem>;
-																	})}
-																</List>
-															) : undefined
-														}
 														text={t('likeLevel')}
 													/>
 												) : (
@@ -366,14 +374,9 @@ export const ReplyList = (props: any) => {
 													className='reply-btn'
 													text={t('reply')}
 													handleClick={() => {
-														if (item.createdBy === loggedInUserDetail.employeeId) {
-															setReplyUser(null);
-															scrollTo('create-reply-box');
-														} else {
-															setReplyUser(item);
-															scrollTo('create-reply-box');
-															//setShowReplyBox(true);
-														}
+														setShowReplyBox(true);
+														setPrefilledUser(item);
+														scrollTo('create-reply-box');
 													}}
 												/>
 											</Box>
@@ -501,7 +504,7 @@ export const ReplyList = (props: any) => {
 					</>
 				}
 			></PopperMenu>
-			{!editedConversation?.conversationId && !apiLoading && (
+			{showReplyBox && !editedConversation?.conversationId && !apiLoading && (
 				<>
 					<Box className='cfr-reply-list-info'>
 						<Box className='cfr-reply-list-content'>
@@ -530,6 +533,7 @@ export const ReplyList = (props: any) => {
 									replyPageIndex={pagingInfo.pageIndex}
 									getSourceId={getSourceId}
 									setEditedConversation={setEditedConversation}
+									setShowReplyBox={setShowReplyBox}
 								/>
 							</Box>
 						</Box>
