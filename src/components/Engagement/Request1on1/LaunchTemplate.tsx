@@ -375,7 +375,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleCancelUpdate = (e: any, index: number, allTasks: any) => {
 		const { myTasks } = openLaunchForm?.details?.tasksDetails || [];
 		const tasksCopy = [...allTasks];
-		tasksCopy[index].taskName = myTasks[index].history;
+		tasksCopy[index].taskName = myTasks[index].history ? myTasks[index].history : tasksCopy[index].taskName;
 
 		tasksCopy[index].dueDate = myTasks[index].historyDate ? myTasks[index].historyDate : null;
 		tasksCopy[index].momentDueDate = myTasks[index].historyDate ? moment(new Date(myTasks[index].historyDate)) : null;
