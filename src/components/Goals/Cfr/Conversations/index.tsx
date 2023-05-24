@@ -2,7 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../images/no-found-conversation.svg';
-import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Chip,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { CommentIcon, KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
@@ -97,7 +107,7 @@ export const Conversations: React.FC<any> = (props) => {
 					conversationHighlight = JSON.parse(conversationHighlight);
 					if (conversationHighlight.conversationsReplyId > 0) {
 						setReplyHighlight(true);
-						setConversationReplyId(conversationHighlight.conversationId)
+						setConversationReplyId(conversationHighlight.conversationId);
 					} else if (conversationHighlight.conversationId > 0) {
 						setSavedId(conversationHighlight.conversationId);
 						setTimeout(() => {
@@ -344,6 +354,8 @@ export const Conversations: React.FC<any> = (props) => {
 				itemAttributes.conversationReactions.push({
 					fullName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
 					employeeId: loggedInUserDetail.employeeId,
+					imagePath: loggedInUserDetail.imagePath,
+					emailId: loggedInUserDetail.emailId,
 				});
 			} else {
 				itemAttributes = {
@@ -396,21 +408,38 @@ export const Conversations: React.FC<any> = (props) => {
 			});
 		}
 	};
-	const setReplyListId = async (data: any) => {
+	const setReplyListId = async (data: any, showReplyBox = false) => {
 		if (conversationReplyId !== 0 && conversationReplyId === data.conversationId) {
 			setConversationReplyId(0);
 		} else {
 			setConversationReplyId(data.conversationId);
-			setShowReplyBox(true);
 		}
+		setShowReplyBox(showReplyBox);
+		setPrefilledUser(data);
+	};
 
-		if (data.createdBy === loggedInUserDetail.employeeId) {
-			setReplyUser(null);
-		} else {
+	const setPrefilledUser = (data: any) => {
+		if (loggedInUserDetail.employeeId !== data.createdBy) {
 			setReplyUser(data);
+		} else {
+			setReplyUser(null);
 		}
 	};
 
+	const [likeAnchorEl, setLikeAnchorEl] = useState(null);
+	const [openLike, setOpenLike] = useState<boolean>(false);
+	const [likedId, setLikedId] = useState<number>(0);
+
+	const handleLikePopperOpen = async (event: any, item: any) => {
+		setLikeAnchorEl(event.currentTarget);
+		setOpenLike(true);
+		setLikedId(item.conversationId);
+	};
+	const handleLikePopperClose = () => {
+		setLikeAnchorEl(null);
+		setOpenLike(false);
+		setLikedId(0);
+	};
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
@@ -560,15 +589,6 @@ export const Conversations: React.FC<any> = (props) => {
 																	handleClick={(e: any) => {
 																		!isPastCycle && likeConversationClicked(item);
 																	}}
-																	title={
-																		item.conversationReactions.length > 0 ? (
-																			<List disablePadding>
-																				{item.conversationReactions.map((element: any) => {
-																					return <ListItem>{element.fullName}</ListItem>;
-																				})}
-																			</List>
-																		) : undefined
-																	}
 																	tooltipClassName={'tooltip-html'}
 																	disableRipple={isPastCycle}
 																/>
@@ -600,15 +620,6 @@ export const Conversations: React.FC<any> = (props) => {
 																		handleClick={(e: any) => {
 																			!isPastCycle && likeConversationClicked(item);
 																		}}
-																		title={
-																			item.conversationReactions.length > 0 ? (
-																				<List disablePadding>
-																					{item.conversationReactions.map((element: any) => {
-																						return <ListItem>{element.fullName}</ListItem>;
-																					})}
-																				</List>
-																			) : undefined
-																		}
 																		tooltipClassName={'tooltip-html'}
 																		disableRipple={isPastCycle}
 																	/>
@@ -619,22 +630,117 @@ export const Conversations: React.FC<any> = (props) => {
 																icon={<CommentIcon />}
 																text={t('reply')}
 																handleClick={() => {
-																	setReplyListId(item);
+																	setShowReplyBox(true);
+																	setConversationReplyId(item.conversationId);
+																	setPrefilledUser(item);
+
+																	setTimeout(() => {
+																		const selectedEl = document.getElementById(`create-reply-box`);
+																		if (selectedEl) {
+																			selectedEl.scrollIntoView({
+																				behavior: 'smooth',
+																				block: 'nearest',
+																				inline: 'start',
+																			});
+																		}
+																	}, 500);
 																}}
 															/>
 														</Box>
 														<Box className='cfr-reply-btm-right'>
 															<List disablePadding>
-																<ListItem className={item.totalReplies > 0 ? 'active' : ''}>
+																{item.totalLikeCount > 0 && (
+																	<ListItem
+																		aria-owns={open ? 'mouse-over-popover' : undefined}
+																		aria-haspopup='true'
+																		onMouseEnter={(e: any) => {
+																			item.totalLikeCount > 0 && handleLikePopperOpen(e, item);
+																		}}
+																		onMouseLeave={handleLikePopperClose}
+																		className={item.totalLikeCount > 0 ? 'active' : ''}
+																	>
+																		<ListItemText
+																			className={item.totalLikeCount > 0 ? 'like-popup' : ''}
+																			primary={`${item.totalLikeCount} ${
+																				item.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+																			}`}
+																		/>
+
+																		{openLike && item.conversationId === likedId && (
+																			<Box>
+																				<PopperMenu
+																					{...props}
+																					children={
+																						<>
+																							{item?.conversationReactions?.length > 0 &&
+																								item.conversationReactions.map((likeList: any) => {
+																									return (
+																										<ListItem>
+																											<Box className='user-info'>
+																												<Box className='user-img'>
+																													{likeList?.imagePath ? (
+																														<Avatar src={likeList?.imagePath} />
+																													) : (
+																														<Avatar>
+																															{getUserName({
+																																fullName: '',
+																																firstName: likeList?.firstName,
+																																lastName: likeList?.lastName,
+																															})}
+																														</Avatar>
+																													)}
+																												</Box>
+																												<Box className='user-info-details'>
+																													{likeList?.fullName?.length > 30 ? (
+																														<Tooltip title={likeList.fullName} arrow>
+																															<Typography variant='subtitle2'>
+																																{likeList?.fullName.substring(0, 30)}
+																																...
+																															</Typography>
+																														</Tooltip>
+																													) : (
+																														<Typography>{likeList.fullName}</Typography>
+																													)}
+
+																													{likeList?.emailId?.length > 28 ? (
+																														<Tooltip title={likeList.emailId} arrow>
+																															<Typography variant='subtitle2'>
+																																{likeList?.emailId.substring(0, 28)}
+																																...
+																															</Typography>
+																														</Tooltip>
+																													) : (
+																														<Typography variant='subtitle2'>
+																															{likeList?.emailId}
+																														</Typography>
+																													)}
+																												</Box>
+																											</Box>
+																										</ListItem>
+																									);
+																								})}
+																						</>
+																					}
+																					popperClassName={'conversation-drawer-like recog-liked-by-dropdown'}
+																					anchorEl={likeAnchorEl}
+																					handleClose={handleLikePopperClose}
+																					popperPlacement={'bottom'}
+																					open={openLike}
+																				/>
+																			</Box>
+																		)}
+																	</ListItem>
+																)}
+																{item.totalReplies > 0 && <ListItem className={item.totalReplies > 0 ? 'active' : ''}>
 																	<ListItemText
 																		primary={`${item.totalReplies} ${
 																			item.totalReplies > 1 ? t('Replies') : t('reply')
 																		}`}
 																		onClick={() => {
-																			setReplyListId(item);
+																			setReplyListId(item, false);
 																		}}
 																	/>
-																</ListItem>
+																</ListItem>}
 															</List>
 														</Box>
 													</Box>
@@ -690,7 +796,7 @@ export const Conversations: React.FC<any> = (props) => {
 													conversationId={item.conversationId}
 													commentsData={item.employeeId !== loggedInUserDetail.employeeId ? item : null}
 													updateCount={updateCount}
-													showReplyBox={true}
+													showReplyBox={showReplyBox}
 													setShowReplyBox={setShowReplyBox}
 													replyHighlight={replyHighlight}
 													setReplyHighlight={setReplyHighlight}
@@ -701,6 +807,7 @@ export const Conversations: React.FC<any> = (props) => {
 													scrollTo={scrollTo}
 													replyUser={replyUser}
 													setReplyUser={setReplyUser}
+													setPrefilledUser={setPrefilledUser}
 												/>
 											) : (
 												<></>
