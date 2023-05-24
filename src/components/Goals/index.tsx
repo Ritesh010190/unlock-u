@@ -71,7 +71,7 @@ export const Goals: React.FC<any> = (props) => {
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 	const currentCycleId: any = getLocalStorageItem('currentCycleId') || 0;
-	const selectedYear = getLocalStorageItem('year') || year;
+	//const selectedYear = getLocalStorageItem('year') || year;
 	//const cycleId: any = getLocalStorageItem('cycleId') || 0;
 	const isPeopleViewRedirectionInProgress: any = getLocalStorageItem('isPeopleViewRedirectionInProgress') || 0;
 	const userDetail: any = getUserDetails();
@@ -85,6 +85,7 @@ export const Goals: React.FC<any> = (props) => {
 	}, [userSelectedCycle]);
 
 	useEffect(() => {
+		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		if (!currentUser) {
 			//== remove ActiveTab for alignment-map
@@ -119,7 +120,7 @@ export const Goals: React.FC<any> = (props) => {
 			clearAllFilter();
 			setGoalDetail({});
 		};
-	}, [getLocalStorageItem('cycleId') || 0, selectedYear, props.location]);
+	}, [getLocalStorageItem('cycleId') || 0, getLocalStorageItem('year') || year, props.location]);
 
 	useEffect(() => {
 		if (goalDetail && !goalDetail.showAttributeDrawer) {
@@ -145,6 +146,7 @@ export const Goals: React.FC<any> = (props) => {
 	}, []);
 
 	const fetchDashboardProgress = () => {
+		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -153,6 +155,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		const goalListUpdated = updateExpandOption(false);
 		setMyGoalList(goalListUpdated);
@@ -355,6 +358,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean, type?: any) => {
+		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		setGoalDetail({});
 		!props.appDrawerInfo.isImportDrawerOpen && setShowAddGoal(false);
@@ -435,6 +439,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const fetchArchiveList = () => {
+		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		setArchiveMyGoalList([]);
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
