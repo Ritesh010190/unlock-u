@@ -157,6 +157,25 @@ export const LaunchTemplate = (props: any) => {
 				details: { ...updatedRecord, isTaskAddUpdated: true },
 			};
 			setOpenLaunchForm(finalDetails);
+		} else {
+			const record = openLaunchForm?.details || formDetails;
+			let updatedTasksDetails = null;
+			let updatedRecord = { ...record };
+			const allFinalTask: any = [];
+			const { tasksDetails } = record || {};
+			if (tasksDetails) {
+				const { myTasks, otherTasks } = tasksDetails || {};
+				const myTasksData = myTasks?.filter((it: any) => !it?.copiedTaskId);
+				updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
+			} else {
+				updatedTasksDetails = { myTasks: [...allFinalTask], otherTasks: [] };
+			}
+			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			const finalDetails = {
+				...openLaunchForm,
+				details: { ...updatedRecord, isTaskAddUpdated: true },
+			};
+			setOpenLaunchForm(finalDetails);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [copiedTaskList]);
