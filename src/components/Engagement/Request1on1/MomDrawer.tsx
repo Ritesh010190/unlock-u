@@ -733,7 +733,7 @@ export const MomDrawer = (props: any) => {
 										className='search-text-field'
 										placeholder={t('searchPeople')}
 										fullWidth
-										// value={searchText}
+										value={searchText}
 										onChange={handleSearchChange}
 										onKeyDown={handleSearchTextOnEnter}
 										InputProps={{
