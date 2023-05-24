@@ -1255,6 +1255,9 @@ export const Request1on1 = (props: any) => {
 			...openLaunchForm,
 			details: { ...updatedRecord, isTaskAddUpdated: true },
 		});
+		let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
+		updatedCopiedTaskList = updatedCopiedTaskList?.filter((rec: any) => rec.taskId !== taskDetails?.copiedTaskId);
+		setCopiedTaskList([...updatedCopiedTaskList]);
 	};
 	/** Task Related Methods End */
 	/**mom drawer  */
