@@ -126,6 +126,7 @@ export const Request1on1 = (props: any) => {
 	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
 
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
+	const [prevIsLaunchFormEdited, setPrevIsLaunchFormEdited] = useState<any>(false);
 	const [openLaunchForm, setOpenLaunchForm] = useState<any>({ open: false, type: '', details: '' });
 	const [oneOnOneTeamList, setOneOnOneTeamList] = useState<any>(null);
 	const [boxSelected, setBoxSelected] = useState<boolean>(false);
@@ -1258,6 +1259,8 @@ export const Request1on1 = (props: any) => {
 	/** Task Related Methods End */
 	/**mom drawer  */
 	const handleClickMom = (event: any) => {
+		setPrevIsLaunchFormEdited(isLaunchFormEdited);
+		setIsLaunchFormEdited(false);
 		setMomDrawer(true);
 	};
 	const handleMomDrawerClose = (event: any, type: string) => {
@@ -1272,7 +1275,12 @@ export const Request1on1 = (props: any) => {
 
 			return data;
 		});
-
+		if (updatedCopiedTaskList && updatedCopiedTaskList.length) {
+			setIsLaunchFormEdited(true);
+		} else {
+			setIsLaunchFormEdited(prevIsLaunchFormEdited);
+		}
+		setPrevIsLaunchFormEdited(false);
 		setCopiedTaskList([...updatedCopiedTaskList]);
 	};
 	const setHeaderDetails = (selectedDateValue: any) => {
