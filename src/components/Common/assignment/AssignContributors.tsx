@@ -114,6 +114,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
+	const [openScreen, setOpenScreen] = useState<number>(0);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -221,9 +222,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 				isGroupTarget: childData?.isGroupTarget || false,
 			});
 		});
+		setSelectedValues(selVal);
 		setTreeNodesData(contributorsList);
 		setCompleteOrgData(contributorsList);
-		setSelectedValues(selVal);
 	};
 	const getUserTeams = async (event: any, scrollerId = '') => {
 		scrollTo('custom-scroll');
@@ -472,17 +473,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
+		setSelectedValues(selVal);
 		setDisabledNodes(disabledNodesList);
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
-		setSelectedValues(selVal);
 		setTotalCount(tCount);
 	};
 
 	const onHandleShowAllContributors = (_event: any) => {
-		setIsButtonDisable(false);
-		setHideDefaultButton(false);
-		setIsListEnabled((prev) => !prev);
+		onHandleAddUserClick(_event, false, false);
+		setOpenScreen(1)
 	};
 
 	const getTeamData = () => {
@@ -625,7 +625,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
-		console.log('onSaveIndividualContributorsDetailClick ==> ', updateContributors);
 		onSaveContributorDetails(updateContributors, 'individual');
 	};
 
@@ -1146,6 +1145,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 					onDeleteContributor={onDeleteContributor}
 					currentScreen={currentScreen}
 					setCurrentScreen={setCurrentScreen}
+					openScreen={openScreen}
+					setOpenScreen={setOpenScreen}
 					selectedUsersData={selectedUsersData}
 					setSelectedUsersData={setSelectedUsersData}
 					selectedTeamIds={selectedTeamIds}
@@ -1196,6 +1197,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 					onDeleteContributor={onDeleteContributor}
 					currentScreen={currentScreen}
 					setCurrentScreen={setCurrentScreen}
+					openScreen={openScreen}
+					setOpenScreen={setOpenScreen}
 					selectedUsersData={selectedUsersData}
 					setSelectedUsersData={setSelectedUsersData}
 				/>
