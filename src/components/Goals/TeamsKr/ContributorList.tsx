@@ -84,6 +84,13 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const [saveClicked, setSaveClicked] = useState<boolean>(false);
+	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
+		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTarget || false
+	);
 	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
 		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
 			? false
@@ -393,6 +400,8 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		if (isUpdated === false) {
 			handleCancel(e);
+
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 			setTimeout(() => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
@@ -408,6 +417,8 @@ export const ContributorList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 			handleCancel(event);
+
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 			setTimeout(() => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');

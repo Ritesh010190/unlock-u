@@ -34,7 +34,6 @@ export const LaunchTemplate = (props: any) => {
 		handleConfirmDeleteTaskClick,
 		loader,
 		copiedTaskList,
-		setCopiedTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -195,7 +194,6 @@ export const LaunchTemplate = (props: any) => {
 	const handleSaveLaunchEditRequestClick = (event: any) => {
 		if (!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink))) {
 			handleSaveLaunchEditRequestAPICall(event, formDetails);
-			setCopiedTaskList([]);
 		} else {
 			setOneToOneMeetingLinkError({
 				error: true,
@@ -379,9 +377,9 @@ export const LaunchTemplate = (props: any) => {
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].taskName = myTasks[index].history;
 
-		tasksCopy[index].dueDate = myTasks[index].historyDate;
-		tasksCopy[index].momentDueDate = moment(new Date(myTasks[index].historyDate));
-
+		tasksCopy[index].dueDate = myTasks[index].historyDate ? myTasks[index].historyDate : null;
+		tasksCopy[index].momentDueDate = myTasks[index].historyDate ? moment(new Date(myTasks[index].historyDate)) : null;
+		tasksCopy[index].isError = myTasks[index].historyDate ? false : true;
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
 		tasksCopy.map((task: any) => {
