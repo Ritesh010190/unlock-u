@@ -22,6 +22,9 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
+	const currentCycleDetails = getLocalStorageItem('currentCycle')
+		? JSON.parse(getLocalStorageItem('currentCycle') || '')
+		: null;
 	//const year = getLocalStorageItem('year') || '';
 	const loginUser = getUserDetails();
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
@@ -40,8 +43,14 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const getMyProgress = async () => {
 		let data = {
 			cycleId: Number(organisationCycleId) || 0,
-			cycleStartDate: cycleStartDate.split('T')[0],
-			cycleEndDate: cycleEndDate.split('T')[0],
+			cycleStartDate:
+				currentCycleDetails && currentCycleDetails?.cycleStartDate
+					? currentCycleDetails?.cycleStartDate.split('T')[0]
+					: cycleStartDate.split('T')[0],
+			cycleEndDate:
+				currentCycleDetails && currentCycleDetails?.cycleEndDate
+					? currentCycleDetails?.cycleEndDate.split('T')[0]
+					: cycleEndDate.split('T')[0],
 			teamIds: [],
 			okrNatureIds: [],
 		};
