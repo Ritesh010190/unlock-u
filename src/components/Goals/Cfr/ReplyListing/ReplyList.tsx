@@ -352,15 +352,7 @@ export const ReplyList = (props: any) => {
 																	)}
 																</>
 															}
-															title={
-																item.conversationReactions.length > 0 ? (
-																	<List disablePadding>
-																		{item.conversationReactions.map((element: any) => {
-																			return <ListItem>{element.fullName}</ListItem>;
-																		})}
-																	</List>
-																) : undefined
-															}
+															
 															text={<span className='remove-img'>{t('likedLevel1')}</span>}
 															handleClick={() => {
 																likeReplyList(item, false);
