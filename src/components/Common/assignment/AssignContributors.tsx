@@ -713,6 +713,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 								parseInt(updatedContributorDetails[0].startValue) + differenceValue;
 						}
 					}
+					let sVals = selectedValues.map((selectedEmp:any) => selectedEmp);
+					let sValsIndex = sVals.indexOf(employeeId) !== -1;
+					sVals.splice(sValsIndex, 1);
+					setSelectedValues(sVals);
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 					if (updatedContributorDetails.length === 0) {
