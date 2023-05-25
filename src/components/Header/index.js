@@ -460,7 +460,7 @@ export default function Header(props) {
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
-									title={t('Task')}
+									title={t('tasksLabel')}
 									handleClick={handleClickGlobalTask}
 								/>
 								<Notification {...props} />
@@ -472,7 +472,7 @@ export default function Header(props) {
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
-									title={t('Task')}
+									title={t('tasksLabel')}
 									handleClick={handleClickGlobalTask}
 								/>
 								<Notification {...props} />
@@ -484,7 +484,7 @@ export default function Header(props) {
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
-									title={t('Task')}
+									title={t('tasksLabel')}
 									handleClick={handleClickGlobalTask}
 								/>
 								<Notification {...props} />
@@ -496,7 +496,19 @@ export default function Header(props) {
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
-									title={t('Task')}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isTask && (props.currentRoute === GLOBAL_Task || window?.location?.pathname === GLOBAL_Task) ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
 									handleClick={handleClickGlobalTask}
 								/>
 								<Notification {...props} />
@@ -534,7 +546,7 @@ export default function Header(props) {
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
-									title={t('Task')}
+									title={t('tasksLabel')}
 									handleClick={handleClickGlobalTask}
 								/>
 								<Notification {...props} />
