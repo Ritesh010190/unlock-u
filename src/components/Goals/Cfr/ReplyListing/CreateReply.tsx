@@ -8,7 +8,7 @@ import { showLoader } from '../../../../action/common';
 import { Enums } from '../../../../config/enums';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../../Common/CkEditor/CkEditorEnums';
-import { recognitionSearch } from '../../../../action/search';
+import { globalSearchAPIWithTeam, recognitionSearch } from '../../../../action/search';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
 import { addConversation, UpdateConversation } from '../../../../action/cfr';
@@ -45,7 +45,7 @@ export const CreateReply = (props: any) => {
 		}
 	}, [props.replyData, replyUser]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
 	};
 	const saveReply = async () => {
 		if (postText) {
