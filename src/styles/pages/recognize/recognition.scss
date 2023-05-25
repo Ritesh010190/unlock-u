@@ -673,6 +673,9 @@
 									&:hover {
 										background: transparent;
 									}
+									.MuiAvatar-root {
+										margin-right: 3px;
+									}
 								}
 							}
 						}
@@ -1094,6 +1097,20 @@
 			&:after {
 				@include box-shadow(0 0 10px 3px rgba($color-primary2, 0.12));
 			}
+		}
+	}
+}
+/*cfr like popup*/
+.conversation-drawer-like.recog-liked-by-dropdown {
+	z-index: 9999;
+}
+.recog-area {
+	.recog-post-editor-box {
+		width: calc(100% + 3px);
+		.editor-pane {
+			//max-width: calc(100% - 43px);
+			margin-right: -3px;
+			width: 100%;
 		}
 	}
 }

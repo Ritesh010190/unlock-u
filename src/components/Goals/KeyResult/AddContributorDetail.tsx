@@ -43,7 +43,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	useEffect(() => {
-		const { startDate, dueDate, metricId, keyDescription } = keyAttribute;
+		const { startDate, dueDate, metricId, keyDescription, isGroupTarget, startValue, targetValue } = keyAttribute;
 		const contributorDefaultData = selectedContributorDetails ? selectedContributorDetails : krContributorDetail;
 
 		let myObj: any = {
@@ -95,6 +95,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: null;
 			selectedCurrencyDetail = selectedCurrency;
 		}
+		const updatedStartValue = metricId === Enums.ONE ? 0 : isGroupTarget ? startValue : 0;
+		const updatedTargetValue = metricId === Enums.ONE ? 0 : isGroupTarget ? targetValue : 0;
+
 		if (type === 3) {
 			setKRContributorDetail({
 				...contributorDefaultData,
@@ -106,8 +109,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 				historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
 				historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
-				startValue: 0,
-				targetValue: 0,
+				startValue: updatedStartValue,
+				targetValue: updatedTargetValue,
+				isGroupTarget: isGroupTarget || false,
 			});
 			setIsWithParentObjective(false);
 		} else if (type === 2 || type === 1) {
@@ -120,8 +124,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 					historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
 					historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
-					startValue: 0,
-					targetValue: 0,
+					startValue: updatedStartValue,
+					targetValue: updatedTargetValue,
+					isGroupTarget: isGroupTarget || false,
 				});
 				//Do not set assignment in case of team objective
 			} else {
@@ -135,8 +140,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 						historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
 						historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
-						startValue: 0,
-						targetValue: 0,
+						startValue: updatedStartValue,
+						targetValue: updatedTargetValue,
+						isGroupTarget: isGroupTarget || false,
 					});
 					setAssignmentTypeId(Enums.ONE);
 					setAssignmentTypeId(Enums.TWO);
@@ -148,8 +154,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 						historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
 						historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
-						startValue: 0,
-						targetValue: 0,
+						startValue: updatedStartValue,
+						targetValue: updatedTargetValue,
+						isGroupTarget: isGroupTarget || false,
 					});
 				}
 			}
@@ -163,8 +170,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 				historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
 				historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
-				startValue: 0,
-				targetValue: 0,
+				startValue: updatedStartValue,
+				targetValue: updatedTargetValue,
+				isGroupTarget: isGroupTarget || false,
 			});
 		}
 
@@ -175,8 +183,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			historyStartValue: contributorDefaultData.historyStartValue || contributorDefaultData.startValue,
 			historyTargetValue: contributorDefaultData.historyTargetValue || contributorDefaultData.targetValue,
-			startValue: 0,
-			targetValue: 0,
+			startValue: updatedStartValue,
+			targetValue: updatedTargetValue,
+			isGroupTarget: isGroupTarget || false,
 		});
 
 		if (okrMasterData) {
@@ -200,14 +209,23 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				assignmentTypeId: Enums.TWO,
 				historyStartValue: krContributorDetail.historyStartValue || krContributorDetail.startValue,
 				historyTargetValue: krContributorDetail.historyTargetValue || krContributorDetail.targetValue,
-				startValue: 0,
-				targetValue: 0,
+				startValue: krContributorDetail?.isGroupTarget ? krContributorDetail.startValue : 0,
+				targetValue: krContributorDetail?.isGroupTarget ? krContributorDetail.targetValue : 0,
 			});
 			setIsWithParentObjective(true);
 		}
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute, keyData, selectedContributorDetails, okrMasterData, type]);
+
+	const isStartTargetDisable = () => {
+		const { metricId, isGroupTarget } = keyAttribute;
+		if (metricId === Enums.ONE) {
+			return false;
+		} else if (isGroupTarget) {
+			return true;
+		}
+	};
 
 	const getDateDifference = (date: any, keyName: string) => {
 		const datesDifferenceInDays = moment(new Date(krContributorDetail[keyName] || new Date())).isAfter(
@@ -363,7 +381,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{1 && (
-						<Box className='drawer-input-field helperText-bottom'>
+						<Box className='drawer-input-field helperText-bottom' id={'obj-name'}>
 							<TextField
 								value={krContributorDetail?.objectiveName || ''}
 								id={'obj-name-field'}
@@ -396,7 +414,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					<Box className='drawer-input-field helperText-bottom'>
+					<Box className='drawer-input-field helperText-bottom' id={'kr-name'}>
 						<TextField
 							value={krContributorDetail.keyResult}
 							id={'key-result-field'}
@@ -495,7 +513,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<FormLabel component='legend'>
 							{t('manageProgress')}
 							<Typography className='short-des-text'>
-								({t('ownerStartLabel')} : {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')} :
+								({t('ownerStartLabel')}: {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')}:{' '}
 								{krContributorDetail.historyTargetValue})
 							</Typography>
 						</FormLabel>
@@ -524,9 +542,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							{selectedMetric?.name === 'NoUnits' || selectedMetric?.name === 'Boolean' ? (
 								<></>
 							) : (
-								<Box className='kr-metrics-fileds'>
+								<Box className='kr-metrics-fileds' id={'error-occur'}>
 									<Box className='kr-metrics-fileds-inner'>
 										<TextField
+											disabled={isStartTargetDisable()}
 											value={krContributorDetail.startValue || ''}
 											className='current-value helperText-bottom target-txt-column'
 											id='kr-contributor-start-value'
@@ -575,6 +594,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											{'/'}
 										</Box>
 										<TextField
+											disabled={isStartTargetDisable()}
 											value={krContributorDetail.targetValue || ''}
 											className='target-value helperText-bottom target-txt-column'
 											id='kr-contributor-target-value'

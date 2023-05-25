@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
-import {
-	Avatar,
-	Box,
-	InputAdornment,
-	List,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { DeleteIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
-import { EditIcon, EditTemplateIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
+import {
+	EditIcon,
+	EditTemplateIcon,
+	LinkIcon,
+	MeetingLinkIcon,
+	MissionVisionIcon,
+} from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
+import MeetingNotesDownload from './MeetingNotesDownload';
 
 export const MeetingList = (props: any) => {
 	const {
@@ -26,6 +22,7 @@ export const MeetingList = (props: any) => {
 		sortUserList,
 		sortingColumn,
 		sortOrder,
+		setLoader,
 		handleClickRequestOneOnOneEdit,
 		handleClickRequestOneOnOneDelete,
 		handleClickRequestOneOnOneLaunch,
@@ -40,7 +37,6 @@ export const MeetingList = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-
 	return oneOnOneList && oneOnOneList.length > 0 ? (
 		<Box className='meeting-listing'>
 			<Box className='okr-list-panel-head'>
@@ -150,7 +146,7 @@ export const MeetingList = (props: any) => {
 									</Box>
 								</Box>
 							</ListItem>
-							<ListItem className='meeting-col2'>
+							<ListItem className='meeting-col2 meeting-col2-link'>
 								{/* {item?.title && item?.title.length > 25 ? (
 									<Tooltip arrow title={item?.title || ''}>
 										<Typography>{item?.title.substring(0, 25)}...</Typography>
@@ -160,6 +156,18 @@ export const MeetingList = (props: any) => {
 									<Typography className='title-name'>{item?.title || ''}</Typography>
 								</Tooltip>
 								{/* )} */}
+								{item?.meetingLink ? (
+									<OKRButton
+										className='meeting-btn'
+										icon={<MeetingLinkIcon />}
+										// handleClick={() => {
+										// 	window.open(item?.meetingLink, '_blank');
+										// }}
+										title={item?.meetingLink || ''}
+									/>
+								) : (
+									<></>
+								)}
 							</ListItem>
 							<ListItem className='meeting-col3'>
 								<Box className='date-txt'>
@@ -173,12 +181,13 @@ export const MeetingList = (props: any) => {
 								{!item?.isLaunched ? (
 									<Box className='user-actions'>
 										<OKRButton
-											className='btn-link'
+											className='btn-link btn-edit-link'
 											text={t('launch')}
 											icon={<MissionVisionIcon />}
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
 										/>
+										<MeetingNotesDownload setLoader={setLoader} itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
@@ -209,12 +218,13 @@ export const MeetingList = (props: any) => {
 								) : (
 									<Box className='user-actions'>
 										<OKRButton
-											className='btn-link'
+											className='btn-link btn-edit-link'
 											text={t('editLabel')}
 											icon={<EditTemplateIcon />}
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
 										/>
+										<MeetingNotesDownload setLoader={setLoader} itemDetail={item} {...props} />
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}

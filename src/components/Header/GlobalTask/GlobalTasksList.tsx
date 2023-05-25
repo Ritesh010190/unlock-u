@@ -72,10 +72,10 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 			const deleteTaskResponse: any = await dispatch(deleteGlobalTask(requestParams));
 			if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
 				dispatch(getAllGlobalTask(globalTaskRequest, false));
-				enqueueSnackbar(t('taskDeleted'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(t('taskDeleted'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				setLoader(false);
 			} else {
 				const responseAPI = deleteTaskResponse?.data?.messageList || {};
@@ -106,10 +106,10 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(postData));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 				dispatch(getAllGlobalTask(globalTaskRequest, false));
-				enqueueSnackbar(t('taskUpdate'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(t('taskUpdate'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				setLoader(false);
 			} else {
 				const responseAPI = taskCompleteResponse?.data?.messageList || {};

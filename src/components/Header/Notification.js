@@ -520,8 +520,8 @@ export default function Notification(props) {
 		const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 		const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 		const conversationsCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
+		const conversationsReplyId = itemArray[6] ? parseInt(itemArray[6]) : 0;
 		handleReadNotification(item);
-
 		if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) !== parseInt(cycleId)) {
 			if (employeeId === userDetail.employeeId) {
 				setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
@@ -535,6 +535,7 @@ export default function Notification(props) {
 						goalType: conversationGoalType,
 						goalId: conversationGoalId,
 						employeeId: employeeId,
+						conversationsReplyId: conversationsReplyId,
 					})
 				);
 
@@ -562,6 +563,7 @@ export default function Notification(props) {
 							goalType: conversationGoalType,
 							goalId: conversationGoalId,
 							employeeId: employeeId,
+							conversationsReplyId: conversationsReplyId,
 						})
 					);
 					redirectToCycle(conversationsCycleId);
@@ -579,6 +581,7 @@ export default function Notification(props) {
 						goalType: conversationGoalType,
 						goalId: conversationGoalId,
 						employeeId: employeeId,
+						conversationsReplyId: conversationsReplyId,
 					})
 				);
 				handleNotificationClose();
@@ -600,6 +603,7 @@ export default function Notification(props) {
 							goalType: conversationGoalType,
 							goalId: conversationGoalId,
 							employeeId: employeeId,
+							conversationsReplyId: conversationsReplyId,
 						})
 					);
 					history.push(USER_VIEW);

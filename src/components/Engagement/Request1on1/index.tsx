@@ -15,7 +15,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { OKRButton } from '../../Common/OKRButton';
-import { AddIconSvg, SearchIcon, DraftIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, SearchIcon, DraftIcon, MissionVisionIcon, MOMIcon } from '../../../config/svg/CommonSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { FilterBox } from './FilterBox';
@@ -54,6 +54,7 @@ import {
 	getFullName,
 	checkUnSavePopUpVisible,
 	createUUID,
+	urlPatternValidation,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
@@ -65,6 +66,9 @@ import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { globalSearchAPIWithTeam } from '../../../action/search';
 import moment from 'moment';
 import { isOneOnOneRefresh } from '../../../action/signalR';
+import { MomDrawer } from './MomDrawer';
+import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { getMonthDateYear } from '../../../config/utils';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged, tabSelected } = props;
@@ -93,6 +97,7 @@ export const Request1on1 = (props: any) => {
 		oneToOneTitle: staticTitleText,
 		isQuickLaunch: false,
 		selectedUser: [],
+		meetingLink: '',
 	};
 	const staticErrorObject = {
 		error: '',
@@ -107,6 +112,7 @@ export const Request1on1 = (props: any) => {
 	const [oneToOneTitleError, setOneToOneTitleError] = useState<any>(staticErrorObject);
 	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
 	const [oneToOneTitleOnLaunchError, setOneToOneTitleLaunchError] = useState<any>(staticErrorObject);
+	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObject);
 
 	const [oneOnOneList, setOneOnOneList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
@@ -120,14 +126,20 @@ export const Request1on1 = (props: any) => {
 	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
 
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
+	const [prevIsLaunchFormEdited, setPrevIsLaunchFormEdited] = useState<any>(false);
 	const [openLaunchForm, setOpenLaunchForm] = useState<any>({ open: false, type: '', details: '' });
 	const [oneOnOneTeamList, setOneOnOneTeamList] = useState<any>(null);
 	const [boxSelected, setBoxSelected] = useState<boolean>(false);
 	const [noShowAddIcon, setNoShowAddIcon] = useState<boolean>(false);
 	const [activeTabBox, setActiveTabBox] = useState<string>('all');
+	const [copiedTaskList, setCopiedTaskList] = useState<any>([]);
+	const [momHeaderTitle, setMomHeaderTitle] = useState<string>('');
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+	const ref3 = useRef<any>(null);
+
+	const [momDrawer, setMomDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
@@ -185,27 +197,31 @@ export const Request1on1 = (props: any) => {
 	};
 
 	const handleClickOutside = (event: any) => {
-		if (
-			ref.current &&
-			// (ref1.current?.contains(event.target) ||
-			// !ref2.current?.contains(event.target) ||
-			(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
-			checkUnSavePopUpVisible(event) &&
-			isLaunchFormEdited
-		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
-				event.preventDefault();
-				event.stopPropagation();
-				setModalProps({
-					open: true,
-					type: 'unSaveChange',
-					message: t('unSavedItemAlert'),
-					details: null,
-					event: event,
-				});
-			}
+		if (ref3?.current?.contains(event?.target)) {
+			//
 		} else {
+			if (
+				ref.current &&
+				// (ref1.current?.contains(event.target) ||
+				// !ref2.current?.contains(event.target) ||
+				(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
+				checkUnSavePopUpVisible(event) &&
+				isLaunchFormEdited
+			) {
+				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+					event.preventDefault();
+					event.stopPropagation();
+					setModalProps({
+						open: true,
+						type: 'unSaveChange',
+						message: t('unSavedItemAlert'),
+						details: null,
+						event: event,
+					});
+				}
+			} else {
+			}
 		}
 	};
 
@@ -371,16 +387,24 @@ export const Request1on1 = (props: any) => {
 			const requestPayload = { ...formData, isQuickLaunch: false };
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
 			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
 			setIsFormEdited(false);
 		} else if (type === 'launch') {
 			const requestPayload = { ...formData, isQuickLaunch: true };
-			setModalProps({
-				open: true,
-				type: 'drawerStartLaunch',
-				message: t('alertLaunchStart'),
-				details: { type: type, requestPayload: requestPayload, requestType: requestOneOnOneDrawer?.type },
-			});
+			// setModalProps({
+			// 	open: true,
+			// 	type: 'drawerStartLaunch',
+			// 	message: t('alertLaunchStart'),
+			// 		details: { type: type, requestPayload: requestPayload, requestType: requestOneOnOneDrawer?.type },
+			// });
+			setModalProps({ open: false, type: '', message: '', details: '' });
+			setOneToOneTitleError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
+			setOneToOneUserError(staticErrorObject);
+			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
+			setIsFormEdited(false);
+			// ============================
 			// setOneToOneTitleError(staticErrorObject);
 			// setOneToOneUserError(staticErrorObject);
 			// handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
@@ -396,6 +420,7 @@ export const Request1on1 = (props: any) => {
 			} else {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 				setOneToOneTitleLaunchError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
@@ -421,6 +446,13 @@ export const Request1on1 = (props: any) => {
 				type: 'oneToOneTitle',
 			});
 			return false;
+		}
+		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
+			setOneToOneMeetingLinkError({
+				error: true,
+				helperText: 'Please enter valid meeting link',
+				type: 'oneToOneMeetingLink',
+			});
 		} else {
 			return true;
 		}
@@ -445,7 +477,7 @@ export const Request1on1 = (props: any) => {
 			} else {
 				setFormData(staticData);
 				setLoader(false);
-				console.log('No RequestType Found');
+				console.error('No RequestType Found');
 			}
 		}
 	};
@@ -472,12 +504,13 @@ export const Request1on1 = (props: any) => {
 						requestType === 'Add' || requestType === 'Direct'
 							? '1-on-1 request has been sent successfully'
 							: 'Updated 1-on-1 request has been sent successfully';
-					enqueueSnackbar(message, {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					// enqueueSnackbar(message, {
+					// 	variant: 'success',
+					// 	autoHideDuration: 3000,
+					// });
 					setLoader(false);
 				}
+				setCopiedTaskList([]);
 			} else {
 				setLoader(false);
 				// const { messageList } = response.data;
@@ -522,7 +555,7 @@ export const Request1on1 = (props: any) => {
 			setRequestOneOnOneDrawer({ open: false, type: '' });
 			setFormData(staticData);
 			setLoader(false);
-			console.log('No RequestType Found');
+			console.error('No RequestType Found');
 		}
 	};
 
@@ -558,6 +591,7 @@ export const Request1on1 = (props: any) => {
 			});
 		} else {
 			getOneOnOneListOnBackClick();
+			setCopiedTaskList([]);
 			setOpenLaunchForm({ open: false, type: '', details: null });
 			setIsLaunchFormEdited(false);
 
@@ -601,8 +635,8 @@ export const Request1on1 = (props: any) => {
 				return {
 					...rec,
 					momentDueDate: moment(new Date(rec?.dueDate)),
-					historyDate: rec?.dueDate,
-					history: rec.taskName,
+					historyDate: rec?.dueDate || null,
+					history: rec?.taskName || '',
 					historyAssignedBy: rec?.assignedBy,
 				};
 			});
@@ -614,8 +648,8 @@ export const Request1on1 = (props: any) => {
 				return {
 					...rec,
 					momentDueDate: moment(new Date(rec?.dueDate)),
-					historyDate: rec?.dueDate,
-					history: rec.taskName,
+					historyDate: rec?.dueDate || null,
+					history: rec?.taskName || '',
 					historyAssignedBy: rec?.assignedBy,
 				};
 			});
@@ -680,20 +714,22 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleClickStartLaunch = (e: any, record: any) => {
-		setModalProps({
-			open: true,
-			type: 'requestStartLaunch',
-			message: t('alertLaunchStart'),
-			details: record,
-		});
+		// setModalProps({
+		// 	open: true,
+		// 	type: 'requestStartLaunch',
+		// 	message: t('alertLaunchStart'),
+		// 	details: record,
+		// });
+		record && handleClickRequestOneOnOneLaunch(e, record);
 	};
 	const handleClickEditLaunch = (e: any, record: any) => {
-		setModalProps({
-			open: true,
-			type: 'requestEditLaunch',
-			message: t('alertLaunchEdit'),
-			details: record,
-		});
+		// setModalProps({
+		// 	open: true,
+		// 	type: 'requestEditLaunch',
+		// 	message: t('alertLaunchEdit'),
+		// 	details: record,
+		// });
+		record && handleClickRequestOneOnOneEditLaunch(e, record);
 	};
 	const handleClickRequestOneOnOneEditLaunch = async (e: any, record: any) => {
 		setModalProps({ open: false, type: '', message: '', details: '' });
@@ -741,6 +777,7 @@ export const Request1on1 = (props: any) => {
 
 				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: null });
+				setCopiedTaskList([]);
 				// setIsLaunchFormEdited(false);
 				await setIsLaunchFormEdited(false);
 				const { target } = modalProps?.event || {};
@@ -754,6 +791,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
@@ -766,6 +804,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'drawerStartLaunch') {
 				setModalProps({ open: false, type: '', message: '', details: '' });
 				setOneToOneTitleError(staticErrorObject);
+				setOneToOneMeetingLinkError(staticErrorObject);
 				setOneToOneUserError(staticErrorObject);
 				handleSubmitOneOnOneRequest(
 					modalProps?.details.type,
@@ -777,6 +816,7 @@ export const Request1on1 = (props: any) => {
 		} else {
 			setOneToOneUserError(staticErrorObject);
 			setOneToOneTitleError(staticErrorObject);
+			setOneToOneMeetingLinkError(staticErrorObject);
 			setOneToOneTitleLaunchError(staticErrorObject);
 
 			setModalProps({ open: false, type: '', message: '', details: '' });
@@ -805,6 +845,12 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 	const handleSaveLaunchEditRequestAPICall = async (e: any, requestPayload: any) => {
 		e.preventDefault();
 		setLoader(true);
@@ -814,6 +860,18 @@ export const Request1on1 = (props: any) => {
 		if (requestPayload && requestPayload?.tasksDetails && requestPayload?.tasksDetails?.myTasks) {
 			const { myTasks } = requestPayload?.tasksDetails;
 			if (myTasks && myTasks.length) {
+				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
+				const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
+				if (isDueDateRec && !isDueDateRec?.dueDate) {
+					const eleId = `due_date_Copy_Error_${isDueDateRec?.taskId}_${errorTaskIndex}`;
+					const documentEle = document.getElementById(eleId);
+					if (documentEle) {
+						documentEle.style.display = '';
+					}
+					setLoader(false);
+					moveScrollToBox('my_task_list');
+					return;
+				}
 				myTasks?.forEach((task: any) => {
 					const newTask = {
 						taskId: task?.isTaskAddedNew ? 0 : task?.taskId,
@@ -915,6 +973,7 @@ export const Request1on1 = (props: any) => {
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
+			meetingLink: requestPayload?.meetingLink || '',
 			taskCreateRequests,
 			noteCreateRequests,
 		};
@@ -1035,10 +1094,10 @@ export const Request1on1 = (props: any) => {
 					details: { ...details, isTaskAddUpdated: true },
 				});
 				// taskDeleted
-				enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				return true;
 			} else if (Boolean(response)) {
 				const responseAPI = response?.data?.messageList || {};
@@ -1150,10 +1209,10 @@ export const Request1on1 = (props: any) => {
 				const deleteTaskResponse: any = await dispatch(deleteTaskForOneOnOne(requestParams));
 				if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
 					// const details: any = await getNotesAndTaskDetails(record);
-					enqueueSnackbar(t('taskDeleted'), {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					// enqueueSnackbar(t('taskDeleted'), {
+					// 	variant: 'success',
+					// 	autoHideDuration: 3000,
+					// });
 					// setOpenLaunchForm({
 					// 	...openLaunchForm,
 					// 	details: { ...details, isTaskAddUpdated: true },
@@ -1197,8 +1256,46 @@ export const Request1on1 = (props: any) => {
 			...openLaunchForm,
 			details: { ...updatedRecord, isTaskAddUpdated: true },
 		});
+		let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
+		updatedCopiedTaskList = updatedCopiedTaskList?.filter((rec: any) => rec.taskId !== taskDetails?.copiedTaskId);
+		setCopiedTaskList([...updatedCopiedTaskList]);
 	};
 	/** Task Related Methods End */
+	/**mom drawer  */
+	const handleClickMom = (event: any) => {
+		setPrevIsLaunchFormEdited(isLaunchFormEdited);
+		setIsLaunchFormEdited(false);
+		setMomDrawer(true);
+	};
+	const handleMomDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		setMomDrawer(false);
+		let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
+		updatedCopiedTaskList = updatedCopiedTaskList.map((rec: any) => {
+			const data = { ...rec };
+			data.isNewItem = true;
+			delete data.recentAdded;
+			delete data.recentTaskId;
+
+			return data;
+		});
+		if (updatedCopiedTaskList && updatedCopiedTaskList.length) {
+			setIsLaunchFormEdited(true);
+		} else {
+			setIsLaunchFormEdited(prevIsLaunchFormEdited);
+		}
+		setPrevIsLaunchFormEdited(false);
+		setCopiedTaskList([...updatedCopiedTaskList]);
+	};
+	const setHeaderDetails = (selectedDateValue: any) => {
+		const startDate = selectedDateValue?.start?._d || new Date();
+		const endDate = selectedDateValue?.end?._d || new Date();
+		if (startDate && endDate) {
+			const headerTitle = `(${getMonthDateYear(startDate)} - ${getMonthDateYear(endDate)})`;
+
+			setMomHeaderTitle(headerTitle);
+		}
+	};
 
 	return (
 		<>
@@ -1298,18 +1395,33 @@ export const Request1on1 = (props: any) => {
 							)}
 						</>
 					)}
-					<div ref={ref1}>
-						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
-							<OKRButton
-								handleClick={handleClickRequestOneOnOneCreate}
-								icon={<AddIconSvg />}
-								className={'add-btn'}
-								title={t('requestOnetoOneText')}
-							/>
-						) : (
-							<></>
-						)}
-					</div>
+					<Box className='request-sub-head-right'>
+						<div ref={ref3}>
+							{openLaunchForm && openLaunchForm?.open ? (
+								<>
+									<Tooltip arrow title={t('momBtnTooltip')} classes={{ popper: 'tooltip-layout4' }}>
+										<Typography className={'btn-circle-white mom-btn'} onClick={handleClickMom} component={'span'}>
+											<MOMIcon />
+										</Typography>
+									</Tooltip>
+								</>
+							) : (
+								<></>
+							)}
+						</div>
+						<div ref={ref1}>
+							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+								<OKRButton
+									handleClick={handleClickRequestOneOnOneCreate}
+									icon={<AddIconSvg />}
+									className={'add-btn'}
+									title={t('requestOnetoOneText')}
+								/>
+							) : (
+								<></>
+							)}
+						</div>
+					</Box>
 				</Box>
 				{openLaunchForm && openLaunchForm?.open ? (
 					<div ref={ref}>
@@ -1329,6 +1441,8 @@ export const Request1on1 = (props: any) => {
 							handleCompleteTask={handleCompleteTask}
 							handleConfirmDeleteTaskClick={handleConfirmDeleteTaskClick}
 							loader={loader}
+							copiedTaskList={copiedTaskList}
+							setCopiedTaskList={setCopiedTaskList}
 						/>
 					</div>
 				) : (
@@ -1459,6 +1573,7 @@ export const Request1on1 = (props: any) => {
 											sortUserList={sortUserList}
 											sortingColumn={sortingColumn}
 											sortOrder={sortOrder}
+											setLoader={setLoader}
 											handleClickRequestOneOnOneEdit={handleClickRequestOneOnOneEdit}
 											handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
 											handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
@@ -1584,6 +1699,8 @@ export const Request1on1 = (props: any) => {
 								directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
 								staticTitleText={staticTitleText}
 								userDetail={userDetail}
+								oneToOneMeetingLinkError={oneToOneMeetingLinkError}
+								setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
 							/>
 						</Box>
 					}
@@ -1616,6 +1733,41 @@ export const Request1on1 = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{momDrawer && (
+				<MainDrawer
+					open={momDrawer}
+					drawerClassName={`main-drawer-panel main-drawer-no-footer`}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={
+						<>
+							{t('Minutes of Meetings')}
+							<span className='import-okr-count'>{momHeaderTitle || ''}</span>
+						</>
+					}
+					loader={loader}
+					children={
+						<Box className='drawer-inner-content'>
+							<MomDrawer
+								{...props}
+								loader={loader}
+								setLoader={setLoader}
+								currentMeetingDetails={openLaunchForm && openLaunchForm?.open ? openLaunchForm?.details || null : null}
+								copiedTaskList={copiedTaskList}
+								setCopiedTaskList={setCopiedTaskList}
+								setHeaderDetails={setHeaderDetails}
+							/>
+						</Box>
+					}
+					isFooterVisible={false}
+					rightCloseBtn={true}
+					isSaveButtonVisible={true}
+					isSaveButtonDisabled={loader}
+					handleDrawerClose={(event: any) => handleMomDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleMomDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleMomDrawerClose(event, 'cancel')}
+					handleDraftButtonClick={(event: any) => handleMomDrawerClose(event, 'launch')}
 				/>
 			)}
 		</>

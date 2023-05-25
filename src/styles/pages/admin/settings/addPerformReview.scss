@@ -36,6 +36,11 @@
 		h6 {
 			text-transform: initial !important;
 		}
+		.form-label-required {
+			sup {
+				margin-left: 2px;
+			}
+		}
 	}
 	.col-full {
 		width: 100%;
@@ -133,6 +138,9 @@
 			height: 14px;
 			margin-right: 5px;
 			vertical-align: middle;
+		}
+		sup {
+			margin-left: 2px;
 		}
 	}
 	.field-col-2 {
@@ -450,5 +458,27 @@
 				}
 			}
 		}
+	}
+}
+.custom-error-field {
+	.MuiFormLabel-root {
+		color: $color-text-info;
+		svg {
+			path {
+				fill: $color-text-info;
+			}
+		}
+		sup {
+			color: $color-text-info;
+		}
+	}
+	.form-control {
+		border-color: $color-text-info !important;
+	}
+}
+.setting-box-error {
+	.MuiTypography-root {
+		color: $color-text-info;
+		margin-top: 10px;
 	}
 }

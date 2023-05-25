@@ -1,38 +1,11 @@
-import {
-	Box,
-	Avatar,
-	FormControlLabel,
-	Link,
-	List,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Switch,
-	Typography,
-	ListItemIcon,
-	Tooltip,
-} from '@material-ui/core';
+import { Box, Avatar, List, ListItem, ListItemAvatar, ListItemText, Typography, Tooltip } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
-import { BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
+import { useDispatch } from 'react-redux';
+import { DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getTime, getUserDetails, getUserName } from '../../../config/utils';
-import {
-	deleteCommentsPost,
-	getCommentsList,
-	getLikesList,
-	likeRecognization,
-	saveCommentsPost,
-	saveRecognizePost,
-} from '../../../action/recognize';
-import { showLoader } from '../../../action/common';
-import { Enums } from '../../../config/enums';
-import CkEditor from '../../Common/CkEditor/CkEditor';
-import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { searchEmployee } from '../../../action/search';
-import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
+import { deleteCommentsPost, getCommentsList, getLikesList, likeRecognization } from '../../../action/recognize';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
 import { CreateReply } from './CreateReply';
@@ -40,7 +13,6 @@ import AlertDialog from '../../Common/Dialog';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
-import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
 	const {
@@ -51,7 +23,7 @@ export const ReplyList = (props: any) => {
 		setReplyHighlight,
 		replyHighlight,
 		replyUser,
-		setReplyUser,
+		setPrefilledUser,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -101,7 +73,7 @@ export const ReplyList = (props: any) => {
 			)
 		);
 		if (Boolean(response) && response.data.status === 200) {
-			setPagingInfo(response.data.pagingInfo);
+			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
 				setReplyListData(response.data.entity.commentDetailResponses);
 			} else {
@@ -127,10 +99,7 @@ export const ReplyList = (props: any) => {
 				}
 			}
 			setApiLoading(false);
-			if (showReplyBox) {
-				scrollTo('create-reply-box');
-				setShowReplyBox(false);
-			} else if (scrollToEnd) {
+			if (scrollToEnd) {
 				let responseIndex = response.data.entity.commentDetailResponses.length - 1;
 				if (
 					responseIndex >= 0 &&
@@ -146,6 +115,8 @@ export const ReplyList = (props: any) => {
 						}
 					}, 500);
 				}
+			} else if (showReplyBox) {
+				scrollTo('create-reply-box');
 			}
 
 			setTimeout(() => {
@@ -179,13 +150,12 @@ export const ReplyList = (props: any) => {
 		const response: any = await dispatch(deleteCommentsPost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			updateCount(props.commentDetailsId, false, 'comment');
-			//props.getAllOrgRecognize(1, 10, props.isMyPost);
-			getReplies();
+			getReplies(1, pagingInfo.pageIndex * 5);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -209,7 +179,14 @@ export const ReplyList = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			getReplies();
+			let counter = like ? 1 : -1;
+			let replyListDataCopy = replyListData.map((listData: any) => listData);
+			const index = replyListDataCopy.findIndex((listData: any) => item.commentDetailsId === listData.commentDetailsId);
+			if (index > -1) {
+				replyListDataCopy[index].isLiked = like;
+				replyListDataCopy[index].totalLikes += counter;
+			}
+			setReplyListData(replyListDataCopy);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -283,12 +260,11 @@ export const ReplyList = (props: any) => {
 								<CreateReply
 									getReplies={getReplies}
 									replyData={replyData}
-									recognitionId={props.recognitionId}
 									commentDetailsId={props.commentDetailsId}
-									getAllOrgRecognize={props.getAllOrgRecognize}
-									isMyPost={props.isMyPost}
 									replyUser={replyData}
 									updateCount={updateCount}
+									replyPageIndex={pagingInfo.pageIndex}
+									setShowReplyBox={setShowReplyBox}
 								/>
 							</Box>
 						</Box>
@@ -412,14 +388,9 @@ export const ReplyList = (props: any) => {
 										className='reply-btn'
 										text={t('reply')}
 										handleClick={() => {
-											if (replyData.employeeId === loggedInUserDetail.employeeId) {
-												setReplyUser(null);
-												scrollTo('create-reply-box');
-											} else {
-												setReplyUser(replyData);
-												scrollTo('create-reply-box');
-												setShowReplyBox(true);
-											}
+											setShowReplyBox(true);
+											setPrefilledUser(replyData);
+											scrollTo('create-reply-box');
 										}}
 									/>
 								</Box>
@@ -510,7 +481,7 @@ export const ReplyList = (props: any) => {
 						</Box>
 					);
 				})}
-			{editCommentId === 0 && !apiLoading && (
+			{showReplyBox && !apiLoading && (
 				<Box className='recog-post-comment-list'>
 					<Box className='recog-comment-top'>
 						<Box className='recog-user-info'>
@@ -535,12 +506,11 @@ export const ReplyList = (props: any) => {
 
 						<CreateReply
 							getReplies={getReplies}
-							recognitionId={props.recognitionId}
 							commentDetailsId={props.commentDetailsId}
-							getAllOrgRecognize={props.getAllOrgRecognize}
-							isMyPost={props.isMyPost}
 							replyUser={replyUser}
 							updateCount={updateCount}
+							replyPageIndex={pagingInfo.pageIndex}
+							setShowReplyBox={setShowReplyBox}
 						/>
 					</Box>
 				</Box>

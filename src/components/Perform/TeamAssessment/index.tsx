@@ -1105,6 +1105,7 @@ export const TeamsAssessment = (props: any) => {
 					setOpenNominateDrawer={setOpenNominateDrawer}
 					setReloadRequired={setReloadRequired}
 					openNominateDrawer={openNominateDrawer}
+					
 				/>
 			)}
 			<UserSnapshotDrawer

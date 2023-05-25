@@ -5,7 +5,7 @@ import { Avatar, Typography, ClickAwayListener, Button, Box, Tooltip } from '@ma
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
-import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENT_MAP, USER_VIEW, TEAM_VIEW } from '../../config/app-url';
 import '../../styles/components/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
@@ -96,10 +96,12 @@ const GlobalSearch = (props) => {
 			query = ref.current.getInput().value;
 		}
 		let resp;
-		if (fetchCycleUsers === true) {
-			resp = await props.globalSearchAPIWithTeam(query, page, 6, 1);
+		if (fetchCycleUsers === true && (props.module === 'profile' || props.module === 'myGoal')) {
+			resp = await props.globalSearchAPIWithTeam(query, page, 99999, 1);
+		} else if (fetchCycleUsers === true && props.module !== 'profile') {
+			resp = await props.globalSearchAPIWithTeam(query, page, 99999, 0);
 		} else {
-			resp = await props.searchEmployee(query, page, 6);
+			resp = await props.searchEmployee(query, page, 99999);
 		}
 		const { entityList, paggingInfo } = resp?.data || {};
 		let list = entityList;
@@ -133,11 +135,17 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	const getUserName = ({ firstName, lastName }) => {
-		if (firstName && lastName) {
-			return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+	const getUserName = (data) => {
+		if (data.searchType === 2) {
+			const orgName = data.organisationName.split(' ');
+			return `${orgName[0].charAt(0).toUpperCase()}${orgName[1] ? orgName[1].charAt(0).toUpperCase() : ''}`;
+		} else {
+			const { firstName, lastName } = data;
+			if (firstName && lastName) {
+				return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+			}
+			return firstName ? firstName.slice(2) : '';
 		}
-		return firstName ? firstName.slice(2) : '';
 	};
 
 	const getTeamNameInitials = ({ fullName }) => {
@@ -257,11 +265,17 @@ const GlobalSearch = (props) => {
 			setInitial({ ...initial, selected });
 			setSearchClass(false);
 		} else if (props.module === 'global') {
-			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
 			props.resetOkr();
 			props.updatePrevRoute(props.currentRoute);
-			history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
+			if (searchResult[0].searchType === 2) {
+				setLocalStorageItem('currentOrganisation', JSON.stringify(searchResult[0]));
+				props.history.push(TEAM_VIEW);
+				props.updateRoute(TEAM_VIEW);
+			} else {
+				setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
+				history.push(USER_VIEW);
+				props.updateRoute(USER_VIEW);
+			}
 			ref.current && ref.current.clear();
 		} else {
 			try {
@@ -333,8 +347,15 @@ const GlobalSearch = (props) => {
 		} else if (type === 2) {
 			props.resetOkr();
 			props.updatePrevRoute(props.currentRoute);
-			history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
+			if (option.searchType === 2) {
+				setLocalStorageItem('currentOrganisation', JSON.stringify(option));
+				props.history.push(TEAM_VIEW);
+				props.updateRoute(TEAM_VIEW);
+			} else {
+				setLocalStorageItem('currentUser', JSON.stringify(option));
+				history.push(USER_VIEW);
+				props.updateRoute(USER_VIEW);
+			}
 			ref.current.clear();
 		}
 	};
@@ -343,17 +364,27 @@ const GlobalSearch = (props) => {
 		if (e.keyCode === 13 && searchResult.length === 1) {
 			if (module === 'global') {
 				// Execute the search on enter click.
-				setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
 				props.resetOkr();
 				props.updatePrevRoute(props.currentRoute);
-				history.push(USER_VIEW);
-				props.updateRoute(USER_VIEW);
+				if (searchResult[0].searchType === 2) {
+					setLocalStorageItem('currentOrganisation', JSON.stringify(searchResult[0]));
+					props.history.push(TEAM_VIEW);
+					props.updateRoute(TEAM_VIEW);
+				} else {
+					setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
+					history.push(USER_VIEW);
+					props.updateRoute(USER_VIEW);
+				}
 				ref.current.clear();
 			} else if (module === 'myGoal') {
 				props.onSelectedUser(searchResult);
 				ref.current.clear();
 			}
 		}
+	};
+
+	const getLabelKey = (option) => {
+		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
 
 	return (
@@ -378,7 +409,8 @@ const GlobalSearch = (props) => {
 					emptyLabel={!searchTyped ? <NoRecordFound text={''} /> : t('apiLoading')}
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					selected={initial.selected}
-					labelKey={(option) => `${option.firstName} ${option.lastName}`}
+					//labelKey={(option) => `${option.firstName} ${option.lastName}`}
+					labelKey={(option) => getLabelKey(option)}
 					inputProps={{
 						id: customId ? customId : 'src-input-field',
 						'aria-label': 'search',
@@ -412,7 +444,28 @@ const GlobalSearch = (props) => {
 									<Box className='user-info-details'>
 										<Box className='user-info-label'>
 											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
-												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+												<Highlighter search={props.text}>{getLabelKey(option)}</Highlighter>
+											</Typography>
+											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+												{option.searchType === 2 ? (
+													option.firstName ? (
+														<span>
+															{t('leaderLabelText')}&nbsp;-&nbsp;
+															<span
+																className='organization-leader-name'
+																// onClick={leaderClicked}
+															>
+																{option.firstName} {option.lastName}
+															</span>
+														</span>
+													) : (
+														''
+													)
+												) : (
+													''
+													//`${option.emailId}`
+													// `${option.designation}`
+												)}
 											</Typography>
 											{module === 'global' ? (
 												<Box className='des-with-team'>

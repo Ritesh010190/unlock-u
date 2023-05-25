@@ -696,10 +696,68 @@
 	}
 	&.comment-list {
 		> li {
-			@include flex;
-			@include align-items(flex-start);
 			border-bottom: 0;
 			margin-bottom: 1.5625em;
+			.conversation-list-content {
+				@include flex;
+				@include align-items(flex-start);
+			}
+			.cfr-reply-list-info {
+				margin-top: 15px;
+				padding-left: 40px;
+				@include flex;
+				@include flex-direction(column);
+				.cfr-reply-list-content {
+					@include flex;
+					@include justify-content(space-between);
+					.MuiAvatar-root {
+						margin-top: 5px;
+					}
+				}
+				.cfr-add-post-action {
+					margin-top: 15px;
+					@include flex;
+					@include justify-content(flex-end);
+				}
+				.ck-editor-box {
+					width: 611px;
+				}
+				&.highlight {
+					.cfr-reply-list-content {
+						.cfr-list-inner {
+							background: $color-okr-highlighter !important;
+						}
+					}
+				}
+			}
+			.cfr-replies-trail {
+				padding-left: 40px;
+				.no-of-replies {
+					margin-bottom: 15px;
+					.no-of-replies-btn {
+						@include flex;
+						@include align-items(center);
+						padding: 0;
+						color: $color-primary1;
+						font-weight: $font-weight-bold;
+						font-size: $font-size-h6;
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 5px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						&:hover {
+							background: transparent;
+						}
+						.MuiAvatar-root {
+							margin: 0 3px 0 0;
+						}
+					}
+				}
+			}
 			.comment-section {
 				width: 100%;
 			}
@@ -721,6 +779,7 @@
 				}
 			}
 			.cfr-list-inner {
+				margin-bottom: 10px;
 				background: $color-bg-form;
 				@include border-radius(6px);
 				padding: 0.9375em 0.625em 1.25em 1.25em;
@@ -731,28 +790,28 @@
 			button.menu-btn {
 				margin-top: -2px;
 			}
-			.like-btn {
-				margin-top: 0.625em;
-				border: 1.4px solid rgba($color-input-field, 0.5);
-				background: $color-white;
-				height: auto;
-				min-height: 26px;
-				min-width: 54px;
-				@include border-radius(100px);
-				padding: 0px 0.78em;
-				line-height: 26px;
-				color: $color-primary1;
-				font-size: $font-size-h5;
-				font-weight: $font-weight-bold;
-				svg {
-					width: 16px;
-					height: 16px;
-					margin-right: 5px;
-					path {
-						fill: $color-primary1;
-					}
-				}
-			}
+			// .like-btn {
+			// 	margin-top: 0.625em;
+			// 	border: 1.4px solid rgba($color-input-field, 0.5);
+			// 	background: $color-white;
+			// 	height: auto;
+			// 	min-height: 26px;
+			// 	min-width: 54px;
+			// 	@include border-radius(100px);
+			// 	padding: 0px 0.78em;
+			// 	line-height: 26px;
+			// 	color: $color-primary1;
+			// 	font-size: $font-size-h5;
+			// 	font-weight: $font-weight-bold;
+			// 	svg {
+			// 		width: 16px;
+			// 		height: 16px;
+			// 		margin-right: 5px;
+			// 		path {
+			// 			fill: $color-primary1;
+			// 		}
+			// 	}
+			// }
 			.progress-notes {
 				background: rgba($color-primary2, 0.1);
 				@include border-radius(6px);
@@ -766,6 +825,229 @@
 					padding-right: 0.58em;
 					opacity: 0.5;
 					letter-spacing: 0.1px;
+				}
+			}
+			.load-more-area {
+				position: relative;
+				@include flex;
+				@include justify-content(space-between);
+				margin: 25px 0;
+				&:after {
+					position: absolute;
+					top: 13px;
+					content: '';
+					height: 1.4px;
+					width: 100%;
+					background: $color-hover;
+				}
+				.load-more,
+				.view-less {
+					position: relative;
+					z-index: 1;
+					background: $color-white;
+					.btn-small-text {
+						text-transform: unset !important;
+					}
+				}
+				.load-more {
+					padding-right: 10px;
+				}
+				.view-less {
+					padding-left: 10px;
+				}
+			}
+			.cfr-reply-action {
+				margin: 5px 0 15px;
+				@include flex;
+				@include justify-content(space-between);
+				.cfr-reply-btm-left {
+					@include flex;
+					@include align-items(center);
+					margin-left: 10px;
+					.like-filled-btn {
+						@include flex;
+						.MuiButton-root {
+							position: relative;
+							.icon {
+								position: relative;
+								z-index: 0;
+							}
+							.remove-img {
+								position: relative;
+								z-index: 1;
+							}
+						}
+					}
+					.MuiButton-root {
+						padding: 0;
+						margin: 0 10px;
+						position: relative;
+						font-size: $font-size-h6;
+						color: $color-primary1;
+						font-weight: $font-weight-bold;
+						border: 1.4px solid transparent;
+						background: transparent;
+						&.like-border-btn,
+						&.like-btn {
+							.like-animation-img {
+								position: absolute;
+								bottom: -5px;
+								left: -30px;
+							}
+							&:after {
+								margin-right: -12px;
+								position: absolute;
+								right: 0;
+								content: '';
+								width: 3px;
+								height: 3px;
+								background: rgba($color-secondary1, 0.5);
+								border-radius: 100%;
+							}
+						}
+						&.like-border-btn,
+						&.comment-border-btn {
+							font-size: $font-size-h6;
+							font-weight: $font-weight-bold;
+							padding: 5px 10px;
+							color: $color-primary1;
+							background: $color-bg-form;
+							border: 1.4px solid rgba($color-input-field, 0.5);
+							@include border-radius(20px);
+							min-height: 29px;
+							&.like-border-btn {
+								margin-right: 10px;
+							}
+							svg {
+								margin-right: 5px;
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+						&:hover {
+							background: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
+				.cfr-reply-btm-right {
+					> .MuiList-root {
+						@include flex;
+						> .MuiListItem-root {
+							width: auto;
+							padding: 0;
+							margin: 0 10px;
+							&.active {
+								cursor: pointer;
+								> .MuiListItemText-root {
+									> .MuiTypography-body1 {
+										color: $color-primary1;
+										cursor: pointer;
+									}
+								}
+							}
+							> .MuiListItemText-root {
+								> .MuiTypography-body1 {
+									font-size: $font-size-p-body2;
+									color: $color-secondary1;
+								}
+							}
+							&:after {
+								margin-right: -12px;
+								position: absolute;
+								right: 0;
+								content: '';
+								width: 3px;
+								height: 3px;
+								background: rgba($color-secondary1, 0.5);
+								border-radius: 100%;
+							}
+							&:last-child {
+								margin: 0 0 0 10px;
+								&:after {
+									display: none;
+								}
+							}
+							button {
+								padding: 0;
+								font-size: $font-size-h6;
+								color: $color-primary1;
+								background: transparent;
+								cursor: pointer;
+								&:hover {
+									background: transparent;
+								}
+								.MuiTouchRipple-root {
+									display: none;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		.cfr-conversation-action {
+			margin: 5px 0 15px;
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(center);
+			.cfr-conversation-btm-right {
+				> .MuiList-root {
+					@include flex;
+					> .MuiListItem-root {
+						width: auto;
+						padding: 0;
+						margin: 0 10px;
+						&.active {
+							cursor: pointer;
+							> .MuiListItemText-root {
+								> .MuiTypography-body1 {
+									color: $color-primary1;
+									cursor: pointer;
+								}
+							}
+						}
+						> .MuiListItemText-root {
+							> .MuiTypography-body1 {
+								font-size: $font-size-p-body2;
+								color: $color-secondary1;
+							}
+						}
+						&:after {
+							margin-right: -12px;
+							position: absolute;
+							right: 0;
+							content: '';
+							width: 3px;
+							height: 3px;
+							background: rgba($color-secondary1, 0.5);
+							border-radius: 100%;
+						}
+						&:last-child {
+							margin: 0 0 0 10px;
+							&:after {
+								display: none;
+							}
+						}
+						button {
+							padding: 0;
+							font-size: $font-size-h6;
+							color: $color-primary1;
+							background: transparent;
+							cursor: pointer;
+							&:hover {
+								background: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+					}
 				}
 			}
 		}

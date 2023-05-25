@@ -111,6 +111,10 @@
 						min-height: 270px;
 						overflow: initial;
 					}
+					&.drawer-mom-meeting-panel {
+						overflow-y: auto;
+						overflow-y: overlay;
+					}
 				}
 			}
 		}
@@ -324,5 +328,17 @@
 		button {
 			margin-right: 0.625em;
 		}
+	}
+}
+
+.copy-okr-tab {
+	.import-okr-count {
+		//margin-left: 8px;
+		font-size: $font-size-h6;
+		color: $color-secondary1;
+		font-weight: $font-weight-bold;
+		line-height: $line-height5;
+		@include flex;
+		@include align-items(center);
 	}
 }

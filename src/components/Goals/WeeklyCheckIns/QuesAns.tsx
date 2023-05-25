@@ -33,6 +33,8 @@ export const QuesAns: React.FC<any> = (props) => {
 		setIsDataSaving,
 		defaultCheckInData,
 		isDataSaving,
+		fetchCheckInTaskData,
+		getCheckInDatesFromTask,
 	} = props;
 	const { t } = useTranslation();
 	const ref = useRef<any>(null);
@@ -342,6 +344,8 @@ export const QuesAns: React.FC<any> = (props) => {
 														setIsTaskEdited={setIsTaskEdited}
 														handleKrListClickAway={handleKrListClickAway}
 														getCheckInDates={props.getCheckInDates}
+														fetchCheckInTaskData={fetchCheckInTaskData}
+														getCheckInDatesFromTask={getCheckInDatesFromTask}
 														{...props}
 													/>
 												</Box>

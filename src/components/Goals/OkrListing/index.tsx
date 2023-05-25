@@ -133,6 +133,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		metricName: '',
 		currencyName: '',
 		objectiveName: '',
+		isGroupTarget: false,
 	};
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
@@ -1046,6 +1047,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			goalKeyId,
 			source,
 			weightId,
+			isGroupTarget,
 		} = Boolean(krDetails) ? krDetails : okrDetails;
 		const selectedUser = getUserDetails();
 		let sourceType = Enums.TWO;
@@ -1081,6 +1083,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			goalKeyId: goalKeyId || Enums.ZERO,
 			isAddedNew: true,
 			weightId: weightId ? weightId : 1,
+			isGroupTarget: isGroupTarget || false,
 		});
 		setAddContributorAnchorEl(null);
 		setAddContributorAnchorEl1(null);
@@ -1414,7 +1417,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
+			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue, isGroupTarget } =
 				objectiveKRDetails && objectiveKRDetails.krDetails
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
@@ -1480,6 +1483,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					currencyName: '',
 					objectiveName: objectiveName || '',
 					isAddedNew: true,
+					isGroupTarget: isGroupTarget || false,
 				});
 				setAddContributorAnchorEl(null);
 				setAddContributorAnchorEl1(null);
@@ -1548,6 +1552,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				isSelf: true,
 				contributors: contributorDetail?.contributors ? contributorDetail?.contributors : [],
 				confidenceId: contributorDetail.confidenceId,
+				isGroupTarget: contributorDetail?.isGroupTarget || false,
 			};
 			if (contributorDetail.goalTypeId === 1) {
 				krDetails.isSelf = false;
@@ -2271,7 +2276,20 @@ export const OkrListing: React.FC<any> = (props) => {
 							<Box className='page-subheader-btns'>
 								<Box>
 									{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-										<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Tooltip
+											title={`${
+												props.listOkrResult && props.listOkrResult.isScoreLocked === true
+													? t('lockTooltipText')
+													: t('lockTooltipGraceText')
+											}`}
+											classes={{
+												popper:
+													props.listOkrResult && props.listOkrResult.isScoreLocked === true
+														? 'tooltip-layout7'
+														: 'tooltip-layout11',
+											}}
+											arrow
+										>
 											<Button
 												disabled={currentUser ? true : false}
 												className='btn-circle-white lockPurple'
