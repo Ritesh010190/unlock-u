@@ -174,9 +174,9 @@ export default function PrivacyPolicy() {
 					<Typography variant='h3'>Web Browser Controls</Typography>
 					<Typography>
 						You can prevent the use of certain tracking tools, such as cookies, on a device-by-device basis using the
-						controls in your web browser. These controls can be found in the Tools > Internet Options (or similar) for
-						your browser, or as otherwise directed by your browser's support feature. Through your web browser, you may
-						be able to:
+						controls in your web browser. These controls can be found in the Tools {'>'} Internet Options (or similar)
+						for your browser, or as otherwise directed by your browser's support feature. Through your web browser, you
+						may be able to:
 					</Typography>
 					<List>
 						<ListItem>
