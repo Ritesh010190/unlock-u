@@ -1714,3 +1714,137 @@ body {
 		}
 	}
 }
+/**global task page css start here**/
+.global-task-page {
+	padding-top: 30px;
+}
+/**global create task css start here**/
+.create-task-block {
+	background: $color-bg-form;
+	border: 1.4px solid $color-border-tile;
+	padding: 30px;
+	@include border-radius(6px);
+}
+.textfield-wrap {
+	.action-btn-wrap {
+		@include flex;
+		@include align-items(flex-start);
+		@include justify-content(space-between);
+	}
+	.add-text-field {
+		.MuiInputAdornment-root {
+			svg {
+				width: 12px !important;
+				height: 12px !important;
+				path {
+					fill: $color-primary1;
+					stroke: $color-primary1;
+					stroke-width: 1;
+				}
+			}
+		}
+	}
+	&.textfield-edit-mode {
+		.MuiInputBase-root {
+			@include border-radius(6px 6px 0px 6px);
+		}
+	}
+}
+
+/**textfield action btn css start here**/
+.textfield-action-btn {
+	@include flex;
+	@include align-items(center);
+	.save-btn {
+		width: 42px;
+		height: 28px;
+		@include border-radius(0px 0px 6px 6px);
+		background: $color-primary1;
+		margin-left: 5px;
+		svg {
+			width: 20px;
+			height: 20px;
+			path {
+				fill: $color-white;
+			}
+		}
+		&:hover {
+			background: $color-primary1;
+		}
+	}
+	.cancel-btn {
+		width: 28px;
+		height: 28px;
+		svg {
+			width: 14px;
+			path {
+				fill: $color-primary1;
+				stroke: $color-primary1;
+			}
+		}
+		&:hover {
+			background: transparent;
+		}
+	}
+}
+
+/** quick links css start here**/
+.quick-links-btn {
+	@include flex;
+	@include align-items(center);
+	margin-top: 5px;
+	.links-col {
+		@include flex;
+		@include align-items(center);
+		margin-right: 15px;
+	}
+	.selected-item {
+		position: relative;
+		@include flex;
+		.cancel-btn {
+			width: 14px;
+			height: 14px;
+			border: 1.4px solid $color-bg-form;
+			background: $color-primary1;
+			@include border-radius(100%);
+			position: absolute;
+			right: -8px;
+			top: -9px;
+			padding: 0px;
+			svg {
+				width: 6px;
+				height: 6px;
+				path {
+					fill: $color-white;
+					stroke: $color-white;
+					stroke-width: 3;
+				}
+			}
+		}
+		&.selected-delegate {
+			.cancel-btn {
+				right: -3px;
+				top: -7px;
+			}
+		}
+	}
+	.kr-linking-name {
+		@include flex;
+		@include align-items(center);
+		padding: 1px 10px;
+		color: $color-secondary1;
+		background: $color-secondary2;
+		font-size: $font-size-h6;
+		line-height: $line-height5;
+		font-weight: $font-weight-bold;
+		@include border-radius(20px);
+
+		svg {
+			margin-right: 5px;
+			path {
+				fill: $color-secondary1;
+				stroke: $color-secondary1;
+			}
+		}
+	}
+}

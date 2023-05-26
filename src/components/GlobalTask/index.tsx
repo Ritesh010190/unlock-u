@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Box, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,21 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState(1);
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-task-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
 	};
 	return (
 		<Fragment>
@@ -31,7 +46,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='pad-container'>
+			<Box className='pad-container global-task-page'>
 				<TaskTabPanel value={tabSelected} index={1}>
 					<CreateTask />
 					<TaskFilter />
