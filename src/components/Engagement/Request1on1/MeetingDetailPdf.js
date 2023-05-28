@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import OKR_Arial from 'src/fonts/arial.ttf';
-import OKR_ArialBold from 'src/fonts/arialbd.ttf';
-import OKR_ArialItalic from 'src/fonts/ariali.ttf';
-import OKR_ArialBoldItalic from 'src/fonts/arialbi.ttf';
+import OKR_Arial from '../../../fonts/arial.ttf';
+import OKR_ArialBold from '../../../fonts/arialbd.ttf';
+import OKR_ArialItalic from '../../../fonts/ariali.ttf';
+import OKR_ArialBoldItalic from '../../../fonts/arialbi.ttf';
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
 
