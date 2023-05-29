@@ -5,6 +5,7 @@ import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
 import { AddEditContributorDetail } from './AddEditContributorDetail';
 import AlertDialog from '../../Common/Dialog';
+import { Enums } from '../../../config/enums';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -65,6 +66,13 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [contributorObj, setContributorObj] = useState<any>(selectedContributorDetails);
 	const [targetValue, setTargetValue] = useState<number>(0);
 	const [krStartValue, setKRStartValue] = useState<number>(0);
+	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
+		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTarget || false
+	);
 
 	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
@@ -387,6 +395,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 							calloutsData={calloutsData}
 							selectedParents={selectedParents}
 							setSelectedParents={setSelectedParents}
+							selectedMetricDetail={selectedMetricDetail}
+							defaultIsGroupTargetValue={defaultIsGroupTargetValue}
 						/>
 					)}
 				</Box>
