@@ -4,23 +4,9 @@ import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import OKR_Arial from '../../../fonts/arial.ttf';
-import OKR_ArialBold from '../../../fonts/arialbd.ttf';
-import OKR_ArialItalic from '../../../fonts/ariali.ttf';
-import OKR_ArialBoldItalic from '../../../fonts/arialbi.ttf';
+
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
-
-Font.register({
-	family: 'arial',
-	format: 'truetype',
-	fonts: [
-		{ src: OKR_Arial, fontWeight: 400 }, // font-style: normal, font-weight: normal
-		{ src: OKR_ArialBold, fontWeight: 700 },
-		{ src: OKR_ArialItalic, fontStyle: 'italic' },
-		{ src: OKR_ArialBoldItalic, fontWeight: 700, fontStyle: 'italic' },
-	],
-});
 
 const getSource = (imagePath, type) =>
 	type === 1
