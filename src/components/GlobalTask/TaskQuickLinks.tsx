@@ -13,7 +13,6 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	return (
 		<Box className='quick-links-btn'>
 			<Box className='links-col priority-links'>
-				<OKRButton className='blue-btn low-priority' icon={<LowPriorityIcon />} title={'Low Priority'} />
 				<TaskPriorityPopper {...props} />
 			</Box>
 			<Box className='links-col delegate-to-links'>

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Box, ClickAwayListener, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
-import { LowPriorityIcon } from '../../config/svg/CommonSvg';
+import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
+import { CancelIcon } from '../../config/svg/Action';
 
 export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -26,6 +27,15 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 				title={'Low Priority'}
 				handleClick={handleClick}
 			/>
+			<Box className='selected-item selected-priority'>
+				<OKRButton
+					className='blue-btn low-priority'
+					icon={<LowPriorityIcon />}
+					title={'Low Priority'}
+					handleClick={handleClick}
+				/>
+				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+			</Box>
 			<Popper
 				className='task-quick-link-popup priority-popup'
 				open={open}
@@ -39,7 +49,31 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>
-						<Box>Priority</Box>
+						<Box className='priority-popup-inner'>
+							<Typography variant='h6' className=''>
+								Priority
+							</Typography>
+							<Box className='priority-type'>
+								<OKRButton
+									className={`active high-priority`}
+									id={'highPriority'}
+									text={t('highLabel')}
+									icon={<HighPriorityIcon />}
+								/>
+								<OKRButton
+									className={`medium-priority`}
+									id={'mediumPriority'}
+									text={t('mediumLabel')}
+									icon={<MediumPriorityIcon />}
+								/>
+								<OKRButton
+									className={` low-priority`}
+									id={'lowPriority'}
+									text={t('lowLabel')}
+									icon={<LowPriorityIcon />}
+								/>
+							</Box>
+						</Box>
 					</ClickAwayListener>
 				</Paper>
 			</Popper>

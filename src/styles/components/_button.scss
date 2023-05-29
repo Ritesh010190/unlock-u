@@ -779,4 +779,59 @@ body {
 			}
 		}
 	}
+
+	.low-priority {
+		color: $color-low-priority;
+		svg {
+			path {
+				fill: $color-low-priority;
+			}
+		}
+		&.active {
+			background: $color-low-priority;
+			color: $color-white;
+			border-color: $color-low-priority !important;
+			svg {
+				path {
+					fill: $color-white;
+				}
+			}
+		}
+	}
+	.high-priority {
+		color: $color-high-priority;
+		svg {
+			path {
+				fill: $color-high-priority;
+			}
+		}
+		&.active {
+			background: $color-high-priority;
+			color: $color-white;
+			border-color: $color-high-priority !important;
+			svg {
+				path {
+					fill: $color-white;
+				}
+			}
+		}
+	}
+	.medium-priority {
+		color: $color-medium-priority;
+		svg {
+			path {
+				fill: $color-medium-priority;
+			}
+		}
+		&.active {
+			background: $color-medium-priority;
+			border-color: $color-medium-priority !important;
+			color: $color-white;
+			svg {
+				path {
+					fill: $color-white;
+				}
+			}
+		}
+	}
 }

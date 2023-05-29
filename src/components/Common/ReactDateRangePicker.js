@@ -13,7 +13,8 @@ import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { ForwardArrow } from '../../config/svg/ArrowSvg';
-import { EditIcon } from '../../config/svg/CommonSvg';
+import { DueDateIcon, EditIcon } from '../../config/svg/CommonSvg';
+import { CancelIcon } from '../../config/svg/Action';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -313,14 +314,29 @@ export default function ReactDateRangePicker(props) {
 				/>
 			)}
 			{type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
-				<OKRButton
-					icon={<CalendarIcon />}
-					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-					handleClick={(e) => {
-						handleCalenderToggle(e);
-					}}
-				/>
+				<>
+					{selectedDateRange ? (
+						<Box className='selected-item selected-due-on'>
+							<OKRButton
+								className='btn-link-type1'
+								text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+								icon={<DueDateIcon />}
+								title={t('dueOn')}
+							/>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+						</Box>
+					) : (
+						<OKRButton className='blue-btn' icon={<DueDateIcon />} title={t('dueOn')} />
+					)}
+				</>
+				// <OKRButton
+				// 	icon={<CalendarIcon />}
+				// 	title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+				// 	text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+				// 	handleClick={(e) => {
+				// 		handleCalenderToggle(e);
+				// 	}}
+				// />
 			)}
 			{type !== 'EditSOTimeFrame' && type === 'OneOnOneTask' && (
 				<OKRButton
