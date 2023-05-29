@@ -1823,8 +1823,8 @@ body {
 		}
 		&.selected-delegate {
 			.cancel-btn {
-				right: -3px;
-				top: -7px;
+				right: -6px;
+				top: -2px;
 			}
 		}
 	}
@@ -1845,6 +1845,66 @@ body {
 				fill: $color-secondary1;
 				stroke: $color-secondary1;
 			}
+		}
+	}
+}
+.low-priority {
+	svg {
+		path {
+			fill: $color-low-priority !important;
+		}
+	}
+}
+.high-priority {
+	svg {
+		path {
+			fill: $color-high-priority !important;
+		}
+	}
+}
+.medium-priority {
+	svg {
+		path {
+			fill: $color-medium-priority !important;
+		}
+	}
+}
+
+/**quick links popper css start here**/
+.task-quick-link-popup {
+	width: 100%;
+	z-index: 999;
+	max-width: 205px;
+	.MuiPaper-root {
+		margin-top: 0.3em;
+		@include border-radius(6px);
+		background: $color-white;
+		@include default-shadow;
+		position: relative;
+		&::after,
+		&:before {
+			content: '';
+			position: absolute;
+			width: 0;
+			height: 0;
+			margin-left: 0;
+			bottom: 0;
+			top: 0px;
+			left: 57px;
+			box-sizing: border-box;
+			transform-origin: 0 0;
+			@include transform(rotate(133deg));
+		}
+		&::after {
+			z-index: -1;
+			border: 8px solid $color-white;
+			border-color: transparent transparent $color-white $color-white;
+			@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
+		}
+		&:before {
+			z-index: 10;
+			border: 8px solid rgba($color-primary2, 0.12);
+			border-color: transparent transparent $color-white $color-white;
 		}
 	}
 }
