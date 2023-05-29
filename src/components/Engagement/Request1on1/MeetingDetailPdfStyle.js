@@ -1,9 +1,23 @@
-import { StyleSheet } from '@react-pdf/renderer';
-
+import { Font, StyleSheet } from '@react-pdf/renderer';
+import OKR_Arial from '../../../fonts/arial.ttf';
+import OKR_ArialBold from '../../../fonts/arialbd.ttf';
+import OKR_ArialItalic from '../../../fonts/ariali.ttf';
+import OKR_ArialBoldItalic from '../../../fonts/arialbi.ttf';
+Font.register({
+	family: 'arial',
+	format: 'truetype',
+	fonts: [
+		{ src: OKR_Arial, fontWeight: 400 }, // font-style: normal, font-weight: normal
+		{ src: OKR_ArialBold, fontWeight: 700 },
+		{ src: OKR_ArialItalic, fontStyle: 'italic' },
+		{ src: OKR_ArialBoldItalic, fontWeight: 700, fontStyle: 'italic' },
+	],
+});
 export const styles = StyleSheet.create({
 	page: {
 		backgroundColor: '#eef5ff',
 		paddingBottom: 35,
+		fontFamily: 'arial',
 	},
 	page_wrap: {
 		paddingTop: 0,
