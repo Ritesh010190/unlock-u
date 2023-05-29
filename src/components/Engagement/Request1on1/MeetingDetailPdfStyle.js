@@ -40,18 +40,15 @@ export const styles = StyleSheet.create({
 		fontSize: 11,
 		fontWeight: '400',
 		color: '#292929',
-		fontFamily: 'arial',
 	},
 	text1: {
 		fontSize: 11,
-		fontFamily: 'arial',
 		fontWeight: 400,
 		color: '#292929',
 		paddingRight: 5,
 	},
 	meeting_title_content: {
 		fontSize: 11,
-		fontFamily: 'arial',
 		fontWeight: 400,
 		color: '#292929',
 		paddingRight: 5,
@@ -62,13 +59,11 @@ export const styles = StyleSheet.create({
 	text2: {
 		fontWeight: '600',
 		fontSize: 14,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 	text3: {
 		fontWeight: '600',
 		fontSize: 13,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 	flex_content: {
@@ -90,7 +85,6 @@ export const styles = StyleSheet.create({
 		textAlign: 'center',
 		color: '#848484',
 		fontSize: 12,
-		fontFamily: 'arial',
 		paddingTop: 10,
 		paddingBottom: 10,
 	},
@@ -128,14 +122,12 @@ export const styles = StyleSheet.create({
 	},
 	user_initial_name: {
 		fontSize: 10,
-		fontFamily: 'arial',
 		fontWeight: 400,
 		color: '#b24002',
 		textTransform: 'uppercase',
 	},
 	user_name: {
 		fontSize: 14,
-		fontFamily: 'arial',
 		color: '#292929',
 		paddingBottom: 3,
 	},
@@ -152,7 +144,6 @@ export const styles = StyleSheet.create({
 	meeting_title_text: {
 		paddingBottom: 5,
 		fontSize: 14,
-		fontFamily: 'arial',
 		fontWeight: 700,
 		color: '#292929',
 	},
@@ -184,7 +175,6 @@ export const styles = StyleSheet.create({
 		color: '#416390',
 		textTransform: 'uppercase',
 		fontSize: 8,
-		fontFamily: 'arial',
 		fontWeight: 400,
 	},
 	meeting_notes: {
@@ -216,7 +206,6 @@ export const styles = StyleSheet.create({
 		marginTop: 5,
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 	meeting_notes_inner_wrap: {
@@ -229,13 +218,11 @@ export const styles = StyleSheet.create({
 	meeting_notes_wrap: {
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 	not_agenda: {
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 	meeting_col2: {
@@ -249,14 +236,12 @@ export const styles = StyleSheet.create({
 		fontSize: 10,
 		fontWeight: '400',
 		color: '#292929',
-		fontFamily: 'arial',
 	},
 	not_found: {
 		paddingTop: 20,
 		paddingBottom: 20,
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		textAlign: 'center',
 		color: '#292929',
 	},
@@ -266,7 +251,6 @@ export const styles = StyleSheet.create({
 	},
 	h1: {
 		fontSize: 18,
-		fontFamily: 'arial',
 		fontWeight: 700,
 		margin: 0,
 		color: '#292929',
@@ -274,26 +258,22 @@ export const styles = StyleSheet.create({
 	h2: {
 		fontSize: 16,
 		fontWeight: 700,
-		fontFamily: 'arial',
 		margin: 0,
 		color: '#292929',
 	},
 	h3: {
 		fontSize: 14,
-		fontFamily: 'arial',
 		fontWeight: 700,
 		margin: 0,
 		color: '#292929',
 	},
 	h4: {
 		fontSize: 12,
-		fontFamily: 'arial',
 		margin: 0,
 		color: '#292929',
 	},
 	h5: {
 		fontSize: 12,
-		fontFamily: 'arial',
 		margin: 0,
 		color: '#292929',
 	},
@@ -302,7 +282,6 @@ export const styles = StyleSheet.create({
 		padding: 0,
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 
@@ -311,18 +290,15 @@ export const styles = StyleSheet.create({
 		cursor: 'pointer',
 	},
 	b: {
-		fontFamily: 'arial',
 		fontWeight: 700,
 		color: '#292929',
 	},
 	strong: {
-		fontFamily: 'arial',
 		fontWeight: 700,
 		color: '#292929',
 	},
 	i: {
 		fontStyle: 'italic',
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 	ul: {
@@ -330,14 +306,12 @@ export const styles = StyleSheet.create({
 		padding: 0,
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		color: '#292929',
 		//width: '100px',
 	},
 	li: {
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 	ol: {
@@ -345,7 +319,6 @@ export const styles = StyleSheet.create({
 		padding: 0,
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		color: '#292929',
 		//width: '100px',
 	},
@@ -359,7 +332,6 @@ export const styles = StyleSheet.create({
 		borderCollapse: 'collapse',
 		fontSize: 11,
 		fontWeight: 400,
-		fontFamily: 'arial',
 		borderColor: '#292929',
 		borderWidth: 1,
 		borderStyle: 'solid',
@@ -370,7 +342,6 @@ export const styles = StyleSheet.create({
 		padding: '8px',
 		borderCollapse: 'collapse',
 		fontSize: 11,
-		fontFamily: 'arial',
 		color: '#292929',
 	},
 });
