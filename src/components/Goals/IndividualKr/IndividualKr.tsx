@@ -3,6 +3,7 @@ import { Box } from '@material-ui/core';
 import { ContributorList } from '../TeamsKr/ContributorList';
 import AlertDialog from '../../Common/Dialog';
 import { IndividualKrMembersList } from './IndividualKrMembersList';
+import { Enums } from '../../../config/enums';
 
 export const IndividualKr: React.FC<any> = (props) => {
 	const {
@@ -52,6 +53,13 @@ export const IndividualKr: React.FC<any> = (props) => {
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
 	const [krStartValue, setKRStartValue] = useState<number>(0);
+	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
+		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTarget || false
+	);
 
 	useEffect(() => {
 		setSelectedTeamIds(selectedValues);
@@ -277,6 +285,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 					) : (
 						<IndividualKrMembersList
 							{...props}
+							selectedMetricDetail={selectedMetricDetail}
 							handleBack={handleBack}
 							handleNext={handleNext}
 							handleCancel={handleCancel}
@@ -293,6 +302,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							initialCallout={initialCallout}
 							calloutsData={calloutsData}
 							krMsg={krMsg}
+							defaultIsGroupTargetValue={defaultIsGroupTargetValue}
 						/>
 					)}
 				</Box>

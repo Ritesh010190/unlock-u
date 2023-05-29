@@ -288,7 +288,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let selVal: string[] = [];
 		let nodesData: any = {};
 		let parentCounter: any = {};
-		let contributor = [];
+		let contributor: any[] = [];
 		if (keyAttribute.contributors && keyAttribute.contributors.length > 0) {
 			contributor = keyAttribute.contributors;
 		} else if (contributorDetails && contributorDetails.length > 0) {
@@ -520,7 +520,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (!selectedTeam.isParent) {
 				idVal = selectedTeam.id.split('_')[1];
 			}
-			let existingContributor = [];
+			let existingContributor: any[] = [];
 			if (!selectedTeam.isParent) {
 				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId === idVal);
 			}
@@ -959,6 +959,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateKeyAttrDetail('contributors', updatedContributorList);
 		setIsContributorUpdated(true);
 		setIsListEnabled(false);
+		setOpenScreen(0);
+		setCurrentScreen(0);
 	};
 	const closeIndividualContributor = (updateContributors: any) => {
 		const isGroupTargetDetails =
@@ -978,6 +980,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 			variant: 'success',
 			autoHideDuration: 5000,
 		});
+		setOpenScreen(0);
+		setCurrentScreen(0);
 	};
 	const closeTeamContributor = (updateContributors: any) => {
 		const isGroupTargetDetails =
@@ -996,6 +1000,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 			variant: 'success',
 			autoHideDuration: 5000,
 		});
+		setOpenScreen(0);
+		setCurrentScreen(0);
 	};
 	return (
 		<Box
