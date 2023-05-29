@@ -1,23 +1,23 @@
 import { Font, StyleSheet } from '@react-pdf/renderer';
-import OKR_Arial from '../../../fonts/arial.ttf';
-import OKR_ArialBold from '../../../fonts/arialbd.ttf';
-import OKR_ArialItalic from '../../../fonts/ariali.ttf';
-import OKR_ArialBoldItalic from '../../../fonts/arialbi.ttf';
-Font.register({
-	family: 'arial',
-	format: 'truetype',
-	fonts: [
-		{ src: OKR_Arial, fontWeight: 400 }, // font-style: normal, font-weight: normal
-		{ src: OKR_ArialBold, fontWeight: 700 },
-		{ src: OKR_ArialItalic, fontStyle: 'italic' },
-		{ src: OKR_ArialBoldItalic, fontWeight: 700, fontStyle: 'italic' },
-	],
-});
+// import OKR_Arial from '../../../fonts/arial.ttf';
+// import OKR_ArialBold from '../../../fonts/arialbd.ttf';
+// import OKR_ArialItalic from '../../../fonts/ariali.ttf';
+// import OKR_ArialBoldItalic from '../../../fonts/arialbi.ttf';
+// Font.register({
+// 	family: 'arial',
+// 	format: 'truetype',
+// 	fonts: [
+// 		{ src: OKR_Arial, fontWeight: 400 }, // font-style: normal, font-weight: normal
+// 		{ src: OKR_ArialBold, fontWeight: 700 },
+// 		{ src: OKR_ArialItalic, fontStyle: 'italic' },
+// 		{ src: OKR_ArialBoldItalic, fontWeight: 700, fontStyle: 'italic' },
+// 	],
+// });
 export const styles = StyleSheet.create({
 	page: {
 		backgroundColor: '#eef5ff',
 		paddingBottom: 35,
-		fontFamily: 'arial',
+		fontFamily: 'Helvetica',
 	},
 	page_wrap: {
 		paddingTop: 0,
@@ -123,6 +123,7 @@ export const styles = StyleSheet.create({
 	user_initial_name: {
 		fontSize: 10,
 		fontWeight: 400,
+		fontFamily: 'Helvetica-Bold',
 		color: '#b24002',
 		textTransform: 'uppercase',
 	},
@@ -145,6 +146,7 @@ export const styles = StyleSheet.create({
 		paddingBottom: 5,
 		fontSize: 14,
 		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 		color: '#292929',
 	},
 	meeting_content: {
@@ -252,18 +254,21 @@ export const styles = StyleSheet.create({
 	h1: {
 		fontSize: 18,
 		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
 	h2: {
 		fontSize: 16,
 		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
 	h3: {
 		fontSize: 14,
 		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
@@ -271,6 +276,8 @@ export const styles = StyleSheet.create({
 		fontSize: 12,
 		margin: 0,
 		color: '#292929',
+		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 	},
 	h5: {
 		fontSize: 12,
@@ -291,14 +298,17 @@ export const styles = StyleSheet.create({
 	},
 	b: {
 		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 		color: '#292929',
 	},
 	strong: {
 		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
 		color: '#292929',
 	},
 	i: {
 		fontStyle: 'italic',
+		fontFamily: 'Helvetica-Oblique',
 		color: '#292929',
 	},
 	ul: {
