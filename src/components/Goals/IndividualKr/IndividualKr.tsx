@@ -41,6 +41,8 @@ export const IndividualKr: React.FC<any> = (props) => {
 		setCurrentScreen,
 		selectedUsersData,
 		setSelectedUsersData,
+		openScreen,
+		setOpenScreen,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -50,6 +52,16 @@ export const IndividualKr: React.FC<any> = (props) => {
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
 	const [krStartValue, setKRStartValue] = useState<number>(0);
+
+	useEffect(() => {
+		setSelectedTeamIds(selectedValues);
+		if (completeOrgData && completeOrgData.length > 0 && openScreen !== 0) {
+			setCurrentScreen(openScreen);
+			prepareContributorList(selectedValues);
+			setOpenScreen(0);
+		}
+	}, [selectedValues, openScreen]);
+
 	useEffect(() => {
 		if (deletedContributor && deletedContributor.employeeId) {
 			let sTeams: any = [];
@@ -80,13 +92,10 @@ export const IndividualKr: React.FC<any> = (props) => {
 		}
 	}, [keyAttribute, keyData, selectedMetricDetail]);
 
-	useEffect(() => {
-		setSelectedTeamIds(selectedValues);
-	}, [selectedValues]);
-
 	const handleClose = () => {
 		setOpen(false);
 		setCurrentScreen(0);
+		setOpenScreen(0);
 	};
 
 	const deleteContributorFromKR = async (contributor: any, showMessage: boolean) => {
@@ -179,9 +188,10 @@ export const IndividualKr: React.FC<any> = (props) => {
 		}
 	};
 
-	const prepareContributorList = () => {
+	const prepareContributorList = (sList = []) => {
 		let selectedT: any[] = [];
-		selectedTeamIds.forEach((existingTeam: any) => {
+		let list = sList && sList.length > 0 ? sList : selectedTeamIds;
+		list.forEach((existingTeam: any) => {
 			selectedT.push(existingTeam);
 		});
 		let selectedTeamsData: any[] = [];
