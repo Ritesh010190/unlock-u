@@ -45,6 +45,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		selectedParents,
 		setSelectedParents,
 		setIsParentChecked,
+		updateGroupTargetValue,
+		defaultIsGroupTargetValue,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [intermediateList, setIntermediateList] = useState<any[]>([]);
@@ -297,6 +299,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	const checkCloseForUnsavedData = (e: any) => {
 		if (_.isEqual(defaultSelectedTeamsData, selectedTeamIds)) {
 			handleCancel(e);
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 			setTimeout(() => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
@@ -312,6 +315,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 			handleCancel(event);
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 			setTimeout(() => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
