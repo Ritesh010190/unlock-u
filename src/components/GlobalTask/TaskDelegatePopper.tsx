@@ -53,7 +53,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 				// 	},
 				// }}
 			>
-				<Paper >
+				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>
 						<Box className='search-user-inner'>
 							<OKRButton className={''} icon={<SearchIcon />} color='primary' />
