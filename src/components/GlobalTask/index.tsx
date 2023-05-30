@@ -3,7 +3,6 @@ import { Box, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import { CreateTask } from './CreateTask';
-import { TaskFilter } from './TaskFilter';
 import { TaskList } from './TaskList';
 import Header from '../../containers/Header';
 import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
@@ -49,12 +48,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			<Box className='pad-container global-task-page'>
 				<TaskTabPanel value={tabSelected} index={1}>
 					<CreateTask />
-					<TaskFilter />
 					<TaskList />
 				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>
 					<CreateTask />
-					<TaskFilter />
 					<TaskList />
 				</TaskTabPanel>
 			</Box>
