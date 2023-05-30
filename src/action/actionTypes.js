@@ -613,5 +613,12 @@ export const REMOVE_AI_KR = 'REMOVE_AI_KR';
 export const UPDATE_AI_EDIT_KR = 'UPDATE_AI_EDIT_KR';
 export const REMOVE_AI_EDIT_KR = 'REMOVE_AI_EDIT_KR';
 
-
 export const PRAISE_RECOGNIZE_ID = 'PRAISE_RECOGNIZE_ID';
+
+/**
+ * New Global Task Action Types
+ */
+export const GET_GLOBAL_TASK_LIST = 'GET_GLOBAL_TASK_LIST';
+export const CREATE_GLOBAL_TASK = 'CREATE_GLOBAL_TASK';
+export const UPDATE_TASK_NAME = 'UPDATE_TASK_NAME';
+export const UPDATE_TASK_DUE_DATE = 'UPDATE_TASK_DUE_DATE';

@@ -5,8 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
+import { Enums } from '../../config/enums';
 
 export const TaskPriorityPopper: React.FC<any> = (props: any) => {
+	const { handlePriorityChange, formDetails } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
@@ -19,23 +21,69 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+	const getPriorityName = (priority: number) => {
+		switch (priority) {
+			case Enums.TWO:
+				return t('mediumLabel');
+			case Enums.THREE:
+				return t('highLabel');
+			default:
+				return t('lowLabel');
+		}
+	};
+	const getPriorityIcon = (priority: number) => {
+		switch (priority) {
+			case Enums.TWO:
+				return <MediumPriorityIcon />;
+			case Enums.THREE:
+				return <HighPriorityIcon />;
+			default:
+				return <LowPriorityIcon />;
+		}
+	};
+	const getPriorityClass = (priority: number) => {
+		switch (priority) {
+			case Enums.TWO:
+				return 'medium-priority';
+			case Enums.THREE:
+				return 'high-priority';
+			default:
+				return 'low-priority';
+		}
+	};
+	const getPriorityActive = (priority: number) => {
+		if (priority === formDetails?.priority) {
+			return 'active';
+		} else {
+			return '';
+		}
+	};
+
 	return (
 		<>
-			<OKRButton
-				className='blue-btn low-priority'
-				icon={<LowPriorityIcon />}
-				title={'Low Priority'}
-				handleClick={handleClick}
-			/>
-			<Box className='selected-item selected-priority'>
+			{formDetails?.priority === Enums.ONE ? (
 				<OKRButton
-					className='blue-btn low-priority'
-					icon={<LowPriorityIcon />}
-					title={'Low Priority'}
+					className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
+					icon={getPriorityIcon(formDetails?.priority)}
+					title={`${getPriorityName(formDetails?.priority)} Priority`}
 					handleClick={handleClick}
 				/>
-				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-			</Box>
+			) : (
+				<Box className='selected-item selected-priority'>
+					<OKRButton
+						className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
+						icon={getPriorityIcon(formDetails?.priority)}
+						title={`${getPriorityName(formDetails?.priority)} Priority`}
+						handleClick={handleClick}
+					/>
+					<OKRButton
+						className='cancel-btn'
+						icon={<CancelIcon />}
+						handleClick={(e: any) => handlePriorityChange(e, Enums.ONE)}
+					/>
+				</Box>
+			)}
+
 			<Popper
 				className='task-quick-link-popup priority-popup'
 				open={open}
@@ -55,22 +103,31 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 							</Typography>
 							<Box className='priority-type'>
 								<OKRButton
-									className={`active high-priority`}
-									id={'highPriority'}
-									text={t('highLabel')}
-									icon={<HighPriorityIcon />}
+									className={`${getPriorityActive(Enums.THREE)} ${getPriorityClass(Enums.THREE)}`}
+									handleClick={(e: any) => {
+										handleClose();
+										handlePriorityChange(e, Enums.THREE);
+									}}
+									text={getPriorityName(Enums.THREE)}
+									icon={getPriorityIcon(Enums.THREE)}
 								/>
 								<OKRButton
-									className={`medium-priority`}
-									id={'mediumPriority'}
-									text={t('mediumLabel')}
-									icon={<MediumPriorityIcon />}
+									className={`${getPriorityActive(Enums.TWO)} ${getPriorityClass(Enums.TWO)}`}
+									handleClick={(e: any) => {
+										handleClose();
+										handlePriorityChange(e, Enums.TWO);
+									}}
+									text={getPriorityName(Enums.TWO)}
+									icon={getPriorityIcon(Enums.TWO)}
 								/>
 								<OKRButton
-									className={` low-priority`}
-									id={'lowPriority'}
-									text={t('lowLabel')}
-									icon={<LowPriorityIcon />}
+									className={`${getPriorityActive(Enums.ONE)} ${getPriorityClass(Enums.ONE)}`}
+									handleClick={(e: any) => {
+										handleClose();
+										handlePriorityChange(e, Enums.ONE);
+									}}
+									text={getPriorityName(Enums.ONE)}
+									icon={getPriorityIcon(Enums.ONE)}
 								/>
 							</Box>
 						</Box>

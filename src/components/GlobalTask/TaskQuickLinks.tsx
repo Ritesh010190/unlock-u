@@ -11,6 +11,7 @@ import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { TaskDelegatePopper } from './TaskDelegatePopper';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
+	const { isLaunchFormEdited, setIsLaunchFormEdited, formDetails, setFormDetails } = props;
 	const { t } = useTranslation();
 
 	return (
