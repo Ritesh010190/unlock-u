@@ -326,7 +326,7 @@ export default function ReactDateRangePicker(props) {
 									handleCalenderToggle(e);
 								}}
 							/>
-							<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
 						</Box>
 					) : (
 						<OKRButton
@@ -503,11 +503,11 @@ export default function ReactDateRangePicker(props) {
 							) : (
 								<Typography>{t('singleDateTitle')}</Typography>
 							)}
-							{isResetButtonVisible && (
+							{/* {isResetButtonVisible && (
 								<Typography variant='h6' class='btn-link cursor-pointer' onClick={handleReset}>
 									{t('removeDate')}
 								</Typography>
-							)}
+							)} */}
 							{isCycleVisible && (
 								<CycleDropdown
 									allCycleDetails={allCycleDetails}

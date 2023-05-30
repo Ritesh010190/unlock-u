@@ -9,9 +9,22 @@ import { TaskPriorityPopper } from './TaskPriorityPopper';
 import { Enums } from '../../config/enums';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { TaskDelegatePopper } from './TaskDelegatePopper';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
-	const { isLaunchFormEdited, setIsLaunchFormEdited, formDetails, setFormDetails } = props;
+	const {
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		formDetails,
+		setFormDetails,
+		handleAddTaskDueDateChange,
+		curCycleData,
+		startDateValue,
+		maxDateValue,
+		completeByDate,
+		setCompleteBy,
+		handleResetButtonClick,
+	} = props;
 	const { t } = useTranslation();
 
 	return (
@@ -34,11 +47,14 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					<ReactDateRangePicker
 						type={'GlobalTask'}
 						calendarTitle={t('dueDateCalenderTitle')}
-						startDateValue={null}
-						selectedCycleDetails={{}}
-						minimumDate={new Date()}
-						maximumDate={new Date()}
-						handleDateSelection={() => {}}
+						startDateValue={formDetails?.taskDueDate ? new Date(formDetails?.taskDueDate) : null}
+						selectedCycleDetails={curCycleData || {}}
+						minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+						maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							range && setCompleteBy(range);
+							start && handleAddTaskDueDateChange(start);
+						}}
 						isDateRangeTextFieldVisible={true}
 						isOnlyDueDateVisible={false}
 						allCycleDetails={[]}
@@ -46,11 +62,12 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						isEndOfMonthVisible={false}
 						numberOfCalendars={Enums.ONE}
 						selectionType={'single'}
-						selectedDateRange={() => {}}
-						setSelectedDateRange={() => {}}
+						selectedDateRange={completeByDate}
+						setSelectedDateRange={setCompleteBy}
 						placeholderText={t('selectedDate')}
 						isDatePickerDisable={false}
-						isResetButtonVisible={false}
+						isResetButtonVisible={true}
+						handleResetButtonClick={handleResetButtonClick}
 					/>
 				</Box>
 			</Box>

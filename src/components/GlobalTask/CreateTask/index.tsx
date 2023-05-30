@@ -8,6 +8,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { TaskQuickLinks } from '../TaskQuickLinks';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const CreateTask: React.FC<any> = (props: any) => {
 	const { isLaunchFormEdited, setIsLaunchFormEdited } = props;
@@ -16,10 +17,19 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const defaultFormDetails = {
 		taskName: '',
 		priority: Enums.ONE,
+		taskDueDate: null,
 	};
+	const currentCycleDetails = getLocalStorageItem('currentCycle');
+	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
+	const startDateValue = new Date();
+	startDateValue.setMonth(startDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
 	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
+
 	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
+	const [completeByDate, setCompleteBy] = useState<any>(null);
 
 	const handleTaskNameChange = (e: any) => {
 		try {
@@ -50,8 +60,21 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setIsLaunchFormEdited(true);
 		} catch (error) {
 			console.error(error);
-			setFormDetails({ ...formDetails, taskName: '' });
+			setFormDetails({ ...formDetails, priority: Enums.ONE });
 		}
+	};
+	const handleAddTaskDueDateChange = (value: any) => {
+		try {
+			setFormDetails({ ...formDetails, taskDueDate: value });
+			setIsLaunchFormEdited(true);
+		} catch (error) {
+			console.error(error);
+			setFormDetails({ ...formDetails, taskDueDate: null });
+		}
+	};
+	const handleResetButtonClick = () => {
+		setFormDetails({ ...formDetails, taskDueDate: null });
+		setCompleteBy(null);
 	};
 	console.log('CreateTask ===> formDetails ===>', formDetails);
 
@@ -80,6 +103,13 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							formDetails={formDetails}
 							setFormDetails={setFormDetails}
 							handlePriorityChange={handlePriorityChange}
+							handleAddTaskDueDateChange={handleAddTaskDueDateChange}
+							curCycleData={curCycleData}
+							startDateValue={startDateValue}
+							maxDateValue={maxDateValue}
+							completeByDate={completeByDate}
+							setCompleteBy={setCompleteBy}
+							handleResetButtonClick={handleResetButtonClick}
 						/>
 					) : null}
 					{formDetails?.taskName ? (
