@@ -16,15 +16,15 @@ import { SearchUsers } from '../Common/SearchUsers';
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
-	const [open, setOpen] = useState(false);
+	const [open, setOpen] = useState({ active: false, type: '' });
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
-	const handleClick = (event: any) => {
+	const handleClick = (event: any, typePopper: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
+		setOpen({ active: true, type: typePopper });
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
-		setOpen(false);
+		setOpen({ active: false, type: '' });
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {
@@ -35,23 +35,30 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			<OKRButton className='blue-btn' icon={<NoUserIcon />} title={t('delegateTo')} handleClick={handleClick} />
+			<OKRButton
+				className='blue-btn'
+				icon={<NoUserIcon />}
+				title={t('delegateTo')}
+				handleClick={(e) => handleClick(e, 'type1')}
+			/>
 			<Box className='selected-item selected-delegate'>
 				<Tooltip arrow title={'Smrita Gupta'}>
-					<Avatar>SG</Avatar>
+					<Avatar onClick={(e) => handleClick(e, 'type2')}>SG</Avatar>
 				</Tooltip>
 				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
 			</Box>
 			<Popper
-				className='task-quick-link-popup user-quick-search-popover'
-				open={open}
+				className={`user-quick-search-popover task-delegate-popper ${
+					open.type === 'type1' ? ' task-delegate-popper-type1' : ''
+				}`}
+				open={open.active}
 				anchorEl={anchorEl}
 				placement='bottom-start'
-				// modifiers={{
-				// 	flip: {
-				// 		enabled: false,
-				// 	},
-				// }}
+				modifiers={{
+					flip: {
+						enabled: false,
+					},
+				}}
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>

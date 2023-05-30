@@ -1826,6 +1826,9 @@ body {
 				right: -6px;
 				top: -2px;
 			}
+			.MuiAvatar-root {
+				cursor: pointer;
+			}
 		}
 		&.selected-priority {
 			.cancel-btn {
@@ -1924,5 +1927,45 @@ body {
 				}
 			}
 		}
+	}
+}
+
+/**task-delegate-popper css start here**/
+.task-delegate-popper {
+	margin-top: 10px;
+	margin-left: -22px;
+	.MuiPaper-root {
+		overflow: initial;
+		position: relative;
+
+		&::after,
+		&:before {
+			content: '';
+			position: absolute;
+			width: 0;
+			height: 0;
+			margin-left: 0;
+			bottom: 0;
+			top: 0px;
+			left: 50px;
+			box-sizing: border-box;
+			transform-origin: 0 0;
+			@include transform(rotate(133deg));
+		}
+		&::after {
+			z-index: -1;
+			border: 8px solid $color-white;
+			border-color: transparent transparent $color-white $color-white;
+			@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
+		}
+		&:before {
+			z-index: 10;
+			border: 8px solid rgba($color-primary2, 0.12);
+			border-color: transparent transparent $color-white $color-white;
+		}
+	}
+	&.task-delegate-popper-type1 {
+		margin-top: 12px;
+		margin-left: -30px;
 	}
 }
