@@ -51,6 +51,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setSelectedUsersData,
 		selectedTeamIds,
 		setSelectedTeamIds,
+		openScreen,
+		setOpenScreen,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -75,8 +77,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
 			setTeamDetails(completeOrgData[0]);
+			if (openScreen !== 0) {
+				handleNext(openScreen);
+			}
 		}
-	}, [completeOrgData]);
+	}, [completeOrgData, openScreen]);
 
 	useEffect(() => {
 		if (deletedContributor && deletedContributor.employeeId) {
@@ -115,6 +120,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setOpen(false);
 		setCurrentScreen(0);
+		setOpenScreen(0);
 	};
 
 	const deleteContributorFromKR = async (contributor: any, showMessage: boolean) => {
