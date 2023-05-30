@@ -322,11 +322,21 @@ export default function ReactDateRangePicker(props) {
 								text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
 								icon={<DueDateIcon />}
 								title={t('dueOn')}
+								handleClick={(e) => {
+									handleCalenderToggle(e);
+								}}
 							/>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} />
 						</Box>
 					) : (
-						<OKRButton className='blue-btn' icon={<DueDateIcon />} title={t('dueOn')} />
+						<OKRButton
+							className='blue-btn'
+							icon={<DueDateIcon />}
+							title={t('dueOn')}
+							handleClick={(e) => {
+								handleCalenderToggle(e);
+							}}
+						/>
 					)}
 				</>
 				// <OKRButton
@@ -470,7 +480,7 @@ export default function ReactDateRangePicker(props) {
 					setOpen={setOpenCalender}
 					anchorEl={calenderAnchorEl}
 					setAnchorEl={setCalenderAnchorEl}
-					popperClassName={'calender-control-popover'}
+					popperClassName={`calender-control-popover ${type === 'GlobalTask' ? 'calender-global-popover' : ''}`}
 					popperInnerClass={'calender-control-inner'}
 					handlePopperClose={(event, reason) => {
 						// if (reason !== 'backdropClick') {

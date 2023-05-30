@@ -6,6 +6,9 @@ import { DueDateIcon, LinkIcon, LowPriorityIcon, NoUserIcon } from '../../config
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { TaskPriorityPopper } from './TaskPriorityPopper';
+import { Enums } from '../../config/enums';
+import ReactDateRangePicker from '../Common/ReactDateRangePicker';
+import { TaskDelegatePopper } from './TaskDelegatePopper';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -16,19 +19,38 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				<TaskPriorityPopper {...props} />
 			</Box>
 			<Box className='links-col delegate-to-links'>
-				<OKRButton className='blue-btn' icon={<NoUserIcon />} title={t('delegateTo')} />
+				{/* <OKRButton className='blue-btn' icon={<NoUserIcon />} title={t('delegateTo')} />
 				<Box className='selected-item selected-delegate'>
 					<Tooltip arrow title={'Smrita Gupta'}>
 						<Avatar>SG</Avatar>
 					</Tooltip>
 					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-				</Box>
+				</Box> */}
+				<TaskDelegatePopper />
 			</Box>
 			<Box className='links-col due-on-links'>
-				<OKRButton className='blue-btn' icon={<DueDateIcon />} title={t('dueOn')} />
-				<Box className='selected-item selected-due-on'>
-					<OKRButton className='btn-link-type1' text={'Jun 7, 2023'} icon={<DueDateIcon />} title={t('dueOn')} />
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
+				<Box className='due-timeline-area'>
+					<ReactDateRangePicker
+						type={'GlobalTask'}
+						calendarTitle={t('dueDateCalenderTitle')}
+						startDateValue={null}
+						selectedCycleDetails={{}}
+						minimumDate={new Date()}
+						maximumDate={new Date()}
+						handleDateSelection={() => {}}
+						isDateRangeTextFieldVisible={true}
+						isOnlyDueDateVisible={false}
+						allCycleDetails={[]}
+						isCycleVisible={false}
+						isEndOfMonthVisible={false}
+						numberOfCalendars={Enums.ONE}
+						selectionType={'single'}
+						selectedDateRange={() => {}}
+						setSelectedDateRange={() => {}}
+						placeholderText={t('selectedDate')}
+						isDatePickerDisable={false}
+						isResetButtonVisible={false}
+					/>
 				</Box>
 			</Box>
 			<Box className='links-col kr-linking'>
