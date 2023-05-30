@@ -1,5 +1,7 @@
 .user-quick-search-popover {
-	.MuiPopover-paper {
+	z-index: 9999;
+	.MuiPopover-paper,
+	.MuiPaper-root {
 		width: 360px;
 		min-height: 88px;
 		max-height: unset;

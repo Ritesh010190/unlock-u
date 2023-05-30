@@ -113,3 +113,7 @@ export const deleteGlobalTask = (data) => {
 		return deleteGlobalTaskAPI(data);
 	};
 };
+
+/**
+ * New Global Task Action Start Here
+ */

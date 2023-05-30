@@ -1588,5 +1588,8 @@
 	"noAgendaMentioned":"No Agenda Mentioned",
 	"downloadMOM":"Download MOM",
 	"deleteConversationReply": "Are you sure you want to delete the reply?",
-	"sortingLabel":"Sorting"
+	"sortingLabel":"Sorting",
+	"delegateTo":"Delegate to",
+	"dueOn":"Due on",
+	"linkKR":"Link KR"
 }

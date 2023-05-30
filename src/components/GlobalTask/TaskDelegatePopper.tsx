@@ -1,0 +1,124 @@
+import React, { useState } from 'react';
+import { Avatar, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
+
+import { useTranslation } from 'react-i18next';
+import {
+	HighPriorityIcon,
+	LowPriorityIcon,
+	MediumPriorityIcon,
+	NoUserIcon,
+	SearchIcon,
+} from '../../config/svg/CommonSvg';
+import { OKRButton } from '../Common/OKRButton';
+import { CancelIcon } from '../../config/svg/Action';
+import { SearchUsers } from '../Common/SearchUsers';
+import { globalSearchAPIWithTeam, searchEmployeeInRole } from '../../action/search';
+import { getUserById, updatePage } from '../../action/common';
+import { useDispatch } from 'react-redux';
+import { getUserName } from '../../config/utils';
+
+export const TaskDelegatePopper: React.FC<any> = (props: any) => {
+	const { formDetails, onSelectedUser, handleRemoveAssignee } = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const [anchorEl, setAnchorEl] = React.useState(null);
+	const [open, setOpen] = useState({ active: false, type: '' });
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const handleClick = (event: any, typePopper: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen({ active: true, type: typePopper });
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+		setOpen({ active: false, type: '' });
+	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+
+	const searchEmployeeInRoleCheck = (searchStr: any, page: any, pageSize: any) => {
+		return dispatch(searchEmployeeInRole(searchStr, page, pageSize));
+	};
+	const globalSearchWithTeam = (searchStr: any, page: any, pageSize: any, type: any) => {
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, type));
+	};
+	const getCustomUserById = (data: any) => {
+		return dispatch(getUserById(data));
+	};
+	const updateCustomPage = (page: any) => {
+		return dispatch(updatePage(page));
+	};
+
+	return (
+		<>
+			{formDetails?.assignedTo && formDetails?.userDetails ? (
+				<Box className='selected-item selected-delegate'>
+					{/* <Tooltip arrow title={'Smrita Gupta'}>
+						<Avatar onClick={(e) => handleClick(e, 'type2')}>SG</Avatar>
+					</Tooltip> */}
+					<Tooltip arrow title={`${formDetails?.userDetails?.firstName} ${formDetails?.userDetails?.lastName}`}>
+						{formDetails?.userDetails?.imagePath && formDetails?.userDetails?.imagePath.trim() !== '' ? (
+							<Avatar onClick={(e) => handleClick(e, 'type2')} src={formDetails?.userDetails.imagePath} />
+						) : formDetails?.userDetails.firstName ? (
+							<Avatar onClick={(e) => handleClick(e, 'type2')}>{getUserName(formDetails?.userDetails)}</Avatar>
+						) : (
+							<></>
+						)}
+					</Tooltip>
+					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+				</Box>
+			) : (
+				<OKRButton
+					className='blue-btn'
+					icon={<NoUserIcon />}
+					title={t('delegateTo')}
+					handleClick={(e) => handleClick(e, 'type1')}
+				/>
+			)}
+			<Popper
+				className={`user-quick-search-popover task-delegate-popper ${
+					open.type === 'type1' ? ' task-delegate-popper-type1' : ''
+				}`}
+				open={open.active}
+				anchorEl={anchorEl}
+				placement='bottom-start'
+				modifiers={{
+					flip: {
+						enabled: false,
+					},
+				}}
+			>
+				<Paper>
+					<ClickAwayListener onClickAway={handleClose}>
+						<Box className='search-user-inner'>
+							<OKRButton className={''} icon={<SearchIcon />} color='primary' />
+							{/* <OKRButton className='cancel-btn' icon={<CancelIcon />} /> */}
+							<SearchUsers
+								module={'myGoal'}
+								onSelectedUser={(user: any) => {
+									if (user && user.length) {
+										onSelectedUser(user[0]);
+										handleClose();
+									}
+								}}
+								defaultFocus={true}
+								onInputChange={handleSearchUserInputChange}
+								placeHolderText={t('searchPeople')}
+								isTeamSearch={false}
+								globalSearchAPIWithTeam={globalSearchWithTeam}
+								searchEmployeeInRole={searchEmployeeInRoleCheck}
+								getUserById={getCustomUserById}
+								hideEmailId={true}
+								updatePage={updateCustomPage}
+							/>
+						</Box>
+					</ClickAwayListener>
+				</Paper>
+			</Popper>
+		</>
+	);
+};
