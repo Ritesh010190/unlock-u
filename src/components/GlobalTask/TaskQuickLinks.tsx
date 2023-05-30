@@ -24,6 +24,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		completeByDate,
 		setCompleteBy,
 		handleResetButtonClick,
+		onSelectedUser,
+		handleRemoveAssignee,
 	} = props;
 	const { t } = useTranslation();
 
@@ -40,7 +42,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					</Tooltip>
 					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
 				</Box> */}
-				<TaskDelegatePopper />
+				<TaskDelegatePopper
+					formDetails={formDetails}
+					onSelectedUser={onSelectedUser}
+					handleRemoveAssignee={handleRemoveAssignee}
+				/>
 			</Box>
 			<Box className='links-col due-on-links'>
 				<Box className='due-timeline-area'>

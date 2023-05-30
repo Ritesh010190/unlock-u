@@ -10,6 +10,7 @@ import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
 import { checkUnSavePopUpVisible } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
+import LinearLoader from '../Common/Loader';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -21,6 +22,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState(1);
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [loader, setLoader] = useState(false);
+	const [allTaskList, setAllTaskList] = useState<any>(null);
 
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
@@ -88,9 +91,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			objElement && objElement.classList.remove('sticky-header');
 		}
 	};
-
+	console.log('allTaskList ===>', allTaskList);
 	return (
 		<Fragment>
+			{loader && <LinearLoader />}
 			<Box className='page-subheader page-subheader-notification' id='page-task-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
@@ -109,7 +113,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			<Box className='pad-container global-task-page'>
 				<TaskTabPanel value={tabSelected} index={1}>
 					<div ref={ref}>
-						<CreateTask isLaunchFormEdited={isLaunchFormEdited} setIsLaunchFormEdited={setIsLaunchFormEdited} />
+						<CreateTask
+							loader={loader}
+							setLoader={setLoader}
+							isLaunchFormEdited={isLaunchFormEdited}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+						/>
 						<TaskFilter />
 						<TaskList />
 					</div>

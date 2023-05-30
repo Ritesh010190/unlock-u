@@ -12,9 +12,15 @@ import {
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
 import { SearchUsers } from '../Common/SearchUsers';
+import { globalSearchAPIWithTeam, searchEmployeeInRole } from '../../action/search';
+import { getUserById, updatePage } from '../../action/common';
+import { useDispatch } from 'react-redux';
+import { getUserName } from '../../config/utils';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
+	const { formDetails, onSelectedUser, handleRemoveAssignee } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState({ active: false, type: '' });
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
@@ -33,20 +39,46 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 			setCustomStyle(true);
 		}
 	};
+
+	const searchEmployeeInRoleCheck = (searchStr: any, page: any, pageSize: any) => {
+		return dispatch(searchEmployeeInRole(searchStr, page, pageSize));
+	};
+	const globalSearchWithTeam = (searchStr: any, page: any, pageSize: any, type: any) => {
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, type));
+	};
+	const getCustomUserById = (data: any) => {
+		return dispatch(getUserById(data));
+	};
+	const updateCustomPage = (page: any) => {
+		return dispatch(updatePage(page));
+	};
+
 	return (
 		<>
-			<OKRButton
-				className='blue-btn'
-				icon={<NoUserIcon />}
-				title={t('delegateTo')}
-				handleClick={(e) => handleClick(e, 'type1')}
-			/>
-			<Box className='selected-item selected-delegate'>
-				<Tooltip arrow title={'Smrita Gupta'}>
-					<Avatar onClick={(e) => handleClick(e, 'type2')}>SG</Avatar>
-				</Tooltip>
-				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-			</Box>
+			{formDetails?.assignedTo && formDetails?.userDetails ? (
+				<Box className='selected-item selected-delegate'>
+					{/* <Tooltip arrow title={'Smrita Gupta'}>
+						<Avatar onClick={(e) => handleClick(e, 'type2')}>SG</Avatar>
+					</Tooltip> */}
+					<Tooltip arrow title={`${formDetails?.userDetails?.firstName} ${formDetails?.userDetails?.lastName}`}>
+						{formDetails?.userDetails?.imagePath && formDetails?.userDetails?.imagePath.trim() !== '' ? (
+							<Avatar onClick={(e) => handleClick(e, 'type2')} src={formDetails?.userDetails.imagePath} />
+						) : formDetails?.userDetails.firstName ? (
+							<Avatar onClick={(e) => handleClick(e, 'type2')}>{getUserName(formDetails?.userDetails)}</Avatar>
+						) : (
+							<></>
+						)}
+					</Tooltip>
+					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+				</Box>
+			) : (
+				<OKRButton
+					className='blue-btn'
+					icon={<NoUserIcon />}
+					title={t('delegateTo')}
+					handleClick={(e) => handleClick(e, 'type1')}
+				/>
+			)}
 			<Popper
 				className={`user-quick-search-popover task-delegate-popper ${
 					open.type === 'type1' ? ' task-delegate-popper-type1' : ''
@@ -67,14 +99,21 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 							{/* <OKRButton className='cancel-btn' icon={<CancelIcon />} /> */}
 							<SearchUsers
 								module={'myGoal'}
-								{...props}
 								onSelectedUser={(user: any) => {
-									//onSelectedUser(user[0], 'update');
-									//setAddUserOpen(false);
+									if (user && user.length) {
+										onSelectedUser(user[0]);
+										handleClose();
+									}
 								}}
 								defaultFocus={true}
 								onInputChange={handleSearchUserInputChange}
 								placeHolderText={t('searchPeople')}
+								isTeamSearch={false}
+								globalSearchAPIWithTeam={globalSearchWithTeam}
+								searchEmployeeInRole={searchEmployeeInRoleCheck}
+								getUserById={getCustomUserById}
+								hideEmailId={true}
+								updatePage={updateCustomPage}
 							/>
 						</Box>
 					</ClickAwayListener>
