@@ -1,6 +1,5 @@
 import React, { Fragment, useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { Font } from '@react-pdf/renderer';
 import { Typography, Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ThemeProvider, createTheme } from '@material-ui/core/styles';
@@ -14,21 +13,7 @@ import { clearLocalStorage, setLocalStorageItem, getLocalStorageItem } from './s
 import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
 import { AuthProvider } from 'react-oidc-context';
 import { oidcConfigData } from './config/oidcAuthConfig';
-import OKR_Arial from './fonts/arial.ttf';
-import OKR_ArialBold from './fonts/arialbd.ttf';
-import OKR_ArialItalic from './fonts/ariali.ttf';
-import OKR_ArialBoldItalic from './fonts/arialbi.ttf';
 
-Font.register({
-	family: 'arial',
-	format: 'truetype',
-	fonts: [
-		{ src: OKR_Arial, fontWeight: 400 }, // font-style: normal, font-weight: normal
-		{ src: OKR_ArialBold, fontWeight: 700 },
-		{ src: OKR_ArialItalic, fontStyle: 'italic' },
-		{ src: OKR_ArialBoldItalic, fontWeight: 700, fontStyle: 'italic' },
-	],
-});
 isTrialVersion() && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	const { t } = useTranslation();
