@@ -2,7 +2,7 @@ import React, { Fragment, useState } from 'react';
 import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
-import { DueDateIcon, LinkIcon, LowPriorityIcon, NoUserIcon } from '../../config/svg/CommonSvg';
+import { DueDateIcon, LinkIcon, LinkKrIcon, LowPriorityIcon, NoUserIcon } from '../../config/svg/CommonSvg';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { TaskPriorityPopper } from './TaskPriorityPopper';
@@ -10,6 +10,7 @@ import { Enums } from '../../config/enums';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { TaskDelegatePopper } from './TaskDelegatePopper';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { TaskKrLinkPopper } from './TaskKrLinkPopper';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -72,14 +73,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='links-col kr-linking'>
-				<OKRButton className='blue-btn link-icon-btn' icon={<LinkIcon />} title={t('linkKR')} />
-				<Box className='selected-item selected-kr-linking'>
-					<Box className='kr-linking-name'>
-						<LinkIcon />
-						<Typography variant='h6'>name</Typography>
-					</Box>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-				</Box>
+				<TaskKrLinkPopper {...props} />
 			</Box>
 		</Box>
 	);

@@ -1590,6 +1590,7 @@
 	"deleteConversationReply": "Are you sure you want to delete the reply?",
 	"delegateTo":"Delegate to",
 	"dueOn":"Due on",
-	"linkKR":"Link KR"
+	"linkKR":"Link KR",
+	"srcKeyResult":"Search Key Result"
 	
 }

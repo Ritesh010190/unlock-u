@@ -1797,6 +1797,9 @@ body {
 		@include flex;
 		@include align-items(center);
 		margin-right: 15px;
+		.due-timeline-area {
+			@include flex;
+		}
 	}
 	.selected-item {
 		position: relative;
@@ -1808,9 +1811,10 @@ body {
 			background: $color-primary1;
 			@include border-radius(100%);
 			position: absolute;
-			right: -8px;
-			top: -9px;
+			right: -10px;
+			top: -6px;
 			padding: 0px;
+			opacity: 0;
 			svg {
 				width: 6px;
 				height: 6px;
@@ -1821,10 +1825,15 @@ body {
 				}
 			}
 		}
+		&:hover {
+			.cancel-btn {
+				opacity: 1;
+			}
+		}
 		&.selected-delegate {
 			.cancel-btn {
-				right: -6px;
-				top: -2px;
+				right: -10px;
+				top: 0px;
 			}
 			.MuiAvatar-root {
 				cursor: pointer;
@@ -1832,7 +1841,13 @@ body {
 		}
 		&.selected-priority {
 			.cancel-btn {
-				top: -10px;
+				top: -8px;
+				right: -10px;
+			}
+		}
+		&.selected-due-on {
+			.cancel-btn {
+				top: -7px;
 			}
 		}
 	}
@@ -1846,7 +1861,7 @@ body {
 		line-height: $line-height5;
 		font-weight: $font-weight-bold;
 		@include border-radius(20px);
-
+		cursor: pointer;
 		svg {
 			margin-right: 5px;
 			path {
@@ -1930,7 +1945,7 @@ body {
 	}
 }
 
-/**task-delegate-popper css start here**/
+/**task delegate popper css start here**/
 .task-delegate-popper {
 	margin-top: 10px;
 	margin-left: -22px;
@@ -1967,5 +1982,126 @@ body {
 	&.task-delegate-popper-type1 {
 		margin-top: 12px;
 		margin-left: -30px;
+	}
+}
+
+/**task-kr-link-popup css start here**/
+.task-kr-link-popup {
+	width: 100%;
+	z-index: 999;
+	max-width: 667px;
+	margin-left: -31px;
+	margin-top: 14px;
+	.MuiPaper-root {
+		margin-top: 0;
+		@include border-radius(6px);
+		background: $color-white;
+		@include default-shadow;
+		position: relative;
+		padding: 20px 0 0;
+		&::after,
+		&:before {
+			content: '';
+			position: absolute;
+			width: 0;
+			height: 0;
+			margin-left: 0;
+			bottom: 0;
+			top: 0px;
+			left: 50px;
+			box-sizing: border-box;
+			transform-origin: 0 0;
+			@include transform(rotate(133deg));
+		}
+		&::after {
+			z-index: -1;
+			border: 8px solid $color-white;
+			border-color: transparent transparent $color-white $color-white;
+			@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
+		}
+		&:before {
+			z-index: 10;
+			border: 8px solid rgba($color-primary2, 0.12);
+			border-color: transparent transparent $color-white $color-white;
+		}
+		.task-kr-link-popup-inner {
+			.search-kr {
+				.search-text-field {
+					border: 0px;
+					margin-top: 4px;
+					padding: 0 20px;
+					.MuiInputBase-root {
+						border: 0px;
+						padding-left: 0px;
+						box-shadow: none !important;
+						border-radius: 0px !important;
+						&.MuiInputBase-adornedStart {
+							.MuiInputAdornment-positionStart {
+								margin-right: 19px;
+								svg {
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+/**task link kr list css start here**/
+.task-link-to-kr-list {
+	border-top: 1px solid $color-hover;
+	margin-top: 23px;
+
+	.my-kr-list {
+		max-height: 235px;
+		overflow-y: auto;
+		@include custom-scrollbar;
+	}
+	.my-kr-title {
+		padding: 15px 20px;
+		h6 {
+			text-transform: uppercase;
+		}
+	}
+	.my-kr-list-box {
+		padding: 10px 20px;
+		border-bottom: 1px solid $color-hover;
+		.my-kr-info {
+			margin-top: 7px;
+			@include flex;
+			@include align-items(center);
+			.teams-chips {
+				margin: 0;
+				.MuiChip-root {
+					height: 20px;
+					padding: 0;
+					@include border-radius(12px);
+					border: 1.4px solid $color-white;
+					background: $color-bg-info;
+					color: $color-tags;
+					margin-right: 15px;
+					.MuiChip-label {
+						padding-left: 5px;
+						padding-right: 5px;
+						font-size: 10px;
+						line-height: 20px;
+					}
+				}
+			}
+		}
+		&:last-child {
+			border-bottom: 0px;
+		}
+		&:hover {
+			background-color: $color-hover;
+		}
+		&.active {
+			background-color: $color-secondary2;
+		}
 	}
 }
