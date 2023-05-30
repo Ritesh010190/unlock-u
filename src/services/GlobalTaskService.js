@@ -13,3 +13,6 @@ export const completedGlobalTaskAPI = (data) => putRequest(`${TASK_COMPLETED}`, 
 export const createGlobalTaskAPI = (data) => postRequest(`${UPDATE_TASK}`, data);
 export const updateGlobalTaskAPI = (data) => putRequest(`${UPDATE_TASK}`, data);
 export const deleteGlobalTaskAPI = (data) => deleteRequest(`${DELETE_TASK}?${data}`, data);
+/**
+ * New Global Task Service Start Here
+ */

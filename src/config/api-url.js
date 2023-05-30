@@ -278,7 +278,6 @@ export const GET_NOTEBY_ID = `${okrNote}/notes/IsEmployeeTag`;
 export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmployeeTag`;
 export const GET_CONVERSATION_REPLY = `${okrConversation}/conversation/ConversationReply`;
 
-
 //Conversation
 export const GET_CONVERSATION = `${okrConversation}/conversation`;
 export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
@@ -469,3 +468,7 @@ export const GENERATE_MORE_KR = `${OkrManagement}/Recommendation/GenerateMorekr`
 export const AI_ADD_OBJECTIVE = `${OkrManagement}/MyGoals/addobjective`;
 export const AI_ADD_KEYRESULT = `${OkrManagement}/MyGoals/addkeyresult`;
 export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendation`;
+
+/**
+ * New Global Task API Endpoint Start Here
+ */
