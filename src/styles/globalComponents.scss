@@ -1856,7 +1856,16 @@ body {
 
 /**quick links popper css start here**/
 .task-quick-link-popup {
+	width: 100%;
+	z-index: 999;
+	max-width: 272px;
+	margin-left: -31px;
+	margin-top: 8px;
 	.MuiPaper-root {
+		margin-top: 0.3em;
+		@include border-radius(6px);
+		background: $color-white;
+		@include default-shadow;
 		position: relative;
 		padding: 20px;
 		&::after,
@@ -1883,19 +1892,6 @@ body {
 			z-index: 10;
 			border: 8px solid rgba($color-primary2, 0.12);
 			border-color: transparent transparent $color-white $color-white;
-		}
-	}
-	&.priority-popup {
-		width: 100%;
-		z-index: 999;
-		max-width: 272px;
-		margin-left: -31px;
-		margin-top: 8px;
-		.MuiPaper-root {
-			margin-top: 0.3em;
-			@include border-radius(6px);
-			background: $color-white;
-			@include default-shadow;
 		}
 		h6 {
 			text-transform: uppercase;
@@ -1929,8 +1925,4 @@ body {
 			}
 		}
 	}
-}
-
-.user-quick-search-popover {
-	z-index: 9999;
 }
