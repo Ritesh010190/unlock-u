@@ -1221,6 +1221,11 @@ body {
 				}
 			}
 		}
+		&.contributors-details-grouptarget {
+			.col-3 {
+				width: 30%;
+			}
+		}
 	}
 	.show-target {
 		li {
