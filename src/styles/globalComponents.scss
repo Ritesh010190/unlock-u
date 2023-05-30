@@ -1793,6 +1793,7 @@ body {
 	@include flex;
 	@include align-items(center);
 	margin-top: 5px;
+	min-height: 28px;
 	.links-col {
 		@include flex;
 		@include align-items(center);
@@ -1949,6 +1950,12 @@ body {
 .task-delegate-popper {
 	margin-top: 10px;
 	margin-left: -22px;
+	.rbt-menu.dropdown-menu#async-pagination {
+		background-color: $color-white;
+		@include box-shadow(2px 8px 10px rgba(41, 41, 41, 0.12));
+		@include border-radius(0 0 6px 6px);
+		margin-top: 21px;
+	}
 	.MuiPaper-root {
 		overflow: initial;
 		position: relative;
