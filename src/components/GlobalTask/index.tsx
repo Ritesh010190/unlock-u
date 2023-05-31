@@ -3,7 +3,6 @@ import { Box, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import { CreateTask } from './CreateTask';
-import { TaskFilter } from './TaskFilter';
 import { TaskList } from './TaskList';
 import Header from '../../containers/Header';
 import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
@@ -196,7 +195,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							allTaskList={allTaskList}
 							setAllTaskList={setAllTaskList}
 						/>
-						<TaskFilter />
 						<TaskList />
 					</div>
 				</TaskTabPanel>

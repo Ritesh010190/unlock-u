@@ -1398,7 +1398,7 @@
 	"byDueDate":"By Due Date",
 	"bySource":"By Source",
 	"createTask":"Create Task",
-	"groupBySources": "Group by Sources",
+	"groupBySources": "Group by",
 	"completedDate":"Completed on",
 	"aspirationalOKRs":"Aspirational OKRs",
 	"recognizedBy":"Recognized by",
@@ -1588,8 +1588,9 @@
 	"noAgendaMentioned":"No Agenda Mentioned",
 	"downloadMOM":"Download MOM",
 	"deleteConversationReply": "Are you sure you want to delete the reply?",
+	"sortingLabel":"Sorting",
 	"delegateTo":"Delegate to",
 	"dueOn":"Due on",
-	"linkKR":"Link KR"
-	
+	"linkKR":"Link KR",
+	"srcKeyResult":"Search Key Result"
 }

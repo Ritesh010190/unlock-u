@@ -1,0 +1,158 @@
+@import '../../../styles/sass-utils/variables';
+
+.task-list-area {
+	.task-list-head {
+		margin-top: 25px;
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.task-list-head-left {
+			@include flex;
+			@include align-items(center);
+
+			.is-complted-switch {
+				margin-left: 25px;
+				.MuiTypography-body1 {
+					font-size: $font-size-h5;
+				}
+				.MuiFormControlLabel-root {
+					margin: 0;
+				}
+				.MuiSwitch-root {
+					margin-left: 5px;
+					.MuiSwitch-track {
+						opacity: 1;
+						background: rgba($color-primary2, 0.5);
+					}
+					.MuiSwitch-switchBase {
+						padding: 3px;
+						&.Mui-checked + .MuiSwitch-track {
+							background: $color-completed;
+						}
+						.MuiSwitch-thumb {
+							width: 8px;
+							height: 8px;
+						}
+					}
+				}
+			}
+		}
+		.group-by-dropdown,
+		.sorting-dropdown {
+			@include flex;
+			@include align-items(center);
+			min-width: auto;
+			max-width: none;
+			.MuiTypography-h5 {
+				color: rgba($color-primary2, 0.7);
+			}
+			.dropdown-button {
+				padding: 0 0 0 5px;
+				width: auto;
+				border: none;
+				.icon {
+					margin-top: 5px;
+					margin-left: 5px;
+				}
+			}
+			.group-by-dropdown-list,
+			.task-sorting-list {
+				min-width: 268px;
+				max-width: 268px;
+				position: absolute;
+				top: 35px;
+				left: 0px;
+				z-index: 9;
+				@include border-radius(6px);
+				background: $color-white;
+				@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
+				border: 0px;
+				&::after,
+				&:before {
+					content: '';
+					position: absolute;
+					width: 0;
+					height: 0;
+					margin-left: 0;
+					bottom: 0;
+					top: 0px;
+					left: 90px;
+					box-sizing: border-box;
+					transform-origin: 0 0;
+					@include transform(rotate(133deg));
+				}
+				&::after {
+					z-index: -1;
+					border: 8px solid $color-white;
+					border-color: transparent transparent $color-white $color-white;
+					@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
+				}
+				&:before {
+					z-index: 10;
+					border: 8px solid rgba($color-primary2, 0.12);
+					border-color: transparent transparent $color-white $color-white;
+				}
+				.group-by-dropdown-list-inner {
+					background: $color-white;
+					@include border-radius(6px);
+				}
+				.MuiList-root {
+					@include border-radius(0 0 6px 6px);
+					overflow-y: auto;
+					max-height: 242px;
+					@include custom-scrollbar;
+					.MuiListItem-root {
+						border-bottom: 1px solid rgba($color-input-field, 0.2);
+						cursor: pointer;
+						&:hover {
+							background-color: $color-hover;
+						}
+						&.active {
+							background-color: $color-secondary2;
+						}
+					}
+				}
+			}
+			.task-sorting-list {
+				top: 40px;
+			}
+		}
+		.task-list-head-right {
+			@include flex;
+			@include align-items(center);
+			.list-filter-btn,
+			.task-sorting-btn {
+				padding: 0.375em 0.5em 0.375em 1em;
+				font-size: $font-size-h5;
+				background: $color-bg-form;
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(43px);
+				order: 2;
+				margin-right: 15px;
+				svg {
+					width: 15px;
+					height: 15px;
+					margin-right: 10px;
+				}
+				&:hover,
+				&.active {
+					background: $color-white;
+					@include default-shadow;
+				}
+				.filter-txt {
+					@include flex;
+					@include align-items(center);
+					svg {
+						margin-left: 10px;
+					}
+				}
+			}
+
+			.user-search {
+				.MuiInputBase-root {
+					height: 31px;
+				}
+			}
+		}
+	}
+}
