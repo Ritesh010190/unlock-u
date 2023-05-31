@@ -11,20 +11,87 @@ import { checkUnSavePopUpVisible } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
 import LinearLoader from '../Common/Loader';
+import { getAllGlobalTask } from '../../action/globalTask';
+import { Enums } from '../../config/enums';
+import moment from 'moment';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
+	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
+	const defaultTaskListRequest = {
+		isMyTask: true,
+		isCompleted: false,
+		pageSize: Enums.TEN,
+		pageIndex: Enums.ONE,
+		order: '',
+		sortingText: '',
+		finder: [],
+		taskFilter: {
+			dueDate: [],
+			taskType: [],
+			priority: [],
+		},
+		startDate: null,
+		endDate: null,
+		taskGroupById: Enums.ZERO,
+		taskGroupByType: Enums.ZERO,
+		moduleId: Enums.ONE,
+	};
 
 	const [tabSelected, setTabSelected] = useState(1);
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [loader, setLoader] = useState(false);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [pageIndexVal, setPageIndex] = useState<number>(1);
+	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [completedTaskCount, setCompletedTaskCount] = useState(0);
+	const [toDoTaskCount, setToDoTaskCount] = useState(0);
+	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
 
+	console.log('allTaskList ===>', allTaskList, completedTaskCount, toDoTaskCount);
+	useEffect(() => {
+		fetchGlobalTask(Enums.ZERO);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (globalTaskListStatus) {
+			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
+				const { pagingInfo, entity } = globalTaskListResponse || {};
+				const { totalPages, pageIndex } = pagingInfo || {};
+				const { completedCount, toDoCount, taskListings } = entity || {};
+				setCompletedTaskCount(completedCount || Enums.ZERO);
+				setToDoTaskCount(toDoCount || Enums.ZERO);
+
+				const updatedTaskListings =
+					taskListings && taskListings.length
+						? taskListings.map((rec: any) => ({
+								...rec,
+								momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
+								historyDate: rec?.dueDate,
+								history: rec.taskName,
+						  }))
+						: [];
+
+				if (totalPages > Enums.ONE && totalPages > pageIndex) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+
+				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+					setAllTaskList(updatedTaskListings || []);
+				} else {
+					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+				}
+			}
+			setLoader(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [globalTaskListStatus]);
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
 		return () => {
@@ -33,9 +100,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	});
 	useEffect(() => {
 		// TODO at END
-		// document.addEventListener('click', handleClickOutside, true);
+		// document.addEventListener('click', handleCheckUnsaveData, true);
 		// return () => {
-		// 	document.removeEventListener('click', handleClickOutside, true);
+		// 	document.removeEventListener('click', handleCheckUnsaveData, true);
 		// };
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isLaunchFormEdited]);
@@ -43,7 +110,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 	};
-	const handleClickOutside = (event: any) => {
+	const handleCheckUnsaveData = (event: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
 		// } else {
@@ -91,7 +158,15 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			objElement && objElement.classList.remove('sticky-header');
 		}
 	};
-	console.log('allTaskList ===>', allTaskList);
+
+	const fetchGlobalTask = async (pageIndex: number) => {
+		setLoader(true);
+		setPageIndex(pageIndex + 1);
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1 };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+	};
+
 	return (
 		<Fragment>
 			{loader && <LinearLoader />}

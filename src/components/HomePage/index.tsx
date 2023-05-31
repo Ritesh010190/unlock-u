@@ -175,7 +175,7 @@ const Home: React.FC<any> = (props: any) => {
 			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			//dispatch(currentDashboardTab(1));
-			if(data && data.recognitionId) {
+			if (data && data.recognitionId) {
 				dispatch(praiseRecognizeId(data.recognitionId));
 			}
 			dispatch(updateRoute(RECOGNIZE));
@@ -216,15 +216,24 @@ const Home: React.FC<any> = (props: any) => {
 	const getGlobalTaskList = () => {
 		let data = {
 			taskType: [],
-			isCompleted: false,
-			pageIndex: 1,
-			pageSize: 3,
-			sortingText: '',
-			order: '',
-			finder: [],
 			dueDateFilter: [0],
+			isMyTask: true,
+			isCompleted: false,
+			pageSize: Enums.THREE,
+			pageIndex: Enums.ONE,
+			order: '',
+			sortingText: '',
+			finder: [],
+			taskFilter: {
+				dueDate: [],
+				taskType: [],
+				priority: [],
+			},
 			startDate: startDateValue,
 			endDate: endDateValue,
+			taskGroupById: Enums.ZERO,
+			taskGroupByType: Enums.ZERO,
+			moduleId: Enums.ONE,
 		};
 		setGlobalTaskLoading(true);
 		dispatch(getAllGlobalTask(data, true));
@@ -495,7 +504,7 @@ const Home: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					<Box className='landing-page-middle-right col-right'>
-						<PraiseWallWidget handleCardClick={handleCardClick}/>
+						<PraiseWallWidget handleCardClick={handleCardClick} />
 					</Box>
 				</Box>
 			</Box>
