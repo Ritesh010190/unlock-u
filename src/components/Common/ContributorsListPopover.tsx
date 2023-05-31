@@ -351,19 +351,30 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								/> */}
 							</Box>
 							<Box className='contributor-label'>
-								<Typography variant='h6'>
+								<Typography
+									variant='h6'
+									className={
+										krObj?.progressColorCode === 'FF0000'
+											? 'at-risk'
+											: krObj?.progressColorCode === 'FF9401'
+											? 'lagging'
+											: krObj?.progressColorCode === '07A363'
+											? 'on-track'
+											: 'no-started'
+									}
+								>
 									{t('progress')} {t('groupLabel')}
+									{krObj?.myScore === 0 || krObj?.score === 0 ? (
+										<span style={{ color: '#ff0000' }}> 0%</span>
+									) : (
+										<span style={{ color: `#${krObj?.progressColorCode}` }}>
+											{` ${krObj?.myScore || krObj?.score || ''}%`}
+											{krObj.metricId === Enums.ONE || krObj.metricId === Enums.TWO || krObj.metricId === Enums.THREE
+												? getKrContributionValueFormated(krObj.currentValue || 0, krObj.metricId, krObj.currencyId)
+												: ''}
+										</span>
+									)}
 								</Typography>
-								{krObj?.myScore === 0 || krObj?.score === 0 ? (
-									<Typography variant='h4' style={{ color: '#ff0000' }}>
-										{' '}
-										0%
-									</Typography>
-								) : (
-									<Typography variant='h4' style={{ color: `#${krObj?.progressColorCode}` }}>
-										{` ${krObj?.myScore || krObj?.score || ''}%`}
-									</Typography>
-								)}
 							</Box>
 						</Box>
 					)}
