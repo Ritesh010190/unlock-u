@@ -350,14 +350,25 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									labelPlacement='end'
 								/> */}
 							</Box>
+							<Box className='contributor-label'>
+								<Typography variant='h6'>
+									{t('progress')} {t('groupLabel')}
+								</Typography>
+								{krObj?.myScore === 0 || krObj?.score === 0 ? (
+									<Typography variant='h4' style={{ color: '#ff0000' }}>
+										{' '}
+										0%
+									</Typography>
+								) : (
+									<Typography variant='h4' style={{ color: `#${krObj?.progressColorCode}` }}>
+										{` ${krObj?.myScore || krObj?.score || ''}%`}
+									</Typography>
+								)}
+							</Box>
 						</Box>
 					)}
 					{props.showTarget && (
-						<Box
-							className={`contributors-details-head contributors-details-targethead ${
-								krObj?.isGroupTarget ? 'contributors-details-grouptarget' : ''
-							}`}
-						>
+						<Box className='contributors-details-head contributors-details-targethead'>
 							<Box className='col-1'>
 								<Box className='contributor-label'>
 									<Typography variant='h6'>{`${t('contributorsText')}`}</Typography>
@@ -370,26 +381,15 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							)}
-							<Box className='col-3'>
-								<Box className='contributor-label'>
-									{krObj?.isGroupTarget ? (
-										<Typography variant='h6'>
-											{t('progress')} {t('groupLabel')}
-											{krObj?.myScore === 0 || krObj?.score === 0 ? (
-												<span style={{ color: '#ff0000' }}> 0%</span>
-											) : (
-												<span style={{ color: `#${krObj?.progressColorCode}` }}>
-													{` ${krObj?.myScore || krObj?.score || ''}%`}
-												</span>
-											)}
-										</Typography>
-									) : (
+							{krObj?.isGroupTarget ? null : (
+								<Box className='col-3'>
+									<Box className='contributor-label'>
 										<Typography variant='h6'>
 											{t('progress')} {t('soloLabel')}
 										</Typography>
-									)}
+									</Box>
 								</Box>
-							</Box>
+							)}
 						</Box>
 					)}
 

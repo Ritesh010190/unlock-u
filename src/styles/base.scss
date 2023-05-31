@@ -1221,11 +1221,6 @@ body {
 				}
 			}
 		}
-		&.contributors-details-grouptarget {
-			.col-3 {
-				width: 30%;
-			}
-		}
 	}
 	.show-target {
 		li {
@@ -1334,7 +1329,10 @@ body {
 		}
 	}
 	.group-target-details {
-		padding: 12px 0 0 0;
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		padding: 12px 15px 0 0;
 		.group-target-info {
 			padding: 0px 15px;
 			.MuiTypography-h6 {
@@ -1348,6 +1346,13 @@ body {
 						stroke: $color-secondary1;
 					}
 				}
+			}
+		}
+		.contributor-label {
+			@include flex;
+			@include align-items(center);
+			.MuiTypography-h4 {
+				margin-left: 5px;
 			}
 		}
 	}
