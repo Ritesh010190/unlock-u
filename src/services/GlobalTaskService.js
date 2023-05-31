@@ -5,6 +5,7 @@ import {
 	TASK_COMPLETED,
 	UPDATE_TASK,
 	DELETE_TASK,
+	GET_RECENT_ASSIGNEE,
 } from '../config/api-url';
 
 export const getAllGlobalTaskAPI = (data) => postRequest(`${GET_GLOBAL_TASK}`, data);
@@ -16,3 +17,4 @@ export const deleteGlobalTaskAPI = (data) => deleteRequest(`${DELETE_TASK}?${dat
 /**
  * New Global Task Service Start Here
  */
+export const getRecentAssigneeAPI = (data) => getRequest(`${GET_RECENT_ASSIGNEE}?${data}`, data);

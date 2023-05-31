@@ -18,7 +18,7 @@ import { useDispatch } from 'react-redux';
 import { getUserName } from '../../config/utils';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
-	const { formDetails, onSelectedUser, handleRemoveAssignee } = props;
+	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -52,6 +52,8 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const updateCustomPage = (page: any) => {
 		return dispatch(updatePage(page));
 	};
+
+	console.log('TaskDelegatePopper ===> defaultRecentUserList ===> ', defaultRecentUserList);
 
 	return (
 		<>

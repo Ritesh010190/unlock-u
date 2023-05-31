@@ -27,6 +27,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		handleResetButtonClick,
 		onSelectedUser,
 		handleRemoveAssignee,
+		defaultRecentUserList,
 	} = props;
 	const { t } = useTranslation();
 
@@ -47,6 +48,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					formDetails={formDetails}
 					onSelectedUser={onSelectedUser}
 					handleRemoveAssignee={handleRemoveAssignee}
+					defaultRecentUserList={defaultRecentUserList}
 				/>
 			</Box>
 			<Box className='links-col due-on-links'>

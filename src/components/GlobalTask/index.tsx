@@ -10,7 +10,7 @@ import { checkUnSavePopUpVisible, getUserDetails } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
 import LinearLoader from '../Common/Loader';
-import { getAllGlobalTask } from '../../action/globalTask';
+import { getAllGlobalTask, getRecentAssignee } from '../../action/globalTask';
 import { Enums } from '../../config/enums';
 import moment from 'moment';
 import { getKrListing } from '../../action/myGoal';
@@ -61,10 +61,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [pageIndexVal, setPageIndex] = useState<number>(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
-	const [completedTaskCount, setCompletedTaskCount] = useState(0);
-	const [toDoTaskCount, setToDoTaskCount] = useState(0);
+	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
+	const [toDoTaskCount, setToDoTaskCount] = useState<number>(0);
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
 	const [filterDetails, setFilterDetails] = useState<any>({ isCompleted: false });
+	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -72,6 +73,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (userDetail && userDetail?.employeeId) {
 			let data = `empId=${userDetail.employeeId}`;
 			dispatch(getKrListing(data));
+			getRecentAssigneeList(data);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -190,6 +192,20 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const getRecentAssigneeList = async (requestParam: any) => {
+		try {
+			const response: any = await dispatch(getRecentAssignee(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				setDefaultRecentUserList(entityList && entityList.length ? entityList : []);
+			} else {
+				setDefaultRecentUserList([]);
+			}
+		} catch (error) {
+			console.error(error);
+			setDefaultRecentUserList([]);
+		}
+	};
 	const fetchGlobalTask = async (pageIndex: number) => {
 		setLoader(true);
 		setPageIndex(pageIndex + 1);
@@ -210,6 +226,15 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, isCompleted: checked });
 	};
+	const handleGroupByFilterClick = (taskGroupByType: number) => {
+		setLoader(true);
+		setPageIndex(1);
+		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType: taskGroupByType };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+		setFilterDetails({ ...filterDetails, taskGroupByType: taskGroupByType });
+	};
+	// filterDetails?.taskGroupByType === Enums.ZERO
 
 	return (
 		<Fragment>
@@ -244,6 +269,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							setFormDetails={setFormDetails}
 							resetTabDetails={resetTabDetails}
 							krList={krList}
+							defaultRecentUserList={defaultRecentUserList}
 						/>
 						<TaskList
 							filterDetails={filterDetails}
@@ -251,6 +277,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							completedTaskCount={completedTaskCount}
 							toDoTaskCount={toDoTaskCount}
 							handleFilterCompletedOnly={handleFilterCompletedOnly}
+							handleGroupByFilterClick={handleGroupByFilterClick}
 						/>
 					</div>
 				</TaskTabPanel>
