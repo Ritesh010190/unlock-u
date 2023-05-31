@@ -7,6 +7,7 @@ import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { SortingButtonIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const TaskSorting: React.FC<any> = (props: any) => {
+	const { filterDetails, handleSortingFilterClick } = props;
 	const { t } = useTranslation();
 	const [openSorting, setOpenSorting] = React.useState<Boolean>(false);
 
@@ -16,6 +17,7 @@ export const TaskSorting: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpenSorting(false);
 	};
+
 	return (
 		<Box className={`okr-team-dropdown sorting-dropdown ${openSorting ? 'active' : ''} `}>
 			<OKRButton
@@ -35,10 +37,26 @@ export const TaskSorting: React.FC<any> = (props: any) => {
 					<Box className='task-sorting-list'>
 						<Box className='task-sorting-list-inner'>
 							<List component='div' disablePadding>
-								<ListItem className='active' component='div' key={`key-current-`} id={`time-frame-current-`}>
+								<ListItem
+									component='div'
+									className={
+										filterDetails?.sortingText === '' || filterDetails?.sortingText === 'dueDate' ? 'active' : ''
+									}
+									onClick={(e) => {
+										handleClickAway();
+										handleSortingFilterClick('dueDate');
+									}}
+								>
 									<ListItemText>Due on</ListItemText>
 								</ListItem>
-								<ListItem component='div' key={`key-current-`} id={`time-frame-current-`}>
+								<ListItem
+									component='div'
+									className={filterDetails?.sortingText === 'createdOn' ? 'active' : ''}
+									onClick={(e) => {
+										handleClickAway();
+										handleSortingFilterClick('createdOn');
+									}}
+								>
 									<ListItemText>Created on</ListItemText>
 								</ListItem>
 							</List>

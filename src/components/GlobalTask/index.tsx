@@ -40,7 +40,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		endDate: null,
 		taskGroupById: Enums.ZERO,
 		taskGroupByType: Enums.ZERO,
-		moduleId: Enums.ONE,
+		moduleId: Enums.FOUR,
 	};
 	const defaultFormDetails = {
 		taskName: '',
@@ -221,18 +221,26 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		const { checked } = e?.target;
 		setLoader(true);
 		setPageIndex(1);
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked };
+		const data = { ...defaultTaskListRequest, pageIndex: 1, isCompleted: checked };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
-		setFilterDetails({ ...filterDetails, isCompleted: checked });
+		setFilterDetails({ ...filterDetails, isCompleted: checked, taskGroupByType: Enums.ZERO, sortingText: '' });
 	};
 	const handleGroupByFilterClick = (taskGroupByType: number) => {
 		setLoader(true);
 		setPageIndex(1);
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType: taskGroupByType };
+		const data = { ...defaultTaskListRequest, pageIndex: 1, taskGroupByType };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
-		setFilterDetails({ ...filterDetails, taskGroupByType: taskGroupByType });
+		setFilterDetails({ ...filterDetails, taskGroupByType });
+	};
+	const handleSortingFilterClick = (sortingText: any) => {
+		setLoader(true);
+		setPageIndex(1);
+		const data = { ...defaultTaskListRequest, pageIndex: 1, sortingText };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+		setFilterDetails({ ...filterDetails, sortingText });
 	};
 	// filterDetails?.taskGroupByType === Enums.ZERO
 
@@ -278,6 +286,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							toDoTaskCount={toDoTaskCount}
 							handleFilterCompletedOnly={handleFilterCompletedOnly}
 							handleGroupByFilterClick={handleGroupByFilterClick}
+							handleSortingFilterClick={handleSortingFilterClick}
 						/>
 					</div>
 				</TaskTabPanel>

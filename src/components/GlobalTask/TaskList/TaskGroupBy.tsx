@@ -9,15 +9,15 @@ import { Enums } from '../../../config/enums';
 export const TaskGroupBy: React.FC<any> = (props: any) => {
 	const { filterDetails, handleGroupByFilterClick } = props;
 	const { t } = useTranslation();
-
 	const [open, setOpen] = React.useState<Boolean>(false);
-
+	const taskGroupByType: any = { 0: 'None', 1: 'Delegate', 2: 'Priority', 3: 'Source', 4: 'Week' };
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
 	};
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+
 	return (
 		<Box className={`okr-team-dropdown group-by-dropdown ${open ? 'active' : ''} `}>
 			<Typography variant='h5' className='font-weight-normal'>
@@ -27,7 +27,7 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 				className={'dropdown-button placeholder-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={'None'}
+				text={taskGroupByType[`${filterDetails?.taskGroupByType || Enums.ZERO}`]}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
@@ -37,16 +37,22 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 								<ListItem
 									className={filterDetails?.taskGroupByType === Enums.ZERO ? 'active' : ''}
 									component='div'
-									onClick={(e) => handleGroupByFilterClick(Enums.ZERO)}
+									onClick={(e) => {
+										handleClickAway();
+										handleGroupByFilterClick(Enums.ZERO);
+									}}
 								>
-									<ListItemText>None</ListItemText>
+									<ListItemText>{taskGroupByType[Enums.ZERO]}</ListItemText>
 								</ListItem>
 								<ListItem
 									className={filterDetails?.taskGroupByType === Enums.ONE ? 'active' : ''}
 									component='div'
-									onClick={(e) => handleGroupByFilterClick(Enums.ONE)}
+									onClick={(e) => {
+										handleClickAway();
+										handleGroupByFilterClick(Enums.ONE);
+									}}
 								>
-									<ListItemText>Delegate</ListItemText>
+									<ListItemText>{taskGroupByType[Enums.ONE]}</ListItemText>
 								</ListItem>
 								{/* 
 									Not in Scope
@@ -57,23 +63,32 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 								<ListItem
 									className={filterDetails?.taskGroupByType === Enums.TWO ? 'active' : ''}
 									component='div'
-									onClick={(e) => handleGroupByFilterClick(Enums.TWO)}
+									onClick={(e) => {
+										handleClickAway();
+										handleGroupByFilterClick(Enums.TWO);
+									}}
 								>
-									<ListItemText>Priority</ListItemText>
+									<ListItemText>{taskGroupByType[Enums.TWO]}</ListItemText>
 								</ListItem>
 								<ListItem
 									className={filterDetails?.taskGroupByType === Enums.THREE ? 'active' : ''}
 									component='div'
-									onClick={(e) => handleGroupByFilterClick(Enums.THREE)}
+									onClick={(e) => {
+										handleClickAway();
+										handleGroupByFilterClick(Enums.THREE);
+									}}
 								>
-									<ListItemText>Source</ListItemText>
+									<ListItemText>{taskGroupByType[Enums.THREE]}</ListItemText>
 								</ListItem>
 								<ListItem
 									className={filterDetails?.taskGroupByType === Enums.FOUR ? 'active' : ''}
 									component='div'
-									onClick={(e) => handleGroupByFilterClick(Enums.FOUR)}
+									onClick={(e) => {
+										handleClickAway();
+										handleGroupByFilterClick(Enums.FOUR);
+									}}
 								>
-									<ListItemText>Week</ListItemText>
+									<ListItemText>{taskGroupByType[Enums.FOUR]}</ListItemText>
 								</ListItem>
 							</List>
 						</Box>

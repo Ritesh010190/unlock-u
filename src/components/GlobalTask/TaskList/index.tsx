@@ -16,6 +16,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		handleFilterCompletedOnly,
 		filterDetails,
 		handleGroupByFilterClick,
+		handleSortingFilterClick,
 	} = props;
 	const { t } = useTranslation();
 
@@ -42,7 +43,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='task-list-head-right'>
 					<TaskFilter {...props} t={t} />
-					<TaskSorting />
+					<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 					<TaskSearch />
 				</Box>
 			</Box>
