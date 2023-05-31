@@ -71,10 +71,11 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 				<Box className='selected-item selected-kr-linking'>
 					<Tooltip
 						arrow
+						classes={{ popper: 'tooltip-layout12' }}
 						title={
 							<Box className='tooltip-text'>
 								Your Key Result <br />
-								{formDetails?.linkedKRDetails?.keyDescription}
+								{`"${formDetails?.linkedKRDetails?.keyDescription}"`}
 							</Box>
 						}
 					>
@@ -95,7 +96,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			)}
 
 			<Popper
-				className='task-kr-link-popup'
+				className={`task-kr-link-popup ${formDetails?.goalId ? 'task-kr-link-popup-type1' : ''}`}
 				open={open}
 				anchorEl={anchorEl}
 				placement='bottom-start'
