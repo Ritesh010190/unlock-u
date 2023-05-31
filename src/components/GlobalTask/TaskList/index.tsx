@@ -10,7 +10,15 @@ import { TaskSearch } from './TaskSearch';
 import { TaskListDetails } from './TaskList';
 
 export const TaskList: React.FC<any> = (props: any) => {
-	const { allTaskList, completedTaskCount, toDoTaskCount, handleFilterCompletedOnly, filterDetails } = props;
+	const {
+		allTaskList,
+		completedTaskCount,
+		toDoTaskCount,
+		handleFilterCompletedOnly,
+		filterDetails,
+		handleGroupByFilterClick,
+		handleSortingFilterClick,
+	} = props;
 	const { t } = useTranslation();
 
 	console.log('allTaskList ===>', allTaskList, completedTaskCount, toDoTaskCount, filterDetails);
@@ -19,7 +27,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		<Box className='task-list-area'>
 			<Box className='task-list-head'>
 				<Box className='task-list-head-left'>
-					<TaskGroupBy />
+					<TaskGroupBy filterDetails={filterDetails} handleGroupByFilterClick={handleGroupByFilterClick} />
 					<Box className='is-complted-switch'>
 						<FormControlLabel
 							control={
@@ -36,7 +44,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='task-list-head-right'>
 					<TaskFilter {...props} t={t} />
-					<TaskSorting />
+					<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 					<TaskSearch />
 				</Box>
 			</Box>

@@ -472,3 +472,4 @@ export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendati
 /**
  * New Global Task API Endpoint Start Here
  */
+export const GET_RECENT_ASSIGNEE = `${OkrTask}/task/GetRecentAssignee`;

@@ -14,6 +14,7 @@ import {
 	createGlobalTaskAPI,
 	updateGlobalTaskAPI,
 	deleteGlobalTaskAPI,
+	getRecentAssigneeAPI,
 } from '../services/GlobalTaskService';
 
 // Get global task
@@ -117,3 +118,8 @@ export const deleteGlobalTask = (data) => {
 /**
  * New Global Task Action Start Here
  */
+export const getRecentAssignee = (payload) => {
+	return () => {
+		return getRecentAssigneeAPI(payload);
+	};
+};
