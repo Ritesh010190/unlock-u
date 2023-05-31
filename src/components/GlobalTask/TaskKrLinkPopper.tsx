@@ -17,6 +17,8 @@ import { LinkIcon, LinkKrIcon, SearchIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import noRecordFound from '../../images/search-placeholder.svg';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	const { krList, handleKRLink, formDetails, handleRemoveKR } = props;
@@ -71,10 +73,11 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 				<Box className='selected-item selected-kr-linking'>
 					<Tooltip
 						arrow
+						classes={{ popper: 'tooltip-layout12' }}
 						title={
 							<Box className='tooltip-text'>
 								Your Key Result <br />
-								{formDetails?.linkedKRDetails?.keyDescription}
+								{`"${formDetails?.linkedKRDetails?.keyDescription}"`}
 							</Box>
 						}
 					>
@@ -95,7 +98,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			)}
 
 			<Popper
-				className='task-kr-link-popup'
+				className={`task-kr-link-popup ${formDetails?.goalId ? 'task-kr-link-popup-type1' : ''}`}
 				open={open}
 				anchorEl={anchorEl}
 				placement='bottom-start'
@@ -176,7 +179,21 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							) : (
-								<>Not found</>
+								<Box className='search-no-record'>
+									<Box className='no-record-message'>
+										<Typography variant='h2'>{t('noRecordFound')}</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('noRecordFoundSecondary')}
+										</Typography>
+										<AnimatedIcon
+											className=''
+											width='250'
+											type='image/svg+xml'
+											alt={t('noRecordFoundSecondary')}
+											imagePath={noRecordFound}
+										/>
+									</Box>
+								</Box>
 							)}
 						</Box>
 					</ClickAwayListener>

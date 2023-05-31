@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Typography, Tooltip } from '@material-ui/core';
+import { Box, Button, Typography, Tooltip, Popper, ClickAwayListener, Paper } from '@material-ui/core';
 import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
@@ -289,7 +289,10 @@ export default function ReactDateRangePicker(props) {
 		handleResetButtonClick();
 		setOpenCalender(false);
 	};
-
+	const handleClose = () => {
+		setOpenCalender(false);
+		setCalenderAnchorEl(null);
+	};
 	return (
 		<>
 			{type === 'EditSOTimeFrame' && (
@@ -474,7 +477,7 @@ export default function ReactDateRangePicker(props) {
 						<Typography variant='h6'>{bottomChildComponent}</Typography>
 					</Box>
 				)}
-			{openCalender && (
+			{openCalender && type !== 'GlobalTask' && (
 				<OKRPopover
 					open={openCalender}
 					setOpen={setOpenCalender}
@@ -563,6 +566,37 @@ export default function ReactDateRangePicker(props) {
 						</Box>
 					</Box>
 				</OKRPopover>
+			)}
+			{openCalender && type === 'GlobalTask' && (
+				<Popper
+					className='calender-control-popover task-calender-control-popover'
+					open={openCalender}
+					anchorEl={calenderAnchorEl}
+					placement='bottom-start'
+					modifiers={{
+						flip: {
+							enabled: false,
+						},
+					}}
+				>
+					<Paper>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Box className={`calender-control-area ${selectionType === 'single' ? 'not-range-cal' : ''}`}>
+								<DateRangePicker
+									numberOfCalendars={numberOfCalendars}
+									selectionType={selectionType} // single or range
+									singleDateRange={selectionType === 'range' ? true : true}
+									initialFromValue={selectionType === 'range' ? true : true}
+									// initialDate={moment(new Date(selectedMinDate))}
+									minimumDate={moment(new Date(selectedMinDate))}
+									maximumDate={moment(new Date(selectedMaxDate))}
+									value={selectedDateRange}
+									onSelect={handleSelect}
+								/>
+							</Box>
+						</ClickAwayListener>
+					</Paper>
+				</Popper>
 			)}
 			{showBottomText && (
 				<Box className='cycle-and-remaining-days'>
