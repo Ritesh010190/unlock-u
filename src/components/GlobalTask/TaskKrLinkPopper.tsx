@@ -30,8 +30,14 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	const [searchText, setSearchText] = useState<string>('');
 
 	useEffect(() => {
-		setAllKRList(krList);
-	}, [krList]);
+		if (krList && krList.length && formDetails?.goalId) {
+			let updatedKrList = addSelectedKrAtFirst(krList);
+			setAllKRList(updatedKrList);
+		} else {
+			setAllKRList(krList);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [krList, formDetails]);
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -42,6 +48,14 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setOpen(false);
 		clearKrListSearch();
 	};
+	const addSelectedKrAtFirst = (krListData: any) => {
+		let updatedKrList = krListData && krListData.length ? [...krListData] : [];
+		const newData = formDetails?.goalId
+			? updatedKrList.filter((kr: any) => formDetails?.goalId !== kr?.goalKeyId)
+			: [...updatedKrList];
+		updatedKrList = formDetails?.linkedKRDetails ? [formDetails?.linkedKRDetails, ...newData] : [...newData];
+		return updatedKrList;
+	};
 	const handleKrSearchChange = (e: any) => {
 		try {
 			const { value } = e?.target || {};
@@ -50,21 +64,22 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 				updatedKrList = updatedKrList.filter((rec: any) =>
 					rec?.keyDescription?.toLocaleLowerCase().includes(value.trim().toLocaleLowerCase())
 				);
+				// updatedKrList = addSelectedKrAtFirst(updatedKrList);
 				setAllKRList(updatedKrList);
 				setSearchText(value);
 			} else {
 				setSearchText('');
-				setAllKRList(krList);
+				setAllKRList(addSelectedKrAtFirst(krList));
 			}
 		} catch (e) {
 			console.error(e);
 			setSearchText('');
-			setAllKRList(krList);
+			setAllKRList(addSelectedKrAtFirst(krList));
 		}
 	};
 	const clearKrListSearch = () => {
 		setSearchText('');
-		setAllKRList(krList);
+		setAllKRList(addSelectedKrAtFirst(krList));
 	};
 
 	return (

@@ -131,6 +131,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (newValue === Enums.ONE) {
 			window.scrollTo(0, 0);
 			fetchGlobalTask(Enums.ZERO);
+			if (userDetail && userDetail?.employeeId) {
+				let data = `empId=${userDetail.employeeId}`;
+				dispatch(getKrListing(data));
+				getRecentAssigneeList(data);
+			}
 		}
 		resetTabDetails();
 		setTabSelected(newValue);
