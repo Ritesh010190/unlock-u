@@ -15,7 +15,8 @@ import { SearchUsers } from '../Common/SearchUsers';
 import { globalSearchAPIWithTeam, searchEmployeeInRole } from '../../action/search';
 import { getUserById, updatePage } from '../../action/common';
 import { useDispatch } from 'react-redux';
-import { getUserName } from '../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { Highlighter } from 'react-bootstrap-typeahead';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList } = props;
@@ -31,6 +32,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen({ active: false, type: '' });
+		setCustomStyle(false);
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {
@@ -51,6 +53,9 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	};
 	const updateCustomPage = (page: any) => {
 		return dispatch(updatePage(page));
+	};
+	const getLabelKey = (option: any) => {
+		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
 
 	console.log('TaskDelegatePopper ===> defaultRecentUserList ===> ', defaultRecentUserList);
@@ -118,6 +123,45 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 								updatePage={updateCustomPage}
 								notFoundTextType1={true}
 							/>
+							{customStyle ? (
+								<></>
+							) : defaultRecentUserList && defaultRecentUserList.length ? (
+								defaultRecentUserList?.map((option: any) => (
+									<>
+										<Box
+											className={`user-info`}
+											onClick={() => {
+												onSelectedUser(option);
+												handleClose();
+											}}
+										>
+											<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
+												{option.imagePath ? (
+													<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
+												) : (
+													<Avatar
+														style={{
+															backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+															color: getRandomColor(option?.colorCode),
+														}}
+													>
+														{getUserName(option)}
+													</Avatar>
+												)}
+											</Box>
+											<Box className='user-info-details'>
+												<Box className='user-info-label'>
+													<Typography variant='h4' id={`src-user-name-${option.employeeId}`}>
+														<Highlighter search={''}>{getLabelKey(option)}</Highlighter>
+													</Typography>
+												</Box>
+											</Box>
+										</Box>
+									</>
+								))
+							) : (
+								<></>
+							)}
 						</Box>
 					</ClickAwayListener>
 				</Paper>
