@@ -109,7 +109,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [globalTaskListStatus]);
+	}, [globalTaskListStatus, globalTaskListResponse]);
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
 		return () => {
