@@ -6,18 +6,21 @@ import { CreateTask } from './CreateTask';
 import { TaskList } from './TaskList';
 import Header from '../../containers/Header';
 import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
-import { checkUnSavePopUpVisible } from '../../config/utils';
+import { checkUnSavePopUpVisible, getUserDetails } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
 import LinearLoader from '../Common/Loader';
 import { getAllGlobalTask } from '../../action/globalTask';
 import { Enums } from '../../config/enums';
 import moment from 'moment';
+import { getKrListing } from '../../action/myGoal';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const userDetail: any = getUserDetails();
 	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
+	const { krList } = useSelector((state: any) => state.okrReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
 	const defaultTaskListRequest = {
@@ -39,7 +42,18 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		taskGroupByType: Enums.ZERO,
 		moduleId: Enums.ONE,
 	};
+	const defaultFormDetails = {
+		taskName: '',
+		priority: Enums.ONE,
+		taskDueDate: null,
+		assignedTo: Enums.ZERO,
+		userDetails: null,
+		goalTypeId: Enums.ZERO,
+		goalId: Enums.ZERO,
+		linkedKRDetails: null,
+	};
 
+	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
 	const [tabSelected, setTabSelected] = useState(1);
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
@@ -53,7 +67,12 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 
 	console.log('allTaskList ===>', allTaskList, completedTaskCount, toDoTaskCount);
 	useEffect(() => {
+		window.scrollTo(0, 0);
 		fetchGlobalTask(Enums.ZERO);
+		if (userDetail && userDetail?.employeeId) {
+			let data = `empId=${userDetail.employeeId}`;
+			dispatch(getKrListing(data));
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
@@ -107,6 +126,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	}, [isLaunchFormEdited]);
 
 	const handleTabChange = (event: any, newValue: any) => {
+		if (newValue === Enums.ONE) {
+			window.scrollTo(0, 0);
+			fetchGlobalTask(Enums.ZERO);
+		}
+		resetTabDetails();
 		setTabSelected(newValue);
 	};
 	const handleCheckUnsaveData = (event: any) => {
@@ -156,6 +180,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (window.pageYOffset < 70) {
 			objElement && objElement.classList.remove('sticky-header');
 		}
+		/**
+		 * Load data on scroll
+		 */
+		const windowHeight = window.innerHeight + document.documentElement.scrollTop; // window.pageYOffset;
+		const documentHeight = document.documentElement.offsetHeight;
+		if (documentHeight === windowHeight && showLoadMore) {
+			fetchGlobalTask(pageIndexVal);
+		}
 	};
 
 	const fetchGlobalTask = async (pageIndex: number) => {
@@ -164,6 +196,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1 };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
+	};
+	const resetTabDetails = () => {
+		setFormDetails(defaultFormDetails);
+		setIsLaunchFormEdited(false);
 	};
 
 	return (
@@ -194,6 +230,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							setIsLaunchFormEdited={setIsLaunchFormEdited}
 							allTaskList={allTaskList}
 							setAllTaskList={setAllTaskList}
+							defaultFormDetails={defaultFormDetails}
+							formDetails={formDetails}
+							setFormDetails={setFormDetails}
+							resetTabDetails={resetTabDetails}
+							krList={krList}
 						/>
 						<TaskList />
 					</div>

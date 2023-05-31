@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -16,11 +16,20 @@ import { useTranslation } from 'react-i18next';
 import { LinkIcon, LinkKrIcon, SearchIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
+	const { krList, handleKRLink, formDetails, handleRemoveKR } = props;
+	// console.log('KR List ===> ', krList, loader, formDetails);
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
+	const [allKRList, setAllKRList] = useState<any>(null);
+	const [searchText, setSearchText] = useState<string>('');
+
+	useEffect(() => {
+		setAllKRList(krList);
+	}, [krList]);
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -29,33 +38,61 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
+		clearKrListSearch();
+	};
+	const handleKrSearchChange = (e: any) => {
+		try {
+			const { value } = e?.target || {};
+			let updatedKrList = krList && krList.length ? [...krList] : [];
+			if (value && value?.trim() !== '') {
+				updatedKrList = updatedKrList.filter((rec: any) =>
+					rec?.keyDescription?.toLocaleLowerCase().includes(value.trim().toLocaleLowerCase())
+				);
+				setAllKRList(updatedKrList);
+				setSearchText(value);
+			} else {
+				setSearchText('');
+				setAllKRList(krList);
+			}
+		} catch (e) {
+			console.error(e);
+			setSearchText('');
+			setAllKRList(krList);
+		}
+	};
+	const clearKrListSearch = () => {
+		setSearchText('');
+		setAllKRList(krList);
 	};
 
 	return (
 		<>
-			<OKRButton
-				className='blue-btn link-icon-btn'
-				icon={<LinkKrIcon />}
-				title={t('linkKR')}
-				handleClick={handleClick}
-			/>
-			<Box className='selected-item selected-kr-linking'>
-				<Tooltip
-					arrow
-					title={
-						<Box className='tooltip-text'>
-							Your Key Result <br />
-							"Kr Name"
+			{formDetails?.goalId ? (
+				<Box className='selected-item selected-kr-linking'>
+					<Tooltip
+						arrow
+						title={
+							<Box className='tooltip-text'>
+								Your Key Result <br />
+								{formDetails?.linkedKRDetails?.keyDescription}
+							</Box>
+						}
+					>
+						<Box className='kr-linking-name' onClick={handleClick}>
+							<LinkIcon />
+							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription}</Typography>
 						</Box>
-					}
-				>
-					<Box className='kr-linking-name' onClick={handleClick}>
-						<LinkIcon />
-						<Typography variant='h6'>name</Typography>
-					</Box>
-				</Tooltip>
-				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-			</Box>
+					</Tooltip>
+					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveKR} />
+				</Box>
+			) : (
+				<OKRButton
+					className='blue-btn link-icon-btn'
+					icon={<LinkKrIcon />}
+					title={t('linkKR')}
+					handleClick={handleClick}
+				/>
+			)}
 
 			<Popper
 				className='task-kr-link-popup'
@@ -70,126 +107,78 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>
-						<Box className='task-kr-link-popup-inner'>
-							<Box className='search-kr'>
-								<TextField
-									className='search-text-field'
-									id='user-src-field'
-									placeholder={t('srcKeyResult')}
-									fullWidth
-									value={''}
-									//onChange={(e) => handleChange(e)}
-									//	onKeyDown={(e) => searchClicked(e)}
-									InputProps={{
-										startAdornment: (
-											<InputAdornment position='start'>
-												<SearchIcon />
-											</InputAdornment>
-										),
-									}}
-								/>
-							</Box>
-
-							<Box className='task-link-to-kr-list'>
-								<Box className='my-kr-title'>
-									<Typography variant='h6'>{t('Search Result (3)')}</Typography>
+						{allKRList && allKRList.length ? (
+							<Box className='task-kr-link-popup-inner'>
+								<Box className='search-kr'>
+									<TextField
+										className='search-text-field'
+										id='user-src-field'
+										placeholder={t('srcKeyResult')}
+										fullWidth
+										value={searchText || ''}
+										onChange={handleKrSearchChange}
+										InputProps={{
+											startAdornment: (
+												<InputAdornment position='start'>
+													<SearchIcon />
+												</InputAdornment>
+											),
+										}}
+									/>
 								</Box>
-								<Box className='my-kr-list'>
-									<Box className='my-kr-list-box active' key={'item.goalKeyId'} id={`my-kr-${'goalKeyId'}`}>
-										<Typography>
-											Ensuring that the company is in compliance with all employee laws and regulations that apply to
-											it.
-										</Typography>
-										<Box className='my-kr-info'>
-											<Box className='teams-chips'>
-												<Tooltip title={'teamName'} arrow>
-													<Chip
-														// style={{
-														// 	//backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-														// 	//color: getRandomColor(item?.colorCode),
 
-														// }}
-														label={'TM'}
-													/>
-												</Tooltip>
-											</Box>
-											<Box className='my-kr-date'>
-												<Typography variant='h6'>Jun 30 (Q2, 2023)</Typography>
-											</Box>
-										</Box>
+								<Box className='task-link-to-kr-list'>
+									<Box className='my-kr-title'>
+										<Typography variant='h6'>{`Search Result (${allKRList?.length || 0})`}</Typography>
 									</Box>
-									<Box className='my-kr-list-box' key={'item.goalKeyId'} id={`my-kr-${'goalKeyId'}`}>
-										<Typography>
-											Ensuring that the company is in compliance with all employee laws and regulations that apply to
-											it.
-										</Typography>
-										<Box className='my-kr-info'>
-											<Box className='teams-chips'>
-												<Tooltip title={'teamName'} arrow>
-													<Chip
-														// style={{
-														// 	//backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-														// 	//color: getRandomColor(item?.colorCode),
-
-														// }}
-														label={'TM'}
-													/>
-												</Tooltip>
-											</Box>
-											<Box className='my-kr-date'>
-												<Typography variant='h6'>Jun 30 (Q2, 2023)</Typography>
-											</Box>
-										</Box>
-									</Box>
-									<Box className='my-kr-list-box' key={'item.goalKeyId'} id={`my-kr-${'goalKeyId'}`}>
-										<Typography>
-											Ensuring that the company is in compliance with all employee laws and regulations that apply to
-											it.
-										</Typography>
-										<Box className='my-kr-info'>
-											<Box className='teams-chips'>
-												<Tooltip title={'teamName'} arrow>
-													<Chip
-														// style={{
-														// 	//backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-														// 	//color: getRandomColor(item?.colorCode),
-
-														// }}
-														label={'TM'}
-													/>
-												</Tooltip>
-											</Box>
-											<Box className='my-kr-date'>
-												<Typography variant='h6'>Jun 30 (Q2, 2023)</Typography>
-											</Box>
-										</Box>
-									</Box>
-									<Box className='my-kr-list-box' key={'item.goalKeyId'} id={`my-kr-${'goalKeyId'}`}>
-										<Typography>
-											Ensuring that the company is in compliance with all employee laws and regulations that apply to
-											it.
-										</Typography>
-										<Box className='my-kr-info'>
-											<Box className='teams-chips'>
-												<Tooltip title={'teamName'} arrow>
-													<Chip
-														// style={{
-														// 	//backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-														// 	//color: getRandomColor(item?.colorCode),
-
-														// }}
-														label={'TM'}
-													/>
-												</Tooltip>
-											</Box>
-											<Box className='my-kr-date'>
-												<Typography variant='h6'>Jun 30 (Q2, 2023)</Typography>
-											</Box>
-										</Box>
+									<Box className='my-kr-list'>
+										{allKRList && allKRList.length ? (
+											allKRList.map((kr: any) => (
+												<Box
+													className={`my-kr-list-box ${formDetails?.goalId === kr?.goalKeyId ? 'active' : ''}`}
+													key={'item.goalKeyId'}
+													id={`my-kr-${kr?.goalKeyId}`}
+													onClick={(e) => {
+														handleClose();
+														handleKRLink(e, kr);
+													}}
+												>
+													<Typography>{kr?.keyDescription || ''}</Typography>
+													<Box className='my-kr-info'>
+														{kr?.teamName ? (
+															<Box className='teams-chips'>
+																<Tooltip title={kr?.teamName || ''} arrow>
+																	<Chip
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																			color: getRandomColor(kr?.colorCode),
+																		}}
+																		label={getUserName({
+																			firstName: '',
+																			lastName: '',
+																			fullName: kr.teamName || '',
+																		})}
+																	/>
+																</Tooltip>
+															</Box>
+														) : (
+															<></>
+														)}
+														<Box className='my-kr-date'>
+															<Typography variant='h6'>{kr?.dueCycle || ''}</Typography>
+														</Box>
+													</Box>
+												</Box>
+											))
+										) : (
+											<></>
+										)}
 									</Box>
 								</Box>
 							</Box>
-						</Box>
+						) : (
+							<></>
+						)}
 					</ClickAwayListener>
 				</Paper>
 			</Popper>

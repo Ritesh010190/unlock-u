@@ -35,7 +35,7 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				globalTaskListResponse: [],
-				globalTaskListStatus: false,
+				globalTaskListStatus: true,
 			};
 		case actionTypes.IS_DATA_LOADING:
 			return {

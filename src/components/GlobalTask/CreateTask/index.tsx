@@ -14,17 +14,20 @@ import { createGlobalTask, updateGlobalTask } from '../../../action/globalTask';
 import { useSnackbar } from 'notistack';
 
 export const CreateTask: React.FC<any> = (props: any) => {
-	const { isLaunchFormEdited, setIsLaunchFormEdited, loader, setLoader, allTaskList, setAllTaskList } = props;
+	const {
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		loader,
+		setLoader,
+		allTaskList,
+		setAllTaskList,
+		formDetails,
+		setFormDetails,
+		resetTabDetails,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
-	const defaultFormDetails = {
-		taskName: '',
-		priority: Enums.ONE,
-		taskDueDate: null,
-		assignedTo: Enums.ZERO,
-		userDetails: null,
-	};
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const startDateValue = new Date();
@@ -34,7 +37,6 @@ export const CreateTask: React.FC<any> = (props: any) => {
 
 	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
 
-	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 
 	const handleTaskNameChange = (e: any) => {
@@ -48,8 +50,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleCancelCreateTaskClick = (e: any) => {
-		setFormDetails(defaultFormDetails);
-		setIsLaunchFormEdited(false);
+		resetTabDetails();
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
@@ -59,12 +60,12 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			const requestPayload = {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
 				dueDate: formDetails?.taskDueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
+				priority: formDetails?.priority || Enums.ONE,
+				assignedTo: formDetails?.assignedTo || Enums.ZERO,
+				goalTypeId: formDetails?.goalTypeId || Enums.ZERO,
+				goalId: formDetails?.goalId || Enums.ZERO,
 				taskType: Enums.FOUR,
 				isCompleted: false,
-				priority: formDetails?.priority || Enums.ONE,
-				assignedTo: formDetails?.assignedTo || Enums.ZERO, // User employeeID === Added Smrita's EmpId for Testing
-				goalTypeId: 0, // If KR assigned then 2
-				goalId: 0, // need to send goalKeyId // 24441
 			};
 			let response: any = null;
 			if (isEdit) {
@@ -75,8 +76,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setLoader(false);
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response?.data || {};
-				setFormDetails(defaultFormDetails);
-				setIsLaunchFormEdited(false);
+				resetTabDetails();
 				if (entity) {
 					if (allTaskList && allTaskList.length) {
 						setAllTaskList([entity, ...allTaskList]);
@@ -133,6 +133,19 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const handleRemoveAssignee = (e: any) => {
 		setFormDetails({ ...formDetails, assignedTo: Enums.ZERO, userDetails: null });
 	};
+	const handleKRLink = (e: any, selectedKR: any) => {
+		if (selectedKR && selectedKR?.goalKeyId) {
+			setFormDetails({
+				...formDetails,
+				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
+				goalId: selectedKR?.goalKeyId || Enums.ZERO,
+				linkedKRDetails: selectedKR,
+			});
+		}
+	};
+	const handleRemoveKR = (e: any) => {
+		setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
+	};
 	// console.log('CreateTask ===> formDetails ===>', formDetails);
 
 	return (
@@ -169,6 +182,8 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							handleResetButtonClick={handleResetButtonClick}
 							onSelectedUser={onSelectedUser}
 							handleRemoveAssignee={handleRemoveAssignee}
+							handleKRLink={handleKRLink}
+							handleRemoveKR={handleRemoveKR}
 						/>
 					) : null}
 					{formDetails?.taskName ? (
