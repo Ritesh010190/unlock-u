@@ -156,3 +156,28 @@
 		}
 	}
 }
+.task-list-panel-area {
+	margin-top: 10px;
+	.task-list-panel {
+		padding: 20px;
+		@include flex;
+		@include justify-content(space-between);
+		border-bottom: 1px solid $color-hover;
+		.task-list-panel-left {
+			.task-name-box {
+				@include flex;
+				@include justify-content(space-between);
+				padding: 8px 16px 8px 34px;
+				position: relative;
+				.task-checkbox {
+					position: absolute;
+					left: 0;
+					top: 2px;
+				}
+			}
+		}
+		.task-list-panel-right {
+			min-width: 140px;
+		}
+	}
+}

@@ -7,6 +7,7 @@ import { TaskFilter } from './TaskFilter';
 import { TaskGroupBy } from './TaskGroupBy';
 import { TaskSorting } from './TaskSorting';
 import { TaskSearch } from './TaskSearch';
+import { TaskListDetails } from './TaskList';
 
 export const TaskList: React.FC<any> = (props: any) => {
 	const { allTaskList, completedTaskCount, toDoTaskCount, handleFilterCompletedOnly, filterDetails } = props;
@@ -39,6 +40,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					<TaskSearch />
 				</Box>
 			</Box>
+			<TaskListDetails />
 		</Box>
 	);
 };
