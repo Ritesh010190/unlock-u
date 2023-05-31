@@ -513,6 +513,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<FormLabel component='legend'>
 							{t('manageProgress')}
 							<Typography className='short-des-text'>
+								{krContributorDetail?.isGroupTarget ? t('becomeContributorGroupTargetMessage') : null}
+							</Typography>
+							<Typography variant='body2'></Typography>
+							<Typography className='short-des-text'>
 								({t('ownerStartLabel')}: {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')}:{' '}
 								{krContributorDetail.historyTargetValue})
 							</Typography>
