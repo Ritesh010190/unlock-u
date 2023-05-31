@@ -137,7 +137,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='create-task-block'>
-			<Box className='textfield-wrap textfield-edit-mode'>
+			<Box className={`textfield-wrap ${formDetails?.taskName ? 'textfield-edit-mode' : ''}`}>
 				<TextField
 					className='add-text-field'
 					name={'taskName'}

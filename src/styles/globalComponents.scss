@@ -1870,6 +1870,12 @@ body {
 				stroke: $color-secondary1;
 			}
 		}
+		h6 {
+			max-width: calc(186px - 20px);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
+		}
 	}
 }
 
@@ -1950,11 +1956,14 @@ body {
 .task-delegate-popper {
 	margin-top: 10px;
 	margin-left: -22px;
-	.rbt-menu.dropdown-menu#async-pagination {
-		background-color: $color-white;
-		@include box-shadow(2px 8px 10px rgba(41, 41, 41, 0.12));
-		@include border-radius(0 0 6px 6px);
-		margin-top: 21px;
+	.rbt-menu {
+		&.dropdown-menu#async-pagination {
+			background-color: $color-white;
+			@include box-shadow(2px 8px 10px rgba($color-primary2, 0.12));
+			@include border-radius(0 0 6px 6px);
+			margin-top: 21px;
+			max-height: 202px !important;
+		}
 	}
 	.MuiPaper-root {
 		overflow: initial;
@@ -1984,6 +1993,14 @@ body {
 			z-index: 10;
 			border: 8px solid rgba($color-primary2, 0.12);
 			border-color: transparent transparent $color-white $color-white;
+		}
+		.user-info {
+			@include align-items(center);
+			.user-img {
+				.MuiAvatar-root {
+					margin-top: 0px;
+				}
+			}
 		}
 	}
 	&.task-delegate-popper-type1 {

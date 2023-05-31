@@ -51,7 +51,7 @@
 		box-shadow: none;
 		border-top: 1.4px solid $color-hover;
 		margin-top: 1.5em;
-		@include custom-scrollbar-small-width;
+		@include custom-scrollbar;
 		border-radius: 0px;
 		&:before {
 			position: absolute;
