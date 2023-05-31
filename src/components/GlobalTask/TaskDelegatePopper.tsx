@@ -114,6 +114,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 								getUserById={getCustomUserById}
 								hideEmailId={true}
 								updatePage={updateCustomPage}
+								notFoundTextType1={true}
 							/>
 						</Box>
 					</ClickAwayListener>

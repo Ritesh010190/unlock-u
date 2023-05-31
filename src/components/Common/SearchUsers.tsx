@@ -35,6 +35,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		customId,
 		isOwnerSearch = false,
 		hideEmailId = false,
+		notFoundTextType1 = false,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -173,9 +174,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 		return (
 			<Box className='search-no-record'>
 				<Box className='no-record-message'>
-					<Typography variant='h2'>{t('CommonOOPS')}</Typography>
+					<Typography variant='h2'>{notFoundTextType1 ? t('noRecordFound') : t('CommonOOPS')}</Typography>
 					<Typography variant='h6' className='no-sentence-case'>
-						{t('globalSearchNoRecord')}
+						{notFoundTextType1 ? t('noRecordFoundSecondary') : t('globalSearchNoRecord')}
 					</Typography>
 					<Typography>{text}</Typography>
 					<AnimatedIcon

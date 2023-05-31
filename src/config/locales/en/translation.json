@@ -1592,5 +1592,7 @@
 	"delegateTo":"Delegate to",
 	"dueOn":"Due on",
 	"linkKR":"Link KR",
-	"srcKeyResult":"Search Key Result"
+	"srcKeyResult":"Search Key Result",
+	"noRecordFound":"No records found.",
+	"noRecordFoundSecondary":"Please try using alternate keywords."
 }
