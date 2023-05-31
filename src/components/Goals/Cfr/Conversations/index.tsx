@@ -547,7 +547,7 @@ export const Conversations: React.FC<any> = (props) => {
 																<></>
 															)}
 														</Box>
-														{loggedInUserDetail.employeeId === item.createdBy && !isPastCycle && (
+														{loggedInUserDetail.employeeId === item.createdBy  && (
 															<OKRButton
 																title={t('moreOptions')}
 																className={`menu-btn ${
@@ -587,10 +587,9 @@ export const Conversations: React.FC<any> = (props) => {
 																	icon={<LikeIcon />}
 																	text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
 																	handleClick={(e: any) => {
-																		!isPastCycle && likeConversationClicked(item);
+																		 likeConversationClicked(item);
 																	}}
 																	tooltipClassName={'tooltip-html'}
-																	disableRipple={isPastCycle}
 																/>
 															) : (
 																<Box className='like-filled-btn'>
@@ -618,10 +617,9 @@ export const Conversations: React.FC<any> = (props) => {
 																			</span>
 																		}
 																		handleClick={(e: any) => {
-																			!isPastCycle && likeConversationClicked(item);
+																			likeConversationClicked(item);
 																		}}
 																		tooltipClassName={'tooltip-html'}
-																		disableRipple={isPastCycle}
 																	/>
 																</Box>
 															)}
