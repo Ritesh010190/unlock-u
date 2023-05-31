@@ -9,7 +9,10 @@ import { TaskSorting } from './TaskSorting';
 import { TaskSearch } from './TaskSearch';
 
 export const TaskList: React.FC<any> = (props: any) => {
+	const { allTaskList, completedTaskCount, toDoTaskCount, handleFilterCompletedOnly, filterDetails } = props;
 	const { t } = useTranslation();
+
+	console.log('allTaskList ===>', allTaskList, completedTaskCount, toDoTaskCount, filterDetails);
 
 	return (
 		<Box className='task-list-area'>
@@ -18,8 +21,14 @@ export const TaskList: React.FC<any> = (props: any) => {
 					<TaskGroupBy />
 					<Box className='is-complted-switch'>
 						<FormControlLabel
-							control={<Switch name='isCompletedFilter' />}
-							label={`${t('completedLevel')} (15)`}
+							control={
+								<Switch
+									name='isCompleted'
+									checked={Boolean(filterDetails?.isCompleted)}
+									onChange={handleFilterCompletedOnly}
+								/>
+							}
+							label={`${t('completedLevel')} (${completedTaskCount})`}
 							labelPlacement='start'
 						/>
 					</Box>

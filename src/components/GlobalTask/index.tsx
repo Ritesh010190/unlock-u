@@ -64,8 +64,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [completedTaskCount, setCompletedTaskCount] = useState(0);
 	const [toDoTaskCount, setToDoTaskCount] = useState(0);
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
+	const [filterDetails, setFilterDetails] = useState<any>({ isCompleted: false });
 
-	console.log('allTaskList ===>', allTaskList, completedTaskCount, toDoTaskCount);
 	useEffect(() => {
 		window.scrollTo(0, 0);
 		fetchGlobalTask(Enums.ZERO);
@@ -109,7 +109,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [globalTaskListStatus]);
+	}, [globalTaskListStatus, globalTaskListResponse]);
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
 		return () => {
@@ -201,6 +201,15 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setFormDetails(defaultFormDetails);
 		setIsLaunchFormEdited(false);
 	};
+	const handleFilterCompletedOnly = (e: any) => {
+		const { checked } = e?.target;
+		setLoader(true);
+		setPageIndex(1);
+		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+		setFilterDetails({ ...filterDetails, isCompleted: checked });
+	};
 
 	return (
 		<Fragment>
@@ -236,7 +245,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							resetTabDetails={resetTabDetails}
 							krList={krList}
 						/>
-						<TaskList />
+						<TaskList
+							filterDetails={filterDetails}
+							allTaskList={allTaskList}
+							completedTaskCount={completedTaskCount}
+							toDoTaskCount={toDoTaskCount}
+							handleFilterCompletedOnly={handleFilterCompletedOnly}
+						/>
 					</div>
 				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>

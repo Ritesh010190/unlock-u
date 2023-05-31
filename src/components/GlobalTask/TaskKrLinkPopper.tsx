@@ -108,26 +108,26 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>
-						{allKRList && allKRList.length ? (
-							<Box className='task-kr-link-popup-inner'>
-								<Box className='search-kr'>
-									<TextField
-										className='search-text-field'
-										id='user-src-field'
-										placeholder={t('srcKeyResult')}
-										fullWidth
-										value={searchText || ''}
-										onChange={handleKrSearchChange}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													<SearchIcon />
-												</InputAdornment>
-											),
-										}}
-									/>
-								</Box>
+						<Box className='task-kr-link-popup-inner'>
+							<Box className='search-kr'>
+								<TextField
+									className='search-text-field'
+									id='user-src-field'
+									placeholder={t('srcKeyResult')}
+									fullWidth
+									value={searchText || ''}
+									onChange={handleKrSearchChange}
+									InputProps={{
+										startAdornment: (
+											<InputAdornment position='start'>
+												<SearchIcon />
+											</InputAdornment>
+										),
+									}}
+								/>
+							</Box>
 
+							{allKRList && allKRList.length ? (
 								<Box className='task-link-to-kr-list'>
 									<Box className='my-kr-title'>
 										<Typography variant='h6'>{`Search Result (${allKRList?.length || 0})`}</Typography>
@@ -176,10 +176,10 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 										)}
 									</Box>
 								</Box>
-							</Box>
-						) : (
-							<></>
-						)}
+							) : (
+								<>Not found</>
+							)}
+						</Box>
 					</ClickAwayListener>
 				</Paper>
 			</Popper>
