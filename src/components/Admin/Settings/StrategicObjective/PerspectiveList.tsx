@@ -93,7 +93,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					const { messageList } = response.data;
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || `Perspective Tag status updated successfully.`, {
+					enqueueSnackbar(messages || `Dimension Tag status updated successfully.`, {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
@@ -110,7 +110,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Error occurred while updating perspective.`, {
+					enqueueSnackbar(messages || `Error occurred while updating dimension.`, {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -190,7 +190,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					open: true,
 					type: 'NotDelete',
 					message:
-						'This perspective will be visible on strategic objectives where this was already tagged. You can un-tag from the strategic objectives directly if needed. However, for any new Strategic Objective creation, this will not be visible.',
+						'This Dimension will be visible on strategic objectives where this was already tagged. You can un-tag from the strategic objectives directly if needed. However, for any new Strategic Objective creation, this will not be visible.',
 					isCancel: true,
 					tagData: item,
 				});
@@ -198,7 +198,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 				setDeleteModalProps({
 					open: true,
 					message: {
-						msg1: 'Trying to delete the perspective?',
+						msg1: 'Trying to delete the dimension?',
 						msg2: '',
 					},
 					tagData: item,
@@ -222,7 +222,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Perspective Tag deleted successfully.`, {
+					enqueueSnackbar(messages || `Dimension Tag deleted successfully.`, {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
@@ -240,7 +240,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Error occurred while deleting perspective tag.`, {
+					enqueueSnackbar(messages || `Error occurred while deleting dimension tag.`, {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -251,7 +251,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar(`Error occurred while deleting perspective tag.`, {
+			enqueueSnackbar(`Error occurred while deleting dimension tag.`, {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -322,7 +322,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Perspective Tag created successfully.`, {
+					enqueueSnackbar(messages || `Dimension Tag created successfully.`, {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
@@ -340,7 +340,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Error occurred while updating perspective.`, {
+					enqueueSnackbar(messages || `Error occurred while updating dimension.`, {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -352,7 +352,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 				list = [...list]?.map((rec: any) => {
 					const data = { ...rec };
 					if (data?.perspectiveTagId === item?.perspectiveTagId) {
-						data.errorMessage = 'Please enter perspective tag name.';
+						data.errorMessage = 'Please enter dimension tag name.';
 					}
 
 					return data;
@@ -397,8 +397,8 @@ export const PerspectiveList: FC<any> = (props: any) => {
 						className='btn-link add-perspective-btn'
 						handleClick={(e) => createNewTag(e)}
 						icon={<AddIconSvg />}
-						text={'Add Perspective'}
-						title={'Add Perspective'}
+						text={t('addPerspective')}
+						title={t('addPerspective')}
 						disabled={isCreateDisabled}
 					/>
 				</Box>
@@ -462,7 +462,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 												<>
 													<TextField
 														className='perspective-text-field'
-														placeholder={'Perspective Name'}
+														placeholder={t('perspectiveNameLabel')}
 														fullWidth
 														value={record?.perspectiveNameTag || ''}
 														onChange={(e) => handleTagNameChange(e, record)}
