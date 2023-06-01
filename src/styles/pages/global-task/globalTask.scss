@@ -5,7 +5,7 @@
 		margin-top: 25px;
 		@include flex;
 		@include justify-content(space-between);
-		@include align-items(center);
+		@include align-items(flex-start);
 		.task-list-head-left {
 			@include flex;
 			@include align-items(center);
@@ -119,7 +119,7 @@
 		}
 		.task-list-head-right {
 			@include flex;
-			@include align-items(center);
+			@include align-items(flex-start);
 			.list-filter-btn,
 			.task-sorting-btn {
 				padding: 0.375em 0.5em 0.375em 1em;
@@ -152,6 +152,9 @@
 				.MuiInputBase-root {
 					height: 31px;
 				}
+				.user-search-chip {
+					position: static;
+				}
 			}
 		}
 	}
@@ -162,6 +165,7 @@
 		padding: 20px;
 		@include flex;
 		@include justify-content(space-between);
+		@include align-items(center);
 		border-bottom: 1px solid $color-hover;
 		.task-list-panel-left {
 			.task-name-box {
@@ -178,6 +182,39 @@
 		}
 		.task-list-panel-right {
 			min-width: 140px;
+			.user-avatar-group {
+				.task-assigned-user {
+					@include align-items(center);
+					.MuiAvatar-root {
+						width: 40px;
+						height: 40px;
+						margin-left: 5px;
+						&:last-child {
+							width: 30px;
+							height: 30px;
+						}
+						.align-arrow {
+							margin: 0 5px;
+							width: 14px;
+							height: 14px;
+							@include border-radius(100%);
+							background: $color-border-tile;
+							@include flex;
+							@include align-items(center);
+							@include justify-content(center);
+							@include transform(rotate(180deg));
+							svg {
+								width: 10px;
+								height: 10px;
+								path {
+									stroke: $color-primary2;
+									stroke-width: 1px;
+								}
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }
