@@ -285,6 +285,12 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							defaultRecentUserList={defaultRecentUserList}
 						/>
 						<TaskList
+							setLoader={setLoader}
+							tabSelected={tabSelected}
+							globalTaskRequest={globalTaskRequest}
+							setGlobalTaskRequest={setGlobalTaskRequest}
+							setPageIndex={setPageIndex}
+							setTabSelected={setTabSelected}
 							filterDetails={filterDetails}
 							allTaskList={allTaskList}
 							completedTaskCount={completedTaskCount}
