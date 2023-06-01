@@ -227,7 +227,7 @@ const Home: React.FC<any> = (props: any) => {
 			endDate: endDateValue,
 		};
 		setGlobalTaskLoading(true);
-		dispatch(getAllGlobalTask(data, true));
+		//dispatch(getAllGlobalTask(data, true));
 	};
 	const handleCompleteTask = async (e: any, task: any) => {
 		try {
