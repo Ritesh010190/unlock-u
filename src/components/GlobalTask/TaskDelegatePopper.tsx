@@ -63,7 +63,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{formDetails?.assignedTo && formDetails?.userDetails ? (
-				<Box className='selected-item selected-delegate'>
+				<Box className={`selected-item selected-delegate ${open.active ? 'active-popup' : ''}`}>
 					{/* <Tooltip arrow title={'Smrita Gupta'}>
 						<Avatar onClick={(e) => handleClick(e, 'type2')}>SG</Avatar>
 					</Tooltip> */}
