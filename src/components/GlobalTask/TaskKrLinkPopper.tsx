@@ -13,7 +13,7 @@ import {
 	Chip,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { LinkIcon, LinkKrIcon, SearchIcon } from '../../config/svg/CommonSvg';
+import { CancelIconSvg, LinkIcon, LinkKrIcon, SearchIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
@@ -138,6 +138,21 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 										startAdornment: (
 											<InputAdornment position='start'>
 												<SearchIcon />
+											</InputAdornment>
+										),
+										endAdornment: (
+											<InputAdornment position='end'>
+												{searchText ? (
+													<OKRButton
+														className={'editIcon'}
+														icon={<CancelIcon />}
+														title={t('clear')}
+														tooltipPlacement={'top'}
+														handleClick={clearKrListSearch}
+													/>
+												) : (
+													<></>
+												)}
 											</InputAdornment>
 										),
 									}}

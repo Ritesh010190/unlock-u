@@ -126,39 +126,41 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 							{customStyle ? (
 								<></>
 							) : defaultRecentUserList && defaultRecentUserList.length ? (
-								defaultRecentUserList?.map((option: any) => (
-									<>
-										<Box
-											className={`user-info`}
-											onClick={() => {
-												onSelectedUser(option);
-												handleClose();
-											}}
-										>
-											<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
-												{option.imagePath ? (
-													<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
-												) : (
-													<Avatar
-														style={{
-															backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
-															color: getRandomColor(option?.colorCode),
-														}}
-													>
-														{getUserName(option)}
-													</Avatar>
-												)}
-											</Box>
-											<Box className='user-info-details'>
-												<Box className='user-info-label'>
-													<Typography variant='h4' id={`src-user-name-${option.employeeId}`}>
-														<Highlighter search={''}>{getLabelKey(option)}</Highlighter>
-													</Typography>
+								<Box className='rbt-menu dropdown-menu' id='async-pagination'>
+									{defaultRecentUserList?.map((option: any) => (
+										<Box className='dropdown-item'>
+											<Box
+												className={`user-info`}
+												onClick={() => {
+													onSelectedUser(option);
+													handleClose();
+												}}
+											>
+												<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
+													{option.imagePath ? (
+														<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
+													) : (
+														<Avatar
+															style={{
+																backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+																color: getRandomColor(option?.colorCode),
+															}}
+														>
+															{getUserName(option)}
+														</Avatar>
+													)}
+												</Box>
+												<Box className='user-info-details'>
+													<Box className='user-info-label'>
+														<Typography variant='h4' id={`src-user-name-${option.employeeId}`}>
+															<Highlighter search={''}>{getLabelKey(option)}</Highlighter>
+														</Typography>
+													</Box>
 												</Box>
 											</Box>
 										</Box>
-									</>
-								))
+									))}
+								</Box>
 							) : (
 								<></>
 							)}

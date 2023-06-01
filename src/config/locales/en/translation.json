@@ -1595,5 +1595,6 @@
 	"srcKeyResult":"Search Key Result",
 	"noRecordFound":"No records found.",
 	"noRecordFoundSecondary":"Please try using alternate keywords.",
-	"becomeContributorGroupTargetMessage":"(This is a group target, you cannot change the start and target value for this KR)"
+	"becomeContributorGroupTargetMessage":"(This is a group target, you cannot change the start and target value for this KR)",
+	"clear":"Clear"
 }

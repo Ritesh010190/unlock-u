@@ -157,6 +157,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					value={formDetails?.taskName || ''}
 					onChange={handleTaskNameChange}
 					fullWidth
+					multiline
+					maxRows={3}
+					inputProps={{ maxLength: 150 }}
 					placeholder={'Add task'}
 					InputProps={{
 						startAdornment: (

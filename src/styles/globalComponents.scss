@@ -1726,6 +1726,17 @@ body {
 	@include border-radius(6px);
 }
 .textfield-wrap {
+	.MuiInputBase-root {
+		@include align-items(flex-start);
+		.MuiInput-input {
+			padding-right: 10px;
+			overflow-y: overlay;
+		}
+		.MuiInputAdornment-root {
+			margin-top: 0.69em;
+		}
+	}
+
 	.action-btn-wrap {
 		@include flex;
 		@include align-items(flex-start);
@@ -1963,6 +1974,12 @@ body {
 			@include border-radius(0 0 6px 6px);
 			margin-top: 21px;
 			max-height: 202px !important;
+			overflow-y: auto;
+			position: relative !important;
+			transform: none !important;
+			.dropdown-item {
+				cursor: pointer;
+			}
 		}
 	}
 	.MuiPaper-root {
@@ -2057,6 +2074,7 @@ body {
 					.MuiInputBase-root {
 						border: 0px;
 						padding-left: 0px;
+						padding-right: 0px;
 						box-shadow: none !important;
 						border-radius: 0px !important;
 						&.MuiInputBase-adornedStart {
