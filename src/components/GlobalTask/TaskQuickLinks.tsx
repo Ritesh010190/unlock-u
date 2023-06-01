@@ -2,7 +2,14 @@ import React, { Fragment, useState } from 'react';
 import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
-import { DueDateIcon, LinkIcon, LinkKrIcon, LowPriorityIcon, NoUserIcon } from '../../config/svg/CommonSvg';
+import {
+	CreatedDateIcon,
+	DueDateIcon,
+	LinkIcon,
+	LinkKrIcon,
+	LowPriorityIcon,
+	NoUserIcon,
+} from '../../config/svg/CommonSvg';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { TaskPriorityPopper } from './TaskPriorityPopper';
@@ -11,6 +18,7 @@ import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { TaskDelegatePopper } from './TaskDelegatePopper';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TaskKrLinkPopper } from './TaskKrLinkPopper';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -28,6 +36,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		onSelectedUser,
 		handleRemoveAssignee,
 		defaultRecentUserList,
+		isCreateTask = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -37,13 +46,6 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				<TaskPriorityPopper {...props} />
 			</Box>
 			<Box className='links-col delegate-to-links'>
-				{/* <OKRButton className='blue-btn' icon={<NoUserIcon />} title={t('delegateTo')} />
-				<Box className='selected-item selected-delegate'>
-					<Tooltip arrow title={'Smrita Gupta'}>
-						<Avatar>SG</Avatar>
-					</Tooltip>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-				</Box> */}
 				<TaskDelegatePopper
 					formDetails={formDetails}
 					onSelectedUser={onSelectedUser}
@@ -51,6 +53,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					defaultRecentUserList={defaultRecentUserList}
 				/>
 			</Box>
+			{!isCreateTask && (
+				<Box className='links-col created-on-links'>
+					<OKRButton className='created-btn btn-link-type1' icon={<CreatedDateIcon />} text={'May 2, 2023'} />
+				</Box>
+			)}
 			<Box className='links-col due-on-links'>
 				<Box className='due-timeline-area'>
 					<ReactDateRangePicker
@@ -77,12 +84,39 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						isDatePickerDisable={false}
 						isResetButtonVisible={true}
 						handleResetButtonClick={handleResetButtonClick}
+						isCreateTask={isCreateTask}
 					/>
 				</Box>
 			</Box>
 			<Box className='links-col kr-linking'>
 				<TaskKrLinkPopper {...props} />
 			</Box>
+			{!isCreateTask && (
+				<>
+					<Box className='links-col one-on-one-link'>
+						<Box className='task-1-on-1-list disable-chip'>
+							<Tooltip arrow title={'David'}>
+								<span className='requested-by'>David</span>
+							</Tooltip>
+							<span className='request-arrow arrow-left'>
+								<BackArrow />
+							</span>
+							<span className='requested-to'>You</span>
+							{/* <Tooltip arrow title={'David David'}>
+						<span className='requested-to'>David David</span>
+					</Tooltip> */}
+							<Tooltip arrow title={'Company-wide Meetings'}>
+								<span className='meeting-title'>Company-wide Meetings</span>
+							</Tooltip>
+						</Box>
+					</Box>
+					<Box className='links-col task-source'>
+						<Box className='chip-tag source-tag'>
+							<Typography variant='h6'>OKRs</Typography>
+						</Box>
+					</Box>
+				</>
+			)}
 		</Box>
 	);
 };

@@ -85,7 +85,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{formDetails?.goalId ? (
-				<Box className='selected-item selected-kr-linking'>
+				<Box className={`selected-item selected-kr-linking ${open ? 'active-popup' : ''}`}>
 					<Tooltip
 						arrow
 						classes={{ popper: 'tooltip-layout12' }}
