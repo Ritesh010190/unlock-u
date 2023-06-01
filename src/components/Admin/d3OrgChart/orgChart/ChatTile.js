@@ -12,11 +12,27 @@ export const ChatTile = (props) => {
 		<foreignObject width={nodeWidth} height={nodeHeight}>
 			<Box className={`org-chart-card ${isOrgChart && record?.isLoggedInUserTeam ? 'highlight' : ''}`}>
 				{isOrgChart ? (
-					<Tooltip arrow title={record?.teamName?.length > 25 ? record?.teamName : ''}>
+					<Tooltip
+						arrow
+						title={record?.teamName?.length > 25 ? record?.teamName : ''}
+						classes={{ popper: 'custom-org-tooltip' }}
+					>
 						<Typography
 							variant='h4'
 							className='team-name team-name-link'
-							onClick={(event) => handleViewOrganization(event, record)}
+							onClick={(event) => {
+								const element = document.querySelector('.custom-org-tooltip');
+								if (element) {
+									element.style.display = 'none';
+								}
+
+								handleViewOrganization(event, record);
+								setTimeout(() => {
+									if (element) {
+										element.remove();
+									}
+								}, 2000);
+							}}
 						>
 							{record?.teamName?.length > 25 ? `${record?.teamName.substring(0, 25)}...` : record?.teamName}
 						</Typography>
