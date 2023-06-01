@@ -7,7 +7,7 @@ import { TaskFilter } from './TaskFilter';
 import { TaskGroupBy } from './TaskGroupBy';
 import { TaskSorting } from './TaskSorting';
 import { TaskSearch } from './TaskSearch';
-import { TaskListDetails } from './TaskList';
+import { TaskListDetails } from './TaskListDetails';
 import {
 	getGlobalTaskDaysFilterDetails,
 	getGlobalTaskPriorityDetails,
@@ -15,6 +15,7 @@ import {
 } from '../../../config/utils';
 import { getAllGlobalTask } from '../../../action/globalTask';
 import { useDispatch } from 'react-redux';
+import { Enums } from '../../../config/enums';
 
 export const TaskList: React.FC<any> = (props: any) => {
 	const {
@@ -30,6 +31,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 		globalTaskRequest,
 		setGlobalTaskRequest,
 		setPageIndex,
+		showLoadMore,
+		pageIndexVal,
+		fetchGlobalTask,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -41,9 +46,8 @@ export const TaskList: React.FC<any> = (props: any) => {
 		priority: [],
 	});
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
-	// const [selectTaskTab, setSelectTaskTab] = useState<any>(0);
 
-	console.log('allTaskList ===>', allTaskList, completedTaskCount, toDoTaskCount, filterDetails);
+	console.log('TaskList Container ===>', completedTaskCount, toDoTaskCount, filterDetails);
 
 	/** Task  filter start */
 	const handleFilterChanged = (e: any, id: any, type: string) => {
@@ -132,7 +136,6 @@ export const TaskList: React.FC<any> = (props: any) => {
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
-
 	const handleCloseChip = (filter: any) => {
 		let filterDays = filterCondition.days;
 		let filterSource = filterCondition.source;
@@ -211,7 +214,6 @@ export const TaskList: React.FC<any> = (props: any) => {
 			dispatch(getAllGlobalTask(data, false));
 		}
 	};
-
 	const clearFilter = () => {
 		setAppliedFilter(false);
 		setFilterCondition({
@@ -272,7 +274,18 @@ export const TaskList: React.FC<any> = (props: any) => {
 					<TaskSearch />
 				</Box>
 			</Box>
-			<TaskListDetails />
+			{filterDetails && filterDetails?.taskGroupByType === Enums.ZERO ? (
+				<TaskListDetails
+					allTaskList={allTaskList}
+					showLoadMore={showLoadMore}
+					pageIndexVal={pageIndexVal}
+					fetchGlobalTask={fetchGlobalTask}
+					filterDetails={filterDetails}
+					loader={loader}
+				/>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };

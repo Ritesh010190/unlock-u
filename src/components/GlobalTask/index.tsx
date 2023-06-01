@@ -26,7 +26,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const defaultTaskListRequest = {
 		isMyTask: true,
 		isCompleted: false,
-		pageSize: Enums.TEN,
+		pageSize: Enums.MAX_USER_SIZE, // THIS FOR TESTING, THIS will be 10 Enums.TEN
 		pageIndex: Enums.ONE,
 		order: '',
 		sortingText: '',
@@ -52,6 +52,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
 	};
+	const staticFilterObj = {
+		isCompleted: false,
+		taskGroupByType: Enums.ZERO,
+		sortingText: '',
+	};
 
 	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
 	const [tabSelected, setTabSelected] = useState(1);
@@ -64,7 +69,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
 	const [toDoTaskCount, setToDoTaskCount] = useState<number>(0);
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
-	const [filterDetails, setFilterDetails] = useState<any>({ isCompleted: false });
+	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
 
 	useEffect(() => {
@@ -190,11 +195,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		/**
 		 * Load data on scroll
 		 */
-		const windowHeight = window.innerHeight + document.documentElement.scrollTop; // window.pageYOffset;
-		const documentHeight = document.documentElement.offsetHeight;
-		if (documentHeight === windowHeight && showLoadMore) {
-			fetchGlobalTask(pageIndexVal);
-		}
+		// const windowHeight = window.innerHeight + document.documentElement.scrollTop; // window.pageYOffset;
+		// const documentHeight = document.documentElement.offsetHeight;
+		// if (documentHeight === windowHeight && showLoadMore) {
+		// 	fetchGlobalTask(pageIndexVal);
+		// }
 	};
 
 	const getRecentAssigneeList = async (requestParam: any) => {
@@ -285,6 +290,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							defaultRecentUserList={defaultRecentUserList}
 						/>
 						<TaskList
+							loader={loader}
 							setLoader={setLoader}
 							tabSelected={tabSelected}
 							globalTaskRequest={globalTaskRequest}
@@ -298,6 +304,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleFilterCompletedOnly={handleFilterCompletedOnly}
 							handleGroupByFilterClick={handleGroupByFilterClick}
 							handleSortingFilterClick={handleSortingFilterClick}
+							showLoadMore={showLoadMore}
+							pageIndexVal={pageIndexVal}
+							fetchGlobalTask={fetchGlobalTask}
 						/>
 					</div>
 				</TaskTabPanel>
