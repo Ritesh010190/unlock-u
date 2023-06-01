@@ -5,11 +5,11 @@ import { getOkrProgressDetails } from '../../config/utils';
 import _ from 'lodash';
 
 export const ProgressBar: React.FC<any> = (props) => {
-	const { score, t } = props;
+	const { score, t, dueDate } = props;
 
 	const { color } = getOkrProgressDetails({
 		value: score,
-		dueDate: null,
+		dueDate: dueDate || null,
 	});
 	return (
 		<Fragment>

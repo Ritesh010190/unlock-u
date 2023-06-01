@@ -518,10 +518,10 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 					setLoader(true);
 					dispatch(getAllGlobalTask(globalTaskRequest, false));
 				}
-				enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				return true;
 			} else {
 				const responseAPI = response?.data?.messageList || {};

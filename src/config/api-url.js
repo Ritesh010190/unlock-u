@@ -276,6 +276,8 @@ export const UPLOAD_NOTES_FILES = `${okrNote}/notes/UploadNotes`;
 export const POST_PROGRESS_CONVERSATION = `${okrConversation}/conversation`;
 export const GET_NOTEBY_ID = `${okrNote}/notes/IsEmployeeTag`;
 export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmployeeTag`;
+export const GET_CONVERSATION_REPLY = `${okrConversation}/conversation/ConversationReply`;
+
 
 //Conversation
 export const GET_CONVERSATION = `${okrConversation}/conversation`;
@@ -371,6 +373,7 @@ export const VALIDATE_IS_NOMINEE_DELETED = `${UserManagement}/Nominee/IsNomineeD
 /**
  * Request 1-On-1 related API urls
  */
+export const GET_ALL_MOM_REQUEST_LIST = `${FEEDBACK_BASE_URL}/OneToOne/GetAllMoms`;
 export const GET_ONE_ON_ONE_REQUEST_LIST = `${FEEDBACK_BASE_URL}/OneToOne/OneToOne`;
 export const ONE_ON_ONE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne`;
 export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
@@ -379,6 +382,7 @@ export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTe
 export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
 export const GET_USER_TASKS = `${OkrTask}/task/UserTask`;
 export const ONE_ON_ONE_TASKS = `${OkrTask}/task`;
+export const ONE_ON_ONE_MEETING_NOTES = `${FEEDBACK_BASE_URL}/Export/OneToOneReport`;
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;

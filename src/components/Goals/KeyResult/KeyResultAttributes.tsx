@@ -831,6 +831,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		return (startValue > 0 || targetValue > 0) && startValue !== targetValue ? true : false;
 	};
 
+	const updateGroupTargetValue = (checked: boolean) => {
+		updateKeyAttrDetail('isGroupTarget', checked);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -1093,6 +1097,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															: ''
 														: keyAttribute.startValue || ''
 												}
+												disabled={
+													keyAttribute?.importedId > Enums.ZERO &&
+													keyAttribute?.goalKeyId &&
+													keyAttribute?.isGroupTarget
+														? true
+														: false
+												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
 												label={t('start')}
@@ -1122,7 +1133,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																event: event,
 																value: event.target.value,
 																keyName: 'startValue',
-																message: t('changeTargetValue'),
+																message: keyAttribute?.isGroupTarget
+																	? t('changeTargetValueGroupTarget')
+																	: t('changeTargetValue'),
 															});
 														}
 													} else {
@@ -1170,6 +1183,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															: ''
 														: keyAttribute.targetValue || ''
 												}
+												disabled={
+													keyAttribute?.importedId > Enums.ZERO &&
+													keyAttribute?.goalKeyId &&
+													keyAttribute?.isGroupTarget
+														? true
+														: false
+												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
 												label={t('target')}
@@ -1198,7 +1218,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															setChangeMetricModalProps({
 																open: true,
 																event: event,
-																message: t('changeTargetValue'),
+																message: keyAttribute?.isGroupTarget
+																	? t('changeTargetValueGroupTarget')
+																	: t('changeTargetValue'),
 																value: event.target.value,
 																keyName: 'targetValue',
 															});
@@ -1342,6 +1364,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															: false
 													}
 													checkTargetValue={checkTargetValue}
+													updateGroupTargetValue={updateGroupTargetValue}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>

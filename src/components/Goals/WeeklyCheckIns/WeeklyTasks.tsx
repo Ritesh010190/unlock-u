@@ -51,6 +51,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		canCheckInEdit,
 		setIsNewTaskEdited,
 		setIsTaskEdited,
+		fetchCheckInTaskData,
+		getCheckInDatesFromTask,
 	} = props;
 	const { t } = useTranslation();
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
@@ -158,7 +160,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
 			setIsTaskEdited(false);
 			showApiMsgs(t('taskUpdate'), 'success');
-			props.fetchCheckInData();
+			fetchCheckInTaskData();
 			let updateTask = tasksCopy.map((item: any) => {
 				if (item.taskId === task.taskId) {
 					item.isEditMode = false;
@@ -271,8 +273,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			setTaskText('');
 			setIsDataSaving(false);
 			props.isCheckinSubmitted();
-			props.fetchCheckInData();
-			props.getCheckInDates();
+			fetchCheckInTaskData();
+			getCheckInDatesFromTask();
+			//props.getCheckInDates();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -310,7 +313,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				message: t('taskDeleteMessage'),
 			});
 			showApiMsgs(t('taskDeleted'), 'success');
-			props.fetchCheckInData();
+			fetchCheckInTaskData();
 		} else {
 			showApiMsgs(t('someErrorOccurred'), 'error');
 			setIsDataSaving(false);

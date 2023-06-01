@@ -31,6 +31,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		initialCallout,
 		calloutsData,
 		krMsg,
+		updateGroupTargetValue,
+		defaultIsGroupTargetValue,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -164,6 +166,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const checkCloseForUnsavedData = (e: any) => {
 		if (_.isEqual(defaultCompleteOrgData, completeOrgData)) {
 			handleCancel(e);
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 			setTimeout(() => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
@@ -180,6 +183,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			setCallOut && setCallOut(initialCallout);
 			handleCancel(event);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 			setTimeout(() => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 			}, 500);

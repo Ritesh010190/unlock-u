@@ -13,6 +13,8 @@ import {
 	MenuList,
 	MenuItem,
 	Badge,
+	FormControlLabel,
+	Switch,
 } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { AlertInfoIcon, DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../config/svg/CommonSvg';
@@ -53,11 +55,35 @@ export const KrContributorList: React.FC<any> = (props) => {
 		anchorElCallouts,
 		updatedContributorList,
 		setUpdatedContributorList,
+		targetValue,
+		krStartValue,
+		updateGroupTargetValue,
 	} = props;
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [filteredConList, setFilteredConList] = useState<any[]>([]);
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>(null);
 	const [selectedCurrencyData, setSelectedCurrencyData] = useState<any>([]);
+	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
+		selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTarget || false
+	);
 
+	useEffect(() => {
+		if (selectedMetricDetail?.metricId !== Enums.ONE) {
+			setIsGroupTarget(
+				selectedMetricDetail?.metricId === Enums.ONE
+					? false
+					: keyAttribute?.id?.includes('-')
+					? keyAttribute?.isGroupTarget
+					: keyAttribute?.isGroupTarget || false
+			);
+		} else {
+			setIsGroupTarget(false);
+		}
+	}, [selectedMetricDetail, keyAttribute]);
 	useEffect(() => {
 		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
 		setSelectedMetricDetail(selectedMetric);
@@ -65,9 +91,49 @@ export const KrContributorList: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-		setFilteredConList(updatedContributorList);
+		// setFilteredConList(updatedContributorList);
+		if (updatedContributorList && updatedContributorList.length > 0) {
+			const isGroup =
+				selectedMetricDetail?.metricId === Enums.ONE
+					? false
+					: keyAttribute?.id?.includes('-')
+					? keyAttribute?.isGroupTarget
+					: keyAttribute?.isGroupTarget || false;
+			const updatedContributorListData = updatedContributorList?.map((item: any) => {
+				if (isGroup) {
+					item.targetValue = targetValue;
+					item.startValue = krStartValue;
+					item.isGroupTarget = isGroup;
+				}
+				return item;
+			});
+			setFilteredConList(updatedContributorListData);
+		}
 	}, [updatedContributorList]);
 
+	const handleGroupTargetClick = (e: any) => {
+		const { name, checked } = e?.target || {};
+		filteredConList.length > 0 &&
+			filteredConList.forEach((selectedUser: any, index: number) => {
+				const startValueD = checked
+					? krStartValue
+					: selectedUser?.employeeId === userDetail?.employeeId
+					? krStartValue
+					: 0;
+				const targetValueD = checked
+					? targetValue
+					: selectedUser?.employeeId === userDetail?.employeeId
+					? targetValue
+					: 0;
+				selectedUser[name] = checked;
+				updateValue('startValue', startValueD, index);
+				setTimeout(() => {
+					updateValue('targetValue', targetValueD, index);
+				}, 1000);
+			});
+		setIsGroupTarget(checked || false);
+		updateGroupTargetValue && updateGroupTargetValue(checked);
+	};
 	const getMetricDetails = () => {
 		const { metricMasters } = okrMasterData;
 		const selectedMetricId = keyAttribute?.metricId
@@ -163,23 +229,47 @@ export const KrContributorList: React.FC<any> = (props) => {
 		delete list[keyIndex].startErrorText;
 		setUpdatedContributorList(list);
 	};
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	// const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	return (
 		<Box className='drawer-inner-content'>
 			<Box className='drawer-content-subpanel okr-drawer-form-area'>
 				<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
+					{selectedMetricDetail?.metricId === Enums.ONE ? (
+						<></>
+					) : (keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
+					  (keyAttribute?.importedId === Enums.ZERO && !keyAttribute?.id?.includes('-') && keyAttribute?.goalKeyId) ? (
+						<Box className='group-target-switch'>
+							<FormControlLabel
+								control={
+									<Switch
+										checked={isGroupTarget || false}
+										name='isGroupTarget'
+										inputProps={{ 'aria-label': 'controlled' }}
+										onClick={handleGroupTargetClick}
+									/>
+								}
+								label={t('groupTargetLabel')}
+								labelPlacement='end'
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
 					<Box className='target-assignment-msg'>
 						{/* <Typography variant='h5' className='under-assigned'>
 							{t('underAssigned')}
 						</Typography> */}
-						{keyAttribute?.keyValueDeviation > 0 && (
+						{!isGroupTarget && keyAttribute?.keyValueDeviation > 0 && (
 							<Typography variant='h5' className='over-assigned'>
 								{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
 							</Typography>
 						)}
 					</Box>
 					{filteredConList && filteredConList.length ? (
-						<Box className='kr-contributor-listing' onClick={() => {}}>
+						<Box
+							className={`kr-contributor-listing ${isGroupTarget ? 'group-contributor-listing' : ''}`}
+							onClick={() => {}}
+						>
 							<Box className='kr-contributor-list-head'>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
@@ -193,18 +283,20 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='user-col2'>
-										<Typography
-											variant='body2'
-											className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											onClick={(e) => sortContributorsList(e, 'targetValue')}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('startTarget')}</span>
-												<SortIcon />
-											</span>
-										</Typography>
-									</ListItem>
+									{isGroupTarget ? null : (
+										<ListItem className='user-col2'>
+											<Typography
+												variant='body2'
+												className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+												onClick={(e) => sortContributorsList(e, 'targetValue')}
+											>
+												<span className='sortable-label'>
+													<span className='txt-wrap'>{t('startTarget')}</span>
+													<SortIcon />
+												</span>
+											</Typography>
+										</ListItem>
+									)}
 									<ListItem className='user-col3'>
 										<Typography
 											variant='body2'
@@ -258,7 +350,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 															/>
 															<Box className='user-info-details'>
 																{item?.fullName ? (
-																	item?.fullName.length > 22 ? (
+																	item?.fullName.length > 22 && !isGroupTarget ? (
 																		<Tooltip title={item?.fullName} arrow>
 																			<Typography variant='h4'>{item.fullName.substring(0, 22) + '...'}</Typography>
 																		</Tooltip>
@@ -266,7 +358,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		<Typography variant='h4'>{item.fullName}</Typography>
 																	)
 																) : item?.firstName ? (
-																	(item?.firstName + item?.lastName).length > 22 ? (
+																	(item?.firstName + item?.lastName).length > 22 && !isGroupTarget ? (
 																		<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
 																			<Typography variant='h4'>
 																				{(item?.firstName + ' ' + item?.lastName).substring(0, 22)}...
@@ -282,7 +374,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 																</Typography> */}
 																{!item.isKrOwner &&
-																	(item?.emailId && item?.emailId.length > 30 ? (
+																	(item?.emailId && item?.emailId.length > 30 && !isGroupTarget ? (
 																		<Tooltip title={item.emailId} arrow>
 																			<Typography variant='subtitle2'>
 																				{item.emailId.substring(0, 30) + '...'}
@@ -302,7 +394,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																)} */}
 																{item.isKrOwner ? (
 																	<>
-																		{userDetail?.emailId && userDetail?.emailId.length > 25 ? (
+																		{userDetail?.emailId && userDetail?.emailId.length > 25 && !isGroupTarget ? (
 																			<Tooltip title={userDetail.emailId} arrow>
 																				<Typography variant='subtitle2'>
 																					{userDetail.emailId.substring(0, 25) + '...'}
@@ -375,75 +467,76 @@ export const KrContributorList: React.FC<any> = (props) => {
 															</Box>
 														</Box>
 													</ListItem>
-													<ListItem className='user-col2'>
-														{/* added assign target input field start here*/}
-														<Box className='manage-contributor-metric-field'>
-															<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																<Box className='kr-metrics-fileds-inner'>
-																	<Box display='flex'>
-																		<TextField
-																			className='current-value helperText-bottom'
-																			id='current-value'
-																			placeholder={'0'}
-																			value={item.startValue}
-																			fullWidth
-																			onChange={(event: any) => {
-																				updateValue('startValue', event.target.value, itemIndex);
-																			}}
-																			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-																			InputProps={{
-																				startAdornment: (
-																					<InputAdornment position='start'>
-																						{getMetricCurrencyIcon(item)}
-																					</InputAdornment>
-																				),
-																			}}
-																			error={item.startErrorText}
-																			helperText={
-																				item.startErrorText && (
-																					<>
-																						<ErrorIcon /> {item.startErrorText}
-																					</>
-																				)
-																			}
-																			disabled={item.isActive === false ? true : false}
-																		/>
-																		<Box className='matrics-field-seprator' component='span'>
-																			{'/'}
+													{isGroupTarget ? null : (
+														<ListItem className='user-col2'>
+															{/* added assign target input field start here*/}
+															<Box className='manage-contributor-metric-field'>
+																<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																	<Box className='kr-metrics-fileds-inner'>
+																		<Box display='flex'>
+																			<TextField
+																				className='current-value helperText-bottom'
+																				id='current-value'
+																				placeholder={'0'}
+																				value={item.startValue}
+																				fullWidth
+																				onChange={(event: any) => {
+																					updateValue('startValue', event.target.value, itemIndex);
+																				}}
+																				inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+																				InputProps={{
+																					startAdornment: (
+																						<InputAdornment position='start'>
+																							{getMetricCurrencyIcon(item)}
+																						</InputAdornment>
+																					),
+																				}}
+																				error={item.startErrorText}
+																				helperText={
+																					item.startErrorText && (
+																						<>
+																							<ErrorIcon /> {item.startErrorText}
+																						</>
+																					)
+																				}
+																				disabled={item.isActive === false ? true : false}
+																			/>
+																			<Box className='matrics-field-seprator' component='span'>
+																				{'/'}
+																			</Box>
+																			<TextField
+																				className='target-value helperText-bottom'
+																				id='target-value'
+																				placeholder={'0'}
+																				value={item.targetValue}
+																				fullWidth
+																				onChange={(event: any) => {
+																					updateValue('targetValue', event.target.value, itemIndex);
+																				}}
+																				inputProps={{}}
+																				InputProps={{
+																					startAdornment: (
+																						<InputAdornment position='start'>
+																							{getMetricCurrencyIcon(item)}
+																						</InputAdornment>
+																					),
+																				}}
+																				error={item.targetErrorText}
+																				helperText={
+																					item.targetErrorText && (
+																						<>
+																							<ErrorIcon /> {item.targetErrorText}
+																						</>
+																					)
+																				}
+																				disabled={item.isActive === false ? true : false}
+																			/>
 																		</Box>
-																		<TextField
-																			className='target-value helperText-bottom'
-																			id='target-value'
-																			placeholder={'0'}
-																			value={item.targetValue}
-																			fullWidth
-																			onChange={(event: any) => {
-																				updateValue('targetValue', event.target.value, itemIndex);
-																			}}
-																			inputProps={{}}
-																			InputProps={{
-																				startAdornment: (
-																					<InputAdornment position='start'>
-																						{getMetricCurrencyIcon(item)}
-																					</InputAdornment>
-																				),
-																			}}
-																			error={item.targetErrorText}
-																			helperText={
-																				item.targetErrorText && (
-																					<>
-																						<ErrorIcon /> {item.targetErrorText}
-																					</>
-																				)
-																			}
-																			disabled={item.isActive === false ? true : false}
-																		/>
 																	</Box>
 																</Box>
 															</Box>
-														</Box>
-														{/* added assign target input field start here*/}
-														{/* <Tooltip
+															{/* added assign target input field start here*/}
+															{/* <Tooltip
 															title={
 																!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																	? t('metricNotChangeMessage')
@@ -453,7 +546,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 														>
 															<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
 														</Tooltip> */}
-													</ListItem>
+														</ListItem>
+													)}
 													<ListItem className='user-col3'>
 														<Box className='date'>
 															<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
@@ -469,7 +563,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																id={`kr-contributor-delete-${item.employeeId}`}
 																disabled={false}
 																icon={<DeleteIcon />}
-																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete', isGroupTarget)}
 																title={
 																	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
 																}

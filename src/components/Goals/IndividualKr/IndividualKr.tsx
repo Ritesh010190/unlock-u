@@ -3,6 +3,7 @@ import { Box } from '@material-ui/core';
 import { ContributorList } from '../TeamsKr/ContributorList';
 import AlertDialog from '../../Common/Dialog';
 import { IndividualKrMembersList } from './IndividualKrMembersList';
+import { Enums } from '../../../config/enums';
 
 export const IndividualKr: React.FC<any> = (props) => {
 	const {
@@ -49,6 +50,15 @@ export const IndividualKr: React.FC<any> = (props) => {
 	});
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
+	const [krStartValue, setKRStartValue] = useState<number>(0);
+	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
+		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTarget || false
+	);
+
 	useEffect(() => {
 		if (deletedContributor && deletedContributor.employeeId) {
 			let sTeams: any = [];
@@ -72,8 +82,10 @@ export const IndividualKr: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			setTargetValue(keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue);
+			setKRStartValue(keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue);
 		} else {
 			setTargetValue(0);
+			setKRStartValue(0);
 		}
 	}, [keyAttribute, keyData, selectedMetricDetail]);
 
@@ -246,6 +258,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							handleCancel={handleCancel}
 							contributorList={selectedUsersData}
 							targetValue={targetValue}
+							krStartValue={krStartValue}
 							dueCycle={dueCycle}
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
@@ -263,6 +276,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 					) : (
 						<IndividualKrMembersList
 							{...props}
+							selectedMetricDetail={selectedMetricDetail}
 							handleBack={handleBack}
 							handleNext={handleNext}
 							handleCancel={handleCancel}
@@ -279,6 +293,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							initialCallout={initialCallout}
 							calloutsData={calloutsData}
 							krMsg={krMsg}
+							defaultIsGroupTargetValue={defaultIsGroupTargetValue}
 						/>
 					)}
 				</Box>

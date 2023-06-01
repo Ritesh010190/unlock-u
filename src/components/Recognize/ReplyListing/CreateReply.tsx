@@ -13,7 +13,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreateReply = (props: any) => {
-	const { replyUser, updateCount } = props;
+	const { replyUser, updateCount, replyPageIndex, setShowReplyBox } = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
@@ -88,10 +88,11 @@ export const CreateReply = (props: any) => {
 				updateCount(props.commentDetailsId, true, 'comment');
 				props.getReplies(1,9999, data.commentDetailsId === 0);
 				setPostText('');
-				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
+				setShowReplyBox(false);
+				// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+				// 	variant: 'success',
+				// 	autoHideDuration: 5000,
+				// });
 				setSaveClicked(false);
 			} else {
 				setSaveClicked(false);
@@ -140,6 +141,7 @@ export const CreateReply = (props: any) => {
 								removedPlugins={enableTaggingWithImage}
 								uploadImage={true}
 								globalSearchAPIWithTeam={searchCustomEmployee}
+								showEmoticons={true}
 							/>
 						</Box>
 					</Box>

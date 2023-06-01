@@ -68,6 +68,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const loadTeamData = (team: any) => {
 		setSelectedTeamDetails(team);
 		setSearchSelectedUser({});
+		getTeamDetails(userDetail?.employeeId);
 		getAlignment(team.teamId, userDetail?.employeeId);
 	};
 	const getAlignment = (teamId = 0, empId: any) => {

@@ -5,6 +5,7 @@ import {
 	createOneOneRequestAPI,
 	createTaskAPI,
 	deleteOneOneRequestAPI,
+	getAllMomDetailsAPI,
 	getNotesListAPI,
 	getOneOnOneListAPI,
 	getOneOnOneTeamDetailsAPI,
@@ -14,6 +15,7 @@ import {
 	launchOneOnOneRequestAPI,
 	updateNotesAPI,
 	updateOneOneRequestAPI,
+	getDownloadMeetingNotesAPI,
 } from '../services/oneOnOneRequestService';
 import {
 	GET_ONE_ON_ONE_REQUEST_LIST_PENDING,
@@ -53,6 +55,12 @@ export const getOneOnOneList = (data) => {
 /**
  *
  */
+export const getAllMomDetails = (data) => {
+	return () => {
+		return getAllMomDetailsAPI(data);
+	};
+};
+
 export const getOneOnOneListDirect = (data) => {
 	return () => {
 		return getOneOnOneListAPI(data);
@@ -146,5 +154,10 @@ export const deleteTaskForOneOnOne = (data) => {
 export const completedOneOneOneTask = (data) => {
 	return () => {
 		return completedOneOneOneTaskAPI(data);
+	};
+};
+export const getMeetingNotes = (data) => {
+	return () => {
+		return getDownloadMeetingNotesAPI(data);
 	};
 };

@@ -29,12 +29,12 @@ export const TeamEmployeeSearch = (props: any) => {
 					list.map((userData: any) => {
 						return {
 							...userData,
-							label:userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
-							value: userData.teamId ? userData.teamId : userData.employeeId,
-							secondaryText: userData.teamId ? 'Leader Name: '+userData.leaderName : userData.emailId ,
-							imagePath:userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
+							label: userData.searchType === 2 ? userData.teamName : userData.firstName + ' ' + userData.lastName,
+							value: userData.searchType === 2 ? userData.teamId : userData.employeeId,
+							secondaryText: userData.searchType === 2 ? 'Leader Name: ' + userData.teamHeadName : userData.emailId,
+							imagePath: userData.searchType === 2 ? userData.logoImagePath : userData.imagePath,
 							emailId: userData.emailId,
-							classList: userData.teamId ? 'user-team-chip' : '',
+							classList: userData.searchType === 2 ? 'user-team-chip' : '',
 						};
 					})
 				);
@@ -44,10 +44,10 @@ export const TeamEmployeeSearch = (props: any) => {
 			}
 		}
 	};
-	
+
 	const getTeamData = (data: any) => {
 		return dispatch(recognitionSearchWithTeam(data));
-	}
+	};
 	return (
 		<>
 			<MultiSelect
@@ -76,7 +76,9 @@ export const TeamEmployeeSearch = (props: any) => {
 				performSearch={getTeamData}
 				closeMenuOnSelect={true}
 				labelTemplate={'avatarLabel'}
-				selectClassName={ `select-search-dropdown select-search-icon ${props.selectedUser.length === 0 && props.focussed ? 'error' : ''}`}
+				selectClassName={`select-search-dropdown select-search-icon ${
+					props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+				}`}
 				selectClassNamePrefix={'react-select'}
 				error={''}
 				helperText={''}

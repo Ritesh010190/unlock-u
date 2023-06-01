@@ -47,7 +47,7 @@ import teamFilledIcon from '../../../images/team-filled-icon.svg';
 import { LearningIcon } from '../../../config/svg/DrawerSvg';
 
 export const RecognizeList = (props: any) => {
-	const { setLoader } = props;
+	const { setLoader, commentRecognizationId, setCommentRecognizationId } = props;
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
 	const [postText, setPostText] = React.useState<any>('');
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -63,7 +63,7 @@ export const RecognizeList = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [checked, setChecked] = useState(false);
-	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
+
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
@@ -120,8 +120,9 @@ export const RecognizeList = (props: any) => {
 
 			if (commentRecognizationId) {
 				scrollTo('recog-post-comments-section-' + commentRecognizationId);
+				setCommentRecognizationId(0);
 			}
-			
+
 			setTimeout(() => {
 				setSavedId(0);
 				removeLocalStorageItem('recognitionHighlight');
@@ -185,10 +186,10 @@ export const RecognizeList = (props: any) => {
 		const response: any = await dispatch(deleteRecognizePost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
 			props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -209,7 +210,15 @@ export const RecognizeList = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
+			let counter = like ? 1 : -1;
+			let recognizeListDataCopy = recognizeListData.map((listData: any) => listData);
+			const index = recognizeListDataCopy.findIndex((listData: any) => item.recognitionId === listData.recognitionId);
+			if (index > -1) {
+				recognizeListDataCopy[index].isLiked = like;
+				recognizeListDataCopy[index].totalLikeCount += counter;
+			}
+			setRecognizeListData(recognizeListDataCopy);
+			//props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -297,6 +306,15 @@ export const RecognizeList = (props: any) => {
 		}, 300);
 	};
 
+	const updateRecogCommentCount = (recognitionId: any, add: boolean) => {
+		let counter = add ? 1 : -1;
+		let recognizeListDataCopy = recognizeListData.map((listData: any) => listData);
+		const index = recognizeListDataCopy.findIndex((listData: any) => recognitionId === listData.recognitionId);
+		if (index > -1) {
+			recognizeListDataCopy[index].totalCommentCount += counter;
+		}
+		setRecognizeListData(recognizeListDataCopy);
+	};
 	return (
 		<>
 			{(!getLocalStorageItem('isAllLinkShow') || getLocalStorageItem('isAllLinkShow') === 'false') && props.canEdit && (
@@ -673,6 +691,7 @@ export const RecognizeList = (props: any) => {
 													savedId={savedId}
 													setHighlightComment={setHighlightComment}
 													highlightComment={highlightComment}
+													updateRecogCommentCount={updateRecogCommentCount}
 												/>
 											)}
 										</Box>

@@ -92,12 +92,27 @@ export const CreateComment = (props: any) => {
 		if (index > -1) {
 			if (updateColumn === 'like') {
 				commentsListDataCopy[index].isLiked = add;
-				commentsListDataCopy[index].totalLikeCount += counter;
+				commentsListDataCopy[index].totalLikes += counter;
 			} else {
+				let userDetails = Object.assign({}, userDetail);
+				if (commentsListDataCopy[index].totalReplies === 0 && counter > 0) {
+					commentsListDataCopy[index].replyFirstName = userDetail.firstName;
+					commentsListDataCopy[index].replyLastName = userDetail.lastName;
+					commentsListDataCopy[index].replyFullName = userDetail.firstName + ' ' + userDetail.lastName;
+					commentsListDataCopy[index].replyImagePath = userDetail.imagePath;
+				} else if (commentsListDataCopy[index].totalReplies === 1 && counter < 0) {
+					commentsListDataCopy[index].replyFirstName = null;
+					commentsListDataCopy[index].replyLastName = null;
+					commentsListDataCopy[index].replyFullName = null;
+					commentsListDataCopy[index].replyImagePath = null;
+				}
 				commentsListDataCopy[index].totalReplies += counter;
 			}
 		}
 		setCommentsListData(commentsListDataCopy);
+	};
+	const updateCommentCount = (recognitionId: any, add: boolean) => {
+		props.updateRecogCommentCount(recognitionId, add);
 	};
 	const getComments = async (pageIndex = 1, pageSize = 10) => {
 		setEditEditId(0);
@@ -105,7 +120,7 @@ export const CreateComment = (props: any) => {
 			getCommentsList(`moduleDetailsId=${props.recognitionId}&pageIndex=${pageIndex}&pageSize=${pageSize}&moduleId=1`)
 		);
 		if (Boolean(response) && response.data.status === 200) {
-			setPagingInfo(response.data.pagingInfo);
+			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
 				setCommentsListData(response.data.entity.commentDetailResponses);
 			} else {
@@ -166,12 +181,13 @@ export const CreateComment = (props: any) => {
 		const response: any = await dispatch(deleteCommentsPost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
-			getComments();
+			// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			// 	variant: 'success',
+			// 	autoHideDuration: 5000,
+			// });
+			//props.getAllOrgRecognize(1, 10, props.isMyPost);
+			props.updateRecogCommentCount(props.recognitionId, false);
+			getComments(1, pagingInfo.pageIndex * 10);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -183,10 +199,9 @@ export const CreateComment = (props: any) => {
 		setEditEditId(editCommentId.commentDetailsId);
 	};
 
-	const setReplyListId = async (data: any) => {
+	const setReplyListId = async (data: any, showReplyBox = false) => {
 		if (replyCommentId !== 0 && replyCommentId === data.commentDetailsId) {
 			setReplyCommentId(0);
-			setShowReplyBox(false);
 		} else {
 			setReplyCommentId(data.commentDetailsId);
 		}
@@ -196,7 +211,13 @@ export const CreateComment = (props: any) => {
 			setReplyUser(data);
 		}
 	};
-
+	const setPrefilledUser = (data: any) => {
+		if (loggedInUserDetail.employeeId !== data.employeeId){
+			setReplyUser(data);
+		} else {
+			setReplyUser(null);
+		}
+	}
 	const likeCommentList = async (item: any, like: any) => {
 		setLikeAnimation(item.commentDetailsId);
 		const response: any = await dispatch(
@@ -209,7 +230,7 @@ export const CreateComment = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			getComments(1, 10);
+			updateCount(item.commentDetailsId, like, 'like');
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -270,6 +291,8 @@ export const CreateComment = (props: any) => {
 							recognitionId={props.recognitionId}
 							getAllOrgRecognize={props.getAllOrgRecognize}
 							isMyPost={props.isMyPost}
+							updateCommentCount={updateCommentCount}
+							commentPageIndex={pagingInfo?.pageIndex}
 						/>
 					</Box>
 				</Box>
@@ -304,6 +327,8 @@ export const CreateComment = (props: any) => {
 									recognitionId={props.recognitionId}
 									getAllOrgRecognize={props.getAllOrgRecognize}
 									isMyPost={props.isMyPost}
+									updateCommentCount={updateCommentCount}
+									commentPageIndex={pagingInfo?.pageIndex}
 								/>
 							</Box>
 						</Box>
@@ -537,7 +562,7 @@ export const CreateComment = (props: any) => {
 													commentsData.totalReplies > 1 ? t('Replies') : t('reply')
 												}`}
 												onClick={() => {
-													setReplyListId(commentsData);
+													setReplyListId(commentsData, false);
 												}}
 											/>
 										</ListItem>
@@ -545,9 +570,48 @@ export const CreateComment = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='recog-replies-trail'>
-								{/* <Box className='no-of-replies'>
-									<OKRButton className='no-of-replies-btn' icon={<ReplyArrow />} text={` ${t('Replies')}`} />
-								</Box> */}
+								<Box className='no-of-replies'>
+									{commentsData.totalReplies === 1 ? (
+										<>
+											<OKRButton
+												className='no-of-replies-btn'
+												icon={<ReplyArrow />}
+												text={
+													<>
+														{commentsData?.replyImagePath ? (
+															<Avatar src={commentsData?.replyImagePath} />
+														) : (
+															<Avatar>
+																{getUserName({
+																	fullName: '',
+																	firstName: commentsData?.replyFirstName,
+																	lastName: commentsData?.replyLastName,
+																})}
+															</Avatar>
+														)}
+														{commentsData.replyFullName} {t('Replied')}
+													</>
+												}
+												handleClick={() => {
+													setReplyListId(commentsData);
+												}}
+											/>
+										</>
+									) : commentsData.totalReplies > 1 ? (
+										<>
+											<OKRButton
+												className='no-of-replies-btn'
+												icon={<ReplyArrow />}
+												text={`${commentsData.totalReplies} ${t('Replies')}`}
+												handleClick={() => {
+													setReplyListId(commentsData, false);
+												}}
+											/>
+										</>
+									) : (
+										<></>
+									)}
+								</Box>
 								{replyCommentId === commentsData.commentDetailsId ? (
 									<ReplyList
 										setReplyCommentId={setReplyCommentId}
@@ -558,7 +622,7 @@ export const CreateComment = (props: any) => {
 										setShowReplyBox={setShowReplyBox}
 										replyHighlight={replyHighlight}
 										setReplyHighlight={setReplyHighlight}
-										setReplyUser={setReplyUser}
+										setPrefilledUser={setPrefilledUser}
 										replyUser={replyUser}
 									/>
 								) : (
@@ -589,7 +653,6 @@ export const CreateComment = (props: any) => {
 					modalOpen={modalProps.open}
 				/>
 			)}
-			{/* <OKRButton className='btn-small-text' text={t('viewMoreComments')} /> */}
 		</>
 	);
 };
