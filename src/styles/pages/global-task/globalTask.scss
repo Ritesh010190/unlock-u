@@ -183,7 +183,8 @@
 		.task-list-panel-right {
 			min-width: 140px;
 			.user-avatar-group {
-				.task-assigned-user {
+				.task-aligned-users {
+					@include flex;
 					@include align-items(center);
 					.MuiAvatar-root {
 						width: 40px;
@@ -193,7 +194,13 @@
 							width: 30px;
 							height: 30px;
 						}
+					}
+					.task-assigned-by {
+						position: relative;
 						.align-arrow {
+							position: absolute;
+							right: -5px;
+							bottom: 0;
 							margin: 0 5px;
 							width: 14px;
 							height: 14px;
@@ -207,8 +214,7 @@
 								width: 10px;
 								height: 10px;
 								path {
-									stroke: $color-primary2;
-									stroke-width: 1px;
+									fill: $color-secondary1;
 								}
 							}
 						}

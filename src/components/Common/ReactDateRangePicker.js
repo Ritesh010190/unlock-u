@@ -13,7 +13,7 @@ import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { ForwardArrow } from '../../config/svg/ArrowSvg';
-import { DueDateIcon, EditIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, DueDateIcon, EditIcon } from '../../config/svg/CommonSvg';
 import { CancelIcon } from '../../config/svg/Action';
 
 // Not in use for now == below commented code is used for End Of month buttons
@@ -91,6 +91,7 @@ export default function ReactDateRangePicker(props) {
 		calendarTitle,
 		isTooltip = false,
 		customClassName,
+		isCreateTask,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -319,7 +320,7 @@ export default function ReactDateRangePicker(props) {
 			{type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
 				<>
 					{selectedDateRange ? (
-						<Box className='selected-item selected-due-on'>
+						<Box className={`selected-item selected-due-on' ${openCalender ? 'active-popup' : ''}`}>
 							<OKRButton
 								className='btn-link-type1'
 								text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
@@ -330,6 +331,21 @@ export default function ReactDateRangePicker(props) {
 								}}
 							/>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
+							{!isCreateTask && (
+								<Tooltip
+									arrow={true}
+									title={
+										<>
+											Overdue <br /> (1 days)
+										</>
+									}
+									classes={{ popper: `tooltip-alert ` }}
+								>
+									<Typography className={`alert-due-on`}>
+										<AlertInfoIcon />
+									</Typography>
+								</Tooltip>
+							)}
 						</Box>
 					) : (
 						<OKRButton

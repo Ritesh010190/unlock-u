@@ -76,11 +76,11 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 						title={`${getPriorityName(formDetails?.priority)} Priority`}
 						handleClick={handleClick}
 					/>
-					<OKRButton
+					{/* <OKRButton
 						className='cancel-btn'
 						icon={<CancelIcon />}
 						handleClick={(e: any) => handlePriorityChange(e, Enums.ONE)}
-					/>
+					/> */}
 				</Box>
 			)}
 

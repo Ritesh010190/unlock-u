@@ -1726,6 +1726,17 @@ body {
 	@include border-radius(6px);
 }
 .textfield-wrap {
+	.MuiInputBase-root {
+		@include align-items(flex-start);
+		.MuiInput-input {
+			padding-right: 10px;
+			overflow-y: overlay;
+		}
+		.MuiInputAdornment-root {
+			margin-top: 0.69em;
+		}
+	}
+
 	.action-btn-wrap {
 		@include flex;
 		@include align-items(flex-start);
@@ -1801,10 +1812,22 @@ body {
 		.due-timeline-area {
 			@include flex;
 		}
+		&.created-on-links {
+			.created-btn {
+				color: $color-secondary1;
+				cursor: default;
+				svg {
+					path {
+						fill: $color-secondary1;
+					}
+				}
+			}
+		}
 	}
 	.selected-item {
 		position: relative;
 		@include flex;
+		@include align-items(center);
 		.cancel-btn {
 			width: 14px;
 			height: 14px;
@@ -1824,6 +1847,11 @@ body {
 					stroke: $color-white;
 					stroke-width: 3;
 				}
+			}
+		}
+		&.active-popup {
+			.cancel-btn {
+				opacity: 1;
 			}
 		}
 		&:hover {
@@ -1850,19 +1878,32 @@ body {
 			.cancel-btn {
 				top: -7px;
 			}
+			.alert-due-on {
+				width: 14px;
+				height: 14px;
+				margin-left: 3px;
+				@include flex;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+			}
 		}
 	}
 	.kr-linking-name {
+		cursor: pointer;
+	}
+	.kr-linking-name,
+	.chip-tag {
 		@include flex;
 		@include align-items(center);
-		padding: 1px 10px;
+		padding: 1px 7px;
 		color: $color-secondary1;
 		background: $color-secondary2;
 		font-size: $font-size-h6;
 		line-height: $line-height5;
 		font-weight: $font-weight-bold;
 		@include border-radius(20px);
-		cursor: pointer;
 		svg {
 			margin-right: 5px;
 			path {
@@ -1875,6 +1916,98 @@ body {
 			white-space: nowrap;
 			text-overflow: ellipsis;
 			overflow: hidden;
+		}
+		&.disable-chip {
+			color: rgba($color-primary2, 0.5);
+			h6 {
+				color: rgba($color-primary2, 0.5);
+			}
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+					stroke: rgba($color-primary2, 0.5);
+				}
+			}
+		}
+	}
+	.source-tag {
+		font-size: $font-size-subtitle2;
+		line-height: $line-height5;
+		//text-transform: uppercase;
+	}
+	.task-1-on-1-list {
+		@include flex;
+		@include align-items(center);
+		padding: 1px 7px;
+		color: $color-secondary1;
+		background: $color-secondary2;
+		font-size: $font-size-h6;
+		line-height: $line-height5;
+		font-weight: $font-weight-bold;
+		min-height: 18px;
+		@include border-radius(20px);
+		.requested-by {
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			max-width: 55px;
+		}
+		.meeting-title {
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			max-width: 140px;
+		}
+		.requested-to {
+			padding-right: 13px;
+			position: relative;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			max-width: 68px;
+			&:after {
+				content: '';
+				position: absolute;
+				right: 5px;
+				top: 7px;
+				width: 3px;
+				height: 3px;
+				background: rgba($color-secondary1, 0.5);
+				@include border-radius(3px);
+			}
+		}
+		.request-arrow {
+			margin: 0 5px;
+			width: 14px;
+			height: 14px;
+			@include border-radius(100%);
+			background: $color-border-tile;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					stroke: $color-primary2;
+					stroke-width: 1px;
+				}
+			}
+			&.arrow-left {
+				@include transform(rotate(180deg));
+			}
+		}
+
+		&.disable-chip {
+			color: rgba($color-primary2, 0.5);
+			.request-arrow {
+				svg {
+					path {
+						fill: rgba($color-primary2, 0.5);
+						stroke: rgba($color-primary2, 0.5);
+					}
+				}
+			}
 		}
 	}
 }
@@ -1963,6 +2096,12 @@ body {
 			@include border-radius(0 0 6px 6px);
 			margin-top: 21px;
 			max-height: 202px !important;
+			overflow-y: auto;
+			position: relative !important;
+			transform: none !important;
+			.dropdown-item {
+				cursor: pointer;
+			}
 		}
 	}
 	.MuiPaper-root {
@@ -2057,6 +2196,7 @@ body {
 					.MuiInputBase-root {
 						border: 0px;
 						padding-left: 0px;
+						padding-right: 0px;
 						box-shadow: none !important;
 						border-radius: 0px !important;
 						&.MuiInputBase-adornedStart {

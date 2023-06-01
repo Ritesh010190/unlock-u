@@ -25,6 +25,7 @@ import {
 	globalTaskSourceLabels,
 	globalTaskDaysFilterLabels,
 	openIdConnectType,
+	globalTaskPriorityLabels,
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
@@ -1183,6 +1184,10 @@ export const getRatingDetails = (indexValue) => {
 
 export const getGlobalTaskSourceDetails = (indexValue) => {
 	return indexValue ? globalTaskSourceLabels[indexValue] : '';
+};
+
+export const getGlobalTaskPriorityDetails = (indexValue) => {
+	return indexValue ? globalTaskPriorityLabels[indexValue] : '';
 };
 
 export const getGlobalTaskDaysFilterDetails = (indexValue) => {
