@@ -56,7 +56,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 										icon={<BorderCheckboxIcon />}
 										checkedIcon={<CheckedIcon />}
 										checked={task?.isCompleted || false}
-										disabled={!task?.isEditEnable || true}
+										disabled={!task?.isEditEnable}
 										aria-label='Task Checkbox'
 									/>
 									<Box className='task-name'>

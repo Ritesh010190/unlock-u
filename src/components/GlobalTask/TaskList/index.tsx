@@ -40,7 +40,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 
 	const [filterCondition, setFilterCondition] = useState<any>({
-		days: [0],
+		days: [],
 		source: [],
 		filterData: [],
 		priority: [],
@@ -218,7 +218,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		setAppliedFilter(false);
 		setFilterCondition({
 			...filterCondition,
-			days: [0],
+			days: [],
 			source: [],
 			filterData: [],
 			priority: [],
@@ -228,12 +228,12 @@ export const TaskList: React.FC<any> = (props: any) => {
 		const data = {
 			...globalTaskRequest,
 			taskFilter: {
-				dueDate: [0],
+				dueDate: [],
 				taskType: [],
 				priority: [],
 			},
 			// taskType: [],
-			// dueDateFilter: [0],
+			// dueDateFilter: [],
 			pageIndex: 1,
 		};
 		setGlobalTaskRequest(data);

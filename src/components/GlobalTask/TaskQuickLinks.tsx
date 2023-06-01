@@ -45,18 +45,24 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			<Box className='links-col priority-links'>
 				<TaskPriorityPopper {...props} />
 			</Box>
-			<Box className='links-col delegate-to-links'>
-				<TaskDelegatePopper
-					formDetails={formDetails}
-					onSelectedUser={onSelectedUser}
-					handleRemoveAssignee={handleRemoveAssignee}
-					defaultRecentUserList={defaultRecentUserList}
-				/>
-			</Box>
-			{!isCreateTask && (
+			{isCreateTask ? (
+				<Box className='links-col delegate-to-links'>
+					<TaskDelegatePopper
+						formDetails={formDetails}
+						onSelectedUser={onSelectedUser}
+						handleRemoveAssignee={handleRemoveAssignee}
+						defaultRecentUserList={defaultRecentUserList}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
+			{!isCreateTask ? (
 				<Box className='links-col created-on-links'>
 					<OKRButton className='created-btn btn-link-type1' icon={<CreatedDateIcon />} text={'May 2, 2023'} />
 				</Box>
+			) : (
+				<></>
 			)}
 			<Box className='links-col due-on-links'>
 				<Box className='due-timeline-area'>
