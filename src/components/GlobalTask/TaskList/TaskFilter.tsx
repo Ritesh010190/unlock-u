@@ -21,7 +21,7 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElement
 import { OKRButton } from '../../Common/OKRButton';
 import { NewFilterIcon } from '../../../config/svg/CommonSvgIcon';
 import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
-import { globalTaskDaysFilterLabels, globalTaskSourceLabels } from '../../../config/constant';
+import { globalTaskDaysFilterLabels, globalTaskPriorityLabels, globalTaskSourceLabels } from '../../../config/constant';
 
 export const TaskFilter: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -107,7 +107,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 															{selectTaskTab === 1 && value === 'Overdue' ? (
 																<></>
 															) : (
-																<ListItem key={'index'} id={`type-filter-list-`}>
+																<ListItem key={`type-filter-date-list-${index}`}>
 																	<FormControlLabel
 																		control={
 																			<Checkbox
@@ -135,7 +135,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 										<List>
 											{Object.values(globalTaskSourceLabels).map((value, index) => {
 												return (
-													<ListItem key={'index'} id={`prog-filter-list-${'index'}`}>
+													<ListItem key={`type-filter-source-list-${index}`}>
 														<FormControlLabel
 															control={
 																<Checkbox
@@ -144,6 +144,31 @@ export const TaskFilter: React.FC<any> = (props) => {
 																	checked={filterCondition.source.includes(index + 1)}
 																	value={index}
 																	onChange={(e) => handleFilterChanged(e, index + 1, 'source')}
+																	color='primary'
+																/>
+															}
+															label={value}
+														/>
+													</ListItem>
+												);
+											})}
+										</List>
+									</Box>
+
+									<Box className='okr-progress-filter'>
+										<Typography variant='body2'>{'Priority'}:</Typography>
+										<List>
+											{Object.values(globalTaskPriorityLabels).map((value, index) => {
+												return (
+													<ListItem key={`type-filter-priority-list-${index}`}>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	checked={filterCondition.priority.includes(index + 1)}
+																	value={index}
+																	onChange={(e) => handleFilterChanged(e, index + 1, 'priority')}
 																	color='primary'
 																/>
 															}
