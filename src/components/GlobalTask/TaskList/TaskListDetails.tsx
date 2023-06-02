@@ -14,6 +14,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { TaskQuickLinks } from '../TaskQuickLinks';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { useSelector } from 'react-redux';
 
 export const TaskListDetails: React.FC<any> = (props: any) => {
 	const {
@@ -39,6 +40,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
+	const { krList } = useSelector((state: any) => state.okrReducer);
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const startDateValue = new Date();
@@ -49,15 +51,27 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 	const convertTaskDetailsForQuickLinks = (task: any) => {
 		console.log(task);
 		const defaultFormDetails = {
-			taskName: '',
-			priority: Enums.ONE,
-			taskDueDate: null,
-			assignedTo: Enums.ZERO,
-			userDetails: null,
-			goalTypeId: Enums.ZERO,
-			goalId: Enums.ZERO,
-			linkedKRDetails: null,
+			taskName: task?.taskName || '',
+			priority: task?.priorityId || Enums.ONE,
+			taskDueDate: task?.dueDate ? new Date(task?.dueDate) : null,
+			assignedTo: task?.assignedTo && task?.assignedTo?.employeeId ? task?.assignedTo?.employeeId : Enums.ZERO,
+			userDetails: task?.assignedTo || null,
+			goalTypeId: task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
+			goalId:
+				task?.goalTypeId === Enums.TWO
+					? krList && krList.length
+						? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId
+						: Enums.ZERO
+					: Enums.ZERO,
+			linkedKRDetails:
+				krList && krList.length ? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId : null,
+			createdOn: task?.createdOn || null,
+			completeDate: task?.completeDate || null,
+			taskType: task?.taskType || '',
+			taskTypeId: task?.taskTypeId || 0,
+			requestLinkDetails: task?.requestLinkDetails || null,
 		};
+
 		return defaultFormDetails;
 	};
 

@@ -14,7 +14,7 @@ import {
 	Box,
 	Tooltip,
 } from '@material-ui/core';
-import '../../AlignmentMap/AlignmentMapFilter/style.scss';
+// import '../../AlignmentMap/AlignmentMapFilter/style.scss';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../../config/svg/Action';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';

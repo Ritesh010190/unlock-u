@@ -20,6 +20,7 @@ import { TaskDelegatePopper } from './TaskDelegatePopper';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TaskKrLinkPopper } from './TaskKrLinkPopper';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { getMonthDateYearTime } from '../../config/utils';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -63,7 +64,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					<OKRButton
 						className='created-btn btn-link-type1'
 						icon={<CreatedDateIcon />}
-						text={'May 2, 2023'}
+						text={formDetails?.createdOn ? getMonthDateYearTime(formDetails?.createdOn) : ''}
 						title={t('createOnLabel')}
 					/>
 				</Box>
@@ -101,12 +102,12 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			</Box>
-			{!isCreateTask && (
+			{!isCreateTask && formDetails?.completeDate && (
 				<Box className='links-col created-on-links'>
 					<OKRButton
 						className='created-btn btn-link-type1'
 						icon={<CompletedDateIcon />}
-						text={'May 2, 2023'}
+						text={formDetails?.completeDate ? getMonthDateYearTime(formDetails?.completeDate) : ''}
 						title={t('completedDate')}
 					/>
 				</Box>
@@ -116,26 +117,35 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			</Box>
 			{!isCreateTask && (
 				<>
-					<Box className='links-col one-on-one-link'>
-						<Box className='task-1-on-1-list disable-chip'>
-							<Tooltip arrow title={'David'}>
-								<span className='requested-by'>David</span>
-							</Tooltip>
-							<span className='request-arrow arrow-left'>
-								<BackArrow />
-							</span>
-							<span className='requested-to'>You</span>
-							{/* <Tooltip arrow title={'David David'}>
+					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
+						// isLinkGreyedOut
+						<Box className='links-col one-on-one-link'>
+							<Box className='task-1-on-1-list disable-chip'>
+								<Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}>
+									<span className='requested-by'>{formDetails?.requestLinkDetails?.reciverName}</span>
+								</Tooltip>
+								<span className='request-arrow arrow-left'>
+									<BackArrow />
+								</span>
+								<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
+								{/* <Tooltip arrow title={'David David'}>
 						<span className='requested-to'>David David</span>
 					</Tooltip> */}
-							<Tooltip arrow title={'Company-wide Meetings'}>
-								<span className='meeting-title'>Company-wide Meetings</span>
-							</Tooltip>
+								{formDetails?.requestLinkDetails?.oneToOneTitel ? (
+									<Tooltip arrow title={'Company-wide Meetings'}>
+										<span className='meeting-title'>{formDetails?.requestLinkDetails?.oneToOneTitel}</span>
+									</Tooltip>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
-					</Box>
+					) : (
+						<></>
+					)}
 					<Box className='links-col task-source'>
 						<Box className='chip-tag source-tag'>
-							<Typography variant='h6'>OKRs</Typography>
+							<Typography variant='h6'>{formDetails?.taskType || ''}</Typography>
 						</Box>
 					</Box>
 				</>
