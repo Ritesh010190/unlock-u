@@ -89,7 +89,7 @@ export const ReplyList = (props: any) => {
 		}
 	}, []);
 
-	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = false) => {
+	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = true) => {
 		setEditEditId(0);
 		setApiLoading(true);
 		const response: any = await dispatch(
