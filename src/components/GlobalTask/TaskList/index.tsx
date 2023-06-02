@@ -16,6 +16,7 @@ import {
 import { getAllGlobalTask } from '../../../action/globalTask';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../config/enums';
+import { GroupByTaskList } from './GroupByTaskList';
 
 export const TaskList: React.FC<any> = (props: any) => {
 	const {
@@ -274,6 +275,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					<TaskSearch />
 				</Box>
 			</Box>
+			<GroupByTaskList />
 			{filterDetails && filterDetails?.taskGroupByType === Enums.ZERO ? (
 				<TaskListDetails
 					allTaskList={allTaskList}
