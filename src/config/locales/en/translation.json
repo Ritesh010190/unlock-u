@@ -1597,5 +1597,7 @@
 	"noRecordFoundSecondary":"Please try using alternate keywords.",
 	"clear":"Clear",
 	"becomeContributorGroupTargetMessage":"(This is a group target, you cannot change the start and target value for this KR)",
-	"addPerspective":"Add Dimension"
+	"addPerspective":"Add Dimension",
+	"delegatedByMe":"Delegated by me",
+	"myTasks":"My Tasks"
 }

@@ -3,6 +3,7 @@ import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import {
+	CompletedDateIcon,
 	CreatedDateIcon,
 	DueDateIcon,
 	LinkIcon,
@@ -55,7 +56,12 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			</Box>
 			{!isCreateTask && (
 				<Box className='links-col created-on-links'>
-					<OKRButton className='created-btn btn-link-type1' icon={<CreatedDateIcon />} text={'May 2, 2023'} />
+					<OKRButton
+						className='created-btn btn-link-type1'
+						icon={<CreatedDateIcon />}
+						text={'May 2, 2023'}
+						title={t('createOnLabel')}
+					/>
 				</Box>
 			)}
 			<Box className='links-col due-on-links'>
@@ -88,6 +94,16 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			</Box>
+			{!isCreateTask && (
+				<Box className='links-col created-on-links'>
+					<OKRButton
+						className='created-btn btn-link-type1'
+						icon={<CompletedDateIcon />}
+						text={'May 2, 2023'}
+						title={t('completedDate')}
+					/>
+				</Box>
+			)}
 			<Box className='links-col kr-linking'>
 				<TaskKrLinkPopper {...props} />
 			</Box>
