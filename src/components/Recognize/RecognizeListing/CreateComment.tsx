@@ -209,12 +209,12 @@ export const CreateComment = (props: any) => {
 		setPrefilledUser(data);
 	};
 	const setPrefilledUser = (data: any) => {
-		if (loggedInUserDetail.employeeId !== data.employeeId){
+		if (loggedInUserDetail.employeeId !== data.employeeId) {
 			setReplyUser(data);
 		} else {
 			setReplyUser(null);
 		}
-	}
+	};
 	const likeCommentList = async (item: any, like: any) => {
 		setLikeAnimation(item.commentDetailsId);
 		const response: any = await dispatch(
@@ -297,7 +297,7 @@ export const CreateComment = (props: any) => {
 			{commentsListData.length > 0 &&
 				commentsListData.map((commentsData: any) => {
 					return commentsData.commentDetailsId === editCommentId ? (
-						<Box className='recog-post-comment-list'>
+						<Box className='recog-post-comment-list' id={`${'recogCommentPost-' + commentsData.commentDetailsId}`}>
 							<Box className='recog-comment-top'>
 								<Box className='recog-user-info'>
 									<Box className='user-img'>
@@ -330,7 +330,7 @@ export const CreateComment = (props: any) => {
 							</Box>
 						</Box>
 					) : (
-						<Box className='recog-post-comment-list'>
+						<Box className='recog-post-comment-list' id={`${'recogCommentPost-' + commentsData.commentDetailsId}`}>
 							<Box className='recog-comment-top'>
 								<Box className='recog-user-info'>
 									<Box className='user-img'>

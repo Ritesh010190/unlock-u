@@ -495,7 +495,7 @@ export const Conversations: React.FC<any> = (props) => {
 							<>
 								<List className='cfr-list comment-list' disablePadding>
 									{listData.map((item: any, index: any) => (
-										<ListItem className={`${savedId === item.conversationId ? 'highlight' : ''}`}>
+										<ListItem id={`${'recogConversationPost-' + item.conversationId}`} className={`${savedId === item.conversationId ? 'highlight' : ''}`}>
 											<Box className='conversation-list-content'>
 												{item.imagePath ? (
 													<Avatar className={'user-avtar'} src={item.imagePath} />

@@ -552,6 +552,7 @@ export const ReplyList = (props: any) => {
 					<OKRButton
 						handleClick={() => {
 							props.setReplyCommentId(0);
+							scrollTo(`${'recogConversationPost-' + props.conversationId}`);
 						}}
 						className={`load-more-btn btn-small-text`}
 						text={t('hideReply')}
