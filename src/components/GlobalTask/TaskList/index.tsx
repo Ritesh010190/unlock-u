@@ -36,6 +36,11 @@ export const TaskList: React.FC<any> = (props: any) => {
 		pageIndexVal,
 		fetchGlobalTask,
 		loader,
+		handleTaskNameClick,
+		handleTaskChange,
+		handleTaskOnEnterEdit,
+		handleEditTaskClose,
+		handleTaskUpdate,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -275,7 +280,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					<TaskSearch />
 				</Box>
 			</Box>
-			<GroupByTaskList />
+
 			{filterDetails && filterDetails?.taskGroupByType === Enums.ZERO ? (
 				<TaskListDetails
 					allTaskList={allTaskList}
@@ -284,9 +289,28 @@ export const TaskList: React.FC<any> = (props: any) => {
 					fetchGlobalTask={fetchGlobalTask}
 					filterDetails={filterDetails}
 					loader={loader}
+					handleTaskNameClick={handleTaskNameClick}
+					handleTaskChange={handleTaskChange}
+					handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+					handleEditTaskClose={handleEditTaskClose}
+					handleTaskUpdate={handleTaskUpdate}
 				/>
 			) : (
-				<></>
+				<>
+					<GroupByTaskList
+						allTaskList={allTaskList}
+						showLoadMore={showLoadMore}
+						pageIndexVal={pageIndexVal}
+						fetchGlobalTask={fetchGlobalTask}
+						filterDetails={filterDetails}
+						loader={loader}
+						handleTaskNameClick={handleTaskNameClick}
+						handleTaskChange={handleTaskChange}
+						handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+						handleEditTaskClose={handleEditTaskClose}
+						handleTaskUpdate={handleTaskUpdate}
+					/>
+				</>
 			)}
 		</Box>
 	);

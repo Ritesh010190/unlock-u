@@ -6,7 +6,7 @@ import { CreateTask } from './CreateTask';
 import { TaskList } from './TaskList';
 import Header from '../../containers/Header';
 import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
-import { checkUnSavePopUpVisible, getUserDetails } from '../../config/utils';
+import { checkUnSavePopUpVisible, formatOneOnOneRequestDate, getUserDetails } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
 import LinearLoader from '../Common/Loader';
@@ -133,9 +133,15 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	}, [isLaunchFormEdited]);
 
 	const handleTabChange = (event: any, newValue: any) => {
-		if (newValue === Enums.ONE) {
+		if (newValue === Enums.ONE || newValue === Enums.TWO) {
 			window.scrollTo(0, 0);
-			fetchGlobalTask(Enums.ZERO);
+			// fetchGlobalTask(Enums.ZERO);
+			setAllTaskList([]);
+			setLoader(true);
+			setPageIndex(1);
+			const data = { ...globalTaskRequest, pageIndex: 1, isMyTask: newValue === Enums.ONE ? true : false };
+			setGlobalTaskRequest(data);
+			dispatch(getAllGlobalTask(data, false));
 			if (userDetail && userDetail?.employeeId) {
 				let data = `empId=${userDetail.employeeId}`;
 				dispatch(getKrListing(data));
@@ -254,6 +260,92 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	};
 	// filterDetails?.taskGroupByType === Enums.ZERO
 
+	const handleTaskNameClick = (e: any, task: any, index: number) => {
+		const tasksCopy = allTaskList;
+		if (!task.isCompleted) {
+			tasksCopy.forEach((taskVal: any) => {
+				if (taskVal.taskId === task.taskId) {
+					tasksCopy.openEditMode = true;
+					tasksCopy.isEditMode = true;
+				} else {
+					taskVal.openEditMode = false;
+					taskVal.isEditMode = false;
+				}
+			});
+
+			console.log(tasksCopy);
+
+			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
+		}
+	};
+	const handleTaskChange = (e: any, index: any, allTasks: any) => {
+		const tasksCopy = [...allTasks];
+
+		// setIsUnsavedTask(true);
+		// setModalPropsAlert({
+		// 	...modalPropsAlert,
+		// 	message: t('unSavedItemAlert'),
+		// 	type: 4, //edit task
+		// });
+
+		const { value } = e.target;
+		tasksCopy[index].taskName = value;
+		tasksCopy[index].isEditMode = true;
+		tasksCopy.forEach((task: any) => {
+			if (!task.isEditMode) {
+				task.disabled = true;
+			}
+		});
+		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
+	};
+
+	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
+		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+			handleTaskUpdate(task, false);
+		} else if (e.keyCode === 27) {
+			handleEditTaskClose(e, index, task);
+		}
+	};
+	const handleEditTaskClose = (event: any, index: any, task: any) => {
+		// setIsUnsavedTask(false);
+		// setModalPropsAlert({
+		// 	...modalPropsAlert,
+		// 	open: false,
+		// 	message: '',
+		// 	type: 0,
+		// 	tabValue: 0,
+		// });
+
+		// const { tasksDetails } = formDetails || [];
+		const tasksCopy = [...allTaskList];
+		tasksCopy[index].taskName = task?.history || '';
+		tasksCopy[index].isEditMode = false;
+		tasksCopy[index].openEditMode = false;
+		tasksCopy.forEach((task: any) => {
+			task.disabled = false;
+		});
+		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
+	};
+	const handleTaskUpdate = (taskDetail: any, isTaskDueDateChange: boolean) => {
+		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
+			const tasksCopy = [...allTaskList];
+			const requestParams = {
+				goalId: taskDetail?.goalId || Enums.ZERO,
+				taskId: taskDetail?.taskId || 0,
+				taskName: taskDetail?.taskName.trim(),
+				taskType: taskDetail?.taskType || Enums.FOUR,
+				dueDate: taskDetail?.dueDate ? formatOneOnOneRequestDate(taskDetail?.dueDate) : null,
+			};
+			console.log(tasksCopy, requestParams);
+			// setIsUnsavedTask(false);
+			// addUpdateTask(requestParams, true, isTaskDueDateChange);
+			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
+			// setCompleteBy(null);
+		} else {
+			console.log('handleTaskUpdate ===> ', taskDetail);
+		}
+	};
+
 	return (
 		<Fragment>
 			{loader && <LinearLoader />}
@@ -307,11 +399,55 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							showLoadMore={showLoadMore}
 							pageIndexVal={pageIndexVal}
 							fetchGlobalTask={fetchGlobalTask}
+							handleTaskNameClick={handleTaskNameClick}
+							handleTaskChange={handleTaskChange}
+							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+							handleEditTaskClose={handleEditTaskClose}
+							handleTaskUpdate={handleTaskUpdate}
 						/>
 					</div>
 				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>
-					<>Assign by me</>
+					<div ref={ref}>
+						<CreateTask
+							loader={loader}
+							setLoader={setLoader}
+							isLaunchFormEdited={isLaunchFormEdited}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+							defaultFormDetails={defaultFormDetails}
+							formDetails={formDetails}
+							setFormDetails={setFormDetails}
+							resetTabDetails={resetTabDetails}
+							krList={krList}
+							defaultRecentUserList={defaultRecentUserList}
+						/>
+						<TaskList
+							loader={loader}
+							setLoader={setLoader}
+							tabSelected={tabSelected}
+							globalTaskRequest={globalTaskRequest}
+							setGlobalTaskRequest={setGlobalTaskRequest}
+							setPageIndex={setPageIndex}
+							setTabSelected={setTabSelected}
+							filterDetails={filterDetails}
+							allTaskList={allTaskList}
+							completedTaskCount={completedTaskCount}
+							toDoTaskCount={toDoTaskCount}
+							handleFilterCompletedOnly={handleFilterCompletedOnly}
+							handleGroupByFilterClick={handleGroupByFilterClick}
+							handleSortingFilterClick={handleSortingFilterClick}
+							showLoadMore={showLoadMore}
+							pageIndexVal={pageIndexVal}
+							fetchGlobalTask={fetchGlobalTask}
+							handleTaskNameClick={handleTaskNameClick}
+							handleTaskChange={handleTaskChange}
+							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+							handleEditTaskClose={handleEditTaskClose}
+							handleTaskUpdate={handleTaskUpdate}
+						/>
+					</div>
 				</TaskTabPanel>
 			</Box>
 
