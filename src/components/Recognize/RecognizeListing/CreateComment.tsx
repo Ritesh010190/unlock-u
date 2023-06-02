@@ -85,7 +85,7 @@ export const CreateComment = (props: any) => {
 		}
 	}, []);
 
-	const updateCount = async (itemId: any, add: boolean, updateColumn = '') => {
+	const updateCount = async (itemId: any, add: boolean, updateColumn = '', commentCount = 0) => {
 		let counter = add ? 1 : -1;
 		let commentsListDataCopy = commentsListData.map((listData: any) => listData);
 		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.commentDetailsId);
@@ -106,7 +106,7 @@ export const CreateComment = (props: any) => {
 					commentsListDataCopy[index].replyFullName = null;
 					commentsListDataCopy[index].replyImagePath = null;
 				}
-				commentsListDataCopy[index].totalReplies += counter;
+				commentsListDataCopy[index].totalReplies = commentCount;
 			}
 		}
 		setCommentsListData(commentsListDataCopy);
