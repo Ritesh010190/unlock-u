@@ -64,7 +64,7 @@ export const ReplyList = (props: any) => {
 		}
 	}, []);
 
-	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false) => {
+	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = true) => {
 		setEditEditId(0);
 		setApiLoading(true);
 		const response: any = await dispatch(
@@ -76,6 +76,7 @@ export const ReplyList = (props: any) => {
 			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
 				setReplyListData(response.data.entity.commentDetailResponses);
+				updateCount(props.commentDetailsId, isCounterAdd, 'comment', response.data.pagingInfo?.totalRecords);
 			} else {
 				if (response.data.entity.commentDetailResponses && response.data.pagingInfo?.pageIndex > 1) {
 					setReplyListData([...replyListData, ...response.data.entity.commentDetailResponses]);
@@ -84,6 +85,9 @@ export const ReplyList = (props: any) => {
 					response.data.entity.commentDetailResponses.length === 0
 				) {
 					setReplyListData([]);
+				}
+				if (!response.data.pagingInfo?.pageIndex) {
+					updateCount(props.commentDetailsId, isCounterAdd, 'comment', 0);
 				}
 			}
 
@@ -154,8 +158,7 @@ export const ReplyList = (props: any) => {
 			// 	variant: 'success',
 			// 	autoHideDuration: 5000,
 			// });
-			updateCount(props.commentDetailsId, false, 'comment');
-			getReplies(1, pagingInfo.pageIndex * 5);
+			getReplies(1, pagingInfo.pageIndex * 5, false, false);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',

@@ -279,7 +279,7 @@ export const Conversations: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateCount = async (itemId: any, add: boolean, updateColumn = '') => {
+	const updateCount = async (itemId: any, add: boolean, updateColumn = '', commentCount = 0) => {
 		let counter = add ? 1 : -1;
 		let commentsListDataCopy = listData.map((listData: any) => listData);
 		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.conversationId);
@@ -299,7 +299,7 @@ export const Conversations: React.FC<any> = (props) => {
 					commentsListDataCopy[index].replyFullName = null;
 					commentsListDataCopy[index].replyImagePath = null;
 				}
-				commentsListDataCopy[index].totalReplies += counter;
+				commentsListDataCopy[index].totalReplies = commentCount;
 			}
 		}
 		setListData(commentsListDataCopy);
