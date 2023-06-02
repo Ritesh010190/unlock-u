@@ -507,9 +507,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													)
 												}
 											/>
-											{fullEmailId === true ? (
+											{/* {fullEmailId === true ? (
 												<>
-													{/* <Typography variant='subtitle2'>{okrOwnerInfo}</Typography> */}
 													<Typography variant='subtitle2'>{okrOwnerInfo || loginUserAvatar?.emailId}</Typography>
 												</>
 											) : props.viewType === 'okrList' ? (
@@ -528,7 +527,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												</Tooltip>
 											) : (
 												<Typography variant='subtitle2'>{loginUserAvatar?.emailId}</Typography>
-											)}
+											)} */}
 										</Box>
 									</Box>
 									{props.showTarget && !krObj?.isGroupTarget && (
@@ -627,7 +626,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																		: ''
 																}`}
 															/>
-															<Typography variant='subtitle2'>{item?.emailId}</Typography>
+															{/* <Typography variant='subtitle2'>{item?.emailId}</Typography> */}
 															{showTeamDetails && item.teamName && (
 																<Box className='teams-chips'>
 																	{item?.isExternal && (
@@ -689,13 +688,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																		: ''
 																}`}
 															/>
-															{item?.emailId && item?.emailId.length > 25 ? (
+															{/* {item?.emailId && item?.emailId.length > 25 ? (
 																<Tooltip title={item.emailId} arrow>
 																	<Typography variant='subtitle2'>{item.emailId.substring(0, 25) + '...'}</Typography>
 																</Tooltip>
 															) : (
 																<Typography variant='subtitle2'>{item?.emailId}</Typography>
-															)}
+															)} */}
 															{showTeamDetails && item.teamName && (
 																<Box className='teams-chips'>
 																	{item?.isExternal && (
