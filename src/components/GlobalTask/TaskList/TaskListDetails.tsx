@@ -9,6 +9,7 @@ import { AvatarGroup } from '@material-ui/lab';
 import { UserAvtarIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
 import { getUserName } from '../../../config/utils';
+import { AlignNewArrow } from '../../../config/svg/ArrowSvg';
 
 export const TaskListDetails: React.FC<any> = (props: any) => {
 	const { allTaskList, showLoadMore, pageIndexVal, fetchGlobalTask, loader, filterDetails } = props;
@@ -45,7 +46,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 			) : allTaskList && allTaskList.length ? (
 				<>
 					<Box className='task-list-panel-head'>
-						<Typography>{`Tasks(${allTaskList.length})`}</Typography>
+						<Typography variant='h6'>{`Tasks (${allTaskList.length})`}</Typography>
 					</Box>
 					{allTaskList?.map((task: any, index: number) => (
 						<Box className='task-list-panel' key={`global_task_list_item_index_${index + 1}`}>
@@ -67,34 +68,43 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 							<Box className='task-list-panel-right'>
 								<Box className='user-avatar-group'>
 									{task?.assignedBy?.employeeId && task?.assignedTo?.employeeId ? (
-										<AvatarGroup className='avatar-count-group' max={1}>
+										<Box className='task-aligned-users'>
 											{task?.assignedBy?.employeeId ? (
-												<Tooltip arrow title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`}>
-													{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
-														<Avatar src={task?.assignedBy?.imagePath} />
-													) : task?.assignedBy?.firstName ? (
-														<Avatar>{getUserName(task?.assignedBy)}</Avatar>
-													) : (
-														<></>
-													)}
-												</Tooltip>
+												<Box className='task-assigned-by'>
+													<Tooltip arrow title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`}>
+														{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
+															<Avatar src={task?.assignedBy?.imagePath} />
+														) : task?.assignedBy?.firstName ? (
+															<Avatar>{getUserName(task?.assignedBy)}</Avatar>
+														) : (
+															<></>
+														)}
+													</Tooltip>
+													<Tooltip title='Task requested by you' arrow placement='bottom-start'>
+														<span className='align-arrow'>
+															<AlignNewArrow />
+														</span>
+													</Tooltip>
+												</Box>
 											) : (
 												<></>
 											)}
 											{task?.assignedTo?.employeeId ? (
-												<Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
-													{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
-														<Avatar src={task?.assignedTo?.imagePath} />
-													) : task?.assignedTo?.firstName ? (
-														<Avatar>{getUserName(task?.assignedTo)}</Avatar>
-													) : (
-														<></>
-													)}
-												</Tooltip>
+												<Box className='task-assigned-to'>
+													<Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
+														{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
+															<Avatar src={task?.assignedTo?.imagePath} />
+														) : task?.assignedTo?.firstName ? (
+															<Avatar>{getUserName(task?.assignedTo)}</Avatar>
+														) : (
+															<></>
+														)}
+													</Tooltip>
+												</Box>
 											) : (
 												<></>
 											)}
-										</AvatarGroup>
+										</Box>
 									) : (
 										<></>
 									)}
