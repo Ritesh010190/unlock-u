@@ -868,14 +868,17 @@
 						@include flex;
 						.MuiButton-root {
 							position: relative;
-							.icon {
-								position: relative;
-								z-index: 0;
-							}
-							.remove-img {
-								position: relative;
-								z-index: 1;
-							}
+							// .icon {
+							// 	position: relative;
+							// 	z-index: 0;
+							// }
+							// .remove-img {
+							// 	position: relative;
+							// 	z-index: 1;
+							// }
+						}
+						svg {
+							margin-right: 0;
 						}
 					}
 					.MuiButton-root {
@@ -891,8 +894,9 @@
 						&.like-btn {
 							.like-animation-img {
 								position: absolute;
-								bottom: -5px;
-								left: -30px;
+								bottom: -8px;
+								left: -14px;
+								z-index: -1;
 							}
 							&:after {
 								margin-right: -12px;
@@ -917,6 +921,9 @@
 							min-height: 29px;
 							&.like-border-btn {
 								margin-right: 10px;
+								svg {
+									margin-right: 0;
+								}
 							}
 							svg {
 								margin-right: 5px;
