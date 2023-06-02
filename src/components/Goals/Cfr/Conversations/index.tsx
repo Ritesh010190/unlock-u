@@ -547,7 +547,7 @@ export const Conversations: React.FC<any> = (props) => {
 																<></>
 															)}
 														</Box>
-														{loggedInUserDetail.employeeId === item.createdBy && (
+														{loggedInUserDetail.employeeId === item.createdBy  && (
 															<OKRButton
 																title={t('moreOptions')}
 																className={`menu-btn ${
@@ -585,9 +585,9 @@ export const Conversations: React.FC<any> = (props) => {
 																<OKRButton
 																	className='like-border-btn'
 																	icon={<LikeIcon />}
-																	//text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
+																	text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
 																	handleClick={(e: any) => {
-																		likeConversationClicked(item);
+																		 likeConversationClicked(item);
 																	}}
 																	tooltipClassName={'tooltip-html'}
 																/>
@@ -729,18 +729,16 @@ export const Conversations: React.FC<any> = (props) => {
 																		)}
 																	</ListItem>
 																)}
-																{item.totalReplies > 0 && (
-																	<ListItem className={item.totalReplies > 0 ? 'active' : ''}>
-																		<ListItemText
-																			primary={`${item.totalReplies} ${
-																				item.totalReplies > 1 ? t('Replies') : t('reply')
-																			}`}
-																			onClick={() => {
-																				setReplyListId(item, false);
-																			}}
-																		/>
-																	</ListItem>
-																)}
+																{item.totalReplies > 0 && <ListItem className={item.totalReplies > 0 ? 'active' : ''}>
+																	<ListItemText
+																		primary={`${item.totalReplies} ${
+																			item.totalReplies > 1 ? t('Replies') : t('reply')
+																		}`}
+																		onClick={() => {
+																			setReplyListId(item, false);
+																		}}
+																	/>
+																</ListItem>}
 															</List>
 														</Box>
 													</Box>
