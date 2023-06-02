@@ -21,7 +21,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
-	const { krList, handleKRLink, formDetails, handleRemoveKR } = props;
+	const { krList, handleKRLink, formDetails, handleRemoveKR, isCreateTask } = props;
 	// console.log('KR List ===> ', krList, loader, formDetails);
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -40,8 +40,13 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	}, [krList, formDetails]);
 
 	const handleClick = (event: any) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
+		const isEditable = isCreateTask ? false : checkIsDisable();
+		if (isEditable) {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpen(true);
+		} else {
+			// No action needed
+		}
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -81,6 +86,13 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setSearchText('');
 		setAllKRList(addSelectedKrAtFirst(krList));
 	};
+	const checkIsDisable = () => {
+		if (formDetails?.isEditEnable && formDetails?.requestLinkDetails?.isLinkGreyedOut) {
+			return true;
+		} else {
+			return false;
+		}
+	};
 
 	return (
 		<>
@@ -92,22 +104,27 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 						title={
 							<Box className='tooltip-text'>
 								Your Key Result <br />
-								{`"${formDetails?.linkedKRDetails?.keyDescription}"`}
+								{`"${formDetails?.linkedKRDetails?.keyDescription || ''}"`}
 							</Box>
 						}
 					>
 						<Box className='kr-linking-name' onClick={handleClick}>
 							<LinkIcon />
-							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription}</Typography>
+							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription || ''}</Typography>
 						</Box>
 					</Tooltip>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveKR} />
+					{isCreateTask || checkIsDisable() ? (
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveKR} />
+					) : (
+						<></>
+					)}
 				</Box>
 			) : (
 				<OKRButton
 					className='blue-btn link-icon-btn'
 					icon={<LinkKrIcon />}
 					title={t('linkKR')}
+					disabled={isCreateTask ? false : !checkIsDisable()}
 					handleClick={handleClick}
 				/>
 			)}

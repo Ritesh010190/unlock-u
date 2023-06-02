@@ -474,6 +474,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleEditTaskClose={handleEditTaskClose}
 							handleTaskUpdate={handleTaskUpdate}
 							setIsLaunchFormEdited={setIsLaunchFormEdited}
+							handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+							handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+							handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+							onSelectedUserOnEdit={onSelectedUserOnEdit}
+							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+							handleKRLinkOnEdit={handleKRLinkOnEdit}
+							handleRemoveKROnEdit={handleRemoveKROnEdit}
 						/>
 					</div>
 				</TaskTabPanel>

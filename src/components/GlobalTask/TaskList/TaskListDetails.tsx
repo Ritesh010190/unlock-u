@@ -56,20 +56,30 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 			taskDueDate: task?.dueDate ? new Date(task?.dueDate) : null,
 			assignedTo: task?.assignedTo && task?.assignedTo?.employeeId ? task?.assignedTo?.employeeId : Enums.ZERO,
 			userDetails: task?.assignedTo || null,
-			goalTypeId: task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
-			goalId:
-				task?.goalTypeId === Enums.TWO
-					? krList && krList.length
-						? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId
-						: Enums.ZERO
-					: Enums.ZERO,
-			linkedKRDetails:
-				krList && krList.length ? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId : null,
+			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
+			goalId: task?.goalId || Enums.ZERO,
+			// task?.goalTypeId === Enums.TWO
+			// 	? krList && krList.length
+			// 		? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId
+			// 		: Enums.ZERO
+			// 	: Enums.ZERO,
+			linkedKRDetails: task?.goalLinkDetails
+				? {
+						...task?.goalLinkDetails,
+						// goalKeyId: task?.goalLinkDetails?.goalId || task?.goalLinkDetails?.goalKeyId || task?.goalId || Enums.ZERO,
+						// keyDescription: task?.goalLinkDetails?.goalName || task?.goalLinkDetails?.keyDescription || '',
+				  }
+				: null,
+			// krList && krList.length ? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId : null,
 			createdOn: task?.createdOn || null,
 			completeDate: task?.completeDate || null,
 			taskType: task?.taskType || '',
 			taskTypeId: task?.taskTypeId || 0,
 			requestLinkDetails: task?.requestLinkDetails || null,
+			dueDateText: task?.dueDateText || '',
+			isOverDue: task?.isOverDue || false,
+			overDueText: task?.overDueText || '',
+			isEditEnable: task?.isEditEnable || false,
 		};
 
 		return defaultFormDetails;
@@ -229,6 +239,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 							{task?.taskName ? (
 								<TaskQuickLinks
 									{...props}
+									krList={krList}
 									formDetails={convertTaskDetailsForQuickLinks(task)}
 									setFormDetails={() => {}}
 									handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}

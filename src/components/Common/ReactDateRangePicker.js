@@ -91,7 +91,7 @@ export default function ReactDateRangePicker(props) {
 		calendarTitle,
 		isTooltip = false,
 		customClassName,
-		isCreateTask,
+		isCreateTaskDetails,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -331,12 +331,12 @@ export default function ReactDateRangePicker(props) {
 								}}
 							/>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
-							{!isCreateTask && (
+							{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
 								<Tooltip
 									arrow={true}
 									title={
 										<>
-											Overdue <br /> (1 days)
+											Overdue <br /> ({isCreateTaskDetails?.overDueText})
 										</>
 									}
 									classes={{ popper: `tooltip-alert ` }}

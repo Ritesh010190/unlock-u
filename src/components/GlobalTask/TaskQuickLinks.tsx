@@ -21,6 +21,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { TaskKrLinkPopper } from './TaskKrLinkPopper';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getMonthDateYearTime } from '../../config/utils';
+import { globalTaskSourceLabels } from '../../config/constant';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -41,6 +42,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		isCreateTask = false,
 	} = props;
 	const { t } = useTranslation();
+	const getTaskName = (typeId: number) => {
+		const globalTaskSourceLabelsVal: any = { ...globalTaskSourceLabels };
+		return globalTaskSourceLabelsVal && globalTaskSourceLabelsVal[typeId];
+	};
 
 	return (
 		<Box className='quick-links-btn'>
@@ -95,10 +100,14 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						selectedDateRange={completeByDate}
 						setSelectedDateRange={setCompleteBy}
 						placeholderText={t('selectedDate')}
-						isDatePickerDisable={false}
+						isDatePickerDisable={!formDetails?.isEditEnable}
 						isResetButtonVisible={true}
 						handleResetButtonClick={handleResetButtonClick}
-						isCreateTask={isCreateTask}
+						isCreateTaskDetails={{
+							isCreateTask: isCreateTask || false,
+							isOverDue: formDetails?.isOverDue || false,
+							overDueText: formDetails?.overDueText || '',
+						}}
 					/>
 				</Box>
 			</Box>
@@ -132,7 +141,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						<span className='requested-to'>David David</span>
 					</Tooltip> */}
 								{formDetails?.requestLinkDetails?.oneToOneTitel ? (
-									<Tooltip arrow title={'Company-wide Meetings'}>
+									<Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
 										<span className='meeting-title'>{formDetails?.requestLinkDetails?.oneToOneTitel}</span>
 									</Tooltip>
 								) : (
@@ -143,11 +152,15 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					<Box className='links-col task-source'>
-						<Box className='chip-tag source-tag'>
-							<Typography variant='h6'>{formDetails?.taskType || ''}</Typography>
+					{formDetails?.taskTypeId ? (
+						<Box className='links-col task-source'>
+							<Box className='chip-tag source-tag'>
+								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
+							</Box>
 						</Box>
-					</Box>
+					) : (
+						<></>
+					)}
 				</>
 			)}
 		</Box>
