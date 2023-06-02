@@ -41,6 +41,14 @@ export const TaskList: React.FC<any> = (props: any) => {
 		handleTaskOnEnterEdit,
 		handleEditTaskClose,
 		handleTaskUpdate,
+		setIsLaunchFormEdited,
+		handlePriorityChangeOnEdit,
+		handleAddTaskDueDateChangeOnEdit,
+		handleResetButtonClickOnEdit,
+		onSelectedUserOnEdit,
+		handleRemoveAssigneeOnEdit,
+		handleKRLinkOnEdit,
+		handleRemoveKROnEdit,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -294,6 +302,14 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleTaskOnEnterEdit={handleTaskOnEnterEdit}
 					handleEditTaskClose={handleEditTaskClose}
 					handleTaskUpdate={handleTaskUpdate}
+					setIsLaunchFormEdited={setIsLaunchFormEdited}
+					handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+					handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+					handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+					onSelectedUserOnEdit={onSelectedUserOnEdit}
+					handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+					handleKRLinkOnEdit={handleKRLinkOnEdit}
+					handleRemoveKROnEdit={handleRemoveKROnEdit}
 				/>
 			) : (
 				<>
@@ -309,6 +325,14 @@ export const TaskList: React.FC<any> = (props: any) => {
 						handleTaskOnEnterEdit={handleTaskOnEnterEdit}
 						handleEditTaskClose={handleEditTaskClose}
 						handleTaskUpdate={handleTaskUpdate}
+						setIsLaunchFormEdited={setIsLaunchFormEdited}
+						handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+						handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+						handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+						onSelectedUserOnEdit={onSelectedUserOnEdit}
+						handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+						handleKRLinkOnEdit={handleKRLinkOnEdit}
+						handleRemoveKROnEdit={handleRemoveKROnEdit}
 					/>
 				</>
 			)}

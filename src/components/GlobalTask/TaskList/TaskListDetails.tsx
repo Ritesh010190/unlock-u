@@ -11,6 +11,9 @@ import { Enums } from '../../../config/enums';
 import { formatOneOnOneRequestDate, getUserDetails, getUserName } from '../../../config/utils';
 import { AlignNewArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
+import { TaskQuickLinks } from '../TaskQuickLinks';
+import moment from 'moment';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const TaskListDetails: React.FC<any> = (props: any) => {
 	const {
@@ -25,31 +28,38 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 		handleTaskOnEnterEdit,
 		handleEditTaskClose,
 		handleTaskUpdate,
+		setIsLaunchFormEdited,
+		handlePriorityChangeOnEdit,
+		handleAddTaskDueDateChangeOnEdit,
+		handleResetButtonClickOnEdit,
+		onSelectedUserOnEdit,
+		handleRemoveAssigneeOnEdit,
+		handleKRLinkOnEdit,
+		handleRemoveKROnEdit,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
-	const taskSourceResponses = [
-		{
-			sourceId: 1,
-			sourceName: 'OKR',
-			taskCount: 0,
-		},
-		{
-			sourceId: 2,
-			sourceName: 'CheckIn',
-			taskCount: 0,
-		},
-		{
-			sourceId: 3,
-			sourceName: '1-on-1',
-			taskCount: 1,
-		},
-		{
-			sourceId: 4,
-			sourceName: 'Generic',
-			taskCount: 0,
-		},
-	];
+	const currentCycleDetails = getLocalStorageItem('currentCycle');
+	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
+	const startDateValue = new Date();
+	startDateValue.setMonth(startDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+
+	const convertTaskDetailsForQuickLinks = (task: any) => {
+		console.log(task);
+		const defaultFormDetails = {
+			taskName: '',
+			priority: Enums.ONE,
+			taskDueDate: null,
+			assignedTo: Enums.ZERO,
+			userDetails: null,
+			goalTypeId: Enums.ZERO,
+			goalId: Enums.ZERO,
+			linkedKRDetails: null,
+		};
+		return defaultFormDetails;
+	};
 
 	console.log('TaskListDetails ===> allTaskList ===>', allTaskList);
 
@@ -202,6 +212,28 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 									)}
 								</Box>
 							</Box>
+							{task?.taskName ? (
+								<TaskQuickLinks
+									{...props}
+									formDetails={convertTaskDetailsForQuickLinks(task)}
+									setFormDetails={() => {}}
+									handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
+									handleAddTaskDueDateChange={(value: any, range: any) =>
+										handleAddTaskDueDateChangeOnEdit(value, range, task)
+									}
+									curCycleData={curCycleData}
+									startDateValue={startDateValue}
+									maxDateValue={maxDateValue}
+									completeByDate={task?.dueDate ? moment(new Date(task?.dueDate)) : null}
+									setCompleteBy={() => {}}
+									handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
+									onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
+									handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+									handleKRLink={(e: any, selectedKR: any, task: any) => handleKRLinkOnEdit(e, selectedKR, task)}
+									handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
+									isCreateTask={false}
+								/>
+							) : null}
 						</Box>
 					))}
 

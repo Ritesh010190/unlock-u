@@ -274,7 +274,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			});
 
 			console.log(tasksCopy);
-
+			// setAllTaskList([...tasksCopy]);
 			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 		}
 	};
@@ -346,6 +346,75 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
+		try {
+			const requestPayload = { ...task, priority: taskType || Enums.ONE };
+			console.log('handlePriorityChangeOnEdit ===> ', requestPayload);
+			// setFormDetails({ ...formDetails, priority: taskType || Enums.ONE });
+			// setIsLaunchFormEdited(true);
+		} catch (error) {
+			console.error(error);
+			// setFormDetails({ ...formDetails, priority: Enums.ONE });
+		}
+	};
+	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
+		try {
+			// setFormDetails({ ...formDetails, taskDueDate: value });
+			// setIsLaunchFormEdited(true);
+			const requestPayload = { ...task, taskDueDate: value };
+			console.log('handleAddTaskDueDateChangeOnEdit ===> ', requestPayload);
+		} catch (error) {
+			console.error(error);
+			// setFormDetails({ ...formDetails, taskDueDate: null });
+		}
+	};
+	const handleResetButtonClickOnEdit = (task: any) => {
+		console.log('Reset button Clicked');
+		// setFormDetails({ ...formDetails, taskDueDate: null });
+		// setCompleteBy(null);
+	};
+	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
+		if (selectedUser && selectedUser?.employeeId) {
+			// setFormDetails({ ...formDetails, assignedTo: selectedUser?.employeeId || Enums.ZERO, userDetails: selectedUser });
+			// setIsLaunchFormEdited(true);
+			const requestPayload = { ...task, assignedTo: selectedUser?.employeeId || Enums.ZERO, userDetails: selectedUser };
+			console.log('onSelectedUserOnEdit ===> ', requestPayload);
+		}
+	};
+	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
+		// setFormDetails({ ...formDetails, assignedTo: Enums.ZERO, userDetails: null });
+		const requestPayload = { ...task, assignedTo: Enums.ZERO, userDetails: null };
+		console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+	};
+	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
+		if (selectedKR && selectedKR?.goalKeyId) {
+			// setFormDetails({
+			// 	...formDetails,
+			// 	goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
+			// 	goalId: selectedKR?.goalKeyId || Enums.ZERO,
+			// 	linkedKRDetails: selectedKR,
+			// });
+			const requestPayload = {
+				...task,
+				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
+				goalId: selectedKR?.goalKeyId || Enums.ZERO,
+				linkedKRDetails: selectedKR,
+			};
+			console.log('handleKRLinkOnEdit ===> ', requestPayload);
+		}
+	};
+	const handleRemoveKROnEdit = (e: any, task: any) => {
+		// setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
+
+		const requestPayload = {
+			...task,
+			goalTypeId: Enums.ZERO,
+			goalId: Enums.ZERO,
+			linkedKRDetails: null,
+		};
+		console.log('handleRemoveKROnEdit ===> ', requestPayload);
+	};
+
 	return (
 		<Fragment>
 			{loader && <LinearLoader />}
@@ -404,6 +473,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
 							handleEditTaskClose={handleEditTaskClose}
 							handleTaskUpdate={handleTaskUpdate}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
 						/>
 					</div>
 				</TaskTabPanel>
@@ -446,6 +516,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
 							handleEditTaskClose={handleEditTaskClose}
 							handleTaskUpdate={handleTaskUpdate}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
+							handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+							handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+							handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+							onSelectedUserOnEdit={onSelectedUserOnEdit}
+							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+							handleKRLinkOnEdit={handleKRLinkOnEdit}
+							handleRemoveKROnEdit={handleRemoveKROnEdit}
 						/>
 					</div>
 				</TaskTabPanel>

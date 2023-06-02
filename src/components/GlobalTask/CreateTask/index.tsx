@@ -111,8 +111,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setFormDetails({ ...formDetails, priority: Enums.ONE });
 		}
 	};
-	const handleAddTaskDueDateChange = (value: any) => {
+	const handleAddTaskDueDateChange = (value: any, range: any) => {
 		try {
+			range && setCompleteBy(range);
 			setFormDetails({ ...formDetails, taskDueDate: value });
 			setIsLaunchFormEdited(true);
 		} catch (error) {

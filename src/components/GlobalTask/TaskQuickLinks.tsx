@@ -80,8 +80,9 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
 						maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-							range && setCompleteBy(range);
-							start && handleAddTaskDueDateChange(start);
+							if (start && range) {
+								handleAddTaskDueDateChange(start, range);
+							}
 						}}
 						isDateRangeTextFieldVisible={true}
 						isOnlyDueDateVisible={false}
