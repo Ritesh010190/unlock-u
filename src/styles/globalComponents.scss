@@ -1803,8 +1803,8 @@ body {
 .quick-links-btn {
 	@include flex;
 	@include align-items(center);
-	margin-top: 5px;
-	min-height: 28px;
+	margin-top: 4px;
+	min-height: 30px;
 	.links-col {
 		@include flex;
 		@include align-items(center);
