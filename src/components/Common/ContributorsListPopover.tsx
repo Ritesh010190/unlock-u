@@ -407,7 +407,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					{popupView === 0 && (
 						<MenuList
 							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
-								props.showTarget ? 'show-target' : 'show-target obj-without-target'
+								props.showTarget && !krObj?.isGroupTarget ? 'show-target' : 'show-target obj-without-target'
 							}`}
 						>
 							{loginUserAvatar && (
@@ -458,34 +458,41 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										</ListItemAvatar>
 										<Box
 											className={`${
-												loginUserAvatar?.isActive === false ? 'contributor-info disabled-row' : 'contributor-info'
+												loginUserAvatar?.isActive === false
+													? 'contributor-info contributor-info-parent disabled-row'
+													: 'contributor-info contributor-info-parent'
 											}`}
 										>
 											<ListItemText
 												className='contributor-name'
 												primary={
-													props.showTarget &&
-													loginUserAvatar?.firstName &&
-													loginUserAvatar?.lastName &&
-													(loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
-														<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
-															<Typography className='tooltip-text' component='span' variant='h4'>
-																{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
-															</Typography>
-														</Tooltip>
-													) : loginUserAvatar?.firstName &&
-													  loginUserAvatar?.lastName &&
-													  (loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
-														<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
-															<Typography className='tooltip-text' component='span' variant='h4'>
-																{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
-															</Typography>
-														</Tooltip>
-													) : (
-														<Typography variant='h4'>
+													// props.showTarget &&
+													// loginUserAvatar?.firstName &&
+													// loginUserAvatar?.lastName &&
+													// (loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
+													// 	<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
+													// 		<Typography className='tooltip-text' component='span' variant='h4'>
+													// 			{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
+													// 		</Typography>
+													// 	</Tooltip>
+													// ) : loginUserAvatar?.firstName &&
+													//   loginUserAvatar?.lastName &&
+													//   (loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
+													// 	<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
+													// 		<Typography className='tooltip-text' component='span' variant='h4'>
+													// 			{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
+													// 		</Typography>
+													// 	</Tooltip>
+													// ) : (
+													// 	<Typography variant='h4'>
+													// 		{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
+													// 	</Typography>
+													// )
+													<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
+														<Typography variant='h4' className='contributor-name-truncate'>
 															{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
 														</Typography>
-													)
+													</Tooltip>
 												}
 												secondary={
 													Boolean(loginUserAvatar.userType) ||
@@ -612,9 +619,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															<ListItemText
 																className='contributor-name'
 																primary={
-																	<Typography variant='h4'>
-																		{item?.firstName} {item?.lastName}
-																	</Typography>
+																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																		<Typography variant='h4' className='contributor-name-truncate'>
+																			{item?.firstName} {item?.lastName}
+																		</Typography>
+																	</Tooltip>
 																}
 																secondary={`${
 																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
@@ -655,28 +664,33 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															<ListItemText
 																className='contributor-name'
 																primary={
-																	props.showTarget &&
-																	item?.firstName &&
-																	item?.lastName &&
-																	(item?.firstName + item?.lastName).length > 15 ? (
-																		<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
-																			<Typography className='tooltip-text' component='span' variant='h4'>
-																				{item?.firstName + ' ' + item?.lastName}
-																			</Typography>
-																		</Tooltip>
-																	) : item?.firstName &&
-																	  item?.lastName &&
-																	  (item?.firstName + item?.lastName).length > 15 ? (
-																		<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
-																			<Typography className='tooltip-text' component='span' variant='h4'>
-																				{item?.firstName + ' ' + item?.lastName}
-																			</Typography>
-																		</Tooltip>
-																	) : (
-																		<Typography variant='h4'>
+																	// props.showTarget &&
+																	// item?.firstName &&
+																	// item?.lastName &&
+																	// (item?.firstName + item?.lastName).length > 15 ? (
+																	// 	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																	// 		<Typography className='tooltip-text' component='span' variant='h4'>
+																	// 			{item?.firstName + ' ' + item?.lastName}
+																	// 		</Typography>
+																	// 	</Tooltip>
+																	// ) : item?.firstName &&
+																	//   item?.lastName &&
+																	//   (item?.firstName + item?.lastName).length > 15 ? (
+																	// 	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																	// 		<Typography className='tooltip-text' component='span' variant='h4'>
+																	// 			{item?.firstName + ' ' + item?.lastName}
+																	// 		</Typography>
+																	// 	</Tooltip>
+																	// ) : (
+																	// 	<Typography variant='h4'>
+																	// 		{item?.firstName} {item?.lastName}
+																	// 	</Typography>
+																	// )
+																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																		<Typography variant='h4' className='contributor-name-truncate'>
 																			{item?.firstName} {item?.lastName}
 																		</Typography>
-																	)
+																	</Tooltip>
 																}
 																secondary={`${
 																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
@@ -802,9 +816,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	<ListItemText
 																		className='contributor-name'
 																		primary={
-																			<Typography variant='h4'>
-																				{item.firstName} {item.lastName}
-																			</Typography>
+																			<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																				<Typography variant='h4' className='contributor-name-truncate'>
+																					{item.firstName} {item.lastName}
+																				</Typography>
+																			</Tooltip>
 																		}
 																		secondary={`${
 																			Boolean(item?.userType) || item?.userType === '' || item?.userType === null
@@ -814,7 +830,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																				: ''
 																		}`}
 																	/>
-																	<Typography variant='subtitle2'>{item?.emailId}</Typography>
+																	{/* <Typography variant='subtitle2'>{item?.emailId}</Typography> */}
 																	<Box className='teams-chips'>
 																		<Tooltip title={item.teamName} arrow>
 																			<Chip
@@ -833,9 +849,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	<ListItemText
 																		className='contributor-name'
 																		primary={
-																			<Typography variant='h4'>
-																				{item.firstName} {item.lastName}
-																			</Typography>
+																			<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																				<Typography variant='h4' className='contributor-name-truncate'>
+																					{item.firstName} {item.lastName}
+																				</Typography>
+																			</Tooltip>
 																		}
 																		secondary={`${
 																			Boolean(item?.userType) || item?.userType === '' || item?.userType === null
@@ -845,7 +863,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																				: ''
 																		}`}
 																	/>
-																	{item?.emailId && item?.emailId.length > 25 ? (
+																	{/* {item?.emailId && item?.emailId.length > 25 ? (
 																		<Tooltip title={item.emailId} arrow>
 																			<Typography variant='subtitle2'>
 																				{item.emailId.substring(0, 25) + '...'}
@@ -853,7 +871,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																		</Tooltip>
 																	) : (
 																		<Typography variant='subtitle2'>{item?.emailId}</Typography>
-																	)}
+																	)} */}
 																	<Box className='teams-chips'>
 																		<Tooltip title={item.teamName} arrow>
 																			<Chip
