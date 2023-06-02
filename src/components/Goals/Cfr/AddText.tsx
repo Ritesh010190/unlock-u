@@ -4,10 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-// import { RichTextWithTagging } from '../../Common/cfr/RichTextWithTagging';
 import { useState, useEffect } from 'react';
-import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
@@ -125,7 +122,6 @@ export const AddText: React.FC<any> = (props) => {
 								{...props}
 								enableTagging={true}
 								focusOnLoad={true}
-								toolbarSettings={toolbarTaggingSettings}
 								placeholder={placeholderText}
 								handleEditorChange={(value: string) => {
 									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {

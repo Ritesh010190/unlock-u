@@ -17,15 +17,15 @@ import {
 	RadioGroup,
 	Radio,
 } from '@material-ui/core';
-import './style.scss';
-import { CancelIcon } from '../../../config/svg/Action';
-import { FilterIcon } from '../../../config/svg/CommonSvg';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { OKRButton } from '../../Common/OKRButton';
-import { BottomArrowIcon, NewFilterIcon } from '../../../config/svg/CommonSvgIcon';
-import { DownArrowIcon, TopArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import './scss/AlignmentFilter.scss';
+import { CancelIcon } from '../../config/svg/Action';
+import { FilterIcon } from '../../config/svg/CommonSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
+import { OKRButton } from './OKRButton';
+import { BottomArrowIcon, NewFilterIcon } from '../../config/svg/CommonSvgIcon';
+import { DownArrowIcon, TopArrowIcon, UpArrowIcon } from '../../config/svg/ArrowSvg';
 
-export const AlignmentMapFilter: React.FC<any> = (props) => {
+export const OkrStatusFilter: React.FC<any> = (props) => {
 	const {
 		t,
 		listOkrStatusResult,

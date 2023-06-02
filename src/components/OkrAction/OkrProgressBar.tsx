@@ -36,8 +36,6 @@ import { NumberFormatComponent } from '../Common/NumberFormat';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
-import SfEditor from '../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarProgressSettings } from '../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { KrConfidence } from '../Common/KrConfidence';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { progressRemovePlugin } from '../Common/CkEditor/CkEditorEnums';
