@@ -48,7 +48,7 @@ export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [showReplyBox, setShowReplyBox] = useState<boolean>(false);
-	const [replyUser, setReplyUser] = useState<any>(null);
+	const [replyUser, setReplyUser] = useState<any>({});
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [postText, setPostText] = React.useState<any>('');
@@ -205,11 +205,8 @@ export const CreateComment = (props: any) => {
 		} else {
 			setReplyCommentId(data.commentDetailsId);
 		}
-		if (data.employeeId === loggedInUserDetail.employeeId) {
-			setReplyUser(null);
-		} else {
-			setReplyUser(data);
-		}
+		setShowReplyBox(showReplyBox);
+		setPrefilledUser(data);
 	};
 	const setPrefilledUser = (data: any) => {
 		if (loggedInUserDetail.employeeId !== data.employeeId){
@@ -460,17 +457,15 @@ export const CreateComment = (props: any) => {
 										handleClick={() => {
 											setShowReplyBox(true);
 											setReplyCommentId(commentsData.commentDetailsId);
-
-											if (commentsData.employeeId === loggedInUserDetail.employeeId) {
-												setReplyUser(null);
-											} else {
-												setReplyUser(commentsData);
-											}
-
-											const selectedEl = document.getElementById(`create-reply-box`);
-											if (selectedEl) {
-												selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-											}
+											setPrefilledUser(commentsData);
+											
+										
+											setTimeout(() => {
+												const selectedEl = document.getElementById(`create-reply-box`);
+												if (selectedEl) {
+													selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+												}
+											}, 500);
 										}}
 									/>
 								</Box>
