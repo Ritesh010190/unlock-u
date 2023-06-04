@@ -1360,6 +1360,11 @@ body {
 				}
 			}
 		}
+		&.two-col-popup {
+			.contributordetails-left {
+				width: 75%;
+			}
+		}
 	}
 	.group-target-details {
 		@include flex;

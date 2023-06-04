@@ -408,7 +408,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						<MenuList
 							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
 								props.showTarget && !krObj?.isGroupTarget ? 'show-target' : 'show-target obj-without-target'
-							}`}
+							} ${props.viewType !== 'okrList' && hideScore !== true ? 'two-col-popup' : ''}`}
 						>
 							{loginUserAvatar && (
 								<MenuItem
