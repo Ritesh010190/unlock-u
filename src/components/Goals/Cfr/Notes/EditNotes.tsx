@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AddText } from '../AddText';
 
 export const EditNotes: React.FC<any> = (props) => {
-	const { description, createNote, setEditedNote, editedNote, setIsTaskEdited } = props;
+	const { description, createNote, setEditedNote, editedNote, setIsTaskEdited, setUnsavedCfrProps } = props;
 	const [showEditEditor, setShowEditEditor] = useState(true);
 	const [editedNotesContent, setEditedNotesContent] = React.useState<string>('');
 	const [editedImageList, setEditedImageList] = useState<any[]>([]);
@@ -52,6 +52,7 @@ export const EditNotes: React.FC<any> = (props) => {
 				isEditMode={true}
 				disableBtn={disableEditBtn}
 				setDisableBtn={setDisableEditBtn}
+				setUnsavedCfrProps={setUnsavedCfrProps}
 			/>
 		</>
 	);

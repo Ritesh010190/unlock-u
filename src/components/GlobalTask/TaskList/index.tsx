@@ -49,6 +49,9 @@ export const TaskList: React.FC<any> = (props: any) => {
 		handleRemoveAssigneeOnEdit,
 		handleKRLinkOnEdit,
 		handleRemoveKROnEdit,
+		taskGroupByList,
+		handleCollapseTask,
+		openGroupByTask,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -333,6 +336,9 @@ export const TaskList: React.FC<any> = (props: any) => {
 						handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 						handleKRLinkOnEdit={handleKRLinkOnEdit}
 						handleRemoveKROnEdit={handleRemoveKROnEdit}
+						taskGroupByList={taskGroupByList}
+						handleCollapseTask={handleCollapseTask}
+						openGroupByTask={openGroupByTask}
 					/>
 				</>
 			)}

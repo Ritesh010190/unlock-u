@@ -21,7 +21,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
-	const { krList, handleKRLink, formDetails, handleRemoveKR, isCreateTask } = props;
+	const { krList, handleKRLink, formDetails, handleRemoveKR, isCreateTask, uniqueId } = props;
 	// console.log('KR List ===> ', krList, loader, formDetails);
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -40,7 +40,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	}, [krList, formDetails]);
 
 	const handleClick = (event: any) => {
-		const isEditable = isCreateTask ? false : checkIsDisable();
+		const isEditable = isCreateTask ? true : checkIsDisable();
 		if (isEditable) {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpen(true);
@@ -87,13 +87,20 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setAllKRList(addSelectedKrAtFirst(krList));
 	};
 	const checkIsDisable = () => {
-		if (formDetails?.isEditEnable && formDetails?.requestLinkDetails?.isLinkGreyedOut) {
+		if (formDetails?.isEditEnable && !formDetails?.requestLinkDetails?.isLinkGreyedOut) {
 			return true;
 		} else {
 			return false;
 		}
 	};
-
+	const handlePopperScroll = (event: any, elementId: any) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
 	return (
 		<>
 			{formDetails?.goalId ? (
@@ -108,7 +115,14 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 							</Box>
 						}
 					>
-						<Box className='kr-linking-name' onClick={handleClick}>
+						<Box
+							className='kr-linking-name'
+							onClick={(e) => {
+								handleClick(e);
+								handlePopperScroll(e, 'krLinkPopup');
+							}}
+							id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
+						>
 							<LinkIcon />
 							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription || ''}</Typography>
 						</Box>
@@ -125,7 +139,11 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 					icon={<LinkKrIcon />}
 					title={t('linkKR')}
 					disabled={isCreateTask ? false : !checkIsDisable()}
-					handleClick={handleClick}
+					handleClick={(e) => {
+						handleClick(e);
+						handlePopperScroll(e, 'krLinkPopup');
+					}}
+					id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
 				/>
 			)}
 
@@ -139,6 +157,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 						enabled: false,
 					},
 				}}
+				id={'krLinkPopup'}
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>

@@ -40,6 +40,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		handleRemoveAssignee,
 		defaultRecentUserList,
 		isCreateTask = false,
+		uniqueId,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -80,6 +81,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				<Box className='due-timeline-area'>
 					<ReactDateRangePicker
 						type={'GlobalTask'}
+						{...props}
 						calendarTitle={t('dueDateCalenderTitle')}
 						startDateValue={formDetails?.taskDueDate ? new Date(formDetails?.taskDueDate) : null}
 						selectedCycleDetails={curCycleData || {}}

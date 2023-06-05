@@ -92,6 +92,7 @@ export default function ReactDateRangePicker(props) {
 		isTooltip = false,
 		customClassName,
 		isCreateTaskDetails,
+		uniqueId,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -294,6 +295,14 @@ export default function ReactDateRangePicker(props) {
 		setOpenCalender(false);
 		setCalenderAnchorEl(null);
 	};
+	const handlePopperScroll = (event, elementId) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
 	return (
 		<>
 			{type === 'EditSOTimeFrame' && (
@@ -325,26 +334,29 @@ export default function ReactDateRangePicker(props) {
 								className='btn-link-type1'
 								text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
 								icon={<DueDateIcon />}
-								title={t('dueOn')}
-								handleClick={(e) => {
-									handleCalenderToggle(e);
-								}}
-							/>
-							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
-							{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
-								<Tooltip
-									arrow={true}
-									title={
+								title={
+									!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
 										<>
 											Overdue <br /> ({isCreateTaskDetails?.overDueText})
 										</>
-									}
-									classes={{ popper: `tooltip-alert ` }}
-								>
-									<Typography className={`alert-due-on`}>
-										<AlertInfoIcon />
-									</Typography>
-								</Tooltip>
+									) : (
+										t('dueOn')
+									)
+								}
+								tooltipClassName={
+									!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? 'tooltip-alert' : ''
+								}
+								handleClick={(e) => {
+									handleCalenderToggle(e);
+									handlePopperScroll(e, 'taskCalenderPopup');
+								}}
+								id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
+							/>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
+							{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
+								<Typography className={`alert-due-on`}>
+									<AlertInfoIcon />
+								</Typography>
 							)}
 						</Box>
 					) : (
@@ -354,7 +366,9 @@ export default function ReactDateRangePicker(props) {
 							title={t('dueOn')}
 							handleClick={(e) => {
 								handleCalenderToggle(e);
+								handlePopperScroll(e, 'taskCalenderPopup');
 							}}
+							id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
 						/>
 					)}
 				</>
@@ -594,6 +608,7 @@ export default function ReactDateRangePicker(props) {
 							enabled: false,
 						},
 					}}
+					id={'taskCalenderPopup'}
 				>
 					<Paper>
 						<ClickAwayListener onClickAway={handleClose}>
