@@ -8,7 +8,7 @@ import { CancelIcon } from '../../config/svg/Action';
 import { Enums } from '../../config/enums';
 
 export const TaskPriorityPopper: React.FC<any> = (props: any) => {
-	const { handlePriorityChange, formDetails } = props;
+	const { handlePriorityChange, formDetails, uniqueId } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
@@ -73,7 +73,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 					className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
 					icon={getPriorityIcon(formDetails?.priority)}
 					title={`${getPriorityName(formDetails?.priority)} Priority`}
-					id={'priority-btn'}
+					id={uniqueId ? `${uniqueId}_priority_btn` : 'priority_btn'}
 					handleClick={(e: any) => {
 						handleClick(e);
 						handlePopperScroll(e, 'priorityPopup');
@@ -85,7 +85,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 						className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
 						icon={getPriorityIcon(formDetails?.priority)}
 						title={`${getPriorityName(formDetails?.priority)} Priority`}
-						id={'priority-btn'}
+						id={uniqueId ? `${uniqueId}_'priority_btn'` : 'priority_btn'}
 						handleClick={(e: any) => {
 							handleClick(e);
 							handlePopperScroll(e, 'priorityPopup');
@@ -126,6 +126,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 									}}
 									text={getPriorityName(Enums.THREE)}
 									icon={getPriorityIcon(Enums.THREE)}
+									id={`btn_${getPriorityName(Enums.THREE)}`}
 								/>
 								<OKRButton
 									className={`${getPriorityActive(Enums.TWO)} ${getPriorityClass(Enums.TWO)}`}
@@ -135,6 +136,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 									}}
 									text={getPriorityName(Enums.TWO)}
 									icon={getPriorityIcon(Enums.TWO)}
+									id={`btn_${getPriorityName(Enums.TWO)}`}
 								/>
 								<OKRButton
 									className={`${getPriorityActive(Enums.ONE)} ${getPriorityClass(Enums.ONE)}`}
@@ -144,6 +146,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 									}}
 									text={getPriorityName(Enums.ONE)}
 									icon={getPriorityIcon(Enums.ONE)}
+									id={`btn_${getPriorityName(Enums.ONE)}`}
 								/>
 							</Box>
 						</Box>

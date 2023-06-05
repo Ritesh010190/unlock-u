@@ -199,6 +199,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 										handleKRLink={(e: any, selectedKR: any, task: any) => handleKRLinkOnEdit(e, selectedKR, task)}
 										handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 										isCreateTask={false}
+										uniqueId={`global_task_item_${index + 1}`}
 									/>
 								) : null}
 							</Box>

@@ -92,6 +92,7 @@ export default function ReactDateRangePicker(props) {
 		isTooltip = false,
 		customClassName,
 		isCreateTaskDetails,
+		uniqueId,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -349,6 +350,7 @@ export default function ReactDateRangePicker(props) {
 									handleCalenderToggle(e);
 									handlePopperScroll(e, 'taskCalenderPopup');
 								}}
+								id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
 							/>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
 							{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
@@ -366,6 +368,7 @@ export default function ReactDateRangePicker(props) {
 								handleCalenderToggle(e);
 								handlePopperScroll(e, 'taskCalenderPopup');
 							}}
+							id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
 						/>
 					)}
 				</>
