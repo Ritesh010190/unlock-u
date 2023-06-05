@@ -32,9 +32,10 @@ export const AddText: React.FC<any> = (props) => {
 		uploadCase,
 		isAdded,
 		isTaskEdited,
-		setShowDialog,
 		setIsTaskEdited,
 		handleEnterClick,
+		setUnsavedCfrProps,
+		taskEditor,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -72,7 +73,10 @@ export const AddText: React.FC<any> = (props) => {
 						value={editorText}
 						fullWidth
 						placeholder={placeholderText}
-						onChange={(e) => setEditorText(e.target.value)}
+						onChange={(e) => {
+							setEditorText(e.target.value);
+							//setIsTaskEdited(true);
+						}}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>
@@ -82,7 +86,9 @@ export const AddText: React.FC<any> = (props) => {
 						}}
 						onClick={(e) => {
 							if (isAdded === true && isTaskEdited === true) {
-								setShowDialog(true);
+								e.preventDefault();
+								e.stopPropagation();
+								setUnsavedCfrProps({ open: true, event: {...e}, source: '' });
 								let customBtn = document.getElementById('cfr-add-field');
 								customBtn?.blur();
 							} else {
@@ -134,7 +140,7 @@ export const AddText: React.FC<any> = (props) => {
 								}}
 								value={editorText}
 								setImageList={setImageList}
-								uploadType={"1"}
+								uploadType={'1'}
 								imageList={imageList}
 								uploadCase={uploadCase}
 								uploadImage={true}
