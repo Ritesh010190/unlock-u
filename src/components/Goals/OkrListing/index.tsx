@@ -658,7 +658,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.getDashboardProgress(data, true);
 					props.updateDashboardProgress(false);
 					props.fetchOkr();
-					showApiMsgs(t('dashboardUpdated'), 'success');
+					//showApiMsgs(t('dashboardUpdated'), 'success');
 				} else {
 					props.isAnyDrawerOpened({
 						...props.appDrawerInfo,

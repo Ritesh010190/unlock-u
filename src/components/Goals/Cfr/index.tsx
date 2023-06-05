@@ -13,8 +13,18 @@ import { useEffect } from 'react';
 import { removeLocalStorageItem } from '../../../services/StorageService';
 
 export const Cfr: React.FC<any> = (props) => {
-	const { okr, kr, type, selectTab, isCfrUpdated, setIsTaskModified, setShowDialog, showDialog, openCFR, setOpenCFR } =
-		props;
+	const {
+		okr,
+		kr,
+		type,
+		selectTab,
+		isCfrUpdated,
+		setIsTaskModified,
+		openCFR,
+		setOpenCFR,
+		setUnsavedCfrProps,
+		unsavedCfrProps,
+	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
 	const [loader, setLoader] = React.useState<boolean>(false);
@@ -26,6 +36,7 @@ export const Cfr: React.FC<any> = (props) => {
 	const [conversationCount, setConversationCount] = React.useState<Number>(0);
 	const [isTaskEdited, setIsTaskEdited] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const [hideBox, setHideBox] = React.useState<boolean>(false);
 
 	useEffect(() => {
 		setIsTaskModified(isTaskEdited);
@@ -33,7 +44,9 @@ export const Cfr: React.FC<any> = (props) => {
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (isTaskEdited) {
-			setShowDialog(true);
+			event.preventDefault();
+			event.stopPropagation();
+			setUnsavedCfrProps({ open: true, event: { ...event }, source: '' });
 		} else {
 			setTabSelected(newValue);
 			if (newValue !== 0) {
@@ -93,15 +106,26 @@ export const Cfr: React.FC<any> = (props) => {
 		}
 	}, [tabSelected]);
 
-	const handleCloseModal = (event: any, type: number) => {
+	const handleCloseModal = async (ev: any, type: number) => {
 		if (type === 1) {
-			setOpenCFR(false);
-			setShowDialog(false);
+			await setIsTaskEdited(false);
+			triggerClickEvent();
 		} else {
-			setShowDialog(false);
+			setUnsavedCfrProps({ open: false, event: null, source: '' });
 		}
 	};
-
+	const triggerClickEvent = () => {
+		setHideBox(true);
+		if (unsavedCfrProps.event) {
+			const { target } = unsavedCfrProps.event;
+			const clonedNativeEvent = document.createEvent('HTMLEvents');
+			clonedNativeEvent.initEvent('click', true, false);
+			target.dispatchEvent(clonedNativeEvent);
+		} else if(unsavedCfrProps.source === 'close'){
+			setOpenCFR(false);
+		}
+		setUnsavedCfrProps({ open: false, event: null, source: '' });
+	};
 	return (
 		<>
 			<Box className='drawer-inner-content '>
@@ -133,7 +157,9 @@ export const Cfr: React.FC<any> = (props) => {
 								setConversationCount={setConversationCount}
 								isTaskEdited={isTaskEdited}
 								setIsTaskEdited={setIsTaskEdited}
-								setShowDialog={setShowDialog}
+								setUnsavedCfrProps={setUnsavedCfrProps}
+								setHideBox={setHideBox}
+								hideBox={hideBox}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>
@@ -150,7 +176,7 @@ export const Cfr: React.FC<any> = (props) => {
 								showApiMsgs={showApiMsgs}
 								isTaskEdited={isTaskEdited}
 								setIsTaskEdited={setIsTaskEdited}
-								setShowDialog={setShowDialog}
+								setUnsavedCfrProps={setUnsavedCfrProps}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={3}>
@@ -162,14 +188,18 @@ export const Cfr: React.FC<any> = (props) => {
 								setNotesCount={setNotesCount}
 								isTaskEdited={isTaskEdited}
 								setIsTaskEdited={setIsTaskEdited}
-								setShowDialog={setShowDialog}
+								setUnsavedCfrProps={setUnsavedCfrProps}
 							/>
 						</CfrTabPanel>
 					</Box>
 				</Box>
 			</Box>
-			{showDialog && (
-				<AlertDialog message={t('taskUnsavedChanges')} handleCloseModal={handleCloseModal} modalOpen={showDialog} />
+			{unsavedCfrProps.open && (
+				<AlertDialog
+					message={t('taskUnsavedChanges')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={unsavedCfrProps.open}
+				/>
 			)}
 		</>
 	);

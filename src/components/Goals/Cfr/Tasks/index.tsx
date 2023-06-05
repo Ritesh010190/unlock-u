@@ -30,8 +30,8 @@ export const Tasks: React.FC<any> = (props) => {
 		taskCount,
 		setIsTaskEdited,
 		isTaskEdited,
-		setShowDialog,
 		isPastCycle,
+		setUnsavedCfrProps,
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
@@ -42,13 +42,13 @@ export const Tasks: React.FC<any> = (props) => {
 
 	React.useEffect(() => {
 		if (isTaskEdited) {
-			setShowDialog(true);
+			setUnsavedCfrProps({ open: true, event: null, source: '' });
 			setTaskText('');
 		}
 	}, [taskText]);
 
 	const handleListClick = (e: any) => {
-		setShowDialog(true);
+		setUnsavedCfrProps({ open: true, event: null, source: '' });
 	};
 
 	React.useEffect(() => {
@@ -304,6 +304,7 @@ export const Tasks: React.FC<any> = (props) => {
 							maxLength={150}
 							isAdded={true}
 							handleEnterClick={handleEnterClick}
+							setUnsavedCfrProps={setUnsavedCfrProps}
 						/>
 						<Box className='task-help-text'>
 							<Typography className='helper-text'>
