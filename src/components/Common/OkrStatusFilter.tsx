@@ -329,6 +329,17 @@ export const OkrStatusFilter: React.FC<any> = (props) => {
 				anchorEl={anchorEl}
 				id='filtersPopper'
 				placement={dashboardListing ? 'bottom-end' : 'bottom-start'}
+				modifiers={{
+					preventOverflow: {
+						enabled: false,
+
+						boundariesElement: window,
+					},
+
+					flip: {
+						enabled: false, // true by default
+					},
+				}}
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
