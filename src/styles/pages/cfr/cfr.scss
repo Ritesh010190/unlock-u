@@ -29,12 +29,42 @@
 }
 /**cfr head css start here**/
 .cfr-head {
-	padding: 1.5em 5em 0;
+	padding: 18px 60px 0;
+	position: relative;
+	margin-bottom: 40px;
+	&::after {
+		content: '';
+		position: absolute;
+		left: 0px;
+		bottom: 0px;
+		height: 1.4px;
+		background: rgba($color-primary2, 0.2);
+		opacity: 0.5;
+		width: 100%;
+	}
 	.okr-drawer-tabs {
 		.MuiTabs-flexContainer {
 			.drawer-conversation-tab {
 				margin-right: 2.5em;
 			}
+		}
+	}
+	.okr-name {
+		border: 0px;
+		padding-bottom: 0;
+		margin-bottom: 12px;
+	}
+	.title-name {
+		margin-top: 20px;
+		@include flex;
+		@include align-items(flex-start);
+		svg {
+			width: 20px;
+			min-width: 20px;
+			height: 20px;
+			min-height: 20px;
+			margin-right: 15px;
+			margin-top: 2px;
 		}
 	}
 }
@@ -49,7 +79,7 @@
 }
 
 .cfr-tab-inner-head {
-	padding: 0 5em 1.125em;
+	padding: 0 60px 1.125em;
 	@include box-shadow(0px 2px 5px -2px rgba($color-primary2, 0.1));
 
 	.count-head {
@@ -66,40 +96,62 @@
 	width: 100%;
 	&.editor-visible {
 		margin-bottom: 2.5em;
+		.ck.ck-editor__main > .ck-content {
+			@include border-radius(0px 0px 0px 6px !important);
+		}
 	}
 	.MuiInputBase-root {
-		padding: 0em 1em;
-		border: 1.4px solid rgba($color-input-field, 0.5);
-		height: auto;
-		@include border-radius(6px);
-		@include transition(0.25s);
-		&:before,
-		&:after {
-			display: none;
+		@include align-items(flex-start);
+		.MuiInput-input {
+			padding-right: 10px;
+			overflow-y: overlay;
 		}
-		.MuiInputBase-input {
-			padding-top: 10px;
-			padding-bottom: 10px;
-			font-weight: $font-weight-regular;
-			font-size: $font-size-h5;
-			line-height: $line-height5;
-			color: $color-primary2;
-			padding-left: 3px;
-		}
-		&.MuiInputBase-adornedStart {
-			padding-left: 5px;
-			.MuiInputAdornment-positionStart {
-				margin-right: 0;
-				svg {
-					width: 10px;
-					height: 10px;
-					path {
-						fill: $color-primary1;
-						stroke: $color-primary1;
-					}
+		.MuiInputAdornment-root {
+			margin-top: 0.69em;
+			svg {
+				width: 12px !important;
+				height: 12px !important;
+				path {
+					fill: $color-primary1;
+					stroke: $color-primary1;
+					stroke-width: 1;
 				}
 			}
 		}
+	}
+	.MuiInputBase-root {
+		// padding: 0em 1em;
+		// border: 1.4px solid rgba($color-input-field, 0.5);
+		// height: auto;
+		// @include border-radius(6px);
+		// @include transition(0.25s);
+		// &:before,
+		// &:after {
+		// 	display: none;
+		// }
+		// .MuiInputBase-input {
+		// 	padding-top: 10px;
+		// 	padding-bottom: 10px;
+		// 	font-weight: $font-weight-regular;
+		// 	font-size: $font-size-h5;
+		// 	line-height: $line-height5;
+		// 	color: $color-primary2;
+		// 	padding-left: 3px;
+		// }
+		// &.MuiInputBase-adornedStart {
+		// 	//padding-left: 5px;
+		// 	.MuiInputAdornment-positionStart {
+		// 		//margin-right: 0;
+		// 		svg {
+		// 			//width: 10px;
+		// 			//height: 10px;
+		// 			path {
+		// 				fill: $color-primary1;
+		// 				stroke: $color-primary1;
+		// 			}
+		// 		}
+		// 	}
+		// }
 		#comment-text-field {
 			font-size: $font-size-h5;
 			line-height: $line-height2;
@@ -126,37 +178,38 @@
 			min-width: auto;
 			border-radius: 0px 0px 4px 4px;
 			vertical-align: top;
-			svg {
-				width: 0.875em;
-				height: 0.875em;
-				path {
-					fill: $color-white;
-				}
-			}
+			// svg {
+			// 	width: 0.875em;
+			// 	height: 0.875em;
+			// 	path {
+			// 		fill: $color-white;
+			// 	}
+			// }
 			&.add-cfr-cancel {
-				margin-right: 2px;
-				color: rgba($color-input-field, 0.5);
-				svg {
-					path {
-						fill: rgba($color-input-field, 0.5);
-						stroke: rgba($color-input-field, 0.5);
-					}
-				}
-				&:hover {
-					background-color: transparent;
-					svg {
-						path {
-							fill: $color-primary2;
-							stroke: $color-primary2;
-						}
-					}
-				}
+				// margin-right: 2px;
+				// color: rgba($color-input-field, 0.5);
+				// svg {
+				// 	path {
+				// 		fill: rgba($color-input-field, 0.5);
+				// 		stroke: rgba($color-input-field, 0.5);
+				// 	}
+				// }
+				// &:hover {
+				// 	background-color: transparent;
+				// 	svg {
+				// 		path {
+				// 			fill: $color-primary2;
+				// 			stroke: $color-primary2;
+				// 		}
+				// 	}
+				// }
 			}
 			&.add-cfr-save {
 				//border-radius: 0px 4px 4px 4px;
-				background: $color-primary1;
+				// background: $color-primary1;
 				&.btn-disabled {
-					background: rgba($color-input-field, 0.5);
+					//background: rgba($color-input-field, 0.5);
+					opacity: 0.5;
 					cursor: default;
 				}
 			}
@@ -196,17 +249,17 @@
 }
 /**okr drawer inner tabs css start here**/
 .okr-drawer-tabs {
-	min-height: auto !important;
-	margin-bottom: 1.75em;
+	min-height: 40px !important;
+	margin-bottom: 0;
 	.MuiTab-root {
 		min-width: auto;
 		min-height: 22px;
 		opacity: 1;
 		font-size: $font-size-base;
-		font-weight: normal;
+		font-weight: $font-weight-bold;
 		color: $color-primary2;
-		padding: 0;
-		margin-right: 2.5em;
+		padding: 8px 0 15px;
+		margin-right: 20px;
 		.MuiTab-wrapper {
 			@include flex;
 			@include align-items(center);
@@ -224,6 +277,9 @@
 			}
 			.dot-bubble {
 				margin: 0 0.3125em 0 0;
+				.MuiBadge-anchorOriginTopRightRectangle {
+					top: 7px;
+				}
 			}
 		}
 		svg {
@@ -248,7 +304,7 @@
 		}
 	}
 	.MuiTabs-indicator {
-		display: none;
+		background-color: $color-primary1;
 	}
 }
 .tabs-panel-content {
@@ -261,7 +317,7 @@
 		}
 	}
 	.tab-panel-inner {
-		padding: 2em 5em;
+		padding: 2em 60px;
 		&.no-record-available {
 			@include flex;
 			@include align-items(center);
@@ -719,8 +775,12 @@
 					@include flex;
 					@include justify-content(flex-end);
 				}
+				.editor-pane {
+					width: 100%;
+				}
 				.ck-editor-box {
-					width: 611px;
+					//	width: 648px;
+					width: 100%;
 				}
 				&.highlight {
 					.cfr-reply-list-content {

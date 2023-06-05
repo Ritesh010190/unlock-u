@@ -324,7 +324,7 @@ export const OkrStatusFilter: React.FC<any> = (props) => {
 				)}
 			</Box>
 			<Popper
-				className={`okr-filter alignmentmap-filter-list ${dashboardListing ? 'dashboard-filter-list' : ''}`}
+				className={`okr-filter alignmentmap-filter-list ${dashboardListing ? 'dashboard-filter-list sdsdsd' : ''}`}
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'
