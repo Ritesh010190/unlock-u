@@ -45,17 +45,10 @@ import { TeamIcon } from '../../config/svg/CommonSvg';
 import { LeaderIcon } from '../../config/svg/formElementIcons';
 
 export const Recognize = (props: any) => {
-	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
 	const { isRecognizeRefreshValue } = useSelector((state: any) => state.signalRReducer);
-	const moment = extendMoment(Moment);
-
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const currentDate = new Date();
-	const startDateValue = new Date();
-	startDateValue.setMonth(startDateValue.getMonth() - 3);
 	const userDetail = getUserDetails();
-	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [pageIndex, setPageIndex] = useState(1);
@@ -65,15 +58,17 @@ export const Recognize = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [searchedType, setSearchedType] = useState<Number>(0);
 	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
+	const { recognizePostResponse } = useSelector((state: any) => state.recognizeReducer);
+
 	useEffect(() => {
 		dispatch(getRecognizationBadges(`empId=${userDetail.employeeId}`));
 	}, []);
 
 	useEffect(() => {
-		if (selectedDateRange) {
+		if (!recognizePostResponse) {
 			getAllOrgRecognize();
 		}
-	}, [selectedDateRange]);
+	}, []);
 
 	useEffect(() => {
 		if (isRecognizeRefreshValue) {
@@ -86,9 +81,6 @@ export const Recognize = (props: any) => {
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
-	const resetCalendarDate = () => {
-		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
-	};
 
 	const getAllOrgRecognize = (
 		pageIndex = 1,
@@ -99,9 +91,6 @@ export const Recognize = (props: any) => {
 		searchType = 1
 	) => {
 		setCommentRecognizationId(0);
-		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
-		const endDate = selectedDateRange?.end?._d || new Date();
-
 		//notification highlight
 		let recognitionId: any = 0;
 		let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
@@ -126,8 +115,6 @@ export const Recognize = (props: any) => {
 					? selectedUser?.employeeId
 					: 0,
 				recognitionId: recognitionId,
-				startDate: formatFeedbackDate(startDate),
-				endDate: formatFeedbackDate(endDate),
 				isMyPost: isMyPost,
 				pageIndex: pageIndex,
 				pageSize: pageSize,
@@ -188,40 +175,7 @@ export const Recognize = (props: any) => {
 								setSelectedUser={onSelectedUser}
 							/>
 						</Box>
-						<Box className='range-selector-calender'>
-							<ReactDateRangePicker
-								type={'ContributorList'}
-								selectedCycleDetails={userSelectedCycle || {}}
-								startDateValue={startDateValue || new Date()}
-								endDateValue={currentDate || new Date()}
-								minimumDate={
-									userDetail && userDetail?.organisationCreatedOnDate
-										? new Date(userDetail?.organisationCreatedOnDate)
-										: startDateValue
-										? new Date(startDateValue)
-										: new Date()
-								}
-								maximumDate={currentDate ? new Date(currentDate) : new Date()}
-								handleDateSelection={(range: any) => {
-									range && setSelectedDateRange(range);
-								}}
-								isDateRangeTextFieldVisible={true}
-								isOnlyDueDateVisible={false}
-								allCycleDetails={[]}
-								isCycleVisible={false}
-								isEndOfMonthVisible={false}
-								numberOfCalendars={Enums.TWO}
-								selectionType={'range'}
-								selectedDateRange={selectedDateRange}
-								setSelectedDateRange={setSelectedDateRange}
-							/>
-						</Box>
-						<OKRButton
-							className='btn-circle-blue reset-btn'
-							icon={<ResetIcon />}
-							title={'Reset Dates'}
-							handleClick={resetCalendarDate}
-						/>
+						<Box className='range-selector-calender'></Box>
 						<Header {...props} fromTab={true} isRecognize={true} />
 					</Box>
 				</Box>
@@ -323,8 +277,6 @@ export const Recognize = (props: any) => {
 						</Box>
 						<Box className='recog-post-right'>
 							<FameBadgesWall
-								selectedDateRange={selectedDateRange}
-								startDateValue={startDateValue}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
 								selectedUserDetail={selectedUser}
 								setLoader={setLoader}
@@ -332,8 +284,6 @@ export const Recognize = (props: any) => {
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
 								selectedUserDetail={selectedUser}
-								selectedDateRange={selectedDateRange}
-								startDateValue={startDateValue}
 							/>
 						</Box>
 					</Box>
