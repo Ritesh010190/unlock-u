@@ -28,7 +28,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const defaultTaskListRequest = {
 		isMyTask: true,
 		isCompleted: false,
-		pageSize: Enums.MAX_USER_SIZE, // THIS FOR TESTING, THIS will be 10 Enums.TEN
+		pageSize: Enums.TEN, // THIS FOR TESTING, THIS will be 10 Enums.TEN
 		pageIndex: Enums.ONE,
 		order: '',
 		sortingText: '',
@@ -66,6 +66,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [loader, setLoader] = useState(false);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
 	const [pageIndexVal, setPageIndex] = useState<number>(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
@@ -73,6 +74,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
+	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -89,9 +91,12 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
 				const { pagingInfo, entity } = globalTaskListResponse || {};
 				const { totalPages, pageIndex } = pagingInfo || {};
-				const { completedCount, toDoCount, taskListings } = entity || {};
+				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 				setCompletedTaskCount(completedCount || Enums.ZERO);
 				setToDoTaskCount(toDoCount || Enums.ZERO);
+				if (taskGroupByResponses && taskGroupByResponses.length) {
+					setTaskGroupByList(taskGroupByResponses);
+				}
 
 				const updatedTaskListings =
 					taskListings && taskListings.length
@@ -209,6 +214,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// 	fetchGlobalTask(pageIndexVal);
 		// }
 	};
+	const getMyTaskDetails = () => {
+		if (tabSelected === Enums.ONE) {
+			return true;
+		} else if (tabSelected === Enums.TWO) {
+			return true;
+		}
+	};
 
 	const getRecentAssigneeList = async (requestParam: any) => {
 		try {
@@ -227,7 +239,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const fetchGlobalTask = async (pageIndex: number) => {
 		setLoader(true);
 		setPageIndex(pageIndex + 1);
-		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1 };
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
@@ -239,7 +251,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		const { checked } = e?.target;
 		setLoader(true);
 		setPageIndex(1);
-		const data = { ...defaultTaskListRequest, pageIndex: 1, isCompleted: checked };
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
+		const data = { ...defaultTaskListRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, isCompleted: checked, taskGroupByType: Enums.ZERO, sortingText: '' });
@@ -247,7 +260,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const handleGroupByFilterClick = (taskGroupByType: number) => {
 		setLoader(true);
 		setPageIndex(1);
-		const data = { ...defaultTaskListRequest, pageIndex: 1, taskGroupByType };
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
+		const data = { ...defaultTaskListRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -255,10 +269,24 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const handleSortingFilterClick = (sortingText: any) => {
 		setLoader(true);
 		setPageIndex(1);
-		const data = { ...defaultTaskListRequest, pageIndex: 1, sortingText };
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
+		const data = { ...defaultTaskListRequest, pageIndex: 1, sortingText, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, sortingText });
+	};
+	const handleCollapseTask = (e: any, taskGroupById: any) => {
+		setOpenGroupByTask({
+			taskExpand: taskGroupById === openGroupByTask?.taskGroupById ? !openGroupByTask?.taskExpand : true,
+			taskGroupById: taskGroupById,
+		});
+		if (taskGroupById !== openGroupByTask?.taskGroupById) {
+			setLoader(true);
+			setPageIndex(1);
+			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
+			setGlobalTaskRequest(data);
+			dispatch(getAllGlobalTask(data, false));
+		}
 	};
 	// filterDetails?.taskGroupByType === Enums.ZERO
 
@@ -527,6 +555,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 							handleKRLinkOnEdit={handleKRLinkOnEdit}
 							handleRemoveKROnEdit={handleRemoveKROnEdit}
+							taskGroupByList={taskGroupByList}
+							handleCollapseTask={handleCollapseTask}
+							openGroupByTask={openGroupByTask}
 						/>
 					</div>
 				</TaskTabPanel>
@@ -577,6 +608,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 							handleKRLinkOnEdit={handleKRLinkOnEdit}
 							handleRemoveKROnEdit={handleRemoveKROnEdit}
+							taskGroupByList={taskGroupByList}
+							handleCollapseTask={handleCollapseTask}
+							openGroupByTask={openGroupByTask}
 						/>
 					</div>
 				</TaskTabPanel>
