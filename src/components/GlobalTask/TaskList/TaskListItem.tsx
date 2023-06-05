@@ -33,7 +33,7 @@ export const TaskListItem: FC<any> = (props) => {
 		index,
 		task,
 	} = props;
-	// const { t } = useTranslation();
+	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
@@ -235,6 +235,9 @@ export const TaskListItem: FC<any> = (props) => {
 					) : (
 						<></>
 					)}
+				</Box>
+				<Box className='task-list-actions'>
+					<OKRButton className='delete-btn' icon={<DeleteIcon />} title={t('delete')} />
 				</Box>
 			</Box>
 		</Box>
