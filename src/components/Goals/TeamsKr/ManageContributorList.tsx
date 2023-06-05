@@ -198,7 +198,6 @@ export const ManageContributorList: React.FC<any> = (props) => {
 							selectedMetricDetail={selectedMetricDetail}
 							targetValue={targetValue}
 							krStartValue={krStartValue}
-							defaultIsGroupTargetValue={defaultIsGroupTargetValue}
 						/>
 					</Box>
 				}
