@@ -10,14 +10,16 @@ import { checkUnSavePopUpVisible, formatOneOnOneRequestDate, getUserDetails } fr
 import AlertDialog from '../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
 import LinearLoader from '../Common/Loader';
-import { getAllGlobalTask, getRecentAssignee } from '../../action/globalTask';
+import { getAllGlobalTask, getRecentAssignee, updateGlobalTask } from '../../action/globalTask';
 import { Enums } from '../../config/enums';
 import moment from 'moment';
 import { getKrListing } from '../../action/myGoal';
+import { useSnackbar } from 'notistack';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
 	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
 	const { krList } = useSelector((state: any) => state.okrReducer);
@@ -260,26 +262,28 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	};
 	// filterDetails?.taskGroupByType === Enums.ZERO
 
+	/**
+	 * Task Name Change action start here
+	 */
 	const handleTaskNameClick = (e: any, task: any, index: number) => {
-		const tasksCopy = allTaskList;
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		if (!task.isCompleted) {
 			tasksCopy.forEach((taskVal: any) => {
 				if (taskVal.taskId === task.taskId) {
-					tasksCopy.openEditMode = true;
-					tasksCopy.isEditMode = true;
+					taskVal.openEditMode = true;
+					taskVal.isEditMode = true;
 				} else {
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
 			});
 
-			console.log(tasksCopy);
-			// setAllTaskList([...tasksCopy]);
+			setAllTaskList([...tasksCopy]);
 			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 		}
 	};
 	const handleTaskChange = (e: any, index: any, allTasks: any) => {
-		const tasksCopy = [...allTasks];
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 
 		// setIsUnsavedTask(true);
 		// setModalPropsAlert({
@@ -296,12 +300,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				task.disabled = true;
 			}
 		});
+
+		setAllTaskList([...tasksCopy]);
 		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
-			handleTaskUpdate(task, false);
+			handleTaskUpdate(task, false, index);
 		} else if (e.keyCode === 27) {
 			handleEditTaskClose(e, index, task);
 		}
@@ -317,26 +323,63 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// });
 
 		// const { tasksDetails } = formDetails || [];
-		const tasksCopy = [...allTaskList];
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		tasksCopy[index].taskName = task?.history || '';
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
 		tasksCopy.forEach((task: any) => {
 			task.disabled = false;
 		});
+		setAllTaskList([...tasksCopy]);
 		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
-	const handleTaskUpdate = (taskDetail: any, isTaskDueDateChange: boolean) => {
+	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
-			const tasksCopy = [...allTaskList];
-			const requestParams = {
+			setLoader(true);
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			const requestPayload = {
 				goalId: taskDetail?.goalId || Enums.ZERO,
+				goalTypeId: taskDetail?.goalId ? Enums.TWO : Enums.ZERO,
 				taskId: taskDetail?.taskId || 0,
 				taskName: taskDetail?.taskName.trim(),
-				taskType: taskDetail?.taskType || Enums.FOUR,
+				taskType: taskDetail?.taskTypeId || Enums.FOUR,
 				dueDate: taskDetail?.dueDate ? formatOneOnOneRequestDate(taskDetail?.dueDate) : null,
+				priority: taskDetail?.priorityId || Enums.ONE,
+				assignedTo: taskDetail?.assignedTo?.employeeId || Enums.ZERO,
+				isCompleted: false,
 			};
-			console.log(tasksCopy, requestParams);
+			tasksCopy[index].isEditMode = false;
+			tasksCopy[index].openEditMode = false;
+			tasksCopy.forEach((task: any) => {
+				task.disabled = false;
+			});
+			setAllTaskList([...tasksCopy]);
+
+			const response: any = await dispatch(updateGlobalTask(requestPayload));
+			setLoader(false);
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data || {};
+				if (entity) {
+					// if (allTaskList && allTaskList.length) {
+					// 	setAllTaskList([entity, ...allTaskList]);
+					// } else {
+					// 	setAllTaskList([entity]);
+					// }
+					const data = { ...globalTaskRequest };
+					dispatch(getAllGlobalTask(data, false));
+				}
+			} else {
+				const responseAPI = response?.data?.messageList || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+				enqueueSnackbar(messages, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				return false;
+			}
+			// setAllTaskList([...tasksCopy]);
+
 			// setIsUnsavedTask(false);
 			// addUpdateTask(requestParams, true, isTaskDueDateChange);
 			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
@@ -345,6 +388,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			console.log('handleTaskUpdate ===> ', taskDetail);
 		}
 	};
+	/**
+	 * Task Name Change action end here
+	 */
 
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
