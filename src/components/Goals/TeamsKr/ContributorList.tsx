@@ -241,9 +241,6 @@ export const ContributorList: React.FC<any> = (props) => {
 	};
 	const handleGroupTargetClick = (e: any) => {
 		const { name, checked } = e?.target || {};
-		// if (defaultIsGroupTargetValue === checked) {
-		// 	changeGroupTargetDetail(name, checked);
-		// } else
 		if (keyAttribute?.goalKeyId) {
 			setGroupTargetChangeProps({ open: true, message: t('groupTargetChangeMessage'), details: { name, checked } });
 		} else {

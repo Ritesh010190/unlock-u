@@ -59,7 +59,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 		targetValue,
 		krStartValue,
 		updateGroupTargetValue,
-		defaultIsGroupTargetValue,
 	} = props;
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [filteredConList, setFilteredConList] = useState<any[]>([]);
@@ -138,15 +137,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 	};
 	const handleGroupTargetClick = (e: any) => {
 		const { name, checked } = e?.target || {};
-		// if (defaultIsGroupTargetValue === checked) {
-		// 	changeGroupTargetDetail(name, checked);
-		// } else
 		if (keyAttribute?.goalKeyId) {
 			setGroupTargetChangeProps({ open: true, message: t('groupTargetChangeMessage'), details: { name, checked } });
 		} else {
 			changeGroupTargetDetail(name, checked);
 		}
-		// setGroupTargetChangeProps({ open: true, message: t('groupTargetChangeMessage'), details: { name, checked } });
 	};
 	const handleCloseGroupTargetModal = (event: any, type: number) => {
 		event.preventDefault();
