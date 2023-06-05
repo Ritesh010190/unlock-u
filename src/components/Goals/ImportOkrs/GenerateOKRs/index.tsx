@@ -33,7 +33,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	const [objectiveToObjectiveIdMapping, setObjectiveToObjectiveIdMapping] = useState<any>({});
 	const [krIdMapping, setKrIdMappingMapping] = useState<any>({});
 	const [recommendationId, setRecommendationId] = useState<number>(0);
-
+	const [toggleDisabled, setToggleDisabled] = useState<boolean>(false);
 
 	useEffect(() => {
 		loadSearchCriteria();
@@ -111,17 +111,21 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			objectiveCycleId: props.userSelectedCycle.organisationCycleId,
 			year: props.userSelectedCycle.year,
 		};
+		setToggleDisabled(true);
 		const response: any = await dispatch(aiAddObjective(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setObjectiveToObjectiveIdMapping({
 				...objectiveToObjectiveIdMapping,
 				[apiData.objectiveId]: response.data.entity,
 			});
+			setToggleDisabled(false);
 		} else {
 			setIsListApiPending(false);
+			setToggleDisabled(false);
 		}
 	};
 	const addKeyResult = async (apiData: any, obj: any) => {
+		setToggleDisabled(true);
 		let data: any = {
 			objectiveName: obj.objective,
 			krName: apiData.keyResult,
@@ -141,8 +145,10 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				...objectiveToObjectiveIdMapping,
 				[obj.objectiveId]: response.data.entity.goalObjectiveId,
 			});
+			setToggleDisabled(false);
 		} else {
 			setIsListApiPending(false);
+			setToggleDisabled(false);
 		}
 	};
 
@@ -235,6 +241,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 							addKeyResult={addKeyResult}
 							removeObjective={removeObjective}
 							removeKeyResult={removeKeyResult}
+							toggleDisabled={toggleDisabled}
 						/>
 					)
 				) : (
