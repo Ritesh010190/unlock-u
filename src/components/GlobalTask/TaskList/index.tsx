@@ -76,7 +76,6 @@ export const TaskList: React.FC<any> = (props: any) => {
 	/** Task  filter start */
 	const handleApplyFilterClick = (e: any) => {
 		const { days, source, filterData, priority } = filterCondition;
-		console.log('handleApplyFilterClick ===> ', days, source, filterData, priority);
 		setAppliedFilter(true);
 		setLocalFilterCondition({
 			...localFilterCondition,
