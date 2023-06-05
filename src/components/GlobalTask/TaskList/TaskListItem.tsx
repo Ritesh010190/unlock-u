@@ -14,6 +14,7 @@ import { TaskQuickLinks } from '../TaskQuickLinks';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useSelector } from 'react-redux';
+import { TaskDelegatePopper } from '../TaskDelegatePopper';
 
 export const TaskListItem: FC<any> = (props) => {
 	const {
@@ -29,6 +30,9 @@ export const TaskListItem: FC<any> = (props) => {
 		handleRemoveAssigneeOnEdit,
 		handleKRLinkOnEdit,
 		handleRemoveKROnEdit,
+		handleCompleteTaskOnEdit,
+		handleDeleteTaskOnEdit,
+		defaultRecentUserList,
 
 		index,
 		task,
@@ -90,6 +94,7 @@ export const TaskListItem: FC<any> = (props) => {
 						checked={task?.isCompleted || false}
 						// disabled={!task?.isEditEnable}
 						aria-label='Task Checkbox'
+						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
 					/>
 					<Box className='task-name'>
 						{/* <Typography
@@ -176,7 +181,7 @@ export const TaskListItem: FC<any> = (props) => {
 						handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
 						onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
 						handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
-						handleKRLink={(e: any, selectedKR: any, task: any) => handleKRLinkOnEdit(e, selectedKR, task)}
+						handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
 						handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 						isCreateTask={false}
 					/>
@@ -217,17 +222,25 @@ export const TaskListItem: FC<any> = (props) => {
 								<></>
 							)}
 							{task?.assignedTo?.employeeId && task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
-								<Box className='task-assigned-to'>
-									<Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
-										{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
-											<Avatar src={task?.assignedTo?.imagePath} />
-										) : task?.assignedTo?.firstName ? (
-											<Avatar>{getUserName(task?.assignedTo)}</Avatar>
-										) : (
-											<></>
-										)}
-									</Tooltip>
-								</Box>
+								<>
+									<Box className='task-assigned-to'>
+										<TaskDelegatePopper
+											formDetails={convertTaskDetailsForQuickLinks(task)}
+											onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
+											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+											defaultRecentUserList={defaultRecentUserList}
+										/>
+										{/* <Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
+											{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
+												<Avatar src={task?.assignedTo?.imagePath} />
+											) : task?.assignedTo?.firstName ? (
+												<Avatar>{getUserName(task?.assignedTo)}</Avatar>
+											) : (
+												<></>
+											)}
+										</Tooltip> */}
+									</Box>
+								</>
 							) : (
 								<></>
 							)}
@@ -236,6 +249,13 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
+				<OKRButton
+					handleClick={(e: any) => {
+						handleDeleteTaskOnEdit(e, task);
+					}}
+					className='delete-icon'
+					icon={<DeleteIcon />}
+				/>
 			</Box>
 		</Box>
 	);

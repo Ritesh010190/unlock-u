@@ -58,8 +58,6 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
 
-	console.log('TaskDelegatePopper ===> defaultRecentUserList ===> ', defaultRecentUserList);
-
 	return (
 		<>
 			{formDetails?.assignedTo && formDetails?.userDetails ? (
