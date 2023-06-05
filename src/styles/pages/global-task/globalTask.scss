@@ -246,6 +246,7 @@
 	}
 }
 .task-list-panel {
+	position: relative;
 	padding: 20px 0;
 	@include flex;
 	@include justify-content(space-between);
@@ -262,6 +263,9 @@
 				left: -8px;
 				top: 2px;
 			}
+		}
+		.quick-links-btn {
+			margin-left: 26px;
 		}
 	}
 	.task-list-panel-right {
@@ -311,6 +315,35 @@
 	&:last-child {
 		border: 0px;
 	}
+	.task-list-actions {
+		position: absolute;
+		right: 15px;
+		top: 20px;
+		width: 30px;
+		height: 30px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
+		opacity: 0;
+		@include transition(0.15s);
+		@include border-radius(24px);
+		.delete-btn {
+			&:hover {
+				background-color: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+	}
+	&:hover {
+		.task-list-actions {
+			opacity: 1;
+			&:hover {
+				background: $color-expanded-tiles;
+			}
+		}
+	}
 }
 .tasks-collapsible {
 	margin-top: 10px;
@@ -356,6 +389,23 @@
 					@include transform(rotate(90deg));
 				}
 			}
+		}
+	}
+}
+.task-filter-popup {
+	.task-filter-top {
+		margin: 10px 10px -15px 0;
+		@include flex;
+		@include justify-content(flex-end);
+		.apply-btn {
+			padding: 0 0.75em;
+			font-size: $font-size-subtitle2;
+			line-height: $line-height3;
+			font-weight: $font-weight-bold;
+			color: $color-white;
+			background-color: $color-primary1;
+			@include border-radius(6px);
+			text-transform: uppercase !important;
 		}
 	}
 }

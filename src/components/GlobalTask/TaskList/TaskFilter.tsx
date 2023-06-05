@@ -99,6 +99,9 @@ export const TaskFilter: React.FC<any> = (props) => {
 								<Box className={'alignmentFilterWrap'}>
 									<>
 										<Box className='okr-type-filter'>
+											<Box className='task-filter-top'>
+												<OKRButton className='apply-btn active' text={t('applyLabel')} />
+											</Box>
 											<Typography variant='body2'>{t('byDueDate')}:</Typography>
 											<List>
 												{Object.values(globalTaskDaysFilterLabels).map((value, index) => {
