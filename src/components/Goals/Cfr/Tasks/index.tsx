@@ -30,8 +30,10 @@ export const Tasks: React.FC<any> = (props) => {
 		taskCount,
 		setIsTaskEdited,
 		isTaskEdited,
-		setShowDialog,
 		isPastCycle,
+		setUnsavedCfrProps,
+		setHideBox,
+		hideBox,
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
@@ -42,13 +44,12 @@ export const Tasks: React.FC<any> = (props) => {
 
 	React.useEffect(() => {
 		if (isTaskEdited) {
-			setShowDialog(true);
 			setTaskText('');
 		}
 	}, [taskText]);
 
 	const handleListClick = (e: any) => {
-		setShowDialog(true);
+		setUnsavedCfrProps({ open: true, event: null, source: '' });
 	};
 
 	React.useEffect(() => {
@@ -56,6 +57,24 @@ export const Tasks: React.FC<any> = (props) => {
 			props.resetTasks();
 		};
 	}, []);
+
+	React.useEffect(() => {
+		if (hideBox) {
+			setHideBox(false);
+			const tasksCopy = [...allTasks];
+			let selectedIndex: number = tasksCopy.findIndex((item: any) => item.isEditMode);
+			if (selectedIndex > -1) {
+				tasksCopy[selectedIndex].taskName = tasksCopy[selectedIndex].history;
+				tasksCopy[selectedIndex].isEditMode = false;
+				tasksCopy[selectedIndex].openEditMode = false;
+				tasksCopy.map((task: any) => {
+					task.disabled = false;
+				});
+				setAllTasks(tasksCopy);
+			}
+			setIsTaskEdited(false);
+		}
+	}, [hideBox]);
 
 	React.useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
@@ -303,7 +322,9 @@ export const Tasks: React.FC<any> = (props) => {
 							setShowEditor={() => {}}
 							maxLength={150}
 							isAdded={true}
+							taskEditor={true}
 							handleEnterClick={handleEnterClick}
+							setUnsavedCfrProps={setUnsavedCfrProps}
 						/>
 						<Box className='task-help-text'>
 							<Typography className='helper-text'>

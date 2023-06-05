@@ -14,7 +14,15 @@ import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent'
 import { addConversation, UpdateConversation } from '../../../../action/cfr';
 
 export const CreateReply = (props: any) => {
-	const { replyUser, updateCount, replyPageIndex, getSourceId, setEditedConversation, setShowReplyBox } = props;
+	const {
+		replyUser,
+		updateCount,
+		replyPageIndex,
+		setIsTaskEdited,
+		getSourceId,
+		setEditedConversation,
+		setShowReplyBox,
+	} = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
@@ -83,7 +91,6 @@ export const CreateReply = (props: any) => {
 						fileName: value.fileName,
 						filePath: value.filePath,
 						storageFileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
-
 					});
 				}
 			});
@@ -141,9 +148,15 @@ export const CreateReply = (props: any) => {
 								handleEditorChange={(value: string) => {
 									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
 										//setPostText('');
+										setIsTaskEdited(false);
 									} else {
 										//setIsTaskEdited(true);
 										setPostText(value);
+										if (!props.replyData?.conversationId) {
+											setIsTaskEdited(!value ? false : true);
+										} else {
+											setIsTaskEdited(true);
+										}
 									}
 									//setEditorText(value);
 								}}
