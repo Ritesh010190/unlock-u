@@ -1588,5 +1588,6 @@
 	"noAgendaMentioned":"No Agenda Mentioned",
 	"downloadMOM":"Download MOM",
 	"deleteConversationReply": "Are you sure you want to delete the reply?",
-	"becomeContributorGroupTargetMessage":"(This is a group target, you cannot change the start and target value for this KR)"
+	"becomeContributorGroupTargetMessage":"(This is a group target, you cannot change the start and target value for this KR)",
+	"groupTargetChangeMessage": "Changing the target type (group/individual) assigned will reset the earlier targets assigned to all contributors & the progress made by them (if any) will be lost. Do you want to continue?"
 }
