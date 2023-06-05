@@ -259,6 +259,9 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 									)}
 								</Box>
 							</Box>
+							<Box className='task-list-actions'>
+								<OKRButton className='delete-btn' icon={<DeleteIcon />} title={t('delete')} />
+							</Box>
 						</Box>
 					))}
 
