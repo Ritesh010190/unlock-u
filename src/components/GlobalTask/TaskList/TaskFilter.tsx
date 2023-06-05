@@ -25,7 +25,16 @@ import { globalTaskDaysFilterLabels, globalTaskPriorityLabels, globalTaskSourceL
 
 export const TaskFilter: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { handleFilterChanged, handleCloseChip, clearFilter, appliedFilter, filterCondition, selectTaskTab } = props;
+	const {
+		handleApplyFilterClick,
+		handleFilterChanged,
+		handleCloseChip,
+		clearFilter,
+		appliedFilter,
+		filterCondition,
+		localFilterCondition,
+		selectTaskTab,
+	} = props;
 
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -57,9 +66,9 @@ export const TaskFilter: React.FC<any> = (props) => {
 			<Box className={`filter-chip `}>
 				{appliedFilter && (
 					<List>
-						{filterCondition && filterCondition.filterData.length > 0 ? (
+						{localFilterCondition && localFilterCondition.filterData.length > 0 ? (
 							<>
-								{filterCondition.filterData.slice(0, 1).map((item: any, index: any) => (
+								{localFilterCondition.filterData.slice(0, 1).map((item: any, index: any) => (
 									<ListItem key={index}>
 										<Tooltip arrow title={item.name}>
 											<Typography variant='body2'>{item.name}</Typography>
@@ -69,9 +78,9 @@ export const TaskFilter: React.FC<any> = (props) => {
 										</Button>
 									</ListItem>
 								))}
-								{filterCondition.filterData.length > 1 && (
+								{localFilterCondition.filterData.length > 1 && (
 									<ListItem className='more-filter-count'>
-										<Typography variant='body2'>+{filterCondition.filterData.length - 1}</Typography>
+										<Typography variant='body2'>+{localFilterCondition.filterData.length - 1}</Typography>
 									</ListItem>
 								)}
 
@@ -100,7 +109,14 @@ export const TaskFilter: React.FC<any> = (props) => {
 									<>
 										<Box className='okr-type-filter'>
 											<Box className='task-filter-top'>
-												<OKRButton className='apply-btn active' text={t('applyLabel')} />
+												<OKRButton
+													className='apply-btn active'
+													text={t('applyLabel')}
+													handleClick={(e: any) => {
+														handleClose(e);
+														handleApplyFilterClick(e);
+													}}
+												/>
 											</Box>
 											<Typography variant='body2'>{t('byDueDate')}:</Typography>
 											<List>
