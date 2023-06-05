@@ -59,13 +59,13 @@ export const OkrReports = `${BaseUrl}/report${apiEndpointSuffix}`;
 export const OkrTask = `${BaseUrl}/task${apiEndpointSuffix}`;
 
 /** Notes */
-export const okrNote = `${BaseUrl}/note${apiEndpointSuffix}`;
+export const okrNote = `${BaseUrl}/conversation${apiEndpointSuffix}`;
 
 /** Conversations */
 export const okrConversation = `${BaseUrl}/conversation${apiEndpointSuffix}`;
 
 /** Checkins */
-export const okrCheckins = `${BaseUrl}/checkin${apiEndpointSuffix}`;
+export const okrCheckins = `${BaseUrl}/conversation${apiEndpointSuffix}`;
 
 // Trial Env Api
 export const OkrTrialEnv = `${BaseUrl}/okrtrial${apiEndpointSuffix}`;
