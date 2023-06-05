@@ -58,7 +58,14 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 			return '';
 		}
 	};
-
+	const handlePopperScroll = (event: any, elementId: any) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
 	return (
 		<>
 			{formDetails?.priority === Enums.ONE ? (
@@ -66,7 +73,11 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 					className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
 					icon={getPriorityIcon(formDetails?.priority)}
 					title={`${getPriorityName(formDetails?.priority)} Priority`}
-					handleClick={handleClick}
+					id={'priority-btn'}
+					handleClick={(e: any) => {
+						handleClick(e);
+						handlePopperScroll(e, 'priorityPopup');
+					}}
 				/>
 			) : (
 				<Box className='selected-item selected-priority'>
@@ -74,7 +85,11 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 						className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
 						icon={getPriorityIcon(formDetails?.priority)}
 						title={`${getPriorityName(formDetails?.priority)} Priority`}
-						handleClick={handleClick}
+						id={'priority-btn'}
+						handleClick={(e: any) => {
+							handleClick(e);
+							handlePopperScroll(e, 'priorityPopup');
+						}}
 					/>
 					{/* <OKRButton
 						className='cancel-btn'
@@ -94,6 +109,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 						enabled: false,
 					},
 				}}
+				id={'priorityPopup'}
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>
