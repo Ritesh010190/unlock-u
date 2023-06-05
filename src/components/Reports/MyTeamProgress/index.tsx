@@ -1,7 +1,5 @@
 import { Box, Typography } from '@material-ui/core';
 import * as React from 'react';
-import RadialChart from '../Charts/RadialChart';
-import { Line } from '../Charts/splineChart';
 import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -332,18 +330,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						chartHight={'244'}
 						paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
 					/>
-					{/* <RadialChart
-						{...props}
-						t={t}
-						overAllProgress={overAllProgress}
-						loginUser={loginUser}
-						color1={'#6C5BFA'}
-						color2={'#8FC3F6'}
-						color3={'#FA989D'}
-						teams={teams}
-						checkedTeam={checkedTeam}
-						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
-					/> */}
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4' className='title-center'>
@@ -363,20 +349,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						xAxisText={'Weeks'}
 						yAxisText={'Engagement'}
 					/>
-					{/* <Line
-						{...props}
-						t={t}
-						dataLoaded={dataLoaded}
-						overAllProgress={overAllProgress}
-						reportsData={reportsData}
-						color1={'#6C5BFA'}
-						color2={'#8FC3F6'}
-						showLegend={true}
-						color3={'#FA989D'}
-						maxValueRecord={maxValueRecord}
-						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
-						checkedTeam={checkedTeam}
-					/> */}
 				</Box>
 			</Box>
 		</>

@@ -34,7 +34,6 @@ import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
 import { HOME, USER_VIEW } from '../../../config/app-url';
-import { AlignmentMapFilter } from '../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
@@ -46,7 +45,6 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow, BigBackArrowIcon, RightArrowIcon } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
-import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
 import { StrategicObjectives } from '../../StrategicObjectives';
 import { currentDashboardTabForSO } from '../../../action/common';
@@ -54,6 +52,7 @@ import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
+import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -659,7 +658,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.getDashboardProgress(data, true);
 					props.updateDashboardProgress(false);
 					props.fetchOkr();
-					showApiMsgs(t('dashboardUpdated'), 'success');
+					//showApiMsgs(t('dashboardUpdated'), 'success');
 				} else {
 					props.isAnyDrawerOpened({
 						...props.appDrawerInfo,
@@ -1906,7 +1905,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			return (
 				<>
 					{tabValue !== 3 && tabValue !== 4 && (
-						<AlignmentMapFilter
+						<OkrStatusFilter
 							setCardDashboard={setCardDashboard}
 							viewName={tabButtonFilter}
 							{...props}
