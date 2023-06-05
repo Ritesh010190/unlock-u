@@ -177,6 +177,8 @@ export const Cfr: React.FC<any> = (props) => {
 								isTaskEdited={isTaskEdited}
 								setIsTaskEdited={setIsTaskEdited}
 								setUnsavedCfrProps={setUnsavedCfrProps}
+								setHideBox={setHideBox}
+								hideBox={hideBox}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={3}>

@@ -35,6 +35,7 @@ export const AddText: React.FC<any> = (props) => {
 		setIsTaskEdited,
 		handleEnterClick,
 		setUnsavedCfrProps,
+		taskEditor,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -72,7 +73,10 @@ export const AddText: React.FC<any> = (props) => {
 						value={editorText}
 						fullWidth
 						placeholder={placeholderText}
-						onChange={(e) => setEditorText(e.target.value)}
+						onChange={(e) => {
+							setEditorText(e.target.value);
+							//setIsTaskEdited(true);
+						}}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>
