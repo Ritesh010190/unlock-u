@@ -178,6 +178,29 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 										</Box>
 									</Box>
 								</Box>
+								{task?.taskName ? (
+									<TaskQuickLinks
+										{...props}
+										krList={krList}
+										formDetails={convertTaskDetailsForQuickLinks(task)}
+										setFormDetails={() => {}}
+										handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
+										handleAddTaskDueDateChange={(value: any, range: any) =>
+											handleAddTaskDueDateChangeOnEdit(value, range, task)
+										}
+										curCycleData={curCycleData}
+										startDateValue={startDateValue}
+										maxDateValue={maxDateValue}
+										completeByDate={task?.dueDate ? moment(new Date(task?.dueDate)) : null}
+										setCompleteBy={() => {}}
+										handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
+										onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
+										handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+										handleKRLink={(e: any, selectedKR: any, task: any) => handleKRLinkOnEdit(e, selectedKR, task)}
+										handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
+										isCreateTask={false}
+									/>
+								) : null}
 							</Box>
 							<Box className='task-list-panel-right'>
 								<Box className='user-avatar-group'>
@@ -236,29 +259,6 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 									)}
 								</Box>
 							</Box>
-							{task?.taskName ? (
-								<TaskQuickLinks
-									{...props}
-									krList={krList}
-									formDetails={convertTaskDetailsForQuickLinks(task)}
-									setFormDetails={() => {}}
-									handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
-									handleAddTaskDueDateChange={(value: any, range: any) =>
-										handleAddTaskDueDateChangeOnEdit(value, range, task)
-									}
-									curCycleData={curCycleData}
-									startDateValue={startDateValue}
-									maxDateValue={maxDateValue}
-									completeByDate={task?.dueDate ? moment(new Date(task?.dueDate)) : null}
-									setCompleteBy={() => {}}
-									handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
-									onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
-									handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
-									handleKRLink={(e: any, selectedKR: any, task: any) => handleKRLinkOnEdit(e, selectedKR, task)}
-									handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
-									isCreateTask={false}
-								/>
-							) : null}
 						</Box>
 					))}
 

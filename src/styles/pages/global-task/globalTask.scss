@@ -246,7 +246,7 @@
 	}
 }
 .task-list-panel {
-	padding: 20px;
+	padding: 20px 0;
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);
@@ -255,11 +255,11 @@
 		.task-name-box {
 			@include flex;
 			@include justify-content(space-between);
-			padding: 8px 30px 8px 34px;
+			padding: 8px 30px 8px 26px;
 			position: relative;
 			.task-checkbox {
 				position: absolute;
-				left: 0;
+				left: -8px;
 				top: 2px;
 			}
 		}
