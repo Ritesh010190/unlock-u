@@ -49,7 +49,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
 	const convertTaskDetailsForQuickLinks = (task: any) => {
-		console.log(task);
+		// console.log(task);
 		const defaultFormDetails = {
 			taskName: task?.taskName || '',
 			priority: task?.priorityId || Enums.ONE,
@@ -85,7 +85,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 		return defaultFormDetails;
 	};
 
-	console.log('TaskListDetails ===> allTaskList ===>', allTaskList);
+	// console.log('TaskListDetails ===> allTaskList ===>', allTaskList);
 
 	return (
 		<Box className='task-list-panel-area full-rectangular-card'>
@@ -161,7 +161,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 															handleClick={(e: any) => {
 																e.preventDefault();
 																e.stopPropagation();
-																handleTaskUpdate(task, false);
+																handleTaskUpdate(task, false, index);
 															}}
 														/>
 													</Box>

@@ -61,7 +61,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 	});
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
 
-	console.log('TaskList Container ===>', completedTaskCount, toDoTaskCount, filterDetails);
+	// console.log('TaskList Container ===>', completedTaskCount, toDoTaskCount, filterDetails);
 
 	/** Task  filter start */
 	const handleFilterChanged = (e: any, id: any, type: string) => {
