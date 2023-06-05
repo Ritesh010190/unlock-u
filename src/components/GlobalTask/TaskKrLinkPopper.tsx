@@ -40,7 +40,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	}, [krList, formDetails]);
 
 	const handleClick = (event: any) => {
-		const isEditable = isCreateTask ? false : checkIsDisable();
+		const isEditable = isCreateTask ? true : checkIsDisable();
 		if (isEditable) {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpen(true);
@@ -87,7 +87,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setAllKRList(addSelectedKrAtFirst(krList));
 	};
 	const checkIsDisable = () => {
-		if (formDetails?.isEditEnable && formDetails?.requestLinkDetails?.isLinkGreyedOut) {
+		if (formDetails?.isEditEnable && !formDetails?.requestLinkDetails?.isLinkGreyedOut) {
 			return true;
 		} else {
 			return false;
