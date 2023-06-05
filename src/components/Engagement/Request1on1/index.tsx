@@ -71,7 +71,7 @@ import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../../config/utils';
 
 export const Request1on1 = (props: any) => {
-	const { selectedDateRange, isDateRangeChanged, tabSelected } = props;
+	const { tabSelected } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -143,10 +143,12 @@ export const Request1on1 = (props: any) => {
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
-		getOneOnOneRefreshed();
+		if (!oneOnOneList) {
+			getOneOnOneRefreshed();
+		}
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedDateRange]);
+	}, []);
 
 	useEffect(() => {
 		if (isOneOnOneRefreshValue && tabSelected === Enums.THREE) {
@@ -160,10 +162,10 @@ export const Request1on1 = (props: any) => {
 		setNoShowAddIcon(false);
 	}, []);
 	useEffect(() => {
-		if (boxSelected || (searchTextArray && searchTextArray.length) || isDateRangeChanged) {
+		if (boxSelected || (searchTextArray && searchTextArray.length)) {
 			setNoShowAddIcon(true);
 		}
-	}, [boxSelected, searchTextArray, isDateRangeChanged]);
+	}, [boxSelected, searchTextArray]);
 
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
@@ -234,8 +236,6 @@ export const Request1on1 = (props: any) => {
 		statusVal: number,
 		employeeId: number
 	) => {
-		const startDate = selectedDateRange?.start?._d || new Date();
-		const endDate = selectedDateRange?.end?._d || new Date();
 		getOneOnOneRequestListDetails({
 			pageIndex: pgIndex || 1,
 			sortingText: sortColumnVal || sortingColumn,
@@ -243,8 +243,6 @@ export const Request1on1 = (props: any) => {
 			finder: searchTextArrayVal || searchTextArray,
 			pageSize: pageSizeVal || pageSize,
 			employeeId: employeeId || 0, // userDetail?.employeeId
-			startDate: formatOneOnOneRequestDate(startDate),
-			endDate: formatOneOnOneRequestDate(endDate),
 			statusId: statusVal || 0, // 0 for All, 1 for completed and 2 for not completed
 		});
 	};
