@@ -5,6 +5,6 @@ export const roleRemovePlugin = ['Title','MediaEmbed','Indent', 'BlockQuote', 'M
 export const progressRemovePlugin = ['Title','paragraph', 'heading1', 'heading2', 'heading3','bulletedList', 'numberedList','MediaEmbed','Indent', 'BlockQuote', 'Image', 'EasyImage', 'ImageUpload', 'Table']
 
 
-export const defaultToolbar = ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|', 'undo', 'redo', '|', 'insertTable'];
-export const ImageUploadToolbar = [ '|', 'imageUpload', 'blockQuote'];
+export const defaultToolbar = ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|', 'insertTable'];
+export const ImageUploadToolbar = [ '|', 'imageUpload'];
 export const EmoticonsToolbar = ['specialCharacters'];

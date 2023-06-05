@@ -20,6 +20,7 @@ RUN npm install
 COPY . /app
 
 RUN npm run build
+RUN ls -lhtr
 
 FROM nginx:1.16.0-alpine
 
