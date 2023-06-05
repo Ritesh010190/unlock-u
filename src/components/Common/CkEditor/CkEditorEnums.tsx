@@ -7,4 +7,4 @@ export const progressRemovePlugin = ['Title','paragraph', 'heading1', 'heading2'
 
 export const defaultToolbar = ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|', 'insertTable'];
 export const ImageUploadToolbar = [ '|', 'imageUpload'];
-export const EmoticonsToolbar = ['specialCharacters'];
+export const EmoticonsToolbar = ['localizedSpecialCharacter'];
