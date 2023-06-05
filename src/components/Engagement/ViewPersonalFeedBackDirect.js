@@ -26,7 +26,6 @@ export const ViewPersonalFeedBackDirect = (props) => {
 		loader,
 		feedbackData,
 		isPeoplePage,
-		selectedDateRange,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -47,7 +46,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 			pgIndex: 0,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedDateRange]);
+	}, []);
 
 	const sortViewFeedbackList = (e, sort) => {
 		setLoader(true);
@@ -66,14 +65,10 @@ export const ViewPersonalFeedBackDirect = (props) => {
 			setExpandViewFeedback(null);
 			try {
 				setPageIndex(pgIndex + 1);
-				const startDate = selectedDateRange?.start?._d || new Date();
-				const endDate = selectedDateRange?.end?._d || new Date();
 				const requestPayload = {
 					employeeId: userDetail.employeeId,
 					sortOrder: sort,
 					searchName: search,
-					startDate: formatFeedbackDate(startDate),
-					endDate: formatFeedbackDate(endDate),
 					pageIndex: pgIndex + 1,
 					pageSize: Enums.TEN,
 					feedbackDetailId: 0,
