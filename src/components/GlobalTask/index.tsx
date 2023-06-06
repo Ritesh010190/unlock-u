@@ -36,6 +36,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 	const defaultTaskListRequest = {
 		isMyTask: true,
 		isCompleted: false,
@@ -88,17 +92,22 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
+	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		fetchGlobalTask(Enums.ZERO);
-		if (userDetail && userDetail?.employeeId) {
-			let data = `empId=${userDetail.employeeId}`;
-			dispatch(getKrListing(data));
-			getRecentAssigneeList(data);
+		if (selectedFilterDateRange) {
+			fetchGlobalTask(Enums.ZERO);
+			if (userDetail && userDetail?.employeeId) {
+				let data = `empId=${userDetail.employeeId}`;
+				dispatch(getKrListing(data));
+				getRecentAssigneeList(data);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [selectedFilterDateRange]);
+
 	useEffect(() => {
 		setLoader(true);
 		setPageIndex(1);
@@ -269,7 +278,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const fetchGlobalTask = async (pageIndex: number) => {
 		setLoader(true);
 		setPageIndex(pageIndex + 1);
-		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails() };
+		let dateData = {};
+		if (selectedFilterDateRange) {
+			const startDate = selectedFilterDateRange?.start?._d || new Date();
+			const endDate = selectedFilterDateRange?.end?._d || new Date();
+			dateData = {
+				startDate: formatOneOnOneRequestDate(startDate),
+				endDate: formatOneOnOneRequestDate(endDate),
+			};
+		}
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails(), ...dateData };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
@@ -282,7 +300,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...defaultTaskListRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, isCompleted: checked, taskGroupByType: Enums.ZERO, sortingText: '' });
@@ -291,7 +309,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...defaultTaskListRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -300,7 +318,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...defaultTaskListRequest, pageIndex: 1, sortingText, isMyTask: getMyTaskDetails() };
+		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, sortingText });
@@ -614,6 +632,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							resetTabDetails={resetTabDetails}
 							krList={krList}
 							defaultRecentUserList={defaultRecentUserList}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
 						/>
 						<TaskList
 							loader={loader}
@@ -654,6 +674,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							defaultRecentUserList={defaultRecentUserList}
 							searchTextArray={searchTextArray}
 							setSearchTextArray={setSearchTextArray}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							setIsDateRangeChanged={setIsDateRangeChanged}
+							selectedFilterDateRange={selectedFilterDateRange}
+							setSelectedFilterDateRange={setSelectedFilterDateRange}
 						/>
 					</div>
 				</TaskTabPanel>
@@ -672,6 +697,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							resetTabDetails={resetTabDetails}
 							krList={krList}
 							defaultRecentUserList={defaultRecentUserList}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
 						/>
 						<TaskList
 							loader={loader}
@@ -712,6 +739,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							defaultRecentUserList={defaultRecentUserList}
 							searchTextArray={searchTextArray}
 							setSearchTextArray={setSearchTextArray}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							setIsDateRangeChanged={setIsDateRangeChanged}
+							selectedFilterDateRange={selectedFilterDateRange}
+							setSelectedFilterDateRange={setSelectedFilterDateRange}
 						/>
 					</div>
 				</TaskTabPanel>
