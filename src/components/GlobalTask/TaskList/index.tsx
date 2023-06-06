@@ -17,6 +17,7 @@ import { getAllGlobalTask } from '../../../action/globalTask';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../config/enums';
 import { GroupByTaskList } from './GroupByTaskList';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const TaskList: React.FC<any> = (props: any) => {
 	const {
@@ -58,6 +59,11 @@ export const TaskList: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const currentDate = new Date();
+	const startDateValue = new Date();
+	startDateValue.setMonth(startDateValue.getMonth() - 3);
+	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState(false);
 
 	const [filterCondition, setFilterCondition] = useState<any>({
 		days: [],
@@ -273,6 +279,35 @@ export const TaskList: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='task-list-head-right'>
+					<Box className='range-selector-calender'>
+						<ReactDateRangePicker
+							type={'ContributorList'}
+							//selectedCycleDetails={userSelectedCycle || {}}
+							startDateValue={startDateValue || new Date()}
+							endDateValue={currentDate || new Date()}
+							// minimumDate={
+							// 	userDetail && userDetail?.organisationCreatedOnDate
+							// 		? new Date(userDetail?.organisationCreatedOnDate)
+							// 		: startDateValue
+							// 		? new Date(startDateValue)
+							// 		: new Date()
+							// }
+							maximumDate={currentDate ? new Date(currentDate) : new Date()}
+							// handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+							// 	range && setIsDateRangeChanged(true);
+							// 	range && setSelectedDateRange(range);
+							// }}
+							isDateRangeTextFieldVisible={true}
+							isOnlyDueDateVisible={false}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.TWO}
+							selectionType={'range'}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
+						/>
+					</Box>
 					<TaskFilter
 						{...props}
 						t={t}

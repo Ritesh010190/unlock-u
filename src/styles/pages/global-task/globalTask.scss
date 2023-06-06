@@ -120,6 +120,27 @@
 		.task-list-head-right {
 			@include flex;
 			@include align-items(flex-start);
+			.range-selector-calender {
+				margin: 0 10px;
+				position: relative;
+				display: flex;
+				align-items: center;
+				.form-control {
+					width: 185px;
+					cursor: pointer;
+					height: 30px;
+					padding: 0 10px 0 28px;
+					font-size: $font-size-h6;
+					font-weight: $font-weight-bold;
+					border: 1.4px solid rgba($color-white, 0.5);
+					@include border-radius(30px);
+					background-color: rgba($color-white, 0.5);
+					background-image: url(../../../images/calendarSmall.svg);
+					background-repeat: no-repeat;
+					background-position: 10px center;
+					background-size: 13px;
+				}
+			}
 			.list-filter-btn,
 			.task-sorting-btn {
 				padding: 0.375em 0.5em 0.375em 1em;
