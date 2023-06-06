@@ -178,6 +178,24 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isLaunchFormEdited]);
 
+	const resetCalendarDate = (isDirect: boolean) => {
+		if (isDirect) {
+			setSelectedFilterDateRange(null);
+			setLoader(true);
+			setPageIndex(1);
+			const data = {
+				...globalTaskRequest,
+				pageIndex: 1,
+				isMyTask: getMyTaskDetails(),
+				startDate: null,
+				endDate: null,
+			};
+			setGlobalTaskRequest(data);
+			dispatch(getAllGlobalTask(data, false));
+		} else {
+			setSelectedFilterDateRange(null);
+		}
+	};
 	const handleTabChange = (event: any, newValue: any) => {
 		if (newValue === Enums.ONE || newValue === Enums.TWO) {
 			window.scrollTo(0, 0);
@@ -196,6 +214,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 		resetTabDetails();
 		setTabSelected(newValue);
+		resetCalendarDate(false);
 	};
 	const handleCheckUnsaveData = (event: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
@@ -679,6 +698,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							setIsDateRangeChanged={setIsDateRangeChanged}
 							selectedFilterDateRange={selectedFilterDateRange}
 							setSelectedFilterDateRange={setSelectedFilterDateRange}
+							resetCalendarDate={resetCalendarDate}
 						/>
 					</div>
 				</TaskTabPanel>
@@ -744,6 +764,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							setIsDateRangeChanged={setIsDateRangeChanged}
 							selectedFilterDateRange={selectedFilterDateRange}
 							setSelectedFilterDateRange={setSelectedFilterDateRange}
+							resetCalendarDate={resetCalendarDate}
 						/>
 					</div>
 				</TaskTabPanel>

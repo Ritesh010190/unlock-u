@@ -26,6 +26,7 @@ import {
 	globalTaskDaysFilterLabels,
 	openIdConnectType,
 	globalTaskPriorityLabels,
+	globalTaskDaysNewFilterLabels,
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
@@ -1192,6 +1193,10 @@ export const getGlobalTaskPriorityDetails = (indexValue) => {
 
 export const getGlobalTaskDaysFilterDetails = (indexValue) => {
 	return indexValue ? globalTaskDaysFilterLabels[indexValue] : '';
+};
+
+export const getGlobalTaskDaysFilterNewDetails = (indexValue) => {
+	return indexValue ? globalTaskDaysNewFilterLabels[indexValue] : '';
 };
 
 export const getOpenIdConnectType = (indexValue) => {
