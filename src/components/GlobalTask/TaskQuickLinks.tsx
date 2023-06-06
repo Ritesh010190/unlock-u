@@ -41,6 +41,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		defaultRecentUserList,
 		isCreateTask = false,
 		uniqueId,
+		isActionable,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -60,6 +61,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						onSelectedUser={onSelectedUser}
 						handleRemoveAssignee={handleRemoveAssignee}
 						defaultRecentUserList={defaultRecentUserList}
+						isActionable={true}
 					/>
 				</Box>
 			) : (
@@ -102,11 +104,12 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						selectedDateRange={completeByDate}
 						setSelectedDateRange={setCompleteBy}
 						placeholderText={t('selectedDate')}
-						isDatePickerDisable={!formDetails?.isEditEnable}
+						isDatePickerDisable={!isActionable}
 						isResetButtonVisible={true}
 						handleResetButtonClick={handleResetButtonClick}
 						isCreateTaskDetails={{
 							isCreateTask: isCreateTask || false,
+							dueDateText: formDetails?.dueDateText || '',
 							isOverDue: formDetails?.isOverDue || false,
 							overDueText: formDetails?.overDueText || '',
 						}}

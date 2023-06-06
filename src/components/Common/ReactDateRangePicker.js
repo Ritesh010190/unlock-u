@@ -332,10 +332,11 @@ export default function ReactDateRangePicker(props) {
 						<Box className={`selected-item selected-due-on ${openCalender ? 'active-popup' : ''}`}>
 							<OKRButton
 								className='btn-link-type1'
+								disabled={isDatePickerDisable || false}
 								text={
 									selectedDateRange ? (
 										<>
-											{getMonthDateYear(selectedDateRange)}
+											{isCreateTaskDetails?.dueDateText || getMonthDateYear(selectedDateRange)}
 											{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
 												<Typography className={`alert-due-on`}>
 													<AlertInfoIcon />
@@ -365,13 +366,18 @@ export default function ReactDateRangePicker(props) {
 								}}
 								id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
 							/>
-							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
+							{!isDatePickerDisable ? (
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
+							) : (
+								<></>
+							)}
 						</Box>
 					) : (
 						<OKRButton
 							className='blue-btn'
 							icon={<DueDateIcon />}
 							title={t('dueOn')}
+							disabled={isDatePickerDisable || false}
 							handleClick={(e) => {
 								handleCalenderToggle(e);
 								handlePopperScroll(e, 'taskCalenderPopup');

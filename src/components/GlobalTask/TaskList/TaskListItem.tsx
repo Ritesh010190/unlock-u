@@ -92,7 +92,7 @@ export const TaskListItem: FC<any> = (props) => {
 						icon={<BorderCheckboxIcon />}
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
-						// disabled={!task?.isEditEnable}
+						disabled={!task?.isEditEnable}
 						aria-label='Task Checkbox'
 						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
 					/>
@@ -165,6 +165,7 @@ export const TaskListItem: FC<any> = (props) => {
 								handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
+								isActionable={task?.isEditEnable}
 							/>
 							{task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
@@ -188,9 +189,13 @@ export const TaskListItem: FC<any> = (props) => {
 										}}
 									/>
 								</Box>
-							) : null}
+							) : (
+								<></>
+							)}
 						</Box>
-					) : null}
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			<Box className='task-list-panel-right'>
@@ -236,6 +241,9 @@ export const TaskListItem: FC<any> = (props) => {
 											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
+											isActionable={
+												task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
+											}
 										/>
 										{/* <Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
 											{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
@@ -256,16 +264,20 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				<Box className='task-list-actions'>
-					<OKRButton
-						handleClick={(e: any) => {
-							handleDeleteTaskOnEdit(e, task);
-						}}
-						className='delete-btn'
-						icon={<DeleteIcon />}
-						title={t('delete')}
-					/>
-				</Box>
+				{task?.isEditEnable ? (
+					<Box className='task-list-actions'>
+						<OKRButton
+							handleClick={(e: any) => {
+								handleDeleteTaskOnEdit(e, task);
+							}}
+							className='delete-btn'
+							icon={<DeleteIcon />}
+							title={t('delete')}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 		</Box>
 	);
