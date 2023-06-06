@@ -218,7 +218,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (tabSelected === Enums.ONE) {
 			return true;
 		} else if (tabSelected === Enums.TWO) {
-			return true;
+			return false;
 		}
 	};
 
@@ -307,18 +307,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			});
 
 			setAllTaskList([...tasksCopy]);
-			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 		}
 	};
 	const handleTaskChange = (e: any, index: any, allTasks: any) => {
 		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-
-		// setIsUnsavedTask(true);
-		// setModalPropsAlert({
-		// 	...modalPropsAlert,
-		// 	message: t('unSavedItemAlert'),
-		// 	type: 4, //edit task
-		// });
 
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
@@ -330,7 +322,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		});
 
 		setAllTaskList([...tasksCopy]);
-		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
@@ -341,16 +332,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleEditTaskClose = (event: any, index: any, task: any) => {
-		// setIsUnsavedTask(false);
-		// setModalPropsAlert({
-		// 	...modalPropsAlert,
-		// 	open: false,
-		// 	message: '',
-		// 	type: 0,
-		// 	tabValue: 0,
-		// });
-
-		// const { tasksDetails } = formDetails || [];
 		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		tasksCopy[index].taskName = task?.history || '';
 		tasksCopy[index].isEditMode = false;
@@ -359,7 +340,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			task.disabled = false;
 		});
 		setAllTaskList([...tasksCopy]);
-		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
@@ -388,11 +368,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response?.data || {};
 				if (entity) {
-					// if (allTaskList && allTaskList.length) {
-					// 	setAllTaskList([entity, ...allTaskList]);
-					// } else {
-					// 	setAllTaskList([entity]);
-					// }
 					const data = { ...globalTaskRequest };
 					dispatch(getAllGlobalTask(data, false));
 				}
@@ -406,12 +381,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				});
 				return false;
 			}
-			// setAllTaskList([...tasksCopy]);
-
-			// setIsUnsavedTask(false);
-			// addUpdateTask(requestParams, true, isTaskDueDateChange);
-			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
-			// setCompleteBy(null);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
 		}
@@ -419,7 +388,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	/**
 	 * Task Name Change action end here
 	 */
-
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
 			const requestPayload = { ...task, priority: taskType || Enums.ONE };
@@ -428,7 +396,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			// setIsLaunchFormEdited(true);
 		} catch (error) {
 			console.error(error);
-			// setFormDetails({ ...formDetails, priority: Enums.ONE });
 		}
 	};
 	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
