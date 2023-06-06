@@ -55,6 +55,8 @@ export const TaskList: React.FC<any> = (props: any) => {
 		handleCompleteTaskOnEdit,
 		handleDeleteTaskOnEdit,
 		defaultRecentUserList,
+		searchTextArray,
+		setSearchTextArray,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -286,7 +288,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						selectTaskTab={tabSelected}
 					/>
 					<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
-					<TaskSearch />
+					<TaskSearch searchTextArray={searchTextArray} setSearchTextArray={setSearchTextArray} />
 				</Box>
 			</Box>
 

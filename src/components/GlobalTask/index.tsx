@@ -87,6 +87,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -98,6 +99,19 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	useEffect(() => {
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			pageIndex: 1,
+			isMyTask: getMyTaskDetails(),
+			finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [searchTextArray]);
 	useEffect(() => {
 		if (globalTaskListStatus) {
 			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
@@ -129,7 +143,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
 					setAllTaskList(updatedTaskListings || []);
 				} else {
-					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					if (allTaskList && allTaskList.length) {
+						setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					} else {
+						setAllTaskList([...updatedTaskListings]);
+					}
 				}
 			}
 			setLoader(false);
@@ -155,7 +173,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (newValue === Enums.ONE || newValue === Enums.TWO) {
 			window.scrollTo(0, 0);
 			// fetchGlobalTask(Enums.ZERO);
-			setAllTaskList([]);
+			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
 			const data = { ...globalTaskRequest, pageIndex: 1, isMyTask: newValue === Enums.ONE ? true : false };
@@ -634,6 +652,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleCollapseTask={handleCollapseTask}
 							openGroupByTask={openGroupByTask}
 							defaultRecentUserList={defaultRecentUserList}
+							searchTextArray={searchTextArray}
+							setSearchTextArray={setSearchTextArray}
 						/>
 					</div>
 				</TaskTabPanel>
@@ -690,6 +710,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleCollapseTask={handleCollapseTask}
 							openGroupByTask={openGroupByTask}
 							defaultRecentUserList={defaultRecentUserList}
+							searchTextArray={searchTextArray}
+							setSearchTextArray={setSearchTextArray}
 						/>
 					</div>
 				</TaskTabPanel>
