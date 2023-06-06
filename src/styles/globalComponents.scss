@@ -1923,6 +1923,7 @@ body {
 		}
 		&.disable-chip {
 			color: rgba($color-primary2, 0.5);
+			cursor: default;
 			h6 {
 				color: rgba($color-primary2, 0.5);
 			}
