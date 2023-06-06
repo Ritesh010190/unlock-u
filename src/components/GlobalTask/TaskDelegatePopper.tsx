@@ -57,16 +57,36 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const getLabelKey = (option: any) => {
 		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
-
+	const handlePopperScroll = (event: any, elementId: any) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
 	return (
 		<>
 			{formDetails?.assignedTo && formDetails?.userDetails ? (
 				<Box className={`selected-item selected-delegate ${open.active ? 'active-popup' : ''}`}>
 					<Tooltip arrow title={`${formDetails?.userDetails?.firstName} ${formDetails?.userDetails?.lastName}`}>
 						{formDetails?.userDetails?.imagePath && formDetails?.userDetails?.imagePath.trim() !== '' ? (
-							<Avatar onClick={(e) => handleClick(e, 'type2')} src={formDetails?.userDetails.imagePath} />
+							<Avatar
+								onClick={(e) => {
+									handleClick(e, 'type2');
+									handlePopperScroll(e, 'krDelegatePopup');
+								}}
+								src={formDetails?.userDetails.imagePath}
+							/>
 						) : formDetails?.userDetails.firstName ? (
-							<Avatar onClick={(e) => handleClick(e, 'type2')}>{getUserName(formDetails?.userDetails)}</Avatar>
+							<Avatar
+								onClick={(e) => {
+									handleClick(e, 'type2');
+									handlePopperScroll(e, 'krDelegatePopup');
+								}}
+							>
+								{getUserName(formDetails?.userDetails)}
+							</Avatar>
 						) : (
 							<></>
 						)}
@@ -93,6 +113,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 						enabled: false,
 					},
 				}}
+				id={'krDelegatePopup'}
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>

@@ -55,7 +55,7 @@ export const TaskListItem: FC<any> = (props) => {
 			assignedTo: task?.assignedTo && task?.assignedTo?.employeeId ? task?.assignedTo?.employeeId : Enums.ZERO,
 			userDetails: task?.assignedTo || null,
 			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
-			goalId: task?.goalId || Enums.ZERO,
+			goalId: task?.goalTypeId === Enums.ZERO ? Enums.ZERO : task?.goalId || Enums.ZERO,
 			// task?.goalTypeId === Enums.TWO
 			// 	? krList && krList.length
 			// 		? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId
