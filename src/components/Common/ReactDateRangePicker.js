@@ -329,10 +329,23 @@ export default function ReactDateRangePicker(props) {
 			{type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
 				<>
 					{selectedDateRange ? (
-						<Box className={`selected-item selected-due-on' ${openCalender ? 'active-popup' : ''}`}>
+						<Box className={`selected-item selected-due-on ${openCalender ? 'active-popup' : ''}`}>
 							<OKRButton
 								className='btn-link-type1'
-								text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+								text={
+									selectedDateRange ? (
+										<>
+											{getMonthDateYear(selectedDateRange)}
+											{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
+												<Typography className={`alert-due-on`}>
+													<AlertInfoIcon />
+												</Typography>
+											)}
+										</>
+									) : (
+										t('dueDateText')
+									)
+								}
 								icon={<DueDateIcon />}
 								title={
 									!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
@@ -353,11 +366,6 @@ export default function ReactDateRangePicker(props) {
 								id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
 							/>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
-							{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
-								<Typography className={`alert-due-on`}>
-									<AlertInfoIcon />
-								</Typography>
-							)}
 						</Box>
 					) : (
 						<OKRButton
