@@ -1923,6 +1923,7 @@ body {
 		}
 		&.disable-chip {
 			color: rgba($color-primary2, 0.5);
+			cursor: default;
 			h6 {
 				color: rgba($color-primary2, 0.5);
 			}
@@ -2156,6 +2157,16 @@ body {
 	&.task-delegate-popper-type1 {
 		margin-top: 14px;
 		margin-left: -31px;
+	}
+	&.task-delegate-popper-end {
+		margin-left: 40px;
+		.MuiPaper-root {
+			&::after,
+			&:before {
+				left: auto;
+				right: 50px;
+			}
+		}
 	}
 }
 

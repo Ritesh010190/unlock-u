@@ -37,7 +37,7 @@ export const TaskListItem: FC<any> = (props) => {
 		index,
 		task,
 	} = props;
-	// const { t } = useTranslation();
+	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
@@ -86,7 +86,7 @@ export const TaskListItem: FC<any> = (props) => {
 	return (
 		<Box className='task-list-panel' key={`global_task_list_item_index_${index + 1}`}>
 			<Box className='task-list-panel-left'>
-				<Box className='task-name-box'>
+				<Box className='task-name-box textfield-wrap'>
 					<Checkbox
 						className='task-checkbox'
 						icon={<BorderCheckboxIcon />}
@@ -116,7 +116,8 @@ export const TaskListItem: FC<any> = (props) => {
 								<Box className='edit-task-field'>
 									<TextField
 										ref={(ref) => ref && ref.focus()}
-										rows={2}
+										maxRows={3}
+										inputProps={{ maxLength: 150 }}
 										multiline
 										disabled={task.isCompleted}
 										value={task.taskName}
@@ -129,27 +130,6 @@ export const TaskListItem: FC<any> = (props) => {
 											e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
 										}}
 									/>
-									<Box className='edit-task-actions'>
-										<OKRButton
-											className='edit-task-cancel'
-											icon={<CancelIcon />}
-											handleClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleEditTaskClose(e, index, task);
-											}}
-										/>
-										<OKRButton
-											className='edit-task-save'
-											icon={<TickIcon />}
-											disabled={task.taskName.trim() ? false : true}
-											handleClick={(e: any) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleTaskUpdate(task, false, index);
-											}}
-										/>
-									</Box>
 								</Box>
 							) : (
 								<Box className='task-after-edit'>
@@ -162,30 +142,56 @@ export const TaskListItem: FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
+
+					{task?.taskName ? (
+						<Box className='action-btn-wrap'>
+							<TaskQuickLinks
+								{...props}
+								krList={krList}
+								formDetails={convertTaskDetailsForQuickLinks(task)}
+								setFormDetails={() => {}}
+								handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
+								handleAddTaskDueDateChange={(value: any, range: any) =>
+									handleAddTaskDueDateChangeOnEdit(value, range, task)
+								}
+								curCycleData={curCycleData}
+								startDateValue={startDateValue}
+								maxDateValue={maxDateValue}
+								completeByDate={task?.dueDate ? moment(new Date(task?.dueDate)) : null}
+								setCompleteBy={() => {}}
+								handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
+								onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
+								handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+								handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
+								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
+								isCreateTask={false}
+							/>
+							{task?.isEditEnable && task?.isEditMode ? (
+								<Box className='textfield-action-btn'>
+									<OKRButton
+										className='cancel-btn'
+										icon={<CancelIcon />}
+										handleClick={(e) => {
+											e.preventDefault();
+											e.stopPropagation();
+											handleEditTaskClose(e, index, task);
+										}}
+									/>
+									<OKRButton
+										className='save-btn'
+										icon={<TickIcon />}
+										disabled={task.taskName.trim() ? false : true}
+										handleClick={(e: any) => {
+											e.preventDefault();
+											e.stopPropagation();
+											handleTaskUpdate(task, false, index);
+										}}
+									/>
+								</Box>
+							) : null}
+						</Box>
+					) : null}
 				</Box>
-				{task?.taskName ? (
-					<TaskQuickLinks
-						{...props}
-						krList={krList}
-						formDetails={convertTaskDetailsForQuickLinks(task)}
-						setFormDetails={() => {}}
-						handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
-						handleAddTaskDueDateChange={(value: any, range: any) =>
-							handleAddTaskDueDateChangeOnEdit(value, range, task)
-						}
-						curCycleData={curCycleData}
-						startDateValue={startDateValue}
-						maxDateValue={maxDateValue}
-						completeByDate={task?.dueDate ? moment(new Date(task?.dueDate)) : null}
-						setCompleteBy={() => {}}
-						handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
-						onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
-						handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
-						handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
-						handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
-						isCreateTask={false}
-					/>
-				) : null}
 			</Box>
 			<Box className='task-list-panel-right'>
 				<Box className='user-avatar-group'>
@@ -229,6 +235,7 @@ export const TaskListItem: FC<any> = (props) => {
 											onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
 											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
 											defaultRecentUserList={defaultRecentUserList}
+											popperPosition={'bottom-end'}
 										/>
 										{/* <Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
 											{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
@@ -249,13 +256,16 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				<OKRButton
-					handleClick={(e: any) => {
-						handleDeleteTaskOnEdit(e, task);
-					}}
-					className='delete-icon'
-					icon={<DeleteIcon />}
-				/>
+				<Box className='task-list-actions'>
+					<OKRButton
+						handleClick={(e: any) => {
+							handleDeleteTaskOnEdit(e, task);
+						}}
+						className='delete-btn'
+						icon={<DeleteIcon />}
+						title={t('delete')}
+					/>
+				</Box>
 			</Box>
 		</Box>
 	);
