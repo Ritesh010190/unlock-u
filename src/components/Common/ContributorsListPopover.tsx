@@ -339,7 +339,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								<Typography variant='h6'>
 									<GroupTargetIcon />
 									{`${t('groupTargetLabel')} ${
-										krObj?.isGroupTarget ? `(# KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
+										krObj?.isGroupTarget ? `(KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
 									}`}
 								</Typography>
 								{/* <FormControlLabel

@@ -198,6 +198,7 @@ export const TeamView: React.FC<any> = (props) => {
 								readOnlyView={true}
 								isFutureCycle={false}
 								isTeamView={true}
+								currentOrgData={currentOrgData}
 							/>
 						</Box>
 					}

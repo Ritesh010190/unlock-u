@@ -98,6 +98,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			? keyAttribute?.isGroupTarget
 			: keyAttribute?.isGroupTarget || false
 	);
+	const [groupTargetChangeProps, setGroupTargetChangeProps] = useState<any>({ open: false, message: '', details: {} });
 
 	useEffect(() => {
 		if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
@@ -216,8 +217,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		});
 		setSelectedUsersData(treeData1);
 	};
-	const handleGroupTargetClick = (e: any) => {
-		const { name, checked } = e?.target || {};
+	const changeGroupTargetDetail = (name: any, checked: any) => {
 		selectedUsersData.length > 0 &&
 			selectedUsersData.forEach((selectedUser: any, index: number) => {
 				const startValueD = checked
@@ -238,6 +238,25 @@ export const ContributorList: React.FC<any> = (props) => {
 			});
 		setIsGroupTarget(checked || false);
 		updateGroupTargetValue && updateGroupTargetValue(checked);
+	};
+	const handleGroupTargetClick = (e: any) => {
+		const { name, checked } = e?.target || {};
+		if (keyAttribute?.goalKeyId) {
+			setGroupTargetChangeProps({ open: true, message: t('groupTargetChangeMessage'), details: { name, checked } });
+		} else {
+			changeGroupTargetDetail(name, checked);
+		}
+	};
+	const handleCloseGroupTargetModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			const { name, checked } = groupTargetChangeProps?.details || {};
+			changeGroupTargetDetail(name, checked);
+			setGroupTargetChangeProps({ open: false, message: '', details: {} });
+		} else {
+			setGroupTargetChangeProps({ open: false, message: '', details: {} });
+		}
 	};
 
 	const getCurrencyIconSpan = () => {
@@ -829,6 +848,14 @@ export const ContributorList: React.FC<any> = (props) => {
 					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseSubModal}
 					modalOpen={subModalProps}
+				/>
+			)}
+			{groupTargetChangeProps && groupTargetChangeProps?.open && (
+				<AlertDialog
+					module='myGoal'
+					message={groupTargetChangeProps?.message || t('groupTargetChangeMessage')}
+					handleCloseModal={handleCloseGroupTargetModal}
+					modalOpen={groupTargetChangeProps?.open || false}
 				/>
 			)}
 		</Fragment>

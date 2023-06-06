@@ -128,6 +128,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 		}
 	}, [okr]);
+	
+	useEffect(() => {
+		if (props.isAddContributor) {
+			props.setIsAddContributor(false);
+			onHandleShowAllContributors({});
+		}
+	}, []);
 
 	useEffect(() => {
 		if (resetTeamListData) {
@@ -309,6 +316,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 			data.teamEmployees = data.teamEmployees.filter((element: any) => element.isExternal !== true);
 		}
 		let externalContributors: any[] = [];
+		let updatedContributorDetails: any[] = [];
+		let updateContributor = false;
 		contributorDetails.forEach((contributor: any) => {
 			//assign isActive in teamEmployee data
 			if (data && data.teamEmployees) {
@@ -318,7 +327,19 @@ export const AssignContributors: React.FC<any> = (props) => {
 					}
 				});
 			}
-
+			// This logic corresponds to updating contributor in list to be shown as checked
+			if (contributor.isAddContributor) {
+				let employeeData = data.teamEmployees.filter((element: any) => element.employeeId === contributor.employeeId);
+				if (employeeData.length > 0) {
+					contributor.isExternal = employeeData[0].isExternal;
+					if (data.organisationId) {
+						contributor.teamId = data.organisationId;
+					}
+				} else {
+					contributor.isExternal = true;
+				}
+				updateContributor = true;
+			}
 			if (data && data.teamEmployees && contributor.isExternal === true) {
 				externalContributors.push(prepareTreeChild(data, contributor));
 				//data.teamEmployees.push(prepareTreeChild(data, contributor));
@@ -333,7 +354,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 					nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
 				}
 			}
+			updatedContributorDetails.push(contributor);
 		});
+		if (updateContributor) {
+			setContributorDetails(updatedContributorDetails);
+		}
 		let startDate: any = getMinDate(
 			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			actionType === 'editKR' ? okr.startDate : objectiveStartDate
@@ -482,7 +507,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const onHandleShowAllContributors = (_event: any) => {
 		onHandleAddUserClick(_event, false, false);
-		setOpenScreen(1)
+		setOpenScreen(1);
 	};
 
 	const getTeamData = () => {
@@ -713,7 +738,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								parseInt(updatedContributorDetails[0].startValue) + differenceValue;
 						}
 					}
-					let sVals = selectedValues.map((selectedEmp:any) => selectedEmp);
+					let sVals = selectedValues.map((selectedEmp: any) => selectedEmp);
 					let sValsIndex = sVals.indexOf(employeeId) !== -1;
 					sVals.splice(sValsIndex, 1);
 					setSelectedValues(sVals);
