@@ -215,11 +215,9 @@ const Home: React.FC<any> = (props: any) => {
 
 	const getGlobalTaskList = () => {
 		let data = {
-			taskType: [],
-			dueDateFilter: [0],
 			isMyTask: true,
 			isCompleted: false,
-			pageSize: Enums.THREE,
+			pageSize: Enums.FIVE,
 			pageIndex: Enums.ONE,
 			order: '',
 			sortingText: '',
@@ -229,14 +227,14 @@ const Home: React.FC<any> = (props: any) => {
 				taskType: [],
 				priority: [],
 			},
-			startDate: startDateValue,
-			endDate: endDateValue,
+			startDate: null,
+			endDate: null,
 			taskGroupById: Enums.ZERO,
 			taskGroupByType: Enums.ZERO,
-			moduleId: Enums.ONE,
+			moduleId: Enums.FOUR,
 		};
 		setGlobalTaskLoading(true);
-		//dispatch(getAllGlobalTask(data, true));
+		dispatch(getAllGlobalTask(data, true));
 	};
 	const handleCompleteTask = async (e: any, task: any) => {
 		try {
@@ -261,10 +259,10 @@ const Home: React.FC<any> = (props: any) => {
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(postData));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 				getGlobalTaskList();
-				enqueueSnackbar(t('taskUpdate'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(t('taskUpdate'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				dispatch(showLoader(false));
 			} else {
 				const responseAPI = taskCompleteResponse?.data?.messageList || {};

@@ -116,7 +116,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 						}
 					>
 						<Box
-							className='kr-linking-name'
+							className={`kr-linking-name ${checkIsDisable() ? 'disable-chip' : ''}`}
 							onClick={(e) => {
 								handleClick(e);
 								handlePopperScroll(e, 'krLinkPopup');

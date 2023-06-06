@@ -129,34 +129,55 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			{!isCreateTask && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
-						// isLinkGreyedOut
 						<Box className='links-col one-on-one-link'>
-							<Box className='task-1-on-1-list disable-chip'>
-								<Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}>
+							<Tooltip
+								arrow
+								classes={{ popper: 'tooltip-layout12' }}
+								title={
+									formDetails?.requestLinkDetails?.isLinkGreyedOut ? (
+										<>
+											1-on-1 with {formDetails?.requestLinkDetails?.reciverName} and{' '}
+											{formDetails?.requestLinkDetails?.senderName || 'You'} <br />
+											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										</>
+									) : (
+										<>
+											{formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with{' '}
+											{formDetails?.requestLinkDetails?.reciverName} <br />
+											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										</>
+									)
+								}
+							>
+								<Box
+									className={`task-1-on-1-list ${
+										formDetails?.requestLinkDetails?.isLinkGreyedOut ? 'disable-chip' : ''
+									}`}
+								>
+									{/* <Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}> */}
 									<span className='requested-by'>{formDetails?.requestLinkDetails?.reciverName}</span>
-								</Tooltip>
-								<span className='request-arrow arrow-left'>
-									<BackArrow />
-								</span>
-								<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
-								{/* <Tooltip arrow title={'David David'}>
-						<span className='requested-to'>David David</span>
-					</Tooltip> */}
-								{formDetails?.requestLinkDetails?.oneToOneTitel ? (
-									<Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
+									{/* </Tooltip> */}
+									<span className='request-arrow arrow-left'>
+										<BackArrow />
+									</span>
+									<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
+
+									{formDetails?.requestLinkDetails?.oneToOneTitel ? (
+										// <Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
 										<span className='meeting-title'>{formDetails?.requestLinkDetails?.oneToOneTitel}</span>
-									</Tooltip>
-								) : (
-									<></>
-								)}
-							</Box>
+									) : (
+										// </Tooltip>
+										<></>
+									)}
+								</Box>
+							</Tooltip>
 						</Box>
 					) : (
 						<></>
 					)}
 					{formDetails?.taskTypeId ? (
 						<Box className='links-col task-source'>
-							<Box className='chip-tag source-tag'>
+							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
 							</Box>
 						</Box>
