@@ -6,9 +6,10 @@ import { SearchIcon } from '../../../config/svg/CommonSvg';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const TaskSearch: React.FC<any> = (props: any) => {
+	const { searchTextArray, setSearchTextArray } = props;
 	const { t } = useTranslation();
 	const [searchValue, setSearchValue] = useState('');
-	const [searchTextArray, setSearchTextArray] = useState<string>('');
+
 	const searchClicked = (e: any) => {
 		if (e.key === 'Enter') {
 			if (e.target.value && e.target.value.trim() !== '') {
