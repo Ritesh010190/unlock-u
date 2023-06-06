@@ -75,8 +75,10 @@
 			width: 50%;
 			cursor: pointer;
 			.org-loading {
+				min-height: 210px;
 				.MuiTypography-body1 {
 					color: $color-white;
+					margin-top: -35px;
 				}
 			}
 		}
@@ -634,8 +636,13 @@
 .dashboard-task-widget {
 	height: 100%;
 	position: relative;
+	padding-left: 8px !important;
+	padding-right: 8px !important;
 	//padding-bottom: 50px !important;
-
+	.dashboard-widget-head {
+		padding-left: 7px;
+		padding-right: 7px;
+	}
 	> h6 {
 		//text-transform: uppercase;
 		margin-bottom: 8px;
@@ -656,19 +663,37 @@
 	.task-list {
 		padding: 0px;
 		li {
-			padding: 0px;
+			padding: 5px 8px 12px;
 			@include flex;
 			@include flex-direction(column);
 			@include align-items(flex-start);
-			margin-bottom: 10px;
+			margin-bottom: 0px;
+			position: relative;
+			@include border-radius(6px);
+			&:hover {
+				background: $color-bg-teamstag;
+			}
+			&::after {
+				content: '';
+				height: 1px;
+				background-color: $color-hover;
+				width: calc(100% - 28px);
+				left: 28px;
+				bottom: 0;
+				position: absolute;
+			}
 			&:last-child {
 				margin-bottom: 0px;
+				&::after {
+					display: none;
+				}
 			}
 			.task-box {
 				padding: 0;
+				position: relative;
 				p {
 					width: 100%;
-					padding: 0.25em 0px 0.3em 28px;
+					padding: 5px 0 5px 28px;
 					@include transition-default;
 					height: auto;
 					font-size: $font-size-h5;
@@ -679,8 +704,12 @@
 				}
 				.task-checkbox {
 					position: absolute;
-					left: -8px;
-					top: -1px;
+					left: 0px;
+					top: 8px;
+					padding: 0;
+					&:hover {
+						background: none !important;
+					}
 				}
 			}
 			.due-date {
@@ -699,6 +728,9 @@
 		}
 	}
 	.task-widget-list {
+		max-height: 202px;
+		overflow-y: auto;
+		@include custom-scrollbar;
 		&.no-task {
 			@include flex;
 			@include align-items(center);
@@ -711,6 +743,18 @@
 		padding: 10px 0;
 		.no-task-img {
 			margin-top: 15px;
+		}
+	}
+	.dashboard-task-action {
+		margin-top: 10px;
+		padding-left: 28px;
+		width: 100%;
+		.quick-links-btn {
+			min-height: auto;
+			margin: 0px;
+			button {
+				cursor: default;
+			}
 		}
 	}
 }

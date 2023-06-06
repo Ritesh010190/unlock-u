@@ -1809,6 +1809,26 @@ body {
 		@include flex;
 		@include align-items(center);
 		margin-right: 15px;
+		button {
+			&.Mui-disabled {
+				opacity: 1 !important;
+				color: $color-secondary1 !important;
+				svg {
+					opacity: 1 !important;
+					path {
+						fill: $color-secondary1 !important;
+					}
+				}
+				.alert-due-on {
+					svg {
+						opacity: 0.5 !important;
+						path {
+							fill: $color-white !important;
+						}
+					}
+				}
+			}
+		}
 		.due-timeline-area {
 			@include flex;
 		}

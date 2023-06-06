@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Box, InputAdornment, TextField } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
@@ -146,12 +146,20 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
 	};
 	// console.log('CreateTask ===> formDetails ===>', formDetails);
+	const inputRef: any = useRef(null);
+	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
 
+	useEffect(() => {
+		if (globalTaskAutoFocus) {
+			inputRef.current.focus();
+		}
+	}, [globalTaskAutoFocus]);
 	return (
 		<Box className='create-task-block'>
 			<Box className={`textfield-wrap ${formDetails?.taskName ? 'textfield-edit-mode' : ''}`}>
 				<TextField
 					className='add-text-field'
+					inputRef={inputRef}
 					name={'taskName'}
 					value={formDetails?.taskName || ''}
 					onChange={handleTaskNameChange}
