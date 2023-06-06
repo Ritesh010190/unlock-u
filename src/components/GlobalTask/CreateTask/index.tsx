@@ -197,6 +197,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							handleKRLink={handleKRLink}
 							handleRemoveKR={handleRemoveKR}
 							isCreateTask={true}
+							isActionable={true}
 						/>
 					) : null}
 					{formDetails?.taskName ? (

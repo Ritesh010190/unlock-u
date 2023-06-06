@@ -9,7 +9,7 @@ import { Enums } from '../../config/enums';
 import { getPriorityName } from '../../config/utils';
 
 export const TaskPriorityPopper: React.FC<any> = (props: any) => {
-	const { handlePriorityChange, formDetails, uniqueId } = props;
+	const { handlePriorityChange, formDetails, uniqueId, isActionable } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
@@ -66,8 +66,10 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 					title={`${getPriorityName(t, formDetails?.priority)}`}
 					id={uniqueId ? `${uniqueId}_priority_btn` : 'priority_btn'}
 					handleClick={(e: any) => {
-						handleClick(e);
-						handlePopperScroll(e, 'priorityPopup');
+						if (isActionable) {
+							handleClick(e);
+							handlePopperScroll(e, 'priorityPopup');
+						}
 					}}
 				/>
 			) : (
@@ -78,8 +80,10 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 						title={`${getPriorityName(t, formDetails?.priority)}`}
 						id={uniqueId ? `${uniqueId}_'priority_btn'` : 'priority_btn'}
 						handleClick={(e: any) => {
-							handleClick(e);
-							handlePopperScroll(e, 'priorityPopup');
+							if (isActionable) {
+								handleClick(e);
+								handlePopperScroll(e, 'priorityPopup');
+							}
 						}}
 					/>
 					{/* <OKRButton

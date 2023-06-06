@@ -19,7 +19,8 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 import { Highlighter } from 'react-bootstrap-typeahead';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
-	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList, popperPosition } = props;
+	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList, popperPosition, isActionable } =
+		props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -73,16 +74,20 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 						{formDetails?.userDetails?.imagePath && formDetails?.userDetails?.imagePath.trim() !== '' ? (
 							<Avatar
 								onClick={(e) => {
-									handleClick(e, 'type2');
-									handlePopperScroll(e, 'krDelegatePopup');
+									if (isActionable) {
+										handleClick(e, 'type2');
+										handlePopperScroll(e, 'krDelegatePopup');
+									}
 								}}
 								src={formDetails?.userDetails.imagePath}
 							/>
 						) : formDetails?.userDetails.firstName ? (
 							<Avatar
 								onClick={(e) => {
-									handleClick(e, 'type2');
-									handlePopperScroll(e, 'krDelegatePopup');
+									if (isActionable) {
+										handleClick(e, 'type2');
+										handlePopperScroll(e, 'krDelegatePopup');
+									}
 								}}
 							>
 								{getUserName(formDetails?.userDetails)}
@@ -91,15 +96,25 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Tooltip>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+					{isActionable ? (
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+					) : (
+						<></>
+					)}
 				</Box>
 			) : (
-				<OKRButton
-					className='blue-btn'
-					icon={<NoUserIcon />}
-					title={t('delegateTo')}
-					handleClick={(e) => handleClick(e, 'type1')}
-				/>
+				<>
+					{isActionable ? (
+						<OKRButton
+							className='blue-btn'
+							icon={<NoUserIcon />}
+							title={t('delegateTo')}
+							handleClick={(e) => handleClick(e, 'type1')}
+						/>
+					) : (
+						<></>
+					)}
+				</>
 			)}
 			<Popper
 				className={`user-quick-search-popover task-delegate-popper ${
