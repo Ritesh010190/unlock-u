@@ -1236,6 +1236,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			)}
 			{showKr && (
 				<CreateKeyResult
+					isAddContributor={props.isAddContributor}
+					setIsAddContributor={props.setIsAddContributor}
 					currentCycleEndDate={currentCycleEndDate}
 					objectiveEndDate={objectiveDetail.endDate || new Date()}
 					objectiveStartDate={objectiveDetail.startDate || new Date()}
