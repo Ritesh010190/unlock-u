@@ -125,7 +125,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='links-col due-on-links'>
 												<OKRButton
-													className='btn-link-type1'
+													className='btn-link-type2'
 													text={item?.dueDateText}
 													icon={<DueDateIcon />}
 													title={t('dueOn')}
