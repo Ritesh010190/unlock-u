@@ -26,6 +26,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		resetTabDetails,
 		minDateValue,
 		maxDateValue,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -196,6 +197,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							handleRemoveKR={handleRemoveKR}
 							isCreateTask={true}
 							isActionable={true}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						/>
 					) : null}
 					{formDetails?.taskName ? (

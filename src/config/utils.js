@@ -17,7 +17,15 @@ import {
 } from '../action/signalR';
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
-import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
+import {
+	HappyEmoji,
+	NuetralEmoji,
+	SadEmoji,
+	NotSetEmoji,
+	MediumPriorityIcon,
+	HighPriorityIcon,
+	LowPriorityIcon,
+} from './svg/CommonSvg';
 import {
 	ratingLabels,
 	PASSWORD_REGEX,
@@ -1355,5 +1363,27 @@ export const getPriorityName = (t, priority) => {
 			return t('highLabel');
 		default:
 			return t('lowLabel');
+	}
+};
+
+export const getPriorityIcon = (priority) => {
+	switch (priority) {
+		case Enums.TWO:
+			return <MediumPriorityIcon />;
+		case Enums.THREE:
+			return <HighPriorityIcon />;
+		default:
+			return <LowPriorityIcon />;
+	}
+};
+
+export const getPriorityClass = (priority) => {
+	switch (priority) {
+		case Enums.TWO:
+			return 'medium-priority';
+		case Enums.THREE:
+			return 'high-priority';
+		default:
+			return 'low-priority';
 	}
 };

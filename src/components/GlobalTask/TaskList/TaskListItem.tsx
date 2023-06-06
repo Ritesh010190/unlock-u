@@ -33,7 +33,7 @@ export const TaskListItem: FC<any> = (props) => {
 		handleCompleteTaskOnEdit,
 		handleDeleteTaskOnEdit,
 		defaultRecentUserList,
-
+		setIsCreateLinkPopupOpen,
 		index,
 		task,
 	} = props;
@@ -166,6 +166,7 @@ export const TaskListItem: FC<any> = (props) => {
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
 								isActionable={task?.isEditEnable}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 							/>
 							{task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
@@ -244,6 +245,8 @@ export const TaskListItem: FC<any> = (props) => {
 											isActionable={
 												task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
 											}
+											isCreateTask={false}
+											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 										/>
 										{/* <Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
 											{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (

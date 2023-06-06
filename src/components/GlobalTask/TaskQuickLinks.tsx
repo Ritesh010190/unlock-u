@@ -42,6 +42,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		isCreateTask = false,
 		uniqueId,
 		isActionable,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -52,7 +53,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	return (
 		<Box className='quick-links-btn'>
 			<Box className='links-col priority-links'>
-				<TaskPriorityPopper {...props} />
+				<TaskPriorityPopper
+					{...props}
+					isCreateTask={isCreateTask}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+				/>
 			</Box>
 			{isCreateTask ? (
 				<Box className='links-col delegate-to-links'>
@@ -62,6 +67,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						handleRemoveAssignee={handleRemoveAssignee}
 						defaultRecentUserList={defaultRecentUserList}
 						isActionable={true}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					/>
 				</Box>
 			) : (
@@ -127,7 +134,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			<Box className='links-col kr-linking'>
-				<TaskKrLinkPopper {...props} />
+				<TaskKrLinkPopper {...props} isCreateTask={isCreateTask} setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen} />
 			</Box>
 			{!isCreateTask && (
 				<>

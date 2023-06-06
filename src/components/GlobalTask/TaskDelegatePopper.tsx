@@ -19,8 +19,16 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 import { Highlighter } from 'react-bootstrap-typeahead';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
-	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList, popperPosition, isActionable } =
-		props;
+	const {
+		formDetails,
+		onSelectedUser,
+		handleRemoveAssignee,
+		defaultRecentUserList,
+		popperPosition,
+		isActionable,
+		isCreateTask,
+		setIsCreateLinkPopupOpen,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -28,10 +36,12 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const handleClick = (event: any, typePopper: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
+		isCreateTask && setIsCreateLinkPopupOpen(true);
 		setOpen({ active: true, type: typePopper });
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
+		isCreateTask && setIsCreateLinkPopupOpen(false);
 		setOpen({ active: false, type: '' });
 		setCustomStyle(false);
 	};

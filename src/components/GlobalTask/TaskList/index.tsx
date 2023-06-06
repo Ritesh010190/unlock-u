@@ -67,6 +67,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		selectedFilterDateRange,
 		setSelectedFilterDateRange,
 		resetCalendarDate,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -364,6 +365,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
 					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 					defaultRecentUserList={defaultRecentUserList}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 				/>
 			) : (
 				<>
@@ -393,6 +395,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						handleCollapseTask={handleCollapseTask}
 						openGroupByTask={openGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					/>
 				</>
 			)}

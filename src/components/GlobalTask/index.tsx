@@ -94,20 +94,24 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		fetchGlobalTask(Enums.ZERO);
+		if (userDetail && userDetail?.employeeId) {
+			let data = `empId=${userDetail.employeeId}`;
+			dispatch(getKrListing(data));
+			getRecentAssigneeList(data);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
 		if (selectedFilterDateRange) {
 			fetchGlobalTask(Enums.ZERO);
-			if (userDetail && userDetail?.employeeId) {
-				let data = `empId=${userDetail.employeeId}`;
-				dispatch(getKrListing(data));
-				getRecentAssigneeList(data);
-			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedFilterDateRange]);
-
 	useEffect(() => {
 		setLoader(true);
 		setPageIndex(1);
@@ -170,14 +174,58 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		};
 	});
 	useEffect(() => {
-		// TODO at END
-		// document.addEventListener('click', handleCheckUnsaveData, true);
-		// return () => {
-		// 	document.removeEventListener('click', handleCheckUnsaveData, true);
-		// };
+		document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isLaunchFormEdited]);
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
 
+	const handleCheckUnSaveData = (event: any) => {
+		// if (ref3?.current?.contains(event?.target)) {
+		// 	//
+		// } else {
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isLaunchFormEdited &&
+			!isCreateLinkPopupOpen
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+		// }
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				await setIsLaunchFormEdited(false);
+				const { target } = modalProps?.event || {};
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 	const resetCalendarDate = (isDirect: boolean) => {
 		if (isDirect) {
 			setSelectedFilterDateRange(null);
@@ -215,45 +263,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		resetTabDetails();
 		setTabSelected(newValue);
 		resetCalendarDate(false);
-	};
-	const handleCheckUnsaveData = (event: any) => {
-		// if (ref3?.current?.contains(event?.target)) {
-		// 	//
-		// } else {
-		if (ref.current && !ref.current?.contains(event.target) && checkUnSavePopUpVisible(event) && isLaunchFormEdited) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
-				event.preventDefault();
-				event.stopPropagation();
-				setModalProps({
-					open: true,
-					type: 'unSaveChange',
-					message: t('unSavedItemAlert'),
-					details: null,
-					event: event,
-				});
-			}
-		} else {
-		}
-		// }
-	};
-	const handleCloseModal = async (e: any, type: any) => {
-		e.preventDefault();
-		if (type === 1) {
-			if (modalProps?.type === 'unSaveChange') {
-				await setIsLaunchFormEdited(false);
-				const { target } = modalProps?.event || {};
-				if (target) {
-					const clonedNativeEvent = document.createEvent('HTMLEvents');
-					clonedNativeEvent.initEvent('click', true, false);
-					target.dispatchEvent(clonedNativeEvent);
-				}
-
-				setModalProps({ open: false, type: '', message: '', details: '' });
-			}
-		} else {
-			setModalProps({ open: false, type: '', message: '', details: '' });
-		}
 	};
 	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-task-subheader');
@@ -637,23 +646,26 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='pad-container global-task-page'>
 				<TaskTabPanel value={tabSelected} index={1}>
-					<div ref={ref}>
-						<CreateTask
-							loader={loader}
-							setLoader={setLoader}
-							isLaunchFormEdited={isLaunchFormEdited}
-							setIsLaunchFormEdited={setIsLaunchFormEdited}
-							allTaskList={allTaskList}
-							setAllTaskList={setAllTaskList}
-							defaultFormDetails={defaultFormDetails}
-							formDetails={formDetails}
-							setFormDetails={setFormDetails}
-							resetTabDetails={resetTabDetails}
-							krList={krList}
-							defaultRecentUserList={defaultRecentUserList}
-							minDateValue={minDateValue}
-							maxDateValue={maxDateValue}
-						/>
+					<>
+						<div ref={ref}>
+							<CreateTask
+								loader={loader}
+								setLoader={setLoader}
+								isLaunchFormEdited={isLaunchFormEdited}
+								setIsLaunchFormEdited={setIsLaunchFormEdited}
+								allTaskList={allTaskList}
+								setAllTaskList={setAllTaskList}
+								defaultFormDetails={defaultFormDetails}
+								formDetails={formDetails}
+								setFormDetails={setFormDetails}
+								resetTabDetails={resetTabDetails}
+								krList={krList}
+								defaultRecentUserList={defaultRecentUserList}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							/>
+						</div>
 						<TaskList
 							loader={loader}
 							setLoader={setLoader}
@@ -699,27 +711,31 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							selectedFilterDateRange={selectedFilterDateRange}
 							setSelectedFilterDateRange={setSelectedFilterDateRange}
 							resetCalendarDate={resetCalendarDate}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						/>
-					</div>
+					</>
 				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>
-					<div ref={ref}>
-						<CreateTask
-							loader={loader}
-							setLoader={setLoader}
-							isLaunchFormEdited={isLaunchFormEdited}
-							setIsLaunchFormEdited={setIsLaunchFormEdited}
-							allTaskList={allTaskList}
-							setAllTaskList={setAllTaskList}
-							defaultFormDetails={defaultFormDetails}
-							formDetails={formDetails}
-							setFormDetails={setFormDetails}
-							resetTabDetails={resetTabDetails}
-							krList={krList}
-							defaultRecentUserList={defaultRecentUserList}
-							minDateValue={minDateValue}
-							maxDateValue={maxDateValue}
-						/>
+					<>
+						<div ref={ref}>
+							<CreateTask
+								loader={loader}
+								setLoader={setLoader}
+								isLaunchFormEdited={isLaunchFormEdited}
+								setIsLaunchFormEdited={setIsLaunchFormEdited}
+								allTaskList={allTaskList}
+								setAllTaskList={setAllTaskList}
+								defaultFormDetails={defaultFormDetails}
+								formDetails={formDetails}
+								setFormDetails={setFormDetails}
+								resetTabDetails={resetTabDetails}
+								krList={krList}
+								defaultRecentUserList={defaultRecentUserList}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							/>
+						</div>
 						<TaskList
 							loader={loader}
 							setLoader={setLoader}
@@ -765,8 +781,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							selectedFilterDateRange={selectedFilterDateRange}
 							setSelectedFilterDateRange={setSelectedFilterDateRange}
 							resetCalendarDate={resetCalendarDate}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						/>
-					</div>
+					</>
 				</TaskTabPanel>
 			</Box>
 
