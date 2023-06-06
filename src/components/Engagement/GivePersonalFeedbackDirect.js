@@ -25,7 +25,6 @@ const GivePersonalFeedbackDirect = (props) => {
 		loader,
 		currentUser,
 		feedbackData,
-		selectedDateRange,
 		isNewFeedbackCreated,
 		setIsNewFeedbackCreated,
 	} = props;
@@ -59,9 +58,11 @@ const GivePersonalFeedbackDirect = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 
 	useEffect(() => {
-		getAPICall();
+		if (!givePFList) {
+			getAPICall();
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedDateRange]);
+	}, []);
 
 	useEffect(() => {
 		if (isNewFeedbackCreated) {
@@ -105,14 +106,10 @@ const GivePersonalFeedbackDirect = (props) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		setPageIndex(pgIndex + 1);
-		const startDate = selectedDateRange?.start?._d || new Date();
-		const endDate = selectedDateRange?.end?._d || new Date();
 		const requestPayload = {
 			employeeId: userDetail.employeeId,
 			sortOrder: sort,
 			searchName: searchName,
-			startDate: formatFeedbackDate(startDate),
-			endDate: formatFeedbackDate(endDate),
 			pageIndex: pgIndex + 1,
 			pageSize: Enums.TEN,
 			feedbackDetailId: 0,

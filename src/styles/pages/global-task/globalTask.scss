@@ -253,19 +253,32 @@
 	@include align-items(center);
 	border-bottom: 1px solid $color-hover;
 	.task-list-panel-left {
+		min-width: calc(100% - 200px);
 		.task-name-box {
-			@include flex;
-			@include justify-content(space-between);
-			padding: 8px 30px 8px 26px;
+			padding: 8px 0 8px 26px;
 			position: relative;
 			.task-checkbox {
 				position: absolute;
 				left: -8px;
 				top: 2px;
 			}
+			.task-name {
+				width: 100%;
+				&.edit-mode-on {
+					.edit-task-field {
+						.MuiInputBase-root {
+							@include border-radius(6px 6px 0px 6px);
+						}
+						.textfield-action-btn {
+							@include flex;
+							@include justify-content(flex-end);
+						}
+					}
+				}
+			}
 		}
 		.quick-links-btn {
-			margin-left: 26px;
+			margin-top: 10px;
 		}
 	}
 	.task-list-panel-right {
@@ -311,9 +324,51 @@
 				}
 			}
 		}
-	}
-	&:last-child {
-		border: 0px;
+		.selected-item {
+			position: relative;
+			@include flex;
+			@include align-items(center);
+			.cancel-btn {
+				width: 14px;
+				height: 14px;
+				border: 1.4px solid $color-bg-form;
+				background: $color-primary1;
+				@include border-radius(100%);
+				position: absolute;
+				right: -10px;
+				top: -6px;
+				padding: 0px;
+				opacity: 0;
+				svg {
+					width: 6px;
+					height: 6px;
+					path {
+						fill: $color-white;
+						stroke: $color-white;
+						stroke-width: 3;
+					}
+				}
+			}
+			&.active-popup {
+				.cancel-btn {
+					opacity: 1;
+				}
+			}
+			&:hover {
+				.cancel-btn {
+					opacity: 1;
+				}
+			}
+			&.selected-delegate {
+				.cancel-btn {
+					right: -10px;
+					top: 0px;
+				}
+				.MuiAvatar-root {
+					cursor: pointer;
+				}
+			}
+		}
 	}
 	.task-list-actions {
 		position: absolute;
@@ -328,6 +383,7 @@
 		@include transition(0.15s);
 		@include border-radius(24px);
 		.delete-btn {
+			@include border-radius(24px);
 			&:hover {
 				background-color: transparent;
 			}
@@ -343,6 +399,9 @@
 				background: $color-expanded-tiles;
 			}
 		}
+	}
+	&:last-child {
+		border-bottom: 0px;
 	}
 }
 .tasks-collapsible {

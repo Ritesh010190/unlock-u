@@ -1341,3 +1341,14 @@ export const copyTextToClipboard = async (text) => {
 		return document.execCommand('copy', true, text);
 	}
 };
+
+export const getPriorityName = (t, priority) => {
+	switch (priority) {
+		case Enums.TWO:
+			return t('mediumLabel');
+		case Enums.THREE:
+			return t('highLabel');
+		default:
+			return t('lowLabel');
+	}
+};

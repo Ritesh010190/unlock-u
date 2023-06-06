@@ -2146,6 +2146,16 @@ body {
 		margin-top: 14px;
 		margin-left: -31px;
 	}
+	&.task-delegate-popper-end {
+		margin-left: 40px;
+		.MuiPaper-root {
+			&::after,
+			&:before {
+				left: auto;
+				right: 50px;
+			}
+		}
+	}
 }
 
 /**task-kr-link-popup css start here**/

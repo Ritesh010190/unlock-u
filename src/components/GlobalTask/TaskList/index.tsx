@@ -52,6 +52,9 @@ export const TaskList: React.FC<any> = (props: any) => {
 		taskGroupByList,
 		handleCollapseTask,
 		openGroupByTask,
+		handleCompleteTaskOnEdit,
+		handleDeleteTaskOnEdit,
+		defaultRecentUserList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -62,16 +65,47 @@ export const TaskList: React.FC<any> = (props: any) => {
 		filterData: [],
 		priority: [],
 	});
+	const [localFilterCondition, setLocalFilterCondition] = useState<any>({
+		days: [],
+		source: [],
+		filterData: [],
+		priority: [],
+	});
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
 
-	// console.log('TaskList Container ===>', completedTaskCount, toDoTaskCount, filterDetails);
-
 	/** Task  filter start */
+	const handleApplyFilterClick = (e: any) => {
+		const { days, source, filterData, priority } = filterCondition;
+		setAppliedFilter(true);
+		setLocalFilterCondition({
+			...localFilterCondition,
+			days: days && days.length === 1 && days[0] === 0 ? [] : [...days],
+			source: [...source],
+			filterData: [...filterData],
+			priority: [...priority],
+		});
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			taskFilter: {
+				dueDate:
+					filterCondition?.days && filterCondition?.days.length === 1 && filterCondition?.days[0] === 0
+						? []
+						: filterCondition?.days,
+				taskType: filterCondition?.source,
+				priority: filterCondition?.priority,
+			},
+			pageIndex: 1,
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+	};
 	const handleFilterChanged = (e: any, id: any, type: string) => {
-		let filterDays = filterCondition.days;
-		let filterSource = filterCondition.source;
-		let filterData = filterCondition.filterData;
-		let filterPriority = filterCondition.priority;
+		let filterDays = [...filterCondition.days];
+		let filterSource = [...filterCondition.source];
+		let filterData = [...filterCondition.filterData];
+		let filterPriority = [...filterCondition.priority];
 
 		if (type === 'days') {
 			let item = filterDays.indexOf(id);
@@ -124,11 +158,11 @@ export const TaskList: React.FC<any> = (props: any) => {
 			}
 		}
 
-		if (filterSource.length > 0 || (filterDays.length > 0 && filterDays[0] !== 0) || filterPriority?.length > 0) {
-			setAppliedFilter(true);
-		} else {
-			setAppliedFilter(false);
-		}
+		// if (filterSource.length > 0 || (filterDays.length > 0 && filterDays[0] !== 0) || filterPriority?.length > 0) {
+		// 	setAppliedFilter(true);
+		// } else {
+		// 	setAppliedFilter(false);
+		// }
 
 		setFilterCondition({
 			...filterCondition,
@@ -137,27 +171,12 @@ export const TaskList: React.FC<any> = (props: any) => {
 			filterData: filterData,
 			priority: filterPriority,
 		});
-		setLoader(true);
-		setPageIndex(1);
-		const data = {
-			...globalTaskRequest,
-			taskFilter: {
-				dueDate: filterDays,
-				taskType: filterSource,
-				priority: filterPriority,
-			},
-			// taskType: filterSource,
-			// dueDateFilter: filterDays,
-			pageIndex: 1,
-		};
-		setGlobalTaskRequest(data);
-		dispatch(getAllGlobalTask(data, false));
 	};
 	const handleCloseChip = (filter: any) => {
-		let filterDays = filterCondition.days;
-		let filterSource = filterCondition.source;
-		let filterData = filterCondition.filterData;
-		let filterPriority = filterCondition.priority;
+		let filterDays = [...filterCondition.days];
+		let filterSource = [...filterCondition.source];
+		let filterData = [...filterCondition.filterData];
+		let filterPriority = [...filterCondition.priority];
 
 		if (filter.type === 'days') {
 			let item = filterDays.indexOf(filter.id);
@@ -190,21 +209,6 @@ export const TaskList: React.FC<any> = (props: any) => {
 				filterData: [],
 				priority: filterPriority,
 			});
-			setLoader(true);
-			setPageIndex(1);
-			const data = {
-				...globalTaskRequest,
-				taskFilter: {
-					dueDate: filterDays,
-					taskType: filterSource,
-					priority: filterPriority,
-				},
-				// taskType: filterSource,
-				// dueDateFilter: filterDays,
-				pageIndex: 1,
-			};
-			setGlobalTaskRequest(data);
-			dispatch(getAllGlobalTask(data, false));
 		} else {
 			filterData.splice(filterDataItem, 1);
 			setFilterCondition({
@@ -214,27 +218,19 @@ export const TaskList: React.FC<any> = (props: any) => {
 				filterData: filterData,
 				priority: filterPriority,
 			});
-			setLoader(true);
-			setPageIndex(1);
-			const data = {
-				...globalTaskRequest,
-				taskFilter: {
-					dueDate: filterDays,
-					taskType: filterSource,
-					priority: filterPriority,
-				},
-				// taskType: filterSource,
-				// dueDateFilter: filterDays,
-				pageIndex: 1,
-			};
-			setGlobalTaskRequest(data);
-			dispatch(getAllGlobalTask(data, false));
 		}
 	};
 	const clearFilter = () => {
 		setAppliedFilter(false);
 		setFilterCondition({
 			...filterCondition,
+			days: [],
+			source: [],
+			filterData: [],
+			priority: [],
+		});
+		setLocalFilterCondition({
+			...localFilterCondition,
 			days: [],
 			source: [],
 			filterData: [],
@@ -280,11 +276,13 @@ export const TaskList: React.FC<any> = (props: any) => {
 					<TaskFilter
 						{...props}
 						t={t}
+						handleApplyFilterClick={handleApplyFilterClick}
 						handleFilterChanged={handleFilterChanged}
 						handleCloseChip={handleCloseChip}
 						clearFilter={clearFilter}
 						appliedFilter={appliedFilter}
 						filterCondition={filterCondition}
+						localFilterCondition={localFilterCondition}
 						selectTaskTab={tabSelected}
 					/>
 					<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
@@ -313,6 +311,9 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 					handleKRLinkOnEdit={handleKRLinkOnEdit}
 					handleRemoveKROnEdit={handleRemoveKROnEdit}
+					handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+					defaultRecentUserList={defaultRecentUserList}
 				/>
 			) : (
 				<>
@@ -336,9 +337,12 @@ export const TaskList: React.FC<any> = (props: any) => {
 						handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 						handleKRLinkOnEdit={handleKRLinkOnEdit}
 						handleRemoveKROnEdit={handleRemoveKROnEdit}
+						handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+						handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 						taskGroupByList={taskGroupByList}
 						handleCollapseTask={handleCollapseTask}
 						openGroupByTask={openGroupByTask}
+						defaultRecentUserList={defaultRecentUserList}
 					/>
 				</>
 			)}

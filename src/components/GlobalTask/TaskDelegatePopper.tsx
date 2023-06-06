@@ -19,7 +19,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 import { Highlighter } from 'react-bootstrap-typeahead';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
-	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList } = props;
+	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList, popperPosition } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -58,15 +58,10 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
 
-	console.log('TaskDelegatePopper ===> defaultRecentUserList ===> ', defaultRecentUserList);
-
 	return (
 		<>
 			{formDetails?.assignedTo && formDetails?.userDetails ? (
 				<Box className={`selected-item selected-delegate ${open.active ? 'active-popup' : ''}`}>
-					{/* <Tooltip arrow title={'Smrita Gupta'}>
-						<Avatar onClick={(e) => handleClick(e, 'type2')}>SG</Avatar>
-					</Tooltip> */}
 					<Tooltip arrow title={`${formDetails?.userDetails?.firstName} ${formDetails?.userDetails?.lastName}`}>
 						{formDetails?.userDetails?.imagePath && formDetails?.userDetails?.imagePath.trim() !== '' ? (
 							<Avatar onClick={(e) => handleClick(e, 'type2')} src={formDetails?.userDetails.imagePath} />
@@ -89,10 +84,10 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 			<Popper
 				className={`user-quick-search-popover task-delegate-popper ${
 					open.type === 'type1' ? ' task-delegate-popper-type1' : ''
-				}`}
+				} ${popperPosition === 'bottom-end' ? 'task-delegate-popper-end' : ''}`}
 				open={open.active}
 				anchorEl={anchorEl}
-				placement='bottom-start'
+				placement={popperPosition || 'bottom-start'}
 				modifiers={{
 					flip: {
 						enabled: false,

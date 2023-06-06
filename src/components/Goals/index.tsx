@@ -361,7 +361,7 @@ export const Goals: React.FC<any> = (props) => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		setGoalDetail({});
-		!props.appDrawerInfo.isImportDrawerOpen && setShowAddGoal(false);
+		setShowAddGoal(false);
 		if (props.showRefreshSnackBar) {
 			props.showRefreshSnackBar(false);
 		}
