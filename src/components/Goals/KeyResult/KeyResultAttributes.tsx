@@ -1365,6 +1365,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													}
 													checkTargetValue={checkTargetValue}
 													updateGroupTargetValue={updateGroupTargetValue}
+													isAddContributor={props.isAddContributor}
+													setIsAddContributor={props.setIsAddContributor}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>

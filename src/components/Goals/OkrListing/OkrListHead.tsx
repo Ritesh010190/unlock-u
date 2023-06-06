@@ -52,7 +52,11 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		try {
 			if (cycleId && userDetail?.employeeId) {
 				setLoader(true);
-				const requestParam = `cycleId=${cycleId}&employeeId=${userDetail?.employeeId}`;
+				let userId = props.currentUser && props.currentUser.employeeId ? props.currentUser.employeeId : userDetail?.employeeId;
+				let requestParam = `cycleId=${cycleId}&employeeId=${userId}`;
+				if(props.currentOrgData && props.currentOrgData.teamId) {
+					requestParam += `&TeamId=${props.currentOrgData.teamId}`;
+				}
 				const response: any = await dispatch(exportMyOkrReport(requestParam));
 				if (response) {
 					const defaultName = 'myOkrReport.xlsx';
@@ -101,7 +105,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 					</Box>
 				)}
-				{tabValue === 0 && (!window.location.href.includes('people-view') || !props?.currentUser) ? (
+				{tabValue === 0 ? (
 					<OKRButton
 						handleClick={handleExportMyOkrReport}
 						className='btn-circle-white download-btn'
