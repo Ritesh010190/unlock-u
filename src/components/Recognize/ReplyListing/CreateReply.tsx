@@ -85,8 +85,7 @@ export const CreateReply = (props: any) => {
 			let response: any = await dispatch(saveCommentsPost(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				updateCount(props.commentDetailsId, true, 'comment');
-				props.getReplies(1,9999, data.commentDetailsId === 0);
+				props.getReplies(1,9999, data.commentDetailsId === 0, true);
 				setPostText('');
 				setShowReplyBox(false);
 				// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
