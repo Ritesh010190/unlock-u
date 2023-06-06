@@ -190,10 +190,9 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.CURRENT_ENGAGE_TAB:
 			return { ...state, currentEngageTab: action.payload };
-		case actionTypes.GLOBAL_TASK_DRAWER:
+		case actionTypes.GLOBAL_TASK_AUTO_FOCUS:
 			return {
 				...state,
-				globalTaskDrawerOpen: action.globalTaskDrawerOpen,
 				globalTaskAutoFocus: action.globalTaskAutoFocus,
 			};
 		case actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION:

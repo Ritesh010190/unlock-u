@@ -63,7 +63,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 				<OKRButton
 					className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
 					icon={getPriorityIcon(formDetails?.priority)}
-					title={`${getPriorityName(t, formDetails?.priority)} Priority`}
+					title={`${getPriorityName(t, formDetails?.priority)}`}
 					id={uniqueId ? `${uniqueId}_priority_btn` : 'priority_btn'}
 					handleClick={(e: any) => {
 						handleClick(e);
@@ -75,7 +75,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 					<OKRButton
 						className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
 						icon={getPriorityIcon(formDetails?.priority)}
-						title={`${getPriorityName(t, formDetails?.priority)} Priority`}
+						title={`${getPriorityName(t, formDetails?.priority)}`}
 						id={uniqueId ? `${uniqueId}_'priority_btn'` : 'priority_btn'}
 						handleClick={(e: any) => {
 							handleClick(e);
