@@ -129,9 +129,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			{!isCreateTask && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
-						// isLinkGreyedOut
 						<Box className='links-col one-on-one-link'>
-							<Box className='task-1-on-1-list disable-chip'>
+							<Box
+								className={`task-1-on-1-list ${formDetails?.requestLinkDetails?.isLinkGreyedOut ? 'disable-chip' : ''}`}
+							>
 								<Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}>
 									<span className='requested-by'>{formDetails?.requestLinkDetails?.reciverName}</span>
 								</Tooltip>
