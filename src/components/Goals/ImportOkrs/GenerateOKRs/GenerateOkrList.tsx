@@ -30,6 +30,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 		removeObjective,
 		addKeyResult,
 		removeKeyResult,
+		toggleDisabled
 	} = props;
 	const { t } = useTranslation();
 	const [expandedKr, setExpandedKr] = useState<any[]>([]);
@@ -206,6 +207,8 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 																	<Switch
 																		checked={okrToggle.indexOf(item.objectiveId) !== -1}
 																		onChange={(e) => handleOkrToggle(e, item)}
+																		disabled={toggleDisabled}
+
 																	/>
 																}
 																label={''}
@@ -238,6 +241,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 																					<Switch
 																						checked={krToggle.indexOf(kr.krId) !== -1}
 																						onChange={(e) => handleKrToggle(e, kr, item)}
+																						disabled={toggleDisabled}
 																					/>
 																				}
 																				label={''}
