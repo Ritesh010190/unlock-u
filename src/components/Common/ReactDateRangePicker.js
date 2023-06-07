@@ -365,6 +365,8 @@ export default function ReactDateRangePicker(props) {
 									handlePopperScroll(e, 'taskCalenderPopup');
 								}}
 								id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
+								buttonType={'disableButtonTooltip'}
+								wrapClassName={'disable-button-wrap'}
 							/>
 							{!isDatePickerDisable ? (
 								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
@@ -383,6 +385,8 @@ export default function ReactDateRangePicker(props) {
 								handlePopperScroll(e, 'taskCalenderPopup');
 							}}
 							id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
+							buttonType={'disableButtonTooltip'}
+							wrapClassName={'disable-button-wrap'}
 						/>
 					)}
 				</>

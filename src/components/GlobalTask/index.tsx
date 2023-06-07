@@ -666,6 +666,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								minDateValue={minDateValue}
 								maxDateValue={maxDateValue}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
 							/>
 						</div>
 						<TaskList
@@ -736,6 +737,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								minDateValue={minDateValue}
 								maxDateValue={maxDateValue}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
 							/>
 						</div>
 						<TaskList

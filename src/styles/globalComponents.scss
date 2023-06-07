@@ -2369,3 +2369,6 @@ body {
 		}
 	}
 }
+.disable-button-wrap {
+	@include flex;
+}

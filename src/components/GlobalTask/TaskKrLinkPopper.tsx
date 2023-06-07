@@ -89,7 +89,8 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setAllKRList(addSelectedKrAtFirst(krList));
 	};
 	const checkIsDisable = () => {
-		if (formDetails?.isEditEnable && !formDetails?.requestLinkDetails?.isLinkGreyedOut) {
+		if (formDetails?.isEditEnable) {
+			//!formDetails?.requestLinkDetails?.isLinkGreyedOut
 			return true;
 		} else {
 			return false;
@@ -118,7 +119,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 						}
 					>
 						<Box
-							className={`kr-linking-name ${checkIsDisable() ? 'disable-chip' : ''}`}
+							className={`kr-linking-name ${formDetails?.requestLinkDetails?.isLinkGreyedOut ? 'disable-chip' : ''}`}
 							onClick={(e) => {
 								handleClick(e);
 								handlePopperScroll(e, 'krLinkPopup');

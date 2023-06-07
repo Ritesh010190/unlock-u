@@ -167,6 +167,7 @@ export const TaskListItem: FC<any> = (props) => {
 								isCreateTask={false}
 								isActionable={task?.isEditEnable}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
 							/>
 							{task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
