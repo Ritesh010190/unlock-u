@@ -19,7 +19,6 @@ import { PendingPersonalFeedBackDirect } from '../PendingPersonalFeedBackDirect'
 import '../../../styles/pages/engagement/feedback.scss';
 
 export default function Feedback(props: any) {
-	const { selectedDateRange } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -43,10 +42,11 @@ export default function Feedback(props: any) {
 	const [isNewFeedbackCreated, setIsNewFeedbackCreated] = useState(false);
 
 	useEffect(() => {
-		fetchAllFeedbackCount();
-
+		if (!allFeedbackCount) {
+			fetchAllFeedbackCount();
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedDateRange]);
+	}, []);
 
 	useEffect(() => {
 		if (activeFeedbackTab) {
@@ -73,13 +73,8 @@ export default function Feedback(props: any) {
 	const fetchAllFeedbackCount = async () => {
 		setLoader(true);
 
-		const startDate = selectedDateRange?.start?._d || new Date();
-		const endDate = selectedDateRange?.end?._d || new Date();
-
 		const requestPayload = {
 			employeeId: userDetail.employeeId,
-			startDate: formatFeedbackDate(startDate),
-			endDate: formatFeedbackDate(endDate),
 		};
 		const response: any = await dispatch(getAllFeedbackCount(requestPayload));
 		setLoader(false);
@@ -150,7 +145,6 @@ export default function Feedback(props: any) {
 						feedbackData={feedbackData}
 						isPeoplePage={false}
 						setIsDownloadDisabled={setIsDownloadDisabled}
-						selectedDateRange={selectedDateRange}
 						feedbackRedirectionDetails={feedbackRedirectionDetails}
 						showPersonalFeedback={showPersonalFeedback}
 						pfRedirection={pfRedirection}
@@ -170,7 +164,6 @@ export default function Feedback(props: any) {
 						loggedInUser={!currentUser}
 						currentUser={currentUser}
 						userDetail={userDetail}
-						selectedDateRange={selectedDateRange}
 						isNewFeedbackCreated={isNewFeedbackCreated}
 						setIsNewFeedbackCreated={setIsNewFeedbackCreated}
 					/>
@@ -190,7 +183,6 @@ export default function Feedback(props: any) {
 						currentUser={currentUser}
 						userDetail={userDetail}
 						feedbackData={feedbackData}
-						selectedDateRange={selectedDateRange}
 						isNewFeedbackCreated={isNewFeedbackCreated}
 						setIsNewFeedbackCreated={setIsNewFeedbackCreated}
 						showPersonalFeedback={showPersonalFeedback}
@@ -211,7 +203,6 @@ export default function Feedback(props: any) {
 						loggedInUser={!currentUser}
 						currentUser={currentUser}
 						userDetail={userDetail}
-						selectedDateRange={selectedDateRange}
 						openDrawerToGiveFeedback={openDrawerToGiveFeedback}
 						isNewFeedbackCreated={isNewFeedbackCreated}
 						setIsNewFeedbackCreated={setIsNewFeedbackCreated}
@@ -360,7 +351,6 @@ export default function Feedback(props: any) {
 					currentUser={currentUser}
 					userDetail={userDetail}
 					feedbackData={feedbackLocalData || {}}
-					selectedDateRange={selectedDateRange}
 				/>
 			) : (
 				<></>

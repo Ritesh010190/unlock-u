@@ -182,11 +182,11 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								</Box>
-								{teamFormData.parentId !== 0 && (
+								{(teamFormData.parentId !== 0 || !isEditForm) && (
 									<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
 										<Box
 											className={`field-col2 ${
-												formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
+												formError['ParentId'] && formError['ParentId'] ? 'select-error helperText-bottom ' : ''
 											}`}
 										>
 											<FormLabel>
@@ -222,12 +222,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 															closeMenuOnSelect={true}
 															selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 															selectClassNamePrefix={'react-select'}
-															error={formError['parentId'] || ''}
+															error={formError['ParentId'] || ''}
 															helperText={
-																formError['parentId'] && (
+																formError['ParentId'] && (
 																	<>
 																		<ErrorIcon />
-																		{(formError['parentId'] && formError['parentId']) || ''}
+																		{(formError['ParentId'] && formError['ParentId']) || ''}
 																	</>
 																)
 															}

@@ -89,6 +89,8 @@ interface CreateKeyResultProps {
 	setEditModee?: any;
 	currentCycleId?: any;
 	handleOpenGenerateKrDrawer?: any;
+	setIsAddContributor?: (panel: any) => void;
+	isAddContributor?: boolean;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -294,6 +296,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const handleDrawerClose = async (_event: any, type: String) => {
 		setKRAttrDateError(defaultKRDateError);
 		setIsUpdated(false);
+		props.setIsAddContributor && props.setIsAddContributor(false);
 		if (type === 'save') {
 			setSnackbarProps({});
 			const datesDifferenceInDays = moment(
