@@ -57,8 +57,8 @@
 			}
 			.group-by-dropdown-list,
 			.task-sorting-list {
-				min-width: 268px;
-				max-width: 268px;
+				min-width: 248px;
+				max-width: 248px;
 				position: absolute;
 				top: 35px;
 				left: 0px;
@@ -114,7 +114,20 @@
 				}
 			}
 			.task-sorting-list {
-				top: 40px;
+				top: 41px;
+				&::after,
+				&:before {
+					left: 70px;
+				}
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+				.sorting-created-on {
+					.MuiListItemIcon-root {
+						@include transform(rotate(360deg));
+					}
+				}
 			}
 		}
 		.task-list-head-right {
@@ -126,12 +139,11 @@
 				display: flex;
 				align-items: center;
 				.form-control {
-					width: 185px;
+					width: 205px;
 					cursor: pointer;
 					height: 30px;
 					padding: 0 10px 0 28px;
-					font-size: $font-size-h6;
-					font-weight: $font-weight-bold;
+					font-size: $font-size-h5;
 					border: 1.4px solid rgba($color-white, 0.5);
 					@include border-radius(30px);
 					background-color: rgba($color-white, 0.5);
@@ -276,12 +288,12 @@
 	.task-list-panel-left {
 		min-width: calc(100% - 200px);
 		.task-name-box {
-			padding: 8px 0 8px 26px;
+			padding-left: 26px;
 			position: relative;
 			.task-checkbox {
 				position: absolute;
 				left: -8px;
-				top: 2px;
+				top: -6px;
 			}
 			.task-name {
 				width: 100%;
@@ -299,7 +311,8 @@
 			}
 		}
 		.quick-links-btn {
-			margin-top: 10px;
+			margin-top: 14px;
+			min-height: auto;
 		}
 	}
 	.task-list-panel-right {
@@ -423,6 +436,11 @@
 	}
 	&:last-child {
 		border-bottom: 0px;
+	}
+}
+.load-more-area {
+	.btn-small-text {
+		text-transform: unset !important;
 	}
 }
 .tasks-collapsible {

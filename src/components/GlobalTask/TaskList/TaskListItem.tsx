@@ -77,7 +77,7 @@ export const TaskListItem: FC<any> = (props) => {
 			dueDateText: task?.dueDateText || '',
 			isOverDue: task?.isOverDue || false,
 			overDueText: task?.overDueText || '',
-			isEditEnable: task?.isEditEnable || false,
+			isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
 		};
 
 		return defaultFormDetails;
@@ -243,7 +243,9 @@ export const TaskListItem: FC<any> = (props) => {
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
 											isActionable={
-												task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
+												task?.isCompleted
+													? false
+													: task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
 											}
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
