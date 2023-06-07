@@ -104,6 +104,15 @@ body {
 			}
 		}
 	}
+	.btn-link-type2 {
+		@extend .btn-link-type1;
+		color: $color-secondary1;
+		svg {
+			path {
+				fill: $color-secondary1;
+			}
+		}
+	}
 	.btn-small-text {
 		padding: 0;
 		@include transition(0.25s);
@@ -780,11 +789,13 @@ body {
 		}
 	}
 
-	.low-priority {
+	.low-priority,
+	.low-priority.Mui-disabled,
+	.quick-links-btn .links-col .low-priority.Mui-disabled {
 		color: $color-low-priority;
 		svg {
 			path {
-				fill: $color-low-priority;
+				fill: $color-low-priority !important;
 			}
 		}
 		&.active {
@@ -793,16 +804,18 @@ body {
 			border-color: $color-low-priority !important;
 			svg {
 				path {
-					fill: $color-white;
+					fill: $color-white !important;
 				}
 			}
 		}
 	}
-	.high-priority {
+	.high-priority,
+	.high-priority.Mui-disabled,
+	.quick-links-btn .links-col .high-priority.Mui-disabled {
 		color: $color-high-priority;
 		svg {
 			path {
-				fill: $color-high-priority;
+				fill: $color-high-priority !important;
 			}
 		}
 		&.active {
@@ -811,16 +824,18 @@ body {
 			border-color: $color-high-priority !important;
 			svg {
 				path {
-					fill: $color-white;
+					fill: $color-white !important;
 				}
 			}
 		}
 	}
-	.medium-priority {
+	.medium-priority,
+	.medium-priority.Mui-disabled,
+	.quick-links-btn .links-col .medium-priority.Mui-disabled {
 		color: $color-medium-priority;
 		svg {
 			path {
-				fill: $color-medium-priority;
+				fill: $color-medium-priority !important;
 			}
 		}
 		&.active {
@@ -829,7 +844,7 @@ body {
 			color: $color-white;
 			svg {
 				path {
-					fill: $color-white;
+					fill: $color-white !important;
 				}
 			}
 		}

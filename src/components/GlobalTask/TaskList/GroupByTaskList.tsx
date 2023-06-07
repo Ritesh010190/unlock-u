@@ -30,7 +30,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 		return allTaskList && allTaskList?.length ? allTaskList : [];
 	};
 
-	console.log(filterDetails, taskGroupByList, allTaskList, filterGroupByTaskList(1, 1));
+	// console.log(filterDetails, taskGroupByList, allTaskList, filterGroupByTaskList(1, 1));
 
 	return (
 		<>

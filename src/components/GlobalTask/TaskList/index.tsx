@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, FormControlLabel, Switch } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,7 @@ import { TaskSorting } from './TaskSorting';
 import { TaskSearch } from './TaskSearch';
 import { TaskListDetails } from './TaskListDetails';
 import {
-	getGlobalTaskDaysFilterDetails,
+	getGlobalTaskDaysFilterNewDetails,
 	getGlobalTaskPriorityDetails,
 	getGlobalTaskSourceDetails,
 } from '../../../config/utils';
@@ -17,6 +17,10 @@ import { getAllGlobalTask } from '../../../action/globalTask';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../config/enums';
 import { GroupByTaskList } from './GroupByTaskList';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { ResetIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const TaskList: React.FC<any> = (props: any) => {
 	const {
@@ -52,9 +56,25 @@ export const TaskList: React.FC<any> = (props: any) => {
 		taskGroupByList,
 		handleCollapseTask,
 		openGroupByTask,
+		handleCompleteTaskOnEdit,
+		handleDeleteTaskOnEdit,
+		defaultRecentUserList,
+		searchTextArray,
+		setSearchTextArray,
+		minDateValue,
+		maxDateValue,
+		setIsDateRangeChanged,
+		selectedFilterDateRange,
+		setSelectedFilterDateRange,
+		resetCalendarDate,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const currentCycleDetails = getLocalStorageItem('currentCycle');
+	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
+	const startDateValue = new Date();
+	startDateValue.setMonth(startDateValue.getMonth() - 6);
 
 	const [filterCondition, setFilterCondition] = useState<any>({
 		days: [],
@@ -62,16 +82,47 @@ export const TaskList: React.FC<any> = (props: any) => {
 		filterData: [],
 		priority: [],
 	});
+	const [localFilterCondition, setLocalFilterCondition] = useState<any>({
+		days: [],
+		source: [],
+		filterData: [],
+		priority: [],
+	});
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
 
-	// console.log('TaskList Container ===>', completedTaskCount, toDoTaskCount, filterDetails);
-
 	/** Task  filter start */
+	const handleApplyFilterClick = (e: any) => {
+		const { days, source, filterData, priority } = filterCondition;
+		setAppliedFilter(true);
+		setLocalFilterCondition({
+			...localFilterCondition,
+			days: days && days.length === 1 && days[0] === 0 ? [] : [...days],
+			source: [...source],
+			filterData: [...filterData],
+			priority: [...priority],
+		});
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			taskFilter: {
+				dueDate:
+					filterCondition?.days && filterCondition?.days.length === 1 && filterCondition?.days[0] === 0
+						? []
+						: filterCondition?.days,
+				taskType: filterCondition?.source,
+				priority: filterCondition?.priority,
+			},
+			pageIndex: 1,
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+	};
 	const handleFilterChanged = (e: any, id: any, type: string) => {
-		let filterDays = filterCondition.days;
-		let filterSource = filterCondition.source;
-		let filterData = filterCondition.filterData;
-		let filterPriority = filterCondition.priority;
+		let filterDays = [...filterCondition.days];
+		let filterSource = [...filterCondition.source];
+		let filterData = [...filterCondition.filterData];
+		let filterPriority = [...filterCondition.priority];
 
 		if (type === 'days') {
 			let item = filterDays.indexOf(id);
@@ -92,7 +143,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					filterDays.splice(0, 1);
 				}
 				filterDays.push(id);
-				filterData.push({ id: id, name: getGlobalTaskDaysFilterDetails(id), type: type });
+				filterData.push({ id: id, name: getGlobalTaskDaysFilterNewDetails(id), type: type });
 			}
 		}
 
@@ -124,11 +175,11 @@ export const TaskList: React.FC<any> = (props: any) => {
 			}
 		}
 
-		if (filterSource.length > 0 || (filterDays.length > 0 && filterDays[0] !== 0) || filterPriority?.length > 0) {
-			setAppliedFilter(true);
-		} else {
-			setAppliedFilter(false);
-		}
+		// if (filterSource.length > 0 || (filterDays.length > 0 && filterDays[0] !== 0) || filterPriority?.length > 0) {
+		// 	setAppliedFilter(true);
+		// } else {
+		// 	setAppliedFilter(false);
+		// }
 
 		setFilterCondition({
 			...filterCondition,
@@ -137,27 +188,12 @@ export const TaskList: React.FC<any> = (props: any) => {
 			filterData: filterData,
 			priority: filterPriority,
 		});
-		setLoader(true);
-		setPageIndex(1);
-		const data = {
-			...globalTaskRequest,
-			taskFilter: {
-				dueDate: filterDays,
-				taskType: filterSource,
-				priority: filterPriority,
-			},
-			// taskType: filterSource,
-			// dueDateFilter: filterDays,
-			pageIndex: 1,
-		};
-		setGlobalTaskRequest(data);
-		dispatch(getAllGlobalTask(data, false));
 	};
 	const handleCloseChip = (filter: any) => {
-		let filterDays = filterCondition.days;
-		let filterSource = filterCondition.source;
-		let filterData = filterCondition.filterData;
-		let filterPriority = filterCondition.priority;
+		let filterDays = [...filterCondition.days];
+		let filterSource = [...filterCondition.source];
+		let filterData = [...filterCondition.filterData];
+		let filterPriority = [...filterCondition.priority];
 
 		if (filter.type === 'days') {
 			let item = filterDays.indexOf(filter.id);
@@ -190,21 +226,6 @@ export const TaskList: React.FC<any> = (props: any) => {
 				filterData: [],
 				priority: filterPriority,
 			});
-			setLoader(true);
-			setPageIndex(1);
-			const data = {
-				...globalTaskRequest,
-				taskFilter: {
-					dueDate: filterDays,
-					taskType: filterSource,
-					priority: filterPriority,
-				},
-				// taskType: filterSource,
-				// dueDateFilter: filterDays,
-				pageIndex: 1,
-			};
-			setGlobalTaskRequest(data);
-			dispatch(getAllGlobalTask(data, false));
 		} else {
 			filterData.splice(filterDataItem, 1);
 			setFilterCondition({
@@ -214,27 +235,19 @@ export const TaskList: React.FC<any> = (props: any) => {
 				filterData: filterData,
 				priority: filterPriority,
 			});
-			setLoader(true);
-			setPageIndex(1);
-			const data = {
-				...globalTaskRequest,
-				taskFilter: {
-					dueDate: filterDays,
-					taskType: filterSource,
-					priority: filterPriority,
-				},
-				// taskType: filterSource,
-				// dueDateFilter: filterDays,
-				pageIndex: 1,
-			};
-			setGlobalTaskRequest(data);
-			dispatch(getAllGlobalTask(data, false));
 		}
 	};
 	const clearFilter = () => {
 		setAppliedFilter(false);
 		setFilterCondition({
 			...filterCondition,
+			days: [],
+			source: [],
+			filterData: [],
+			priority: [],
+		});
+		setLocalFilterCondition({
+			...localFilterCondition,
 			days: [],
 			source: [],
 			filterData: [],
@@ -277,18 +290,54 @@ export const TaskList: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='task-list-head-right'>
+					<Box className='range-selector-calender'>
+						<ReactDateRangePicker
+							type={'ContributorList'}
+							selectedCycleDetails={curCycleData || {}}
+							startDateValue={null}
+							endDateValue={null}
+							minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								range && setIsDateRangeChanged(true);
+								range && setSelectedFilterDateRange(range);
+							}}
+							isDateRangeTextFieldVisible={true}
+							isOnlyDueDateVisible={false}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.TWO}
+							selectionType={'range'}
+							selectedDateRange={selectedFilterDateRange}
+							setSelectedDateRange={setSelectedFilterDateRange}
+							placeholderText={'Select date range'}
+						/>
+						{selectedFilterDateRange ? (
+							<OKRButton
+								className='btn-circle-blue reset-btn'
+								icon={<ResetIcon />}
+								title={'Reset Dates'}
+								handleClick={(e: any) => resetCalendarDate(true)}
+							/>
+						) : (
+							<></>
+						)}
+					</Box>
 					<TaskFilter
 						{...props}
 						t={t}
+						handleApplyFilterClick={handleApplyFilterClick}
 						handleFilterChanged={handleFilterChanged}
 						handleCloseChip={handleCloseChip}
 						clearFilter={clearFilter}
 						appliedFilter={appliedFilter}
 						filterCondition={filterCondition}
+						localFilterCondition={localFilterCondition}
 						selectTaskTab={tabSelected}
 					/>
 					<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
-					<TaskSearch />
+					<TaskSearch searchTextArray={searchTextArray} setSearchTextArray={setSearchTextArray} />
 				</Box>
 			</Box>
 
@@ -313,6 +362,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 					handleKRLinkOnEdit={handleKRLinkOnEdit}
 					handleRemoveKROnEdit={handleRemoveKROnEdit}
+					handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+					defaultRecentUserList={defaultRecentUserList}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 				/>
 			) : (
 				<>
@@ -336,9 +389,13 @@ export const TaskList: React.FC<any> = (props: any) => {
 						handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 						handleKRLinkOnEdit={handleKRLinkOnEdit}
 						handleRemoveKROnEdit={handleRemoveKROnEdit}
+						handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+						handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 						taskGroupByList={taskGroupByList}
 						handleCollapseTask={handleCollapseTask}
 						openGroupByTask={openGroupByTask}
+						defaultRecentUserList={defaultRecentUserList}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					/>
 				</>
 			)}

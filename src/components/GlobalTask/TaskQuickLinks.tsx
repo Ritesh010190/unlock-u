@@ -41,6 +41,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		defaultRecentUserList,
 		isCreateTask = false,
 		uniqueId,
+		isActionable,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -51,7 +53,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	return (
 		<Box className='quick-links-btn'>
 			<Box className='links-col priority-links'>
-				<TaskPriorityPopper {...props} />
+				<TaskPriorityPopper
+					{...props}
+					isCreateTask={isCreateTask}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+				/>
 			</Box>
 			{isCreateTask ? (
 				<Box className='links-col delegate-to-links'>
@@ -60,6 +66,9 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						onSelectedUser={onSelectedUser}
 						handleRemoveAssignee={handleRemoveAssignee}
 						defaultRecentUserList={defaultRecentUserList}
+						isActionable={true}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					/>
 				</Box>
 			) : (
@@ -102,11 +111,12 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						selectedDateRange={completeByDate}
 						setSelectedDateRange={setCompleteBy}
 						placeholderText={t('selectedDate')}
-						isDatePickerDisable={!formDetails?.isEditEnable}
+						isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
 						isResetButtonVisible={true}
 						handleResetButtonClick={handleResetButtonClick}
 						isCreateTaskDetails={{
 							isCreateTask: isCreateTask || false,
+							dueDateText: formDetails?.dueDateText || '',
 							isOverDue: formDetails?.isOverDue || false,
 							overDueText: formDetails?.overDueText || '',
 						}}
@@ -124,39 +134,60 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			<Box className='links-col kr-linking'>
-				<TaskKrLinkPopper {...props} />
+				<TaskKrLinkPopper {...props} isCreateTask={isCreateTask} setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen} />
 			</Box>
 			{!isCreateTask && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
-						// isLinkGreyedOut
 						<Box className='links-col one-on-one-link'>
-							<Box className='task-1-on-1-list disable-chip'>
-								<Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}>
+							<Tooltip
+								arrow
+								classes={{ popper: 'tooltip-layout12' }}
+								title={
+									formDetails?.requestLinkDetails?.isLinkGreyedOut ? (
+										<>
+											1-on-1 with {formDetails?.requestLinkDetails?.reciverName} and{' '}
+											{formDetails?.requestLinkDetails?.senderName || 'You'} <br />
+											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										</>
+									) : (
+										<>
+											{formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with{' '}
+											{formDetails?.requestLinkDetails?.reciverName} <br />
+											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										</>
+									)
+								}
+							>
+								<Box
+									className={`task-1-on-1-list ${
+										formDetails?.requestLinkDetails?.isLinkGreyedOut ? 'disable-chip' : ''
+									}`}
+								>
+									{/* <Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}> */}
 									<span className='requested-by'>{formDetails?.requestLinkDetails?.reciverName}</span>
-								</Tooltip>
-								<span className='request-arrow arrow-left'>
-									<BackArrow />
-								</span>
-								<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
-								{/* <Tooltip arrow title={'David David'}>
-						<span className='requested-to'>David David</span>
-					</Tooltip> */}
-								{formDetails?.requestLinkDetails?.oneToOneTitel ? (
-									<Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
+									{/* </Tooltip> */}
+									<span className='request-arrow arrow-left'>
+										<BackArrow />
+									</span>
+									<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
+
+									{formDetails?.requestLinkDetails?.oneToOneTitel ? (
+										// <Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
 										<span className='meeting-title'>{formDetails?.requestLinkDetails?.oneToOneTitel}</span>
-									</Tooltip>
-								) : (
-									<></>
-								)}
-							</Box>
+									) : (
+										// </Tooltip>
+										<></>
+									)}
+								</Box>
+							</Tooltip>
 						</Box>
 					) : (
 						<></>
 					)}
 					{formDetails?.taskTypeId ? (
 						<Box className='links-col task-source'>
-							<Box className='chip-tag source-tag'>
+							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
 							</Box>
 						</Box>

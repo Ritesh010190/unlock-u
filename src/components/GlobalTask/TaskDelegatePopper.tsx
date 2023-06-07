@@ -19,7 +19,16 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 import { Highlighter } from 'react-bootstrap-typeahead';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
-	const { formDetails, onSelectedUser, handleRemoveAssignee, defaultRecentUserList } = props;
+	const {
+		formDetails,
+		onSelectedUser,
+		handleRemoveAssignee,
+		defaultRecentUserList,
+		popperPosition,
+		isActionable,
+		isCreateTask,
+		setIsCreateLinkPopupOpen,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -27,10 +36,12 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const handleClick = (event: any, typePopper: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
+		isCreateTask && setIsCreateLinkPopupOpen(true);
 		setOpen({ active: true, type: typePopper });
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
+		isCreateTask && setIsCreateLinkPopupOpen(false);
 		setOpen({ active: false, type: '' });
 		setCustomStyle(false);
 	};
@@ -57,47 +68,77 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const getLabelKey = (option: any) => {
 		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
-
-	console.log('TaskDelegatePopper ===> defaultRecentUserList ===> ', defaultRecentUserList);
-
+	const handlePopperScroll = (event: any, elementId: any) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
 	return (
 		<>
 			{formDetails?.assignedTo && formDetails?.userDetails ? (
 				<Box className={`selected-item selected-delegate ${open.active ? 'active-popup' : ''}`}>
-					{/* <Tooltip arrow title={'Smrita Gupta'}>
-						<Avatar onClick={(e) => handleClick(e, 'type2')}>SG</Avatar>
-					</Tooltip> */}
 					<Tooltip arrow title={`${formDetails?.userDetails?.firstName} ${formDetails?.userDetails?.lastName}`}>
 						{formDetails?.userDetails?.imagePath && formDetails?.userDetails?.imagePath.trim() !== '' ? (
-							<Avatar onClick={(e) => handleClick(e, 'type2')} src={formDetails?.userDetails.imagePath} />
+							<Avatar
+								onClick={(e) => {
+									if (isActionable) {
+										handleClick(e, 'type2');
+										handlePopperScroll(e, 'krDelegatePopup');
+									}
+								}}
+								src={formDetails?.userDetails.imagePath}
+							/>
 						) : formDetails?.userDetails.firstName ? (
-							<Avatar onClick={(e) => handleClick(e, 'type2')}>{getUserName(formDetails?.userDetails)}</Avatar>
+							<Avatar
+								onClick={(e) => {
+									if (isActionable) {
+										handleClick(e, 'type2');
+										handlePopperScroll(e, 'krDelegatePopup');
+									}
+								}}
+							>
+								{getUserName(formDetails?.userDetails)}
+							</Avatar>
 						) : (
 							<></>
 						)}
 					</Tooltip>
-					<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+					{isActionable ? (
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+					) : (
+						<></>
+					)}
 				</Box>
 			) : (
-				<OKRButton
-					className='blue-btn'
-					icon={<NoUserIcon />}
-					title={t('delegateTo')}
-					handleClick={(e) => handleClick(e, 'type1')}
-				/>
+				<>
+					{isActionable ? (
+						<OKRButton
+							className='blue-btn'
+							icon={<NoUserIcon />}
+							title={t('delegateTo')}
+							handleClick={(e) => handleClick(e, 'type1')}
+						/>
+					) : (
+						<></>
+					)}
+				</>
 			)}
 			<Popper
 				className={`user-quick-search-popover task-delegate-popper ${
 					open.type === 'type1' ? ' task-delegate-popper-type1' : ''
-				}`}
+				} ${popperPosition === 'bottom-end' ? 'task-delegate-popper-end' : ''}`}
 				open={open.active}
 				anchorEl={anchorEl}
-				placement='bottom-start'
+				placement={popperPosition || 'bottom-start'}
 				modifiers={{
 					flip: {
 						enabled: false,
 					},
 				}}
+				id={'krDelegatePopup'}
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>

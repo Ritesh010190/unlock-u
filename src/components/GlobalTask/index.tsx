@@ -6,11 +6,22 @@ import { CreateTask } from './CreateTask';
 import { TaskList } from './TaskList';
 import Header from '../../containers/Header';
 import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
-import { checkUnSavePopUpVisible, formatOneOnOneRequestDate, getUserDetails } from '../../config/utils';
+import {
+	checkUnSavePopUpVisible,
+	formatOneOnOneRequestDate,
+	getPriorityName,
+	getUserDetails,
+} from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
 import LinearLoader from '../Common/Loader';
-import { getAllGlobalTask, getRecentAssignee, updateGlobalTask } from '../../action/globalTask';
+import {
+	completedGlobalTask,
+	deleteGlobalTask,
+	getAllGlobalTask,
+	getRecentAssignee,
+	updateGlobalTask,
+} from '../../action/globalTask';
 import { Enums } from '../../config/enums';
 import moment from 'moment';
 import { getKrListing } from '../../action/myGoal';
@@ -25,6 +36,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 	const defaultTaskListRequest = {
 		isMyTask: true,
 		isCompleted: false,
@@ -58,6 +73,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		isCompleted: false,
 		taskGroupByType: Enums.ZERO,
 		sortingText: '',
+		order: '',
 	};
 
 	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
@@ -75,6 +91,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
+	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -86,6 +107,25 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	useEffect(() => {
+		if (selectedFilterDateRange) {
+			fetchGlobalTask(Enums.ZERO);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedFilterDateRange]);
+	useEffect(() => {
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			pageIndex: 1,
+			isMyTask: getMyTaskDetails(),
+			finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [searchTextArray]);
 	useEffect(() => {
 		if (globalTaskListStatus) {
 			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
@@ -117,7 +157,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
 					setAllTaskList(updatedTaskListings || []);
 				} else {
-					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					if (allTaskList && allTaskList.length) {
+						setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					} else {
+						setAllTaskList([...updatedTaskListings]);
+					}
 				}
 			}
 			setLoader(false);
@@ -131,38 +175,24 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		};
 	});
 	useEffect(() => {
-		// TODO at END
-		// document.addEventListener('click', handleCheckUnsaveData, true);
-		// return () => {
-		// 	document.removeEventListener('click', handleCheckUnsaveData, true);
-		// };
+		document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isLaunchFormEdited]);
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
 
-	const handleTabChange = (event: any, newValue: any) => {
-		if (newValue === Enums.ONE || newValue === Enums.TWO) {
-			window.scrollTo(0, 0);
-			// fetchGlobalTask(Enums.ZERO);
-			setAllTaskList([]);
-			setLoader(true);
-			setPageIndex(1);
-			const data = { ...globalTaskRequest, pageIndex: 1, isMyTask: newValue === Enums.ONE ? true : false };
-			setGlobalTaskRequest(data);
-			dispatch(getAllGlobalTask(data, false));
-			if (userDetail && userDetail?.employeeId) {
-				let data = `empId=${userDetail.employeeId}`;
-				dispatch(getKrListing(data));
-				getRecentAssigneeList(data);
-			}
-		}
-		resetTabDetails();
-		setTabSelected(newValue);
-	};
-	const handleCheckUnsaveData = (event: any) => {
+	const handleCheckUnSaveData = (event: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
 		// } else {
-		if (ref.current && !ref.current?.contains(event.target) && checkUnSavePopUpVisible(event) && isLaunchFormEdited) {
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isLaunchFormEdited &&
+			!isCreateLinkPopupOpen
+		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
@@ -197,6 +227,44 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
 	};
+	const resetCalendarDate = (isDirect: boolean) => {
+		if (isDirect) {
+			setSelectedFilterDateRange(null);
+			setLoader(true);
+			setPageIndex(1);
+			const data = {
+				...globalTaskRequest,
+				pageIndex: 1,
+				isMyTask: getMyTaskDetails(),
+				startDate: null,
+				endDate: null,
+			};
+			setGlobalTaskRequest(data);
+			dispatch(getAllGlobalTask(data, false));
+		} else {
+			setSelectedFilterDateRange(null);
+		}
+	};
+	const handleTabChange = (event: any, newValue: any) => {
+		if (newValue === Enums.ONE || newValue === Enums.TWO) {
+			window.scrollTo(0, 0);
+			// fetchGlobalTask(Enums.ZERO);
+			setAllTaskList(null);
+			setLoader(true);
+			setPageIndex(1);
+			const data = { ...globalTaskRequest, pageIndex: 1, isMyTask: newValue === Enums.ONE ? true : false };
+			setGlobalTaskRequest(data);
+			dispatch(getAllGlobalTask(data, false));
+			if (userDetail && userDetail?.employeeId) {
+				let data = `empId=${userDetail.employeeId}`;
+				dispatch(getKrListing(data));
+				getRecentAssigneeList(data);
+			}
+		}
+		resetTabDetails();
+		setTabSelected(newValue);
+		resetCalendarDate(false);
+	};
 	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-task-subheader');
 		if (window.pageYOffset >= 88) {
@@ -218,7 +286,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (tabSelected === Enums.ONE) {
 			return true;
 		} else if (tabSelected === Enums.TWO) {
-			return true;
+			return false;
 		}
 	};
 
@@ -239,7 +307,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const fetchGlobalTask = async (pageIndex: number) => {
 		setLoader(true);
 		setPageIndex(pageIndex + 1);
-		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails() };
+		let dateData = {};
+		if (selectedFilterDateRange) {
+			const startDate = selectedFilterDateRange?.start?._d || new Date();
+			const endDate = selectedFilterDateRange?.end?._d || new Date();
+			dateData = {
+				startDate: formatOneOnOneRequestDate(startDate),
+				endDate: formatOneOnOneRequestDate(endDate),
+			};
+		}
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails(), ...dateData };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
@@ -252,28 +329,34 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...defaultTaskListRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
-		setFilterDetails({ ...filterDetails, isCompleted: checked, taskGroupByType: Enums.ZERO, sortingText: '' });
+		setFilterDetails({
+			...filterDetails,
+			isCompleted: checked,
+			// taskGroupByType: Enums.ZERO,
+			// sortingText: '',
+			// order: '',
+		});
 	};
 	const handleGroupByFilterClick = (taskGroupByType: number) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...defaultTaskListRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
 	};
-	const handleSortingFilterClick = (sortingText: any) => {
+	const handleSortingFilterClick = (sortingText: string, order: string) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...defaultTaskListRequest, pageIndex: 1, sortingText, isMyTask: getMyTaskDetails() };
+		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
-		setFilterDetails({ ...filterDetails, sortingText });
+		setFilterDetails({ ...filterDetails, sortingText, order });
 	};
 	const handleCollapseTask = (e: any, taskGroupById: any) => {
 		setOpenGroupByTask({
@@ -293,6 +376,62 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	/**
 	 * Task Name Change action start here
 	 */
+	const callUpdateTaskDetailsAPI = async (taskDetail: any) => {
+		try {
+			if (taskDetail && taskDetail?.taskId) {
+				setLoader(true);
+				const requestPayload = {
+					goalId: taskDetail?.goalId || Enums.ZERO,
+					goalTypeId: taskDetail?.goalId ? Enums.TWO : Enums.ZERO,
+					taskId: taskDetail?.taskId || 0,
+					taskName: taskDetail?.taskName.trim(),
+					taskType: taskDetail?.taskTypeId || Enums.FOUR,
+					dueDate: taskDetail?.dueDate ? formatOneOnOneRequestDate(taskDetail?.dueDate) : null,
+					priority: taskDetail?.priorityId || Enums.ONE,
+					assignedTo: taskDetail?.assignedTo?.employeeId || Enums.ZERO,
+					isCompleted: taskDetail?.isCompleted || false,
+				};
+				const response: any = await dispatch(updateGlobalTask(requestPayload));
+				setLoader(false);
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data || {};
+					if (entity) {
+						const data = { ...globalTaskRequest };
+						dispatch(getAllGlobalTask(data, false));
+					}
+				} else {
+					const responseAPI = response?.data?.messageList || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					enqueueSnackbar(messages, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					return false;
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const updatedSelectedTaskItem = (task: any, keyName: string, keyName2?: string, keyName3?: string) => {
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		tasksCopy.forEach((taskVal: any) => {
+			if (taskVal.taskId === task.taskId) {
+				if (keyName) {
+					taskVal[keyName] = task[keyName];
+				}
+				if (keyName2) {
+					taskVal[keyName2] = task[keyName2];
+				}
+				if (keyName3) {
+					taskVal[keyName3] = task[keyName3];
+				}
+			}
+		});
+
+		setAllTaskList([...tasksCopy]);
+	};
 	const handleTaskNameClick = (e: any, task: any, index: number) => {
 		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		if (!task.isCompleted) {
@@ -307,18 +446,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			});
 
 			setAllTaskList([...tasksCopy]);
-			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 		}
 	};
 	const handleTaskChange = (e: any, index: any, allTasks: any) => {
 		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-
-		// setIsUnsavedTask(true);
-		// setModalPropsAlert({
-		// 	...modalPropsAlert,
-		// 	message: t('unSavedItemAlert'),
-		// 	type: 4, //edit task
-		// });
 
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
@@ -330,7 +461,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		});
 
 		setAllTaskList([...tasksCopy]);
-		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
@@ -341,16 +471,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleEditTaskClose = (event: any, index: any, task: any) => {
-		// setIsUnsavedTask(false);
-		// setModalPropsAlert({
-		// 	...modalPropsAlert,
-		// 	open: false,
-		// 	message: '',
-		// 	type: 0,
-		// 	tabValue: 0,
-		// });
-
-		// const { tasksDetails } = formDetails || [];
 		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		tasksCopy[index].taskName = task?.history || '';
 		tasksCopy[index].isEditMode = false;
@@ -359,23 +479,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			task.disabled = false;
 		});
 		setAllTaskList([...tasksCopy]);
-		// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
 			setLoader(true);
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-			const requestPayload = {
-				goalId: taskDetail?.goalId || Enums.ZERO,
-				goalTypeId: taskDetail?.goalId ? Enums.TWO : Enums.ZERO,
-				taskId: taskDetail?.taskId || 0,
-				taskName: taskDetail?.taskName.trim(),
-				taskType: taskDetail?.taskTypeId || Enums.FOUR,
-				dueDate: taskDetail?.dueDate ? formatOneOnOneRequestDate(taskDetail?.dueDate) : null,
-				priority: taskDetail?.priorityId || Enums.ONE,
-				assignedTo: taskDetail?.assignedTo?.employeeId || Enums.ZERO,
-				isCompleted: false,
-			};
 			tasksCopy[index].isEditMode = false;
 			tasksCopy[index].openEditMode = false;
 			tasksCopy.forEach((task: any) => {
@@ -383,35 +491,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			});
 			setAllTaskList([...tasksCopy]);
 
-			const response: any = await dispatch(updateGlobalTask(requestPayload));
-			setLoader(false);
-			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-				const { entity } = response?.data || {};
-				if (entity) {
-					// if (allTaskList && allTaskList.length) {
-					// 	setAllTaskList([entity, ...allTaskList]);
-					// } else {
-					// 	setAllTaskList([entity]);
-					// }
-					const data = { ...globalTaskRequest };
-					dispatch(getAllGlobalTask(data, false));
-				}
-			} else {
-				const responseAPI = response?.data?.messageList || {};
-				const keys = Object.keys(responseAPI);
-				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-				enqueueSnackbar(messages, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
-				return false;
-			}
-			// setAllTaskList([...tasksCopy]);
-
-			// setIsUnsavedTask(false);
-			// addUpdateTask(requestParams, true, isTaskDueDateChange);
-			// setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
-			// setCompleteBy(null);
+			callUpdateTaskDetailsAPI(taskDetail);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
 		}
@@ -419,74 +499,140 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	/**
 	 * Task Name Change action end here
 	 */
-
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
-			const requestPayload = { ...task, priority: taskType || Enums.ONE };
-			console.log('handlePriorityChangeOnEdit ===> ', requestPayload);
-			// setFormDetails({ ...formDetails, priority: taskType || Enums.ONE });
-			// setIsLaunchFormEdited(true);
+			const requestPayload = {
+				...task,
+				priority: getPriorityName(t, taskType || Enums.ONE),
+				priorityId: taskType || Enums.ONE,
+			};
+			updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
+			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
-			// setFormDetails({ ...formDetails, priority: Enums.ONE });
 		}
 	};
 	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
 		try {
-			// setFormDetails({ ...formDetails, taskDueDate: value });
-			// setIsLaunchFormEdited(true);
-			const requestPayload = { ...task, taskDueDate: value };
-			console.log('handleAddTaskDueDateChangeOnEdit ===> ', requestPayload);
+			const requestPayload = { ...task, dueDate: value };
+			updatedSelectedTaskItem(requestPayload, 'dueDate');
+			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
-			// setFormDetails({ ...formDetails, taskDueDate: null });
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		console.log('Reset button Clicked');
-		// setFormDetails({ ...formDetails, taskDueDate: null });
-		// setCompleteBy(null);
-	};
-	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
-		if (selectedUser && selectedUser?.employeeId) {
-			// setFormDetails({ ...formDetails, assignedTo: selectedUser?.employeeId || Enums.ZERO, userDetails: selectedUser });
-			// setIsLaunchFormEdited(true);
-			const requestPayload = { ...task, assignedTo: selectedUser?.employeeId || Enums.ZERO, userDetails: selectedUser };
-			console.log('onSelectedUserOnEdit ===> ', requestPayload);
-		}
-	};
-	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
-		// setFormDetails({ ...formDetails, assignedTo: Enums.ZERO, userDetails: null });
-		const requestPayload = { ...task, assignedTo: Enums.ZERO, userDetails: null };
-		console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+		const requestPayload = { ...task, dueDate: '' };
+		updatedSelectedTaskItem(requestPayload, 'dueDate');
+		callUpdateTaskDetailsAPI(requestPayload);
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
-			// setFormDetails({
-			// 	...formDetails,
-			// 	goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
-			// 	goalId: selectedKR?.goalKeyId || Enums.ZERO,
-			// 	linkedKRDetails: selectedKR,
-			// });
 			const requestPayload = {
 				...task,
 				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
 				goalId: selectedKR?.goalKeyId || Enums.ZERO,
 				linkedKRDetails: selectedKR,
 			};
-			console.log('handleKRLinkOnEdit ===> ', requestPayload);
+			updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
+			callUpdateTaskDetailsAPI(requestPayload);
 		}
 	};
 	const handleRemoveKROnEdit = (e: any, task: any) => {
-		// setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
-
 		const requestPayload = {
 			...task,
 			goalTypeId: Enums.ZERO,
 			goalId: Enums.ZERO,
 			linkedKRDetails: null,
 		};
-		console.log('handleRemoveKROnEdit ===> ', requestPayload);
+		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
+		callUpdateTaskDetailsAPI(requestPayload);
+	};
+	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
+		if (selectedUser && selectedUser?.employeeId) {
+			const requestPayload = { ...task, assignedTo: selectedUser };
+			// console.log('onSelectedUserOnEdit ===> ', requestPayload);
+			updatedSelectedTaskItem(requestPayload, 'assignedTo');
+			callUpdateTaskDetailsAPI(requestPayload);
+		}
+	};
+	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
+		const requestPayload = { ...task, assignedTo: null };
+		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+		updatedSelectedTaskItem(requestPayload, 'assignedTo');
+		callUpdateTaskDetailsAPI(requestPayload);
+	};
+	const handleCompleteTaskOnEdit = async (e: any, task: any) => {
+		try {
+			const { checked } = e.target;
+			setLoader(true);
+			const updatedTaskDetails = { ...task, isCompleted: checked };
+			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+			const requestPayload = { taskId: task.taskId, isCompleted: checked };
+			const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
+			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+				// const data = { ...globalTaskRequest };
+				// dispatch(getAllGlobalTask(data, false));
+				setLoader(false);
+			} else {
+				const responseAPI = taskCompleteResponse?.data?.messageList || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+				enqueueSnackbar(messages, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	};
+	const handleDeleteTaskOnEdit = (e: any, task: any) => {
+		setOpenDeleteDialog({ open: true, details: { task } });
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			const { task } = openDeleteDialog?.details || {};
+			if (task?.taskId) {
+				setOpenDeleteDialog({ open: false, details: null });
+				handleConfirmDeleteTaskClick(e, task);
+			}
+		} else {
+			setOpenDeleteDialog({ open: false, details: null });
+		}
+	};
+	const handleConfirmDeleteTaskClick = async (e: any, taskDetails: any) => {
+		try {
+			setLoader(true);
+			const requestParams = `taskId=${taskDetails?.taskId}`;
+			const deleteTaskResponse: any = await dispatch(deleteGlobalTask(requestParams));
+			if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
+				const data = { ...globalTaskRequest };
+				dispatch(getAllGlobalTask(data, false));
+
+				setLoader(false);
+			} else {
+				const responseAPI = deleteTaskResponse?.data?.messageList || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+				enqueueSnackbar(messages, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setLoader(false);
+		}
 	};
 
 	return (
@@ -509,21 +655,27 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='pad-container global-task-page'>
 				<TaskTabPanel value={tabSelected} index={1}>
-					<div ref={ref}>
-						<CreateTask
-							loader={loader}
-							setLoader={setLoader}
-							isLaunchFormEdited={isLaunchFormEdited}
-							setIsLaunchFormEdited={setIsLaunchFormEdited}
-							allTaskList={allTaskList}
-							setAllTaskList={setAllTaskList}
-							defaultFormDetails={defaultFormDetails}
-							formDetails={formDetails}
-							setFormDetails={setFormDetails}
-							resetTabDetails={resetTabDetails}
-							krList={krList}
-							defaultRecentUserList={defaultRecentUserList}
-						/>
+					<>
+						<div ref={ref}>
+							<CreateTask
+								loader={loader}
+								setLoader={setLoader}
+								isLaunchFormEdited={isLaunchFormEdited}
+								setIsLaunchFormEdited={setIsLaunchFormEdited}
+								allTaskList={allTaskList}
+								setAllTaskList={setAllTaskList}
+								defaultFormDetails={defaultFormDetails}
+								formDetails={formDetails}
+								setFormDetails={setFormDetails}
+								resetTabDetails={resetTabDetails}
+								krList={krList}
+								defaultRecentUserList={defaultRecentUserList}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
+							/>
+						</div>
 						<TaskList
 							loader={loader}
 							setLoader={setLoader}
@@ -555,28 +707,46 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 							handleKRLinkOnEdit={handleKRLinkOnEdit}
 							handleRemoveKROnEdit={handleRemoveKROnEdit}
+							handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+							handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 							taskGroupByList={taskGroupByList}
 							handleCollapseTask={handleCollapseTask}
 							openGroupByTask={openGroupByTask}
+							defaultRecentUserList={defaultRecentUserList}
+							searchTextArray={searchTextArray}
+							setSearchTextArray={setSearchTextArray}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							setIsDateRangeChanged={setIsDateRangeChanged}
+							selectedFilterDateRange={selectedFilterDateRange}
+							setSelectedFilterDateRange={setSelectedFilterDateRange}
+							resetCalendarDate={resetCalendarDate}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						/>
-					</div>
+					</>
 				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>
-					<div ref={ref}>
-						<CreateTask
-							loader={loader}
-							setLoader={setLoader}
-							isLaunchFormEdited={isLaunchFormEdited}
-							setIsLaunchFormEdited={setIsLaunchFormEdited}
-							allTaskList={allTaskList}
-							setAllTaskList={setAllTaskList}
-							defaultFormDetails={defaultFormDetails}
-							formDetails={formDetails}
-							setFormDetails={setFormDetails}
-							resetTabDetails={resetTabDetails}
-							krList={krList}
-							defaultRecentUserList={defaultRecentUserList}
-						/>
+					<>
+						<div ref={ref}>
+							<CreateTask
+								loader={loader}
+								setLoader={setLoader}
+								isLaunchFormEdited={isLaunchFormEdited}
+								setIsLaunchFormEdited={setIsLaunchFormEdited}
+								allTaskList={allTaskList}
+								setAllTaskList={setAllTaskList}
+								defaultFormDetails={defaultFormDetails}
+								formDetails={formDetails}
+								setFormDetails={setFormDetails}
+								resetTabDetails={resetTabDetails}
+								krList={krList}
+								defaultRecentUserList={defaultRecentUserList}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
+							/>
+						</div>
 						<TaskList
 							loader={loader}
 							setLoader={setLoader}
@@ -608,11 +778,23 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 							handleKRLinkOnEdit={handleKRLinkOnEdit}
 							handleRemoveKROnEdit={handleRemoveKROnEdit}
+							handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+							handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 							taskGroupByList={taskGroupByList}
 							handleCollapseTask={handleCollapseTask}
 							openGroupByTask={openGroupByTask}
+							defaultRecentUserList={defaultRecentUserList}
+							searchTextArray={searchTextArray}
+							setSearchTextArray={setSearchTextArray}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							setIsDateRangeChanged={setIsDateRangeChanged}
+							selectedFilterDateRange={selectedFilterDateRange}
+							setSelectedFilterDateRange={setSelectedFilterDateRange}
+							resetCalendarDate={resetCalendarDate}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						/>
-					</div>
+					</>
 				</TaskTabPanel>
 			</Box>
 
@@ -623,6 +805,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{openDeleteDialog && openDeleteDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('taskDeleteMessage')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
 		</Fragment>

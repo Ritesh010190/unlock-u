@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem, ListItemText } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, ListItemIcon, ListItemText } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { DownArrowIcon, SortingUpArrow, SortingDownArrow, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { SortingButtonIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const TaskSorting: React.FC<any> = (props: any) => {
@@ -39,25 +39,57 @@ export const TaskSorting: React.FC<any> = (props: any) => {
 							<List component='div' disablePadding>
 								<ListItem
 									component='div'
-									className={
+									className={`sorting-due-on ${
 										filterDetails?.sortingText === '' || filterDetails?.sortingText === 'dueDate' ? 'active' : ''
-									}
+									}`}
 									onClick={(e) => {
 										handleClickAway();
-										handleSortingFilterClick('dueDate');
+										handleSortingFilterClick(
+											'dueDate',
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc'
+										);
 									}}
 								>
-									<ListItemText>Due on</ListItemText>
+									<ListItemText primary={t('dueOn')} />
+									<ListItemIcon>
+										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'dueDate' ? (
+											<>
+												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+													<SortingUpArrow />
+												) : (
+													<SortingDownArrow />
+												)}
+											</>
+										) : (
+											<SortingUpArrow />
+										)}
+									</ListItemIcon>
 								</ListItem>
 								<ListItem
 									component='div'
-									className={filterDetails?.sortingText === 'createdOn' ? 'active' : ''}
+									className={`sorting-created-on ${filterDetails?.sortingText === 'createdOn' ? 'active' : ''}`}
 									onClick={(e) => {
 										handleClickAway();
-										handleSortingFilterClick('createdOn');
+										handleSortingFilterClick(
+											'createdOn',
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc'
+										);
 									}}
 								>
-									<ListItemText>Created on</ListItemText>
+									<ListItemText primary={t('createOnLabel')} />
+									<ListItemIcon>
+										{filterDetails?.sortingText === 'createdOn' ? (
+											<>
+												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+													<SortingUpArrow />
+												) : (
+													<SortingDownArrow />
+												)}
+											</>
+										) : (
+											<SortingUpArrow />
+										)}
+									</ListItemIcon>
 								</ListItem>
 							</List>
 						</Box>

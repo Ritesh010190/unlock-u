@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Box, InputAdornment, TextField } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
@@ -24,16 +24,15 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		formDetails,
 		setFormDetails,
 		resetTabDetails,
+		minDateValue,
+		maxDateValue,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
-	const startDateValue = new Date();
-	startDateValue.setMonth(startDateValue.getMonth() - 60);
-	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
 	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
 
@@ -148,12 +147,20 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
 	};
 	// console.log('CreateTask ===> formDetails ===>', formDetails);
+	const inputRef: any = useRef(null);
+	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
 
+	useEffect(() => {
+		if (globalTaskAutoFocus) {
+			inputRef.current.focus();
+		}
+	}, [globalTaskAutoFocus]);
 	return (
 		<Box className='create-task-block'>
 			<Box className={`textfield-wrap ${formDetails?.taskName ? 'textfield-edit-mode' : ''}`}>
 				<TextField
 					className='add-text-field'
+					inputRef={inputRef}
 					name={'taskName'}
 					value={formDetails?.taskName || ''}
 					onChange={handleTaskNameChange}
@@ -179,7 +186,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							handlePriorityChange={handlePriorityChange}
 							handleAddTaskDueDateChange={handleAddTaskDueDateChange}
 							curCycleData={curCycleData}
-							startDateValue={startDateValue}
+							startDateValue={minDateValue}
 							maxDateValue={maxDateValue}
 							completeByDate={completeByDate}
 							setCompleteBy={setCompleteBy}
@@ -189,6 +196,8 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							handleKRLink={handleKRLink}
 							handleRemoveKR={handleRemoveKR}
 							isCreateTask={true}
+							isActionable={true}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						/>
 					) : null}
 					{formDetails?.taskName ? (

@@ -14,6 +14,7 @@ import { TaskQuickLinks } from '../TaskQuickLinks';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useSelector } from 'react-redux';
+import { TaskDelegatePopper } from '../TaskDelegatePopper';
 
 export const TaskListItem: FC<any> = (props) => {
 	const {
@@ -29,11 +30,14 @@ export const TaskListItem: FC<any> = (props) => {
 		handleRemoveAssigneeOnEdit,
 		handleKRLinkOnEdit,
 		handleRemoveKROnEdit,
-
+		handleCompleteTaskOnEdit,
+		handleDeleteTaskOnEdit,
+		defaultRecentUserList,
+		setIsCreateLinkPopupOpen,
 		index,
 		task,
 	} = props;
-	// const { t } = useTranslation();
+	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
@@ -51,7 +55,7 @@ export const TaskListItem: FC<any> = (props) => {
 			assignedTo: task?.assignedTo && task?.assignedTo?.employeeId ? task?.assignedTo?.employeeId : Enums.ZERO,
 			userDetails: task?.assignedTo || null,
 			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
-			goalId: task?.goalId || Enums.ZERO,
+			goalId: task?.goalTypeId === Enums.ZERO ? Enums.ZERO : task?.goalId || Enums.ZERO,
 			// task?.goalTypeId === Enums.TWO
 			// 	? krList && krList.length
 			// 		? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId
@@ -73,7 +77,7 @@ export const TaskListItem: FC<any> = (props) => {
 			dueDateText: task?.dueDateText || '',
 			isOverDue: task?.isOverDue || false,
 			overDueText: task?.overDueText || '',
-			isEditEnable: task?.isEditEnable || false,
+			isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
 		};
 
 		return defaultFormDetails;
@@ -82,14 +86,15 @@ export const TaskListItem: FC<any> = (props) => {
 	return (
 		<Box className='task-list-panel' key={`global_task_list_item_index_${index + 1}`}>
 			<Box className='task-list-panel-left'>
-				<Box className='task-name-box'>
+				<Box className='task-name-box textfield-wrap'>
 					<Checkbox
 						className='task-checkbox'
 						icon={<BorderCheckboxIcon />}
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
-						// disabled={!task?.isEditEnable}
+						disabled={!task?.isEditEnable}
 						aria-label='Task Checkbox'
+						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
 					/>
 					<Box className='task-name'>
 						{/* <Typography
@@ -111,7 +116,8 @@ export const TaskListItem: FC<any> = (props) => {
 								<Box className='edit-task-field'>
 									<TextField
 										ref={(ref) => ref && ref.focus()}
-										rows={2}
+										maxRows={3}
+										inputProps={{ maxLength: 150 }}
 										multiline
 										disabled={task.isCompleted}
 										value={task.taskName}
@@ -124,27 +130,6 @@ export const TaskListItem: FC<any> = (props) => {
 											e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
 										}}
 									/>
-									<Box className='edit-task-actions'>
-										<OKRButton
-											className='edit-task-cancel'
-											icon={<CancelIcon />}
-											handleClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleEditTaskClose(e, index, task);
-											}}
-										/>
-										<OKRButton
-											className='edit-task-save'
-											icon={<TickIcon />}
-											disabled={task.taskName.trim() ? false : true}
-											handleClick={(e: any) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleTaskUpdate(task, false, index);
-											}}
-										/>
-									</Box>
 								</Box>
 							) : (
 								<Box className='task-after-edit'>
@@ -157,30 +142,63 @@ export const TaskListItem: FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
+
+					{task?.taskName ? (
+						<Box className='action-btn-wrap'>
+							<TaskQuickLinks
+								{...props}
+								krList={krList}
+								formDetails={convertTaskDetailsForQuickLinks(task)}
+								setFormDetails={() => {}}
+								handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
+								handleAddTaskDueDateChange={(value: any, range: any) =>
+									handleAddTaskDueDateChangeOnEdit(value, range, task)
+								}
+								curCycleData={curCycleData}
+								startDateValue={startDateValue}
+								maxDateValue={maxDateValue}
+								completeByDate={task?.dueDate ? moment(new Date(task?.dueDate)) : null}
+								setCompleteBy={() => {}}
+								handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
+								onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
+								handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+								handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
+								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
+								isCreateTask={false}
+								isActionable={task?.isEditEnable}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
+							/>
+							{task?.isEditEnable && task?.isEditMode ? (
+								<Box className='textfield-action-btn'>
+									<OKRButton
+										className='cancel-btn'
+										icon={<CancelIcon />}
+										handleClick={(e) => {
+											e.preventDefault();
+											e.stopPropagation();
+											handleEditTaskClose(e, index, task);
+										}}
+									/>
+									<OKRButton
+										className='save-btn'
+										icon={<TickIcon />}
+										disabled={task.taskName.trim() ? false : true}
+										handleClick={(e: any) => {
+											e.preventDefault();
+											e.stopPropagation();
+											handleTaskUpdate(task, false, index);
+										}}
+									/>
+								</Box>
+							) : (
+								<></>
+							)}
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
-				{task?.taskName ? (
-					<TaskQuickLinks
-						{...props}
-						krList={krList}
-						formDetails={convertTaskDetailsForQuickLinks(task)}
-						setFormDetails={() => {}}
-						handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
-						handleAddTaskDueDateChange={(value: any, range: any) =>
-							handleAddTaskDueDateChangeOnEdit(value, range, task)
-						}
-						curCycleData={curCycleData}
-						startDateValue={startDateValue}
-						maxDateValue={maxDateValue}
-						completeByDate={task?.dueDate ? moment(new Date(task?.dueDate)) : null}
-						setCompleteBy={() => {}}
-						handleResetButtonClick={() => handleResetButtonClickOnEdit(task)}
-						onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
-						handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
-						handleKRLink={(e: any, selectedKR: any, task: any) => handleKRLinkOnEdit(e, selectedKR, task)}
-						handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
-						isCreateTask={false}
-					/>
-				) : null}
 			</Box>
 			<Box className='task-list-panel-right'>
 				<Box className='user-avatar-group'>
@@ -217,17 +235,33 @@ export const TaskListItem: FC<any> = (props) => {
 								<></>
 							)}
 							{task?.assignedTo?.employeeId && task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
-								<Box className='task-assigned-to'>
-									<Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
-										{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
-											<Avatar src={task?.assignedTo?.imagePath} />
-										) : task?.assignedTo?.firstName ? (
-											<Avatar>{getUserName(task?.assignedTo)}</Avatar>
-										) : (
-											<></>
-										)}
-									</Tooltip>
-								</Box>
+								<>
+									<Box className='task-assigned-to'>
+										<TaskDelegatePopper
+											formDetails={convertTaskDetailsForQuickLinks(task)}
+											onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
+											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+											defaultRecentUserList={defaultRecentUserList}
+											popperPosition={'bottom-end'}
+											isActionable={
+												task?.isCompleted
+													? false
+													: task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
+											}
+											isCreateTask={false}
+											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+										/>
+										{/* <Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
+											{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
+												<Avatar src={task?.assignedTo?.imagePath} />
+											) : task?.assignedTo?.firstName ? (
+												<Avatar>{getUserName(task?.assignedTo)}</Avatar>
+											) : (
+												<></>
+											)}
+										</Tooltip> */}
+									</Box>
+								</>
 							) : (
 								<></>
 							)}
@@ -236,6 +270,20 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
+				{task?.isEditEnable ? (
+					<Box className='task-list-actions'>
+						<OKRButton
+							handleClick={(e: any) => {
+								handleDeleteTaskOnEdit(e, task);
+							}}
+							className='delete-btn'
+							icon={<DeleteIcon />}
+							title={t('delete')}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 		</Box>
 	);
