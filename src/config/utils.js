@@ -1356,34 +1356,28 @@ export const copyTextToClipboard = async (text) => {
 };
 
 export const getPriorityName = (t, priority) => {
-	switch (priority) {
-		case Enums.TWO:
-			return t('mediumLabel');
-		case Enums.THREE:
-			return t('highLabel');
-		default:
-			return t('lowLabel');
-	}
+	const priorityNames = {
+		[Enums.TWO]: t('mediumLabel'),
+		[Enums.THREE]: t('highLabel'),
+	};
+
+	return priorityNames[priority] || t('lowLabel');
 };
 
 export const getPriorityIcon = (priority) => {
-	switch (priority) {
-		case Enums.TWO:
-			return <MediumPriorityIcon />;
-		case Enums.THREE:
-			return <HighPriorityIcon />;
-		default:
-			return <LowPriorityIcon />;
-	}
+	const priorityIcons = {
+		[Enums.TWO]: <MediumPriorityIcon />,
+		[Enums.THREE]: <HighPriorityIcon />,
+	};
+
+	return priorityIcons[priority] || <LowPriorityIcon />;
 };
 
 export const getPriorityClass = (priority) => {
-	switch (priority) {
-		case Enums.TWO:
-			return 'medium-priority';
-		case Enums.THREE:
-			return 'high-priority';
-		default:
-			return 'low-priority';
-	}
+	const priorityClasses = {
+		[Enums.TWO]: 'medium-priority',
+		[Enums.THREE]: 'high-priority',
+	};
+
+	return priorityClasses[priority] || 'low-priority';
 };
