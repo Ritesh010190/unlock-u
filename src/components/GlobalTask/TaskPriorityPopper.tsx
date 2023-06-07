@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
-
+import { Box, ClickAwayListener, Paper, Popper, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
-import { CancelIcon } from '../../config/svg/Action';
 import { Enums } from '../../config/enums';
-import { getPriorityName } from '../../config/utils';
+import { getPriorityClass, getPriorityIcon, getPriorityName } from '../../config/utils';
 
 export const TaskPriorityPopper: React.FC<any> = (props: any) => {
-	const { handlePriorityChange, formDetails, uniqueId, isActionable } = props;
+	const { handlePriorityChange, formDetails, uniqueId, isActionable, isCreateTask, setIsCreateLinkPopupOpen } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
@@ -17,30 +14,12 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
+		isCreateTask && setIsCreateLinkPopupOpen(true);
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
-	};
-	const getPriorityIcon = (priority: number) => {
-		switch (priority) {
-			case Enums.TWO:
-				return <MediumPriorityIcon />;
-			case Enums.THREE:
-				return <HighPriorityIcon />;
-			default:
-				return <LowPriorityIcon />;
-		}
-	};
-	const getPriorityClass = (priority: number) => {
-		switch (priority) {
-			case Enums.TWO:
-				return 'medium-priority';
-			case Enums.THREE:
-				return 'high-priority';
-			default:
-				return 'low-priority';
-		}
+		isCreateTask && setIsCreateLinkPopupOpen(false);
 	};
 	const getPriorityActive = (priority: number) => {
 		if (priority === formDetails?.priority) {
@@ -57,6 +36,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 			}
 		}, 100);
 	};
+
 	return (
 		<>
 			{formDetails?.priority === Enums.ONE ? (

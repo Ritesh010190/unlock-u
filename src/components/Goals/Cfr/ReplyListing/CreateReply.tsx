@@ -103,12 +103,9 @@ export const CreateReply = (props: any) => {
 			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				if (!props.replyData?.conversationId) {
-					updateCount(props.conversationId, true, 'comment');
-				}
 				setEditedConversation({});
 				setShowReplyBox(false);
-				props.getReplies(1, 9999, props.replyData?.conversationId ? false : true);
+				props.getReplies(1, 9999, props.replyData?.conversationId ? false : true, props.replyData?.conversationId ? false : true);
 				setPostText('');
 				/* enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
