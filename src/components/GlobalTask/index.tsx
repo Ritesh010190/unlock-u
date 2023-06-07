@@ -103,8 +103,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (userDetail && userDetail?.employeeId) {
 			let data = `empId=${userDetail.employeeId}`;
 			dispatch(getKrListing(data));
-			getRecentAssigneeList(data);
 		}
+		getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
@@ -258,8 +258,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			if (userDetail && userDetail?.employeeId) {
 				let data = `empId=${userDetail.employeeId}`;
 				dispatch(getKrListing(data));
-				getRecentAssigneeList(data);
 			}
+			getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
 		}
 		resetTabDetails();
 		setTabSelected(newValue);
@@ -722,6 +722,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							setSelectedFilterDateRange={setSelectedFilterDateRange}
 							resetCalendarDate={resetCalendarDate}
 							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							callingFrom={'GlobalTask'}
 						/>
 					</>
 				</TaskTabPanel>
@@ -793,6 +794,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							setSelectedFilterDateRange={setSelectedFilterDateRange}
 							resetCalendarDate={resetCalendarDate}
 							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							callingFrom={'GlobalTask'}
 						/>
 					</>
 				</TaskTabPanel>

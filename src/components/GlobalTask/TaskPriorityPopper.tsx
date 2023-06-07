@@ -45,7 +45,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 					icon={getPriorityIcon(formDetails?.priority)}
 					title={`${getPriorityName(t, formDetails?.priority)}`}
 					id={uniqueId ? `${uniqueId}_priority_btn` : 'priority_btn'}
-					disabled={!formDetails?.isEditEnable}
+					disabled={isCreateTask ? false : !formDetails?.isEditEnable}
 					handleClick={(e: any) => {
 						if (isActionable) {
 							handleClick(e);
@@ -62,7 +62,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 						icon={getPriorityIcon(formDetails?.priority)}
 						title={`${getPriorityName(t, formDetails?.priority)}`}
 						id={uniqueId ? `${uniqueId}_'priority_btn'` : 'priority_btn'}
-						disabled={!formDetails?.isEditEnable}
+						disabled={isCreateTask ? false : !formDetails?.isEditEnable}
 						handleClick={(e: any) => {
 							if (isActionable) {
 								handleClick(e);

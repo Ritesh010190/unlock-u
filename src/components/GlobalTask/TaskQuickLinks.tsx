@@ -43,6 +43,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		uniqueId,
 		isActionable,
 		setIsCreateLinkPopupOpen,
+		callingFrom = 'GlobalTask',
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -86,44 +87,48 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-			<Box className='links-col due-on-links'>
-				<Box className='due-timeline-area'>
-					<ReactDateRangePicker
-						type={'GlobalTask'}
-						{...props}
-						calendarTitle={t('dueDateCalenderTitle')}
-						startDateValue={formDetails?.taskDueDate ? new Date(formDetails?.taskDueDate) : null}
-						selectedCycleDetails={curCycleData || {}}
-						minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-						maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-							if (start && range) {
-								handleAddTaskDueDateChange(start, range);
-							}
-						}}
-						isDateRangeTextFieldVisible={true}
-						isOnlyDueDateVisible={false}
-						allCycleDetails={[]}
-						isCycleVisible={false}
-						isEndOfMonthVisible={false}
-						numberOfCalendars={Enums.ONE}
-						selectionType={'single'}
-						selectedDateRange={completeByDate}
-						setSelectedDateRange={setCompleteBy}
-						placeholderText={t('selectedDate')}
-						isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
-						isResetButtonVisible={true}
-						handleResetButtonClick={handleResetButtonClick}
-						isCreateTaskDetails={{
-							isCreateTask: isCreateTask || false,
-							dueDateText: formDetails?.dueDateText || '',
-							isOverDue: formDetails?.isOverDue || false,
-							overDueText: formDetails?.overDueText || '',
-						}}
-					/>
+			{callingFrom === 'GlobalTask' ? (
+				<Box className='links-col due-on-links'>
+					<Box className='due-timeline-area'>
+						<ReactDateRangePicker
+							type={'GlobalTask'}
+							{...props}
+							calendarTitle={t('dueDateCalenderTitle')}
+							startDateValue={formDetails?.taskDueDate ? new Date(formDetails?.taskDueDate) : null}
+							selectedCycleDetails={curCycleData || {}}
+							minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								if (start && range) {
+									handleAddTaskDueDateChange(start, range);
+								}
+							}}
+							isDateRangeTextFieldVisible={true}
+							isOnlyDueDateVisible={false}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.ONE}
+							selectionType={'single'}
+							selectedDateRange={completeByDate}
+							setSelectedDateRange={setCompleteBy}
+							placeholderText={t('selectedDate')}
+							isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
+							isResetButtonVisible={true}
+							handleResetButtonClick={handleResetButtonClick}
+							isCreateTaskDetails={{
+								isCreateTask: isCreateTask || false,
+								dueDateText: formDetails?.dueDateText || '',
+								isOverDue: formDetails?.isOverDue || false,
+								overDueText: formDetails?.overDueText || '',
+							}}
+						/>
+					</Box>
 				</Box>
-			</Box>
-			{!isCreateTask && formDetails?.completeDate && (
+			) : (
+				<></>
+			)}
+			{!isCreateTask && formDetails?.completeDate && callingFrom === 'GlobalTask' && (
 				<Box className='links-col created-on-links'>
 					<OKRButton
 						className='created-btn btn-link-type1'
@@ -133,10 +138,18 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			<Box className='links-col kr-linking'>
-				<TaskKrLinkPopper {...props} isCreateTask={isCreateTask} setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen} />
-			</Box>
-			{!isCreateTask && (
+			{callingFrom === 'GlobalTask' ? (
+				<Box className='links-col kr-linking'>
+					<TaskKrLinkPopper
+						{...props}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
+			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
 						<Box className='links-col one-on-one-link'>
