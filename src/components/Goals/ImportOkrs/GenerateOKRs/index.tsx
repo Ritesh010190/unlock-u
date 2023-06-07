@@ -53,6 +53,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 
 	const getTeamDetailsRecognition = async (apiData: any) => {
 		setIsListApiPending(true);
+		setGenerateDisabled(true);
 		let data: any = {
 			sectionName: apiData.userInput ? apiData.userInput : '',
 			userInput: apiData.userInput ? apiData.userInput : '',
