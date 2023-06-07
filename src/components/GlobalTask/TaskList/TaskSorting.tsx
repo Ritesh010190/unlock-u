@@ -44,12 +44,25 @@ export const TaskSorting: React.FC<any> = (props: any) => {
 									}`}
 									onClick={(e) => {
 										handleClickAway();
-										handleSortingFilterClick('dueDate');
+										handleSortingFilterClick(
+											'dueDate',
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc'
+										);
 									}}
 								>
 									<ListItemText primary={t('dueOn')} />
 									<ListItemIcon>
-										<SortingUpArrow />
+										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'dueDate' ? (
+											<>
+												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+													<SortingUpArrow />
+												) : (
+													<SortingDownArrow />
+												)}
+											</>
+										) : (
+											<SortingUpArrow />
+										)}
 									</ListItemIcon>
 								</ListItem>
 								<ListItem
@@ -57,12 +70,25 @@ export const TaskSorting: React.FC<any> = (props: any) => {
 									className={`sorting-created-on ${filterDetails?.sortingText === 'createdOn' ? 'active' : ''}`}
 									onClick={(e) => {
 										handleClickAway();
-										handleSortingFilterClick('createdOn');
+										handleSortingFilterClick(
+											'createdOn',
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc'
+										);
 									}}
 								>
 									<ListItemText primary={t('createOnLabel')} />
 									<ListItemIcon>
-										<SortingDownArrow />
+										{filterDetails?.sortingText === 'createdOn' ? (
+											<>
+												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+													<SortingUpArrow />
+												) : (
+													<SortingDownArrow />
+												)}
+											</>
+										) : (
+											<SortingUpArrow />
+										)}
 									</ListItemIcon>
 								</ListItem>
 							</List>
