@@ -10,6 +10,7 @@ import { globalTaskDrawer, updateRoute } from '../../action/common';
 import { useDispatch } from 'react-redux';
 import {
 	AddIconSvg,
+	AlertInfoIcon,
 	DueDateIcon,
 	HighPriorityIcon,
 	LowPriorityIcon,
@@ -126,9 +127,27 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 											<Box className='links-col due-on-links'>
 												<OKRButton
 													className='btn-link-type2'
-													text={item?.dueDateText}
+													text={
+														<>
+															{item?.dueDateText}
+															{item?.isOverDue && (
+																<Typography className={`alert-due-on`}>
+																	<AlertInfoIcon />
+																</Typography>
+															)}
+														</>
+													}
 													icon={<DueDateIcon />}
-													title={t('dueOn')}
+													title={
+														item?.isOverDue ? (
+															<>
+																Overdue <br /> ({item?.overDueText})
+															</>
+														) : (
+															t('dueOn')
+														)
+													}
+													tooltipClassName={item?.isOverDue ? 'tooltip-alert' : ''}
 													id={'due_on_btn'}
 												/>
 											</Box>
