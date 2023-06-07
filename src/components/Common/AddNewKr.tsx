@@ -240,6 +240,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 															canUpdateConfidence={false}
 															currentUser={currentUser}
 															confidenceValue={item.confidenceId}
+															isNew={true}
 															showWeekelyTrend={false}
 															isTeamView={props.isTeamView}
 															updateKrData={(confidenceId: number) =>

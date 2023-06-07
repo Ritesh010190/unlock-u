@@ -1,10 +1,8 @@
 import { Box, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { Line } from '../Charts/splineChart';
 import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
@@ -314,17 +312,6 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						yAxisText={'Engagement Count'}
 						isEngagement={isEngagement}
 					/>
-					{/* <CombinationChart
-						progress={maxOverAllProgress}
-						engagementDataOverall={engagementData?.myEngagementProgressOverall}
-						engagementData={engagementData}
-						{...props}
-						t={t}
-						color1={color1}
-						color2={color2}
-						color3={color3}
-						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
-					/> */}
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4' className='title-center'>
@@ -342,18 +329,6 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						yAxisText={'Engagement'}
 						isEngagement={isEngagement}
 					/>
-					{/* <Line
-						{...props}
-						t={t}
-						color1={color1}
-						color2={color2}
-						color3={color3}
-						showLegend={true}
-						dataLoaded={dataLoaded}
-						maxValueRecord={maxValueRecord}
-						reportsData={reportsData}
-						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
-					/> */}
 				</Box>
 			</Box>
 		</>
