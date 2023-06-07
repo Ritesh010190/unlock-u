@@ -559,11 +559,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		try {
 			const { checked } = e.target;
 			setLoader(true);
+			const updatedTaskDetails = { ...task, isCompleted: checked };
+			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
 			const requestPayload = { taskId: task.taskId, isCompleted: checked };
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
-				const data = { ...globalTaskRequest };
-				dispatch(getAllGlobalTask(data, false));
+				// const data = { ...globalTaskRequest };
+				// dispatch(getAllGlobalTask(data, false));
 				setLoader(false);
 			} else {
 				const responseAPI = taskCompleteResponse?.data?.messageList || {};
