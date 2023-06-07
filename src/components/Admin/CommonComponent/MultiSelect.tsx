@@ -198,7 +198,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
 			if (hideLoggedIn) {
-				response.data.entityList = response.data.entityList.filter((item: any) => !loggedInUserIds.includes(item.employeeId));
+				response.data.entityList = response.data.entityList.filter(
+					(item: any) => !loggedInUserIds.includes(item.employeeId)
+				);
 			}
 			let finalOptions = response.data.entityList.map((userData: any) => {
 				if (optionId === 0) {
@@ -206,12 +208,12 @@ export const MultiSelect: React.FC<any> = (props) => {
 				}
 				return {
 					...userData,
-					label: userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
-					value: userData.teamId ? userData.teamId : userData.employeeId,
-					secondaryText: userData.teamId ? 'Leader Name: ' + userData.leaderName : userData.emailId,
-					imagePath: userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
+					label: userData.searchType === 2 ? userData.teamName : userData.firstName + ' ' + userData.lastName,
+					value: userData.searchType === 2 ? userData.teamId : userData.employeeId,
+					secondaryText: userData.searchType === 2 ? 'Leader Name: ' + userData.teamHeadName : userData.emailId,
+					imagePath: userData.searchType === 2 ? userData.logoImagePath : userData.imagePath,
 					emailId: userData.emailId,
-					classList: userData.teamId ? 'user-team-chip' : '',
+					classList: userData.searchType === 2 ? 'user-team-chip' : '',
 				};
 			});
 			if (append === true) {

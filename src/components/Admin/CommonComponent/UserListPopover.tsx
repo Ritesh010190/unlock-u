@@ -68,11 +68,11 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 															>{`${item.firstName} ${item?.lastName}`}</Typography>
 														</Tooltip>
 													) : (
-														<Typography variant='h4'>{`${item.firstName} ${item?.lastName}`}</Typography>
+														<Typography variant='h4'>{`${item?.firstName || ''} ${item?.lastName || ''}`}</Typography>
 													)
 												}
 												secondary={
-													item.designation.length > 42 ? (
+													item?.designation && item?.designation?.length > 42 ? (
 														<Tooltip title={item?.designation} arrow>
 															<Typography variant='subtitle2' className='secondary-text tooltip-text'>
 																{item?.designation}
@@ -80,7 +80,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 														</Tooltip>
 													) : (
 														<Typography variant='subtitle2' className='secondary-text'>
-															{item?.designation ? item?.designation : t('notAvailable')}
+															{item?.designation || t('notAvailable')}
 														</Typography>
 													)
 												}

@@ -1,22 +1,21 @@
-import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Avatar, Box, Collapse, FormLabel, TextField, Typography } from '@material-ui/core';
+import React, { Fragment, useState, useEffect } from 'react';
+import { Avatar, Box, Collapse, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
-import { AddIconSvg, DashIcon, DocumentIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
-import { formatOneOnOneRequestDate, getMonthDateYear, getUserName } from '../../../config/utils';
+import { createUUID, formatOneOnOneRequestDate, getUserName, urlPatternValidation } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
-import { CancelIcon } from '../../../config/svg/Action';
 import { OneOnOneTaskList } from './OneOnOneTaskList';
 import { Enums } from '../../../config/enums';
-import { createTaskForOneOnOne } from '../../../action/oneOnOneRequest';
 import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -34,6 +33,7 @@ export const LaunchTemplate = (props: any) => {
 		handleCompleteTask,
 		handleConfirmDeleteTaskClick,
 		loader,
+		copiedTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -47,8 +47,11 @@ export const LaunchTemplate = (props: any) => {
 		taskName: '',
 		taskDueDate: null, // new Date(),
 	});
+	const [isMeetingLinkValid, setIsMeetingLinkValid] = useState<boolean>(false);
+	const [isMeetingLinkCopied, setIsMeetingLinkCopied] = useState<{ copied: boolean }>({ copied: false });
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [taskDueDateError, setTaskDueDateError] = useState<any>(staticErrorObj);
+	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObj);
 	const [taskNameError, setTaskNameError] = useState<any>(staticErrorObj);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 	const [collapse, setCollapse] = useState<boolean>(true);
@@ -99,9 +102,82 @@ export const LaunchTemplate = (props: any) => {
 				...notesData,
 				otherNotes: otherNotes && otherNotes.length > 0 ? otherNotes.filter((item: any) => !item?.isPrivate) : [],
 			});
+			const isTrueVal = openLaunchForm?.details?.meetingLink
+				? urlPatternValidation(openLaunchForm?.details?.meetingLink)
+				: false;
+			setIsMeetingLinkValid(isTrueVal);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openLaunchForm]);
+	useEffect(() => {
+		if (copiedTaskList && copiedTaskList.length) {
+			const record = openLaunchForm?.details || formDetails;
+			let updatedTasksDetails = null;
+			let updatedRecord = { ...record };
+			const allFinalTask: any = [];
+			copiedTaskList?.forEach((copyTask: any) => {
+				const requestPayload = {
+					goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
+					taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
+					dueDate: null, // formatOneOnOneRequestDate(formDetails?.taskDueDate || new Date()),
+					goalTypeId: Enums.THREE,
+					taskType: Enums.THREE,
+					isCompleted: false,
+					assignedTo: userDetail?.employeeId || 0,
+					assignedBy: userDetail?.employeeId || 0,
+					assignedByEmailId: userDetail?.emailId || '',
+					assignedByFirstName: userDetail?.firstName || '',
+					assignedByLastName: userDetail?.lastName || '',
+					assignedByImagePath: userDetail?.imagePath || '',
+					isError: true,
+					copiedTaskId: copyTask?.taskId || null,
+				};
+				const extraParams = {
+					taskId: createUUID(),
+					isTaskAddedNew: true,
+					isEdited: false,
+					disabled: false,
+					dueDate: null,
+					momentDueDate: null,
+				};
+				allFinalTask.push({ ...requestPayload, ...extraParams });
+			});
+			const { tasksDetails } = record || {};
+			if (tasksDetails) {
+				const { myTasks, otherTasks } = tasksDetails || {};
+				const myTasksData = myTasks?.filter((it: any) => !it?.copiedTaskId);
+				updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
+			} else {
+				updatedTasksDetails = { myTasks: [...allFinalTask], otherTasks: [] };
+			}
+			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			const finalDetails = {
+				...openLaunchForm,
+				details: { ...updatedRecord, isTaskAddUpdated: true },
+			};
+			setOpenLaunchForm(finalDetails);
+		} else {
+			const record = openLaunchForm?.details || formDetails;
+			let updatedTasksDetails = null;
+			let updatedRecord = { ...record };
+			const allFinalTask: any = [];
+			const { tasksDetails } = record || {};
+			if (tasksDetails) {
+				const { myTasks, otherTasks } = tasksDetails || {};
+				const myTasksData = myTasks?.filter((it: any) => !it?.copiedTaskId);
+				updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
+			} else {
+				updatedTasksDetails = { myTasks: [...allFinalTask], otherTasks: [] };
+			}
+			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			const finalDetails = {
+				...openLaunchForm,
+				details: { ...updatedRecord, isTaskAddUpdated: true },
+			};
+			setOpenLaunchForm(finalDetails);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [copiedTaskList]);
 
 	const handleTitleChange = (e: any) => {
 		e.preventDefault();
@@ -116,15 +192,15 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
 	const handleSaveLaunchEditRequestClick = (event: any) => {
-		// if (formDetails?.title) {
-		handleSaveLaunchEditRequestAPICall(event, formDetails);
-		// } else {
-		// 	setOneToOneTitleLaunchError({
-		// 		error: true,
-		// 		helperText: 'Please enter title',
-		// 		type: 'oneToOneLaunchTitle',
-		// 	});
-		// }
+		if (!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink))) {
+			handleSaveLaunchEditRequestAPICall(event, formDetails);
+		} else {
+			setOneToOneMeetingLinkError({
+				error: true,
+				helperText: 'Please enter valid meeting link',
+				type: 'oneToOneMeetingLink',
+			});
+		}
 	};
 	const handleTaskOnEnterCreate = (e: any) => {
 		// e.keyCode === 27 for Esc
@@ -299,11 +375,11 @@ export const LaunchTemplate = (props: any) => {
 	const handleCancelUpdate = (e: any, index: number, allTasks: any) => {
 		const { myTasks } = openLaunchForm?.details?.tasksDetails || [];
 		const tasksCopy = [...allTasks];
-		tasksCopy[index].taskName = myTasks[index].history;
+		tasksCopy[index].taskName = myTasks[index].history ? myTasks[index].history : tasksCopy[index].taskName;
 
-		tasksCopy[index].dueDate = myTasks[index].historyDate;
-		tasksCopy[index].momentDueDate = moment(new Date(myTasks[index].historyDate));
-
+		tasksCopy[index].dueDate = myTasks[index].historyDate ? myTasks[index].historyDate : null;
+		tasksCopy[index].momentDueDate = myTasks[index].historyDate ? moment(new Date(myTasks[index].historyDate)) : null;
+		tasksCopy[index].isError = myTasks[index].historyDate ? false : true;
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
 		tasksCopy.map((task: any) => {
@@ -353,6 +429,10 @@ export const LaunchTemplate = (props: any) => {
 		tasksCopy[index].dueDate = value;
 		tasksCopy[index].momentDueDate = dateRange || moment(new Date(value));
 		tasksCopy[index].isEditMode = true;
+		tasksCopy[index].isError = false;
+		if (tasksCopy[index].copiedTaskId) {
+			delete tasksCopy[index].copiedTaskId;
+		}
 		tasksCopy.map((task: any) => {
 			if (!task.isEditMode) {
 				task.disabled = true;
@@ -394,6 +474,29 @@ export const LaunchTemplate = (props: any) => {
 
 		return details;
 	};
+
+	const handleMeetingLinkChange = (e: any) => {
+		const { name, value } = e?.target || {};
+		const isTrueVal = value && urlPatternValidation(value);
+		setIsLaunchFormEdited(true);
+		setIsMeetingLinkValid(isTrueVal);
+		setFormDetails({ ...formDetails, [name]: value });
+	};
+	const handleCopyMeetingLinkClick = () => {
+		setIsMeetingLinkCopied({ copied: true });
+		navigator.clipboard.writeText(formDetails?.meetingLink || '');
+		setTimeout(() => {
+			setIsMeetingLinkCopied({ copied: false });
+		}, 10000);
+	};
+
+	const handleJoinMeetingLink = (e: any) => {
+		if (formDetails?.meetingLink) {
+			const isLinkValid = urlPatternValidation(formDetails?.meetingLink);
+			isLinkValid && window.open(formDetails?.meetingLink, '_blank');
+		}
+	};
+
 	return (
 		<>
 			<Box className='launch-template'>
@@ -429,6 +532,71 @@ export const LaunchTemplate = (props: any) => {
 							readOnly: openLaunchForm?.details?.isReciver,
 						}}
 					/>
+				</Box>
+				<Box className='launch-template-row '>
+					<Box className='meeting-link-row helperText-bottom'>
+						<TextField
+							className='launch-meeting-link'
+							fullWidth
+							label={
+								<Fragment>
+									<MeetingLinkIcon />
+									{t('meetingLink')}
+								</Fragment>
+							}
+							placeholder={t('addMeetingLink')}
+							value={formDetails?.meetingLink || ''}
+							onChange={handleMeetingLinkChange}
+							name={'meetingLink'}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							error={oneToOneMeetingLinkError?.error || false}
+							helperText={
+								(oneToOneMeetingLinkError?.error && (
+									<>
+										<ErrorIcon />
+										{oneToOneMeetingLinkError?.helperText || ''}
+									</>
+								)) ||
+								''
+							}
+							InputProps={{
+								endAdornment: (
+									<InputAdornment position='end'>
+										{isMeetingLinkValid ? (
+											<>
+												<Box className='action-btn'>
+													<OKRButton
+														icon={<ContentCopyIcon />}
+														className={'editIcon copy-btn'}
+														title={t('copyLink')}
+														handleClick={handleCopyMeetingLinkClick}
+														disabled={!isMeetingLinkValid}
+													/>
+													<OKRButton
+														text={'Join'}
+														className={'btn-primary join-btn'}
+														handleClick={handleJoinMeetingLink}
+														disabled={!isMeetingLinkValid}
+													/>
+												</Box>
+											</>
+										) : (
+											<></>
+										)}
+									</InputAdornment>
+								),
+							}}
+						/>
+						{isMeetingLinkCopied && isMeetingLinkCopied.copied ? (
+							<Typography variant='body2' className='copied-text'>
+								{t('copiedText')}
+							</Typography>
+						) : (
+							<></>
+						)}
+					</Box>
 				</Box>
 				<Box className='launch-template-row '>
 					{openLaunchForm?.details?.isReciver ? (
@@ -520,7 +688,7 @@ export const LaunchTemplate = (props: any) => {
 					</Box>
 					<Box className='user-content white-box'>
 						<Box className='user-col'>
-							<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`}>
+							<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`} id={'my_task_list'}>
 								<Typography variant='h4'>{t('tasksLabel')}</Typography>
 								<OneOnOneTaskList
 									openLaunchForm={openLaunchForm}

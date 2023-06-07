@@ -5,6 +5,7 @@ import { KrContributorList } from '../KeyResult/KrContributorList';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import _ from 'lodash';
 import AlertDialog from '../../Common/Dialog';
+import { Enums } from '../../../config/enums';
 
 export const ManageContributorList: React.FC<any> = (props) => {
 	const {
@@ -32,6 +33,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		calloutsData,
 		onSaveContributorDetails,
 		selectedMetricDetail,
+		updateGroupTargetValue,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -41,10 +43,43 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const [sortingColumn, setSortingColumn] = useState('');
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [updatedContributorList, setUpdatedContributorList] = useState<any[]>([]);
+	const [targetValue, setTargetValue] = useState<number>(0);
+	const [krStartValue, setKRStartValue] = useState<number>(0);
+	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
+		selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE
+			? false
+			: keyAttribute?.id?.includes('-')
+			? keyAttribute?.isGroupTarget
+			: keyAttribute?.isGroupTarget || false
+	);
 
 	useEffect(() => {
+		if (
+			selectedMetricDetail &&
+			selectedMetricDetail.selectedMetric &&
+			selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			selectedMetricDetail.selectedMetric.metricId !== 4
+		) {
+			setTargetValue(keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue);
+			setKRStartValue(keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue);
+		} else {
+			setTargetValue(0);
+			setKRStartValue(0);
+		}
+	}, [keyAttribute, keyData, selectedMetricDetail]);
+	useEffect(() => {
 		const contributorsList = contributorDetails.map((cont: any) => ({ ...cont }));
-		setUpdatedContributorList(contributorsList);
+		const isGroup =
+			selectedMetricDetail.selectedMetric?.metricId === Enums.ONE ? false : keyAttribute?.isGroupTarget || false;
+		const updatedContributorList = contributorsList?.map((item: any) => {
+			if (isGroup) {
+				item.targetValue = targetValue;
+				item.startValue = krStartValue;
+				item.isGroupTarget = isGroup;
+			}
+			return item;
+		});
+		setUpdatedContributorList(updatedContributorList);
 	}, [contributorDetails]);
 
 	useEffect(() => {
@@ -88,6 +123,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		let list2 = _.orderBy(contributorDetails, 'firstName', 'asc');
 		if (_.isEqual(list, list2)) {
 			setOpen(false);
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 		} else {
 			setSubModalProps(true);
 		}
@@ -97,6 +133,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		event.stopPropagation();
 		if (type === 1) {
 			setOpen(false);
+			updateGroupTargetValue && updateGroupTargetValue(defaultIsGroupTargetValue);
 		}
 		setSubModalProps(false);
 	};
@@ -159,6 +196,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 							updatedContributorList={updatedContributorList}
 							setUpdatedContributorList={setUpdatedContributorList}
 							selectedMetricDetail={selectedMetricDetail}
+							targetValue={targetValue}
+							krStartValue={krStartValue}
 						/>
 					</Box>
 				}

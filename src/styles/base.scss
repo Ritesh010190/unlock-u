@@ -1328,6 +1328,68 @@ body {
 			}
 		}
 	}
+	.group-target-details {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		padding: 12px 15px 0 0;
+		.group-target-info {
+			padding: 0px 15px;
+			.MuiTypography-h6 {
+				@include flex;
+				@include align-items(center);
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+					path {
+						stroke: $color-secondary1;
+					}
+				}
+			}
+		}
+		.contributor-label {
+			@include flex;
+			@include align-items(center);
+			.MuiTypography-h6 {
+				span {
+					svg {
+						max-width: 10px;
+						max-height: 16px;
+						display: inline-block;
+						vertical-align: top;
+					}
+				}
+				&.at-risk {
+					span {
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+					}
+				}
+				&.lagging {
+					span {
+						svg {
+							path {
+								fill: $color-lagging;
+							}
+						}
+					}
+				}
+				&.on-track {
+					span {
+						svg {
+							path {
+								fill: $color-on-track;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }
 .users-wrapper {
 	.user-head-action {

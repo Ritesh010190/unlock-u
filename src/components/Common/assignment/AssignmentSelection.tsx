@@ -9,8 +9,18 @@ import { OkrTeamDropdown } from '../OkrTeamDropdown';
 import { Enums } from '../../../config/enums';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
-	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError, getPermissionResult, t, ownerData } =
-		props;
+	const {
+		keyData,
+		kr,
+		okr,
+		okrMasterData,
+		durationCycleDetail,
+		updateData,
+		krAttrDateError,
+		getPermissionResult,
+		t,
+		ownerData,
+	} = props;
 	const [currentGoalId, setCurrentGoalId] = useState<number>(2);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedMetric, setSelectedMetric] = React.useState<any>({});
@@ -18,10 +28,14 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	const loggedInUserDetail = getUserDetails();
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>([]);
 	const [contributors, setContributors] = useState<any[]>([ownerData]);
-	
+	const [isGroupTargetChanged, setIsGroupTargetChanged] = useState<boolean>(false);
+
 	useEffect(() => {
 		const { startValue, targetValue } = keyData;
-		if (contributors.length > 0 && contributors[0].isKrOwner && contributors[0].checkEdited &&
+		if (
+			contributors.length > 0 &&
+			contributors[0].isKrOwner &&
+			contributors[0].checkEdited &&
 			(contributors[0].startValue != startValue || contributors[0].targetValue != targetValue)
 		) {
 			let ContributorData: any = Object.assign([], contributors);
@@ -88,9 +102,15 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			setContributors(contributorData);
 			setResetTeamsListingData(false);
 		}
-		updateData({ currentGoalId, 'contributors': contributorData, selectedTeams });
-	}, [currentGoalId, contributors, selectedTeams]);
-	
+
+		updateData({
+			currentGoalId,
+			contributors: contributorData,
+			selectedTeams,
+			isGroupTarget: isGroupTargetChanged,
+		});
+	}, [currentGoalId, contributors, selectedTeams, isGroupTargetChanged]);
+
 	const getUserTeams = async () => {
 		if (!treeNodesData || treeNodesData.length === 0) {
 			const apiRes = await props.getUserTeamsData('?goalType=1&empId=' + loggedInUserDetail?.employeeId);
@@ -100,6 +120,9 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 				prepareTeamData(filteredDataset || []);
 			}
 		}
+	};
+	const updateGroupTargetValue = (checked: boolean) => {
+		setIsGroupTargetChanged(checked);
 	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
 		return {
@@ -149,7 +172,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		let newGoalTypeId = item.length > 0 ? 1 : 2;
 		setCurrentGoalId(newGoalTypeId);
 		setSelectedTeams(item);
-	}
+	};
 	const checkTargetValue = () => {
 		return true;
 	};
@@ -177,7 +200,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 				</Box>
 			)}
 			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&
-				(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
+			(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
 				<AssignContributors
 					isBecomeContributor={false}
 					updatePage={props.updatePage}
@@ -200,25 +223,26 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					selectedMetricDetail={selectedMetric}
 					objectiveStartDate={okr?.startDate}
 					objectiveEndDate={okr?.endDate}
-					updateKeyAttrDetail={() => { }}
-					updateMetricDetails={() => { }} // addtarget
-					setIsContributorUpdated={() => { }}
+					updateKeyAttrDetail={() => {}}
+					updateMetricDetails={() => {}} // addtarget
+					setIsContributorUpdated={() => {}}
 					deleteContributor={props.deleteContributor}
 					isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
 					isBoolean={selectedMetric && selectedMetric.metricId === 4}
-					isStartValueUpdated={() => { }}
-					isTargetValueUpdated={() => { }}
+					isStartValueUpdated={() => {}}
+					isTargetValueUpdated={() => {}}
 					showAttributeDrawer={true}
 					contributorDetails={contributors}
 					setContributorDetails={setContributors}
-					setCallOut={() => { }}
-					setAnchorElCallouts={() => { }}
-					updateCalloutPanel={() => { }}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
+					updateCalloutPanel={() => {}}
 					getPermissionResult={getPermissionResult}
 					resetTeamListData={resetTeamsListingData}
 					userSelectedCycle={props.userSelectedCycle}
 					underAssign={props.underAssign}
 					checkTargetValue={checkTargetValue}
+					updateGroupTargetValue={updateGroupTargetValue}
 				/>
 			) : (
 				<></>

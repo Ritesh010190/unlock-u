@@ -181,8 +181,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				keyDescription: newKrInOkr.krName,
 				contributors: [contData],
 			});
-			if (krLength > 0) {
-				finalKrList.push(myGoalsDetailsList[krLength - 1]);
+			let lastElementIndex = krLength - 1;
+			if (
+				lastElementIndex >= 0 &&
+				myGoalsDetailsList[lastElementIndex] &&
+				myGoalsDetailsList[lastElementIndex].keyDescription &&
+				myGoalsDetailsList[lastElementIndex].keyDescription.trim() !== ''
+			) {
+				finalKrList.push(myGoalsDetailsList[lastElementIndex]);
 			}
 			setNewKeyList(finalKrList);
 			dispatch(updateAiEditKr(null));
@@ -373,7 +379,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					document.body.appendChild(elem);
 					props.showLoader(true);
 					const getConversationResponse = await props.getConversationById(
-						`conversationId=${hightLightConversation.conversationId}`
+						`conversationId=${hightLightConversation.conversationsReplyId ? hightLightConversation.conversationsReplyId : hightLightConversation.conversationId}`
 					);
 					if (getConversationResponse && getConversationResponse.data && getConversationResponse.data.status === 200) {
 						if (getConversationResponse.data.entity) {
@@ -550,7 +556,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			setKrModalProps({
 				open: true,
 				type: '',
-				message: t('deleteKeyResultConfirmation'),
+				message: t('deleteConfirmationWithKr'),
 				module: '',
 				id: item.id,
 			});
@@ -1478,12 +1484,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
 								>
-									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !currentUser ? <OKRButton
-										icon={<GenerateOKRColorIcon />}
-										title={t('generateKeyResult')}
-										className={'generate-okr-btn'}
-										handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
-									/> : <></>}
+									{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !currentUser ? (
+										<OKRButton
+											icon={<GenerateOKRColorIcon />}
+											title={t('generateKeyResult')}
+											className={'generate-okr-btn'}
+											handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
+										/>
+									) : (
+										<></>
+									)}
 									{kr?.goalKeyId === props.isKrAchievedKr && (
 										<Box className={'confetti'}>
 											<Confetti className='canvas' numberOfPieces={100} gravity={0.17} />

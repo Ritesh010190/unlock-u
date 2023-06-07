@@ -71,10 +71,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [openSettingDrawer, setOpenSettingDrawer] = useState<any>(false);
 
 	const showApiMsgs = (msg: any, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 2000,
-		});
+		// enqueueSnackbar(msg, {
+		// 	variant: variant,
+		// 	autoHideDuration: 2000,
+		// });
 	};
 
 	const handleClick = () => {
@@ -104,7 +104,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [currentDate, setCurrentDate] = useState<any>({});
 	const [selectedDate, setSelectedDate] = useState<any>({});
-	const [directReportees, setDirectReportees] = useState<any>({directReports:[], otherReports:[]});
+	const [directReportees, setDirectReportees] = useState<any>({ directReports: [], otherReports: [] });
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 	const [isEdit, setIsEdit] = useState<boolean>(false);
 	const [viewToShow, setViewToShow] = useState<string>('');
@@ -162,7 +162,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			if (!isCheckinPermission) {
 				setCheckInData([]);
 				setTimeout(() => {
-					if (krListDataStatus === 'success'){
+					if (krListDataStatus === 'success') {
 						setModalOpen(true);
 					}
 				}, 10);
@@ -207,7 +207,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			}
 			return item;
 		});
-		return {directReports: directReporteesData,otherReports: reporteeData.otherReports};
+		return { directReports: directReporteesData, otherReports: reporteeData.otherReports };
 	};
 
 	const fetchDirectReportees = async () => {
@@ -261,6 +261,23 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		}
 	};
 
+	const fetchCheckInTaskData = async () => {
+		let data = `empId=${selectedUser.employeeId}&startDate=${selectedDate.startDate}&endDate=${selectedDate.endDate}`;
+		let checkInDataResponse = await getCheckInData(data);
+		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
+			let addHistoryKey =
+				checkInDataResponse.data.entity.taskResponse.length > 0
+					? checkInDataResponse.data.entity.taskResponse.map((item: any) => {
+							return {
+								...item,
+								history: item.taskName,
+							};
+					  })
+					: [];
+			setAllTasks(linkTaskWithKr(krList, addHistoryKey));
+		}
+	};
+
 	const linkTaskWithKr = (krListing: any, allTasksList: any) => {
 		if (allTasksList.length && krListing.length) {
 			let linkTaskWithKrList = allTasksList.map((item: any) => {
@@ -300,6 +317,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					setSelectedDate(getLastDate);
 					setCurrentDate(getLastDate);
 				}
+				showLoader(false);
+				setCheckInDates(reverseDates);
+			}
+		}
+	};
+
+	const getCheckInDatesFromTask = async () => {
+		let empId = `empId=${selectedUser.employeeId}`;
+		showLoader(true);
+		let response = await getCheckInWeeklyDates(empId);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			if (response.data.entity.checkInWeeklyDatesResponse.length) {
+				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
 				showLoader(false);
 				setCheckInDates(reverseDates);
 			}
@@ -491,7 +521,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							{checkInResult.remainingDays}
 						</Typography>
 					</Box>
-					{(checkInResult?.isChangeCheckInVisibilty && checkinVisibility) ? (
+					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility ? (
 						<Box className='check-ins-head-right'>
 							<OKRButton
 								icon={<SettingIcon />}
@@ -500,7 +530,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								handleClick={handleOpenSettingDrawer}
 							/>
 						</Box>
-					) : ''}
+					) : (
+						''
+					)}
 				</Box>
 				{/* <Box>
 					<TextField value={createTaskValue} onChange={handleTaskChange} />
@@ -590,6 +622,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									isOldVersion={isOldVersion}
 									setCheckInDataCopy={setCheckInDataCopy}
 									getCheckInDates={getCheckInDates}
+									fetchCheckInTaskData={fetchCheckInTaskData}
+									getCheckInDatesFromTask={getCheckInDatesFromTask}
 									{...props}
 								/>
 							) : (
@@ -656,7 +690,11 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				/>
 			)}
 			{openSettingDrawer && (
-				<CheckInVisibilitySettingsDrawer {...props} openSettingDrawer={openSettingDrawer} setOpenSettingDrawer={setOpenSettingDrawer}/>
+				<CheckInVisibilitySettingsDrawer
+					{...props}
+					openSettingDrawer={openSettingDrawer}
+					setOpenSettingDrawer={setOpenSettingDrawer}
+				/>
 			)}
 		</>
 	);
