@@ -1599,5 +1599,7 @@
 	"becomeContributorGroupTargetMessage":"(This is a group target, you cannot change the start and target value for this KR)",
 	"addPerspective":"Add Dimension",
 	"delegatedByMe":"Delegated by me",
-	"myTasks":"My Tasks"
+	"myTasks":"My Tasks",
+	"viewMoreTasks":"View more tasks",
+	"viewLessTasks":"View less tasks"
 }
