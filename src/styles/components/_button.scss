@@ -104,6 +104,15 @@ body {
 			}
 		}
 	}
+	.btn-link-type2 {
+		@extend .btn-link-type1;
+		color: $color-secondary1;
+		svg {
+			path {
+				fill: $color-secondary1;
+			}
+		}
+	}
 	.btn-small-text {
 		padding: 0;
 		@include transition(0.25s);

@@ -292,7 +292,7 @@ export const Conversations: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateCount = async (itemId: any, add: boolean, updateColumn = '') => {
+	const updateCount = async (itemId: any, add: boolean, updateColumn = '', commentCount = 0) => {
 		let counter = add ? 1 : -1;
 		let commentsListDataCopy = listData.map((listData: any) => listData);
 		const index = commentsListDataCopy.findIndex((listData: any) => itemId === listData.conversationId);
@@ -312,7 +312,7 @@ export const Conversations: React.FC<any> = (props) => {
 					commentsListDataCopy[index].replyFullName = null;
 					commentsListDataCopy[index].replyImagePath = null;
 				}
-				commentsListDataCopy[index].totalReplies += counter;
+				commentsListDataCopy[index].totalReplies = commentCount;
 			}
 		}
 		setListData(commentsListDataCopy);
@@ -516,7 +516,7 @@ export const Conversations: React.FC<any> = (props) => {
 							<>
 								<List className='cfr-list comment-list' disablePadding>
 									{listData.map((item: any, index: any) => (
-										<ListItem className={`${savedId === item.conversationId ? 'highlight' : ''}`}>
+										<ListItem id={`${'recogConversationPost-' + item.conversationId}`} className={`${savedId === item.conversationId ? 'highlight' : ''}`}>
 											<Box className='conversation-list-content'>
 												{item.imagePath ? (
 													<Avatar className={'user-avtar'} src={item.imagePath} />
@@ -606,7 +606,7 @@ export const Conversations: React.FC<any> = (props) => {
 																<OKRButton
 																	className='like-border-btn'
 																	icon={<LikeIcon />}
-																	text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
+																	//text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
 																	handleClick={(e: any) => {
 																		likeConversationClicked(item);
 																	}}
@@ -632,11 +632,7 @@ export const Conversations: React.FC<any> = (props) => {
 																				<LikeFilledIcon />
 																			</>
 																		}
-																		text={
-																			<span className='remove-img'>
-																				{item.totalLikeCount ? item.totalLikeCount : ' 0'}
-																			</span>
-																		}
+																		//text={<span className='remove-img'></span>}
 																		handleClick={(e: any) => {
 																			likeConversationClicked(item);
 																		}}

@@ -1328,7 +1328,7 @@
 		}
 	}
 	.participants-no-data {
-		padding: 18px 0 0;
+		//padding: 18px 0 0;
 		@include flex;
 		@include justify-content(center);
 		@include align-items(center);
@@ -1425,5 +1425,10 @@
 		left: -45px !important;
 		bottom: auto !important;
 		top: 24px !important;
+	}
+}
+.assigned-tooltip {
+	.MuiAvatar-root {
+		cursor: default;
 	}
 }

@@ -35,13 +35,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				type: 1, //Drawer Close
 			});
 		} else {
-			dispatch(globalTaskDrawer(false, false));
+			dispatch(globalTaskDrawer(false));
 		}
 	};
 
 	const handleClickGlobalTask = (event: any) => {
 		removeLocalStorageItem('globalTaskSourceId');
-		dispatch(globalTaskDrawer(true, false));
+		dispatch(globalTaskDrawer(true));
 	};
 
 	/**Global Task Unsaved Dialog */
@@ -50,7 +50,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			if (modalPropsAlert.type === 1 || modalPropsAlert.type === 4) {
 				setIsUnsavedTask(false);
-				dispatch(globalTaskDrawer(false, false));
+				dispatch(globalTaskDrawer(false));
 			}
 		}
 		setModalPropsAlert({

@@ -21,7 +21,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
-	const { krList, handleKRLink, formDetails, handleRemoveKR, isCreateTask, uniqueId } = props;
+	const { krList, handleKRLink, formDetails, handleRemoveKR, isCreateTask, uniqueId, setIsCreateLinkPopupOpen } = props;
 	// console.log('KR List ===> ', krList, loader, formDetails);
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -43,6 +43,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		const isEditable = isCreateTask ? true : checkIsDisable();
 		if (isEditable) {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
+			isCreateTask && setIsCreateLinkPopupOpen(true);
 			setOpen(true);
 		} else {
 			// No action needed
@@ -50,6 +51,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
+		isCreateTask && setIsCreateLinkPopupOpen(false);
 		setOpen(false);
 		clearKrListSearch();
 	};

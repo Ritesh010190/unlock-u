@@ -568,7 +568,7 @@ export const GLOBAL_TASK_SOURCE_SUCCESS = 'GLOBAL_TASK_SOURCE_SUCCESS';
 export const GLOBAL_TASK_SOURCE_FAILED = 'GLOBAL_TASK_SOURCE_FAILED';
 
 /**Global Task Drawer */
-export const GLOBAL_TASK_DRAWER = 'GLOBAL_TASK_DRAWER';
+export const GLOBAL_TASK_AUTO_FOCUS = 'GLOBAL_TASK_AUTO_FOCUS';
 /**
  * Signal-R new topic related action types
  */

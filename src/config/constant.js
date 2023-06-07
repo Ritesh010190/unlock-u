@@ -507,3 +507,11 @@ export const downloadReportsDropdownText = {
 	7: 'Last 1 Year',
 	8: 'From Inception',
 };
+
+export const globalTaskDaysNewFilterLabels = {
+	1: 'No Due',
+	2: 'Overdue',
+	3: 'Today',
+	4: 'Tomorrow',
+	5: 'This Week',
+};

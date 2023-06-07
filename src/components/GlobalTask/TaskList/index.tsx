@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, FormControlLabel, Switch } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,7 @@ import { TaskSorting } from './TaskSorting';
 import { TaskSearch } from './TaskSearch';
 import { TaskListDetails } from './TaskListDetails';
 import {
-	getGlobalTaskDaysFilterDetails,
+	getGlobalTaskDaysFilterNewDetails,
 	getGlobalTaskPriorityDetails,
 	getGlobalTaskSourceDetails,
 } from '../../../config/utils';
@@ -18,6 +18,9 @@ import { useDispatch } from 'react-redux';
 import { Enums } from '../../../config/enums';
 import { GroupByTaskList } from './GroupByTaskList';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { ResetIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const TaskList: React.FC<any> = (props: any) => {
 	const {
@@ -58,14 +61,20 @@ export const TaskList: React.FC<any> = (props: any) => {
 		defaultRecentUserList,
 		searchTextArray,
 		setSearchTextArray,
+		minDateValue,
+		maxDateValue,
+		setIsDateRangeChanged,
+		selectedFilterDateRange,
+		setSelectedFilterDateRange,
+		resetCalendarDate,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const currentDate = new Date();
+	const currentCycleDetails = getLocalStorageItem('currentCycle');
+	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const startDateValue = new Date();
-	startDateValue.setMonth(startDateValue.getMonth() - 3);
-	const [selectedDateRange, setSelectedDateRange] = useState(null);
-	const [isDateRangeChanged, setIsDateRangeChanged] = useState(false);
+	startDateValue.setMonth(startDateValue.getMonth() - 6);
 
 	const [filterCondition, setFilterCondition] = useState<any>({
 		days: [],
@@ -134,7 +143,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					filterDays.splice(0, 1);
 				}
 				filterDays.push(id);
-				filterData.push({ id: id, name: getGlobalTaskDaysFilterDetails(id), type: type });
+				filterData.push({ id: id, name: getGlobalTaskDaysFilterNewDetails(id), type: type });
 			}
 		}
 
@@ -284,21 +293,15 @@ export const TaskList: React.FC<any> = (props: any) => {
 					<Box className='range-selector-calender'>
 						<ReactDateRangePicker
 							type={'ContributorList'}
-							//selectedCycleDetails={userSelectedCycle || {}}
-							startDateValue={startDateValue || new Date()}
-							endDateValue={currentDate || new Date()}
-							// minimumDate={
-							// 	userDetail && userDetail?.organisationCreatedOnDate
-							// 		? new Date(userDetail?.organisationCreatedOnDate)
-							// 		: startDateValue
-							// 		? new Date(startDateValue)
-							// 		: new Date()
-							// }
-							maximumDate={currentDate ? new Date(currentDate) : new Date()}
-							// handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-							// 	range && setIsDateRangeChanged(true);
-							// 	range && setSelectedDateRange(range);
-							// }}
+							selectedCycleDetails={curCycleData || {}}
+							startDateValue={null}
+							endDateValue={null}
+							minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								range && setIsDateRangeChanged(true);
+								range && setSelectedFilterDateRange(range);
+							}}
 							isDateRangeTextFieldVisible={true}
 							isOnlyDueDateVisible={false}
 							allCycleDetails={[]}
@@ -306,9 +309,20 @@ export const TaskList: React.FC<any> = (props: any) => {
 							isEndOfMonthVisible={false}
 							numberOfCalendars={Enums.TWO}
 							selectionType={'range'}
-							selectedDateRange={selectedDateRange}
-							setSelectedDateRange={setSelectedDateRange}
+							selectedDateRange={selectedFilterDateRange}
+							setSelectedDateRange={setSelectedFilterDateRange}
+							placeholderText={'Select date range'}
 						/>
+						{selectedFilterDateRange ? (
+							<OKRButton
+								className='btn-circle-blue reset-btn'
+								icon={<ResetIcon />}
+								title={'Reset Dates'}
+								handleClick={(e: any) => resetCalendarDate(true)}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 					<TaskFilter
 						{...props}
@@ -351,6 +365,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
 					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 					defaultRecentUserList={defaultRecentUserList}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 				/>
 			) : (
 				<>
@@ -380,6 +395,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						handleCollapseTask={handleCollapseTask}
 						openGroupByTask={openGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					/>
 				</>
 			)}

@@ -304,24 +304,25 @@ export const MomDrawer = (props: any) => {
 
 		return (
 			<>
-				<Box className='meeting-participant-info'>
-					<Box className='participants-user-head'>
-						<Box className='user-info v-center'>
-							<Box className='user-img'>
-								{Boolean(myDetails?.imagePath) ? (
-									<Avatar className='avatar-default' alt={myDetails?.employeeName} src={myDetails?.imagePath} />
-								) : (
-									<Avatar>{getUserName({ firstName: '', lastName: '', fullName: myDetails?.employeeName })}</Avatar>
-								)}
+				{publicNotes || privateNotes || (myTasks && myTasks?.length) ? (
+					<Box className='meeting-participant-info'>
+						<Box className='participants-user-head'>
+							<Box className='user-info v-center'>
+								<Box className='user-img'>
+									{Boolean(myDetails?.imagePath) ? (
+										<Avatar className='avatar-default' alt={myDetails?.employeeName} src={myDetails?.imagePath} />
+									) : (
+										<Avatar>{getUserName({ firstName: '', lastName: '', fullName: myDetails?.employeeName })}</Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>{myDetails?.employeeName || ''}</Typography>
+								</Box>
+								<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
 							</Box>
-							<Box className='user-info-details'>
-								<Typography variant='h4'>{myDetails?.employeeName || ''}</Typography>
-							</Box>
-							<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-						</Box>
-						{publicNotes ? (
-							<Box className='user-copy-btn'>
-								{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
+							{publicNotes ? (
+								<Box className='user-copy-btn'>
+									{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
 									{t('copiedText')}
 								</Typography>
 								<OKRButton
@@ -331,36 +332,23 @@ export const MomDrawer = (props: any) => {
 									//text={t('copyClipboard')}
 									icon={<ContentCopyIcon />}
 								/> */}
-							</Box>
-						) : null}
-					</Box>
-					<Box className='participants-notes-section'>
-						{publicNotes ? (
-							<Box className='participants-user-notes'>
-								<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
-							</Box>
-						) : (
-							<Box className='participants-no-data'>
-								<Box className='no-task-img'>
-									<AnimatedIcon
-										className='no-record-img'
-										width={'100'}
-										type='image/svg+xml'
-										alt={'No Task'}
-										imagePath={noRecordImg}
-									/>
 								</Box>
-								<Box className='no-task-content'>
-									<Typography variant='h6'>{t('No notes created')}</Typography>
+							) : null}
+						</Box>
+						<Box className='participants-notes-section'>
+							{publicNotes ? (
+								<Box className='participants-user-notes'>
+									<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 								</Box>
-							</Box>
-						)}
-
-						<Box className='participants-private-head'>
-							<Typography variant='h6'>Private Notes</Typography>
+							) : (
+								<></>
+							)}
 							{privateNotes ? (
-								<Box className='user-copy-btn'>
-									{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
+								<Box className='participants-private-head'>
+									<Typography variant='h6'>Private Notes</Typography>
+
+									<Box className='user-copy-btn'>
+										{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
 										{t('copiedText')}
 									</Typography>
 									<OKRButton
@@ -372,118 +360,90 @@ export const MomDrawer = (props: any) => {
 										//text={t('copyClipboard')}
 										icon={<ContentCopyIcon />}
 									/> */}
+									</Box>
 								</Box>
 							) : null}
+							{privateNotes ? (
+								<Box className='participants-private-notes'>
+									<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
-
-						{privateNotes ? (
-							<Box className='participants-private-notes'>
-								<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+						{myTasks && myTasks?.length ? (
+							<Box className='participants-task-section'>
+								<Box className='task-count-head'>
+									<Typography variant='h6'>
+										{completedTasks?.length || 0} of {myTasks?.length || 0} Task(s) Completed
+									</Typography>
+								</Box>
+								<Box className='participants-task-list'>
+									{myTasks?.map((item: any) => (
+										<Box className='task-row'>
+											<Box className='col-1 task-info'>
+												<Box className='task-title'>
+													<Checkbox
+														// disabled
+														checked={item?.isCompleted || false}
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+														onChange={(e: any) => handleTaskCompleteFromMom(e, item)}
+													/>
+													<Typography variant='subtitle1' component={'p'}>
+														{item?.taskName || ''}
+													</Typography>
+												</Box>
+												<Box className='task-due-date'>
+													<Typography variant='h6'>
+														<DueDateIcon />
+														{getMonthDateYear(item?.dueDate)}
+													</Typography>
+												</Box>
+											</Box>
+											<Box className='col-2 task-assigned-user'>
+												<Tooltip arrow title={item?.employeeName || ''}>
+													{Boolean(item?.imagePath) ? (
+														<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
+													) : (
+														<Avatar>
+															{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}
+														</Avatar>
+													)}
+												</Tooltip>
+											</Box>
+											<Box className='col-3 task-copy'>
+												<Tooltip
+													classes={{
+														popper: item?.isCopied ? 'tooltip-layout3' : '',
+													}}
+													arrow
+													title={item?.isCopied ? t('removeCurrentMeeting') : t('copyCurrentMeeting')}
+												>
+													<FormControlLabel
+														control={
+															<Switch
+																checked={item?.isCopied || false}
+																onChange={(e) => handleTaskCopyClick(e, item, type)}
+															/>
+														}
+														label={''}
+													/>
+												</Tooltip>
+											</Box>
+										</Box>
+									))}
+								</Box>
 							</Box>
 						) : (
-							<Box className='participants-no-data'>
-								<Box className='no-task-img'>
-									<AnimatedIcon
-										className='no-record-img'
-										width={'100'}
-										type='image/svg+xml'
-										alt={'No Task'}
-										imagePath={noRecordImg}
-									/>
-								</Box>
-								<Box className='no-task-content'>
-									<Typography variant='h6'>{t('No private notes available')}</Typography>
-								</Box>
-							</Box>
+							<></>
 						)}
 					</Box>
-					{myTasks && myTasks?.length ? (
-						<Box className='participants-task-section'>
-							<Box className='task-count-head'>
-								<Typography variant='h6'>
-									{completedTasks?.length || 0} of {myTasks?.length || 0} Task(s) Completed
-								</Typography>
-							</Box>
-							<Box className='participants-task-list'>
-								{myTasks?.map((item: any) => (
-									<Box className='task-row'>
-										<Box className='col-1 task-info'>
-											<Box className='task-title'>
-												<Checkbox
-													// disabled
-													checked={item?.isCompleted || false}
-													className='task-checkbox'
-													icon={<BorderCheckboxIcon />}
-													checkedIcon={<CheckedIcon />}
-													aria-label='Task Checkbox'
-													onChange={(e: any) => handleTaskCompleteFromMom(e, item)}
-												/>
-												<Typography variant='subtitle1' component={'p'}>
-													{item?.taskName || ''}
-												</Typography>
-											</Box>
-											<Box className='task-due-date'>
-												<Typography variant='h6'>
-													<DueDateIcon />
-													{getMonthDateYear(item?.dueDate)}
-												</Typography>
-											</Box>
-										</Box>
-										<Box className='col-2 task-assigned-user'>
-											<Tooltip arrow title={item?.employeeName || ''}>
-												{Boolean(item?.imagePath) ? (
-													<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
-												) : (
-													<Avatar>{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}</Avatar>
-												)}
-											</Tooltip>
-										</Box>
-										<Box className='col-3 task-copy'>
-											<Tooltip
-												classes={{
-													popper: item?.isCopied ? 'tooltip-layout3' : '',
-												}}
-												arrow
-												title={item?.isCopied ? t('removeCurrentMeeting') : t('copyCurrentMeeting')}
-											>
-												<FormControlLabel
-													control={
-														<Switch
-															checked={item?.isCopied || false}
-															onChange={(e) => handleTaskCopyClick(e, item, type)}
-														/>
-													}
-													label={''}
-												/>
-											</Tooltip>
-										</Box>
-									</Box>
-								))}
-							</Box>
-						</Box>
-					) : (
-						<Box className='participants-task-section'>
-							<Box className='task-count-head'>
-								<Typography variant='h6'>{'Tasks'}</Typography>
-							</Box>
-							<Box className='participants-no-data'>
-								<Box className='no-task-img'>
-									<AnimatedIcon
-										className='no-record-img'
-										width={'100'}
-										type='image/svg+xml'
-										alt={'No Task'}
-										imagePath={noRecordImg}
-									/>
-								</Box>
-								<Box className='no-task-content'>
-									<Typography variant='h6'>{t('No tasks created')}</Typography>
-								</Box>
-							</Box>
-						</Box>
-					)}
-				</Box>
-
+				) : (
+					<></>
+				)}
 				<RenderOthersDetail
 					record={record}
 					type={'Other'}
@@ -510,7 +470,7 @@ export const MomDrawer = (props: any) => {
 			});
 		const completedTasks = myTasks && myTasks.length ? myTasks.filter((item: any) => item?.isCompleted) : [];
 
-		return (
+		return publicNotes || (myTasks && myTasks?.length) ? (
 			<Box className='meeting-participant-info'>
 				<Box className='participants-user-head'>
 					<Box className='user-info v-center'>
@@ -546,20 +506,7 @@ export const MomDrawer = (props: any) => {
 							<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 						</Box>
 					) : (
-						<Box className='participants-no-data'>
-							<Box className='no-task-img'>
-								<AnimatedIcon
-									className='no-record-img'
-									width={'100'}
-									type='image/svg+xml'
-									alt={'No Task'}
-									imagePath={noRecordImg}
-								/>
-							</Box>
-							<Box className='no-task-content'>
-								<Typography variant='h6'>{t('No notes created')}</Typography>
-							</Box>
-						</Box>
+						<></>
 					)}
 
 					{/* <Box className='participants-private-head'>
@@ -660,27 +607,11 @@ export const MomDrawer = (props: any) => {
 						</Box>
 					</Box>
 				) : (
-					<Box className='participants-task-section'>
-						<Box className='task-count-head'>
-							<Typography variant='h6'>{'Tasks'}</Typography>
-						</Box>
-						<Box className='participants-no-data'>
-							<Box className='no-task-img'>
-								<AnimatedIcon
-									className='no-record-img'
-									width={'100'}
-									type='image/svg+xml'
-									alt={'No Task'}
-									imagePath={noRecordImg}
-								/>
-							</Box>
-							<Box className='no-task-content'>
-								<Typography variant='h6'>{t('No tasks created')}</Typography>
-							</Box>
-						</Box>
-					</Box>
+					<></>
 				)}
 			</Box>
+		) : (
+			<></>
 		);
 	};
 	const moveScrollToBox = (elementId: string) => {
@@ -831,7 +762,17 @@ export const MomDrawer = (props: any) => {
 													className='mom-meeting-list-content'
 													in={expandedList.indexOf(item?.oneToOneDetailId) !== -1}
 												>
-													<RenderSelfDetails record={item} type={'Self'} indexVal={index} />
+													{item?.isNotesTask ? (
+														<RenderSelfDetails record={item} type={'Self'} indexVal={index} />
+													) : (
+														<Box className='meeting-participant-info'>
+															<Box className='participants-no-data'>
+																<Box className='no-task-content'>
+																	<Typography variant='h6'>{t('noNotesTask')}</Typography>
+																</Box>
+															</Box>
+														</Box>
+													)}
 												</Collapse>
 											</Box>
 										);

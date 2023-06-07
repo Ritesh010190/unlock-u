@@ -5,10 +5,18 @@ import { OKRButton } from '../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordImg from '../../images/no-found-notes.svg';
-import { getMonthDateYear } from '../../config/utils';
-import { globalTaskDrawer } from '../../action/common';
+import { getMonthDateYear, getPriorityName } from '../../config/utils';
+import { globalTaskDrawer, updateRoute } from '../../action/common';
 import { useDispatch } from 'react-redux';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import {
+	AddIconSvg,
+	DueDateIcon,
+	HighPriorityIcon,
+	LowPriorityIcon,
+	MediumPriorityIcon,
+} from '../../config/svg/CommonSvg';
+import { GLOBAL_Task } from '../../config/app-url';
+import { Enums } from '../../config/enums';
 
 export const TaskWidget: React.FC<any> = (props: any) => {
 	const { globalTaskData, globalTaskLoading, toDoTaskCount, handleCompleteTask } = props;
@@ -16,10 +24,33 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 
 	const handleClick = (event: any) => {
-		dispatch(globalTaskDrawer(true, false));
+		dispatch(updateRoute('/task'));
+		props.switchUser(event, 'user', GLOBAL_Task);
 	};
 	const handleClickCreate = (event: any) => {
-		dispatch(globalTaskDrawer(true, true));
+		dispatch(updateRoute('/task'));
+		props.switchUser(event, 'user', GLOBAL_Task);
+		dispatch(globalTaskDrawer(true));
+	};
+	const getPriorityClass = (priority: number) => {
+		switch (priority) {
+			case Enums.TWO:
+				return 'medium-priority';
+			case Enums.THREE:
+				return 'high-priority';
+			default:
+				return 'low-priority';
+		}
+	};
+	const getPriorityIcon = (priority: number) => {
+		switch (priority) {
+			case Enums.TWO:
+				return <MediumPriorityIcon />;
+			case Enums.THREE:
+				return <HighPriorityIcon />;
+			default:
+				return <LowPriorityIcon />;
+		}
 	};
 	return (
 		<Box className='dashboard-task-widget white-box'>
@@ -67,7 +98,8 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 										/>
 
 										<Typography>
-											{item.taskName.length > 80 ? (
+											<span>{item.taskName}</span>
+											{/* {item.taskName.length > 80 ? (
 												<Tooltip
 													arrow
 													title={item.taskName}
@@ -78,18 +110,30 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 												</Tooltip>
 											) : (
 												<span>{item.taskName}</span>
-											)}
+											)} */}
 										</Typography>
 									</Box>
-									{item.dueDate ? (
-										<Typography variant='h6' className='due-date'>
-											{t('dueDateText')}: {getMonthDateYear(item.dueDate)}
-										</Typography>
-									) : (
-										<Typography variant='h6' className='due-date'>
-											{t('dueDateText')}: --
-										</Typography>
-									)}
+									<Box className='dashboard-task-action'>
+										<Box className='quick-links-btn'>
+											<Box className='links-col priority-links'>
+												<OKRButton
+													className={`blue-btn ${getPriorityClass(item?.priorityId)}`}
+													icon={getPriorityIcon(item?.priorityId)}
+													title={`${getPriorityName(t, item?.priorityId)} `}
+													id={'priority_btn'}
+												/>
+											</Box>
+											<Box className='links-col due-on-links'>
+												<OKRButton
+													className='btn-link-type2'
+													text={item?.dueDateText}
+													icon={<DueDateIcon />}
+													title={t('dueOn')}
+													id={'due_on_btn'}
+												/>
+											</Box>
+										</Box>
+									</Box>
 								</ListItem>
 							))}
 					</List>

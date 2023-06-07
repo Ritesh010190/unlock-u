@@ -41,6 +41,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		defaultRecentUserList,
 		isCreateTask = false,
 		uniqueId,
+		isActionable,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -51,7 +53,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	return (
 		<Box className='quick-links-btn'>
 			<Box className='links-col priority-links'>
-				<TaskPriorityPopper {...props} />
+				<TaskPriorityPopper
+					{...props}
+					isCreateTask={isCreateTask}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+				/>
 			</Box>
 			{isCreateTask ? (
 				<Box className='links-col delegate-to-links'>
@@ -60,6 +66,9 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						onSelectedUser={onSelectedUser}
 						handleRemoveAssignee={handleRemoveAssignee}
 						defaultRecentUserList={defaultRecentUserList}
+						isActionable={true}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					/>
 				</Box>
 			) : (
@@ -102,11 +111,12 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						selectedDateRange={completeByDate}
 						setSelectedDateRange={setCompleteBy}
 						placeholderText={t('selectedDate')}
-						isDatePickerDisable={!formDetails?.isEditEnable}
+						isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
 						isResetButtonVisible={true}
 						handleResetButtonClick={handleResetButtonClick}
 						isCreateTaskDetails={{
 							isCreateTask: isCreateTask || false,
+							dueDateText: formDetails?.dueDateText || '',
 							isOverDue: formDetails?.isOverDue || false,
 							overDueText: formDetails?.overDueText || '',
 						}}
@@ -124,7 +134,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			<Box className='links-col kr-linking'>
-				<TaskKrLinkPopper {...props} />
+				<TaskKrLinkPopper {...props} isCreateTask={isCreateTask} setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen} />
 			</Box>
 			{!isCreateTask && (
 				<>

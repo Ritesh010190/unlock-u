@@ -21,7 +21,11 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElement
 import { OKRButton } from '../../Common/OKRButton';
 import { NewFilterIcon } from '../../../config/svg/CommonSvgIcon';
 import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
-import { globalTaskDaysFilterLabels, globalTaskPriorityLabels, globalTaskSourceLabels } from '../../../config/constant';
+import {
+	globalTaskDaysNewFilterLabels,
+	globalTaskPriorityLabels,
+	globalTaskSourceLabels,
+} from '../../../config/constant';
 
 export const TaskFilter: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -120,28 +124,28 @@ export const TaskFilter: React.FC<any> = (props) => {
 											</Box>
 											<Typography variant='body2'>{t('byDueDate')}:</Typography>
 											<List>
-												{Object.values(globalTaskDaysFilterLabels).map((value, index) => {
+												{Object.values(globalTaskDaysNewFilterLabels).map((value, index) => {
 													return (
 														<>
-															{selectTaskTab === 1 && value === 'Overdue' ? (
+															{/* {selectTaskTab === 1 && value === 'Overdue' ? (
 																<></>
-															) : (
-																<ListItem key={`type-filter-date-list-${index}`}>
-																	<FormControlLabel
-																		control={
-																			<Checkbox
-																				icon={<BorderCheckboxIcon />}
-																				checkedIcon={<CheckedIcon />}
-																				checked={filterCondition.days.includes(index + 1)}
-																				value={index}
-																				onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
-																				color='primary'
-																			/>
-																		}
-																		label={value}
-																	/>
-																</ListItem>
-															)}
+															) : ( */}
+															<ListItem key={`type-filter-date-list-${index}`}>
+																<FormControlLabel
+																	control={
+																		<Checkbox
+																			icon={<BorderCheckboxIcon />}
+																			checkedIcon={<CheckedIcon />}
+																			checked={filterCondition.days.includes(index + 1)}
+																			value={index}
+																			onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
+																			color='primary'
+																		/>
+																	}
+																	label={value}
+																/>
+															</ListItem>
+															{/* )} */}
 														</>
 													);
 												})}

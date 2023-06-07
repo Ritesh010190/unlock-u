@@ -409,10 +409,9 @@ export const exportMyOkrReport = (data) => {
 	};
 };
 /**current dashboard tab  */
-export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
+export const globalTaskDrawer = (globalTaskAutoFocus) => {
 	return {
-		type: actionTypes.GLOBAL_TASK_DRAWER,
-		globalTaskDrawerOpen,
+		type: actionTypes.GLOBAL_TASK_AUTO_FOCUS,
 		globalTaskAutoFocus,
 	};
 };

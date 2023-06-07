@@ -33,7 +33,7 @@ export const TaskListItem: FC<any> = (props) => {
 		handleCompleteTaskOnEdit,
 		handleDeleteTaskOnEdit,
 		defaultRecentUserList,
-
+		setIsCreateLinkPopupOpen,
 		index,
 		task,
 	} = props;
@@ -77,7 +77,7 @@ export const TaskListItem: FC<any> = (props) => {
 			dueDateText: task?.dueDateText || '',
 			isOverDue: task?.isOverDue || false,
 			overDueText: task?.overDueText || '',
-			isEditEnable: task?.isEditEnable || false,
+			isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
 		};
 
 		return defaultFormDetails;
@@ -92,7 +92,7 @@ export const TaskListItem: FC<any> = (props) => {
 						icon={<BorderCheckboxIcon />}
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
-						// disabled={!task?.isEditEnable}
+						disabled={!task?.isEditEnable}
 						aria-label='Task Checkbox'
 						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
 					/>
@@ -165,6 +165,8 @@ export const TaskListItem: FC<any> = (props) => {
 								handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
+								isActionable={task?.isEditEnable}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 							/>
 							{task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
@@ -188,9 +190,13 @@ export const TaskListItem: FC<any> = (props) => {
 										}}
 									/>
 								</Box>
-							) : null}
+							) : (
+								<></>
+							)}
 						</Box>
-					) : null}
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			<Box className='task-list-panel-right'>
@@ -236,6 +242,13 @@ export const TaskListItem: FC<any> = (props) => {
 											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
+											isActionable={
+												task?.isCompleted
+													? false
+													: task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
+											}
+											isCreateTask={false}
+											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 										/>
 										{/* <Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
 											{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
@@ -256,16 +269,20 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				<Box className='task-list-actions'>
-					<OKRButton
-						handleClick={(e: any) => {
-							handleDeleteTaskOnEdit(e, task);
-						}}
-						className='delete-btn'
-						icon={<DeleteIcon />}
-						title={t('delete')}
-					/>
-				</Box>
+				{task?.isEditEnable ? (
+					<Box className='task-list-actions'>
+						<OKRButton
+							handleClick={(e: any) => {
+								handleDeleteTaskOnEdit(e, task);
+							}}
+							className='delete-btn'
+							icon={<DeleteIcon />}
+							title={t('delete')}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 		</Box>
 	);
