@@ -36,22 +36,22 @@ const fetchGlobalDashboardTaskCompleted = (payload) => ({
 
 export const getAllGlobalTask = (data, isDashboardTask) => {
 	return (dispatch) => {
-		//dispatch(fetchGlobalTaskPending());
-		// return getAllGlobalTaskAPI(data)
-		// 	.then((response) => {
-		// 		if (response.status === 200 || response.status === 204) {
-		// 			if (isDashboardTask) {
-		// 				dispatch(fetchGlobalDashboardTaskCompleted(response.data));
-		// 			} else {
-		// 				dispatch(fetchGlobalTaskCompleted(response.data));
-		// 			}
-		// 		} else {
-		// 			dispatch(fetchGlobalTaskFailed('error'));
-		// 		}
-		// 	})
-		// 	.catch((error) => {
-		// 		dispatch(fetchGlobalTaskFailed(error));
-		// 	});
+		dispatch(fetchGlobalTaskPending());
+		return getAllGlobalTaskAPI(data)
+			.then((response) => {
+				if (response.status === 200 || response.status === 204) {
+					if (isDashboardTask) {
+						dispatch(fetchGlobalDashboardTaskCompleted(response.data));
+					} else {
+						dispatch(fetchGlobalTaskCompleted(response.data));
+					}
+				} else {
+					dispatch(fetchGlobalTaskFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchGlobalTaskFailed(error));
+			});
 	};
 };
 
