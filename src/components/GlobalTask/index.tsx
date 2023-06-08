@@ -7,6 +7,7 @@ import { TaskList } from './TaskList';
 import Header from '../../containers/Header';
 import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
 import {
+	checkIsInitialListCall,
 	checkUnSavePopUpVisible,
 	formatOneOnOneRequestDate,
 	getPriorityName,
@@ -256,7 +257,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
-			const data = { ...globalTaskRequest, pageIndex: 1, isMyTask: newValue === Enums.ONE ? true : false };
+			const data = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false };
 			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 			if (userDetail && userDetail?.employeeId) {
@@ -423,7 +424,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		tasksCopy.forEach((taskVal: any) => {
 			if (taskVal.taskId === task.taskId) {
 				if (keyName) {
-					taskVal[keyName] = task[keyName];
+					if (keyName === 'assignedTo' && !task[keyName]) {
+						taskVal[keyName] = task?.assignedBy || null;
+					} else {
+						taskVal[keyName] = task[keyName];
+					}
 				}
 				if (keyName2) {
 					taskVal[keyName2] = task[keyName2];
@@ -680,7 +685,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								callingFrom={'GlobalTask'}
 							/>
 						</div>
-						{allTaskList && allTaskList.length === Enums.ZERO ? (
+						{allTaskList &&
+						allTaskList.length === Enums.ZERO &&
+						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
 									<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
@@ -767,7 +774,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								callingFrom={'GlobalTask'}
 							/>
 						</div>
-						{allTaskList && allTaskList.length === Enums.ZERO ? (
+						{allTaskList &&
+						allTaskList.length === Enums.ZERO &&
+						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
 									<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>

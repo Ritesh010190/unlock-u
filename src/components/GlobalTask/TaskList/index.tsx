@@ -366,6 +366,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 					defaultRecentUserList={defaultRecentUserList}
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					globalTaskRequest={globalTaskRequest}
 				/>
 			) : (
 				<>
@@ -396,6 +397,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						openGroupByTask={openGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
 						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+						globalTaskRequest={globalTaskRequest}
 					/>
 				</>
 			)}
