@@ -138,6 +138,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				setToDoTaskCount(toDoCount || Enums.ZERO);
 				if (taskGroupByResponses && taskGroupByResponses.length) {
 					setTaskGroupByList(taskGroupByResponses);
+				} else {
+					setTaskGroupByList([]);
 				}
 
 				const updatedTaskListings =
