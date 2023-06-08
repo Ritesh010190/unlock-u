@@ -102,6 +102,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			setOkrListData(list);
 			setMoreOkrApiPending('');
 		} else {
+			setMoreOkrApiPending('');
 		}
 	};
 	const addObjective = async (apiData: any) => {

@@ -34,7 +34,6 @@ import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
 import { HOME, USER_VIEW } from '../../../config/app-url';
-import { AlignmentMapFilter } from '../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
@@ -46,7 +45,6 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow, BigBackArrowIcon, RightArrowIcon } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
-import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
 import { StrategicObjectives } from '../../StrategicObjectives';
 import { currentDashboardTabForSO } from '../../../action/common';
@@ -54,6 +52,7 @@ import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
+import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -136,6 +135,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		isGroupTarget: false,
 	};
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
+	const [isAddContributor, setIsAddContributor] = useState<boolean>(false);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
 	const [loader, setLoader] = useState<boolean>(false);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -659,7 +659,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					props.getDashboardProgress(data, true);
 					props.updateDashboardProgress(false);
 					props.fetchOkr();
-					showApiMsgs(t('dashboardUpdated'), 'success');
+					//showApiMsgs(t('dashboardUpdated'), 'success');
 				} else {
 					props.isAnyDrawerOpened({
 						...props.appDrawerInfo,
@@ -924,7 +924,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
+	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number, selectedContributor = null) => {
 		showAddGoalForm(false);
 		if (type === 1) {
 			setResToUseInCalendar(okr);
@@ -1008,7 +1008,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					}
 				});
 			}
-			const updatedKr =
+			let updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
@@ -1020,6 +1020,12 @@ export const OkrListing: React.FC<any> = (props) => {
 							),
 					  }
 					: kr;
+			if (selectedContributor != null) {
+				if (!updatedKr.contributors) {
+					updatedKr.contributors = [];
+				}
+				updatedKr.contributors = [...updatedKr.contributors, selectedContributor];
+			}
 			setGoalDetail({
 				actionType: key === 1 ? 'addNewKr' : 'editKR',
 				okr: updatedOkr,
@@ -1209,6 +1215,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handlePraise={handlePraise}
 																	handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 																	handleOpenImportDrawer={handleOpenImportDrawer}
+																	setIsAddContributor={setIsAddContributor}
+																	isAddContributor={isAddContributor}
 																/>
 															</Fragment>
 														)}
@@ -1457,12 +1465,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				let sourceType = Enums.TWO;
 				const details = krDetails ? krDetails : okrDetails;
 				const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
-				setAlignedStatusData({
-					source: details?.source,
-					goalKeyId: goalKeyId,
-					sourceType: sourceType,
-				});
-				setSelectedContributorDetails({
+				let selectedContributor = {
 					...selectedContributorDetails,
 					...selectedUser,
 					cycleId: cycleId,
@@ -1476,21 +1479,24 @@ export const OkrListing: React.FC<any> = (props) => {
 					score: score || Enums.ZERO,
 					startDate: startDate || '',
 					dueDate: dueDate || '',
-					startValue: startValue || Enums.ZERO,
-					targetValue: targetValue || Enums.ZERO,
+					startValue: Enums.ZERO,
+					targetValue: Enums.ZERO,
 					message: '',
 					metricName: '',
 					currencyName: '',
 					objectiveName: objectiveName || '',
 					isAddedNew: true,
 					isGroupTarget: isGroupTarget || false,
-				});
+					isAddContributor: true,
+				};
+				showGoalAndKrAttribute({}, okrDetails, krDetails, 2, 0, selectedContributor);
+				removeLocalStorageItem('showCallouts');
 				setAddContributorAnchorEl(null);
 				setAddContributorAnchorEl1(null);
 				setAddContributorOpen(false);
 				setAddContributorOpen1(false);
-				setOpenAddContributorDrawer(true);
-				setKRAttrDateError(defaultKRDateError);
+				setOpenAddContributorDrawer(false);
+				setIsAddContributor(true);
 			}
 		} else {
 			setSelectedContributorDetails(contributorObject);
@@ -1906,7 +1912,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			return (
 				<>
 					{tabValue !== 3 && tabValue !== 4 && (
-						<AlignmentMapFilter
+						<OkrStatusFilter
 							setCardDashboard={setCardDashboard}
 							viewName={tabButtonFilter}
 							{...props}
@@ -2372,6 +2378,8 @@ export const OkrListing: React.FC<any> = (props) => {
 						<>
 							<CreateObjective
 								{...props}
+								isAddContributor={isAddContributor}
+								setIsAddContributor={setIsAddContributor}
 								showAddGoalForm={showAddGoalForm}
 								showAddGoal={showAddGoal}
 								durationCycleDetail={durationCycleDetail}

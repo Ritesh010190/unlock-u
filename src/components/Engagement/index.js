@@ -23,21 +23,10 @@ export const Engagement = (props) => {
 	const { checkInData } = useSelector((state) => state.okrReducer);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const currentDate = new Date();
-	const startDateValue = new Date();
-	startDateValue.setMonth(startDateValue.getMonth() - 3);
-
 	const userDetail = getUserDetails();
-
-	const [selectedDateRange, setSelectedDateRange] = useState(null);
-	const [isDateRangeChanged, setIsDateRangeChanged] = useState(false);
 	const [tabSelected, setTabSelected] = useState(1);
 
-	const resetCalendarDate = () => {
-		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
-	};
 	const handleTabChange = (event, newValue) => {
-		resetCalendarDate();
 		dispatch(currentEngageTabs(newValue));
 		setTabSelected(newValue);
 	};
@@ -75,41 +64,7 @@ export const Engagement = (props) => {
 						<Box className='page-subheader-right-inner'>
 							{userSelectedCycle && (tabSelected === 1 || tabSelected === 3) ? (
 								<>
-									<Box className='range-selector-calender'>
-										<ReactDateRangePicker
-											type={'ContributorList'}
-											selectedCycleDetails={userSelectedCycle || {}}
-											startDateValue={startDateValue || new Date()}
-											endDateValue={currentDate || new Date()}
-											minimumDate={
-												userDetail && userDetail?.organisationCreatedOnDate
-													? new Date(userDetail?.organisationCreatedOnDate)
-													: startDateValue
-													? new Date(startDateValue)
-													: new Date()
-											}
-											maximumDate={currentDate ? new Date(currentDate) : new Date()}
-											handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-												range && setIsDateRangeChanged(true);
-												range && setSelectedDateRange(range);
-											}}
-											isDateRangeTextFieldVisible={true}
-											isOnlyDueDateVisible={false}
-											allCycleDetails={[]}
-											isCycleVisible={false}
-											isEndOfMonthVisible={false}
-											numberOfCalendars={Enums.TWO}
-											selectionType={'range'}
-											selectedDateRange={selectedDateRange}
-											setSelectedDateRange={setSelectedDateRange}
-										/>
-									</Box>
-									<OKRButton
-										className='btn-circle-blue reset-btn'
-										icon={<ResetIcon />}
-										title={'Reset Dates'}
-										handleClick={resetCalendarDate}
-									/>
+									<Box className='range-selector-calender'></Box>
 								</>
 							) : (
 								<></>
@@ -125,22 +80,13 @@ export const Engagement = (props) => {
 					<></>
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={1}>
-					{selectedDateRange ? <Feedback {...props} selectedDateRange={selectedDateRange} /> : <></>}
+					{<Feedback {...props} />}
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={2}>
 					<WeeklyCheckIns checkInResult={checkInData} />
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={3}>
-					{selectedDateRange ? (
-						<Request1on1
-							{...props}
-							selectedDateRange={selectedDateRange}
-							isDateRangeChanged={isDateRangeChanged}
-							tabSelected={tabSelected}
-						/>
-					) : (
-						<></>
-					)}
+					<Request1on1 {...props} tabSelected={tabSelected} />
 				</EngagementTabPanel>
 			</Box>
 		</>
