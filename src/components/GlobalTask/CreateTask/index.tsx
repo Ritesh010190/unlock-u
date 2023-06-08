@@ -59,12 +59,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			const isEdit = false;
 			let requestPayload: any = {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
-				dueDate:
-					callingFrom === 'KrTask'
-						? props?.dueDate || null
-						: formDetails?.taskDueDate
-						? formatOneOnOneRequestDate(formDetails?.taskDueDate)
-						: null,
+				dueDate: formDetails?.taskDueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
 				priority: formDetails?.priority || Enums.ONE,
 
 				goalTypeId: callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
@@ -87,7 +82,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				resetTabDetails();
 
 				if (callingFrom === 'KrTask') {
-					props.getAllTaskCallBack();
+					props.getAllTaskCallBack(props?.globalTaskRequest || null);
 				} else {
 					if (entity) {
 						if (allTaskList && allTaskList.length) {

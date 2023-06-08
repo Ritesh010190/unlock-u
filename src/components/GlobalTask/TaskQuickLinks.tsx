@@ -87,47 +87,47 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-			{callingFrom === 'GlobalTask' ? (
-				<Box className='links-col due-on-links'>
-					<Box className='due-timeline-area'>
-						<ReactDateRangePicker
-							type={'GlobalTask'}
-							{...props}
-							calendarTitle={t('dueDateCalenderTitle')}
-							startDateValue={formDetails?.taskDueDate ? new Date(formDetails?.taskDueDate) : null}
-							selectedCycleDetails={curCycleData || {}}
-							minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								if (start && range) {
-									handleAddTaskDueDateChange(start, range);
-								}
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.ONE}
-							selectionType={'single'}
-							selectedDateRange={completeByDate}
-							setSelectedDateRange={setCompleteBy}
-							placeholderText={t('selectedDate')}
-							isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
-							isResetButtonVisible={true}
-							handleResetButtonClick={handleResetButtonClick}
-							isCreateTaskDetails={{
-								isCreateTask: isCreateTask || false,
-								dueDateText: formDetails?.dueDateText || '',
-								isOverDue: formDetails?.isOverDue || false,
-								overDueText: formDetails?.overDueText || '',
-							}}
-						/>
-					</Box>
+			{/* {callingFrom === 'GlobalTask' ? ( */}
+			<Box className='links-col due-on-links'>
+				<Box className='due-timeline-area'>
+					<ReactDateRangePicker
+						type={'GlobalTask'}
+						{...props}
+						calendarTitle={t('dueDateCalenderTitle')}
+						startDateValue={formDetails?.taskDueDate ? new Date(formDetails?.taskDueDate) : null}
+						selectedCycleDetails={curCycleData || {}}
+						minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+						maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (start && range) {
+								handleAddTaskDueDateChange(start, range);
+							}
+						}}
+						isDateRangeTextFieldVisible={true}
+						isOnlyDueDateVisible={false}
+						allCycleDetails={[]}
+						isCycleVisible={false}
+						isEndOfMonthVisible={false}
+						numberOfCalendars={Enums.ONE}
+						selectionType={'single'}
+						selectedDateRange={completeByDate}
+						setSelectedDateRange={setCompleteBy}
+						placeholderText={t('selectedDate')}
+						isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
+						isResetButtonVisible={true}
+						handleResetButtonClick={handleResetButtonClick}
+						isCreateTaskDetails={{
+							isCreateTask: isCreateTask || false,
+							dueDateText: formDetails?.dueDateText || '',
+							isOverDue: formDetails?.isOverDue || false,
+							overDueText: formDetails?.overDueText || '',
+						}}
+					/>
 				</Box>
-			) : (
-				<></>
-			)}
+			</Box>
+			{/* // ) : (
+			// 	<></>
+			// )} */}
 			{!isCreateTask && formDetails?.completeDate && callingFrom === 'GlobalTask' && (
 				<Box className='links-col created-on-links'>
 					<OKRButton

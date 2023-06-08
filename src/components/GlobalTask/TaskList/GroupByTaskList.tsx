@@ -21,6 +21,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 		loader,
 		handleCollapseTask,
 		openGroupByTask,
+		callingFrom,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();

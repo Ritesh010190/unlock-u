@@ -22,21 +22,26 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import { Enums } from '../../../../config/enums';
 import { CreateTask } from '../../../GlobalTask/CreateTask';
 import '../../../../styles/pages/drawer/krTaskDrawer.scss';
-import { completedGlobalTask, deleteGlobalTask, getRecentAssignee } from '../../../../action/globalTask';
-import { useDispatch } from 'react-redux';
+import {
+	completedGlobalTask,
+	deleteGlobalTask,
+	getAllGlobalTask,
+	getRecentAssignee,
+} from '../../../../action/globalTask';
+import { useDispatch, useSelector } from 'react-redux';
 import moment from 'moment';
 import { TaskList } from '../../../GlobalTask/TaskList';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
 		// 	setIsCfrUpdated,
-		getTasks,
+		// getTasks,
 		type,
 		okr,
 		kr,
 		tabSelected,
 		taskStatus,
-		tasks,
+		// tasks,
 		// 	setTaskCount,
 		// 	setLoader,
 		// 	postNewTask,
@@ -318,12 +323,15 @@ export const Tasks: React.FC<any> = (props) => {
 	// 	}
 	// };
 
-	///////////////////////////////
+	/**
+	 * New Implementation of Task start here
+	 */
 	const dispatch = useDispatch();
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 60);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
 	const defaultFormDetails = {
 		taskName: '',
 		priority: Enums.ONE,
@@ -350,8 +358,10 @@ export const Tasks: React.FC<any> = (props) => {
 		startDate: null,
 		endDate: null,
 		taskGroupById: Enums.ZERO,
-		taskGroupByType: Enums.ZERO,
-		moduleId: Enums.FOUR,
+		taskGroupByType: Enums.ONE,
+		moduleId: Enums.ONE,
+		employeeId: Enums.ZERO,
+		moduleItemKeyId: Enums.ZERO,
 	};
 	const staticFilterObj = {
 		isCompleted: false,
@@ -360,7 +370,8 @@ export const Tasks: React.FC<any> = (props) => {
 		order: '',
 	};
 	const ref = useRef<any>(null);
-	// const userDetail: any = getUserDetails();
+	const userDetail: any = getUserDetails();
+	const currentUser = getCurrentUserDetails();
 	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
 	const [loader, setLoader] = useState(false);
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
@@ -381,38 +392,11 @@ export const Tasks: React.FC<any> = (props) => {
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
-	const [taskGroupByList, setTaskGroupByList] = useState<any>([
-		{
-			taskGroupById: 1499,
-			taskGroupByName: 'Navin Sengar',
-			weekStartDate: null,
-			weekEndDate: null,
-			imagePath:
-				'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/36103b9b-e10c-4071-b172-f0db61c0526c.png',
-			taskCount: 1,
-		},
-		{
-			taskGroupById: 2522,
-			taskGroupByName: 'Alok Parhi',
-			weekStartDate: null,
-			weekEndDate: null,
-			imagePath:
-				'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/c4cb0f34-5662-41d2-b587-b3c6741b44fa.jpg',
-			taskCount: 1,
-		},
-		{
-			taskGroupById: 1498,
-			taskGroupByName: 'Smrita Gupta',
-			weekStartDate: null,
-			weekEndDate: null,
-			imagePath: null,
-			taskCount: 3,
-		},
-	]);
+	const [taskGroupByList, setTaskGroupByList] = useState<any>([]);
 
 	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
-			getAllTask();
+			getAllTask(globalTaskRequest);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
@@ -425,29 +409,46 @@ export const Tasks: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
-		if (tasks && tasks.length) {
-			setCompletedTaskCount(tasks.filter((item: any) => item.isCompleted).length);
-			setToDoTaskCount(tasks.filter((item: any) => !item.isCompleted).length);
-			setTotalTaskCount(tasks.length);
-			const addHistoryKey = tasks.map((item: any) => {
-				return {
-					...item,
-					history: item.taskName,
-					momentDueDate: item?.dueDate ? moment(new Date(item?.dueDate)) : null,
-					historyDate: item?.dueDate,
-				};
-			});
-			setAllTaskList(addHistoryKey);
-			// setIsTaskEdited(false);
-		} else if (!tasks && taskStatus === 'success') {
-			setCompletedTaskCount(0);
-			setToDoTaskCount(0);
-			setTotalTaskCount(0);
-			setAllTaskList([]);
-			// setIsTaskEdited(false);
+		if (globalTaskListStatus) {
+			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
+				const { pagingInfo, entity } = globalTaskListResponse || {};
+				const { totalPages, pageIndex } = pagingInfo || {};
+				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
+				setCompletedTaskCount(completedCount || Enums.ZERO);
+				setToDoTaskCount(toDoCount || Enums.ZERO);
+				if (taskGroupByResponses && taskGroupByResponses.length) {
+					setTaskGroupByList(taskGroupByResponses);
+				}
+				const updatedTaskListings =
+					taskListings && taskListings.length
+						? taskListings.map((rec: any) => ({
+								...rec,
+								momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
+								historyDate: rec?.dueDate,
+								history: rec.taskName,
+						  }))
+						: [];
+
+				if (totalPages > Enums.ONE && totalPages > pageIndex) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+
+				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+					setAllTaskList(updatedTaskListings || []);
+				} else {
+					if (allTaskList && allTaskList.length) {
+						setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					} else {
+						setAllTaskList([...updatedTaskListings]);
+					}
+				}
+			}
+			setLoader(false);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [tasks]);
+	}, [globalTaskListStatus, globalTaskListResponse]);
 	useEffect(() => {
 		setLoader(true);
 		setPageIndex(1);
@@ -458,20 +459,35 @@ export const Tasks: React.FC<any> = (props) => {
 			finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
 		};
 		setGlobalTaskRequest(data);
-		getAllTask();
+		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchTextArray]);
 
-	const getAllTask = () => {
-		let data = {};
+	const getAllTask = (data: any) => {
+		console.log(props);
+		let requestPayload = { ...data };
 		if (type === 1) {
-			data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
+			// data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
+			console.log(props?.okr?.teamId);
+			requestPayload = {
+				...requestPayload,
+				moduleItemKeyId: okr.goalObjectiveId,
+				employeeId: props?.okr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+			};
 		} else if (type === 2) {
-			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
+			// data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
+			console.log(props?.kr?.teamId);
+			requestPayload = {
+				...requestPayload,
+				moduleItemKeyId: kr.goalKeyId,
+				employeeId: props?.kr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+			};
 		}
-		getTasks(data);
+		// getTasks(data);
+		dispatch(getAllGlobalTask(requestPayload, false));
 	};
+
 	const getRecentAssigneeList = async (requestParam: any) => {
 		try {
 			const response: any = await dispatch(getRecentAssignee(requestParam));
@@ -509,7 +525,7 @@ export const Tasks: React.FC<any> = (props) => {
 		let updateTaskResponse = await props.updateTask(data);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
 			// showApiMsgs(t('taskUpdate'), 'success');
-			getAllTask();
+			getAllTask(globalTaskRequest);
 			let updateTask = tasksCopy.map((item: any) => {
 				if (item.taskId === task.taskId) {
 					item.isEditMode = false;
@@ -535,7 +551,7 @@ export const Tasks: React.FC<any> = (props) => {
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
-		getAllTask();
+		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({
 			...filterDetails,
@@ -551,7 +567,7 @@ export const Tasks: React.FC<any> = (props) => {
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
-		getAllTask();
+		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
 	};
@@ -561,7 +577,7 @@ export const Tasks: React.FC<any> = (props) => {
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
-		getAllTask();
+		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, sortingText, order });
 	};
@@ -579,7 +595,7 @@ export const Tasks: React.FC<any> = (props) => {
 		}
 		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails(), ...dateData };
 		setGlobalTaskRequest(data);
-		getAllTask();
+		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
 	};
 	const handleTaskNameClick = (e: any, task: any, index: number) => {
@@ -659,7 +675,7 @@ export const Tasks: React.FC<any> = (props) => {
 				endDate: null,
 			};
 			setGlobalTaskRequest(data);
-			getAllTask();
+			getAllTask(data);
 			// dispatch(getAllGlobalTask(data, false));
 		} else {
 			setSelectedFilterDateRange(null);
@@ -820,9 +836,9 @@ export const Tasks: React.FC<any> = (props) => {
 			const requestParams = `taskId=${taskDetails?.taskId}`;
 			const deleteTaskResponse: any = await dispatch(deleteGlobalTask(requestParams));
 			if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
-				// const data = { ...globalTaskRequest };
+				const data = { ...globalTaskRequest };
 				// dispatch(getAllGlobalTask(data, false));
-				getAllTask();
+				getAllTask(data);
 
 				setLoader(false);
 			} else {
@@ -847,7 +863,7 @@ export const Tasks: React.FC<any> = (props) => {
 			setPageIndex(1);
 			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
 			setGlobalTaskRequest(data);
-			getAllTask();
+			getAllTask(data);
 			// dispatch(getAllGlobalTask(data, false));
 		}
 	};
@@ -885,6 +901,7 @@ export const Tasks: React.FC<any> = (props) => {
 						dueDate={kr.dueDate}
 						goalTypeId={type}
 						getAllTaskCallBack={getAllTask}
+						globalTaskRequest={globalTaskRequest}
 					/>
 				</div>
 			</Box>

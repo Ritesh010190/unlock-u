@@ -278,7 +278,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					{callingFrom === 'GlobalTask' ? (
 						<TaskGroupBy filterDetails={filterDetails} handleGroupByFilterClick={handleGroupByFilterClick} />
 					) : (
-						<>Group By: Delegate</>
+						<></>
 					)}
 					<Box className='is-complted-switch'>
 						<FormControlLabel
@@ -334,22 +334,22 @@ export const TaskList: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					{callingFrom === 'GlobalTask' ? (
-						<TaskFilter
-							{...props}
-							t={t}
-							handleApplyFilterClick={handleApplyFilterClick}
-							handleFilterChanged={handleFilterChanged}
-							handleCloseChip={handleCloseChip}
-							clearFilter={clearFilter}
-							appliedFilter={appliedFilter}
-							filterCondition={filterCondition}
-							localFilterCondition={localFilterCondition}
-							selectTaskTab={tabSelected}
-						/>
-					) : (
+					{/* {callingFrom === 'GlobalTask' ? ( */}
+					<TaskFilter
+						{...props}
+						t={t}
+						handleApplyFilterClick={handleApplyFilterClick}
+						handleFilterChanged={handleFilterChanged}
+						handleCloseChip={handleCloseChip}
+						clearFilter={clearFilter}
+						appliedFilter={appliedFilter}
+						filterCondition={filterCondition}
+						localFilterCondition={localFilterCondition}
+						selectTaskTab={tabSelected}
+					/>
+					{/* ) : (
 						<></>
-					)}
+					)} */}
 					{callingFrom === 'GlobalTask' ? (
 						<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 					) : (
@@ -384,6 +384,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 					defaultRecentUserList={defaultRecentUserList}
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					callingFrom={callingFrom}
 				/>
 			) : (
 				<>
@@ -414,6 +415,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						openGroupByTask={openGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
 						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+						callingFrom={callingFrom}
 					/>
 				</>
 			)}
