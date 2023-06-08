@@ -385,6 +385,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					defaultRecentUserList={defaultRecentUserList}
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					callingFrom={callingFrom}
+					globalTaskRequest={globalTaskRequest}
 				/>
 			) : (
 				<>
@@ -416,6 +417,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						defaultRecentUserList={defaultRecentUserList}
 						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						callingFrom={callingFrom}
+						globalTaskRequest={globalTaskRequest}
 					/>
 				</>
 			)}

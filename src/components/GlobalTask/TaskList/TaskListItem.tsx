@@ -48,13 +48,17 @@ export const TaskListItem: FC<any> = (props) => {
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
-	const convertTaskDetailsForQuickLinks = (task: any) => {
+	const convertTaskDetailsForQuickLinks = (task: any, userFlag: boolean) => {
 		const defaultFormDetails = {
 			taskName: task?.taskName || '',
 			priority: task?.priorityId || Enums.ONE,
 			taskDueDate: task?.dueDate ? new Date(task?.dueDate) : null,
-			assignedTo: task?.assignedTo && task?.assignedTo?.employeeId ? task?.assignedTo?.employeeId : Enums.ZERO,
-			userDetails: task?.assignedTo || null,
+			assignedTo: userFlag
+				? task?.assignedTo && task?.assignedTo?.employeeId
+					? task?.assignedTo?.employeeId
+					: Enums.ZERO
+				: Enums.ZERO,
+			userDetails: userFlag ? task?.assignedTo || null : null,
 			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
 			goalId: task?.goalTypeId === Enums.ZERO ? Enums.ZERO : task?.goalId || Enums.ZERO,
 			// task?.goalTypeId === Enums.TWO
@@ -152,7 +156,7 @@ export const TaskListItem: FC<any> = (props) => {
 							<TaskQuickLinks
 								{...props}
 								krList={krList}
-								formDetails={convertTaskDetailsForQuickLinks(task)}
+								formDetails={convertTaskDetailsForQuickLinks(task, true)}
 								setFormDetails={() => {}}
 								handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
 								handleAddTaskDueDateChange={(value: any, range: any) =>
@@ -212,9 +216,14 @@ export const TaskListItem: FC<any> = (props) => {
 								<Box className='task-assigned-by'>
 									<Tooltip arrow title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`}>
 										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
-											<Avatar src={task?.assignedBy?.imagePath} />
+											<Avatar
+												src={task?.assignedBy?.imagePath}
+												className={task?.assignedBy?.isActive ? '' : 'disable-user'}
+											/>
 										) : task?.assignedBy?.firstName ? (
-											<Avatar>{getUserName(task?.assignedBy)}</Avatar>
+											<Avatar className={task?.assignedBy?.isActive ? '' : 'disable-user'}>
+												{getUserName(task?.assignedBy)}
+											</Avatar>
 										) : (
 											<></>
 										)}
@@ -242,7 +251,7 @@ export const TaskListItem: FC<any> = (props) => {
 								<>
 									<Box className='task-assigned-to'>
 										<TaskDelegatePopper
-											formDetails={convertTaskDetailsForQuickLinks(task)}
+											formDetails={convertTaskDetailsForQuickLinks(task, true)}
 											onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
 											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
 											defaultRecentUserList={defaultRecentUserList}
@@ -250,7 +259,9 @@ export const TaskListItem: FC<any> = (props) => {
 											isActionable={
 												task?.isCompleted
 													? false
-													: task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
+													: task?.isEditEnable &&
+													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
+													  task?.assignedBy?.isActive
 											}
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
@@ -264,6 +275,27 @@ export const TaskListItem: FC<any> = (props) => {
 												<></>
 											)}
 										</Tooltip> */}
+									</Box>
+								</>
+							) : task?.isEditEnable ? (
+								<>
+									<Box className='task-assigned-to'>
+										<TaskDelegatePopper
+											formDetails={convertTaskDetailsForQuickLinks(task, false)}
+											onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
+											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+											defaultRecentUserList={defaultRecentUserList}
+											popperPosition={'bottom-end'}
+											isActionable={
+												task?.isCompleted
+													? false
+													: task?.isEditEnable &&
+													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
+													  task?.assignedBy?.isActive
+											}
+											isCreateTask={false}
+											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+										/>
 									</Box>
 								</>
 							) : (

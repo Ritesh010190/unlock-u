@@ -1381,3 +1381,23 @@ export const getPriorityClass = (priority) => {
 
 	return priorityClasses[priority] || 'low-priority';
 };
+
+export const checkIsInitialListCall = (defaultTaskListRequest, globalTaskRequest) => {
+	if (
+		defaultTaskListRequest?.isCompleted === globalTaskRequest?.isCompleted &&
+		defaultTaskListRequest?.order === globalTaskRequest?.order &&
+		defaultTaskListRequest?.sortingText === globalTaskRequest?.sortingText &&
+		defaultTaskListRequest?.finder?.length === globalTaskRequest?.finder?.length &&
+		defaultTaskListRequest?.startDate === globalTaskRequest?.startDate &&
+		defaultTaskListRequest?.endDate === globalTaskRequest?.endDate &&
+		defaultTaskListRequest?.taskGroupById === globalTaskRequest?.taskGroupById &&
+		defaultTaskListRequest?.taskGroupByType === globalTaskRequest?.taskGroupByType &&
+		defaultTaskListRequest?.taskFilter?.dueDate?.length === globalTaskRequest?.taskFilter?.dueDate?.length &&
+		defaultTaskListRequest?.taskFilter?.taskType?.length === globalTaskRequest?.taskFilter?.taskType?.length &&
+		defaultTaskListRequest?.taskFilter?.priority?.length === globalTaskRequest?.taskFilter?.priority?.length
+	) {
+		return true;
+	} else {
+		return false;
+	}
+};

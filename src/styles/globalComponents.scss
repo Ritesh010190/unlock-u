@@ -1717,6 +1717,14 @@ body {
 /**global task page css start here**/
 .global-task-page {
 	padding-top: 30px;
+	.welcome-content {
+		margin-top: 95px;
+		.no-task-image {
+			margin-top: 45px;
+			width: 323px;
+			height: 284px;
+		}
+	}
 }
 /**global create task css start here**/
 .create-task-block {
@@ -2179,7 +2187,7 @@ body {
 		margin-left: -31px;
 	}
 	&.task-delegate-popper-end {
-		margin-left: 40px;
+		margin-left: 0px;
 		.MuiPaper-root {
 			&::after,
 			&:before {

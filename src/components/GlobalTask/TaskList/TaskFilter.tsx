@@ -110,6 +110,11 @@ export const TaskFilter: React.FC<any> = (props) => {
 				anchorEl={anchorEl}
 				id='filtersPopper'
 				placement={'bottom-start'}
+				modifiers={{
+					flip: {
+						enabled: false,
+					},
+				}}
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>

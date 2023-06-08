@@ -10,6 +10,8 @@ import { Enums } from '../../../config/enums';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { TaskListItem } from './TaskListItem';
 import { OKRButton } from '../../Common/OKRButton';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import NotesImg from '../../../images/no-found-notes.svg';
 
 export const GroupByTaskList: React.FC<any> = (props: any) => {
 	const {
@@ -23,6 +25,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 		handleCollapseTask,
 		openGroupByTask,
 		callingFrom,
+		globalTaskRequest,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -31,8 +34,41 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 	const filterGroupByTaskList = (typeId: number, taskGroupById: any) => {
 		return allTaskList && allTaskList?.length ? allTaskList : [];
 	};
-
-	// console.log(filterDetails, taskGroupByList, allTaskList, filterGroupByTaskList(1, 1));
+	const RenderNoDataMessage = () => {
+		return (
+			<>
+				{!globalTaskRequest?.startDate && !globalTaskRequest?.endDate ? (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+							<Typography>{t('noTaskFoundSubTitle')}</Typography>
+							<AnimatedIcon
+								className='no-task-image'
+								width='323px'
+								type='image/svg+xml'
+								alt={t('noTaskHead')}
+								imagePath={NotesImg}
+							/>
+						</Box>
+					</Box>
+				) : (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{'No records found in the selected date range'}</Typography>
+							{/* <Typography>{t('noTaskFoundSubTitle')}</Typography> */}
+							<AnimatedIcon
+								className='no-task-image'
+								width='323px'
+								type='image/svg+xml'
+								alt={t('noTaskHead')}
+								imagePath={NotesImg}
+							/>
+						</Box>
+					</Box>
+				)}
+			</>
+		);
+	};
 
 	return (
 		<>
@@ -65,9 +101,9 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 												<Box className='user-info'>
 													<Box className='user-img'>
 														{record?.imagePath && record?.imagePath.trim() !== '' ? (
-															<Avatar src={record?.imagePath} />
+															<Avatar src={record?.imagePath} className={record?.isActive ? '' : 'disabled-user'} />
 														) : record?.taskGroupByName ? (
-															<Avatar>
+															<Avatar className={record?.isActive ? '' : 'disabled-user'}>
 																{getUserName({ firstName: '', lastName: '', fullName: record?.taskGroupByName })}
 															</Avatar>
 														) : (
@@ -75,7 +111,9 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 														)}
 													</Box>
 													<Box className='user-info-details'>
-														<Typography variant='h4'>{record?.taskGroupByName || ''}</Typography>
+														<Typography variant='h4' className={record?.isActive ? '' : 'disabled-user'}>
+															{record?.taskGroupByName || ''}
+														</Typography>
 													</Box>
 													{record?.taskGroupById === userDetail?.employeeId ? (
 														<Typography component='span' className='myself-txt' variant='body2'>
@@ -85,6 +123,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 														<></>
 													)}
 												</Box>
+												{record?.isActive ? <></> : <>Deleted</>}
 												<Typography variant='h6'>Tasks ({record?.taskCount})</Typography>
 											</Box>
 										</Box>
@@ -101,6 +140,9 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 												filterGroupByTaskList(1, record?.taskGroupById)?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
+											) : filterGroupByTaskList(1, record?.taskGroupById) &&
+											  filterGroupByTaskList(1, record?.taskGroupById)?.length === Enums.ZERO ? (
+												<RenderNoDataMessage />
 											) : (
 												<></>
 											)}
@@ -132,6 +174,8 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						))
+					) : taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
+						<RenderNoDataMessage />
 					) : (
 						<></>
 					)}
@@ -139,96 +183,6 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-			{/* Group By Key Result */}
-			{/* {filterDetails?.taskGroupByType === Enums.ONE ? (
-				<Box className='tasks-collapsible full-rectangular-card group-by-kr'>
-					<Box className={`tasks-collapsible-body ${openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? 'expand-row' : ''}`}>
-						<Box className='tasks-collapsible-head'>
-							<Box className='tasks-collapsible-head-content'>
-								<Box className='expand-collapse-icon'>{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}</Box>
-								<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
-									<RightArrowIcon />
-								</Box>
-								<Box className='task-list-panel-head'>
-									<Typography variant='h4'>Achieve OKR adoption in all teams</Typography>
-									<Typography variant='h6'>Tasks (4)</Typography>
-								</Box>
-							</Box>
-						</Box>
-						<Collapse className='tasks-collapsible-content' in={openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById} timeout='auto' unmountOnExit>
-							<Box className='task-list-panel'>
-								<Box className='task-list-panel-left'>
-									<Box className='task-name-box'>
-										<Checkbox
-											className='task-checkbox'
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											aria-label='Task Checkbox'
-										/>
-										<Box className='task-name'>
-											<Typography>
-												UX strategists are responsible for measuring the success of the product or service.
-											</Typography>
-										</Box>
-									</Box>
-								</Box>
-								<Box className='task-list-panel-right'>
-									<Box className='user-avatar-group'>
-										<Box className='task-aligned-users'>
-											<Box className='task-assigned-by'>
-												<Tooltip arrow title={`Navin Pratap Sengar`}>
-													<Avatar alt='User Avtar'>NS</Avatar>
-												</Tooltip>
-											</Box>
-											<Box className='task-assigned-to'>
-												<Tooltip arrow title={`Ritesh Shrivastava`}>
-													<Avatar alt='User Avtar'>RS</Avatar>
-												</Tooltip>
-											</Box>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='task-list-panel'>
-								<Box className='task-list-panel-left'>
-									<Box className='task-name-box'>
-										<Checkbox
-											className='task-checkbox'
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											aria-label='Task Checkbox'
-										/>
-										<Box className='task-name'>
-											<Typography>
-												Conducting user research through interviews, surveys, and usability tests is a critical part of
-												this process.
-											</Typography>
-										</Box>
-									</Box>
-								</Box>
-								<Box className='task-list-panel-right'>
-									<Box className='user-avatar-group'>
-										<Box className='task-aligned-users'>
-											<Box className='task-assigned-by'>
-												<Tooltip arrow title={`Navin Pratap Sengar`}>
-													<Avatar alt='User Avtar'>NS</Avatar>
-												</Tooltip>
-											</Box>
-											<Box className='task-assigned-to'>
-												<Tooltip arrow title={`Ritesh Shrivastava`}>
-													<Avatar alt='User Avtar'>RS</Avatar>
-												</Tooltip>
-											</Box>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-						</Collapse>
-					</Box>
-				</Box>
-			) : (
-				<></>
-			)} */}
 			{/* Group By Priority */}
 			{filterDetails?.taskGroupByType === Enums.TWO ? (
 				<>
@@ -288,6 +242,9 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 												filterGroupByTaskList(2, record?.taskGroupById)?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
+											) : filterGroupByTaskList(2, record?.taskGroupById) &&
+											  filterGroupByTaskList(2, record?.taskGroupById)?.length === Enums.ZERO ? (
+												<RenderNoDataMessage />
 											) : (
 												<></>
 											)}
@@ -319,6 +276,8 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						))
+					) : taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
+						<RenderNoDataMessage />
 					) : (
 						<></>
 					)}
@@ -369,6 +328,9 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 												filterGroupByTaskList(3, record?.taskGroupById)?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
+											) : filterGroupByTaskList(3, record?.taskGroupById) &&
+											  filterGroupByTaskList(3, record?.taskGroupById)?.length === Enums.ZERO ? (
+												<RenderNoDataMessage />
 											) : (
 												<></>
 											)}
@@ -400,6 +362,8 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						))
+					) : taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
+						<RenderNoDataMessage />
 					) : (
 						<></>
 					)}
@@ -450,6 +414,9 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 												filterGroupByTaskList(4, record?.taskGroupById)?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
+											) : filterGroupByTaskList(4, record?.taskGroupById) &&
+											  filterGroupByTaskList(4, record?.taskGroupById)?.length === Enums.ZERO ? (
+												<RenderNoDataMessage />
 											) : (
 												<></>
 											)}
@@ -481,6 +448,8 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						))
+					) : taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
+						<RenderNoDataMessage />
 					) : (
 						<></>
 					)}

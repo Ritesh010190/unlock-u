@@ -7,6 +7,7 @@ import { TaskList } from './TaskList';
 import Header from '../../containers/Header';
 import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
 import {
+	checkIsInitialListCall,
 	checkUnSavePopUpVisible,
 	formatOneOnOneRequestDate,
 	getPriorityName,
@@ -26,6 +27,8 @@ import { Enums } from '../../config/enums';
 import moment from 'moment';
 import { getKrListing } from '../../action/myGoal';
 import { useSnackbar } from 'notistack';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import NotesImg from '../../images/no-found-notes.svg';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -136,6 +139,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				setToDoTaskCount(toDoCount || Enums.ZERO);
 				if (taskGroupByResponses && taskGroupByResponses.length) {
 					setTaskGroupByList(taskGroupByResponses);
+				} else {
+					setTaskGroupByList([]);
 				}
 
 				const updatedTaskListings =
@@ -252,7 +257,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
-			const data = { ...globalTaskRequest, pageIndex: 1, isMyTask: newValue === Enums.ONE ? true : false };
+			const data = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false };
 			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 			if (userDetail && userDetail?.employeeId) {
@@ -397,7 +402,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					const { entity } = response?.data || {};
 					if (entity) {
 						const data = { ...globalTaskRequest };
-						dispatch(getAllGlobalTask(data, false));
+						//dispatch(getAllGlobalTask(data, false));
 					}
 				} else {
 					const responseAPI = response?.data?.messageList || {};
@@ -419,7 +424,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		tasksCopy.forEach((taskVal: any) => {
 			if (taskVal.taskId === task.taskId) {
 				if (keyName) {
-					taskVal[keyName] = task[keyName];
+					if (keyName === 'assignedTo' && !task[keyName]) {
+						taskVal[keyName] = task?.assignedBy || null;
+					} else {
+						taskVal[keyName] = task[keyName];
+					}
 				}
 				if (keyName2) {
 					taskVal[keyName2] = task[keyName2];
@@ -676,54 +685,72 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								callingFrom={'GlobalTask'}
 							/>
 						</div>
-						<TaskList
-							loader={loader}
-							setLoader={setLoader}
-							tabSelected={tabSelected}
-							globalTaskRequest={globalTaskRequest}
-							setGlobalTaskRequest={setGlobalTaskRequest}
-							setPageIndex={setPageIndex}
-							setTabSelected={setTabSelected}
-							filterDetails={filterDetails}
-							allTaskList={allTaskList}
-							completedTaskCount={completedTaskCount}
-							toDoTaskCount={toDoTaskCount}
-							handleFilterCompletedOnly={handleFilterCompletedOnly}
-							handleGroupByFilterClick={handleGroupByFilterClick}
-							handleSortingFilterClick={handleSortingFilterClick}
-							showLoadMore={showLoadMore}
-							pageIndexVal={pageIndexVal}
-							fetchGlobalTask={fetchGlobalTask}
-							handleTaskNameClick={handleTaskNameClick}
-							handleTaskChange={handleTaskChange}
-							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
-							handleEditTaskClose={handleEditTaskClose}
-							handleTaskUpdate={handleTaskUpdate}
-							setIsLaunchFormEdited={setIsLaunchFormEdited}
-							handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-							handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-							handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-							onSelectedUserOnEdit={onSelectedUserOnEdit}
-							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-							handleKRLinkOnEdit={handleKRLinkOnEdit}
-							handleRemoveKROnEdit={handleRemoveKROnEdit}
-							handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
-							handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
-							taskGroupByList={taskGroupByList}
-							handleCollapseTask={handleCollapseTask}
-							openGroupByTask={openGroupByTask}
-							defaultRecentUserList={defaultRecentUserList}
-							searchTextArray={searchTextArray}
-							setSearchTextArray={setSearchTextArray}
-							minDateValue={minDateValue}
-							maxDateValue={maxDateValue}
-							setIsDateRangeChanged={setIsDateRangeChanged}
-							selectedFilterDateRange={selectedFilterDateRange}
-							setSelectedFilterDateRange={setSelectedFilterDateRange}
-							resetCalendarDate={resetCalendarDate}
-							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-							callingFrom={'GlobalTask'}
-						/>
+						{allTaskList &&
+						allTaskList.length === Enums.ZERO &&
+						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
+							<Box className='welcome-content'>
+								<Box textAlign='center'>
+									<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+									<Typography>{t('noTaskFoundSubTitle')}</Typography>
+									<AnimatedIcon
+										className='no-task-image'
+										width='323px'
+										type='image/svg+xml'
+										alt={t('noTaskHead')}
+										imagePath={NotesImg}
+									/>
+								</Box>
+							</Box>
+						) : (
+							<TaskList
+								loader={loader}
+								setLoader={setLoader}
+								tabSelected={tabSelected}
+								globalTaskRequest={globalTaskRequest}
+								setGlobalTaskRequest={setGlobalTaskRequest}
+								setPageIndex={setPageIndex}
+								setTabSelected={setTabSelected}
+								filterDetails={filterDetails}
+								allTaskList={allTaskList}
+								completedTaskCount={completedTaskCount}
+								toDoTaskCount={toDoTaskCount}
+								handleFilterCompletedOnly={handleFilterCompletedOnly}
+								handleGroupByFilterClick={handleGroupByFilterClick}
+								handleSortingFilterClick={handleSortingFilterClick}
+								showLoadMore={showLoadMore}
+								pageIndexVal={pageIndexVal}
+								fetchGlobalTask={fetchGlobalTask}
+								handleTaskNameClick={handleTaskNameClick}
+								handleTaskChange={handleTaskChange}
+								handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+								handleEditTaskClose={handleEditTaskClose}
+								handleTaskUpdate={handleTaskUpdate}
+								setIsLaunchFormEdited={setIsLaunchFormEdited}
+								handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+								handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+								handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+								onSelectedUserOnEdit={onSelectedUserOnEdit}
+								handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+								handleKRLinkOnEdit={handleKRLinkOnEdit}
+								handleRemoveKROnEdit={handleRemoveKROnEdit}
+								handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+								handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+								taskGroupByList={taskGroupByList}
+								handleCollapseTask={handleCollapseTask}
+								openGroupByTask={openGroupByTask}
+								defaultRecentUserList={defaultRecentUserList}
+								searchTextArray={searchTextArray}
+								setSearchTextArray={setSearchTextArray}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								setIsDateRangeChanged={setIsDateRangeChanged}
+								selectedFilterDateRange={selectedFilterDateRange}
+								setSelectedFilterDateRange={setSelectedFilterDateRange}
+								resetCalendarDate={resetCalendarDate}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
+							/>
+						)}
 					</>
 				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>
@@ -748,54 +775,72 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								callingFrom={'GlobalTask'}
 							/>
 						</div>
-						<TaskList
-							loader={loader}
-							setLoader={setLoader}
-							tabSelected={tabSelected}
-							globalTaskRequest={globalTaskRequest}
-							setGlobalTaskRequest={setGlobalTaskRequest}
-							setPageIndex={setPageIndex}
-							setTabSelected={setTabSelected}
-							filterDetails={filterDetails}
-							allTaskList={allTaskList}
-							completedTaskCount={completedTaskCount}
-							toDoTaskCount={toDoTaskCount}
-							handleFilterCompletedOnly={handleFilterCompletedOnly}
-							handleGroupByFilterClick={handleGroupByFilterClick}
-							handleSortingFilterClick={handleSortingFilterClick}
-							showLoadMore={showLoadMore}
-							pageIndexVal={pageIndexVal}
-							fetchGlobalTask={fetchGlobalTask}
-							handleTaskNameClick={handleTaskNameClick}
-							handleTaskChange={handleTaskChange}
-							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
-							handleEditTaskClose={handleEditTaskClose}
-							handleTaskUpdate={handleTaskUpdate}
-							setIsLaunchFormEdited={setIsLaunchFormEdited}
-							handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-							handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-							handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-							onSelectedUserOnEdit={onSelectedUserOnEdit}
-							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-							handleKRLinkOnEdit={handleKRLinkOnEdit}
-							handleRemoveKROnEdit={handleRemoveKROnEdit}
-							handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
-							handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
-							taskGroupByList={taskGroupByList}
-							handleCollapseTask={handleCollapseTask}
-							openGroupByTask={openGroupByTask}
-							defaultRecentUserList={defaultRecentUserList}
-							searchTextArray={searchTextArray}
-							setSearchTextArray={setSearchTextArray}
-							minDateValue={minDateValue}
-							maxDateValue={maxDateValue}
-							setIsDateRangeChanged={setIsDateRangeChanged}
-							selectedFilterDateRange={selectedFilterDateRange}
-							setSelectedFilterDateRange={setSelectedFilterDateRange}
-							resetCalendarDate={resetCalendarDate}
-							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-							callingFrom={'GlobalTask'}
-						/>
+						{allTaskList &&
+						allTaskList.length === Enums.ZERO &&
+						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
+							<Box className='welcome-content'>
+								<Box textAlign='center'>
+									<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+									<Typography variant='h4'>{t('noTaskFoundSubTitle')}</Typography>
+									<AnimatedIcon
+										className=''
+										width='230'
+										type='image/svg+xml'
+										alt={t('noTaskHead')}
+										imagePath={NotesImg}
+									/>
+								</Box>
+							</Box>
+						) : (
+							<TaskList
+								loader={loader}
+								setLoader={setLoader}
+								tabSelected={tabSelected}
+								globalTaskRequest={globalTaskRequest}
+								setGlobalTaskRequest={setGlobalTaskRequest}
+								setPageIndex={setPageIndex}
+								setTabSelected={setTabSelected}
+								filterDetails={filterDetails}
+								allTaskList={allTaskList}
+								completedTaskCount={completedTaskCount}
+								toDoTaskCount={toDoTaskCount}
+								handleFilterCompletedOnly={handleFilterCompletedOnly}
+								handleGroupByFilterClick={handleGroupByFilterClick}
+								handleSortingFilterClick={handleSortingFilterClick}
+								showLoadMore={showLoadMore}
+								pageIndexVal={pageIndexVal}
+								fetchGlobalTask={fetchGlobalTask}
+								handleTaskNameClick={handleTaskNameClick}
+								handleTaskChange={handleTaskChange}
+								handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+								handleEditTaskClose={handleEditTaskClose}
+								handleTaskUpdate={handleTaskUpdate}
+								setIsLaunchFormEdited={setIsLaunchFormEdited}
+								handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+								handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+								handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+								onSelectedUserOnEdit={onSelectedUserOnEdit}
+								handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+								handleKRLinkOnEdit={handleKRLinkOnEdit}
+								handleRemoveKROnEdit={handleRemoveKROnEdit}
+								handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+								handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+								taskGroupByList={taskGroupByList}
+								handleCollapseTask={handleCollapseTask}
+								openGroupByTask={openGroupByTask}
+								defaultRecentUserList={defaultRecentUserList}
+								searchTextArray={searchTextArray}
+								setSearchTextArray={setSearchTextArray}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								setIsDateRangeChanged={setIsDateRangeChanged}
+								selectedFilterDateRange={selectedFilterDateRange}
+								setSelectedFilterDateRange={setSelectedFilterDateRange}
+								resetCalendarDate={resetCalendarDate}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
+							/>
+						)}
 					</>
 				</TaskTabPanel>
 			</Box>
