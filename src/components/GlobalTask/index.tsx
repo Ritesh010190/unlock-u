@@ -684,8 +684,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 									<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
 									<Typography variant='h4'>{t('noTaskFoundSubTitle')}</Typography>
 									<AnimatedIcon
-										className=''
-										width='230'
+										className='no-task-image'
+										width='323px'
 										type='image/svg+xml'
 										alt={t('noTaskHead')}
 										imagePath={NotesImg}
