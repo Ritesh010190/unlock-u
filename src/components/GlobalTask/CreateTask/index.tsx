@@ -9,8 +9,8 @@ import { TaskQuickLinks } from '../TaskQuickLinks';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { formatOneOnOneRequestDate } from '../../../config/utils';
-import { createGlobalTask, updateGlobalTask } from '../../../action/globalTask';
+import { checkIsInitialListCall, formatOneOnOneRequestDate } from '../../../config/utils';
+import { createGlobalTask, getAllGlobalTaskDirect, updateGlobalTask } from '../../../action/globalTask';
 import { useSnackbar } from 'notistack';
 
 export const CreateTask: React.FC<any> = (props: any) => {
@@ -28,6 +28,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		maxDateValue,
 		setIsCreateLinkPopupOpen,
 		callingFrom,
+		globalTaskRequest,
+		defaultTaskListRequest,
+		renderTaskListDetails,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -50,12 +53,11 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleCancelCreateTaskClick = (e: any) => {
-		resetTabDetails();
+		resetTabDetails(false);
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
 			setLoader(true);
-			// console.log('CreateTask ===> handleSaveCreateTaskClick ===>', formDetails);
 			const isEdit = false;
 			let requestPayload: any = {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
@@ -70,27 +72,39 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			if (callingFrom === 'GlobalTask') {
 				requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
 			}
+
 			let response: any = null;
 			if (isEdit) {
 				response = await dispatch(updateGlobalTask(requestPayload));
 			} else {
 				response = await dispatch(createGlobalTask(requestPayload));
 			}
-			setLoader(false);
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response?.data || {};
-				resetTabDetails();
 
 				if (callingFrom === 'KrTask') {
-					props.getAllTaskCallBack(props?.globalTaskRequest || null);
+					setLoader(false);
+					resetTabDetails(false);
+					props.getAllTaskCallBack(globalTaskRequest || null);
 				} else {
 					if (entity) {
-						if (allTaskList && allTaskList.length) {
-							setAllTaskList([entity, ...allTaskList]);
+						let taskListResp: any = null;
+						if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
+							resetTabDetails(true);
+							taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+						}
+						if (taskListResp && taskListResp?.data) {
+							renderTaskListDetails(taskListResp?.data, entity);
 						} else {
-							setAllTaskList([entity]);
+							resetTabDetails(false);
+							if (allTaskList && allTaskList.length) {
+								setAllTaskList([entity, ...allTaskList]);
+							} else {
+								setAllTaskList([entity]);
+							}
 						}
 					}
+					setLoader(false);
 				}
 			} else {
 				const responseAPI = response?.data?.messageList || {};

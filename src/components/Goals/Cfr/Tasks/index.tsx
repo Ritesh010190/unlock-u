@@ -31,6 +31,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import moment from 'moment';
 import { TaskList } from '../../../GlobalTask/TaskList';
+import LinearLoader from '../../../Common/Loader';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
@@ -499,9 +500,15 @@ export const Tasks: React.FC<any> = (props) => {
 			setDefaultRecentUserList([]);
 		}
 	};
-	const resetTabDetails = () => {
+	const resetTabDetails = (resetType: boolean) => {
 		setFormDetails(defaultFormDetails);
 		setIsLaunchFormEdited(false);
+		if (resetType) {
+			setFilterDetails(staticFilterObj);
+			setPageIndex(1);
+			const data = { ...defaultTaskListRequest, isMyTask: tabSelected === Enums.ONE ? true : false };
+			setGlobalTaskRequest(data);
+		}
 	};
 	/**
 	 * Task List Related
@@ -514,7 +521,7 @@ export const Tasks: React.FC<any> = (props) => {
 			taskType: Enums.ONE,
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			goalTypeId: type || Enums.ZERO,
-			dueDate: kr.dueDate,
+			dueDate: task?.dueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : kr.dueDate,
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
 		};
@@ -867,6 +874,7 @@ export const Tasks: React.FC<any> = (props) => {
 
 	return (
 		<>
+			{loader && <LinearLoader />}
 			{openDeleteDialog && openDeleteDialog?.open && (
 				<AlertDialog
 					module='deleteMyObjective'
@@ -902,6 +910,7 @@ export const Tasks: React.FC<any> = (props) => {
 							goalTypeId={type}
 							getAllTaskCallBack={getAllTask}
 							globalTaskRequest={globalTaskRequest}
+							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 						/>
 					</div>
 				)}

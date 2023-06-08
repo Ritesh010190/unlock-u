@@ -101,9 +101,12 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 												<Box className='user-info'>
 													<Box className='user-img'>
 														{record?.imagePath && record?.imagePath.trim() !== '' ? (
-															<Avatar src={record?.imagePath} className={record?.isActive ? '' : 'disabled-user'} />
+															<Avatar
+																src={record?.imagePath}
+																className={record?.isActive === false ? 'disabled-user' : ''}
+															/>
 														) : record?.taskGroupByName ? (
-															<Avatar className={record?.isActive ? '' : 'disabled-user'}>
+															<Avatar className={record?.isActive === false ? 'disabled-user' : ''}>
 																{getUserName({ firstName: '', lastName: '', fullName: record?.taskGroupByName })}
 															</Avatar>
 														) : (
@@ -111,7 +114,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 														)}
 													</Box>
 													<Box className='user-info-details'>
-														<Typography variant='h4' className={record?.isActive ? '' : 'disabled-user'}>
+														<Typography variant='h4' className={record?.isActive === false ? 'disabled-user' : ''}>
 															{record?.taskGroupByName || ''}
 														</Typography>
 													</Box>
@@ -123,7 +126,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 														<></>
 													)}
 												</Box>
-												{record?.isActive ? <></> : <>Deleted</>}
+												{record?.isActive === false ? <>Deleted</> : <></>}
 												<Typography variant='h6'>Tasks ({record?.taskCount})</Typography>
 											</Box>
 										</Box>

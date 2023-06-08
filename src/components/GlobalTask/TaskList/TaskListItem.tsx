@@ -61,19 +61,11 @@ export const TaskListItem: FC<any> = (props) => {
 			userDetails: userFlag ? task?.assignedTo || null : null,
 			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
 			goalId: task?.goalTypeId === Enums.ZERO ? Enums.ZERO : task?.goalId || Enums.ZERO,
-			// task?.goalTypeId === Enums.TWO
-			// 	? krList && krList.length
-			// 		? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId
-			// 		: Enums.ZERO
-			// 	: Enums.ZERO,
 			linkedKRDetails: task?.goalLinkDetails
 				? {
 						...task?.goalLinkDetails,
-						// goalKeyId: task?.goalLinkDetails?.goalId || task?.goalLinkDetails?.goalKeyId || task?.goalId || Enums.ZERO,
-						// keyDescription: task?.goalLinkDetails?.goalName || task?.goalLinkDetails?.keyDescription || '',
 				  }
 				: null,
-			// krList && krList.length ? krList.find((kr: any) => kr?.goalKeyId === task?.goalId)?.goalId : null,
 			createdOn: task?.createdOn || null,
 			completeDate: task?.completeDate || null,
 			taskType: task?.taskType || '',
@@ -266,15 +258,6 @@ export const TaskListItem: FC<any> = (props) => {
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 										/>
-										{/* <Tooltip arrow title={`${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}>
-											{task?.assignedTo?.imagePath && task?.assignedTo?.imagePath.trim() !== '' ? (
-												<Avatar src={task?.assignedTo?.imagePath} />
-											) : task?.assignedTo?.firstName ? (
-												<Avatar>{getUserName(task?.assignedTo)}</Avatar>
-											) : (
-												<></>
-											)}
-										</Tooltip> */}
 									</Box>
 								</>
 							) : task?.isEditEnable ? (
