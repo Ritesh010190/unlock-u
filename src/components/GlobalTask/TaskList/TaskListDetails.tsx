@@ -4,14 +4,48 @@ import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
 import { TaskListItem } from './TaskListItem';
 import { OKRButton } from '../../Common/OKRButton';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import NotesImg from '../../../images/no-found-notes.svg';
 
 export const TaskListDetails: React.FC<any> = (props: any) => {
-	const { allTaskList, showLoadMore, pageIndexVal, fetchGlobalTask, loader } = props;
+	const { allTaskList, showLoadMore, pageIndexVal, fetchGlobalTask, loader, globalTaskRequest } = props;
 	const { t } = useTranslation();
 
-	return (
+	return allTaskList && allTaskList.length === Enums.ZERO ? (
+		<>
+			{!globalTaskRequest?.startDate && !globalTaskRequest?.endDate ? (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+						<Typography>{t('noTaskFoundSubTitle')}</Typography>
+						<AnimatedIcon
+							className='no-task-image'
+							width='323px'
+							type='image/svg+xml'
+							alt={t('noTaskHead')}
+							imagePath={NotesImg}
+						/>
+					</Box>
+				</Box>
+			) : (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography variant='h2'>{'No records found in the selected date range'}</Typography>
+						{/* <Typography>{t('noTaskFoundSubTitle')}</Typography> */}
+						<AnimatedIcon
+							className='no-task-image'
+							width='323px'
+							type='image/svg+xml'
+							alt={t('noTaskHead')}
+							imagePath={NotesImg}
+						/>
+					</Box>
+				</Box>
+			)}
+		</>
+	) : (
 		<Box className='task-list-panel-area full-rectangular-card'>
-			{allTaskList && allTaskList.length === Enums.ZERO ? null : allTaskList && allTaskList.length ? (
+			{allTaskList && allTaskList.length ? (
 				<>
 					<Box className='task-list-panel-head'>
 						<Typography variant='h6'>{`Tasks (${allTaskList.length})`}</Typography>

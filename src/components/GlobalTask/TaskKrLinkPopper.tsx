@@ -204,9 +204,13 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 
 							{allKRList && allKRList.length ? (
 								<Box className='task-link-to-kr-list'>
-									<Box className='my-kr-title'>
-										<Typography variant='h6'>{`Search Result (${allKRList?.length || 0})`}</Typography>
-									</Box>
+									{searchText && searchText.trim() !== '' ? (
+										<Box className='my-kr-title'>
+											<Typography variant='h6'>{`Search Result (${allKRList?.length || 0})`}</Typography>
+										</Box>
+									) : (
+										<></>
+									)}
 									<Box className='my-kr-list'>
 										{allKRList && allKRList.length ? (
 											allKRList.map((kr: any) => (
