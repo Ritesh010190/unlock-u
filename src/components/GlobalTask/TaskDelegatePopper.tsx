@@ -121,7 +121,10 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 							className='blue-btn'
 							icon={<NoUserIcon />}
 							title={t('delegateTo')}
-							handleClick={(e) => handleClick(e, 'type1')}
+							handleClick={(e) => {
+								handleClick(e, 'type1');
+								handlePopperScroll(e, 'krDelegatePopup');
+							}}
 						/>
 					) : (
 						<></>
