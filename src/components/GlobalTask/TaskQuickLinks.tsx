@@ -159,14 +159,22 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 								title={
 									formDetails?.requestLinkDetails?.isLinkGreyedOut ? (
 										<>
-											1-on-1 with {formDetails?.requestLinkDetails?.reciverName} and{' '}
-											{formDetails?.requestLinkDetails?.senderName || 'You'} <br />
+											{formDetails?.requestLinkDetails?.toolTipText
+												? formDetails?.requestLinkDetails?.toolTipText
+												: `1-on-1 with ${formDetails?.requestLinkDetails?.reciverName} and ${
+														formDetails?.requestLinkDetails?.senderName || 'You'
+												  }`}
+											<br />
 											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
 										</>
 									) : (
 										<>
-											{formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with{' '}
-											{formDetails?.requestLinkDetails?.reciverName} <br />
+											{formDetails?.requestLinkDetails?.toolTipText
+												? formDetails?.requestLinkDetails?.toolTipText
+												: `${formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with ${
+														formDetails?.requestLinkDetails?.reciverName
+												  }`}
+											<br />
 											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
 										</>
 									)

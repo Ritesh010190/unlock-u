@@ -9,6 +9,7 @@ import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../../
 import { Enums } from '../../../config/enums';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { TaskListItem } from './TaskListItem';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const GroupByTaskList: React.FC<any> = (props: any) => {
 	const {
@@ -94,32 +95,35 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										timeout='auto'
 										unmountOnExit
 									>
-										{filterGroupByTaskList(1, record?.taskGroupById) &&
-										filterGroupByTaskList(1, record?.taskGroupById)?.length ? (
-											filterGroupByTaskList(1, record?.taskGroupById)?.map((task: any, index: number) => (
-												<TaskListItem {...props} task={task} index={index} />
-											))
-										) : (
-											<></>
-										)}
+										<Box className='task-list-panel-inner'>
+											{filterGroupByTaskList(1, record?.taskGroupById) &&
+											filterGroupByTaskList(1, record?.taskGroupById)?.length ? (
+												filterGroupByTaskList(1, record?.taskGroupById)?.map((task: any, index: number) => (
+													<TaskListItem {...props} task={task} index={index} />
+												))
+											) : (
+												<></>
+											)}
+										</Box>
 										{showLoadMore ? (
-											<Box className='load-more-link'>
-												<Typography
-													onClick={() => {
+											<Box className='load-more-area'>
+												<OKRButton
+													className='load-more-btn btn-small-text'
+													handleClick={() => {
 														fetchGlobalTask(pageIndexVal || 0, 0);
 													}}
-													component={'span'}
-												>
-													{loader ? (
-														<Box className='spinner'>
-															<Box className='bounce1'></Box>
-															<Box className='bounce2'></Box>
-															<Box className='bounce3'></Box>
-														</Box>
-													) : (
-														t('Load More')
-													)}
-												</Typography>
+													text={
+														loader ? (
+															<Box className='spinner'>
+																<Box className='bounce1'></Box>
+																<Box className='bounce2'></Box>
+																<Box className='bounce3'></Box>
+															</Box>
+														) : (
+															t('viewMoreTasks')
+														)
+													}
+												/>
 											</Box>
 										) : (
 											<></>
@@ -278,32 +282,35 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										timeout='auto'
 										unmountOnExit
 									>
-										{filterGroupByTaskList(2, record?.taskGroupById) &&
-										filterGroupByTaskList(2, record?.taskGroupById)?.length ? (
-											filterGroupByTaskList(2, record?.taskGroupById)?.map((task: any, index: number) => (
-												<TaskListItem {...props} task={task} index={index} />
-											))
-										) : (
-											<></>
-										)}
+										<Box className='task-list-panel-inner'>
+											{filterGroupByTaskList(2, record?.taskGroupById) &&
+											filterGroupByTaskList(2, record?.taskGroupById)?.length ? (
+												filterGroupByTaskList(2, record?.taskGroupById)?.map((task: any, index: number) => (
+													<TaskListItem {...props} task={task} index={index} />
+												))
+											) : (
+												<></>
+											)}
+										</Box>
 										{showLoadMore ? (
-											<Box className='load-more-link'>
-												<Typography
-													onClick={() => {
+											<Box className='load-more-area'>
+												<OKRButton
+													className='load-more-btn btn-small-text'
+													handleClick={() => {
 														fetchGlobalTask(pageIndexVal || 0, 0);
 													}}
-													component={'span'}
-												>
-													{loader ? (
-														<Box className='spinner'>
-															<Box className='bounce1'></Box>
-															<Box className='bounce2'></Box>
-															<Box className='bounce3'></Box>
-														</Box>
-													) : (
-														t('Load More')
-													)}
-												</Typography>
+													text={
+														loader ? (
+															<Box className='spinner'>
+																<Box className='bounce1'></Box>
+																<Box className='bounce2'></Box>
+																<Box className='bounce3'></Box>
+															</Box>
+														) : (
+															t('viewMoreTasks')
+														)
+													}
+												/>
 											</Box>
 										) : (
 											<></>
@@ -356,32 +363,35 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										timeout='auto'
 										unmountOnExit
 									>
-										{filterGroupByTaskList(3, record?.taskGroupById) &&
-										filterGroupByTaskList(3, record?.taskGroupById)?.length ? (
-											filterGroupByTaskList(3, record?.taskGroupById)?.map((task: any, index: number) => (
-												<TaskListItem {...props} task={task} index={index} />
-											))
-										) : (
-											<></>
-										)}
+										<Box className='task-list-panel-inner'>
+											{filterGroupByTaskList(3, record?.taskGroupById) &&
+											filterGroupByTaskList(3, record?.taskGroupById)?.length ? (
+												filterGroupByTaskList(3, record?.taskGroupById)?.map((task: any, index: number) => (
+													<TaskListItem {...props} task={task} index={index} />
+												))
+											) : (
+												<></>
+											)}
+										</Box>
 										{showLoadMore ? (
-											<Box className='load-more-link'>
-												<Typography
-													onClick={() => {
+											<Box className='load-more-area'>
+												<OKRButton
+													className='load-more-btn btn-small-text'
+													handleClick={() => {
 														fetchGlobalTask(pageIndexVal || 0, 0);
 													}}
-													component={'span'}
-												>
-													{loader ? (
-														<Box className='spinner'>
-															<Box className='bounce1'></Box>
-															<Box className='bounce2'></Box>
-															<Box className='bounce3'></Box>
-														</Box>
-													) : (
-														t('Load More')
-													)}
-												</Typography>
+													text={
+														loader ? (
+															<Box className='spinner'>
+																<Box className='bounce1'></Box>
+																<Box className='bounce2'></Box>
+																<Box className='bounce3'></Box>
+															</Box>
+														) : (
+															t('viewMoreTasks')
+														)
+													}
+												/>
 											</Box>
 										) : (
 											<></>
@@ -434,32 +444,35 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										timeout='auto'
 										unmountOnExit
 									>
-										{filterGroupByTaskList(4, record?.taskGroupById) &&
-										filterGroupByTaskList(4, record?.taskGroupById)?.length ? (
-											filterGroupByTaskList(4, record?.taskGroupById)?.map((task: any, index: number) => (
-												<TaskListItem {...props} task={task} index={index} />
-											))
-										) : (
-											<></>
-										)}
+										<Box className='task-list-panel-inner'>
+											{filterGroupByTaskList(4, record?.taskGroupById) &&
+											filterGroupByTaskList(4, record?.taskGroupById)?.length ? (
+												filterGroupByTaskList(4, record?.taskGroupById)?.map((task: any, index: number) => (
+													<TaskListItem {...props} task={task} index={index} />
+												))
+											) : (
+												<></>
+											)}
+										</Box>
 										{showLoadMore ? (
-											<Box className='load-more-link'>
-												<Typography
-													onClick={() => {
+											<Box className='load-more-area'>
+												<OKRButton
+													className='load-more-btn btn-small-text'
+													handleClick={() => {
 														fetchGlobalTask(pageIndexVal || 0, 0);
 													}}
-													component={'span'}
-												>
-													{loader ? (
-														<Box className='spinner'>
-															<Box className='bounce1'></Box>
-															<Box className='bounce2'></Box>
-															<Box className='bounce3'></Box>
-														</Box>
-													) : (
-														t('Load More')
-													)}
-												</Typography>
+													text={
+														loader ? (
+															<Box className='spinner'>
+																<Box className='bounce1'></Box>
+																<Box className='bounce2'></Box>
+																<Box className='bounce3'></Box>
+															</Box>
+														) : (
+															t('viewMoreTasks')
+														)
+													}
+												/>
 											</Box>
 										) : (
 											<></>

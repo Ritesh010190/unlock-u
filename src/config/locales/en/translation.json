@@ -1605,5 +1605,7 @@
 	"noNotesTask":"This meeting has no notes or tasks on the agenda yet",
 	"performanceRoleName":"Performance assessment role is required",
 	"addPerspective":"Add Dimension",
-	"priorityLabel":"Priority"
+	"priorityLabel":"Priority",
+	"noTaskFoundTitle":"No tasks found",
+	"noTaskFoundSubTitle":"Create or delegate tasks to peers and direct reports for improved productivity"
 }
