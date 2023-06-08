@@ -89,7 +89,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setAllKRList(addSelectedKrAtFirst(krList));
 	};
 	const checkIsDisable = () => {
-		if (formDetails?.isEditEnable || formDetails?.requestLinkDetails?.isLinkGreyedOut) {
+		if (formDetails?.isEditEnable || formDetails?.linkedKRDetails?.isLinkGreyedOut) {
 			return true;
 		} else {
 			return false;
@@ -103,6 +103,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			}
 		}, 100);
 	};
+
 	return (
 		<>
 			{formDetails?.goalId ? (
@@ -112,16 +113,20 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 						classes={{ popper: 'tooltip-layout12' }}
 						title={
 							<Box className='tooltip-text'>
-								Your Key Result <br />
+								{formDetails?.linkedKRDetails?.toolTipText || 'Your Key Result'} <br />
 								{`"${formDetails?.linkedKRDetails?.keyDescription || ''}"`}
 							</Box>
 						}
 					>
 						<Box
-							className={`kr-linking-name ${checkIsDisable() ? 'disable-chip' : ''}`}
+							className={`kr-linking-name ${
+								formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut ? '' : 'disable-chip'
+							}`}
 							onClick={(e) => {
-								handleClick(e);
-								handlePopperScroll(e, 'krLinkPopup');
+								if (isCreateTask || (formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut)) {
+									handleClick(e);
+									handlePopperScroll(e, 'krLinkPopup');
+								}
 							}}
 							id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
 						>
@@ -129,7 +134,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription || ''}</Typography>
 						</Box>
 					</Tooltip>
-					{isCreateTask || checkIsDisable() ? (
+					{isCreateTask || (formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut) ? (
 						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveKR} />
 					) : (
 						<></>
