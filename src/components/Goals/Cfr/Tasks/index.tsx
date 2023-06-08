@@ -465,11 +465,9 @@ export const Tasks: React.FC<any> = (props) => {
 	}, [searchTextArray]);
 
 	const getAllTask = (data: any) => {
-		console.log(props);
 		let requestPayload = { ...data };
 		if (type === 1) {
 			// data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
-			console.log(props?.okr?.teamId);
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
@@ -477,7 +475,6 @@ export const Tasks: React.FC<any> = (props) => {
 			};
 		} else if (type === 2) {
 			// data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
-			console.log(props?.kr?.teamId);
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
@@ -879,31 +876,35 @@ export const Tasks: React.FC<any> = (props) => {
 				/>
 			)}
 			<Box className='kr-task-drawer' id={'kr-task-drawer'}>
-				<div ref={ref}>
-					<CreateTask
-						loader={loader}
-						setLoader={setLoader}
-						isLaunchFormEdited={isLaunchFormEdited}
-						setIsLaunchFormEdited={setIsLaunchFormEdited}
-						allTaskList={allTaskList}
-						setAllTaskList={setAllTaskList}
-						defaultFormDetails={defaultFormDetails}
-						formDetails={formDetails}
-						setFormDetails={setFormDetails}
-						resetTabDetails={resetTabDetails}
-						krList={[]}
-						defaultRecentUserList={defaultRecentUserList}
-						minDateValue={minDateValue}
-						maxDateValue={maxDateValue}
-						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-						callingFrom={'KrTask'}
-						goalId={type === 1 ? okr.goalObjectiveId : kr.goalKeyId}
-						dueDate={kr.dueDate}
-						goalTypeId={type}
-						getAllTaskCallBack={getAllTask}
-						globalTaskRequest={globalTaskRequest}
-					/>
-				</div>
+				{currentUser?.employeeId ? (
+					<></>
+				) : (
+					<div ref={ref}>
+						<CreateTask
+							loader={loader}
+							setLoader={setLoader}
+							isLaunchFormEdited={isLaunchFormEdited}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+							defaultFormDetails={defaultFormDetails}
+							formDetails={formDetails}
+							setFormDetails={setFormDetails}
+							resetTabDetails={resetTabDetails}
+							krList={[]}
+							defaultRecentUserList={defaultRecentUserList}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							callingFrom={'KrTask'}
+							goalId={type === 1 ? okr.goalObjectiveId : kr.goalKeyId}
+							dueDate={kr.dueDate}
+							goalTypeId={type}
+							getAllTaskCallBack={getAllTask}
+							globalTaskRequest={globalTaskRequest}
+						/>
+					</div>
+				)}
 
 				<TaskList
 					loader={loader}
