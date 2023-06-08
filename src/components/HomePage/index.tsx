@@ -175,7 +175,7 @@ const Home: React.FC<any> = (props: any) => {
 			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			//dispatch(currentDashboardTab(1));
-			if(data && data.recognitionId) {
+			if (data && data.recognitionId) {
 				dispatch(praiseRecognizeId(data.recognitionId));
 			}
 			dispatch(updateRoute(RECOGNIZE));
@@ -215,19 +215,26 @@ const Home: React.FC<any> = (props: any) => {
 
 	const getGlobalTaskList = () => {
 		let data = {
-			taskType: [],
+			isMyTask: true,
 			isCompleted: false,
-			pageIndex: 1,
-			pageSize: 3,
-			sortingText: '',
+			pageSize: Enums.FIVE,
+			pageIndex: Enums.ONE,
 			order: '',
+			sortingText: '',
 			finder: [],
-			dueDateFilter: [0],
-			startDate: startDateValue,
-			endDate: endDateValue,
+			taskFilter: {
+				dueDate: [],
+				taskType: [],
+				priority: [],
+			},
+			startDate: null,
+			endDate: null,
+			taskGroupById: Enums.ZERO,
+			taskGroupByType: Enums.ZERO,
+			moduleId: Enums.FOUR,
 		};
 		setGlobalTaskLoading(true);
-		//dispatch(getAllGlobalTask(data, true));
+		dispatch(getAllGlobalTask(data, true));
 	};
 	const handleCompleteTask = async (e: any, task: any) => {
 		try {
@@ -252,10 +259,10 @@ const Home: React.FC<any> = (props: any) => {
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(postData));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 				getGlobalTaskList();
-				enqueueSnackbar(t('taskUpdate'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(t('taskUpdate'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				dispatch(showLoader(false));
 			} else {
 				const responseAPI = taskCompleteResponse?.data?.messageList || {};
@@ -495,7 +502,7 @@ const Home: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					<Box className='landing-page-middle-right col-right'>
-						<PraiseWallWidget handleCardClick={handleCardClick}/>
+						<PraiseWallWidget handleCardClick={handleCardClick} />
 					</Box>
 				</Box>
 			</Box>

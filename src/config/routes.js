@@ -34,6 +34,7 @@ import {
 	DASHBOARD,
 	PERFORM,
 	RECOGNIZE,
+	GLOBAL_Task,
 } from './app-url';
 import {
 	updateRoute,
@@ -65,6 +66,7 @@ import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
 import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
+import { GlobalTask } from '../components/GlobalTask';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -529,6 +531,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 				<PrivateRoute path={PERFORM} exact component={Perform} />
 				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
+				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 			</RenderRoute>
 		</Switch>
 	);

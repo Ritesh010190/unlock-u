@@ -17,7 +17,15 @@ import {
 } from '../action/signalR';
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
-import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
+import {
+	HappyEmoji,
+	NuetralEmoji,
+	SadEmoji,
+	NotSetEmoji,
+	MediumPriorityIcon,
+	HighPriorityIcon,
+	LowPriorityIcon,
+} from './svg/CommonSvg';
 import {
 	ratingLabels,
 	PASSWORD_REGEX,
@@ -25,6 +33,8 @@ import {
 	globalTaskSourceLabels,
 	globalTaskDaysFilterLabels,
 	openIdConnectType,
+	globalTaskPriorityLabels,
+	globalTaskDaysNewFilterLabels,
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
@@ -1185,8 +1195,16 @@ export const getGlobalTaskSourceDetails = (indexValue) => {
 	return indexValue ? globalTaskSourceLabels[indexValue] : '';
 };
 
+export const getGlobalTaskPriorityDetails = (indexValue) => {
+	return indexValue ? globalTaskPriorityLabels[indexValue] : '';
+};
+
 export const getGlobalTaskDaysFilterDetails = (indexValue) => {
 	return indexValue ? globalTaskDaysFilterLabels[indexValue] : '';
+};
+
+export const getGlobalTaskDaysFilterNewDetails = (indexValue) => {
+	return indexValue ? globalTaskDaysNewFilterLabels[indexValue] : '';
 };
 
 export const getOpenIdConnectType = (indexValue) => {
@@ -1334,5 +1352,58 @@ export const copyTextToClipboard = async (text) => {
 		return await navigator.clipboard.writeText(text);
 	} else {
 		return document.execCommand('copy', true, text);
+	}
+};
+
+export const getPriorityName = (t, priority) => {
+	switch (priority) {
+		case Enums.TWO:
+			return t('mediumLabel');
+		case Enums.THREE:
+			return t('highLabel');
+		default:
+			return t('lowLabel');
+	}
+};
+
+export const getPriorityIcon = (priority) => {
+	switch (priority) {
+		case Enums.TWO:
+			return <MediumPriorityIcon />;
+		case Enums.THREE:
+			return <HighPriorityIcon />;
+		default:
+			return <LowPriorityIcon />;
+	}
+};
+
+export const getPriorityClass = (priority) => {
+	switch (priority) {
+		case Enums.TWO:
+			return 'medium-priority';
+		case Enums.THREE:
+			return 'high-priority';
+		default:
+			return 'low-priority';
+	}
+};
+
+export const checkIsInitialListCall = (defaultTaskListRequest, globalTaskRequest) => {
+	if (
+		defaultTaskListRequest?.isCompleted === globalTaskRequest?.isCompleted &&
+		defaultTaskListRequest?.order === globalTaskRequest?.order &&
+		defaultTaskListRequest?.sortingText === globalTaskRequest?.sortingText &&
+		defaultTaskListRequest?.finder?.length === globalTaskRequest?.finder?.length &&
+		defaultTaskListRequest?.startDate === globalTaskRequest?.startDate &&
+		defaultTaskListRequest?.endDate === globalTaskRequest?.endDate &&
+		defaultTaskListRequest?.taskGroupById === globalTaskRequest?.taskGroupById &&
+		defaultTaskListRequest?.taskGroupByType === globalTaskRequest?.taskGroupByType &&
+		defaultTaskListRequest?.taskFilter?.dueDate?.length === globalTaskRequest?.taskFilter?.dueDate?.length &&
+		defaultTaskListRequest?.taskFilter?.taskType?.length === globalTaskRequest?.taskFilter?.taskType?.length &&
+		defaultTaskListRequest?.taskFilter?.priority?.length === globalTaskRequest?.taskFilter?.priority?.length
+	) {
+		return true;
+	} else {
+		return false;
 	}
 };

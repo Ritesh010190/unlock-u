@@ -34,6 +34,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 		searchEmployeeInRole,
 		customId,
 		isOwnerSearch = false,
+		hideEmailId = false,
+		notFoundTextType1 = false,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -56,14 +58,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 		if (defaultValue && !defaultId) {
 			getUserById(`empId=${defaultValue}`).then((resp: any) => {
 				if (resp && resp.status === 200) {
-					const { data } = resp;
-					const { entityList } = data;
+					const { data } = resp || {};
+					const { entityList } = data || {};
+					const list = entityList && entityList.length ? entityList : [];
 					setInitial({
 						isLoading: false,
-						options: [{ ...entityList }],
+						options: [{ ...list }],
 						query: '',
 						page: 1,
-						selected: [{ ...entityList }],
+						selected: [{ ...list }],
 						totalCount: 1,
 					});
 				}
@@ -133,8 +136,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 			//resp = await searchEmployee(query, page, 6);
 			resp = await globalSearchAPIWithTeam(query, page, 99999, 1);
 		}
-		const { entityList, paggingInfo } = resp.data;
-		let list = entityList;
+		const { entityList, paggingInfo } = resp?.data || {};
+		let list = entityList || [];
 		if (module === 'myGoal' && !props.addUserInRole && !isOwnerSearch) {
 			list =
 				entityList &&
@@ -171,9 +174,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 		return (
 			<Box className='search-no-record'>
 				<Box className='no-record-message'>
-					<Typography variant='h2'>{t('CommonOOPS')}</Typography>
+					<Typography variant='h2'>{notFoundTextType1 ? t('noRecordFound') : t('CommonOOPS')}</Typography>
 					<Typography variant='h6' className='no-sentence-case'>
-						{t('globalSearchNoRecord')}
+						{notFoundTextType1 ? t('noRecordFoundSecondary') : t('globalSearchNoRecord')}
 					</Typography>
 					<Typography>{text}</Typography>
 					<AnimatedIcon
@@ -437,9 +440,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 													) : (
 														''
 													)
+												) : hideEmailId ? (
+													''
 												) : (
 													`${option.emailId}`
-													// `${option.designation}`
 												)}
 											</Typography>
 											{showTeamsUsersOnly && option?.self !== true && option.organisationName && (

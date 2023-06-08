@@ -32,7 +32,7 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM } from '../../config/app-url';
+import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM, GLOBAL_Task } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
 import { ClientLogo } from '../Common/ClientLogo';
@@ -47,7 +47,7 @@ import {
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
-import { HayHandIcon, LockIcon } from '../../config/svg/CommonSvg';
+import { HayHandIcon, LockIcon, TasksIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentDashboardTabForSO, updateUserVersion } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
@@ -356,7 +356,10 @@ export default function Header(props) {
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
-
+	const handleClickGlobalTask = (e) => {
+		props.updateRoute('/task');
+		props.switchUser(e, 'user', GLOBAL_Task);
+	};
 	return (
 		<Fragment>
 			{userDetail && (
@@ -454,28 +457,60 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isEngage && props.currentRoute === ENGAGE ? (
 						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isRecognize && props.currentRoute === RECOGNIZE ? (
 						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isPerform && props.currentRoute === PERFORM ? (
 						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isTask && (props.currentRoute === GLOBAL_Task || window?.location?.pathname === GLOBAL_Task) ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
@@ -508,7 +543,12 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} />
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
