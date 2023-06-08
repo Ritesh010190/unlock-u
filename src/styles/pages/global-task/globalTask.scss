@@ -202,14 +202,17 @@
 			}
 		}
 	}
+	.task-list-panel-area {
+		margin-top: 10px;
+		padding: 25px 20px;
+	}
 }
-.task-list-panel-area {
-	margin-top: 10px;
-}
+
 .task-list-panel-head {
 	@include flex;
 	@include align-items(center);
-
+	padding-left: 10px;
+	margin-bottom: 8px;
 	.MuiTypography-h4 {
 		margin-right: 10px;
 	}
@@ -291,21 +294,23 @@
 }
 .task-list-panel {
 	position: relative;
-	padding: 20px 0;
+	padding: 15px 0 20px;
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);
 	border-bottom: 1px solid $color-hover;
+	@include border-radius(6px);
 	.task-list-panel-left {
 		min-width: calc(100% - 190px);
 		max-width: calc(100% - 190px);
 		.task-name-box {
-			padding-left: 26px;
+			padding-left: 36px;
 			position: relative;
 			.task-checkbox {
 				position: absolute;
-				left: -8px;
-				top: -6px;
+				left: 10px;
+				top: 3px;
+				padding: 0;
 			}
 			.task-name {
 				width: 100%;
@@ -418,8 +423,8 @@
 	}
 	.task-list-actions {
 		position: absolute;
-		right: 15px;
-		top: 20px;
+		right: 10px;
+		top: 11px;
 		width: 30px;
 		height: 30px;
 		@include flex;
@@ -444,6 +449,7 @@
 		}
 	}
 	&:hover {
+		background-color: $color-bg-teamstag;
 		.task-list-actions {
 			opacity: 1;
 			&:hover {
