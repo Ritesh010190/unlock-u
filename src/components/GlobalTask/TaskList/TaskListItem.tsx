@@ -211,9 +211,14 @@ export const TaskListItem: FC<any> = (props) => {
 								<Box className='task-assigned-by'>
 									<Tooltip arrow title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`}>
 										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
-											<Avatar src={task?.assignedBy?.imagePath} />
+											<Avatar
+												src={task?.assignedBy?.imagePath}
+												className={task?.assignedBy?.isActive ? '' : 'disable-user'}
+											/>
 										) : task?.assignedBy?.firstName ? (
-											<Avatar>{getUserName(task?.assignedBy)}</Avatar>
+											<Avatar className={task?.assignedBy?.isActive ? '' : 'disable-user'}>
+												{getUserName(task?.assignedBy)}
+											</Avatar>
 										) : (
 											<></>
 										)}
@@ -249,7 +254,9 @@ export const TaskListItem: FC<any> = (props) => {
 											isActionable={
 												task?.isCompleted
 													? false
-													: task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId)
+													: task?.isEditEnable &&
+													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
+													  task?.assignedBy?.isActive
 											}
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}

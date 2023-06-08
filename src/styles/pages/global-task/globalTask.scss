@@ -204,7 +204,7 @@
 	}
 	.task-list-panel-area {
 		margin-top: 10px;
-		padding: 25px 20px;
+		padding: 25px 30px 25px 20px;
 	}
 }
 
@@ -298,7 +298,6 @@
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);
-	border-bottom: 1px solid $color-hover;
 	@include border-radius(6px);
 	.task-list-panel-left {
 		min-width: calc(100% - 190px);
@@ -457,8 +456,19 @@
 			}
 		}
 	}
+	&:after {
+		position: absolute;
+		left: 36px;
+		top: 100%;
+		content: '';
+		width: calc(100% - 36px);
+		height: 1px;
+		background: $color-hover;
+	}
 	&:last-child {
-		border-bottom: 0px;
+		&:after {
+			display: none;
+		}
 	}
 }
 .load-more-area {
