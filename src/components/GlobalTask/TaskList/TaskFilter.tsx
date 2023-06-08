@@ -26,6 +26,7 @@ import {
 	globalTaskPriorityLabels,
 	globalTaskSourceLabels,
 } from '../../../config/constant';
+import { getPriorityClass, getPriorityIcon } from '../../../config/utils';
 
 export const TaskFilter: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -99,29 +100,19 @@ export const TaskFilter: React.FC<any> = (props) => {
 				)}
 			</Box>
 			<Popper
-				className={`okr-filter alignmentmap-filter-list dashboard-filter-list task-filter-popup`}
+				className={`okr-filter alignmentmap-filter-list task-filter-popup`}
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'
-				placement={'bottom-end'}
+				placement={'bottom-start'}
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
-								<Box className={'alignmentFilterWrap'}>
-									<>
-										<Box className='okr-type-filter'>
-											<Box className='task-filter-top'>
-												<OKRButton
-													className='apply-btn active'
-													text={t('applyLabel')}
-													handleClick={(e: any) => {
-														handleClose(e);
-														handleApplyFilterClick(e);
-													}}
-												/>
-											</Box>
+								<Box className='task-filter-wrap'>
+									<Box className='task-filter-wrap-inner'>
+										<Box className='task-due-date-filter'>
 											<Typography variant='body2'>{t('byDueDate')}:</Typography>
 											<List>
 												{Object.values(globalTaskDaysNewFilterLabels).map((value, index) => {
@@ -151,56 +142,72 @@ export const TaskFilter: React.FC<any> = (props) => {
 												})}
 											</List>
 										</Box>
-									</>
-
-									<Box className='okr-progress-filter'>
-										<Typography variant='body2'>{t('bySource')}:</Typography>
-										<List>
-											{Object.values(globalTaskSourceLabels).map((value, index) => {
-												return (
-													<ListItem key={`type-filter-source-list-${index}`}>
-														<FormControlLabel
-															control={
-																<Checkbox
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	checked={filterCondition.source.includes(index + 1)}
-																	value={index}
-																	onChange={(e) => handleFilterChanged(e, index + 1, 'source')}
-																	color='primary'
-																/>
-															}
-															label={value}
-														/>
-													</ListItem>
-												);
-											})}
-										</List>
+										<Box className='task-source-filter'>
+											<Typography variant='body2'>{t('bySource')}:</Typography>
+											<List>
+												{Object.values(globalTaskSourceLabels).map((value, index) => {
+													return (
+														<ListItem key={`type-filter-source-list-${index}`}>
+															<FormControlLabel
+																control={
+																	<Checkbox
+																		icon={<BorderCheckboxIcon />}
+																		checkedIcon={<CheckedIcon />}
+																		checked={filterCondition.source.includes(index + 1)}
+																		value={index}
+																		onChange={(e) => handleFilterChanged(e, index + 1, 'source')}
+																		color='primary'
+																	/>
+																}
+																label={value}
+															/>
+														</ListItem>
+													);
+												})}
+											</List>
+										</Box>
+										<Box className='task-priority-filter'>
+											<Typography variant='body2'>{t('priorityLabel')}:</Typography>
+											<List>
+												{Object.values(globalTaskPriorityLabels).map((value, index) => {
+													return (
+														<ListItem
+															className={getPriorityClass(index + 1)}
+															key={`type-filter-priority-list-${index}`}
+														>
+															<FormControlLabel
+																control={
+																	<Checkbox
+																		icon={<BorderCheckboxIcon />}
+																		checkedIcon={<CheckedIcon />}
+																		checked={filterCondition.priority.includes(index + 1)}
+																		value={index}
+																		onChange={(e) => handleFilterChanged(e, index + 1, 'priority')}
+																		color='primary'
+																	/>
+																}
+																label={
+																	<span>
+																		{getPriorityIcon(index + 1)}
+																		{value}
+																	</span>
+																}
+															/>
+														</ListItem>
+													);
+												})}
+											</List>
+										</Box>
 									</Box>
-
-									<Box className='okr-progress-filter'>
-										<Typography variant='body2'>{'Priority'}:</Typography>
-										<List>
-											{Object.values(globalTaskPriorityLabels).map((value, index) => {
-												return (
-													<ListItem key={`type-filter-priority-list-${index}`}>
-														<FormControlLabel
-															control={
-																<Checkbox
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	checked={filterCondition.priority.includes(index + 1)}
-																	value={index}
-																	onChange={(e) => handleFilterChanged(e, index + 1, 'priority')}
-																	color='primary'
-																/>
-															}
-															label={value}
-														/>
-													</ListItem>
-												);
-											})}
-										</List>
+									<Box className='task-filter-actions'>
+										<OKRButton
+											className='apply-btn btn-primary'
+											text={t('applyLabel')}
+											handleClick={(e: any) => {
+												handleClose(e);
+												handleApplyFilterClick(e);
+											}}
+										/>
 									</Box>
 								</Box>
 							</Paper>
