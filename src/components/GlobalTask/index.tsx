@@ -401,7 +401,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					const { entity } = response?.data || {};
 					if (entity) {
 						const data = { ...globalTaskRequest };
-						dispatch(getAllGlobalTask(data, false));
+						//dispatch(getAllGlobalTask(data, false));
 					}
 				} else {
 					const responseAPI = response?.data?.messageList || {};

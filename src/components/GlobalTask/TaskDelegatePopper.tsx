@@ -90,6 +90,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 									}
 								}}
 								src={formDetails?.userDetails.imagePath}
+								className={isCreateTask ? '' : formDetails?.userDetails?.isActive ? '' : 'disable-user'}
 							/>
 						) : formDetails?.userDetails.firstName ? (
 							<Avatar
@@ -99,6 +100,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 										handlePopperScroll(e, 'krDelegatePopup');
 									}
 								}}
+								className={isCreateTask ? '' : formDetails?.userDetails?.isActive ? '' : 'disable-user'}
 							>
 								{getUserName(formDetails?.userDetails)}
 							</Avatar>
