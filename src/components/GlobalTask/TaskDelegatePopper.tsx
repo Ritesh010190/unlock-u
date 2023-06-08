@@ -137,6 +137,10 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 					flip: {
 						enabled: false,
 					},
+					offset: {
+						enabled: popperPosition ? true : false,
+						offset: '65,0',
+					},
 				}}
 				id={'krDelegatePopup'}
 			>
