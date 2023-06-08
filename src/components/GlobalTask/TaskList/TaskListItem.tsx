@@ -34,6 +34,7 @@ export const TaskListItem: FC<any> = (props) => {
 		handleDeleteTaskOnEdit,
 		defaultRecentUserList,
 		setIsCreateLinkPopupOpen,
+		callingFrom,
 		index,
 		task,
 	} = props;
@@ -96,51 +97,54 @@ export const TaskListItem: FC<any> = (props) => {
 						aria-label='Task Checkbox'
 						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
 					/>
-					<Box className='task-name'>
-						{/* <Typography
-											onclick={(e: any) => {
-												if (task?.isEditEnable) {
-													handleTaskNameClick(e, task, index);
-												}
-											}}
-										>
-											{task?.taskName || ''}
-										</Typography> */}
-						<Box
-							className={`task-name ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
-							onClick={(event) => {
-								task?.isEditEnable && handleTaskNameClick(event, task, index);
-							}}
-						>
-							{task?.isEditEnable && task?.isEditMode ? (
-								<Box className='edit-task-field'>
-									<TextField
-										ref={(ref) => ref && ref.focus()}
-										maxRows={3}
-										inputProps={{ maxLength: 150 }}
-										multiline
-										disabled={task.isCompleted}
-										value={task.taskName}
-										autoFocus
-										fullWidth
-										onChange={(e) => handleTaskChange(e, index, task)}
-										onKeyDown={(e) => handleTaskOnEnterEdit(e, index, task)}
-										onFocus={(e) => {
-											e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
-											e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
-										}}
-									/>
-								</Box>
-							) : (
-								<Box className='task-after-edit'>
-									<Typography>
-										<Tooltip arrow title={task?.taskName || ''}>
-											<span>{task?.taskName || ''}</span>
-										</Tooltip>
-									</Typography>
-								</Box>
-							)}
-						</Box>
+
+					<Box
+						className={`task-name ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
+						onClick={(event) => {
+							task?.isEditEnable && handleTaskNameClick(event, task, index);
+						}}
+					>
+						{task?.isEditEnable && task?.isEditMode ? (
+							<Box className='edit-task-field'>
+								<TextField
+									ref={(ref) => ref && ref.focus()}
+									maxRows={3}
+									inputProps={{ maxLength: 150 }}
+									multiline
+									disabled={task.isCompleted}
+									value={task.taskName}
+									autoFocus
+									fullWidth
+									onChange={(e) => handleTaskChange(e, index, task)}
+									onKeyDown={(e) => handleTaskOnEnterEdit(e, index, task)}
+									onFocus={(e) => {
+										e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
+										e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
+									}}
+								/>
+							</Box>
+						) : (
+							<Box className='task-after-edit'>
+								<Typography>
+									{task?.assignedBy?.employeeId && task?.assignedTo?.employeeId ? (
+										task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
+											<Tooltip
+												arrow
+												title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName} delegated the task to ${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}
+											>
+												<span>{task?.taskName || ''}</span>
+											</Tooltip>
+										) : (
+											<Tooltip arrow title={`Delegated to me`}>
+												<span>{task?.taskName || ''}</span>
+											</Tooltip>
+										)
+									) : (
+										<></>
+									)}
+								</Typography>
+							</Box>
+						)}
 					</Box>
 
 					{task?.taskName ? (
@@ -167,7 +171,7 @@ export const TaskListItem: FC<any> = (props) => {
 								isCreateTask={false}
 								isActionable={task?.isEditEnable}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-								callingFrom={'GlobalTask'}
+								callingFrom={callingFrom}
 							/>
 							{task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
@@ -217,7 +221,7 @@ export const TaskListItem: FC<any> = (props) => {
 									</Tooltip>
 									{task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
 										<Tooltip
-											title={`Task requested by ${
+											title={`Delegated by ${
 												task?.assignedBy?.employeeId === userDetail?.employeeId ? 'you' : task?.assignedBy?.firstName
 											}`}
 											arrow
