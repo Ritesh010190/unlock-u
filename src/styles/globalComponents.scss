@@ -1809,6 +1809,20 @@ body {
 		@include flex;
 		@include align-items(center);
 		margin-right: 15px;
+		.alert-due-on {
+			width: 14px;
+			height: 14px;
+			margin-left: 3px;
+			@include flex;
+			svg {
+				width: 14px;
+				height: 14px;
+				margin: 0px;
+				path {
+					fill: $color-white;
+				}
+			}
+		}
 		button {
 			&.Mui-disabled {
 				opacity: 1 !important;
@@ -1897,20 +1911,6 @@ body {
 		&.selected-due-on {
 			.cancel-btn {
 				top: -7px;
-			}
-			.alert-due-on {
-				width: 14px;
-				height: 14px;
-				margin-left: 3px;
-				@include flex;
-				svg {
-					width: 14px;
-					height: 14px;
-					margin: 0px;
-					path {
-						fill: $color-white;
-					}
-				}
 			}
 		}
 	}
@@ -2368,4 +2368,7 @@ body {
 			border-color: transparent transparent $color-white $color-white;
 		}
 	}
+}
+.disable-button-wrap {
+	@include flex;
 }

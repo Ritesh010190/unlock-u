@@ -52,6 +52,8 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 							handlePopperScroll(e, 'priorityPopup');
 						}
 					}}
+					buttonType={'disableButtonTooltip'}
+					wrapClassName={'disable-button-wrap'}
 				/>
 			) : (
 				<Box className='selected-item selected-priority'>
@@ -67,6 +69,8 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 								handlePopperScroll(e, 'priorityPopup');
 							}
 						}}
+						buttonType={'disableButtonTooltip'}
+						wrapClassName={'disable-button-wrap'}
 					/>
 					{/* <OKRButton
 						className='cancel-btn'

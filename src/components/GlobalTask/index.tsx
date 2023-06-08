@@ -73,6 +73,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		isCompleted: false,
 		taskGroupByType: Enums.ZERO,
 		sortingText: '',
+		order: '',
 	};
 
 	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
@@ -331,7 +332,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
-		setFilterDetails({ ...filterDetails, isCompleted: checked, taskGroupByType: Enums.ZERO, sortingText: '' });
+		setFilterDetails({
+			...filterDetails,
+			isCompleted: checked,
+			// taskGroupByType: Enums.ZERO,
+			// sortingText: '',
+			// order: '',
+		});
 	};
 	const handleGroupByFilterClick = (taskGroupByType: number) => {
 		setLoader(true);
@@ -342,14 +349,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
 	};
-	const handleSortingFilterClick = (sortingText: any) => {
+	const handleSortingFilterClick = (sortingText: string, order: string) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, isMyTask: getMyTaskDetails() };
+		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
-		setFilterDetails({ ...filterDetails, sortingText });
+		setFilterDetails({ ...filterDetails, sortingText, order });
 	};
 	const handleCollapseTask = (e: any, taskGroupById: any) => {
 		setOpenGroupByTask({
@@ -666,6 +673,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								minDateValue={minDateValue}
 								maxDateValue={maxDateValue}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
 							/>
 						</div>
 						<TaskList
@@ -736,6 +744,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								minDateValue={minDateValue}
 								maxDateValue={maxDateValue}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
 							/>
 						</div>
 						<TaskList
