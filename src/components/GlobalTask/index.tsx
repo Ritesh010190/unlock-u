@@ -682,7 +682,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
 									<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
-									<Typography variant='h4'>{t('noTaskFoundSubTitle')}</Typography>
+									<Typography>{t('noTaskFoundSubTitle')}</Typography>
 									<AnimatedIcon
 										className='no-task-image'
 										width='323px'
