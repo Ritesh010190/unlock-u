@@ -424,7 +424,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		tasksCopy.forEach((taskVal: any) => {
 			if (taskVal.taskId === task.taskId) {
 				if (keyName) {
-					taskVal[keyName] = task[keyName];
+					if (keyName === 'assignedTo' && !task[keyName]) {
+						taskVal[keyName] = task?.assignedBy || null;
+					} else {
+						taskVal[keyName] = task[keyName];
+					}
 				}
 				if (keyName2) {
 					taskVal[keyName2] = task[keyName2];
