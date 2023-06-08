@@ -878,7 +878,7 @@ export const Tasks: React.FC<any> = (props) => {
 					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
-			<Box className='kr-task-drawer'>
+			<Box className='kr-task-drawer' id={'kr-task-drawer'}>
 				<div ref={ref}>
 					<CreateTask
 						loader={loader}

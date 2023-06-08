@@ -6,7 +6,15 @@ import { Enums } from '../../config/enums';
 import { getPriorityClass, getPriorityIcon, getPriorityName } from '../../config/utils';
 
 export const TaskPriorityPopper: React.FC<any> = (props: any) => {
-	const { handlePriorityChange, formDetails, uniqueId, isActionable, isCreateTask, setIsCreateLinkPopupOpen } = props;
+	const {
+		handlePriorityChange,
+		formDetails,
+		uniqueId,
+		isActionable,
+		isCreateTask,
+		setIsCreateLinkPopupOpen,
+		callingFrom,
+	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
@@ -91,6 +99,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 					},
 				}}
 				id={'priorityPopup'}
+				container={callingFrom === 'GlobalTask' ? document.body : document.getElementById('kr-task-drawer')}
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>
