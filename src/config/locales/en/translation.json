@@ -1603,5 +1603,6 @@
 	"becomeContributorGroupTargetMessage":"(Start and target values for group target key result cannot be changed)",
 	"groupTargetChangeMessage": "Changing the target type (group/individual) assigned will reset the earlier targets assigned to all contributors & the progress made by them (if any) will be lost. Do you want to continue?",
 	"noNotesTask":"This meeting has no notes or tasks on the agenda yet",
-	"addPerspective":"Add Dimension"
+	"addPerspective":"Add Dimension",
+	"priorityLabel":"Priority"
 }
