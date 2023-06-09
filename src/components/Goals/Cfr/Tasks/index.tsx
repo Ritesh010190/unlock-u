@@ -874,7 +874,8 @@ export const Tasks: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{loader && <LinearLoader />}
+			<>In Progress</>
+			{/* {loader && <LinearLoader />}
 			{openDeleteDialog && openDeleteDialog?.open && (
 				<AlertDialog
 					module='deleteMyObjective'
@@ -963,7 +964,8 @@ export const Tasks: React.FC<any> = (props) => {
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					callingFrom={'KrTask'}
 				/>
-			</Box>
+			</Box> */}
+			{/* OLD CODE */}
 			{/* <Box className='cfr-tab-inner-head'>
 				{canEditOrModify() ? (
 					<>
