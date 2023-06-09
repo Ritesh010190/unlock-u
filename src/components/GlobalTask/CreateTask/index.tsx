@@ -63,15 +63,15 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
 				dueDate: formDetails?.taskDueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
 				priority: formDetails?.priority || Enums.ONE,
-
+				assignedTo: formDetails?.assignedTo || Enums.ZERO,
 				goalTypeId: callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
 				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
 				taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
 			};
-			if (callingFrom === 'GlobalTask') {
-				requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
-			}
+			// if (callingFrom === 'GlobalTask') {
+			// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
+			// }
 
 			let response: any = null;
 			if (isEdit) {

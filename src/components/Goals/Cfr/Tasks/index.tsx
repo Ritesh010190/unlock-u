@@ -495,6 +495,7 @@ export const Tasks: React.FC<any> = (props) => {
 			};
 		}
 		// getTasks(data);
+		setGlobalTaskRequest(requestPayload);
 		dispatch(getAllGlobalTask(requestPayload, false));
 	};
 
@@ -536,6 +537,7 @@ export const Tasks: React.FC<any> = (props) => {
 			dueDate: task?.dueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : kr.dueDate,
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
+			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
 		setLoader(true);
 		let updateTaskResponse = await props.updateTask(data);
