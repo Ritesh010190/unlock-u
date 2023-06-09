@@ -105,7 +105,9 @@ export const TaskFilter: React.FC<any> = (props) => {
 				)}
 			</Box>
 			<Popper
-				className={`okr-filter alignmentmap-filter-list task-filter-popup`}
+				className={`okr-filter alignmentmap-filter-list task-filter-popup ${
+					callingFrom === 'GlobalTask' ? '' : 'task-drawer-filter-popup'
+				}`}
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'
