@@ -113,7 +113,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 														text={`${item.weightId}x`}
 														buttonType={'disableButtonTooltip'}
 														wrapClassName='btn-weight'
-														handleClick={(e) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+														handleClick={(e) => showGoalAndKrAttribute(e, okr, item, 2, 1)}
 													/>
 													<Box className='set-timeline-area'>
 														<Box className='calender-date'>
@@ -134,7 +134,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																					props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 																				}, 500);
 
-																				showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList);
+																				showGoalAndKrAttribute(e, okr, item, 2, 1);
 																				removeLocalStorageItem('showCallouts');
 																			}}
 																			title={
@@ -186,7 +186,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 																}, 500);
 
-																showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList);
+																showGoalAndKrAttribute(e, okr, item, 2, 1);
 																removeLocalStorageItem('showCallouts');
 															}}
 															icon={<SettingsIcon />}
