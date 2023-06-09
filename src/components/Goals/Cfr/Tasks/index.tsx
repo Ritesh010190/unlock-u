@@ -465,7 +465,8 @@ export const Tasks: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchTextArray]);
 	const isPeopleView = () => {
-		return props?.currentRoute.include('people-view') && currentUser?.employeeId;
+		const currentRoute = props?.currentRoute && props?.currentRoute?.include('people-view') ? true : false;
+		return currentRoute && currentUser?.employeeId;
 	};
 
 	const getAllTask = (data: any) => {
