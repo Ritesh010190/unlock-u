@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Typography, Tooltip } from '@material-ui/core';
+import { Box, Button, Typography, Tooltip, Popper, ClickAwayListener, Paper } from '@material-ui/core';
 import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
@@ -13,7 +13,8 @@ import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { ForwardArrow } from '../../config/svg/ArrowSvg';
-import { EditIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, DueDateIcon, EditIcon } from '../../config/svg/CommonSvg';
+import { CancelIcon } from '../../config/svg/Action';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -90,6 +91,9 @@ export default function ReactDateRangePicker(props) {
 		calendarTitle,
 		isTooltip = false,
 		customClassName,
+		isCreateTaskDetails,
+		uniqueId,
+		callingFrom,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -288,7 +292,18 @@ export default function ReactDateRangePicker(props) {
 		handleResetButtonClick();
 		setOpenCalender(false);
 	};
-
+	const handleClose = () => {
+		setOpenCalender(false);
+		setCalenderAnchorEl(null);
+	};
+	const handlePopperScroll = (event, elementId) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
 	return (
 		<>
 			{type === 'EditSOTimeFrame' && (
@@ -313,14 +328,77 @@ export default function ReactDateRangePicker(props) {
 				/>
 			)}
 			{type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
-				<OKRButton
-					icon={<CalendarIcon />}
-					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-					handleClick={(e) => {
-						handleCalenderToggle(e);
-					}}
-				/>
+				<>
+					{selectedDateRange ? (
+						<Box className={`selected-item selected-due-on ${openCalender ? 'active-popup' : ''}`}>
+							<OKRButton
+								className='btn-link-type1'
+								disabled={isDatePickerDisable || false}
+								text={
+									selectedDateRange ? (
+										<>
+											{isCreateTaskDetails?.dueDateText || getMonthDateYear(selectedDateRange)}
+											{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
+												<Typography className={`alert-due-on`}>
+													<AlertInfoIcon />
+												</Typography>
+											)}
+										</>
+									) : (
+										t('dueDateText')
+									)
+								}
+								icon={<DueDateIcon />}
+								title={
+									!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
+										<>
+											Overdue <br /> ({isCreateTaskDetails?.overDueText})
+										</>
+									) : (
+										t('dueOn')
+									)
+								}
+								tooltipClassName={
+									!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? 'tooltip-alert' : ''
+								}
+								handleClick={(e) => {
+									handleCalenderToggle(e);
+									handlePopperScroll(e, 'taskCalenderPopup');
+								}}
+								id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
+								buttonType={'disableButtonTooltip'}
+								wrapClassName={'disable-button-wrap'}
+							/>
+							{!isDatePickerDisable ? (
+								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
+							) : (
+								<></>
+							)}
+						</Box>
+					) : (
+						<OKRButton
+							className='blue-btn'
+							icon={<DueDateIcon />}
+							title={t('dueOn')}
+							disabled={isDatePickerDisable || false}
+							handleClick={(e) => {
+								handleCalenderToggle(e);
+								handlePopperScroll(e, 'taskCalenderPopup');
+							}}
+							id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
+							buttonType={'disableButtonTooltip'}
+							wrapClassName={'disable-button-wrap'}
+						/>
+					)}
+				</>
+				// <OKRButton
+				// 	icon={<CalendarIcon />}
+				// 	title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+				// 	text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+				// 	handleClick={(e) => {
+				// 		handleCalenderToggle(e);
+				// 	}}
+				// />
 			)}
 			{type !== 'EditSOTimeFrame' && type === 'OneOnOneTask' && (
 				<OKRButton
@@ -448,13 +526,13 @@ export default function ReactDateRangePicker(props) {
 						<Typography variant='h6'>{bottomChildComponent}</Typography>
 					</Box>
 				)}
-			{openCalender && (
+			{openCalender && type !== 'GlobalTask' && (
 				<OKRPopover
 					open={openCalender}
 					setOpen={setOpenCalender}
 					anchorEl={calenderAnchorEl}
 					setAnchorEl={setCalenderAnchorEl}
-					popperClassName={'calender-control-popover'}
+					popperClassName={`calender-control-popover ${type === 'GlobalTask' ? 'calender-global-popover' : ''}`}
 					popperInnerClass={'calender-control-inner'}
 					handlePopperClose={(event, reason) => {
 						// if (reason !== 'backdropClick') {
@@ -477,11 +555,11 @@ export default function ReactDateRangePicker(props) {
 							) : (
 								<Typography>{t('singleDateTitle')}</Typography>
 							)}
-							{isResetButtonVisible && (
+							{/* {isResetButtonVisible && (
 								<Typography variant='h6' class='btn-link cursor-pointer' onClick={handleReset}>
 									{t('removeDate')}
 								</Typography>
-							)}
+							)} */}
 							{isCycleVisible && (
 								<CycleDropdown
 									allCycleDetails={allCycleDetails}
@@ -537,6 +615,39 @@ export default function ReactDateRangePicker(props) {
 						</Box>
 					</Box>
 				</OKRPopover>
+			)}
+			{openCalender && type === 'GlobalTask' && (
+				<Popper
+					className='calender-control-popover task-calender-control-popover'
+					open={openCalender}
+					anchorEl={calenderAnchorEl}
+					placement='bottom-start'
+					modifiers={{
+						flip: {
+							enabled: false,
+						},
+					}}
+					id={'taskCalenderPopup'}
+					container={callingFrom === 'GlobalTask' ? document.body : document.getElementById('kr-task-drawer')}
+				>
+					<Paper>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Box className={`calender-control-area ${selectionType === 'single' ? 'not-range-cal' : ''}`}>
+								<DateRangePicker
+									numberOfCalendars={numberOfCalendars}
+									selectionType={selectionType} // single or range
+									singleDateRange={selectionType === 'range' ? true : true}
+									initialFromValue={selectionType === 'range' ? true : true}
+									// initialDate={moment(new Date(selectedMinDate))}
+									minimumDate={moment(new Date(selectedMinDate))}
+									maximumDate={moment(new Date(selectedMaxDate))}
+									value={selectedDateRange}
+									onSelect={handleSelect}
+								/>
+							</Box>
+						</ClickAwayListener>
+					</Paper>
+				</Popper>
 			)}
 			{showBottomText && (
 				<Box className='cycle-and-remaining-days'>

@@ -7,6 +7,9 @@ const INITIAL_STATE = {
 	globalDashboardTaskListResponse: {},
 	globalTaskSourceListResponse: {},
 	globalTaskSourceListStatus: '',
+	/**
+	 * New Global Task States Start Here
+	 */
 };
 
 export default function globalTaskReducer(state = INITIAL_STATE, action) {
@@ -32,7 +35,7 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				globalTaskListResponse: [],
-				globalTaskListStatus: false,
+				globalTaskListStatus: true,
 			};
 		case actionTypes.IS_DATA_LOADING:
 			return {
@@ -56,6 +59,10 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 				globalTaskSourceListResponse: [],
 				globalTaskSourceListStatus: false,
 			};
+		/**
+		 * New Global Task States Start Here
+		 */
+
 		default:
 			return state;
 	}

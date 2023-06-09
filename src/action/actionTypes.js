@@ -568,7 +568,7 @@ export const GLOBAL_TASK_SOURCE_SUCCESS = 'GLOBAL_TASK_SOURCE_SUCCESS';
 export const GLOBAL_TASK_SOURCE_FAILED = 'GLOBAL_TASK_SOURCE_FAILED';
 
 /**Global Task Drawer */
-export const GLOBAL_TASK_DRAWER = 'GLOBAL_TASK_DRAWER';
+export const GLOBAL_TASK_AUTO_FOCUS = 'GLOBAL_TASK_AUTO_FOCUS';
 /**
  * Signal-R new topic related action types
  */
@@ -613,5 +613,12 @@ export const REMOVE_AI_KR = 'REMOVE_AI_KR';
 export const UPDATE_AI_EDIT_KR = 'UPDATE_AI_EDIT_KR';
 export const REMOVE_AI_EDIT_KR = 'REMOVE_AI_EDIT_KR';
 
-
 export const PRAISE_RECOGNIZE_ID = 'PRAISE_RECOGNIZE_ID';
+
+/**
+ * New Global Task Action Types
+ */
+export const GET_GLOBAL_TASK_LIST = 'GET_GLOBAL_TASK_LIST';
+export const CREATE_GLOBAL_TASK = 'CREATE_GLOBAL_TASK';
+export const UPDATE_TASK_NAME = 'UPDATE_TASK_NAME';
+export const UPDATE_TASK_DUE_DATE = 'UPDATE_TASK_DUE_DATE';

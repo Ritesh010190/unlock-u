@@ -1,0 +1,247 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Box, InputAdornment, TextField } from '@material-ui/core';
+
+import { useTranslation } from 'react-i18next';
+import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { CancelIcon, TickIcon } from '../../../config/svg/Action';
+import { OKRButton } from '../../Common/OKRButton';
+import { TaskQuickLinks } from '../TaskQuickLinks';
+import { useDispatch, useSelector } from 'react-redux';
+import { Enums } from '../../../config/enums';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { checkIsInitialListCall, formatOneOnOneRequestDate } from '../../../config/utils';
+import { createGlobalTask, getAllGlobalTaskDirect, updateGlobalTask } from '../../../action/globalTask';
+import { useSnackbar } from 'notistack';
+
+export const CreateTask: React.FC<any> = (props: any) => {
+	const {
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		loader,
+		setLoader,
+		allTaskList,
+		setAllTaskList,
+		formDetails,
+		setFormDetails,
+		resetTabDetails,
+		minDateValue,
+		maxDateValue,
+		setIsCreateLinkPopupOpen,
+		callingFrom,
+		globalTaskRequest,
+		defaultTaskListRequest,
+		renderTaskListDetails,
+	} = props;
+	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	const dispatch = useDispatch();
+	const currentCycleDetails = getLocalStorageItem('currentCycle');
+	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
+
+	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
+
+	const [completeByDate, setCompleteBy] = useState<any>(null);
+
+	const handleTaskNameChange = (e: any) => {
+		try {
+			const { value } = e?.target || {};
+			setFormDetails({ ...formDetails, taskName: value && value.trim() ? value : '' });
+			setIsLaunchFormEdited(true);
+		} catch (error) {
+			console.error(error);
+			setFormDetails({ ...formDetails, taskName: '' });
+		}
+	};
+	const handleCancelCreateTaskClick = (e: any) => {
+		resetTabDetails(false);
+	};
+	const handleSaveCreateTaskClick = async (e: any) => {
+		try {
+			setLoader(true);
+			const isEdit = false;
+			let requestPayload: any = {
+				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
+				dueDate: formDetails?.taskDueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
+				priority: formDetails?.priority || Enums.ONE,
+
+				goalTypeId: callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
+				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
+				taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
+				isCompleted: false,
+			};
+			if (callingFrom === 'GlobalTask') {
+				requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
+			}
+
+			let response: any = null;
+			if (isEdit) {
+				response = await dispatch(updateGlobalTask(requestPayload));
+			} else {
+				response = await dispatch(createGlobalTask(requestPayload));
+			}
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data || {};
+
+				if (callingFrom === 'KrTask') {
+					setLoader(false);
+					resetTabDetails(false);
+					props.getAllTaskCallBack(globalTaskRequest || null);
+				} else {
+					if (entity) {
+						let taskListResp: any = null;
+						if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
+							resetTabDetails(true);
+							taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+						}
+						if (taskListResp && taskListResp?.data) {
+							renderTaskListDetails(taskListResp?.data, entity);
+						} else {
+							resetTabDetails(false);
+							if (allTaskList && allTaskList.length) {
+								setAllTaskList([entity, ...allTaskList]);
+							} else {
+								setAllTaskList([entity]);
+							}
+						}
+					}
+					setLoader(false);
+				}
+			} else {
+				const responseAPI = response?.data?.messageList || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+				enqueueSnackbar(messages, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				return false;
+			}
+		} catch (error) {
+			console.error(error);
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	};
+	const handlePriorityChange = (e: any, taskType: number) => {
+		try {
+			setFormDetails({ ...formDetails, priority: taskType || Enums.ONE });
+			setIsLaunchFormEdited(true);
+		} catch (error) {
+			console.error(error);
+			setFormDetails({ ...formDetails, priority: Enums.ONE });
+		}
+	};
+	const handleAddTaskDueDateChange = (value: any, range: any) => {
+		try {
+			range && setCompleteBy(range);
+			setFormDetails({ ...formDetails, taskDueDate: value });
+			setIsLaunchFormEdited(true);
+		} catch (error) {
+			console.error(error);
+			setFormDetails({ ...formDetails, taskDueDate: null });
+		}
+	};
+	const handleResetButtonClick = () => {
+		setFormDetails({ ...formDetails, taskDueDate: null });
+		setCompleteBy(null);
+	};
+	const onSelectedUser = (selectedUser: any) => {
+		if (selectedUser && selectedUser?.employeeId) {
+			setFormDetails({ ...formDetails, assignedTo: selectedUser?.employeeId || Enums.ZERO, userDetails: selectedUser });
+			setIsLaunchFormEdited(true);
+		}
+	};
+	const handleRemoveAssignee = (e: any) => {
+		setFormDetails({ ...formDetails, assignedTo: Enums.ZERO, userDetails: null });
+	};
+	const handleKRLink = (e: any, selectedKR: any) => {
+		if (selectedKR && selectedKR?.goalKeyId) {
+			setFormDetails({
+				...formDetails,
+				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
+				goalId: selectedKR?.goalKeyId || Enums.ZERO,
+				linkedKRDetails: selectedKR,
+			});
+		}
+	};
+	const handleRemoveKR = (e: any) => {
+		setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
+	};
+	// console.log('CreateTask ===> formDetails ===>', formDetails);
+	const inputRef: any = useRef(null);
+	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
+
+	useEffect(() => {
+		if (globalTaskAutoFocus) {
+			inputRef.current.focus();
+		}
+	}, [globalTaskAutoFocus]);
+	return (
+		<Box className='create-task-block'>
+			<Box className={`textfield-wrap ${formDetails?.taskName ? 'textfield-edit-mode' : ''}`}>
+				<TextField
+					className='add-text-field'
+					inputRef={inputRef}
+					name={'taskName'}
+					value={formDetails?.taskName || ''}
+					onChange={handleTaskNameChange}
+					fullWidth
+					multiline
+					maxRows={3}
+					inputProps={{ maxLength: 150 }}
+					placeholder={'Add task'}
+					InputProps={{
+						startAdornment: (
+							<InputAdornment position='start'>
+								<AddIconSvg />
+							</InputAdornment>
+						),
+					}}
+				/>
+				<Box className='action-btn-wrap'>
+					{formDetails?.taskName ? (
+						<TaskQuickLinks
+							{...props}
+							formDetails={formDetails}
+							setFormDetails={setFormDetails}
+							handlePriorityChange={handlePriorityChange}
+							handleAddTaskDueDateChange={handleAddTaskDueDateChange}
+							curCycleData={curCycleData}
+							startDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							completeByDate={completeByDate}
+							setCompleteBy={setCompleteBy}
+							handleResetButtonClick={handleResetButtonClick}
+							onSelectedUser={onSelectedUser}
+							handleRemoveAssignee={handleRemoveAssignee}
+							handleKRLink={handleKRLink}
+							handleRemoveKR={handleRemoveKR}
+							isCreateTask={true}
+							isActionable={true}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							callingFrom={callingFrom}
+						/>
+					) : null}
+					{formDetails?.taskName ? (
+						<Box className='textfield-action-btn'>
+							<OKRButton
+								className='cancel-btn'
+								id={'cancel-btn'}
+								icon={<CancelIcon />}
+								handleClick={handleCancelCreateTaskClick}
+							/>
+							<OKRButton
+								className='save-btn'
+								id={'save-btn'}
+								icon={<TickIcon />}
+								handleClick={handleSaveCreateTaskClick}
+							/>
+						</Box>
+					) : null}
+				</Box>
+			</Box>
+		</Box>
+	);
+};

@@ -14,6 +14,7 @@ import {
 	createGlobalTaskAPI,
 	updateGlobalTaskAPI,
 	deleteGlobalTaskAPI,
+	getRecentAssigneeAPI,
 } from '../services/GlobalTaskService';
 
 // Get global task
@@ -36,25 +37,29 @@ const fetchGlobalDashboardTaskCompleted = (payload) => ({
 
 export const getAllGlobalTask = (data, isDashboardTask) => {
 	return (dispatch) => {
-		//dispatch(fetchGlobalTaskPending());
-		// return getAllGlobalTaskAPI(data)
-		// 	.then((response) => {
-		// 		if (response.status === 200 || response.status === 204) {
-		// 			if (isDashboardTask) {
-		// 				dispatch(fetchGlobalDashboardTaskCompleted(response.data));
-		// 			} else {
-		// 				dispatch(fetchGlobalTaskCompleted(response.data));
-		// 			}
-		// 		} else {
-		// 			dispatch(fetchGlobalTaskFailed('error'));
-		// 		}
-		// 	})
-		// 	.catch((error) => {
-		// 		dispatch(fetchGlobalTaskFailed(error));
-		// 	});
+		dispatch(fetchGlobalTaskPending());
+		return getAllGlobalTaskAPI(data)
+			.then((response) => {
+				if (response.status === 200 || response.status === 204) {
+					if (isDashboardTask) {
+						dispatch(fetchGlobalDashboardTaskCompleted(response.data));
+					} else {
+						dispatch(fetchGlobalTaskCompleted(response.data));
+					}
+				} else {
+					dispatch(fetchGlobalTaskFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchGlobalTaskFailed(error));
+			});
 	};
 };
-
+export const getAllGlobalTaskDirect = (data) => {
+	return () => {
+		return getAllGlobalTaskAPI(data);
+	};
+};
 // Get global task source
 
 const fetchGlobalTaskSourcePending = () => ({
@@ -111,5 +116,14 @@ export const updateGlobalTask = (data) => {
 export const deleteGlobalTask = (data) => {
 	return () => {
 		return deleteGlobalTaskAPI(data);
+	};
+};
+
+/**
+ * New Global Task Action Start Here
+ */
+export const getRecentAssignee = (payload) => {
+	return () => {
+		return getRecentAssigneeAPI(payload);
 	};
 };

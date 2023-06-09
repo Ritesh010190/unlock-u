@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -8,175 +8,535 @@ import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
 import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../Common/Dialog';
-import { getCurrentUserDetails, getTime, GAevent, isTrialVersion } from '../../../../config/utils';
+import {
+	getCurrentUserDetails,
+	getTime,
+	GAevent,
+	isTrialVersion,
+	getUserDetails,
+	formatOneOnOneRequestDate,
+	getPriorityName,
+} from '../../../../config/utils';
 import { AddText } from '../AddText';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { Enums } from '../../../../config/enums';
+import { CreateTask } from '../../../GlobalTask/CreateTask';
+import '../../../../styles/pages/drawer/krTaskDrawer.scss';
+import {
+	completedGlobalTask,
+	deleteGlobalTask,
+	getAllGlobalTask,
+	getRecentAssignee,
+} from '../../../../action/globalTask';
+import { useDispatch, useSelector } from 'react-redux';
+import moment from 'moment';
+import { TaskList } from '../../../GlobalTask/TaskList';
+import LinearLoader from '../../../Common/Loader';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
-		setIsCfrUpdated,
-		getTasks,
+		// 	setIsCfrUpdated,
+		// getTasks,
 		type,
 		okr,
 		kr,
 		tabSelected,
 		taskStatus,
-		tasks,
-		setTaskCount,
-		setLoader,
-		postNewTask,
+		// tasks,
+		// 	setTaskCount,
+		// 	setLoader,
+		// 	postNewTask,
 		showApiMsgs,
-		taskCount,
-		setIsTaskEdited,
-		isTaskEdited,
-		isPastCycle,
-		setUnsavedCfrProps,
-		setHideBox,
-		hideBox,
+		// 	taskCount,
+		// 	setIsTaskEdited,
+		// 	isTaskEdited,
+		// 	isPastCycle,
+		// 	setUnsavedCfrProps,
+		// 	setHideBox,
+		// 	hideBox,
 	} = props;
 	const { t } = useTranslation();
-	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
-	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
-	const [allTasks, setAllTasks] = React.useState<any>([]);
-	const [taskText, setTaskText] = React.useState<string>('');
-	const currentUser = getCurrentUserDetails();
+	// const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
+	// const [deleteSelected, setDeleteSelected] = React.useState<any>({});
+	// const [allTasks, setAllTasks] = React.useState<any>([]);
+	// const [taskText, setTaskText] = React.useState<string>('');
+	// const currentUser = getCurrentUserDetails();
 
-	React.useEffect(() => {
-		if (isTaskEdited) {
-			setTaskText('');
-		}
-	}, [taskText]);
+	// React.useEffect(() => {
+	// 	if (isTaskEdited) {
+	// 		setTaskText('');
+	// 	}
+	// }, [taskText]);
 
-	const handleListClick = (e: any) => {
-		setUnsavedCfrProps({ open: true, event: null, source: '' });
+	// const handleListClick = (e: any) => {
+	// 	setUnsavedCfrProps({ open: true, event: null, source: '' });
+	// };
+
+	// React.useEffect(() => {
+	// 	return () => {
+	// 		props.resetTasks();
+	// 	};
+	// }, []);
+
+	// React.useEffect(() => {
+	// 	if (hideBox) {
+	// 		setHideBox(false);
+	// 		const tasksCopy = [...allTasks];
+	// 		let selectedIndex: number = tasksCopy.findIndex((item: any) => item.isEditMode);
+	// 		if (selectedIndex > -1) {
+	// 			tasksCopy[selectedIndex].taskName = tasksCopy[selectedIndex].history;
+	// 			tasksCopy[selectedIndex].isEditMode = false;
+	// 			tasksCopy[selectedIndex].openEditMode = false;
+	// 			tasksCopy.map((task: any) => {
+	// 				task.disabled = false;
+	// 			});
+	// 			setAllTasks(tasksCopy);
+	// 		}
+	// 		setIsTaskEdited(false);
+	// 	}
+	// }, [hideBox]);
+
+	// React.useEffect(() => {
+	// 	if (tabSelected === 2 && taskStatus !== 'success') {
+	// 		getAllTask();
+	// 	}
+	// }, [tabSelected]);
+
+	// React.useEffect(() => {
+	// 	if (taskStatus === 'pending') {
+	// 		setLoader(true);
+	// 	} else {
+	// 		setLoader(false);
+	// 	}
+	// }, [taskStatus]);
+
+	// React.useEffect(() => {
+	// 	if (tasks && tasks.length) {
+	// 		setTaskCount({
+	// 			...taskCount,
+	// 			totalTask: tasks.length,
+	// 			taskCompleted: tasks.filter((item: any) => item.isCompleted).length,
+	// 		});
+	// 		let addHisotryKey = tasks.map((item: any) => {
+	// 			return {
+	// 				...item,
+	// 				history: item.taskName,
+	// 			};
+	// 		});
+	// 		setAllTasks(addHisotryKey);
+	// 		setIsTaskEdited(false);
+	// 	} else if (!tasks && taskStatus === 'success') {
+	// 		setTaskCount({
+	// 			...taskCount,
+	// 			totalTask: 0,
+	// 			taskCompleted: 0,
+	// 		});
+	// 		setAllTasks([]);
+	// 		setIsTaskEdited(false);
+	// 	}
+	// }, [tasks]);
+
+	// const handleCancelTask = () => {
+	// 	setTaskText('');
+	// 	setIsTaskEdited(false);
+	// };
+
+	// const handleCompleteTask = async (e: any, task: any) => {
+	// 	const currentTasks = [...allTasks];
+	// 	const { checked } = e.target;
+
+	// 	let updateTask = currentTasks.map((item: any) => {
+	// 		if (item.taskId === task.taskId) {
+	// 			return {
+	// 				...item,
+	// 				isCompleted: checked,
+	// 				isUpdatingMode: true,
+	// 			};
+	// 		} else {
+	// 			return {
+	// 				...item,
+	// 			};
+	// 		}
+	// 	});
+
+	// 	let postData = { taskId: task.taskId, isCompleted: checked };
+	// 	setLoader(true);
+	// 	setAllTasks(updateTask);
+	// 	const taskCompleteResponse = await props.taskCompleted(postData);
+	// 	if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+	// 		showApiMsgs(t('taskUpdate'), 'success');
+	// 		setIsCfrUpdated(true);
+	// 		getAllTask();
+	// 	}
+	// };
+
+	// const canEditOrModify = () => {
+	// 	if (currentUser) {
+	// 		return false;
+	// 	}
+	// 	return true;
+	// };
+	// const handleTaskUpdate = async (task: any) => {
+	// 	let tasksCopy = [...allTasks];
+	// 	let data = {
+	// 		taskId: task.taskId,
+	// 		taskName: task?.taskName.trim(),
+	// 		taskType: 1,
+	// 		goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+	// 		dueDate: kr.dueDate,
+	// 	};
+	// 	setLoader(true);
+	// 	let updateTaskResponse = await props.updateTask(data);
+	// 	if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+	// 		showApiMsgs(t('taskUpdate'), 'success');
+	// 		getAllTask();
+	// 		let updateTask = tasksCopy.map((item: any) => {
+	// 			if (item.taskId === task.taskId) {
+	// 				item.isEditMode = false;
+	// 			}
+	// 			return item;
+	// 		});
+	// 		setAllTasks(updateTask);
+	// 	} else {
+	// 		const responseAPI = updateTaskResponse.data.messageList;
+	// 		const keys = Object.keys(responseAPI);
+	// 		const messages = keys.map((item) => responseAPI[item]);
+	// 		showApiMsgs(`${messages} `, 'error');
+	// 		setLoader(false);
+	// 	}
+	// };
+
+	// const handleTaskOnEnter = (e: any, task: any) => {
+	// 	if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+	// 		handleTaskUpdate(task);
+	// 	}
+	// };
+
+	// const handleTaskChange = (e: any, index: number) => {
+	// 	const tasksCopy = [...allTasks];
+	// 	const { value } = e.target;
+	// 	tasksCopy[index].taskName = value;
+	// 	tasksCopy[index].isEditMode = true;
+	// 	tasksCopy.map((task: any) => {
+	// 		if (!task.isEditMode) {
+	// 			task.disabled = true;
+	// 		}
+	// 	});
+	// 	setAllTasks(tasksCopy);
+	// 	setIsTaskEdited(true);
+	// };
+
+	// const handleCancelUpdate = (e: any, index: number) => {
+	// 	const tasksCopy = [...allTasks];
+	// 	tasksCopy[index].taskName = tasksCopy[index].history;
+	// 	tasksCopy[index].isEditMode = false;
+	// 	tasksCopy[index].openEditMode = false;
+	// 	tasksCopy.map((task: any) => {
+	// 		task.disabled = false;
+	// 	});
+	// 	setAllTasks(tasksCopy);
+	// 	setIsTaskEdited(false);
+	// };
+
+	// const handleAddNewTask = async () => {
+	// 	let newTask = {
+	// 		goalTypeId: type,
+	// 		goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+	// 		taskName: taskText,
+	// 		isCompleted: false,
+	// 		taskType: 1,
+	// 		dueDate: kr.dueDate,
+	// 	};
+	// 	setLoader(true);
+	// 	const response = await postNewTask(newTask);
+	// 	if (Boolean(response) && response.data.status === 200) {
+	// 		isTrialVersion() && GAevent('TasksSubmit', 'Clicked tick in Tasks to submit', 'Clicked on tick');
+	// 		showApiMsgs(t('taskAdded'), 'success');
+	// 		setTaskText('');
+	// 		getAllTask();
+	// 		setIsCfrUpdated(true);
+	// 	} else {
+	// 		const responseAPI = response.data.messageList;
+	// 		const keys = Object.keys(responseAPI);
+	// 		const messages = keys.map((item) => responseAPI[item]);
+	// 		showApiMsgs(`${messages} `, 'error');
+	// 		setLoader(false);
+	// 	}
+	// };
+
+	// const handleDialogCancelClick = (e: any, type: any) => {
+	// 	e.preventDefault();
+	// 	if (type === 2) {
+	// 		handleConfirmClick();
+	// 	}
+	// 	setOpenDeleteDialog(!openDeleteDialog);
+	// };
+
+	// const handleConfirmClick = async () => {
+	// 	let data = `taskId=${deleteSelected.taskId}`;
+	// 	setLoader(true);
+	// 	const deleteTaskResponse = await props.deleteTask(data);
+	// 	if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+	// 		setDeleteSelected({});
+	// 		setIsCfrUpdated(true);
+	// 		setOpenDeleteDialog(!openDeleteDialog);
+	// 		showApiMsgs(t('taskDeleted'), 'success');
+	// 		getAllTask();
+	// 	} else {
+	// 		showApiMsgs(t('someErrorOccurred'), 'error');
+	// 	}
+	// };
+
+	// const getAllTask = () => {
+	// 	let data = {};
+	// 	if (type === 1) {
+	// 		data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
+	// 	} else if (type === 2) {
+	// 		data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
+	// 	}
+	// 	getTasks(data);
+	// };
+
+	// const handleDeleteTask = (e: any, task: any) => {
+	// 	setDeleteSelected(task);
+	// 	setOpenDeleteDialog(!openDeleteDialog);
+	// };
+
+	// const handleEditMode = (e: any, index: number) => {
+	// 	const tasksCopy = [...allTasks];
+	// 	if (!tasksCopy[index].isCompleted) {
+	// 		tasksCopy[index].openEditMode = true;
+	// 		setAllTasks(tasksCopy);
+	// 	}
+	// };
+
+	// const handleBlurTask = (e: any, index: any) => {
+	// 	const tasksCopy = [...allTasks];
+	// 	if (tasksCopy[index].openEditMode && !tasksCopy[index].isEditMode) {
+	// 		tasksCopy[index].openEditMode = false;
+	// 	}
+	// 	setAllTasks(tasksCopy);
+	// };
+
+	// const handleEnterClick = (e: any) => {
+	// 	if (e.keyCode === 13 && taskText !== '') {
+	// 		handleAddNewTask();
+	// 	}
+	// };
+
+	/**
+	 * New Implementation of Task start here
+	 */
+	const dispatch = useDispatch();
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
+	const defaultFormDetails = {
+		taskName: '',
+		priority: Enums.ONE,
+		taskDueDate: null,
+		assignedTo: Enums.ZERO,
+		userDetails: null,
+		goalTypeId: Enums.ZERO,
+		goalId: Enums.ZERO,
+		linkedKRDetails: null,
 	};
+	const defaultTaskListRequest = {
+		isMyTask: true,
+		isCompleted: false,
+		pageSize: Enums.TEN,
+		pageIndex: Enums.ONE,
+		order: '',
+		sortingText: '',
+		finder: [],
+		taskFilter: {
+			dueDate: [],
+			taskType: [],
+			priority: [],
+		},
+		startDate: null,
+		endDate: null,
+		taskGroupById: Enums.ZERO,
+		taskGroupByType: Enums.ONE,
+		moduleId: Enums.ONE,
+		employeeId: Enums.ZERO,
+		moduleItemKeyId: Enums.ZERO,
+	};
+	const staticFilterObj = {
+		isCompleted: false,
+		taskGroupByType: Enums.ONE,
+		sortingText: '',
+		order: '',
+	};
+	const ref = useRef<any>(null);
+	const userDetail: any = getUserDetails();
+	const currentUser = getCurrentUserDetails();
+	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
+	const [loader, setLoader] = useState(false);
+	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
+	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
+	const [toDoTaskCount, setToDoTaskCount] = useState<number>(0);
+	const [totalTaskCount, setTotalTaskCount] = useState<number>(0);
+	// List Related States
+	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
+	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
+	const [pageIndexVal, setPageIndex] = useState<number>(1);
+	const [tabSelectedVal, setTabSelectedVal] = useState(1);
+	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
+	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
+	const [taskGroupByList, setTaskGroupByList] = useState<any>([]);
 
-	React.useEffect(() => {
-		return () => {
-			props.resetTasks();
-		};
-	}, []);
-
-	React.useEffect(() => {
-		if (hideBox) {
-			setHideBox(false);
-			const tasksCopy = [...allTasks];
-			let selectedIndex: number = tasksCopy.findIndex((item: any) => item.isEditMode);
-			if (selectedIndex > -1) {
-				tasksCopy[selectedIndex].taskName = tasksCopy[selectedIndex].history;
-				tasksCopy[selectedIndex].isEditMode = false;
-				tasksCopy[selectedIndex].openEditMode = false;
-				tasksCopy.map((task: any) => {
-					task.disabled = false;
-				});
-				setAllTasks(tasksCopy);
-			}
-			setIsTaskEdited(false);
-		}
-	}, [hideBox]);
-
-	React.useEffect(() => {
+	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
-			getAllTask();
+			getAllTask(globalTaskRequest);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
+	useEffect(() => {
+		window.scrollTo(0, 0);
+		if (kr && kr?.goalKeyId) {
+			let data = `goalKeyId=${kr?.goalKeyId || Enums.ZERO}`;
+			getRecentAssigneeList(data);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (globalTaskListStatus) {
+			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
+				const { pagingInfo, entity } = globalTaskListResponse || {};
+				const { totalPages, pageIndex } = pagingInfo || {};
+				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
+				setCompletedTaskCount(completedCount || Enums.ZERO);
+				setToDoTaskCount(toDoCount || Enums.ZERO);
+				if (taskGroupByResponses && taskGroupByResponses.length) {
+					setTaskGroupByList(taskGroupByResponses);
+				}
+				const updatedTaskListings =
+					taskListings && taskListings.length
+						? taskListings.map((rec: any) => ({
+								...rec,
+								momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
+								historyDate: rec?.dueDate,
+								history: rec.taskName,
+						  }))
+						: [];
 
-	React.useEffect(() => {
-		if (taskStatus === 'pending') {
-			setLoader(true);
-		} else {
+				if (totalPages > Enums.ONE && totalPages > pageIndex) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+
+				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+					setAllTaskList(updatedTaskListings || []);
+				} else {
+					if (allTaskList && allTaskList.length) {
+						setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					} else {
+						setAllTaskList([...updatedTaskListings]);
+					}
+				}
+			}
 			setLoader(false);
 		}
-	}, [taskStatus]);
-
-	React.useEffect(() => {
-		if (tasks && tasks.length) {
-			setTaskCount({
-				...taskCount,
-				totalTask: tasks.length,
-				taskCompleted: tasks.filter((item: any) => item.isCompleted).length,
-			});
-			let addHisotryKey = tasks.map((item: any) => {
-				return {
-					...item,
-					history: item.taskName,
-				};
-			});
-			setAllTasks(addHisotryKey);
-			setIsTaskEdited(false);
-		} else if (!tasks && taskStatus === 'success') {
-			setTaskCount({
-				...taskCount,
-				totalTask: 0,
-				taskCompleted: 0,
-			});
-			setAllTasks([]);
-			setIsTaskEdited(false);
-		}
-	}, [tasks]);
-
-	const handleCancelTask = () => {
-		setTaskText('');
-		setIsTaskEdited(false);
-	};
-
-	const handleCompleteTask = async (e: any, task: any) => {
-		const currentTasks = [...allTasks];
-		const { checked } = e.target;
-
-		let updateTask = currentTasks.map((item: any) => {
-			if (item.taskId === task.taskId) {
-				return {
-					...item,
-					isCompleted: checked,
-					isUpdatingMode: true,
-				};
-			} else {
-				return {
-					...item,
-				};
-			}
-		});
-
-		let postData = { taskId: task.taskId, isCompleted: checked };
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [globalTaskListStatus, globalTaskListResponse]);
+	useEffect(() => {
 		setLoader(true);
-		setAllTasks(updateTask);
-		const taskCompleteResponse = await props.taskCompleted(postData);
-		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
-			showApiMsgs(t('taskUpdate'), 'success');
-			setIsCfrUpdated(true);
-			getAllTask();
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			pageIndex: 1,
+			isMyTask: getMyTaskDetails(),
+			finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
+		};
+		setGlobalTaskRequest(data);
+		getAllTask(data);
+		// dispatch(getAllGlobalTask(data, false));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [searchTextArray]);
+
+	const getAllTask = (data: any) => {
+		let requestPayload = { ...data };
+		if (type === 1) {
+			// data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
+			requestPayload = {
+				...requestPayload,
+				moduleItemKeyId: okr.goalObjectiveId,
+				employeeId: props?.okr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+			};
+		} else if (type === 2) {
+			// data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
+			requestPayload = {
+				...requestPayload,
+				moduleItemKeyId: kr.goalKeyId,
+				employeeId: props?.kr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+			};
 		}
+		// getTasks(data);
+		dispatch(getAllGlobalTask(requestPayload, false));
 	};
 
-	const canEditOrModify = () => {
-		if (currentUser) {
-			return false;
+	const getRecentAssigneeList = async (requestParam: any) => {
+		try {
+			const response: any = await dispatch(getRecentAssignee(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				setDefaultRecentUserList(entityList && entityList.length ? entityList : []);
+			} else {
+				setDefaultRecentUserList([]);
+			}
+		} catch (error) {
+			console.error(error);
+			setDefaultRecentUserList([]);
 		}
-		return true;
 	};
-	const handleTaskUpdate = async (task: any) => {
-		let tasksCopy = [...allTasks];
+	const resetTabDetails = (resetType: boolean) => {
+		setFormDetails(defaultFormDetails);
+		setIsLaunchFormEdited(false);
+		if (resetType) {
+			setFilterDetails(staticFilterObj);
+			setPageIndex(1);
+			const data = { ...defaultTaskListRequest, isMyTask: tabSelected === Enums.ONE ? true : false };
+			setGlobalTaskRequest(data);
+		}
+	};
+	/**
+	 * Task List Related
+	 */
+	const callUpdateTaskDetailsAPI = async (task: any) => {
+		let tasksCopy = [...allTaskList];
 		let data = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
-			taskType: 1,
+			taskType: Enums.ONE,
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
-			dueDate: kr.dueDate,
+			goalTypeId: type || Enums.ZERO,
+			dueDate: task?.dueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : kr.dueDate,
+			priority: task?.priorityId || Enums.ONE,
+			isCompleted: task?.isCompleted || false,
 		};
 		setLoader(true);
 		let updateTaskResponse = await props.updateTask(data);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
-			showApiMsgs(t('taskUpdate'), 'success');
-			getAllTask();
+			// showApiMsgs(t('taskUpdate'), 'success');
+			getAllTask(globalTaskRequest);
 			let updateTask = tasksCopy.map((item: any) => {
 				if (item.taskId === task.taskId) {
 					item.isEditMode = false;
 				}
 				return item;
 			});
-			setAllTasks(updateTask);
+			setAllTaskList(updateTask);
 		} else {
 			const responseAPI = updateTaskResponse.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -185,128 +545,428 @@ export const Tasks: React.FC<any> = (props) => {
 			setLoader(false);
 		}
 	};
+	const getMyTaskDetails = () => {
+		return true;
+	};
+	const handleFilterCompletedOnly = (e: any) => {
+		const { checked } = e?.target;
+		setLoader(true);
+		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
+		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		setGlobalTaskRequest(data);
+		getAllTask(data);
+		// dispatch(getAllGlobalTask(data, false));
+		setFilterDetails({
+			...filterDetails,
+			isCompleted: checked,
+			// taskGroupByType: Enums.ZERO,
+			// sortingText: '',
+			// order: '',
+		});
+	};
+	const handleGroupByFilterClick = (taskGroupByType: number) => {
+		setLoader(true);
+		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
+		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		setGlobalTaskRequest(data);
+		getAllTask(data);
+		// dispatch(getAllGlobalTask(data, false));
+		setFilterDetails({ ...filterDetails, taskGroupByType });
+	};
+	const handleSortingFilterClick = (sortingText: string, order: string) => {
+		setLoader(true);
+		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
+		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		setGlobalTaskRequest(data);
+		getAllTask(data);
+		// dispatch(getAllGlobalTask(data, false));
+		setFilterDetails({ ...filterDetails, sortingText, order });
+	};
+	const fetchGlobalTask = async (pageIndex: number) => {
+		setLoader(true);
+		setPageIndex(pageIndex + 1);
+		let dateData = {};
+		if (selectedFilterDateRange) {
+			const startDate = selectedFilterDateRange?.start?._d || new Date();
+			const endDate = selectedFilterDateRange?.end?._d || new Date();
+			dateData = {
+				startDate: formatOneOnOneRequestDate(startDate),
+				endDate: formatOneOnOneRequestDate(endDate),
+			};
+		}
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails(), ...dateData };
+		setGlobalTaskRequest(data);
+		getAllTask(data);
+		// dispatch(getAllGlobalTask(data, false));
+	};
+	const handleTaskNameClick = (e: any, task: any, index: number) => {
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		if (!task.isCompleted) {
+			tasksCopy.forEach((taskVal: any) => {
+				if (taskVal.taskId === task.taskId) {
+					taskVal.openEditMode = true;
+					taskVal.isEditMode = true;
+				} else {
+					taskVal.openEditMode = false;
+					taskVal.isEditMode = false;
+				}
+			});
 
-	const handleTaskOnEnter = (e: any, task: any) => {
-		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
-			handleTaskUpdate(task);
+			setAllTaskList([...tasksCopy]);
 		}
 	};
+	const handleTaskChange = (e: any, index: any, allTasks: any) => {
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 
-	const handleTaskChange = (e: any, index: number) => {
-		const tasksCopy = [...allTasks];
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
 		tasksCopy[index].isEditMode = true;
-		tasksCopy.map((task: any) => {
+		tasksCopy.forEach((task: any) => {
 			if (!task.isEditMode) {
 				task.disabled = true;
 			}
 		});
-		setAllTasks(tasksCopy);
-		setIsTaskEdited(true);
+
+		setAllTaskList([...tasksCopy]);
 	};
 
-	const handleCancelUpdate = (e: any, index: number) => {
-		const tasksCopy = [...allTasks];
-		tasksCopy[index].taskName = tasksCopy[index].history;
+	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
+		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+			handleTaskUpdate(task, false, index);
+		} else if (e.keyCode === 27) {
+			handleEditTaskClose(e, index, task);
+		}
+	};
+	const handleEditTaskClose = (event: any, index: any, task: any) => {
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		tasksCopy[index].taskName = task?.history || '';
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
-		tasksCopy.map((task: any) => {
+		tasksCopy.forEach((task: any) => {
 			task.disabled = false;
 		});
-		setAllTasks(tasksCopy);
-		setIsTaskEdited(false);
+		setAllTaskList([...tasksCopy]);
 	};
+	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
+		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
+			setLoader(true);
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy[index].isEditMode = false;
+			tasksCopy[index].openEditMode = false;
+			tasksCopy.forEach((task: any) => {
+				task.disabled = false;
+			});
+			setAllTaskList([...tasksCopy]);
 
-	const handleAddNewTask = async () => {
-		let newTask = {
-			goalTypeId: type,
-			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
-			taskName: taskText,
-			isCompleted: false,
-			taskType: 1,
-			dueDate: kr.dueDate,
+			callUpdateTaskDetailsAPI(taskDetail);
+		} else {
+			console.log('handleTaskUpdate ===> ', taskDetail);
+		}
+	};
+	const resetCalendarDate = (isDirect: boolean) => {
+		if (isDirect) {
+			setSelectedFilterDateRange(null);
+			setLoader(true);
+			setPageIndex(1);
+			const data = {
+				...globalTaskRequest,
+				pageIndex: 1,
+				isMyTask: getMyTaskDetails(),
+				startDate: null,
+				endDate: null,
+			};
+			setGlobalTaskRequest(data);
+			getAllTask(data);
+			// dispatch(getAllGlobalTask(data, false));
+		} else {
+			setSelectedFilterDateRange(null);
+		}
+	};
+	/**
+	 * Task Name Change action end here
+	 */
+	const updatedSelectedTaskItem = (task: any, keyName: string, keyName2?: string, keyName3?: string) => {
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		tasksCopy.forEach((taskVal: any) => {
+			if (taskVal.taskId === task.taskId) {
+				if (keyName) {
+					taskVal[keyName] = task[keyName];
+				}
+				if (keyName2) {
+					taskVal[keyName2] = task[keyName2];
+				}
+				if (keyName3) {
+					taskVal[keyName3] = task[keyName3];
+				}
+			}
+		});
+
+		setAllTaskList([...tasksCopy]);
+	};
+	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
+		try {
+			const requestPayload = {
+				...task,
+				priority: getPriorityName(t, taskType || Enums.ONE),
+				priorityId: taskType || Enums.ONE,
+			};
+			updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
+		try {
+			const requestPayload = { ...task, dueDate: value };
+			updatedSelectedTaskItem(requestPayload, 'dueDate');
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleResetButtonClickOnEdit = (task: any) => {
+		const requestPayload = { ...task, dueDate: '' };
+		updatedSelectedTaskItem(requestPayload, 'dueDate');
+		callUpdateTaskDetailsAPI(requestPayload);
+	};
+	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
+		if (selectedKR && selectedKR?.goalKeyId) {
+			const requestPayload = {
+				...task,
+				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
+				goalId: selectedKR?.goalKeyId || Enums.ZERO,
+				linkedKRDetails: selectedKR,
+			};
+			updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
+			callUpdateTaskDetailsAPI(requestPayload);
+		}
+	};
+	const handleRemoveKROnEdit = (e: any, task: any) => {
+		const requestPayload = {
+			...task,
+			goalTypeId: Enums.ZERO,
+			goalId: Enums.ZERO,
+			linkedKRDetails: null,
 		};
-		setLoader(true);
-		const response = await postNewTask(newTask);
-		if (Boolean(response) && response.data.status === 200) {
-			isTrialVersion() && GAevent('TasksSubmit', 'Clicked tick in Tasks to submit', 'Clicked on tick');
-			showApiMsgs(t('taskAdded'), 'success');
-			setTaskText('');
-			getAllTask();
-			setIsCfrUpdated(true);
-		} else {
-			const responseAPI = response.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			showApiMsgs(`${messages} `, 'error');
-			setLoader(false);
+		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
+		callUpdateTaskDetailsAPI(requestPayload);
+	};
+	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
+		if (selectedUser && selectedUser?.employeeId) {
+			const requestPayload = { ...task, assignedTo: selectedUser };
+			// console.log('onSelectedUserOnEdit ===> ', requestPayload);
+			updatedSelectedTaskItem(requestPayload, 'assignedTo');
+			callUpdateTaskDetailsAPI(requestPayload);
 		}
 	};
-
-	const handleDialogCancelClick = (e: any, type: any) => {
-		e.preventDefault();
-		if (type === 2) {
-			handleConfirmClick();
-		}
-		setOpenDeleteDialog(!openDeleteDialog);
+	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
+		const requestPayload = { ...task, assignedTo: null };
+		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+		updatedSelectedTaskItem(requestPayload, 'assignedTo');
+		callUpdateTaskDetailsAPI(requestPayload);
 	};
+	const handleCompleteTaskOnEdit = async (e: any, task: any) => {
+		try {
+			const { checked } = e.target;
+			setLoader(true);
+			const updatedTaskDetails = { ...task, isCompleted: checked };
+			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+			const requestPayload = { taskId: task.taskId, isCompleted: checked };
+			const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
+			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+				// const data = { ...globalTaskRequest };
+				// dispatch(getAllGlobalTask(data, false));
+				setLoader(false);
+			} else {
+				const responseAPI = taskCompleteResponse?.data?.messageList || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
 
-	const handleConfirmClick = async () => {
-		let data = `taskId=${deleteSelected.taskId}`;
-		setLoader(true);
-		const deleteTaskResponse = await props.deleteTask(data);
-		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
-			setDeleteSelected({});
-			setIsCfrUpdated(true);
-			setOpenDeleteDialog(!openDeleteDialog);
-			showApiMsgs(t('taskDeleted'), 'success');
-			getAllTask();
-		} else {
+				showApiMsgs(`${messages} `, 'error');
+				setLoader(false);
+			}
+		} catch (error) {
 			showApiMsgs(t('someErrorOccurred'), 'error');
 		}
 	};
-
-	const getAllTask = () => {
-		let data = {};
-		if (type === 1) {
-			data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
-		} else if (type === 2) {
-			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
+	// const handleCompleteTask = async (e: any, task: any) => {
+	// 	const currentTasks = [...allTaskList];
+	// 	const { checked } = e.target;
+	// 	let updateTask = currentTasks.map((item: any) => {
+	// 		if (item.taskId === task.taskId) {
+	// 			return {
+	// 				...item,
+	// 				isCompleted: checked,
+	// 				isUpdatingMode: true,
+	// 			};
+	// 		} else {
+	// 			return {
+	// 				...item,
+	// 			};
+	// 		}
+	// 	});
+	// 	let postData = { taskId: task.taskId, isCompleted: checked };
+	// 	setLoader(true);
+	// 	setAllTaskList(updateTask);
+	// 	const taskCompleteResponse = await props.taskCompleted(postData);
+	// 	if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+	// 		// showApiMsgs(t('taskUpdate'), 'success');
+	// 		// setIsCfrUpdated(true);
+	// 		getAllTask();
+	// 	}
+	// };
+	const handleDeleteTaskOnEdit = (e: any, task: any) => {
+		setOpenDeleteDialog({ open: true, details: { task } });
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			const { task } = openDeleteDialog?.details || {};
+			if (task?.taskId) {
+				setOpenDeleteDialog({ open: false, details: null });
+				handleConfirmDeleteTaskClick(e, task);
+			}
+		} else {
+			setOpenDeleteDialog({ open: false, details: null });
 		}
-		getTasks(data);
 	};
+	const handleConfirmDeleteTaskClick = async (e: any, taskDetails: any) => {
+		try {
+			setLoader(true);
+			const requestParams = `taskId=${taskDetails?.taskId}`;
+			const deleteTaskResponse: any = await dispatch(deleteGlobalTask(requestParams));
+			if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
+				const data = { ...globalTaskRequest };
+				// dispatch(getAllGlobalTask(data, false));
+				getAllTask(data);
 
-	const handleDeleteTask = (e: any, task: any) => {
-		setDeleteSelected(task);
-		setOpenDeleteDialog(!openDeleteDialog);
-	};
-
-	const handleEditMode = (e: any, index: number) => {
-		const tasksCopy = [...allTasks];
-		if (!tasksCopy[index].isCompleted) {
-			tasksCopy[index].openEditMode = true;
-			setAllTasks(tasksCopy);
+				setLoader(false);
+			} else {
+				const responseAPI = deleteTaskResponse?.data?.messageList || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+				showApiMsgs(`${messages} `, 'error');
+				setLoader(false);
+			}
+		} catch (error) {
+			showApiMsgs(t('someErrorOccurred'), 'error');
+			setLoader(false);
 		}
 	};
-
-	const handleBlurTask = (e: any, index: any) => {
-		const tasksCopy = [...allTasks];
-		if (tasksCopy[index].openEditMode && !tasksCopy[index].isEditMode) {
-			tasksCopy[index].openEditMode = false;
-		}
-		setAllTasks(tasksCopy);
-	};
-
-	const handleEnterClick = (e: any) => {
-		if (e.keyCode === 13 && taskText !== '') {
-			handleAddNewTask();
+	const handleCollapseTask = (e: any, taskGroupById: any) => {
+		setOpenGroupByTask({
+			taskExpand: taskGroupById === openGroupByTask?.taskGroupById ? !openGroupByTask?.taskExpand : true,
+			taskGroupById: taskGroupById,
+		});
+		if (taskGroupById !== openGroupByTask?.taskGroupById) {
+			setLoader(true);
+			setPageIndex(1);
+			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
+			setGlobalTaskRequest(data);
+			getAllTask(data);
+			// dispatch(getAllGlobalTask(data, false));
 		}
 	};
 
 	return (
 		<>
-			<Box className='cfr-tab-inner-head'>
+			<>In Progress</>
+			{/* {loader && <LinearLoader />}
+			{openDeleteDialog && openDeleteDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('taskDeleteMessage')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog?.open}
+				/>
+			)}
+			<Box className='kr-task-drawer' id={'kr-task-drawer'}>
+				{currentUser?.employeeId ? (
+					<></>
+				) : (
+					<div ref={ref}>
+						<CreateTask
+							loader={loader}
+							setLoader={setLoader}
+							isLaunchFormEdited={isLaunchFormEdited}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+							defaultFormDetails={defaultFormDetails}
+							formDetails={formDetails}
+							setFormDetails={setFormDetails}
+							resetTabDetails={resetTabDetails}
+							krList={[]}
+							defaultRecentUserList={defaultRecentUserList}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							callingFrom={'KrTask'}
+							goalId={type === 1 ? okr.goalObjectiveId : kr.goalKeyId}
+							dueDate={kr.dueDate}
+							goalTypeId={type}
+							getAllTaskCallBack={getAllTask}
+							globalTaskRequest={globalTaskRequest}
+							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
+						/>
+					</div>
+				)}
+
+				<TaskList
+					loader={loader}
+					setLoader={setLoader}
+					tabSelected={tabSelectedVal}
+					globalTaskRequest={globalTaskRequest}
+					setGlobalTaskRequest={setGlobalTaskRequest}
+					setPageIndex={setPageIndex}
+					setTabSelected={setTabSelectedVal}
+					filterDetails={filterDetails}
+					allTaskList={allTaskList}
+					completedTaskCount={completedTaskCount}
+					toDoTaskCount={toDoTaskCount}
+					handleFilterCompletedOnly={handleFilterCompletedOnly}
+					handleGroupByFilterClick={handleGroupByFilterClick}
+					handleSortingFilterClick={handleSortingFilterClick}
+					showLoadMore={showLoadMore}
+					pageIndexVal={pageIndexVal}
+					fetchGlobalTask={fetchGlobalTask}
+					handleTaskNameClick={handleTaskNameClick}
+					handleTaskChange={handleTaskChange}
+					handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+					handleEditTaskClose={handleEditTaskClose}
+					handleTaskUpdate={handleTaskUpdate}
+					setIsLaunchFormEdited={setIsLaunchFormEdited}
+					handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+					handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+					handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+					onSelectedUserOnEdit={onSelectedUserOnEdit}
+					handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+					handleKRLinkOnEdit={handleKRLinkOnEdit}
+					handleRemoveKROnEdit={handleRemoveKROnEdit}
+					handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+					taskGroupByList={taskGroupByList}
+					handleCollapseTask={handleCollapseTask}
+					openGroupByTask={openGroupByTask}
+					defaultRecentUserList={defaultRecentUserList}
+					searchTextArray={searchTextArray}
+					setSearchTextArray={setSearchTextArray}
+					minDateValue={minDateValue}
+					maxDateValue={maxDateValue}
+					setIsDateRangeChanged={setIsDateRangeChanged}
+					selectedFilterDateRange={selectedFilterDateRange}
+					setSelectedFilterDateRange={setSelectedFilterDateRange}
+					resetCalendarDate={resetCalendarDate}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					callingFrom={'KrTask'}
+				/>
+			</Box> */}
+			{/* OLD CODE */}
+			{/* <Box className='cfr-tab-inner-head'>
 				{canEditOrModify() ? (
 					<>
 						<AddText
@@ -342,8 +1002,8 @@ export const Tasks: React.FC<any> = (props) => {
 							: t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask })}
 					</Typography>
 				</Box>
-			</Box>
-			{allTasks && allTasks.length > 0 && (
+			</Box> */}
+			{/* {allTasks && allTasks.length > 0 && (
 				<Box className='tab-panel-inner'>
 					<List className='task-lists'>
 						{taskText && <Box className='overlayTask' onClick={handleListClick}></Box>}
@@ -407,7 +1067,7 @@ export const Tasks: React.FC<any> = (props) => {
 									</Box>
 									<Box className='timestamp'>
 										<Typography variant='body2'>
-											{/* {taskStatus === 'success' && */}
+											
 											<>
 												{task.isCompleted ? (
 													<>Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}</>
@@ -415,7 +1075,7 @@ export const Tasks: React.FC<any> = (props) => {
 													<>Created {getTime(task.createdOn)}</>
 												)}
 											</>
-											{/* } */}
+										
 										</Typography>
 									</Box>
 								</Box>
@@ -430,8 +1090,8 @@ export const Tasks: React.FC<any> = (props) => {
 						))}
 					</List>
 				</Box>
-			)}
-			{props.taskStatus === 'success' && allTasks.length === 0 && (
+			)} */}
+			{/* {props.taskStatus === 'success' && allTasks.length === 0 && (
 				<Box className='tab-panel-inner no-record-available'>
 					<NoRecord
 						{...props}
@@ -441,16 +1101,16 @@ export const Tasks: React.FC<any> = (props) => {
 						noImgWidth={148}
 					/>
 				</Box>
-			)}
+			)} */}
 
-			{openDeleteDialog && (
+			{/* {openDeleteDialog && (
 				<AlertDialog
 					module='deleteMyObjective'
 					message={t('taskDeleteMessage')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
 				/>
-			)}
+			)} */}
 		</>
 	);
 };
