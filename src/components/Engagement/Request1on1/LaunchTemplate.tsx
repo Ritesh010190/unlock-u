@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Avatar, Box, Collapse, InputAdornment, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Collapse, InputAdornment, Tab, Tabs, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
@@ -60,6 +60,7 @@ export const LaunchTemplate = (props: any) => {
 	const [otherTaskListHeight, setOtherTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
 	const [isUserAssigned, setIsUserAssigned] = useState<boolean>(false);
 	const [assignedEmployeeId, setAssignedEmployeeId] = useState<Number>(userDetail?.employeeId);
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
 
 	useEffect(() => {
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
@@ -496,7 +497,15 @@ export const LaunchTemplate = (props: any) => {
 			isLinkValid && window.open(formDetails?.meetingLink, '_blank');
 		}
 	};
-
+	const handleTabChange = (event: any, newValue: Number) => {
+		setSelect1on1Tab(newValue);
+	};
+	function a11yProps(index: number) {
+		return {
+			id: `user-tab-${index}`,
+			'aria-controls': `user-tab-tabpanel-${index}`,
+		};
+	}
 	return (
 		<>
 			<Box className='launch-template'>
@@ -644,165 +653,191 @@ export const LaunchTemplate = (props: any) => {
 				</Box>
 				<Box className='launch-template-row'>
 					<Box className='user-head'>
-						<Box className='user-col'>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
-									{Boolean(userDetail?.imagePath) ? (
-										<Avatar
-											className='avatar-default'
-											alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
-											src={userDetail?.imagePath}
-										/>
-									) : (
-										<Avatar>{getUserName(userDetail)}</Avatar>
-									)}
-								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4'>
-										{userDetail?.firstName || ''} {userDetail?.lastName || ''}
-									</Typography>
-								</Box>
-								<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-							</Box>
-						</Box>
-						<Box className='user-col'>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
-									{Boolean(openLaunchForm?.details?.imagePath) ? (
-										<Avatar
-											className='avatar-default'
-											alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
-											src={openLaunchForm?.details.imagePath}
-										/>
-									) : (
-										<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
-									)}
-								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4'>
-										{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
-									</Typography>
-								</Box>
-							</Box>
-						</Box>
+						<Tabs
+							className='okr-tabs drawer-tabs'
+							value={select1on1Tab}
+							onChange={handleTabChange}
+							aria-label='User Tabs'
+						>
+							<Tab
+								label={
+									<>
+										<Box className='user-info v-center'>
+											<Box className='user-img'>
+												{Boolean(userDetail?.imagePath) ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
+														src={userDetail?.imagePath}
+													/>
+												) : (
+													<Avatar>{getUserName(userDetail)}</Avatar>
+												)}
+											</Box>
+											<Box className='user-info-details'>
+												<Typography variant='h4'>
+													{userDetail?.firstName || ''} {userDetail?.lastName || ''}
+												</Typography>
+											</Box>
+											<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
+										</Box>
+									</>
+								}
+								value={0}
+								{...a11yProps(0)}
+							/>
+							<Tab
+								label={
+									<>
+										<Box className='user-info v-center'>
+											<Box className='user-img'>
+												{Boolean(openLaunchForm?.details?.imagePath) ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
+														src={openLaunchForm?.details.imagePath}
+													/>
+												) : (
+													<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
+												)}
+											</Box>
+											<Box className='user-info-details'>
+												<Typography variant='h4'>
+													{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
+												</Typography>
+											</Box>
+										</Box>
+									</>
+								}
+								value={1}
+								{...a11yProps(1)}
+							/>
+						</Tabs>
+						
 					</Box>
 					<Box className='user-content white-box'>
-						<Box className='user-col'>
-							<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`} id={'my_task_list'}>
-								<Typography variant='h4'>{t('tasksLabel')}</Typography>
-								<OneOnOneTaskList
-									openLaunchForm={openLaunchForm}
-									formDetails={formDetails}
-									handleTaskOnChange={handleTaskOnChange}
-									handleTaskOnEnterCreate={handleTaskOnEnterCreate}
-									handleCancelTask={handleCancelTask}
-									handleAddNewTask={handleAddNewTask}
-									handleAddTaskDueDateChange={handleAddTaskDueDateChange}
-									completeByDate={completeByDate}
-									setCompleteBy={setCompleteBy}
-									taskDueDateError={taskDueDateError}
-									taskNameError={taskNameError}
-									handleCompleteTask={handleCompleteTask}
-									handleDeleteTask={handleDeleteTask}
-									handleEditMode={handleEditMode}
-									handleBlurTask={handleBlurTask}
-									handleTaskChange={handleTaskChange}
-									handleTaskOnEnterEdit={handleTaskOnEnterEdit}
-									handleCancelUpdate={handleCancelUpdate}
-									handleTaskUpdate={handleTaskUpdate}
-									handleDueDateChangeInList={handleDueDateChangeInList}
-									taskListHeight={taskListHeight}
-									userDetail={userDetail}
-									handleAssignUserOnChange={handleAssignUserOnChange}
-									isUserAssigned={isUserAssigned}
-									handleAssignUserListChange={handleAssignUserListChange}
-								/>
-							</Box>
-							<Box className='user-content-row editor-fifteen-line'>
-								<Typography variant='h4'>{t('notesLabel')}</Typography>
-								<CkEditor
-									{...props}
-									className={'inactive' || ''}
-									value={formDetails?.oneToOnePublicNotes || ''}
-									skipBlankCheck={true}
-									handleEditorChange={(value: string) => {
-										handleAgendaChange(value, 'oneToOnePublicNotes');
-									}}
-									editorId={`oneToOnePublicNotes`}
-									removedPlugins={roleRemovePlugin}
-									placeHolderText={t('writeNotes')}
-								/>
-							</Box>
-							<Box className={`user-content-row ${collapsePrivate ? 'open-private-notes' : 'collapsed-private-notes'}`}>
-								<OKRButton
-									className='btn-toggle'
-									text={t('privateNotes')}
-									icon={collapsePrivate ? <DashIcon /> : <AddIconSvg />}
-									handleClick={() => handleToggle('PrivateNoteToggle')}
-								/>
-								<Collapse in={collapsePrivate} className='toggle-wrap-field editor-fifteen-line'>
+						{select1on1Tab === 0 && (
+							<Box className='user-tab-content'>
+								<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`} id={'my_task_list'}>
+									<Typography variant='h4'>{t('tasksLabel')}</Typography>
+									<OneOnOneTaskList
+										openLaunchForm={openLaunchForm}
+										formDetails={formDetails}
+										handleTaskOnChange={handleTaskOnChange}
+										handleTaskOnEnterCreate={handleTaskOnEnterCreate}
+										handleCancelTask={handleCancelTask}
+										handleAddNewTask={handleAddNewTask}
+										handleAddTaskDueDateChange={handleAddTaskDueDateChange}
+										completeByDate={completeByDate}
+										setCompleteBy={setCompleteBy}
+										taskDueDateError={taskDueDateError}
+										taskNameError={taskNameError}
+										handleCompleteTask={handleCompleteTask}
+										handleDeleteTask={handleDeleteTask}
+										handleEditMode={handleEditMode}
+										handleBlurTask={handleBlurTask}
+										handleTaskChange={handleTaskChange}
+										handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+										handleCancelUpdate={handleCancelUpdate}
+										handleTaskUpdate={handleTaskUpdate}
+										handleDueDateChangeInList={handleDueDateChangeInList}
+										taskListHeight={taskListHeight}
+										userDetail={userDetail}
+										handleAssignUserOnChange={handleAssignUserOnChange}
+										isUserAssigned={isUserAssigned}
+										handleAssignUserListChange={handleAssignUserListChange}
+									/>
+								</Box>
+								<Box className='user-content-row editor-fifteen-line'>
+									<Typography variant='h4'>{t('notesLabel')}</Typography>
 									<CkEditor
 										{...props}
 										className={'inactive' || ''}
-										value={formDetails?.oneToOnePrivateNotes || ''}
+										value={formDetails?.oneToOnePublicNotes || ''}
 										skipBlankCheck={true}
 										handleEditorChange={(value: string) => {
-											handleAgendaChange(value, 'oneToOnePrivateNotes');
+											handleAgendaChange(value, 'oneToOnePublicNotes');
 										}}
-										editorId={`oneToOnePrivateNotes`}
+										editorId={`oneToOnePublicNotes`}
 										removedPlugins={roleRemovePlugin}
 										placeHolderText={t('writeNotes')}
 									/>
-								</Collapse>
-							</Box>
-						</Box>
-						<Box className='user-col other-col'>
-							<Box className='user-content-row one-on-one-task task-row-scroll'>
-								<Typography variant='h4'>{t('tasksLabel')}</Typography>
-								<OneOnOneTaskList
-									openLaunchForm={openLaunchForm}
-									formDetails={formDetails}
-									isOther={true}
-									taskListHeight={otherTaskListHeight}
-								/>
-							</Box>
-							{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
-								<Box className='user-content-row'>
-									<Typography variant='h4'>Notes</Typography>
-									<Box className='contributor-notes'>
-										{formDetails?.otherNotes?.map((item: any, index: number) => (
-											<Box className='long-text' key={`other_user_notes_${item?.noteId}`}>
-												<Box
-													//variant='h4'
-													dangerouslySetInnerHTML={{ __html: item?.description || '' }}
-												></Box>
-											</Box>
-										))}
-									</Box>
 								</Box>
-							) : (
-								<Box className='user-content-row one-on-one-task'>
-									<Typography variant='h4'>Notes</Typography>
-									<Box className='count-head'>
-										<Box className='count-head-no-task'>
-											<Box className='no-task-img'>
-												<AnimatedIcon
-													className='no-record-img'
-													width={'100'}
-													type='image/svg+xml'
-													alt={'No Task'}
-													imagePath={noRecordImg}
-												/>
-											</Box>
-											<Box className='no-task-content'>
-												<Typography variant='h6'>{t('noNotesMainHead')}</Typography>
-												<Typography variant='h6'>{t('noNotesDes')}</Typography>
+								<Box
+									className={`user-content-row ${collapsePrivate ? 'open-private-notes' : 'collapsed-private-notes'}`}
+								>
+									<OKRButton
+										className='btn-toggle'
+										text={t('privateNotes')}
+										icon={collapsePrivate ? <DashIcon /> : <AddIconSvg />}
+										handleClick={() => handleToggle('PrivateNoteToggle')}
+									/>
+									<Collapse in={collapsePrivate} className='toggle-wrap-field editor-fifteen-line'>
+										<CkEditor
+											{...props}
+											className={'inactive' || ''}
+											value={formDetails?.oneToOnePrivateNotes || ''}
+											skipBlankCheck={true}
+											handleEditorChange={(value: string) => {
+												handleAgendaChange(value, 'oneToOnePrivateNotes');
+											}}
+											editorId={`oneToOnePrivateNotes`}
+											removedPlugins={roleRemovePlugin}
+											placeHolderText={t('writeNotes')}
+										/>
+									</Collapse>
+								</Box>
+							</Box>
+						)}
+						{select1on1Tab === 1 && (
+							<Box className='user-tab-content other-col'>
+								<Box className='user-content-row one-on-one-task task-row-scroll'>
+									<Typography variant='h4'>{t('tasksLabel')}</Typography>
+									<OneOnOneTaskList
+										openLaunchForm={openLaunchForm}
+										formDetails={formDetails}
+										isOther={true}
+										taskListHeight={otherTaskListHeight}
+									/>
+								</Box>
+								{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
+									<Box className='user-content-row'>
+										<Typography variant='h4'>Notes</Typography>
+										<Box className='contributor-notes'>
+											{formDetails?.otherNotes?.map((item: any, index: number) => (
+												<Box className='long-text' key={`other_user_notes_${item?.noteId}`}>
+													<Box
+														//variant='h4'
+														dangerouslySetInnerHTML={{ __html: item?.description || '' }}
+													></Box>
+												</Box>
+											))}
+										</Box>
+									</Box>
+								) : (
+									<Box className='user-content-row one-on-one-task'>
+										<Typography variant='h4'>Notes</Typography>
+										<Box className='count-head'>
+											<Box className='count-head-no-task'>
+												<Box className='no-task-img'>
+													<AnimatedIcon
+														className='no-record-img'
+														width={'100'}
+														type='image/svg+xml'
+														alt={'No Task'}
+														imagePath={noRecordImg}
+													/>
+												</Box>
+												<Box className='no-task-content'>
+													<Typography variant='h6'>{t('noNotesMainHead')}</Typography>
+													<Typography variant='h6'>{t('noNotesDes')}</Typography>
+												</Box>
 											</Box>
 										</Box>
 									</Box>
-								</Box>
-							)}
-						</Box>
+								)}
+							</Box>
+						)}
 					</Box>
 				</Box>
 				<Box className='launch-template-row launch-template-btn-action'>
