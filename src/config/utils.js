@@ -141,6 +141,24 @@ export const getMonthDateYear = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
 };
 
+export const getGlobalTaskListDueDate = (date) => {
+	const today = moment().startOf('day');
+	const tomorrow = moment().add(1, 'day').startOf('day');
+	const yesterday = moment().subtract(1, 'day').startOf('day');
+
+	const inputDate = moment(date).startOf('day');
+
+	if (inputDate.isSame(today, 'day')) {
+		return 'Today';
+	} else if (inputDate.isSame(tomorrow, 'day')) {
+		return 'Tomorrow';
+	} else if (inputDate.isSame(yesterday, 'day')) {
+		return 'Yesterday';
+	}
+
+	return inputDate.format('MMM D, YYYY');
+};
+
 export const getMonthDateYearTime = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
 };
