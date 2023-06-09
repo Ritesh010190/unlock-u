@@ -152,30 +152,34 @@ export const TaskFilter: React.FC<any> = (props) => {
 												})}
 											</List>
 										</Box>
-										<Box className='task-source-filter'>
-											<Typography variant='body2'>{t('bySource')}:</Typography>
-											<List>
-												{Object.values(globalTaskSourceLabels).map((value, index) => {
-													return (
-														<ListItem key={`type-filter-source-list-${index}`}>
-															<FormControlLabel
-																control={
-																	<Checkbox
-																		icon={<BorderCheckboxIcon />}
-																		checkedIcon={<CheckedIcon />}
-																		checked={filterCondition.source.includes(index + 1)}
-																		value={index}
-																		onChange={(e) => handleFilterChanged(e, index + 1, 'source')}
-																		color='primary'
-																	/>
-																}
-																label={value}
-															/>
-														</ListItem>
-													);
-												})}
-											</List>
-										</Box>
+										{callingFrom === 'GlobalTask' ? (
+											<Box className='task-source-filter'>
+												<Typography variant='body2'>{t('bySource')}:</Typography>
+												<List>
+													{Object.values(globalTaskSourceLabels).map((value, index) => {
+														return (
+															<ListItem key={`type-filter-source-list-${index}`}>
+																<FormControlLabel
+																	control={
+																		<Checkbox
+																			icon={<BorderCheckboxIcon />}
+																			checkedIcon={<CheckedIcon />}
+																			checked={filterCondition.source.includes(index + 1)}
+																			value={index}
+																			onChange={(e) => handleFilterChanged(e, index + 1, 'source')}
+																			color='primary'
+																		/>
+																	}
+																	label={value}
+																/>
+															</ListItem>
+														);
+													})}
+												</List>
+											</Box>
+										) : (
+											<></>
+										)}
 										<Box className='task-priority-filter'>
 											<Typography variant='body2'>{t('priorityLabel')}:</Typography>
 											<List>
