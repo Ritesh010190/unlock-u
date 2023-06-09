@@ -464,6 +464,10 @@ export const Tasks: React.FC<any> = (props) => {
 		// dispatch(getAllGlobalTask(data, false));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchTextArray]);
+	const isPeopleView = () => {
+		const currentRoute = props?.currentRoute && props?.currentRoute?.includes('people-view') ? true : false;
+		return currentRoute && currentUser?.employeeId;
+	};
 
 	const getAllTask = (data: any) => {
 		let requestPayload = { ...data };
@@ -472,17 +476,26 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
-				employeeId: props?.okr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+				employeeId: props?.okr?.teamId
+					? userDetail?.employeeId || Enums.ZERO
+					: isPeopleView()
+					? currentUser?.employeeId || Enums.ZERO
+					: Enums.ZERO,
 			};
 		} else if (type === 2) {
 			// data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
-				employeeId: props?.kr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+				employeeId: props?.kr?.teamId
+					? userDetail?.employeeId || Enums.ZERO
+					: isPeopleView()
+					? currentUser?.employeeId || Enums.ZERO
+					: Enums.ZERO,
 			};
 		}
 		// getTasks(data);
+		setGlobalTaskRequest(requestPayload);
 		dispatch(getAllGlobalTask(requestPayload, false));
 	};
 
@@ -524,6 +537,7 @@ export const Tasks: React.FC<any> = (props) => {
 			dueDate: task?.dueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : kr.dueDate,
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
+			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
 		setLoader(true);
 		let updateTaskResponse = await props.updateTask(data);
@@ -874,8 +888,7 @@ export const Tasks: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<>In Progress</>
-			{/* {loader && <LinearLoader />}
+			{loader && <LinearLoader />}
 			{openDeleteDialog && openDeleteDialog?.open && (
 				<AlertDialog
 					module='deleteMyObjective'
@@ -964,7 +977,7 @@ export const Tasks: React.FC<any> = (props) => {
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					callingFrom={'KrTask'}
 				/>
-			</Box> */}
+			</Box>
 			{/* OLD CODE */}
 			{/* <Box className='cfr-tab-inner-head'>
 				{canEditOrModify() ? (
