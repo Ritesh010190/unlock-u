@@ -227,6 +227,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				checkEdited: childData.checkEdited,
 				isActive: childData.isActive || 1,
 				isGroupTarget: childData?.isGroupTarget || false,
+				goalId: childData && childData ? childData.goalId : 0,
 			});
 		});
 		setSelectedValues(selVal);
@@ -349,9 +350,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 				if (contributor.isTeamSelected === true) {
 					selValParent.push(contributor.teamId);
 				} else {
-					selVal.push(contributor.teamId + '_' + contributor.employeeId);
-					selValChild.push(contributor.teamId + '_' + contributor.employeeId);
-					nodesData[contributor.teamId + '_' + contributor.employeeId] = contributor;
+					let Ky = 'team_' + contributor.employeeId;
+					selVal.push(Ky);
+					selValChild.push(Ky);
+					nodesData[Ky] = contributor;
 				}
 			}
 			updatedContributorDetails.push(contributor);
@@ -425,12 +427,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData?.forEach((childData: any) => {
-				let childKey = orgData.organisationId + '_' + childData.employeeId;
+				let childKey = 'team_' + childData.employeeId;
 				let isExists = selValChild.indexOf(childKey) !== -1;
 				const contribObj = keyAttribute.contributors.filter((item: any) => item.employeeId === childData.employeeId);
 
 				let childObj = {
-					id: orgData.organisationId + '_' + childData.employeeId,
+					id: childKey,
 					isChecked: isExists,
 					employeeId: childData.employeeId,
 					fullName: childData.firstName + ' ' + childData.lastName,
@@ -656,7 +658,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const deleteContributorFromKR = async (
 		contributor: any,
 		updateContributor: boolean = true,
-		showMessage: boolean = true
+		showMessage: boolean = true,
+		hardDelete = false
 	) => {
 		const { isAddedNew, employeeId, goalId, targetValue, startValue } = contributor;
 		setDeletedContributor(contributor);
@@ -684,7 +687,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		//Formula: {|main start-target|- Summation of the absolute target of the contributors}= +ve value will get added to the owner's target value. If the value is 0/-ve nothing will be added
 		differenceValue = differenceValue <= 0 ? 0 : differenceValue;
 
-		if (isAddedNew) {
+		if (!hardDelete || isAddedNew) {
 			if (updateContributor) {
 				if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
 					if (isPositiveFlow) {
@@ -717,8 +720,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 					}
 					setTreeNodesData(treeNodesDataCp);
 				}
-				setContributorDetails(updatedContributorDetails);
-				updateKeyAttrDetail('contributors', updatedContributorDetails);
 				if (updatedContributorDetails.length === 0) {
 					setIsListEnabled(false);
 				}
@@ -738,10 +739,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 								parseInt(updatedContributorDetails[0].startValue) + differenceValue;
 						}
 					}
-					let sVals = selectedValues.map((selectedEmp: any) => selectedEmp);
-					let sValsIndex = sVals.indexOf(employeeId) !== -1;
-					sVals.splice(sValsIndex, 1);
-					setSelectedValues(sVals);
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 					if (updatedContributorDetails.length === 0) {
@@ -749,10 +746,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					}
 				}
 				if (showMessage) {
-					enqueueSnackbar(response?.data?.messageList?.Result, {
+					/*enqueueSnackbar(response?.data?.messageList?.Result, {
 						variant: 'success',
 						autoHideDuration: 5000,
-					});
+					});*/
 				}
 				// fetchOkr();
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
