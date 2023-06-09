@@ -464,6 +464,9 @@ export const Tasks: React.FC<any> = (props) => {
 		// dispatch(getAllGlobalTask(data, false));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchTextArray]);
+	const isPeopleView = () => {
+		return props?.currentRoute.include('people-view') && currentUser?.employeeId;
+	};
 
 	const getAllTask = (data: any) => {
 		let requestPayload = { ...data };
@@ -472,14 +475,22 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
-				employeeId: props?.okr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+				employeeId: props?.okr?.teamId
+					? userDetail?.employeeId || Enums.ZERO
+					: isPeopleView()
+					? currentUser?.employeeId || Enums.ZERO
+					: Enums.ZERO,
 			};
 		} else if (type === 2) {
 			// data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
-				employeeId: props?.kr?.teamId ? userDetail?.employeeId || Enums.ZERO : currentUser?.employeeId || Enums.ZERO,
+				employeeId: props?.kr?.teamId
+					? userDetail?.employeeId || Enums.ZERO
+					: isPeopleView()
+					? currentUser?.employeeId || Enums.ZERO
+					: Enums.ZERO,
 			};
 		}
 		// getTasks(data);
