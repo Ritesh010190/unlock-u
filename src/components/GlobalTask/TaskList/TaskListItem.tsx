@@ -60,7 +60,12 @@ export const TaskListItem: FC<any> = (props) => {
 				: Enums.ZERO,
 			userDetails: userFlag ? task?.assignedTo || null : null,
 			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
-			goalId: task?.goalTypeId === Enums.ZERO ? Enums.ZERO : task?.goalId || Enums.ZERO,
+			goalId:
+				task?.goalLinkDetails?.isActive === false
+					? Enums.ZERO
+					: task?.goalTypeId === Enums.ZERO
+					? Enums.ZERO
+					: task?.goalId || Enums.ZERO,
 			linkedKRDetails: task?.goalLinkDetails
 				? {
 						...task?.goalLinkDetails,
