@@ -47,5 +47,10 @@
 			padding-left: 60px;
 			padding-right: 60px;
 		}
+		.task-list-panel {
+			&:after {
+				background: $color-border-tile;
+			}
+		}
 	}
 }

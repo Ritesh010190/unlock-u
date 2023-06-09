@@ -28,6 +28,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		isActionable,
 		isCreateTask,
 		setIsCreateLinkPopupOpen,
+		callingFrom,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -149,6 +150,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 					},
 				}}
 				id={'krDelegatePopup'}
+				container={callingFrom === 'GlobalTask' ? document.body : document.getElementById('kr-task-drawer')}
 			>
 				<Paper>
 					<ClickAwayListener onClickAway={handleClose}>
