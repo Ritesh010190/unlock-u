@@ -107,7 +107,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 	};
 
 	const deleteContributorFromKR = async (contributor: any, showMessage: boolean) => {
-		await deleteContributor(contributor, false, showMessage);
+		await deleteContributor(contributor, false, showMessage, true);
 	};
 
 	const handleCloseModal = (e: any, action: any) => {

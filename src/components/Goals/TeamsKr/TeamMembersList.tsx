@@ -66,7 +66,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				setDefaultSelectedTeamsData(selectedTeamIds);
 			}
 		}
-	}, [selectedTeamIds]);
+	}, [selectedTeamIds, completeOrgData]);
 
 	const parentSelected = (item: any, e: any) => {
 		let isChecked: boolean = e.target.checked;
