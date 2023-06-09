@@ -68,6 +68,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		setSelectedFilterDateRange,
 		resetCalendarDate,
 		setIsCreateLinkPopupOpen,
+		callingFrom,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -212,15 +213,19 @@ export const TaskList: React.FC<any> = (props: any) => {
 			}
 		}
 
-		let filterDataItem = filterData.find((item: any) => {
-			return item.id === filter.id ? filterData.indexOf(item) : -1;
-		});
-
+		let filterDataItem = filterData.findIndex((item: any) => item.id === filter.id && item.type === filter.type);
 		if (filterData.length === 1) {
 			filterData.splice(filterDataItem, 1);
 			setAppliedFilter(false);
 			setFilterCondition({
 				...filterCondition,
+				days: filterDays,
+				source: filterSource,
+				filterData: [],
+				priority: filterPriority,
+			});
+			setLocalFilterCondition({
+				...localFilterCondition,
 				days: filterDays,
 				source: filterSource,
 				filterData: [],
@@ -232,10 +237,30 @@ export const TaskList: React.FC<any> = (props: any) => {
 				...filterCondition,
 				days: filterDays,
 				source: filterSource,
-				filterData: filterData,
+				filterData: filterData ? filterData : [],
+				priority: filterPriority,
+			});
+			setLocalFilterCondition({
+				...localFilterCondition,
+				days: filterDays,
+				source: filterSource,
+				filterData: filterData ? filterData : [],
 				priority: filterPriority,
 			});
 		}
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			taskFilter: {
+				dueDate: filterDays && filterDays.length === 1 && filterDays[0] === 0 ? [] : filterDays,
+				taskType: filterSource,
+				priority: filterPriority,
+			},
+			pageIndex: 1,
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
 	};
 	const clearFilter = () => {
 		setAppliedFilter(false);
@@ -274,7 +299,11 @@ export const TaskList: React.FC<any> = (props: any) => {
 		<Box className='task-list-area'>
 			<Box className='task-list-head'>
 				<Box className='task-list-head-left'>
-					<TaskGroupBy filterDetails={filterDetails} handleGroupByFilterClick={handleGroupByFilterClick} />
+					{callingFrom === 'GlobalTask' ? (
+						<TaskGroupBy filterDetails={filterDetails} handleGroupByFilterClick={handleGroupByFilterClick} />
+					) : (
+						<></>
+					)}
 					<Box className='is-complted-switch'>
 						<FormControlLabel
 							control={
@@ -289,41 +318,47 @@ export const TaskList: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				</Box>
+
 				<Box className='task-list-head-right'>
-					<Box className='range-selector-calender'>
-						<ReactDateRangePicker
-							type={'ContributorList'}
-							selectedCycleDetails={curCycleData || {}}
-							startDateValue={null}
-							endDateValue={null}
-							minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								range && setIsDateRangeChanged(true);
-								range && setSelectedFilterDateRange(range);
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.TWO}
-							selectionType={'range'}
-							selectedDateRange={selectedFilterDateRange}
-							setSelectedDateRange={setSelectedFilterDateRange}
-							placeholderText={'Select date range'}
-						/>
-						{selectedFilterDateRange ? (
-							<OKRButton
-								className='btn-circle-blue reset-btn'
-								icon={<ResetIcon />}
-								title={'Reset Dates'}
-								handleClick={(e: any) => resetCalendarDate(true)}
+					{callingFrom === 'GlobalTask' ? (
+						<Box className='range-selector-calender'>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={curCycleData || {}}
+								startDateValue={null}
+								endDateValue={null}
+								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									range && setIsDateRangeChanged(true);
+									range && setSelectedFilterDateRange(range);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.TWO}
+								selectionType={'range'}
+								selectedDateRange={selectedFilterDateRange}
+								setSelectedDateRange={setSelectedFilterDateRange}
+								placeholderText={'Select date range'}
 							/>
-						) : (
-							<></>
-						)}
-					</Box>
+							{selectedFilterDateRange ? (
+								<OKRButton
+									className='btn-circle-blue reset-btn'
+									icon={<ResetIcon />}
+									title={'Reset Dates'}
+									handleClick={(e: any) => resetCalendarDate(true)}
+								/>
+							) : (
+								<></>
+							)}
+						</Box>
+					) : (
+						<></>
+					)}
+					{/* {callingFrom === 'GlobalTask' ? ( */}
 					<TaskFilter
 						{...props}
 						t={t}
@@ -336,7 +371,14 @@ export const TaskList: React.FC<any> = (props: any) => {
 						localFilterCondition={localFilterCondition}
 						selectTaskTab={tabSelected}
 					/>
-					<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
+					{/* ) : (
+						<></>
+					)} */}
+					{callingFrom === 'GlobalTask' ? (
+						<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
+					) : (
+						<></>
+					)}
 					<TaskSearch searchTextArray={searchTextArray} setSearchTextArray={setSearchTextArray} />
 				</Box>
 			</Box>
@@ -366,6 +408,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 					defaultRecentUserList={defaultRecentUserList}
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					callingFrom={callingFrom}
 					globalTaskRequest={globalTaskRequest}
 				/>
 			) : (
@@ -397,6 +440,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						openGroupByTask={openGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
 						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+						callingFrom={callingFrom}
 						globalTaskRequest={globalTaskRequest}
 					/>
 				</>

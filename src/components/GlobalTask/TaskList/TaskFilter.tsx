@@ -39,6 +39,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 		filterCondition,
 		localFilterCondition,
 		selectTaskTab,
+		callingFrom,
 	} = props;
 
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
@@ -60,10 +61,14 @@ export const TaskFilter: React.FC<any> = (props) => {
 				className={`list-filter-btn ${openFilter ? 'active' : ''}`}
 				icon={<NewFilterIcon />}
 				text={
-					<span className='filter-txt'>
-						{t('filterLabel')}
-						{openFilter ? <UpArrowIcon /> : <DownArrowIcon />}
-					</span>
+					callingFrom === 'GlobalTask' ? (
+						<span className='filter-txt'>
+							{t('filterLabel')}
+							{openFilter ? <UpArrowIcon /> : <DownArrowIcon />}
+						</span>
+					) : (
+						<></>
+					)
 				}
 				handleClick={handleToggleFilter}
 				id='dashboard-filter-btn'

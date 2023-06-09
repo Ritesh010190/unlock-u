@@ -44,17 +44,26 @@ export const CfrTabs: React.FC<any> = (props) => {
 				<Tooltip arrow title={`${t('conversationDisabledDrawer')} `}>
 					<Box className='drawer-conversation-tab'>
 						<Tab
-							icon={
+							// icon={
+							// 	<Badge
+							// 		variant='dot'
+							// 		className='dot-bubble'
+							// 		color='secondary'
+							// 		invisible={isConversationUnread(type, okr, kr) ? false : true}
+							// 	>
+							// 		<ConversationIcon />
+							// 	</Badge>
+							// }
+							label={
 								<Badge
 									variant='dot'
 									className='dot-bubble'
 									color='secondary'
 									invisible={isConversationUnread(type, okr, kr) ? false : true}
 								>
-									<ConversationIcon />
+									{t('conversationLabel')}
 								</Badge>
 							}
-							label={t('conversationLabel')}
 							value={0}
 							disabled={isConversationDisabled(type, okr, kr, currentUser)}
 							{...a11yProps(0)}
@@ -63,17 +72,26 @@ export const CfrTabs: React.FC<any> = (props) => {
 				</Tooltip>
 			) : (
 				<Tab
-					icon={
+					// icon={
+					// 	<Badge
+					// 		variant='dot'
+					// 		className='dot-bubble'
+					// 		color='secondary'
+					// 		invisible={isConversationUnread(type, okr, kr) ? false : true}
+					// 	>
+					// 		<ConversationIcon />
+					// 	</Badge>
+					// }
+					label={
 						<Badge
 							variant='dot'
 							className='dot-bubble'
 							color='secondary'
 							invisible={isConversationUnread(type, okr, kr) ? false : true}
 						>
-							<ConversationIcon />
+							{t('conversationLabel')}
 						</Badge>
 					}
-					label={t('conversationLabel')}
 					value={0}
 					disabled={isConversationDisabled(type, okr, kr, currentUser)}
 					{...a11yProps(0)}
@@ -83,17 +101,20 @@ export const CfrTabs: React.FC<any> = (props) => {
 			{/* <Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} /> */}
 			{type !== 1 && (
 				<Tab
-					icon={
-						<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
-							<TasksIcon />
-						</Badge>
-					}
+					// icon={
+					// 	<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+					// 		<TasksIcon />
+					// 	</Badge>
+					// }
 					label={
 						<>
-							{t('tasksLabel')}
-							<span className='count-text'>
+							<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+								{t('tasksLabel')}
+							</Badge>
+
+							{/* <span className='count-text'>
 								({taskCount.taskCompleted}/{taskCount.totalTask})
-							</span>
+							</span> */}
 						</>
 					}
 					value={2}
@@ -101,14 +122,17 @@ export const CfrTabs: React.FC<any> = (props) => {
 				/>
 			)}
 			<Tab
-				icon={
-					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
-						<NotesIcon />
-					</Badge>
-				}
+				// icon={
+				// 	<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+				// 		<NotesIcon />
+				// 	</Badge>
+				// }
 				label={
 					<>
-						{t('notesLabel')}
+						<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+							{t('notesLabel')}
+						</Badge>
+
 						<span className='count-text'>({notesCount})</span>
 					</>
 				}

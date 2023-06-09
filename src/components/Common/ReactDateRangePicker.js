@@ -93,6 +93,7 @@ export default function ReactDateRangePicker(props) {
 		customClassName,
 		isCreateTaskDetails,
 		uniqueId,
+		callingFrom,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -627,6 +628,7 @@ export default function ReactDateRangePicker(props) {
 						},
 					}}
 					id={'taskCalenderPopup'}
+					container={callingFrom === 'GlobalTask' ? document.body : document.getElementById('kr-task-drawer')}
 				>
 					<Paper>
 						<ClickAwayListener onClickAway={handleClose}>

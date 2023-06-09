@@ -9,8 +9,8 @@ import { TaskQuickLinks } from '../TaskQuickLinks';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { formatOneOnOneRequestDate } from '../../../config/utils';
-import { createGlobalTask, updateGlobalTask } from '../../../action/globalTask';
+import { checkIsInitialListCall, formatOneOnOneRequestDate } from '../../../config/utils';
+import { createGlobalTask, getAllGlobalTaskDirect, updateGlobalTask } from '../../../action/globalTask';
 import { useSnackbar } from 'notistack';
 
 export const CreateTask: React.FC<any> = (props: any) => {
@@ -27,6 +27,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		minDateValue,
 		maxDateValue,
 		setIsCreateLinkPopupOpen,
+		callingFrom,
+		globalTaskRequest,
+		defaultTaskListRequest,
+		renderTaskListDetails,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -49,39 +53,58 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleCancelCreateTaskClick = (e: any) => {
-		resetTabDetails();
+		resetTabDetails(false);
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
 			setLoader(true);
-			// console.log('CreateTask ===> handleSaveCreateTaskClick ===>', formDetails);
 			const isEdit = false;
-			const requestPayload = {
+			let requestPayload: any = {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
 				dueDate: formDetails?.taskDueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
 				priority: formDetails?.priority || Enums.ONE,
-				assignedTo: formDetails?.assignedTo || Enums.ZERO,
-				goalTypeId: formDetails?.goalTypeId || Enums.ZERO,
-				goalId: formDetails?.goalId || Enums.ZERO,
-				taskType: Enums.FOUR,
+
+				goalTypeId: callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
+				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
+				taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
 			};
+			if (callingFrom === 'GlobalTask') {
+				requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
+			}
+
 			let response: any = null;
 			if (isEdit) {
 				response = await dispatch(updateGlobalTask(requestPayload));
 			} else {
 				response = await dispatch(createGlobalTask(requestPayload));
 			}
-			setLoader(false);
 			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = response?.data || {};
-				resetTabDetails();
-				if (entity) {
-					if (allTaskList && allTaskList.length) {
-						setAllTaskList([entity, ...allTaskList]);
-					} else {
-						setAllTaskList([entity]);
+
+				if (callingFrom === 'KrTask') {
+					setLoader(false);
+					resetTabDetails(false);
+					props.getAllTaskCallBack(globalTaskRequest || null);
+				} else {
+					if (entity) {
+						let taskListResp: any = null;
+						if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
+							resetTabDetails(true);
+							taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+						}
+						if (taskListResp && taskListResp?.data) {
+							renderTaskListDetails(taskListResp?.data, entity);
+						} else {
+							resetTabDetails(false);
+							if (allTaskList && allTaskList.length) {
+								setAllTaskList([entity, ...allTaskList]);
+							} else {
+								setAllTaskList([entity]);
+							}
+						}
 					}
+					setLoader(false);
 				}
 			} else {
 				const responseAPI = response?.data?.messageList || {};
@@ -198,6 +221,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							isCreateTask={true}
 							isActionable={true}
 							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							callingFrom={callingFrom}
 						/>
 					) : null}
 					{formDetails?.taskName ? (

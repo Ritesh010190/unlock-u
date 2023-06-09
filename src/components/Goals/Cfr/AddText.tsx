@@ -160,9 +160,9 @@ export const AddText: React.FC<any> = (props) => {
 				</Box>
 
 				{((showEditor && !editorText) || editorText.trim() !== '') && (
-					<Box className='btn-wrap'>
+					<Box className='btn-wrap textfield-action-btn'>
 						<OKRButton
-							className='add-cfr-cancel'
+							className='add-cfr-cancel cancel-btn'
 							id={'add-cfr-cancel'}
 							icon={<CancelIcon />}
 							handleClick={(e) => {
@@ -175,7 +175,7 @@ export const AddText: React.FC<any> = (props) => {
 							}}
 						/>
 						<OKRButton
-							className={`add-cfr-save ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
+							className={`add-cfr-save save-btn ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
 							id={'add-cfr-save'}
 							icon={<TickIcon />}
 							disabled={showEditor && disableBtn === true}

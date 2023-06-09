@@ -55,7 +55,11 @@ export const getAllGlobalTask = (data, isDashboardTask) => {
 			});
 	};
 };
-
+export const getAllGlobalTaskDirect = (data) => {
+	return () => {
+		return getAllGlobalTaskAPI(data);
+	};
+};
 // Get global task source
 
 const fetchGlobalTaskSourcePending = () => ({

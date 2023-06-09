@@ -43,6 +43,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		uniqueId,
 		isActionable,
 		setIsCreateLinkPopupOpen,
+		callingFrom = 'GlobalTask',
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -86,6 +87,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
+			{/* {callingFrom === 'GlobalTask' ? ( */}
 			<Box className='links-col due-on-links'>
 				<Box className='due-timeline-area'>
 					<ReactDateRangePicker
@@ -123,7 +125,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			</Box>
-			{!isCreateTask && formDetails?.completeDate && (
+			{/* // ) : (
+			// 	<></>
+			// )} */}
+			{!isCreateTask && formDetails?.completeDate && callingFrom === 'GlobalTask' && (
 				<Box className='links-col created-on-links'>
 					<OKRButton
 						className='created-btn btn-link-type1'
@@ -133,10 +138,18 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			<Box className='links-col kr-linking'>
-				<TaskKrLinkPopper {...props} isCreateTask={isCreateTask} setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen} />
-			</Box>
-			{!isCreateTask && (
+			{callingFrom === 'GlobalTask' ? (
+				<Box className='links-col kr-linking'>
+					<TaskKrLinkPopper
+						{...props}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
+			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
 						<Box className='links-col one-on-one-link'>
