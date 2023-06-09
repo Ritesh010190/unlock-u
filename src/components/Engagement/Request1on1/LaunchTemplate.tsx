@@ -653,12 +653,7 @@ export const LaunchTemplate = (props: any) => {
 				</Box>
 				<Box className='launch-template-row'>
 					<Box className='user-head'>
-						<Tabs
-							className='okr-tabs drawer-tabs'
-							value={select1on1Tab}
-							onChange={handleTabChange}
-							aria-label='User Tabs'
-						>
+						<Tabs className='okr-tab-button' value={select1on1Tab} onChange={handleTabChange} aria-label='User Tabs'>
 							<Tab
 								label={
 									<>
@@ -713,11 +708,10 @@ export const LaunchTemplate = (props: any) => {
 								{...a11yProps(1)}
 							/>
 						</Tabs>
-						
 					</Box>
-					<Box className='user-content white-box'>
+					<Box className='user-tab-wrapper user-content'>
 						{select1on1Tab === 0 && (
-							<Box className='user-tab-content'>
+							<Box className='user-tab-content '>
 								<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`} id={'my_task_list'}>
 									<Typography variant='h4'>{t('tasksLabel')}</Typography>
 									<OneOnOneTaskList
@@ -748,44 +742,44 @@ export const LaunchTemplate = (props: any) => {
 										handleAssignUserListChange={handleAssignUserListChange}
 									/>
 								</Box>
-								<Box className='user-content-row editor-fifteen-line'>
-									<Typography variant='h4'>{t('notesLabel')}</Typography>
-									<CkEditor
-										{...props}
-										className={'inactive' || ''}
-										value={formDetails?.oneToOnePublicNotes || ''}
-										skipBlankCheck={true}
-										handleEditorChange={(value: string) => {
-											handleAgendaChange(value, 'oneToOnePublicNotes');
-										}}
-										editorId={`oneToOnePublicNotes`}
-										removedPlugins={roleRemovePlugin}
-										placeHolderText={t('writeNotes')}
-									/>
-								</Box>
-								<Box
-									className={`user-content-row ${collapsePrivate ? 'open-private-notes' : 'collapsed-private-notes'}`}
-								>
-									<OKRButton
-										className='btn-toggle'
-										text={t('privateNotes')}
-										icon={collapsePrivate ? <DashIcon /> : <AddIconSvg />}
-										handleClick={() => handleToggle('PrivateNoteToggle')}
-									/>
-									<Collapse in={collapsePrivate} className='toggle-wrap-field editor-fifteen-line'>
+								<Box className='user-content-row '>
+									<Box className='editor-fifteen-line'>
+										<Typography variant='h4'>{t('notesLabel')}</Typography>
 										<CkEditor
 											{...props}
 											className={'inactive' || ''}
-											value={formDetails?.oneToOnePrivateNotes || ''}
+											value={formDetails?.oneToOnePublicNotes || ''}
 											skipBlankCheck={true}
 											handleEditorChange={(value: string) => {
-												handleAgendaChange(value, 'oneToOnePrivateNotes');
+												handleAgendaChange(value, 'oneToOnePublicNotes');
 											}}
-											editorId={`oneToOnePrivateNotes`}
+											editorId={`oneToOnePublicNotes`}
 											removedPlugins={roleRemovePlugin}
 											placeHolderText={t('writeNotes')}
 										/>
-									</Collapse>
+									</Box>
+									<Box className={` ${collapsePrivate ? 'open-private-notes' : 'collapsed-private-notes'}`}>
+										<OKRButton
+											className='btn-toggle'
+											text={t('privateNotes')}
+											icon={collapsePrivate ? <DashIcon /> : <AddIconSvg />}
+											handleClick={() => handleToggle('PrivateNoteToggle')}
+										/>
+										<Collapse in={collapsePrivate} className='toggle-wrap-field editor-fifteen-line'>
+											<CkEditor
+												{...props}
+												className={'inactive' || ''}
+												value={formDetails?.oneToOnePrivateNotes || ''}
+												skipBlankCheck={true}
+												handleEditorChange={(value: string) => {
+													handleAgendaChange(value, 'oneToOnePrivateNotes');
+												}}
+												editorId={`oneToOnePrivateNotes`}
+												removedPlugins={roleRemovePlugin}
+												placeHolderText={t('writeNotes')}
+											/>
+										</Collapse>
+									</Box>
 								</Box>
 							</Box>
 						)}
