@@ -44,6 +44,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		isActionable,
 		setIsCreateLinkPopupOpen,
 		callingFrom = 'GlobalTask',
+		isKRandDueDateRemove,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -121,6 +122,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 							dueDateText: formDetails?.dueDateText || '',
 							isOverDue: formDetails?.isOverDue || false,
 							overDueText: formDetails?.overDueText || '',
+							isKRandDueDateRemove: isKRandDueDateRemove || false,
 						}}
 					/>
 				</Box>

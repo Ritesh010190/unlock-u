@@ -46,10 +46,12 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		try {
 			const { value } = e?.target || {};
 			setFormDetails({ ...formDetails, taskName: value && value.trim() ? value : '' });
-			setIsLaunchFormEdited(true);
+
+			setIsLaunchFormEdited(Boolean(value && value.trim() !== ''));
 		} catch (error) {
 			console.error(error);
 			setFormDetails({ ...formDetails, taskName: '' });
+			setIsLaunchFormEdited(false);
 		}
 	};
 	const handleCancelCreateTaskClick = (e: any) => {
@@ -222,6 +224,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							isActionable={true}
 							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 							callingFrom={callingFrom}
+							isKRandDueDateRemove={false}
 						/>
 					) : null}
 					{formDetails?.taskName ? (
