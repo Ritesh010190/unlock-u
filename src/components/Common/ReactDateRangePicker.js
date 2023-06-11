@@ -369,7 +369,7 @@ export default function ReactDateRangePicker(props) {
 								buttonType={'disableButtonTooltip'}
 								wrapClassName={'disable-button-wrap'}
 							/>
-							{!isDatePickerDisable ? (
+							{!isDatePickerDisable && !isCreateTaskDetails?.isKRandDueDateRemove ? (
 								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
 							) : (
 								<></>
