@@ -394,7 +394,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
-	const [taskGroupByList, setTaskGroupByList] = useState<any>([]);
+	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
 
 	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
@@ -453,8 +453,8 @@ export const Tasks: React.FC<any> = (props) => {
 				setCompletedTaskCount(Enums.ZERO);
 				setToDoTaskCount(Enums.ZERO);
 				setShowLoadMore(false);
-				setTaskGroupByList([]);
-				setAllTaskList([]);
+				setTaskGroupByList(null);
+				setAllTaskList(null);
 			}
 			setLoader(false);
 		}
