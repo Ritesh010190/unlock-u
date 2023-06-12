@@ -10,6 +10,7 @@ import {
 	checkIsInitialListCall,
 	checkUnSavePopUpVisible,
 	formatOneOnOneRequestDate,
+	getGlobalTaskListDueDate,
 	getPriorityName,
 	getUserDetails,
 } from '../../config/utils';
@@ -534,16 +535,20 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	};
 	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
 		try {
-			const requestPayload = { ...task, dueDate: value };
-			updatedSelectedTaskItem(requestPayload, 'dueDate');
+			const requestPayload = {
+				...task,
+				dueDate: value,
+				dueDateText: value ? getGlobalTaskListDueDate(new Date(value)) : '',
+			};
+			updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText');
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		const requestPayload = { ...task, dueDate: '' };
-		updatedSelectedTaskItem(requestPayload, 'dueDate');
+		const requestPayload = { ...task, dueDate: '', dueDateText: '' };
+		updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
