@@ -16,6 +16,7 @@ import {
 	getUserDetails,
 	formatOneOnOneRequestDate,
 	getPriorityName,
+	checkUnSavePopUpVisible,
 } from '../../../../config/utils';
 import { AddText } from '../AddText';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
@@ -381,7 +382,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
 	const [toDoTaskCount, setToDoTaskCount] = useState<number>(0);
-	const [totalTaskCount, setTotalTaskCount] = useState<number>(0);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	// List Related States
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
@@ -397,7 +398,8 @@ export const Tasks: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
-			getAllTask(globalTaskRequest);
+			getAllTask(defaultTaskListRequest);
+			resetTabDetails(false);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
@@ -419,6 +421,8 @@ export const Tasks: React.FC<any> = (props) => {
 				setToDoTaskCount(toDoCount || Enums.ZERO);
 				if (taskGroupByResponses && taskGroupByResponses.length) {
 					setTaskGroupByList(taskGroupByResponses);
+				} else {
+					setTaskGroupByList([]);
 				}
 				const updatedTaskListings =
 					taskListings && taskListings.length
@@ -445,6 +449,12 @@ export const Tasks: React.FC<any> = (props) => {
 						setAllTaskList([...updatedTaskListings]);
 					}
 				}
+			} else {
+				setCompletedTaskCount(Enums.ZERO);
+				setToDoTaskCount(Enums.ZERO);
+				setShowLoadMore(false);
+				setTaskGroupByList([]);
+				setAllTaskList([]);
 			}
 			setLoader(false);
 		}
@@ -464,6 +474,59 @@ export const Tasks: React.FC<any> = (props) => {
 		// dispatch(getAllGlobalTask(data, false));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchTextArray]);
+	useEffect(() => {
+		document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
+
+	const handleCheckUnSaveData = (event: any) => {
+		// if (ref3?.current?.contains(event?.target)) {
+		// 	//
+		// } else {
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isLaunchFormEdited &&
+			!isCreateLinkPopupOpen
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+		// }
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				await setIsLaunchFormEdited(false);
+				const { target } = modalProps?.event || {};
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+				resetTabDetails(false);
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 	const isPeopleView = () => {
 		const currentRoute = props?.currentRoute && props?.currentRoute?.includes('people-view') ? true : false;
 		return currentRoute && currentUser?.employeeId;
@@ -534,7 +597,7 @@ export const Tasks: React.FC<any> = (props) => {
 			taskType: Enums.ONE,
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			goalTypeId: type || Enums.ZERO,
-			dueDate: task?.dueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : kr.dueDate,
+			dueDate: task?.dueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
@@ -877,6 +940,7 @@ export const Tasks: React.FC<any> = (props) => {
 			taskGroupById: taskGroupById,
 		});
 		if (taskGroupById !== openGroupByTask?.taskGroupById) {
+			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
 			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
@@ -889,6 +953,15 @@ export const Tasks: React.FC<any> = (props) => {
 	return (
 		<>
 			{loader && <LinearLoader />}
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 			{openDeleteDialog && openDeleteDialog?.open && (
 				<AlertDialog
 					module='deleteMyObjective'
