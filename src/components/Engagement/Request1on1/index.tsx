@@ -134,6 +134,7 @@ export const Request1on1 = (props: any) => {
 	const [activeTabBox, setActiveTabBox] = useState<string>('all');
 	const [copiedTaskList, setCopiedTaskList] = useState<any>([]);
 	const [momHeaderTitle, setMomHeaderTitle] = useState<string>('');
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
@@ -1439,8 +1440,10 @@ export const Request1on1 = (props: any) => {
 							handleCompleteTask={handleCompleteTask}
 							handleConfirmDeleteTaskClick={handleConfirmDeleteTaskClick}
 							loader={loader}
+							setLoader={setLoader}
 							copiedTaskList={copiedTaskList}
 							setCopiedTaskList={setCopiedTaskList}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						/>
 					</div>
 				) : (

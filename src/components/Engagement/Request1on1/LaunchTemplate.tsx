@@ -16,6 +16,10 @@ import { useSnackbar } from 'notistack';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import { CreateTask } from '../../GlobalTask/CreateTask';
+import { useDispatch, useSelector } from 'react-redux';
+import { getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
+import { getKrListing } from '../../../action/myGoal';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -33,7 +37,9 @@ export const LaunchTemplate = (props: any) => {
 		handleCompleteTask,
 		handleConfirmDeleteTaskClick,
 		loader,
+		setLoader,
 		copiedTaskList,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -60,7 +66,6 @@ export const LaunchTemplate = (props: any) => {
 	const [otherTaskListHeight, setOtherTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
 	const [isUserAssigned, setIsUserAssigned] = useState<boolean>(false);
 	const [assignedEmployeeId, setAssignedEmployeeId] = useState<Number>(userDetail?.employeeId);
-	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
 
 	useEffect(() => {
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
@@ -506,6 +511,192 @@ export const LaunchTemplate = (props: any) => {
 			'aria-controls': `user-tab-tabpanel-${index}`,
 		};
 	}
+
+	// ======================================================================
+	// ======================================================================
+	// ======================================================================
+	// ======================================================================
+	const dispatch = useDispatch();
+	const { krList } = useSelector((state: any) => state.okrReducer);
+	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+	const defaultTaskListRequest = {
+		isMyTask: true,
+		isCompleted: false,
+		pageSize: Enums.TEN,
+		pageIndex: Enums.ONE,
+		order: '',
+		sortingText: '',
+		finder: [],
+		taskFilter: {
+			dueDate: [],
+			taskType: [],
+			priority: [],
+		},
+		startDate: null,
+		endDate: null,
+		taskGroupById: Enums.ZERO,
+		taskGroupByType: Enums.ZERO,
+		moduleId: Enums.THREE,
+		employeeId: Enums.ZERO,
+		moduleItemKeyId: Enums.ZERO,
+	};
+	const defaultFormDetails = {
+		taskName: '',
+		priority: Enums.ONE,
+		taskDueDate: null,
+		assignedTo: Enums.ZERO,
+		userDetails: null,
+		goalTypeId: Enums.ZERO,
+		goalId: Enums.ZERO,
+		linkedKRDetails: null,
+	};
+	const staticFilterObj = {
+		isCompleted: false,
+		taskGroupByType: Enums.ZERO,
+		sortingText: '',
+		order: '',
+	};
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ZERO);
+	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [pageIndexVal, setPageIndex] = useState<number>(1);
+	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
+	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
+	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
+	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
+	const [toDoTaskCount, setToDoTaskCount] = useState<number>(0);
+	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
+	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+
+	useEffect(() => {
+		window.scrollTo(0, 0);
+		fetchGlobalTask(Enums.ZERO);
+		if (userDetail && userDetail?.employeeId) {
+			let data = `empId=${userDetail.employeeId}`;
+			dispatch(getKrListing(data));
+		}
+		getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			pageIndex: 1,
+			isMyTask: getMyTaskDetails(),
+			finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [searchTextArray]);
+	useEffect(() => {
+		if (globalTaskListStatus) {
+			renderTaskListDetails(globalTaskListResponse, null);
+			setLoader(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [globalTaskListStatus, globalTaskListResponse]);
+
+	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
+		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
+			const { pagingInfo, entity } = taskListResp || {};
+			const { totalPages, pageIndex } = pagingInfo || {};
+			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
+			setCompletedTaskCount(completedCount || Enums.ZERO);
+			setToDoTaskCount(toDoCount || Enums.ZERO);
+			if (taskGroupByResponses && taskGroupByResponses.length) {
+				setTaskGroupByList(taskGroupByResponses);
+			} else {
+				setTaskGroupByList([]);
+			}
+			const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
+
+			const updatedTaskListings =
+				newTaskList && newTaskList.length
+					? newTaskList.map((rec: any) => ({
+							...rec,
+							momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
+							historyDate: rec?.dueDate,
+							history: rec.taskName,
+					  }))
+					: [];
+
+			if (totalPages > Enums.ONE && totalPages > pageIndex) {
+				setShowLoadMore(true);
+			} else {
+				setShowLoadMore(false);
+			}
+
+			if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+				setAllTaskList(updatedTaskListings || []);
+			} else {
+				if (allTaskList && allTaskList.length) {
+					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+				} else {
+					setAllTaskList([...updatedTaskListings]);
+				}
+			}
+		}
+	};
+	const getMyTaskDetails = () => {
+		if (select1on1Tab === Enums.ZERO) {
+			return true;
+		} else if (select1on1Tab === Enums.ONE) {
+			return false;
+		}
+	};
+	const fetchGlobalTask = async (pageIndex: number) => {
+		setLoader(true);
+		setPageIndex(pageIndex + 1);
+		let dateData = {};
+		if (selectedFilterDateRange) {
+			const startDate = selectedFilterDateRange?.start?._d || new Date();
+			const endDate = selectedFilterDateRange?.end?._d || new Date();
+			dateData = {
+				startDate: formatOneOnOneRequestDate(startDate),
+				endDate: formatOneOnOneRequestDate(endDate),
+			};
+		}
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1, isMyTask: getMyTaskDetails(), ...dateData };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+	};
+	const getRecentAssigneeList = async (requestParam: any) => {
+		try {
+			const response: any = await dispatch(getRecentAssignee(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				setDefaultRecentUserList(entityList && entityList.length ? entityList : []);
+			} else {
+				setDefaultRecentUserList([]);
+			}
+		} catch (error) {
+			console.error(error);
+			setDefaultRecentUserList([]);
+		}
+	};
+	const resetTabDetails = (resetType: boolean) => {
+		setFormDetails(defaultFormDetails);
+		setIsLaunchFormEdited(false);
+		if (resetType) {
+			setFilterDetails(staticFilterObj);
+			setPageIndex(1);
+			const data = { ...defaultTaskListRequest, isMyTask: select1on1Tab === Enums.ZERO ? true : false };
+			setGlobalTaskRequest(data);
+		}
+	};
+	// ======================================================================
+	// ======================================================================
+	// ======================================================================
+	// ======================================================================
+
 	return (
 		<>
 			<Box className='launch-template'>
@@ -714,7 +905,28 @@ export const LaunchTemplate = (props: any) => {
 							<Box className='user-tab-content '>
 								<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`} id={'my_task_list'}>
 									<Typography variant='h4'>{t('tasksLabel')}</Typography>
-									<OneOnOneTaskList
+									<CreateTask
+										loader={loader}
+										setLoader={setLoader}
+										isLaunchFormEdited={isLaunchFormEdited}
+										setIsLaunchFormEdited={setIsLaunchFormEdited}
+										allTaskList={allTaskList}
+										setAllTaskList={setAllTaskList}
+										defaultFormDetails={defaultFormDetails}
+										formDetails={formDetails}
+										setFormDetails={setFormDetails}
+										resetTabDetails={resetTabDetails}
+										krList={krList}
+										defaultRecentUserList={defaultRecentUserList}
+										minDateValue={minDateValue}
+										maxDateValue={maxDateValue}
+										setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+										callingFrom={'GlobalTask'}
+										globalTaskRequest={globalTaskRequest}
+										defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
+										renderTaskListDetails={renderTaskListDetails}
+									/>
+									{/* <OneOnOneTaskList
 										openLaunchForm={openLaunchForm}
 										formDetails={formDetails}
 										handleTaskOnChange={handleTaskOnChange}
@@ -740,7 +952,7 @@ export const LaunchTemplate = (props: any) => {
 										handleAssignUserOnChange={handleAssignUserOnChange}
 										isUserAssigned={isUserAssigned}
 										handleAssignUserListChange={handleAssignUserListChange}
-									/>
+									/> */}
 								</Box>
 								<Box className='user-content-row '>
 									<Box className='editor-fifteen-line'>
