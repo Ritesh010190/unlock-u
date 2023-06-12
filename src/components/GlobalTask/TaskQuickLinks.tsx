@@ -22,6 +22,7 @@ import { TaskKrLinkPopper } from './TaskKrLinkPopper';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getMonthDateYearTime } from '../../config/utils';
 import { globalTaskSourceLabels } from '../../config/constant';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -45,6 +46,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		setIsCreateLinkPopupOpen,
 		callingFrom = 'GlobalTask',
 		isKRandDueDateRemove,
+		dueDateErrorMessage,
+		setDueDateErrorMessage,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -90,7 +93,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			)}
 			{/* {callingFrom === 'GlobalTask' ? ( */}
 			<Box className='links-col due-on-links'>
-				<Box className='due-timeline-area'>
+				<Box
+					className={`due-timeline-area ${
+						dueDateErrorMessage && dueDateErrorMessage?.isError ? 'custom-error-field' : ''
+					}`}
+				>
 					<ReactDateRangePicker
 						type={'GlobalTask'}
 						{...props}
@@ -101,6 +108,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (start && range) {
+								setDueDateErrorMessage && setDueDateErrorMessage({ isError: false, errMsg: '' });
 								handleAddTaskDueDateChange(start, range);
 							}
 						}}
@@ -125,6 +133,13 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 							isKRandDueDateRemove: isKRandDueDateRemove || false,
 						}}
 					/>
+					{dueDateErrorMessage && dueDateErrorMessage?.isError ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {dueDateErrorMessage?.errMsg}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			{/* // ) : (

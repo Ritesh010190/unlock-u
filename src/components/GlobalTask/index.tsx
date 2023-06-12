@@ -235,6 +235,12 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					setAllTaskList([...updatedTaskListings]);
 				}
 			}
+		} else {
+			setCompletedTaskCount(Enums.ZERO);
+			setToDoTaskCount(Enums.ZERO);
+			setShowLoadMore(false);
+			setTaskGroupByList([]);
+			setAllTaskList([]);
 		}
 	};
 
@@ -381,6 +387,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			taskGroupById: taskGroupById,
 		});
 		if (taskGroupById !== openGroupByTask?.taskGroupById) {
+			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
 			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
