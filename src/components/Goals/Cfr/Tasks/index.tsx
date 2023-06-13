@@ -17,6 +17,7 @@ import {
 	formatOneOnOneRequestDate,
 	getPriorityName,
 	checkUnSavePopUpVisible,
+	getGlobalTaskListDueDate,
 } from '../../../../config/utils';
 import { AddText } from '../AddText';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
@@ -394,7 +395,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
-	const [taskGroupByList, setTaskGroupByList] = useState<any>([]);
+	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
 
 	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
@@ -405,10 +406,7 @@ export const Tasks: React.FC<any> = (props) => {
 	}, [tabSelected]);
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		if (kr && kr?.goalKeyId) {
-			let data = `goalKeyId=${kr?.goalKeyId || Enums.ZERO}`;
-			getRecentAssigneeList(data);
-		}
+		getRecentSearchesList();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
@@ -453,8 +451,8 @@ export const Tasks: React.FC<any> = (props) => {
 				setCompletedTaskCount(Enums.ZERO);
 				setToDoTaskCount(Enums.ZERO);
 				setShowLoadMore(false);
-				setTaskGroupByList([]);
-				setAllTaskList([]);
+				setTaskGroupByList(null);
+				setAllTaskList(null);
 			}
 			setLoader(false);
 		}
@@ -586,11 +584,21 @@ export const Tasks: React.FC<any> = (props) => {
 			setGlobalTaskRequest(data);
 		}
 	};
+	const getRecentSearchesList = () => {
+		try {
+			if (kr && kr?.goalKeyId) {
+				let data = `goalKeyId=${kr?.goalKeyId || Enums.ZERO}`;
+				getRecentAssigneeList(data);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	/**
 	 * Task List Related
 	 */
 	const callUpdateTaskDetailsAPI = async (task: any) => {
-		let tasksCopy = [...allTaskList];
+		// let tasksCopy = [...allTaskList];
 		let data = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
@@ -606,14 +614,30 @@ export const Tasks: React.FC<any> = (props) => {
 		let updateTaskResponse = await props.updateTask(data);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
 			// showApiMsgs(t('taskUpdate'), 'success');
-			getAllTask(globalTaskRequest);
-			let updateTask = tasksCopy.map((item: any) => {
-				if (item.taskId === task.taskId) {
-					item.isEditMode = false;
-				}
-				return item;
-			});
-			setAllTaskList(updateTask);
+			// getAllTask(globalTaskRequest);
+			// let updateTask = tasksCopy.map((item: any) => {
+			// 	if (item.taskId === task.taskId) {
+			// 		item.isEditMode = false;
+			// 	}
+			// 	return item;
+			// });
+			// setAllTaskList(updateTask);
+			const { entity } = updateTaskResponse?.data || {};
+			if (entity) {
+				// const data = { ...globalTaskRequest };
+				//dispatch(getAllGlobalTask(data, false));
+				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+				tasksCopy = tasksCopy.map((taskVal: any) => {
+					if (taskVal.taskId === entity.taskId) {
+						taskVal = entity;
+						taskVal.isEditMode = false;
+					}
+					return taskVal;
+				});
+
+				setAllTaskList([...tasksCopy]);
+			}
+			getRecentSearchesList();
 		} else {
 			const responseAPI = updateTaskResponse.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -790,7 +814,7 @@ export const Tasks: React.FC<any> = (props) => {
 				priority: getPriorityName(t, taskType || Enums.ONE),
 				priorityId: taskType || Enums.ONE,
 			};
-			updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
+			// updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
@@ -798,16 +822,22 @@ export const Tasks: React.FC<any> = (props) => {
 	};
 	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
 		try {
-			const requestPayload = { ...task, dueDate: value };
-			updatedSelectedTaskItem(requestPayload, 'dueDate');
+			const requestPayload = {
+				...task,
+				dueDate: value,
+				dueDateText: value ? getGlobalTaskListDueDate(new Date(value)) : '',
+				overDueText: '',
+				isOverDue: false,
+			};
+			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		const requestPayload = { ...task, dueDate: '' };
-		updatedSelectedTaskItem(requestPayload, 'dueDate');
+		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
+		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
@@ -970,7 +1000,7 @@ export const Tasks: React.FC<any> = (props) => {
 					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
-			<Box className='kr-task-drawer' id={'kr-task-drawer'}>
+			<Box className={`kr-task-drawer ${currentUser?.employeeId ? 'kr-task-drawer-people' : ''}`} id={'kr-task-drawer'}>
 				{currentUser?.employeeId ? (
 					<></>
 				) : (
@@ -998,6 +1028,7 @@ export const Tasks: React.FC<any> = (props) => {
 							getAllTaskCallBack={getAllTask}
 							globalTaskRequest={globalTaskRequest}
 							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
+							getRecentSearchesList={getRecentSearchesList}
 						/>
 					</div>
 				)}

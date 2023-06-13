@@ -108,7 +108,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			let data = `empId=${userDetail.employeeId}`;
 			dispatch(getKrListing(data));
 		}
-		getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
+		getRecentSearchesList();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
@@ -196,6 +196,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
 	};
+	const getRecentSearchesList = () => {
+		try {
+			getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
 			const { pagingInfo, entity } = taskListResp || {};
@@ -276,7 +283,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				let data = `empId=${userDetail.employeeId}`;
 				dispatch(getKrListing(data));
 			}
-			getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
+			getRecentSearchesList();
 		}
 		resetTabDetails(false);
 		setTabSelected(newValue);
@@ -420,9 +427,19 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
 					if (entity) {
-						const data = { ...globalTaskRequest };
+						// const data = { ...globalTaskRequest };
 						//dispatch(getAllGlobalTask(data, false));
+						let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+						tasksCopy = tasksCopy.map((taskVal: any) => {
+							if (taskVal.taskId === entity.taskId) {
+								taskVal = entity;
+							}
+							return taskVal;
+						});
+
+						setAllTaskList([...tasksCopy]);
 					}
+					getRecentSearchesList();
 				} else {
 					const responseAPI = response?.data?.messageList || {};
 					const keys = Object.keys(responseAPI);
@@ -438,7 +455,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const updatedSelectedTaskItem = (task: any, keyName: string, keyName2?: string, keyName3?: string) => {
+	const updatedSelectedTaskItem = (
+		task: any,
+		keyName: string,
+		keyName2?: string,
+		keyName3?: string,
+		keyName4?: string
+	) => {
 		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		tasksCopy.forEach((taskVal: any) => {
 			if (taskVal.taskId === task.taskId) {
@@ -454,6 +477,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				}
 				if (keyName3) {
 					taskVal[keyName3] = task[keyName3];
+				}
+				if (keyName4) {
+					taskVal[keyName4] = task[keyName4];
 				}
 			}
 		});
@@ -534,7 +560,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				priority: getPriorityName(t, taskType || Enums.ONE),
 				priorityId: taskType || Enums.ONE,
 			};
-			updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
+			// updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
@@ -547,16 +573,17 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				dueDate: value,
 				dueDateText: value ? getGlobalTaskListDueDate(new Date(value)) : '',
 				overDueText: '',
+				isOverDue: false,
 			};
-			updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText');
+			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '' };
-		updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText');
+		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
+		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
@@ -710,6 +737,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								globalTaskRequest={globalTaskRequest}
 								defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 								renderTaskListDetails={renderTaskListDetails}
+								getRecentSearchesList={getRecentSearchesList}
 							/>
 						</div>
 						{allTaskList &&
@@ -803,6 +831,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								globalTaskRequest={globalTaskRequest}
 								defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: false }}
 								renderTaskListDetails={renderTaskListDetails}
+								getRecentSearchesList={getRecentSearchesList}
 							/>
 						</div>
 						{allTaskList &&
