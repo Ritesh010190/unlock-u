@@ -18,6 +18,7 @@ import {
 	getPriorityName,
 	checkUnSavePopUpVisible,
 	getGlobalTaskListDueDate,
+	checkIsInitialListCall,
 } from '../../../../config/utils';
 import { AddText } from '../AddText';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
@@ -34,6 +35,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import moment from 'moment';
 import { TaskList } from '../../../GlobalTask/TaskList';
 import LinearLoader from '../../../Common/Loader';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
@@ -1048,56 +1050,73 @@ export const Tasks: React.FC<any> = (props) => {
 						/>
 					</div>
 				)}
-
-				<TaskList
-					loader={loader}
-					setLoader={setLoader}
-					tabSelected={tabSelectedVal}
-					globalTaskRequest={globalTaskRequest}
-					setGlobalTaskRequest={setGlobalTaskRequest}
-					setPageIndex={setPageIndex}
-					setTabSelected={setTabSelectedVal}
-					filterDetails={filterDetails}
-					allTaskList={allTaskList}
-					completedTaskCount={completedTaskCount}
-					toDoTaskCount={toDoTaskCount}
-					handleFilterCompletedOnly={handleFilterCompletedOnly}
-					handleGroupByFilterClick={handleGroupByFilterClick}
-					handleSortingFilterClick={handleSortingFilterClick}
-					showLoadMore={showLoadMore}
-					pageIndexVal={pageIndexVal}
-					fetchGlobalTask={fetchGlobalTask}
-					handleTaskNameClick={handleTaskNameClick}
-					handleTaskChange={handleTaskChange}
-					handleTaskOnEnterEdit={handleTaskOnEnterEdit}
-					handleEditTaskClose={handleEditTaskClose}
-					handleTaskUpdate={handleTaskUpdate}
-					setIsLaunchFormEdited={setIsLaunchFormEdited}
-					handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-					handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-					handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-					onSelectedUserOnEdit={onSelectedUserOnEdit}
-					handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-					handleKRLinkOnEdit={handleKRLinkOnEdit}
-					handleRemoveKROnEdit={handleRemoveKROnEdit}
-					handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
-					handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
-					taskGroupByList={taskGroupByList}
-					handleCollapseTask={handleCollapseTask}
-					openGroupByTask={openGroupByTask}
-					defaultRecentUserList={defaultRecentUserList}
-					searchTextArray={searchTextArray}
-					setSearchTextArray={setSearchTextArray}
-					minDateValue={minDateValue}
-					maxDateValue={maxDateValue}
-					setIsDateRangeChanged={setIsDateRangeChanged}
-					selectedFilterDateRange={selectedFilterDateRange}
-					setSelectedFilterDateRange={setSelectedFilterDateRange}
-					resetCalendarDate={resetCalendarDate}
-					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-					callingFrom={'KrTask'}
-					handleSearchText={handleSearchText}
-				/>
+				{allTaskList &&
+				allTaskList.length === Enums.ZERO &&
+				checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+							<Typography>{t('noTaskFoundSubTitle')}</Typography>
+							<AnimatedIcon
+								className='no-task-image'
+								width='323px'
+								type='image/svg+xml'
+								alt={t('noTaskHead')}
+								imagePath={NotesImg}
+							/>
+						</Box>
+					</Box>
+				) : (
+					<TaskList
+						loader={loader}
+						setLoader={setLoader}
+						tabSelected={tabSelectedVal}
+						globalTaskRequest={globalTaskRequest}
+						setGlobalTaskRequest={setGlobalTaskRequest}
+						setPageIndex={setPageIndex}
+						setTabSelected={setTabSelectedVal}
+						filterDetails={filterDetails}
+						allTaskList={allTaskList}
+						completedTaskCount={completedTaskCount}
+						toDoTaskCount={toDoTaskCount}
+						handleFilterCompletedOnly={handleFilterCompletedOnly}
+						handleGroupByFilterClick={handleGroupByFilterClick}
+						handleSortingFilterClick={handleSortingFilterClick}
+						showLoadMore={showLoadMore}
+						pageIndexVal={pageIndexVal}
+						fetchGlobalTask={fetchGlobalTask}
+						handleTaskNameClick={handleTaskNameClick}
+						handleTaskChange={handleTaskChange}
+						handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+						handleEditTaskClose={handleEditTaskClose}
+						handleTaskUpdate={handleTaskUpdate}
+						setIsLaunchFormEdited={setIsLaunchFormEdited}
+						handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+						handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+						handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+						onSelectedUserOnEdit={onSelectedUserOnEdit}
+						handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+						handleKRLinkOnEdit={handleKRLinkOnEdit}
+						handleRemoveKROnEdit={handleRemoveKROnEdit}
+						handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+						handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+						taskGroupByList={taskGroupByList}
+						handleCollapseTask={handleCollapseTask}
+						openGroupByTask={openGroupByTask}
+						defaultRecentUserList={defaultRecentUserList}
+						searchTextArray={searchTextArray}
+						setSearchTextArray={setSearchTextArray}
+						minDateValue={minDateValue}
+						maxDateValue={maxDateValue}
+						setIsDateRangeChanged={setIsDateRangeChanged}
+						selectedFilterDateRange={selectedFilterDateRange}
+						setSelectedFilterDateRange={setSelectedFilterDateRange}
+						resetCalendarDate={resetCalendarDate}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+						callingFrom={'KrTask'}
+						handleSearchText={handleSearchText}
+					/>
+				)}
 			</Box>
 			{/* OLD CODE */}
 			{/* <Box className='cfr-tab-inner-head'>
