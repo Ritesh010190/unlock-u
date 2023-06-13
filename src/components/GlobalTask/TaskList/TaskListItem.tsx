@@ -131,7 +131,7 @@ export const TaskListItem: FC<any> = (props) => {
 							</Box>
 						) : (
 							<Box className='task-after-edit'>
-								<Typography>
+								{/* <Typography>
 									{task?.assignedBy?.employeeId && task?.assignedTo?.employeeId ? (
 										task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
 											<Tooltip
@@ -148,7 +148,8 @@ export const TaskListItem: FC<any> = (props) => {
 									) : (
 										<></>
 									)}
-								</Typography>
+								</Typography> */}
+								<Typography>{task?.taskName || ''}</Typography>
 							</Box>
 						)}
 					</Box>
@@ -221,7 +222,49 @@ export const TaskListItem: FC<any> = (props) => {
 				<Box className='user-avatar-group'>
 					{task?.assignedBy?.employeeId && task?.assignedTo?.employeeId ? (
 						<Box className='task-aligned-users'>
-							{task?.assignedBy?.employeeId ? (
+							{task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
+								<Box className='task-assigned-by'>
+									<Tooltip
+										arrow
+										title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName} delegated the task to ${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}
+									>
+										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
+											<Avatar
+												src={task?.assignedBy?.imagePath}
+												className={task?.assignedBy?.isActive ? '' : 'disable-user'}
+											/>
+										) : task?.assignedBy?.firstName ? (
+											<Avatar className={task?.assignedBy?.isActive ? '' : 'disable-user'}>
+												{getUserName(task?.assignedBy)}
+											</Avatar>
+										) : (
+											<></>
+										)}
+									</Tooltip>
+
+									<Box className='align-arrow'>
+										<AlignNewArrow />
+									</Box>
+								</Box>
+							) : (
+								<Box className='task-assigned-by'>
+									<Tooltip arrow title={`Delegated to me`}>
+										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
+											<Avatar
+												src={task?.assignedBy?.imagePath}
+												className={task?.assignedBy?.isActive ? '' : 'disable-user'}
+											/>
+										) : task?.assignedBy?.firstName ? (
+											<Avatar className={task?.assignedBy?.isActive ? '' : 'disable-user'}>
+												{getUserName(task?.assignedBy)}
+											</Avatar>
+										) : (
+											<></>
+										)}
+									</Tooltip>
+								</Box>
+							)}
+							{/* {task?.assignedBy?.employeeId ? (
 								<Box className='task-assigned-by'>
 									<Tooltip arrow title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`}>
 										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
@@ -255,7 +298,7 @@ export const TaskListItem: FC<any> = (props) => {
 								</Box>
 							) : (
 								<></>
-							)}
+							)} */}
 							{task?.assignedTo?.employeeId && task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
 								<>
 									<Box className='task-assigned-to'>
