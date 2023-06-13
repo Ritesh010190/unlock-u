@@ -61,6 +61,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		defaultRecentUserList,
 		searchTextArray,
 		setSearchTextArray,
+		handleSearchText,
 		minDateValue,
 		maxDateValue,
 		setIsDateRangeChanged,
@@ -69,6 +70,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		resetCalendarDate,
 		setIsCreateLinkPopupOpen,
 		callingFrom,
+		highlightRedirectedTask,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -379,7 +381,11 @@ export const TaskList: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					<TaskSearch searchTextArray={searchTextArray} setSearchTextArray={setSearchTextArray} />
+					<TaskSearch
+						searchTextArray={searchTextArray}
+						setSearchTextArray={setSearchTextArray}
+						handleSearchText={handleSearchText}
+					/>
 				</Box>
 			</Box>
 
@@ -410,6 +416,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					callingFrom={callingFrom}
 					globalTaskRequest={globalTaskRequest}
+					highlightRedirectedTask={highlightRedirectedTask}
 				/>
 			) : (
 				<>
@@ -442,6 +449,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						callingFrom={callingFrom}
 						globalTaskRequest={globalTaskRequest}
+						highlightRedirectedTask={highlightRedirectedTask}
 					/>
 				</>
 			)}
