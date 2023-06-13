@@ -271,7 +271,7 @@
 				height: 14px;
 				margin-right: 5px;
 				path {
-					fill: $color-white;
+					fill: $color-white !important;
 				}
 			}
 			&.high-priority {
