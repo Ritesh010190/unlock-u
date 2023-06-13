@@ -608,7 +608,7 @@ export const Tasks: React.FC<any> = (props) => {
 			taskType: Enums.ONE,
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			goalTypeId: type || Enums.ZERO,
-			dueDate: task?.dueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
+			dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
@@ -641,6 +641,7 @@ export const Tasks: React.FC<any> = (props) => {
 				setAllTaskList([...tasksCopy]);
 			}
 			getRecentSearchesList();
+			setLoader(false);
 		} else {
 			const responseAPI = updateTaskResponse.data.messageList;
 			const keys = Object.keys(responseAPI);
