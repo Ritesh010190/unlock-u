@@ -6,6 +6,7 @@ import {
 	GLOBAL_TASK_SOURCE_PENDING,
 	GLOBAL_TASK_SOURCE_SUCCESS,
 	GLOBAL_TASK_SOURCE_FAILED,
+	GLOBAL_TASK_NOTIFICATION_REDIRECTION,
 } from './actionTypes';
 import {
 	getAllGlobalTaskAPI,
@@ -127,3 +128,8 @@ export const getRecentAssignee = (payload) => {
 		return getRecentAssigneeAPI(payload);
 	};
 };
+
+export const globalTaskNotificationRedirection = (payload) => ({
+	type: GLOBAL_TASK_NOTIFICATION_REDIRECTION,
+	payload,
+});

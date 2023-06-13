@@ -56,6 +56,8 @@ import {
 } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
+import { GLOBAL_Task } from '../../config/app-url';
+import { getAllGlobalTaskDirect, globalTaskNotificationRedirection } from '../../action/globalTask';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -984,6 +986,47 @@ export default function Notification(props) {
 				dispatch(currentDashboardTabForSO(true));
 				history.push(HOME);
 				props.updateRoute(HOME);
+			} else if (item.url && item.url.includes('task/')) {
+				const itemArray = item.url && item.url.split('/');
+				const globalTaskId = itemArray[1] ? itemArray[1].trim() : 0;
+				if (globalTaskId) {
+					const defaultTaskListRequest = {
+						isMyTask: true,
+						isCompleted: false,
+						pageSize: Enums.FIVE,
+						pageIndex: Enums.ONE,
+						order: '',
+						sortingText: '',
+						finder: [],
+						taskFilter: {
+							dueDate: [],
+							taskType: [],
+							priority: [],
+						},
+						startDate: null,
+						endDate: null,
+						taskGroupById: Enums.ZERO,
+						taskGroupByType: Enums.ZERO,
+						moduleId: Enums.FOUR,
+						taskId: parseInt(globalTaskId),
+					};
+					const taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+					if (taskListResp && taskListResp?.data?.status === Enums.STATUS_SUCCESS) {
+						const { entity } = taskListResp?.data || {};
+						const { taskListings } = entity || {};
+						if (taskListings && taskListings?.length) {
+							const taskName = taskListings[0]?.taskName || '';
+							if (taskName) {
+								handleNotificationClose();
+								dispatch(
+									globalTaskNotificationRedirection({ isRedirected: true, taskName, taskId: parseInt(globalTaskId) })
+								);
+								history.push(GLOBAL_Task);
+								props.updateRoute(GLOBAL_Task);
+							}
+						}
+					}
+				}
 			}
 		} catch (err) {}
 	};
