@@ -365,6 +365,7 @@ export const Tasks: React.FC<any> = (props) => {
 		moduleId: Enums.ONE,
 		employeeId: Enums.ZERO,
 		moduleItemKeyId: Enums.ZERO,
+		krSourceId: Enums.ZERO,
 	};
 	const staticFilterObj = {
 		isCompleted: false,
@@ -537,6 +538,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
+				krSourceId: okr?.source || Enums.ZERO,
 				employeeId: props?.okr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -548,6 +550,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
+				krSourceId: kr?.source || Enums.ZERO,
 				employeeId: props?.kr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()

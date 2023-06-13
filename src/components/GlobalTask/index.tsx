@@ -22,6 +22,7 @@ import {
 	deleteGlobalTask,
 	getAllGlobalTask,
 	getRecentAssignee,
+	globalTaskNotificationRedirection,
 	updateGlobalTask,
 } from '../../action/globalTask';
 import { Enums } from '../../config/enums';
@@ -36,7 +37,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
-	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
+	const { globalTaskListResponse, globalTaskListStatus, isRedirectedFromNotification } = useSelector(
+		(state: any) => state.globalTaskReducer
+	);
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
@@ -100,6 +103,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	const [highlightRedirectedTask, setHighlightRedirectedTask] = useState<any>(0);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -117,19 +121,19 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedFilterDateRange]);
-	useEffect(() => {
-		setLoader(true);
-		setPageIndex(1);
-		const data = {
-			...globalTaskRequest,
-			pageIndex: 1,
-			isMyTask: getMyTaskDetails(),
-			finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
-		};
-		setGlobalTaskRequest(data);
-		dispatch(getAllGlobalTask(data, false));
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [searchTextArray]);
+	// useEffect(() => {
+	// 	setLoader(true);
+	// 	setPageIndex(1);
+	// 	const data = {
+	// 		...globalTaskRequest,
+	// 		pageIndex: 1,
+	// 		isMyTask: getMyTaskDetails(),
+	// 		finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
+	// 	};
+	// 	setGlobalTaskRequest(data);
+	// 	dispatch(getAllGlobalTask(data, false));
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [searchTextArray]);
 	useEffect(() => {
 		if (globalTaskListStatus) {
 			renderTaskListDetails(globalTaskListResponse, null);
@@ -137,6 +141,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus, globalTaskListResponse]);
+	useEffect(() => {
+		const { isRedirected, taskName, taskId } = isRedirectedFromNotification;
+		if (isRedirected && taskName) {
+			setSearchTextArray(taskName);
+			setHighlightRedirectedTask(taskId);
+			handleSearchText(taskName);
+			dispatch(globalTaskNotificationRedirection({ isRedirected: false, taskName: '', taskId: 0 }));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isRedirectedFromNotification]);
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
 		return () => {
@@ -203,6 +217,18 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleSearchText = (searchText = '') => {
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			pageIndex: 1,
+			isMyTask: getMyTaskDetails(),
+			finder: searchText && searchText?.trim() !== '' ? [searchText] : [],
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+	};
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
 			const { pagingInfo, entity } = taskListResp || {};
@@ -242,6 +268,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					setAllTaskList([...updatedTaskListings]);
 				}
 			}
+			if (highlightRedirectedTask) {
+				const selectedTaskId = `global_task_list_item_index_${highlightRedirectedTask}`;
+				moveScrollToBox(selectedTaskId);
+				setTimeout(() => {
+					setHighlightRedirectedTask(0);
+				}, 10000);
+			}
 		} else {
 			setCompletedTaskCount(Enums.ZERO);
 			setToDoTaskCount(Enums.ZERO);
@@ -251,6 +284,12 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 	const resetCalendarDate = (isDirect: boolean) => {
 		if (isDirect) {
 			setSelectedFilterDateRange(null);
@@ -796,6 +835,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}
+								handleSearchText={handleSearchText}
 								minDateValue={minDateValue}
 								maxDateValue={maxDateValue}
 								setIsDateRangeChanged={setIsDateRangeChanged}
@@ -804,6 +844,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								resetCalendarDate={resetCalendarDate}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={'GlobalTask'}
+								highlightRedirectedTask={highlightRedirectedTask}
 							/>
 						)}
 					</>
@@ -890,6 +931,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}
+								handleSearchText={handleSearchText}
 								minDateValue={minDateValue}
 								maxDateValue={maxDateValue}
 								setIsDateRangeChanged={setIsDateRangeChanged}
@@ -898,6 +940,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								resetCalendarDate={resetCalendarDate}
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={'GlobalTask'}
+								highlightRedirectedTask={highlightRedirectedTask}
 							/>
 						)}
 					</>
