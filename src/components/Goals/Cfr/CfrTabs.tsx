@@ -133,7 +133,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 							{t('notesLabel')}
 						</Badge>
 
-						<span className='count-text'>({notesCount})</span>
+						{/* <span className='count-text'>({notesCount})</span> */}
 					</>
 				}
 				value={3}
