@@ -31,6 +31,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		globalTaskRequest,
 		defaultTaskListRequest,
 		renderTaskListDetails,
+		getRecentSearchesList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -121,6 +122,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					}
 					setLoader(false);
 				}
+				getRecentSearchesList && getRecentSearchesList();
 			} else {
 				const responseAPI = response?.data?.messageList || {};
 				const keys = Object.keys(responseAPI);
