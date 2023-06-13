@@ -1403,7 +1403,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									}
 									currentUser={currentUser}
 									contributorDetailsType={true}
-									isOnHoverVisible={!currentUser && !props.teamsOkr}
+									isOnHoverVisible={true}
 									viewType='okrList'
 									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 									virtualAlignmentList={virtualAlignmentList}
