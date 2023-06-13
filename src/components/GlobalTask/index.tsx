@@ -235,6 +235,12 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					setAllTaskList([...updatedTaskListings]);
 				}
 			}
+		} else {
+			setCompletedTaskCount(Enums.ZERO);
+			setToDoTaskCount(Enums.ZERO);
+			setShowLoadMore(false);
+			setTaskGroupByList([]);
+			setAllTaskList([]);
 		}
 	};
 
@@ -381,6 +387,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			taskGroupById: taskGroupById,
 		});
 		if (taskGroupById !== openGroupByTask?.taskGroupById) {
+			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
 			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
@@ -539,16 +546,17 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				...task,
 				dueDate: value,
 				dueDateText: value ? getGlobalTaskListDueDate(new Date(value)) : '',
+				overDueText: '',
 			};
-			updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText');
+			updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText');
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		const requestPayload = { ...task, dueDate: '', dueDateText: '' };
-		updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText');
+		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '' };
+		updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
