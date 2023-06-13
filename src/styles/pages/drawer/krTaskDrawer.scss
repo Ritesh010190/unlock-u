@@ -1,5 +1,18 @@
 @import '../../../styles/sass-utils/variables';
 .kr-task-drawer {
+	&.kr-task-drawer-people {
+		.task-list-area {
+			.task-list-head {
+				margin-top: 0px;
+			}
+		}
+	}
+	.welcome-content {
+		margin-top: 40px;
+		object {
+			width: 230px;
+		}
+	}
 	.create-task-block {
 		background: none;
 		padding: 0 60px;
@@ -46,6 +59,23 @@
 			border-radius: 0px;
 			padding-left: 60px;
 			padding-right: 60px;
+		}
+		.task-list-panel {
+			&:after {
+				background: $color-border-tile;
+			}
+			.task-list-panel-left {
+				.task-name-box {
+					.task-checkbox {
+						&:hover {
+							background: transparent !important;
+						}
+					}
+				}
+			}
+		}
+		.task-list-panel-head {
+			padding-left: 8px;
 		}
 	}
 }

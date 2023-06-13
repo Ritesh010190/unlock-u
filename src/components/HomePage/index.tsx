@@ -94,9 +94,13 @@ const Home: React.FC<any> = (props: any) => {
 				const { taskListings, toDoCount } = entity || {};
 				setGlobalTaskData(taskListings || []);
 				setToDoTaskCount(toDoCount || 0);
+			} else {
+				setGlobalTaskData([]);
+				setToDoTaskCount(0);
 			}
 			setGlobalTaskLoading(false);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus]);
 
 	const getCheckinDetails = async () => {
@@ -233,6 +237,7 @@ const Home: React.FC<any> = (props: any) => {
 			taskGroupByType: Enums.ZERO,
 			moduleId: Enums.FOUR,
 		};
+		setGlobalTaskData([]);
 		setGlobalTaskLoading(true);
 		dispatch(getAllGlobalTask(data, true));
 	};

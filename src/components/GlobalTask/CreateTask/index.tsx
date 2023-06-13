@@ -31,6 +31,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		globalTaskRequest,
 		defaultTaskListRequest,
 		renderTaskListDetails,
+		getRecentSearchesList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -41,6 +42,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
 
 	const [completeByDate, setCompleteBy] = useState<any>(null);
+	const [dueDateErrorMessage, setDueDateErrorMessage] = useState<any>({ isError: false, errMsg: '' });
 
 	const handleTaskNameChange = (e: any) => {
 		try {
@@ -59,21 +61,33 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
+			// if (callingFrom === 'KrTask' && !formDetails?.taskDueDate) {
+			// 	enqueueSnackbar('Please select due date', {
+			// 		variant: 'error',
+			// 		autoHideDuration: 3000,
+			// 	});
+			// 	// setDueDateErrorMessage({ isError: true, errMsg: 'Please select due date' });
+			// } else {
 			setLoader(true);
 			const isEdit = false;
+			setDueDateErrorMessage({ isError: false, errMsg: '' });
 			let requestPayload: any = {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
-				dueDate: formDetails?.taskDueDate ? formatOneOnOneRequestDate(formDetails?.taskDueDate) : null,
+				dueDate: formDetails?.taskDueDate
+					? formatOneOnOneRequestDate(formDetails?.taskDueDate)
+					: callingFrom === 'KrTask' && props?.dueDate
+					? formatOneOnOneRequestDate(props?.dueDate)
+					: null,
 				priority: formDetails?.priority || Enums.ONE,
-
+				assignedTo: formDetails?.assignedTo || Enums.ZERO,
 				goalTypeId: callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
 				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
 				taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
 			};
-			if (callingFrom === 'GlobalTask') {
-				requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
-			}
+			// if (callingFrom === 'GlobalTask') {
+			// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
+			// }
 
 			let response: any = null;
 			if (isEdit) {
@@ -108,6 +122,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					}
 					setLoader(false);
 				}
+				getRecentSearchesList && getRecentSearchesList();
 			} else {
 				const responseAPI = response?.data?.messageList || {};
 				const keys = Object.keys(responseAPI);
@@ -118,6 +133,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				});
 				return false;
 			}
+			// }
 		} catch (error) {
 			console.error(error);
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -225,6 +241,8 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 							callingFrom={callingFrom}
 							isKRandDueDateRemove={false}
+							dueDateErrorMessage={dueDateErrorMessage}
+							setDueDateErrorMessage={setDueDateErrorMessage}
 						/>
 					) : null}
 					{formDetails?.taskName ? (
