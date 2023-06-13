@@ -844,7 +844,12 @@ export const LaunchTemplate = (props: any) => {
 				</Box>
 				<Box className='launch-template-row'>
 					<Box className='user-head'>
-						<Tabs className='okr-tab-button' value={select1on1Tab} onChange={handleTabChange} aria-label='User Tabs'>
+						<Tabs
+							className='okr-tab-button okr-tab-white-button'
+							value={select1on1Tab}
+							onChange={handleTabChange}
+							aria-label='User Tabs'
+						>
 							<Tab
 								label={
 									<>
@@ -861,7 +866,7 @@ export const LaunchTemplate = (props: any) => {
 												)}
 											</Box>
 											<Box className='user-info-details'>
-												<Typography variant='h4'>
+												<Typography variant='h6'>
 													{userDetail?.firstName || ''} {userDetail?.lastName || ''}
 												</Typography>
 											</Box>
@@ -888,7 +893,7 @@ export const LaunchTemplate = (props: any) => {
 												)}
 											</Box>
 											<Box className='user-info-details'>
-												<Typography variant='h4'>
+												<Typography variant='h6'>
 													{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
 												</Typography>
 											</Box>

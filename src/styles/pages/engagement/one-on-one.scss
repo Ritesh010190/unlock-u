@@ -316,31 +316,28 @@
 		.user-head {
 			@include flex;
 			@include align-items(flex-start);
-			.user-col {
-				width: 50%;
-				padding: 0px 20px 10px;
-				&.other-col {
-					.no-cal-icon {
-						button {
-							.MuiButton-label {
-								color: rgba($color-primary1, 0.5) !important;
-								.icon {
-									opacity: 0;
-								}
-							}
-						}
-					}
-				}
-			}
+			// .user-col {
+			// 	width: 50%;
+			// 	padding: 0px 20px 10px;
+			// 	&.other-col {
+			// 		.no-cal-icon {
+			// 			button {
+			// 				.MuiButton-label {
+			// 					color: rgba($color-primary1, 0.5) !important;
+			// 					.icon {
+			// 						opacity: 0;
+			// 					}
+			// 				}
+			// 			}
+			// 		}
+			// 	}
+			// }
 			.owner-chip {
-				background: rgba($color-white, 0.5);
+				background: $color-bg-tag;
 				@include border-radius(100px);
-				color: $color-secondary1 !important;
+				color: $color-primary2 !important;
 				text-transform: uppercase;
-				margin: 0 10px 0 5px;
-			}
-			.MuiTypography-h6 {
-				margin-left: 10px;
+				margin: 0 0px 0 5px;
 			}
 		}
 		.user-content {
