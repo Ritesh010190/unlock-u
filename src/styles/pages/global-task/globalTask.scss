@@ -479,6 +479,9 @@
 			display: none;
 		}
 	}
+	&.highlight-task {
+		background-color: $color-okr-highlighter !important;
+	}
 }
 .load-more-area {
 	.btn-small-text {

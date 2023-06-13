@@ -35,6 +35,7 @@ export const TaskListItem: FC<any> = (props) => {
 		defaultRecentUserList,
 		setIsCreateLinkPopupOpen,
 		callingFrom,
+		highlightRedirectedTask = false,
 		index,
 		task,
 	} = props;
@@ -86,7 +87,11 @@ export const TaskListItem: FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='task-list-panel' key={`global_task_list_item_index_${index + 1}`}>
+		<Box
+			className={`task-list-panel ${highlightRedirectedTask === task?.taskId ? 'highlight-task' : ''}`}
+			key={`global_task_list_item_index_${index + 1}`}
+			id={`global_task_list_item_index_${task?.taskId}`}
+		>
 			<Box className='task-list-panel-left'>
 				<Box className='task-name-box textfield-wrap'>
 					<Checkbox
