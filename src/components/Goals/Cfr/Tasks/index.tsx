@@ -970,7 +970,7 @@ export const Tasks: React.FC<any> = (props) => {
 					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
-			<Box className='kr-task-drawer' id={'kr-task-drawer'}>
+			<Box className={`kr-task-drawer ${currentUser?.employeeId ? 'kr-task-drawer-people' : ''}`} id={'kr-task-drawer'}>
 				{currentUser?.employeeId ? (
 					<></>
 				) : (
