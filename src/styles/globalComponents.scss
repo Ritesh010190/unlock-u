@@ -1532,6 +1532,9 @@
 		.expanded-agenda-box {
 			width: 100%;
 			padding: 27px 20px 10px;
+			ul {
+				display: block;
+			}
 		}
 	}
 }

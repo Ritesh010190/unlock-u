@@ -20,6 +20,7 @@ import { CreateTask } from '../../GlobalTask/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
 import { getKrListing } from '../../../action/myGoal';
+import { RightArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -60,7 +61,7 @@ export const LaunchTemplate = (props: any) => {
 	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObj);
 	const [taskNameError, setTaskNameError] = useState<any>(staticErrorObj);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
-	const [collapse, setCollapse] = useState<boolean>(true);
+	const [collapse, setCollapse] = useState<boolean>(false);
 	const [collapsePrivate, setCollapsePrivate] = useState<boolean>(false);
 	const [taskListHeight, setTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
 	const [otherTaskListHeight, setOtherTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
@@ -504,6 +505,7 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setSelect1on1Tab(newValue);
+		setCollapsePrivate(false);
 	};
 	function a11yProps(index: number) {
 		return {
@@ -733,7 +735,7 @@ export const LaunchTemplate = (props: any) => {
 						}}
 					/>
 				</Box>
-				<Box className='launch-template-row '>
+				<Box className='launch-template-row first-row'>
 					<Box className='meeting-link-row helperText-bottom'>
 						<TextField
 							className='launch-meeting-link'
@@ -802,9 +804,9 @@ export const LaunchTemplate = (props: any) => {
 					{openLaunchForm?.details?.isReciver ? (
 						<>
 							<OKRButton
-								className='btn-toggle'
+								className={`btn-toggle ${collapse ? 'btn-collapsed' : ''}`}
 								text={t('agendaLabel')}
-								icon={collapse ? <DashIcon /> : <AddIconSvg />}
+								icon={<RightArrowIcon />}
 								handleClick={() => handleToggle('AgendaToggle')}
 							/>
 							<Collapse in={collapse} className='toggle-wrap-field'>
@@ -820,9 +822,9 @@ export const LaunchTemplate = (props: any) => {
 					) : (
 						<>
 							<OKRButton
-								className='btn-toggle'
+								className={`btn-toggle ${collapse ? 'btn-collapsed' : ''}`}
 								text={t('agendaLabel')}
-								icon={collapse ? <DashIcon /> : <AddIconSvg />}
+								icon={<RightArrowIcon />}
 								handleClick={() => handleToggle('AgendaToggle')}
 							/>
 							<Collapse in={collapse} className='toggle-wrap-field editor-five-line'>
@@ -908,7 +910,7 @@ export const LaunchTemplate = (props: any) => {
 					<Box className='user-tab-wrapper user-content'>
 						{select1on1Tab === 0 && (
 							<Box className='user-tab-content '>
-								<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`} id={'my_task_list'}>
+								<Box className={`user-content-row one-on-one-task task-left-col`} id={'my_task_list'}>
 									<Typography variant='h4'>{t('tasksLabel')}</Typography>
 									<CreateTask
 										loader={loader}
@@ -975,11 +977,11 @@ export const LaunchTemplate = (props: any) => {
 											placeHolderText={t('writeNotes')}
 										/>
 									</Box>
-									<Box className={` ${collapsePrivate ? 'open-private-notes' : 'collapsed-private-notes'}`}>
+									<Box className={`collapsed-private-notes ${collapsePrivate ? 'open-private-notes' : ''}`}>
 										<OKRButton
-											className='btn-toggle'
+											className={`btn-toggle ${collapsePrivate ? 'btn-collapsed' : ''}`}
 											text={t('privateNotes')}
-											icon={collapsePrivate ? <DashIcon /> : <AddIconSvg />}
+											icon={<RightArrowIcon />}
 											handleClick={() => handleToggle('PrivateNoteToggle')}
 										/>
 										<Collapse in={collapsePrivate} className='toggle-wrap-field editor-fifteen-line'>
@@ -1002,7 +1004,7 @@ export const LaunchTemplate = (props: any) => {
 						)}
 						{select1on1Tab === 1 && (
 							<Box className='user-tab-content other-col'>
-								<Box className='user-content-row one-on-one-task task-row-scroll'>
+								<Box className='user-content-row one-on-one-task '>
 									<Typography variant='h4'>{t('tasksLabel')}</Typography>
 									<OneOnOneTaskList
 										openLaunchForm={openLaunchForm}
@@ -1027,7 +1029,12 @@ export const LaunchTemplate = (props: any) => {
 									</Box>
 								) : (
 									<Box className='user-content-row one-on-one-task'>
-										<Typography variant='h4'>Notes</Typography>
+										<Box className='not-found-screen'>
+											<Typography variant='h4'>{t('noNotesMainHead')}</Typography>
+											<Typography variant='h5'>{t('noNotesDes')}</Typography>
+											<Box className='blank-bg'></Box>
+										</Box>
+										{/* <Typography variant='h4'>Notes</Typography>
 										<Box className='count-head'>
 											<Box className='count-head-no-task'>
 												<Box className='no-task-img'>
@@ -1044,7 +1051,7 @@ export const LaunchTemplate = (props: any) => {
 													<Typography variant='h6'>{t('noNotesDes')}</Typography>
 												</Box>
 											</Box>
-										</Box>
+										</Box> */}
 									</Box>
 								)}
 							</Box>
