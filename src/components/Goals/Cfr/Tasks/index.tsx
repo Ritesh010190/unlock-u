@@ -459,20 +459,20 @@ export const Tasks: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus, globalTaskListResponse]);
-	useEffect(() => {
-		setLoader(true);
-		setPageIndex(1);
-		const data = {
-			...globalTaskRequest,
-			pageIndex: 1,
-			isMyTask: getMyTaskDetails(),
-			finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
-		};
-		setGlobalTaskRequest(data);
-		getAllTask(data);
-		// dispatch(getAllGlobalTask(data, false));
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [searchTextArray]);
+	// useEffect(() => {
+	// 	setLoader(true);
+	// 	setPageIndex(1);
+	// 	const data = {
+	// 		...globalTaskRequest,
+	// 		pageIndex: 1,
+	// 		isMyTask: getMyTaskDetails(),
+	// 		finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
+	// 	};
+	// 	setGlobalTaskRequest(data);
+	// 	getAllTask(data);
+	// 	// dispatch(getAllGlobalTask(data, false));
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [searchTextArray]);
 	useEffect(() => {
 		document.addEventListener('click', handleCheckUnSaveData, true);
 		return () => {
@@ -983,6 +983,18 @@ export const Tasks: React.FC<any> = (props) => {
 			// dispatch(getAllGlobalTask(data, false));
 		}
 	};
+	const handleSearchText = (searchText = '') => {
+		setLoader(true);
+		setPageIndex(1);
+		const data = {
+			...globalTaskRequest,
+			pageIndex: 1,
+			isMyTask: getMyTaskDetails(),
+			finder: searchText && searchText?.trim() !== '' ? [searchText] : [],
+		};
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+	};
 
 	return (
 		<>
@@ -1084,6 +1096,7 @@ export const Tasks: React.FC<any> = (props) => {
 					resetCalendarDate={resetCalendarDate}
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					callingFrom={'KrTask'}
+					handleSearchText={handleSearchText}
 				/>
 			</Box>
 			{/* OLD CODE */}
