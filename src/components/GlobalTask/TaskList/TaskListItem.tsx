@@ -148,7 +148,7 @@ export const TaskListItem: FC<any> = (props) => {
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={callingFrom}
 								isKRandDueDateRemove={
-									callingFrom === 'GlobalTask' || callingFrom === 'KrTask'
+									callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'KrTask'
 										? task?.taskTypeId === Enums.ONE || task?.taskTypeId === Enums.TWO
 											? true
 											: false

@@ -376,7 +376,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					{/* ) : (
 						<></>
 					)} */}
-					{callingFrom === 'GlobalTask' ? (
+					{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
 						<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 					) : (
 						<></>
