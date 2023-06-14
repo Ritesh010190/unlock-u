@@ -7,7 +7,12 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElement
 import { AvatarGroup } from '@material-ui/lab';
 import { TickIcon, UserAvtarIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
-import { formatOneOnOneRequestDate, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	convertTaskDetailsForQuickLinks,
+	formatOneOnOneRequestDate,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { AlignNewArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { TaskQuickLinks } from '../TaskQuickLinks';
@@ -48,43 +53,6 @@ export const TaskListItem: FC<any> = (props) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 60);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
-
-	const convertTaskDetailsForQuickLinks = (task: any, userFlag: boolean) => {
-		const defaultFormDetails = {
-			taskName: task?.taskName || '',
-			priority: task?.priorityId || Enums.ONE,
-			taskDueDate: task?.dueDate ? new Date(task?.dueDate) : null,
-			assignedTo: userFlag
-				? task?.assignedTo && task?.assignedTo?.employeeId
-					? task?.assignedTo?.employeeId
-					: Enums.ZERO
-				: Enums.ZERO,
-			userDetails: userFlag ? task?.assignedTo || null : null,
-			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
-			goalId:
-				task?.goalLinkDetails?.isActive === false
-					? Enums.ZERO
-					: task?.goalTypeId === Enums.ZERO
-					? Enums.ZERO
-					: task?.goalId || Enums.ZERO,
-			linkedKRDetails: task?.goalLinkDetails
-				? {
-						...task?.goalLinkDetails,
-				  }
-				: null,
-			createdOn: task?.createdOn || null,
-			completeDate: task?.completeDate || null,
-			taskType: task?.taskType || '',
-			taskTypeId: task?.taskTypeId || 0,
-			requestLinkDetails: task?.requestLinkDetails || null,
-			dueDateText: task?.dueDateText || '',
-			isOverDue: task?.isOverDue || false,
-			overDueText: task?.overDueText || '',
-			isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
-		};
-
-		return defaultFormDetails;
-	};
 
 	return (
 		<Box
@@ -264,41 +232,6 @@ export const TaskListItem: FC<any> = (props) => {
 									</Tooltip>
 								</Box>
 							)}
-							{/* {task?.assignedBy?.employeeId ? (
-								<Box className='task-assigned-by'>
-									<Tooltip arrow title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`}>
-										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
-											<Avatar
-												src={task?.assignedBy?.imagePath}
-												className={task?.assignedBy?.isActive ? '' : 'disable-user'}
-											/>
-										) : task?.assignedBy?.firstName ? (
-											<Avatar className={task?.assignedBy?.isActive ? '' : 'disable-user'}>
-												{getUserName(task?.assignedBy)}
-											</Avatar>
-										) : (
-											<></>
-										)}
-									</Tooltip>
-									{task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
-										<Tooltip
-											title={`Delegated by ${
-												task?.assignedBy?.employeeId === userDetail?.employeeId ? 'you' : task?.assignedBy?.firstName
-											}`}
-											arrow
-											placement='bottom-start'
-										>
-											<span className='align-arrow'>
-												<AlignNewArrow />
-											</span>
-										</Tooltip>
-									) : (
-										<></>
-									)}
-								</Box>
-							) : (
-								<></>
-							)} */}
 							{task?.assignedTo?.employeeId && task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
 								<>
 									<Box className='task-assigned-to'>

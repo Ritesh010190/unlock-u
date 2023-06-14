@@ -20,12 +20,13 @@ import { Enums } from '../../../config/enums';
 import { CrossIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { AlignNewArrow, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { completedOneOneOneTask, getAllMomDetails } from '../../../action/oneOnOneRequest';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+	convertTaskDetailsForQuickLinks,
 	copyTextToClipboard,
 	formatOneOnOneRequestDate,
 	getMonthDateYear,
@@ -34,6 +35,8 @@ import {
 } from '../../../config/utils';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { useSnackbar } from 'notistack';
+import { TaskDelegatePopper } from '../../GlobalTask/TaskDelegatePopper';
+import { getRecentAssignee } from '../../../action/globalTask';
 
 export const MomDrawer = (props: any) => {
 	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
@@ -265,32 +268,46 @@ export const MomDrawer = (props: any) => {
 			requestedFromEmployee,
 			requestedFromNotes,
 			requestedFromTasks,
+			taskListings,
 		} = record || {};
 		let myDetails = requestedFromEmployee;
 		let myNotes = requestedFromNotes;
-		let myTasks = requestedFromTasks;
+		let myTasks = []; // requestedFromTasks;
 		let otherDetails = requestedToEmployee;
 		let otherNotes = requestedToNotes;
-		let otherTasks = requestedToTasks;
+		let otherTasks = []; // requestedToTasks;
 		if (userDetail?.employeeId === requestedTo) {
 			myDetails = requestedToEmployee;
 			myNotes = requestedToNotes;
-			myTasks = requestedToTasks;
+			myTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedTo?.employeeId === requestedTo)
+					: []; // requestedToTasks;
 		} else {
 			myDetails = requestedFromEmployee;
 			myNotes = requestedFromNotes;
-			myTasks = requestedFromTasks;
+			myTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedTo?.employeeId !== requestedTo)
+					: []; // requestedFromTasks;
 		}
 		if (userDetail?.employeeId !== requestedTo) {
 			otherDetails = requestedToEmployee;
 			otherNotes = requestedToNotes;
-			otherTasks = requestedToTasks;
+			otherTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedBy?.employeeId === requestedTo)
+					: []; // requestedToTasks;
 		} else {
 			otherDetails = requestedFromEmployee;
 			otherNotes = requestedFromNotes;
-			otherTasks = requestedFromTasks;
+			otherTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedBy?.employeeId !== requestedTo)
+					: []; // requestedFromTasks;
 		}
-
+		// console.log('myTasks ===>', myTasks);
+		// console.log('otherTasks ===>', otherTasks);
 		myNotes &&
 			myNotes.length &&
 			myNotes.forEach((item: any) => {
@@ -404,7 +421,7 @@ export const MomDrawer = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='col-2 task-assigned-user'>
-												<Tooltip arrow title={item?.employeeName || ''}>
+												{/* <Tooltip arrow title={item?.employeeName || ''}>
 													{Boolean(item?.imagePath) ? (
 														<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
 													) : (
@@ -412,7 +429,57 @@ export const MomDrawer = (props: any) => {
 															{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}
 														</Avatar>
 													)}
-												</Tooltip>
+												</Tooltip> */}
+												<Box className='user-avatar-group'>
+													{item?.assignedBy?.employeeId && item?.assignedTo?.employeeId ? (
+														<Box className='task-aligned-users'>
+															{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+																<Box className='task-assigned-by'>
+																	<Tooltip
+																		arrow
+																		title={`${item?.assignedBy?.firstName} ${item?.assignedBy?.lastName} delegated the task to ${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}
+																	>
+																		{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																			<Avatar
+																				src={item?.assignedBy?.imagePath}
+																				className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																			/>
+																		) : item?.assignedBy?.firstName ? (
+																			<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																				{getUserName(item?.assignedBy)}
+																			</Avatar>
+																		) : (
+																			<></>
+																		)}
+																	</Tooltip>
+
+																	<Box className='align-arrow'>
+																		<AlignNewArrow />
+																	</Box>
+																</Box>
+															) : (
+																<Box className='task-assigned-by'>
+																	<Tooltip arrow title={`Delegated to me`}>
+																		{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																			<Avatar
+																				src={item?.assignedBy?.imagePath}
+																				className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																			/>
+																		) : item?.assignedBy?.firstName ? (
+																			<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																				{getUserName(item?.assignedBy)}
+																			</Avatar>
+																		) : (
+																			<></>
+																		)}
+																	</Tooltip>
+																</Box>
+															)}
+														</Box>
+													) : (
+														<></>
+													)}
+												</Box>
 											</Box>
 											<Box className='col-3 task-copy'>
 												<Tooltip
@@ -575,13 +642,63 @@ export const MomDrawer = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='col-2 task-assigned-user'>
-										<Tooltip arrow title={item?.employeeName || ''}>
+										{/* <Tooltip arrow title={item?.employeeName || ''}>
 											{Boolean(item?.imagePath) ? (
 												<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
 											) : (
 												<Avatar>{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}</Avatar>
 											)}
-										</Tooltip>
+										</Tooltip> */}
+										<Box className='user-avatar-group'>
+											{item?.assignedBy?.employeeId && item?.assignedTo?.employeeId ? (
+												<Box className='task-aligned-users'>
+													{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+														<Box className='task-assigned-by'>
+															<Tooltip
+																arrow
+																title={`${item?.assignedBy?.firstName} ${item?.assignedBy?.lastName} delegated the task to ${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}
+															>
+																{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																	<Avatar
+																		src={item?.assignedBy?.imagePath}
+																		className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																	/>
+																) : item?.assignedBy?.firstName ? (
+																	<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																		{getUserName(item?.assignedBy)}
+																	</Avatar>
+																) : (
+																	<></>
+																)}
+															</Tooltip>
+
+															<Box className='align-arrow'>
+																<AlignNewArrow />
+															</Box>
+														</Box>
+													) : (
+														<Box className='task-assigned-by'>
+															<Tooltip arrow title={`Delegated to me`}>
+																{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																	<Avatar
+																		src={item?.assignedBy?.imagePath}
+																		className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																	/>
+																) : item?.assignedBy?.firstName ? (
+																	<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																		{getUserName(item?.assignedBy)}
+																	</Avatar>
+																) : (
+																	<></>
+																)}
+															</Tooltip>
+														</Box>
+													)}
+												</Box>
+											) : (
+												<></>
+											)}
+										</Box>
 									</Box>
 									<Box className='col-3 task-copy'>
 										<Tooltip
