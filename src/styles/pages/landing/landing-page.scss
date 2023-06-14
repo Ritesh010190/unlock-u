@@ -759,6 +759,7 @@
 			@include align-items(center);
 			@include justify-content(center);
 			height: 88%;
+			min-height: 202px;
 		}
 	}
 	.no-todo-task {
