@@ -36,6 +36,7 @@ import moment from 'moment';
 import { TaskList } from '../../../GlobalTask/TaskList';
 import LinearLoader from '../../../Common/Loader';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { updateTask } from '../../../../action/myGoal';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
@@ -616,8 +617,8 @@ export const Tasks: React.FC<any> = (props) => {
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
 		setLoader(true);
-		let updateTaskResponse = await props.updateTask(data);
-		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+		let updateTaskResponse: any = await dispatch(updateTask(data));
+		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
 			// showApiMsgs(t('taskUpdate'), 'success');
 			// getAllTask(globalTaskRequest);
 			// let updateTask = tasksCopy.map((item: any) => {
