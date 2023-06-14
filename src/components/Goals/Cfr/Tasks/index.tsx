@@ -618,7 +618,7 @@ export const Tasks: React.FC<any> = (props) => {
 		};
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
-		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
 			// showApiMsgs(t('taskUpdate'), 'success');
 			// getAllTask(globalTaskRequest);
 			// let updateTask = tasksCopy.map((item: any) => {
