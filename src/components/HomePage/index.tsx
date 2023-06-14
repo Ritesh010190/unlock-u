@@ -334,15 +334,6 @@ const Home: React.FC<any> = (props: any) => {
 							<Box className='landing-progress-section white-box'>
 								<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
 							</Box>
-							{/* <Box className='col-right landing-task-section'>
-								<TaskWidget
-									{...props}
-									globalTaskData={globalTaskData}
-									globalTaskLoading={globalTaskLoading}
-									toDoTaskCount={toDoTaskCount}
-									handleCompleteTask={handleCompleteTask}
-								/>
-							</Box> */}
 						</Box>
 						<Box className='landing-page-box landing-page-row'>
 							<Box className='landing-page-middle-left'>
@@ -509,13 +500,10 @@ const Home: React.FC<any> = (props: any) => {
 									<Box className='loading-center-type1'>{t('loading')}</Box>
 								)}
 							</Box>
-							{/* <Box className='landing-page-middle-right col-right'>
-									
-								</Box> */}
 						</Box>
 					</Box>
 					<Box className='landing-page-col-right'>
-						<Box className='col-right landing-task-section'>
+						<Box className='landing-task-section'>
 							<TaskWidget
 								{...props}
 								globalTaskData={globalTaskData}
