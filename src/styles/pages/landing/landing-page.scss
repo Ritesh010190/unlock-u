@@ -42,6 +42,7 @@
 		@include flex;
 		@include flex-item(1);
 		padding-bottom: 5px !important;
+		width: 100%;
 		.my-progress-left {
 			@include flex;
 			width: 50%;
@@ -155,6 +156,17 @@
 		// margin-left: 10px;
 	}
 }
+.landing-page-col-layout {
+	@include flex;
+	.landing-page-col-left {
+		width: calc(70% - 10px);
+		margin-right: 10px;
+	}
+	.landing-page-col-right {
+		width: 30%;
+	}
+}
+
 .landing-page-row {
 	margin-bottom: 10px;
 	@include flex;
@@ -190,6 +202,9 @@
 	}
 	.box-rectangle-info {
 		padding: 15px;
+	}
+	.landing-page-middle-left {
+		width: 100%;
 	}
 }
 
@@ -728,7 +743,7 @@
 		}
 	}
 	.task-widget-list {
-		max-height: 202px;
+		max-height: 173px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		&.no-task {
@@ -776,6 +791,7 @@
 	left: 0;
 	width: 100%;
 	z-index: 9;
+	padding: 15px !important;
 }
 .praise-wall-widget-content {
 	max-height: 420px;
