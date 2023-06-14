@@ -122,6 +122,10 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 														<Typography component='span' className='myself-txt' variant='body2'>
 															{t('mySelfLabel')}
 														</Typography>
+													) : record?.isContributor ? (
+														<Typography component='span' className='myself-txt' variant='body2'>
+															{t('contributorLabel')}
+														</Typography>
 													) : (
 														<></>
 													)}
