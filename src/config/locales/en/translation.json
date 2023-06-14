@@ -1607,5 +1607,6 @@
 	"addPerspective":"Add Dimension",
 	"priorityLabel":"Priority",
 	"noTaskFoundTitle":"No tasks found",
-	"noTaskFoundSubTitle":"Create or delegate tasks to peers and direct reports for improved productivity"
+	"noTaskFoundSubTitle":"Create or delegate tasks to peers and direct reports for improved productivity",
+	"contributorLabel":"Contributor"
 }
