@@ -384,6 +384,12 @@
 .to-do-courses {
 	position: relative;
 	//width: 30%;
+	&.white-box {
+		padding: 15px 8px;
+	}
+	> .MuiTypography-h6 {
+		padding: 0 7px;
+	}
 	.view-all-courses-btn {
 		width: calc(100% + 1.4px);
 		margin: 0px;
@@ -413,6 +419,7 @@
 			left: 0px;
 			top: 0px;
 			@include custom-scrollbar;
+			padding: 0 7px;
 			li {
 				margin-bottom: 7px;
 			}
@@ -651,9 +658,10 @@
 .dashboard-task-widget {
 	height: 100%;
 	position: relative;
-	padding-left: 8px !important;
-	padding-right: 8px !important;
 	//padding-bottom: 50px !important;
+	&.white-box {
+		padding: 15px 8px;
+	}
 	.dashboard-widget-head {
 		padding-left: 7px;
 		padding-right: 7px;
@@ -743,7 +751,7 @@
 		}
 	}
 	.task-widget-list {
-		max-height: 173px;
+		max-height: 202px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		&.no-task {
@@ -791,13 +799,21 @@
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	padding: 15px !important;
+	&.white-box {
+		padding: 15px 8px !important;
+	}
+	.dashboard-widget-head {
+		padding-left: 7px;
+		padding-right: 7px;
+	}
 }
 .praise-wall-widget-content {
 	max-height: 420px;
 	overflow-y: auto;
 	@include custom-scrollbar;
 	min-height: 200px;
+	padding-left: 7px;
+	padding-right: 7px;
 	.recog-posts-list-area {
 		margin-top: 15px;
 		margin-bottom: 15px;
@@ -929,6 +945,7 @@
 						padding-top: 15px;
 						border-top: 1.4px solid $color-hover;
 						margin-left: -40px;
+						width: calc(100% + 50px);
 						.recog-post-actions-left {
 							@include flex;
 							button {
