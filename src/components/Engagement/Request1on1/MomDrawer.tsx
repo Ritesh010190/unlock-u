@@ -904,7 +904,7 @@ export const MomDrawer = (props: any) => {
 															<Box className='bounce3'></Box>
 														</Box>
 													) : (
-														t('viewMoreTasks')
+														t('Load more')
 													)
 												}
 											/>
