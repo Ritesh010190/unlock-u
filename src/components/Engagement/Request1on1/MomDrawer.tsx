@@ -37,6 +37,7 @@ import noRecordImg from '../../../images/no-found-notes.svg';
 import { useSnackbar } from 'notistack';
 import { TaskDelegatePopper } from '../../GlobalTask/TaskDelegatePopper';
 import { getRecentAssignee } from '../../../action/globalTask';
+import { MomDrawerQuickLinks } from './MomDrawerQuickLinks';
 
 export const MomDrawer = (props: any) => {
 	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
@@ -355,17 +356,21 @@ export const MomDrawer = (props: any) => {
 						<Box className='participants-notes-section'>
 							{publicNotes ? (
 								<Box className='participants-user-notes'>
+									<Box className='user-notes-head'>
+										<Typography variant='h6'>{t('notesLabel')}</Typography>
+									</Box>
 									<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 								</Box>
 							) : (
 								<></>
 							)}
 							{privateNotes ? (
-								<Box className='participants-private-head'>
-									<Typography variant='h6'>Private Notes</Typography>
+								<Box className='participants-private-notes-wrap'>
+									<Box className='user-notes-head'>
+										<Typography variant='h6'>{t('privateNotes')}</Typography>
 
-									<Box className='user-copy-btn'>
-										{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
+										<Box className='user-copy-btn'>
+											{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
 										{t('copiedText')}
 									</Typography>
 									<OKRButton
@@ -377,12 +382,11 @@ export const MomDrawer = (props: any) => {
 										//text={t('copyClipboard')}
 										icon={<ContentCopyIcon />}
 									/> */}
+										</Box>
 									</Box>
-								</Box>
-							) : null}
-							{privateNotes ? (
-								<Box className='participants-private-notes'>
-									<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+									<Box className='participants-private-notes'>
+										<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+									</Box>
 								</Box>
 							) : (
 								<></>
@@ -413,12 +417,7 @@ export const MomDrawer = (props: any) => {
 														{item?.taskName || ''}
 													</Typography>
 												</Box>
-												<Box className='task-due-date'>
-													<Typography variant='h6'>
-														<DueDateIcon />
-														{getMonthDateYear(item?.dueDate)}
-													</Typography>
-												</Box>
+												<MomDrawerQuickLinks {...props} item={item} />
 											</Box>
 											<Box className='col-2 task-assigned-user'>
 												{/* <Tooltip arrow title={item?.employeeName || ''}>
@@ -570,6 +569,9 @@ export const MomDrawer = (props: any) => {
 				<Box className='participants-notes-section'>
 					{publicNotes ? (
 						<Box className='participants-user-notes'>
+							<Box className='user-notes-head'>
+								<Typography variant='h6'>{t('notesLabel')}</Typography>
+							</Box>
 							<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 						</Box>
 					) : (
@@ -634,12 +636,7 @@ export const MomDrawer = (props: any) => {
 												{item?.taskName || ''}
 											</Typography>
 										</Box>
-										<Box className='task-due-date'>
-											<Typography variant='h6'>
-												<DueDateIcon />
-												{getMonthDateYear(item?.dueDate)}
-											</Typography>
-										</Box>
+										<MomDrawerQuickLinks {...props} item={item} />
 									</Box>
 									<Box className='col-2 task-assigned-user'>
 										{/* <Tooltip arrow title={item?.employeeName || ''}>

@@ -1226,28 +1226,41 @@
 						margin: 0 10px 0 5px;
 					}
 				}
-				.participants-private-head {
+				.participants-private-notes-wrap {
+					background: $color-okr-highlighter;
+					padding: 20px;
+					margin-top: 30px;
+					@include border-radius(6px);
+				}
+				.user-notes-head {
 					@include flex;
 					@include justify-content(space-between);
-					padding: 30px 0 10px;
+					padding: 0px 0 12px;
 				}
 				.participants-user-notes,
 				.participants-private-notes {
-					max-height: 107px;
-					overflow: auto;
-					@include custom-scrollbar;
+					// max-height: 107px;
+					// overflow: auto;
+					// @include custom-scrollbar;
 				}
 				.participants-task-section {
 					padding-top: 30px;
+					.participants-task-list {
+						margin-left: -10px;
+					}
 					.task-count-head {
 						padding-bottom: 6px;
+						.MuiTypography-h6 {
+							text-transform: uppercase;
+						}
 					}
 					.task-row {
-						padding: 15px 0;
+						padding: 15px 10px 15px 0;
 						@include flex;
 						position: relative;
+						@include border-radius(6px);
 						&:hover {
-							background: $color-hover;
+							background: $color-bg-teamstag;
 						}
 						&:last-child {
 							&::after {
@@ -1256,7 +1269,7 @@
 						}
 						&::after {
 							content: '';
-							background: #cee3ff;
+							background: $color-border-tile;
 							width: calc(100% - 35px);
 							height: 1px;
 							position: absolute;
@@ -1264,23 +1277,28 @@
 							left: 35px;
 						}
 						.col-1 {
-							width: calc(100% - 96px);
-							padding-right: 55px;
+							width: calc(100% - 135px);
+							padding-right: 30px;
 						}
 						.col-2 {
-							width: 62px;
+							width: 110px;
 							padding-right: 32px;
 						}
 						.col-3 {
-							width: 34px;
-							padding-right: 10px;
+							width: 25px;
+							//padding-right: 10px;
 						}
 						.task-title {
 							@include flex;
 							@include align-items(flex-start);
+							padding-left: 36px;
+							position: relative;
+
 							.MuiCheckbox-root {
-								padding-top: 4px;
-								padding-bottom: 0;
+								position: absolute;
+								left: 10px;
+								top: 3px;
+								padding: 0;
 							}
 							.MuiTypography-subtitle1 {
 								padding-top: 0px;
@@ -1294,6 +1312,39 @@
 								}
 								&:hover {
 									background-color: initial !important;
+								}
+							}
+						}
+						.quick-links-btn {
+							margin-top: 14px;
+							padding-left: 35px;
+							min-height: 0px;
+							.created-btn {
+								&.btn-link-type1 {
+									color: $color-secondary1;
+									cursor: default;
+									svg {
+										path {
+											fill: $color-secondary1;
+										}
+									}
+									.alert-due-on {
+										svg {
+											path {
+												fill: $color-white;
+											}
+										}
+									}
+								}
+							}
+							.priority-links {
+								.blue-btn {
+									cursor: default;
+								}
+							}
+							.kr-linking-name {
+								h6 {
+									max-width: calc(165px - 20px);
 								}
 							}
 						}
@@ -1316,6 +1367,58 @@
 						.task-copy {
 							.MuiFormControlLabel-root {
 								margin: 0px;
+							}
+						}
+						.task-assigned-user {
+							.user-avatar-group {
+								.task-aligned-users {
+									@include flex;
+									@include align-items(center);
+									.MuiAvatar-root {
+										width: 40px;
+										height: 40px;
+										margin-left: 5px;
+									}
+									.task-assigned-by {
+										position: relative;
+										.align-arrow {
+											position: absolute;
+											right: -7px;
+											bottom: 0;
+											margin: 0 5px;
+											width: 14px;
+											height: 14px;
+											@include border-radius(100%);
+											background: $color-border-tile;
+											@include flex;
+											@include align-items(center);
+											@include justify-content(center);
+											@include transform(rotate(180deg));
+											svg {
+												width: 10px;
+												height: 10px;
+												path {
+													fill: $color-secondary1;
+												}
+											}
+										}
+									}
+									.task-assigned-to {
+										.MuiAvatar-root {
+											width: 30px;
+											height: 30px;
+										}
+										.blue-btn {
+											width: 16px;
+											height: 16px;
+											margin-left: 5px;
+											svg {
+												width: 16px;
+												height: 16px;
+											}
+										}
+									}
+								}
 							}
 						}
 					}
