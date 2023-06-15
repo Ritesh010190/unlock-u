@@ -283,6 +283,7 @@
 /* Weekly Checkins Questions Answers */
 .ques-ans-area {
 	padding-right: 30px;
+	padding-bottom: 20px;
 	min-height: 300px;
 	.ques-ans-head {
 		@include flex;
@@ -318,7 +319,7 @@
 	}
 	.ques-ans-list {
 		// padding: 1.25em 0 1em 2.625em;
-		padding: 1.25em 0 1em 0;
+		padding: 1.25em 0 0 0;
 		.ques-head {
 			margin-bottom: 13px;
 		}
@@ -710,15 +711,27 @@
 					}
 				}
 			}
+			&:last-child {
+				margin-bottom: 0px;
+				@include border-radius(6px 6px 0 0);
+			}
 		}
 	}
 	.ques-ans-list-bottom {
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
-		padding-left: 2.625em;
+		padding: 0 30px 30px;
+		background: $color-bg-form;
+		@include border-radius(0 0 6px 6px);
 		.ques-ans-notes {
 			max-width: 450px;
+			.short-des-text {
+				font-size: $font-size-h6;
+				font-weight: $font-weight-regular;
+				font-style: normal;
+				color: rgba($color-primary2, 0.5);
+			}
 			// p {
 			// 	font-size: $font-size-h5;
 			// 	font-style: italic;

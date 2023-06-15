@@ -421,10 +421,12 @@ export const QuesAns: React.FC<any> = (props) => {
 				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
-							{/* <Typography
+							<Typography
 								className='short-des-text'
-								dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
-							></Typography> */}
+								// dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
+							>
+								{t('checkinsNotesText')}
+							</Typography>
 						</Box>
 						<Box className='ques-and-action'>
 							<OKRButton
