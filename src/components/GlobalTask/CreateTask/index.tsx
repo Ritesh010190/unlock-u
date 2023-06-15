@@ -32,6 +32,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		defaultTaskListRequest,
 		renderTaskListDetails,
 		getRecentSearchesList,
+		handleSaveCallBack,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -88,52 +89,56 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			// if (callingFrom === 'GlobalTask') {
 			// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
 			// }
-
-			let response: any = null;
-			if (isEdit) {
-				response = await dispatch(updateGlobalTask(requestPayload));
+			if (callingFrom === 'OneOnOneTask') {
+				handleSaveCallBack && handleSaveCallBack(requestPayload);
+				resetTabDetails(false);
+				setLoader(false);
 			} else {
-				response = await dispatch(createGlobalTask(requestPayload));
-			}
-			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-				const { entity } = response?.data || {};
-
-				if (callingFrom === 'KrTask') {
-					setLoader(false);
-					resetTabDetails(false);
-					props.getAllTaskCallBack(globalTaskRequest || null);
+				let response: any = null;
+				if (isEdit) {
+					response = await dispatch(updateGlobalTask(requestPayload));
 				} else {
-					if (entity) {
-						let taskListResp: any = null;
-						if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
-							resetTabDetails(true);
-							taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
-						}
-						if (taskListResp && taskListResp?.data) {
-							renderTaskListDetails(taskListResp?.data, entity);
-						} else {
-							resetTabDetails(false);
-							if (allTaskList && allTaskList.length) {
-								setAllTaskList([entity, ...allTaskList]);
+					response = await dispatch(createGlobalTask(requestPayload));
+				}
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data || {};
+
+					if (callingFrom === 'KrTask') {
+						setLoader(false);
+						resetTabDetails(false);
+						props.getAllTaskCallBack(globalTaskRequest || null);
+					} else {
+						if (entity) {
+							let taskListResp: any = null;
+							if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
+								resetTabDetails(true);
+								taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+							}
+							if (taskListResp && taskListResp?.data) {
+								renderTaskListDetails(taskListResp?.data, entity);
 							} else {
-								setAllTaskList([entity]);
+								resetTabDetails(false);
+								if (allTaskList && allTaskList.length) {
+									setAllTaskList([entity, ...allTaskList]);
+								} else {
+									setAllTaskList([entity]);
+								}
 							}
 						}
+						setLoader(false);
 					}
-					setLoader(false);
+					getRecentSearchesList && getRecentSearchesList();
+				} else {
+					const responseAPI = response?.data?.messageList || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					enqueueSnackbar(messages, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					return false;
 				}
-				getRecentSearchesList && getRecentSearchesList();
-			} else {
-				const responseAPI = response?.data?.messageList || {};
-				const keys = Object.keys(responseAPI);
-				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-				enqueueSnackbar(messages, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
-				return false;
 			}
-			// }
 		} catch (error) {
 			console.error(error);
 			enqueueSnackbar(t('someErrorOccurred'), {
