@@ -1237,11 +1237,12 @@
 					@include justify-content(space-between);
 					padding: 0px 0 12px;
 				}
-				.participants-user-notes,
-				.participants-private-notes {
-					// max-height: 107px;
-					// overflow: auto;
-					// @include custom-scrollbar;
+				.participants-user-notes {
+					.user-notes-head {
+						.MuiTypography-h6 {
+							text-transform: uppercase;
+						}
+					}
 				}
 				.participants-task-section {
 					padding-top: 30px;
