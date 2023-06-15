@@ -1013,7 +1013,6 @@ export default function Notification(props) {
 					};
 					const taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
 					if (taskListResp && taskListResp?.data?.status === Enums.STATUS_SUCCESS) {
-						debugger;
 						const { entity } = taskListResp?.data || {};
 						const { taskListings } = entity || {};
 						if (taskListings && taskListings?.length) {
@@ -1039,7 +1038,7 @@ export default function Notification(props) {
 								globalTaskNotificationRedirection({
 									isRedirected: true,
 									taskName: '',
-									taskId: parseInt(globalTaskId),
+									taskId: Enums.ZERO,
 									tabId: parseInt(globalTaskTabId) || Enums.ONE,
 								})
 							);
