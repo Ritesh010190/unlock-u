@@ -175,6 +175,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 								hideEmailId={true}
 								updatePage={updateCustomPage}
 								notFoundTextType1={true}
+								defaultFocusSetTime={true}
 							/>
 							{customStyle ? (
 								<></>
