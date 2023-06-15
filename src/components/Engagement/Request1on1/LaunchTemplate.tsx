@@ -1101,6 +1101,11 @@ export const LaunchTemplate = (props: any) => {
 	// ======================================================================
 	// ======================================================================
 	// ======================================================================
+	const handleSaveCallBack = (createRequest: any) => {
+		let requestPayload = { ...createRequest };
+		requestPayload = { ...requestPayload, goalTypeId: Enums.THREE, taskType: Enums.THREE };
+		console.log('handleSaveCallBack ===> ', requestPayload);
+	};
 
 	return (
 		<>
@@ -1331,11 +1336,12 @@ export const LaunchTemplate = (props: any) => {
 										minDateValue={minDateValue}
 										maxDateValue={maxDateValue}
 										setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-										callingFrom={'GlobalTask'}
+										callingFrom={'OneOnOneTask'}
 										globalTaskRequest={globalTaskRequest}
 										defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 										renderTaskListDetails={renderTaskListDetails}
 										getRecentSearchesList={getRecentSearchesList}
+										handleSaveCallBack={handleSaveCallBack}
 									/>
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
