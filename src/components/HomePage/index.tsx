@@ -237,7 +237,6 @@ const Home: React.FC<any> = (props: any) => {
 			taskGroupByType: Enums.ZERO,
 			moduleId: Enums.FOUR,
 		};
-		setGlobalTaskData([]);
 		setGlobalTaskLoading(true);
 		dispatch(getAllGlobalTask(data, true));
 	};

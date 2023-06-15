@@ -992,7 +992,7 @@ export default function Notification(props) {
 				const globalTaskTabId = itemArray[2] ? itemArray[2].trim() : 0;
 				if (globalTaskId && parseInt(globalTaskId)) {
 					const defaultTaskListRequest = {
-						isMyTask: true,
+						isMyTask: parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.TWO ? false : true,
 						isCompleted: false,
 						pageSize: Enums.FIVE,
 						pageIndex: Enums.ONE,
@@ -1031,6 +1031,19 @@ export default function Notification(props) {
 								history.push(GLOBAL_Task);
 								props.updateRoute(GLOBAL_Task);
 							}
+						} else {
+							setLocalStorageItem('taskRedirected', true);
+							handleNotificationClose();
+							dispatch(
+								globalTaskNotificationRedirection({
+									isRedirected: true,
+									taskName: '',
+									taskId: Enums.ZERO,
+									tabId: parseInt(globalTaskTabId) || Enums.ONE,
+								})
+							);
+							history.push(GLOBAL_Task);
+							props.updateRoute(GLOBAL_Task);
 						}
 					}
 				} else {
