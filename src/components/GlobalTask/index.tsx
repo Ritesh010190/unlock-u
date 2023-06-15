@@ -31,12 +31,14 @@ import { getKrListing } from '../../action/myGoal';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotesImg from '../../images/no-found-notes.svg';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
+	const taskRedirected = getLocalStorageItem('taskRedirected') || false;
 	const { globalTaskListResponse, globalTaskListStatus, isRedirectedFromNotification } = useSelector(
 		(state: any) => state.globalTaskReducer
 	);
@@ -107,7 +109,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		fetchGlobalTask(Enums.ZERO);
+		if (!taskRedirected) {
+			fetchGlobalTask(Enums.ZERO);
+		}
 		if (userDetail && userDetail?.employeeId) {
 			let data = `empId=${userDetail.employeeId}`;
 			dispatch(getKrListing(data));
@@ -121,19 +125,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedFilterDateRange]);
-	// useEffect(() => {
-	// 	setLoader(true);
-	// 	setPageIndex(1);
-	// 	const data = {
-	// 		...globalTaskRequest,
-	// 		pageIndex: 1,
-	// 		isMyTask: getMyTaskDetails(),
-	// 		finder: searchTextArray && searchTextArray?.trim() !== '' ? [searchTextArray] : [],
-	// 	};
-	// 	setGlobalTaskRequest(data);
-	// 	dispatch(getAllGlobalTask(data, false));
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [searchTextArray]);
 	useEffect(() => {
 		if (globalTaskListStatus) {
 			renderTaskListDetails(globalTaskListResponse, null);
@@ -142,12 +133,22 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus, globalTaskListResponse]);
 	useEffect(() => {
-		const { isRedirected, taskName, taskId } = isRedirectedFromNotification;
+		const { isRedirected, taskName, taskId, tabId } = isRedirectedFromNotification;
 		if (isRedirected && taskName) {
+			if (tabId === Enums.TWO) {
+				setSearchTextArray(taskName);
+				setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
+				handleTabChange({}, tabId, taskId ? taskName : '');
+			} else {
+				setSearchTextArray(taskName);
+				setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
+				// handleSearchText(taskName);
+				handleTabChange({}, Enums.ONE, taskId ? taskName : '');
+			}
+		} else if (isRedirected && tabId) {
 			setSearchTextArray(taskName);
-			setHighlightRedirectedTask(taskId);
-			handleSearchText(taskName);
-			dispatch(globalTaskNotificationRedirection({ isRedirected: false, taskName: '', taskId: 0 }));
+			setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
+			handleTabChange({}, tabId ? tabId : Enums.ONE, taskId ? taskName : '');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isRedirectedFromNotification]);
@@ -272,6 +273,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				const selectedTaskId = `global_task_list_item_index_${highlightRedirectedTask}`;
 				moveScrollToBox(selectedTaskId);
 				setTimeout(() => {
+					removeLocalStorageItem('taskRedirected');
+					dispatch(globalTaskNotificationRedirection({ isRedirected: false, taskName: '', taskId: 0, tabId: 0 }));
 					setHighlightRedirectedTask(0);
 				}, 10000);
 			}
@@ -308,13 +311,22 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setSelectedFilterDateRange(null);
 		}
 	};
-	const handleTabChange = (event: any, newValue: any) => {
+	const handleTabChange = (event: any, newValue: any, type = '') => {
 		if (newValue === Enums.ONE || newValue === Enums.TWO) {
 			window.scrollTo(0, 0);
 			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
-			const data = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false };
+			let data: any = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false };
+			if (type) {
+				data = {
+					...defaultTaskListRequest,
+					isMyTask: newValue === Enums.ONE ? true : false,
+					finder: type && type?.trim() !== '' ? [type] : [],
+				};
+			} else {
+				setSearchTextArray('');
+			}
 			setGlobalTaskRequest(data);
 			setFilterDetails(staticFilterObj);
 			dispatch(getAllGlobalTask(data, false));

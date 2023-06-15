@@ -989,9 +989,10 @@ export default function Notification(props) {
 			} else if (item.url && item.url.includes('task/')) {
 				const itemArray = item.url && item.url.split('/');
 				const globalTaskId = itemArray[1] ? itemArray[1].trim() : 0;
-				if (globalTaskId) {
+				const globalTaskTabId = itemArray[2] ? itemArray[2].trim() : 0;
+				if (globalTaskId && parseInt(globalTaskId)) {
 					const defaultTaskListRequest = {
-						isMyTask: true,
+						isMyTask: parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.TWO ? false : true,
 						isCompleted: false,
 						pageSize: Enums.FIVE,
 						pageIndex: Enums.ONE,
@@ -1017,15 +1018,47 @@ export default function Notification(props) {
 						if (taskListings && taskListings?.length) {
 							const taskName = taskListings[0]?.taskName || '';
 							if (taskName) {
+								setLocalStorageItem('taskRedirected', true);
 								handleNotificationClose();
 								dispatch(
-									globalTaskNotificationRedirection({ isRedirected: true, taskName, taskId: parseInt(globalTaskId) })
+									globalTaskNotificationRedirection({
+										isRedirected: true,
+										taskName,
+										taskId: parseInt(globalTaskId),
+										tabId: parseInt(globalTaskTabId) || Enums.ONE,
+									})
 								);
 								history.push(GLOBAL_Task);
 								props.updateRoute(GLOBAL_Task);
 							}
+						} else {
+							setLocalStorageItem('taskRedirected', true);
+							handleNotificationClose();
+							dispatch(
+								globalTaskNotificationRedirection({
+									isRedirected: true,
+									taskName: '',
+									taskId: Enums.ZERO,
+									tabId: parseInt(globalTaskTabId) || Enums.ONE,
+								})
+							);
+							history.push(GLOBAL_Task);
+							props.updateRoute(GLOBAL_Task);
 						}
 					}
+				} else {
+					setLocalStorageItem('taskRedirected', true);
+					handleNotificationClose();
+					dispatch(
+						globalTaskNotificationRedirection({
+							isRedirected: true,
+							taskName: '',
+							taskId: Enums.ZERO,
+							tabId: parseInt(globalTaskTabId) || Enums.ONE,
+						})
+					);
+					history.push(GLOBAL_Task);
+					props.updateRoute(GLOBAL_Task);
 				}
 			}
 		} catch (err) {}
