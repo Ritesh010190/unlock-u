@@ -10,7 +10,7 @@ const INITIAL_STATE = {
 	/**
 	 * New Global Task States Start Here
 	 */
-	isRedirectedFromNotification: { isRedirected: false, taskName: '', taskId: 0 },
+	isRedirectedFromNotification: { isRedirected: false, taskName: '', taskId: 0, tabId: 0 },
 };
 
 export default function globalTaskReducer(state = INITIAL_STATE, action) {
@@ -66,7 +66,7 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GLOBAL_TASK_NOTIFICATION_REDIRECTION:
 			return {
 				...state,
-				isRedirectedFromNotification: action?.payload || { isRedirected: false, taskName: '', taskId: 0 },
+				isRedirectedFromNotification: action?.payload || { isRedirected: false, taskName: '', taskId: 0, tabId: 0 },
 			};
 
 		default:
