@@ -256,7 +256,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											{props.isOldVersion ? (
 												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
-													<Typography variant='h3' className='ques-head'>
+													<Typography variant='h4' className='ques-head'>
 														{item.checkInPoints}
 													</Typography>
 													<Box className='ans-box editior-pane'>
@@ -323,7 +323,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
 													<Box className='accomplish-ques-title'>
-														<Typography variant='h3'>{item.checkInPoints}</Typography>
+														<Typography variant='h4'>{item.checkInPoints}</Typography>
 														{props.checkInResult?.isImportButtonVisible &&
 															selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
 																<OKRButton
@@ -351,7 +351,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									) : (
 										<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Typography variant='h3' className='ques-head'>
+											<Typography variant='h4' className='ques-head'>
 												{item.checkInPoints}
 											</Typography>
 											<Box className='ans-box editior-pane'>
