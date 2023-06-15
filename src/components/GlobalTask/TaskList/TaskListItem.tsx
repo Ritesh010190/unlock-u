@@ -181,7 +181,9 @@ export const TaskListItem: FC<any> = (props) => {
 								callingFrom={callingFrom}
 								isKRandDueDateRemove={
 									callingFrom === 'GlobalTask' || callingFrom === 'KrTask'
-										? task?.taskTypeId === Enums.ONE || task?.taskTypeId === Enums.TWO
+										? task?.taskTypeId === Enums.ONE ||
+										  task?.taskTypeId === Enums.TWO ||
+										  task?.taskTypeId === Enums.THREE
 											? true
 											: false
 										: false
