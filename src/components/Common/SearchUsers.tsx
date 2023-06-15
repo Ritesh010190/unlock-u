@@ -36,6 +36,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		isOwnerSearch = false,
 		hideEmailId = false,
 		notFoundTextType1 = false,
+		defaultFocusSetTime = false,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -76,7 +77,13 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (defaultFocus) {
-			ref.current.focus();
+			if (defaultFocusSetTime) {
+				setTimeout(function () {
+					ref.current.focus();
+				}, 100);
+			} else {
+				ref.current.focus();
+			}
 		}
 	}, [defaultFocus]);
 

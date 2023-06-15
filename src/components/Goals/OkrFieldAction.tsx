@@ -129,7 +129,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							id={`task-btn-${id}`}
 							icon={<TasksIcon />}
 							title={
-								t('tasksHeadLabel')
+								t('tasksLabel')
 								// (type === 1 || type === 2) &&
 								// ((type === 2 && kr && !kr?.totalTask) || (type === 1 && okr && !okr?.totalTask))
 								// 	? t('zeroTask')
@@ -147,7 +147,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						icon={<NotesIcon />}
 						title={
 							<>
-								{t('notesCountLabel')}
+								{t('notesLabel')}
 								{/* t('notesNumberText', { toalNotes: type === 2 ? kr.totalNotes : okr.totalNotes }) */}
 							</>
 						}
