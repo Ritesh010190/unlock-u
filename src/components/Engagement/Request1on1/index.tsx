@@ -174,7 +174,7 @@ export const Request1on1 = (props: any) => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isLaunchFormEdited]);
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
 
 	const getOneOnOneRefreshed = () => {
 		setLoader(true);
@@ -209,7 +209,8 @@ export const Request1on1 = (props: any) => {
 				// !ref2.current?.contains(event.target) ||
 				(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
 				checkUnSavePopUpVisible(event) &&
-				isLaunchFormEdited
+				isLaunchFormEdited &&
+				!isCreateLinkPopupOpen
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -1744,7 +1745,7 @@ export const Request1on1 = (props: any) => {
 					headerTitle={
 						<>
 							{t('Minutes of Meetings')}
-							<span className='import-okr-count'>{momHeaderTitle || ''}</span>
+							{/* <span className='import-okr-count'>{momHeaderTitle || ''}</span> */}
 						</>
 					}
 					loader={loader}
