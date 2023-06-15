@@ -40,7 +40,7 @@ import { getRecentAssignee } from '../../../action/globalTask';
 import { MomDrawerQuickLinks } from './MomDrawerQuickLinks';
 
 export const MomDrawer = (props: any) => {
-	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
+	const { loader, setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -57,39 +57,54 @@ export const MomDrawer = (props: any) => {
 	const [momDetails, setMomDetails] = useState<any>(null);
 	const [searchText, setSearchText] = useState<any>('');
 	const [expandedList, setExpandedList] = useState<any[]>([]);
+	const [pageIndexVal, setPageIndex] = useState<number>(1);
+	const [showLoadMore, setShowLoadMore] = useState(false);
 
 	useEffect(() => {
-		if (selectedDateRange) {
-			getAllMomDetailsAPICall();
-			setSearchText('');
-			setHeaderDetails(selectedDateRange);
-		}
+		getAllMomDetailsAPICall(Enums.ZERO, '');
+		setSearchText('');
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedDateRange]);
+	}, []);
 
-	const getAllMomDetailsAPICall = async (searchTextValue = '') => {
+	const getAllMomDetailsAPICall = async (pgIndex: any, searchTextValue = '') => {
 		try {
 			setLoader(true);
-			const startDate = selectedDateRange?.start?._d || new Date();
-			const endDate = selectedDateRange?.end?._d || new Date();
+			const pageIndex = pgIndex + 1;
 			const requestPayload = {
-				pageIndex: 1,
-				pageSize: Enums.MAX_USER_SIZE,
+				pageIndex: pageIndex,
+				pageSize: Enums.TEN,
 				sortingText: '',
 				order: '',
 				finder: searchTextValue ? [searchTextValue] : [],
-				startDate: formatOneOnOneRequestDate(startDate),
-				endDate: formatOneOnOneRequestDate(endDate),
+				startDate: null,
+				endDate: null,
 				oneToOneDetailId: currentMeetingDetails?.oneToOneDetailId || 0,
 				employeeId: userDetail?.employeeId || 0,
 			};
+			setPageIndex(pageIndex);
 			const resp: any = await dispatch(getAllMomDetails(requestPayload));
 			if (resp && resp?.data && resp?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = resp?.data || {};
-				const { results } = entity || {};
-				setMomDetails(results && results.length ? results : []);
+				const { results, totalPages } = entity || {};
+				const updatedTaskListings = results && results.length ? results : [];
+
+				if (totalPages > Enums.ONE && totalPages > pageIndex) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+					setMomDetails(updatedTaskListings);
+				} else {
+					if (momDetails && momDetails.length) {
+						setMomDetails([...momDetails, ...results]);
+					} else {
+						setMomDetails(updatedTaskListings);
+					}
+				}
 				setLoader(false);
 			} else {
+				setShowLoadMore(false);
 				setMomDetails([]);
 				setLoader(false);
 			}
@@ -124,13 +139,13 @@ export const MomDrawer = (props: any) => {
 	};
 	const clearSearchText = (e: any) => {
 		setSearchText('');
-		getAllMomDetailsAPICall();
+		getAllMomDetailsAPICall(Enums.ZERO, '');
 	};
 	const handleSearchTextOnEnter = (e: any) => {
 		if (e.keyCode === 13 && searchText && searchText.trim() !== '') {
-			getAllMomDetailsAPICall(searchText);
+			getAllMomDetailsAPICall(Enums.ZERO, searchText);
 		} else if (e.keyCode === 13 && searchText.trim() === '') {
-			getAllMomDetailsAPICall(searchText);
+			getAllMomDetailsAPICall(Enums.ZERO, searchText);
 		}
 	};
 	const handleTaskCompleteFromMom = async (e: any, record: any) => {
@@ -147,23 +162,14 @@ export const MomDrawer = (props: any) => {
 					momDetails &&
 						momDetails.length &&
 						momDetails.forEach((item: any) => {
-							const { requestedFromTasks, requestedToTasks } = item || {};
-							item.requestedFromTasks =
-								requestedFromTasks && requestedFromTasks.length
-									? requestedFromTasks?.map((fromTask: any) => {
+							const { taskListings } = item || {};
+							item.taskListings =
+								taskListings && taskListings.length
+									? taskListings?.map((fromTask: any) => {
 											if (fromTask?.taskId === record?.taskId) {
 												fromTask.isCompleted = checked;
 											}
 											return fromTask;
-									  })
-									: [];
-							item.requestedToTasks =
-								requestedToTasks && requestedToTasks.length
-									? requestedToTasks?.map((toTask: any) => {
-											if (toTask?.taskId === record?.taskId) {
-												toTask.isCompleted = checked;
-											}
-											return toTask;
 									  })
 									: [];
 						});
@@ -232,23 +238,14 @@ export const MomDrawer = (props: any) => {
 				momDetails &&
 					momDetails.length &&
 					momDetails.forEach((item: any) => {
-						const { requestedFromTasks, requestedToTasks } = item || {};
-						item.requestedFromTasks =
-							requestedFromTasks && requestedFromTasks.length
-								? requestedFromTasks?.map((fromTask: any) => {
+						const { taskListings } = item || {};
+						item.taskListings =
+							taskListings && taskListings.length
+								? taskListings?.map((fromTask: any) => {
 										if (fromTask?.taskId === record?.taskId) {
 											fromTask.isCopied = checked;
 										}
 										return fromTask;
-								  })
-								: [];
-						item.requestedToTasks =
-							requestedToTasks && requestedToTasks.length
-								? requestedToTasks?.map((toTask: any) => {
-										if (toTask?.taskId === record?.taskId) {
-											toTask.isCopied = checked;
-										}
-										return toTask;
 								  })
 								: [];
 					});
@@ -751,7 +748,7 @@ export const MomDrawer = (props: any) => {
 					<Box className='drawer-input-field' id={'mom_header_top'}>
 						<Box className='mom-head'>
 							<Box className='mom-head-right'>
-								<Box className='range-selector-calender'>
+								{/* <Box className='range-selector-calender'>
 									<ReactDateRangePicker
 										type={'ContributorList'}
 										selectedCycleDetails={userSelectedCycle || {}}
@@ -785,7 +782,7 @@ export const MomDrawer = (props: any) => {
 										selectedDateRange={selectedDateRange}
 										setSelectedDateRange={setSelectedDateRange}
 									/>
-								</Box>
+								</Box> */}
 								<Box className='user-search'>
 									<TextField
 										className='search-text-field'
@@ -837,7 +834,7 @@ export const MomDrawer = (props: any) => {
 							) : null}
 							{momDetails && momDetails.length ? (
 								<Box className='mom-meeting-list'>
-									<Box className='mom-meeting-head'>
+									{/* <Box className='mom-meeting-head'>
 										{isDateRangeChanged ? (
 											<Typography variant='body2' className='short-des-text'>
 												{t('momDateSelected')}
@@ -847,7 +844,7 @@ export const MomDrawer = (props: any) => {
 												{t('momLastMonths')}
 											</Typography>
 										)}
-									</Box>
+									</Box> */}
 									{/* tile repeat start */}
 									{momDetails?.map((item: any, index: number) => {
 										return (
@@ -892,6 +889,29 @@ export const MomDrawer = (props: any) => {
 										);
 									})}
 									{/* tile repeat end */}
+									{showLoadMore ? (
+										<Box className='load-more-area'>
+											<OKRButton
+												className='load-more-btn btn-small-text'
+												handleClick={() => {
+													getAllMomDetailsAPICall(pageIndexVal || Enums.ZERO, '');
+												}}
+												text={
+													loader ? (
+														<Box className='spinner'>
+															<Box className='bounce1'></Box>
+															<Box className='bounce2'></Box>
+															<Box className='bounce3'></Box>
+														</Box>
+													) : (
+														t('viewMoreTasks')
+													)
+												}
+											/>
+										</Box>
+									) : (
+										<></>
+									)}
 								</Box>
 							) : null}
 						</Box>
