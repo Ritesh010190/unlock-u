@@ -47,7 +47,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import Header from '../../../containers/Header';
 import { StrategicObjectives } from '../../StrategicObjectives';
-import { currentDashboardTabForSO } from '../../../action/common';
+import { currentDashboardTabForSO, setOkrCreationInProgress, showOnCreatePopup } from '../../../action/common';
 import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
@@ -111,6 +111,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
 	const [aiObjective, setAiObjective] = useState<any>({});
+	const { okrCreationInProgress, okrCreationPopup } = useSelector((state: any) => state.commonReducer);
 
 	const contributorObject = {
 		employeeId: 0,
@@ -2047,6 +2048,12 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [props.userImpersonated]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: { tabValue: newValue }, event: { ...event } }));
+			return false;
+		}
 		setLastProgressUpdate({});
 		removeLocalStorageItem('lastSavedGoal');
 		removeLocalStorageItem('teamId');
@@ -2183,7 +2190,19 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleSoCreateDrawerOpen = (event: any) => {
 		dispatch(openSoCreateDrawer(true));
 	};
-
+	const handleCloseCreateModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			await dispatch(setOkrCreationInProgress(false));
+			const { target } = okrCreationPopup?.event || {};
+			if (target) {
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+			}
+		}
+		dispatch(showOnCreatePopup({ open: false, type: 'tab', data: {}, event: null }));
+	}
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2552,6 +2571,15 @@ export const OkrListing: React.FC<any> = (props) => {
 					open={openGenerateKrDrawer}
 					setOpenGenerateKrDrawer={setOpenGenerateKrDrawer}
 					aiObjective={aiObjective}
+				/>
+			)}
+			
+			{okrCreationInProgress && okrCreationPopup.open && (
+				<AlertDialog
+					module={okrCreationPopup.module ? okrCreationPopup.module : 'user'}
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseCreateModal}
+					modalOpen={okrCreationPopup.open}
 				/>
 			)}
 		</Fragment>

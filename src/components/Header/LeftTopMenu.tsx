@@ -39,7 +39,7 @@ import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { currentDashboardTabForSO, currentEngageTabs } from '../../action/common';
+import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '../../action/common';
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
@@ -48,7 +48,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const { currentEngageTab, dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
+	const { currentEngageTab, dashboardCurrentTabForSO, okrCreationInProgress } = useSelector((state: any) => state.commonReducer);
 	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
@@ -58,6 +58,12 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const userDetail = getUserDetails();
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
+		if (okrCreationInProgress) {
+			e.preventDefault();
+			e.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...e } }));
+			return false;
+		}
 		if (routeToOpen === 'REPORTS') {
 			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(tabToOpen);
@@ -144,6 +150,12 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				<ListItem>
 					<OKRButton
 						handleClick={(e) => {
+							if (okrCreationInProgress) {
+								e.preventDefault();
+								e.stopPropagation();
+								dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...e } }));
+								return false;
+							}
 							dispatch(currentDashboardTabForSO(false));
 							props.currentDashboardTab(0);
 							props.updateRoute(DASHBOARD);
@@ -426,7 +438,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							icon={<LearnLinkIcon />}
 							title={t('learnLabel')}
 							tooltipPlacement={'right'}
-							handleClick={props.handleNavigateToUnlockU}
+							handleClick={(e) => {props.handleNavigateToUnlockU(e)}}
 						/>
 					</ListItem>
 				) : (
