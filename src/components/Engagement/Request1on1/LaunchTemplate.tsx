@@ -1346,9 +1346,10 @@ export const LaunchTemplate = (props: any) => {
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
-										<Box className='welcome-content'>
+										<Box className='welcome-content no-task-create'>
 											<Box textAlign='center'>
-												<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+												<Typography variant='h6'>{t('noTasksCreated')}</Typography>
+												{/* <Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
 												<Typography>{t('noTaskFoundSubTitle')}</Typography>
 												<AnimatedIcon
 													className='no-task-image'
@@ -1356,7 +1357,7 @@ export const LaunchTemplate = (props: any) => {
 													type='image/svg+xml'
 													alt={t('noTaskHead')}
 													imagePath={NotesImg}
-												/>
+												/> */}
 											</Box>
 										</Box>
 									) : (
