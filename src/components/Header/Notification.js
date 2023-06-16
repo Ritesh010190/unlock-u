@@ -1025,6 +1025,7 @@ export default function Notification(props) {
 						const { taskListings } = entity || {};
 						if (taskListings && taskListings?.length) {
 							const taskName = taskListings[0]?.taskName || '';
+							const isCompleted = taskListings[0]?.isCompleted || false;
 							if (taskName) {
 								setLocalStorageItem('taskRedirected', true);
 								handleNotificationClose();
@@ -1034,6 +1035,7 @@ export default function Notification(props) {
 										taskName,
 										taskId: parseInt(globalTaskId),
 										tabId: parseInt(globalTaskTabId) || Enums.ONE,
+										isCompleted,
 									})
 								);
 								history.push(GLOBAL_Task);
@@ -1048,6 +1050,7 @@ export default function Notification(props) {
 									taskName: '',
 									taskId: Enums.ZERO,
 									tabId: parseInt(globalTaskTabId) || Enums.ONE,
+									isCompleted: false,
 								})
 							);
 							history.push(GLOBAL_Task);
@@ -1063,6 +1066,7 @@ export default function Notification(props) {
 							taskName: '',
 							taskId: Enums.ZERO,
 							tabId: parseInt(globalTaskTabId) || Enums.ONE,
+							isCompleted: false,
 						})
 					);
 					history.push(GLOBAL_Task);
