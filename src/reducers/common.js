@@ -47,6 +47,8 @@ const INITIAL_STATE = {
 	removedKr: null,
 	newKrInOkr: null,
 	removedKrInOkr: null,
+	okrCreationInProgress: false,
+	okrCreationPopup: { open: false, type: '', data: {}, event: null },
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -213,6 +215,10 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, newKrInOkr: action.payload };
 		case actionTypes.REMOVE_AI_EDIT_KR:
 			return { ...state, removedKrInOkr: action.payload };
+		case actionTypes.OKR_CREATION_INPROGRESS:
+			return { ...state, okrCreationInProgress: action.payload };
+		case actionTypes.OKR_CREATION_POPUP:
+			return { ...state, okrCreationPopup: action.payload };
 		default:
 			return { ...state };
 	}
