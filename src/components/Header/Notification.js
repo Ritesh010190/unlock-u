@@ -53,6 +53,7 @@ import {
 	currentDashboardTabForSONotificationRedirection,
 	setNomineeDetailsForRedirection,
 	updateRoute,
+	showOnCreatePopup,
 } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
@@ -127,6 +128,7 @@ export default function Notification(props) {
 	const [requestOneOnOne, setRequestOneOnOne] = useState({});
 	const [openOneOnOneDrawer, setOpenOneOnOneDrawer] = useState(false);
 	const [oneOnOneEntity, setOneOnOneEntity] = useState({});
+	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -262,7 +264,13 @@ export default function Notification(props) {
 	};
 
 	/** open notification drawer */
-	const handleNotificationOpen = () => {
+	const handleNotificationOpen = (event) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
+			return false;
+		}
 		props.showNotification(false);
 		setNotificationData([]);
 		setValue(0);
@@ -1556,7 +1564,9 @@ export default function Notification(props) {
 				<IconButton
 					className={'notification-btn'}
 					aria-label='open notification'
-					onClick={handleNotificationOpen}
+					onClick={(e) => {
+						handleNotificationOpen(e);
+					}}
 					id='notification-btn'
 				>
 					{props.notificationHighLight ? (

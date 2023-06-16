@@ -50,7 +50,7 @@ export const Tasks: React.FC<any> = (props) => {
 		// 	postNewTask,
 		showApiMsgs,
 		// 	taskCount,
-		// 	setIsTaskEdited,
+		setIsTaskEdited,
 		// 	isTaskEdited,
 		// 	isPastCycle,
 		// 	setUnsavedCfrProps,
@@ -398,6 +398,10 @@ export const Tasks: React.FC<any> = (props) => {
 	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
 
 	useEffect(() => {
+		setIsTaskEdited(isLaunchFormEdited);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited]);
+	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
 			getAllTask(defaultTaskListRequest);
 			resetTabDetails(false);
@@ -732,6 +736,7 @@ export const Tasks: React.FC<any> = (props) => {
 		});
 
 		setAllTaskList([...tasksCopy]);
+		setIsTaskEdited(true);
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
