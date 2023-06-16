@@ -1495,7 +1495,6 @@ export const LaunchTemplate = (props: any) => {
 						{select1on1Tab === Enums.TWO && (
 							<Box className='user-tab-content other-col'>
 								<Box className='user-content-row one-on-one-task '>
-									<Typography variant='h4'>{t('tasksLabel')}</Typography>
 									{/* <OneOnOneTaskList
 										openLaunchForm={openLaunchForm}
 										formDetails={formDetails}
@@ -1505,69 +1504,84 @@ export const LaunchTemplate = (props: any) => {
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
-										<Box className='welcome-content'>
-											<Box textAlign='center'>
-												<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
-												<Typography>{t('noTaskFoundSubTitle')}</Typography>
-												<AnimatedIcon
-													className='no-task-image'
-													width='323px'
-													type='image/svg+xml'
-													alt={t('noTaskHead')}
-													imagePath={NotesImg}
-												/>
-											</Box>
+										// <Box className='welcome-content'>
+										// 	<Box textAlign='center'>
+										// 		<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+										// 		<Typography>{t('noTaskFoundSubTitle')}</Typography>
+										// 		<AnimatedIcon
+										// 			className='no-task-image'
+										// 			width='323px'
+										// 			type='image/svg+xml'
+										// 			alt={t('noTaskHead')}
+										// 			imagePath={NotesImg}
+										// 		/>
+										// 	</Box>
+
+										// </Box>
+										<Box className='not-found-screen'>
+											<Typography variant='h4'>
+												{t('noOtherUserTaskText', {
+													userName: `${openLaunchForm?.details?.firstName || ''} ${
+														openLaunchForm?.details?.lastName || ''
+													}`,
+												})}
+											</Typography>
+											<Typography variant='h5'>{t('noOtherUserTaskSubHeadText')}</Typography>
+											<Box className='blank-bg'></Box>
 										</Box>
 									) : (
-										<TaskList
-											loader={loader}
-											setLoader={setLoader}
-											tabSelected={select1on1Tab + 1}
-											globalTaskRequest={globalTaskRequest}
-											setGlobalTaskRequest={setGlobalTaskRequest}
-											setPageIndex={setPageIndex}
-											setTabSelected={setSelect1on1Tab}
-											filterDetails={filterDetails}
-											allTaskList={allTaskList}
-											completedTaskCount={completedTaskCount}
-											toDoTaskCount={toDoTaskCount}
-											handleFilterCompletedOnly={handleFilterCompletedOnly}
-											handleGroupByFilterClick={handleGroupByFilterClick}
-											handleSortingFilterClick={handleSortingFilterClick}
-											showLoadMore={showLoadMore}
-											pageIndexVal={pageIndexVal}
-											fetchGlobalTask={fetchGlobalTask}
-											handleTaskNameClick={handleTaskNameClick}
-											handleTaskChange={handleTaskChange}
-											handleTaskOnEnterEdit={handleTaskOnEnterEdit}
-											handleEditTaskClose={handleEditTaskClose}
-											handleTaskUpdate={handleTaskUpdate}
-											setIsLaunchFormEdited={setIsLaunchFormEdited}
-											handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-											handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-											handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-											onSelectedUserOnEdit={onSelectedUserOnEdit}
-											handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-											handleKRLinkOnEdit={handleKRLinkOnEdit}
-											handleRemoveKROnEdit={handleRemoveKROnEdit}
-											handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
-											handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
-											taskGroupByList={taskGroupByList}
-											handleCollapseTask={handleCollapseTask}
-											openGroupByTask={openGroupByTask}
-											defaultRecentUserList={defaultRecentUserList}
-											searchTextArray={searchTextArray}
-											setSearchTextArray={setSearchTextArray}
-											minDateValue={minDateValue}
-											maxDateValue={maxDateValue}
-											setIsDateRangeChanged={setIsDateRangeChanged}
-											selectedFilterDateRange={selectedFilterDateRange}
-											setSelectedFilterDateRange={setSelectedFilterDateRange}
-											resetCalendarDate={resetCalendarDate}
-											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-											callingFrom={'OneOnOneTask'}
-											handleSearchText={handleSearchText}
-										/>
+										<>
+											<Typography variant='h4'>{t('tasksLabel')}</Typography>
+											<TaskList
+												loader={loader}
+												setLoader={setLoader}
+												tabSelected={select1on1Tab + 1}
+												globalTaskRequest={globalTaskRequest}
+												setGlobalTaskRequest={setGlobalTaskRequest}
+												setPageIndex={setPageIndex}
+												setTabSelected={setSelect1on1Tab}
+												filterDetails={filterDetails}
+												allTaskList={allTaskList}
+												completedTaskCount={completedTaskCount}
+												toDoTaskCount={toDoTaskCount}
+												handleFilterCompletedOnly={handleFilterCompletedOnly}
+												handleGroupByFilterClick={handleGroupByFilterClick}
+												handleSortingFilterClick={handleSortingFilterClick}
+												showLoadMore={showLoadMore}
+												pageIndexVal={pageIndexVal}
+												fetchGlobalTask={fetchGlobalTask}
+												handleTaskNameClick={handleTaskNameClick}
+												handleTaskChange={handleTaskChange}
+												handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+												handleEditTaskClose={handleEditTaskClose}
+												handleTaskUpdate={handleTaskUpdate}
+												setIsLaunchFormEdited={setIsLaunchFormEdited}
+												handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+												handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+												handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+												onSelectedUserOnEdit={onSelectedUserOnEdit}
+												handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+												handleKRLinkOnEdit={handleKRLinkOnEdit}
+												handleRemoveKROnEdit={handleRemoveKROnEdit}
+												handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+												handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+												taskGroupByList={taskGroupByList}
+												handleCollapseTask={handleCollapseTask}
+												openGroupByTask={openGroupByTask}
+												defaultRecentUserList={defaultRecentUserList}
+												searchTextArray={searchTextArray}
+												setSearchTextArray={setSearchTextArray}
+												minDateValue={minDateValue}
+												maxDateValue={maxDateValue}
+												setIsDateRangeChanged={setIsDateRangeChanged}
+												selectedFilterDateRange={selectedFilterDateRange}
+												setSelectedFilterDateRange={setSelectedFilterDateRange}
+												resetCalendarDate={resetCalendarDate}
+												setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+												callingFrom={'OneOnOneTask'}
+												handleSearchText={handleSearchText}
+											/>
+										</>
 									)}
 								</Box>
 								{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
@@ -1587,28 +1601,16 @@ export const LaunchTemplate = (props: any) => {
 								) : (
 									<Box className='user-content-row one-on-one-task'>
 										<Box className='not-found-screen'>
-											<Typography variant='h4'>{t('noNotesMainHead')}</Typography>
-											<Typography variant='h5'>{t('noNotesDes')}</Typography>
+											<Typography variant='h4'>
+												{t('noOtherUserNotesText', {
+													userName: `${openLaunchForm?.details?.firstName || ''} ${
+														openLaunchForm?.details?.lastName || ''
+													}`,
+												})}
+											</Typography>
+											<Typography variant='h5'>{t('noOtherUserNotesSubHeadText')}</Typography>
 											<Box className='blank-bg'></Box>
 										</Box>
-										{/* <Typography variant='h4'>Notes</Typography>
-										<Box className='count-head'>
-											<Box className='count-head-no-task'>
-												<Box className='no-task-img'>
-													<AnimatedIcon
-														className='no-record-img'
-														width={'100'}
-														type='image/svg+xml'
-														alt={'No Task'}
-														imagePath={noRecordImg}
-													/>
-												</Box>
-												<Box className='no-task-content'>
-													<Typography variant='h6'>{t('noNotesMainHead')}</Typography>
-													<Typography variant='h6'>{t('noNotesDes')}</Typography>
-												</Box>
-											</Box>
-										</Box> */}
 									</Box>
 								)}
 							</Box>
