@@ -821,7 +821,7 @@ export const LaunchTemplate = (props: any) => {
 	const callUpdateTaskDetailsAPI = async (task: any) => {
 		// let tasksCopy = [...allTaskList];
 		let data = {
-			taskId: task.taskId,
+			taskId: task?.taskId || Enums.ZERO,
 			taskName: task?.taskName.trim(),
 			taskType: Enums.ONE,
 			goalId: task?.goalId || Enums.ZERO,
@@ -831,15 +831,28 @@ export const LaunchTemplate = (props: any) => {
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
-		setLoader(true);
+		if (data?.taskId) {
+			let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy = tasksCopy.map((taskVal: any) => {
+				if (taskVal.taskId === data.taskId) {
+					taskVal = data;
+					taskVal.isEditMode = false;
+				}
+				return taskVal;
+			});
+
+			setAllTaskList([...tasksCopy]);
+		}
+		getRecentSearchesList();
+		/* setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
 			const { entity } = updateTaskResponse?.data || {};
 			if (entity) {
 				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 				tasksCopy = tasksCopy.map((taskVal: any) => {
-					if (taskVal.taskId === entity.taskId) {
-						taskVal = entity;
+					if (taskVal.taskId === data.taskId) {
+						taskVal = data;
 						taskVal.isEditMode = false;
 					}
 					return taskVal;
@@ -855,7 +868,7 @@ export const LaunchTemplate = (props: any) => {
 			const messages = keys.map((item) => responseAPI[item]);
 			console.log(messages);
 			setLoader(false);
-		}
+		}*/
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {

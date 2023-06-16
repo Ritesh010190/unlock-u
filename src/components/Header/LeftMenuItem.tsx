@@ -1,12 +1,22 @@
 import React from 'react';
 import { Box, ClickAwayListener } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
+import { useDispatch, useSelector } from 'react-redux';
+import { showOnCreatePopup } from '../../action/common';
 
 export const LeftMenuItem: React.FC<any> = (props: any) => {
 	const { btnIcon, btnTooltip, children, btnId, btnText, isActive } = props;
 	const [open, setOpen] = React.useState(false);
+	const dispatch = useDispatch();
+	const { okrCreationInProgress } = useSelector((state:any) => state.commonReducer);
 
-	const handleClick = (e: any) => {
+	const handleClick = (event: any) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
+			return false;
+		}
 		setOpen((prev) => !prev);
 	};
 

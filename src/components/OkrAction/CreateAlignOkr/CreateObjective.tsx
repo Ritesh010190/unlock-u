@@ -23,6 +23,7 @@ import { getKeyDetailObject, getGoalDetailObject } from '../../Common/OkrUtil';
 import { Box } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiKr, updateAiKr } from '../../../action/OkrAi';
+import { setOkrCreationInProgress } from '../../../action/common';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -1092,6 +1093,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const debouncedNoAutoSave = useCallback(
 		debounce(async (objectiveDetails: any) => {
+			dispatch(setOkrCreationInProgress(objectiveDetails.objectiveName.trim() !== '' ? true : false));
 			const { myGoalsDetails } = objectiveDetails;
 			if (myGoalsDetails && myGoalsDetails.length > 0) {
 				let hasBlank = false;

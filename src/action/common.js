@@ -442,3 +442,13 @@ export const currentSettingTabs = (payload) => {
 		payload,
 	};
 };
+
+export const setOkrCreationInProgress = (payload) => ({
+	type: actionTypes.OKR_CREATION_INPROGRESS,
+	payload,
+});
+
+export const showOnCreatePopup = (payload) => ({
+	type: actionTypes.OKR_CREATION_POPUP,
+	payload,
+});
