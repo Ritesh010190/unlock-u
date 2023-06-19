@@ -274,8 +274,11 @@ export const MomDrawer = (props: any) => {
 		let otherDetails = requestedToEmployee;
 		let otherNotes = requestedToNotes;
 		let otherTasks = []; // requestedToTasks;
+		// let keyNameMyTask = 'assignedTo';
+		// let keyNameOtherTask = 'assignedBy';
 		if (userDetail?.employeeId === requestedTo) {
 			myDetails = requestedToEmployee;
+			// keyNameMyTask = 'assignedTo';
 			myNotes = requestedToNotes;
 			myTasks =
 				taskListings && taskListings?.length
@@ -284,6 +287,7 @@ export const MomDrawer = (props: any) => {
 		} else {
 			myDetails = requestedFromEmployee;
 			myNotes = requestedFromNotes;
+			// keyNameMyTask = 'assignedBy';
 			myTasks =
 				taskListings && taskListings?.length
 					? taskListings.filter((item: any) => item?.assignedTo?.employeeId !== requestedTo)
@@ -291,6 +295,7 @@ export const MomDrawer = (props: any) => {
 		}
 		if (userDetail?.employeeId !== requestedTo) {
 			otherDetails = requestedToEmployee;
+			// keyNameOtherTask = 'assignedTo';
 			otherNotes = requestedToNotes;
 			otherTasks =
 				taskListings && taskListings?.length
@@ -298,14 +303,23 @@ export const MomDrawer = (props: any) => {
 					: []; // requestedToTasks;
 		} else {
 			otherDetails = requestedFromEmployee;
+			// keyNameOtherTask = 'assignedBy';
 			otherNotes = requestedFromNotes;
 			otherTasks =
 				taskListings && taskListings?.length
 					? taskListings.filter((item: any) => item?.assignedBy?.employeeId !== requestedTo)
 					: []; // requestedFromTasks;
 		}
-		// console.log('myTasks ===>', myTasks);
-		// console.log('otherTasks ===>', otherTasks);
+
+		// myTasks =
+		// 	taskListings && taskListings?.length
+		// 		? [...taskListings].filter((item: any) => item[keyNameMyTask]?.employeeId === myDetails?.employeeId)
+		// 		: [];
+		// otherTasks =
+		// 	taskListings && taskListings?.length
+		// 		? [...taskListings].filter((item: any) => item[keyNameOtherTask]?.employeeId === requestedTo)
+		// 		: [];
+
 		myNotes &&
 			myNotes.length &&
 			myNotes.forEach((item: any) => {
@@ -338,15 +352,15 @@ export const MomDrawer = (props: any) => {
 							{publicNotes ? (
 								<Box className='user-copy-btn'>
 									{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
-									{t('copiedText')}
-								</Typography>
-								<OKRButton
-									handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type, `${type}_${indexVal}_publish`)}
-									className={'btn-link-type1'}
-									title={t('copyNotesClipboard')}
-									//text={t('copyClipboard')}
-									icon={<ContentCopyIcon />}
-								/> */}
+										{t('copiedText')}
+									</Typography>
+									<OKRButton
+										handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type, `${type}_${indexVal}_publish`)}
+										className={'btn-link-type1'}
+										title={t('copyNotesClipboard')}
+										//text={t('copyClipboard')}
+										icon={<ContentCopyIcon />}
+									/> */}
 								</Box>
 							) : null}
 						</Box>
@@ -368,17 +382,17 @@ export const MomDrawer = (props: any) => {
 
 										<Box className='user-copy-btn'>
 											{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
-										{t('copiedText')}
-									</Typography>
-									<OKRButton
-										handleClick={(e: any) =>
-											handleCopyToClipBoard(e, privateNotes, type, `${type}_${indexVal}_private`)
-										}
-										className={'btn-link-type1'}
-										title={t('copyNotesClipboard')}
-										//text={t('copyClipboard')}
-										icon={<ContentCopyIcon />}
-									/> */}
+												{t('copiedText')}
+											</Typography>
+											<OKRButton
+												handleClick={(e: any) =>
+													handleCopyToClipBoard(e, privateNotes, type, `${type}_${indexVal}_private`)
+												}
+												className={'btn-link-type1'}
+												title={t('copyNotesClipboard')}
+												//text={t('copyClipboard')}
+												icon={<ContentCopyIcon />}
+											/> */}
 										</Box>
 									</Box>
 									<Box className='participants-private-notes'>
@@ -702,6 +716,21 @@ export const MomDrawer = (props: any) => {
 																)}
 															</Tooltip>
 														</Box>
+													)}
+													{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+														<>
+															<Tooltip arrow title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}>
+																{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
+																	<Avatar src={item?.assignedTo?.imagePath} />
+																) : item?.assignedTo?.firstName ? (
+																	<Avatar>{getUserName(item?.assignedTo)}</Avatar>
+																) : (
+																	<></>
+																)}
+															</Tooltip>
+														</>
+													) : (
+														<></>
 													)}
 												</Box>
 											) : (
