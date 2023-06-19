@@ -63,10 +63,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
 			if (callingFrom === 'OneOnOneTask' && !formDetails?.taskDueDate) {
-				enqueueSnackbar('Please select due date', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar('Please select due date', {
+				// 	variant: 'error',
+				// 	autoHideDuration: 3000,
+				// });
 				setDueDateErrorMessage({ isError: true, errMsg: 'Please select due date' });
 			} else {
 				setLoader(true);

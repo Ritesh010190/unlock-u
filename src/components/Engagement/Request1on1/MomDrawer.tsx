@@ -471,6 +471,21 @@ export const MomDrawer = (props: any) => {
 																	</Tooltip>
 																</Box>
 															)}
+															{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+																<>
+																	<Tooltip arrow title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}>
+																		{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
+																			<Avatar src={item?.assignedTo?.imagePath} />
+																		) : item?.assignedTo?.firstName ? (
+																			<Avatar>{getUserName(item?.assignedTo)}</Avatar>
+																		) : (
+																			<></>
+																		)}
+																	</Tooltip>
+																</>
+															) : (
+																<></>
+															)}
 														</Box>
 													) : (
 														<></>

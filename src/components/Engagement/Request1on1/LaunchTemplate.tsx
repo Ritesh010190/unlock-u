@@ -774,7 +774,7 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const resetTabDetails = (resetType: boolean) => {
 		setFormDetailsTask(defaultFormDetails);
-		setIsLaunchFormEdited(false);
+		// setIsLaunchFormEdited(false);
 		if (resetType) {
 			setFilterDetails(staticFilterObj);
 			setPageIndex(1);
