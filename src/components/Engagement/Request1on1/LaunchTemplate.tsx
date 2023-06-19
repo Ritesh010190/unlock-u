@@ -11,6 +11,7 @@ import {
 	createUUID,
 	formatOneOnOneRequestDate,
 	getGlobalTaskListDueDate,
+	getMonthDateYearTime,
 	getPriorityName,
 	getUserName,
 	urlPatternValidation,
@@ -51,6 +52,12 @@ export const LaunchTemplate = (props: any) => {
 		setLoader,
 		copiedTaskList,
 		setIsCreateLinkPopupOpen,
+		select1on1Tab,
+		setSelect1on1Tab,
+		allTaskList,
+		setAllTaskList,
+		OtherAllTaskList,
+		setOtherAllTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -562,8 +569,6 @@ export const LaunchTemplate = (props: any) => {
 		sortingText: '',
 		order: '',
 	};
-	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
-	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [pageIndexVal, setPageIndex] = useState<number>(1);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
@@ -599,7 +604,13 @@ export const LaunchTemplate = (props: any) => {
 		setSelect1on1Tab(newValue);
 		setCollapsePrivate(false);
 
-		setAllTaskList(null);
+		if (newValue === Enums.ONE) {
+			setAllTaskList(null);
+		}
+		if (newValue === Enums.TARGET) {
+			setOtherAllTaskList(null);
+		}
+
 		setLoader(true);
 		setPageIndex(1);
 		const data = {
@@ -665,12 +676,29 @@ export const LaunchTemplate = (props: any) => {
 			}
 
 			if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-				setAllTaskList(updatedTaskListings || []);
+				if (select1on1Tab === Enums.ONE) {
+					setAllTaskList(updatedTaskListings || []);
+				}
+				if (select1on1Tab === Enums.TWO) {
+					setOtherAllTaskList(updatedTaskListings || []);
+				}
 			} else {
 				if (allTaskList && allTaskList.length) {
-					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					// setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					if (select1on1Tab === Enums.ONE) {
+						setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					}
+					if (select1on1Tab === Enums.TWO) {
+						setOtherAllTaskList([...allTaskList, ...updatedTaskListings]);
+					}
 				} else {
-					setAllTaskList([...updatedTaskListings]);
+					// setAllTaskList([...updatedTaskListings]);
+					if (select1on1Tab === Enums.ONE) {
+						setAllTaskList([...updatedTaskListings]);
+					}
+					if (select1on1Tab === Enums.TWO) {
+						setOtherAllTaskList([...updatedTaskListings]);
+					}
 				}
 			}
 		}
@@ -1116,8 +1144,75 @@ export const LaunchTemplate = (props: any) => {
 	// ======================================================================
 	const handleSaveCallBack = (createRequest: any) => {
 		let requestPayload = { ...createRequest };
-		requestPayload = { ...requestPayload, goalTypeId: Enums.THREE, taskType: Enums.THREE };
-		console.log('handleSaveCallBack ===> ', requestPayload);
+		requestPayload = { ...requestPayload };
+		// console.log('handleSaveCallBack ===> requestPayload ===> ', requestPayload);
+		// console.log('handleSaveCallBack ===> formDetails ===> ', formDetails);
+		const newTask = {
+			goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
+			taskName: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
+			goalTypeId: Enums.THREE,
+			taskType: 'Request1To1',
+			taskTypeId: Enums.THREE,
+			isCompleted: false,
+			// assignedTo: assignedEmployeeId || 0,
+			// assignedBy: userDetail?.employeeId,
+			// assignedByEmailId: isUserAssigned ? openLaunchForm?.details?.emailId : userDetail?.emailId,
+			// assignedByFirstName: isUserAssigned ? openLaunchForm?.details?.firstName : userDetail?.firstName,
+			// assignedByLastName: isUserAssigned ? openLaunchForm?.details?.lastName : userDetail?.lastName,
+			// assignedByImagePath: isUserAssigned ? openLaunchForm?.details?.imagePath : userDetail?.imagePath,
+			taskId: createUUID(),
+			isTaskAddedNew: true,
+			isEdited: false,
+			disabled: false,
+			dueDate: requestPayload?.dueDate ? formatOneOnOneRequestDate(new Date(requestPayload?.dueDate)) : null,
+			momentDueDate: requestPayload?.dueDate ? moment(new Date(requestPayload?.dueDate)) : null,
+			dueDateText: requestPayload?.dueDate ? getMonthDateYearTime(new Date(requestPayload?.dueDate)) : '',
+			// ======================================
+			// taskId: 1068,
+			// taskName: 'Task for S1',
+			// taskTypeId: 3,
+			// taskType: 'Request1To1',
+			// dueDate: '2023-06-13T00:00:00',
+			// isCompleted: false,
+			isOverDue: true,
+			overDueText: '6 days',
+			// goalId: 0,
+			// goalTypeId: 0,
+			// createdOn: '2023-06-13T08:22:19.347',
+			createdOn: new Date(),
+			isEditEnable: true,
+			completeDate: null,
+			priorityId: requestPayload?.priority,
+			priority: getPriorityName(t, requestPayload?.priority),
+			// taskStartedDate: '2023-06-13T08:22:19.347',
+			isImported: false,
+			// sourceMappingId: 202,
+			assignedTo: {
+				employeeId: formDetails?.assignedTo || userDetail?.employeeId || Enums.ZERO,
+				firstName: formDetails?.firstName || userDetail?.firstName || '',
+				lastName: formDetails?.lastName || userDetail?.lastName || '',
+				fullName: formDetails?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
+				imagePath: formDetails?.imagePath || userDetail?.imagePath || null,
+				emailId: '',
+				isActive: true,
+			},
+			assignedBy: {
+				employeeId: userDetail?.employeeId || Enums.ZERO,
+				firstName: userDetail?.firstName || '',
+				lastName: userDetail?.lastName || '',
+				fullName: `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
+				imagePath: userDetail?.imagePath || null,
+				emailId: '',
+				isActive: true,
+			},
+			goalLinkDetails: requestPayload?.linkedKRDetails,
+			checkInLinkDetails: null,
+			requestLinkDetails: null,
+		};
+		// console.log('handleSaveCallBack ===> newTask ===> ', newTask);
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+
+		setAllTaskList([newTask, ...tasksCopy]);
 	};
 
 	return (
@@ -1542,7 +1637,7 @@ export const LaunchTemplate = (props: any) => {
 												setPageIndex={setPageIndex}
 												setTabSelected={setSelect1on1Tab}
 												filterDetails={filterDetails}
-												allTaskList={allTaskList}
+												allTaskList={OtherAllTaskList}
 												completedTaskCount={completedTaskCount}
 												toDoTaskCount={toDoTaskCount}
 												handleFilterCompletedOnly={handleFilterCompletedOnly}

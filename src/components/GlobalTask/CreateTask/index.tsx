@@ -62,81 +62,98 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
-			// if (callingFrom === 'KrTask' && !formDetails?.taskDueDate) {
-			// 	enqueueSnackbar('Please select due date', {
-			// 		variant: 'error',
-			// 		autoHideDuration: 3000,
-			// 	});
-			// 	// setDueDateErrorMessage({ isError: true, errMsg: 'Please select due date' });
-			// } else {
-			setLoader(true);
-			const isEdit = false;
-			setDueDateErrorMessage({ isError: false, errMsg: '' });
-			let requestPayload: any = {
-				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
-				dueDate: formDetails?.taskDueDate
-					? formatOneOnOneRequestDate(formDetails?.taskDueDate)
-					: callingFrom === 'KrTask' && props?.dueDate
-					? formatOneOnOneRequestDate(props?.dueDate)
-					: null,
-				priority: formDetails?.priority || Enums.ONE,
-				assignedTo: formDetails?.assignedTo || Enums.ZERO,
-				goalTypeId: callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
-				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
-				taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
-				isCompleted: false,
-			};
-			// if (callingFrom === 'GlobalTask') {
-			// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
-			// }
-			if (callingFrom === 'OneOnOneTask') {
-				handleSaveCallBack && handleSaveCallBack(requestPayload);
-				resetTabDetails(false);
-				setLoader(false);
+			if (callingFrom === 'OneOnOneTask' && !formDetails?.taskDueDate) {
+				enqueueSnackbar('Please select due date', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setDueDateErrorMessage({ isError: true, errMsg: 'Please select due date' });
 			} else {
-				let response: any = null;
-				if (isEdit) {
-					response = await dispatch(updateGlobalTask(requestPayload));
-				} else {
-					response = await dispatch(createGlobalTask(requestPayload));
-				}
-				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { entity } = response?.data || {};
+				setLoader(true);
+				const isEdit = false;
+				setDueDateErrorMessage({ isError: false, errMsg: '' });
+				let requestPayload: any = {
+					taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
+					dueDate: formDetails?.taskDueDate
+						? formatOneOnOneRequestDate(formDetails?.taskDueDate)
+						: callingFrom === 'KrTask' && props?.dueDate
+						? formatOneOnOneRequestDate(props?.dueDate)
+						: null,
+					priority: formDetails?.priority || Enums.ONE,
+					assignedTo: formDetails?.assignedTo || Enums.ZERO,
+					goalTypeId:
+						callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
+					goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
+					taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
+					isCompleted: false,
+				};
+				// if (callingFrom === 'GlobalTask') {
+				// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
+				// }
+				if (callingFrom === 'OneOnOneTask') {
+					requestPayload = {
+						...requestPayload,
+						oneToOneDetailId: formDetails?.oneToOneDetailId,
+						linkedKRDetails: formDetails?.linkedKRDetails || null,
+						delegateTo: formDetails?.assignedTo
+							? {
+									assignedTo: formDetails?.assignedTo || Enums.ZERO,
+									firstName: formDetails?.firstName || '',
+									lastName: formDetails?.lastName || '',
+									fullName: formDetails?.fullName || '',
+									imagePath: formDetails?.imagePath || '',
+							  }
+							: null,
+					};
 
-					if (callingFrom === 'KrTask') {
-						setLoader(false);
-						resetTabDetails(false);
-						props.getAllTaskCallBack(globalTaskRequest || null);
+					handleSaveCallBack && handleSaveCallBack(requestPayload);
+					resetTabDetails(false);
+					setLoader(false);
+				} else {
+					let response: any = null;
+					if (isEdit) {
+						response = await dispatch(updateGlobalTask(requestPayload));
 					} else {
-						if (entity) {
-							let taskListResp: any = null;
-							if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
-								resetTabDetails(true);
-								taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
-							}
-							if (taskListResp && taskListResp?.data) {
-								renderTaskListDetails(taskListResp?.data, entity);
-							} else {
-								resetTabDetails(false);
-								if (allTaskList && allTaskList.length) {
-									setAllTaskList([entity, ...allTaskList]);
+						response = await dispatch(createGlobalTask(requestPayload));
+					}
+					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { entity } = response?.data || {};
+
+						if (callingFrom === 'KrTask') {
+							setLoader(false);
+							resetTabDetails(false);
+							props.getAllTaskCallBack(globalTaskRequest || null);
+						} else {
+							if (entity) {
+								let taskListResp: any = null;
+								if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
+									resetTabDetails(true);
+									taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+								}
+								if (taskListResp && taskListResp?.data) {
+									renderTaskListDetails(taskListResp?.data, entity);
 								} else {
-									setAllTaskList([entity]);
+									resetTabDetails(false);
+									if (allTaskList && allTaskList.length) {
+										setAllTaskList([entity, ...allTaskList]);
+									} else {
+										setAllTaskList([entity]);
+									}
 								}
 							}
+							setLoader(false);
 						}
-						setLoader(false);
+						getRecentSearchesList && getRecentSearchesList();
+					} else {
+						const responseAPI = response?.data?.messageList || {};
+						const keys = Object.keys(responseAPI);
+						const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+						enqueueSnackbar(messages, {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+						return false;
 					}
-					getRecentSearchesList && getRecentSearchesList();
-				} else {
-					const responseAPI = response?.data?.messageList || {};
-					const keys = Object.keys(responseAPI);
-					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-					enqueueSnackbar(messages, {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
-					return false;
 				}
 			}
 		} catch (error) {

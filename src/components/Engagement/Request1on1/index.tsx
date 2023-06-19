@@ -135,6 +135,10 @@ export const Request1on1 = (props: any) => {
 	const [copiedTaskList, setCopiedTaskList] = useState<any>([]);
 	const [momHeaderTitle, setMomHeaderTitle] = useState<string>('');
 	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [OtherAllTaskList, setOtherAllTaskList] = useState<any>(null);
+
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
@@ -858,18 +862,19 @@ export const Request1on1 = (props: any) => {
 		const taskCreateRequests: any = [];
 		const noteCreateRequests: any = [];
 		if (requestPayload && requestPayload?.tasksDetails && requestPayload?.tasksDetails?.myTasks) {
-			const { myTasks } = requestPayload?.tasksDetails;
+			// const { myTasks } = requestPayload?.tasksDetails;
+			const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			if (myTasks && myTasks.length) {
 				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
-				const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
+				// const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
 				if (isDueDateRec && !isDueDateRec?.dueDate) {
-					const eleId = `due_date_Copy_Error_${isDueDateRec?.taskId}_${errorTaskIndex}`;
-					const documentEle = document.getElementById(eleId);
-					if (documentEle) {
-						documentEle.style.display = '';
-					}
+					// const eleId = `due_date_Copy_Error_${isDueDateRec?.taskId}_${errorTaskIndex}`;
+					// const documentEle = document.getElementById(eleId);
+					// if (documentEle) {
+					// 	documentEle.style.display = '';
+					// }
 					setLoader(false);
-					moveScrollToBox('my_task_list');
+					// moveScrollToBox('my_task_list');
 					return;
 				}
 				myTasks?.forEach((task: any) => {
@@ -1445,6 +1450,12 @@ export const Request1on1 = (props: any) => {
 							copiedTaskList={copiedTaskList}
 							setCopiedTaskList={setCopiedTaskList}
 							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							select1on1Tab={select1on1Tab}
+							setSelect1on1Tab={setSelect1on1Tab}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+							OtherAllTaskList={OtherAllTaskList}
+							setOtherAllTaskList={setOtherAllTaskList}
 						/>
 					</div>
 				) : (
