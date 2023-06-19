@@ -61,7 +61,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 				className={`list-filter-btn ${openFilter ? 'active' : ''}`}
 				icon={<NewFilterIcon />}
 				text={
-					callingFrom === 'GlobalTask' ? (
+					callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
 						<span className='filter-txt'>
 							{t('filterLabel')}
 							{openFilter ? <UpArrowIcon /> : <DownArrowIcon />}
@@ -106,7 +106,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 			</Box>
 			<Popper
 				className={`okr-filter alignmentmap-filter-list task-filter-popup ${
-					callingFrom === 'GlobalTask' ? '' : 'task-drawer-filter-popup'
+					callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? '' : 'task-drawer-filter-popup'
 				}`}
 				open={openFilter}
 				anchorEl={anchorEl}

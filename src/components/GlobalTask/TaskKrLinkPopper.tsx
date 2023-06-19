@@ -129,7 +129,9 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 					>
 						<Box
 							className={`kr-linking-name ${
-								isActionable && !formDetails?.linkedKRDetails?.isLinkGreyedOut ? '' : 'disable-chip'
+								isCreateTask || (formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut)
+									? ''
+									: 'disable-chip'
 							}`}
 							onClick={(e) => {
 								if (isCreateTask || (isActionable && !formDetails?.linkedKRDetails?.isLinkGreyedOut)) {

@@ -85,11 +85,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const [saveClicked, setSaveClicked] = useState<boolean>(false);
 	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
-		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
-			? false
-			: keyAttribute?.id?.includes('-')
-			? keyAttribute?.isGroupTarget
-			: keyAttribute?.isGroupTarget || false
+		keyAttribute?.isGroupTarget || false
 	);
 	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
 		keyAttribute?.id?.includes('-') ? keyAttribute?.isGroupTarget : keyAttribute?.isGroupTarget || false

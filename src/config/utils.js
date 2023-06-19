@@ -1419,3 +1419,40 @@ export const checkIsInitialListCall = (defaultTaskListRequest, globalTaskRequest
 		return false;
 	}
 };
+
+export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
+	const defaultFormDetails = {
+		taskName: task?.taskName || '',
+		priority: task?.priorityId || Enums.ONE,
+		taskDueDate: task?.dueDate ? new Date(task?.dueDate) : null,
+		assignedTo: userFlag
+			? task?.assignedTo && task?.assignedTo?.employeeId
+				? task?.assignedTo?.employeeId
+				: Enums.ZERO
+			: Enums.ZERO,
+		userDetails: userFlag ? task?.assignedTo || null : null,
+		goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
+		goalId:
+			task?.goalLinkDetails?.isActive === false
+				? Enums.ZERO
+				: task?.goalTypeId === Enums.ZERO
+				? Enums.ZERO
+				: task?.goalId || Enums.ZERO,
+		linkedKRDetails: task?.goalLinkDetails
+			? {
+					...task?.goalLinkDetails,
+			  }
+			: null,
+		createdOn: task?.createdOn || null,
+		completeDate: task?.completeDate || null,
+		taskType: task?.taskType || '',
+		taskTypeId: task?.taskTypeId || 0,
+		requestLinkDetails: task?.requestLinkDetails || null,
+		dueDateText: task?.dueDateText || '',
+		isOverDue: task?.isOverDue || false,
+		overDueText: task?.overDueText || '',
+		isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
+	};
+
+	return defaultFormDetails;
+};

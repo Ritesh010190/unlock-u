@@ -48,6 +48,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		isKRandDueDateRemove,
 		dueDateErrorMessage,
 		setDueDateErrorMessage,
+		dueDateErrorId = '',
+		isDateError = false,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -95,7 +97,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			<Box className='links-col due-on-links'>
 				<Box
 					className={`due-timeline-area ${
-						dueDateErrorMessage && dueDateErrorMessage?.isError ? 'custom-error-field' : ''
+						dueDateErrorMessage && dueDateErrorMessage?.isError
+							? 'custom-error-field helperText-bottom'
+							: dueDateErrorId && isDateError
+							? 'custom-error-field helperText-bottom'
+							: ''
 					}`}
 				>
 					<ReactDateRangePicker
@@ -140,6 +146,13 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
+					{dueDateErrorId && isDateError ? (
+						<Typography id={dueDateErrorId} style={{ display: 'none' }} className='error-field'>
+							<ErrorIcon /> Please select a due date
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			{/* // ) : (
@@ -155,7 +168,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			{callingFrom === 'GlobalTask' ? (
+			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
 				<Box className='links-col kr-linking'>
 					<TaskKrLinkPopper
 						{...props}
@@ -223,7 +236,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					{formDetails?.taskTypeId ? (
+					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' ? (
 						<Box className='links-col task-source'>
 							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>

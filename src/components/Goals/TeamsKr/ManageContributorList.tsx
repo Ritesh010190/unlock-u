@@ -46,11 +46,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const [targetValue, setTargetValue] = useState<number>(0);
 	const [krStartValue, setKRStartValue] = useState<number>(0);
 	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
-		selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE
-			? false
-			: keyAttribute?.id?.includes('-')
-			? keyAttribute?.isGroupTarget
-			: keyAttribute?.isGroupTarget || false
+		keyAttribute?.isGroupTarget || false
 	);
 
 	useEffect(() => {

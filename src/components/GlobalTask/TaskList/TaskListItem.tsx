@@ -7,7 +7,12 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElement
 import { AvatarGroup } from '@material-ui/lab';
 import { TickIcon, UserAvtarIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
-import { formatOneOnOneRequestDate, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	convertTaskDetailsForQuickLinks,
+	formatOneOnOneRequestDate,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { AlignNewArrow } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { TaskQuickLinks } from '../TaskQuickLinks';
@@ -36,6 +41,7 @@ export const TaskListItem: FC<any> = (props) => {
 		setIsCreateLinkPopupOpen,
 		callingFrom,
 		highlightRedirectedTask = false,
+		callForOther = false,
 		index,
 		task,
 	} = props;
@@ -48,43 +54,6 @@ export const TaskListItem: FC<any> = (props) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 60);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
-
-	const convertTaskDetailsForQuickLinks = (task: any, userFlag: boolean) => {
-		const defaultFormDetails = {
-			taskName: task?.taskName || '',
-			priority: task?.priorityId || Enums.ONE,
-			taskDueDate: task?.dueDate ? new Date(task?.dueDate) : null,
-			assignedTo: userFlag
-				? task?.assignedTo && task?.assignedTo?.employeeId
-					? task?.assignedTo?.employeeId
-					: Enums.ZERO
-				: Enums.ZERO,
-			userDetails: userFlag ? task?.assignedTo || null : null,
-			goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
-			goalId:
-				task?.goalLinkDetails?.isActive === false
-					? Enums.ZERO
-					: task?.goalTypeId === Enums.ZERO
-					? Enums.ZERO
-					: task?.goalId || Enums.ZERO,
-			linkedKRDetails: task?.goalLinkDetails
-				? {
-						...task?.goalLinkDetails,
-				  }
-				: null,
-			createdOn: task?.createdOn || null,
-			completeDate: task?.completeDate || null,
-			taskType: task?.taskType || '',
-			taskTypeId: task?.taskTypeId || 0,
-			requestLinkDetails: task?.requestLinkDetails || null,
-			dueDateText: task?.dueDateText || '',
-			isOverDue: task?.isOverDue || false,
-			overDueText: task?.overDueText || '',
-			isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
-		};
-
-		return defaultFormDetails;
-	};
 
 	return (
 		<Box
@@ -99,7 +68,7 @@ export const TaskListItem: FC<any> = (props) => {
 						icon={<BorderCheckboxIcon />}
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
-						disabled={!task?.isEditEnable}
+						disabled={callForOther ? true : !task?.isEditEnable}
 						aria-label='Task Checkbox'
 						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
 					/>
@@ -118,7 +87,13 @@ export const TaskListItem: FC<any> = (props) => {
 									inputProps={{ maxLength: 150 }}
 									multiline
 									disabled={
-										task?.assignedBy?.employeeId === userDetail?.employeeId ? (task.isCompleted ? true : false) : true
+										callForOther
+											? true
+											: task?.assignedBy?.employeeId === userDetail?.employeeId
+											? task.isCompleted
+												? true
+												: false
+											: true
 									}
 									value={task.taskName}
 									autoFocus
@@ -178,11 +153,13 @@ export const TaskListItem: FC<any> = (props) => {
 								handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
-								isActionable={task?.assignedBy?.employeeId === userDetail?.employeeId ? true : false} // task?.isEditEnable
+								isActionable={
+									callForOther ? false : task?.assignedBy?.employeeId === userDetail?.employeeId ? true : false
+								} // task?.isEditEnable
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={callingFrom}
 								isKRandDueDateRemove={
-									callingFrom === 'GlobalTask' || callingFrom === 'KrTask'
+									callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'KrTask'
 										? task?.taskTypeId === Enums.ONE ||
 										  task?.taskTypeId === Enums.TWO ||
 										  task?.taskTypeId === Enums.THREE
@@ -194,8 +171,10 @@ export const TaskListItem: FC<any> = (props) => {
 										? false
 										: true
 								}
+								dueDateErrorId={`due_date_Copy_Error_${task?.taskId}_${index}`}
+								isDateError={task?.isError || false}
 							/>
-							{task?.isEditEnable && task?.isEditMode ? (
+							{!callForOther && task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
 									<OKRButton
 										className='cancel-btn'
@@ -272,41 +251,6 @@ export const TaskListItem: FC<any> = (props) => {
 									</Tooltip>
 								</Box>
 							)}
-							{/* {task?.assignedBy?.employeeId ? (
-								<Box className='task-assigned-by'>
-									<Tooltip arrow title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`}>
-										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
-											<Avatar
-												src={task?.assignedBy?.imagePath}
-												className={task?.assignedBy?.isActive ? '' : 'disable-user'}
-											/>
-										) : task?.assignedBy?.firstName ? (
-											<Avatar className={task?.assignedBy?.isActive ? '' : 'disable-user'}>
-												{getUserName(task?.assignedBy)}
-											</Avatar>
-										) : (
-											<></>
-										)}
-									</Tooltip>
-									{task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
-										<Tooltip
-											title={`Delegated by ${
-												task?.assignedBy?.employeeId === userDetail?.employeeId ? 'you' : task?.assignedBy?.firstName
-											}`}
-											arrow
-											placement='bottom-start'
-										>
-											<span className='align-arrow'>
-												<AlignNewArrow />
-											</span>
-										</Tooltip>
-									) : (
-										<></>
-									)}
-								</Box>
-							) : (
-								<></>
-							)} */}
 							{task?.assignedTo?.employeeId && task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
 								<>
 									<Box className='task-assigned-to'>
@@ -317,7 +261,9 @@ export const TaskListItem: FC<any> = (props) => {
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
 											isActionable={
-												task?.isCompleted
+												callForOther
+													? false
+													: task?.isCompleted
 													? false
 													: task?.isEditEnable &&
 													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
@@ -328,7 +274,7 @@ export const TaskListItem: FC<any> = (props) => {
 										/>
 									</Box>
 								</>
-							) : task?.isEditEnable ? (
+							) : !callForOther && task?.isEditEnable ? (
 								<>
 									<Box className='task-assigned-to'>
 										<TaskDelegatePopper
@@ -357,7 +303,7 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{task?.isEditEnable ? (
+				{!callForOther && task?.isEditEnable ? (
 					<Box className='task-list-actions'>
 						<OKRButton
 							handleClick={(e: any) => {
