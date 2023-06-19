@@ -1838,6 +1838,7 @@ body {
 			&.Mui-disabled {
 				opacity: 1 !important;
 				color: $color-secondary1 !important;
+				cursor: default;
 				svg {
 					opacity: 1 !important;
 					path {
@@ -1849,6 +1850,13 @@ body {
 						opacity: 1 !important;
 						path {
 							fill: $color-white !important;
+						}
+					}
+				}
+				&.link-icon-btn {
+					svg {
+						path {
+							stroke: $color-secondary1 !important;
 						}
 					}
 				}
