@@ -71,6 +71,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		setIsCreateLinkPopupOpen,
 		callingFrom,
 		highlightRedirectedTask,
+		callForOther = false,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -299,95 +300,99 @@ export const TaskList: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='task-list-area'>
-			<Box className='task-list-head'>
-				<Box className='task-list-head-left'>
-					{callingFrom === 'GlobalTask' ? (
-						<TaskGroupBy filterDetails={filterDetails} handleGroupByFilterClick={handleGroupByFilterClick} />
-					) : (
-						<></>
-					)}
-					<Box className='is-complted-switch'>
-						<FormControlLabel
-							control={
-								<Switch
-									name='isCompleted'
-									checked={Boolean(filterDetails?.isCompleted)}
-									onChange={handleFilterCompletedOnly}
+			{callingFrom === 'OneOnOneTask' ? (
+				<></>
+			) : (
+				<Box className='task-list-head'>
+					<Box className='task-list-head-left'>
+						{callingFrom === 'GlobalTask' ? (
+							<TaskGroupBy filterDetails={filterDetails} handleGroupByFilterClick={handleGroupByFilterClick} />
+						) : (
+							<></>
+						)}
+						<Box className='is-complted-switch'>
+							<FormControlLabel
+								control={
+									<Switch
+										name='isCompleted'
+										checked={Boolean(filterDetails?.isCompleted)}
+										onChange={handleFilterCompletedOnly}
+									/>
+								}
+								label={`${t('completedLevel')} (${completedTaskCount})`}
+								labelPlacement='start'
+							/>
+						</Box>
+					</Box>
+
+					<Box className='task-list-head-right'>
+						{callingFrom === 'GlobalTask' ? (
+							<Box className='range-selector-calender'>
+								<ReactDateRangePicker
+									type={'ContributorList'}
+									selectedCycleDetails={curCycleData || {}}
+									startDateValue={null}
+									endDateValue={null}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+										range && setIsDateRangeChanged(true);
+										range && setSelectedFilterDateRange(range);
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.TWO}
+									selectionType={'range'}
+									selectedDateRange={selectedFilterDateRange}
+									setSelectedDateRange={setSelectedFilterDateRange}
+									placeholderText={'Select date range'}
 								/>
-							}
-							label={`${t('completedLevel')} (${completedTaskCount})`}
-							labelPlacement='start'
+								{selectedFilterDateRange ? (
+									<OKRButton
+										className='btn-circle-blue reset-btn'
+										icon={<ResetIcon />}
+										title={'Reset Dates'}
+										handleClick={(e: any) => resetCalendarDate(true)}
+									/>
+								) : (
+									<></>
+								)}
+							</Box>
+						) : (
+							<></>
+						)}
+						{/* {callingFrom === 'GlobalTask' ? ( */}
+						<TaskFilter
+							{...props}
+							t={t}
+							handleApplyFilterClick={handleApplyFilterClick}
+							handleFilterChanged={handleFilterChanged}
+							handleCloseChip={handleCloseChip}
+							clearFilter={clearFilter}
+							appliedFilter={appliedFilter}
+							filterCondition={filterCondition}
+							localFilterCondition={localFilterCondition}
+							selectTaskTab={tabSelected}
+						/>
+						{/* ) : (
+						<></>
+					)} */}
+						{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
+							<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
+						) : (
+							<></>
+						)}
+						<TaskSearch
+							searchTextArray={searchTextArray}
+							setSearchTextArray={setSearchTextArray}
+							handleSearchText={handleSearchText}
 						/>
 					</Box>
 				</Box>
-
-				<Box className='task-list-head-right'>
-					{callingFrom === 'GlobalTask' ? (
-						<Box className='range-selector-calender'>
-							<ReactDateRangePicker
-								type={'ContributorList'}
-								selectedCycleDetails={curCycleData || {}}
-								startDateValue={null}
-								endDateValue={null}
-								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									range && setIsDateRangeChanged(true);
-									range && setSelectedFilterDateRange(range);
-								}}
-								isDateRangeTextFieldVisible={true}
-								isOnlyDueDateVisible={false}
-								allCycleDetails={[]}
-								isCycleVisible={false}
-								isEndOfMonthVisible={false}
-								numberOfCalendars={Enums.TWO}
-								selectionType={'range'}
-								selectedDateRange={selectedFilterDateRange}
-								setSelectedDateRange={setSelectedFilterDateRange}
-								placeholderText={'Select date range'}
-							/>
-							{selectedFilterDateRange ? (
-								<OKRButton
-									className='btn-circle-blue reset-btn'
-									icon={<ResetIcon />}
-									title={'Reset Dates'}
-									handleClick={(e: any) => resetCalendarDate(true)}
-								/>
-							) : (
-								<></>
-							)}
-						</Box>
-					) : (
-						<></>
-					)}
-					{/* {callingFrom === 'GlobalTask' ? ( */}
-					<TaskFilter
-						{...props}
-						t={t}
-						handleApplyFilterClick={handleApplyFilterClick}
-						handleFilterChanged={handleFilterChanged}
-						handleCloseChip={handleCloseChip}
-						clearFilter={clearFilter}
-						appliedFilter={appliedFilter}
-						filterCondition={filterCondition}
-						localFilterCondition={localFilterCondition}
-						selectTaskTab={tabSelected}
-					/>
-					{/* ) : (
-						<></>
-					)} */}
-					{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
-						<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
-					) : (
-						<></>
-					)}
-					<TaskSearch
-						searchTextArray={searchTextArray}
-						setSearchTextArray={setSearchTextArray}
-						handleSearchText={handleSearchText}
-					/>
-				</Box>
-			</Box>
+			)}
 
 			{filterDetails && filterDetails?.taskGroupByType === Enums.ZERO ? (
 				<TaskListDetails
@@ -417,6 +422,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					callingFrom={callingFrom}
 					globalTaskRequest={globalTaskRequest}
 					highlightRedirectedTask={highlightRedirectedTask}
+					callForOther={callForOther || false}
 				/>
 			) : (
 				<>
@@ -450,6 +456,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						callingFrom={callingFrom}
 						globalTaskRequest={globalTaskRequest}
 						highlightRedirectedTask={highlightRedirectedTask}
+						callForOther={callForOther || false}
 					/>
 				</>
 			)}

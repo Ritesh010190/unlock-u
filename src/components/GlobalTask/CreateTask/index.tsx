@@ -94,7 +94,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					requestPayload = {
 						...requestPayload,
 						oneToOneDetailId: formDetails?.oneToOneDetailId,
-						linkedKRDetails: formDetails?.linkedKRDetails || null,
+						goalLinkDetails: formDetails?.linkedKRDetails || null,
 						delegateTo: formDetails?.assignedTo
 							? {
 									assignedTo: formDetails?.assignedTo || Enums.ZERO,

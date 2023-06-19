@@ -66,11 +66,22 @@ export const LaunchTemplate = (props: any) => {
 		helperText: '',
 		type: '',
 	};
+	const defaultFormDetails = {
+		taskName: '',
+		priority: Enums.ONE,
+		taskDueDate: null,
+		assignedTo: Enums.ZERO,
+		userDetails: null,
+		goalTypeId: Enums.ZERO,
+		goalId: Enums.ZERO,
+		linkedKRDetails: null,
+	};
 
 	const [formDetails, setFormDetails] = useState<any>({
 		taskName: '',
 		taskDueDate: null, // new Date(),
 	});
+	const [formDetailsTask, setFormDetailsTask] = useState(defaultFormDetails);
 	const [isMeetingLinkValid, setIsMeetingLinkValid] = useState<boolean>(false);
 	const [isMeetingLinkCopied, setIsMeetingLinkCopied] = useState<{ copied: boolean }>({ copied: false });
 	const [completeByDate, setCompleteBy] = useState<any>(null);
@@ -553,16 +564,6 @@ export const LaunchTemplate = (props: any) => {
 		employeeId: Enums.ZERO,
 		moduleItemKeyId: Enums.ZERO,
 	};
-	const defaultFormDetails = {
-		taskName: '',
-		priority: Enums.ONE,
-		taskDueDate: null,
-		assignedTo: Enums.ZERO,
-		userDetails: null,
-		goalTypeId: Enums.ZERO,
-		goalId: Enums.ZERO,
-		linkedKRDetails: null,
-	};
 	const staticFilterObj = {
 		isCompleted: false,
 		taskGroupByType: Enums.ZERO,
@@ -748,7 +749,7 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 	const resetTabDetails = (resetType: boolean) => {
-		setFormDetails(defaultFormDetails);
+		setFormDetailsTask(defaultFormDetails);
 		setIsLaunchFormEdited(false);
 		if (resetType) {
 			setFilterDetails(staticFilterObj);
@@ -846,25 +847,41 @@ export const LaunchTemplate = (props: any) => {
 		setAllTaskList([...tasksCopy]);
 	};
 
-	const callUpdateTaskDetailsAPI = async (task: any) => {
+	const callUpdateTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
 		// let tasksCopy = [...allTaskList];
-		let data = {
-			taskId: task?.taskId || Enums.ZERO,
-			taskName: task?.taskName.trim(),
-			taskType: Enums.ONE,
-			goalId: task?.goalId || Enums.ZERO,
-			goalTypeId: Enums.TWO,
-			dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
-			priority: task?.priorityId || Enums.ONE,
-			isCompleted: task?.isCompleted || false,
-			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
-		};
-		if (data?.taskId) {
+		// let data = {
+		// 	taskId: task?.taskId || Enums.ZERO,
+		// 	taskName: task?.taskName.trim(),
+		// 	taskType: Enums.ONE,
+		// 	goalId: task?.goalId || Enums.ZERO,
+		// 	goalTypeId: Enums.TWO,
+		// 	dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
+		// 	priority: task?.priorityId || Enums.ONE,
+		// 	isCompleted: task?.isCompleted || false,
+		// 	assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
+		// };
+		if (task?.taskId) {
 			let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			tasksCopy = tasksCopy.map((taskVal: any) => {
-				if (taskVal.taskId === data.taskId) {
-					taskVal = data;
+				if (taskVal.taskId === task.taskId) {
+					// taskVal = data;
 					taskVal.isEditMode = false;
+					if (key1) {
+						if (key1 === 'assignedTo' && !task[key1]) {
+							taskVal[key1] = task?.assignedBy || null;
+						} else {
+							taskVal[key1] = task[key1];
+						}
+					}
+					if (key2) {
+						taskVal[key2] = task[key2];
+					}
+					if (key3) {
+						taskVal[key3] = task[key3];
+					}
+					if (key4) {
+						taskVal[key4] = task[key4];
+					}
 				}
 				return taskVal;
 			});
@@ -909,7 +926,7 @@ export const LaunchTemplate = (props: any) => {
 			});
 			setAllTaskList([...tasksCopy]);
 
-			callUpdateTaskDetailsAPI(taskDetail);
+			// callUpdateTaskDetailsAPI(taskDetail);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
 		}
@@ -935,24 +952,24 @@ export const LaunchTemplate = (props: any) => {
 	/**
 	 * Task Name Change action end here
 	 */
-	const updatedSelectedTaskItem = (task: any, keyName: string, keyName2?: string, keyName3?: string) => {
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-		tasksCopy.forEach((taskVal: any) => {
-			if (taskVal.taskId === task.taskId) {
-				if (keyName) {
-					taskVal[keyName] = task[keyName];
-				}
-				if (keyName2) {
-					taskVal[keyName2] = task[keyName2];
-				}
-				if (keyName3) {
-					taskVal[keyName3] = task[keyName3];
-				}
-			}
-		});
+	// const updatedSelectedTaskItem = (task: any, keyName: string, keyName2?: string, keyName3?: string) => {
+	// 	const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+	// 	tasksCopy.forEach((taskVal: any) => {
+	// 		if (taskVal.taskId === task.taskId) {
+	// 			if (keyName) {
+	// 				taskVal[keyName] = task[keyName];
+	// 			}
+	// 			if (keyName2) {
+	// 				taskVal[keyName2] = task[keyName2];
+	// 			}
+	// 			if (keyName3) {
+	// 				taskVal[keyName3] = task[keyName3];
+	// 			}
+	// 		}
+	// 	});
 
-		setAllTaskList([...tasksCopy]);
-	};
+	// 	setAllTaskList([...tasksCopy]);
+	// };
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
 			const requestPayload = {
@@ -961,7 +978,7 @@ export const LaunchTemplate = (props: any) => {
 				priorityId: taskType || Enums.ONE,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'priority', 'priorityId');
 		} catch (error) {
 			console.error(error);
 		}
@@ -976,7 +993,7 @@ export const LaunchTemplate = (props: any) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 		} catch (error) {
 			console.error(error);
 		}
@@ -984,7 +1001,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleResetButtonClickOnEdit = (task: any) => {
 		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
@@ -992,10 +1009,10 @@ export const LaunchTemplate = (props: any) => {
 				...task,
 				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
 				goalId: selectedKR?.goalKeyId || Enums.ZERO,
-				linkedKRDetails: selectedKR,
+				goalLinkDetails: selectedKR,
 			};
-			updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-			callUpdateTaskDetailsAPI(requestPayload);
+			// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+			callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
 		}
 	};
 	const handleRemoveKROnEdit = (e: any, task: any) => {
@@ -1003,31 +1020,32 @@ export const LaunchTemplate = (props: any) => {
 			...task,
 			goalTypeId: Enums.ZERO,
 			goalId: Enums.ZERO,
-			linkedKRDetails: null,
+			goalLinkDetails: null,
 		};
-		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-		callUpdateTaskDetailsAPI(requestPayload);
+		// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+		callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
 		if (selectedUser && selectedUser?.employeeId) {
 			const requestPayload = { ...task, assignedTo: selectedUser };
 			// console.log('onSelectedUserOnEdit ===> ', requestPayload);
-			updatedSelectedTaskItem(requestPayload, 'assignedTo');
-			callUpdateTaskDetailsAPI(requestPayload);
+			// updatedSelectedTaskItem(requestPayload, 'assignedTo');
+			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
 		}
 	};
 	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
 		const requestPayload = { ...task, assignedTo: null };
 		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
-		updatedSelectedTaskItem(requestPayload, 'assignedTo');
-		callUpdateTaskDetailsAPI(requestPayload);
+		// updatedSelectedTaskItem(requestPayload, 'assignedTo');
+		callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
 	};
 	const handleCompleteTaskOnEdit = async (e: any, task: any) => {
 		try {
 			const { checked } = e.target;
 			setLoader(true);
 			const updatedTaskDetails = { ...task, isCompleted: checked };
-			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+			callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
 			const requestPayload = { taskId: task.taskId, isCompleted: checked };
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
@@ -1148,18 +1166,13 @@ export const LaunchTemplate = (props: any) => {
 		// console.log('handleSaveCallBack ===> requestPayload ===> ', requestPayload);
 		// console.log('handleSaveCallBack ===> formDetails ===> ', formDetails);
 		const newTask = {
-			goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
+			oneToOneDetailId: requestPayload?.oneToOneDetailId || formDetails?.oneToOneDetailId || Enums.ZERO,
 			taskName: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
+			goalId: requestPayload?.goalId || Enums.ZERO,
 			goalTypeId: Enums.THREE,
 			taskType: 'Request1To1',
 			taskTypeId: Enums.THREE,
 			isCompleted: false,
-			// assignedTo: assignedEmployeeId || 0,
-			// assignedBy: userDetail?.employeeId,
-			// assignedByEmailId: isUserAssigned ? openLaunchForm?.details?.emailId : userDetail?.emailId,
-			// assignedByFirstName: isUserAssigned ? openLaunchForm?.details?.firstName : userDetail?.firstName,
-			// assignedByLastName: isUserAssigned ? openLaunchForm?.details?.lastName : userDetail?.lastName,
-			// assignedByImagePath: isUserAssigned ? openLaunchForm?.details?.imagePath : userDetail?.imagePath,
 			taskId: createUUID(),
 			isTaskAddedNew: true,
 			isEdited: false,
@@ -1167,32 +1180,22 @@ export const LaunchTemplate = (props: any) => {
 			dueDate: requestPayload?.dueDate ? formatOneOnOneRequestDate(new Date(requestPayload?.dueDate)) : null,
 			momentDueDate: requestPayload?.dueDate ? moment(new Date(requestPayload?.dueDate)) : null,
 			dueDateText: requestPayload?.dueDate ? getMonthDateYearTime(new Date(requestPayload?.dueDate)) : '',
-			// ======================================
-			// taskId: 1068,
-			// taskName: 'Task for S1',
-			// taskTypeId: 3,
-			// taskType: 'Request1To1',
-			// dueDate: '2023-06-13T00:00:00',
-			// isCompleted: false,
-			isOverDue: true,
-			overDueText: '6 days',
-			// goalId: 0,
-			// goalTypeId: 0,
-			// createdOn: '2023-06-13T08:22:19.347',
+			isOverDue: false,
+			overDueText: '',
 			createdOn: new Date(),
 			isEditEnable: true,
 			completeDate: null,
 			priorityId: requestPayload?.priority,
 			priority: getPriorityName(t, requestPayload?.priority),
-			// taskStartedDate: '2023-06-13T08:22:19.347',
 			isImported: false,
 			// sourceMappingId: 202,
 			assignedTo: {
-				employeeId: formDetails?.assignedTo || userDetail?.employeeId || Enums.ZERO,
-				firstName: formDetails?.firstName || userDetail?.firstName || '',
-				lastName: formDetails?.lastName || userDetail?.lastName || '',
-				fullName: formDetails?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
-				imagePath: formDetails?.imagePath || userDetail?.imagePath || null,
+				employeeId: requestPayload?.delegateTo?.assignedTo || userDetail?.employeeId || Enums.ZERO,
+				firstName: requestPayload?.delegateTo?.firstName || userDetail?.firstName || '',
+				lastName: requestPayload?.delegateTo?.lastName || userDetail?.lastName || '',
+				fullName:
+					requestPayload?.delegateTo?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
+				imagePath: requestPayload?.delegateTo?.imagePath || userDetail?.imagePath || null,
 				emailId: '',
 				isActive: true,
 			},
@@ -1436,8 +1439,8 @@ export const LaunchTemplate = (props: any) => {
 										allTaskList={allTaskList}
 										setAllTaskList={setAllTaskList}
 										defaultFormDetails={defaultFormDetails}
-										formDetails={formDetails}
-										setFormDetails={setFormDetails}
+										formDetails={formDetailsTask}
+										setFormDetails={setFormDetailsTask}
 										resetTabDetails={resetTabDetails}
 										krList={krList}
 										defaultRecentUserList={defaultRecentUserList}
@@ -1676,6 +1679,7 @@ export const LaunchTemplate = (props: any) => {
 												setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 												callingFrom={'OneOnOneTask'}
 												handleSearchText={handleSearchText}
+												callForOther={true}
 											/>
 										</>
 									)}
