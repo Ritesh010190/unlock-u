@@ -95,7 +95,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			<Box className='links-col due-on-links'>
 				<Box
 					className={`due-timeline-area ${
-						dueDateErrorMessage && dueDateErrorMessage?.isError ? 'custom-error-field' : ''
+						dueDateErrorMessage && dueDateErrorMessage?.isError ? 'custom-error-field helperText-bottom' : ''
 					}`}
 				>
 					<ReactDateRangePicker
