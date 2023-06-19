@@ -75,7 +75,7 @@ export const TaskListItem: FC<any> = (props) => {
 					<Box
 						className={`task-name ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
 						onClick={(event) => {
-							task?.isEditEnable && handleTaskNameClick(event, task, index);
+							task?.assignedBy?.employeeId === userDetail?.employeeId && handleTaskNameClick(event, task, index);
 						}}
 					>
 						{task?.isEditEnable && task?.isEditMode ? (
