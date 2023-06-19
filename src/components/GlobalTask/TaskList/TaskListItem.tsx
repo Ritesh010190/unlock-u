@@ -85,7 +85,9 @@ export const TaskListItem: FC<any> = (props) => {
 									maxRows={3}
 									inputProps={{ maxLength: 150 }}
 									multiline
-									disabled={task.isCompleted}
+									disabled={
+										task?.assignedBy?.employeeId === userDetail?.employeeId ? (task.isCompleted ? true : false) : true
+									}
 									value={task.taskName}
 									autoFocus
 									fullWidth
@@ -144,7 +146,7 @@ export const TaskListItem: FC<any> = (props) => {
 								handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
-								isActionable={task?.isEditEnable}
+								isActionable={task?.assignedBy?.employeeId === userDetail?.employeeId ? true : false} // task?.isEditEnable
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={callingFrom}
 								isKRandDueDateRemove={
@@ -153,8 +155,12 @@ export const TaskListItem: FC<any> = (props) => {
 										  task?.taskTypeId === Enums.TWO ||
 										  task?.taskTypeId === Enums.THREE
 											? true
-											: false
-										: false
+											: task?.assignedBy?.employeeId === userDetail?.employeeId
+											? false
+											: true
+										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										? false
+										: true
 								}
 							/>
 							{task?.isEditEnable && task?.isEditMode ? (

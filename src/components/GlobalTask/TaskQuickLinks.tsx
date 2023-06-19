@@ -122,7 +122,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						selectedDateRange={completeByDate}
 						setSelectedDateRange={setCompleteBy}
 						placeholderText={t('selectedDate')}
-						isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
+						isDatePickerDisable={isCreateTask ? false : !isActionable}
 						isResetButtonVisible={true}
 						handleResetButtonClick={handleResetButtonClick}
 						isCreateTaskDetails={{

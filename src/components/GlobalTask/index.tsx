@@ -133,22 +133,36 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus, globalTaskListResponse]);
 	useEffect(() => {
-		const { isRedirected, taskName, taskId, tabId } = isRedirectedFromNotification;
+		const { isRedirected, taskName, taskId, tabId, isCompleted } = isRedirectedFromNotification;
 		if (isRedirected && taskName) {
 			if (tabId === Enums.TWO) {
 				setSearchTextArray(taskName);
 				setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
-				handleTabChange({}, tabId, taskId ? taskName : '');
+				setFilterDetails({
+					...filterDetails,
+					isCompleted: isCompleted || false,
+				});
+				handleTabChange({}, tabId, taskId ? taskName : '', isCompleted || false);
 			} else {
 				setSearchTextArray(taskName);
 				setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
+				setFilterDetails({
+					...filterDetails,
+					isCompleted: isCompleted || false,
+				});
 				// handleSearchText(taskName);
-				handleTabChange({}, Enums.ONE, taskId ? taskName : '');
+				handleTabChange({}, Enums.ONE, taskId ? taskName : '', isCompleted || false);
 			}
+			removeLocalStorageItem('taskRedirected');
 		} else if (isRedirected && tabId) {
 			setSearchTextArray(taskName);
 			setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
-			handleTabChange({}, tabId ? tabId : Enums.ONE, taskId ? taskName : '');
+			setFilterDetails({
+				...filterDetails,
+				isCompleted: isCompleted || false,
+			});
+			handleTabChange({}, tabId ? tabId : Enums.ONE, taskId ? taskName : '', isCompleted || false);
+			removeLocalStorageItem('taskRedirected');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isRedirectedFromNotification]);
@@ -274,7 +288,15 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				moveScrollToBox(selectedTaskId);
 				setTimeout(() => {
 					removeLocalStorageItem('taskRedirected');
-					dispatch(globalTaskNotificationRedirection({ isRedirected: false, taskName: '', taskId: 0, tabId: 0 }));
+					dispatch(
+						globalTaskNotificationRedirection({
+							isRedirected: false,
+							taskName: '',
+							taskId: 0,
+							tabId: 0,
+							isCompleted: false,
+						})
+					);
 					setHighlightRedirectedTask(0);
 				}, 10000);
 			}
@@ -311,24 +333,25 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setSelectedFilterDateRange(null);
 		}
 	};
-	const handleTabChange = (event: any, newValue: any, type = '') => {
+	const handleTabChange = (event: any, newValue: any, type = '', isCompleted = false) => {
 		if (newValue === Enums.ONE || newValue === Enums.TWO) {
 			window.scrollTo(0, 0);
 			setAllTaskList(null);
 			setLoader(true);
 			setPageIndex(1);
-			let data: any = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false };
+			let data: any = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false, isCompleted };
 			if (type) {
 				data = {
 					...defaultTaskListRequest,
 					isMyTask: newValue === Enums.ONE ? true : false,
 					finder: type && type?.trim() !== '' ? [type] : [],
+					isCompleted,
 				};
 			} else {
 				setSearchTextArray('');
 			}
 			setGlobalTaskRequest(data);
-			setFilterDetails(staticFilterObj);
+			setFilterDetails({ ...staticFilterObj, isCompleted: isCompleted || false });
 			dispatch(getAllGlobalTask(data, false));
 			if (userDetail && userDetail?.employeeId) {
 				let data = `empId=${userDetail.employeeId}`;
