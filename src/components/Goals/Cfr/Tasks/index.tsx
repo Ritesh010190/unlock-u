@@ -1121,6 +1121,7 @@ export const Tasks: React.FC<any> = (props) => {
 						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 						callingFrom={'KrTask'}
 						handleSearchText={handleSearchText}
+						searchedInEmpId={isPeopleView() ? 'Other' : 'Current'}
 					/>
 				)}
 			</Box>
