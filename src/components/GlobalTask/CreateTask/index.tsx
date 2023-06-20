@@ -67,7 +67,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				// 	variant: 'error',
 				// 	autoHideDuration: 3000,
 				// });
-				setDueDateErrorMessage({ isError: true, errMsg: 'Please select due date' });
+				setDueDateErrorMessage({ isError: true, errMsg: 'Please select a due date' });
 			} else {
 				setLoader(true);
 				const isEdit = false;
