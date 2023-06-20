@@ -48,6 +48,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		isKRandDueDateRemove,
 		dueDateErrorMessage,
 		setDueDateErrorMessage,
+		dueDateErrorId = '',
+		isDateError = false,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -95,7 +97,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			<Box className='links-col due-on-links'>
 				<Box
 					className={`due-timeline-area ${
-						dueDateErrorMessage && dueDateErrorMessage?.isError ? 'custom-error-field' : ''
+						dueDateErrorMessage && dueDateErrorMessage?.isError
+							? 'custom-error-field helperText-bottom'
+							: dueDateErrorId && isDateError
+							? 'custom-error-field helperText-bottom'
+							: ''
 					}`}
 				>
 					<ReactDateRangePicker
@@ -122,7 +128,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						selectedDateRange={completeByDate}
 						setSelectedDateRange={setCompleteBy}
 						placeholderText={t('selectedDate')}
-						isDatePickerDisable={isCreateTask ? false : !formDetails?.isEditEnable}
+						isDatePickerDisable={isCreateTask ? false : !isActionable}
 						isResetButtonVisible={true}
 						handleResetButtonClick={handleResetButtonClick}
 						isCreateTaskDetails={{
@@ -136,6 +142,13 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					{dueDateErrorMessage && dueDateErrorMessage?.isError ? (
 						<Typography className='error-field'>
 							<ErrorIcon /> {dueDateErrorMessage?.errMsg}
+						</Typography>
+					) : (
+						<></>
+					)}
+					{dueDateErrorId && isDateError ? (
+						<Typography id={dueDateErrorId} style={{ display: 'none' }} className='error-field'>
+							<ErrorIcon /> Please select a due date
 						</Typography>
 					) : (
 						<></>
@@ -166,7 +179,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-			{!isCreateTask && (callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask') && (
+			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
 						<Box className='links-col one-on-one-link'>

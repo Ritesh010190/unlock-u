@@ -41,6 +41,7 @@ export const TaskListItem: FC<any> = (props) => {
 		setIsCreateLinkPopupOpen,
 		callingFrom,
 		highlightRedirectedTask = false,
+		callForOther = false,
 		index,
 		task,
 	} = props;
@@ -67,7 +68,7 @@ export const TaskListItem: FC<any> = (props) => {
 						icon={<BorderCheckboxIcon />}
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
-						disabled={!task?.isEditEnable}
+						disabled={callForOther ? true : !task?.isEditEnable}
 						aria-label='Task Checkbox'
 						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
 					/>
@@ -75,7 +76,7 @@ export const TaskListItem: FC<any> = (props) => {
 					<Box
 						className={`task-name ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
 						onClick={(event) => {
-							task?.isEditEnable && handleTaskNameClick(event, task, index);
+							task?.assignedBy?.employeeId === userDetail?.employeeId && handleTaskNameClick(event, task, index);
 						}}
 					>
 						{task?.isEditEnable && task?.isEditMode ? (
@@ -85,7 +86,15 @@ export const TaskListItem: FC<any> = (props) => {
 									maxRows={3}
 									inputProps={{ maxLength: 150 }}
 									multiline
-									disabled={task.isCompleted}
+									disabled={
+										callForOther
+											? true
+											: task?.assignedBy?.employeeId === userDetail?.employeeId
+											? task.isCompleted
+												? true
+												: false
+											: true
+									}
 									value={task.taskName}
 									autoFocus
 									fullWidth
@@ -144,7 +153,9 @@ export const TaskListItem: FC<any> = (props) => {
 								handleKRLink={(e: any, selectedKR: any) => handleKRLinkOnEdit(e, selectedKR, task)}
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
-								isActionable={task?.isEditEnable}
+								isActionable={
+									callForOther ? false : task?.assignedBy?.employeeId === userDetail?.employeeId ? true : false
+								} // task?.isEditEnable
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={callingFrom}
 								isKRandDueDateRemove={
@@ -153,11 +164,17 @@ export const TaskListItem: FC<any> = (props) => {
 										  task?.taskTypeId === Enums.TWO ||
 										  task?.taskTypeId === Enums.THREE
 											? true
-											: false
-										: false
+											: task?.assignedBy?.employeeId === userDetail?.employeeId
+											? false
+											: true
+										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										? false
+										: true
 								}
+								dueDateErrorId={`due_date_Copy_Error_${task?.taskId}_${index}`}
+								isDateError={task?.isError || false}
 							/>
-							{task?.isEditEnable && task?.isEditMode ? (
+							{!callForOther && task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
 									<OKRButton
 										className='cancel-btn'
@@ -244,7 +261,9 @@ export const TaskListItem: FC<any> = (props) => {
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
 											isActionable={
-												task?.isCompleted
+												callForOther
+													? false
+													: task?.isCompleted
 													? false
 													: task?.isEditEnable &&
 													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
@@ -255,7 +274,7 @@ export const TaskListItem: FC<any> = (props) => {
 										/>
 									</Box>
 								</>
-							) : task?.isEditEnable ? (
+							) : !callForOther && task?.isEditEnable ? (
 								<>
 									<Box className='task-assigned-to'>
 										<TaskDelegatePopper
@@ -284,7 +303,7 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{task?.isEditEnable ? (
+				{!callForOther && task?.isEditEnable ? (
 					<Box className='task-list-actions'>
 						<OKRButton
 							handleClick={(e: any) => {
