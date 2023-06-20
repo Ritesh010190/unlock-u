@@ -1610,8 +1610,8 @@
 	"noTaskFoundSubTitle":"Create or delegate tasks to peers and direct reports for improved productivity",
 	"contributorLabel":"Contributor",
 	"noOtherUserNotesText": "{{userName}} has not written any notes so far",
-	"noOtherUserNotesSubHeadText":"Notes will appear here,once added.",
+	"noOtherUserNotesSubHeadText":"Notes will appear here, once added.",
 	"noOtherUserTaskText": "{{userName}} has not written any task so far",
-	"noOtherUserTaskSubHeadText":"Tasks will appear here,once added.",
+	"noOtherUserTaskSubHeadText":"Tasks will appear here, once added.",
 	"noTasksCreated":"No Tasks Created Yet."
 }

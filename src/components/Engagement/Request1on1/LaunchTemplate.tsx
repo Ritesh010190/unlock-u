@@ -1638,8 +1638,8 @@ export const LaunchTemplate = (props: any) => {
 										isOther={true}
 										taskListHeight={otherTaskListHeight}
 									/> */}
-									{allTaskList &&
-									allTaskList.length === Enums.ZERO &&
+									{OtherAllTaskList &&
+									OtherAllTaskList.length === Enums.ZERO &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										// <Box className='welcome-content'>
 										// 	<Box textAlign='center'>
