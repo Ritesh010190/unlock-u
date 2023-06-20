@@ -1838,6 +1838,7 @@ body {
 			&.Mui-disabled {
 				opacity: 1 !important;
 				color: $color-secondary1 !important;
+				cursor: default;
 				svg {
 					opacity: 1 !important;
 					path {
@@ -1852,16 +1853,24 @@ body {
 						}
 					}
 				}
+				&.link-icon-btn {
+					svg {
+						path {
+							stroke: $color-secondary1 !important;
+						}
+					}
+				}
 			}
 		}
 		.due-timeline-area {
 			@include flex;
 			.error-field {
-				min-width: 164px;
+				min-width: 174px;
 				bottom: auto;
 				top: 20px;
 				left: 50%;
-				margin-left: -81px;
+				margin-left: -86px;
+				z-index: 9;
 			}
 		}
 		&.created-on-links {
