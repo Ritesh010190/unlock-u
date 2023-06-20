@@ -123,6 +123,9 @@
 							border: 1.4px solid $color-primary1;
 						}
 					}
+					.DateRangePicker__FullDateStates {
+						@include border-radius(35px);
+					}
 				}
 			}
 		}
