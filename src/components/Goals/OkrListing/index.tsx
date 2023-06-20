@@ -878,6 +878,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any, textValue: any, showAlert: boolean = true) => {
+		if (okrCreationInProgress) {
+			e.preventDefault();
+			e.stopPropagation();
+			return false;
+		}
 		props.isAnyDrawerOpened({
 			...props.appDrawerInfo,
 			isOKREdit: false,
@@ -2490,6 +2495,8 @@ export const OkrListing: React.FC<any> = (props) => {
 									HOME={HOME}
 									setTabValue={setTabValue}
 									getPermissionResult={getPermissionResult}
+									setIsAddContributor={setIsAddContributor}
+									isAddContributor={isAddContributor}
 								/>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={2}>
