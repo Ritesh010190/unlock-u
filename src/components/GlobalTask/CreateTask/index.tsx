@@ -97,11 +97,12 @@ export const CreateTask: React.FC<any> = (props: any) => {
 						linkedKRDetails: formDetails?.linkedKRDetails || null,
 						delegateTo: formDetails?.assignedTo
 							? {
-									assignedTo: formDetails?.assignedTo || Enums.ZERO,
-									firstName: formDetails?.firstName || '',
-									lastName: formDetails?.lastName || '',
-									fullName: formDetails?.fullName || '',
-									imagePath: formDetails?.imagePath || '',
+									assignedTo: formDetails?.userDetails?.assignedTo || Enums.ZERO,
+									firstName: formDetails?.userDetails?.firstName || '',
+									lastName: formDetails?.userDetails?.lastName || '',
+									fullName: formDetails?.userDetails?.fullName || '',
+									imagePath: formDetails?.userDetails?.imagePath || '',
+									emailId: formDetails?.userDetails?.emailId || '',
 							  }
 							: null,
 					};

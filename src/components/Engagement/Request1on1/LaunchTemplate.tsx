@@ -1227,7 +1227,7 @@ export const LaunchTemplate = (props: any) => {
 				fullName:
 					requestPayload?.delegateTo?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
 				imagePath: requestPayload?.delegateTo?.imagePath || userDetail?.imagePath || null,
-				emailId: '',
+				emailId: requestPayload?.delegateTo?.emailId || userDetail?.emailId || '',
 				isActive: true,
 			},
 			assignedBy: {
@@ -1236,7 +1236,7 @@ export const LaunchTemplate = (props: any) => {
 				lastName: userDetail?.lastName || '',
 				fullName: `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
 				imagePath: userDetail?.imagePath || null,
-				emailId: '',
+				emailId: userDetail?.emailId || '',
 				isActive: true,
 			},
 			goalLinkDetails: requestPayload?.linkedKRDetails,
