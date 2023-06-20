@@ -1200,7 +1200,7 @@ export const LaunchTemplate = (props: any) => {
 			oneToOneDetailId: requestPayload?.oneToOneDetailId || formDetails?.oneToOneDetailId || Enums.ZERO,
 			taskName: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
 			goalId: requestPayload?.goalId || Enums.ZERO,
-			goalTypeId: Enums.THREE,
+			goalTypeId: requestPayload?.goalId ? Enums.TWO : Enums.ZERO,
 			taskType: 'Request1To1',
 			taskTypeId: Enums.THREE,
 			isCompleted: false,
