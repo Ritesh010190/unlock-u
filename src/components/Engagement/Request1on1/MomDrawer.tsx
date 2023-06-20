@@ -486,7 +486,7 @@ export const MomDrawer = (props: any) => {
 																</Box>
 															)}
 															{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
-																<>
+																<Box className='task-assigned-to'>
 																	<Tooltip arrow title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}>
 																		{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
 																			<Avatar src={item?.assignedTo?.imagePath} />
@@ -496,7 +496,7 @@ export const MomDrawer = (props: any) => {
 																			<></>
 																		)}
 																	</Tooltip>
-																</>
+																</Box>
 															) : (
 																<></>
 															)}
@@ -718,7 +718,7 @@ export const MomDrawer = (props: any) => {
 														</Box>
 													)}
 													{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
-														<>
+														<Box className='task-assigned-to'>
 															<Tooltip arrow title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}>
 																{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
 																	<Avatar src={item?.assignedTo?.imagePath} />
@@ -728,7 +728,7 @@ export const MomDrawer = (props: any) => {
 																	<></>
 																)}
 															</Tooltip>
-														</>
+														</Box>
 													) : (
 														<></>
 													)}
