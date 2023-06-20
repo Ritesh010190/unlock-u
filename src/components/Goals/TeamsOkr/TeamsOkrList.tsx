@@ -243,7 +243,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			}
 			props.setIsProgressUpdate(true);
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, okrScore, actualValue } = respData;
+			const { employeeId, score, updatedOn, okrScore, actualValue, myScore } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -263,12 +263,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
+						item.myScore = newScore;
 						item.contributors =
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
 										if (member.employeeId === employeeId) {
 											member.contributorsContribution = score;
 											member.updatedOn = updatedOn;
+											member.myScore = myScore;
 										}
 										return member;
 								  })
@@ -289,12 +291,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
+							keys.myScore = newScore;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
 									? keys.contributors.map((member: any) => {
 											if (member.employeeId === employeeId) {
 												member.contributorsContribution = score;
 												member.updatedOn = updatedOn;
+												member.myScore = myScore;
 											}
 											return member;
 									  })
