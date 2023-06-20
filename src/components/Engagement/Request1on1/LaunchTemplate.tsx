@@ -58,6 +58,7 @@ export const LaunchTemplate = (props: any) => {
 		setAllTaskList,
 		OtherAllTaskList,
 		setOtherAllTaskList,
+		setCopiedTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -1123,6 +1124,9 @@ export const LaunchTemplate = (props: any) => {
 			const myTasksData = tasksCopy?.filter((it: any) => it?.taskId !== task?.taskId);
 
 			setAllTaskList([...myTasksData]);
+			let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
+			updatedCopiedTaskList = updatedCopiedTaskList?.filter((rec: any) => rec.taskId !== task?.copiedTaskId);
+			setCopiedTaskList([...updatedCopiedTaskList]);
 		} else {
 			// setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
 			setOpenDeleteDialog({ open: true, details: { task } });
@@ -1218,7 +1222,7 @@ export const LaunchTemplate = (props: any) => {
 			isEditEnable: true,
 			completeDate: null,
 			priorityId: requestPayload?.priorityId,
-			priority: getPriorityName(t, requestPayload?.priority),
+			priority: getPriorityName(t, requestPayload?.priorityId),
 			isImported: false,
 			// sourceMappingId: 202,
 			assignedTo: {
