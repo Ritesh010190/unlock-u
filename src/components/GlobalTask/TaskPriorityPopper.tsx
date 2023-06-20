@@ -22,12 +22,16 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
-		isCreateTask && setIsCreateLinkPopupOpen(true);
+		if (isCreateTask || callingFrom === 'OneOnOneTask') {
+			setIsCreateLinkPopupOpen(true);
+		}
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
-		isCreateTask && setIsCreateLinkPopupOpen(false);
+		if (isCreateTask || callingFrom === 'OneOnOneTask') {
+			setIsCreateLinkPopupOpen(false);
+		}
 	};
 	const getPriorityActive = (priority: number) => {
 		if (priority === formDetails?.priority) {

@@ -37,12 +37,16 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const handleClick = (event: any, typePopper: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		isCreateTask && setIsCreateLinkPopupOpen(true);
+		if (isCreateTask || callingFrom === 'OneOnOneTask') {
+			setIsCreateLinkPopupOpen(true);
+		}
 		setOpen({ active: true, type: typePopper });
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
-		isCreateTask && setIsCreateLinkPopupOpen(false);
+		if (isCreateTask || callingFrom === 'OneOnOneTask') {
+			setIsCreateLinkPopupOpen(false);
+		}
 		setOpen({ active: false, type: '' });
 		setCustomStyle(false);
 	};
