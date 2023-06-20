@@ -570,7 +570,7 @@ export const LaunchTemplate = (props: any) => {
 	const defaultTaskListRequest = {
 		isMyTask: true,
 		isCompleted: false,
-		pageSize: Enums.TEN,
+		pageSize: Enums.MAX_USER_SIZE,
 		pageIndex: Enums.ONE,
 		order: '',
 		sortingText: '',
@@ -644,6 +644,7 @@ export const LaunchTemplate = (props: any) => {
 			employeeId: getEmployeeId(newValue),
 			pageIndex: 1,
 			isMyTask: getMyTaskDetails(),
+			isCompleted: false,
 		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
@@ -1510,7 +1511,7 @@ export const LaunchTemplate = (props: any) => {
 										<TaskList
 											loader={loader}
 											setLoader={setLoader}
-											tabSelected={select1on1Tab + 1}
+											tabSelected={select1on1Tab}
 											globalTaskRequest={globalTaskRequest}
 											setGlobalTaskRequest={setGlobalTaskRequest}
 											setPageIndex={setPageIndex}
@@ -1555,6 +1556,7 @@ export const LaunchTemplate = (props: any) => {
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 											callingFrom={'OneOnOneTask'}
 											handleSearchText={handleSearchText}
+											searchedInEmpId={'Current'}
 										/>
 									)}
 									{/* <OneOnOneTaskList
@@ -1669,7 +1671,7 @@ export const LaunchTemplate = (props: any) => {
 											<TaskList
 												loader={loader}
 												setLoader={setLoader}
-												tabSelected={select1on1Tab + 1}
+												tabSelected={select1on1Tab}
 												globalTaskRequest={globalTaskRequest}
 												setGlobalTaskRequest={setGlobalTaskRequest}
 												setPageIndex={setPageIndex}
@@ -1715,6 +1717,7 @@ export const LaunchTemplate = (props: any) => {
 												callingFrom={'OneOnOneTask'}
 												handleSearchText={handleSearchText}
 												callForOther={true}
+												searchedInEmpId={'Other'}
 											/>
 										</>
 									)}
