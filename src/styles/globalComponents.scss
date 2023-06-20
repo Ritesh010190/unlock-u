@@ -1865,11 +1865,12 @@ body {
 		.due-timeline-area {
 			@include flex;
 			.error-field {
-				min-width: 164px;
+				min-width: 174px;
 				bottom: auto;
 				top: 20px;
 				left: 50%;
-				margin-left: -81px;
+				margin-left: -86px;
+				z-index: 9;
 			}
 		}
 		&.created-on-links {
