@@ -20,9 +20,9 @@ export const MomDrawerQuickLinks = (props: any) => {
 		<Box className='quick-links-btn'>
 			<Box className='links-col priority-links'>
 				<OKRButton
-					className={`blue-btn ${getPriorityClass(item?.priority)}`}
-					icon={getPriorityIcon(item?.priority)}
-					title={`${getPriorityName(t, item?.priority)}`}
+					className={`blue-btn ${getPriorityClass(item?.priorityId)}`}
+					icon={getPriorityIcon(item?.priorityId)}
+					title={`${getPriorityName(t, item?.priorityId)}`}
 				/>
 			</Box>
 			<Box className='links-col created-on-links'>
