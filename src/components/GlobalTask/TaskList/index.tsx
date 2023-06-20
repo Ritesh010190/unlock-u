@@ -72,6 +72,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		callingFrom,
 		highlightRedirectedTask,
 		callForOther = false,
+		searchedInEmpId = '',
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -423,6 +424,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					globalTaskRequest={globalTaskRequest}
 					highlightRedirectedTask={highlightRedirectedTask}
 					callForOther={callForOther || false}
+					searchedInEmpId={searchedInEmpId}
 				/>
 			) : (
 				<>
@@ -457,6 +459,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						globalTaskRequest={globalTaskRequest}
 						highlightRedirectedTask={highlightRedirectedTask}
 						callForOther={callForOther || false}
+						searchedInEmpId={searchedInEmpId}
 					/>
 				</>
 			)}
