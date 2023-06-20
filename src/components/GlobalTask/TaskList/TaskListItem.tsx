@@ -240,6 +240,10 @@ export const TaskListItem: FC<any> = (props) => {
 										arrow
 										title={
 											searchedInEmpId === 'Current'
+												? task?.assignedBy?.employeeId === userDetail?.employeeId
+													? `Delegated to me`
+													: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
+												: task?.assignedBy?.employeeId === userDetail?.employeeId
 												? `Delegated to me`
 												: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
 										}
