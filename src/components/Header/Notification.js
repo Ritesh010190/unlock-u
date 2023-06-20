@@ -53,6 +53,7 @@ import {
 	currentDashboardTabForSONotificationRedirection,
 	setNomineeDetailsForRedirection,
 	updateRoute,
+	showOnCreatePopup,
 } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
@@ -129,6 +130,7 @@ export default function Notification(props) {
 	const [requestOneOnOne, setRequestOneOnOne] = useState({});
 	const [openOneOnOneDrawer, setOpenOneOnOneDrawer] = useState(false);
 	const [oneOnOneEntity, setOneOnOneEntity] = useState({});
+	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -264,7 +266,13 @@ export default function Notification(props) {
 	};
 
 	/** open notification drawer */
-	const handleNotificationOpen = () => {
+	const handleNotificationOpen = (event) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
+			return false;
+		}
 		props.showNotification(false);
 		setNotificationData([]);
 		setValue(0);
@@ -1017,6 +1025,7 @@ export default function Notification(props) {
 						const { taskListings } = entity || {};
 						if (taskListings && taskListings?.length) {
 							const taskName = taskListings[0]?.taskName || '';
+							const isCompleted = taskListings[0]?.isCompleted || false;
 							if (taskName) {
 								setLocalStorageItem('taskRedirected', true);
 								handleNotificationClose();
@@ -1026,6 +1035,7 @@ export default function Notification(props) {
 										taskName,
 										taskId: parseInt(globalTaskId),
 										tabId: parseInt(globalTaskTabId) || Enums.ONE,
+										isCompleted,
 									})
 								);
 								history.push(GLOBAL_Task);
@@ -1040,6 +1050,7 @@ export default function Notification(props) {
 									taskName: '',
 									taskId: Enums.ZERO,
 									tabId: parseInt(globalTaskTabId) || Enums.ONE,
+									isCompleted: false,
 								})
 							);
 							history.push(GLOBAL_Task);
@@ -1055,6 +1066,7 @@ export default function Notification(props) {
 							taskName: '',
 							taskId: Enums.ZERO,
 							tabId: parseInt(globalTaskTabId) || Enums.ONE,
+							isCompleted: false,
 						})
 					);
 					history.push(GLOBAL_Task);
@@ -1632,7 +1644,9 @@ export default function Notification(props) {
 				<IconButton
 					className={'notification-btn'}
 					aria-label='open notification'
-					onClick={handleNotificationOpen}
+					onClick={(e) => {
+						handleNotificationOpen(e);
+					}}
 					id='notification-btn'
 				>
 					{props.notificationHighLight ? (

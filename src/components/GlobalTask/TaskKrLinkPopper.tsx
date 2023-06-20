@@ -21,7 +21,16 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
-	const { krList, handleKRLink, formDetails, handleRemoveKR, isCreateTask, uniqueId, setIsCreateLinkPopupOpen } = props;
+	const {
+		krList,
+		handleKRLink,
+		formDetails,
+		handleRemoveKR,
+		isCreateTask,
+		uniqueId,
+		setIsCreateLinkPopupOpen,
+		isActionable,
+	} = props;
 	// console.log('KR List ===> ', krList, loader, formDetails);
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -89,7 +98,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setAllKRList(addSelectedKrAtFirst(krList));
 	};
 	const checkIsDisable = () => {
-		if (formDetails?.isEditEnable || formDetails?.linkedKRDetails?.isLinkGreyedOut) {
+		if (isActionable || formDetails?.linkedKRDetails?.isLinkGreyedOut) {
 			return true;
 		} else {
 			return false;
@@ -120,10 +129,12 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 					>
 						<Box
 							className={`kr-linking-name ${
-								formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut ? '' : 'disable-chip'
+								isCreateTask || (formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut)
+									? ''
+									: 'disable-chip'
 							}`}
 							onClick={(e) => {
-								if (isCreateTask || (formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut)) {
+								if (isCreateTask || (isActionable && !formDetails?.linkedKRDetails?.isLinkGreyedOut)) {
 									handleClick(e);
 									handlePopperScroll(e, 'krLinkPopup');
 								}
@@ -134,7 +145,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription || ''}</Typography>
 						</Box>
 					</Tooltip>
-					{isCreateTask || (formDetails?.isEditEnable && !formDetails?.linkedKRDetails?.isLinkGreyedOut) ? (
+					{isCreateTask || (isActionable && !formDetails?.linkedKRDetails?.isLinkGreyedOut) ? (
 						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveKR} />
 					) : (
 						<></>

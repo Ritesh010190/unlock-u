@@ -1532,6 +1532,9 @@
 		.expanded-agenda-box {
 			width: 100%;
 			padding: 27px 20px 10px;
+			ul {
+				display: block;
+			}
 		}
 	}
 }
@@ -1843,7 +1846,7 @@ body {
 				}
 				.alert-due-on {
 					svg {
-						opacity: 0.5 !important;
+						opacity: 1 !important;
 						path {
 							fill: $color-white !important;
 						}
@@ -1853,6 +1856,13 @@ body {
 		}
 		.due-timeline-area {
 			@include flex;
+			.error-field {
+				min-width: 164px;
+				bottom: auto;
+				top: 20px;
+				left: 50%;
+				margin-left: -81px;
+			}
 		}
 		&.created-on-links {
 			.created-btn {

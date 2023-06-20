@@ -134,6 +134,11 @@ export const Request1on1 = (props: any) => {
 	const [activeTabBox, setActiveTabBox] = useState<string>('all');
 	const [copiedTaskList, setCopiedTaskList] = useState<any>([]);
 	const [momHeaderTitle, setMomHeaderTitle] = useState<string>('');
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [OtherAllTaskList, setOtherAllTaskList] = useState<any>(null);
+
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
@@ -173,7 +178,7 @@ export const Request1on1 = (props: any) => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isLaunchFormEdited]);
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
 
 	const getOneOnOneRefreshed = () => {
 		setLoader(true);
@@ -208,7 +213,8 @@ export const Request1on1 = (props: any) => {
 				// !ref2.current?.contains(event.target) ||
 				(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
 				checkUnSavePopUpVisible(event) &&
-				isLaunchFormEdited
+				isLaunchFormEdited &&
+				!isCreateLinkPopupOpen
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -592,6 +598,7 @@ export const Request1on1 = (props: any) => {
 			setCopiedTaskList([]);
 			setOpenLaunchForm({ open: false, type: '', details: null });
 			setIsLaunchFormEdited(false);
+			setSelect1on1Tab(Enums.ONE);
 
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
@@ -776,6 +783,7 @@ export const Request1on1 = (props: any) => {
 				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: null });
 				setCopiedTaskList([]);
+				setSelect1on1Tab(Enums.ONE);
 				// setIsLaunchFormEdited(false);
 				await setIsLaunchFormEdited(false);
 				const { target } = modalProps?.event || {};
@@ -855,8 +863,10 @@ export const Request1on1 = (props: any) => {
 		setIsLaunchFormEdited(false);
 		const taskCreateRequests: any = [];
 		const noteCreateRequests: any = [];
-		if (requestPayload && requestPayload?.tasksDetails && requestPayload?.tasksDetails?.myTasks) {
-			const { myTasks } = requestPayload?.tasksDetails;
+		const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		if (requestPayload && myTasks?.length) {
+			// const { myTasks } = requestPayload?.tasksDetails;
+			// const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			if (myTasks && myTasks.length) {
 				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
 				const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
@@ -872,14 +882,20 @@ export const Request1on1 = (props: any) => {
 				}
 				myTasks?.forEach((task: any) => {
 					const newTask = {
-						taskId: task?.isTaskAddedNew ? 0 : task?.taskId,
-						goalId: task?.goalId || Enums.ZERO,
+						taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
 						taskName: task?.taskName ? task?.taskName.trim() : '',
 						dueDate: formatOneOnOneRequestDate(task?.dueDate || new Date()),
 						goalTypeId: task?.goalTypeId || Enums.THREE,
-						taskType: task?.taskType || Enums.THREE,
+						goalId: task?.goalId || Enums.ZERO,
+						taskType: task?.taskTypeId || Enums.THREE,
 						isCompleted: task?.isCompleted || false,
-						assignedTo: task?.assignedTo || Enums.ZERO,
+						// assignedTo: task?.assignedTo || Enums.ZERO,
+						priority: task?.priorityId || Enums.ONE,
+						assignedTo:
+							task?.assignedBy?.employeeId === task?.assignedTo?.employeeId
+								? Enums.ZERO
+								: task?.assignedTo?.employeeId || Enums.ZERO,
+						sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
 					};
 					taskCreateRequests.push(newTask);
 				});
@@ -895,26 +911,6 @@ export const Request1on1 = (props: any) => {
 				isPrivate: false,
 			};
 			noteCreateRequests.push(publicNotesRequestPayload);
-			/*
-			let respPublicNotes: any = null;
-			if (requestPayload?.publicNoteId) {
-				const publicNotesRequest = { ...publicNotesRequestPayload, isActive: true };
-				respPublicNotes = await dispatch(updatedNotesForOneOnOne(publicNotesRequest));
-			} else {
-				respPublicNotes = await dispatch(createNotesForOneOnOne(publicNotesRequestPayload));
-			}
-			if (respPublicNotes && respPublicNotes?.data && respPublicNotes?.data?.status === 200) {
-				// console.log('Public Notes Res Payload ===>', respPublicNotes?.data);
-			} else {
-				enqueueSnackbar(
-					`Error occurred while ${requestPayload?.privateNoteId ? 'updating' : 'creating'} public notes`,
-					{
-						variant: 'error',
-						autoHideDuration: 3000,
-					}
-				);
-			}
-			*/
 		}
 		if (requestPayload && requestPayload?.oneToOnePrivateNotes) {
 			const privateNotesRequestPayload = {
@@ -925,26 +921,6 @@ export const Request1on1 = (props: any) => {
 				isPrivate: true,
 			};
 			noteCreateRequests.push(privateNotesRequestPayload);
-			/*
-			let respPrivateNotes: any = null;
-			if (requestPayload?.privateNoteId) {
-				const privateNotesRequest = { ...privateNotesRequestPayload, isActive: true };
-				respPrivateNotes = await dispatch(updatedNotesForOneOnOne(privateNotesRequest));
-			} else {
-				respPrivateNotes = await dispatch(createNotesForOneOnOne(privateNotesRequestPayload));
-			}
-			if (respPrivateNotes && respPrivateNotes?.data && respPrivateNotes?.data?.status === 200) {
-				// console.log('Private Notes Res Payload ===>', respPrivateNotes?.data);
-			} else {
-				enqueueSnackbar(
-					`Error occurred while ${requestPayload?.privateNoteId ? 'updating' : 'creating'} public notes`,
-					{
-						variant: 'error',
-						autoHideDuration: 3000,
-					}
-				);
-			}
-			*/
 		}
 
 		let isNoteAdded = false;
@@ -1439,8 +1415,16 @@ export const Request1on1 = (props: any) => {
 							handleCompleteTask={handleCompleteTask}
 							handleConfirmDeleteTaskClick={handleConfirmDeleteTaskClick}
 							loader={loader}
+							setLoader={setLoader}
 							copiedTaskList={copiedTaskList}
 							setCopiedTaskList={setCopiedTaskList}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							select1on1Tab={select1on1Tab}
+							setSelect1on1Tab={setSelect1on1Tab}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+							OtherAllTaskList={OtherAllTaskList}
+							setOtherAllTaskList={setOtherAllTaskList}
 						/>
 					</div>
 				) : (
@@ -1741,7 +1725,7 @@ export const Request1on1 = (props: any) => {
 					headerTitle={
 						<>
 							{t('Minutes of Meetings')}
-							<span className='import-okr-count'>{momHeaderTitle || ''}</span>
+							{/* <span className='import-okr-count'>{momHeaderTitle || ''}</span> */}
 						</>
 					}
 					loader={loader}

@@ -20,12 +20,13 @@ import { Enums } from '../../../config/enums';
 import { CrossIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { AlignNewArrow, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { completedOneOneOneTask, getAllMomDetails } from '../../../action/oneOnOneRequest';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+	convertTaskDetailsForQuickLinks,
 	copyTextToClipboard,
 	formatOneOnOneRequestDate,
 	getMonthDateYear,
@@ -34,9 +35,12 @@ import {
 } from '../../../config/utils';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { useSnackbar } from 'notistack';
+import { TaskDelegatePopper } from '../../GlobalTask/TaskDelegatePopper';
+import { getRecentAssignee } from '../../../action/globalTask';
+import { MomDrawerQuickLinks } from './MomDrawerQuickLinks';
 
 export const MomDrawer = (props: any) => {
-	const { setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
+	const { loader, setLoader, currentMeetingDetails, copiedTaskList, setCopiedTaskList, setHeaderDetails } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -53,39 +57,54 @@ export const MomDrawer = (props: any) => {
 	const [momDetails, setMomDetails] = useState<any>(null);
 	const [searchText, setSearchText] = useState<any>('');
 	const [expandedList, setExpandedList] = useState<any[]>([]);
+	const [pageIndexVal, setPageIndex] = useState<number>(1);
+	const [showLoadMore, setShowLoadMore] = useState(false);
 
 	useEffect(() => {
-		if (selectedDateRange) {
-			getAllMomDetailsAPICall();
-			setSearchText('');
-			setHeaderDetails(selectedDateRange);
-		}
+		getAllMomDetailsAPICall(Enums.ZERO, '');
+		setSearchText('');
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedDateRange]);
+	}, []);
 
-	const getAllMomDetailsAPICall = async (searchTextValue = '') => {
+	const getAllMomDetailsAPICall = async (pgIndex: any, searchTextValue = '') => {
 		try {
 			setLoader(true);
-			const startDate = selectedDateRange?.start?._d || new Date();
-			const endDate = selectedDateRange?.end?._d || new Date();
+			const pageIndex = pgIndex + 1;
 			const requestPayload = {
-				pageIndex: 1,
-				pageSize: Enums.MAX_USER_SIZE,
+				pageIndex: pageIndex,
+				pageSize: Enums.TEN,
 				sortingText: '',
 				order: '',
 				finder: searchTextValue ? [searchTextValue] : [],
-				startDate: formatOneOnOneRequestDate(startDate),
-				endDate: formatOneOnOneRequestDate(endDate),
+				startDate: null,
+				endDate: null,
 				oneToOneDetailId: currentMeetingDetails?.oneToOneDetailId || 0,
 				employeeId: userDetail?.employeeId || 0,
 			};
+			setPageIndex(pageIndex);
 			const resp: any = await dispatch(getAllMomDetails(requestPayload));
 			if (resp && resp?.data && resp?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entity } = resp?.data || {};
-				const { results } = entity || {};
-				setMomDetails(results && results.length ? results : []);
+				const { results, totalPages } = entity || {};
+				const updatedTaskListings = results && results.length ? results : [];
+
+				if (totalPages > Enums.ONE && totalPages > pageIndex) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+					setMomDetails(updatedTaskListings);
+				} else {
+					if (momDetails && momDetails.length) {
+						setMomDetails([...momDetails, ...results]);
+					} else {
+						setMomDetails(updatedTaskListings);
+					}
+				}
 				setLoader(false);
 			} else {
+				setShowLoadMore(false);
 				setMomDetails([]);
 				setLoader(false);
 			}
@@ -120,13 +139,13 @@ export const MomDrawer = (props: any) => {
 	};
 	const clearSearchText = (e: any) => {
 		setSearchText('');
-		getAllMomDetailsAPICall();
+		getAllMomDetailsAPICall(Enums.ZERO, '');
 	};
 	const handleSearchTextOnEnter = (e: any) => {
 		if (e.keyCode === 13 && searchText && searchText.trim() !== '') {
-			getAllMomDetailsAPICall(searchText);
+			getAllMomDetailsAPICall(Enums.ZERO, searchText);
 		} else if (e.keyCode === 13 && searchText.trim() === '') {
-			getAllMomDetailsAPICall(searchText);
+			getAllMomDetailsAPICall(Enums.ZERO, searchText);
 		}
 	};
 	const handleTaskCompleteFromMom = async (e: any, record: any) => {
@@ -143,23 +162,14 @@ export const MomDrawer = (props: any) => {
 					momDetails &&
 						momDetails.length &&
 						momDetails.forEach((item: any) => {
-							const { requestedFromTasks, requestedToTasks } = item || {};
-							item.requestedFromTasks =
-								requestedFromTasks && requestedFromTasks.length
-									? requestedFromTasks?.map((fromTask: any) => {
+							const { taskListings } = item || {};
+							item.taskListings =
+								taskListings && taskListings.length
+									? taskListings?.map((fromTask: any) => {
 											if (fromTask?.taskId === record?.taskId) {
 												fromTask.isCompleted = checked;
 											}
 											return fromTask;
-									  })
-									: [];
-							item.requestedToTasks =
-								requestedToTasks && requestedToTasks.length
-									? requestedToTasks?.map((toTask: any) => {
-											if (toTask?.taskId === record?.taskId) {
-												toTask.isCompleted = checked;
-											}
-											return toTask;
 									  })
 									: [];
 						});
@@ -228,23 +238,14 @@ export const MomDrawer = (props: any) => {
 				momDetails &&
 					momDetails.length &&
 					momDetails.forEach((item: any) => {
-						const { requestedFromTasks, requestedToTasks } = item || {};
-						item.requestedFromTasks =
-							requestedFromTasks && requestedFromTasks.length
-								? requestedFromTasks?.map((fromTask: any) => {
+						const { taskListings } = item || {};
+						item.taskListings =
+							taskListings && taskListings.length
+								? taskListings?.map((fromTask: any) => {
 										if (fromTask?.taskId === record?.taskId) {
 											fromTask.isCopied = checked;
 										}
 										return fromTask;
-								  })
-								: [];
-						item.requestedToTasks =
-							requestedToTasks && requestedToTasks.length
-								? requestedToTasks?.map((toTask: any) => {
-										if (toTask?.taskId === record?.taskId) {
-											toTask.isCopied = checked;
-										}
-										return toTask;
 								  })
 								: [];
 					});
@@ -265,31 +266,59 @@ export const MomDrawer = (props: any) => {
 			requestedFromEmployee,
 			requestedFromNotes,
 			requestedFromTasks,
+			taskListings,
 		} = record || {};
 		let myDetails = requestedFromEmployee;
 		let myNotes = requestedFromNotes;
-		let myTasks = requestedFromTasks;
+		let myTasks = []; // requestedFromTasks;
 		let otherDetails = requestedToEmployee;
 		let otherNotes = requestedToNotes;
-		let otherTasks = requestedToTasks;
+		let otherTasks = []; // requestedToTasks;
+		// let keyNameMyTask = 'assignedTo';
+		// let keyNameOtherTask = 'assignedBy';
 		if (userDetail?.employeeId === requestedTo) {
 			myDetails = requestedToEmployee;
+			// keyNameMyTask = 'assignedTo';
 			myNotes = requestedToNotes;
-			myTasks = requestedToTasks;
+			myTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedTo?.employeeId === requestedTo)
+					: []; // requestedToTasks;
 		} else {
 			myDetails = requestedFromEmployee;
 			myNotes = requestedFromNotes;
-			myTasks = requestedFromTasks;
+			// keyNameMyTask = 'assignedBy';
+			myTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedTo?.employeeId !== requestedTo)
+					: []; // requestedFromTasks;
 		}
 		if (userDetail?.employeeId !== requestedTo) {
 			otherDetails = requestedToEmployee;
+			// keyNameOtherTask = 'assignedTo';
 			otherNotes = requestedToNotes;
-			otherTasks = requestedToTasks;
+			otherTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedBy?.employeeId === requestedTo)
+					: []; // requestedToTasks;
 		} else {
 			otherDetails = requestedFromEmployee;
+			// keyNameOtherTask = 'assignedBy';
 			otherNotes = requestedFromNotes;
-			otherTasks = requestedFromTasks;
+			otherTasks =
+				taskListings && taskListings?.length
+					? taskListings.filter((item: any) => item?.assignedBy?.employeeId !== requestedTo)
+					: []; // requestedFromTasks;
 		}
+
+		// myTasks =
+		// 	taskListings && taskListings?.length
+		// 		? [...taskListings].filter((item: any) => item[keyNameMyTask]?.employeeId === myDetails?.employeeId)
+		// 		: [];
+		// otherTasks =
+		// 	taskListings && taskListings?.length
+		// 		? [...taskListings].filter((item: any) => item[keyNameOtherTask]?.employeeId === requestedTo)
+		// 		: [];
 
 		myNotes &&
 			myNotes.length &&
@@ -323,49 +352,52 @@ export const MomDrawer = (props: any) => {
 							{publicNotes ? (
 								<Box className='user-copy-btn'>
 									{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
-									{t('copiedText')}
-								</Typography>
-								<OKRButton
-									handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type, `${type}_${indexVal}_publish`)}
-									className={'btn-link-type1'}
-									title={t('copyNotesClipboard')}
-									//text={t('copyClipboard')}
-									icon={<ContentCopyIcon />}
-								/> */}
+										{t('copiedText')}
+									</Typography>
+									<OKRButton
+										handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type, `${type}_${indexVal}_publish`)}
+										className={'btn-link-type1'}
+										title={t('copyNotesClipboard')}
+										//text={t('copyClipboard')}
+										icon={<ContentCopyIcon />}
+									/> */}
 								</Box>
 							) : null}
 						</Box>
 						<Box className='participants-notes-section'>
 							{publicNotes ? (
 								<Box className='participants-user-notes'>
+									<Box className='user-notes-head'>
+										<Typography variant='h6'>{t('notesLabel')}</Typography>
+									</Box>
 									<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 								</Box>
 							) : (
 								<></>
 							)}
 							{privateNotes ? (
-								<Box className='participants-private-head'>
-									<Typography variant='h6'>Private Notes</Typography>
+								<Box className='participants-private-notes-wrap'>
+									<Box className='user-notes-head'>
+										<Typography variant='h6'>{t('privateNotes')}</Typography>
 
-									<Box className='user-copy-btn'>
-										{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
-										{t('copiedText')}
-									</Typography>
-									<OKRButton
-										handleClick={(e: any) =>
-											handleCopyToClipBoard(e, privateNotes, type, `${type}_${indexVal}_private`)
-										}
-										className={'btn-link-type1'}
-										title={t('copyNotesClipboard')}
-										//text={t('copyClipboard')}
-										icon={<ContentCopyIcon />}
-									/> */}
+										<Box className='user-copy-btn'>
+											{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
+												{t('copiedText')}
+											</Typography>
+											<OKRButton
+												handleClick={(e: any) =>
+													handleCopyToClipBoard(e, privateNotes, type, `${type}_${indexVal}_private`)
+												}
+												className={'btn-link-type1'}
+												title={t('copyNotesClipboard')}
+												//text={t('copyClipboard')}
+												icon={<ContentCopyIcon />}
+											/> */}
+										</Box>
 									</Box>
-								</Box>
-							) : null}
-							{privateNotes ? (
-								<Box className='participants-private-notes'>
-									<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+									<Box className='participants-private-notes'>
+										<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+									</Box>
 								</Box>
 							) : (
 								<></>
@@ -396,15 +428,10 @@ export const MomDrawer = (props: any) => {
 														{item?.taskName || ''}
 													</Typography>
 												</Box>
-												<Box className='task-due-date'>
-													<Typography variant='h6'>
-														<DueDateIcon />
-														{getMonthDateYear(item?.dueDate)}
-													</Typography>
-												</Box>
+												<MomDrawerQuickLinks {...props} item={item} />
 											</Box>
 											<Box className='col-2 task-assigned-user'>
-												<Tooltip arrow title={item?.employeeName || ''}>
+												{/* <Tooltip arrow title={item?.employeeName || ''}>
 													{Boolean(item?.imagePath) ? (
 														<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
 													) : (
@@ -412,7 +439,72 @@ export const MomDrawer = (props: any) => {
 															{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}
 														</Avatar>
 													)}
-												</Tooltip>
+												</Tooltip> */}
+												<Box className='user-avatar-group'>
+													{item?.assignedBy?.employeeId && item?.assignedTo?.employeeId ? (
+														<Box className='task-aligned-users'>
+															{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+																<Box className='task-assigned-by'>
+																	<Tooltip
+																		arrow
+																		title={`${item?.assignedBy?.firstName} ${item?.assignedBy?.lastName} delegated the task to ${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}
+																	>
+																		{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																			<Avatar
+																				src={item?.assignedBy?.imagePath}
+																				className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																			/>
+																		) : item?.assignedBy?.firstName ? (
+																			<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																				{getUserName(item?.assignedBy)}
+																			</Avatar>
+																		) : (
+																			<></>
+																		)}
+																	</Tooltip>
+
+																	<Box className='align-arrow'>
+																		<AlignNewArrow />
+																	</Box>
+																</Box>
+															) : (
+																<Box className='task-assigned-by'>
+																	<Tooltip arrow title={`Delegated to me`}>
+																		{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																			<Avatar
+																				src={item?.assignedBy?.imagePath}
+																				className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																			/>
+																		) : item?.assignedBy?.firstName ? (
+																			<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																				{getUserName(item?.assignedBy)}
+																			</Avatar>
+																		) : (
+																			<></>
+																		)}
+																	</Tooltip>
+																</Box>
+															)}
+															{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+																<>
+																	<Tooltip arrow title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}>
+																		{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
+																			<Avatar src={item?.assignedTo?.imagePath} />
+																		) : item?.assignedTo?.firstName ? (
+																			<Avatar>{getUserName(item?.assignedTo)}</Avatar>
+																		) : (
+																			<></>
+																		)}
+																	</Tooltip>
+																</>
+															) : (
+																<></>
+															)}
+														</Box>
+													) : (
+														<></>
+													)}
+												</Box>
 											</Box>
 											<Box className='col-3 task-copy'>
 												<Tooltip
@@ -503,6 +595,9 @@ export const MomDrawer = (props: any) => {
 				<Box className='participants-notes-section'>
 					{publicNotes ? (
 						<Box className='participants-user-notes'>
+							<Box className='user-notes-head'>
+								<Typography variant='h6'>{t('notesLabel')}</Typography>
+							</Box>
 							<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 						</Box>
 					) : (
@@ -567,21 +662,81 @@ export const MomDrawer = (props: any) => {
 												{item?.taskName || ''}
 											</Typography>
 										</Box>
-										<Box className='task-due-date'>
-											<Typography variant='h6'>
-												<DueDateIcon />
-												{getMonthDateYear(item?.dueDate)}
-											</Typography>
-										</Box>
+										<MomDrawerQuickLinks {...props} item={item} />
 									</Box>
 									<Box className='col-2 task-assigned-user'>
-										<Tooltip arrow title={item?.employeeName || ''}>
+										{/* <Tooltip arrow title={item?.employeeName || ''}>
 											{Boolean(item?.imagePath) ? (
 												<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
 											) : (
 												<Avatar>{getUserName({ firstName: '', lastName: '', fullName: item?.employeeName })}</Avatar>
 											)}
-										</Tooltip>
+										</Tooltip> */}
+										<Box className='user-avatar-group'>
+											{item?.assignedBy?.employeeId && item?.assignedTo?.employeeId ? (
+												<Box className='task-aligned-users'>
+													{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+														<Box className='task-assigned-by'>
+															<Tooltip
+																arrow
+																title={`${item?.assignedBy?.firstName} ${item?.assignedBy?.lastName} delegated the task to ${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}
+															>
+																{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																	<Avatar
+																		src={item?.assignedBy?.imagePath}
+																		className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																	/>
+																) : item?.assignedBy?.firstName ? (
+																	<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																		{getUserName(item?.assignedBy)}
+																	</Avatar>
+																) : (
+																	<></>
+																)}
+															</Tooltip>
+
+															<Box className='align-arrow'>
+																<AlignNewArrow />
+															</Box>
+														</Box>
+													) : (
+														<Box className='task-assigned-by'>
+															<Tooltip arrow title={`Delegated to me`}>
+																{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																	<Avatar
+																		src={item?.assignedBy?.imagePath}
+																		className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																	/>
+																) : item?.assignedBy?.firstName ? (
+																	<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																		{getUserName(item?.assignedBy)}
+																	</Avatar>
+																) : (
+																	<></>
+																)}
+															</Tooltip>
+														</Box>
+													)}
+													{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+														<>
+															<Tooltip arrow title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}>
+																{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
+																	<Avatar src={item?.assignedTo?.imagePath} />
+																) : item?.assignedTo?.firstName ? (
+																	<Avatar>{getUserName(item?.assignedTo)}</Avatar>
+																) : (
+																	<></>
+																)}
+															</Tooltip>
+														</>
+													) : (
+														<></>
+													)}
+												</Box>
+											) : (
+												<></>
+											)}
+										</Box>
 									</Box>
 									<Box className='col-3 task-copy'>
 										<Tooltip
@@ -637,7 +792,7 @@ export const MomDrawer = (props: any) => {
 					<Box className='drawer-input-field' id={'mom_header_top'}>
 						<Box className='mom-head'>
 							<Box className='mom-head-right'>
-								<Box className='range-selector-calender'>
+								{/* <Box className='range-selector-calender'>
 									<ReactDateRangePicker
 										type={'ContributorList'}
 										selectedCycleDetails={userSelectedCycle || {}}
@@ -671,7 +826,7 @@ export const MomDrawer = (props: any) => {
 										selectedDateRange={selectedDateRange}
 										setSelectedDateRange={setSelectedDateRange}
 									/>
-								</Box>
+								</Box> */}
 								<Box className='user-search'>
 									<TextField
 										className='search-text-field'
@@ -723,7 +878,7 @@ export const MomDrawer = (props: any) => {
 							) : null}
 							{momDetails && momDetails.length ? (
 								<Box className='mom-meeting-list'>
-									<Box className='mom-meeting-head'>
+									{/* <Box className='mom-meeting-head'>
 										{isDateRangeChanged ? (
 											<Typography variant='body2' className='short-des-text'>
 												{t('momDateSelected')}
@@ -733,7 +888,7 @@ export const MomDrawer = (props: any) => {
 												{t('momLastMonths')}
 											</Typography>
 										)}
-									</Box>
+									</Box> */}
 									{/* tile repeat start */}
 									{momDetails?.map((item: any, index: number) => {
 										return (
@@ -778,6 +933,29 @@ export const MomDrawer = (props: any) => {
 										);
 									})}
 									{/* tile repeat end */}
+									{showLoadMore ? (
+										<Box className='load-more-area'>
+											<OKRButton
+												className='load-more-btn btn-small-text'
+												handleClick={() => {
+													getAllMomDetailsAPICall(pageIndexVal || Enums.ZERO, '');
+												}}
+												text={
+													loader ? (
+														<Box className='spinner'>
+															<Box className='bounce1'></Box>
+															<Box className='bounce2'></Box>
+															<Box className='bounce3'></Box>
+														</Box>
+													) : (
+														t('Load more')
+													)
+												}
+											/>
+										</Box>
+									) : (
+										<></>
+									)}
 								</Box>
 							) : null}
 						</Box>
