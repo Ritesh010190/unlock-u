@@ -598,6 +598,7 @@ export const Request1on1 = (props: any) => {
 			setCopiedTaskList([]);
 			setOpenLaunchForm({ open: false, type: '', details: null });
 			setIsLaunchFormEdited(false);
+			setSelect1on1Tab(Enums.ONE);
 
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
@@ -782,6 +783,7 @@ export const Request1on1 = (props: any) => {
 				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: null });
 				setCopiedTaskList([]);
+				setSelect1on1Tab(Enums.ONE);
 				// setIsLaunchFormEdited(false);
 				await setIsLaunchFormEdited(false);
 				const { target } = modalProps?.event || {};

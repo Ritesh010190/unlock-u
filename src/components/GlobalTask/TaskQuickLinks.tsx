@@ -179,7 +179,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-			{!isCreateTask && (callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask') && (
+			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
 						<Box className='links-col one-on-one-link'>

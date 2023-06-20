@@ -235,19 +235,12 @@
 				margin-right: 0;
 			}
 		}
-		.myself-txt {
-			@include flex;
-			@include align-items(center);
-			padding: 0 7px;
-			color: $color-secondary1;
-			background: $color-bg-form;
-			font-size: 10px;
-			line-height: 16px;
-			font-weight: $font-weight-bold;
-			border-radius: 20px;
-			margin-left: 5px;
+		.owner-chip {
+			background: $color-bg-tag;
+			@include border-radius(100px);
+			color: $color-primary2 !important;
 			text-transform: uppercase;
-			border: 1.4px solid $color-border-tile;
+			margin: 0 0px 0 5px;
 		}
 	}
 	.priority-chip {

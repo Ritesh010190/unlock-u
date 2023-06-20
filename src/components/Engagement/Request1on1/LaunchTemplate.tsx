@@ -147,45 +147,66 @@ export const LaunchTemplate = (props: any) => {
 	useEffect(() => {
 		if (copiedTaskList && copiedTaskList.length) {
 			const record = openLaunchForm?.details || formDetails;
-			let updatedTasksDetails = null;
+			// let updatedTasksDetails = null;
 			let updatedRecord = { ...record };
 			const allFinalTask: any = [];
 			copiedTaskList?.forEach((copyTask: any) => {
-				const requestPayload = {
-					goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
+				// const requestPayload = {
+				// 	goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
+				// 	taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
+				// 	dueDate: null, // formatOneOnOneRequestDate(formDetails?.taskDueDate || new Date()),
+				// 	goalTypeId: Enums.THREE,
+				// 	taskType: Enums.THREE,
+				// 	isCompleted: false,
+				// 	assignedTo: userDetail?.employeeId || 0,
+				// 	assignedBy: userDetail?.employeeId || 0,
+				// 	assignedByEmailId: userDetail?.emailId || '',
+				// 	assignedByFirstName: userDetail?.firstName || '',
+				// 	assignedByLastName: userDetail?.lastName || '',
+				// 	assignedByImagePath: userDetail?.imagePath || '',
+				// 	isError: true,
+				// 	copiedTaskId: copyTask?.taskId || null,
+				// };
+				// const extraParams = {
+				// 	taskId: createUUID(),
+				// 	isTaskAddedNew: true,
+				// 	isEdited: false,
+				// 	disabled: false,
+				// 	dueDate: null,
+				// 	momentDueDate: null,
+				// };
+				// allFinalTask.push({ ...requestPayload, ...extraParams });
+				let requestPayload1: any = {
 					taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
-					dueDate: null, // formatOneOnOneRequestDate(formDetails?.taskDueDate || new Date()),
-					goalTypeId: Enums.THREE,
+					dueDate: null,
+					priority: copyTask?.priority || Enums.ONE,
+					assignedTo: copyTask?.assignedBy || Enums.ZERO,
+					goalTypeId: copyTask?.goalTypeId || Enums.ZERO,
+					goalId: copyTask?.goalId || Enums.ZERO,
 					taskType: Enums.THREE,
 					isCompleted: false,
-					assignedTo: userDetail?.employeeId || 0,
-					assignedBy: userDetail?.employeeId || 0,
-					assignedByEmailId: userDetail?.emailId || '',
-					assignedByFirstName: userDetail?.firstName || '',
-					assignedByLastName: userDetail?.lastName || '',
-					assignedByImagePath: userDetail?.imagePath || '',
+					oneToOneDetailId: copyTask?.oneToOneDetailId,
+					goalLinkDetails: copyTask?.goalLinkDetails || copyTask?.linkedKRDetails || null,
+					delegateTo: null,
 					isError: true,
 					copiedTaskId: copyTask?.taskId || null,
 				};
-				const extraParams = {
-					taskId: createUUID(),
-					isTaskAddedNew: true,
-					isEdited: false,
-					disabled: false,
-					dueDate: null,
-					momentDueDate: null,
-				};
-				allFinalTask.push({ ...requestPayload, ...extraParams });
+				requestPayload1 = handleSaveCallBack(requestPayload1, 'direct');
+				allFinalTask.push({ ...requestPayload1 });
 			});
-			const { tasksDetails } = record || {};
-			if (tasksDetails) {
-				const { myTasks, otherTasks } = tasksDetails || {};
-				const myTasksData = myTasks?.filter((it: any) => !it?.copiedTaskId);
-				updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
-			} else {
-				updatedTasksDetails = { myTasks: [...allFinalTask], otherTasks: [] };
-			}
-			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			const myTasksData = tasksCopy?.filter((it: any) => !it?.copiedTaskId);
+
+			setAllTaskList([...myTasksData, ...allFinalTask]);
+			// const { tasksDetails } = record || {};
+			// if (tasksDetails) {
+			// 	const { myTasks, otherTasks } = tasksDetails || {};
+			// 	const myTasksData = myTasks?.filter((it: any) => !it?.copiedTaskId);
+			// 	updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
+			// } else {
+			// 	updatedTasksDetails = { myTasks: [...allFinalTask], otherTasks: [] };
+			// }
+			// updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
 			const finalDetails = {
 				...openLaunchForm,
 				details: { ...updatedRecord, isTaskAddUpdated: true },
@@ -193,18 +214,21 @@ export const LaunchTemplate = (props: any) => {
 			setOpenLaunchForm(finalDetails);
 		} else {
 			const record = openLaunchForm?.details || formDetails;
-			let updatedTasksDetails = null;
+			// let updatedTasksDetails = null;
 			let updatedRecord = { ...record };
 			const allFinalTask: any = [];
-			const { tasksDetails } = record || {};
-			if (tasksDetails) {
-				const { myTasks, otherTasks } = tasksDetails || {};
-				const myTasksData = myTasks?.filter((it: any) => !it?.copiedTaskId);
-				updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
+			// const { tasksDetails } = record || {};
+			const updatedAllTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			if (updatedAllTaskList?.length) {
+				// const { myTasks, otherTasks } = tasksDetails || {};
+				const myTasksData = updatedAllTaskList?.filter((it: any) => !it?.copiedTaskId);
+				// updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
+				setAllTaskList([...myTasksData]);
 			} else {
-				updatedTasksDetails = { myTasks: [...allFinalTask], otherTasks: [] };
+				// updatedTasksDetails = [...allFinalTask];
+				setAllTaskList([...allFinalTask]);
 			}
-			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			// updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
 			const finalDetails = {
 				...openLaunchForm,
 				details: { ...updatedRecord, isTaskAddUpdated: true },
@@ -750,7 +774,7 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const resetTabDetails = (resetType: boolean) => {
 		setFormDetailsTask(defaultFormDetails);
-		setIsLaunchFormEdited(false);
+		// setIsLaunchFormEdited(false);
 		if (resetType) {
 			setFilterDetails(staticFilterObj);
 			setPageIndex(1);
@@ -1092,7 +1116,15 @@ export const LaunchTemplate = (props: any) => {
 	// 	}
 	// };
 	const handleDeleteTaskOnEdit = (e: any, task: any) => {
-		setOpenDeleteDialog({ open: true, details: { task } });
+		if (task?.taskId && task?.isTaskAddedNew) {
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			const myTasksData = tasksCopy?.filter((it: any) => it?.taskId !== task?.taskId);
+
+			setAllTaskList([...myTasksData]);
+		} else {
+			// setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
+			setOpenDeleteDialog({ open: true, details: { task } });
+		}
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
 		e.preventDefault();
@@ -1160,11 +1192,9 @@ export const LaunchTemplate = (props: any) => {
 	// ======================================================================
 	// ======================================================================
 	// ======================================================================
-	const handleSaveCallBack = (createRequest: any) => {
+	const handleSaveCallBack = (createRequest: any, type = '') => {
 		let requestPayload = { ...createRequest };
 		requestPayload = { ...requestPayload };
-		// console.log('handleSaveCallBack ===> requestPayload ===> ', requestPayload);
-		// console.log('handleSaveCallBack ===> formDetails ===> ', formDetails);
 		const newTask = {
 			oneToOneDetailId: requestPayload?.oneToOneDetailId || formDetails?.oneToOneDetailId || Enums.ZERO,
 			taskName: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
@@ -1211,11 +1241,16 @@ export const LaunchTemplate = (props: any) => {
 			goalLinkDetails: requestPayload?.linkedKRDetails,
 			checkInLinkDetails: null,
 			requestLinkDetails: null,
+			isError: requestPayload?.isError || false,
+			copiedTaskId: requestPayload?.copiedTaskId || null,
 		};
 		// console.log('handleSaveCallBack ===> newTask ===> ', newTask);
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-
-		setAllTaskList([newTask, ...tasksCopy]);
+		if (type === 'direct') {
+			return newTask;
+		} else {
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			setAllTaskList([newTask, ...tasksCopy]);
+		}
 	};
 
 	return (
