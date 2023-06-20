@@ -720,6 +720,11 @@ body {
 		&:hover {
 			background: none;
 		}
+		&.btn-collapsed {
+			svg {
+				@include transform(rotate(90deg));
+			}
+		}
 	}
 	.blue-filled-btn {
 		width: 30px;

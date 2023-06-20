@@ -119,11 +119,11 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 														</Typography>
 													</Box>
 													{record?.taskGroupById === userDetail?.employeeId ? (
-														<Typography component='span' className='myself-txt' variant='body2'>
+														<Typography component='span' className='owner-chip' variant='body2'>
 															{t('mySelfLabel')}
 														</Typography>
 													) : record?.isContributor ? (
-														<Typography component='span' className='myself-txt' variant='body2'>
+														<Typography component='span' className='owner-chip' variant='body2'>
 															{t('contributorLabel')}
 														</Typography>
 													) : (
