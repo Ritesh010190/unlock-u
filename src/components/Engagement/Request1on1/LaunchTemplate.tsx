@@ -1200,7 +1200,7 @@ export const LaunchTemplate = (props: any) => {
 			oneToOneDetailId: requestPayload?.oneToOneDetailId || formDetails?.oneToOneDetailId || Enums.ZERO,
 			taskName: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
 			goalId: requestPayload?.goalId || Enums.ZERO,
-			goalTypeId: Enums.THREE,
+			goalTypeId: requestPayload?.goalId ? Enums.TWO : Enums.ZERO,
 			taskType: 'Request1To1',
 			taskTypeId: Enums.THREE,
 			isCompleted: false,
@@ -1227,7 +1227,7 @@ export const LaunchTemplate = (props: any) => {
 				fullName:
 					requestPayload?.delegateTo?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
 				imagePath: requestPayload?.delegateTo?.imagePath || userDetail?.imagePath || null,
-				emailId: '',
+				emailId: requestPayload?.delegateTo?.emailId || userDetail?.emailId || '',
 				isActive: true,
 			},
 			assignedBy: {
@@ -1236,7 +1236,7 @@ export const LaunchTemplate = (props: any) => {
 				lastName: userDetail?.lastName || '',
 				fullName: `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
 				imagePath: userDetail?.imagePath || null,
-				emailId: '',
+				emailId: userDetail?.emailId || '',
 				isActive: true,
 			},
 			goalLinkDetails: requestPayload?.linkedKRDetails,
