@@ -461,17 +461,17 @@
 	&:after {
 		position: absolute;
 		left: 36px;
-		top: 100%;
+		bottom: 0;
 		content: '';
 		width: calc(100% - 36px);
 		height: 1px;
 		background: $color-hover;
 	}
-	&:last-child {
-		&:after {
-			display: none;
-		}
-	}
+	// &:last-child {
+	// 	&:after {
+	// 		display: none;
+	// 	}
+	// }
 	&.highlight-task {
 		background-color: $color-okr-highlighter !important;
 	}
@@ -654,6 +654,22 @@
 			filter: grayscale(100%);
 			-webkit-filter: grayscale(100%);
 			opacity: 0.7;
+		}
+	}
+}
+/* 1-on-1 CSS */
+.one-on-one-task {
+	.task-list-area {
+		.full-rectangular-card {
+			padding-left: 0;
+			padding-right: 0;
+			background: transparent;
+			border: 0px;
+		}
+		.task-list-panel {
+			&:after {
+				background-color: $color-border-tile;
+			}
 		}
 	}
 }
