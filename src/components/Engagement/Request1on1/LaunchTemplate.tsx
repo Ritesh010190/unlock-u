@@ -695,38 +695,38 @@ export const LaunchTemplate = (props: any) => {
 					  }))
 					: [];
 
-			if (totalPages > Enums.ONE && totalPages > pageIndex) {
-				setShowLoadMore(true);
-			} else {
-				setShowLoadMore(false);
-			}
+			// if (totalPages > Enums.ONE && totalPages > pageIndex) {
+			// 	setShowLoadMore(true);
+			// } else {
+			// 	setShowLoadMore(false);
+			// }
 
-			if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-				if (select1on1Tab === Enums.ONE) {
-					setAllTaskList(updatedTaskListings || []);
-				}
-				if (select1on1Tab === Enums.TWO) {
-					setOtherAllTaskList(updatedTaskListings || []);
-				}
-			} else {
-				if (allTaskList && allTaskList.length) {
-					// setAllTaskList([...allTaskList, ...updatedTaskListings]);
-					if (select1on1Tab === Enums.ONE) {
-						setAllTaskList([...allTaskList, ...updatedTaskListings]);
-					}
-					if (select1on1Tab === Enums.TWO) {
-						setOtherAllTaskList([...allTaskList, ...updatedTaskListings]);
-					}
-				} else {
-					// setAllTaskList([...updatedTaskListings]);
-					if (select1on1Tab === Enums.ONE) {
-						setAllTaskList([...updatedTaskListings]);
-					}
-					if (select1on1Tab === Enums.TWO) {
-						setOtherAllTaskList([...updatedTaskListings]);
-					}
-				}
+			// if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+			// 	if (select1on1Tab === Enums.ONE) {
+			// 		setAllTaskList(updatedTaskListings || []);
+			// 	}
+			// 	if (select1on1Tab === Enums.TWO) {
+			// 		setOtherAllTaskList(updatedTaskListings || []);
+			// 	}
+			// } else {
+			// 	if (allTaskList && allTaskList.length) {
+			// 		// setAllTaskList([...allTaskList, ...updatedTaskListings]);
+			// 	if (select1on1Tab === Enums.ONE) {
+			// 		setAllTaskList([...allTaskList, ...updatedTaskListings]);
+			// 	}
+			// 	if (select1on1Tab === Enums.TWO) {
+			// 		setOtherAllTaskList([...OtherAllTaskList, ...updatedTaskListings]);
+			// 	}
+			// } else {
+			// setAllTaskList([...updatedTaskListings]);
+			if (select1on1Tab === Enums.ONE) {
+				setAllTaskList([...updatedTaskListings]);
 			}
+			if (select1on1Tab === Enums.TWO) {
+				setOtherAllTaskList([...updatedTaskListings]);
+			}
+			// 	}
+			// }
 		}
 	};
 	const getMyTaskDetails = () => {
