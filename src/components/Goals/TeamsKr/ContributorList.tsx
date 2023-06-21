@@ -93,6 +93,10 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [groupTargetChangeProps, setGroupTargetChangeProps] = useState<any>({ open: false, message: '', details: {} });
 
 	useEffect(() => {
+		setDefaultIsGroupTargetValue(keyAttribute?.isGroupTarget || false);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
 		// if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
 		setIsGroupTarget(
 			keyAttribute?.id?.includes('-') ? keyAttribute?.isGroupTarget : keyAttribute?.isGroupTarget || false

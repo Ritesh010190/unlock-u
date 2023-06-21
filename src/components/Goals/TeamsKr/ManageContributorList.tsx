@@ -50,6 +50,10 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	);
 
 	useEffect(() => {
+		setDefaultIsGroupTargetValue(keyAttribute?.isGroupTarget || false);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
 		if (
 			selectedMetricDetail &&
 			selectedMetricDetail.selectedMetric &&
