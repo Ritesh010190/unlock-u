@@ -579,9 +579,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									<Typography variant='h5'>
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
-									<Typography variant='body2' className='font-weight-normal'>
-										{selectedUser.designation}
-									</Typography>
+									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
 								</Box>
 							</Box>
 							{checkInDates && checkInDates.length > 0 && (
