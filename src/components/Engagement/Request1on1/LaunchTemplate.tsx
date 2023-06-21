@@ -188,7 +188,11 @@ export const LaunchTemplate = (props: any) => {
 					taskType: Enums.THREE,
 					isCompleted: false,
 					oneToOneDetailId: copyTask?.oneToOneDetailId,
-					linkedKRDetails: copyTask?.goalLinkDetails || copyTask?.linkedKRDetails || null,
+					linkedKRDetails: copyTask?.goalLinkDetails
+						? { ...copyTask?.goalLinkDetails, isLinkGreyedOut: false }
+						: copyTask?.linkedKRDetails
+						? { ...copyTask?.linkedKRDetails, isLinkGreyedOut: false }
+						: null,
 					delegateTo: null,
 					isError: true,
 					copiedTaskId: copyTask?.taskId || null,
