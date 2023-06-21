@@ -576,7 +576,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h4'>
+									<Typography variant='h5'>
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
