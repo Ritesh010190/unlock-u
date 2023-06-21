@@ -1039,6 +1039,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setKrFocus(false);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
+				dispatch(setOkrCreationInProgress(false));
 				if (type !== 4) {
 					type === 3 && isTrialVersion() && GAevent('SaveasDraft', 'Clicked Save as Draft', 'Save as Draft');
 					removeLocalStorageItem('showCallouts');

@@ -126,7 +126,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 						</Tooltip>
 					))}
 			</Tabs>
-			<OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' />
+			{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
 		</Box>
 	);
 };

@@ -1344,8 +1344,9 @@
 								}
 							}
 							.kr-linking-name {
+								cursor: default;
 								h6 {
-									max-width: calc(165px - 20px);
+									max-width: calc(150px - 20px);
 								}
 							}
 						}
@@ -1445,7 +1446,7 @@
 	}
 }
 .no-task-create {
-	margin-top: 15px;
+	margin-top: 15px !important;
 }
 /**edit meeting popup link css start here**/
 

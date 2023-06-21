@@ -42,6 +42,7 @@ export const TaskListItem: FC<any> = (props) => {
 		callingFrom,
 		highlightRedirectedTask = false,
 		callForOther = false,
+		searchedInEmpId,
 		index,
 		task,
 	} = props;
@@ -235,7 +236,18 @@ export const TaskListItem: FC<any> = (props) => {
 								</Box>
 							) : (
 								<Box className='task-assigned-by'>
-									<Tooltip arrow title={`Delegated to me`}>
+									<Tooltip
+										arrow
+										title={
+											searchedInEmpId === 'Current'
+												? task?.assignedBy?.employeeId === userDetail?.employeeId
+													? `Delegated to me`
+													: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
+												: task?.assignedBy?.employeeId === userDetail?.employeeId
+												? `Delegated to me`
+												: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
+										}
+									>
 										{task?.assignedBy?.imagePath && task?.assignedBy?.imagePath.trim() !== '' ? (
 											<Avatar
 												src={task?.assignedBy?.imagePath}

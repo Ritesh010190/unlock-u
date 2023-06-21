@@ -67,7 +67,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				// 	variant: 'error',
 				// 	autoHideDuration: 3000,
 				// });
-				setDueDateErrorMessage({ isError: true, errMsg: 'Please select due date' });
+				setDueDateErrorMessage({ isError: true, errMsg: 'Please select a due date' });
 			} else {
 				setLoader(true);
 				const isEdit = false;
@@ -94,14 +94,16 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					requestPayload = {
 						...requestPayload,
 						oneToOneDetailId: formDetails?.oneToOneDetailId,
-						goalLinkDetails: formDetails?.linkedKRDetails || null,
-						delegateTo: formDetails?.assignedTo
+						linkedKRDetails: formDetails?.linkedKRDetails || null,
+						priorityId: formDetails?.priority || Enums.ONE,
+						delegateTo: formDetails?.userDetails
 							? {
-									assignedTo: formDetails?.assignedTo || Enums.ZERO,
-									firstName: formDetails?.firstName || '',
-									lastName: formDetails?.lastName || '',
-									fullName: formDetails?.fullName || '',
-									imagePath: formDetails?.imagePath || '',
+									employeeId: formDetails?.userDetails?.employeeId || Enums.ZERO,
+									firstName: formDetails?.userDetails?.firstName || '',
+									lastName: formDetails?.userDetails?.lastName || '',
+									fullName: formDetails?.userDetails?.fullName || '',
+									imagePath: formDetails?.userDetails?.imagePath || '',
+									emailId: formDetails?.userDetails?.emailId || '',
 							  }
 							: null,
 					};

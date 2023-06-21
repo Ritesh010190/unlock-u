@@ -243,7 +243,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			}
 			props.setIsProgressUpdate(true);
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, okrScore, actualValue } = respData;
+			const { employeeId, score, updatedOn, okrScore, actualValue, myScore } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -263,12 +263,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
+						item.myScore = newScore;
 						item.contributors =
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
 										if (member.employeeId === employeeId) {
 											member.contributorsContribution = score;
 											member.updatedOn = updatedOn;
+											member.myScore = myScore;
 										}
 										return member;
 								  })
@@ -289,12 +291,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
+							keys.myScore = newScore;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
 									? keys.contributors.map((member: any) => {
 											if (member.employeeId === employeeId) {
 												member.contributorsContribution = score;
 												member.updatedOn = updatedOn;
+												member.myScore = myScore;
 											}
 											return member;
 									  })
@@ -437,7 +441,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			message,
 		});
 	};
-	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
+	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number, selectedContributor = null) => {
 		showAddGoalForm(false);
 		if (type === 1) {
 			const updatedOkr =
@@ -519,7 +523,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					}
 				});
 			}
-			const updatedKr =
+			let updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
@@ -531,6 +535,13 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							),
 					  }
 					: kr;
+
+			if (selectedContributor != null) {
+				if (!updatedKr.contributors) {
+					updatedKr.contributors = [];
+				}
+				updatedKr.contributors = [...updatedKr.contributors, selectedContributor];
+			}
 			setGoalDetail({
 				actionType: key === 1 ? 'addNewKr' : 'editKR',
 				okr: updatedOkr,
@@ -914,7 +925,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
-			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue } =
+			const { assignmentTypeId, startDate, dueDate, keyDescription, score, startValue, targetValue, isGroupTarget } =
 				objectiveKRDetails && objectiveKRDetails.krDetails
 					? objectiveKRDetails.krDetails
 					: objectiveKRDetails.okrDetails;
@@ -954,35 +965,36 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
 				const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
 
-				setAlignedStatusData({
-					source: details?.source,
-					goalKeyId: goalKeyId,
-					sourceType: sourceType,
-				});
-				setSelectedContributorDetails({
+				let selectedContributor = {
 					...selectedContributorDetails,
 					...selectedUser,
+					cycleId: cycleId,
+					year: okrDetails.year,
 					goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 					goalTypeId: okrDetails?.goalTypeId,
-					krStatusId: Enums.ONE,
+					krStatusId: Enums.TWO,
 					krStatusName: t('acceptedOkr'),
 					assignmentTypeId: assignmentTypeId || Enums.TWO,
 					keyResult: keyDescription || '',
 					score: score || Enums.ZERO,
 					startDate: startDate || '',
 					dueDate: dueDate || '',
-					startValue: startValue || Enums.ZERO,
-					targetValue: targetValue || Enums.ZERO,
+					startValue: Enums.ZERO,
+					targetValue: Enums.ZERO,
 					message: '',
 					metricName: '',
 					currencyName: '',
 					objectiveName: objectiveName || '',
 					isAddedNew: true,
-				});
+					isGroupTarget: isGroupTarget || false,
+					isAddContributor: true,
+				};
+				await props.setIsAddContributor(true);
+				showGoalAndKrAttribute({}, okrDetails, krDetails, 2, 0, selectedContributor);
+				removeLocalStorageItem('showCallouts');
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
-				setOpenAddContributorDrawer(true);
-				setKRAttrDateError(defaultKRDateError);
+				setOpenAddContributorDrawer(false);
 			}
 		} else {
 			setSelectedContributorDetails(contributorObject);
@@ -1123,6 +1135,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																selectedTeam={teamsOKR}
 																handlePraise={handlePraise}
 																isKrAchievedKr={isKrAchievedKr}
+																isAddContributor={props.isAddContributor}
+																setIsAddContributor={props.setIsAddContributor}
 															/>
 														)}
 													</Fragment>

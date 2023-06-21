@@ -20,10 +20,9 @@ export const MomDrawerQuickLinks = (props: any) => {
 		<Box className='quick-links-btn'>
 			<Box className='links-col priority-links'>
 				<OKRButton
-					className={`blue-btn ${getPriorityClass(item?.priority)}`}
-					icon={getPriorityIcon(item?.priority)}
-					title={`${getPriorityName(t, item?.priority)}`}
-					id={'priority_btn'}
+					className={`blue-btn ${getPriorityClass(item?.priorityId)}`}
+					icon={getPriorityIcon(item?.priorityId)}
+					title={`${getPriorityName(t, item?.priorityId)}`}
 				/>
 			</Box>
 			<Box className='links-col created-on-links'>
@@ -59,7 +58,6 @@ export const MomDrawerQuickLinks = (props: any) => {
 							)
 						}
 						tooltipClassName={item?.isOverDue ? 'tooltip-alert' : ''}
-						id={'due_on_btn'}
 					/>
 				</Box>
 			) : (
@@ -78,26 +76,21 @@ export const MomDrawerQuickLinks = (props: any) => {
 				<></>
 			)}
 
-			{item?.linkedKRDetails?.keyDescription ? (
+			{item?.goalLinkDetails?.keyDescription ? (
 				<Box className='links-col kr-linking'>
 					<Tooltip
 						arrow
 						classes={{ popper: 'tooltip-layout12' }}
 						title={
 							<Box className='tooltip-text'>
-								{item?.linkedKRDetails?.toolTipText || 'Your Key Result'} <br />
-								{`"${item?.linkedKRDetails?.keyDescription || ''}"`}
+								{item?.goalLinkDetails?.toolTipText || 'Your Key Result'} <br />
+								{`"${item?.goalLinkDetails?.keyDescription || ''}"`}
 							</Box>
 						}
 					>
-						<Box
-							className={`kr-linking-name ${
-								item?.isEditEnable && !item?.linkedKRDetails?.isLinkGreyedOut ? '' : 'disable-chip'
-							}`}
-							id={'kr_link_btn'}
-						>
+						<Box className={`kr-linking-name `}>
 							<LinkIcon />
-							<Typography variant='h6'>{item?.linkedKRDetails?.keyDescription || ''}</Typography>
+							<Typography variant='h6'>{item?.goalLinkDetails?.keyDescription || ''}</Typography>
 						</Box>
 					</Tooltip>
 				</Box>

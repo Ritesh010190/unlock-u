@@ -58,6 +58,7 @@ export const LaunchTemplate = (props: any) => {
 		setAllTaskList,
 		OtherAllTaskList,
 		setOtherAllTaskList,
+		setCopiedTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -179,14 +180,15 @@ export const LaunchTemplate = (props: any) => {
 				let requestPayload1: any = {
 					taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
 					dueDate: null,
-					priority: copyTask?.priority || Enums.ONE,
+					priorityId: copyTask?.priorityId || Enums.ONE,
+					priority: copyTask?.priority || 'Low',
 					assignedTo: copyTask?.assignedBy || Enums.ZERO,
 					goalTypeId: copyTask?.goalTypeId || Enums.ZERO,
 					goalId: copyTask?.goalId || Enums.ZERO,
 					taskType: Enums.THREE,
 					isCompleted: false,
 					oneToOneDetailId: copyTask?.oneToOneDetailId,
-					goalLinkDetails: copyTask?.goalLinkDetails || copyTask?.linkedKRDetails || null,
+					linkedKRDetails: copyTask?.goalLinkDetails || copyTask?.linkedKRDetails || null,
 					delegateTo: null,
 					isError: true,
 					copiedTaskId: copyTask?.taskId || null,
@@ -570,7 +572,7 @@ export const LaunchTemplate = (props: any) => {
 	const defaultTaskListRequest = {
 		isMyTask: true,
 		isCompleted: false,
-		pageSize: Enums.TEN,
+		pageSize: Enums.MAX_USER_SIZE,
 		pageIndex: Enums.ONE,
 		order: '',
 		sortingText: '',
@@ -644,6 +646,7 @@ export const LaunchTemplate = (props: any) => {
 			employeeId: getEmployeeId(newValue),
 			pageIndex: 1,
 			isMyTask: getMyTaskDetails(),
+			isCompleted: false,
 		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
@@ -694,38 +697,38 @@ export const LaunchTemplate = (props: any) => {
 					  }))
 					: [];
 
-			if (totalPages > Enums.ONE && totalPages > pageIndex) {
-				setShowLoadMore(true);
-			} else {
-				setShowLoadMore(false);
-			}
+			// if (totalPages > Enums.ONE && totalPages > pageIndex) {
+			// 	setShowLoadMore(true);
+			// } else {
+			// 	setShowLoadMore(false);
+			// }
 
-			if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-				if (select1on1Tab === Enums.ONE) {
-					setAllTaskList(updatedTaskListings || []);
-				}
-				if (select1on1Tab === Enums.TWO) {
-					setOtherAllTaskList(updatedTaskListings || []);
-				}
-			} else {
-				if (allTaskList && allTaskList.length) {
-					// setAllTaskList([...allTaskList, ...updatedTaskListings]);
-					if (select1on1Tab === Enums.ONE) {
-						setAllTaskList([...allTaskList, ...updatedTaskListings]);
-					}
-					if (select1on1Tab === Enums.TWO) {
-						setOtherAllTaskList([...allTaskList, ...updatedTaskListings]);
-					}
-				} else {
-					// setAllTaskList([...updatedTaskListings]);
-					if (select1on1Tab === Enums.ONE) {
-						setAllTaskList([...updatedTaskListings]);
-					}
-					if (select1on1Tab === Enums.TWO) {
-						setOtherAllTaskList([...updatedTaskListings]);
-					}
-				}
+			// if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+			// 	if (select1on1Tab === Enums.ONE) {
+			// 		setAllTaskList(updatedTaskListings || []);
+			// 	}
+			// 	if (select1on1Tab === Enums.TWO) {
+			// 		setOtherAllTaskList(updatedTaskListings || []);
+			// 	}
+			// } else {
+			// 	if (allTaskList && allTaskList.length) {
+			// 		// setAllTaskList([...allTaskList, ...updatedTaskListings]);
+			// 	if (select1on1Tab === Enums.ONE) {
+			// 		setAllTaskList([...allTaskList, ...updatedTaskListings]);
+			// 	}
+			// 	if (select1on1Tab === Enums.TWO) {
+			// 		setOtherAllTaskList([...OtherAllTaskList, ...updatedTaskListings]);
+			// 	}
+			// } else {
+			// setAllTaskList([...updatedTaskListings]);
+			if (select1on1Tab === Enums.ONE) {
+				setAllTaskList([...updatedTaskListings]);
 			}
+			if (select1on1Tab === Enums.TWO) {
+				setOtherAllTaskList([...updatedTaskListings]);
+			}
+			// 	}
+			// }
 		}
 	};
 	const getMyTaskDetails = () => {
@@ -1121,6 +1124,9 @@ export const LaunchTemplate = (props: any) => {
 			const myTasksData = tasksCopy?.filter((it: any) => it?.taskId !== task?.taskId);
 
 			setAllTaskList([...myTasksData]);
+			let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
+			updatedCopiedTaskList = updatedCopiedTaskList?.filter((rec: any) => rec.taskId !== task?.copiedTaskId);
+			setCopiedTaskList([...updatedCopiedTaskList]);
 		} else {
 			// setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
 			setOpenDeleteDialog({ open: true, details: { task } });
@@ -1199,7 +1205,7 @@ export const LaunchTemplate = (props: any) => {
 			oneToOneDetailId: requestPayload?.oneToOneDetailId || formDetails?.oneToOneDetailId || Enums.ZERO,
 			taskName: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
 			goalId: requestPayload?.goalId || Enums.ZERO,
-			goalTypeId: Enums.THREE,
+			goalTypeId: requestPayload?.goalId ? Enums.TWO : Enums.ZERO,
 			taskType: 'Request1To1',
 			taskTypeId: Enums.THREE,
 			isCompleted: false,
@@ -1215,18 +1221,18 @@ export const LaunchTemplate = (props: any) => {
 			createdOn: new Date(),
 			isEditEnable: true,
 			completeDate: null,
-			priorityId: requestPayload?.priority,
-			priority: getPriorityName(t, requestPayload?.priority),
+			priorityId: requestPayload?.priorityId,
+			priority: getPriorityName(t, requestPayload?.priorityId),
 			isImported: false,
 			// sourceMappingId: 202,
 			assignedTo: {
-				employeeId: requestPayload?.delegateTo?.assignedTo || userDetail?.employeeId || Enums.ZERO,
+				employeeId: requestPayload?.delegateTo?.employeeId || userDetail?.employeeId || Enums.ZERO,
 				firstName: requestPayload?.delegateTo?.firstName || userDetail?.firstName || '',
 				lastName: requestPayload?.delegateTo?.lastName || userDetail?.lastName || '',
 				fullName:
 					requestPayload?.delegateTo?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
 				imagePath: requestPayload?.delegateTo?.imagePath || userDetail?.imagePath || null,
-				emailId: '',
+				emailId: requestPayload?.delegateTo?.emailId || userDetail?.emailId || '',
 				isActive: true,
 			},
 			assignedBy: {
@@ -1235,7 +1241,7 @@ export const LaunchTemplate = (props: any) => {
 				lastName: userDetail?.lastName || '',
 				fullName: `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
 				imagePath: userDetail?.imagePath || null,
-				emailId: '',
+				emailId: userDetail?.emailId || '',
 				isActive: true,
 			},
 			goalLinkDetails: requestPayload?.linkedKRDetails,
@@ -1510,7 +1516,7 @@ export const LaunchTemplate = (props: any) => {
 										<TaskList
 											loader={loader}
 											setLoader={setLoader}
-											tabSelected={select1on1Tab + 1}
+											tabSelected={select1on1Tab}
 											globalTaskRequest={globalTaskRequest}
 											setGlobalTaskRequest={setGlobalTaskRequest}
 											setPageIndex={setPageIndex}
@@ -1555,6 +1561,7 @@ export const LaunchTemplate = (props: any) => {
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 											callingFrom={'OneOnOneTask'}
 											handleSearchText={handleSearchText}
+											searchedInEmpId={'Current'}
 										/>
 									)}
 									{/* <OneOnOneTaskList
@@ -1635,8 +1642,8 @@ export const LaunchTemplate = (props: any) => {
 										isOther={true}
 										taskListHeight={otherTaskListHeight}
 									/> */}
-									{allTaskList &&
-									allTaskList.length === Enums.ZERO &&
+									{OtherAllTaskList &&
+									OtherAllTaskList.length === Enums.ZERO &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										// <Box className='welcome-content'>
 										// 	<Box textAlign='center'>
@@ -1669,7 +1676,7 @@ export const LaunchTemplate = (props: any) => {
 											<TaskList
 												loader={loader}
 												setLoader={setLoader}
-												tabSelected={select1on1Tab + 1}
+												tabSelected={select1on1Tab}
 												globalTaskRequest={globalTaskRequest}
 												setGlobalTaskRequest={setGlobalTaskRequest}
 												setPageIndex={setPageIndex}
@@ -1715,6 +1722,7 @@ export const LaunchTemplate = (props: any) => {
 												callingFrom={'OneOnOneTask'}
 												handleSearchText={handleSearchText}
 												callForOther={true}
+												searchedInEmpId={'Other'}
 											/>
 										</>
 									)}

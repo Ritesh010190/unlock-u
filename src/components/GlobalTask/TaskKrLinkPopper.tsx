@@ -30,6 +30,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		uniqueId,
 		setIsCreateLinkPopupOpen,
 		isActionable,
+		callingFrom,
 	} = props;
 	// console.log('KR List ===> ', krList, loader, formDetails);
 	const { t } = useTranslation();
@@ -52,7 +53,9 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		const isEditable = isCreateTask ? true : checkIsDisable();
 		if (isEditable) {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
-			isCreateTask && setIsCreateLinkPopupOpen(true);
+			if (isCreateTask || callingFrom === 'OneOnOneTask') {
+				setIsCreateLinkPopupOpen(true);
+			}
 			setOpen(true);
 		} else {
 			// No action needed
@@ -60,7 +63,9 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
-		isCreateTask && setIsCreateLinkPopupOpen(false);
+		if (isCreateTask || callingFrom === 'OneOnOneTask') {
+			setIsCreateLinkPopupOpen(false);
+		}
 		setOpen(false);
 		clearKrListSearch();
 	};

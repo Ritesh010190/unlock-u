@@ -344,8 +344,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (data && data.teamEmployees && contributor.isExternal === true) {
 				externalContributors.push(prepareTreeChild(data, contributor));
 				//data.teamEmployees.push(prepareTreeChild(data, contributor));
-				selVal.push('external_' + contributor.employeeId);
-				nodesData['external_' + contributor.employeeId] = contributor;
+				let Ky = 'external_' + contributor.employeeId;
+				selVal.push(Ky);
+				selValChild.push(Ky);
+				nodesData[Ky] = contributor;
 			} else {
 				if (contributor.isTeamSelected === true) {
 					selValParent.push(contributor.teamId);
@@ -427,7 +429,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData?.forEach((childData: any) => {
-				let childKey = 'team_' + childData.employeeId;
+				let childKey = orgData.id === 'external' ? 'external_' : 'team_';
+				childKey = childKey + childData.employeeId;
 				let isExists = selValChild.indexOf(childKey) !== -1;
 				const contribObj = keyAttribute.contributors.filter((item: any) => item.employeeId === childData.employeeId);
 
@@ -701,8 +704,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 				if (treeNodesData) {
 					let treeNodesDataCp: any = treeNodesData.map((item: any) => item);
 					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
-						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + differenceValue;
-						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + differenceValue;
+						if (isPositiveFlow) {
+							treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + differenceValue;
+						} else {
+							treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + differenceValue;
+						}
 					} else if (goalTypeId === 1) {
 						if (
 							treeNodesDataCp.length > 0 &&
