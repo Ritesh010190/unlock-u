@@ -76,8 +76,8 @@ export const MomDrawer = (props: any) => {
 				sortingText: '',
 				order: '',
 				finder: searchTextValue ? [searchTextValue] : [],
-				startDate: null,
-				endDate: null,
+				// startDate: null,
+				// endDate: null,
 				oneToOneDetailId: currentMeetingDetails?.oneToOneDetailId || 0,
 				employeeId: userDetail?.employeeId || 0,
 			};
@@ -97,7 +97,7 @@ export const MomDrawer = (props: any) => {
 					setMomDetails(updatedTaskListings);
 				} else {
 					if (momDetails && momDetails.length) {
-						setMomDetails([...momDetails, ...results]);
+						setMomDetails([...momDetails, ...updatedTaskListings]);
 					} else {
 						setMomDetails(updatedTaskListings);
 					}
@@ -135,7 +135,7 @@ export const MomDrawer = (props: any) => {
 	};
 	const handleSearchChange = (e: any) => {
 		const { value } = e?.target || {};
-		setSearchText(value && value.trim() ? value.trim() : '');
+		setSearchText(value ? value : '');
 	};
 	const clearSearchText = (e: any) => {
 		setSearchText('');
@@ -145,7 +145,7 @@ export const MomDrawer = (props: any) => {
 		if (e.keyCode === 13 && searchText && searchText.trim() !== '') {
 			getAllMomDetailsAPICall(Enums.ZERO, searchText);
 		} else if (e.keyCode === 13 && searchText.trim() === '') {
-			getAllMomDetailsAPICall(Enums.ZERO, searchText);
+			getAllMomDetailsAPICall(Enums.ZERO, '');
 		}
 	};
 	const handleTaskCompleteFromMom = async (e: any, record: any) => {
@@ -159,17 +159,40 @@ export const MomDrawer = (props: any) => {
 					// getAllMomDetailsAPICall();
 					// setSearchText('');
 					// let updatedMomDetails = momDetails && momDetails.length ? [...momDetails] : [];
+					// momDetails &&
+					// 	momDetails.length &&
+					// 	momDetails.forEach((item: any) => {
+					// 		const { taskListings } = item || {};
+					// 		item.taskListings =
+					// 			taskListings && taskListings.length
+					// 				? taskListings?.map((fromTask: any) => {
+					// 						if (fromTask?.taskId === record?.taskId) {
+					// 							fromTask.isCompleted = checked;
+					// 						}
+					// 						return fromTask;
+					// 				  })
+					// 				: [];
+					// 	});
 					momDetails &&
 						momDetails.length &&
 						momDetails.forEach((item: any) => {
-							const { taskListings } = item || {};
-							item.taskListings =
-								taskListings && taskListings.length
-									? taskListings?.map((fromTask: any) => {
+							const { requestedFromTasks, requestedToTasks } = item || {};
+							item.requestedFromTasks =
+								requestedFromTasks && requestedFromTasks.length
+									? requestedFromTasks?.map((fromTask: any) => {
 											if (fromTask?.taskId === record?.taskId) {
 												fromTask.isCompleted = checked;
 											}
 											return fromTask;
+									  })
+									: [];
+							item.requestedToTasks =
+								requestedToTasks && requestedToTasks.length
+									? requestedToTasks?.map((toTask: any) => {
+											if (toTask?.taskId === record?.taskId) {
+												toTask.isCompleted = checked;
+											}
+											return toTask;
 									  })
 									: [];
 						});
@@ -235,17 +258,40 @@ export const MomDrawer = (props: any) => {
 					checked &&
 						setCopiedTaskList([...copiedTaskList, { ...record, recentAdded: true, recentTaskId: record?.taskId || 0 }]);
 				}
+				// momDetails &&
+				// 	momDetails.length &&
+				// 	momDetails.forEach((item: any) => {
+				// 		const { taskListings } = item || {};
+				// 		item.taskListings =
+				// 			taskListings && taskListings.length
+				// 				? taskListings?.map((fromTask: any) => {
+				// 						if (fromTask?.taskId === record?.taskId) {
+				// 							fromTask.isCopied = checked;
+				// 						}
+				// 						return fromTask;
+				// 				  })
+				// 				: [];
+				// 	});
 				momDetails &&
 					momDetails.length &&
 					momDetails.forEach((item: any) => {
-						const { taskListings } = item || {};
-						item.taskListings =
-							taskListings && taskListings.length
-								? taskListings?.map((fromTask: any) => {
+						const { requestedFromTasks, requestedToTasks } = item || {};
+						item.requestedFromTasks =
+							requestedFromTasks && requestedFromTasks.length
+								? requestedFromTasks?.map((fromTask: any) => {
 										if (fromTask?.taskId === record?.taskId) {
 											fromTask.isCopied = checked;
 										}
 										return fromTask;
+								  })
+								: [];
+						item.requestedToTasks =
+							requestedToTasks && requestedToTasks.length
+								? requestedToTasks?.map((toTask: any) => {
+										if (toTask?.taskId === record?.taskId) {
+											toTask.isCopied = checked;
+										}
+										return toTask;
 								  })
 								: [];
 					});
@@ -262,63 +308,70 @@ export const MomDrawer = (props: any) => {
 			requestedToEmployee,
 			requestedToNotes,
 			requestedToTasks,
-			requestedFrom,
+			// requestedFrom,
 			requestedFromEmployee,
 			requestedFromNotes,
 			requestedFromTasks,
-			taskListings,
+			// taskListings,
 		} = record || {};
 		let myDetails = requestedFromEmployee;
 		let myNotes = requestedFromNotes;
-		let myTasks = []; // requestedFromTasks;
+		let myTasks = requestedFromTasks;
 		let otherDetails = requestedToEmployee;
 		let otherNotes = requestedToNotes;
-		let otherTasks = []; // requestedToTasks;
-		// let keyNameMyTask = 'assignedTo';
-		// let keyNameOtherTask = 'assignedBy';
+		let otherTasks = requestedToTasks;
 		if (userDetail?.employeeId === requestedTo) {
 			myDetails = requestedToEmployee;
-			// keyNameMyTask = 'assignedTo';
 			myNotes = requestedToNotes;
-			myTasks =
-				taskListings && taskListings?.length
-					? taskListings.filter((item: any) => item?.assignedTo?.employeeId === requestedTo)
-					: []; // requestedToTasks;
+			myTasks = requestedToTasks;
 		} else {
 			myDetails = requestedFromEmployee;
 			myNotes = requestedFromNotes;
-			// keyNameMyTask = 'assignedBy';
-			myTasks =
-				taskListings && taskListings?.length
-					? taskListings.filter((item: any) => item?.assignedTo?.employeeId !== requestedTo)
-					: []; // requestedFromTasks;
+			myTasks = requestedFromTasks;
 		}
 		if (userDetail?.employeeId !== requestedTo) {
 			otherDetails = requestedToEmployee;
-			// keyNameOtherTask = 'assignedTo';
 			otherNotes = requestedToNotes;
-			otherTasks =
-				taskListings && taskListings?.length
-					? taskListings.filter((item: any) => item?.assignedBy?.employeeId === requestedTo)
-					: []; // requestedToTasks;
+			otherTasks = requestedToTasks;
 		} else {
 			otherDetails = requestedFromEmployee;
-			// keyNameOtherTask = 'assignedBy';
 			otherNotes = requestedFromNotes;
-			otherTasks =
-				taskListings && taskListings?.length
-					? taskListings.filter((item: any) => item?.assignedBy?.employeeId !== requestedTo)
-					: []; // requestedFromTasks;
+			otherTasks = requestedFromTasks;
 		}
-
-		// myTasks =
-		// 	taskListings && taskListings?.length
-		// 		? [...taskListings].filter((item: any) => item[keyNameMyTask]?.employeeId === myDetails?.employeeId)
-		// 		: [];
-		// otherTasks =
-		// 	taskListings && taskListings?.length
-		// 		? [...taskListings].filter((item: any) => item[keyNameOtherTask]?.employeeId === requestedTo)
-		// 		: [];
+		// if (userDetail?.employeeId === requestedTo) {
+		// 	myDetails = requestedToEmployee;
+		// 	// keyNameMyTask = 'assignedTo';
+		// 	myNotes = requestedToNotes;
+		// 	myTasks =
+		// 		taskListings && taskListings?.length
+		// 			? taskListings.filter((item: any) => item?.assignedTo?.employeeId === requestedTo)
+		// 			: []; // requestedToTasks;
+		// } else {
+		// 	myDetails = requestedFromEmployee;
+		// 	myNotes = requestedFromNotes;
+		// 	// keyNameMyTask = 'assignedBy';
+		// 	myTasks =
+		// 		taskListings && taskListings?.length
+		// 			? taskListings.filter((item: any) => item?.assignedTo?.employeeId !== requestedTo)
+		// 			: []; // requestedFromTasks;
+		// }
+		// if (userDetail?.employeeId !== requestedTo) {
+		// 	otherDetails = requestedToEmployee;
+		// 	// keyNameOtherTask = 'assignedTo';
+		// 	otherNotes = requestedToNotes;
+		// 	otherTasks =
+		// 		taskListings && taskListings?.length
+		// 			? taskListings.filter((item: any) => item?.assignedBy?.employeeId === requestedTo)
+		// 			: []; // requestedToTasks;
+		// } else {
+		// 	otherDetails = requestedFromEmployee;
+		// 	// keyNameOtherTask = 'assignedBy';
+		// 	otherNotes = requestedFromNotes;
+		// 	otherTasks =
+		// 		taskListings && taskListings?.length
+		// 			? taskListings.filter((item: any) => item?.assignedBy?.employeeId !== requestedTo)
+		// 			: []; // requestedFromTasks;
+		// }
 
 		myNotes &&
 			myNotes.length &&
@@ -788,7 +841,7 @@ export const MomDrawer = (props: any) => {
 					className={'scroll-to-top'}
 					text={'Top'}
 				/>
-				<form className='drawer-form-fields' noValidate autoComplete='off'>
+				<Box className='drawer-form-fields'>
 					<Box className='drawer-input-field' id={'mom_header_top'}>
 						<Box className='mom-head'>
 							<Box className='mom-head-right'>
@@ -857,7 +910,7 @@ export const MomDrawer = (props: any) => {
 					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-input-field'>
-							{momDetails?.length === 0 ? (
+							{momDetails && momDetails?.length === 0 ? (
 								<Box className='search-no-record-global'>
 									<Box className='no-record-message'>
 										<Typography variant='h2' component='h2'>
@@ -876,7 +929,7 @@ export const MomDrawer = (props: any) => {
 									</Box>
 								</Box>
 							) : null}
-							{momDetails && momDetails.length ? (
+							{momDetails && momDetails?.length ? (
 								<Box className='mom-meeting-list'>
 									{/* <Box className='mom-meeting-head'>
 										{isDateRangeChanged ? (
@@ -960,7 +1013,7 @@ export const MomDrawer = (props: any) => {
 							) : null}
 						</Box>
 					</Box>
-				</form>
+				</Box>
 			</Box>
 		</>
 	);
