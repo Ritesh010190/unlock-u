@@ -109,7 +109,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
-	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source:'' });
+	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
 	const userDetail: any = getUserDetails();
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => setKrFocus(true);
@@ -1403,7 +1403,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									}
 									currentUser={currentUser}
 									contributorDetailsType={true}
-									isOnHoverVisible={!currentUser && !props.teamsOkr}
+									isOnHoverVisible={true}
 									viewType='okrList'
 									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 									virtualAlignmentList={virtualAlignmentList}

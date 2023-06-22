@@ -32,7 +32,7 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM } from '../../config/app-url';
+import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM, GLOBAL_Task } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
 import { ClientLogo } from '../Common/ClientLogo';
@@ -47,9 +47,9 @@ import {
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
-import { HayHandIcon, LockIcon } from '../../config/svg/CommonSvg';
+import { HayHandIcon, LockIcon, TasksIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
-import { currentDashboardTabForSO, updateUserVersion } from '../../action/common';
+import { currentDashboardTabForSO, updateUserVersion, showOnCreatePopup } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
 import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
@@ -84,6 +84,7 @@ export default function Header(props) {
 	const currentUser = getCurrentUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
+	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 
 	//SignalR implement
 	useEffect(() => {
@@ -236,18 +237,25 @@ export default function Header(props) {
 		setOpen(false);
 	};
 
-	const navigateToHomePage = () => {
-		removeLocalStorageItem('currentUser');
-		props.resetOkr();
-		// history.push(HOME);
-		// props.updateRoute(HOME);
-		dispatch(currentDashboardTabForSO(false));
-		props.currentDashboardTab(0);
-		props.updateRoute(DASHBOARD);
-		history.push(DASHBOARD);
+	const navigateToHomePage = (event) => {
+		let navigate = checkEditOkr(event);
+		if (navigate) {
+			removeLocalStorageItem('currentUser');
+			props.resetOkr();
+			// history.push(HOME);
+			// props.updateRoute(HOME);
+			dispatch(currentDashboardTabForSO(false));
+			props.currentDashboardTab(0);
+			props.updateRoute(DASHBOARD);
+			history.push(DASHBOARD);
+		}
 	};
 
-	const checkDrawer = () => {
+	const checkDrawer = (event) => {
+		let navigate = checkEditOkr(event);
+		if (!navigate) {
+			return false;
+		}
 		if (open) {
 			setOpen(false);
 		}
@@ -341,22 +349,40 @@ export default function Header(props) {
 		openPost(LEARNING, params);
 	};
 
-	const handleNavigateToUnlockU = () => {
-		let username = unlockEncryptString(tenantData.userEmail);
-		if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
-			username = unlockEncryptString(userDetail?.emailId);
+	const handleNavigateToUnlockU = (event) => {
+		let navigate = checkEditOkr(event);
+		if (navigate) {
+			let username = unlockEncryptString(tenantData.userEmail);
+			if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
+				username = unlockEncryptString(userDetail?.emailId);
+			}
+			const company_identifier = unlockEncryptString(tenantData.tenantId);
+			const static_token = unlockEncryptString(UNLOCKUTOKEN);
+			const app_name = unlockEncryptString(UNLOCKAPPNAME);
+
+			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
+			const params = [];
+
+			params['requestParams'] = payloadToSend;
+			openPost(LEARNINGU, params);
 		}
-		const company_identifier = unlockEncryptString(tenantData.tenantId);
-		const static_token = unlockEncryptString(UNLOCKUTOKEN);
-		const app_name = unlockEncryptString(UNLOCKAPPNAME);
-
-		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
-		const params = [];
-
-		params['requestParams'] = payloadToSend;
-		openPost(LEARNINGU, params);
 	};
-
+	const handleClickGlobalTask = (event) => {
+		let navigate = checkEditOkr(event);
+		if (navigate) {
+			props.updateRoute('/task');
+			props.switchUser(event, 'user', GLOBAL_Task);
+		}
+	};
+	const checkEditOkr = (event) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
+			return false;
+		}
+		return true;
+	};
 	return (
 		<Fragment>
 			{userDetail && (
@@ -404,7 +430,7 @@ export default function Header(props) {
 									<Box className='app-logo'>
 										<Typography variant='h1'>
 											<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
-												<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+												<IconButton color='inherit' onClick={(e) => navigateToHomePage(e)} id='logo'>
 													<Logo />
 													<ClientLogo className='client-logo' />
 												</IconButton>
@@ -420,7 +446,7 @@ export default function Header(props) {
 									/>
 								</Box>
 								<Box className='left-menu-bottom'>
-									<LeftBottomMenu {...props} />
+									<LeftBottomMenu {...props} checkEditOkr={checkEditOkr} />
 									<MyAccount
 										{...props}
 										profileOpen={profileOpen}
@@ -439,7 +465,7 @@ export default function Header(props) {
 					(props.currentRoute === DASHBOARD ||
 						window?.location?.pathname === DASHBOARD ||
 						props.currentRoute === '/') ? (
-						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								{/* <PrimarySearch {...props} />
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
@@ -454,33 +480,65 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isEngage && props.currentRoute === ENGAGE ? (
-						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isRecognize && props.currentRoute === RECOGNIZE ? (
-						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isPerform && props.currentRoute === PERFORM ? (
-						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isTask && (props.currentRoute === GLOBAL_Task || window?.location?.pathname === GLOBAL_Task) ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : (
-						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<PrimarySearch {...props} />
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
@@ -508,7 +566,12 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} />
-								<GlobalTask {...props} />
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
 								<Notification {...props} />
 							</Box>
 						</Box>

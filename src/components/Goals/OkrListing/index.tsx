@@ -47,7 +47,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import Header from '../../../containers/Header';
 import { StrategicObjectives } from '../../StrategicObjectives';
-import { currentDashboardTabForSO } from '../../../action/common';
+import { currentDashboardTabForSO, setOkrCreationInProgress, showOnCreatePopup } from '../../../action/common';
 import { AlignmentRoot } from '../../Aligment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
@@ -111,6 +111,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
 	const [aiObjective, setAiObjective] = useState<any>({});
+	const { okrCreationInProgress, okrCreationPopup } = useSelector((state: any) => state.commonReducer);
 
 	const contributorObject = {
 		employeeId: 0,
@@ -714,8 +715,18 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } =
-				respData;
+			const {
+				employeeId,
+				score,
+				updatedOn,
+				currentValue,
+				metricId,
+				currencyId,
+				okrScore,
+				targetValue,
+				actualValue,
+				myScore,
+			} = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -736,6 +747,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
+						item.myScore = newScore;
 						// item.goalStatusId = respData.goalStatusId;
 						// item.okrProgress = 4;
 						item.contributors =
@@ -744,6 +756,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										if (member.employeeId === employeeId) {
 											member.contributorsContribution = score;
 											member.updatedOn = updatedOn;
+											member.myScore = myScore;
 										}
 										return member;
 								  })
@@ -766,6 +779,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
+							keys.myScore = newScore;
 							// item.goalStatusId = respData.goalStatusId;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
@@ -777,6 +791,7 @@ export const OkrListing: React.FC<any> = (props) => {
 												member.actualValue = actualValue;
 												member.metricId = metricId;
 												member.currencyId = currencyId;
+												member.myScore = myScore;
 											}
 											return member;
 									  })
@@ -863,6 +878,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any, textValue: any, showAlert: boolean = true) => {
+		if (okrCreationInProgress) {
+			e.preventDefault();
+			e.stopPropagation();
+			return false;
+		}
 		props.isAnyDrawerOpened({
 			...props.appDrawerInfo,
 			isOKREdit: false,
@@ -2047,6 +2067,12 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [props.userImpersonated]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: { tabValue: newValue }, event: { ...event } }));
+			return false;
+		}
 		setLastProgressUpdate({});
 		removeLocalStorageItem('lastSavedGoal');
 		removeLocalStorageItem('teamId');
@@ -2183,7 +2209,19 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleSoCreateDrawerOpen = (event: any) => {
 		dispatch(openSoCreateDrawer(true));
 	};
-
+	const handleCloseCreateModal = async (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			await dispatch(setOkrCreationInProgress(false));
+			const { target } = okrCreationPopup?.event || {};
+			if (target) {
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+			}
+		}
+		dispatch(showOnCreatePopup({ open: false, type: 'tab', data: {}, event: null }));
+	};
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2457,6 +2495,8 @@ export const OkrListing: React.FC<any> = (props) => {
 									HOME={HOME}
 									setTabValue={setTabValue}
 									getPermissionResult={getPermissionResult}
+									setIsAddContributor={setIsAddContributor}
+									isAddContributor={isAddContributor}
 								/>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={2}>
@@ -2552,6 +2592,15 @@ export const OkrListing: React.FC<any> = (props) => {
 					open={openGenerateKrDrawer}
 					setOpenGenerateKrDrawer={setOpenGenerateKrDrawer}
 					aiObjective={aiObjective}
+				/>
+			)}
+
+			{okrCreationInProgress && okrCreationPopup.open && (
+				<AlertDialog
+					module={okrCreationPopup.module ? okrCreationPopup.module : 'user'}
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseCreateModal}
+					modalOpen={okrCreationPopup.open}
 				/>
 			)}
 		</Fragment>

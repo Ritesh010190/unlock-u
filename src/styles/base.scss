@@ -969,7 +969,7 @@ body {
 	z-index: 99999;
 	max-height: 360px;
 	overflow-y: auto;
-	max-width: 627px;
+	max-width: 470px;
 	@include custom-scrollbar;
 	&.objectiveContributors {
 		max-width: 627px;
@@ -1076,6 +1076,13 @@ body {
 			&:before {
 				display: none;
 			}
+			.contributordetails-left,
+			.user-info {
+				width: 100%;
+				.user-info-details {
+					width: calc(100% - 43px);
+				}
+			}
 		}
 		li {
 			@include flex;
@@ -1126,6 +1133,7 @@ body {
 					min-width: 40px;
 					margin-right: 3px;
 					position: relative;
+					margin-top: 0px;
 					.MuiBadge-root.okr-badge-icon {
 						right: 0px;
 					}
@@ -1154,8 +1162,10 @@ body {
 					@include flex;
 					@include align-items(center);
 					margin: 0;
+					width: 100%;
 					.MuiTypography-body1 {
 						font-weight: $font-weight-bold;
+						max-width: 100%;
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
@@ -1196,6 +1206,16 @@ body {
 				@include flex;
 				@include justify-content(center);
 				@include flex-direction(column);
+				width: calc(100% - 43px);
+				&.contributor-info-parent {
+					.contributor-name {
+						width: 100%;
+						.MuiTypography-body1 {
+							width: auto;
+							max-width: calc(100% - 70px);
+						}
+					}
+				}
 			}
 		}
 	}
@@ -1323,6 +1343,24 @@ body {
 	}
 	.obj-without-target {
 		li {
+			.contributordetails-left {
+				width: 100%;
+			}
+			.contributor-info {
+				max-width: calc(100% - 43px);
+				width: 100%;
+				&.contributor-info-parent {
+					.contributor-name {
+						width: 100% !important;
+						.MuiTypography-body1 {
+							width: auto;
+							max-width: calc(100% - 70px);
+						}
+					}
+				}
+			}
+		}
+		&.two-col-popup {
 			.contributordetails-left {
 				width: 75%;
 			}
@@ -1686,4 +1724,11 @@ body {
 	text-align: center;
 	padding-top: 40px;
 	padding-bottom: 40px;
+}
+
+.contributor-name-truncate {
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+	max-width: 100%;
 }

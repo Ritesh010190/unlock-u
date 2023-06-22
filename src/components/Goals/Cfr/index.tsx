@@ -11,6 +11,8 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { useEffect } from 'react';
 import { removeLocalStorageItem } from '../../../services/StorageService';
+import { OkrIcon } from '../../../config/svg/CommonSvg';
+import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const Cfr: React.FC<any> = (props) => {
 	const {
@@ -80,10 +82,12 @@ export const Cfr: React.FC<any> = (props) => {
 	}, [selectTab]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
-		// enqueueSnackbar(msg, {
-		// 	variant: variant,
-		// 	autoHideDuration: 5000,
-		// });
+		if (variant === 'error') {
+			enqueueSnackbar(msg, {
+				variant: variant,
+				autoHideDuration: 5000,
+			});
+		}
 	};
 
 	React.useEffect(() => {
@@ -121,7 +125,7 @@ export const Cfr: React.FC<any> = (props) => {
 			const clonedNativeEvent = document.createEvent('HTMLEvents');
 			clonedNativeEvent.initEvent('click', true, false);
 			target.dispatchEvent(clonedNativeEvent);
-		} else if(unsavedCfrProps.source === 'close'){
+		} else if (unsavedCfrProps.source === 'close') {
 			setOpenCFR(false);
 		}
 		setUnsavedCfrProps({ open: false, event: null, source: '' });
@@ -133,8 +137,18 @@ export const Cfr: React.FC<any> = (props) => {
 				<Box className='drawer-content-panel'>
 					<Box className='cfr-head'>
 						<Box className='okr-name'>
-							<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
-							<Typography>{type === 2 ? kr?.keyDescription : okr?.objectiveName}</Typography>
+							<Typography variant='h2'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
+							<Typography className='title-name'>
+								{type === 2 ? (
+									<>
+										<KeyResultIcon /> {kr?.keyDescription}
+									</>
+								) : (
+									<>
+										<ObjectiveIcon /> {okr?.objectiveName}
+									</>
+								)}
+							</Typography>
 						</Box>
 						<CfrTabs
 							taskCount={taskCount}

@@ -12,13 +12,14 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [mainTabSelected, setMainTabSelected] = useState<Number>(0);
 	const [importButtonDisabled, setImportButtonDisabled] = useState<boolean>(false);
-	const [modalProps, setModalProps] = useState({
+	const [modalProps, setModalProps] = useState<any>({
 		open: false,
 		data: null,
 		message: '',
 		type: '',
 		openType: '',
 		tabToOpen: '',
+		event: null,
 	});
 	const [titleValue, setTitleValue] = useState<any>({ krCount: 0, OkrCount: 0 });
 	const userDetail: any = getUserDetails();
@@ -31,7 +32,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 			});
 		}
 	}, [openImportDrawer]);
-	
+
 	const handleImportDrawerAction = (event: any, type: string) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			if (type === 'cancel') {
@@ -66,7 +67,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					employeeId: userDetail.employeeId,
 					year: selectedYear,
 					objectiveName: data[okrKey].okrName,
-                    objectiveCycleId: props.userSelectedCycle.organisationCycleId,
+					objectiveCycleId: props.userSelectedCycle.organisationCycleId,
 					goalNatureId: data[okrKey].goalNatureId,
 					importKeyResults: [],
 				};
@@ -104,11 +105,21 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			setOkrKrSelectionData({});
-			if (modalProps.openType !== 'tab') {
-				handleImportLibraryDrawerClose({}, 'cancel');
-			}
-			if (modalProps.openType === 'tab') {
-				setTabSelected(parseInt(modalProps.tabToOpen));
+			if (modalProps.type === 'tab') {
+				if (modalProps.event) {
+					const target = modalProps.event.target;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+					setMainTabSelected(modalProps.data)
+				}
+			} else {
+				if (modalProps.openType !== 'tab') {
+					handleImportLibraryDrawerClose({}, 'cancel');
+				}
+				if (modalProps.openType === 'tab') {
+					setTabSelected(parseInt(modalProps.tabToOpen));
+				}
 			}
 		}
 		setModalProps({

@@ -18,13 +18,26 @@ export const ImportOKR: React.FC<any> = (props) => {
 		setMainTabSelected,
 		fromCreateImport,
 		titleValue,
+		okrKrSelectionData
 	} = props;
 
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 	};
 	const handleMainTabChange = (event: any, newValue: Number) => {
-		setMainTabSelected(newValue);
+		if (Object.keys(okrKrSelectionData).length > 0) {
+			setModalProps({
+				...modalProps,
+				open: true,
+				message: t('unSavedImportAlert'),
+				type: 'tab',
+				event: {...event},
+				data: newValue,
+			});
+		} else {
+			setMainTabSelected(newValue);
+
+		}
 	};
 	function a11yMainProps(index: number) {
 		return {

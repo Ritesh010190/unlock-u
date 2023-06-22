@@ -7,6 +7,10 @@ const INITIAL_STATE = {
 	globalDashboardTaskListResponse: {},
 	globalTaskSourceListResponse: {},
 	globalTaskSourceListStatus: '',
+	/**
+	 * New Global Task States Start Here
+	 */
+	isRedirectedFromNotification: { isRedirected: false, taskName: '', taskId: 0, tabId: 0, isCompleted: false },
 };
 
 export default function globalTaskReducer(state = INITIAL_STATE, action) {
@@ -32,7 +36,7 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				globalTaskListResponse: [],
-				globalTaskListStatus: false,
+				globalTaskListStatus: true,
 			};
 		case actionTypes.IS_DATA_LOADING:
 			return {
@@ -56,6 +60,21 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 				globalTaskSourceListResponse: [],
 				globalTaskSourceListStatus: false,
 			};
+		/**
+		 * New Global Task States Start Here
+		 */
+		case actionTypes.GLOBAL_TASK_NOTIFICATION_REDIRECTION:
+			return {
+				...state,
+				isRedirectedFromNotification: action?.payload || {
+					isRedirected: false,
+					taskName: '',
+					taskId: 0,
+					tabId: 0,
+					isCompleted: false,
+				},
+			};
+
 		default:
 			return state;
 	}

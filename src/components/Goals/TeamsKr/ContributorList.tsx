@@ -85,42 +85,31 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const [saveClicked, setSaveClicked] = useState<boolean>(false);
 	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
-		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
-			? false
-			: keyAttribute?.id?.includes('-')
-			? keyAttribute?.isGroupTarget
-			: keyAttribute?.isGroupTarget || false
+		keyAttribute?.isGroupTarget || false
 	);
 	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
-		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
-			? false
-			: keyAttribute?.id?.includes('-')
-			? keyAttribute?.isGroupTarget
-			: keyAttribute?.isGroupTarget || false
+		keyAttribute?.id?.includes('-') ? keyAttribute?.isGroupTarget : keyAttribute?.isGroupTarget || false
 	);
 	const [groupTargetChangeProps, setGroupTargetChangeProps] = useState<any>({ open: false, message: '', details: {} });
 
 	useEffect(() => {
-		if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
-			setIsGroupTarget(
-				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
-					? false
-					: keyAttribute?.id?.includes('-')
-					? keyAttribute?.isGroupTarget
-					: keyAttribute?.isGroupTarget || false
-			);
-		} else {
-			setIsGroupTarget(false);
-		}
+		setDefaultIsGroupTargetValue(keyAttribute?.isGroupTarget || false);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		// if (selectedMetricDetail.selectedMetric?.metricId !== Enums.ONE) {
+		setIsGroupTarget(
+			keyAttribute?.id?.includes('-') ? keyAttribute?.isGroupTarget : keyAttribute?.isGroupTarget || false
+		);
+		// } else {
+		// 	setIsGroupTarget(false);
+		// }
 	}, [selectedMetricDetail, keyAttribute]);
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
-			const isGroup =
-				selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
-					? false
-					: keyAttribute?.id?.includes('-')
-					? keyAttribute?.isGroupTarget
-					: keyAttribute?.isGroupTarget || false;
+			const isGroup = keyAttribute?.id?.includes('-')
+				? keyAttribute?.isGroupTarget
+				: keyAttribute?.isGroupTarget || false;
 			const updatedContributorList = contributorList?.map((item: any) => {
 				if (isGroup) {
 					item.targetValue = targetValue;
@@ -241,7 +230,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	};
 	const handleGroupTargetClick = (e: any) => {
 		const { name, checked } = e?.target || {};
-		if (keyAttribute?.goalKeyId) {
+		if (keyAttribute?.goalKeyId && keyAttribute?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
 			setGroupTargetChangeProps({ open: true, message: t('groupTargetChangeMessage'), details: { name, checked } });
 		} else {
 			changeGroupTargetDetail(name, checked);
@@ -487,12 +476,10 @@ export const ContributorList: React.FC<any> = (props) => {
 							<Box className='drawer-inner-content'>
 								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
-										{selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE ? (
-											<></>
-										) : (keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
-										  (keyAttribute?.importedId === Enums.ZERO &&
-												!keyAttribute?.id?.includes('-') &&
-												keyAttribute?.goalKeyId) ? (
+										{(keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
+										(keyAttribute?.importedId === Enums.ZERO &&
+											!keyAttribute?.id?.includes('-') &&
+											keyAttribute?.goalKeyId) ? (
 											<Box className='group-target-switch'>
 												<FormControlLabel
 													control={

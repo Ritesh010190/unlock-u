@@ -65,26 +65,18 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>(null);
 	const [selectedCurrencyData, setSelectedCurrencyData] = useState<any>([]);
 	const [isGroupTarget, setIsGroupTarget] = useState<boolean>(
-		selectedMetricDetail?.selectedMetric?.metricId === Enums.ONE
-			? false
-			: keyAttribute?.id?.includes('-')
-			? keyAttribute?.isGroupTarget
-			: keyAttribute?.isGroupTarget || false
+		keyAttribute?.id?.includes('-') ? keyAttribute?.isGroupTarget : keyAttribute?.isGroupTarget || false
 	);
 	const [groupTargetChangeProps, setGroupTargetChangeProps] = useState<any>({ open: false, message: '', details: {} });
 
 	useEffect(() => {
-		if (selectedMetricDetail?.metricId !== Enums.ONE) {
-			setIsGroupTarget(
-				selectedMetricDetail?.metricId === Enums.ONE
-					? false
-					: keyAttribute?.id?.includes('-')
-					? keyAttribute?.isGroupTarget
-					: keyAttribute?.isGroupTarget || false
-			);
-		} else {
-			setIsGroupTarget(false);
-		}
+		// if (selectedMetricDetail?.metricId !== Enums.ONE) {
+		setIsGroupTarget(
+			keyAttribute?.id?.includes('-') ? keyAttribute?.isGroupTarget : keyAttribute?.isGroupTarget || false
+		);
+		// } else {
+		// 	setIsGroupTarget(false);
+		// }
 	}, [selectedMetricDetail, keyAttribute]);
 	useEffect(() => {
 		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
@@ -95,12 +87,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 	useEffect(() => {
 		// setFilteredConList(updatedContributorList);
 		if (updatedContributorList && updatedContributorList.length > 0) {
-			const isGroup =
-				selectedMetricDetail?.metricId === Enums.ONE
-					? false
-					: keyAttribute?.id?.includes('-')
-					? keyAttribute?.isGroupTarget
-					: keyAttribute?.isGroupTarget || false;
+			const isGroup = keyAttribute?.id?.includes('-')
+				? keyAttribute?.isGroupTarget
+				: keyAttribute?.isGroupTarget || false;
 			const updatedContributorListData = updatedContributorList?.map((item: any) => {
 				if (isGroup) {
 					item.targetValue = targetValue;
@@ -137,7 +126,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	};
 	const handleGroupTargetClick = (e: any) => {
 		const { name, checked } = e?.target || {};
-		if (keyAttribute?.goalKeyId) {
+		if (keyAttribute?.goalKeyId && keyAttribute?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
 			setGroupTargetChangeProps({ open: true, message: t('groupTargetChangeMessage'), details: { name, checked } });
 		} else {
 			changeGroupTargetDetail(name, checked);
@@ -255,12 +244,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 			<Box className='drawer-inner-content'>
 				<Box className='drawer-content-subpanel okr-drawer-form-area'>
 					<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
-						{selectedMetricDetail?.metricId === Enums.ONE ? (
-							<></>
-						) : (keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
-						  (keyAttribute?.importedId === Enums.ZERO &&
-								!keyAttribute?.id?.includes('-') &&
-								keyAttribute?.goalKeyId) ? (
+						{(keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
+						(keyAttribute?.importedId === Enums.ZERO && !keyAttribute?.id?.includes('-') && keyAttribute?.goalKeyId) ? (
 							<Box className='group-target-switch'>
 								<FormControlLabel
 									control={
