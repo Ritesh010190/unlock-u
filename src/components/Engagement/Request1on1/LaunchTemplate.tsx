@@ -1234,8 +1234,13 @@ export const LaunchTemplate = (props: any) => {
 				firstName: requestPayload?.delegateTo?.firstName || userDetail?.firstName || '',
 				lastName: requestPayload?.delegateTo?.lastName || userDetail?.lastName || '',
 				fullName:
-					requestPayload?.delegateTo?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
-				imagePath: requestPayload?.delegateTo?.imagePath || userDetail?.imagePath || null,
+					requestPayload?.delegateTo?.employeeId === userDetail?.employeeId
+						? `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`
+						: requestPayload?.delegateTo?.fullName || '',
+				imagePath:
+					requestPayload?.delegateTo?.employeeId === userDetail?.employeeId
+						? userDetail?.imagePath || null
+						: requestPayload?.delegateTo?.imagePath || null,
 				emailId: requestPayload?.delegateTo?.emailId || userDetail?.emailId || '',
 				isActive: true,
 			},
