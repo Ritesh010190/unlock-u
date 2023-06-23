@@ -69,7 +69,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 			{newKeyList &&
 				newKeyList.length > 0 &&
 				newKeyList.map((item: any) => (
-					
 					<Box className=''>
 						<Box
 							className='my-obj-listing-content kr-listing-content orphen-kr-content'
@@ -203,8 +202,12 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									</ListItem>
-
 									{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
+										<ListItem className='okr-col2 '>contributors progress</ListItem>
+									) : (
+										''
+									)}
+									{/* {(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
 										<React.Fragment>
 											<ListItem className='okr-col2 contributors newKrList'>
 												<Box className='okr-col2'>
@@ -274,7 +277,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 										</React.Fragment>
 									) : (
 										''
-									)}
+									)} */}
 								</List>
 							</Box>
 						</Box>
