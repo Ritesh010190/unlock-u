@@ -1129,14 +1129,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											{!okr.edit ? (
 												<Box id={`obj-name-${okr?.goalObjectiveId}`} className='okr-after-edit'>
 													<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
-													{/* <ListTooltip
-														{...props}
-														type={1}
-														okr={okr}
-														objName={okr?.objectiveName || ''}
-														description={okr?.objectiveDescription || ''}
-														showTasks={false}
-													/> */}
 												</Box>
 											) : (
 												<Fragment>
@@ -1374,7 +1366,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										{props.readOnlyView === true ? (
 											<></>
 										) : (
-											<Box className='conversation-listing-action' onClick={(e) => handleUserClickOnCard(e)}>
+											<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
 												<Conversation
 													selectTab={'conversation'}
 													handleCfrOpen={handleCfrOpen}
@@ -1386,7 +1378,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												/>
 											</Box>
 										)}
-										<Box onClick={handleUserClickOnCard}>
+										<Box className='okr-field-actions' onClick={handleUserClickOnCard}>
 											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 												<></>
 											) : (

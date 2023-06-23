@@ -111,7 +111,6 @@
 			}
 			&.okr-drag-wrap {
 				.card-toggle {
-					//padding-left: 2.5625em;
 					padding-top: 0.1875em;
 				}
 			}
@@ -391,18 +390,6 @@
 			.okr-field-actions {
 				opacity: 0;
 				@include transition(all ease-in-out 0.6s);
-				margin-left: 1em;
-			}
-			.action-message-wrap {
-				position: relative;
-				.action-message {
-					@include flex;
-					@include align-items(center);
-					margin-left: 1em;
-					.MuiTypography-body2 {
-						margin-left: 0.3125em;
-					}
-				}
 			}
 			.btn-gray-chip {
 				box-shadow: none;
@@ -431,6 +418,9 @@
 					width: 7px;
 					height: 7px;
 				}
+			}
+			.set-timeline-area {
+				margin-right: 10px;
 			}
 		}
 		&.highlighted-okr {
