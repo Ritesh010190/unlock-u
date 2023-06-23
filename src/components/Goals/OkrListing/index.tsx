@@ -26,7 +26,7 @@ import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } fro
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
-import './style.scss';
+//import './style.scss';
 import { CommonMessages } from '../../Common/CommonMessages';
 import Feedback from '../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
@@ -53,6 +53,7 @@ import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
+import '../../../styles/pages/okr-listing/okr-listing.scss';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {

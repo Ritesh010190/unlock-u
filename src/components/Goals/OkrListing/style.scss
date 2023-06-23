@@ -563,89 +563,60 @@
 				}
 			}
 		}
-		&.obj-listing-content {
-			border: 1.4px solid $color-border-tile;
-			@include border-radius(0.375em);
-			.draft-action-message {
-				@include flex;
-				@include align-items(center);
-				position: absolute;
-				top: 0;
-				left: 0.3125em;
-				opacity: 0;
+		.drafted-okr-actions {
+			@include flex;
+			@include justify-content(flex-end);
+			@include align-items(center);
+			padding: 0 2.5625em 0.5em;
+			p {
+				margin-right: 1em;
+				font-size: $font-size-h5;
+				font-style: italic;
+				color: $color-input-field;
+				text-transform: lowercase;
+			}
+			svg {
+				width: 1em;
+				height: 1em;
+				margin-right: 0.625em;
+			}
+			button {
 				@include transition-default;
-				.MuiTypography-body2 {
-					margin-left: 0.3125em;
-				}
-			}
-			.okr-head {
-				&:hover {
-					.action-message-wrap {
-						.draft-action-message {
-							opacity: 1;
-						}
-						.action-message {
-							opacity: 0;
-							@include transition-default;
-						}
-					}
-				}
-			}
 
-			.drafted-okr-actions {
-				@include flex;
-				@include justify-content(flex-end);
-				@include align-items(center);
-				padding: 0 2.5625em 0.5em;
-				p {
-					margin-right: 1em;
-					font-size: $font-size-h5;
-					font-style: italic;
-					color: $color-input-field;
-					text-transform: lowercase;
+				&.draft-btn {
+					margin-right: 2em;
 				}
 				svg {
-					width: 1em;
-					height: 1em;
-					margin-right: 0.625em;
+					vertical-align: bottom;
 				}
-				button {
-					@include transition-default;
-
-					&.draft-btn {
-						margin-right: 2em;
-					}
+				&.draft-btn {
 					svg {
-						vertical-align: bottom;
-					}
-					&.draft-btn {
-						svg {
-							path {
-								fill: $color-primary1;
-							}
+						path {
+							fill: $color-primary1;
 						}
 					}
-					&.draft-delete-btn {
-						padding: 0;
-						color: $color-primary2;
-						@include transition-default;
-						opacity: 0.5;
-						svg {
-							path {
-								fill: $color-primary2;
-							}
+				}
+				&.draft-delete-btn {
+					padding: 0;
+					color: $color-primary2;
+					@include transition-default;
+					opacity: 0.5;
+					svg {
+						path {
+							fill: $color-primary2;
 						}
-						.MuiTouchRipple-root {
-							display: none;
-						}
-						&:hover {
-							background-color: transparent;
-							opacity: 1;
-						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+					&:hover {
+						background-color: transparent;
+						opacity: 1;
 					}
 				}
 			}
 		}
+
 		.card-toggle {
 			@include inline-flex;
 			@include align-items(center);
