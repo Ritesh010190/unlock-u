@@ -354,4 +354,33 @@ export const styles = StyleSheet.create({
 		fontSize: 11,
 		color: '#292929',
 	},
+	task_action: {
+		display: 'flex',
+		justifyContent: 'flex-start',
+		flexDirection: 'row',
+		alignItems: 'flex-start',
+		paddingTop: '5px',
+		maxWidth: '95%',
+
+		flexWrap: 'wrap',
+	},
+	task_row: {
+		paddingBottom: '15px',
+	},
+	action_icon: {
+		width: 10,
+		//height: 14,
+		marginRight: '5px',
+	},
+	task_action_col: {
+		paddingRight: '5px',
+		display: 'flex',
+		justifyContent: 'flex-start',
+		flexDirection: 'row',
+		alignItems: 'center',
+	},
+	task_action_label: {
+		fontSize: 9,
+		color: '#416390',
+	},
 });

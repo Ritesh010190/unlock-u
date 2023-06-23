@@ -3,7 +3,15 @@ import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import Created_Date from '../../../images/created-date.png';
+
+import {
+	getMonthDateYearTime,
+	getPriorityIcon,
+	getPriorityName,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
@@ -76,6 +84,73 @@ export function MeetingDetailPdf(props) {
 							</View>
 							<View style={styles.meeting_content}>
 								<View style={styles.meeting_col2}>
+									<View style={styles.meeting_notes}>
+										<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
+										<View style={styles.meeting_notes_inner}>
+											<View style={styles.meeting_notes_inner_wrap}>
+												{data?.loggedInEmployeeTasks.map((task) => (
+													<View key={task.taskId} style={styles.task_row}>
+														<Text>{task.taskName}</Text>
+														<View style={styles.task_action}>
+															{/* <View style={styles.task_action_col}>
+																<Text>{task?.priority ? task?.priority : ''}</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
+																<Text>{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''}</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
+																<Text>{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''}</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
+																<Text>{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}</Text>
+															</View> */}
+															<View style={styles.task_action_col}>
+																<Text style={styles.task_action_label}>Priority: </Text>
+																<Text style={styles.task_action_label}>{task?.priority ? task?.priority : ''},</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Text style={styles.task_action_label}>Created On: </Text>
+																<Text style={styles.task_action_label}>
+																	{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''},
+																</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Text style={styles.task_action_label}>Due On: </Text>
+																<Text style={styles.task_action_label}>
+																	{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''},
+																</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Text style={styles.task_action_label}>Complete Date: </Text>
+																<Text style={styles.task_action_label}>
+																	{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}
+																</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Text style={styles.task_action_label}>Assigned By: </Text>
+																<Text style={styles.task_action_label}>
+																	{task?.assignedBy?.firstName
+																		? task?.assignedBy?.firstName + task?.assignedBy?.lastName
+																		: ''}
+																</Text>
+															</View>
+															<View style={styles.task_action_col}>
+																<Text style={styles.task_action_label}>Assigned To: </Text>
+																<Text style={styles.task_action_label}>
+																	{task?.assignedTo?.firstName
+																		? task?.assignedTo?.firstName + task?.assignedTo?.lastName
+																		: ''}
+																</Text>
+															</View>
+														</View>
+													</View>
+												))}
+											</View>
+										</View>
+									</View>
 									<View style={styles.meeting_notes}>
 										<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
 										<View style={styles.meeting_notes_inner}>
