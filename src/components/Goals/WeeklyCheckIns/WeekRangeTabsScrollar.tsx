@@ -59,7 +59,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 	minDateValue.setMonth(minDateValue.getMonth() - 6);
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
-	
+
 	const checkWeekType: any = (checkInDates: any) => {
 		checkInDates &&
 			checkInDates.length > 0 &&
@@ -93,111 +93,121 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 	}, []);
 
 	return (
-		<Box className='tab-scroller'>
-			{checkWeekType && totalWeeksCount > 2 && <span className='accomplished-text'>Accomplished Weeks</span>}
+		<>
+			<Box className='tab-scroller'>
+				{checkWeekType && totalWeeksCount > 2 && <span className='accomplished-text'>Accomplished Weeks</span>}
 
-			<Tabs
-				value={tabSelected}
-				onChange={handleTabChange}
-				indicatorColor='primary'
-				textColor='primary'
-				variant='scrollable'
-				scrollButtons='on'
-				aria-label='scrollable auto tabs example'
-			>
-				{checkInDates &&
-					checkInDates.length > 0 &&
-					checkInDates.map((item: any, index: number) => (
-						<Tooltip
-							key={index}
-							arrow
-							title={`${item.checkInStatusDetails}`}
-							classes={{ popper: 'tooltip-layout-margin' }}
-						>
+				<Tabs
+					value={tabSelected}
+					onChange={handleTabChange}
+					indicatorColor='primary'
+					textColor='primary'
+					variant='scrollable'
+					scrollButtons='on'
+					aria-label='scrollable auto tabs example'
+				>
+					{checkInDates &&
+						checkInDates.length > 0 &&
+						checkInDates.map((item: any, index: number) => (
+							<Tooltip
+								key={index}
+								arrow
+								title={`${item.checkInStatusDetails}`}
+								classes={{ popper: 'tooltip-layout-margin' }}
+							>
+								<Tab
+									label={
+										<>
+											<span
+												className={`week-status ${
+													item.checkInStatus === Enums.CHECKED_IN_MISSED
+														? 'checked-in-missed'
+														: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
+														? 'not-yet-checked'
+														: item.checkInStatus === Enums.STATUS_CHECKED_ID
+														? 'checked-in'
+														: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
+														? 'checked-no-data'
+														: ''
+												}`}
+											></span>
+											<span>{item.displayDate}</span>
+										</>
+									}
+									className={
+										item.checkInWeekType === -1
+											? 'accomplished-tab'
+											: item.checkInWeekType === 1
+											? 'future-plan-tab planning-tab'
+											: 'exc-plan-tab planning-tab'
+									}
+									{...a11yProps(index, item)}
+									onClick={(e) => handleSelectDate(e, item)}
+								/>
+							</Tooltip>
+						))}
+				</Tabs>
+			</Box>
+			<Box className='upcoming-checkin'>
+				{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
+				{selectedUser.employeeId === userDetail.employeeId ? (
+					!checkinNewChip ? (
+						<Box className='select-week-btn selected'>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								startDateValue={null}
+								selectedCycleDetails={{}}
+								minimumDate={minDateValue}
+								maximumDate={maxDateValue}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									if (range) {
+										getCheckInWeekDate(range, start);
+									}
+								}}
+								isDateRangeTextFieldVisible={false}
+								isOnlyDueDateVisible={true}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={completeByDate}
+								setSelectedDateRange={setCompleteBy}
+								placeholderText={t('selectedDate')}
+								isDatePickerDisable={false}
+							/>
+						</Box>
+					) : (
+						<Tabs>
 							<Tab
 								label={
 									<>
 										<span
 											className={`week-status ${
-												item.checkInStatus === Enums.CHECKED_IN_MISSED
+												checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
 													? 'checked-in-missed'
-													: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
+													: checkinNewChip.checkInStatus === Enums.NOT_YET_CHECKED_IN
 													? 'not-yet-checked'
-													: item.checkInStatus === Enums.STATUS_CHECKED_ID
+													: checkinNewChip.checkInStatus === Enums.STATUS_CHECKED_ID
 													? 'checked-in'
-													: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
+													: checkinNewChip.checkInStatus === Enums.CHECKED_IN_NO_DATA
 													? 'checked-no-data'
 													: ''
 											}`}
 										></span>
-										<span>{item.displayDate}</span>
+										<span>{checkinNewChip.displayDate}</span>
 									</>
 								}
-								className={
-									item.checkInWeekType === -1
-										? 'accomplished-tab'
-										: item.checkInWeekType === 1
-										? 'future-plan-tab planning-tab'
-										: 'exc-plan-tab planning-tab'
-								}
-								{...a11yProps(index, item)}
-								onClick={(e) => handleSelectDate(e, item)}
+								className={'exc-plan-tab planning-tab Mui-selected'}
+								{...a11yProps(checkInDates.length + 1, checkinNewChip)}
+								onClick={(e) => {}}
 							/>
-						</Tooltip>
-					))}
-			</Tabs>
-			{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
-			{selectedUser.employeeId === userDetail.employeeId ? (!checkinNewChip ? (
-				<Box className='select-week-btn selected'>
-						<ReactDateRangePicker
-							type={'ContributorList'}
-							startDateValue={null}
-							selectedCycleDetails={{}}
-							minimumDate={minDateValue}
-							maximumDate={maxDateValue}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								if (range) {
-									getCheckInWeekDate(range, start);
-								}
-							}}
-							isDateRangeTextFieldVisible={false}
-							isOnlyDueDateVisible={true}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.ONE}
-							selectionType={'single'}
-							selectedDateRange={completeByDate}
-							setSelectedDateRange={setCompleteBy}
-							placeholderText={t('selectedDate')}
-							isDatePickerDisable={false}
-						/>
-					</Box>
-			) : (
-				<Tab
-					label={
-						<>
-							<span
-								className={`week-status ${
-									checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
-										? 'checked-in-missed'
-										: checkinNewChip.checkInStatus === Enums.NOT_YET_CHECKED_IN
-										? 'not-yet-checked'
-										: checkinNewChip.checkInStatus === Enums.STATUS_CHECKED_ID
-										? 'checked-in'
-										: checkinNewChip.checkInStatus === Enums.CHECKED_IN_NO_DATA
-										? 'checked-no-data'
-										: ''
-								}`}
-							></span>
-							<span>{checkinNewChip.displayDate}</span>
-						</>
-					}
-					className={'exc-plan-tab planning-tab Mui-selected'}
-					{...a11yProps(checkInDates.length + 1, checkinNewChip)}
-					onClick={(e) => {}}
-				/>
-			)) : <></>}
-		</Box>
+						</Tabs>
+					)
+				) : (
+					<></>
+				)}
+			</Box>
+		</>
 	);
 };

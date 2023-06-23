@@ -516,6 +516,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setOpenSettingDrawer(false);
 	};
 	const getCheckInWeekDate = async (dateRange: any, start: any) => {
+		setTabSelected(-1);
 		const upcomingDate = formatFeedbackDate(new Date(start));
 		let data = `empId=${selectedUser.employeeId}&upcomingDate=${upcomingDate}`;
 		let checkInDataResponse = await getCheckInData(data);
