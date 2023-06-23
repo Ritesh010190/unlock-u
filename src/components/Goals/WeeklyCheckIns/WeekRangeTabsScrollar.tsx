@@ -148,35 +148,33 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 						))}
 				</Tabs>
 			</Box>
-			<Box className='upcoming-checkin'>
+			<Box className='select-checkin'>
 				{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
 				{selectedUser.employeeId === userDetail.employeeId ? (
 					!checkinNewChip ? (
-						<Box className='select-week-btn selected'>
-							<ReactDateRangePicker
-								type={'ContributorList'}
-								startDateValue={null}
-								selectedCycleDetails={{}}
-								minimumDate={minDateValue}
-								maximumDate={maxDateValue}
-								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									if (range) {
-										getCheckInWeekDate(range, start);
-									}
-								}}
-								isDateRangeTextFieldVisible={false}
-								isOnlyDueDateVisible={true}
-								allCycleDetails={[]}
-								isCycleVisible={false}
-								isEndOfMonthVisible={false}
-								numberOfCalendars={Enums.ONE}
-								selectionType={'single'}
-								selectedDateRange={completeByDate}
-								setSelectedDateRange={setCompleteBy}
-								placeholderText={t('selectedDate')}
-								isDatePickerDisable={false}
-							/>
-						</Box>
+						<ReactDateRangePicker
+							type={'ContributorList'}
+							startDateValue={null}
+							selectedCycleDetails={{}}
+							minimumDate={minDateValue}
+							maximumDate={maxDateValue}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								if (range) {
+									getCheckInWeekDate(range, start);
+								}
+							}}
+							isDateRangeTextFieldVisible={false}
+							isOnlyDueDateVisible={true}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.ONE}
+							selectionType={'single'}
+							selectedDateRange={completeByDate}
+							setSelectedDateRange={setCompleteBy}
+							placeholderText={t('selectedDate')}
+							isDatePickerDisable={false}
+						/>
 					) : (
 						<Tabs>
 							<Tab
@@ -198,7 +196,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 										<span>{checkinNewChip.displayDate}</span>
 									</>
 								}
-								className={'exc-plan-tab planning-tab Mui-selected'}
+								className={' Mui-selected'}
 								{...a11yProps(checkInDates.length + 1, checkinNewChip)}
 								onClick={(e) => {}}
 							/>
