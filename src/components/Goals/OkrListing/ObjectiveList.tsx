@@ -1672,7 +1672,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{props.readOnlyView === true ? (
 															<></>
 														) : (
-															<Box className='conversation-listing-action' onClick={(e) => handleUserClickOnCard(e)}>
+															<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
 																<Conversation
 																	selectTab={'conversation'}
 																	handleCfrOpen={handleCfrOpen}
@@ -1687,18 +1687,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 																<></>
 															) : (
-																<OkrPopperMenu
-																	okr={okr}
-																	kr={kr}
-																	type={2}
-																	t={t}
-																	handleDeleteOkr={handleDeleteOkr}
-																	{...props}
-																	currentUser={currentUser}
-																	isDeleteBtnVisible={
-																		props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
-																	}
-																/>
+																<Box className='okr-field-actions'>
+																	<OkrPopperMenu
+																		okr={okr}
+																		kr={kr}
+																		type={2}
+																		t={t}
+																		handleDeleteOkr={handleDeleteOkr}
+																		{...props}
+																		currentUser={currentUser}
+																		isDeleteBtnVisible={
+																			props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
+																		}
+																	/>
+																</Box>
 															))}
 													</Box>
 												</Box>
