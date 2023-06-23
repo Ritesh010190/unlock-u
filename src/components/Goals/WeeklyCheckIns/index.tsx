@@ -16,6 +16,7 @@ import {
 	isTrialVersion,
 	getCurrentUserDetails,
 	getUserDetails,
+	formatFeedbackDate,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
@@ -69,6 +70,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
 	const [openSettingDrawer, setOpenSettingDrawer] = useState<any>(false);
+	const [checkinNewChip, setCheckinNewChip] = React.useState<any>(null);
 
 	const showApiMsgs = (msg: any, variant: any) => {
 		// enqueueSnackbar(msg, {
@@ -339,6 +341,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleSelectDate = (e: React.ChangeEvent<HTMLInputElement>, checkInDate: any) => {
 		e.preventDefault();
 		setSelectedDate(checkInDate);
+		setCheckinNewChip(null);
 	};
 
 	const handleQuestionChange = (e: any, checkInQuestion: any, index: number) => {
@@ -418,6 +421,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
+		setCheckinNewChip(null);
 		if (isDirectReportee) {
 			setSelectedUser(user);
 			window.scroll({ top: 0, behavior: 'smooth' });
@@ -511,7 +515,20 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleSettingDrawerAction = (event: any, type: string) => {
 		setOpenSettingDrawer(false);
 	};
+	const getCheckInWeekDate = async (dateRange: any, start: any) => {
+		const upcomingDate = formatFeedbackDate(new Date(start));
+		let data = `empId=${selectedUser.employeeId}&upcomingDate=${upcomingDate}`;
+		let checkInDataResponse = await getCheckInData(data);
+		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
+			let upcomingDate : any = checkInDataResponse.data.entity.upcomingWeeklyDatesResponse;
+			upcomingDate.endDate = formatFeedbackDate(new Date(upcomingDate.endDate));
+			upcomingDate.startDate = formatFeedbackDate(new Date(upcomingDate.startDate));
+			setCheckinNewChip({...upcomingDate});
+			setSelectedDate({...upcomingDate});
+		} else {
 
+		}
+	}
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
@@ -593,6 +610,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									showApiMsgs={showApiMsgs}
 									userDetail={userDetail}
 									totalWeeksCount={totalWeeksCount}
+									getCheckInWeekDate={getCheckInWeekDate}
+									checkinNewChip={checkinNewChip}
+									setCheckinNewChip={setCheckinNewChip}
 								/>
 							)}
 						</Box>
