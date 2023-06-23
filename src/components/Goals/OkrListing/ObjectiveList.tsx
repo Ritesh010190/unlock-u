@@ -459,7 +459,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (maxObjectiveId || highlightKR) {
-			const element = document.getElementsByClassName(`newly-highlighted`)[0];
+			const element = document.getElementsByClassName(`highlighted-okr`)[0];
 			const elementKR = document.getElementsByClassName(`show-highlighted`)[0];
 
 			if (element) {
@@ -1084,17 +1084,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				className={
 					(getLocalStorageItem('goalType') && okr.goalObjectiveId === parseInt(highlightGoalId)) ||
 					okr.goalObjectiveId === highlightTeamsOkrId
-						? 'my-obj-listing-content obj-listing-content newly-highlighted'
+						? 'okr-listing-wrapper obj-listing-content highlighted-okr'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-						? 'newly-highlighted my-obj-listing-content obj-listing-content'
-						: 'my-obj-listing-content obj-listing-content'
+						? 'highlighted-okr okr-listing-wrapper obj-listing-content'
+						: 'okr-listing-wrapper obj-listing-content'
 				}
 				key={`okr${okr.goalObjectiveId}`}
 				id={`my-okr-${okr.goalObjectiveId}`}
 				name={'ObjectiveTitle'}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
-				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
+				<Box className='okr-listing-wrapper-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
 					<Box className='okr-head'>
 						<DragIndicator />
 						<List component='ul'>
@@ -1132,14 +1132,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										>
 											{!okr.edit ? (
 												<Box id={`obj-name-${okr?.goalObjectiveId}`} className='okr-after-edit'>
-													<ListTooltip
+													<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
+													{/* <ListTooltip
 														{...props}
 														type={1}
 														okr={okr}
 														objName={okr?.objectiveName || ''}
 														description={okr?.objectiveDescription || ''}
 														showTasks={false}
-													/>
+													/> */}
 												</Box>
 											) : (
 												<Fragment>
@@ -1374,10 +1375,43 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												handleCfrOpen={handleCfrOpen}
 											/>
 										)}
+										{props.readOnlyView === true ? (
+											<></>
+										) : (
+											<Box className='conversation-listing-action' onClick={(e) => handleUserClickOnCard(e)}>
+												<Conversation
+													selectTab={'conversation'}
+													handleCfrOpen={handleCfrOpen}
+													modalCfrData={modalCfrData}
+													type={1}
+													okr={okr}
+													currentUser={currentUser}
+													{...props}
+												/>
+											</Box>
+										)}
+										<Box onClick={handleUserClickOnCard}>
+											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+												<></>
+											) : (
+												findKrStatusPending(okr) && (
+													<OkrPopperMenu
+														okr={okr}
+														type={1}
+														t={t}
+														currentUser={currentUser}
+														handleDeleteOkr={handleDeleteOkr}
+														{...props}
+														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+													/>
+												)
+											)}
+										</Box>
 									</Box>
 								</Box>
 							</ListItem>
-							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
+							<ListItem className='okr-col2'>contributor and progress</ListItem>
+							{/* <ListItem className='okr-col2' onClick={handleUserClickOnCard}>
 								<UserAvatarGroup
 									{...props}
 									contributorDetails={
@@ -1456,23 +1490,23 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									appDrawerInfo={props.appDrawerInfo}
 								/>
 								<Box onClick={handleUserClickOnCard}>
-									{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-										<></>
-									) : (
-										findKrStatusPending(okr) && (
-											<OkrPopperMenu
-												okr={okr}
-												type={1}
-												t={t}
-												currentUser={currentUser}
-												handleDeleteOkr={handleDeleteOkr}
-												{...props}
-												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-											/>
-										)
-									)}
-								</Box>
-							</ListItem>
+											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+												<></>
+											) : (
+												findKrStatusPending(okr) && (
+													<OkrPopperMenu
+														okr={okr}
+														type={1}
+														t={t}
+														currentUser={currentUser}
+														handleDeleteOkr={handleDeleteOkr}
+														{...props}
+														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+													/>
+												)
+											)}
+										</Box>
+							</ListItem> */}
 						</List>
 					</Box>
 					<Collapse className='okr-keys-listing' in={okr.expand || expendKeyResult(okr)}>
@@ -1481,8 +1515,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box
 									className={
 										highlightKR === kr.goalKeyId
-											? 'show-highlighted my-obj-listing-content kr-listing-content orphen-kr-content'
-											: 'my-obj-listing-content kr-listing-content orphen-kr-content'
+											? 'show-highlighted okr-listing-wrapper kr-listing-content '
+											: 'okr-listing-wrapper kr-listing-content '
 									}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
@@ -1503,7 +1537,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<Confetti className='canvas' numberOfPieces={100} gravity={0.17} />
 										</Box>
 									)}
-									<Box className='my-obj-listing-inner'>
+									<Box className='okr-listing-wrapper-inner'>
 										<List component='ul'>
 											<ListItem className='okr-col1 okr-drag-wrap'>
 												<Box className='okr-col1-left'>
@@ -1515,14 +1549,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														>
 															{!kr.edit ? (
 																<Box id={`kr-name-${kr?.goalKeyId}`} className='okr-after-edit'>
-																	<ListTooltip
+																	<Typography variant='h5'>{kr?.keyDescription}</Typography>
+																	{/* <ListTooltip
 																		{...props}
 																		type={2}
 																		kr={kr}
 																		objName={kr?.keyDescription || ''}
 																		description={kr?.keyNotes || ''}
 																		showTasks={kr.totalTask > 0 ? true : false}
-																	/>
+																	/> */}
 																</Box>
 															) : (
 																<OkrTextEdit
@@ -1742,10 +1777,42 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 															/>
 														)}
+														{props.readOnlyView === true ? (
+															<></>
+														) : (
+															<Box className='conversation-listing-action' onClick={(e) => handleUserClickOnCard(e)}>
+																<Conversation
+																	selectTab={'conversation'}
+																	handleCfrOpen={handleCfrOpen}
+																	modalCfrData={modalCfrData}
+																	kr={kr}
+																	type={2}
+																	{...props}
+																/>
+															</Box>
+														)}
+														{!isLocked &&
+															(currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+																<></>
+															) : (
+																<OkrPopperMenu
+																	okr={okr}
+																	kr={kr}
+																	type={2}
+																	t={t}
+																	handleDeleteOkr={handleDeleteOkr}
+																	{...props}
+																	currentUser={currentUser}
+																	isDeleteBtnVisible={
+																		props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
+																	}
+																/>
+															))}
 													</Box>
 												</Box>
 											</ListItem>
-											<ListItem className='okr-col2'>
+											<ListItem className='okr-col2'>contributor and progress</ListItem>
+											{/* <ListItem className='okr-col2'>
 												{props.teamsOkr ? (
 													<UserAvatarGroup
 														{...props}
@@ -1915,7 +1982,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 														/>
 													))}
-											</ListItem>
+											</ListItem> */}
 										</List>
 									</Box>
 								</Box>
