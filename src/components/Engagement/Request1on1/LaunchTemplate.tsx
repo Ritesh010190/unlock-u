@@ -1408,6 +1408,7 @@ export const LaunchTemplate = (props: any) => {
 									editorId={`requestOneOnOneAgendaOnLaunch`}
 									removedPlugins={roleRemovePlugin}
 									placeHolderText={t('writeAgendaLabel')}
+									showEmoticons={true}
 								/>
 							</Collapse>
 						</>
@@ -1615,6 +1616,7 @@ export const LaunchTemplate = (props: any) => {
 											editorId={`oneToOnePublicNotes`}
 											removedPlugins={roleRemovePlugin}
 											placeHolderText={t('writeNotes')}
+											showEmoticons={true}
 										/>
 									</Box>
 									<Box className={`collapsed-private-notes ${collapsePrivate ? 'open-private-notes' : ''}`}>
@@ -1636,6 +1638,7 @@ export const LaunchTemplate = (props: any) => {
 												editorId={`oneToOnePrivateNotes`}
 												removedPlugins={roleRemovePlugin}
 												placeHolderText={t('writeNotes')}
+												showEmoticons={true}
 											/>
 										</Collapse>
 									</Box>
