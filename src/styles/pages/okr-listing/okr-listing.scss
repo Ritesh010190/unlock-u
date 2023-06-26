@@ -464,6 +464,7 @@
 		width: 100%;
 	}
 	.okr-list-progress-head {
+		width: 100%;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
