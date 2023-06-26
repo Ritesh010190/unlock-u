@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Avatar, Box, ClickAwayListener, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, Link, Tooltip, Typography } from '@material-ui/core';
 import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
@@ -521,15 +521,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		let data = `empId=${selectedUser.employeeId}&upcomingDate=${upcomingDate}`;
 		let checkInDataResponse = await getCheckInData(data);
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
-			let upcomingDate : any = checkInDataResponse.data.entity.upcomingWeeklyDatesResponse;
+			let upcomingDate: any = checkInDataResponse.data.entity.upcomingWeeklyDatesResponse;
 			upcomingDate.endDate = formatFeedbackDate(new Date(upcomingDate.endDate));
 			upcomingDate.startDate = formatFeedbackDate(new Date(upcomingDate.startDate));
-			setCheckinNewChip({...upcomingDate});
-			setSelectedDate({...upcomingDate});
+			setCheckinNewChip({ ...upcomingDate });
+			setSelectedDate({ ...upcomingDate });
 		} else {
-
 		}
-	}
+	};
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
@@ -594,9 +593,18 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h5'>
-										{selectedUser.firstName} {selectedUser.lastName}
-									</Typography>
+									{(selectedUser?.firstName + selectedUser?.lastName).length > 20 ? (
+										<Tooltip title={selectedUser?.firstName + ' ' + selectedUser?.lastName} arrow>
+											<Typography variant='h5'>
+												{(selectedUser?.firstName + ' ' + selectedUser?.lastName).substring(0, 20) + '...'}
+												...
+											</Typography>
+										</Tooltip>
+									) : (
+										<Typography variant='h5'>
+											{selectedUser.firstName} {selectedUser.lastName}
+										</Typography>
+									)}
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
 								</Box>
 							</Box>
