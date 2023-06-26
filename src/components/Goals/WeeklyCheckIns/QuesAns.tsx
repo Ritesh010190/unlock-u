@@ -282,6 +282,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																		id={`question-${index}`}
 																		editorId={`question-${index}`}
 																		removedPlugins={roleRemovePlugin}
+																		showEmoticons={true}
 																		// handleBlur={(value: string) => {
 																		// 	handleBlur(value, item, index);
 																		// }}
@@ -377,6 +378,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																id={`question-${index}`}
 																editorId={`question-${index}`}
 																removedPlugins={roleRemovePlugin}
+																showEmoticons={true}
 																// handleBlur={(value: string) => {
 																// 	handleBlur(value, item, index);
 																// }}
