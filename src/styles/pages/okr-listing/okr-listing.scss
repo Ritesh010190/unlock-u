@@ -8,7 +8,8 @@
 		@include align-items(initial);
 		li {
 			display: block;
-			padding: 0 0.75em 0 1.25em;
+			//padding: 0 0.75em 0 1.25em;
+			padding: 0;
 			&:first-child {
 				padding: 0;
 			}
@@ -270,11 +271,21 @@
 		&.kr-listing-content {
 			.okr-listing-wrapper-inner {
 				cursor: default;
+				padding: 2px;
+				box-shadow: none;
+				.okr-col1-left {
+					padding-left: 30px;
+					padding-top: 12px;
+					padding-bottom: 12px;
+				}
 				ul {
 					background-color: $color-bg-tag;
 					@include border-radius(6px);
 					@include transition-default;
 					padding-left: 0px;
+					.okr-col2 {
+						padding-right: 0px;
+					}
 					.alignment-btn {
 						margin-left: 1em;
 						opacity: 0;
@@ -299,8 +310,17 @@
 						}
 					}
 					&:hover {
+						@include box-shadow(0 10px 30px rgba($color-primary2, 0.2));
 						.alignment-btn {
 							opacity: 1;
+						}
+					}
+				}
+				&:hover {
+					.okr-list-progressbar {
+						.okr-list-progressbar-inner {
+							background: $color-white;
+							@include border-radius(6px 4px 4px 6px);
 						}
 					}
 				}
@@ -312,7 +332,7 @@
 					background-color: $color-okr-highlighter !important;
 				}
 				ul {
-					box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2) !important;
+					box-shadow: 0px 10px 30px rgba($color-primary2, 0.2) !important;
 				}
 			}
 		}
@@ -462,26 +482,105 @@
 		@include flex;
 		height: 100%;
 		width: 100%;
+		cursor: pointer;
+		position: relative;
+		min-height: 80px;
+		&.progressbar-active {
+			background: $color-white;
+			@include border-radius(6px 4px 4px 6px);
+			.progress-accordion-arrow {
+				background: url('../../../images/progress-connector-1.svg') no-repeat 0 0;
+				z-index: 99;
+				.accordion-icon {
+					@include transform(rotate(-89deg));
+					margin-right: 0px;
+				}
+			}
+			.kr-progress-bottom {
+				@include justify-content(flex-end);
+			}
+		}
 	}
 	.okr-list-progress-head {
 		width: 100%;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
+		padding: 18px 30px;
 		.contributor-avatar-section {
 			.MuiAvatar-root {
 				width: 40px;
 				height: 40px;
 				font-size: $font-size-h5;
 			}
+			.MuiBadge-badge {
+				min-width: 16px;
+				min-height: 16px;
+				background-color: $color-secondary1;
+				border: none;
+				top: 21px;
+				padding: 0 3px;
+				@include border-radius(20px);
+				height: auto;
+				.MuiTypography-root {
+					color: $color-white;
+					font-size: $font-size-subtitle2;
+					line-height: $line-height4;
+					font-weight: $font-weight-bold;
+				}
+				&::after {
+					display: none;
+				}
+			}
 		}
-		.progress-bar-section {
-			width: calc(100% - 100px);
+	}
+	.progress-accordion-arrow {
+		width: 60px;
+		text-align: right;
+		padding-top: 4px;
+		position: absolute;
+		right: 12px;
+		bottom: 3px;
+		.accordion-icon {
+			width: 20px;
+			height: 20px;
+			background: $color-secondary2;
+			border: 2px solid $color-white;
+			@include border-radius(100%);
+			@include transition-default;
+			padding: 0;
+			margin-right: -5px;
+			svg {
+				width: 8px;
+				height: 8px;
+				path {
+					fill: $color-secondary1;
+					stroke: $color-secondary1;
+					stroke-width: 2px;
+				}
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
 		}
 	}
 }
 
 .progress-bar-section {
+	width: calc(100% - 125px);
+	position: relative;
+
+	.kr-progress-top,
+	.kr-progress-bottom {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		max-width: calc(100% - 53px);
+		padding: 0 5px;
+		h6 {
+			@include transition-default;
+		}
+	}
 	.progress-slider {
 		@include flex;
 		@include justify-content(space-between);
@@ -553,20 +652,6 @@
 							.MuiTypography-body2 {
 								color: $color-primary2;
 							}
-							.hover-currency-tooltip {
-								@include flex;
-							}
-							.hover-currency-icon {
-								@include flex;
-								@include align-items(center);
-								svg {
-									max-width: 11px;
-									max-height: 14px;
-								}
-							}
-							.MuiTypography-h4 {
-								margin-right: 0.1875em;
-							}
 						}
 					}
 					&:after {
@@ -598,13 +683,35 @@
 				}
 			}
 		}
+		.progress-info {
+			width: 43px;
+			margin-left: 10px;
+			@include flex;
+			@include justify-content(flex-start);
+			.MuiTypography-h2 {
+				color: $color-threshold;
+				sup {
+					font-size: $font-size-h6;
+					line-height: $font-size-h6;
+					vertical-align: super;
+				}
+			}
+		}
 	}
 }
 
 .popper-okr-progress-bar {
-	z-index: 999;
+	z-index: 9;
+	//	transform: none !important;
+	//padding-top: 75px;
+	width: 100%;
+	@include border-radius(0px);
+	margin-top: -6px;
+	margin-left: 1px;
 	.MuiPaper-root {
-		background-color: $color-white;
-		padding: 20px;
+		background-color: $color-bg-form;
+		@include border-radius(0px 0px 6px 6px);
+		@include box-shadow(0px 10px 15px 0px rgba($color-primary21, 0.3));
+		padding: 40px;
 	}
 }
