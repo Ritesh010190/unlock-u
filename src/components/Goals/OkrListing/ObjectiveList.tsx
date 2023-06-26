@@ -126,9 +126,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 
-	const [openProgressDetail, setOpenProgressDetail] = useState(false);
-	const [anchorElProgressDetail, setAnchorElProgressDetail] = useState(null);
-
 	const { newKrInOkr, removedKrInOkr } = useSelector((state: any) => state.commonReducer);
 	const dispatch = useDispatch();
 	useEffect(() => {
@@ -1483,7 +1480,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<Confetti className='canvas' numberOfPieces={100} gravity={0.17} />
 										</Box>
 									)}
-									<Box className='okr-listing-wrapper-inner'>
+									<Box className={`okr-listing-wrapper-inner`}>
 										<List component='ul'>
 											<ListItem className='okr-col1 okr-drag-wrap'>
 												<Box className='okr-col1-left'>
@@ -1760,13 +1757,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
-												<OKRListProgressBar
-													{...props}
-													setOpenProgressDetail={setOpenProgressDetail}
-													openProgressDetail={openProgressDetail}
-													setAnchorEl={setAnchorElProgressDetail}
-													anchorEl={anchorElProgressDetail}
-												/>
+												<OKRListProgressBar {...props} />
 											</ListItem>
 										</List>
 									</Box>

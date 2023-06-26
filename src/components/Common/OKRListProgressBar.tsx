@@ -18,9 +18,9 @@ import { OKRButton } from './OKRButton';
 import { LeftArrow, RightArrowIcon } from '../../config/svg/ArrowSvg';
 
 export const OKRListProgressBar: React.FC<any> = (props) => {
-	const { setOpenProgressDetail, openProgressDetail, setAnchorEl, anchorEl } = props;
-	// const [openProgressDetail, setOpenProgressDetail] = useState(false);
-	// const [anchorEl, setAnchorEl] = useState(null);
+	//const { setOpenProgressDetail, openProgressDetail, setAnchorEl, anchorEl } = props;
+	const [openProgressDetail, setOpenProgressDetail] = useState(false);
+	const [anchorEl, setAnchorEl] = useState(null);
 	const handleToggle = (e: any) => {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail((previousOpen: any) => !previousOpen);
