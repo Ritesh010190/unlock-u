@@ -2,10 +2,10 @@
 
 .my-obj-listing {
 	ul {
-		padding: 0.25em 0 0.75em 2.5625em;
+		padding: 0 0 0 2.5625em;
 		@include flex;
 		@include justify-content(space-between);
-		@include align-items(center);
+		@include align-items(initial);
 		li {
 			display: block;
 			padding: 0 0.75em 0 1.25em;
@@ -13,8 +13,8 @@
 				padding: 0;
 			}
 			&.okr-col1 {
-				width: 46%;
-				min-width: 46%;
+				width: 45%;
+				min-width: 45%;
 				@include flex;
 				@include justify-content(space-between);
 				.okr-col1-left {
@@ -45,8 +45,8 @@
 				}
 			}
 			&.okr-col2 {
-				width: 17%;
-				min-width: 17%;
+				width: 55%;
+				min-width: 55%;
 			}
 			.okr-objective {
 				max-width: 100%;
@@ -452,5 +452,158 @@
 	}
 	.no-record-message {
 		padding-top: 2em;
+	}
+}
+
+/**progress bar section css start here **/
+.okr-list-progressbar {
+	height: 100%;
+	.okr-list-progressbar-inner {
+		@include flex;
+		height: 100%;
+		width: 100%;
+	}
+	.okr-list-progress-head {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.contributor-avatar-section {
+			.MuiAvatar-root {
+				width: 40px;
+				height: 40px;
+				font-size: $font-size-h5;
+			}
+		}
+		.progress-bar-section {
+			width: calc(100% - 100px);
+		}
+	}
+}
+
+.progress-bar-section {
+	.progress-slider {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.MuiSlider-root {
+			padding: 0;
+			width: calc(100% - 53px);
+			height: 16px;
+			display: block;
+			margin: 3px 0;
+			@include border-radius(16px);
+			overflow: hidden;
+			.MuiSlider-rail {
+				height: 16px;
+				opacity: 1;
+				background: $color-not-started;
+				@include border-radius(16px);
+			}
+			.MuiSlider-track {
+				height: 16px;
+				@include border-radius(16px);
+			}
+			.Mui-disabled {
+				display: none;
+			}
+			.MuiSlider-thumb {
+				opacity: 0;
+				margin-top: 2px;
+				margin-left: -14px;
+				@include transition(default);
+				background: rgba($color-white, 0.5);
+				&[aria-valuenow~='0'] {
+					margin-left: 0px;
+				}
+				&:hover {
+					box-shadow: unset;
+				}
+				&:after {
+					display: none;
+				}
+				&.MuiSlider-active,
+				&.Mui-focusVisible {
+					box-shadow: unset;
+				}
+				.MuiSlider-valueLabel {
+					top: -3em;
+					left: -50%;
+					transform: translate(-46%);
+					@include transition-default;
+					span[class^='PrivateValueLabel-circle'],
+					> span {
+						transform: rotate(0);
+						width: auto;
+						min-width: 3.5em;
+						height: 2.25em;
+						@include border-radius(6px);
+						background: rgba($color-input-field, 0.5);
+						opacity: 0.5;
+						span[class^='PrivateValueLabel-label'],
+						> span {
+							transform: rotate(0);
+							font-size: $font-size-base;
+							font-weight: $font-weight-bold;
+							line-height: $line-height2;
+							color: $color-primary2;
+							padding: 0 0.625em;
+							@include flex;
+							@include align-items(baseline);
+							.MuiTypography-body2 {
+								color: $color-primary2;
+							}
+							.hover-currency-tooltip {
+								@include flex;
+							}
+							.hover-currency-icon {
+								@include flex;
+								@include align-items(center);
+								svg {
+									max-width: 11px;
+									max-height: 14px;
+								}
+							}
+							.MuiTypography-h4 {
+								margin-right: 0.1875em;
+							}
+						}
+					}
+					&:after {
+						content: '';
+						width: 0px;
+						height: 0px;
+						border-left: 6px solid transparent;
+						border-right: 6px solid transparent;
+						border-top: 9px solid rgba($color-input-field, 0.5);
+						position: absolute;
+						bottom: -9px;
+						left: 50%;
+						margin-left: -6px;
+						opacity: 0.5;
+					}
+				}
+			}
+		}
+		&:hover {
+			.MuiSlider-root {
+				.MuiSlider-thumb {
+					.MuiSlider-valueLabel {
+						span[class^='PrivateValueLabel-circle'],
+						> span,
+						&:after {
+							opacity: 1;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+.popper-okr-progress-bar {
+	z-index: 999;
+	.MuiPaper-root {
+		background-color: $color-white;
+		padding: 20px;
 	}
 }

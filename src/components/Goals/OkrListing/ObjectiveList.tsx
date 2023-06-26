@@ -53,6 +53,7 @@ import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import Confetti from 'react-confetti';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiEditKr, updateAiEditKr } from '../../../action/OkrAi';
+import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1705,7 +1706,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 											</ListItem>
-											<ListItem className='okr-col2'>contributor and progress</ListItem>
+											<ListItem className='okr-col2'>
+												<OKRListProgressBar {...props} />
+											</ListItem>
 										</List>
 									</Box>
 								</Box>
