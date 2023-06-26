@@ -258,7 +258,7 @@
 		}
 		&.no-okr-listing {
 			opacity: 0.3;
-			.my-obj-listing-inner {
+			.okr-listing-wrapper-inner {
 				&:hover {
 					box-shadow: unset;
 				}
@@ -268,7 +268,7 @@
 			}
 		}
 		&.kr-listing-content {
-			.my-obj-listing-inner {
+			.okr-listing-wrapper-inner {
 				cursor: default;
 				ul {
 					background-color: $color-bg-tag;
