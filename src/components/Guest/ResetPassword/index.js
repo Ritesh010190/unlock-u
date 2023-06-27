@@ -164,35 +164,18 @@ export default function ResetPassword(props) {
 				IsForgetPassword: IsForgetPassword,
 				OTP: formData.oneTimePassword,
 			};
-
-			//get token
 			props
-				.tenantActionOKR({
-					origin: origin,
-					emaiId: false,
+				.createPassword(request)
+				.then((result) => {
+					if (result.status === 200) {
+						setLoader(false);
+						enqueueSnackbar(result.data.messageList.message, { variant: 'success', autoHideDuration: 5000 });
+						removeLocalStorageItem('isResetLink');
+						window.location.href = window.location.href = host + '/custom-login';
+					}
 				})
-				.then((resp) => {
-					setLocalStorageItem('idpId', resp.data.entity.idpId);
-					setLocalStorageItem('isSSO', resp.data.entity.isSSO);
-					setLocalStorageItem('subDomain', resp.data.entity.subDomain);
-					setLocalStorageItem('TenantId', resp.data.entity.tenant);
-					setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
-					setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
-					setLocalStorageItem('isAuthUserValidate', resp.data.entity.isAuthenticated);
-
-					props
-						.createPassword(request)
-						.then((result) => {
-							if (result.status === 200) {
-								setLoader(false);
-								enqueueSnackbar(result.data.messageList.message, { variant: 'success', autoHideDuration: 5000 });
-								removeLocalStorageItem('isResetLink');
-								window.location.href = window.location.href = host + '/custom-login';
-							}
-						})
-						.catch((e) => {
-							// console.log(e);
-						});
+				.catch((e) => {
+					// console.log(e);
 				});
 
 			// END ****************************
