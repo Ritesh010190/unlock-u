@@ -511,7 +511,7 @@
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
-		padding: 18px 30px;
+		padding: 18px 35px;
 		.contributor-avatar-section {
 			.MuiAvatar-root {
 				width: 40px;
@@ -725,17 +725,19 @@
 		background-color: $color-bg-form;
 		@include border-radius(0px 0px 6px 6px);
 		@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
-
+		max-height: 278px;
+		overflow-y: overlay;
+		@include custom-scrollbar;
 		.popup-progress-box {
 			@include flex;
 			@include align-items(end);
 			> .MuiTypography-h6 {
-				width: 42px;
+				width: 36px;
 				color: $color-threshold;
 				margin-left: 10px;
 			}
 			.popup-progress-track {
-				width: calc(100% - 42px);
+				width: calc(100% - 46px);
 				button {
 					padding: 0;
 					border: none;
@@ -797,6 +799,7 @@
 					@include flex;
 					@include justify-content(space-between);
 					//margin-bottom: 5px;
+					padding: 0 5px;
 					.MuiTypography-h6 {
 						@include flex;
 						@include align-items(center);
@@ -813,17 +816,19 @@
 			}
 		}
 		.progress-input-area {
-			//margin-bottom: 1.5em;
-			//margin-bottom: 15px;
+			position: relative;
 			@include flex;
 			.progress-link-icon {
 				width: 26px;
 				height: 10px;
 				background: url(../../../images/progress-value-connector-contri.svg) 0 0 no-repeat;
+				position: absolute;
+				right: 22px;
+				top: 0;
 			}
 			.progress-input-box {
-				margin-top: 10px;
-				width: calc(100% - 71px);
+				margin-top: 8px;
+				width: calc(100% - 62px);
 				margin-right: 10px;
 				text-align: right;
 				.textfield-action-btn {
@@ -849,10 +854,11 @@
 			}
 			.popup-progress-value-bottom {
 				margin-top: 0px;
-				width: calc(100% - 55px);
-				margin-right: 5px;
+				width: calc(100% - 46px);
+				margin-right: 0px;
 				display: flex;
 				justify-content: flex-end;
+				padding: 0 5px;
 				.MuiTypography-h6 {
 					@include flex;
 					@include align-items(center);
@@ -879,12 +885,34 @@
 				.progress-contributor-left {
 					@include flex;
 					width: calc(100% - 67px);
-					padding: 10px 0px 10px 20px;
+					padding: 18px 0px 20px 20px;
 					.progress-contributor-info {
 						width: 42%;
 						.user-info {
+							padding-top: 6px;
 							@include align-items(center);
 							.user-img {
+								position: relative;
+								padding-left: 16px;
+								.arrow-icon {
+									position: absolute;
+									left: 0px;
+									top: 50%;
+									margin-top: -5px;
+									height: 10px;
+									width: 10px;
+									svg {
+										width: 8px;
+										height: 8px;
+										display: block;
+										path {
+											fill: #677383;
+										}
+									}
+									&.assign-arrow-icon {
+										@include transform(rotate(190deg));
+									}
+								}
 								.MuiAvatar-root {
 									margin-top: 0px;
 								}
@@ -892,7 +920,7 @@
 							.user-info-details {
 								@include flex;
 								@include align-items(center);
-								width: calc(100% - 40px);
+								width: calc(100% - 56px);
 								.user-name {
 									white-space: nowrap;
 									text-overflow: ellipsis;
@@ -905,12 +933,13 @@
 									color: $color-secondary1;
 									font-size: $font-size-subtitle2;
 									font-weight: $font-weight-bold;
-									line-height: $line-height3;
+									line-height: $line-height5;
 									text-transform: uppercase;
 									width: 54px;
 									text-align: center;
 									@include border-radius(23px);
-									margin-left: 10px;
+									margin-left: 8px;
+									margin-right: 8px;
 								}
 							}
 						}
@@ -925,8 +954,8 @@
 						}
 					}
 					.progress-kebab-icon {
-						width: 24px;
-						padding: 0 15px;
+						width: 42px;
+						padding: 0 9px;
 						.more-btn {
 							width: 24px;
 							height: 24px;
@@ -947,31 +976,43 @@
 				.progress-contributor-right {
 					min-width: 67px;
 					max-width: 100px;
-					padding: 10px 5px;
+					padding: 18px 5px 20px;
 					background-color: rgba($color-secondary2, 1);
 					text-align: center;
 					.MuiTypography-h5 {
 						color: $color-secondary1;
+						padding-top: 11px;
 					}
 				}
 				&.progress-parent-row {
 					.progress-input-area {
+						position: relative;
 						.progress-link-icon {
-							width: 71px;
+							width: 62px;
 							height: 26px;
 							background: url(../../../images/progress-value-connector-parent.svg) 0 0 no-repeat;
+							position: static;
 						}
 					}
 				}
 				&.contributor-list-info {
 					.progress-contributor-left {
-						@include flex;
 						@include align-items(center);
+						padding-top: 11px;
+						padding-bottom: 11px;
+						.user-info {
+							padding-top: 0px;
+						}
 					}
 					.progress-contributor-right {
 						@include flex;
 						@include align-items(center);
 						@include justify-content(center);
+						padding-top: 11px;
+						padding-bottom: 11px;
+						h5 {
+							padding-top: 0px;
+						}
 					}
 					.popup-progress-box {
 						.popup-progress-track {
