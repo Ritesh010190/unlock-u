@@ -942,6 +942,10 @@
 							figure {
 								display: inline-block;
 							}
+							ul,
+							ol {
+								list-style-position: inside;
+							}
 						}
 						// .post-with-badge {
 						// 	margin-right: 12px;
