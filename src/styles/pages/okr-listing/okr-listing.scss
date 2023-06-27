@@ -586,6 +586,13 @@
 		padding: 0 5px;
 		h6 {
 			@include transition-default;
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					fill: $color-secondary1;
+				}
+			}
 		}
 	}
 	.progress-slider {
@@ -707,6 +714,7 @@
 	}
 }
 
+/**popper progress bar css start here**/
 .popper-okr-progress-bar {
 	z-index: 9;
 	//	transform: none !important;
@@ -719,6 +727,272 @@
 		background-color: $color-bg-form;
 		@include border-radius(0px 0px 6px 6px);
 		@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
-		padding: 40px;
+
+		.popup-progress-box {
+			@include flex;
+			@include align-items(end);
+			> .MuiTypography-h6 {
+				width: 42px;
+				color: $color-threshold;
+				margin-left: 10px;
+			}
+			.popup-progress-track {
+				width: calc(100% - 42px);
+				button {
+					padding: 0;
+					border: none;
+					background: transparent;
+					width: 100%;
+					text-align: left;
+				}
+				.MuiSlider-root {
+					padding: 0;
+					height: 6px;
+					display: block;
+					margin: 0.25em 0;
+					.MuiSlider-rail {
+						height: 6px;
+						opacity: 1;
+						background: $color-not-started;
+						@include border-radius(6px);
+					}
+					.MuiSlider-track {
+						height: 6px;
+						@include border-radius(6px);
+						//background: $color-text-info; // commented for color coding slider
+					}
+					.Mui-disabled {
+						display: none;
+					}
+					.MuiSlider-thumb {
+						width: 32px;
+						height: 23px;
+						margin-left: -16px;
+						margin-top: -12px;
+						top: 50%;
+						border: 4px solid $color-white;
+						@include box-shadow(0px 0px 10px rgba($color-primary2, 0.2));
+						@include border-radius(20px);
+						background-color: $color-primary1;
+						background-image: url(../../../images/drag-bubble.svg);
+						background-repeat: no-repeat;
+						background-position: center;
+					}
+					&.show-blue-slider {
+						.MuiSlider-track {
+							background-color: $color-primary1;
+						}
+					}
+				}
+
+				.MuiSlider-mark {
+					height: 6px;
+					top: 4px;
+					width: 1px;
+					background-color: rgba($color-input-field, 0.5);
+					&.MuiSlider-markActive {
+						background-color: rgba($color-input-field, 0.5);
+						opacity: 1;
+					}
+				}
+				.popup-progress-value {
+					@include flex;
+					@include justify-content(space-between);
+					//margin-bottom: 5px;
+					.MuiTypography-h6 {
+						@include flex;
+						@include align-items(center);
+					}
+					svg {
+						width: 10px;
+						height: 10px;
+						path {
+							fill: $color-secondary1;
+							stroke: $color-secondary1;
+						}
+					}
+				}
+			}
+		}
+		.progress-input-area {
+			//margin-bottom: 1.5em;
+			//margin-bottom: 15px;
+			@include flex;
+			.progress-link-icon {
+				width: 26px;
+				height: 10px;
+				background: url(../../../images/progress-value-connector-contri.svg) 0 0 no-repeat;
+			}
+			.progress-input-box {
+				margin-top: 10px;
+				width: calc(100% - 71px);
+				margin-right: 10px;
+				text-align: right;
+				.textfield-action-btn {
+					@include justify-content(flex-end);
+				}
+				.MuiFormControl-root {
+					width: 100%;
+					max-width: 400px;
+				}
+				.MuiInputBase-root {
+					background: $color-white;
+					.MuiTypography-body1 {
+						font-size: $font-size-h5;
+					}
+				}
+				.MuiInputAdornment-root {
+					margin-right: 4px;
+					svg {
+						width: 12px;
+						height: 12px;
+					}
+				}
+			}
+			.popup-progress-value-bottom {
+				margin-top: 0px;
+				width: calc(100% - 55px);
+				margin-right: 5px;
+				display: flex;
+				justify-content: flex-end;
+				.MuiTypography-h6 {
+					@include flex;
+					@include align-items(center);
+				}
+				svg {
+					width: 10px;
+					height: 10px;
+					path {
+						fill: $color-secondary1;
+						stroke: $color-secondary1;
+					}
+				}
+			}
+		}
+
+		.progress-contributor-list {
+			.progress-contributor-row {
+				@include flex;
+				&:hover {
+					.progress-contributor-left {
+						background: $color-bg-teamstag;
+					}
+				}
+				.progress-contributor-left {
+					@include flex;
+					width: calc(100% - 67px);
+					padding: 10px 0px 10px 20px;
+					.progress-contributor-info {
+						width: 42%;
+						.user-info {
+							@include align-items(center);
+							.user-img {
+								.MuiAvatar-root {
+									margin-top: 0px;
+								}
+							}
+							.user-info-details {
+								@include flex;
+								@include align-items(center);
+								width: calc(100% - 40px);
+								.user-name {
+									white-space: nowrap;
+									text-overflow: ellipsis;
+									max-width: 100%;
+									overflow: hidden;
+								}
+								.parent-chip {
+									padding: 0 7px;
+									background: $color-secondary2;
+									color: $color-secondary1;
+									font-size: $font-size-subtitle2;
+									font-weight: $font-weight-bold;
+									line-height: $line-height3;
+									text-transform: uppercase;
+									width: 54px;
+									text-align: center;
+									@include border-radius(23px);
+									margin-left: 10px;
+								}
+							}
+						}
+					}
+					.progress-contributor-progress {
+						width: 58%;
+						padding: 0 0 0 15px;
+						@include flex;
+						@include align-items(center);
+						.progress-contributor-progress-inner {
+							width: calc(100% - 42px);
+						}
+					}
+					.progress-kebab-icon {
+						width: 24px;
+						padding: 0 15px;
+						.more-btn {
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								background-color: $color-secondary2;
+							}
+						}
+					}
+				}
+				.progress-contributor-right {
+					min-width: 67px;
+					max-width: 100px;
+					padding: 10px 5px;
+					background-color: rgba($color-secondary2, 1);
+					text-align: center;
+					.MuiTypography-h5 {
+						color: $color-secondary1;
+					}
+				}
+				&.progress-parent-row {
+					.progress-input-area {
+						.progress-link-icon {
+							width: 71px;
+							height: 26px;
+							background: url(../../../images/progress-value-connector-parent.svg) 0 0 no-repeat;
+						}
+					}
+				}
+				&.contributor-list-info {
+					.progress-contributor-left {
+						@include flex;
+						@include align-items(center);
+					}
+					.progress-contributor-right {
+						@include flex;
+						@include align-items(center);
+						@include justify-content(center);
+					}
+					.popup-progress-box {
+						.popup-progress-track {
+							.MuiSlider-root {
+								height: 3px;
+								.MuiSlider-thumb {
+									display: none;
+								}
+								.MuiSlider-rail {
+									height: 3px;
+								}
+								.MuiSlider-track {
+									height: 3px;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }

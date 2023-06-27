@@ -10,6 +10,7 @@ import { getDueDaysText, getMonthDate, getMonthDateYear } from '../../config/uti
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 import { Enums } from '../../config/enums';
 import { KrConfidencePopper } from './KrConfidencePopper';
+import { OKRListProgressBar } from './OKRListProgressBar';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -203,7 +204,9 @@ const AddNewKr: React.FC<any> = (props: any) => {
 										</Box>
 									</ListItem>
 									{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
-										<ListItem className='okr-col2 '>contributors progress</ListItem>
+										<ListItem className='okr-col2 '>
+											<OKRListProgressBar {...props} />
+										</ListItem>
 									) : (
 										''
 									)}
