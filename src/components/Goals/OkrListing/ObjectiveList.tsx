@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip, Badge, Avatar, Slider } from '@material-ui/core';
 import {
 	DragIndicator,
 	InfoIcon,
@@ -1400,55 +1400,83 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2'>
-								<UserAvatarGroup
-									{...props}
-									contributorDetails={
-										okr.contributors && okr.contributors.length
-											? okr.contributors.filter(
-													(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-											  )
-											: // .slice(1, okr.contributors.length)
-											  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-											  []
-									}
-									okr={okr}
-									addButtonClassName='add-btn grey-out-section'
-									avatarClassName=''
-									isButtonVisible={false}
-									max={3}
-									loginUserAvatar={
-										okr.contributors && okr.contributors.length
-											? okr.contributors.find((items: any) => items.isSource)
-												? okr.contributors.find((items: any) => items.isSource)
-												: okr
-											: okr
-									}
-									currentUser={currentUser}
-									contributorDetailsType={true}
-									isOnHoverVisible={true}
-									viewType='okrList'
-									//handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
-									virtualAlignmentList={virtualAlignmentList}
-									virtualAlignmentListPopUp={virtualAlignmentListPopUp}
-									getVirtuals={getVirtuals}
-									fullEmailId={true}
-								/>
-								<OkrProgressBar
-									{...props}
-									parentOkr={[]}
-									okr={okr}
-									type={'okr'}
-									t={t}
-									showArchiveList={showArchiveList}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-									currentUser={currentUser}
-									okrMasterData={okrMasterData}
-									isScoreLocked={listOkrResult.isScoreLocked}
-									enqueueSnackbar={enqueueSnackbar}
-									isAnyDrawerOpened={props.isAnyDrawerOpened}
-									appDrawerInfo={props.appDrawerInfo}
-								/>
+								<Box className='okr-list-progressbar'>
+									<Box className='okr-list-progressbar-inner'>
+										<Box className='okr-list-progress-head'>
+											<Box className='contributor-avatar-section'>
+												<Badge color='primary' badgeContent={<Typography component='span'>+5</Typography>}>
+													<Avatar>SG</Avatar>
+												</Badge>
+												{/* <UserAvatarGroup
+													{...props}
+													contributorDetails={
+														okr.contributors && okr.contributors.length
+															? okr.contributors.filter(
+																	(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+															  )
+															: // .slice(1, okr.contributors.length)
+															  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+															  []
+													}
+													okr={okr}
+													addButtonClassName='add-btn grey-out-section'
+													avatarClassName=''
+													isButtonVisible={false}
+													max={3}
+													loginUserAvatar={
+														okr.contributors && okr.contributors.length
+															? okr.contributors.find((items: any) => items.isSource)
+																? okr.contributors.find((items: any) => items.isSource)
+																: okr
+															: okr
+													}
+													currentUser={currentUser}
+													contributorDetailsType={true}
+													isOnHoverVisible={true}
+													viewType='okrList'
+													//handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
+													virtualAlignmentList={virtualAlignmentList}
+													virtualAlignmentListPopUp={virtualAlignmentListPopUp}
+													getVirtuals={getVirtuals}
+													fullEmailId={true}
+												/> */}
+											</Box>
+											<Box className='progress-bar-section'>
+												<Box className='progress-slider'>
+													<Slider
+														aria-label={'MyGoalProgressSlider'}
+														//style={{ color }}
+														value={0}
+														valueLabelDisplay='off'
+														marks={false}
+														step={10}
+													/>
+													<Box className='progress-info'>
+														<Typography variant='h2'>
+															0<sup>%</sup>
+														</Typography>
+													</Box>
+												</Box>
+												{/* <OkrProgressBar
+													{...props}
+													parentOkr={[]}
+													okr={okr}
+													type={'okr'}
+													t={t}
+													showArchiveList={showArchiveList}
+													updateProgress={updateProgress}
+													showEditLoader={showEditLoader}
+													currentUser={currentUser}
+													okrMasterData={okrMasterData}
+													isScoreLocked={listOkrResult.isScoreLocked}
+													enqueueSnackbar={enqueueSnackbar}
+													isAnyDrawerOpened={props.isAnyDrawerOpened}
+													appDrawerInfo={props.appDrawerInfo}
+												/> */}
+											</Box>
+										</Box>
+									</Box>
+								</Box>
 							</ListItem>
 						</List>
 					</Box>
