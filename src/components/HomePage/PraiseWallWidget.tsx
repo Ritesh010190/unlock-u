@@ -378,13 +378,13 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														<Typography variant='h6'>{recognizeData.attachmentName}</Typography>{' '}
 													</Box>
 												)}
-												<Typography variant='h5' className='font-weight-normal'>
+												<Box className='praised-content'>
 													<Typography
 														variant='h5'
 														className='font-weight-normal'
 														dangerouslySetInnerHTML={{ __html: recognizeData.message }}
 													></Typography>
-												</Typography>
+												</Box>
 											</Box>
 											<Box className='recog-post-footer'>
 												<Box className='recog-post-actions-left'>

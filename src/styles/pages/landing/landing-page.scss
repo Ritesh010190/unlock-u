@@ -922,15 +922,31 @@
 						}
 					}
 					.recog-post-content {
-						@include flex;
-						@include align-items(flex-start);
+						// @include flex;
+						// @include align-items(flex-start);
 						padding-bottom: 25px;
+						&:after {
+							content: '';
+							display: table;
+							clear: both;
+						}
 						.recognize-badge-box {
-							padding: 8px 5px;
+							padding: 8px 5px 5px;
 							width: 80px;
 							min-width: 80px;
 							max-width: 80px;
-							min-height: 90px;
+							min-height: 87px;
+							float: left;
+						}
+						.praised-content {
+							figure {
+								display: inline-block;
+							}
+							ul,
+							ol {
+								list-style-position: inside;
+								margin: 0;
+							}
 						}
 						// .post-with-badge {
 						// 	margin-right: 12px;

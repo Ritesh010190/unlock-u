@@ -2,7 +2,7 @@
 
 .my-obj-listing {
 	ul {
-		padding: 0 0 0 2.5625em;
+		padding: 0 0 0 40px;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(initial);
@@ -142,13 +142,13 @@
 			z-index: 9;
 		}
 		.okr-listing-wrapper-inner {
-			padding: 0.3125em;
+			padding: 0;
 			position: relative;
 			@include transition-default;
 			background-color: $color-white;
-			@include border-radius(0.375em);
+			@include border-radius(6px);
 			@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
-			border: 2px solid transparent;
+			border: 1.4px solid $color-border-tile;
 			cursor: pointer;
 			&:hover,
 			&.active-okr-list {
@@ -158,6 +158,7 @@
 				min-width: auto;
 			}
 			.okr-head {
+				padding-bottom: 20px;
 				position: relative;
 				> svg {
 					position: absolute;
@@ -199,8 +200,9 @@
 			}
 			.okr-keys-listing {
 				.MuiCollapse-wrapperInner {
-					padding-left: 2.5625em;
-					padding-top: 4px;
+					padding-left: 40px;
+					//padding-top: 4px;
+					padding-bottom: 20px;
 					.my-obj-listing-inner {
 						padding: 0px;
 						box-shadow: none;
@@ -345,7 +347,7 @@
 			@include flex;
 			@include justify-content(flex-end);
 			@include align-items(center);
-			padding: 0 2.5625em 0.5em;
+			padding: 0 40px;
 			p {
 				margin-right: 1em;
 				font-size: $font-size-h5;
