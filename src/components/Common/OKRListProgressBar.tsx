@@ -160,6 +160,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 								enqueueSnackbar={enqueueSnackbar}
 								isAnyDrawerOpened={props.isAnyDrawerOpened}
 								appDrawerInfo={props.appDrawerInfo}
+								drawerOpen={openProgressDetail}
 							/>
 						</Box>
 						{/* <Box className='kr-progress-bottom'>
