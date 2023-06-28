@@ -143,7 +143,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 								<Typography variant='h6'>$ 5M</Typography>
 							)}
 						</Box> */}
-						<Box className='list-pop-progress'>
+						<Box className='progress-slider'>
 							<OkrProgressBar
 								{...props}
 								parentOkr={okr}
