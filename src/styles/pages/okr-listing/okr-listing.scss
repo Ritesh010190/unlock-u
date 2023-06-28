@@ -507,7 +507,7 @@
 				}
 			}
 			.kr-progress-bottom {
-				@include justify-content(flex-end);
+				//@include justify-content(flex-end);
 			}
 		}
 	}
@@ -579,22 +579,29 @@
 .progress-bar-section {
 	width: calc(100% - 125px);
 	position: relative;
-
-	.kr-progress-top,
+	.progress-timestamp-info {
+		margin-left: 10px !important;
+		margin-right: 0px !important;
+		@include justify-content(flex-start!important);
+	}
+	.obj-progress {
+		max-width: 100% !important;
+	}
+	.kr-settings-value {
+		padding: 0 5px;
+	}
 	.kr-progress-bottom {
 		@include flex;
-		@include justify-content(space-between);
+		@include justify-content(flex-end);
 		@include align-items(center);
 		max-width: calc(100% - 53px);
 		padding: 0 5px;
-		h6 {
+		.MuiTypography-h6 {
 			@include transition-default;
-			svg {
-				width: 10px;
-				height: 10px;
-				path {
-					fill: $color-secondary1;
-				}
+			margin-left: 0px !important;
+
+			&:first-child {
+				flex: 1;
 			}
 		}
 	}
