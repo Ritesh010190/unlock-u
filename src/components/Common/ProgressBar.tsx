@@ -15,12 +15,7 @@ export const ProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			<Box className={`kr-progress`}>
 				<Box className='kr-progress-slider'>
-					<Box className='progress-timestamp-info'>
-						<Typography variant='h5'>
-							{score || 0}
-							<sup>%</sup>
-						</Typography>
-					</Box>
+					
 					<Slider
 						aria-label={''}
 						style={{ color }}
@@ -30,6 +25,12 @@ export const ProgressBar: React.FC<any> = (props) => {
 						step={10}
 						disabled
 					/>
+					<Box className='progress-timestamp-info'>
+						<Typography variant='h5'>
+							{score || 0}
+							<sup>%</sup>
+						</Typography>
+					</Box>
 				</Box>
 			</Box>
 		</Fragment>
