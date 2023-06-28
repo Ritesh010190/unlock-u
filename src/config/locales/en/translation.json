@@ -1615,5 +1615,5 @@
 	"noOtherUserTaskText": "{{userName}} has not written any task so far",
 	"noOtherUserTaskSubHeadText":"Tasks will appear here, once added.",
 	"noTasksCreated":"No Tasks Created Yet.",
-	"givenByYou":"Given by You"
+	"givenByYou":"Assigned"
 }

@@ -727,7 +727,7 @@
 		background-color: $color-bg-form;
 		@include border-radius(0px 0px 6px 6px);
 		@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
-		max-height: 278px;
+		max-height: 290px;
 		overflow-y: overlay;
 		@include custom-scrollbar;
 		.popup-progress-box {
@@ -877,6 +877,7 @@
 		}
 
 		.progress-contributor-list {
+			cursor: default;
 			.progress-contributor-row {
 				@include flex;
 				&:hover {
@@ -890,6 +891,9 @@
 					padding: 18px 0px 20px 20px;
 					.progress-contributor-info {
 						width: 42%;
+						@media screen and (min-width: 1600px) {
+							width: 32%;
+						}
 						.user-info {
 							padding-top: 6px;
 							@include align-items(center);
@@ -908,7 +912,7 @@
 										height: 8px;
 										display: block;
 										path {
-											fill: #677383;
+											fill: $color-secondary1;
 										}
 									}
 									&.assign-arrow-icon {
@@ -943,6 +947,28 @@
 									margin-left: 8px;
 									margin-right: 8px;
 								}
+								.kr-clap-icon {
+									margin-left: 10px;
+									@include flex;
+									button {
+										padding: 0px !important;
+										background: none !important;
+										svg {
+											width: 14px;
+											height: 14px;
+											path {
+												fill: $color-primary1;
+											}
+										}
+										object {
+											width: 26px;
+											height: 26px;
+										}
+										.MuiTouchRipple-root {
+											display: none;
+										}
+									}
+								}
 							}
 						}
 					}
@@ -951,6 +977,9 @@
 						padding: 0 0 0 15px;
 						@include flex;
 						@include align-items(center);
+						@media screen and (min-width: 1600px) {
+							width: 78%;
+						}
 						.progress-contributor-progress-inner {
 							width: calc(100% - 42px);
 						}
@@ -970,7 +999,7 @@
 								}
 							}
 							&:hover {
-								background-color: $color-secondary2;
+								//background-color: $color-secondary2;
 							}
 						}
 					}
@@ -995,6 +1024,10 @@
 							background: url(../../../images/progress-value-connector-parent.svg) 0 0 no-repeat;
 							position: static;
 						}
+					}
+					.kr-clap-icon {
+						margin-right: 8px !important;
+						margin-left: 0 !important;
 					}
 				}
 				&.contributor-list-info {
@@ -1032,6 +1065,27 @@
 							}
 						}
 					}
+				}
+			}
+		}
+	}
+}
+
+/**progress-popper-menu css start here**/
+.progress-popper-menu {
+	margin-right: 0 !important;
+	.MuiPaper-elevation1 {
+		ul {
+			li {
+				padding: 12px 20px !important;
+				cursor: pointer;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+				.MuiTypography-body1 {
+					font-size: $font-size-h5;
+					line-height: $line-height4;
 				}
 			}
 		}
