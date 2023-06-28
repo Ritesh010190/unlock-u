@@ -266,7 +266,13 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({
@@ -281,7 +287,13 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -290,7 +302,14 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, sortingText, order });
@@ -561,8 +580,10 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
 			pageIndex: 1,
 			isMyTask: true,
 			finder: searchText && searchText?.trim() !== '' ? [searchText] : [],
@@ -633,6 +654,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						setIsLaunchFormEdited={setIsLaunchFormEdited}
 						taskGroupByList={taskGroupByList}
 						openGroupByTask={openGroupByTask}
+						setOpenGroupByTask={setOpenGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
 						searchTextArray={searchTextArray}
 						setSearchTextArray={setSearchTextArray}
