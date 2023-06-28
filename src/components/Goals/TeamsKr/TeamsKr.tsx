@@ -397,6 +397,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 							setSelectedParents={setSelectedParents}
 							selectedMetricDetail={selectedMetricDetail}
 							defaultIsGroupTargetValue={defaultIsGroupTargetValue}
+							targetValue={targetValue}
+							krStartValue={krStartValue}
 						/>
 					)}
 				</Box>

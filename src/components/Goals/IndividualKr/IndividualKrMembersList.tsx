@@ -11,6 +11,7 @@ import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -33,6 +34,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		krMsg,
 		updateGroupTargetValue,
 		defaultIsGroupTargetValue,
+		targetValue,
+		krStartValue = 0,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -190,12 +193,31 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		}
 		setSubModalProps(false);
 	};
+	const getCurrencyIconSpan = () => {
+		let icon: any = '';
+		if (props.selectedMetricDetail.selectedMetric.name === 'Percentage') {
+			icon = <PercentageIcon />;
+		} else if (props.selectedMetricDetail.selectedMetric.name === 'Numbers') {
+			icon = <NumbersIcon />;
+		} else {
+			icon = props.getCurrencyIcon(
+				props.selectedMetricDetail.selectedCurrencyDetail?.name
+					? props.selectedMetricDetail.selectedCurrencyDetail.name
+					: 'Dollar'
+			);
+		}
+		return <span className='currency-span'>{icon}</span>;
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('letsAssignContributor')}
+				headerPostFix={
+					targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan(), krStartValue: krStartValue }
+				}
 				children={
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-subpanel assign-contributor-panel-wrap'>

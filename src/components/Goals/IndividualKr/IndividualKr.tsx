@@ -303,6 +303,8 @@ export const IndividualKr: React.FC<any> = (props) => {
 							calloutsData={calloutsData}
 							krMsg={krMsg}
 							defaultIsGroupTargetValue={defaultIsGroupTargetValue}
+							targetValue={targetValue}
+							krStartValue={krStartValue}
 						/>
 					)}
 				</Box>
