@@ -20,6 +20,7 @@ import {
 	List,
 	ListItemText,
 	IconButton,
+	Chip,
 } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { AlignNewArrow, LeftArrow, RightArrowIcon } from '../../config/svg/ArrowSvg';
@@ -129,6 +130,20 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							<Paper>
 								<ClickAwayListener onClickAway={handleClose}>
 									<Box className='progress-contributor-list'>
+										<Box className='assign-align-user-info'>
+											<Chip
+												avatar={<Avatar src={''}>SG</Avatar>}
+												label={
+													<>
+														<Tooltip title={t('Smrita Gupta')} arrow>
+															<span>Smrita Gupta</span>
+														</Tooltip>
+													</>
+												}
+												className='chip-avatar'
+											/>
+											<Typography className='parent-chip'>{t('parentLabel')}</Typography>
+										</Box>
 										{/* parent row start */}
 										<Box className='progress-contributor-row progress-parent-row'>
 											<Box className='progress-contributor-left'>
@@ -443,7 +458,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										{/* contributor row end */}
-										
 									</Box>
 								</ClickAwayListener>
 							</Paper>
