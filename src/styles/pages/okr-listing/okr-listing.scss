@@ -152,12 +152,13 @@
 			cursor: pointer;
 			&:hover,
 			&.active-okr-list {
-				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
+				@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
 			}
 			.kebab-icon {
 				min-width: auto;
 			}
 			.okr-head {
+				padding-top: 5px;
 				padding-bottom: 20px;
 				position: relative;
 				> svg {
@@ -200,9 +201,7 @@
 			}
 			.okr-keys-listing {
 				.MuiCollapse-wrapperInner {
-					padding-left: 40px;
-					//padding-top: 4px;
-					padding-bottom: 20px;
+					padding: 0 10px 20px 40px;
 					.my-obj-listing-inner {
 						padding: 0px;
 						box-shadow: none;
@@ -273,18 +272,19 @@
 		&.kr-listing-content {
 			.okr-listing-wrapper-inner {
 				cursor: default;
-				padding: 2px;
+				// padding: 2px;
 				box-shadow: none;
+				border: 1.4px solid transparent;
 				.okr-col1-left {
 					padding-left: 30px;
 					padding-top: 12px;
 					padding-bottom: 12px;
 				}
 				ul {
-					background-color: $color-bg-tag;
+					background-color: $color-bg-teamstag;
 					@include border-radius(6px);
 					@include transition-default;
-					padding-left: 0px;
+					padding: 2px;
 					.okr-col2 {
 						padding-right: 0px;
 					}
@@ -312,7 +312,7 @@
 						}
 					}
 					&:hover {
-						@include box-shadow(0 10px 30px rgba($color-primary2, 0.2));
+						@include box-shadow(0 10px 15px rgba($color-primary2, 0.3));
 						.alignment-btn {
 							opacity: 1;
 						}
@@ -417,6 +417,9 @@
 			.okr-field-actions {
 				opacity: 0;
 				@include transition(all ease-in-out 0.6s);
+				button {
+					@include flex;
+				}
 			}
 			.btn-gray-chip {
 				box-shadow: none;
@@ -447,7 +450,7 @@
 				}
 			}
 			.set-timeline-area {
-				margin-right: 10px;
+				margin-right: 15px;
 			}
 		}
 		&.highlighted-okr {
