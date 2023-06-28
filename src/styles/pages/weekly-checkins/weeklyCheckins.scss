@@ -715,6 +715,40 @@
 				margin-bottom: 0px;
 				@include border-radius(6px 6px 0 0);
 			}
+			.checkins-task-area {
+				.create-task-block {
+					padding: 0px;
+					background: none;
+					border: 0px;
+					border-radius: 0px;
+					.textfield-wrap {
+						.MuiInputBase-root {
+							background: transparent;
+						}
+					}
+				}
+				.task-list-area {
+					.task-list-head {
+						@include align-items(center);
+						.task-list-head-left {
+							.is-complted-switch {
+								margin-left: 0;
+							}
+						}
+					}
+					.full-rectangular-card {
+						padding-left: 0;
+						padding-right: 0;
+						background: transparent;
+						border: 0px;
+					}
+					.task-list-panel {
+						&:after {
+							background-color: $color-border-tile;
+						}
+					}
+				}
+			}
 		}
 	}
 	.ques-ans-list-bottom {

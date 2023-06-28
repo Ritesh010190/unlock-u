@@ -594,7 +594,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Box className={`kr-task-drawer`} id={'kr-task-drawer'}>
+			<Box className={`checkins-task-area`} id={'checkins-task-area'}>
 				<div ref={ref}>
 					<CreateTask
 						callingFrom={'CheckInTask'}
