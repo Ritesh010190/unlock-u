@@ -168,7 +168,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
+			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? (
 				<Box className='links-col kr-linking'>
 					<TaskKrLinkPopper
 						{...props}
@@ -236,7 +236,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' ? (
+					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' && callingFrom !== 'CheckInTask' ? (
 						<Box className='links-col task-source'>
 							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>

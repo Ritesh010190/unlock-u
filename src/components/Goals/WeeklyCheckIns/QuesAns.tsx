@@ -14,6 +14,7 @@ import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
 // import { TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
+import { WeeklyTaskDetails } from './WeeklyTaskDetails';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -32,6 +33,15 @@ export const QuesAns: React.FC<any> = (props) => {
 		isDataSaving,
 		fetchCheckInTaskData,
 		getCheckInDatesFromTask,
+		// =================================
+		defaultTaskListRequest,
+		globalTaskRequest,
+		setGlobalTaskRequest,
+		defaultRecentUserList,
+		setDefaultRecentUserList,
+		getAllTask,
+		getRecentSearchesList,
+		krList,
 	} = props;
 	const { t } = useTranslation();
 	const ref = useRef<any>(null);
@@ -159,6 +169,7 @@ export const QuesAns: React.FC<any> = (props) => {
 			}
 		}
 	};
+
 	return (
 		<>
 			<div className='ques-ans-area' ref={ref}>
@@ -335,7 +346,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																/>
 															)}
 													</Box>
-													<WeeklyTasks
+													{/* <WeeklyTasks
 														linkedKr={linkedKr}
 														openKrList={openKrList}
 														setIsNewTaskEdited={setIsNewTaskEdited}
@@ -345,6 +356,25 @@ export const QuesAns: React.FC<any> = (props) => {
 														fetchCheckInTaskData={fetchCheckInTaskData}
 														getCheckInDatesFromTask={getCheckInDatesFromTask}
 														{...props}
+													/> */}
+													<WeeklyTaskDetails
+														linkedKr={linkedKr}
+														openKrList={openKrList}
+														setIsNewTaskEdited={setIsNewTaskEdited}
+														setIsTaskEdited={setIsTaskEdited}
+														handleKrListClickAway={handleKrListClickAway}
+														getCheckInDates={props.getCheckInDates}
+														fetchCheckInTaskData={fetchCheckInTaskData}
+														getCheckInDatesFromTask={getCheckInDatesFromTask}
+														{...props}
+														defaultTaskListRequest={defaultTaskListRequest}
+														globalTaskRequest={globalTaskRequest}
+														setGlobalTaskRequest={setGlobalTaskRequest}
+														defaultRecentUserList={defaultRecentUserList}
+														setDefaultRecentUserList={setDefaultRecentUserList}
+														getAllTask={getAllTask}
+														getRecentSearchesList={getRecentSearchesList}
+														krList={krList}
 													/>
 												</Box>
 											)}

@@ -17,6 +17,7 @@ import {
 	getCurrentUserDetails,
 	getUserDetails,
 	formatFeedbackDate,
+	formatOneOnOneRequestDate,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
@@ -33,6 +34,7 @@ import { TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
+import { getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -259,6 +261,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
+
+			getAllTaskForSelectedCheckIn(selectedUser.employeeId, selectedDate.startDate, selectedDate.endDate);
 			showLoader(false);
 		}
 	};
@@ -529,6 +533,97 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		} else {
 		}
 	};
+	// ********************************************************************
+	// ********************************************************************
+	const defaultTaskListRequest = {
+		isMyTask: true,
+		isCompleted: false,
+		pageSize: Enums.MAX_USER_SIZE,
+		pageIndex: Enums.ONE,
+		order: '',
+		sortingText: '',
+		finder: [],
+		taskFilter: {
+			dueDate: [],
+			taskType: [],
+			priority: [],
+		},
+		startDate: null,
+		endDate: null,
+		taskGroupById: Enums.ZERO,
+		taskGroupByType: Enums.ONE,
+		moduleId: Enums.TWO,
+		employeeId: Enums.ZERO,
+		moduleItemKeyId: Enums.ZERO,
+		krSourceId: Enums.ZERO,
+	};
+	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
+	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
+
+	// useEffect(() => {
+	// 	window.scrollTo(0, 0);
+	// 	// getAllTask(defaultTaskListRequest);
+	// 	// if (userDetail && userDetail?.employeeId) {
+	// 	// 	const data = `empId=${userDetail.employeeId}`;
+	// 	// 	dispatch(getKrListing(data));
+	// 	// }
+	// 	// getRecentSearchesList();
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
+
+	const getAllTaskForSelectedCheckIn = (empId: any, startDate: any, endDate: any) => {
+		try {
+			const data = {
+				...defaultTaskListRequest,
+				employeeId: empId || Enums.ZERO,
+				startDate: startDate ? formatOneOnOneRequestDate(startDate) : null,
+				endDate: endDate ? formatOneOnOneRequestDate(endDate) : null,
+			};
+			setGlobalTaskRequest(data);
+			getAllTask(data);
+			getRecentSearchesList();
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const getAllTask = (data: any) => {
+		let requestPayload = { ...data };
+		// requestPayload = {
+		// 	...requestPayload,
+		// 	employeeId: userDetail?.employeeId || Enums.ZERO,
+		// 	startDate: null,
+		// 	endDate: null,
+		// };
+		setGlobalTaskRequest(requestPayload);
+		dispatch(getAllGlobalTask(requestPayload, false));
+	};
+
+	const getRecentSearchesList = () => {
+		try {
+			const data = `goalKeyId=${Enums.ZERO}`;
+			getRecentAssigneeList(data);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const getRecentAssigneeList = async (requestParam: any) => {
+		try {
+			const response: any = await dispatch(getRecentAssignee(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				setDefaultRecentUserList(entityList && entityList.length ? entityList : []);
+			} else {
+				setDefaultRecentUserList([]);
+			}
+		} catch (error) {
+			console.error(error);
+			setDefaultRecentUserList([]);
+		}
+	};
+
+	// ********************************************************************
+	// ********************************************************************
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
@@ -655,6 +750,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									fetchCheckInTaskData={fetchCheckInTaskData}
 									getCheckInDatesFromTask={getCheckInDatesFromTask}
 									{...props}
+									defaultTaskListRequest={defaultTaskListRequest}
+									globalTaskRequest={globalTaskRequest}
+									setGlobalTaskRequest={setGlobalTaskRequest}
+									defaultRecentUserList={defaultRecentUserList}
+									setDefaultRecentUserList={setDefaultRecentUserList}
+									getAllTask={getAllTask}
+									getRecentSearchesList={getRecentSearchesList}
+									krList={krList}
+									setLoader={showLoader}
 								/>
 							) : (
 								<Box className='loading-center'>

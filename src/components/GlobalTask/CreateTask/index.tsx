@@ -62,7 +62,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
-			if (callingFrom === 'OneOnOneTask' && !formDetails?.taskDueDate) {
+			if ((callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask') && !formDetails?.taskDueDate) {
 				// enqueueSnackbar('Please select due date', {
 				// 	variant: 'error',
 				// 	autoHideDuration: 3000,
@@ -84,7 +84,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					goalTypeId:
 						callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
 					goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
-					taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
+					taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 					isCompleted: false,
 				};
 				// if (callingFrom === 'GlobalTask') {
@@ -121,7 +121,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 						const { entity } = response?.data || {};
 
-						if (callingFrom === 'KrTask') {
+						if (callingFrom === 'KrTask' || callingFrom === 'CheckInTask') {
 							setLoader(false);
 							resetTabDetails(false);
 							props.getAllTaskCallBack(globalTaskRequest || null);
