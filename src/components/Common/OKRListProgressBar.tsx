@@ -165,7 +165,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 						</Box>
 						{/* <Box className='kr-progress-bottom'>
 							{openProgressDetail ? <></> : <Typography variant='h6'>3 days ago</Typography>}
-							{openProgressDetail ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
+							{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
 						</Box> */}
 					</Box>
 					<Box className='progress-accordion-arrow'>
