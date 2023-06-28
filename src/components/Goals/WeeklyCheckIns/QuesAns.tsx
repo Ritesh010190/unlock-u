@@ -169,7 +169,24 @@ export const QuesAns: React.FC<any> = (props) => {
 			}
 		}
 	};
-
+	const checkIfHasEmptyData = () => {
+		let hasEmptyData = false;
+		if (checkInData && checkInData.length > 0) {
+			checkInData.map((item: any, index: number) => {
+				if (
+					item.checkInPointsId === 2 &&
+					(item.checkInDetails.trim() === '' ||
+						item.checkInDetails.trim() === '<p></p>' ||
+						item.checkInDetails.trim() === '<p><br></p>')
+				) {
+					hasEmptyData = true;
+				}
+			});
+		} else {
+			hasEmptyData = true;
+		}
+		return hasEmptyData;
+	};
 	return (
 		<>
 			<div className='ques-ans-area' ref={ref}>
@@ -467,7 +484,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									handleCheckInUpdate();
 								}}
 								className='btn-primary'
-								disabled={isDataSaving}
+								disabled={isDataSaving || checkIfHasEmptyData()}
 								text={t('submit')}
 								// disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
 								// text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
