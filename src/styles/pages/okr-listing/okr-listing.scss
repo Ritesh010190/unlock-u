@@ -1056,6 +1056,9 @@
 				&.progress-not-set {
 					.progress-contributor-left {
 						@include align-items(center);
+						.user-info {
+							padding-top: 0px;
+						}
 					}
 					.progress-contributor-right {
 						@include flex;
@@ -1152,6 +1155,41 @@
 			color: $color-tags;
 			margin: 0;
 			padding: 0px;
+		}
+	}
+}
+
+/**group progress block css start here**/
+.group-progress-block {
+	cursor: default;
+	.group-progress-top {
+		padding: 18px 20px 20px;
+		@include flex;
+		background: $color-secondary2;
+		.group-progress-left {
+			width: 30%;
+		}
+		.group-progress-right {
+			width: 70%;
+			padding-left: 15px;
+			padding-right: 20px;
+		}
+
+		.progress-input-area {
+			.progress-input-box {
+				.MuiFormControl-root {
+					max-width: 255px;
+				}
+			}
+			.progress-link-icon {
+				width: 62px;
+				height: 26px;
+				background: url(../../../images/progress-value-connector-parent.svg) 0 0 no-repeat;
+				position: static;
+			}
+		}
+		&:hover {
+			background: $color-bg-teamstag;
 		}
 	}
 }
