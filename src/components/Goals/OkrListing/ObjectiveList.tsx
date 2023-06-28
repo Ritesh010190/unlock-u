@@ -54,6 +54,7 @@ import Confetti from 'react-confetti';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiEditKr, updateAiEditKr } from '../../../action/OkrAi';
 import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
+import { UserAvatarGroupNew } from '../../Common/UserAvatarGroupNew';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1404,46 +1405,61 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<Box className='okr-list-progressbar-inner'>
 										<Box className='okr-list-progress-head'>
 											<Box className='contributor-avatar-section'>
-												<Badge color='primary' badgeContent={<Typography component='span'>+5</Typography>}>
-													<Avatar>SG</Avatar>
-												</Badge>
-												{/* <UserAvatarGroup
-													{...props}
-													contributorDetails={
-														okr.contributors && okr.contributors.length
-															? okr.contributors.filter(
-																	(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-															  )
-															: // .slice(1, okr.contributors.length)
-															  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-															  []
-													}
-													okr={okr}
-													addButtonClassName='add-btn grey-out-section'
-													avatarClassName=''
-													isButtonVisible={false}
-													max={3}
-													loginUserAvatar={
-														okr.contributors && okr.contributors.length
-															? okr.contributors.find((items: any) => items.isSource)
+												{
+													<UserAvatarGroupNew
+														{...props}
+														contributorDetails={
+															okr.contributors && okr.contributors.length
+																? okr.contributors.filter(
+																		(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+																  )
+																: // .slice(1, okr.contributors.length)
+																  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+																  []
+														}
+														okr={okr}
+														addButtonClassName='add-btn grey-out-section'
+														avatarClassName=''
+														isButtonVisible={false}
+														max={3}
+														loginUserAvatar={
+															okr.contributors && okr.contributors.length
 																? okr.contributors.find((items: any) => items.isSource)
+																	? okr.contributors.find((items: any) => items.isSource)
+																	: okr
 																: okr
-															: okr
-													}
-													currentUser={currentUser}
-													contributorDetailsType={true}
-													isOnHoverVisible={true}
-													viewType='okrList'
-													//handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
-													virtualAlignmentList={virtualAlignmentList}
-													virtualAlignmentListPopUp={virtualAlignmentListPopUp}
-													getVirtuals={getVirtuals}
-													fullEmailId={true}
-												/> */}
+														}
+														currentUser={currentUser}
+														contributorDetailsType={true}
+														isOnHoverVisible={true}
+														viewType='okrList'
+														//handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
+														virtualAlignmentList={virtualAlignmentList}
+														virtualAlignmentListPopUp={virtualAlignmentListPopUp}
+														getVirtuals={getVirtuals}
+														fullEmailId={true}
+													/>
+												}
 											</Box>
 											<Box className='progress-bar-section'>
 												<Box className='progress-slider'>
-													<Slider
+													<OkrProgressBar
+														{...props}
+														parentOkr={[]}
+														okr={okr}
+														type={'okr'}
+														t={t}
+														showArchiveList={showArchiveList}
+														updateProgress={updateProgress}
+														showEditLoader={showEditLoader}
+														currentUser={currentUser}
+														okrMasterData={okrMasterData}
+														isScoreLocked={listOkrResult.isScoreLocked}
+														enqueueSnackbar={enqueueSnackbar}
+														isAnyDrawerOpened={props.isAnyDrawerOpened}
+														appDrawerInfo={props.appDrawerInfo}
+													/>
+													{/*<Slider
 														aria-label={'MyGoalProgressSlider'}
 														//style={{ color }}
 														value={0}
@@ -1455,24 +1471,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<Typography variant='h2'>
 															0<sup>%</sup>
 														</Typography>
-													</Box>
+													</Box> */}
 												</Box>
-												{/* <OkrProgressBar
-													{...props}
-													parentOkr={[]}
-													okr={okr}
-													type={'okr'}
-													t={t}
-													showArchiveList={showArchiveList}
-													updateProgress={updateProgress}
-													showEditLoader={showEditLoader}
-													currentUser={currentUser}
-													okrMasterData={okrMasterData}
-													isScoreLocked={listOkrResult.isScoreLocked}
-													enqueueSnackbar={enqueueSnackbar}
-													isAnyDrawerOpened={props.isAnyDrawerOpened}
-													appDrawerInfo={props.appDrawerInfo}
-												/> */}
 											</Box>
 										</Box>
 									</Box>
@@ -1785,7 +1785,38 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
-												<OKRListProgressBar {...props} />
+												<OKRListProgressBar
+													{...props}
+													loginUserAvatar={
+														okr.contributors && okr.contributors.length
+															? okr.contributors.find((items: any) => items.isSource)
+																? okr.contributors.find((items: any) => items.isSource)
+																: okr
+															: okr
+													}
+													contributorDetails={
+														okr.contributors && okr.contributors.length
+															? okr.contributors.filter(
+																	(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+															  )
+															: []
+													}
+													parentOkr={okr}
+													kr={kr}
+													krObj={kr}
+													type={'kr'}
+													t={t}
+													updateProgress={updateProgress}
+													showEditLoader={showEditLoader}
+													currentUser={currentUser}
+													okrMasterData={okrMasterData}
+													teamsOkr={props.teamsOkr}
+													showArchiveList={showArchiveList}
+													isScoreLocked={listOkrResult.isScoreLocked}
+													enqueueSnackbar={enqueueSnackbar}
+													isAnyDrawerOpened={props.isAnyDrawerOpened}
+													appDrawerInfo={props.appDrawerInfo}
+												/>
 											</ListItem>
 										</List>
 									</Box>

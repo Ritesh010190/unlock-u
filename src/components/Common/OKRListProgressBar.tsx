@@ -30,9 +30,25 @@ import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import { CreateOKRIcon } from '../../config/svg/MyGoalSvg';
 import clapAnim from '../../images/clapAnim.svg';
 import { AnimatedIcon } from './AnimatedIcon';
+import { getUserName } from '../../config/utils';
+import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 
 export const OKRListProgressBar: React.FC<any> = (props) => {
-	//const { setOpenProgressDetail, openProgressDetail, setAnchorEl, anchorEl } = props;
+	const {
+		loginUserAvatar,
+		contributorDetails,
+		okr,
+		kr,
+		updateProgress,
+		showEditLoader,
+		currentUser,
+		okrMasterData,
+		showArchiveList,
+		listOkrResult,
+		enqueueSnackbar,
+		handlePraise,
+		krObj,
+	} = props;
 	const { t } = useTranslation();
 	const [openProgressDetail, setOpenProgressDetail] = useState(false);
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -65,12 +81,59 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			>
 				<Box className='okr-list-progress-head'>
 					<Box className='contributor-avatar-section'>
-						<Badge color='primary' badgeContent={<Typography component='span'>+5</Typography>}>
-							<Avatar>SG</Avatar>
-						</Badge>
+						{Boolean(loginUserAvatar) &&
+							loginUserAvatar &&
+							(loginUserAvatar.imagePath || loginUserAvatar.image ? (
+								<>
+									<Badge
+										color='primary'
+										badgeContent={
+											contributorDetails && contributorDetails.length > 0 ? (
+												<Typography component='span'>+{contributorDetails && contributorDetails.length}</Typography>
+											) : (
+												<></>
+											)
+										}
+									>
+										<Avatar
+											className='contributor-owner'
+											key={`user-icon-${loginUserAvatar.employeeId}`}
+											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+											src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
+										>
+											{getUserName({
+												firstName: loginUserAvatar.firstName || '',
+												lastName: loginUserAvatar.lastName || '',
+												fullName: loginUserAvatar.fullName || '',
+											})}
+										</Avatar>
+									</Badge>
+								</>
+							) : (
+								<>
+									<Badge
+										color='primary'
+										badgeContent={
+											contributorDetails && contributorDetails.length > 0 ? (
+												<Typography component='span'>+{contributorDetails && contributorDetails.length}</Typography>
+											) : (
+												<></>
+											)
+										}
+									>
+										<Avatar>
+											{getUserName({
+												firstName: loginUserAvatar.firstName || '',
+												lastName: loginUserAvatar.lastName || '',
+												fullName: loginUserAvatar.fullName || '',
+											})}
+										</Avatar>
+									</Badge>
+								</>
+							))}
 					</Box>
 					<Box className='progress-bar-section'>
-						<Box className='kr-progress-top'>
+						{/* <Box className='kr-progress-top'>
 							<Typography variant='h6'>$ 0</Typography>
 							{openProgressDetail ? (
 								<Typography variant='h6' className='full-format'>
@@ -79,26 +142,30 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							) : (
 								<Typography variant='h6'>$ 5M</Typography>
 							)}
-						</Box>
-						<Box className='progress-slider'>
-							<Slider
-								aria-label={'MyGoalProgressSlider'}
-								//style={{ color }}
-								value={0}
-								valueLabelDisplay='off'
-								marks={false}
-								step={10}
+						</Box> */}
+						<Box className='list-pop-progress'>
+							<OkrProgressBar
+								{...props}
+								parentOkr={okr}
+								okr={kr}
+								type={'kr'}
+								t={t}
+								updateProgress={updateProgress}
+								showEditLoader={showEditLoader}
+								currentUser={currentUser}
+								okrMasterData={okrMasterData}
+								teamsOkr={props.teamsOkr}
+								showArchiveList={showArchiveList}
+								isScoreLocked={listOkrResult.isScoreLocked}
+								enqueueSnackbar={enqueueSnackbar}
+								isAnyDrawerOpened={props.isAnyDrawerOpened}
+								appDrawerInfo={props.appDrawerInfo}
 							/>
-							<Box className='progress-info'>
-								<Typography variant='h2'>
-									0<sup>%</sup>
-								</Typography>
-							</Box>
 						</Box>
-						<Box className='kr-progress-bottom'>
+						{/* <Box className='kr-progress-bottom'>
 							{openProgressDetail ? <></> : <Typography variant='h6'>3 days ago</Typography>}
 							{openProgressDetail ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
-						</Box>
+						</Box> */}
 					</Box>
 					<Box className='progress-accordion-arrow'>
 						<OKRButton className='accordion-icon' icon={<LeftArrow />} />
@@ -258,205 +325,129 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 										</Box>
 										{/* parent row end */}
 										{/* contributor row start */}
-										<Box className='progress-contributor-row contributor-list-info'>
-											<Box className='progress-contributor-left'>
-												<Box className='progress-contributor-info'>
-													<Box className='user-info'>
-														<Box className='user-img'>
-															<Tooltip title={t('givenByYou')} arrow>
-																<Box className='arrow-icon assign-arrow-icon'>
-																	<AlignNewArrow />
+										{contributorDetails && contributorDetails.length > 0 ? (
+											contributorDetails.map(
+												(item: any) =>
+													item && (
+														<Box className='progress-contributor-row contributor-list-info'>
+															<Box className='progress-contributor-left'>
+																<Box className='progress-contributor-info'>
+																	<Box className='user-info'>
+																		<Box className='user-img'>
+																			<Tooltip title={t('givenByYou')} arrow>
+																				<Box className='arrow-icon assign-arrow-icon'>
+																					<AlignNewArrow />
+																				</Box>
+																			</Tooltip>
+																			{item.imagePath || item.image ? (
+																				<Avatar
+																					className='avatar-default'
+																					alt={`${item.firstName} ${item.lastName}`}
+																					src={item.imagePath || item.image}
+																				/>
+																			) : (
+																				<Avatar className='avatar-default'>
+																					{getUserName({
+																						firstName: item.firstName || '',
+																						lastName: item.lastName || '',
+																						fullName: item.fullName || '',
+																					})}
+																				</Avatar>
+																			)}
+																		</Box>
+																		<Box className='user-info-details'>
+																			<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																				<Typography variant='body1' className='user-name'>
+																					{item.firstName + ' ' + item.lastName}
+																				</Typography>
+																			</Tooltip>
+																			<Box className='kr-clap-icon'>
+																				<Tooltip
+																					arrow
+																					title={
+																						<>
+																							{t('sendPraiseTooltip')} <br /> {`User Name`}
+																						</>
+																					}
+																					onClick={() => handlePraise(kr, krObj)}
+																				>
+																					<IconButton>
+																						<ClapIcon />
+																					</IconButton>
+																				</Tooltip>
+																				{/* <Tooltip
+																		arrow
+																		title={
+																			<>
+																				{t('praiseSentTooltip')} <br /> {`User Name`}
+																			</>
+																		}
+																	>
+																		<IconButton>
+																			<AnimatedIcon
+																				className=''
+																				width='26'
+																				type='image/svg+xml'
+																				alt={t('clap')}
+																				imagePath={clapAnim}
+																			/>
+																		</IconButton>
+																	</Tooltip> */}
+																			</Box>
+																		</Box>
+																	</Box>
 																</Box>
-															</Tooltip>
-															<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-																SG
-															</Avatar>
-														</Box>
-														<Box className='user-info-details'>
-															<Tooltip title={'Smrita Gupta'} arrow>
-																<Typography variant='body1' className='user-name'>
-																	Smrita Gupta
-																</Typography>
-															</Tooltip>
-															<Box className='kr-clap-icon'>
-																<Tooltip
-																	arrow
-																	title={
-																		<>
-																			{t('sendPraiseTooltip')} <br /> {`User Name`}
-																		</>
-																	}
-																>
-																	<IconButton>
-																		<ClapIcon />
-																	</IconButton>
-																</Tooltip>
-																{/* <Tooltip
-																	arrow
-																	title={
-																		<>
-																			{t('praiseSentTooltip')} <br /> {`User Name`}
-																		</>
-																	}
-																>
-																	<IconButton>
-																		<AnimatedIcon
-																			className=''
-																			width='26'
-																			type='image/svg+xml'
-																			alt={t('clap')}
-																			imagePath={clapAnim}
-																		/>
-																	</IconButton>
-																</Tooltip> */}
-															</Box>
-														</Box>
-													</Box>
-												</Box>
-												<Box className='progress-contributor-progress'>
-													<Box className='progress-contributor-progress-inner'>
-														<Box className='popup-progress-box'>
-															<Box className='popup-progress-track'>
-																<Box className='popup-progress-value'>
-																	<Typography variant='h6'>$ 0</Typography>
-																	<Typography variant='h6'>$ 2,500,000</Typography>
-																</Box>
-																<Box className='popup-progress-rail'>
-																	<Slider
-																		aria-label={t('MyGoalProgressSlider')}
-																		//style={{ color }}
+																<Box className='progress-contributor-progress'>
+																	<Box className='progress-contributor-progress-inner'>
+																		<Box className='popup-progress-box'>
+																			<Box className='popup-progress-track'>
+																				<Box className='popup-progress-value'>
+																					<Typography variant='h6'>$ 0</Typography>
+																					<Typography variant='h6'>$ 2,500,000</Typography>
+																				</Box>
+																				<Box className='popup-progress-rail'>
+																					<Slider
+																						aria-label={t('MyGoalProgressSlider')}
+																						//style={{ color }}
 
-																		//value={progressValue}
-																		min={0}
-																		max={100}
-																		className={'show-blue-slider'}
-																	/>
+																						//value={progressValue}
+																						min={0}
+																						max={100}
+																						className={'show-blue-slider'}
+																					/>
+																				</Box>
+																			</Box>
+																			<Typography variant='h6'>{'67'}%</Typography>
+																		</Box>
+																		<Box className='progress-input-area'>
+																			<Box className='popup-progress-value-bottom'>
+																				<Typography variant='h6'>$ 2,500,000</Typography>
+																			</Box>
+																			<Box className='progress-link-icon'></Box>
+																		</Box>
+																	</Box>
+																	<Box className='progress-kebab-icon'>
+																		<OKRButton
+																			className={'more-btn'}
+																			title={t('moreActionsLevel')}
+																			icon={<KebabIcon />}
+																			handleClick={handleMenuClick}
+																			tooltipPlacement={'top'}
+																		/>
+																	</Box>
 																</Box>
 															</Box>
-															<Typography variant='h6'>{'67'}%</Typography>
-														</Box>
-														<Box className='progress-input-area'>
-															<Box className='popup-progress-value-bottom'>
-																<Typography variant='h6'>$ 2,500,000</Typography>
+															<Box className='progress-contributor-right'>
+																<Typography variant='h5'>30%</Typography>
 															</Box>
-															<Box className='progress-link-icon'></Box>
 														</Box>
-													</Box>
-													<Box className='progress-kebab-icon'>
-														<OKRButton
-															className={'more-btn'}
-															title={t('moreActionsLevel')}
-															icon={<KebabIcon />}
-															handleClick={handleMenuClick}
-															tooltipPlacement={'top'}
-														/>
-													</Box>
-												</Box>
-											</Box>
-											<Box className='progress-contributor-right'>
-												<Typography variant='h5'>30%</Typography>
-											</Box>
-										</Box>
+													)
+											)
+										) : (
+											<></>
+										)}
 										{/* contributor row end */}
 										{/* contributor row start */}
-										<Box className='progress-contributor-row contributor-list-info'>
-											<Box className='progress-contributor-left'>
-												<Box className='progress-contributor-info'>
-													<Box className='user-info'>
-														<Box className='user-img'>
-															<Tooltip title={t('givenByYou')} arrow>
-																<Box className='arrow-icon assign-arrow-icon'>
-																	<AlignNewArrow />
-																</Box>
-															</Tooltip>
-															<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-																SG
-															</Avatar>
-														</Box>
-														<Box className='user-info-details'>
-															<Tooltip title={'Smrita Gupta'} arrow>
-																<Typography variant='body1' className='user-name'>
-																	Smrita Gupta
-																</Typography>
-															</Tooltip>
-															<Box className='kr-clap-icon'>
-																<Tooltip
-																	arrow
-																	title={
-																		<>
-																			{t('sendPraiseTooltip')} <br /> {`User Name`}
-																		</>
-																	}
-																>
-																	<IconButton>
-																		<ClapIcon />
-																	</IconButton>
-																</Tooltip>
-																{/* <Tooltip
-																	arrow
-																	title={
-																		<>
-																			{t('praiseSentTooltip')} <br /> {`User Name`}
-																		</>
-																	}
-																>
-																	<IconButton>
-																		<AnimatedIcon
-																			className=''
-																			width='26'
-																			type='image/svg+xml'
-																			alt={t('clap')}
-																			imagePath={clapAnim}
-																		/>
-																	</IconButton>
-																</Tooltip> */}
-															</Box>
-														</Box>
-													</Box>
-												</Box>
-												<Box className='progress-contributor-progress'>
-													<Box className='progress-contributor-progress-inner'>
-														<Box className='popup-progress-box'>
-															<Box className='popup-progress-track'>
-																<Box className='popup-progress-value'>
-																	<Typography variant='h6'>$ 0</Typography>
-																	<Typography variant='h6'>$ 2,500,000</Typography>
-																</Box>
-																<Box className='popup-progress-rail'>
-																	<Slider
-																		aria-label={t('MyGoalProgressSlider')}
-																		//style={{ color }}
-
-																		//value={progressValue}
-																		min={0}
-																		max={100}
-																		className={'show-blue-slider'}
-																	/>
-																</Box>
-															</Box>
-															<Typography variant='h6'>{'67'}%</Typography>
-														</Box>
-														<Box className='progress-input-area'>
-															<Box className='popup-progress-value-bottom'>
-																<Typography variant='h6'>$ 2,500,000</Typography>
-															</Box>
-															<Box className='progress-link-icon'></Box>
-														</Box>
-													</Box>
-													<Box className='progress-kebab-icon'>
-														<OKRButton
-															className={'more-btn'}
-															title={t('moreActionsLevel')}
-															icon={<KebabIcon />}
-															handleClick={handleMenuClick}
-														/>
-													</Box>
-												</Box>
-											</Box>
-											<Box className='progress-contributor-right'>
-												<Typography variant='h5'>30%</Typography>
-											</Box>
-										</Box>
 										{/* contributor row end */}
 									</Box>
 								</ClickAwayListener>
