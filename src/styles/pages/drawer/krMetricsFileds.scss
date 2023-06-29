@@ -13,7 +13,7 @@
 	}
 	.matrics-field-seprator {
 		@include flex;
-		margin: 0 2em;
+		margin: 0 30px;
 		align-items: flex-end;
 		padding-bottom: 0px !important;
 		color: $color-primary2;
@@ -42,6 +42,23 @@
 				line-height: $line-height5;
 				svg {
 					margin-top: 0px;
+				}
+			}
+		}
+	}
+	&.kr-metrics-fileds {
+		@include flex-direction(column);
+		@include justify-content(center);
+		@include align-items(unset);
+		.group-target-value {
+			@include flex;
+			@include justify-content(space-between);
+			.short-des-text {
+				margin-top: 4px;
+				width: 50%;
+				font-style: normal;
+				&:last-child {
+					padding-left: 32px;
 				}
 			}
 		}
