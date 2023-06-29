@@ -240,7 +240,8 @@
 			@include border-radius(100px);
 			color: $color-primary2 !important;
 			text-transform: uppercase;
-			margin: 0 0px 0 5px;
+			margin: 0 0 0 5px;
+			padding: 0 5px;
 		}
 	}
 	.priority-chip {
