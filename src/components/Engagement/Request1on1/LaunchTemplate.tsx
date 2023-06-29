@@ -114,6 +114,9 @@ export const LaunchTemplate = (props: any) => {
 			setTaskListHeight(details);
 			//}, 100);
 		}
+		if (formDetails?.oneToOnePrivateNotes) {
+			setCollapsePrivate(true);
+		}
 	}, [formDetails]);
 
 	useEffect(() => {
