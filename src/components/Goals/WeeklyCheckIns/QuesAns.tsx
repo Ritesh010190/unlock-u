@@ -42,9 +42,13 @@ export const QuesAns: React.FC<any> = (props) => {
 		getAllTask,
 		getRecentSearchesList,
 		krList,
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		setIsCreateLinkPopupOpen,
+		myRef,
 	} = props;
 	const { t } = useTranslation();
-	const ref = useRef<any>(null);
+	// const ref = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [isNewTaskEdited, setIsNewTaskEdited] = useState<boolean>(false);
 	const [isTaskEdited, setIsTaskEdited] = useState<boolean>(false);
@@ -82,8 +86,8 @@ export const QuesAns: React.FC<any> = (props) => {
 	};
 	const handleClickOutside = (event: any) => {
 		if (
-			ref.current &&
-			!ref.current?.contains(event.target) &&
+			myRef.current &&
+			!myRef.current?.contains(event.target) &&
 			((isFormEdited && isDataChanged()) || isNewTaskEdited || isTaskEdited) &&
 			checkUnSavePopUpVisible(event)
 		) {
@@ -189,7 +193,7 @@ export const QuesAns: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<div className='ques-ans-area' ref={ref}>
+			<div className='ques-ans-area' ref={myRef}>
 				<Box className='ques-ans-head'>
 					{/* {showQuestionHeading() ? (
 						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
@@ -392,6 +396,9 @@ export const QuesAns: React.FC<any> = (props) => {
 														getAllTask={getAllTask}
 														getRecentSearchesList={getRecentSearchesList}
 														krList={krList}
+														isLaunchFormEdited={isLaunchFormEdited}
+														setIsLaunchFormEdited={setIsLaunchFormEdited}
+														setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 													/>
 												</Box>
 											)}

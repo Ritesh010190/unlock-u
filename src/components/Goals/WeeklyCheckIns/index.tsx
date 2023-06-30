@@ -1,5 +1,4 @@
-import * as React from 'react';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Avatar, Box, ClickAwayListener, Link, Tooltip, Typography } from '@material-ui/core';
@@ -18,6 +17,7 @@ import {
 	getUserDetails,
 	formatFeedbackDate,
 	formatOneOnOneRequestDate,
+	checkUnSavePopUpVisible,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
@@ -557,8 +557,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		moduleItemKeyId: Enums.ZERO,
 		krSourceId: Enums.ZERO,
 	};
+	const myRef = useRef<any>(null);
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
 	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
+	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 
 	// useEffect(() => {
 	// 	window.scrollTo(0, 0);
@@ -570,6 +574,60 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	// 	// getRecentSearchesList();
 	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	// }, []);
+
+	useEffect(() => {
+		document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
+
+	const handleCheckUnSaveData = (event: any) => {
+		// if (ref3?.current?.contains(event?.target)) {
+		// 	//
+		// } else {
+		if (
+			myRef.current &&
+			!myRef.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isLaunchFormEdited &&
+			!isCreateLinkPopupOpen
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+		// }
+	};
+	const handleTaskUnSaveCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				await setIsLaunchFormEdited(false);
+				const { target } = modalProps?.event || {};
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+				// resetTabDetails(false);
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 
 	const getAllTaskForSelectedCheckIn = (empId: any, startDate: any, endDate: any) => {
 		try {
@@ -759,6 +817,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									getRecentSearchesList={getRecentSearchesList}
 									krList={krList}
 									setLoader={showLoader}
+									isLaunchFormEdited={isLaunchFormEdited}
+									setIsLaunchFormEdited={setIsLaunchFormEdited}
+									setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+									myRef={myRef}
 								/>
 							) : (
 								<Box className='loading-center'>
@@ -815,6 +877,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleTaskUnSaveCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 			{modalOpen && (
 				<AlertDialog
 					isCancel={true}

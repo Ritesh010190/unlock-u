@@ -54,12 +54,14 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		getAllTask,
 		getRecentSearchesList,
 		krList,
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		setIsCreateLinkPopupOpen,
 	} = props;
 	// console.log('WeeklyTaskDetails ===> ', props);
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const ref = useRef<any>(null);
 	const userDetail: any = getUserDetails();
 	const currentUser = getCurrentUserDetails();
 	const minDateValue = new Date();
@@ -87,10 +89,10 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	};
 	const [formDetails, setFormDetails] = useState<any>(defaultFormDetails);
 	// const [loader, setLoader] = useState(false);
-	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
+	// const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 	// const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
-	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	// const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
 	const [toDoTaskCount, setToDoTaskCount] = useState<number>(0);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
@@ -595,7 +597,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className={`checkins-task-area`} id={'checkins-task-area'}>
-				<div ref={ref}>
+				<div>
 					<CreateTask
 						callingFrom={'CheckInTask'}
 						loader={loaderStatus}
@@ -621,6 +623,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				</div>
 				{allTaskList &&
 				allTaskList.length === Enums.ZERO &&
+				!completedTaskCount &&
 				checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>

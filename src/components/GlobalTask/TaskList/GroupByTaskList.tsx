@@ -81,6 +81,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								className='tasks-collapsible full-rectangular-card group-by-delegate'
 								key={`deligate_groupby_item_${indexVal}`}
 								id={`deligate_groupby_item_${indexVal}`}
+								onClick={(e) => handleCollapseTask(e, record.taskGroupById)}
 							>
 								<Box
 									className={`tasks-collapsible-body ${
@@ -94,7 +95,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>
@@ -199,6 +200,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								className='tasks-collapsible full-rectangular-card group-by-kr'
 								key={`priority_groupby_item_${indexVal}`}
 								id={`priority_groupby_item_${indexVal}`}
+								onClick={(e) => handleCollapseTask(e, record.taskGroupById)}
 							>
 								<Box
 									className={`tasks-collapsible-body ${
@@ -212,7 +214,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>
@@ -301,6 +303,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								className='tasks-collapsible full-rectangular-card group-by-source'
 								key={`source_groupby_item_${indexVal}`}
 								id={`source_groupby_item_${indexVal}`}
+								onClick={(e) => handleCollapseTask(e, record.taskGroupById)}
 							>
 								<Box
 									className={`tasks-collapsible-body ${
@@ -314,7 +317,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>
@@ -387,6 +390,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 								className='tasks-collapsible full-rectangular-card group-by-source'
 								key={`week_groupby_item_${indexVal}`}
 								id={`week_groupby_item_${indexVal}`}
+								onClick={(e) => handleCollapseTask(e, record.taskGroupById)}
 							>
 								<Box
 									className={`tasks-collapsible-body ${
@@ -400,7 +404,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>

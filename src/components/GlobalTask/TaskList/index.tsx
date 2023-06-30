@@ -432,6 +432,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					highlightRedirectedTask={highlightRedirectedTask}
 					callForOther={callForOther || false}
 					searchedInEmpId={searchedInEmpId}
+					completedTaskCount={completedTaskCount}
 				/>
 			) : (
 				<>
@@ -467,6 +468,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						highlightRedirectedTask={highlightRedirectedTask}
 						callForOther={callForOther || false}
 						searchedInEmpId={searchedInEmpId}
+						completedTaskCount={completedTaskCount}
 					/>
 				</>
 			)}
