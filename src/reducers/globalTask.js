@@ -11,6 +11,7 @@ const INITIAL_STATE = {
 	 * New Global Task States Start Here
 	 */
 	isRedirectedFromNotification: { isRedirected: false, taskName: '', taskId: 0, tabId: 0, isCompleted: false },
+	isCreateLinkPopupEnable: false,
 };
 
 export default function globalTaskReducer(state = INITIAL_STATE, action) {
@@ -73,6 +74,11 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 					tabId: 0,
 					isCompleted: false,
 				},
+			};
+		case actionTypes.GLOBAL_TASK_CREATE_LINK_UN_SAVE_CHECK:
+			return {
+				...state,
+				isCreateLinkPopupEnable: action?.payload || false,
 			};
 
 		default:

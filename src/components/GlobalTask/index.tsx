@@ -39,9 +39,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
 	const taskRedirected = getLocalStorageItem('taskRedirected') || false;
-	const { globalTaskListResponse, globalTaskListStatus, isRedirectedFromNotification } = useSelector(
-		(state: any) => state.globalTaskReducer
-	);
+	const { globalTaskListResponse, globalTaskListStatus, isRedirectedFromNotification, isCreateLinkPopupEnable } =
+		useSelector((state: any) => state.globalTaskReducer);
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
@@ -189,7 +188,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!isCreateLinkPopupOpen
+			!isCreateLinkPopupEnable
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
