@@ -1,5 +1,4 @@
-import * as React from 'react';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Avatar, Box, ClickAwayListener, Link, Tooltip, Typography } from '@material-ui/core';
@@ -17,6 +16,8 @@ import {
 	getCurrentUserDetails,
 	getUserDetails,
 	formatFeedbackDate,
+	formatOneOnOneRequestDate,
+	checkUnSavePopUpVisible,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
@@ -33,6 +34,7 @@ import { TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
+import { getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -259,6 +261,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
+
+			getAllTaskForSelectedCheckIn(selectedUser.employeeId, selectedDate.startDate, selectedDate.endDate);
 			showLoader(false);
 		}
 	};
@@ -529,6 +533,155 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		} else {
 		}
 	};
+	// ********************************************************************
+	// ********************************************************************
+	const defaultTaskListRequest = {
+		isMyTask: true,
+		isCompleted: false,
+		pageSize: Enums.MAX_USER_SIZE,
+		pageIndex: Enums.ONE,
+		order: '',
+		sortingText: '',
+		finder: [],
+		taskFilter: {
+			dueDate: [],
+			taskType: [],
+			priority: [],
+		},
+		startDate: null,
+		endDate: null,
+		taskGroupById: Enums.ZERO,
+		taskGroupByType: Enums.ONE,
+		moduleId: Enums.TWO,
+		employeeId: Enums.ZERO,
+		moduleItemKeyId: Enums.ZERO,
+		krSourceId: Enums.ZERO,
+	};
+	const myRef = useRef<any>(null);
+	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
+	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
+	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+
+	// useEffect(() => {
+	// 	window.scrollTo(0, 0);
+	// 	// getAllTask(defaultTaskListRequest);
+	// 	// if (userDetail && userDetail?.employeeId) {
+	// 	// 	const data = `empId=${userDetail.employeeId}`;
+	// 	// 	dispatch(getKrListing(data));
+	// 	// }
+	// 	// getRecentSearchesList();
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
+
+	useEffect(() => {
+		document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
+
+	const handleCheckUnSaveData = (event: any) => {
+		// if (ref3?.current?.contains(event?.target)) {
+		// 	//
+		// } else {
+		if (
+			myRef.current &&
+			!myRef.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isLaunchFormEdited &&
+			!isCreateLinkPopupOpen
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+		// }
+	};
+	const handleTaskUnSaveCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				await setIsLaunchFormEdited(false);
+				const { target } = modalProps?.event || {};
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+				// resetTabDetails(false);
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
+
+	const getAllTaskForSelectedCheckIn = (empId: any, startDate: any, endDate: any) => {
+		try {
+			const data = {
+				...defaultTaskListRequest,
+				employeeId: empId || Enums.ZERO,
+				startDate: startDate ? formatOneOnOneRequestDate(startDate) : null,
+				endDate: endDate ? formatOneOnOneRequestDate(endDate) : null,
+			};
+			setGlobalTaskRequest(data);
+			getAllTask(data);
+			getRecentSearchesList();
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const getAllTask = (data: any) => {
+		let requestPayload = { ...data };
+		// requestPayload = {
+		// 	...requestPayload,
+		// 	employeeId: userDetail?.employeeId || Enums.ZERO,
+		// 	startDate: null,
+		// 	endDate: null,
+		// };
+		setGlobalTaskRequest(requestPayload);
+		dispatch(getAllGlobalTask(requestPayload, false));
+	};
+
+	const getRecentSearchesList = () => {
+		try {
+			const data = `goalKeyId=${Enums.ZERO}`;
+			getRecentAssigneeList(data);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const getRecentAssigneeList = async (requestParam: any) => {
+		try {
+			const response: any = await dispatch(getRecentAssignee(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				setDefaultRecentUserList(entityList && entityList.length ? entityList : []);
+			} else {
+				setDefaultRecentUserList([]);
+			}
+		} catch (error) {
+			console.error(error);
+			setDefaultRecentUserList([]);
+		}
+	};
+
+	// ********************************************************************
+	// ********************************************************************
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
@@ -655,6 +808,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									fetchCheckInTaskData={fetchCheckInTaskData}
 									getCheckInDatesFromTask={getCheckInDatesFromTask}
 									{...props}
+									defaultTaskListRequest={defaultTaskListRequest}
+									globalTaskRequest={globalTaskRequest}
+									setGlobalTaskRequest={setGlobalTaskRequest}
+									defaultRecentUserList={defaultRecentUserList}
+									setDefaultRecentUserList={setDefaultRecentUserList}
+									getAllTask={getAllTask}
+									getRecentSearchesList={getRecentSearchesList}
+									krList={krList}
+									setLoader={showLoader}
+									isLaunchFormEdited={isLaunchFormEdited}
+									setIsLaunchFormEdited={setIsLaunchFormEdited}
+									setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+									myRef={myRef}
 								/>
 							) : (
 								<Box className='loading-center'>
@@ -711,6 +877,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleTaskUnSaveCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 			{modalOpen && (
 				<AlertDialog
 					isCancel={true}
