@@ -114,18 +114,21 @@ const Home: React.FC<any> = (props: any) => {
 			if (entity && entity?.downTimeStart) {
 				const startDate = new Date(new Date(entity.downTimeStart) + 'UTC');
 				const endDate = new Date(new Date(entity.downTimeEnd) + 'UTC');
+				const displayDate = new Date(startDate);
+				const msgDisplayDate = new Date(displayDate.setDate(displayDate.getDate() - entity.messageDisplayDays));
 
-				const day = startDate.getDate();
-				const month = startDate.toLocaleString('default', { month: 'long' });
-				const year = startDate.getFullYear();
+				if (new Date() >= msgDisplayDate && new Date() <= startDate) {
+					const day = startDate.getDate();
+					const month = startDate.toLocaleString('default', { month: 'long' });
+					const year = startDate.getFullYear();
 
-				const formattedDate = `${day}/${month}/${year}`;
-				const startTime = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-				const endTime = endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+					const formattedDate = `${day}/${month}/${year}`;
+					const startTime = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+					const endTime = endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-				const downTimeData = `[date ${formattedDate}] from [start time ${startTime}] to [end time ${endTime}]`;
-
-				setDownTimeData(downTimeData);
+					const downTimeData = `<strong>[date ${formattedDate}] from [start time ${startTime}] to [end time ${endTime}]</strong>`;
+					setDownTimeData(entity.downTimeMessage.replace('{0}', downTimeData));
+				}
 			}
 		}
 	};
@@ -317,10 +320,11 @@ const Home: React.FC<any> = (props: any) => {
 			{downTimeData && (
 				<Box className='dashboard-ticker'>
 					<ReportsTooltipIcon />
-					<Typography>
-						Planned maintenance: The application will be temporarily unavailable on <strong>{downTimeData}</strong>.
-						Thanks for your patience.
-					</Typography>
+					<Typography
+						dangerouslySetInnerHTML={{
+							__html: downTimeData,
+						}}
+					></Typography>
 				</Box>
 			)}
 			<Box className='page-subheader page-subheader-dashboard'>
