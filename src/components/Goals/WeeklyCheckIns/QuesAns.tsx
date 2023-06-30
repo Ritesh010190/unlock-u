@@ -46,6 +46,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		setIsLaunchFormEdited,
 		setIsCreateLinkPopupOpen,
 		myRef,
+		handleSaveCallBack,
 	} = props;
 	const { t } = useTranslation();
 	// const ref = useRef<any>(null);
@@ -399,6 +400,7 @@ export const QuesAns: React.FC<any> = (props) => {
 														isLaunchFormEdited={isLaunchFormEdited}
 														setIsLaunchFormEdited={setIsLaunchFormEdited}
 														setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+														handleSaveCallBack={handleSaveCallBack}
 													/>
 												</Box>
 											)}
