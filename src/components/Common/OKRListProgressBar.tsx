@@ -212,7 +212,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setLocalStorageItem('currentUser', JSON.stringify(clickedUser));
 		history.push(USER_VIEW);
 		props.updateRoute(USER_VIEW);
-		let krId = clickedUser.goalId; 
+		let krId = clickedUser.goalId;
 		setLocalStorageItem('highlightGoal', krId);
 		setLocalStorageItem('highlightGoalKey', krId);
 		setLocalStorageItem('goalType', krId);
@@ -317,12 +317,16 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 										{/* progress-not-set class when target not set */}
 
 										{loginUserAvatar.employeeId === userDetail.employeeId && (
-											<Box className='progress-contributor-row progress-parent-row'>
+											<Box
+												className={`progress-contributor-row progress-parent-row ${
+													loginUserAvatar.employeeId !== userDetail.employeeId ? '' : 'parent-row-space'
+												}`}
+											>
 												<Box className='progress-contributor-left'>
 													<Box className='progress-contributor-info'>
 														<Box className='user-info'>
 															<Box className='user-img'>
-																<Tooltip title={t('selfAligned')} arrow>
+																<Tooltip title={t('selfAlignedLabel')} arrow>
 																	<Box className='arrow-icon'>
 																		<AlignNewArrow />
 																	</Box>
@@ -470,7 +474,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																item.empoyeeId === userDetail.employeeId
 																	? 'progress-parent-row'
 																	: 'contributor-list-info'
-															}`}
+															} ${loginUserAvatar.employeeId !== userDetail.employeeId ? '' : 'parent-row-space'}`}
 														>
 															{' '}
 															<Box className='progress-contributor-left'>
