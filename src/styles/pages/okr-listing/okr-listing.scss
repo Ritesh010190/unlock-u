@@ -599,8 +599,7 @@
 		.MuiTypography-h6 {
 			@include transition-default;
 			margin-left: 0px !important;
-
-			&:first-child {
+			&.kr-progress-action {
 				flex: 1;
 			}
 		}
@@ -1108,7 +1107,7 @@
 .assign-align-user-info {
 	position: absolute;
 	left: 35px;
-	top: -4px;
+	top: 0px;
 	@include flex;
 	@include align-items(center);
 	.chip-avatar {
