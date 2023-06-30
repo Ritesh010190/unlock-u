@@ -1379,7 +1379,16 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							{t('clickToUpdateProgress')}
 						</Typography>
 					)}
-					{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
+					{drawerOpen ? (
+						<Box className='kr-settings-value no-right-margin'>
+							<Typography variant='h6'>
+								{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+								{formatNumberWithCommas(okr.targetValue)}
+							</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 		);
