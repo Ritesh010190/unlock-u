@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
@@ -7,6 +7,9 @@ import { Tooltip } from '@material-ui/core';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { useTranslation } from 'react-i18next';
+import { getUserDetails } from '../../../config/utils';
 
 export const WeekRangeTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -38,7 +41,24 @@ function a11yProps(index: number, item: any) {
 }
 
 export const WeekRangeTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected, checkInDates, handleSelectDate, selectedUser, totalWeeksCount } = props;
+	const {
+		handleTabChange = {},
+		tabSelected,
+		checkInDates,
+		handleSelectDate,
+		selectedUser,
+		totalWeeksCount,
+		getCheckInWeekDate,
+		checkinNewChip,
+	} = props;
+
+	const [completeByDate, setCompleteBy] = useState<any>(null);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 6);
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 6);
+	const { t } = useTranslation();
+	const userDetail: any = getUserDetails();
 
 	const checkWeekType: any = (checkInDates: any) => {
 		checkInDates &&
@@ -73,60 +93,119 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 	}, []);
 
 	return (
-		<Box className='tab-scroller'>
-			{checkWeekType && totalWeeksCount > 2 && <span className='accomplished-text'>Accomplished Weeks</span>}
+		<>
+			<Box className='tab-scroller'>
+				{checkWeekType && totalWeeksCount > 2 && <span className='accomplished-text'>Accomplished Weeks</span>}
 
-			<Tabs
-				value={tabSelected}
-				onChange={handleTabChange}
-				indicatorColor='primary'
-				textColor='primary'
-				variant='scrollable'
-				scrollButtons='on'
-				aria-label='scrollable auto tabs example'
-			>
-				{checkInDates &&
-					checkInDates.length > 0 &&
-					checkInDates.map((item: any, index: number) => (
-						<Tooltip
-							key={index}
-							arrow
-							title={`${item.checkInStatusDetails}`}
-							classes={{ popper: 'tooltip-layout-margin' }}
-						>
+				<Tabs
+					value={tabSelected}
+					onChange={handleTabChange}
+					indicatorColor='primary'
+					textColor='primary'
+					variant='scrollable'
+					scrollButtons='on'
+					aria-label='scrollable auto tabs example'
+				>
+					{checkInDates &&
+						checkInDates.length > 0 &&
+						checkInDates.map((item: any, index: number) => (
+							<Tooltip
+								key={index}
+								arrow
+								title={`${item.checkInStatusDetails}`}
+								classes={{ popper: 'tooltip-layout-margin' }}
+							>
+								<Tab
+									label={
+										<>
+											<span
+												className={`week-status ${
+													item.checkInStatus === Enums.CHECKED_IN_MISSED
+														? 'checked-in-missed'
+														: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
+														? 'not-yet-checked'
+														: item.checkInStatus === Enums.STATUS_CHECKED_ID
+														? 'checked-in'
+														: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
+														? 'checked-no-data'
+														: ''
+												}`}
+											></span>
+											<span>{item.displayDate}</span>
+										</>
+									}
+									className={
+										item.checkInWeekType === -1
+											? 'accomplished-tab'
+											: item.checkInWeekType === 1
+											? 'future-plan-tab planning-tab'
+											: 'exc-plan-tab planning-tab'
+									}
+									{...a11yProps(index, item)}
+									onClick={(e) => handleSelectDate(e, item)}
+								/>
+							</Tooltip>
+						))}
+				</Tabs>
+			</Box>
+			<Box className='select-checkin'>
+				{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
+				{selectedUser.employeeId === userDetail.employeeId ? (
+					!checkinNewChip ? (
+						<ReactDateRangePicker
+							type={'ContributorList'}
+							startDateValue={null}
+							selectedCycleDetails={{}}
+							minimumDate={minDateValue}
+							maximumDate={maxDateValue}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								if (range) {
+									getCheckInWeekDate(range, start);
+								}
+							}}
+							isDateRangeTextFieldVisible={false}
+							isOnlyDueDateVisible={true}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.ONE}
+							selectionType={'single'}
+							selectedDateRange={completeByDate}
+							setSelectedDateRange={setCompleteBy}
+							placeholderText={t('selectedDate')}
+							isDatePickerDisable={false}
+						/>
+					) : (
+						<Tabs>
 							<Tab
 								label={
 									<>
 										<span
 											className={`week-status ${
-												item.checkInStatus === Enums.CHECKED_IN_MISSED
+												checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
 													? 'checked-in-missed'
-													: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
+													: checkinNewChip.checkInStatus === Enums.NOT_YET_CHECKED_IN
 													? 'not-yet-checked'
-													: item.checkInStatus === Enums.STATUS_CHECKED_ID
+													: checkinNewChip.checkInStatus === Enums.STATUS_CHECKED_ID
 													? 'checked-in'
-													: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
+													: checkinNewChip.checkInStatus === Enums.CHECKED_IN_NO_DATA
 													? 'checked-no-data'
 													: ''
 											}`}
 										></span>
-										<span>{item.displayDate}</span>
+										<span>{checkinNewChip.displayDate}</span>
 									</>
 								}
-								className={
-									item.checkInWeekType === -1
-										? 'accomplished-tab'
-										: item.checkInWeekType === 1
-										? 'future-plan-tab planning-tab'
-										: 'exc-plan-tab planning-tab'
-								}
-								{...a11yProps(index, item)}
-								onClick={(e) => handleSelectDate(e, item)}
+								className={' Mui-selected'}
+								{...a11yProps(checkInDates.length + 1, checkinNewChip)}
+								onClick={(e) => {}}
 							/>
-						</Tooltip>
-					))}
-			</Tabs>
-			{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
-		</Box>
+						</Tabs>
+					)
+				) : (
+					<></>
+				)}
+			</Box>
+		</>
 	);
 };

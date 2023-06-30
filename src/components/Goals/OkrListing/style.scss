@@ -643,6 +643,12 @@
 							opacity: 1;
 						}
 					}
+					&.Mui-disabled {
+						pointer-events: unset;
+						&:hover {
+							background: $color-hover;
+						}
+					}
 				}
 			}
 		}

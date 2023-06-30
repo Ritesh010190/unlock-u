@@ -90,6 +90,7 @@ export const LaunchTemplate = (props: any) => {
 	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObj);
 	const [taskNameError, setTaskNameError] = useState<any>(staticErrorObj);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
+	const [openTabChangeDialog, setOpenTabChangeDialog] = useState<any>({ open: false, details: null });
 	const [collapse, setCollapse] = useState<boolean>(false);
 	const [collapsePrivate, setCollapsePrivate] = useState<boolean>(false);
 	const [taskListHeight, setTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
@@ -113,6 +114,9 @@ export const LaunchTemplate = (props: any) => {
 			const details = handleTaskListingHeight(element, 'my');
 			setTaskListHeight(details);
 			//}, 100);
+		}
+		if (formDetails?.oneToOnePrivateNotes) {
+			setCollapsePrivate(true);
 		}
 	}, [formDetails]);
 
@@ -632,6 +636,27 @@ export const LaunchTemplate = (props: any) => {
 	}, [globalTaskListStatus, globalTaskListResponse]);
 
 	const handleTabChange = (event: any, newValue: number) => {
+		const isTaskAddedNew = allTaskList?.find((rec: any) => rec?.isTaskAddedNew);
+		if (isTaskAddedNew) {
+			setOpenTabChangeDialog({ open: true, details: newValue });
+		} else {
+			switchTab(newValue);
+		}
+	};
+	const handleTabChangeDialogClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			const newValue = openTabChangeDialog?.details || null;
+			if (newValue) {
+				setOpenTabChangeDialog({ open: false, details: null });
+				setAllTaskList(null);
+				switchTab(newValue);
+			}
+		} else {
+			setOpenTabChangeDialog({ open: false, details: null });
+		}
+	};
+	const switchTab = (newValue: number) => {
 		setSelect1on1Tab(newValue);
 		setCollapsePrivate(false);
 
@@ -799,7 +824,13 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -815,7 +846,13 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -824,7 +861,14 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, sortingText, order });
@@ -948,7 +992,7 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
-			setLoader(true);
+			// setLoader(true);
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			tasksCopy[index].isEditMode = false;
 			tasksCopy[index].openEditMode = false;
@@ -1189,6 +1233,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -1208,6 +1253,7 @@ export const LaunchTemplate = (props: any) => {
 		const newTask = {
 			oneToOneDetailId: requestPayload?.oneToOneDetailId || formDetails?.oneToOneDetailId || Enums.ZERO,
 			taskName: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
+			history: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
 			goalId: requestPayload?.goalId || Enums.ZERO,
 			goalTypeId: requestPayload?.goalId ? Enums.TWO : Enums.ZERO,
 			taskType: 'Request1To1',
@@ -1219,6 +1265,7 @@ export const LaunchTemplate = (props: any) => {
 			disabled: false,
 			dueDate: requestPayload?.dueDate ? formatOneOnOneRequestDate(new Date(requestPayload?.dueDate)) : null,
 			momentDueDate: requestPayload?.dueDate ? moment(new Date(requestPayload?.dueDate)) : null,
+			historyDate: requestPayload?.dueDate ? formatOneOnOneRequestDate(new Date(requestPayload?.dueDate)) : null,
 			dueDateText: requestPayload?.dueDate ? getMonthDateYearTime(new Date(requestPayload?.dueDate)) : '',
 			isOverDue: false,
 			overDueText: '',
@@ -1234,8 +1281,13 @@ export const LaunchTemplate = (props: any) => {
 				firstName: requestPayload?.delegateTo?.firstName || userDetail?.firstName || '',
 				lastName: requestPayload?.delegateTo?.lastName || userDetail?.lastName || '',
 				fullName:
-					requestPayload?.delegateTo?.fullName || `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`,
-				imagePath: requestPayload?.delegateTo?.imagePath || userDetail?.imagePath || null,
+					requestPayload?.delegateTo?.employeeId === userDetail?.employeeId
+						? `${userDetail?.firstName || ''} ${userDetail?.lastName || ''}`
+						: requestPayload?.delegateTo?.fullName || '',
+				imagePath:
+					requestPayload?.delegateTo?.employeeId === userDetail?.employeeId
+						? userDetail?.imagePath || null
+						: requestPayload?.delegateTo?.imagePath || null,
 				emailId: requestPayload?.delegateTo?.emailId || userDetail?.emailId || '',
 				isActive: true,
 			},
@@ -1403,6 +1455,7 @@ export const LaunchTemplate = (props: any) => {
 									editorId={`requestOneOnOneAgendaOnLaunch`}
 									removedPlugins={roleRemovePlugin}
 									placeHolderText={t('writeAgendaLabel')}
+									showEmoticons={true}
 								/>
 							</Collapse>
 						</>
@@ -1501,6 +1554,7 @@ export const LaunchTemplate = (props: any) => {
 									/>
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
+									!completedTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										<Box className='welcome-content no-task-create'>
 											<Box textAlign='center'>
@@ -1553,6 +1607,7 @@ export const LaunchTemplate = (props: any) => {
 											taskGroupByList={taskGroupByList}
 											handleCollapseTask={handleCollapseTask}
 											openGroupByTask={openGroupByTask}
+											setOpenGroupByTask={setOpenGroupByTask}
 											defaultRecentUserList={defaultRecentUserList}
 											searchTextArray={searchTextArray}
 											setSearchTextArray={setSearchTextArray}
@@ -1610,6 +1665,7 @@ export const LaunchTemplate = (props: any) => {
 											editorId={`oneToOnePublicNotes`}
 											removedPlugins={roleRemovePlugin}
 											placeHolderText={t('writeNotes')}
+											showEmoticons={true}
 										/>
 									</Box>
 									<Box className={`collapsed-private-notes ${collapsePrivate ? 'open-private-notes' : ''}`}>
@@ -1631,6 +1687,7 @@ export const LaunchTemplate = (props: any) => {
 												editorId={`oneToOnePrivateNotes`}
 												removedPlugins={roleRemovePlugin}
 												placeHolderText={t('writeNotes')}
+												showEmoticons={true}
 											/>
 										</Collapse>
 									</Box>
@@ -1648,6 +1705,7 @@ export const LaunchTemplate = (props: any) => {
 									/> */}
 									{OtherAllTaskList &&
 									OtherAllTaskList.length === Enums.ZERO &&
+									!completedTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										// <Box className='welcome-content'>
 										// 	<Box textAlign='center'>
@@ -1713,6 +1771,7 @@ export const LaunchTemplate = (props: any) => {
 												taskGroupByList={taskGroupByList}
 												handleCollapseTask={handleCollapseTask}
 												openGroupByTask={openGroupByTask}
+												setOpenGroupByTask={setOpenGroupByTask}
 												defaultRecentUserList={defaultRecentUserList}
 												searchTextArray={searchTextArray}
 												setSearchTextArray={setSearchTextArray}
@@ -1790,6 +1849,14 @@ export const LaunchTemplate = (props: any) => {
 					message={t('taskDeleteMessage')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog?.open}
+				/>
+			)}
+			{openTabChangeDialog && openTabChangeDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleTabChangeDialogClick}
+					modalOpen={openTabChangeDialog?.open}
 				/>
 			)}
 		</>
