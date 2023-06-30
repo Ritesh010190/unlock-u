@@ -318,11 +318,7 @@
 						}
 					}
 				}
-				&.kr-progress-popup-active {
-					ul {
-						@include box-shadow(0 10px 30px rgba($color-primary2, 0.2));
-					}
-				}
+
 				&:hover {
 					.okr-list-progressbar {
 						.okr-list-progressbar-inner {
@@ -330,6 +326,11 @@
 							@include border-radius(6px 4px 4px 6px);
 						}
 					}
+				}
+			}
+			&.openKrAdd {
+				ul {
+					@include box-shadow(0 10px 15px rgba($color-primary2, 0.3));
 				}
 			}
 			&.show-highlighted {
@@ -614,7 +615,7 @@
 	z-index: 9;
 	//	transform: none !important;
 	//padding-top: 75px;
-	width: 100%;
+	width: calc(100% + 4px);
 	@include border-radius(0px);
 	margin-top: -6px;
 	margin-left: 1px;

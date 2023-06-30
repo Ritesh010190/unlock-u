@@ -220,11 +220,22 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	const editAllowed = () => {
 		return !isScoreLocked && !currentUser;
 	};
+	const handlePopperScroll = (event: any, elementId: any) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
 	return (
 		<Box className='okr-list-progressbar'>
 			<div
 				className={`okr-list-progressbar-inner ${openProgressDetail ? 'progressbar-active' : ''}`}
-				onClick={handleToggle}
+				onClick={(e: any) => {
+					handleToggle(e);
+					handlePopperScroll(e, 'kr-popper-progress-detail');
+				}}
 			>
 				<Box className='okr-list-progress-head'>
 					<Box className='contributor-avatar-section'>
@@ -237,6 +248,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 									<></>
 								)
 							}
+							invisible={contributorDetails && contributorDetails.length > 0 ? false : true}
 						>
 							<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
 						</Badge>
@@ -289,7 +301,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							enabled: false, // true by default
 						},
 					}}
-					id={`kr-popper-`}
+					id={`kr-popper-progress-detail`}
 					container={anchorEl}
 				>
 					{({ TransitionProps }) => (
