@@ -39,9 +39,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
 	const taskRedirected = getLocalStorageItem('taskRedirected') || false;
-	const { globalTaskListResponse, globalTaskListStatus, isRedirectedFromNotification } = useSelector(
-		(state: any) => state.globalTaskReducer
-	);
+	const { globalTaskListResponse, globalTaskListStatus, isRedirectedFromNotification, isCreateLinkPopupEnable } =
+		useSelector((state: any) => state.globalTaskReducer);
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
@@ -189,7 +188,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!isCreateLinkPopupOpen
+			!isCreateLinkPopupEnable
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -235,6 +234,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -433,7 +433,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({
@@ -448,7 +454,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -457,7 +469,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, sortingText, order });
@@ -816,6 +835,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						</div>
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
+						!completedTaskCount &&
 						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
@@ -867,6 +887,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								taskGroupByList={taskGroupByList}
 								handleCollapseTask={handleCollapseTask}
 								openGroupByTask={openGroupByTask}
+								setOpenGroupByTask={setOpenGroupByTask}
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}
@@ -912,6 +933,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						</div>
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
+						!completedTaskCount &&
 						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
@@ -963,6 +985,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								taskGroupByList={taskGroupByList}
 								handleCollapseTask={handleCollapseTask}
 								openGroupByTask={openGroupByTask}
+								setOpenGroupByTask={setOpenGroupByTask}
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}
