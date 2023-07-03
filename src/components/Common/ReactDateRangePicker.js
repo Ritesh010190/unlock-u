@@ -94,6 +94,7 @@ export default function ReactDateRangePicker(props) {
 		isCreateTaskDetails,
 		uniqueId,
 		callingFrom,
+		extraParams = {},
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -594,6 +595,7 @@ export default function ReactDateRangePicker(props) {
 							maximumDate={moment(new Date(selectedMaxDate))}
 							value={selectedDateRange}
 							onSelect={handleSelect}
+							{...extraParams}
 						/>
 						<Box className='calender-footer-bar'>
 							<Typography>
@@ -643,6 +645,7 @@ export default function ReactDateRangePicker(props) {
 									maximumDate={moment(new Date(selectedMaxDate))}
 									value={selectedDateRange}
 									onSelect={handleSelect}
+									{...extraParams}
 								/>
 							</Box>
 						</ClickAwayListener>
