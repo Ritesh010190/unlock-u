@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import Box from '@material-ui/core/Box';
-import { Tooltip } from '@material-ui/core';
+import { Tooltip, Typography } from '@material-ui/core';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
-import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, EmojiDoneIcon } from '../../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { useTranslation } from 'react-i18next';
 import { getUserDetails } from '../../../config/utils';
@@ -153,29 +153,76 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 				{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
 				{selectedUser.employeeId === userDetail.employeeId ? (
 					!checkinNewChip ? (
-						<ReactDateRangePicker
-							type={'ContributorList'}
-							startDateValue={null}
-							selectedCycleDetails={{}}
-							minimumDate={minDateValue}
-							maximumDate={maxDateValue}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								if (range) {
-									getCheckInWeekDate(range, start);
+						showFutureWeekMessage === null ? (
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								startDateValue={null}
+								selectedCycleDetails={{}}
+								minimumDate={minDateValue}
+								maximumDate={maxDateValue}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									if (range) {
+										getCheckInWeekDate(range, start);
+									}
+								}}
+								isDateRangeTextFieldVisible={false}
+								isOnlyDueDateVisible={true}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={completeByDate}
+								setSelectedDateRange={setCompleteBy}
+								placeholderText={t('selectedDate')}
+								isDatePickerDisable={false}
+							/>
+						) : (
+							<Tooltip
+								open={true}
+								title={
+									<Box className='tooltip-text'>
+										<EmojiDoneIcon />
+										<Typography dangerouslySetInnerHTML={{ __html: t('checkinsFutureWeekTooltip') }}></Typography>
+									</Box>
 								}
-							}}
-							isDateRangeTextFieldVisible={false}
-							isOnlyDueDateVisible={true}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.ONE}
-							selectionType={'single'}
-							selectedDateRange={completeByDate}
-							setSelectedDateRange={setCompleteBy}
-							placeholderText={t('selectedDate')}
-							isDatePickerDisable={false}
-						/>
+								placement='top'
+								arrow
+								classes={{ popper: 'checkins-future-week-tooltip' }}
+							>
+								<Box className='select-week-btn'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										startDateValue={null}
+										selectedCycleDetails={{}}
+										minimumDate={minDateValue}
+										maximumDate={maxDateValue}
+										handleDateSelection={(
+											range: any,
+											start: any,
+											end: any,
+											selectionType: any,
+											isCycleChanged: any
+										) => {
+											if (range) {
+												getCheckInWeekDate(range, start);
+											}
+										}}
+										isDateRangeTextFieldVisible={false}
+										isOnlyDueDateVisible={true}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={completeByDate}
+										setSelectedDateRange={setCompleteBy}
+										placeholderText={t('selectedDate')}
+										isDatePickerDisable={false}
+									/>
+								</Box>
+							</Tooltip>
+						)
 					) : (
 						<Tabs>
 							<Tab
