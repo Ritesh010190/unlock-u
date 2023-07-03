@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import {
 	Avatar,
 	Badge,
@@ -80,6 +80,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	const [clickedUser, setClickedUser] = useState<any>(null);
 	const [anchorElPopperMenu, setAnchorElPopperMenu] = useState(null);
 	const [progressValuePercentage, setProgressValuePercentage] = useState<any>(kr.myScore);
+	const [popperError, setPopperError] = useState(false);
 
 	const handleToggle = (e: any) => {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
@@ -87,8 +88,13 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	};
 	const handleClose = (event: any) => {
 		event.preventDefault();
-		setAnchorEl(null);
-		setOpenProgressDetail(false);
+		if (!isProgressUpdated) {
+			setAnchorEl(null);
+			setOpenProgressDetail(false);
+			setPopperError(false);
+		} else {
+			setPopperError(true);
+		}
 	};
 
 	const handleMenuClick = (e: any, clickedContributor: any) => {
@@ -106,6 +112,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	const [progressPercentageValue, setProgressPercentageValue] = useState<number>();
 	const [progressValue, setProgressValue] = useState<any>(kr.myScore);
 	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
+	const [isReset, setIsReset] = useState<boolean>(false);
 	const [scoreInNumber, setScoreInNumber] = useState<any>(0);
 	let currentYear = getLocalStorageItem('currentYear');
 	useEffect(() => {
@@ -125,6 +132,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 			setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 			setOpenKrId(kr.goalKeyId);
+			setIsProgressUpdated(false);
 		} else {
 			setOpenKrId(0);
 		}
@@ -132,6 +140,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	}, [anchorEl]);
 
 	const resetProgress = () => {
+		setIsReset(true);
 		if (kr?.isScored) {
 			setScoreInNumber(kr?.currentValue);
 		} else {
@@ -159,7 +168,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			newValue = !Boolean(newValue) ? '' : newValue;
 			// setProgressValue(newValue);
 			setProgressPercentageValue(newValue);
-			setIsProgressUpdated(true);
+			if (!isReset) {
+				setIsProgressUpdated(true);
+			} else {
+				setIsReset(false);
+			}
 			setScoreInNumber(newValue);
 			let score: any = 0;
 			let percentage: any = 0;
@@ -201,11 +214,12 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			updateProgress(kr.goalKeyId || kr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
+			setIsProgressUpdated(false);
 		}
 	};
 	const handleProgressCfr = async (e: any) => {
 		await handleMenuClose();
-		handleCfrOpen(e, 2, kr, parentOkr, 'conversation');
+		handleCfrOpen(e, 2, kr, parentOkr, 'conversation', clickedUser);
 	};
 	const handleViewOkr = async () => {
 		await handleMenuClose();
@@ -228,8 +242,21 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
+
+	const progressUnsavedRef = useRef<any>(null);
+	const handleBlanketClicked = () => {
+		if (progressUnsavedRef && progressUnsavedRef?.current) {
+			progressUnsavedRef.current.classList.add('progress-popper-unsaved');
+		}
+		setTimeout(() => {
+			if (progressUnsavedRef && progressUnsavedRef?.current) {
+				progressUnsavedRef.current.classList.remove('progress-popper-unsaved');
+			}
+		}, 2000);
+	};
 	return (
 		<Box className='okr-list-progressbar'>
+			{openProgressDetail && <Box className='progress-blanket' onClick={handleBlanketClicked}></Box>}
 			<div
 				className={`okr-list-progressbar-inner ${openProgressDetail ? 'progressbar-active' : ''}`}
 				onClick={(e: any) => {
@@ -288,9 +315,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 				<Popper
 					open={openProgressDetail}
 					anchorEl={anchorEl}
+					ref={progressUnsavedRef}
 					placement='bottom'
 					transition
-					className={`popper-okr-progress-bar`}
+					className={`popper-okr-progress-bar ${popperError ? 'progress-popper-unsaved' : ''}`}
+					//className={`popper-okr-progress-bar popper-progress-bar popper-progress-bar-bottom`}
 					modifiers={{
 						preventOverflow: {
 							enabled: false,
@@ -308,7 +337,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 						<Fade {...TransitionProps}>
 							<Paper>
 								<ClickAwayListener onClickAway={handleClose}>
-									<Box className='progress-contributor-list'>
+									<Box className={`progress-contributor-list`}>
 										{loginUserAvatar.employeeId !== userDetail.employeeId && (
 											<Box className='assign-align-user-info'>
 												<Chip
@@ -338,11 +367,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 													<Box className='progress-contributor-info'>
 														<Box className='user-info'>
 															<Box className='user-img'>
-																<Tooltip title={t('selfAlignedLabel')} arrow>
-																	<Box className='arrow-icon'>
-																		<AlignNewArrow />
-																	</Box>
-																</Tooltip>
 																<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
 															</Box>
 															<Box className='user-info-details'>
@@ -441,23 +465,25 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			startAdornment: <InputAdornment position='start'>%</InputAdornment>,
 																		}}
 																	/> */}
-																		<Box className='textfield-action-btn'>
-																			<OKRButton
-																				className='cancel-btn'
-																				id={'cancel-btn'}
-																				icon={<CancelIcon />}
-																				handleClick={() => resetProgress()}
-																			/>
-																			<OKRButton
-																				className='save-btn'
-																				id={'save-btn'}
-																				icon={<TickIcon />}
-																				disabled={!isProgressUpdated}
-																				handleClick={(e: any) => {
-																					saveProgress();
-																				}}
-																			/>
-																		</Box>
+																		{isProgressUpdated && (
+																			<Box className='textfield-action-btn'>
+																				<OKRButton
+																					className='cancel-btn'
+																					id={'cancel-btn'}
+																					icon={<CancelIcon />}
+																					handleClick={() => resetProgress()}
+																				/>
+																				<OKRButton
+																					className='save-btn'
+																					id={'save-btn'}
+																					icon={<TickIcon />}
+																					disabled={!isProgressUpdated}
+																					handleClick={(e: any) => {
+																						saveProgress();
+																					}}
+																				/>
+																			</Box>
+																		)}
 																	</Box>
 																)}
 																<Box className='progress-link-icon'></Box>
@@ -493,11 +519,20 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																<Box className='progress-contributor-info'>
 																	<Box className='user-info'>
 																		<Box className='user-img'>
-																			<Tooltip title={t('givenByYou')} arrow>
-																				<Box className='arrow-icon assign-arrow-icon'>
-																					<AlignNewArrow />
-																				</Box>
-																			</Tooltip>
+																			{item.isAssigned && (
+																				<Tooltip title={t('givenByYou')} arrow>
+																					<Box className='arrow-icon assign-arrow-icon'>
+																						<AlignNewArrow />
+																					</Box>
+																				</Tooltip>
+																			)}
+																			{item.isAligned && (
+																				<Tooltip title={t('selfAlignedLabel')} arrow>
+																					<Box className='arrow-icon'>
+																						<AlignNewArrow />
+																					</Box>
+																				</Tooltip>
+																			)}
 																			<AvatarUser userDetail={item} className='' />
 																		</Box>
 																		<Box className='user-info-details'>
@@ -656,23 +691,25 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							),
 																						}}
 																					/>
-																					<Box className='textfield-action-btn'>
-																						<OKRButton
-																							className='cancel-btn'
-																							id={'cancel-btn'}
-																							handleClick={() => resetProgress()}
-																							icon={<CancelIcon />}
-																						/>
-																						<OKRButton
-																							className='save-btn'
-																							id={'save-btn'}
-																							icon={<TickIcon />}
-																							disabled={!isProgressUpdated}
-																							handleClick={(e: any) => {
-																								saveProgress();
-																							}}
-																						/>
-																					</Box>
+																					{isProgressUpdated && (
+																						<Box className='textfield-action-btn'>
+																							<OKRButton
+																								className='cancel-btn'
+																								id={'cancel-btn'}
+																								handleClick={() => resetProgress()}
+																								icon={<CancelIcon />}
+																							/>
+																							<OKRButton
+																								className='save-btn'
+																								id={'save-btn'}
+																								icon={<TickIcon />}
+																								disabled={!isProgressUpdated}
+																								handleClick={(e: any) => {
+																									saveProgress();
+																								}}
+																							/>
+																						</Box>
+																					)}
 																				</Box>
 																			) : (
 																				<Box className='popup-progress-value-bottom'>
@@ -690,13 +727,15 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																	<Box className='progress-kebab-icon'>
-																		<OKRButton
-																			className={'more-btn'}
-																			title={t('moreActionsLevel')}
-																			icon={<KebabIcon />}
-																			handleClick={(e: any) => handleMenuClick(e, item)}
-																			tooltipPlacement={'top'}
-																		/>
+																		{editAllowed() && item.employeeId !== userDetail.employeeId && (
+																			<OKRButton
+																				className={'more-btn'}
+																				title={t('moreActionsLevel')}
+																				icon={<KebabIcon />}
+																				handleClick={(e: any) => handleMenuClick(e, item)}
+																				tooltipPlacement={'top'}
+																			/>
+																		)}
 																	</Box>
 																</Box>
 															</Box>

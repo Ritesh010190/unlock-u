@@ -26,6 +26,7 @@ export const Cfr: React.FC<any> = (props) => {
 		setOpenCFR,
 		setUnsavedCfrProps,
 		unsavedCfrProps,
+		taggedUser,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
@@ -39,6 +40,11 @@ export const Cfr: React.FC<any> = (props) => {
 	const [isTaskEdited, setIsTaskEdited] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [hideBox, setHideBox] = React.useState<boolean>(false);
+	const [userTagged, setUserTaggged] = React.useState<any>({});
+
+	useEffect(() => {
+		setUserTaggged(taggedUser);
+	}, [taggedUser]);
 
 	useEffect(() => {
 		setIsTaskModified(isTaskEdited);
@@ -174,6 +180,8 @@ export const Cfr: React.FC<any> = (props) => {
 								setUnsavedCfrProps={setUnsavedCfrProps}
 								setHideBox={setHideBox}
 								hideBox={hideBox}
+								userTagged={userTagged}
+								setUserTaggged={setUserTaggged}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>

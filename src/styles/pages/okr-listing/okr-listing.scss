@@ -613,7 +613,7 @@
 
 /**popper progress bar css start here**/
 .popper-okr-progress-bar {
-	z-index: 9;
+	z-index: 10000;
 	//	transform: none !important;
 	//padding-top: 75px;
 	width: calc(100% + 4px);
@@ -1097,6 +1097,10 @@
 				}
 			}
 		}
+	}
+	
+	&.progress-popper-unsaved {
+		animation: mymove 0.75s 4;
 	}
 }
 
