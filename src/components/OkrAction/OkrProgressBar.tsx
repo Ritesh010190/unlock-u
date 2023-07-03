@@ -56,6 +56,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		isScoreLocked = false,
 		enqueueSnackbar,
 		hideProgressText,
+		drawerOpen,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.myScore;
@@ -1286,7 +1287,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							
 							<Tooltip arrow title={`#${okr?.actualValue}`}>
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
@@ -1316,7 +1316,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
@@ -1343,7 +1342,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-						
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
@@ -1362,22 +1360,36 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									{okr.score}
 									<sup>%</sup>
 								</Typography>
-							</Box></Box>
+							</Box>
+						</Box>
 					</Fragment>
 				) : (
 					<></>
 				)}
-				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
-					<Typography variant='h6'>{t('progRestricted')}</Typography>
-				) : showTime || isScoreLocked ? (
-					<Typography className='kr-progress-action' variant='h6'>
-						{getTime(okr.keyProgressTime)}
-					</Typography>
-				) : (
-					<Typography className='kr-progress-action' variant='h6'>
-						{t('clickToUpdateProgress')}
-					</Typography>
-				)}
+
+				<Box className='kr-progress-bottom'>
+					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
+						<Typography variant='h6'>{t('progRestricted')}</Typography>
+					) : showTime || isScoreLocked ? (
+						<Typography className='kr-progress-action' variant='h6'>
+							{getTime(okr.keyProgressTime)}
+						</Typography>
+					) : (
+						<Typography className='kr-progress-action' variant='h6'>
+							{t('clickToUpdateProgress')}
+						</Typography>
+					)}
+					{drawerOpen ? (
+						<Box className='kr-settings-value no-right-margin'>
+							<Typography variant='h6'>
+								{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+								{formatNumberWithCommas(okr.targetValue)}
+							</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
+				</Box>
 			</Box>
 		);
 	};
@@ -1509,7 +1521,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-						
 							<Tooltip arrow title={`${okr?.actualValue}%`}>
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
@@ -1538,7 +1549,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-						
 							<Tooltip
 								arrow
 								title={
@@ -1582,7 +1592,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							
 							<Tooltip arrow title={`#${okr?.actualValue}`}>
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
@@ -1612,7 +1621,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-						
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
@@ -1631,14 +1639,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									{okr.score}
 									<sup>%</sup>
 								</Typography>
-							</Box></Box>
+							</Box>
+						</Box>
 					</Fragment>
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
@@ -1652,39 +1660,43 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								// 	);
 								// }}
 							/>
-						<Box className='progress-timestamp-info'>
+							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
 									{okr.score}
 									<sup>%</sup>
 								</Typography>
-							</Box></Box>
+							</Box>
+						</Box>
 					</Fragment>
 				) : (
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-						
 							<Slider aria-label={t('MyGoalProgressSlider')} style={{ color }} value={okr.score} />
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
 									{okr.score}
 									<sup>%</sup>
 								</Typography>
-							</Box></Box>
+							</Box>
+						</Box>
 					</Fragment>
 				)}
 
-				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
-					<Typography className='kr-progress-action' variant='h6'>
-						{t('progRestricted')}
-					</Typography>
-				) : (
-					time && (
+				<Box className='kr-progress-bottom'>
+					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
 						<Typography className='kr-progress-action' variant='h6'>
-							{getTime(time)}
+							{t('progRestricted')}
 						</Typography>
-					)
-				)}
+					) : (
+						time && (
+							<Typography className='kr-progress-action' variant='h6'>
+								{getTime(time)}
+							</Typography>
+						)
+					)}
+					{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
+				</Box>
 			</Box>
 		);
 	};
@@ -1779,7 +1791,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							)}
 						</Box>
 					) : (
-						<Box id={`kr-prg-${okr?.krUniqueId}`} >
+						<Box id={`kr-prg-${okr?.krUniqueId}`}>
 							<Typography className='kr-percentage' style={{ color: color }}>
 								{okr?.krScore}%
 							</Typography>
@@ -1814,7 +1826,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				<Box className={`kr-progress orphan-kr-progress`}>
 					{getKrSettingValue()}
 					<Box className='kr-progress-slider'>
-					
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -1824,7 +1835,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							step={10}
 							disabled
 						/>
-							<Box className='progress-timestamp-info'>
+						<Box className='progress-timestamp-info'>
 							<Typography variant='h2'>
 								0<sup>%</sup>
 							</Typography>
@@ -1832,10 +1843,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.createKr ? (
-				<Box className='kr-progress orphan-kr-progress' >
+				<Box className='kr-progress orphan-kr-progress'>
 					{getKrSettingValue()}
 					<Box className='kr-progress-slider'>
-					
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							value={okr.score}
@@ -1843,7 +1853,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							marks={false}
 							disabled
 						/>
-							<Box className='progress-timestamp-info'>
+						<Box className='progress-timestamp-info'>
 							<Typography variant='h2'>
 								0<sup>%</sup>
 							</Typography>
@@ -1853,7 +1863,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : type === 'okr' ? (
 				<Box className='obj-progress'>
 					<Box className='obj-progress-slider'>
-					
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
@@ -1863,16 +1872,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							step={10}
 							disabled
 						/>
-							<Box className='progress-timestamp-info'>
+						<Box className='progress-timestamp-info'>
 							<Typography variant='h2'>
 								{okr.score}
 								<sup>%</sup>
 							</Typography>
 						</Box>
 					</Box>
-					{okr.goalProgressTime &&
-						props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID &&
-						okr.isAnyNonPendingOkr && <Typography variant='h6'>{getTime(okr.goalProgressTime)}</Typography>}
+					<Box className='kr-progress-bottom'>
+						{okr.goalProgressTime &&
+							props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID &&
+							okr.isAnyNonPendingOkr && <Typography variant='h6'>{getTime(okr.goalProgressTime)}</Typography>}
+						{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
+					</Box>
 				</Box>
 			) : currentUser ||
 			  createKr ||
@@ -1959,7 +1971,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
 						>
 							<Box className='kr-progress-slider'>
-								
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
@@ -1976,11 +1987,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							</Box>
-							{okr.keyProgressTime && (
-								<Typography className='kr-progress-action' variant='h6'>
-									{getTime(okr.keyProgressTime)}
-								</Typography>
-							)}
+							<Box className='kr-progress-bottom'>
+								{okr.keyProgressTime && (
+									<Typography className='kr-progress-action' variant='h6'>
+										{getTime(okr.keyProgressTime)}
+									</Typography>
+								)}
+								{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
+							</Box>
 						</Box>
 					)}
 				</Fragment>
@@ -1994,7 +2008,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						>
 							{getKrSettingValue()}
 							<Box className='kr-progress-slider'>
-								
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}

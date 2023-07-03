@@ -233,6 +233,9 @@
 				@include align-items(center);
 			}
 		}
+		.no-right-margin {
+			margin-right: 0;
+		}
 		.kr-progress-action {
 			margin-left: 53px;
 			white-space: no-wrap;

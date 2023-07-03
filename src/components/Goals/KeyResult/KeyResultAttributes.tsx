@@ -970,7 +970,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									showBottomText={true}
 								/>
 							</Box>
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<KrConfidence
 									{...props}
 									confidenceLabel={true}
@@ -987,7 +987,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										!props.isFutureCycle
 									}
 								/>
-							</Box>
+							</Box> */}
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 								<FormLabel id='metric-label' className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}

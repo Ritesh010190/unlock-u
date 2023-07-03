@@ -103,7 +103,7 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 							</List>
 						</Box>
 						<Collapse className='okr-keys-listing'>
-							<Box className={'my-obj-listing-content kr-listing-content orphen-kr-content'}>
+							<Box className={'my-obj-listing-content kr-listing-content'}>
 								<Box className='my-obj-listing-inner'>
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>

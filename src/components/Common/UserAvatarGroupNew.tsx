@@ -150,6 +150,7 @@ export const UserAvatarGroupNew: React.FC<UserAvatarGroupNewProps> = (props) => 
 										<></>
 									)
 								}
+								invisible={contributorDetails && contributorDetails.length > 0 ? false : true}
 							>
 								<Avatar
 									className='contributor-owner'
@@ -176,6 +177,7 @@ export const UserAvatarGroupNew: React.FC<UserAvatarGroupNewProps> = (props) => 
 										<></>
 									)
 								}
+								invisible={contributorDetails && contributorDetails.length > 0 ? false : true}
 							>
 								<Avatar>
 									{getUserName({

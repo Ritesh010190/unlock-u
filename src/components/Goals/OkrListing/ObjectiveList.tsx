@@ -126,6 +126,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
+	const [openKrId, setOpenKrId] = useState<any>(0);
 
 	const { newKrInOkr, removedKrInOkr } = useSelector((state: any) => state.commonReducer);
 	const dispatch = useDispatch();
@@ -1484,11 +1485,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{okr.myGoalsDetails &&
 							okr.myGoalsDetails.map((kr: any, krIndex: number) => (
 								<Box
-									className={
-										highlightKR === kr.goalKeyId
-											? 'show-highlighted okr-listing-wrapper kr-listing-content '
-											: 'okr-listing-wrapper kr-listing-content '
-									}
+									className={`okr-listing-wrapper kr-listing-content ${
+										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
+									}${openKrId === kr.goalKeyId ? ' openKrAdd' : ''}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1788,11 +1787,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<OKRListProgressBar
 													{...props}
 													loginUserAvatar={
-														okr.contributors && okr.contributors.length
-															? okr.contributors.find((items: any) => items.isSource)
-																? okr.contributors.find((items: any) => items.isSource)
-																: okr
-															: okr
+														kr.contributors && kr.contributors.length
+															? kr.contributors.find((items: any) => items.isSource)
+																? kr.contributors.find((items: any) => items.isSource)
+																: kr
+															: kr
 													}
 													contributorDetails={
 														okr.contributors && okr.contributors.length
@@ -1816,6 +1815,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													enqueueSnackbar={enqueueSnackbar}
 													isAnyDrawerOpened={props.isAnyDrawerOpened}
 													appDrawerInfo={props.appDrawerInfo}
+													setOpenKrId={setOpenKrId}
+													handleCfrOpen={handleCfrOpen}
 												/>
 											</ListItem>
 										</List>
