@@ -205,7 +205,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 									</ListItem>
 									{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
 										<ListItem className='okr-col2 '>
-											<OKRListProgressBar {...props} />
+											<OKRListProgressBar {...props} kr={{}} setOpenKrId={() => {}} newKr={true}/>
 										</ListItem>
 									) : (
 										''

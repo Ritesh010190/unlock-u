@@ -98,6 +98,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
 	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
+	const { dragDisabled } = useSelector((state: any) => state.okrReducer);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
@@ -680,6 +681,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					keys.contributors &&
 						// eslint-disable-next-line array-callback-return
 						keys.contributors.map((key: any) => {
+							console.log(key.employeeId === contributor.employeeId, key.employeeId, contributor.employeeId);
 							if (key.employeeId === contributor.employeeId) {
 								key.praiseType = 2;
 								return key;
@@ -692,7 +694,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 		let data = `goalKeyId=${kr.goalKeyId}&employeeId=${contributor.employeeId}&sourceId=${kr.source}`;
 		dispatch(updateRecognition(data));
-		props.filterMyOkr(updatedKrList);
+		props.filterMyOkr(updatedKrList, true);
 	};
 
 	const updateProgress = async (
@@ -1181,7 +1183,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 														draggableId={`draggable_${okr.goalObjectiveId}`}
 														index={index}
-														isDragDisabled={currentUser ? true : false}
+														isDragDisabled={currentUser || dragDisabled ? true : false}
 													>
 														{(provided: any, snapshot: any) => (
 															<Fragment>

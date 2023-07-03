@@ -844,7 +844,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	}, [props.showRefreshOptionSnackBar]);
 
-	const filterMyOkr = (myOkrs: any) => {
+	const filterMyOkr = (myOkrs: any, forceUpdate = false) => {
 		let isFilter = 0;
 		if (Object.keys(cardDashboard).length) {
 			const filteredArray = myOkrs.filter((item: any) => {
@@ -857,6 +857,8 @@ export const Goals: React.FC<any> = (props) => {
 				}
 			});
 			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
+		} else if (forceUpdate) {
+			setMyGoalList(myOkrs);
 		}
 	};
 	useEffect(() => {

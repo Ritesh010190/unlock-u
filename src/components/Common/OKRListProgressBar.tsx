@@ -49,6 +49,8 @@ import { NumberFormatComponent } from './NumberFormat';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { USER_VIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
+import { dragDisabled } from '../../action/myGoal';
+import { useDispatch } from 'react-redux';
 
 export const OKRListProgressBar: React.FC<any> = (props) => {
 	const {
@@ -70,18 +72,23 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		handleCfrOpen,
 		parentOkr,
 		type,
+		newKr = false,
 	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [openProgressDetail, setOpenProgressDetail] = useState(false);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const history = useHistory();
-
 	const [openPopperMenu, setOpenPopperMenu] = useState(false);
 	const [clickedUser, setClickedUser] = useState<any>(null);
 	const [anchorElPopperMenu, setAnchorElPopperMenu] = useState(null);
-	const [progressValuePercentage, setProgressValuePercentage] = useState<any>(kr.myScore);
+	const [progressValuePercentage, setProgressValuePercentage] = useState<any>(kr?.myScore);
 	const [popperError, setPopperError] = useState(false);
 
+	useEffect(() => {
+		dispatch(dragDisabled(openProgressDetail));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openProgressDetail]);
 	const handleToggle = (e: any) => {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenProgressDetail((previousOpen: any) => !previousOpen);
@@ -110,7 +117,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 
 	//NEW
 	const [progressPercentageValue, setProgressPercentageValue] = useState<number>();
-	const [progressValue, setProgressValue] = useState<any>(kr.myScore);
+	const [progressValue, setProgressValue] = useState<any>(kr?.myScore);
 	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
 	const [isReset, setIsReset] = useState<boolean>(false);
 	const [scoreInNumber, setScoreInNumber] = useState<any>(0);
@@ -185,6 +192,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			}
 			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 			setProgressValue(score < 0 ? 0 : score);
+			setPopperError(false);
 		}
 	};
 
@@ -244,24 +252,15 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	};
 
 	const progressUnsavedRef = useRef<any>(null);
-	const handleBlanketClicked = () => {
-		if (progressUnsavedRef && progressUnsavedRef?.current) {
-			progressUnsavedRef.current.classList.add('progress-popper-unsaved');
-		}
-		setTimeout(() => {
-			if (progressUnsavedRef && progressUnsavedRef?.current) {
-				progressUnsavedRef.current.classList.remove('progress-popper-unsaved');
-			}
-		}, 2000);
-	};
 	return (
 		<Box className='okr-list-progressbar'>
-			{openProgressDetail && <Box className='progress-blanket' onClick={handleBlanketClicked}></Box>}
 			<div
 				className={`okr-list-progressbar-inner ${openProgressDetail ? 'progressbar-active' : ''}`}
 				onClick={(e: any) => {
-					handleToggle(e);
-					handlePopperScroll(e, 'kr-popper-progress-detail');
+					if (!newKr) {
+						handleToggle(e);
+						handlePopperScroll(e, 'kr-popper-progress-detail');
+					}
 				}}
 			>
 				<Box className='okr-list-progress-head'>
@@ -299,6 +298,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 								isAnyDrawerOpened={props.isAnyDrawerOpened}
 								appDrawerInfo={props.appDrawerInfo}
 								drawerOpen={openProgressDetail}
+								newKr={newKr}
 							/>
 						</Box>
 						{/* <Box className='kr-progress-bottom'>
@@ -318,7 +318,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 					ref={progressUnsavedRef}
 					placement='bottom'
 					transition
-					className={`popper-okr-progress-bar ${popperError ? 'progress-popper-unsaved' : ''}`}
+					className={`popper-okr-progress-bar`}
 					//className={`popper-okr-progress-bar popper-progress-bar popper-progress-bar-bottom`}
 					modifiers={{
 						preventOverflow: {
@@ -406,6 +406,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			aria-label={t('MyGoalProgressSlider')}
 																			//style={{ color }}
 																			value={progressValue}
+																			disabled={kr?.ownTargetValue === 0}
 																			min={0}
 																			max={100}
 																			className={'show-blue-slider'}
@@ -421,10 +422,15 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																<Typography variant='h6'>{progressValuePercentage}%</Typography>
 															</Box>
 															<Box className='progress-input-area'>
-																{editAllowed() && (
+																{!kr?.ownTargetValue && !kr?.ownStartValue ? (
+																	<Box className='popup-progress-value-bottom'>
+																		<Typography variant='h6'>Target not set</Typography>
+																	</Box>
+																) : editAllowed() ? (
 																	<Box className='progress-input-box'>
 																		<TextField
 																			placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																			className={`${popperError ? 'progress-input-unsaved' : ''}`}
 																			value={scoreInNumber}
 																			inputProps={{
 																				maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
@@ -485,6 +491,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			</Box>
 																		)}
 																	</Box>
+																) : (
+																	<></>
 																)}
 																<Box className='progress-link-icon'></Box>
 															</Box>
@@ -509,7 +517,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 													item && (
 														<Box
 															className={`progress-contributor-row ${
-																item.empoyeeId === userDetail.employeeId
+																item.employeeId === userDetail.employeeId
 																	? 'progress-parent-row'
 																	: 'contributor-list-info'
 															} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
@@ -544,29 +552,29 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			<Box className='kr-clap-icon'>
 																				{userDetail.employeeId !== item.employeeId &&
 																					userDetail.employeeId === loginUserAvatar.employeeId &&
-																					kr?.praiseType !== Enums.PRAISE_HIDE && (
+																					item?.praiseType !== Enums.PRAISE_HIDE && (
 																						<>
-																							{kr?.praiseType === Enums.PRAISE_SEND ? (
+																							{item?.praiseType === Enums.PRAISE_SEND ? (
 																								<Tooltip
 																									arrow
 																									title={
 																										<>
 																											{t('sendPraiseTooltip')} <br />{' '}
-																											{`"${kr?.firstName} ${kr?.lastName}"`}
+																											{`"${item?.firstName} ${item?.lastName}"`}
 																										</>
 																									}
 																								>
-																									<IconButton onClick={() => handlePraise(kr, krObj)}>
+																									<IconButton onClick={() => handlePraise(item, krObj)}>
 																										<ClapIcon />
 																									</IconButton>
 																								</Tooltip>
-																							) : kr?.praiseType === Enums.PRAISE_SENT ? (
+																							) : item?.praiseType === Enums.PRAISE_SENT ? (
 																								<Tooltip
 																									arrow
 																									title={
 																										<>
 																											{t('praiseSentTooltip')} <br />{' '}
-																											{`"${kr?.firstName} ${kr?.lastName}"`}
+																											{`"${item?.firstName} ${item?.lastName}"`}
 																										</>
 																									}
 																								>
@@ -663,6 +671,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				<Box className='progress-input-box'>
 																					<TextField
 																						placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																						className={`${popperError ? 'progress-input-unsaved' : ''}`}
 																						value={scoreInNumber}
 																						inputProps={{
 																							maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
@@ -740,7 +749,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 															<Box className='progress-contributor-right'>
-																<Typography variant='h5'>30%</Typography>
+																<Typography variant='h5'>{item.myScore}%</Typography>
 															</Box>
 														</Box>
 													)

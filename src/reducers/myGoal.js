@@ -49,6 +49,7 @@ const INITIAL_STATE = {
 	myOkrImportDataStatus: '',
 	krList: [],
 	krListDataStatus: [],
+	dragDisabled: false,
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -580,6 +581,12 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				krList: [],
 				krListDataStatus: 'failed',
+			};
+		}
+		case actionTypes.DRAG_DISABLED: {
+			return {
+				...state,
+				dragDisabled: action.payload,
 			};
 		}
 		default:
