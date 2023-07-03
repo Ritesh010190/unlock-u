@@ -21,7 +21,7 @@ import {
 
 // Get global task
 
-const fetchGlobalTaskPending = () => ({
+export const fetchGlobalTaskPending = () => ({
 	type: GLOBAL_TASK_PENDING,
 });
 const fetchGlobalTaskCompleted = (payload) => ({

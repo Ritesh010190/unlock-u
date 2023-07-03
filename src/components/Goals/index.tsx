@@ -16,7 +16,7 @@ import { useSnackbar } from 'notistack';
 import clone from 'clone';
 import _ from 'lodash';
 import { Enums } from '../../config/enums';
-import './style.scss';
+//import './style.scss';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
