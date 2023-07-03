@@ -57,6 +57,8 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		isLaunchFormEdited,
 		setIsLaunchFormEdited,
 		setIsCreateLinkPopupOpen,
+		selectedDate,
+		handleSaveCallBack,
 	} = props;
 	// console.log('WeeklyTaskDetails ===> ', props);
 
@@ -221,7 +223,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	/**
 	 * Task List Related
 	 */
-	const callUpdateTaskDetailsAPI = async (task: any) => {
+	const callUpdateTaskDetailsAPI = async (task: any, isDateChanged = false) => {
 		let data = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
@@ -238,6 +240,16 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
 			const { entity } = updateTaskResponse?.data || {};
 			if (entity) {
+				// if (isDateChanged) {
+				// 	if (
+				// 		task?.dueDate &&
+				// 		selectedDate.endDate &&
+				// 		moment(new Date(task?.dueDate)).isAfter(moment(new Date(selectedDate.endDate)))
+				// 	) {
+				// 		const messages = 'Good Job! Your task will be saved in the future week';
+				// 		showApiMsgs(`${messages} `, 'success');
+				// 	}
+				// }
 				// const data = { ...globalTaskRequest };
 				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 				tasksCopy = tasksCopy.map((taskVal: any) => {
@@ -459,7 +471,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, true);
 		} catch (error) {
 			console.error(error);
 		}
@@ -619,6 +631,9 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						globalTaskRequest={globalTaskRequest}
 						defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 						getRecentSearchesList={getRecentSearchesList}
+						dueDate={selectedDate?.endDate || null}
+						startDate={selectedDate?.startDate || null}
+						handleSaveCallBack={handleSaveCallBack}
 					/>
 				</div>
 				{allTaskList &&

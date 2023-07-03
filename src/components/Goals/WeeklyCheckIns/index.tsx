@@ -564,6 +564,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [showFutureWeekMessage, setShowFutureWeekMessage] = useState<string>('');
 
 	// useEffect(() => {
 	// 	window.scrollTo(0, 0);
@@ -680,7 +681,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setDefaultRecentUserList([]);
 		}
 	};
-
+	const handleSaveCallBack = (message: string) => {
+		message && setShowFutureWeekMessage(message);
+	};
 	// ********************************************************************
 	// ********************************************************************
 	return (
@@ -776,6 +779,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									getCheckInWeekDate={getCheckInWeekDate}
 									checkinNewChip={checkinNewChip}
 									setCheckinNewChip={setCheckinNewChip}
+									showFutureWeekMessage={showFutureWeekMessage || ''}
 								/>
 							)}
 						</Box>
@@ -822,6 +826,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									setIsLaunchFormEdited={setIsLaunchFormEdited}
 									setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 									myRef={myRef}
+									handleSaveCallBack={handleSaveCallBack}
 								/>
 							) : (
 								<Box className='loading-center'>

@@ -50,6 +50,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 		totalWeeksCount,
 		getCheckInWeekDate,
 		checkinNewChip,
+		showFutureWeekMessage = '',
 	} = props;
 
 	const [completeByDate, setCompleteBy] = useState<any>(null);
