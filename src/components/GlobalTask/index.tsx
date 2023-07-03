@@ -20,6 +20,7 @@ import LinearLoader from '../Common/Loader';
 import {
 	completedGlobalTask,
 	deleteGlobalTask,
+	fetchGlobalTaskPending,
 	getAllGlobalTask,
 	getRecentAssignee,
 	globalTaskNotificationRedirection,
@@ -108,6 +109,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		dispatch(fetchGlobalTaskPending());
 		if (!taskRedirected) {
 			fetchGlobalTask(Enums.ZERO);
 		}

@@ -34,7 +34,7 @@ import { TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
-import { getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
+import { fetchGlobalTaskPending, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -59,6 +59,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
+	const [checkInFutureDates, setCheckInFutureDates] = React.useState<any>([]);
 	const [defaultCheckInData, setDefaultCheckInData] = React.useState<any>([]);
 	const [checkInData, setCheckInData] = useState<any>([]);
 	const [checkInDataCopy, setCheckInDataCopy] = useState<any>([]);
@@ -307,11 +308,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		showLoader(true);
 		let response = await getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			if (response.data.entity.checkInWeeklyDatesResponse.length) {
-				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
+			const { entity } = response?.data || {};
+			const { checkInWeeklyDatesResponse, upcomingWeeklyDatesResponse } = entity || {};
+			if (checkInWeeklyDatesResponse && checkInWeeklyDatesResponse.length) {
+				let reverseDates: any = checkInWeeklyDatesResponse.reverse();
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
-				setTotalWeeksCount(response.data.entity.checkInWeeklyDatesResponse.length);
+				setTotalWeeksCount(checkInWeeklyDatesResponse.length);
 				if (isFirstLoad) {
 					getLastDate = canCheckInEdit() ? reverseDates.slice(-2)[0] : reverseDates.slice(-3)[0];
 					setTabSelected(canCheckInEdit() ? reverseDates.length - 2 : reverseDates.length - 3);
@@ -326,6 +329,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				showLoader(false);
 				setCheckInDates(reverseDates);
 			}
+			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
+				setCheckInFutureDates(upcomingWeeklyDatesResponse);
+			}
 		}
 	};
 
@@ -334,10 +340,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		showLoader(true);
 		let response = await getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			if (response.data.entity.checkInWeeklyDatesResponse.length) {
-				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
+			const { entity } = response?.data || {};
+			const { checkInWeeklyDatesResponse, upcomingWeeklyDatesResponse } = entity || {};
+			if (checkInWeeklyDatesResponse && checkInWeeklyDatesResponse.length) {
+				let reverseDates: any = checkInWeeklyDatesResponse.reverse();
 				showLoader(false);
 				setCheckInDates(reverseDates);
+			}
+
+			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
+				setCheckInFutureDates(upcomingWeeklyDatesResponse);
 			}
 		}
 	};
@@ -639,6 +651,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				startDate: startDate ? formatOneOnOneRequestDate(startDate) : null,
 				endDate: endDate ? formatOneOnOneRequestDate(endDate) : null,
 			};
+			dispatch(fetchGlobalTaskPending());
 			setGlobalTaskRequest(data);
 			getAllTask(data);
 			getRecentSearchesList();
@@ -682,6 +695,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		}
 	};
 	const handleSaveCallBack = (message: string) => {
+		getCheckInDatesFromTask();
+		isCheckinSubmitted();
 		message && setShowFutureWeekMessage(message);
 	};
 	// ********************************************************************
@@ -780,6 +795,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									checkinNewChip={checkinNewChip}
 									setCheckinNewChip={setCheckinNewChip}
 									showFutureWeekMessage={showFutureWeekMessage || ''}
+									checkInFutureDates={checkInFutureDates}
 								/>
 							)}
 						</Box>

@@ -153,7 +153,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		if (globalTaskListStatus) {
 			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
 				const { pagingInfo, entity } = globalTaskListResponse || {};
-				const { totalPages, pageIndex } = pagingInfo || {};
+				const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
 				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 				setCompletedTaskCount(completedCount || Enums.ZERO);
 				setToDoTaskCount(toDoCount || Enums.ZERO);
@@ -633,7 +633,10 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						getRecentSearchesList={getRecentSearchesList}
 						dueDate={selectedDate?.endDate || null}
 						startDate={selectedDate?.startDate || null}
-						handleSaveCallBack={handleSaveCallBack}
+						handleSaveCallBack={(message: string) => {
+							setIsNewTaskEdited(false);
+							handleSaveCallBack(message);
+						}}
 					/>
 				</div>
 				{allTaskList &&
