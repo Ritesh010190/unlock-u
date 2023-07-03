@@ -360,7 +360,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 										{loginUserAvatar.employeeId === userDetail.employeeId && (
 											<Box
 												className={`progress-contributor-row progress-parent-row ${
-													loginUserAvatar.employeeId !== userDetail.employeeId ? '' : 'parent-row-space'
+													loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''
 												}`}
 											>
 												<Box className='progress-contributor-left'>
@@ -512,7 +512,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																item.empoyeeId === userDetail.employeeId
 																	? 'progress-parent-row'
 																	: 'contributor-list-info'
-															} ${loginUserAvatar.employeeId !== userDetail.employeeId ? '' : 'parent-row-space'}`}
+															} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
 														>
 															{' '}
 															<Box className='progress-contributor-left'>
