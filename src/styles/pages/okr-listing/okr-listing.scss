@@ -192,12 +192,8 @@
 						}
 					}
 				}
-				ul {
-					li {
-						&.okr-col4 {
-							align-items: unset;
-						}
-					}
+				.okr-list-progress-head {
+					padding: 18px 35px 0;
 				}
 			}
 			.okr-keys-listing {
@@ -1098,7 +1094,7 @@
 			}
 		}
 	}
-	
+
 	&.progress-popper-unsaved {
 		animation: mymove 0.75s 4;
 	}
@@ -1233,6 +1229,33 @@
 					}
 				}
 			}
+		}
+	}
+}
+.popper-menu-list {
+	min-width: 214px;
+	.MuiPaper-elevation1 {
+		ul {
+			li {
+				padding: 10px 20px !important;
+				min-width: 120px !important;
+			}
+		}
+	}
+	ul li svg {
+		width: 16px;
+		height: 16px;
+		margin-right: 10px;
+	}
+	&.okr-list-popper-menu {
+		margin-right: 0;
+		.MuiListItemIcon-root {
+			min-width: 30px;
+		}
+	}
+	&.org-menu-list {
+		li {
+			padding-left: 32px;
 		}
 	}
 }
