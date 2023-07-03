@@ -107,43 +107,57 @@ export function MeetingDetailPdf(props) {
 																<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
 																<Text>{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}</Text>
 															</View> */}
-															<View style={styles.task_action_col}>
-																<Text style={styles.task_action_label}>Priority: </Text>
-																<Text style={styles.task_action_label}>{task?.priority ? task?.priority : ''},</Text>
+															<View style={styles.task_action_top}>
+																{task?.priority && (
+																	<View style={styles.task_action_col}>
+																		<Text style={styles.task_action_label}>Priority: </Text>
+																		<Text style={styles.task_action_label_txt}>
+																			{task?.priority ? task?.priority : ''},
+																		</Text>
+																	</View>
+																)}
+																{task?.createdOn && (
+																	<View style={styles.task_action_col}>
+																		<Text style={styles.task_action_label}>Created On: </Text>
+																		<Text style={styles.task_action_label_txt}>
+																			{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''},
+																		</Text>
+																	</View>
+																)}
+																{task?.dueDate && (
+																	<View style={styles.task_action_col}>
+																		<Text style={styles.task_action_label}>Due On: </Text>
+																		<Text style={styles.task_action_label_txt}>
+																			{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''},
+																		</Text>
+																	</View>
+																)}
+																{task?.completeDate && (
+																	<View style={styles.task_action_col}>
+																		<Text style={styles.task_action_label}>Complete Date: </Text>
+																		<Text style={styles.task_action_label_txt}>
+																			{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}
+																		</Text>
+																	</View>
+																)}
 															</View>
-															<View style={styles.task_action_col}>
-																<Text style={styles.task_action_label}>Created On: </Text>
-																<Text style={styles.task_action_label}>
-																	{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''},
-																</Text>
-															</View>
-															<View style={styles.task_action_col}>
-																<Text style={styles.task_action_label}>Due On: </Text>
-																<Text style={styles.task_action_label}>
-																	{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''},
-																</Text>
-															</View>
-															<View style={styles.task_action_col}>
-																<Text style={styles.task_action_label}>Complete Date: </Text>
-																<Text style={styles.task_action_label}>
-																	{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}
-																</Text>
-															</View>
-															<View style={styles.task_action_col}>
-																<Text style={styles.task_action_label}>Assigned By: </Text>
-																<Text style={styles.task_action_label}>
-																	{task?.assignedBy?.firstName
-																		? task?.assignedBy?.firstName + task?.assignedBy?.lastName
-																		: ''}
-																</Text>
-															</View>
-															<View style={styles.task_action_col}>
-																<Text style={styles.task_action_label}>Assigned To: </Text>
-																<Text style={styles.task_action_label}>
-																	{task?.assignedTo?.firstName
-																		? task?.assignedTo?.firstName + task?.assignedTo?.lastName
-																		: ''}
-																</Text>
+															<View style={styles.task_action_top}>
+																<View style={styles.task_action_col}>
+																	<Text style={styles.task_action_label}>Assigned By: </Text>
+																	<Text style={styles.task_action_label_txt}>
+																		{task?.assignedBy?.firstName
+																			? task?.assignedBy?.firstName + task?.assignedBy?.lastName
+																			: ''}
+																	</Text>
+																</View>
+																<View style={styles.task_action_col}>
+																	<Text style={styles.task_action_label}>Assigned To: </Text>
+																	<Text style={styles.task_action_label_txt}>
+																		{task?.assignedTo?.firstName
+																			? task?.assignedTo?.firstName + task?.assignedTo?.lastName
+																			: ''}
+																	</Text>
+																</View>
 															</View>
 														</View>
 													</View>

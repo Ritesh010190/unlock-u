@@ -383,4 +383,15 @@ export const styles = StyleSheet.create({
 		fontSize: 9,
 		color: '#416390',
 	},
+	task_action_label_txt: {
+		fontSize: 9,
+		color: '#292929',
+	},
+	task_action_top: {
+		display: 'flex',
+		justifyContent: 'flex-start',
+		flexDirection: 'row',
+		alignItems: 'center',
+		paddingBottom: '5px',
+	},
 });
