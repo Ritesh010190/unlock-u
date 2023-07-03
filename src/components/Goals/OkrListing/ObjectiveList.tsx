@@ -124,7 +124,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [openCFR, setOpenCFR] = useState<boolean>(false);
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
-	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
+	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser:{} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 	const [openKrId, setOpenKrId] = useState<any>(0);
 
@@ -218,8 +218,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		});
 	}, [openCFR]);
 
-	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
-		debugger
+	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string, taggedUser = {}) => {
 		if (Boolean(okr) || Boolean(kr)) {
 			setOpenCFR(true);
 			if (tabToOpen) {
@@ -229,6 +228,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				type: type,
 				okr: okr,
 				kr: kr,
+				taggedUser: taggedUser,
 			});
 		}
 	};
@@ -2002,6 +2002,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							kr={modalCfrData.kr}
 							okr={modalCfrData.okr}
 							type={modalCfrData.type}
+							taggedUser={modalCfrData.taggedUser}
 							setIsTaskModified={setIsTaskModified}
 							openCFR={openCFR}
 							setOpenCFR={setOpenCFR}
