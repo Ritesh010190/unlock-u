@@ -100,7 +100,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
 
-		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}$action=academy`;
 		const params: any = [];
 
 		params['requestParams'] = payloadToSend;
