@@ -383,7 +383,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 														<Box className='progress-contributor-progress-inner'>
 															<Box className='popup-progress-box'>
 																<Box className='popup-progress-track'>
-																	<Box className='popup-progress-value'>
+																{!(!kr?.ownTargetValue && !kr?.ownStartValue) ? <Box className='popup-progress-value'>
 																		<Typography variant='h6'>
 																			{getTargetValueFormated(
 																				loginUserAvatar?.ownStartValue,
@@ -400,7 +400,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				props.okrMasterData
 																			)}
 																		</Typography>
-																	</Box>
+																	</Box> :<Box className='popup-progress-track'></Box>}
 																	<Box className='popup-progress-rail'>
 																		<Slider
 																			aria-label={t('MyGoalProgressSlider')}
@@ -419,12 +419,12 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		/>
 																	</Box>
 																</Box>
-																<Typography variant='h6'>{progressValuePercentage}%</Typography>
+																{!(!kr?.ownTargetValue && !kr?.ownStartValue) && <Typography variant='h6'>{progressValuePercentage}%</Typography>}
 															</Box>
 															<Box className='progress-input-area'>
 																{!kr?.ownTargetValue && !kr?.ownStartValue ? (
 																	<Box className='popup-progress-value-bottom'>
-																		<Typography variant='h6'>Target not set</Typography>
+																		<Typography variant='h6'>You haven't set a target for youself</Typography>
 																	</Box>
 																) : editAllowed() ? (
 																	<Box className='progress-input-box'>
@@ -494,7 +494,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																) : (
 																	<></>
 																)}
-																<Box className='progress-link-icon'></Box>
+																	{!(!kr?.ownTargetValue && !kr?.ownStartValue) && <Box className='progress-link-icon'></Box>}
 															</Box>
 														</Box>
 
