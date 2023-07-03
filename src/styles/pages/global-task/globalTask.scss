@@ -241,6 +241,7 @@
 			color: $color-primary2 !important;
 			text-transform: uppercase;
 			margin: 0 0px 0 5px;
+			padding: 0 5px;
 		}
 	}
 	.priority-chip {
@@ -495,7 +496,7 @@
 					width: 24px;
 					height: 24px;
 					position: absolute;
-					left: 8px;
+					left: -16px;
 					top: 50%;
 					margin-top: -12px;
 					opacity: 0;
@@ -517,9 +518,9 @@
 						opacity: 1;
 					}
 				}
-				// .task-list-panel-head {
-				// 	padding-left: 0;
-				// }
+				.task-list-panel-head {
+					margin-bottom: 0;
+				}
 			}
 		}
 		&.expand-row {
