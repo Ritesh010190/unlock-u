@@ -477,7 +477,14 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
+		const value = selectedDate?.endDate || null;
+		const requestPayload = {
+			...task,
+			dueDate: value,
+			dueDateText: value ? getGlobalTaskListDueDate(new Date(value)) : '',
+			overDueText: '',
+			isOverDue: false,
+		};
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
