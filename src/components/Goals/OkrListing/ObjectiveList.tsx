@@ -1779,6 +1779,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		isDeleteBtnVisible={
 																			props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
 																		}
+																		handleCfrOpen={handleCfrOpen}
 																	/>
 																</Box>
 															))}
