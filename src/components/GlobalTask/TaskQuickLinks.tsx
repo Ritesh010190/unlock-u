@@ -158,7 +158,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			{/* // ) : (
 			// 	<></>
 			// )} */}
-			{!isCreateTask && formDetails?.completeDate && callingFrom === 'GlobalTask' && (
+			{!isCreateTask && formDetails?.completeDate && (callingFrom === 'GlobalTask' || callingFrom === 'CheckInTask') && (
 				<Box className='links-col created-on-links'>
 					<OKRButton
 						className='created-btn btn-link-type1'

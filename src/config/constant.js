@@ -465,6 +465,7 @@ export const LEARNING = 'https://academy.unlockokr.com/login/login.php';
 export const LEARNINGU = process.env.REACT_APP_LEARNINGU; //'https://unlock-u.unlocklearn.com/sso/login.php';
 export const UNLOCKKEY = 'UnlockWork';
 export const UNLOCKAPPNAME = 'Unlock:Work';
+export const UNLOCKACADEMYACTION = 'academy';
 export const UNLOCKUTOKEN = '8c06e56a98f5f531e8de75f0e368995c';
 export const FREE_COURSES_UNLOCKU_TOCKEN = 'core_user_get_academy_list'; // 'core_user_get_free_or_featured_courses';
 export const TRENDING_COURSES_UNLOCKU_TOCKEN = 'get_free_courses_of_okr_academy'; // 'core_user_get_trending_courses';

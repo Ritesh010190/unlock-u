@@ -62,7 +62,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
-			if ((callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask') && !formDetails?.taskDueDate) {
+			if (callingFrom === 'OneOnOneTask' && !formDetails?.taskDueDate) {
 				// enqueueSnackbar('Please select due date', {
 				// 	variant: 'error',
 				// 	autoHideDuration: 3000,
@@ -77,6 +77,8 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					dueDate: formDetails?.taskDueDate
 						? formatOneOnOneRequestDate(formDetails?.taskDueDate)
 						: callingFrom === 'KrTask' && props?.dueDate
+						? formatOneOnOneRequestDate(props?.dueDate)
+						: callingFrom === 'CheckInTask' && props?.dueDate
 						? formatOneOnOneRequestDate(props?.dueDate)
 						: null,
 					priority: formDetails?.priority || Enums.ONE,
