@@ -1614,6 +1614,5 @@
 	"noOtherUserNotesSubHeadText":"Notes will appear here, once added.",
 	"noOtherUserTaskText": "{{userName}} has not written any task so far",
 	"noOtherUserTaskSubHeadText":"Tasks will appear here, once added.",
-	"noTasksCreated":"No Tasks Created Yet.",
-	"checkinsFutureWeekTooltip": "Good Job! <br/> Your task will be saved in the week of (29th May, 2023 - 04th Jan, 2023)"
+	"noTasksCreated":"No Tasks Created Yet."
 }

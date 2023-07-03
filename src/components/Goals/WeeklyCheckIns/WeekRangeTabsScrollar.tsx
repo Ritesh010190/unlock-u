@@ -52,7 +52,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 		checkinNewChip,
 		showFutureWeekMessage = '',
 	} = props;
-
+	const [showCheckinsTooltip, setShowCheckinsTooltip] = useState(false);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 6);
@@ -92,6 +92,17 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 	useEffect(() => {
 		scrollTabs();
 	}, []);
+
+	useEffect(() => {
+		if (showFutureWeekMessage) {
+			setShowCheckinsTooltip(true);
+		}
+		const timer = setTimeout(() => {
+			setShowCheckinsTooltip(false);
+		}, 10000);
+
+		return () => clearTimeout(timer);
+	}, [showFutureWeekMessage]);
 
 	return (
 		<>
@@ -153,7 +164,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 				{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
 				{selectedUser.employeeId === userDetail.employeeId ? (
 					!checkinNewChip ? (
-						showFutureWeekMessage === null ? (
+						!showFutureWeekMessage ? (
 							<ReactDateRangePicker
 								type={'ContributorList'}
 								startDateValue={null}
@@ -179,11 +190,11 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							/>
 						) : (
 							<Tooltip
-								open={true}
+								open={showCheckinsTooltip}
 								title={
 									<Box className='tooltip-text'>
 										<EmojiDoneIcon />
-										<Typography dangerouslySetInnerHTML={{ __html: t('checkinsFutureWeekTooltip') }}></Typography>
+										<Typography dangerouslySetInnerHTML={{ __html: showFutureWeekMessage }}></Typography>
 									</Box>
 								}
 								placement='top'
