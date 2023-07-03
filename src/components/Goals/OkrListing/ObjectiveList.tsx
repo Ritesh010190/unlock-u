@@ -839,7 +839,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkCanAddKr = (objective: any, kr: any, addbtn = false) => {
-		if (objective.teamId > 0) {
+		// Added Extra check for Teams OKR and KR ==> OP-15481
+		if (objective.teamId > 0 || objective?.parentTeamDetail?.teamId > 0) {
 			if (
 				(objective.importedId === 0 &&
 					(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)) ||

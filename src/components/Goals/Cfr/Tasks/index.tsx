@@ -28,6 +28,7 @@ import '../../../../styles/pages/drawer/krTaskDrawer.scss';
 import {
 	completedGlobalTask,
 	deleteGlobalTask,
+	fetchGlobalTaskPending,
 	getAllGlobalTask,
 	getRecentAssignee,
 } from '../../../../action/globalTask';
@@ -409,6 +410,7 @@ export const Tasks: React.FC<any> = (props) => {
 	}, [isLaunchFormEdited]);
 	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
+			dispatch(fetchGlobalTaskPending());
 			getAllTask(defaultTaskListRequest);
 			resetTabDetails(false);
 		}
@@ -423,7 +425,7 @@ export const Tasks: React.FC<any> = (props) => {
 		if (globalTaskListStatus) {
 			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
 				const { pagingInfo, entity } = globalTaskListResponse || {};
-				const { totalPages, pageIndex } = pagingInfo || {};
+				const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
 				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 				setCompletedTaskCount(completedCount || Enums.ZERO);
 				setToDoTaskCount(toDoCount || Enums.ZERO);

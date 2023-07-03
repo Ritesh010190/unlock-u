@@ -27,7 +27,13 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
 import { CreateTask } from '../../GlobalTask/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
-import { completedGlobalTask, deleteGlobalTask, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
+import {
+	completedGlobalTask,
+	deleteGlobalTask,
+	fetchGlobalTaskPending,
+	getAllGlobalTask,
+	getRecentAssignee,
+} from '../../../action/globalTask';
 import { getKrListing, updateTask } from '../../../action/myGoal';
 import { RightArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { TaskList } from '../../GlobalTask/TaskList';
@@ -619,6 +625,7 @@ export const LaunchTemplate = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		dispatch(fetchGlobalTaskPending());
 		fetchGlobalTask(Enums.ZERO);
 		if (userDetail && userDetail?.employeeId) {
 			let data = `empId=${userDetail.employeeId}`;
@@ -1117,23 +1124,27 @@ export const LaunchTemplate = (props: any) => {
 	const handleCompleteTaskOnEdit = async (e: any, task: any) => {
 		try {
 			const { checked } = e.target;
-			setLoader(true);
 			const updatedTaskDetails = { ...task, isCompleted: checked };
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
-			callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
-			const requestPayload = { taskId: task.taskId, isCompleted: checked };
-			const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
-			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
-				// const data = { ...globalTaskRequest };
-				// getAllTask(data);
-				setLoader(false);
+			if (task?.taskId && task?.isTaskAddedNew) {
+				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
 			} else {
-				const responseAPI = taskCompleteResponse?.data?.messageList || {};
-				const keys = Object.keys(responseAPI);
-				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-				console.log('handleCompleteTaskOnEdit ===> Error ', messages);
-				// showApiMsgs(`${messages} `, 'error');
-				setLoader(false);
+				setLoader(true);
+				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				const requestPayload = { taskId: task.taskId, isCompleted: checked };
+				const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
+				if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+					// const data = { ...globalTaskRequest };
+					// getAllTask(data);
+					setLoader(false);
+				} else {
+					const responseAPI = taskCompleteResponse?.data?.messageList || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					console.log('handleCompleteTaskOnEdit ===> Error ', messages);
+					// showApiMsgs(`${messages} `, 'error');
+					setLoader(false);
+				}
 			}
 		} catch (error) {
 			console.log('handleCompleteTaskOnEdit ===> Error ', error);
