@@ -160,6 +160,7 @@
 			.okr-head {
 				padding-top: 5px;
 				padding-bottom: 20px;
+				padding-right: 10px;
 				position: relative;
 				> svg {
 					position: absolute;
@@ -202,7 +203,7 @@
 			.okr-keys-listing {
 				.MuiCollapse-wrapperInner {
 					padding: 0 10px 20px 40px;
-					.my-obj-listing-inner {
+					.okr-listing-wrapper-inner {
 						padding: 0px;
 						box-shadow: none;
 						ul {
@@ -224,22 +225,13 @@
 						}
 						.okr-objective {
 							max-width: 100%;
-							padding-left: 2.5625em;
 							svg {
 								left: 0.4375em;
 							}
 						}
 						.card-toggle {
-							padding-left: 2.5625em;
 							&.listing-add-kr {
 								padding: 0;
-							}
-						}
-					}
-					.orphen-kr-content {
-						.my-obj-listing-inner {
-							ul {
-								padding-left: 0px;
 							}
 						}
 					}
@@ -478,6 +470,14 @@
 						}
 					}
 				}
+				&.kebab-icon {
+					width: auto;
+					height: auto;
+					margin-top: 0;
+					&:hover {
+						background: transparent;
+					}
+				}
 			}
 		}
 	}
@@ -587,6 +587,7 @@
 	}
 	.obj-progress {
 		max-width: 100% !important;
+		min-height: auto !important;
 	}
 	.kr-settings-value {
 		padding: 0 5px;

@@ -72,7 +72,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 				newKeyList.map((item: any) => (
 					<Box className=''>
 						<Box
-							className='my-obj-listing-content kr-listing-content orphen-kr-content'
+							className='my-obj-listing-content kr-listing-content'
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>

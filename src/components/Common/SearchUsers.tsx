@@ -79,10 +79,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 		if (defaultFocus) {
 			if (defaultFocusSetTime) {
 				setTimeout(function () {
-					ref.current.focus();
+					ref?.current?.focus();
 				}, 100);
 			} else {
-				ref.current.focus();
+				ref?.current?.focus();
 			}
 		}
 	}, [defaultFocus]);

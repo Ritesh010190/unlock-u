@@ -19,6 +19,8 @@ import { CancelIcon } from '../../config/svg/Action';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { globalTaskCreateLinkUnSaveCheck } from '../../action/globalTask';
+import { useDispatch } from 'react-redux';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	const {
@@ -34,6 +36,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 	} = props;
 	// console.log('KR List ===> ', krList, loader, formDetails);
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
 	const [allKRList, setAllKRList] = useState<any>(null);
@@ -55,6 +58,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			if (isCreateTask || callingFrom === 'OneOnOneTask') {
 				setIsCreateLinkPopupOpen(true);
+				dispatch(globalTaskCreateLinkUnSaveCheck(true));
 			}
 			setOpen(true);
 		} else {
@@ -65,6 +69,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		setAnchorEl(null);
 		if (isCreateTask || callingFrom === 'OneOnOneTask') {
 			setIsCreateLinkPopupOpen(false);
+			dispatch(globalTaskCreateLinkUnSaveCheck(false));
 		}
 		setOpen(false);
 		clearKrListSearch();
