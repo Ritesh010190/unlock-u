@@ -117,6 +117,7 @@ import {
 	GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST,
 	DELETE_CHECKINDATA,
 	CHECKINALREADY_ADDED,
+	TENANT_DOWNTIME,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -217,7 +218,6 @@ export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}?${
 export const saveSettingCheckInAPI = (data) => postRequest(`${SAVECHECKINDATA}`, data);
 export const deleteSettingCheckInAPI = (data) => deleteRequest(`${DELETE_CHECKINDATA}?${data}`, data);
 export const checkinAlreadyAdded = (data) => getRequest(`${CHECKINALREADY_ADDED}?${data}`, data);
-
 
 //Confidence
 export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);

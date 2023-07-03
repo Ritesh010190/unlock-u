@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
-import { getUserDetails } from '../../config/utils';
+import { getOrdinalSuffix, getUserDetails } from '../../config/utils';
 import '../../styles/pages/landing/landing-page.scss';
 import { RecognizeBadges } from '../Common/RecognizeBadges';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,7 @@ import {
 	getLandingFeedbackRequest1On1Count,
 	showLoader,
 	updateRoute,
+	getTenantDowntime,
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
@@ -42,6 +43,7 @@ import { useSnackbar } from 'notistack';
 import { isDashboardRefresh } from '../../action/signalR';
 import { PraiseWallWidget } from './PraiseWallWidget';
 import { praiseRecognizeId } from '../../action/recognize';
+import { ReportsTooltipIcon } from '../../config/svg/CommonSvgIcon';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -60,6 +62,7 @@ const Home: React.FC<any> = (props: any) => {
 	const [globalTaskData, setGlobalTaskData] = useState<any>([]);
 	const [globalTaskLoading, setGlobalTaskLoading] = useState(false);
 	const [toDoTaskCount, setToDoTaskCount] = useState(0);
+	const [downTimeData, setDownTimeData] = useState<any>('');
 	const endDateValue = new Date();
 	endDateValue.setMonth(endDateValue.getMonth() + 1);
 	const startDateValue = new Date(endDateValue);
@@ -72,6 +75,7 @@ const Home: React.FC<any> = (props: any) => {
 	const { isDashboardRefreshValue } = useSelector((state: any) => state.signalRReducer);
 
 	useEffect(() => {
+		getTenantDowntimeDetails();
 		getCheckinDetails();
 		getDashboardTilesData();
 		getGlobalTaskList();
@@ -102,6 +106,32 @@ const Home: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus]);
+
+	const getTenantDowntimeDetails = async () => {
+		const tenantDowntime: any = await dispatch(getTenantDowntime());
+		if (tenantDowntime && tenantDowntime.data.status === 200) {
+			const entity = tenantDowntime.data.entity;
+			if (entity && entity?.downTimeStart) {
+				const startDate = new Date(new Date(entity.downTimeStart) + 'UTC');
+				const endDate = new Date(new Date(entity.downTimeEnd) + 'UTC');
+				const displayDate = new Date(startDate);
+				const msgDisplayDate = new Date(displayDate.setDate(displayDate.getDate() - entity.messageDisplayDays));
+
+				if (new Date() >= msgDisplayDate && new Date() <= startDate) {
+					const day = startDate.getDate();
+					const month = startDate.toLocaleString('default', { month: 'long' });
+					const year = startDate.getFullYear();
+
+					const formattedDate = `${day}/${month}/${year}`;
+					const startTime = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+					const endTime = endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+					const downTimeData = `<strong>[date ${formattedDate}] from [start time ${startTime}] to [end time ${endTime}]</strong>`;
+					setDownTimeData(entity.downTimeMessage.replace('{0}', downTimeData));
+				}
+			}
+		}
+	};
 
 	const getCheckinDetails = async () => {
 		dispatch(showLoader(true));
@@ -287,6 +317,16 @@ const Home: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box key={userDetail?.employeeId}>
+			{downTimeData && (
+				<Box className='dashboard-ticker'>
+					<ReportsTooltipIcon />
+					<Typography
+						dangerouslySetInnerHTML={{
+							__html: downTimeData,
+						}}
+					></Typography>
+				</Box>
+			)}
 			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'></Box>

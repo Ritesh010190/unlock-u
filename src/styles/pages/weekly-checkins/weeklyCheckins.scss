@@ -715,6 +715,105 @@
 				margin-bottom: 0px;
 				@include border-radius(6px 6px 0 0);
 			}
+			.checkins-task-area {
+				.create-task-block {
+					padding: 0px;
+					background: none;
+					border: 0px;
+					border-radius: 0px;
+					.textfield-wrap {
+						.MuiInputBase-root {
+							background: transparent;
+						}
+					}
+				}
+				.task-list-area {
+					.task-list-head {
+						margin-bottom: 20px;
+						@include align-items(center);
+						.task-list-head-left {
+							.is-complted-switch {
+								margin-left: 0;
+							}
+						}
+						.task-list-head-right {
+							.list-filter-btn,
+							.task-sorting-btn {
+								background: $color-bg-filterbtn;
+								&.active {
+									background: $color-white;
+								}
+							}
+							.user-search {
+								.MuiInputBase-root {
+									background: $color-white;
+								}
+							}
+						}
+					}
+				}
+			}
+			/* Planned and Accomplished New design*/
+			// &.planned-accomplished {
+			// 	padding: 0;
+			// 	background: transparent;
+			// 	.accomplish-ques-title {
+			// 		margin: 0;
+			// 		padding: 30px 30px 12px;
+			// 		background: $color-bg-form;
+			// 		@include border-radius(6px 6px 0 0);
+			// 	}
+			// 	.checkins-task-area {
+			// 		.create-task-block {
+			// 			padding: 0px 30px;
+			// 			background: $color-bg-form;
+			// 			border: 0px;
+			// 			border-radius: 0px;
+			// 			.textfield-wrap {
+			// 				.MuiInputBase-root {
+			// 					background: transparent;
+			// 				}
+			// 			}
+			// 		}
+			// 		.task-list-area {
+			// 			.task-list-head {
+			// 				margin: 0;
+			// 				padding: 25px 30px 10px;
+			// 				@include align-items(center);
+			// 				background: $color-bg-form;
+			// 				.task-list-head-left {
+			// 					.is-complted-switch {
+			// 						margin-left: 0;
+			// 					}
+			// 				}
+			// 				.task-list-head-right {
+			// 					.list-filter-btn,
+			// 					.task-sorting-btn {
+			// 						background: $color-bg-filterbtn;
+			// 						&.active {
+			// 							background: $color-white;
+			// 						}
+			// 					}
+			// 					.user-search {
+			// 						.MuiInputBase-root {
+			// 							background: $color-white;
+			// 						}
+			// 					}
+			// 				}
+			// 			}
+			// 			.full-rectangular-card {
+			// 				margin-top: 0;
+			// 				background: $color-bg-form;
+			// 				border: 0px;
+			// 			}
+			// 			.task-list-panel {
+			// 				&:after {
+			// 					background-color: $color-border-tile;
+			// 				}
+			// 			}
+			// 		}
+			// 	}
+			// }
 		}
 	}
 	.ques-ans-list-bottom {
