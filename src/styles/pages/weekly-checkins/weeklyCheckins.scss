@@ -1234,6 +1234,9 @@
 	@include flex;
 	@include align-items(center);
 	.calendar-btn {
+		@include flex;
+		width: 14px;
+		height: 14px;
 		margin-left: -28px;
 		margin-top: -10px;
 		.MuiButton-root {
