@@ -198,6 +198,24 @@ body {
 				}
 			}
 		}
+		&.checkins-future-week-tooltip {
+			margin-left: -35px;
+			.MuiTooltip-tooltip {
+				max-width: 445px;
+				margin: 0 0 25px 0;
+				padding: 6px 10px 6px 5px;
+			}
+			.tooltip-text {
+				@include flex;
+				@include align-items(flex-start);
+				svg {
+					height: 16px;
+					min-width: 16px;
+					margin-right: 5px;
+					margin-top: 5px;
+				}
+			}
+		}
 	}
 
 	/**tooltip html css start here**/
