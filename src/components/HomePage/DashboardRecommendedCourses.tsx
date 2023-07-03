@@ -10,7 +10,13 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { FREE_COURSES_UNLOCKU_TOCKEN, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
+import {
+	FREE_COURSES_UNLOCKU_TOCKEN,
+	LEARNINGU,
+	UNLOCKAPPNAME,
+	UNLOCKUTOKEN,
+	UNLOCKACADEMYACTION,
+} from '../../config/constant';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Skeleton } from '@material-ui/lab';
 
@@ -99,8 +105,9 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		const company_identifier = unlockEncryptString(tenantData.tenantId);
 		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
+		const action = unlockEncryptString(UNLOCKACADEMYACTION);
 
-		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}$action=academy`;
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&action=${action}`;
 		const params: any = [];
 
 		params['requestParams'] = payloadToSend;
