@@ -219,6 +219,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [openCFR]);
 
 	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string, taggedUser = {}) => {
+<<<<<<< HEAD
+=======
+
+>>>>>>> ec3a8dc08906c750f15f8c33e84e850c8773e2a5
 		if (Boolean(okr) || Boolean(kr)) {
 			setOpenCFR(true);
 			if (tabToOpen) {
