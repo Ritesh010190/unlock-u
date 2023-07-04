@@ -1436,7 +1436,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														contributorDetailsType={true}
 														isOnHoverVisible={true}
 														viewType='okrList'
-														contributorClassName={'contributor-details-popover okr-list-contributor-ritesh'}
+														contributorClassName={'contributor-details-popover'}
 														//handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 														virtualAlignmentList={virtualAlignmentList}
 														virtualAlignmentListPopUp={virtualAlignmentListPopUp}
@@ -1800,7 +1800,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter(
-																	(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+																	(items: any) => (!items.isSource) && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
 															  )
 															: []
 													}
