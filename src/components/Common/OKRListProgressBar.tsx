@@ -363,7 +363,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 												<Box
 													className={`progress-contributor-row progress-parent-row ${
 														loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''
-													}`}
+													} ${!kr?.ownTargetValue && !kr?.ownStartValue ? 'progress-not-set' : ''}`}
 												>
 													<Box className='progress-contributor-left'>
 														<Box className='progress-contributor-info'>
@@ -405,7 +405,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				</Typography>
 																			</Box>
 																		) : (
-																			<Box className='popup-progress-track'></Box>
+																			<></>
 																		)}
 																		<Box className='popup-progress-rail'>
 																			<Slider
@@ -432,7 +432,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																<Box className='progress-input-area'>
 																	{!kr?.ownTargetValue && !kr?.ownStartValue ? (
 																		<Box className='popup-progress-value-bottom'>
-																			<Typography variant='h6'>You haven't set a target for youself</Typography>
+																			<Typography variant='h6'>Target not set</Typography>
 																		</Box>
 																	) : editAllowed() ? (
 																		<Box className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}>
