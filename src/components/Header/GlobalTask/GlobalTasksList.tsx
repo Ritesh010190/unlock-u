@@ -242,7 +242,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 															</Box>
 														</Box>
 													) : (
-														<Box className='task-after-edit'>
+														<Box className={`task-after-edit ${item.isEditMode ? 'task-hover-active' : ''}`}>
 															<Typography>
 																<Tooltip arrow title={item.taskName}>
 																	<span>{item.taskName}</span>
