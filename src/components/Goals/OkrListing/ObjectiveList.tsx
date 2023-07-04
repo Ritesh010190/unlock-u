@@ -1489,7 +1489,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box
 									className={`okr-listing-wrapper kr-listing-content ${
 										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
-									}${openKrId === kr.goalKeyId ? ' openKrAdd' : ''}`}
+									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1664,7 +1664,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														  (currentUser || kr.isCollaborator) &&
 														  !kr.isContributor &&
 														  !isLocked ? (
-															<Fragment>
+															<Box className='okr-field-actions'>
 																<OKRButton
 																	className='alignment-btn'
 																	icon={<ContributorIcon />}
@@ -1672,18 +1672,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 																	id={`become-a-contributor-${kr.goalKeyId}`}
 																/>
-															</Fragment>
+															</Box>
 														) : kr.isContributor &&
 														  userDetail &&
 														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
-															<Fragment>
+															<Box className='okr-field-actions'>
 																<OKRButton
 																	className='alignment-btn'
 																	icon={<AlignedAsContributor />}
 																	title={t('alignedAsContributor')}
 																	id={`aligned-as-contributor-${kr.goalKeyId}`}
 																/>
-															</Fragment>
+															</Box>
 														) : (
 															''
 														)}
