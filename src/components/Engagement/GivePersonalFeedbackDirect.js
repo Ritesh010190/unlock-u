@@ -356,7 +356,7 @@ const GivePersonalFeedbackDirect = (props) => {
 											onChangeGrowthOpportunityRating={onChangeGrowthOpportunityRating}
 											currentUser={currentUser}
 											setFormDataUpdated={setFormDataUpdated}
-											fetchGiveFeedback={() => fetchGiveFeedback(sortFeedback, searchFeedback, 0, 0, false, pageIndex * 10)}
+											fetchGiveFeedback={() => fetchGiveFeedback(sortFeedback, searchFeedback, 0, 0)}
 										/>
 									) : (
 										<Box
