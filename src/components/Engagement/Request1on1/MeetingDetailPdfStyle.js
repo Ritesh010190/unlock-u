@@ -139,6 +139,7 @@ export const styles = StyleSheet.create({
 		paddingTop: 20,
 		paddingBottom: 20,
 	},
+
 	meeting_agenda: {
 		paddingBottom: 20,
 	},
@@ -384,7 +385,7 @@ export const styles = StyleSheet.create({
 		marginRight: '5px',
 	},
 	task_action_col: {
-		paddingRight: '10px',
+		paddingRight: '12px',
 		display: 'flex',
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
@@ -392,18 +393,35 @@ export const styles = StyleSheet.create({
 	},
 	task_action_label: {
 		fontSize: 9,
-		color: '#292929',
+		color: '#416390',
 	},
 	task_action_label_txt: {
 		fontSize: 9,
-		color: '#416390',
+		color: '#292929',
 	},
 	task_action_top: {
 		display: 'flex',
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
 		alignItems: 'center',
-		paddingTop: '8px',
+		paddingTop: '5px',
+		width: '100%',
+	},
+	meeting_date: {
+		paddingBottom: 0,
+		display: 'flex',
+		justifyContent: 'flex-end',
+		flexDirection: 'row',
+		alignItems: 'center',
+	},
+	meeting_attendees: {
+		paddingBottom: 20,
+	},
+	meeting_attendees_inner: {
+		display: 'flex',
+		justifyContent: 'flex-start',
+		flexDirection: 'row',
+		alignItems: 'center',
 		width: '100%',
 	},
 });
