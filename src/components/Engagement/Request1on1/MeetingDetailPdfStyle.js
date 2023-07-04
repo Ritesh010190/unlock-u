@@ -216,7 +216,9 @@ export const styles = StyleSheet.create({
 	meeting_agenda_wrap: {
 		maxWidth: '85%',
 	},
-
+	meeting_tasks_inner_wrap: {
+		maxWidth: '98%',
+	},
 	meeting_notes_wrap: {
 		fontSize: 11,
 		fontWeight: 400,
@@ -361,11 +363,20 @@ export const styles = StyleSheet.create({
 		alignItems: 'flex-start',
 		paddingTop: '5px',
 		maxWidth: '95%',
-
 		flexWrap: 'wrap',
 	},
 	task_row: {
-		paddingBottom: '15px',
+		paddingTop: '12px',
+		paddingBottom: '12px',
+		borderBottomColor: '#efefef',
+		borderBottomWidth: 1,
+		borderBottomStyle: 'solid',
+	},
+	first_row: {
+		paddingTop: '0px',
+	},
+	last_row: {
+		borderBottomWidth: '0px',
 	},
 	action_icon: {
 		width: 10,
@@ -373,7 +384,7 @@ export const styles = StyleSheet.create({
 		marginRight: '5px',
 	},
 	task_action_col: {
-		paddingRight: '5px',
+		paddingRight: '10px',
 		display: 'flex',
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
@@ -381,17 +392,18 @@ export const styles = StyleSheet.create({
 	},
 	task_action_label: {
 		fontSize: 9,
-		color: '#416390',
+		color: '#292929',
 	},
 	task_action_label_txt: {
 		fontSize: 9,
-		color: '#292929',
+		color: '#416390',
 	},
 	task_action_top: {
 		display: 'flex',
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
 		alignItems: 'center',
-		paddingBottom: '5px',
+		paddingTop: '8px',
+		width: '100%',
 	},
 });

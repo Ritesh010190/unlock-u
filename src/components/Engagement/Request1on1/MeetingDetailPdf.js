@@ -3,7 +3,12 @@ import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
-import Created_Date from '../../../images/created-date.png';
+import Created_Date from '../../../images/created-date-blue.png';
+import Due_On from '../../../images/due-on-blue.png';
+import Completed_Date from '../../../images/completed-date-blue.png';
+import Low_Priority from '../../../images/Low_Priority.png';
+import Medium_Priority from '../../../images/Medium_Priority.png';
+import High_Priority from '../../../images/High_Priority.png';
 
 import {
 	getMonthDateYearTime,
@@ -15,6 +20,7 @@ import {
 
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
+import { Enums } from '../../../config/enums';
 
 const getSource = (imagePath, type) =>
 	type === 1
@@ -29,7 +35,7 @@ const getSource = (imagePath, type) =>
 export function MeetingDetailPdf(props) {
 	const { data } = props;
 	const { t } = useTranslation();
-
+	const rowCount = data?.loggedInEmployeeTasks.length;
 	return (
 		<Fragment>
 			<Document>
@@ -87,27 +93,68 @@ export function MeetingDetailPdf(props) {
 									<View style={styles.meeting_notes}>
 										<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
 										<View style={styles.meeting_notes_inner}>
-											<View style={styles.meeting_notes_inner_wrap}>
-												{data?.loggedInEmployeeTasks.map((task) => (
-													<View key={task.taskId} style={styles.task_row}>
+											<View style={styles.meeting_tasks_inner_wrap}>
+												{data?.loggedInEmployeeTasks.map((task, index) => (
+													<View
+														key={task.taskId}
+														//style={styles.task_row}
+														style={{
+															...styles.task_row,
+															...(index === 0 ? styles.first_row : {}),
+															...(index === rowCount - 1 ? styles.last_row : {}),
+														}}
+													>
 														<Text>{task.taskName}</Text>
 														<View style={styles.task_action}>
-															{/* <View style={styles.task_action_col}>
-																<Text>{task?.priority ? task?.priority : ''}</Text>
-															</View>
-															<View style={styles.task_action_col}>
-																<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
-																<Text>{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''}</Text>
-															</View>
-															<View style={styles.task_action_col}>
-																<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
-																<Text>{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''}</Text>
-															</View>
-															<View style={styles.task_action_col}>
-																<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
-																<Text>{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}</Text>
-															</View> */}
 															<View style={styles.task_action_top}>
+																{task?.priority && (
+																	<View style={styles.task_action_col}>
+																		{task?.priorityId === Enums.ONE ? (
+																			<Image style={styles.action_icon} source={getSource(Low_Priority, 0)} />
+																		) : (
+																			<></>
+																		)}
+																		{task?.priorityId === Enums.TWO ? (
+																			<Image style={styles.action_icon} source={getSource(Medium_Priority, 0)} />
+																		) : (
+																			<></>
+																		)}
+																		{task?.priorityId === Enums.THREE ? (
+																			<Image style={styles.action_icon} source={getSource(High_Priority, 0)} />
+																		) : (
+																			<></>
+																		)}
+																		{/* <Text style={styles.task_action_label_txt}>
+																			{task?.priority ? task?.priority : ''}
+																		</Text> */}
+																	</View>
+																)}
+																{task?.createdOn && (
+																	<View style={styles.task_action_col}>
+																		<Image style={styles.action_icon} source={getSource(Created_Date, 0)} />
+																		<Text style={styles.task_action_label_txt}>
+																			{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''}
+																		</Text>
+																	</View>
+																)}
+																{task?.dueDate && (
+																	<View style={styles.task_action_col}>
+																		<Image style={styles.action_icon} source={getSource(Due_On, 0)} />
+																		<Text style={styles.task_action_label_txt}>
+																			{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''}
+																		</Text>
+																	</View>
+																)}
+																{task?.completeDate && (
+																	<View style={styles.task_action_col}>
+																		<Image style={styles.action_icon} source={getSource(Completed_Date, 0)} />
+																		<Text style={styles.task_action_label_txt}>
+																			{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}
+																		</Text>
+																	</View>
+																)}
+															</View>
+															{/* <View style={styles.task_action_top}>
 																{task?.priority && (
 																	<View style={styles.task_action_col}>
 																		<Text style={styles.task_action_label}>Priority: </Text>
@@ -140,7 +187,7 @@ export function MeetingDetailPdf(props) {
 																		</Text>
 																	</View>
 																)}
-															</View>
+															</View> */}
 															<View style={styles.task_action_top}>
 																<View style={styles.task_action_col}>
 																	<Text style={styles.task_action_label}>Assigned By: </Text>
