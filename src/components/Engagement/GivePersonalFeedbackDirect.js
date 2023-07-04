@@ -103,7 +103,6 @@ const GivePersonalFeedbackDirect = (props) => {
 	};
 
 	const fetchGiveFeedback = async (sort, searchName, type, pgIndex, reset, pageSize) => {
-		debugger;
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		setPageIndex(pgIndex + 1);
