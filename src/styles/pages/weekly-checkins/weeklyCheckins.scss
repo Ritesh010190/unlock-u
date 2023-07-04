@@ -966,6 +966,7 @@
 			}
 		}
 		&.exc-plan-tab {
+			border: 1.4px solid rgba($color-input-field, 0.5);
 			&::after {
 				content: 'Executing Week';
 			}
