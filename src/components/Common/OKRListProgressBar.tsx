@@ -348,7 +348,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 						<Fade {...TransitionProps}>
 							<Paper>
 								<ClickAwayListener onClickAway={handleClose}>
-									<>
+									<Box>
 										<Box className={`progress-contributor-list`}>
 											{!currentUser && loginUserAvatar.employeeId !== userDetail.employeeId && (
 												<Box className='assign-align-user-info'>
@@ -897,7 +897,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 											</Box>
 										</Box> */}
 										{/* Group progress target code end here */}
-									</>
+									</Box>
 								</ClickAwayListener>
 							</Paper>
 						</Fade>
