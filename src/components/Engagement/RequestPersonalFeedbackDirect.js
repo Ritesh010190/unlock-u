@@ -105,7 +105,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 		});
 	};
 
-	const fetchAskFeedback = async ({ sort, search, pgIndex, reset }) => {
+	const fetchAskFeedback = async ({ sort, search, pgIndex, reset, pageSize }) => {
 		if (loggedInUser) {
 			try {
 				setLoader(true);
@@ -115,7 +115,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 					sortOrder: sort,
 					searchName: search,
 					pageIndex: pgIndex + 1,
-					pageSize: Enums.TEN,
+					pageSize: pageSize || Enums.TEN ,
 				};
 				// `employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
 				dispatch(askDetailsPersonalFeedback(requestPayload))
@@ -219,15 +219,12 @@ const RequestPersonalFeedbackDirect = (props) => {
 			dispatch(cancelRequestPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`))
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
-						// enqueueSnackbar(`${t('requestCancelForSuccess')}`, {
-						// 	variant: 'success',
-						// 	autoHideDuration: 5000,
-						// });
 						setLoader(true);
 						fetchAskFeedback({
 							sort: sortFeedback,
 							search: searchFeedback,
 							pgIndex: 0,
+							pageSize: Enums.MAX_USER_SIZE
 						});
 					} else {
 						enqueueSnackbar(`${t('requestCancelForFail')}`, {
