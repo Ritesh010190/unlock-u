@@ -117,7 +117,7 @@ const Home: React.FC<any> = (props: any) => {
 				const displayDate = new Date(startDate);
 				const msgDisplayDate = new Date(displayDate.setDate(displayDate.getDate() - entity.messageDisplayDays));
 
-				if (new Date() >= msgDisplayDate && new Date() <= startDate) {
+				if (new Date() >= msgDisplayDate && new Date() <= endDate) {
 					const day = startDate.getDate();
 					const month = startDate.toLocaleString('default', { month: 'long' });
 					const year = startDate.getFullYear();
