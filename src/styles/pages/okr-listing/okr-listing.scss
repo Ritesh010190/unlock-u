@@ -756,6 +756,11 @@
 						height: 12px;
 					}
 				}
+				&.action-btn-show {
+					.MuiInputBase-root {
+						@include border-radius(6px 6px 0px 6px);
+					}
+				}
 			}
 			.popup-progress-value-bottom {
 				margin-top: 0px;
