@@ -224,7 +224,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 							sort: sortFeedback,
 							search: searchFeedback,
 							pgIndex: 0,
-							pageSize: pageIndex*10
+							pageSize: 9999
 						});
 					} else {
 						enqueueSnackbar(`${t('requestCancelForFail')}`, {

@@ -38,7 +38,6 @@ export const ReplyPersonalFeedbackDirect = (props) => {
 		setLoader,
 		loader,
 		isPeoplePage,
-		pageIndex
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();

@@ -103,6 +103,7 @@ const GivePersonalFeedbackDirect = (props) => {
 	};
 
 	const fetchGiveFeedback = async (sort, searchName, type, pgIndex, reset, pageSize) => {
+		debugger;
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		setPageIndex(pgIndex + 1);
@@ -356,7 +357,7 @@ const GivePersonalFeedbackDirect = (props) => {
 											onChangeGrowthOpportunityRating={onChangeGrowthOpportunityRating}
 											currentUser={currentUser}
 											setFormDataUpdated={setFormDataUpdated}
-											fetchGiveFeedback={() => fetchGiveFeedback(sortFeedback, searchFeedback, 0, 0)}
+											fetchGiveFeedback={() => fetchGiveFeedback(sortFeedback, searchFeedback, 0, 0, false, pageIndex * 10)}
 										/>
 									) : (
 										<Box
