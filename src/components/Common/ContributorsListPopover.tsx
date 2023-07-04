@@ -261,6 +261,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					? contributorClassName
 					: props.viewType && okr?.virtualAlignmentCount
 					? 'contributor-details-popover virtual-contributors-list'
+					: props.viewType === 'okrList'
+					? 'contributor-details-popover okr-list-contributor-ritesh'
 					: 'contributor-details-popover'
 			}
 			open={open}

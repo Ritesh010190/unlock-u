@@ -678,9 +678,7 @@ export const getCurrencyName = (metricId, currencyId, okrMasterData) => {
 		if (currencyData) {
 			const { metricDataMaster } = currencyData;
 			const currencyDetail =
-				metricDataMaster &&
-				metricDataMaster.length > 0 &&
-				metricDataMaster.find((item) => item.dataId === currencyId);
+				metricDataMaster && metricDataMaster.length > 0 && metricDataMaster.find((item) => item.dataId === currencyId);
 			return currencyDetail?.name || defaultName;
 		}
 		return defaultName;
@@ -756,6 +754,18 @@ export const formatNumberWithCommas = (num) => {
 	return num;
 };
 
+export const getMetricFullValue = (value, metricId, full = false, currencyId = 0) => {
+	if (metricId === 1) {
+		return abbreviateNumber(value) + '%';
+	} else if (metricId === 2) {
+		return getCurrencyIcon(getCurrencyName(metricId, currencyId)) + '' + full
+			? formatNumberWithCommas(value)
+			: abbreviateNumber(value);
+	} else {
+		return full ? '#'+formatNumberWithCommas(value) : '#'+abbreviateNumber(value);
+	}
+	return '';
+};
 export const getTeamFilterQueryString = (filterArray) => {
 	let filters = filterArray && filterArray.length ? filterArray.map((item) => `teamId=${item.teamId}`).join('&') : '';
 	return (filters = filters ? `&${filters}` : '');
