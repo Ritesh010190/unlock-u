@@ -265,7 +265,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 													sort: sortFeedback,
 													search: searchFeedback,
 													pgIndex: 0,
-													pageSize: 9999
+													pageSize:Enums.MAX_USER_SIZE
 												})
 											}
 											isPeoplePage={isPeoplePage}
