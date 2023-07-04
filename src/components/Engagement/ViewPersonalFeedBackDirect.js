@@ -60,7 +60,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 		});
 	};
 
-	const fetchViewFeedback = async ({ sort, search, pgIndex, reset }) => {
+	const fetchViewFeedback = async ({ sort, search, pgIndex, reset, pageSize }) => {
 		if (!currentUser) {
 			setExpandViewFeedback(null);
 			try {
@@ -70,7 +70,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 					sortOrder: sort,
 					searchName: search,
 					pageIndex: pgIndex + 1,
-					pageSize: Enums.TEN,
+					pageSize: pageSize || Enums.TEN,
 					feedbackDetailId: 0,
 				};
 				dispatch(viewPersonalFeedback(requestPayload))
@@ -265,6 +265,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 													sort: sortFeedback,
 													search: searchFeedback,
 													pgIndex: 0,
+													pageSize: 9999
 												})
 											}
 											isPeoplePage={isPeoplePage}
