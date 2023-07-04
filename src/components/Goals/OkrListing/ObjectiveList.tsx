@@ -1436,6 +1436,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														contributorDetailsType={true}
 														isOnHoverVisible={true}
 														viewType='okrList'
+														contributorClassName={'contributor-details-popover okr-list-contributor-ritesh'}
 														//handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 														virtualAlignmentList={virtualAlignmentList}
 														virtualAlignmentListPopUp={virtualAlignmentListPopUp}
