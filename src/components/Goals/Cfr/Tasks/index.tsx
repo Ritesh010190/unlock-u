@@ -337,7 +337,9 @@ export const Tasks: React.FC<any> = (props) => {
 	minDateValue.setMonth(minDateValue.getMonth() - 60);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
-	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
+	const { globalTaskListResponse, globalTaskListStatus, isCreateLinkPopupEnable } = useSelector(
+		(state: any) => state.globalTaskReducer
+	);
 	const defaultFormDetails = {
 		taskName: '',
 		priority: Enums.ONE,
@@ -497,7 +499,7 @@ export const Tasks: React.FC<any> = (props) => {
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!isCreateLinkPopupOpen
+			!isCreateLinkPopupEnable
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
