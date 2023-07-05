@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 
@@ -8,49 +8,47 @@ import { Enums } from '../../../config/enums';
 import {
 	checkIsInitialListCall,
 	formatOneOnOneRequestDate,
-	getCurrentUserDetails,
 	getGlobalTaskListDueDate,
 	getPriorityName,
-	getUserDetails,
 } from '../../../config/utils';
-import { completedGlobalTask, deleteGlobalTask, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
+import { completedGlobalTask, deleteGlobalTask } from '../../../action/globalTask';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 import { TaskList } from '../../GlobalTask/TaskList';
-import { getKrListing, updateTask } from '../../../action/myGoal';
+import { updateTask } from '../../../action/myGoal';
 import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 
 export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	const {
-		setIsCfrUpdated,
-		getTasks,
-		type,
-		okr,
-		kr,
+		// setIsCfrUpdated,
+		// getTasks,
+		// type,
+		// okr,
+		// kr,
 		tabSelected,
-		taskStatus,
-		tasks,
-		isDataSaving,
-		setIsDataSaving,
+		// taskStatus,
+		// tasks,
+		// isDataSaving,
+		// setIsDataSaving,
 		showApiMsgs,
-		isTaskEdited,
-		setShowDialog,
-		isPastCycle,
-		setAllTasks,
-		allTasks,
-		canCheckInEdit,
+		// isTaskEdited,
+		// setShowDialog,
+		// isPastCycle,
+		// setAllTasks,
+		// allTasks,
+		// canCheckInEdit,
 		setIsNewTaskEdited,
-		setIsTaskEdited,
-		fetchCheckInTaskData,
-		getCheckInDatesFromTask,
+		// setIsTaskEdited,
+		// fetchCheckInTaskData,
+		// getCheckInDatesFromTask,
 		setLoader,
 		// ==================================
 		defaultTaskListRequest,
 		globalTaskRequest,
 		setGlobalTaskRequest,
 		defaultRecentUserList,
-		setDefaultRecentUserList,
+		// setDefaultRecentUserList,
 		getAllTask,
 		getRecentSearchesList,
 		krList,
@@ -64,12 +62,10 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const userDetail: any = getUserDetails();
-	const currentUser = getCurrentUserDetails();
 	const minDateValue = new Date();
-	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	minDateValue.setMonth(minDateValue.getMonth() - 6);
 	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
 	const { loaderStatus } = useSelector((state: any) => state.commonReducer);
 
@@ -97,7 +93,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	// const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 	const [completedTaskCount, setCompletedTaskCount] = useState<number>(0);
 	const [toDoTaskCount, setToDoTaskCount] = useState<number>(0);
-	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	// const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	// List Related States
 	// const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
@@ -105,6 +101,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	const [tabSelectedVal, setTabSelectedVal] = useState(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
@@ -373,7 +370,6 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		});
 
 		setAllTaskList([...tasksCopy]);
-		setIsTaskEdited(true);
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
