@@ -27,6 +27,7 @@ import {
 	getPercentage,
 	getValueFromPercentage,
 	getPercentageOfKr,
+	getMetricFullValue,
 } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
@@ -1386,8 +1387,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					{drawerOpen ? (
 						<Box className='kr-settings-value no-right-margin'>
 							<Typography variant='h6'>
-								{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-								{formatNumberWithCommas(okr.targetValue)}
+								{getMetricFullValue(okr.targetValue, okr?.metricId, drawerOpen, okr?.currencyId)}
 							</Typography>
 						</Box>
 					) : (
@@ -1700,7 +1700,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						)
 					)}
-					{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
+					{drawerOpen ? (
+						<Box className='kr-settings-value no-right-margin'>
+							<Typography variant='h6'>
+								{getMetricFullValue(okr.targetValue, okr?.metricId, drawerOpen, okr?.currencyId)}
+							</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 		);
@@ -1892,7 +1900,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{okr.goalProgressTime &&
 							props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID &&
 							okr.isAnyNonPendingOkr && <Typography variant='h6'>{getTime(okr.goalProgressTime)}</Typography>}
-						{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
 					</Box>
 				</Box>
 			) : currentUser ||
@@ -2002,7 +2009,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										{getTime(okr.keyProgressTime)}
 									</Typography>
 								)}
-								{drawerOpen ? <Typography variant='h6'>$ 5,000,000</Typography> : <></>}
 							</Box>
 						</Box>
 					)}

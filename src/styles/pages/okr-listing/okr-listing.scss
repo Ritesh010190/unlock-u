@@ -560,7 +560,7 @@
 		text-align: right;
 		padding-top: 4px;
 		position: absolute;
-		right: 12px;
+		right: 10px;
 		bottom: 3px;
 		.accordion-icon {
 			width: 20px;
@@ -598,6 +598,7 @@
 	.obj-progress {
 		max-width: 100% !important;
 		min-height: auto !important;
+		//margin-top: 16px;
 	}
 	.kr-settings-value {
 		padding: 0 5px;
@@ -643,10 +644,10 @@
 			> .MuiTypography-h6 {
 				width: 36px;
 				color: $color-threshold;
-				margin-left: 10px;
+				margin-left: 15px;
 			}
 			.popup-progress-track {
-				width: calc(100% - 46px);
+				width: calc(100% - 51px);
 				button {
 					padding: 0;
 					border: none;
@@ -658,7 +659,7 @@
 					padding: 0;
 					height: 6px;
 					display: block;
-					margin: 0.25em 0;
+					margin: 6px 0;
 					.MuiSlider-rail {
 						height: 6px;
 						opacity: 1;
@@ -773,6 +774,11 @@
 				&.action-btn-show {
 					.MuiInputBase-root {
 						@include border-radius(6px 6px 0px 6px);
+					}
+				}
+				.progress-input-unsaved {
+					.MuiInputBase-root {
+						border-color: $color-text-info;
 					}
 				}
 			}
