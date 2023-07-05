@@ -3,12 +3,6 @@ import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
-import Created_Date from '../../../images/created-date-blue.png';
-import Due_On from '../../../images/due-on-blue.png';
-import Completed_Date from '../../../images/completed-date-blue.png';
-import Low_Priority from '../../../images/Low_Priority.png';
-import Medium_Priority from '../../../images/Medium_Priority.png';
-import High_Priority from '../../../images/High_Priority.png';
 
 import {
 	getMonthDateYearTime,
