@@ -642,10 +642,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						}}
 					/>
 				</div>
-				{allTaskList &&
-				allTaskList.length === Enums.ZERO &&
-				!completedTaskCount &&
-				checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
+				{allTaskList && allTaskList.length === Enums.ZERO && !completedTaskCount && !toDoTaskCount ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
