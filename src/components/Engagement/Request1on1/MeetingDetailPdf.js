@@ -49,7 +49,7 @@ export function MeetingDetailPdf(props) {
 							<View style={styles.meeting_date}>
 								<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
 								<View style={styles.meeting_title_wrap}>
-									<Text style={styles.meeting_title_content}>{getMonthDateYearTime(data?.createdOn)}</Text>
+									<Text style={styles.meeting_title_content}>{getMonthDateYearTime(data?.launchCompletedDate)}</Text>
 								</View>
 							</View>
 							<View style={styles.meeting_title}>
