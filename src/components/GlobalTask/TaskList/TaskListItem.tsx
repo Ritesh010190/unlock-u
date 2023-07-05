@@ -139,7 +139,13 @@ export const TaskListItem: FC<any> = (props) => {
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
 								isActionable={
-									callForOther ? false : task?.assignedBy?.employeeId === userDetail?.employeeId ? true : false
+									callForOther
+										? false
+										: task?.isCompleted
+										? false
+										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										? true
+										: false
 								} // task?.isEditEnable
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={callingFrom}
