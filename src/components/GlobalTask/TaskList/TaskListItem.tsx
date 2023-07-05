@@ -75,7 +75,9 @@ export const TaskListItem: FC<any> = (props) => {
 					/>
 
 					<Box
-						className={`task-name task-hover-active ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
+						className={`task-name ${
+							!task.isCompleted && task?.assignedBy?.employeeId === userDetail?.employeeId ? 'task-hover-active' : ''
+						} ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
 						onClick={(event) => {
 							task?.assignedBy?.employeeId === userDetail?.employeeId && handleTaskNameClick(event, task, index);
 						}}
