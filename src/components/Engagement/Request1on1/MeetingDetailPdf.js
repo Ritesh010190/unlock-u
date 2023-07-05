@@ -123,12 +123,12 @@ export function MeetingDetailPdf(props) {
 										</View>
 									) : (
 										<>
-											<View style={styles.meeting_notes}>
-												<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
-												<View style={styles.meeting_notes_inner}>
-													<View style={styles.meeting_tasks_inner_wrap}>
-														{data?.loggedInEmployeeTasks.length > 0 ? (
-															data?.loggedInEmployeeTasks.map((task, index) => (
+											{data?.loggedInEmployeeTasks.length > 0 ? (
+												<View style={styles.meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_tasks_inner_wrap}>
+															{data?.loggedInEmployeeTasks.map((task, index) => (
 																<View
 																	key={task.taskId}
 																	//style={styles.task_row}
@@ -199,38 +199,45 @@ export function MeetingDetailPdf(props) {
 																		</View>
 																	</View>
 																</View>
-															))
-														) : (
-															<Text style={styles.not_found}>{t('There are no Tasks yet.')}</Text>
-														)}
+															))}
+														</View>
 													</View>
 												</View>
-											</View>
-
-											<View style={styles.meeting_notes}>
-												<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
-												<View style={styles.meeting_notes_inner}>
-													<View style={styles.meeting_notes_inner_wrap}>
-														{data?.loggedInEmployeeNotes ? (
-															<Html stylesheet={styles}>{data?.loggedInEmployeeNotes?.description}</Html>
-														) : (
-															<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
-														)}
+											) : (
+												<></>
+											)}
+											{data?.loggedInEmployeeNotes ? (
+												<View style={styles.meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_notes_inner_wrap}>
+															{data?.loggedInEmployeeNotes ? (
+																<Html stylesheet={styles}>{data?.loggedInEmployeeNotes?.description}</Html>
+															) : (
+																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+															)}
+														</View>
 													</View>
 												</View>
-											</View>
-											<View style={styles.private_notes}>
-												<Text style={styles.meeting_title_text}>{t('privateNotes')}</Text>
-												<View style={styles.meeting_notes_inner}>
-													<View style={styles.meeting_notes_inner_wrap}>
-														{data?.loggedInPrivateEmployeeNotes ? (
-															<Html stylesheet={styles}>{data?.loggedInPrivateEmployeeNotes?.description}</Html>
-														) : (
-															<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
-														)}
+											) : (
+												<></>
+											)}
+											{data?.loggedInPrivateEmployeeNotes ? (
+												<View style={styles.private_notes}>
+													<Text style={styles.meeting_title_text}>{t('privateNotes')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_notes_inner_wrap}>
+															{data?.loggedInPrivateEmployeeNotes ? (
+																<Html stylesheet={styles}>{data?.loggedInPrivateEmployeeNotes?.description}</Html>
+															) : (
+																<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
+															)}
+														</View>
 													</View>
 												</View>
-											</View>
+											) : (
+												<></>
+											)}
 										</>
 									)}
 								</View>
@@ -271,12 +278,12 @@ export function MeetingDetailPdf(props) {
 										</View>
 									) : (
 										<>
-											<View style={styles.meeting_notes}>
-												<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
-												<View style={styles.meeting_notes_inner}>
-													<View style={styles.meeting_tasks_inner_wrap}>
-														{data?.otherEmployeeTasks.length > 0 ? (
-															data?.otherEmployeeTasks.map((task, index) => (
+											{data?.otherEmployeeTasks.length > 0 ? (
+												<View style={styles.meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_tasks_inner_wrap}>
+															{data?.otherEmployeeTasks.map((task, index) => (
 																<View
 																	key={task.taskId}
 																	//style={styles.task_row}
@@ -347,25 +354,29 @@ export function MeetingDetailPdf(props) {
 																		</View>
 																	</View>
 																</View>
-															))
-														) : (
-															<Text style={styles.not_found}>{t('There are no Tasks yet.')}</Text>
-														)}
+															))}
+														</View>
 													</View>
 												</View>
-											</View>
-											<View style={styles.other_meeting_notes}>
-												<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
-												<View style={styles.meeting_notes_inner}>
-													<View style={styles.meeting_notes_inner_wrap}>
-														{data?.otherEmployeeNotes ? (
-															<Html stylesheet={styles}>{data?.otherEmployeeNotes?.description}</Html>
-														) : (
-															<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
-														)}
+											) : (
+												<></>
+											)}
+											{data?.otherEmployeeNotes ? (
+												<View style={styles.other_meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_notes_inner_wrap}>
+															{data?.otherEmployeeNotes ? (
+																<Html stylesheet={styles}>{data?.otherEmployeeNotes?.description}</Html>
+															) : (
+																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+															)}
+														</View>
 													</View>
 												</View>
-											</View>
+											) : (
+												<></>
+											)}
 										</>
 									)}
 								</View>
