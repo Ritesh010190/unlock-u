@@ -51,6 +51,7 @@ import { USER_VIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { dragDisabled } from '../../action/myGoal';
 import { useDispatch } from 'react-redux';
+import { OKRProgressGroupTarget } from './OKRProgressGroupTarget';
 
 export const OKRListProgressBar: React.FC<any> = (props) => {
 	const {
@@ -94,9 +95,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setOpenProgressDetail((previousOpen: any) => !previousOpen);
 	};
 	const handleClose = (event: any) => {
-		//event.preventDefault();
-		//event.stopPropagation();
-		console.log(' ibsdfsdfds');
+		event.preventDefault();
+		event.stopPropagation();
 		if (!isProgressUpdated) {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
@@ -142,6 +142,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
+			setPopperError(false);
 		} else {
 			setOpenKrId(0);
 		}
@@ -349,553 +350,444 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							<Paper>
 								<ClickAwayListener onClickAway={handleClose}>
 									<Box>
-										<Box className={`progress-contributor-list`}>
-											{!currentUser && loginUserAvatar.employeeId !== userDetail.employeeId && (
-												<Box className='assign-align-user-info'>
-													<Chip
-														avatar={<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />}
-														label={
-															<>
-																<Tooltip title={getFullName(loginUserAvatar)} arrow>
-																	<span>{getFullName(loginUserAvatar)}</span>
-																</Tooltip>
-															</>
-														}
-														className='chip-avatar'
-													/>
-													<Typography className='parent-chip'>{t('parentLabel')}</Typography>
-												</Box>
-											)}
-											{/* parent row start */}
-											{/* progress-not-set class when target not set */}
-
-											{(currentUser || loginUserAvatar.employeeId === userDetail.employeeId) && (
-												<Box
-													className={`progress-contributor-row ${
-														!currentUser ? 'progress-parent-row' : ''
-													} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
-														!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
-															? 'progress-not-set'
-															: ''
-													}`}
-												>
-													<Box className='progress-contributor-left'>
-														<Box className='progress-contributor-info'>
-															<Box className='user-info'>
-																<Box className='user-img'>
-																	<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
-																</Box>
-																<Box className='user-info-details'>
+										{!kr.isGroupTarget ? (
+											<Box className={`progress-contributor-list`}>
+												{!currentUser && loginUserAvatar.employeeId !== userDetail.employeeId && (
+													<Box className='assign-align-user-info'>
+														<Chip
+															avatar={<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />}
+															label={
+																<>
 																	<Tooltip title={getFullName(loginUserAvatar)} arrow>
-																		<Typography variant='body1' className='user-name'>
-																			{getFullName(loginUserAvatar)}
-																		</Typography>
+																		<span>{getFullName(loginUserAvatar)}</span>
 																	</Tooltip>
-																	<Typography className='parent-chip'>{t('parentLabel')}</Typography>
+																</>
+															}
+															className='chip-avatar'
+														/>
+														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
+													</Box>
+												)}
+												{(currentUser || loginUserAvatar.employeeId === userDetail.employeeId) && (
+													<Box
+														className={`progress-contributor-row ${
+															!currentUser ? 'progress-parent-row' : 'contributor-list-info'
+														} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
+															!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
+																? 'progress-not-set'
+																: ''
+														}`}
+													>
+														<Box className='progress-contributor-left'>
+															<Box className='progress-contributor-info'>
+																<Box className='user-info'>
+																	<Box className='user-img'>
+																		<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
+																	</Box>
+																	<Box className='user-info-details'>
+																		<Tooltip title={getFullName(loginUserAvatar)} arrow>
+																			<Typography variant='body1' className='user-name'>
+																				{getFullName(loginUserAvatar)}
+																			</Typography>
+																		</Tooltip>
+																		<Typography className='parent-chip'>{t('parentLabel')}</Typography>
+																	</Box>
 																</Box>
 															</Box>
-														</Box>
-														<Box className='progress-contributor-progress'>
-															<Box className='progress-contributor-progress-inner'>
-																<Box className='popup-progress-box'>
-																	<Box className='popup-progress-track'>
-																		{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) ? (
-																			<Box className='popup-progress-value'>
-																				<Typography variant='h6'>
-																					{getTargetValueFormated(
-																						loginUserAvatar?.ownStartValue,
-																						loginUserAvatar?.metricId,
-																						loginUserAvatar?.currencyId,
-																						props.okrMasterData
-																					)}
-																				</Typography>
-																				<Typography variant='h6'>
-																					{getTargetValueFormated(
-																						loginUserAvatar?.ownTargetValue,
-																						loginUserAvatar?.metricId,
-																						loginUserAvatar?.currencyId,
-																						props.okrMasterData
-																					)}
-																				</Typography>
+															<Box className='progress-contributor-progress'>
+																<Box className='progress-contributor-progress-inner'>
+																	<Box className='popup-progress-box'>
+																		<Box className='popup-progress-track'>
+																			{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) ? (
+																				<Box className='popup-progress-value'>
+																					<Typography variant='h6'>
+																						{getTargetValueFormated(
+																							loginUserAvatar?.ownStartValue,
+																							loginUserAvatar?.metricId,
+																							loginUserAvatar?.currencyId,
+																							props.okrMasterData
+																						)}
+																					</Typography>
+																					<Typography variant='h6'>
+																						{getTargetValueFormated(
+																							loginUserAvatar?.ownTargetValue,
+																							loginUserAvatar?.metricId,
+																							loginUserAvatar?.currencyId,
+																							props.okrMasterData
+																						)}
+																					</Typography>
+																				</Box>
+																			) : (
+																				<></>
+																			)}
+																			<Box className='popup-progress-rail'>
+																				<Slider
+																					aria-label={t('MyGoalProgressSlider')}
+																					//style={{ color }}
+																					value={
+																						!currentUser ? progressValue : loginUserAvatar.contributorsContribution
+																					}
+																					disabled={kr?.ownTargetValue === 0}
+																					min={0}
+																					max={100}
+																					className={'show-blue-slider'}
+																					onChange={(e, val) => {
+																						if (editAllowed()) {
+																							setProgressValue(val);
+																							handleSliderChange(e, val);
+																						}
+																					}}
+																				/>
+																			</Box>
+																		</Box>
+																		{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) && (
+																			<Typography variant='h6'>
+																				{editAllowed() ? progressValuePercentage : loginUserAvatar.realScore}
+																				{'%'}
+																			</Typography>
+																		)}
+																	</Box>
+																	<Box className='progress-input-area'>
+																		{!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? (
+																			<Box className='popup-progress-value-bottom'>
+																				<Typography variant='h6'>Target not set</Typography>
+																			</Box>
+																		) : editAllowed() ? (
+																			<Box
+																				className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}
+																			>
+																				<TextField
+																					placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																					className={`${popperError ? 'progress-input-unsaved' : ''}`}
+																					value={scoreInNumber}
+																					inputProps={{
+																						maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
+																						inputType: 'numberFieldProgress',
+																					}}
+																					onChange={(e: any) => {
+																						handleFieldChange(e.target.value);
+																					}}
+																					name='percentage'
+																					InputProps={{
+																						inputComponent: NumberFormatComponent,
+																						startAdornment: (
+																							<InputAdornment position='start'>
+																								{kr.metricId === 1
+																									? '%'
+																									: kr.metricId === 2
+																									? getCurrencyIcon(
+																											getCurrencyName(kr?.metricId, kr?.currencyId, props.okrMasterData)
+																									  )
+																									: '#'}
+																							</InputAdornment>
+																						),
+																					}}
+																				/>
+																				{isProgressUpdated && (
+																					<Box className='textfield-action-btn'>
+																						<OKRButton
+																							className='cancel-btn'
+																							id={'cancel-btn'}
+																							icon={<CancelIcon />}
+																							handleClick={() => resetProgress()}
+																						/>
+																						<OKRButton
+																							className='save-btn'
+																							id={'save-btn'}
+																							icon={<TickIcon />}
+																							disabled={!isProgressUpdated}
+																							handleClick={(e: any) => {
+																								saveProgress();
+																							}}
+																						/>
+																					</Box>
+																				)}
 																			</Box>
 																		) : (
-																			<></>
-																		)}
-																		<Box className='popup-progress-rail'>
-																			<Slider
-																				aria-label={t('MyGoalProgressSlider')}
-																				//style={{ color }}
-																				value={!currentUser ? progressValue : loginUserAvatar.contributorsContribution}
-																				disabled={kr?.ownTargetValue === 0}
-																				min={0}
-																				max={100}
-																				className={'show-blue-slider'}
-																				onChange={(e, val) => {
-																					if (editAllowed()) {
-																						setProgressValue(val);
-																						handleSliderChange(e, val);
-																					}
-																				}}
-																			/>
-																		</Box>
-																	</Box>
-																	{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) && (
-																		<Typography variant='h6'>{editAllowed()
-																			? progressValuePercentage
-																			: loginUserAvatar.contributorsContribution}
-																		{'%'}</Typography>
-																	)}
-																</Box>
-																<Box className='progress-input-area'>
-																	{!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? (
-																		<Box className='popup-progress-value-bottom'>
-																			<Typography variant='h6'>Target not set</Typography>
-																		</Box>
-																	) : editAllowed() ? (
-																		<Box className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}>
-																			<TextField
-																				placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
-																				className={`${popperError ? 'progress-input-unsaved' : ''}`}
-																				value={scoreInNumber}
-																				inputProps={{
-																					maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
-																					inputType: 'numberFieldProgress',
-																				}}
-																				onChange={(e: any) => {
-																					handleFieldChange(e.target.value);
-																				}}
-																				name='percentage'
-																				InputProps={{
-																					inputComponent: NumberFormatComponent,
-																					startAdornment: (
-																						<InputAdornment position='start'>
-																							{kr.metricId === 1
-																								? '%'
-																								: kr.metricId === 2
-																								? getCurrencyIcon(
-																										getCurrencyName(kr?.metricId, kr?.currencyId, props.okrMasterData)
-																								  )
-																								: '#'}
-																						</InputAdornment>
-																					),
-																				}}
-																			/>
-																			{isProgressUpdated && (
-																				<Box className='textfield-action-btn'>
-																					<OKRButton
-																						className='cancel-btn'
-																						id={'cancel-btn'}
-																						icon={<CancelIcon />}
-																						handleClick={() => resetProgress()}
-																					/>
-																					<OKRButton
-																						className='save-btn'
-																						id={'save-btn'}
-																						icon={<TickIcon />}
-																						disabled={!isProgressUpdated}
-																						handleClick={(e: any) => {
-																							saveProgress();
-																						}}
-																					/>
-																				</Box>
-																			)}
-																		</Box>
-																	) : (
-																		<Box className='popup-progress-value-bottom'>
-																			<Typography variant='h6'>
-																				{getTargetValueFormated(
-																					loginUserAvatar?.myScore,
-																					kr?.metricId,
-																					kr?.currencyId,
-																					props.okrMasterData
-																				)}
-																			</Typography>
-																		</Box>
-																	)}
-																	{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) && (
-																		<Box className='progress-link-icon'></Box>
-																	)}
-																</Box>
-															</Box>
-
-															{/* Target not set */}
-
-															<Box className='progress-kebab-icon'></Box>
-														</Box>
-													</Box>
-													<Box className='progress-contributor-right'>
-														<Typography variant='h5'>{getPercentage(loginUserAvatar)} %</Typography>
-													</Box>
-												</Box>
-											)}
-											{/* parent row end */}
-
-											{/* contributor row start */}
-											{contributorDetails && contributorDetails.length > 0 ? (
-												contributorDetails.map(
-													(item: any) =>
-														item && (
-															<Box
-																className={`progress-contributor-row ${
-																	item.employeeId === userDetail.employeeId
-																		? 'progress-parent-row'
-																		: 'contributor-list-info'
-																} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
-															>
-																{' '}
-																<Box className='progress-contributor-left'>
-																	<Box className='progress-contributor-info'>
-																		<Box className='user-info'>
-																			<Box className='user-img'>
-																				{item.isAssigned && (
-																					<Tooltip title={t('givenByYou')} arrow>
-																						<Box className='arrow-icon assign-arrow-icon'>
-																							<AlignNewArrow />
-																						</Box>
-																					</Tooltip>
-																				)}
-																				{item.isAligned && (
-																					<Tooltip title={t('selfAlignedLabel')} arrow>
-																						<Box className='arrow-icon'>
-																							<AlignNewArrow />
-																						</Box>
-																					</Tooltip>
-																				)}
-																				<AvatarUser userDetail={item} className='' />
-																			</Box>
-																			<Box className='user-info-details'>
-																				<Tooltip title={getFullName(item)} arrow>
-																					<Typography variant='body1' className='user-name'>
-																						{getFullName(item)}
-																					</Typography>
-																				</Tooltip>
-																				{item.employeeId === loginUserAvatar.employeeId && (
-																					<Typography className='parent-chip'>{t('parentLabel')}</Typography>
-																				)}
-																				<Box className='kr-clap-icon'>
-																					{userDetail.employeeId !== item.employeeId &&
-																						userDetail.employeeId === loginUserAvatar.employeeId &&
-																						item?.praiseType !== Enums.PRAISE_HIDE && (
-																							<>
-																								{item?.praiseType === Enums.PRAISE_SEND ? (
-																									<Tooltip
-																										arrow
-																										title={
-																											<>
-																												{t('sendPraiseTooltip')} <br />{' '}
-																												{`"${item?.firstName} ${item?.lastName}"`}
-																											</>
-																										}
-																									>
-																										<IconButton onClick={() => handlePraise(item, krObj)}>
-																											<ClapIcon />
-																										</IconButton>
-																									</Tooltip>
-																								) : item?.praiseType === Enums.PRAISE_SENT ? (
-																									<Tooltip
-																										arrow
-																										title={
-																											<>
-																												{t('praiseSentTooltip')} <br />{' '}
-																												{`"${item?.firstName} ${item?.lastName}"`}
-																											</>
-																										}
-																									>
-																										<IconButton>
-																											<AnimatedIcon
-																												className=''
-																												width='26'
-																												type='image/svg+xml'
-																												alt={t('globalSearchNoRecord')}
-																												imagePath={clapAnim}
-																											/>
-																											{/* <ClapAnimationIcon /> */}
-																										</IconButton>
-																									</Tooltip>
-																								) : (
-																									<></>
-																								)}
-																							</>
-																						)}
-																					{/* <Tooltip
-																		arrow
-																		title={
-																			<>
-																				{t('praiseSentTooltip')} <br /> {`User Name`}
-																			</>
-																		}
-																	>
-																		<IconButton>
-																			<AnimatedIcon
-																				className=''
-																				width='26'
-																				type='image/svg+xml'
-																				alt={t('clap')}
-																				imagePath={clapAnim}
-																			/>
-																		</IconButton>
-																	</Tooltip> */}
-																				</Box>
-																			</Box>
-																		</Box>
-																	</Box>
-																	<Box className='progress-contributor-progress'>
-																		<Box className='progress-contributor-progress-inner'>
-																			<Box className='popup-progress-box'>
-																				<Box className='popup-progress-track'>
-																					<Box className='popup-progress-value'>
-																						<Typography variant='h6'>
-																							{getTargetValueFormated(
-																								item?.ownStartValue,
-																								item?.metricId,
-																								item?.currencyId,
-																								props.okrMasterData
-																							)}
-																						</Typography>
-																						<Typography variant='h6'>
-																							{getTargetValueFormated(
-																								item?.ownTargetValue,
-																								item?.metricId,
-																								item?.currencyId,
-																								props.okrMasterData
-																							)}
-																						</Typography>
-																					</Box>
-																					<Box className='popup-progress-rail'>
-																						<Slider
-																							aria-label={t('MyGoalProgressSlider')}
-																							//style={{ color }}
-																							value={
-																								item.employeeId === userDetail.employeeId && editAllowed()
-																									? progressValue
-																									: item.contributorsContribution
-																							}
-																							min={0}
-																							max={100}
-																							className={'show-blue-slider'}
-																							onChange={(e, val) => {
-																								if (item.employeeId === userDetail.employeeId && editAllowed()) {
-																									setProgressValue(val);
-																									handleSliderChange(e, val);
-																								}
-																							}}
-																						/>
-																					</Box>
-																				</Box>
+																			<Box className='popup-progress-value-bottom'>
 																				<Typography variant='h6'>
-																					{item.employeeId === userDetail.employeeId && editAllowed()
-																						? progressValuePercentage
-																						: item.contributorsContribution}
-																					{'%'}
+																					{getTargetValueFormated(
+																						loginUserAvatar?.myScore,
+																						kr?.metricId,
+																						kr?.currencyId,
+																						props.okrMasterData
+																					)}
 																				</Typography>
 																			</Box>
-																			<Box className='progress-input-area'>
-																				{item.employeeId === userDetail.employeeId && editAllowed() ? (
-																					<Box
-																						className={`progress-input-box  ${
-																							isProgressUpdated ? 'action-btn-show' : ''
-																						}`}
-																					>
-																						<TextField
-																							placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
-																							className={`${popperError ? 'progress-input-unsaved' : ''}`}
-																							value={scoreInNumber}
-																							inputProps={{
-																								maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
-																								inputType: 'numberFieldProgress',
-																							}}
-																							onChange={(e: any) => {
-																								handleFieldChange(e.target.value);
-																							}}
-																							name='percentage'
-																							InputProps={{
-																								inputComponent: NumberFormatComponent,
-																								startAdornment: (
-																									<InputAdornment position='start'>
-																										{kr.metricId === 1
-																											? '%'
-																											: kr.metricId === 2
-																											? getCurrencyIcon(
-																													getCurrencyName(
-																														kr?.metricId,
-																														kr?.currencyId,
-																														props.okrMasterData
-																													)
-																											  )
-																											: '#'}
-																									</InputAdornment>
-																								),
-																							}}
-																						/>
-																						{isProgressUpdated && (
-																							<Box className='textfield-action-btn'>
-																								<OKRButton
-																									className='cancel-btn'
-																									id={'cancel-btn'}
-																									handleClick={() => resetProgress()}
-																									icon={<CancelIcon />}
-																								/>
-																								<OKRButton
-																									className='save-btn'
-																									id={'save-btn'}
-																									icon={<TickIcon />}
-																									disabled={!isProgressUpdated}
-																									handleClick={(e: any) => {
-																										saveProgress();
-																									}}
-																								/>
+																		)}
+																		{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) && (
+																			<Box className='progress-link-icon'></Box>
+																		)}
+																	</Box>
+																</Box>
+
+																{/* Target not set */}
+
+																<Box className='progress-kebab-icon'></Box>
+															</Box>
+														</Box>
+														<Box className='progress-contributor-right'>
+															<Typography variant='h5'>{loginUserAvatar.actualContribution} %</Typography>
+														</Box>
+													</Box>
+												)}
+												{contributorDetails && contributorDetails.length > 0 ? (
+													contributorDetails.map(
+														(item: any) =>
+															item && (
+																<Box
+																	className={`progress-contributor-row ${
+																		item.employeeId === userDetail.employeeId
+																			? 'progress-parent-row'
+																			: 'contributor-list-info'
+																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
+																>
+																	{' '}
+																	<Box className='progress-contributor-left'>
+																		<Box className='progress-contributor-info'>
+																			<Box className='user-info'>
+																				<Box className='user-img'>
+																					{item.isAssigned && (
+																						<Tooltip title={t('givenByYou')} arrow>
+																							<Box className='arrow-icon assign-arrow-icon'>
+																								<AlignNewArrow />
 																							</Box>
-																						)}
-																					</Box>
-																				) : (
-																					<Box className='popup-progress-value-bottom'>
-																						<Typography variant='h6'>
-																							{getTargetValueFormated(
-																								item?.myScore,
-																								item?.metricId,
-																								item?.currencyId,
-																								props.okrMasterData
-																							)}
+																						</Tooltip>
+																					)}
+																					{item.isAligned && (
+																						<Tooltip title={t('selfAlignedLabel')} arrow>
+																							<Box className='arrow-icon'>
+																								<AlignNewArrow />
+																							</Box>
+																						</Tooltip>
+																					)}
+																					<AvatarUser userDetail={item} className='' />
+																				</Box>
+																				<Box className='user-info-details'>
+																					<Tooltip title={getFullName(item)} arrow>
+																						<Typography variant='body1' className='user-name'>
+																							{getFullName(item)}
 																						</Typography>
+																					</Tooltip>
+																					{item.employeeId === loginUserAvatar.employeeId && (
+																						<Typography className='parent-chip'>{t('parentLabel')}</Typography>
+																					)}
+																					<Box className='kr-clap-icon'>
+																						{userDetail.employeeId !== item.employeeId &&
+																							userDetail.employeeId === loginUserAvatar.employeeId &&
+																							item?.praiseType !== Enums.PRAISE_HIDE && (
+																								<>
+																									{item?.praiseType === Enums.PRAISE_SEND ? (
+																										<Tooltip
+																											arrow
+																											title={
+																												<>
+																													{t('sendPraiseTooltip')} <br />{' '}
+																													{`"${item?.firstName} ${item?.lastName}"`}
+																												</>
+																											}
+																										>
+																											<IconButton onClick={() => handlePraise(item, krObj)}>
+																												<ClapIcon />
+																											</IconButton>
+																										</Tooltip>
+																									) : item?.praiseType === Enums.PRAISE_SENT ? (
+																										<Tooltip
+																											arrow
+																											title={
+																												<>
+																													{t('praiseSentTooltip')} <br />{' '}
+																													{`"${item?.firstName} ${item?.lastName}"`}
+																												</>
+																											}
+																										>
+																											<IconButton>
+																												<AnimatedIcon
+																													className=''
+																													width='26'
+																													type='image/svg+xml'
+																													alt={t('globalSearchNoRecord')}
+																													imagePath={clapAnim}
+																												/>
+																												{/* <ClapAnimationIcon /> */}
+																											</IconButton>
+																										</Tooltip>
+																									) : (
+																										<></>
+																									)}
+																								</>
+																							)}
 																					</Box>
-																				)}
-																				<Box className='progress-link-icon'></Box>
+																				</Box>
 																			</Box>
 																		</Box>
-																		<Box className='progress-kebab-icon'>
-																			{editAllowed() && item.employeeId !== userDetail.employeeId && (
-																				<OKRButton
-																					className={'more-btn'}
-																					title={t('moreActionsLevel')}
-																					icon={<KebabIcon />}
-																					handleClick={(e: any) => handleMenuClick(e, item)}
-																					tooltipPlacement={'top'}
-																				/>
-																			)}
+																		<Box className='progress-contributor-progress'>
+																			<Box className='progress-contributor-progress-inner'>
+																				<Box className='popup-progress-box'>
+																					<Box className='popup-progress-track'>
+																						<Box className='popup-progress-value'>
+																							<Typography variant='h6'>
+																								{getTargetValueFormated(
+																									item?.ownStartValue,
+																									item?.metricId,
+																									item?.currencyId,
+																									props.okrMasterData
+																								)}
+																							</Typography>
+																							<Typography variant='h6'>
+																								{getTargetValueFormated(
+																									item?.ownTargetValue,
+																									item?.metricId,
+																									item?.currencyId,
+																									props.okrMasterData
+																								)}
+																							</Typography>
+																						</Box>
+																						<Box className='popup-progress-rail'>
+																							<Slider
+																								aria-label={t('MyGoalProgressSlider')}
+																								//style={{ color }}
+																								value={
+																									item.employeeId === userDetail.employeeId && editAllowed()
+																										? progressValue
+																										: item.contributorsContribution
+																								}
+																								min={0}
+																								max={100}
+																								className={'show-blue-slider'}
+																								onChange={(e, val) => {
+																									if (item.employeeId === userDetail.employeeId && editAllowed()) {
+																										setProgressValue(val);
+																										handleSliderChange(e, val);
+																									}
+																								}}
+																							/>
+																						</Box>
+																					</Box>
+																					<Typography variant='h6'>
+																						{item.employeeId === userDetail.employeeId && editAllowed()
+																							? progressValuePercentage
+																							: item.realScore}
+																						{'%'}
+																					</Typography>
+																				</Box>
+																				<Box className='progress-input-area'>
+																					{item.employeeId === userDetail.employeeId && editAllowed() ? (
+																						<Box
+																							className={`progress-input-box  ${
+																								isProgressUpdated ? 'action-btn-show' : ''
+																							}`}
+																						>
+																							<TextField
+																								placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																								className={`${popperError ? 'progress-input-unsaved' : ''}`}
+																								value={scoreInNumber}
+																								inputProps={{
+																									maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
+																									inputType: 'numberFieldProgress',
+																								}}
+																								onChange={(e: any) => {
+																									handleFieldChange(e.target.value);
+																								}}
+																								name='percentage'
+																								InputProps={{
+																									inputComponent: NumberFormatComponent,
+																									startAdornment: (
+																										<InputAdornment position='start'>
+																											{kr.metricId === 1
+																												? '%'
+																												: kr.metricId === 2
+																												? getCurrencyIcon(
+																														getCurrencyName(
+																															kr?.metricId,
+																															kr?.currencyId,
+																															props.okrMasterData
+																														)
+																												  )
+																												: '#'}
+																										</InputAdornment>
+																									),
+																								}}
+																							/>
+																							{isProgressUpdated && (
+																								<Box className='textfield-action-btn'>
+																									<OKRButton
+																										className='cancel-btn'
+																										id={'cancel-btn'}
+																										handleClick={() => resetProgress()}
+																										icon={<CancelIcon />}
+																									/>
+																									<OKRButton
+																										className='save-btn'
+																										id={'save-btn'}
+																										icon={<TickIcon />}
+																										disabled={!isProgressUpdated}
+																										handleClick={(e: any) => {
+																											saveProgress();
+																										}}
+																									/>
+																								</Box>
+																							)}
+																						</Box>
+																					) : (
+																						<Box className='popup-progress-value-bottom'>
+																							<Typography variant='h6'>
+																								{getTargetValueFormated(
+																									item?.myScore,
+																									item?.metricId,
+																									item?.currencyId,
+																									props.okrMasterData
+																								)}
+																							</Typography>
+																						</Box>
+																					)}
+																					<Box className='progress-link-icon'></Box>
+																				</Box>
+																			</Box>
+																			<Box className='progress-kebab-icon'>
+																				{editAllowed() && item.employeeId !== userDetail.employeeId && (
+																					<OKRButton
+																						className={'more-btn'}
+																						title={t('moreActionsLevel')}
+																						icon={<KebabIcon />}
+																						handleClick={(e: any) => handleMenuClick(e, item)}
+																						tooltipPlacement={'top'}
+																					/>
+																				)}
+																			</Box>
 																		</Box>
 																	</Box>
-																</Box>
-																<Box className='progress-contributor-right'>
-																	<Typography variant='h5'>{getPercentage(item)}%</Typography>
-																</Box>
-															</Box>
-														)
-												)
-											) : (
-												<></>
-											)}
-											{/* contributor row end */}
-											{/* contributor row start */}
-											{/* contributor row end */}
-										</Box>
-										{/* Group progress target code start here */}
-										{/* <Box className='group-progress-block'>
-											<Box className='group-progress-top'>
-												<Box className='group-progress-left'>
-													<Typography>Group Progress</Typography>
-												</Box>
-												<Box className='group-progress-right'>
-													<Box className='progress-contributor-progress-inner'>
-														<Box className='popup-progress-box'>
-															<Box className='popup-progress-track'>
-																<Box className='popup-progress-value'>
-																	<Typography variant='h6'>$ 0</Typography>
-																	<Typography variant='h6'>$ 2,500,000</Typography>
-																</Box>
-																<Box className='popup-progress-rail'>
-																	<Slider
-																		aria-label={t('MyGoalProgressSlider')}
-																		min={0}
-																		max={100}
-																		className={'show-blue-slider'}
-																	/>
-																</Box>
-															</Box>
-															<Typography variant='h6'>{'67'}%</Typography>
-														</Box>
-														<Box className='progress-input-area'>
-															<Box className='progress-input-box'>
-																<TextField
-																	placeholder={'100.00'}
-																	inputProps={{
-																		inputType: 'numberFieldProgress',
-																	}}
-																	name='percentage'
-																	InputProps={{
-																		startAdornment: <InputAdornment position='start'>%</InputAdornment>,
-																	}}
-																/>
-																<Box className='textfield-action-btn'>
-																	<OKRButton className='cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
-																	<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} />
-																</Box>
-															</Box>
-															<Box className='progress-link-icon'></Box>
-														</Box>
-													</Box>
-												</Box>
-											</Box>
-											<Box className='group-progress-bottom'>
-												<Box className='group-progress-contributor-list'>
-													<Box className='group-progress-contributor-row'>
-														<Box className='progress-contributor-info'>
-															<Box className='user-info'>
-																<Box className='user-img'>
-																	<Tooltip title={t('selfAligned')} arrow>
-																		<Box className='arrow-icon'>
-																			<AlignNewArrow />
-																		</Box>
-																	</Tooltip>
-																	<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-																		SG
-																	</Avatar>
-																</Box>
-																<Box className='user-info-details'>
-																	<Tooltip title={'Smrita Gupta'} arrow>
-																		<Typography variant='body1' className='user-name'>
-																			Smrita Gupta
-																		</Typography>
-																	</Tooltip>
-																	<Typography className='parent-chip'>{t('parentLabel')}</Typography>
-																</Box>
-															</Box>
-														</Box>
-													</Box>
-													<Box className='group-progress-contributor-row'>
-														<Box className='progress-contributor-info'>
-															<Box className='user-info'>
-																<Box className='user-img'>
-																	<Tooltip title={t('selfAligned')} arrow>
-																		<Box className='arrow-icon'>
-																			<AlignNewArrow />
-																		</Box>
-																	</Tooltip>
-																	<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-																		SG
-																	</Avatar>
-																</Box>
-																<Box className='user-info-details'>
-																	<Tooltip title={'Smrita Gupta'} arrow>
-																		<Typography variant='body1' className='user-name'>
-																			Smrita Gupta
-																		</Typography>
-																	</Tooltip>
-																	<Box className='progress-kebab-icon'>
-																		<OKRButton
-																			className={'more-btn'}
-																			title={t('moreActionsLevel')}
-																			icon={<KebabIcon />}
-																			//handleClick={handleMenuClick}
-																			tooltipPlacement={'top'}
-																		/>
+																	<Box className='progress-contributor-right'>
+																		<Typography variant='h5'>{item.actualContribution}%</Typography>
 																	</Box>
 																</Box>
-															</Box>
-														</Box>
-													</Box>
-												</Box>
+															)
+													)
+												) : (
+													<></>
+												)}
+												{/* contributor row end */}
+												{/* contributor row start */}
+												{/* contributor row end */}
 											</Box>
-										</Box> */}
+										) : (
+											<OKRProgressGroupTarget
+												{...props}
+												loginUserAvatar={loginUserAvatar}
+												contributorDetails={contributorDetails}
+												okr={okr}
+												kr={kr}
+												handleMenuClick={handleMenuClick}
+												setAnchorEl={setAnchorEl}
+												anchorEl={anchorEl}
+												openProgressDetail={openProgressDetail}
+												setOpenProgressDetail={setOpenProgressDetail}
+												isProgressUpdated={isProgressUpdated}
+												setIsProgressUpdated={setIsProgressUpdated}
+												popperError={popperError}
+												setPopperError={setPopperError}
+											/>
+										)}
 										{/* Group progress target code end here */}
 									</Box>
 								</ClickAwayListener>
@@ -935,98 +827,3 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		</Box>
 	);
 };
-
-{
-	/* <Box className='kr-progress-top'>
-							<Typography variant='h6'>$ 0</Typography>
-							{openProgressDetail ? (
-								<Typography variant='h6' className='full-format'>
-									$ 5,000,000
-								</Typography>
-							) : (
-								<Typography variant='h6'>$ 5M</Typography>
-							)}
-						</Box> */
-}
-{
-	/* <Box className='progress-contributor-progress-inner'>
-														<Box className='popup-progress-box'>
-															<Box className='popup-progress-track'>
-																<Box className='popup-progress-rail'>
-																	<Slider
-																		aria-label={t('MyGoalProgressSlider')}
-																		//style={{ color }}
-
-																		//value={progressValue}
-																		min={0}
-																		max={100}
-																		className={'show-blue-slider'}
-																	/>
-																</Box>
-															</Box>
-															<Typography variant='h6'>--</Typography>
-														</Box>
-														<Box className='progress-input-area'>
-															<Box className='popup-progress-value-bottom'>
-																<Typography variant='h6'>Target not set</Typography>
-															</Box>
-														</Box>
-													</Box> */
-}
-{
-	/* <Box className='progress-contributor-row progress-parent-row progress-not-set'>
-											<Box className='progress-contributor-left'>
-												<Box className='progress-contributor-info'>
-													<Box className='user-info'>
-														<Box className='user-img'>
-															<Tooltip title={t('selfAligned')} arrow>
-																<Box className='arrow-icon'>
-																	<AlignNewArrow />
-																</Box>
-															</Tooltip>
-															<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-																SG
-															</Avatar>
-														</Box>
-														<Box className='user-info-details'>
-															<Tooltip title={'Smrita Gupta'} arrow>
-																<Typography variant='body1' className='user-name'>
-																	Smrita Gupta
-																</Typography>
-															</Tooltip>
-															<Typography className='parent-chip'>{t('parentLabel')}</Typography>
-														</Box>
-													</Box>
-												</Box>
-												<Box className='progress-contributor-progress'>
-													<Box className='progress-contributor-progress-inner'>
-														<Box className='popup-progress-box'>
-															<Box className='popup-progress-track'>
-																<Box className='popup-progress-rail'>
-																	<Slider
-																		aria-label={t('MyGoalProgressSlider')}
-																		//style={{ color }}
-
-																		//value={progressValue}
-																		min={0}
-																		max={100}
-																		className={'show-blue-slider'}
-																	/>
-																</Box>
-															</Box>
-															<Typography variant='h6'>--</Typography>
-														</Box>
-														<Box className='progress-input-area'>
-															<Box className='popup-progress-value-bottom'>
-																<Typography variant='h6'>Target not set</Typography>
-															</Box>
-														</Box>
-													</Box>
-													<Box className='progress-kebab-icon'></Box>
-												</Box>
-											</Box>
-											<Box className='progress-contributor-right'>
-												<Typography variant='h5'>30%</Typography>
-											</Box>
-										</Box> */
-}
