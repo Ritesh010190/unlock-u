@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import './style.scss';
+//import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -52,9 +52,10 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		try {
 			if (cycleId && userDetail?.employeeId) {
 				setLoader(true);
-				let userId = props.currentUser && props.currentUser.employeeId ? props.currentUser.employeeId : userDetail?.employeeId;
+				let userId =
+					props.currentUser && props.currentUser.employeeId ? props.currentUser.employeeId : userDetail?.employeeId;
 				let requestParam = `cycleId=${cycleId}&employeeId=${userId}`;
-				if(props.currentOrgData && props.currentOrgData.teamId) {
+				if (props.currentOrgData && props.currentOrgData.teamId) {
 					requestParam += `&TeamId=${props.currentOrgData.teamId}`;
 				}
 				const response: any = await dispatch(exportMyOkrReport(requestParam));

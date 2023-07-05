@@ -72,7 +72,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 				newKeyList.map((item: any) => (
 					<Box className=''>
 						<Box
-							className='my-obj-listing-content kr-listing-content'
+							className='okr-listing-wrapper kr-listing-content'
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
@@ -82,7 +82,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 								className={'generate-okr-btn'}
 								handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
 							/>
-							<Box className='my-obj-listing-inner'>
+							<Box className='okr-listing-wrapper-inner'>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
 										<Box
@@ -205,7 +205,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 									</ListItem>
 									{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
 										<ListItem className='okr-col2 '>
-											<OKRListProgressBar {...props} kr={{}} setOpenKrId={() => {}} newKr={true}/>
+											<OKRListProgressBar {...props} kr={{}} setOpenKrId={() => {}} newKr={true} />
 										</ListItem>
 									) : (
 										''

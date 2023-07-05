@@ -322,12 +322,12 @@
 			}
 			&.show-highlighted {
 				scroll-margin: 60px;
-				.my-obj-listing-inner,
+				.okr-listing-wrapper-inner,
 				ul {
 					background-color: $color-okr-highlighter !important;
 				}
 				ul {
-					box-shadow: 0px 10px 30px rgba($color-primary2, 0.2) !important;
+					box-shadow: 0px 10px 15px rgba($color-primary2, 0.3) !important;
 				}
 			}
 		}
@@ -417,6 +417,12 @@
 				@include transition(all ease-in-out 0.6s);
 				button {
 					@include flex;
+					&.conversation-btn {
+						margin-right: 0;
+					}
+				}
+				.conversation-btn-wrap {
+					margin-right: 10px;
 				}
 			}
 			.btn-gray-chip {
@@ -453,7 +459,7 @@
 		}
 		&.highlighted-okr {
 			scroll-margin: 20px;
-			.my-obj-listing-inner {
+			.okr-listing-wrapper-inner {
 				background-color: $color-okr-highlighter !important;
 				border: 2px solid $color-border-info;
 			}
@@ -465,7 +471,6 @@
 				svg {
 					width: 16px;
 					height: 16px;
-					margin-right: 5px;
 				}
 				&.delete-btn {
 					color: $color-primary2;

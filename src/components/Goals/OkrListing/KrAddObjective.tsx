@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { KrAddObjectiveDetail } from './KrAddObjectiveDetail';
-import './style.scss';
+//import './style.scss';
 
 export const KrAddObjective: React.FC<any> = (props) => {
 	const {

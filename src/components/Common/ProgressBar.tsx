@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
-import '../Goals/OkrListing/style.scss';
+import '../Goals/OkrListing/style-old.scss';
 import { getOkrProgressDetails } from '../../config/utils';
 import _ from 'lodash';
 
@@ -15,7 +15,6 @@ export const ProgressBar: React.FC<any> = (props) => {
 		<Fragment>
 			<Box className={`kr-progress`}>
 				<Box className='kr-progress-slider'>
-					
 					<Slider
 						aria-label={''}
 						style={{ color }}
