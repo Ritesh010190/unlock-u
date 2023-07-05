@@ -10,6 +10,8 @@ import { CalendarIcon, EmojiDoneIcon } from '../../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { useTranslation } from 'react-i18next';
 import { getUserDetails } from '../../../config/utils';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const WeekRangeTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -51,6 +53,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 		getCheckInWeekDate,
 		checkinNewChip,
 		showFutureWeekMessage = '',
+		checkInFutureDates = [],
 	} = props;
 	const [showCheckinsTooltip, setShowCheckinsTooltip] = useState(false);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
@@ -103,6 +106,52 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 
 		return () => clearTimeout(timer);
 	}, [showFutureWeekMessage]);
+
+	const moment = extendMoment(Moment);
+	const [stateDefinitions, setStateDefinitions] = useState<any>(null);
+	const [dateRanges, setDateRanges] = useState<any>([]);
+	// {
+	// 	state: 'unavailable',
+	// 	range: moment.range(moment().add(3, 'weeks'), moment().add(3, 'weeks').add(5, 'days')),
+	// },
+	useEffect(() => {
+		if (checkInFutureDates && checkInFutureDates.length) {
+			let futureDate: any = [];
+			[...checkInFutureDates]?.forEach((rec: any) => {
+				if (rec?.startDate && rec?.endDate) {
+					futureDate.push({
+						state: 'enquire',
+						range: moment.range(new Date(rec?.startDate), new Date(rec?.endDate)),
+					});
+				}
+			});
+			if (futureDate && futureDate?.length) {
+				setDateRanges([...futureDate]);
+				setStateDefinitions({
+					available: {
+						color: null,
+						label: 'Available',
+					},
+					enquire: {
+						color: '#0CBC74',
+						label: 'Enquire',
+					},
+					// unavailable: {
+					// 	selectable: false,
+					// 	color: '#78818b',
+					// 	label: 'Unavailable',
+					// },
+				});
+			} else {
+				setDateRanges([]);
+				setStateDefinitions(null);
+			}
+		} else {
+			setDateRanges([]);
+			setStateDefinitions(null);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [checkInFutureDates]);
 
 	return (
 		<>
@@ -187,6 +236,11 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 								setSelectedDateRange={setCompleteBy}
 								placeholderText={t('selectedDate')}
 								isDatePickerDisable={false}
+								// extraParams={
+								// 	dateRanges && dateRanges.length
+								// 		? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+								// 		: {}
+								// }
 							/>
 						) : (
 							<Tooltip
@@ -230,6 +284,11 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 										setSelectedDateRange={setCompleteBy}
 										placeholderText={t('selectedDate')}
 										isDatePickerDisable={false}
+										// extraParams={
+										// 	dateRanges && dateRanges.length
+										// 		? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+										// 		: {}
+										// }
 									/>
 								</Box>
 							</Tooltip>
