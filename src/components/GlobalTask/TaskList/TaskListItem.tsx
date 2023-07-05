@@ -75,7 +75,9 @@ export const TaskListItem: FC<any> = (props) => {
 					/>
 
 					<Box
-						className={`task-name ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
+						className={`task-name ${
+							!task.isCompleted && task?.assignedBy?.employeeId === userDetail?.employeeId ? 'task-hover-active' : ''
+						} ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
 						onClick={(event) => {
 							task?.assignedBy?.employeeId === userDetail?.employeeId && handleTaskNameClick(event, task, index);
 						}}
@@ -109,24 +111,6 @@ export const TaskListItem: FC<any> = (props) => {
 							</Box>
 						) : (
 							<Box className='task-after-edit'>
-								{/* <Typography>
-									{task?.assignedBy?.employeeId && task?.assignedTo?.employeeId ? (
-										task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
-											<Tooltip
-												arrow
-												title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName} delegated the task to ${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}
-											>
-												<span>{task?.taskName || ''}</span>
-											</Tooltip>
-										) : (
-											<Tooltip arrow title={`Delegated to me`}>
-												<span>{task?.taskName || ''}</span>
-											</Tooltip>
-										)
-									) : (
-										<></>
-									)}
-								</Typography> */}
 								<Typography>{task?.taskName || ''}</Typography>
 							</Box>
 						)}
@@ -155,7 +139,13 @@ export const TaskListItem: FC<any> = (props) => {
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
 								isActionable={
-									callForOther ? false : task?.assignedBy?.employeeId === userDetail?.employeeId ? true : false
+									callForOther
+										? false
+										: task?.isCompleted
+										? false
+										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										? true
+										: false
 								} // task?.isEditEnable
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={callingFrom}

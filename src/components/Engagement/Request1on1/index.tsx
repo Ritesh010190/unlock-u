@@ -78,6 +78,7 @@ export const Request1on1 = (props: any) => {
 	const { isOneOnOneRefreshValue, isDashboardRefreshValue, isRecognizeRefreshValue } = useSelector(
 		(state: any) => state.signalRReducer
 	);
+	const { isCreateLinkPopupEnable } = useSelector((state: any) => state.globalTaskReducer);
 
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
@@ -214,7 +215,7 @@ export const Request1on1 = (props: any) => {
 				(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
 				checkUnSavePopUpVisible(event) &&
 				isLaunchFormEdited &&
-				!isCreateLinkPopupOpen
+				!isCreateLinkPopupEnable
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
