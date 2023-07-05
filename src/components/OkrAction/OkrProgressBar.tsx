@@ -16,7 +16,7 @@ import {
 	Tooltip,
 	Collapse,
 } from '@material-ui/core';
-import '../Goals/OkrListing/style.scss';
+// import '../Goals/OkrListing/style.scss';
 import {
 	abbreviateNumber,
 	getCurrencyIcon,
@@ -1741,7 +1741,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 3 ? (
 					<Box className='kr-settings-value'>
 						<Tooltip arrow title={`${formatNumberWithCommas(okr.startValue)}`}>
-							<Typography variant='h6'>#{drawerOpen ? formatNumberWithCommas(okr.startValue) : abbreviateNumber(okr.startValue)}</Typography>
+							<Typography variant='h6'>
+								#{drawerOpen ? formatNumberWithCommas(okr.startValue) : abbreviateNumber(okr.startValue)}
+							</Typography>
 						</Tooltip>
 						<Tooltip arrow title={`${formatNumberWithCommas(okr.targetValue)}`}>
 							<Typography variant='h6'>

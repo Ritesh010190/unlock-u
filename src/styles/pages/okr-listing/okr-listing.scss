@@ -209,7 +209,7 @@
 								}
 							}
 							&:hover {
-								@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
+								@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
 							}
 						}
 						&:hover {
@@ -228,6 +228,13 @@
 						.card-toggle {
 							&.listing-add-kr {
 								padding: 0;
+							}
+						}
+					}
+					.kr-panel-expanded {
+						.okr-listing-wrapper-inner {
+							ul {
+								@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
 							}
 						}
 					}
@@ -277,8 +284,6 @@
 						padding-right: 0px;
 					}
 					.alignment-btn {
-						margin-left: 1em;
-						opacity: 0;
 						font-size: $font-size-h5;
 						color: $color-primary1;
 						padding: 0;
@@ -299,12 +304,6 @@
 							display: none;
 						}
 					}
-					&:hover {
-						@include box-shadow(0 10px 15px rgba($color-primary2, 0.3));
-						.alignment-btn {
-							opacity: 1;
-						}
-					}
 				}
 
 				&:hover {
@@ -323,16 +322,26 @@
 			}
 			&.show-highlighted {
 				scroll-margin: 60px;
-				.my-obj-listing-inner,
+				.okr-listing-wrapper-inner,
 				ul {
 					background-color: $color-okr-highlighter !important;
 				}
 				ul {
-					box-shadow: 0px 10px 30px rgba($color-primary2, 0.2) !important;
+					box-shadow: 0px 10px 15px rgba($color-primary2, 0.3) !important;
+				}
+			}
+		}
+		&.kr-panel-expanded {
+			.okr-listing-wrapper-inner {
+				.card-toggle {
+					.okr-field-actions {
+						opacity: 1;
+					}
 				}
 			}
 		}
 		.drafted-okr-actions {
+			margin-bottom: 20px;
 			@include flex;
 			@include justify-content(flex-end);
 			@include align-items(center);
@@ -408,6 +417,12 @@
 				@include transition(all ease-in-out 0.6s);
 				button {
 					@include flex;
+					&.conversation-btn {
+						margin-right: 0;
+					}
+				}
+				.conversation-btn-wrap {
+					margin-right: 10px;
 				}
 			}
 			.btn-gray-chip {
@@ -444,7 +459,7 @@
 		}
 		&.highlighted-okr {
 			scroll-margin: 20px;
-			.my-obj-listing-inner {
+			.okr-listing-wrapper-inner {
 				background-color: $color-okr-highlighter !important;
 				border: 2px solid $color-border-info;
 			}
@@ -456,7 +471,6 @@
 				svg {
 					width: 16px;
 					height: 16px;
-					margin-right: 5px;
 				}
 				&.delete-btn {
 					color: $color-primary2;
@@ -1270,6 +1284,7 @@
 	}
 	&.okr-list-popper-menu {
 		margin-right: 0;
+		margin-top: 4px;
 		.MuiListItemIcon-root {
 			min-width: 30px;
 		}
