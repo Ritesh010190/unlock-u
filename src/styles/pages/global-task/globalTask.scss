@@ -319,6 +319,11 @@
 						.MuiInputBase-root {
 							@include border-radius(6px 6px 0px 6px);
 							padding: 4px 7px;
+							.MuiInput-input {
+								height: 22px !important;
+								line-height: $line-height2;
+								font-size: $font-size-base;
+							}
 						}
 					}
 				}
