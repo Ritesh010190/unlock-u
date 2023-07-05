@@ -1090,6 +1090,7 @@
 				&.progress-not-set {
 					.progress-contributor-left {
 						@include align-items(center);
+						padding: 18px 0px 20px 20px;
 						.user-info {
 							padding-top: 0px;
 						}
@@ -1098,6 +1099,7 @@
 						@include flex;
 						@include align-items(center);
 						@include justify-content(center);
+						padding: 18px 5px 20px;
 						h5 {
 							padding-top: 0px;
 						}
@@ -1109,8 +1111,16 @@
 						.popup-progress-track {
 							padding-top: 16px;
 							.MuiSlider-root {
+								height: 7px;
+								cursor: default;
 								.MuiSlider-thumb {
 									display: none;
+								}
+								.MuiSlider-rail {
+									height: 7px;
+								}
+								.MuiSlider-track {
+									height: 7px;
 								}
 							}
 						}
