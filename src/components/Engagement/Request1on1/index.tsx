@@ -503,55 +503,59 @@ export const Request1on1 = (props: any) => {
 					handleDirectLaunchClick(type, response?.data?.entity, requestType);
 				} else {
 					//=================================================================
-					const { entity } = response?.data || {};
-					const details = await getNotesAndTaskDetails(entity);
-					setOpenLaunchForm({
-						open: true,
-						type: 'LaunchEdit',
-						details: { ...details, isTaskAddUpdated: false },
-					});
+					if (requestType === 'Add' || requestType === 'Direct') {
+						genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+						setRequestOneOnOneDrawer({ open: false, type: '' });
+						setFormData(staticData);
+						setOpenLaunchForm({ open: false, type: '', details: null });
+					} else {
+						const { entity } = response?.data || {};
+						const details = await getNotesAndTaskDetails(entity);
+						setOpenLaunchForm({
+							open: true,
+							type: 'LaunchEdit',
+							details: { ...details, isTaskAddUpdated: false },
+						});
 
-					const defaultTaskListRequest = {
-						isMyTask: true,
-						isCompleted: false,
-						pageSize: Enums.MAX_USER_SIZE,
-						pageIndex: Enums.ONE,
-						order: '',
-						sortingText: '',
-						finder: [],
-						taskFilter: {
-							dueDate: [],
-							taskType: [],
-							priority: [],
-						},
-						startDate: null,
-						endDate: null,
-						taskGroupById: Enums.ZERO,
-						taskGroupByType: Enums.ZERO,
-						moduleId: Enums.THREE,
-						employeeId: Enums.ZERO,
-						moduleItemKeyId: Enums.ZERO,
-					};
-					const data = {
-						...defaultTaskListRequest,
-						moduleItemKeyId: details?.oneToOneDetailId || Enums.ZERO,
-						employeeId: userDetail?.employeeId || Enums.ZERO,
-						isMyTask: true,
-					};
-					dispatch(getAllGlobalTask(data, false));
-					// genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
-					// setRequestOneOnOneDrawer({ open: false, type: '' });
-					// setFormData(staticData);
-					// setOpenLaunchForm({ open: false, type: '', details: null });
+						const defaultTaskListRequest = {
+							isMyTask: true,
+							isCompleted: false,
+							pageSize: Enums.MAX_USER_SIZE,
+							pageIndex: Enums.ONE,
+							order: '',
+							sortingText: '',
+							finder: [],
+							taskFilter: {
+								dueDate: [],
+								taskType: [],
+								priority: [],
+							},
+							startDate: null,
+							endDate: null,
+							taskGroupById: Enums.ZERO,
+							taskGroupByType: Enums.ZERO,
+							moduleId: Enums.THREE,
+							employeeId: Enums.ZERO,
+							moduleItemKeyId: Enums.ZERO,
+						};
+						const data = {
+							...defaultTaskListRequest,
+							moduleItemKeyId: details?.oneToOneDetailId || Enums.ZERO,
+							employeeId: userDetail?.employeeId || Enums.ZERO,
+							isMyTask: true,
+						};
+						dispatch(getAllGlobalTask(data, false));
+
+						// const message =
+						// 	requestType === 'Add' || requestType === 'Direct'
+						// 		? '1-on-1 request has been sent successfully'
+						// 		: 'Updated 1-on-1 request has been sent successfully';
+						enqueueSnackbar(t('oneOnOneMeetingUpdate'), {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					}
 					//=================================================================
-					// const message =
-					// 	requestType === 'Add' || requestType === 'Direct'
-					// 		? '1-on-1 request has been sent successfully'
-					// 		: 'Updated 1-on-1 request has been sent successfully';
-					// enqueueSnackbar(message, {
-					// 	variant: 'success',
-					// 	autoHideDuration: 3000,
-					// });
 					setLoader(false);
 				}
 				setCopiedTaskList([]);
