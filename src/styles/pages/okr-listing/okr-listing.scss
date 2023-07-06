@@ -586,7 +586,13 @@
 		}
 	}
 }
-
+.people-view-wrapper {
+	.progress-bar-section {
+		.obj-progress {
+			padding-top: 0px;
+		}
+	}
+}
 .progress-bar-section {
 	width: calc(100% - 125px);
 	position: relative;
@@ -598,7 +604,10 @@
 	.obj-progress {
 		max-width: 100% !important;
 		min-height: auto !important;
-		//margin-top: 16px;
+		padding-top: 12px;
+		.kr-progress-bottom {
+			@include justify-content(flex-start);
+		}
 	}
 	.kr-settings-value {
 		padding: 0 5px;

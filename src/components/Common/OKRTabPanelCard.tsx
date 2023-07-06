@@ -229,7 +229,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						<Box className='okr-tabpanel-card-bottom'>
 							<Box className='user-progress-text'>
 								<Box>
-									{props.tabFilter === 'compact' ? (
+									{/* {props.tabFilter === 'compact' ? (
 										<></>
 									) : (
 										<Fragment>
@@ -249,7 +249,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 												<Typography variant='body2'>{`OKRs not yet created`}</Typography>
 											)}
 										</Fragment>
-									)}
+									)} */}
 									<Box className='tabpanel-okr-counts'>
 										<Box className='okr-counts-text'>
 											<Typography variant='h6'>
