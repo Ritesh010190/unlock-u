@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Avatar, Box } from '@material-ui/core';
+import { Avatar, Badge, Box, Typography } from '@material-ui/core';
 import { AddIconSvg, ProfileIcon } from '../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
@@ -56,6 +56,8 @@ interface UserAvatarGroupProps {
 	buttonType?: string;
 	kr?: any;
 	fullEmailId?: boolean;
+	avatarView?: string;
+	showContributorGroup?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -94,6 +96,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		buttonType,
 		kr,
 		fullEmailId,
+		avatarView = 'avatar',
+		showContributorGroup = true,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -137,24 +141,77 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={isOnHoverVisible && handleOpen}
 				onMouseLeave={isOnHoverVisible && handleClose}
 			>
-				{Boolean(loginUserAvatar) &&
-					loginUserAvatar &&
-					(loginUserAvatar.imagePath || loginUserAvatar.image ? (
-						<Avatar
-							className='contributor-owner'
-							key={`user-icon-${loginUserAvatar.employeeId}`}
-							alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-							src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
-						/>
-					) : (
-						<Avatar className='contributor-owner' key={`user-icon-${loginUserAvatar.employeeId}`}>
-							{getUserName({
-								firstName: loginUserAvatar.firstName || '',
-								lastName: loginUserAvatar.lastName || '',
-								fullName: loginUserAvatar.fullName || '',
-							})}
-						</Avatar>
-					))}
+				{avatarView
+					? Boolean(loginUserAvatar) &&
+					  loginUserAvatar &&
+					  (loginUserAvatar.imagePath || loginUserAvatar.image ? (
+							<>
+								<Badge
+									color='primary'
+									badgeContent={
+										contributorDetails && contributorDetails.length > 0 ? (
+											<Typography component='span'>+{contributorDetails && contributorDetails.length}</Typography>
+										) : (
+											<></>
+										)
+									}
+									invisible={contributorDetails && contributorDetails.length > 0 ? false : true}
+								>
+									<Avatar
+										className='contributor-owner'
+										key={`user-icon-${loginUserAvatar.employeeId}`}
+										alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+										src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
+									>
+										{getUserName({
+											firstName: loginUserAvatar.firstName || '',
+											lastName: loginUserAvatar.lastName || '',
+											fullName: loginUserAvatar.fullName || '',
+										})}
+									</Avatar>
+								</Badge>
+							</>
+					  ) : (
+							<>
+								<Badge
+									color='primary'
+									badgeContent={
+										contributorDetails && contributorDetails.length > 0 ? (
+											<Typography component='span'>+{contributorDetails && contributorDetails.length}</Typography>
+										) : (
+											<></>
+										)
+									}
+									invisible={contributorDetails && contributorDetails.length > 0 ? false : true}
+								>
+									<Avatar>
+										{getUserName({
+											firstName: loginUserAvatar.firstName || '',
+											lastName: loginUserAvatar.lastName || '',
+											fullName: loginUserAvatar.fullName || '',
+										})}
+									</Avatar>
+								</Badge>
+							</>
+					  ))
+					: Boolean(loginUserAvatar) &&
+					  loginUserAvatar &&
+					  (loginUserAvatar.imagePath || loginUserAvatar.image ? (
+							<Avatar
+								className='contributor-owner'
+								key={`user-icon-${loginUserAvatar.employeeId}`}
+								alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+								src={loginUserAvatar.imagePath || loginUserAvatar.image || ''}
+							/>
+					  ) : (
+							<Avatar className='contributor-owner' key={`user-icon-${loginUserAvatar.employeeId}`}>
+								{getUserName({
+									firstName: loginUserAvatar.firstName || '',
+									lastName: loginUserAvatar.lastName || '',
+									fullName: loginUserAvatar.fullName || '',
+								})}
+							</Avatar>
+					  ))}
 				{Boolean(isCoach) &&
 					contributorDetails &&
 					contributorDetails.length &&
@@ -174,7 +231,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							})}
 						</Avatar>
 					))}
-				{!isCoach && (
+				{showContributorGroup && !isCoach && (
 					<Fragment>
 						{contributorDetails && contributorDetails.length ? (
 							<AvatarGroup

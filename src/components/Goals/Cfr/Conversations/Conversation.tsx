@@ -2,7 +2,7 @@ import React from 'react';
 import { Badge } from '@material-ui/core';
 import { ConversationIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
-import '../../style.scss';
+//import '../../style.scss';
 import { isConversationDisabled, isConversationUnread } from '../../../../config/utils';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +19,7 @@ export const Conversation: React.FC<any> = (props) => {
 			<OKRButton
 				handleClick={(e) => handleOpen(e)}
 				className={`conversation-btn`}
+				wrapClassName={'conversation-btn-wrap'}
 				id={`conv-btn-${id}`}
 				disabled={isConversationDisabled(type, okr, kr, currentUser)}
 				icon={

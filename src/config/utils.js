@@ -669,6 +669,23 @@ export const getCurrencyIcon = (currencyName) => {
 	}
 };
 
+export const getCurrencyName = (metricId, currencyId, okrMasterData) => {
+	const defaultName = 'Dollar';
+	if (metricId === Enums.TWO && okrMasterData && okrMasterData?.metricMasters) {
+		const { metricMasters } = okrMasterData;
+		const currencyData =
+			metricMasters && metricMasters.length > 0 && metricMasters.find((item) => item.metricId === metricId);
+		if (currencyData) {
+			const { metricDataMaster } = currencyData;
+			const currencyDetail =
+				metricDataMaster && metricDataMaster.length > 0 && metricDataMaster.find((item) => item.dataId === currencyId);
+			return currencyDetail?.name || defaultName;
+		}
+		return defaultName;
+	}
+	return defaultName;
+};
+
 export const getKRStatus = (statusId) => {
 	switch (statusId) {
 		case 1:
@@ -737,6 +754,18 @@ export const formatNumberWithCommas = (num) => {
 	return num;
 };
 
+export const getMetricFullValue = (value, metricId, full = false, currencyId = 0) => {
+	if (metricId === 1) {
+		return abbreviateNumber(value) + '%';
+	} else if (metricId === 2) {
+		return getCurrencyIcon(getCurrencyName(metricId, currencyId)) + '' + full
+			? formatNumberWithCommas(value)
+			: abbreviateNumber(value);
+	} else {
+		return full ? '#'+formatNumberWithCommas(value) : '#'+abbreviateNumber(value);
+	}
+	return '';
+};
 export const getTeamFilterQueryString = (filterArray) => {
 	let filters = filterArray && filterArray.length ? filterArray.map((item) => `teamId=${item.teamId}`).join('&') : '';
 	return (filters = filters ? `&${filters}` : '');
@@ -751,6 +780,16 @@ export const dateDifferenceInDays = (startDate, endDate) => {
 	const eDate = new Date(endDate);
 	const diff = (eDate - sDate) / (1000 * 60 * 60 * 24);
 	return diff;
+};
+
+export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMasterData) => {
+	return (
+		<>
+			{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
+			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue)}
+			{metricId === Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
+		</>
+	);
 };
 
 export const getSignByType = (metricId, currencyId, okrMasterData) => {

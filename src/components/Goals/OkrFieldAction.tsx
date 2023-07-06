@@ -80,7 +80,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		<>
 			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 				<Box className='okr-field-actions'>
-					{!peopleViewActions && isOnlyEdit === true && !isPastCycle ? (
+					{/* {!peopleViewActions && isOnlyEdit === true && !isPastCycle ? (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 							id={`edit-btn-${id}`}
@@ -101,7 +101,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						/>
 					) : isPastCycle ? (
 						<></>
-					) : null}
+					) : null} */}
 					{!peopleViewActions && !isOnlyEdit && !isPastCycle ? (
 						<OKRButton
 							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
@@ -141,18 +141,18 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							handleClick={(e: any) => handleOpen(e, 'task')}
 						/>
 					)}
-					<OKRButton
+					{/* <OKRButton
 						className={`note-btn`}
 						id={`note-btn-${id}`}
 						icon={<NotesIcon />}
 						title={
 							<>
 								{t('notesLabel')}
-								{/* t('notesNumberText', { toalNotes: type === 2 ? kr.totalNotes : okr.totalNotes }) */}
+								{t('notesNumberText', { toalNotes: type === 2 ? kr.totalNotes : okr.totalNotes })}
 							</>
 						}
 						handleClick={(e: any) => handleOpen(e, 'notes')}
-					/>
+					/> */}
 					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
 						<Box className='spinner'>
 							<Box className='bounce1'></Box>

@@ -112,7 +112,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 			onClick={(e) => showActionButton(e, okr)}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
-			<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
+			<Box className='my-obj-listing-content kr-listing-content'>
 				<Box className='my-obj-listing-inner'>
 					<DragIndicator />
 					<List component='ul'>

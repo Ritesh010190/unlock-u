@@ -63,7 +63,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 					{cardData && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
 							<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
-							{cardData[0]?.isDeltaVisible &&
+							{/* {cardData[0]?.isDeltaVisible &&
 								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started' id={`delta-score-${cardId}`}>
 										<ProgressUpArrow />
@@ -71,7 +71,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 									</Typography>
 								) : (
 									<></>
-								))}
+								))} */}
 						</Box>
 					) : (
 						<Typography variant='h2'>0%</Typography>
@@ -179,7 +179,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
-							{teamsOKRDetails.isDeltaVisible && (
+							{/* {teamsOKRDetails.isDeltaVisible && (
 								<>
 									{teamsOKRDetails?.deltaProgress > 0 ? (
 										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout9' }}>
@@ -206,7 +206,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 										</Tooltip>
 									)}
 								</>
-							)}
+							)} */}
 							<TeamsPopperMenu
 								team={teamsOKRDetails}
 								t={t}

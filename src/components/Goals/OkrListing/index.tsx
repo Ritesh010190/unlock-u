@@ -26,7 +26,7 @@ import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } fro
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
-import './style.scss';
+//import './style.scss';
 import { CommonMessages } from '../../Common/CommonMessages';
 import Feedback from '../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
@@ -53,6 +53,7 @@ import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
+import '../../../styles/pages/okr-listing/okr-listing.scss';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -97,6 +98,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
 	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
+	const { dragDisabled } = useSelector((state: any) => state.okrReducer);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
@@ -691,7 +693,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 		let data = `goalKeyId=${kr.goalKeyId}&employeeId=${contributor.employeeId}&sourceId=${kr.source}`;
 		dispatch(updateRecognition(data));
-		props.filterMyOkr(updatedKrList);
+		props.filterMyOkr(updatedKrList, true);
 	};
 
 	const updateProgress = async (
@@ -726,6 +728,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				targetValue,
 				actualValue,
 				myScore,
+				ownTargetValue,
+				ownStartValue,
+				realScore,
+				actualContribution,
 			} = respData;
 			let newScore = 0;
 			if (respData?.score) {
@@ -748,6 +754,10 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
 						item.myScore = newScore;
+						item.ownTargetValue = ownTargetValue;
+						item.ownStartValue = ownStartValue;
+						item.realScore = realScore;
+						item.actualContribution = actualContribution;
 						// item.goalStatusId = respData.goalStatusId;
 						// item.okrProgress = 4;
 						item.contributors =
@@ -757,6 +767,10 @@ export const OkrListing: React.FC<any> = (props) => {
 											member.contributorsContribution = score;
 											member.updatedOn = updatedOn;
 											member.myScore = myScore;
+											member.ownTargetValue = ownTargetValue;
+											member.ownStartValue = ownStartValue;
+											member.realScore = realScore;
+											member.actualContribution = actualContribution;
 										}
 										return member;
 								  })
@@ -1180,7 +1194,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 														draggableId={`draggable_${okr.goalObjectiveId}`}
 														index={index}
-														isDragDisabled={currentUser ? true : false}
+														isDragDisabled={currentUser || dragDisabled ? true : false}
 													>
 														{(provided: any, snapshot: any) => (
 															<Fragment>
