@@ -41,6 +41,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 		localFilterCondition,
 		selectTaskTab,
 		callingFrom,
+		globalTaskRequest,
 	} = props;
 
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
@@ -136,7 +137,8 @@ export const TaskFilter: React.FC<any> = (props) => {
 															{/* {selectTaskTab === 1 && value === 'Overdue' ? (
 																<></>
 															) : ( */}
-															{callingFrom === 'CheckInTask' && index === Enums.ZERO ? (
+															{(callingFrom === 'CheckInTask' && index === Enums.ZERO) ||
+															(globalTaskRequest?.isCompleted && index === Enums.ONE) ? (
 																<></>
 															) : (
 																<ListItem key={`type-filter-date-list-${index}`}>
