@@ -1459,6 +1459,19 @@ export const checkIsInitialListCall = (defaultTaskListRequest, globalTaskRequest
 	}
 };
 
+export const validateFilterSelection = (updatedFilter, staticFilterValue) => {
+	if (
+		updatedFilter?.finder?.length === staticFilterValue?.finder?.length ||
+		updatedFilter?.taskFilter?.dueDate?.length === staticFilterValue?.taskFilter?.dueDate?.length ||
+		updatedFilter?.taskFilter?.priority?.length === staticFilterValue?.taskFilter?.priority?.length ||
+		updatedFilter?.taskFilter?.taskType?.length === staticFilterValue?.taskFilter?.taskType?.length
+	) {
+		return false;
+	} else {
+		return true;
+	}
+};
+
 export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
 	const defaultFormDetails = {
 		taskName: task?.taskName || '',
