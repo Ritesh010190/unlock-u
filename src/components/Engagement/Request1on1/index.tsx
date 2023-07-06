@@ -503,55 +503,59 @@ export const Request1on1 = (props: any) => {
 					handleDirectLaunchClick(type, response?.data?.entity, requestType);
 				} else {
 					//=================================================================
-					const { entity } = response?.data || {};
-					const details = await getNotesAndTaskDetails(entity);
-					setOpenLaunchForm({
-						open: true,
-						type: 'LaunchEdit',
-						details: { ...details, isTaskAddUpdated: false },
-					});
+					if (requestType === 'Add' || requestType === 'Direct') {
+						genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+						setRequestOneOnOneDrawer({ open: false, type: '' });
+						setFormData(staticData);
+						setOpenLaunchForm({ open: false, type: '', details: null });
+					} else {
+						const { entity } = response?.data || {};
+						const details = await getNotesAndTaskDetails(entity);
+						setOpenLaunchForm({
+							open: true,
+							type: 'LaunchEdit',
+							details: { ...details, isTaskAddUpdated: false },
+						});
 
-					const defaultTaskListRequest = {
-						isMyTask: true,
-						isCompleted: false,
-						pageSize: Enums.MAX_USER_SIZE,
-						pageIndex: Enums.ONE,
-						order: '',
-						sortingText: '',
-						finder: [],
-						taskFilter: {
-							dueDate: [],
-							taskType: [],
-							priority: [],
-						},
-						startDate: null,
-						endDate: null,
-						taskGroupById: Enums.ZERO,
-						taskGroupByType: Enums.ZERO,
-						moduleId: Enums.THREE,
-						employeeId: Enums.ZERO,
-						moduleItemKeyId: Enums.ZERO,
-					};
-					const data = {
-						...defaultTaskListRequest,
-						moduleItemKeyId: details?.oneToOneDetailId || Enums.ZERO,
-						employeeId: userDetail?.employeeId || Enums.ZERO,
-						isMyTask: true,
-					};
-					dispatch(getAllGlobalTask(data, false));
-					// genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
-					// setRequestOneOnOneDrawer({ open: false, type: '' });
-					// setFormData(staticData);
-					// setOpenLaunchForm({ open: false, type: '', details: null });
+						const defaultTaskListRequest = {
+							isMyTask: true,
+							isCompleted: false,
+							pageSize: Enums.MAX_USER_SIZE,
+							pageIndex: Enums.ONE,
+							order: '',
+							sortingText: '',
+							finder: [],
+							taskFilter: {
+								dueDate: [],
+								taskType: [],
+								priority: [],
+							},
+							startDate: null,
+							endDate: null,
+							taskGroupById: Enums.ZERO,
+							taskGroupByType: Enums.ZERO,
+							moduleId: Enums.THREE,
+							employeeId: Enums.ZERO,
+							moduleItemKeyId: Enums.ZERO,
+						};
+						const data = {
+							...defaultTaskListRequest,
+							moduleItemKeyId: details?.oneToOneDetailId || Enums.ZERO,
+							employeeId: userDetail?.employeeId || Enums.ZERO,
+							isMyTask: true,
+						};
+						dispatch(getAllGlobalTask(data, false));
+
+						// const message =
+						// 	requestType === 'Add' || requestType === 'Direct'
+						// 		? '1-on-1 request has been sent successfully'
+						// 		: 'Updated 1-on-1 request has been sent successfully';
+						enqueueSnackbar(t('oneOnOneMeetingUpdate'), {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					}
 					//=================================================================
-					// const message =
-					// 	requestType === 'Add' || requestType === 'Direct'
-					// 		? '1-on-1 request has been sent successfully'
-					// 		: 'Updated 1-on-1 request has been sent successfully';
-					// enqueueSnackbar(message, {
-					// 	variant: 'success',
-					// 	autoHideDuration: 3000,
-					// });
 					setLoader(false);
 				}
 				setCopiedTaskList([]);
@@ -646,10 +650,8 @@ export const Request1on1 = (props: any) => {
 	const getNotesAndTaskDetails = async (record: any) => {
 		let details = { ...record, notesDetails: null, tasksDetails: null };
 		const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
-		const [notesResp, tasksResp]: any = await Promise.all([
-			dispatch(getNotesList(reqParams)),
-			dispatch(getTasksList(reqParams)),
-		]);
+		const tasksResp: any = null;
+		const [notesResp]: any = await Promise.all([dispatch(getNotesList(reqParams))]);
 		if (notesResp && notesResp?.data && notesResp?.data?.status === 200) {
 			const notesEntityList = notesResp?.data?.entityList || [];
 			const requestedFromNotes =
@@ -660,7 +662,7 @@ export const Request1on1 = (props: any) => {
 				notesEntityList && notesEntityList.length > 0
 					? notesEntityList.filter((item: any) => item.createdBy === record?.requestedTo)
 					: [];
-
+			setLoader(false);
 			details = {
 				...details,
 				notesDetails: {
@@ -942,7 +944,7 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 
-		if (requestPayload && requestPayload?.oneToOnePublicNotes) {
+		if (requestPayload && (requestPayload?.oneToOnePublicNotes || requestPayload?.publicNoteId)) {
 			const publicNotesRequestPayload = {
 				noteId: requestPayload?.publicNoteId || 0,
 				description: requestPayload?.oneToOnePublicNotes || '',
@@ -952,7 +954,7 @@ export const Request1on1 = (props: any) => {
 			};
 			noteCreateRequests.push(publicNotesRequestPayload);
 		}
-		if (requestPayload && requestPayload?.oneToOnePrivateNotes) {
+		if (requestPayload && (requestPayload?.oneToOnePrivateNotes || requestPayload?.privateNoteId)) {
 			const privateNotesRequestPayload = {
 				noteId: requestPayload?.privateNoteId || 0,
 				description: requestPayload?.oneToOnePrivateNotes || '',

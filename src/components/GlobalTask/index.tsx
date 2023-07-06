@@ -589,6 +589,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
@@ -838,6 +839,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
 						!completedTaskCount &&
+						!toDoTaskCount &&
 						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
@@ -936,6 +938,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
 						!completedTaskCount &&
+						!toDoTaskCount &&
 						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>

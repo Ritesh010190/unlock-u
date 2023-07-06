@@ -1616,5 +1616,6 @@
 	"noOtherUserTaskSubHeadText":"Tasks will appear here, once added.",
 	"noTasksCreated":"No Tasks Created Yet.",
 	"givenByYou":"Assigned",
-	"selfAlignedLabel": "Self-Aligned"
+	"selfAlignedLabel": "Self-Aligned",
+	"oneOnOneMeetingUpdate": "Meeting template updated successfully."
 }

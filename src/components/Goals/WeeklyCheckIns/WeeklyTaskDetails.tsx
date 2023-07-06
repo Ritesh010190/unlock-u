@@ -10,6 +10,7 @@ import {
 	formatOneOnOneRequestDate,
 	getGlobalTaskListDueDate,
 	getPriorityName,
+	getUserDetails,
 } from '../../../config/utils';
 import { completedGlobalTask, deleteGlobalTask } from '../../../action/globalTask';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -57,10 +58,12 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setIsCreateLinkPopupOpen,
 		selectedDate,
 		handleSaveCallBack,
+		selectedUser,
 	} = props;
 	// console.log('WeeklyTaskDetails ===> ', props);
 
 	const { t } = useTranslation();
+	const userDetail: any = getUserDetails();
 	const dispatch = useDispatch();
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 6);
@@ -349,6 +352,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
@@ -612,40 +616,41 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className={`checkins-task-area`} id={'checkins-task-area'}>
-				<div>
-					<CreateTask
-						callingFrom={'CheckInTask'}
-						loader={loaderStatus}
-						setLoader={setLoader}
-						isLaunchFormEdited={isLaunchFormEdited}
-						setIsLaunchFormEdited={setIsLaunchFormEdited}
-						allTaskList={allTaskList}
-						setAllTaskList={setAllTaskList}
-						defaultFormDetails={defaultFormDetails}
-						formDetails={formDetails}
-						setFormDetails={setFormDetails}
-						resetTabDetails={resetTabDetails}
-						krList={krList}
-						defaultRecentUserList={defaultRecentUserList}
-						minDateValue={minDateValue}
-						maxDateValue={maxDateValue}
-						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-						getAllTaskCallBack={getAllTask}
-						globalTaskRequest={globalTaskRequest}
-						defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
-						getRecentSearchesList={getRecentSearchesList}
-						dueDate={selectedDate?.endDate || null}
-						startDate={selectedDate?.startDate || null}
-						handleSaveCallBack={(message: string) => {
-							setIsNewTaskEdited(false);
-							handleSaveCallBack(message);
-						}}
-					/>
-				</div>
-				{allTaskList &&
-				allTaskList.length === Enums.ZERO &&
-				!completedTaskCount &&
-				checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
+				{selectedUser.employeeId === userDetail.employeeId ? (
+					<div>
+						<CreateTask
+							callingFrom={'CheckInTask'}
+							loader={loaderStatus}
+							setLoader={setLoader}
+							isLaunchFormEdited={isLaunchFormEdited}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+							defaultFormDetails={defaultFormDetails}
+							formDetails={formDetails}
+							setFormDetails={setFormDetails}
+							resetTabDetails={resetTabDetails}
+							krList={krList}
+							defaultRecentUserList={defaultRecentUserList}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							getAllTaskCallBack={getAllTask}
+							globalTaskRequest={globalTaskRequest}
+							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
+							getRecentSearchesList={getRecentSearchesList}
+							dueDate={selectedDate?.endDate || null}
+							startDate={selectedDate?.startDate || null}
+							handleSaveCallBack={(message: string) => {
+								setIsNewTaskEdited(false);
+								handleSaveCallBack(message);
+							}}
+						/>
+					</div>
+				) : (
+					<></>
+				)}
+				{allTaskList && allTaskList.length === Enums.ZERO && !completedTaskCount && !toDoTaskCount ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>

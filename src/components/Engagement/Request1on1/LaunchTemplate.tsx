@@ -1566,6 +1566,7 @@ export const LaunchTemplate = (props: any) => {
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
 									!completedTaskCount &&
+									!toDoTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										<Box className='welcome-content no-task-create'>
 											<Box textAlign='center'>
@@ -1717,6 +1718,7 @@ export const LaunchTemplate = (props: any) => {
 									{OtherAllTaskList &&
 									OtherAllTaskList.length === Enums.ZERO &&
 									!completedTaskCount &&
+									!toDoTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										// <Box className='welcome-content'>
 										// 	<Box textAlign='center'>
