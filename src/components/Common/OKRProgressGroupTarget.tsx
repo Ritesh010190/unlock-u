@@ -122,17 +122,12 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	const resetProgress = () => {
 		setIsReset(true);
 		if (kr?.isScored) {
-			setScoreInNumber(kr?.currentValue);
+			setScoreInNumber(loginUserAvatar?.currentValue);
 		} else {
 			setScoreInNumber('');
 		}
 
-		let percentage: any;
-		if (kr?.ownStartValue === 0 && kr?.ownTargetValue === 0) {
-			percentage = getPercentageOfKr(kr?.startValue, kr?.currentValue, kr?.targetValue);
-		} else {
-			percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
-		}
+		let percentage = getPercentageOfKr(loginUserAvatar?.ownStartValue, loginUserAvatar?.currentValue, loginUserAvatar?.ownTargetValue);
 		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
@@ -214,16 +209,16 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 							<Box className='popup-progress-track'>
 								<Box className='popup-progress-value'>
 									<Typography variant='h6'>
-										{getTargetValueFormated(kr?.ownStartValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
+										{getTargetValueFormated(loginUserAvatar?.ownStartValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
 									</Typography>
 									<Typography variant='h6'>
-										{getTargetValueFormated(kr?.ownTargetValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
+										{getTargetValueFormated(loginUserAvatar?.ownTargetValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
 									</Typography>
 								</Box>
 								<Box className='popup-progress-rail'>
 									<Slider
 										aria-label={t('MyGoalProgressSlider')}
-										value={!currentUser ? progressValue : kr.contributorsContribution}
+										value={!currentUser ? progressValue : loginUserAvatar.contributorsContribution}
 										min={0}
 										max={100}
 										disabled={!editAllowed()}
@@ -280,7 +275,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 							) : (
 								<Box className='popup-progress-value-bottom'>
 									<Typography variant='h6'>
-										{getTargetValueFormated(kr?.currentValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
+										{getTargetValueFormated(loginUserAvatar?.currentValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
 									</Typography>
 								</Box>
 							)}

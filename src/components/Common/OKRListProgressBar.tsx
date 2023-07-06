@@ -1,20 +1,15 @@
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import {
-	Avatar,
 	Badge,
 	Box,
 	ClickAwayListener,
-	Collapse,
 	Fade,
-	Grow,
 	InputAdornment,
 	Paper,
 	Popper,
-	Slide,
 	Slider,
 	TextField,
 	Typography,
-	Zoom,
 	Tooltip,
 	ListItem,
 	List,
@@ -23,23 +18,20 @@ import {
 	Chip,
 } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
-import { AlignNewArrow, LeftArrow, RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AlignNewArrow, LeftArrow } from '../../config/svg/ArrowSvg';
 import { useTranslation } from 'react-i18next';
 import { ClapIcon, ConversationIcon, KebabIcon } from '../../config/svg/CommonSvg';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
-import { CreateOKRIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
+import { CreateOKRIcon } from '../../config/svg/MyGoalSvg';
 import clapAnim from '../../images/clapAnim.svg';
 import { AnimatedIcon } from './AnimatedIcon';
 import {
-	abbreviateNumber,
 	getCurrencyIcon,
 	getCurrencyName,
 	getFullName,
-	getOkrProgressDetails,
 	getPercentageOfKr,
 	getTargetValueFormated,
 	getUserDetails,
-	getUserName,
 	getValueFromPercentage,
 } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
@@ -74,6 +66,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		parentOkr,
 		type,
 		newKr = false,
+		isTeamView,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -117,7 +110,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	};
 	const userDetail = getUserDetails();
 
-	//NEW
 	const [progressPercentageValue, setProgressPercentageValue] = useState<number>();
 	const [progressValue, setProgressValue] = useState<any>(kr?.myScore);
 	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
@@ -243,7 +235,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setLocalStorageItem('goalType', krId);
 	};
 	const editAllowed = () => {
-		return !isScoreLocked && !currentUser;
+		return !isScoreLocked && !currentUser && !isTeamView;
 	};
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {
@@ -352,7 +344,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 									<Box>
 										{!kr.isGroupTarget ? (
 											<Box className={`progress-contributor-list`}>
-												{!currentUser && loginUserAvatar.employeeId !== userDetail.employeeId && (
+												{!editAllowed() && loginUserAvatar.employeeId !== userDetail.employeeId && (
 													<Box className='assign-align-user-info'>
 														<Chip
 															avatar={<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />}
@@ -368,10 +360,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 													</Box>
 												)}
-												{(currentUser || loginUserAvatar.employeeId === userDetail.employeeId) && (
+												{(editAllowed() || loginUserAvatar.employeeId === userDetail.employeeId) && (
 													<Box
 														className={`progress-contributor-row ${
-															!currentUser ? 'progress-parent-row' : 'contributor-list-info'
+															editAllowed() ? 'progress-parent-row' : 'contributor-list-info'
 														} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
 															!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																? 'progress-not-set'
@@ -425,7 +417,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					aria-label={t('MyGoalProgressSlider')}
 																					//style={{ color }}
 																					value={
-																						!currentUser ? progressValue : loginUserAvatar.contributorsContribution
+																						!editAllowed() ? progressValue : loginUserAvatar.contributorsContribution
 																					}
 																					disabled={kr?.ownTargetValue === 0}
 																					min={0}
@@ -537,7 +529,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															item && (
 																<Box
 																	className={`progress-contributor-row ${
-																		item.employeeId === userDetail.employeeId
+																		!editAllowed() && item.employeeId === userDetail.employeeId
 																			? 'progress-parent-row'
 																			: 'contributor-list-info'
 																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
@@ -788,7 +780,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 												setPopperError={setPopperError}
 											/>
 										)}
-										{/* Group progress target code end here */}
 									</Box>
 								</ClickAwayListener>
 							</Paper>

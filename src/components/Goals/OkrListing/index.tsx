@@ -681,7 +681,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					keys.contributors &&
 						// eslint-disable-next-line array-callback-return
 						keys.contributors.map((key: any) => {
-							console.log(key.employeeId === contributor.employeeId, key.employeeId, contributor.employeeId);
 							if (key.employeeId === contributor.employeeId) {
 								key.praiseType = 2;
 								return key;
@@ -729,6 +728,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				targetValue,
 				actualValue,
 				myScore,
+				ownTargetValue,
+				ownStartValue,
+				realScore,
+				actualContribution,
 			} = respData;
 			let newScore = 0;
 			if (respData?.score) {
@@ -751,6 +754,10 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
 						item.myScore = newScore;
+						item.ownTargetValue = ownTargetValue;
+						item.ownStartValue = ownStartValue;
+						item.realScore = realScore;
+						item.actualContribution = actualContribution;
 						// item.goalStatusId = respData.goalStatusId;
 						// item.okrProgress = 4;
 						item.contributors =
@@ -760,6 +767,10 @@ export const OkrListing: React.FC<any> = (props) => {
 											member.contributorsContribution = score;
 											member.updatedOn = updatedOn;
 											member.myScore = myScore;
+											member.ownTargetValue = ownTargetValue;
+											member.ownStartValue = ownStartValue;
+											member.realScore = realScore;
+											member.actualContribution = actualContribution;
 										}
 										return member;
 								  })

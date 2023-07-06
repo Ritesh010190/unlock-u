@@ -72,7 +72,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 				newKeyList.map((item: any) => (
 					<Box className=''>
 						<Box
-							className='okr-listing-wrapper kr-listing-content'
+							className='okr-listing-wrapper kr-listing-content new-kr'
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
@@ -210,77 +210,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 									) : (
 										''
 									)}
-									{/* {(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
-										<React.Fragment>
-											<ListItem className='okr-col2 contributors newKrList'>
-												<Box className='okr-col2'>
-													<Box className='contributors-avatar-group'>
-														<UserAvatarGroup
-															{...props}
-															contributorDetails={
-																item?.contributors && item?.contributors.length
-																	? item?.contributors
-																			.slice(1, item?.contributors.length)
-																			.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-																	: []
-															}
-															avatarClassName=''
-															isButtonVisible={false}
-															max={3}
-															handleAddUserClick={() => {}}
-															loginUserAvatar={loginUserAvatar}
-															currentUser={false}
-															contributorDetailsType={true}
-														/>
-														{item?.contributors.length <= 0 && <SkeletonAvatar />}
-													</Box>
-												</Box>
-											</ListItem>
-
-											<ListItem className='okr-col3 newKrList'>
-												{item.keyDescription && item.keyDescription.trim() !== '' && (
-													<Box className='confidence-btn-wrap'>
-														<KrConfidencePopper
-															kr={item}
-															type={2}
-															canUpdateConfidence={false}
-															currentUser={currentUser}
-															confidenceValue={item.confidenceId}
-															isNew={true}
-															showWeekelyTrend={false}
-															isTeamView={props.isTeamView}
-															updateKrData={(confidenceId: number) =>
-																handleNewKeyResultChange(confidenceId, 'confidenceId', item)
-															}
-															{...props}
-														/>
-													</Box>
-												)}
-											</ListItem>
-											<ListItem className='okr-col4 newKrList'>
-												<OkrProgressBar
-													{...props}
-													parentOkr={okr}
-													okr={item}
-													type={'kr'}
-													t={t}
-													updateProgress={updateProgress}
-													showEditLoader={showEditLoader}
-													currentUser={currentUser}
-													okrMasterData={okrMasterData}
-													teamsOkr={props.teamsOkr}
-													showArchiveList={showArchiveList}
-													newKr={true}
-													isScoreLocked={listOkrResult?.isScoreLocked}
-													enqueueSnackbar={enqueueSnackbar}
-													isAnyDrawerOpened={props.isAnyDrawerOpened}
-													appDrawerInfo={props.appDrawerInfo}
-												/>
-											</ListItem>
-										</React.Fragment>
-									) : (
-										''
-									)} */}
 								</List>
 							</Box>
 						</Box>

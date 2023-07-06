@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip, Badge, Avatar, Slider } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip } from '@material-ui/core';
 import {
 	DragIndicator,
 	InfoIcon,
@@ -54,7 +54,6 @@ import Confetti from 'react-confetti';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiEditKr, updateAiEditKr } from '../../../action/OkrAi';
 import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
-import { UserAvatarGroupNew } from '../../Common/UserAvatarGroupNew';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1409,7 +1408,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<Box className='okr-list-progress-head'>
 											<Box className='contributor-avatar-section'>
 												{
-													<UserAvatarGroupNew
+													<UserAvatarGroup
 														{...props}
 														contributorDetails={
 															okr.contributors && okr.contributors.length
@@ -1420,6 +1419,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 																  []
 														}
+														avatarView='badge'
+														showContributorGroup={false}
 														okr={okr}
 														addButtonClassName='add-btn grey-out-section'
 														avatarClassName=''
@@ -1437,7 +1438,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														isOnHoverVisible={true}
 														viewType='okrList'
 														contributorClassName={'contributor-details-popover'}
-														//handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 														virtualAlignmentList={virtualAlignmentList}
 														virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 														getVirtuals={getVirtuals}

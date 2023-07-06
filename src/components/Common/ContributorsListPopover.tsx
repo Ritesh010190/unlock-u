@@ -92,7 +92,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		popupView,
 		handleTabChange,
 		okr,
-		handleViewAllVirtualAlignments,
 		virtualAlignmentListPopUp,
 		t,
 		hideLinks,
@@ -906,7 +905,6 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							<OKRButton
 								handleClick={(e) => {
 									handleTabChange(e, 0);
-									handleViewAllVirtualAlignments();
 									handleClose();
 								}}
 								className='btn-link'
