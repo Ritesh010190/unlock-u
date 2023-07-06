@@ -201,7 +201,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										<>
 											{formDetails?.requestLinkDetails?.toolTipText
 												? formDetails?.requestLinkDetails?.toolTipText
-												: `${formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with ${
+												: `1-on-1 with ${formDetails?.requestLinkDetails?.senderName || 'You'} and ${
 														formDetails?.requestLinkDetails?.reciverName
 												  }`}
 											<br />
