@@ -230,6 +230,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const handleCfrDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		event.stopPropagation();
 		if (type === 'save') {
 			event.preventDefault();
 			setOpenCFR(false);
@@ -245,7 +247,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				setUnsavedCfrProps({ open: true, event: null, source: 'close' });
 			} else {
 				setOpenCFR(false);
-				setUnsavedCfrProps({ open: false, event: null, source: 'close' });
+				setUnsavedCfrProps({ open: false, event: null, source: '' });
 			}
 		}
 	};
