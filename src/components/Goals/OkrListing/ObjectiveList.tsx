@@ -53,6 +53,7 @@ import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import Confetti from 'react-confetti';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiEditKr, updateAiEditKr } from '../../../action/OkrAi';
+import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -122,8 +123,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [openCFR, setOpenCFR] = useState<boolean>(false);
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
-	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
+	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
+	const [openKrId, setOpenKrId] = useState<any>(0);
 
 	const { newKrInOkr, removedKrInOkr } = useSelector((state: any) => state.commonReducer);
 	const dispatch = useDispatch();
@@ -215,7 +217,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		});
 	}, [openCFR]);
 
-	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
+	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string, taggedUser = {}) => {
 		if (Boolean(okr) || Boolean(kr)) {
 			setOpenCFR(true);
 			if (tabToOpen) {
@@ -225,6 +227,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				type: type,
 				okr: okr,
 				kr: kr,
+				taggedUser: taggedUser,
 			});
 		}
 	};
@@ -461,7 +464,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (maxObjectiveId || highlightKR) {
-			const element = document.getElementsByClassName(`newly-highlighted`)[0];
+			const element = document.getElementsByClassName(`highlighted-okr`)[0];
 			const elementKR = document.getElementsByClassName(`show-highlighted`)[0];
 
 			if (element) {
@@ -866,10 +869,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const [open, setOpen] = useState<boolean>(false);
 
-	const handleViewAllVirtualAlignments = () => {
-		setOpen(true);
-	};
-
 	const handleDrawerClose = (event: any) => {
 		event.preventDefault();
 		setOpen(false);
@@ -1087,17 +1086,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				className={
 					(getLocalStorageItem('goalType') && okr.goalObjectiveId === parseInt(highlightGoalId)) ||
 					okr.goalObjectiveId === highlightTeamsOkrId
-						? 'my-obj-listing-content obj-listing-content newly-highlighted'
+						? 'okr-listing-wrapper highlighted-okr'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-						? 'newly-highlighted my-obj-listing-content obj-listing-content'
-						: 'my-obj-listing-content obj-listing-content'
+						? 'okr-listing-wrapper highlighted-okr'
+						: 'okr-listing-wrapper'
 				}
 				key={`okr${okr.goalObjectiveId}`}
 				id={`my-okr-${okr.goalObjectiveId}`}
 				name={'ObjectiveTitle'}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
-				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
+				<Box className='okr-listing-wrapper-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
 					<Box className='okr-head'>
 						<DragIndicator />
 						<List component='ul'>
@@ -1135,14 +1134,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										>
 											{!okr.edit ? (
 												<Box id={`obj-name-${okr?.goalObjectiveId}`} className='okr-after-edit'>
-													<ListTooltip
-														{...props}
-														type={1}
-														okr={okr}
-														objName={okr?.objectiveName || ''}
-														description={okr?.objectiveDescription || ''}
-														showTasks={false}
-													/>
+													<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
 												</Box>
 											) : (
 												<Fragment>
@@ -1377,103 +1369,119 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												handleCfrOpen={handleCfrOpen}
 											/>
 										)}
+										{props.readOnlyView === true ? (
+											<></>
+										) : (
+											<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+												<Conversation
+													selectTab={'conversation'}
+													handleCfrOpen={handleCfrOpen}
+													modalCfrData={modalCfrData}
+													type={1}
+													okr={okr}
+													currentUser={currentUser}
+													{...props}
+												/>
+											</Box>
+										)}
+										<Box className='okr-field-actions' onClick={handleUserClickOnCard}>
+											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+												<></>
+											) : (
+												findKrStatusPending(okr) && (
+													<OkrPopperMenu
+														okr={okr}
+														type={1}
+														t={t}
+														currentUser={currentUser}
+														handleDeleteOkr={handleDeleteOkr}
+														{...props}
+														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+													/>
+												)
+											)}
+										</Box>
 									</Box>
 								</Box>
 							</ListItem>
-							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
-								<UserAvatarGroup
-									{...props}
-									contributorDetails={
-										okr.contributors && okr.contributors.length
-											? okr.contributors.filter(
-													(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-											  )
-											: // .slice(1, okr.contributors.length)
-											  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-											  []
-									}
-									okr={okr}
-									addButtonClassName='add-btn grey-out-section'
-									avatarClassName=''
-									isButtonVisible={false}
-									max={3}
-									loginUserAvatar={
-										okr.contributors && okr.contributors.length
-											? okr.contributors.find((items: any) => items.isSource)
-												? okr.contributors.find((items: any) => items.isSource)
-												: okr
-											: okr
-									}
-									currentUser={currentUser}
-									contributorDetailsType={true}
-									isOnHoverVisible={true}
-									viewType='okrList'
-									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
-									virtualAlignmentList={virtualAlignmentList}
-									virtualAlignmentListPopUp={virtualAlignmentListPopUp}
-									getVirtuals={getVirtuals}
-									fullEmailId={true}
-								/>
-							</ListItem>
-							<ListItem className='okr-col3'>
-								<Box className='confidence-btn-wrap'>
-									<KrConfidencePopper
-										okr={okr}
-										type={1}
-										handleOpenWeeklyTrend={(event: any) => handleOpenWeeklyTrend(event, okr, 1, 0, '')}
-										{...props}
-										confidenceValue={0}
-									/>
-								</Box>
-								{props.readOnlyView === true ? (
-									<></>
-								) : (
-									<Box className='conversation-listing-action' onClick={(e) => handleUserClickOnCard(e)}>
-										<Conversation
-											selectTab={'conversation'}
-											handleCfrOpen={handleCfrOpen}
-											modalCfrData={modalCfrData}
-											type={1}
-											okr={okr}
-											currentUser={currentUser}
-											{...props}
-										/>
+							<ListItem className='okr-col2'>
+								<Box className='okr-list-progressbar'>
+									<Box className='okr-list-progressbar-inner'>
+										<Box className='okr-list-progress-head'>
+											<Box className='contributor-avatar-section'>
+												{
+													<UserAvatarGroup
+														{...props}
+														contributorDetails={
+															okr.contributors && okr.contributors.length
+																? okr.contributors.filter(
+																		(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+																  )
+																: // .slice(1, okr.contributors.length)
+																  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+																  []
+														}
+														avatarView='badge'
+														showContributorGroup={false}
+														okr={okr}
+														addButtonClassName='add-btn grey-out-section'
+														avatarClassName=''
+														isButtonVisible={false}
+														max={3}
+														loginUserAvatar={
+															okr.contributors && okr.contributors.length
+																? okr.contributors.find((items: any) => items.isSource)
+																	? okr.contributors.find((items: any) => items.isSource)
+																	: okr
+																: okr
+														}
+														currentUser={currentUser}
+														contributorDetailsType={true}
+														isOnHoverVisible={true}
+														viewType='okrList'
+														contributorClassName={'contributor-details-popover'}
+														virtualAlignmentList={virtualAlignmentList}
+														virtualAlignmentListPopUp={virtualAlignmentListPopUp}
+														getVirtuals={getVirtuals}
+														fullEmailId={true}
+													/>
+												}
+											</Box>
+											<Box className='progress-bar-section'>
+												<Box className='progress-slider'>
+													<OkrProgressBar
+														{...props}
+														parentOkr={[]}
+														okr={okr}
+														type={'okr'}
+														t={t}
+														showArchiveList={showArchiveList}
+														updateProgress={updateProgress}
+														showEditLoader={showEditLoader}
+														currentUser={currentUser}
+														okrMasterData={okrMasterData}
+														isScoreLocked={listOkrResult.isScoreLocked}
+														enqueueSnackbar={enqueueSnackbar}
+														isAnyDrawerOpened={props.isAnyDrawerOpened}
+														appDrawerInfo={props.appDrawerInfo}
+													/>
+													{/*<Slider
+														aria-label={'MyGoalProgressSlider'}
+														//style={{ color }}
+														value={0}
+														valueLabelDisplay='off'
+														marks={false}
+														step={10}
+													/>
+													<Box className='progress-info'>
+														<Typography variant='h2'>
+															0<sup>%</sup>
+														</Typography>
+													</Box> */}
+												</Box>
+											</Box>
+										</Box>
 									</Box>
-								)}
-							</ListItem>
-							<ListItem className='okr-col4'>
-								<OkrProgressBar
-									{...props}
-									parentOkr={[]}
-									okr={okr}
-									type={'okr'}
-									t={t}
-									showArchiveList={showArchiveList}
-									updateProgress={updateProgress}
-									showEditLoader={showEditLoader}
-									currentUser={currentUser}
-									okrMasterData={okrMasterData}
-									isScoreLocked={listOkrResult.isScoreLocked}
-									enqueueSnackbar={enqueueSnackbar}
-									isAnyDrawerOpened={props.isAnyDrawerOpened}
-									appDrawerInfo={props.appDrawerInfo}
-								/>
-								<Box onClick={handleUserClickOnCard}>
-									{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-										<></>
-									) : (
-										findKrStatusPending(okr) && (
-											<OkrPopperMenu
-												okr={okr}
-												type={1}
-												t={t}
-												currentUser={currentUser}
-												handleDeleteOkr={handleDeleteOkr}
-												{...props}
-												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-											/>
-										)
-									)}
 								</Box>
 							</ListItem>
 						</List>
@@ -1482,11 +1490,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						{okr.myGoalsDetails &&
 							okr.myGoalsDetails.map((kr: any, krIndex: number) => (
 								<Box
-									className={
-										highlightKR === kr.goalKeyId
-											? 'show-highlighted my-obj-listing-content kr-listing-content orphen-kr-content'
-											: 'my-obj-listing-content kr-listing-content orphen-kr-content'
-									}
+									className={`okr-listing-wrapper kr-listing-content ${
+										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
+									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1506,7 +1512,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<Confetti className='canvas' numberOfPieces={100} gravity={0.17} />
 										</Box>
 									)}
-									<Box className='my-obj-listing-inner'>
+									<Box className={`okr-listing-wrapper-inner`}>
 										<List component='ul'>
 											<ListItem className='okr-col1 okr-drag-wrap'>
 												<Box className='okr-col1-left'>
@@ -1518,14 +1524,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														>
 															{!kr.edit ? (
 																<Box id={`kr-name-${kr?.goalKeyId}`} className='okr-after-edit'>
-																	<ListTooltip
+																	<Typography variant='h5'>{kr?.keyDescription}</Typography>
+																	{/* <ListTooltip
 																		{...props}
 																		type={2}
 																		kr={kr}
 																		objName={kr?.keyDescription || ''}
 																		description={kr?.keyNotes || ''}
 																		showTasks={kr.totalTask > 0 ? true : false}
-																	/>
+																	/> */}
 																</Box>
 															) : (
 																<OkrTextEdit
@@ -1660,7 +1667,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														  (currentUser || kr.isCollaborator) &&
 														  !kr.isContributor &&
 														  !isLocked ? (
-															<Fragment>
+															<Box className='okr-field-actions'>
 																<OKRButton
 																	className='alignment-btn'
 																	icon={<ContributorIcon />}
@@ -1668,18 +1675,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 																	id={`become-a-contributor-${kr.goalKeyId}`}
 																/>
-															</Fragment>
+															</Box>
 														) : kr.isContributor &&
 														  userDetail &&
 														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
-															<Fragment>
+															<Box className='okr-field-actions'>
 																<OKRButton
 																	className='alignment-btn'
 																	icon={<AlignedAsContributor />}
 																	title={t('alignedAsContributor')}
 																	id={`aligned-as-contributor-${kr.goalKeyId}`}
 																/>
-															</Fragment>
+															</Box>
 														) : (
 															''
 														)}
@@ -1745,151 +1752,63 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 															/>
 														)}
+														{props.readOnlyView === true ? (
+															<></>
+														) : (
+															<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+																<Conversation
+																	selectTab={'conversation'}
+																	handleCfrOpen={handleCfrOpen}
+																	modalCfrData={modalCfrData}
+																	kr={kr}
+																	type={2}
+																	{...props}
+																/>
+															</Box>
+														)}
+														{!isLocked &&
+															(currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+																<></>
+															) : (
+																<Box className='okr-field-actions'>
+																	<OkrPopperMenu
+																		okr={okr}
+																		kr={kr}
+																		type={2}
+																		t={t}
+																		handleDeleteOkr={handleDeleteOkr}
+																		{...props}
+																		currentUser={currentUser}
+																		isDeleteBtnVisible={
+																			props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
+																		}
+																		handleCfrOpen={handleCfrOpen}
+																	/>
+																</Box>
+															))}
 													</Box>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
-												{props.teamsOkr ? (
-													<UserAvatarGroup
-														{...props}
-														contributorDetails={
-															kr.contributors && kr.contributors.length
-																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
-																: []
-														}
-														kr={kr}
-														krObj={kr}
-														addButtonClassName='grey-out-section'
-														avatarClassName=''
-														isButtonVisible={!isLocked && !showArchiveList && userDetail?.employeeId === okr?.owner}
-														tooltipText={
-															okr?.goalTypeId === 0
-																? t('noGoalTypeContributor')
-																: kr.metricId === 0
-																? t('noMetricContributor')
-																: ''
-														}
-														buttonType={okr?.goalTypeId === 0 || kr.metricId === 0 ? 'disableButtonTooltip' : ''}
-														isButtonDisable={okr?.goalTypeId === 0 || kr.metricId === 0}
-														max={3}
-														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
-														loginUserAvatar={
-															kr.contributors && kr.contributors.length
-																? kr.contributors.find((itemKR: any) => itemKR.isSource)
-																	? kr.contributors.find((itemKR: any) => itemKR.isSource)
-																	: okr
-																: okr
-														}
-														currentUser={currentUser}
-														contributorDetailsType={true}
-														showTarget={true}
-													/>
-												) : (
-													<UserAvatarGroup
-														{...props}
-														contributorDetails={
-															kr.contributors && kr.contributors.length && okr.goalStatusId === Enums.GOAL_STATUS_PUBLIC
-																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
-																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
-																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
-																: []
-														}
-														kr={kr}
-														krObj={kr}
-														addButtonClassName='grey-out-section'
-														avatarClassName=''
-														isButtonVisible={
-															!props.readOnlyView &&
-															!isLocked &&
-															!showArchiveList &&
-															!okr.isPrivate &&
-															isKrContributor(okr, kr)
-														}
-														tooltipText={
-															okr?.goalTypeId === 0
-																? t('noGoalTypeContributor')
-																: kr.metricId === 0
-																? t('noMetricContributor')
-																: ''
-														}
-														buttonType={okr?.goalTypeId === 0 || kr.metricId === 0 ? 'disableButtonTooltip' : ''}
-														isButtonDisable={okr?.goalTypeId === 0 || kr.metricId === 0}
-														max={3}
-														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
-														loginUserAvatar={
-															kr.contributors && kr.contributors.length
-																? kr.contributors.find((itemKR: any) => itemKR.isSource)
-																	? kr.contributors.find((itemKR: any) => itemKR.isSource)
-																	: okr
-																: okr
-														}
-														currentUser={currentUser}
-														contributorDetailsType={true}
-														showTarget={true}
-													/>
-												)}
-											</ListItem>
-											<ListItem className='okr-col3'>
-												<Box className='confidence-btn-wrap'>
-													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) &&
-														!props.isTeamView && (
-															<KrConfidencePopper
-																kr={kr}
-																okr={okr}
-																krIndex={krIndex}
-																type={okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ? 3 : 2}
-																canUpdateConfidence={
-																	!currentUser &&
-																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
-																	!listOkrResult.isScoreLocked
-																}
-																currentUser={currentUser}
-																handleOpenWeeklyTrend={(event: any) =>
-																	handleOpenWeeklyTrend(event, kr, 2, kr.confidenceId, okr)
-																}
-																confidenceValue={kr.confidenceId}
-																isTeamView={props.isTeamView}
-																hidePopover={
-																	(currentUser && props.isFutureCycle) ||
-																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
-																}
-																showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
-																updateConfidence={updateConfidence}
-																{...props}
-															/>
-														)}
-												</Box>
-
-												{props.readOnlyView === true ? (
-													<></>
-												) : (
-													<Box className='conversation-listing-action' onClick={(e) => handleUserClickOnCard(e)}>
-														<Conversation
-															selectTab={'conversation'}
-															handleCfrOpen={handleCfrOpen}
-															modalCfrData={modalCfrData}
-															kr={kr}
-															type={2}
-															{...props}
-														/>
-													</Box>
-												)}
-											</ListItem>
-											<ListItem className='okr-col4'>
-												{kr.hasRecent === true &&
-													checkIfOkrList() &&
-													props.userSelectedCycle.cycleStatus === Enums.CURRENT_CYCLE_ID &&
-													kr.contributors.length > 0 &&
-													(okr?.owner === userDetail?.employeeId ||
-														checkTeamIdAndCreatedBy(okr) ||
-														(okr.goalTypeId !== 1 && okr.myGoalsDetails)) && (
-														<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
-													)}
-												<OkrProgressBar
+												<OKRListProgressBar
 													{...props}
+													loginUserAvatar={
+														kr.contributors && kr.contributors.length
+															? kr.contributors.find((items: any) => items.isSource)
+																? kr.contributors.find((items: any) => items.isSource)
+																: kr
+															: kr
+													}
+													contributorDetails={
+														kr.contributors && kr.contributors.length
+															? kr.contributors.filter(
+																	(items: any) => (!items.isSource) && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+															  )
+															: []
+													}
 													parentOkr={okr}
-													okr={kr}
+													kr={kr}
+													krObj={kr}
 													type={'kr'}
 													t={t}
 													updateProgress={updateProgress}
@@ -1902,22 +1821,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													enqueueSnackbar={enqueueSnackbar}
 													isAnyDrawerOpened={props.isAnyDrawerOpened}
 													appDrawerInfo={props.appDrawerInfo}
+													setOpenKrId={setOpenKrId}
+													handleCfrOpen={handleCfrOpen}
 												/>
-												{!isLocked &&
-													(currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-														<></>
-													) : (
-														<OkrPopperMenu
-															okr={okr}
-															kr={kr}
-															type={2}
-															t={t}
-															handleDeleteOkr={handleDeleteOkr}
-															{...props}
-															currentUser={currentUser}
-															isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-														/>
-													))}
 											</ListItem>
 										</List>
 									</Box>
@@ -2102,6 +2008,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							kr={modalCfrData.kr}
 							okr={modalCfrData.okr}
 							type={modalCfrData.type}
+							taggedUser={modalCfrData.taggedUser}
 							setIsTaskModified={setIsTaskModified}
 							openCFR={openCFR}
 							setOpenCFR={setOpenCFR}

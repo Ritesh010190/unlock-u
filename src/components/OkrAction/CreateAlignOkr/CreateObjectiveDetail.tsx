@@ -477,13 +477,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
 										<Box className='obj-progress-slider'>
+											
+											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
 											<Box className='progress-timestamp-info'>
 												<Typography variant='h2'>
 													0<sup>%</sup>
 												</Typography>
-											</Box>
-											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										</Box>
+											</Box></Box>
 										{/* <Typography variant='h6'>{t('notSubmitted')}</Typography> */}
 									</Box>
 								</Box>
