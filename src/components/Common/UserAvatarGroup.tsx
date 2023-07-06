@@ -141,7 +141,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				onMouseOver={isOnHoverVisible && handleOpen}
 				onMouseLeave={isOnHoverVisible && handleClose}
 			>
-				{avatarView
+				{avatarView === 'badge'
 					? Boolean(loginUserAvatar) &&
 					  loginUserAvatar &&
 					  (loginUserAvatar.imagePath || loginUserAvatar.image ? (
