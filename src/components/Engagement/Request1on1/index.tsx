@@ -650,10 +650,8 @@ export const Request1on1 = (props: any) => {
 	const getNotesAndTaskDetails = async (record: any) => {
 		let details = { ...record, notesDetails: null, tasksDetails: null };
 		const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
-		const [notesResp, tasksResp]: any = await Promise.all([
-			dispatch(getNotesList(reqParams)),
-			dispatch(getTasksList(reqParams)),
-		]);
+		const tasksResp: any = null;
+		const [notesResp]: any = await Promise.all([dispatch(getNotesList(reqParams))]);
 		if (notesResp && notesResp?.data && notesResp?.data?.status === 200) {
 			const notesEntityList = notesResp?.data?.entityList || [];
 			const requestedFromNotes =
@@ -664,7 +662,7 @@ export const Request1on1 = (props: any) => {
 				notesEntityList && notesEntityList.length > 0
 					? notesEntityList.filter((item: any) => item.createdBy === record?.requestedTo)
 					: [];
-
+			setLoader(false);
 			details = {
 				...details,
 				notesDetails: {
@@ -946,7 +944,7 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 
-		if (requestPayload && requestPayload?.oneToOnePublicNotes) {
+		if (requestPayload && (requestPayload?.oneToOnePublicNotes || requestPayload?.publicNoteId)) {
 			const publicNotesRequestPayload = {
 				noteId: requestPayload?.publicNoteId || 0,
 				description: requestPayload?.oneToOnePublicNotes || '',
@@ -956,7 +954,7 @@ export const Request1on1 = (props: any) => {
 			};
 			noteCreateRequests.push(publicNotesRequestPayload);
 		}
-		if (requestPayload && requestPayload?.oneToOnePrivateNotes) {
+		if (requestPayload && (requestPayload?.oneToOnePrivateNotes || requestPayload?.privateNoteId)) {
 			const privateNotesRequestPayload = {
 				noteId: requestPayload?.privateNoteId || 0,
 				description: requestPayload?.oneToOnePrivateNotes || '',

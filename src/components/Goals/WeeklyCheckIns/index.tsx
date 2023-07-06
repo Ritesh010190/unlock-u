@@ -118,6 +118,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
 	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
 	const [totalWeeksCount, setTotalWeeksCount] = useState<number>(0);
+	const [upcomingDateDetails, setUpcomingDateDetails] = useState<any>(null);
 	//const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const dispatch = useDispatch();
 	const { krList, krListDataStatus } = useSelector((state: any) => state.okrReducer);
@@ -542,6 +543,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			upcomingDate.startDate = formatFeedbackDate(new Date(upcomingDate.startDate));
 			setCheckinNewChip({ ...upcomingDate });
 			setSelectedDate({ ...upcomingDate });
+			setUpcomingDateDetails(start);
 		} else {
 		}
 	};
@@ -698,6 +700,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		getCheckInDatesFromTask();
 		isCheckinSubmitted();
 		message && setShowFutureWeekMessage(message);
+		upcomingDateDetails && getCheckInWeekDate({}, upcomingDateDetails);
+		setTimeout(() => {
+			setUpcomingDateDetails(null);
+		}, 2000);
 	};
 	// ********************************************************************
 	// ********************************************************************
