@@ -1,18 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
-import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon } from '../../../../config/svg/CommonSvg';
-import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
-import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
-import { NoRecord } from '../NoRecord';
+import { Box, Typography } from '@material-ui/core';
+// import { OKRButton } from '../../../Common/OKRButton';
+// import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+// import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
+// import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
+// import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../Common/Dialog';
 import {
 	getCurrentUserDetails,
-	getTime,
-	GAevent,
-	isTrialVersion,
+	// getTime,
+	// GAevent,
+	// isTrialVersion,
 	getUserDetails,
 	formatOneOnOneRequestDate,
 	getPriorityName,
@@ -20,8 +20,8 @@ import {
 	getGlobalTaskListDueDate,
 	checkIsInitialListCall,
 } from '../../../../config/utils';
-import { AddText } from '../AddText';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+// import { AddText } from '../AddText';
+// import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { Enums } from '../../../../config/enums';
 import { CreateTask } from '../../../GlobalTask/CreateTask';
 import '../../../../styles/pages/drawer/krTaskDrawer.scss';
@@ -398,6 +398,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [tabSelectedVal, setTabSelectedVal] = useState(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
@@ -745,6 +746,7 @@ export const Tasks: React.FC<any> = (props) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
@@ -785,6 +787,7 @@ export const Tasks: React.FC<any> = (props) => {
 			task.disabled = false;
 		});
 		setAllTaskList([...tasksCopy]);
+		setIsTaskEdited(false);
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {

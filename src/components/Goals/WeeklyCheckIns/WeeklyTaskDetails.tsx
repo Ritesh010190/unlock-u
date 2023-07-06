@@ -352,6 +352,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
