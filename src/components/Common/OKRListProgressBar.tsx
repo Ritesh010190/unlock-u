@@ -235,7 +235,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setLocalStorageItem('goalType', krId);
 	};
 	const editAllowed = () => {
-		return !isScoreLocked && !currentUser && !isTeamView;
+		return !isScoreLocked && !currentUser;// && !isTeamView;
 	};
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {
@@ -344,7 +344,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 									<Box>
 										{!kr.isGroupTarget ? (
 											<Box className={`progress-contributor-list`}>
-												{!editAllowed() && loginUserAvatar.employeeId !== userDetail.employeeId && (
+												{!currentUser && loginUserAvatar.employeeId !== userDetail.employeeId && (
 													<Box className='assign-align-user-info'>
 														<Chip
 															avatar={<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />}
@@ -360,10 +360,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 													</Box>
 												)}
-												{(editAllowed() || loginUserAvatar.employeeId === userDetail.employeeId) && (
+												{(currentUser || loginUserAvatar.employeeId === userDetail.employeeId) && (
 													<Box
 														className={`progress-contributor-row ${
-															editAllowed() ? 'progress-parent-row' : 'contributor-list-info'
+															!currentUser ? 'progress-parent-row' : 'contributor-list-info'
 														} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
 															!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																? 'progress-not-set'
@@ -417,7 +417,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					aria-label={t('MyGoalProgressSlider')}
 																					//style={{ color }}
 																					value={
-																						!editAllowed() ? progressValue : loginUserAvatar.contributorsContribution
+																						!currentUser ? progressValue : loginUserAvatar.contributorsContribution
 																					}
 																					disabled={kr?.ownTargetValue === 0}
 																					min={0}
@@ -529,7 +529,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															item && (
 																<Box
 																	className={`progress-contributor-row ${
-																		!editAllowed() && item.employeeId === userDetail.employeeId
+																		item.employeeId === userDetail.employeeId
 																			? 'progress-parent-row'
 																			: 'contributor-list-info'
 																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
