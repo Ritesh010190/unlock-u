@@ -793,7 +793,12 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
+							
 							keys.myScore = newScore;
+							keys.ownTargetValue = ownTargetValue;
+							keys.ownStartValue = ownStartValue;
+							keys.realScore = realScore;
+							keys.actualContribution = actualContribution;
 							// item.goalStatusId = respData.goalStatusId;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
@@ -806,6 +811,10 @@ export const OkrListing: React.FC<any> = (props) => {
 												member.metricId = metricId;
 												member.currencyId = currencyId;
 												member.myScore = myScore;
+												member.ownTargetValue = ownTargetValue;
+												member.ownStartValue = ownStartValue;
+												member.realScore = realScore;
+												member.actualContribution = actualContribution;
 											}
 											return member;
 									  })
