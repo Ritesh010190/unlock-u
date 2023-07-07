@@ -510,7 +510,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						};
 						let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 						tasksCopy = tasksCopy.map((taskVal: any) => {
-							if (taskVal.taskId === entity.taskId) {
+							if (taskVal.taskId === updatedRecord.taskId) {
 								taskVal = updatedRecord;
 							}
 							return taskVal;
