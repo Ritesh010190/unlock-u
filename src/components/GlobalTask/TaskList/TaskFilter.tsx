@@ -27,6 +27,7 @@ import {
 	globalTaskSourceLabels,
 } from '../../../config/constant';
 import { getPriorityClass, getPriorityIcon } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
 
 export const TaskFilter: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -40,6 +41,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 		localFilterCondition,
 		selectTaskTab,
 		callingFrom,
+		globalTaskRequest,
 	} = props;
 
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
@@ -133,21 +135,26 @@ export const TaskFilter: React.FC<any> = (props) => {
 															{/* {selectTaskTab === 1 && value === 'Overdue' ? (
 																<></>
 															) : ( */}
-															<ListItem key={`type-filter-date-list-${index}`}>
-																<FormControlLabel
-																	control={
-																		<Checkbox
-																			icon={<BorderCheckboxIcon />}
-																			checkedIcon={<CheckedIcon />}
-																			checked={filterCondition.days.includes(index + 1)}
-																			value={index}
-																			onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
-																			color='primary'
-																		/>
-																	}
-																	label={value}
-																/>
-															</ListItem>
+															{(callingFrom === 'CheckInTask' && index === Enums.ZERO) ||
+															(globalTaskRequest?.isCompleted && index === Enums.ONE) ? (
+																<></>
+															) : (
+																<ListItem key={`type-filter-date-list-${index}`}>
+																	<FormControlLabel
+																		control={
+																			<Checkbox
+																				icon={<BorderCheckboxIcon />}
+																				checkedIcon={<CheckedIcon />}
+																				checked={filterCondition.days.includes(index + 1)}
+																				value={index}
+																				onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
+																				color='primary'
+																			/>
+																		}
+																		label={value}
+																	/>
+																</ListItem>
+															)}
 															{/* )} */}
 														</>
 													);
