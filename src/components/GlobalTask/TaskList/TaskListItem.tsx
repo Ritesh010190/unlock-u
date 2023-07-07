@@ -71,7 +71,10 @@ export const TaskListItem: FC<any> = (props) => {
 						checked={task?.isCompleted || false}
 						disabled={callForOther ? true : !task?.isEditEnable}
 						aria-label='Task Checkbox'
-						onChange={(e: any) => handleCompleteTaskOnEdit(e, task)}
+						onChange={(e: any) => {
+							handleEditTaskClose(e, index, task);
+							handleCompleteTaskOnEdit(e, task);
+						}}
 					/>
 
 					<Box
