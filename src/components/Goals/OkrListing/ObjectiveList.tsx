@@ -1097,7 +1097,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
 				<Box className='okr-listing-wrapper-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
-					<Box className='okr-head'>
+					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''}`}>
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
@@ -1802,7 +1802,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter(
-																	(items: any) => (!items.isSource) && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+																	(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
 															  )
 															: []
 													}
