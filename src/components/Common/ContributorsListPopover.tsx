@@ -261,7 +261,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					: props.viewType && okr?.virtualAlignmentCount
 					? 'contributor-details-popover virtual-contributors-list'
 					: props.viewType === 'okrList'
-					? 'contributor-details-popover okr-list-contributor-ritesh'
+					? 'contributor-details-popover obj-contributiors-list'
 					: 'contributor-details-popover'
 			}
 			open={open}
@@ -289,7 +289,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='contributor-details-inner' onKeyDown={handleListKeyDown} style={scaleStyle}>
-					{props.viewType && (
+					{props.viewType && props.viewType !== 'okrList' && (
 						<Box className='contributors-details-head'>
 							{popupView === 1 && (
 								<OKRButton
