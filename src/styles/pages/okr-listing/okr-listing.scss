@@ -175,6 +175,13 @@
 						@include border-radius(100px);
 					}
 				}
+				&.okr-head-expand {
+					.card-toggle {
+						.okr-field-actions {
+							opacity: 1;
+						}
+					}
+				}
 				&:hover {
 					.card-toggle {
 						.okr-field-actions {
