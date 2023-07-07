@@ -1095,7 +1095,6 @@ export const LaunchTemplate = (props: any) => {
 	const handleCompleteTaskOnEdit = async (e: any, task: any) => {
 		try {
 			const { checked } = e.target;
-			setLoader(true);
 			const updatedTaskDetails = { ...task, isCompleted: checked };
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
 			if (task?.taskId && task?.isTaskAddedNew) {
