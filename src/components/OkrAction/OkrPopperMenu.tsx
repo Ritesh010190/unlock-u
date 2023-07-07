@@ -19,6 +19,7 @@ import {
 	NudgeTeamIcon,
 	AlignmentMapIcon,
 	ContributorIcon,
+	NotesIcon,
 } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
@@ -67,6 +68,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		tabValue,
 		getPermissionResult,
 		teamOkrFilterData,
+		handleCfrOpen
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
@@ -1084,6 +1086,18 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												),
 												!isLocked && okr.teamId < 1 && (
 													<MenuItem
+														key={'notes-okr'}
+														id={'notes-okr'}
+														onClick={(e: any) => handleCfrOpen(e, type, kr, okr, 'notes')}
+													>
+														<ListItemIcon>
+															<NotesIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('Notes')} />
+													</MenuItem>
+												),
+												!isLocked && okr.teamId < 1 && (
+													<MenuItem
 														key={'delete-okr'}
 														id={'delete-okr'}
 														onClick={(e: any) => {
@@ -1098,6 +1112,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
+												
 												!isLocked &&
 													okr.teamId > 0 &&
 													(props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && (
@@ -1115,6 +1130,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															</ListItemIcon>
 															<ListItemText primary={t('delete')} />
 														</MenuItem>
+														
 													),
 										  ]
 										: !isLocked &&

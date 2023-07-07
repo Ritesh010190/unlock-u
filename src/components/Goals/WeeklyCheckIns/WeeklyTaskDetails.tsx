@@ -11,6 +11,7 @@ import {
 	getGlobalTaskListDueDate,
 	getPriorityName,
 	getUserDetails,
+	validateFilterSelection,
 } from '../../../config/utils';
 import { completedGlobalTask, deleteGlobalTask } from '../../../action/globalTask';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -650,7 +651,11 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-				{allTaskList && allTaskList.length === Enums.ZERO && !completedTaskCount && !toDoTaskCount ? (
+				{allTaskList &&
+				allTaskList.length === Enums.ZERO &&
+				!completedTaskCount &&
+				!toDoTaskCount &&
+				validateFilterSelection(globalTaskRequest, defaultTaskListRequest) ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>

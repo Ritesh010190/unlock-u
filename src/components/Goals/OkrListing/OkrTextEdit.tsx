@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ClickAwayListener, TextField, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-import './style.scss';
+//import './style.scss';
 import { useDispatch } from 'react-redux';
 import { setOkrCreationInProgress } from '../../../action/common';
 
@@ -27,7 +27,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 					autoFocus
 					fullWidth
 					onChange={(e) => {
-						setTextValue(e.target.value)
+						setTextValue(e.target.value);
 						dispatch(setOkrCreationInProgress(true));
 					}}
 					inputRef={inputRef}
