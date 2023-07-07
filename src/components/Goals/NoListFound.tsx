@@ -51,7 +51,7 @@ export const NoListFound: React.FC<any> = (props) => {
 										</Skeleton>
 									</Box>
 								</ListItem>
-								<ListItem className='okr-col3'>
+								{/* <ListItem className='okr-col3'>
 									<Skeleton width='40%' animation={false}>
 										<Typography>.</Typography>
 									</Skeleton>
@@ -69,7 +69,7 @@ export const NoListFound: React.FC<any> = (props) => {
 											<Typography>.</Typography>
 										</Skeleton>
 									</Box>
-								</ListItem>
+								</ListItem> */}
 							</List>
 						</Box>
 					</Box>
