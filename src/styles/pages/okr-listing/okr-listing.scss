@@ -18,6 +18,7 @@
 				min-width: 45%;
 				@include flex;
 				@include justify-content(space-between);
+				@include align-items(flex-start);
 				.okr-col1-left {
 					width: 90%;
 					.okr-status-info {
@@ -1308,6 +1309,52 @@
 	&.org-menu-list {
 		li {
 			padding-left: 32px;
+		}
+	}
+}
+
+/**add text field css **/
+.add-kr-textfield {
+	width: 100%;
+	//margin-bottom: 0.5em;
+	//min-height: 5em;
+	padding-left: 30px;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	//background: $color-bg-tag;
+	border-radius: 6px;
+	@include transition-default;
+	@include animation(slide-down 1s);
+
+	&:hover {
+		//background-color: $color-bg-tag;
+	}
+	.kr-field {
+		.add-kr {
+			width: 77.5%;
+			min-height: 2em;
+			.MuiInputBase-root {
+				//padding: 0px;
+				//border: 0px;
+				textarea {
+					//font-weight: $font-weight-bold !important;
+					//border: 0px;
+					//padding: 0;
+				}
+				&.Mui-focused {
+					//box-shadow: none;
+				}
+			}
+		}
+		.delete-btn {
+			min-width: auto;
+			padding: 0;
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&:hover {
+				background-color: transparent;
+			}
 		}
 	}
 }

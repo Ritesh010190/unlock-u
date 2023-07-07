@@ -95,7 +95,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													value={item.keyDescription}
 													className='add-kr'
 													multiline
-													rows={2}
+													maxRows={2}
 													placeholder={t('addKeyRes')}
 													InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 													onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', item)}
