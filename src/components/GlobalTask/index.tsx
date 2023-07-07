@@ -502,10 +502,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					if (entity) {
 						// const data = { ...globalTaskRequest };
 						//dispatch(getAllGlobalTask(data, false));
+						const updatedRecord = {
+							...entity,
+							momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+							historyDate: entity?.dueDate || null,
+							history: entity.taskName || '',
+						};
 						let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 						tasksCopy = tasksCopy.map((taskVal: any) => {
 							if (taskVal.taskId === entity.taskId) {
-								taskVal = entity;
+								taskVal = updatedRecord;
 							}
 							return taskVal;
 						});

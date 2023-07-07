@@ -133,15 +133,15 @@ export const CreateTask: React.FC<any> = (props: any) => {
 									resetTabDetails(true);
 									taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
 								}
+								const updatedRecord = {
+									...entity,
+									momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+									historyDate: entity?.dueDate || null,
+									history: entity.taskName || '',
+								};
 								if (taskListResp && taskListResp?.data) {
-									renderTaskListDetails(taskListResp?.data, entity);
+									renderTaskListDetails(taskListResp?.data, updatedRecord);
 								} else {
-									const updatedRecord = {
-										...entity,
-										momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
-										historyDate: entity?.dueDate || null,
-										history: entity.taskName || '',
-									};
 									resetTabDetails(false);
 									if (allTaskList && allTaskList.length) {
 										setAllTaskList([updatedRecord, ...allTaskList]);
