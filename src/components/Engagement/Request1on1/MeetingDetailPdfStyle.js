@@ -212,13 +212,13 @@ export const styles = StyleSheet.create({
 		color: '#292929',
 	},
 	meeting_notes_inner_wrap: {
-		maxWidth: '85%',
+		maxWidth: '100%',
 	},
 	meeting_agenda_wrap: {
-		maxWidth: '85%',
+		maxWidth: '100%',
 	},
 	meeting_tasks_inner_wrap: {
-		maxWidth: '98%',
+		maxWidth: '100%',
 	},
 	meeting_notes_wrap: {
 		fontSize: 11,
@@ -321,6 +321,7 @@ export const styles = StyleSheet.create({
 		fontWeight: 400,
 		color: '#292929',
 		//width: '100px',
+		maxWidth: '85%',
 	},
 	li: {
 		fontSize: 11,
@@ -345,7 +346,7 @@ export const styles = StyleSheet.create({
 		borderCollapse: 'collapse',
 		fontSize: 11,
 		fontWeight: 400,
-		borderColor: '#292929',
+		borderColor: '#efefef',
 		borderWidth: 1,
 		borderStyle: 'solid',
 		color: '#292929',

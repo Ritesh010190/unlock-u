@@ -206,7 +206,9 @@ export function MeetingDetailPdf(props) {
 													<View style={styles.meeting_notes_inner}>
 														<View style={styles.meeting_notes_inner_wrap}>
 															{data?.loggedInEmployeeNotes ? (
-																<Html stylesheet={styles}>{data?.loggedInEmployeeNotes?.description}</Html>
+																<Html stylesheet={styles}>
+																	{data?.loggedInEmployeeNotes?.description.replace(/figure/g, 'div')}
+																</Html>
 															) : (
 																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
 															)}
@@ -222,7 +224,9 @@ export function MeetingDetailPdf(props) {
 													<View style={styles.meeting_notes_inner}>
 														<View style={styles.meeting_notes_inner_wrap}>
 															{data?.loggedInPrivateEmployeeNotes ? (
-																<Html stylesheet={styles}>{data?.loggedInPrivateEmployeeNotes?.description}</Html>
+																<Html stylesheet={styles}>
+																	{data?.loggedInPrivateEmployeeNotes?.description.replace(/figure/g, 'div')}
+																</Html>
 															) : (
 																<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
 															)}
@@ -361,7 +365,9 @@ export function MeetingDetailPdf(props) {
 													<View style={styles.meeting_notes_inner}>
 														<View style={styles.meeting_notes_inner_wrap}>
 															{data?.otherEmployeeNotes ? (
-																<Html stylesheet={styles}>{data?.otherEmployeeNotes?.description}</Html>
+																<Html stylesheet={styles}>
+																	{data?.otherEmployeeNotes?.description.replace(/figure/g, 'div')}
+																</Html>
 															) : (
 																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
 															)}
