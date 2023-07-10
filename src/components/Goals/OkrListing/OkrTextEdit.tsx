@@ -3,6 +3,8 @@ import { ClickAwayListener, TextField, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 import './style.scss';
+import { useDispatch } from 'react-redux';
+import { setOkrCreationInProgress } from '../../../action/common';
 
 export const OkrTextEdit: React.FC<any> = (props) => {
 	const { updateName, handleClickInputAway, okr, kr, goalType } = props;
@@ -10,7 +12,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 	const description = goalType === 1 ? okr.objectiveName : keyData.keyDescription;
 	const [textValue, setTextValue] = useState<String>(description);
 	const inputRef = React.useRef<any>();
-
+	const dispatch = useDispatch();
 	const enterFocus = (e: any) => {
 		e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
 	};
@@ -24,7 +26,10 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 					value={textValue}
 					autoFocus
 					fullWidth
-					onChange={(e) => setTextValue(e.target.value)}
+					onChange={(e) => {
+						setTextValue(e.target.value)
+						dispatch(setOkrCreationInProgress(true));
+					}}
 					inputRef={inputRef}
 					onFocus={(e) => enterFocus(e)}
 				/>
@@ -35,6 +40,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 						handleClick={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
+							dispatch(setOkrCreationInProgress(false));
 							handleClickInputAway(e, okr, goalType, keyData, '', false);
 						}}
 					/>
@@ -44,6 +50,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 						handleClick={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
+							dispatch(setOkrCreationInProgress(false));
 							updateName(e, okr, goalType, keyData, textValue);
 						}}
 					/>

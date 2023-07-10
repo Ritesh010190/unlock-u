@@ -41,13 +41,15 @@ export const ReplyList = (props: any) => {
 		setReplyHighlight,
 		replyHighlight,
 		getSourceId,
-		setShowDialog,
 		setIsTaskEdited,
 		isTaskEdited,
 		scrollTo,
 		replyUser,
 		setReplyUser,
 		setPrefilledUser,
+		setModalProps,
+		setHideBox,
+		hideBox,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -89,6 +91,14 @@ export const ReplyList = (props: any) => {
 		}
 	}, []);
 
+	React.useEffect(() => {
+		if(hideBox) {
+			setHideBox(false);
+			setShowReplyBox(false);
+			setEditedConversation({});
+			setClickedData({})
+		}
+	}, [hideBox]);
 	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = true) => {
 		setEditEditId(0);
 		setApiLoading(true);
@@ -231,9 +241,10 @@ export const ReplyList = (props: any) => {
 	};
 
 	const handleClick = (event: any, data: any) => {
-		if (isTaskEdited === true) {
-			setShowDialog(true);
+		if (isTaskEdited) {
+			setModalProps({ open: true, event: event });
 		} else {
+			setModalProps({ open: false, event: {} });
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpen(true);
 			setClickedData(data);
@@ -309,6 +320,7 @@ export const ReplyList = (props: any) => {
 																replyData={editedConversation}
 																setEditedConversation={setEditedConversation}
 																setShowReplyBox={setShowReplyBox}
+																setIsTaskEdited={setIsTaskEdited}
 															/>{' '}
 														</>
 													) : (
@@ -529,6 +541,7 @@ export const ReplyList = (props: any) => {
 									getSourceId={getSourceId}
 									setEditedConversation={setEditedConversation}
 									setShowReplyBox={setShowReplyBox}
+									setIsTaskEdited={setIsTaskEdited}
 								/>
 							</Box>
 						</Box>

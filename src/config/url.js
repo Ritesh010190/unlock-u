@@ -10,9 +10,9 @@ export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification${apiEndpointSuffix
 
 /** user management  */
 export const OkrUserManagement = `${BaseUrl}/user${apiEndpointSuffix}`;
-export const OkrAuth = `${BaseUrl}/auth${apiEndpointSuffix}`;
+export const OkrAuth = `${BaseUrl}/user${apiEndpointSuffix}`;
 export const UserManagement = `${BaseUrl}/admin${apiEndpointSuffix}/api`;
-export const TeamManagement = `${BaseUrl}/team${apiEndpointSuffix}`;
+export const TeamManagement = `${BaseUrl}/user${apiEndpointSuffix}`;
 export const UnlockUServer = `${BaseUnlockU}`;
 
 /** okr management  */
@@ -38,7 +38,7 @@ export const GuideTour = `${BaseUrl}/guidedtour${apiEndpointSuffix}/api/GuidedTo
 export const Onboarding = `${BaseUrl}/guidedtour${apiEndpointSuffix}/api/OnBoarding`;
 
 /** Admin */
-export const AdminRoles = `${BaseUrl}/auth${apiEndpointSuffix}`;
+export const AdminRoles = `${BaseUrl}/user${apiEndpointSuffix}`;
 
 /**Bilk CSV Template url */
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
@@ -50,7 +50,7 @@ export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdateTem
 export const BulkTeamCsvTemplateUrl = `${BaseBlobUrl}/common/TeamBulkUploadTemplate.csv`;
 
 /** team management  */
-export const OkrTeamManagement = `${BaseUrl}/team${apiEndpointSuffix}`;
+export const OkrTeamManagement = `${BaseUrl}/user${apiEndpointSuffix}`;
 
 /** okr reports  */
 export const OkrReports = `${BaseUrl}/report${apiEndpointSuffix}`;
@@ -59,13 +59,13 @@ export const OkrReports = `${BaseUrl}/report${apiEndpointSuffix}`;
 export const OkrTask = `${BaseUrl}/task${apiEndpointSuffix}`;
 
 /** Notes */
-export const okrNote = `${BaseUrl}/note${apiEndpointSuffix}`;
+export const okrNote = `${BaseUrl}/conversation${apiEndpointSuffix}`;
 
 /** Conversations */
 export const okrConversation = `${BaseUrl}/conversation${apiEndpointSuffix}`;
 
 /** Checkins */
-export const okrCheckins = `${BaseUrl}/checkin${apiEndpointSuffix}`;
+export const okrCheckins = `${BaseUrl}/conversation${apiEndpointSuffix}`;
 
 // Trial Env Api
 export const OkrTrialEnv = `${BaseUrl}/okrtrial${apiEndpointSuffix}`;

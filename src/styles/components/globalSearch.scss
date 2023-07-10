@@ -77,7 +77,8 @@
 	margin: 0;
 	z-index: 1;
 	width: 28em !important;
-	a {
+	a,
+	.dropdown-item {
 		color: $color-input-field;
 		display: block;
 		height: auto;

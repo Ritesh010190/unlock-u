@@ -123,6 +123,9 @@
 							border: 1.4px solid $color-primary1;
 						}
 					}
+					.DateRangePicker__FullDateStates {
+						@include border-radius(35px);
+					}
 				}
 			}
 		}
@@ -163,6 +166,46 @@
 				color: $color-text-info;
 			}
 		}
+	}
+	&.calender-global-popover {
+		// .MuiPopover-paper {
+		// 	margin-top: 20px;
+		// 	position: relative;
+		// 	overflow: initial;
+		// 	max-width: 281px;
+		// 	&::after,
+		// 	&:before {
+		// 		content: '';
+		// 		position: absolute;
+		// 		width: 0;
+		// 		height: 0;
+		// 		margin-left: 0;
+		// 		bottom: 0;
+		// 		top: 0px;
+		// 		left: 50px;
+		// 		box-sizing: border-box;
+		// 		transform-origin: 0 0;
+		// 		@include transform(rotate(133deg));
+		// 	}
+		// 	&::after {
+		// 		z-index: -1;
+		// 		border: 8px solid $color-white;
+		// 		border-color: transparent transparent $color-white $color-white;
+		// 		@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
+		// 	}
+		// 	&:before {
+		// 		z-index: 10;
+		// 		border: 8px solid rgba($color-primary2, 0.12);
+		// 		border-color: transparent transparent $color-white $color-white;
+		// 	}
+		// 	.calender-control-inner {
+		// 		max-height: calc(100% - 32px);
+		// 		min-height: 16px;
+		// 		overflow-x: hidden;
+		// 		overflow-y: auto;
+		// 		@include custom-scrollbar;
+		// 	}
+		// }
 	}
 }
 .set-timeline-area {

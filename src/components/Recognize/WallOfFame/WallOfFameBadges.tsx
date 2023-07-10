@@ -61,14 +61,12 @@ export const FameBadgesWall = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (props.selectedUser && props.selectedDateRange) {
+		if (props.selectedUser) {
 			fetchBadges();
 		}
-	}, [props.selectedUser, props.selectedDateRange]);
+	}, [props.selectedUser]);
 
 	const fetchBadges = () => {
-		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
-		const endDate = props.selectedDateRange?.end?._d || new Date();
 		dispatch(
 			getFameOfWallBadges({
 				pageIndex: 1,
@@ -78,8 +76,6 @@ export const FameBadgesWall = (props: any) => {
 					: props.selectedUserDetail.employeeId
 					? props.selectedUserDetail?.employeeId
 					: userDetail.employeeId,
-				startDate: formatFeedbackDate(startDate),
-				endDate: formatFeedbackDate(endDate),
 				//searchType: props.selectedUserDetail?.teamId ? 2 : 1,
 				searchType: props.selectedUserDetail?.teamId ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
 			})

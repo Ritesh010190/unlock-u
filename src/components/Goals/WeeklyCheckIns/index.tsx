@@ -357,7 +357,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(true);
 		if (checkinRow) {
 			showLoader(true);
-			let submitCheckIn = await updateCheckInData([checkinRow]);
+			let submitCheckIn = await updateCheckInData([{ ...checkinRow, checkInWeek: selectedDate.displayDate }]);
 			showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				setIsDataSaving(false);
@@ -382,6 +382,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					...item,
 					checkInDetails: item.checkInDetails === null ? '' : item.checkInDetails,
 					checkInDate: selectedDate.startDate,
+					checkInWeek: selectedDate.displayDate,
 				};
 			});
 
@@ -575,7 +576,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h4'>
+									<Typography variant='h5'>
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>

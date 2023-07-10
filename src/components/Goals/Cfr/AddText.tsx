@@ -4,10 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-// import { RichTextWithTagging } from '../../Common/cfr/RichTextWithTagging';
 import { useState, useEffect } from 'react';
-import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
@@ -35,9 +32,10 @@ export const AddText: React.FC<any> = (props) => {
 		uploadCase,
 		isAdded,
 		isTaskEdited,
-		setShowDialog,
 		setIsTaskEdited,
 		handleEnterClick,
+		setUnsavedCfrProps,
+		taskEditor,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -75,7 +73,10 @@ export const AddText: React.FC<any> = (props) => {
 						value={editorText}
 						fullWidth
 						placeholder={placeholderText}
-						onChange={(e) => setEditorText(e.target.value)}
+						onChange={(e) => {
+							setEditorText(e.target.value);
+							//setIsTaskEdited(true);
+						}}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>
@@ -85,7 +86,9 @@ export const AddText: React.FC<any> = (props) => {
 						}}
 						onClick={(e) => {
 							if (isAdded === true && isTaskEdited === true) {
-								setShowDialog(true);
+								e.preventDefault();
+								e.stopPropagation();
+								setUnsavedCfrProps({ open: true, event: {...e}, source: '' });
 								let customBtn = document.getElementById('cfr-add-field');
 								customBtn?.blur();
 							} else {
@@ -125,7 +128,6 @@ export const AddText: React.FC<any> = (props) => {
 								{...props}
 								enableTagging={true}
 								focusOnLoad={true}
-								toolbarSettings={toolbarTaggingSettings}
 								placeholder={placeholderText}
 								handleEditorChange={(value: string) => {
 									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
@@ -138,7 +140,7 @@ export const AddText: React.FC<any> = (props) => {
 								}}
 								value={editorText}
 								setImageList={setImageList}
-								uploadType={"1"}
+								uploadType={'1'}
 								imageList={imageList}
 								uploadCase={uploadCase}
 								uploadImage={true}
@@ -158,9 +160,9 @@ export const AddText: React.FC<any> = (props) => {
 				</Box>
 
 				{((showEditor && !editorText) || editorText.trim() !== '') && (
-					<Box className='btn-wrap'>
+					<Box className='btn-wrap textfield-action-btn'>
 						<OKRButton
-							className='add-cfr-cancel'
+							className='add-cfr-cancel cancel-btn'
 							id={'add-cfr-cancel'}
 							icon={<CancelIcon />}
 							handleClick={(e) => {
@@ -173,7 +175,7 @@ export const AddText: React.FC<any> = (props) => {
 							}}
 						/>
 						<OKRButton
-							className={`add-cfr-save ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
+							className={`add-cfr-save save-btn ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
 							id={'add-cfr-save'}
 							icon={<TickIcon />}
 							disabled={showEditor && disableBtn === true}

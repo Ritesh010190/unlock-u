@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -26,6 +26,7 @@ import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import { OKRButton } from '../Common/OKRButton';
 import { CycleIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 import { Enums } from '../../config/enums';
+import { showOnCreatePopup } from '../../action/common';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList, currentCycleId, setSelectedCycle } = props || [];
@@ -33,8 +34,16 @@ const TenureStepper = (props) => {
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
 	const theme = '';
+	const dispatch = useDispatch();
+	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 	const { t } = useTranslation();
-	const handleNext = () => {
+	const handleNext = (event) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data:{}, event: { ...event } }));
+			return false;
+		}
 		props.resetOkr();
 		// if (props.dashboardCurrentTab === 4 && props.currentRoute === HOME) {
 		// 	props.currentDashboardTab(0);
@@ -43,7 +52,13 @@ const TenureStepper = (props) => {
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
 
-	const handleBack = () => {
+	const handleBack = (event) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data:{}, event: { ...event } }));
+			return false;
+		}
 		props.resetOkr();
 		// if (props.dashboardCurrentTab === 4 && props.currentRoute === HOME) {
 		// 	props.currentDashboardTab(0);
@@ -99,7 +114,7 @@ const TenureStepper = (props) => {
 						title={`${t('nextCycle')}`}
 						className='tenure-next'
 						id='tenure-btn-next'
-						handleClick={handleNext}
+						handleClick={(e) => {handleNext(e)}}
 						disabled={activeStep === maxSteps - 1}
 						icon={theme.direction === 'rtl' ? <LeftArrow /> : <RightArrow />}
 					/>
@@ -109,7 +124,7 @@ const TenureStepper = (props) => {
 						title={`${t('previousCycle')}`}
 						className='tenure-previous'
 						id='tenure-btn-previous'
-						handleClick={handleBack}
+						handleClick={(e) => {handleBack(e)}}
 						disabled={activeStep === 0}
 						icon={theme.direction === 'rtl' ? <RightArrow /> : <LeftArrow />}
 					/>
@@ -122,7 +137,7 @@ const TenureStepper = (props) => {
 export default function TenureNavigation(props) {
 	const { getCycleDetails, cycleDetailsAction } = props;
 	const { t } = useTranslation();
-	const { isCycleChanged } = useSelector((state) => state.commonReducer);
+	const { isCycleChanged, okrCreationInProgress } = useSelector((state) => state.commonReducer);
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
@@ -138,6 +153,7 @@ export default function TenureNavigation(props) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 	const [pastCycles, setPastCycles] = useState(false);
+	const dispatch = useDispatch();
 
 	const showErrorPopup = () => {
 		if (getLocalStorageItem('LoginAs') === 'user') {
@@ -427,7 +443,13 @@ export default function TenureNavigation(props) {
 		}
 	}, [cycleDetailsAction, stepper]);
 
-	const handleTenureList = () => {
+	const handleTenureList = (event) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data:{}, event: { ...event } }));
+			return false;
+		}
 		setOpenTenureList(true);
 	};
 	const handleChange = (panel) => (event, isExpanded) => {
