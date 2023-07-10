@@ -821,6 +821,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						</div>
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
+						!completedTaskCount &&
+						!toDoTaskCount &&
 						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
