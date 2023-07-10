@@ -892,7 +892,7 @@
 	.MuiTabs-root {
 		min-height: 36px;
 		background: $color-bg-tabscroller;
-		padding: 0px 25px 0 0;
+		padding: 0;
 		@include border-radius(100px);
 		max-height: 74px;
 	}

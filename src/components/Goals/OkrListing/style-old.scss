@@ -673,48 +673,6 @@
 .key-result-action {
 	padding-bottom: 0.3125em;
 }
-.add-kr-textfield {
-	width: 100%;
-	margin-bottom: 0.5em;
-	min-height: 5em;
-	padding: 1.125em 1.5em 0em 2.5625em;
-	background: $color-bg-tag;
-	border-radius: 6px;
-	@include transition-default;
-	@include animation(slide-down 1s);
-
-	&:hover {
-		background-color: $color-bg-tag;
-	}
-	.kr-field {
-		.add-kr {
-			width: 77.5%;
-			min-height: 2.75em;
-			.MuiInputBase-root {
-				padding: 0px;
-				border: 0px;
-				textarea {
-					font-weight: $font-weight-bold !important;
-					border: 0px;
-					padding: 0;
-				}
-				&.Mui-focused {
-					box-shadow: none;
-				}
-			}
-		}
-		.delete-btn {
-			min-width: auto;
-			padding: 0;
-			.MuiTouchRipple-root {
-				display: none;
-			}
-			&:hover {
-				background-color: transparent;
-			}
-		}
-	}
-}
 
 // .my-obj-title {
 // 	@include flex;
