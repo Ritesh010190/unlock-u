@@ -168,10 +168,8 @@ export const TaskListItem: FC<any> = (props) => {
 								isKRandDueDateRemove={
 									callingFrom === 'CheckInTask'
 										? true
-										: callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'KrTask'
-										? task?.taskTypeId === Enums.ONE ||
-										  task?.taskTypeId === Enums.TWO ||
-										  task?.taskTypeId === Enums.THREE
+										: callingFrom === 'GlobalTask'
+										? task?.taskTypeId === Enums.TWO
 											? true
 											: task?.assignedBy?.employeeId === userDetail?.employeeId
 											? false
@@ -277,7 +275,7 @@ export const TaskListItem: FC<any> = (props) => {
 										<TaskDelegatePopper
 											formDetails={convertTaskDetailsForQuickLinks(task, true)}
 											onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
-											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task, true)}
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
 											isActionable={
@@ -291,6 +289,15 @@ export const TaskListItem: FC<any> = (props) => {
 											}
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+											isRemovable={
+												callForOther
+													? false
+													: task?.isCompleted
+													? false
+													: task?.isEditEnable && task?.assignedTo?.isActive
+													? true
+													: false
+											}
 										/>
 									</Box>
 								</>

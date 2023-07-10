@@ -152,63 +152,102 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (globalTaskListStatus) {
-			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
-				const { pagingInfo, entity } = globalTaskListResponse || {};
-				const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
-				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
-				setCompletedTaskCount(completedCount || Enums.ZERO);
-				setToDoTaskCount(toDoCount || Enums.ZERO);
-				if (taskGroupByResponses && taskGroupByResponses.length) {
-					setTaskGroupByList(taskGroupByResponses);
-				} else {
-					setTaskGroupByList([]);
-				}
-				const updatedTaskListings =
-					taskListings && taskListings.length
-						? taskListings.map((rec: any) => ({
-								...rec,
-								momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
-								historyDate: rec?.dueDate,
-								history: rec.taskName,
-						  }))
-						: [];
-
-				if (totalPages > Enums.ONE && totalPages > pageIndex) {
-					setShowLoadMore(true);
-				} else {
-					setShowLoadMore(false);
-				}
-
-				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-					setAllTaskList(updatedTaskListings || []);
-				} else {
-					if (allTaskList && allTaskList.length) {
-						setAllTaskList([...allTaskList, ...updatedTaskListings]);
-					} else {
-						setAllTaskList([...updatedTaskListings]);
-					}
-				}
-			} else {
-				setCompletedTaskCount(Enums.ZERO);
-				setToDoTaskCount(Enums.ZERO);
-				setShowLoadMore(false);
-				setTaskGroupByList(null);
-				setAllTaskList(null);
-			}
+			renderTaskListDetails(globalTaskListResponse, null);
 			setLoader(false);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus, globalTaskListResponse]);
 
+	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
+		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
+			const { pagingInfo, entity } = taskListResp || {};
+			const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
+			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
+			setCompletedTaskCount(completedCount || Enums.ZERO);
+			setToDoTaskCount(toDoCount || Enums.ZERO);
+			if (taskGroupByResponses && taskGroupByResponses.length) {
+				setTaskGroupByList(taskGroupByResponses);
+			} else {
+				setTaskGroupByList([]);
+			}
+			const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
+			const updatedTaskListings =
+				newTaskList && newTaskList.length
+					? newTaskList.map((rec: any) => ({
+							...rec,
+							momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
+							historyDate: rec?.dueDate,
+							history: rec.taskName,
+					  }))
+					: [];
+
+			if (totalPages > Enums.ONE && totalPages > pageIndex) {
+				setShowLoadMore(true);
+			} else {
+				setShowLoadMore(false);
+			}
+
+			if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+				setAllTaskList(updatedTaskListings || []);
+			} else {
+				if (allTaskList && allTaskList.length) {
+					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+				} else {
+					setAllTaskList([...updatedTaskListings]);
+				}
+			}
+		} else {
+			setCompletedTaskCount(Enums.ZERO);
+			setToDoTaskCount(Enums.ZERO);
+			setShowLoadMore(false);
+			setTaskGroupByList(null);
+			setAllTaskList(null);
+		}
+	};
 	const resetTabDetails = (resetType: boolean) => {
 		setFormDetails(defaultFormDetails);
 		setIsLaunchFormEdited(false);
 		if (resetType) {
-			setFilterDetails(staticFilterObj);
-			setPageIndex(1);
-			const data = { ...defaultTaskListRequest, isMyTask: tabSelected === Enums.ONE ? true : false };
-			setGlobalTaskRequest(data);
+			setFilterDetails({ staticFilterObj, taskGroupByType: Enums.ZERO });
+			// setPageIndex(1);
+			// const data = {
+			// 	...defaultTaskListRequest,
+			// 	isMyTask: true,
+			// 	taskGroupByType: Enums.ZERO,
+			// 	employeeId: selectedUser.employeeId || Enums.ZERO,
+			// 	endDate: selectedDate?.endDate ? formatOneOnOneRequestDate(selectedDate?.endDate) : null,
+			// 	startDate: selectedDate?.startDate ? formatOneOnOneRequestDate(selectedDate?.startDate) : null,
+			// };
+			// setGlobalTaskRequest(data);
+			// getAllTask(data || null);
 		}
+	};
+	const getAllTaskCallBack = async (entity: any) => {
+		setPageIndex(1);
+		// const data = {
+		// 	...defaultTaskListRequest,
+		// 	isMyTask: true,
+		// 	taskGroupByType: Enums.ZERO,
+		// 	employeeId: selectedUser.employeeId || Enums.ZERO,
+		// 	endDate: selectedDate?.endDate ? formatOneOnOneRequestDate(selectedDate?.endDate) : null,
+		// 	startDate: selectedDate?.startDate ? formatOneOnOneRequestDate(selectedDate?.startDate) : null,
+		// };
+		const data = {
+			...globalTaskRequest,
+			taskGroupByType: Enums.ZERO,
+		};
+		setGlobalTaskRequest(data);
+		// let taskListResp: any = await dispatch(getAllGlobalTaskDirect(data));
+		// if (taskListResp && taskListResp?.data) {
+		// 	renderTaskListDetails(taskListResp?.data, entity || null);
+		// } else {
+		// resetTabDetails(false);
+		if (allTaskList && allTaskList.length) {
+			entity ? setAllTaskList([entity, ...allTaskList]) : setAllTaskList([...allTaskList]);
+		} else {
+			entity ? setAllTaskList([entity]) : setAllTaskList([]);
+		}
+		// }
 	};
 	// const getRecentSearchesList = () => {
 	// 	try {
@@ -519,9 +558,8 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			callUpdateTaskDetailsAPI(requestPayload);
 		}
 	};
-	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
-		const requestPayload = { ...task, assignedTo: null };
-		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false) => {
+		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
 		updatedSelectedTaskItem(requestPayload, 'assignedTo');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
@@ -636,7 +674,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 							minDateValue={minDateValue}
 							maxDateValue={maxDateValue}
 							setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-							getAllTaskCallBack={getAllTask}
+							getAllTaskCallBack={getAllTaskCallBack}
 							globalTaskRequest={globalTaskRequest}
 							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 							getRecentSearchesList={getRecentSearchesList}

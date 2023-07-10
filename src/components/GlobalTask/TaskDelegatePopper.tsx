@@ -30,6 +30,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		isCreateTask,
 		setIsCreateLinkPopupOpen,
 		callingFrom,
+		isRemovable = false,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -117,8 +118,13 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Tooltip>
-					{isActionable ? (
-						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+					{isActionable || isRemovable ? (
+						<OKRButton
+							className='cancel-btn'
+							title={isRemovable ? 'Remove the task from your list' : null}
+							icon={<CancelIcon />}
+							handleClick={handleRemoveAssignee}
+						/>
 					) : (
 						<></>
 					)}

@@ -910,7 +910,8 @@ export const Request1on1 = (props: any) => {
 			// const { myTasks } = requestPayload?.tasksDetails;
 			// const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			if (myTasks && myTasks.length) {
-				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
+				// Removed Due Date Validation for copy task
+				/*const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
 				const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
 				if (isDueDateRec && !isDueDateRec?.dueDate) {
 					const eleId = `due_date_Copy_Error_${isDueDateRec?.taskId}_${errorTaskIndex}`;
@@ -921,7 +922,7 @@ export const Request1on1 = (props: any) => {
 					setLoader(false);
 					moveScrollToBox('my_task_list');
 					return;
-				}
+				}*/
 				myTasks?.forEach((task: any) => {
 					const newTask = {
 						taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,

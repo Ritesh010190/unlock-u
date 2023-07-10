@@ -62,122 +62,123 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
-			if (callingFrom === 'OneOnOneTask' && !formDetails?.taskDueDate) {
-				// enqueueSnackbar('Please select due date', {
-				// 	variant: 'error',
-				// 	autoHideDuration: 3000,
-				// });
-				setDueDateErrorMessage({ isError: true, errMsg: 'Please select a due date' });
-			} else {
-				setLoader(true);
-				const isEdit = false;
-				setDueDateErrorMessage({ isError: false, errMsg: '' });
-				let requestPayload: any = {
-					taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
-					dueDate: formDetails?.taskDueDate
-						? formatOneOnOneRequestDate(formDetails?.taskDueDate)
-						: callingFrom === 'KrTask' && props?.dueDate
-						? formatOneOnOneRequestDate(props?.dueDate)
-						: callingFrom === 'CheckInTask' && props?.dueDate
-						? formatOneOnOneRequestDate(props?.dueDate)
+			// if (callingFrom === 'OneOnOneTask' && !formDetails?.taskDueDate) {
+			// 	// enqueueSnackbar('Please select due date', {
+			// 	// 	variant: 'error',
+			// 	// 	autoHideDuration: 3000,
+			// 	// });
+			// 	setDueDateErrorMessage({ isError: true, errMsg: 'Please select a due date' });
+			// } else {
+			setLoader(true);
+			const isEdit = false;
+			setDueDateErrorMessage({ isError: false, errMsg: '' });
+			let requestPayload: any = {
+				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
+				dueDate: formDetails?.taskDueDate
+					? formatOneOnOneRequestDate(formDetails?.taskDueDate)
+					: callingFrom === 'KrTask' && formDetails?.taskDueDate
+					? formatOneOnOneRequestDate(formDetails?.taskDueDate)
+					: callingFrom === 'CheckInTask' && props?.dueDate
+					? formatOneOnOneRequestDate(props?.dueDate)
+					: null,
+				priority: formDetails?.priority || Enums.ONE,
+				assignedTo: formDetails?.assignedTo || Enums.ZERO,
+				goalTypeId: callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
+				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
+				taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
+				isCompleted: false,
+			};
+			if (callingFrom === 'CheckInTask') {
+				requestPayload.startDate = props?.startDate || null;
+			}
+			// if (callingFrom === 'GlobalTask') {
+			// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
+			// }
+			if (callingFrom === 'OneOnOneTask') {
+				requestPayload = {
+					...requestPayload,
+					oneToOneDetailId: formDetails?.oneToOneDetailId,
+					linkedKRDetails: formDetails?.linkedKRDetails || null,
+					priorityId: formDetails?.priority || Enums.ONE,
+					delegateTo: formDetails?.userDetails
+						? {
+								employeeId: formDetails?.userDetails?.employeeId || Enums.ZERO,
+								firstName: formDetails?.userDetails?.firstName || '',
+								lastName: formDetails?.userDetails?.lastName || '',
+								fullName: formDetails?.userDetails?.fullName || '',
+								imagePath: formDetails?.userDetails?.imagePath || '',
+								emailId: formDetails?.userDetails?.emailId || '',
+						  }
 						: null,
-					priority: formDetails?.priority || Enums.ONE,
-					assignedTo: formDetails?.assignedTo || Enums.ZERO,
-					goalTypeId:
-						callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
-					goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
-					taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
-					isCompleted: false,
 				};
-				if (callingFrom === 'CheckInTask') {
-					requestPayload.startDate = props?.startDate || null;
-				}
-				// if (callingFrom === 'GlobalTask') {
-				// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
-				// }
-				if (callingFrom === 'OneOnOneTask') {
-					requestPayload = {
-						...requestPayload,
-						oneToOneDetailId: formDetails?.oneToOneDetailId,
-						linkedKRDetails: formDetails?.linkedKRDetails || null,
-						priorityId: formDetails?.priority || Enums.ONE,
-						delegateTo: formDetails?.userDetails
-							? {
-									employeeId: formDetails?.userDetails?.employeeId || Enums.ZERO,
-									firstName: formDetails?.userDetails?.firstName || '',
-									lastName: formDetails?.userDetails?.lastName || '',
-									fullName: formDetails?.userDetails?.fullName || '',
-									imagePath: formDetails?.userDetails?.imagePath || '',
-									emailId: formDetails?.userDetails?.emailId || '',
-							  }
-							: null,
-					};
 
-					handleSaveCallBack && handleSaveCallBack(requestPayload);
-					resetTabDetails(false);
-					setLoader(false);
+				handleSaveCallBack && handleSaveCallBack(requestPayload);
+				resetTabDetails(false);
+				setLoader(false);
+			} else {
+				let response: any = null;
+				if (isEdit) {
+					response = await dispatch(updateGlobalTask(requestPayload));
 				} else {
-					let response: any = null;
-					if (isEdit) {
-						response = await dispatch(updateGlobalTask(requestPayload));
-					} else {
-						response = await dispatch(createGlobalTask(requestPayload));
-					}
-					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-						const { entity, messageList } = response?.data || {};
+					response = await dispatch(createGlobalTask(requestPayload));
+				}
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity, messageList } = response?.data || {};
 
-						if (callingFrom === 'KrTask' || callingFrom === 'CheckInTask') {
-							setLoader(false);
-							resetTabDetails(false);
-							props.getAllTaskCallBack(globalTaskRequest || null);
+					if (callingFrom === 'KrTask' || callingFrom === 'CheckInTask') {
+						setLoader(false);
+						resetTabDetails(true);
+						props.getAllTaskCallBack(entity || null);
 
-							if (callingFrom === 'CheckInTask') {
-								const responseAPI = messageList || {};
-								const keys = Object.keys(responseAPI);
-								const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : [''];
-								// if (messages && messages.join('')) {
-								// 	enqueueSnackbar(messages, {
-								// 		variant: 'success',
-								// 		autoHideDuration: 3000,
-								// 	});
-								// }
-								handleSaveCallBack && handleSaveCallBack(messages && messages.join('') ? messages.join('') : '');
-							}
-						} else {
-							if (entity) {
-								let taskListResp: any = null;
-								if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
-									resetTabDetails(true);
-									taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
-								}
-								if (taskListResp && taskListResp?.data) {
-									renderTaskListDetails(taskListResp?.data, entity);
-								} else {
-									resetTabDetails(false);
-									if (allTaskList && allTaskList.length) {
-										setAllTaskList([entity, ...allTaskList]);
-									} else {
-										setAllTaskList([entity]);
-									}
-								}
-							}
-							setLoader(false);
+						if (callingFrom === 'CheckInTask') {
+							const responseAPI = messageList || {};
+							const keys = Object.keys(responseAPI);
+							const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : [''];
+							// if (messages && messages.join('')) {
+							// 	enqueueSnackbar(messages, {
+							// 		variant: 'success',
+							// 		autoHideDuration: 3000,
+							// 	});
+							// }
+							handleSaveCallBack && handleSaveCallBack(messages && messages.join('') ? messages.join('') : '');
 						}
-						getRecentSearchesList && getRecentSearchesList();
 					} else {
-						const responseAPI = response?.data?.messageList || {};
-						const keys = Object.keys(responseAPI);
-						const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-						enqueueSnackbar(messages, {
-							variant: 'error',
-							autoHideDuration: 3000,
-						});
-						return false;
+						if (entity) {
+							let taskListResp: any = null;
+							if (!checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest)) {
+								resetTabDetails(true);
+								taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+							}
+							if (taskListResp && taskListResp?.data) {
+								renderTaskListDetails(taskListResp?.data, entity);
+							} else {
+								resetTabDetails(false);
+								if (allTaskList && allTaskList.length) {
+									setAllTaskList([entity, ...allTaskList]);
+								} else {
+									setAllTaskList([entity]);
+								}
+							}
+						}
+						setLoader(false);
 					}
+					getRecentSearchesList && getRecentSearchesList();
+				} else {
+					const responseAPI = response?.data?.messageList || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					enqueueSnackbar(messages, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					setLoader(false);
+					return false;
 				}
 			}
+			// }
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
 				autoHideDuration: 3000,

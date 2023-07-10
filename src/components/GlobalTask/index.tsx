@@ -712,9 +712,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			callUpdateTaskDetailsAPI(requestPayload);
 		}
 	};
-	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
-		const requestPayload = { ...task, assignedTo: null };
-		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false) => {
+		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
 		updatedSelectedTaskItem(requestPayload, 'assignedTo');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
