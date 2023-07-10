@@ -58,6 +58,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		taskGroupByList,
 		handleCollapseTask,
 		openGroupByTask,
+		setOpenGroupByTask,
 		handleCompleteTaskOnEdit,
 		handleDeleteTaskOnEdit,
 		defaultRecentUserList,
@@ -110,8 +111,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask && setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
 			taskFilter: {
 				dueDate:
 					filterCondition?.days && filterCondition?.days.length === 1 && filterCondition?.days[0] === 0
@@ -256,8 +259,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 		}
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask && setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
 			taskFilter: {
 				dueDate: filterDays && filterDays.length === 1 && filterDays[0] === 0 ? [] : filterDays,
 				taskType: filterSource,
@@ -286,8 +291,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask && setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
 			taskFilter: {
 				dueDate: [],
 				taskType: [],
@@ -383,7 +390,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 						{/* ) : (
 						<></>
 					)} */}
-						{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
+						{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? (
 							<TaskSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 						) : (
 							<></>
@@ -459,6 +466,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 							highlightRedirectedTask={highlightRedirectedTask}
 							callForOther={callForOther || false}
 							searchedInEmpId={searchedInEmpId}
+							completedTaskCount={completedTaskCount}
 						/>
 					) : (
 						<>
@@ -494,6 +502,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 								highlightRedirectedTask={highlightRedirectedTask}
 								callForOther={callForOther || false}
 								searchedInEmpId={searchedInEmpId}
+								completedTaskCount={completedTaskCount}
 							/>
 						</>
 					)}

@@ -31,13 +31,10 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
 	// const taskGroupByType: any = { 0: 'None', 1: 'Delegate', 2: 'Priority', 3: 'Source', 4: 'Week' };
 
-	const filterGroupByTaskList = (typeId: number, taskGroupById: any) => {
-		return allTaskList;
-	};
 	const RenderNoDataMessage = () => {
 		return (
 			<>
-				{!globalTaskRequest?.startDate && !globalTaskRequest?.endDate ? (
+				{(!globalTaskRequest?.startDate && !globalTaskRequest?.endDate) || callingFrom === 'CheckInTask' ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
@@ -89,12 +86,12 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											: ''
 									}`}
 								>
-									<Box className='tasks-collapsible-head'>
+									<Box className='tasks-collapsible-head' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
 										<Box className='tasks-collapsible-head-content'>
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>
@@ -118,14 +115,20 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 															{record?.taskGroupByName || ''}
 														</Typography>
 													</Box>
-													{record?.taskGroupById === userDetail?.employeeId ? (
-														<Typography component='span' className='owner-chip' variant='body2'>
-															{t('mySelfLabel')}
-														</Typography>
-													) : record?.isContributor ? (
-														<Typography component='span' className='owner-chip' variant='body2'>
-															{t('contributorLabel')}
-														</Typography>
+													{callingFrom !== 'CheckInTask' ? (
+														<>
+															{record?.taskGroupById === userDetail?.employeeId ? (
+																<Typography component='span' className='owner-chip' variant='body2'>
+																	{t('mySelfLabel')}
+																</Typography>
+															) : record?.isContributor ? (
+																<Typography component='span' className='owner-chip' variant='body2'>
+																	{t('contributorLabel')}
+																</Typography>
+															) : (
+																<></>
+															)}
+														</>
 													) : (
 														<></>
 													)}
@@ -142,13 +145,11 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										unmountOnExit
 									>
 										<Box className='task-list-panel-inner'>
-											{filterGroupByTaskList(1, record?.taskGroupById) &&
-											filterGroupByTaskList(1, record?.taskGroupById)?.length ? (
-												filterGroupByTaskList(1, record?.taskGroupById)?.map((task: any, index: number) => (
+											{allTaskList && allTaskList?.length ? (
+												allTaskList?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
-											) : filterGroupByTaskList(1, record?.taskGroupById) &&
-											  filterGroupByTaskList(1, record?.taskGroupById)?.length === Enums.ZERO ? (
+											) : allTaskList && allTaskList?.length === Enums.ZERO ? (
 												<RenderNoDataMessage />
 											) : (
 												<></>
@@ -207,12 +208,12 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											: ''
 									}`}
 								>
-									<Box className='tasks-collapsible-head'>
+									<Box className='tasks-collapsible-head' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
 										<Box className='tasks-collapsible-head-content'>
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>
@@ -244,13 +245,11 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										unmountOnExit
 									>
 										<Box className='task-list-panel-inner'>
-											{filterGroupByTaskList(2, record?.taskGroupById) &&
-											filterGroupByTaskList(2, record?.taskGroupById)?.length ? (
-												filterGroupByTaskList(2, record?.taskGroupById)?.map((task: any, index: number) => (
+											{allTaskList && allTaskList?.length ? (
+												allTaskList?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
-											) : filterGroupByTaskList(2, record?.taskGroupById) &&
-											  filterGroupByTaskList(2, record?.taskGroupById)?.length === Enums.ZERO ? (
+											) : allTaskList && allTaskList?.length === Enums.ZERO ? (
 												<RenderNoDataMessage />
 											) : (
 												<></>
@@ -309,12 +308,12 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											: ''
 									}`}
 								>
-									<Box className='tasks-collapsible-head'>
+									<Box className='tasks-collapsible-head' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
 										<Box className='tasks-collapsible-head-content'>
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>
@@ -330,13 +329,11 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										unmountOnExit
 									>
 										<Box className='task-list-panel-inner'>
-											{filterGroupByTaskList(3, record?.taskGroupById) &&
-											filterGroupByTaskList(3, record?.taskGroupById)?.length ? (
-												filterGroupByTaskList(3, record?.taskGroupById)?.map((task: any, index: number) => (
+											{allTaskList && allTaskList?.length ? (
+												allTaskList?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
-											) : filterGroupByTaskList(3, record?.taskGroupById) &&
-											  filterGroupByTaskList(3, record?.taskGroupById)?.length === Enums.ZERO ? (
+											) : allTaskList && allTaskList?.length === Enums.ZERO ? (
 												<RenderNoDataMessage />
 											) : (
 												<></>
@@ -395,12 +392,12 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 											: ''
 									}`}
 								>
-									<Box className='tasks-collapsible-head'>
+									<Box className='tasks-collapsible-head' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
 										<Box className='tasks-collapsible-head-content'>
 											<Box className='expand-collapse-icon'>
 												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
 											</Box>
-											<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
+											<Box className='rotating-arrow'>
 												<RightArrowIcon />
 											</Box>
 											<Box className='task-list-panel-head'>
@@ -416,13 +413,11 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 										unmountOnExit
 									>
 										<Box className='task-list-panel-inner'>
-											{filterGroupByTaskList(4, record?.taskGroupById) &&
-											filterGroupByTaskList(4, record?.taskGroupById)?.length ? (
-												filterGroupByTaskList(4, record?.taskGroupById)?.map((task: any, index: number) => (
+											{allTaskList && allTaskList?.length ? (
+												allTaskList?.map((task: any, index: number) => (
 													<TaskListItem {...props} task={task} index={index} />
 												))
-											) : filterGroupByTaskList(4, record?.taskGroupById) &&
-											  filterGroupByTaskList(4, record?.taskGroupById)?.length === Enums.ZERO ? (
+											) : allTaskList && allTaskList?.length === Enums.ZERO ? (
 												<RenderNoDataMessage />
 											) : (
 												<></>

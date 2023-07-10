@@ -249,6 +249,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 								uploadImage={false}
 								removedPlugins={[]}
 								placeHolderText={t('missionPlaceholder')}
+								showEmoticons={true}
 							/>
 						</Box>
 					</Box>
@@ -271,6 +272,7 @@ export const MissionVision: React.FC<any> = (props: any) => {
 								uploadImage={false}
 								removedPlugins={[]}
 								placeHolderText={t('visionPlaceholder')}
+								showEmoticons={true}
 							/>
 						</Box>
 					</Box>

@@ -617,6 +617,8 @@ export const REMOVE_AI_EDIT_KR = 'REMOVE_AI_EDIT_KR';
 
 export const PRAISE_RECOGNIZE_ID = 'PRAISE_RECOGNIZE_ID';
 
+export const DRAG_DISABLED = 'DRAG_DISABLED';
+
 /**
  * New Global Task Action Types
  */

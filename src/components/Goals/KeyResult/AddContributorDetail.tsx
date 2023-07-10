@@ -514,10 +514,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<Typography className='short-des-text'>
 								{krContributorDetail?.isGroupTarget ? t('becomeContributorGroupTargetMessage') : null}
 							</Typography>
-							<Typography className='short-des-text'>
-								({t('ownerStartLabel')}: {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')}:{' '}
-								{krContributorDetail.historyTargetValue})
-							</Typography>
+							{/* {!krContributorDetail?.isGroupTarget ? (
+								<Typography className='short-des-text'>
+									({t('ownerStartLabel')}: {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')}:{' '}
+									{krContributorDetail.historyTargetValue})
+								</Typography>
+							) : (
+								<></>
+							)} */}
 						</FormLabel>
 						<Box display='flex'>
 							<OKRButton
@@ -544,14 +548,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							{selectedMetric?.name === 'NoUnits' || selectedMetric?.name === 'Boolean' ? (
 								<></>
 							) : (
-								<Box className='kr-metrics-fileds' id={'error-occur'}>
+								<Box className='kr-metrics-fileds kr-parent-target' id={'error-occur'}>
 									<Box className='kr-metrics-fileds-inner'>
 										<TextField
 											disabled={isStartTargetDisable()}
 											value={krContributorDetail.startValue || ''}
 											className='current-value helperText-bottom target-txt-column'
 											id='kr-contributor-start-value'
-											label={t('current')}
+											label={t('start')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
@@ -642,6 +646,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												),
 											}}
 										/>
+									</Box>
+									<Box className='group-target-value'>
+										<Typography className='short-des-text'>
+											{t('ownerStartLabel')}: {krContributorDetail.historyStartValue}
+										</Typography>
+										<Typography className='short-des-text'>
+											{t('ownerTargetLabel')}: {krContributorDetail.historyTargetValue}
+										</Typography>
 									</Box>
 								</Box>
 							)}

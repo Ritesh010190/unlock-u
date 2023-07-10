@@ -14,6 +14,7 @@ import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
 // import { TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
+import { WeeklyTaskDetails } from './WeeklyTaskDetails';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -32,9 +33,23 @@ export const QuesAns: React.FC<any> = (props) => {
 		isDataSaving,
 		fetchCheckInTaskData,
 		getCheckInDatesFromTask,
+		// =================================
+		defaultTaskListRequest,
+		globalTaskRequest,
+		setGlobalTaskRequest,
+		defaultRecentUserList,
+		setDefaultRecentUserList,
+		getAllTask,
+		getRecentSearchesList,
+		krList,
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		setIsCreateLinkPopupOpen,
+		myRef,
+		handleSaveCallBack,
 	} = props;
 	const { t } = useTranslation();
-	const ref = useRef<any>(null);
+	// const ref = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [isNewTaskEdited, setIsNewTaskEdited] = useState<boolean>(false);
 	const [isTaskEdited, setIsTaskEdited] = useState<boolean>(false);
@@ -72,8 +87,8 @@ export const QuesAns: React.FC<any> = (props) => {
 	};
 	const handleClickOutside = (event: any) => {
 		if (
-			ref.current &&
-			!ref.current?.contains(event.target) &&
+			myRef.current &&
+			!myRef.current?.contains(event.target) &&
 			((isFormEdited && isDataChanged()) || isNewTaskEdited || isTaskEdited) &&
 			checkUnSavePopUpVisible(event)
 		) {
@@ -159,9 +174,27 @@ export const QuesAns: React.FC<any> = (props) => {
 			}
 		}
 	};
+	const checkIfHasEmptyData = () => {
+		let hasEmptyData = false;
+		if (checkInData && checkInData.length > 0) {
+			checkInData.map((item: any, index: number) => {
+				if (
+					item.checkInPointsId === 2 &&
+					(item.checkInDetails.trim() === '' ||
+						item.checkInDetails.trim() === '<p></p>' ||
+						item.checkInDetails.trim() === '<p><br></p>')
+				) {
+					hasEmptyData = true;
+				}
+			});
+		} else {
+			hasEmptyData = true;
+		}
+		return hasEmptyData;
+	};
 	return (
 		<>
-			<div className='ques-ans-area' ref={ref}>
+			<div className='ques-ans-area' ref={myRef}>
 				<Box className='ques-ans-head'>
 					{/* {showQuestionHeading() ? (
 						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
@@ -282,6 +315,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																		id={`question-${index}`}
 																		editorId={`question-${index}`}
 																		removedPlugins={roleRemovePlugin}
+																		showEmoticons={true}
 																		// handleBlur={(value: string) => {
 																		// 	handleBlur(value, item, index);
 																		// }}
@@ -334,7 +368,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																/>
 															)}
 													</Box>
-													<WeeklyTasks
+													{/* <WeeklyTasks
 														linkedKr={linkedKr}
 														openKrList={openKrList}
 														setIsNewTaskEdited={setIsNewTaskEdited}
@@ -344,6 +378,29 @@ export const QuesAns: React.FC<any> = (props) => {
 														fetchCheckInTaskData={fetchCheckInTaskData}
 														getCheckInDatesFromTask={getCheckInDatesFromTask}
 														{...props}
+													/> */}
+													<WeeklyTaskDetails
+														linkedKr={linkedKr}
+														openKrList={openKrList}
+														setIsNewTaskEdited={setIsNewTaskEdited}
+														setIsTaskEdited={setIsTaskEdited}
+														handleKrListClickAway={handleKrListClickAway}
+														getCheckInDates={props.getCheckInDates}
+														fetchCheckInTaskData={fetchCheckInTaskData}
+														getCheckInDatesFromTask={getCheckInDatesFromTask}
+														{...props}
+														defaultTaskListRequest={defaultTaskListRequest}
+														globalTaskRequest={globalTaskRequest}
+														setGlobalTaskRequest={setGlobalTaskRequest}
+														defaultRecentUserList={defaultRecentUserList}
+														setDefaultRecentUserList={setDefaultRecentUserList}
+														getAllTask={getAllTask}
+														getRecentSearchesList={getRecentSearchesList}
+														krList={krList}
+														isLaunchFormEdited={isLaunchFormEdited}
+														setIsLaunchFormEdited={setIsLaunchFormEdited}
+														setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+														handleSaveCallBack={handleSaveCallBack}
 													/>
 												</Box>
 											)}
@@ -377,6 +434,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																id={`question-${index}`}
 																editorId={`question-${index}`}
 																removedPlugins={roleRemovePlugin}
+																showEmoticons={true}
 																// handleBlur={(value: string) => {
 																// 	handleBlur(value, item, index);
 																// }}
@@ -435,7 +493,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									handleCheckInUpdate();
 								}}
 								className='btn-primary'
-								disabled={isDataSaving}
+								disabled={isDataSaving || checkIfHasEmptyData()}
 								text={t('submit')}
 								// disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
 								// text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}

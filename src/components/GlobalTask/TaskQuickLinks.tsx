@@ -158,7 +158,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			{/* // ) : (
 			// 	<></>
 			// )} */}
-			{!isCreateTask && formDetails?.completeDate && callingFrom === 'GlobalTask' && (
+			{!isCreateTask && formDetails?.completeDate && (callingFrom === 'GlobalTask' || callingFrom === 'CheckInTask') && (
 				<Box className='links-col created-on-links'>
 					<OKRButton
 						className='created-btn btn-link-type1'
@@ -168,7 +168,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
+			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? (
 				<Box className='links-col kr-linking'>
 					<TaskKrLinkPopper
 						{...props}
@@ -201,7 +201,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										<>
 											{formDetails?.requestLinkDetails?.toolTipText
 												? formDetails?.requestLinkDetails?.toolTipText
-												: `${formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with ${
+												: `1-on-1 with ${formDetails?.requestLinkDetails?.senderName || 'You'} and ${
 														formDetails?.requestLinkDetails?.reciverName
 												  }`}
 											<br />
@@ -236,7 +236,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' ? (
+					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' && callingFrom !== 'CheckInTask' ? (
 						<Box className='links-col task-source'>
 							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>

@@ -20,6 +20,7 @@ import {
 	recognitionReportAPI,
 	checkInReportAPI,
 	exportMyOkrReportAPI,
+	getTenantDowntimeApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -358,6 +359,12 @@ export const getRecommendedCourses = (data) => {
 export const getDashboardWidgetsData = (data) => {
 	return () => {
 		return getDashboardWidgetDataApi(data);
+	};
+};
+
+export const getTenantDowntime = (data) => {
+	return () => {
+		return getTenantDowntimeApi(data);
 	};
 };
 

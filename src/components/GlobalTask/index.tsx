@@ -20,6 +20,7 @@ import LinearLoader from '../Common/Loader';
 import {
 	completedGlobalTask,
 	deleteGlobalTask,
+	fetchGlobalTaskPending,
 	getAllGlobalTask,
 	getRecentAssignee,
 	globalTaskNotificationRedirection,
@@ -108,6 +109,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		dispatch(fetchGlobalTaskPending());
 		if (!taskRedirected) {
 			fetchGlobalTask(Enums.ZERO);
 		}
@@ -234,6 +236,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -432,7 +435,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({
@@ -447,7 +456,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -456,7 +471,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, sortingText, order });
@@ -573,6 +595,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
@@ -821,6 +844,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						</div>
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
+						!completedTaskCount &&
+						!toDoTaskCount &&
 						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
@@ -872,6 +897,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								taskGroupByList={taskGroupByList}
 								handleCollapseTask={handleCollapseTask}
 								openGroupByTask={openGroupByTask}
+								setOpenGroupByTask={setOpenGroupByTask}
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}
@@ -917,6 +943,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						</div>
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
+						!completedTaskCount &&
+						!toDoTaskCount &&
 						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 							<Box className='welcome-content'>
 								<Box textAlign='center'>
@@ -968,6 +996,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								taskGroupByList={taskGroupByList}
 								handleCollapseTask={handleCollapseTask}
 								openGroupByTask={openGroupByTask}
+								setOpenGroupByTask={setOpenGroupByTask}
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}

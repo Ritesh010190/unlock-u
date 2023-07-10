@@ -3,10 +3,18 @@ import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
-import { getUserDetails, getUserName } from '../../../config/utils';
+
+import {
+	getMonthDateYearTime,
+	getPriorityIcon,
+	getPriorityName,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
+import { Enums } from '../../../config/enums';
 
 const getSource = (imagePath, type) =>
 	type === 1
@@ -21,7 +29,8 @@ const getSource = (imagePath, type) =>
 export function MeetingDetailPdf(props) {
 	const { data } = props;
 	const { t } = useTranslation();
-
+	const rowCount = data?.loggedInEmployeeTasks.length;
+	const rowOtherCount = data?.otherEmployeeTasks.length;
 	return (
 		<Fragment>
 			<Document>
@@ -31,10 +40,29 @@ export function MeetingDetailPdf(props) {
 							<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 						</View>
 						<View style={styles.header_middle}>
+							<View style={styles.meeting_date}>
+								<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>{getMonthDateYearTime(data?.launchCompletedDate)}</Text>
+								</View>
+							</View>
 							<View style={styles.meeting_title}>
 								<Text style={styles.meeting_title_text}>{t('titleLabel')}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>{data?.oneToOneTitle}</Text>
+								</View>
+							</View>
+
+							<View style={styles.meeting_attendees}>
+								<Text style={styles.meeting_title_text}>{t('Attendees')}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<View style={styles.meeting_attendees_inner}>
+										<View style={styles.profile_info}>
+											<Text style={styles.meeting_title_content}>
+												{data?.loggedInEmployee?.employeeName} & {data?.otherEmployee?.employeeName}
+											</Text>
+										</View>
+									</View>
 								</View>
 							</View>
 							<View style={styles.meeting_agenda}>
@@ -76,30 +104,140 @@ export function MeetingDetailPdf(props) {
 							</View>
 							<View style={styles.meeting_content}>
 								<View style={styles.meeting_col2}>
-									<View style={styles.meeting_notes}>
-										<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
-										<View style={styles.meeting_notes_inner}>
-											<View style={styles.meeting_notes_inner_wrap}>
-												{data?.loggedInEmployeeNotes ? (
-													<Html stylesheet={styles}>{data?.loggedInEmployeeNotes?.description}</Html>
-												) : (
-													<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
-												)}
+									{data?.loggedInEmployeeTasks.length <= 0 &&
+									!data?.loggedInEmployeeNotes &&
+									!data?.loggedInPrivateEmployeeNotes ? (
+										<View style={styles.meeting_notes}>
+											{/* <Text style={styles.meeting_title_text}>{t('privateNotes')}</Text> */}
+											<View style={styles.meeting_notes_inner}>
+												<View style={styles.meeting_notes_inner_wrap}>
+													<Text style={styles.not_found}>{t('There are no notes or tasks yet.')}</Text>
+												</View>
 											</View>
 										</View>
-									</View>
-									<View style={styles.private_notes}>
-										<Text style={styles.meeting_title_text}>{t('privateNotes')}</Text>
-										<View style={styles.meeting_notes_inner}>
-											<View style={styles.meeting_notes_inner_wrap}>
-												{data?.loggedInPrivateEmployeeNotes ? (
-													<Html stylesheet={styles}>{data?.loggedInPrivateEmployeeNotes?.description}</Html>
-												) : (
-													<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
-												)}
-											</View>
-										</View>
-									</View>
+									) : (
+										<>
+											{data?.loggedInEmployeeTasks.length > 0 ? (
+												<View style={styles.meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_tasks_inner_wrap}>
+															{data?.loggedInEmployeeTasks.map((task, index) => (
+																<View
+																	key={task.taskId}
+																	//style={styles.task_row}
+																	style={{
+																		...styles.task_row,
+																		...(index === 0 ? styles.first_row : {}),
+																		...(index === rowCount - 1 ? styles.last_row : {}),
+																	}}
+																>
+																	<Text>{task.taskName}</Text>
+																	<View style={styles.task_action}>
+																		<View style={styles.task_action_top}>
+																			{task?.priority && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Priority: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.priority ? task?.priority : ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.createdOn && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Created on: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.dueDate && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Due on: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.completeDate && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Completed on: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}
+																					</Text>
+																				</View>
+																			)}
+																		</View>
+
+																		<View style={styles.task_action_top}>
+																			{task?.assignedBy?.firstName && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Assigned By: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.assignedBy?.firstName
+																							? `${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
+																							: ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.assignedTo?.firstName && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Assigned To: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.assignedTo?.firstName
+																							? `${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`
+																							: ''}
+																					</Text>
+																				</View>
+																			)}
+																		</View>
+																	</View>
+																</View>
+															))}
+														</View>
+													</View>
+												</View>
+											) : (
+												<></>
+											)}
+											{data?.loggedInEmployeeNotes ? (
+												<View style={styles.meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_notes_inner_wrap}>
+															{data?.loggedInEmployeeNotes ? (
+																<Html stylesheet={styles}>
+																	{data?.loggedInEmployeeNotes?.description.replace(/figure/g, 'div')}
+																</Html>
+															) : (
+																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+															)}
+														</View>
+													</View>
+												</View>
+											) : (
+												<></>
+											)}
+											{data?.loggedInPrivateEmployeeNotes ? (
+												<View style={styles.private_notes}>
+													<Text style={styles.meeting_title_text}>{t('privateNotes')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_notes_inner_wrap}>
+															{data?.loggedInPrivateEmployeeNotes ? (
+																<Html stylesheet={styles}>
+																	{data?.loggedInPrivateEmployeeNotes?.description.replace(/figure/g, 'div')}
+																</Html>
+															) : (
+																<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
+															)}
+														</View>
+													</View>
+												</View>
+											) : (
+												<></>
+											)}
+										</>
+									)}
 								</View>
 							</View>
 						</View>
@@ -128,18 +266,119 @@ export function MeetingDetailPdf(props) {
 							</View>
 							<View style={styles.meeting_content}>
 								<View style={styles.meeting_col2}>
-									<View style={styles.other_meeting_notes}>
-										<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
-										<View style={styles.meeting_notes_inner}>
-											<View style={styles.meeting_notes_inner_wrap}>
-												{data?.otherEmployeeNotes ? (
-													<Html stylesheet={styles}>{data?.otherEmployeeNotes?.description}</Html>
-												) : (
-													<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
-												)}
+									{data?.otherEmployeeTasks.length <= 0 && !data?.otherEmployeeNotes ? (
+										<View style={styles.meeting_notes}>
+											<View style={styles.meeting_notes_inner}>
+												<View style={styles.meeting_notes_inner_wrap}>
+													<Text style={styles.not_found}>{t('There are no notes or tasks yet.')}</Text>
+												</View>
 											</View>
 										</View>
-									</View>
+									) : (
+										<>
+											{data?.otherEmployeeTasks.length > 0 ? (
+												<View style={styles.meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('tasksLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_tasks_inner_wrap}>
+															{data?.otherEmployeeTasks.map((task, index) => (
+																<View
+																	key={task.taskId}
+																	//style={styles.task_row}
+																	style={{
+																		...styles.task_row,
+																		...(index === 0 ? styles.first_row : {}),
+																		...(index === rowOtherCount - 1 ? styles.last_row : {}),
+																	}}
+																>
+																	<Text>{task.taskName}</Text>
+																	<View style={styles.task_action}>
+																		<View style={styles.task_action_top}>
+																			{task?.priority && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Priority: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.priority ? task?.priority : ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.createdOn && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Created on: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.createdOn ? getMonthDateYearTime(task?.createdOn) : ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.dueDate && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Due on: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.dueDate ? getMonthDateYearTime(task?.dueDate) : ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.completeDate && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Completed on: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.completeDate ? getMonthDateYearTime(task?.completeDate) : ''}
+																					</Text>
+																				</View>
+																			)}
+																		</View>
+
+																		<View style={styles.task_action_top}>
+																			{task?.assignedBy?.firstName && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Assigned By: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.assignedBy?.firstName
+																							? `${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
+																							: ''}
+																					</Text>
+																				</View>
+																			)}
+																			{task?.assignedTo?.firstName && (
+																				<View style={styles.task_action_col}>
+																					<Text style={styles.task_action_label}>Assigned To: </Text>
+																					<Text style={styles.task_action_label_txt}>
+																						{task?.assignedTo?.firstName
+																							? `${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`
+																							: ''}
+																					</Text>
+																				</View>
+																			)}
+																		</View>
+																	</View>
+																</View>
+															))}
+														</View>
+													</View>
+												</View>
+											) : (
+												<></>
+											)}
+											{data?.otherEmployeeNotes ? (
+												<View style={styles.other_meeting_notes}>
+													<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
+													<View style={styles.meeting_notes_inner}>
+														<View style={styles.meeting_notes_inner_wrap}>
+															{data?.otherEmployeeNotes ? (
+																<Html stylesheet={styles}>
+																	{data?.otherEmployeeNotes?.description.replace(/figure/g, 'div')}
+																</Html>
+															) : (
+																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+															)}
+														</View>
+													</View>
+												</View>
+											) : (
+												<></>
+											)}
+										</>
+									)}
 								</View>
 							</View>
 						</View>

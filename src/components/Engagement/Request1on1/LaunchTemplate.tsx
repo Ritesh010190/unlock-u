@@ -27,7 +27,13 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
 import { CreateTask } from '../../GlobalTask/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
-import { completedGlobalTask, deleteGlobalTask, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
+import {
+	completedGlobalTask,
+	deleteGlobalTask,
+	fetchGlobalTaskPending,
+	getAllGlobalTask,
+	getRecentAssignee,
+} from '../../../action/globalTask';
 import { getKrListing, updateTask } from '../../../action/myGoal';
 import { RightArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { TaskList } from '../../GlobalTask/TaskList';
@@ -114,6 +120,9 @@ export const LaunchTemplate = (props: any) => {
 			const details = handleTaskListingHeight(element, 'my');
 			setTaskListHeight(details);
 			//}, 100);
+		}
+		if (formDetails?.oneToOnePrivateNotes) {
+			setCollapsePrivate(true);
 		}
 	}, [formDetails]);
 
@@ -616,6 +625,7 @@ export const LaunchTemplate = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		dispatch(fetchGlobalTaskPending());
 		fetchGlobalTask(Enums.ZERO);
 		if (userDetail && userDetail?.employeeId) {
 			let data = `empId=${userDetail.employeeId}`;
@@ -821,7 +831,13 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -837,7 +853,13 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -846,7 +868,14 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, sortingText, order });
@@ -1215,6 +1244,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -1436,6 +1466,7 @@ export const LaunchTemplate = (props: any) => {
 									editorId={`requestOneOnOneAgendaOnLaunch`}
 									removedPlugins={roleRemovePlugin}
 									placeHolderText={t('writeAgendaLabel')}
+									showEmoticons={true}
 								/>
 							</Collapse>
 						</>
@@ -1534,6 +1565,8 @@ export const LaunchTemplate = (props: any) => {
 									/>
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
+									!completedTaskCount &&
+									!toDoTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										<Box className='welcome-content no-task-create'>
 											<Box textAlign='center'>
@@ -1586,6 +1619,7 @@ export const LaunchTemplate = (props: any) => {
 											taskGroupByList={taskGroupByList}
 											handleCollapseTask={handleCollapseTask}
 											openGroupByTask={openGroupByTask}
+											setOpenGroupByTask={setOpenGroupByTask}
 											defaultRecentUserList={defaultRecentUserList}
 											searchTextArray={searchTextArray}
 											setSearchTextArray={setSearchTextArray}
@@ -1643,6 +1677,7 @@ export const LaunchTemplate = (props: any) => {
 											editorId={`oneToOnePublicNotes`}
 											removedPlugins={roleRemovePlugin}
 											placeHolderText={t('writeNotes')}
+											showEmoticons={true}
 										/>
 									</Box>
 									<Box className={`collapsed-private-notes ${collapsePrivate ? 'open-private-notes' : ''}`}>
@@ -1664,6 +1699,7 @@ export const LaunchTemplate = (props: any) => {
 												editorId={`oneToOnePrivateNotes`}
 												removedPlugins={roleRemovePlugin}
 												placeHolderText={t('writeNotes')}
+												showEmoticons={true}
 											/>
 										</Collapse>
 									</Box>
@@ -1681,6 +1717,8 @@ export const LaunchTemplate = (props: any) => {
 									/> */}
 									{OtherAllTaskList &&
 									OtherAllTaskList.length === Enums.ZERO &&
+									!completedTaskCount &&
+									!toDoTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										// <Box className='welcome-content'>
 										// 	<Box textAlign='center'>
@@ -1746,6 +1784,7 @@ export const LaunchTemplate = (props: any) => {
 												taskGroupByList={taskGroupByList}
 												handleCollapseTask={handleCollapseTask}
 												openGroupByTask={openGroupByTask}
+												setOpenGroupByTask={setOpenGroupByTask}
 												defaultRecentUserList={defaultRecentUserList}
 												searchTextArray={searchTextArray}
 												setSearchTextArray={setSearchTextArray}

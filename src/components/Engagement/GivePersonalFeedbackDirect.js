@@ -102,7 +102,7 @@ const GivePersonalFeedbackDirect = (props) => {
 		fetchGiveFeedback(true, '', 0, 0);
 	};
 
-	const fetchGiveFeedback = async (sort, searchName, type, pgIndex, reset) => {
+	const fetchGiveFeedback = async (sort, searchName, type, pgIndex, reset, pageSize) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		setPageIndex(pgIndex + 1);
@@ -111,7 +111,7 @@ const GivePersonalFeedbackDirect = (props) => {
 			sortOrder: sort,
 			searchName: searchName,
 			pageIndex: pgIndex + 1,
-			pageSize: Enums.TEN,
+			pageSize: pageSize || Enums.TEN,
 			feedbackDetailId: 0,
 		};
 		dispatch(giveDetailsPersonalFeedback(requestPayload))
