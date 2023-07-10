@@ -87,7 +87,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						className='created-btn btn-link-type1'
 						icon={<CreatedDateIcon />}
 						text={formDetails?.createdOn ? getMonthDateYearTime(formDetails?.createdOn) : ''}
-						title={t('createOnLabel')}
+						title={t('createOnLabelNew')}
 					/>
 				</Box>
 			) : (

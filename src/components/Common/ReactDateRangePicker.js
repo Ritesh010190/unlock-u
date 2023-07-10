@@ -356,7 +356,7 @@ export default function ReactDateRangePicker(props) {
 											Overdue <br /> ({isCreateTaskDetails?.overDueText})
 										</>
 									) : (
-										t('dueOn')
+										t('dueOnNew')
 									)
 								}
 								tooltipClassName={
@@ -380,7 +380,7 @@ export default function ReactDateRangePicker(props) {
 						<OKRButton
 							className='blue-btn'
 							icon={<DueDateIcon />}
-							title={t('dueOn')}
+							title={t('dueOnNew')}
 							disabled={isDatePickerDisable || false}
 							handleClick={(e) => {
 								handleCalenderToggle(e);

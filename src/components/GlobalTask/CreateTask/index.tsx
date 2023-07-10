@@ -12,6 +12,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { checkIsInitialListCall, formatOneOnOneRequestDate } from '../../../config/utils';
 import { createGlobalTask, getAllGlobalTaskDirect, updateGlobalTask } from '../../../action/globalTask';
 import { useSnackbar } from 'notistack';
+import moment from 'moment';
 
 export const CreateTask: React.FC<any> = (props: any) => {
 	const {
@@ -150,14 +151,20 @@ export const CreateTask: React.FC<any> = (props: any) => {
 									resetTabDetails(true);
 									taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
 								}
+								const updatedRecord = {
+									...entity,
+									momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+									historyDate: entity?.dueDate || null,
+									history: entity.taskName || '',
+								};
 								if (taskListResp && taskListResp?.data) {
-									renderTaskListDetails(taskListResp?.data, entity);
+									renderTaskListDetails(taskListResp?.data, updatedRecord);
 								} else {
 									resetTabDetails(false);
 									if (allTaskList && allTaskList.length) {
-										setAllTaskList([entity, ...allTaskList]);
+										setAllTaskList([updatedRecord, ...allTaskList]);
 									} else {
-										setAllTaskList([entity]);
+										setAllTaskList([updatedRecord]);
 									}
 								}
 							}
