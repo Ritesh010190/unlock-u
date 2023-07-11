@@ -1098,7 +1098,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			>
 				<Box className='okr-listing-wrapper-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
 					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''}`}>
-						<DragIndicator />
+						<Tooltip
+							title={
+								<>
+									<span dangerouslySetInnerHTML={{ __html: t('dragDropText') }}></span>
+								</>
+							}
+							arrow
+						>
+							<span className='drag-icon'>
+								<DragIndicator />
+							</span>
+						</Tooltip>
+
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-col1-left'>
