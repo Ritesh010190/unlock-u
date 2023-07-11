@@ -257,12 +257,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='okr-list-progressbar'>
+		<Box className='okr-list-progressbar' style={{width:'100%'}}>
 			<div
 				className={`okr-list-progressbar-inner ${openProgressDetail ? 'progressbar-active' : ''}`}
 				onClick={(e: any) => {
-					if (!newKr) {
-						console.log('inininin');
+					if (1 || newKr) {
 						handleToggle(e);
 						handlePopperScroll(e, 'kr-popper-progress-detail');
 					}

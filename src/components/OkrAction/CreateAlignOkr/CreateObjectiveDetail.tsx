@@ -14,6 +14,7 @@ import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -407,7 +408,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Fragment>
 								<Box className='okr-col2'>
-									{/* <Box className='contributors-avatar-group'>
+									<Box className='contributors-avatar-group'>
 										<UserAvatarGroup
 											{...props}
 											contributorDetails={objectiveDetail?.contributors}
@@ -421,8 +422,17 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											showTarget={false}
 											fullEmailId={true}
 										/>
-									</Box> */}
-									{/* <OKRListProgressBar {...props} /> */}
+									</Box>
+									<Box className='obj-progress'>
+										<Box className='obj-progress-slider'>
+											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+											<Box className='progress-timestamp-info'>
+												<Typography variant='h2'>
+													0<sup>%</sup>
+												</Typography>
+											</Box>
+										</Box>
+									</Box>
 								</Box>
 							</Fragment>
 						) : (

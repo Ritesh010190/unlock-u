@@ -205,7 +205,13 @@ const AddNewKr: React.FC<any> = (props: any) => {
 									</ListItem>
 									{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
 										<ListItem className='okr-col2 '>
-											<OKRListProgressBar {...props} kr={{}} setOpenKrId={() => {}} newKr={true} />
+											<OKRListProgressBar {...props} kr={{}} setOpenKrId={() => {}} newKr={true} 	contributorDetails={
+													item?.contributors && item?.contributors.length
+														? item?.contributors
+																.slice(1, item?.contributors.length)
+																.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+														: []
+												}/>
 										</ListItem>
 									) : (
 										''
