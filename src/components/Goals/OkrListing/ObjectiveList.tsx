@@ -54,6 +54,7 @@ import Confetti from 'react-confetti';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiEditKr, updateAiEditKr } from '../../../action/OkrAi';
 import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
+import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1257,6 +1258,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		</Typography>
 																	</>
 																}
+																icon={<CalendarIcon />}
 															/>
 														</Box>
 													</Box>
@@ -1278,6 +1280,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		</Typography>
 																	</>
 																}
+																icon={<CalendarIcon />}
 															/>
 														</Box>
 													</Box>
@@ -1634,6 +1637,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																						</Typography>
 																					</>
 																				}
+																				icon={<CalendarIcon />}
 																			/>
 																		</Box>
 																	</Box>
@@ -1655,6 +1659,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																						</Typography>
 																					</>
 																				}
+																				icon={<CalendarIcon />}
 																			/>
 																		</Box>
 																	</Box>

@@ -40,12 +40,21 @@ export function MeetingDetailPdf(props) {
 							<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 						</View>
 						<View style={styles.header_middle}>
-							<View style={styles.meeting_date}>
-								<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
-								<View style={styles.meeting_title_wrap}>
-									<Text style={styles.meeting_title_content}>{getMonthDateYearTime(data?.launchCompletedDate)}</Text>
+							{data?.launchCompletedDate ? (
+								<View style={styles.meeting_date}>
+									<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
+									<View style={styles.meeting_title_wrap}>
+										<Text style={styles.meeting_title_content}>{getMonthDateYearTime(data?.launchCompletedDate)}</Text>
+									</View>
 								</View>
-							</View>
+							) : (
+								<View style={styles.meeting_date}>
+									<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
+									<View style={styles.meeting_title_wrap}>
+										<Text style={styles.meeting_title_content}>--</Text>
+									</View>
+								</View>
+							)}
 							<View style={styles.meeting_title}>
 								<Text style={styles.meeting_title_text}>{t('titleLabel')}</Text>
 								<View style={styles.meeting_title_wrap}>
