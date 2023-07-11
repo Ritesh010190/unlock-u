@@ -279,12 +279,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					}));
 
 					if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+						let onlyOwner = fetchOnlyOwner(
+							contributorDetails,
+							selectedMetricId,
+							selectedMetric,
+							selectedCurrencyDetail
+						);
 						setKeyAttribute((prev: any) => ({
 							...keyAttribute,
-							contributors: [],
+							contributors: onlyOwner,
 						}));
+						console.log(onlyOwner);
 						setIsMetricChanged(true);
-						setContributorDetails([]);
+						setContributorDetails(onlyOwner);
 					} else {
 						setContributorDetails(updatedContributorDetails);
 						updateKeyAttrDetail('contributors', updatedContributorDetails);
@@ -323,7 +330,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		setModalProps(staticModalProps);
 	};
-
+	const fetchOnlyOwner = (
+		contributorsList: any[],
+		selectedMetricId: any,
+		selectedMetric: any,
+		selectedCurrencyDetail: any
+	) => {
+		let onlyOwner = contributorsList.filter((item: any) => item.isKrOwner);
+		if (onlyOwner.length > 0) {
+			onlyOwner[0].startValue = Enums.ZERO;
+			onlyOwner[0].targetValue = Enums.ZERO;
+			onlyOwner[0].metricId = selectedMetricId;
+			onlyOwner[0].metricName = selectedMetric && selectedMetric?.name ? selectedMetric?.name : '';
+			onlyOwner[0].currencyName =
+				selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '';
+		}
+		return onlyOwner;
+	};
 	const handleMetricValidation = (contributorDetails: any) => {
 		if (
 			contributorDetails &&
@@ -355,23 +378,27 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
+		let onlyOwner: any[] = [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
 			const currencyList = Boolean(data) && data.metricDataMaster;
 			const selectedCurrencyDetails = currencyList && currencyList.length > 0 ? currencyList[0] : null;
+
+			onlyOwner = fetchOnlyOwner(contributorDetails, data.metricId, data, selectedCurrencyDetails);
 			//setSelectedCurrency(selectedCurrencyDetails);
 			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
 			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
 			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
-				setKeyAttribute({ ...keyAttribute, contributors: [], isMetricChanged: true });
+				setKeyAttribute({ ...keyAttribute, contributors: onlyOwner, isMetricChanged: true });
 			}
 		} else {
+			onlyOwner = fetchOnlyOwner(contributorDetails, data.metricId, data, null);
 			setAnchorEl(null);
 			setOpenMenu(false);
 			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
-				setKeyAttribute({ ...keyAttribute, currencyId: 0, contributors: [], isMetricChanged: true });
+				setKeyAttribute({ ...keyAttribute, currencyId: 0, contributors: onlyOwner, isMetricChanged: true });
 			} else {
 				setKeyAttribute({ ...keyAttribute, currencyId: 0 });
 			}
