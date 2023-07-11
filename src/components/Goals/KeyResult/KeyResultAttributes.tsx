@@ -289,7 +289,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							...keyAttribute,
 							contributors: onlyOwner,
 						}));
-						console.log(onlyOwner);
 						setIsMetricChanged(true);
 						setContributorDetails(onlyOwner);
 					} else {
