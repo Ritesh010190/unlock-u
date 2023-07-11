@@ -19,8 +19,9 @@
 		width: 45%;
 		min-width: 45%;
 		@include flex;
-		@include justify-content(space-between);
-		@include align-items(flex-start);
+		@include justify-content(flex-start);
+		@include align-items(space-between);
+		@include flex-direction(column);
 	}
 	.okr-col2 {
 		width: 55%;
@@ -34,59 +35,40 @@
 			@include flex;
 			@include justify-content(space-between);
 		}
-		.add-objective {
-			width: 85%;
-			.MuiInputBase-root {
-				padding: 5px 10px;
-				border: 1.4px solid $color-primary1;
-				textarea {
-					padding: 0;
-					font-weight: $font-weight-bold !important;
-				}
-				&.Mui-focused {
-					//border: none;
-					@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
-				}
-			}
-		}
 	}
 	.create-kr {
-		margin-bottom: 0.5em;
-		min-height: 6.5em;
-		padding: 1em 0;
-		background: $color-bg-tag;
-		border-radius: 6px;
+		padding: 0 10px 10px 40px;
 		@include transition-default;
 		@include animation(slide-down 1s);
 		position: relative;
-
-		&:hover {
-			background-color: $color-hover;
-		}
 		.create-obj-col {
-			min-height: 4em;
+			padding-top: 12px;
+			padding-bottom: 18px;
+			min-height: 98px;
 			@include flex;
 			@include justify-content(space-between);
-			@include align-items(center);
-			.okr-col1 {
-				padding-left: 1.5em;
-			}
-			.add-kr {
-				width: 84%;
-				.MuiInputBase-root {
-					textarea {
-						padding: 0;
-						font-weight: $font-weight-bold !important;
-					}
-					&.Mui-focused {
-						border: none;
-						box-shadow: none;
-					}
-				}
+			@include align-items(flex-start);
+			background: $color-bg-teamstag;
+			@include border-radius(6px);
+			.okr-col1-inner{
+				padding-left: 18px;
 			}
 		}
-		.okr-field-actions {
-			padding-left: 1.5em;
+	}
+	.add-objective,
+	.add-kr {
+		width: 85%;
+		.MuiInputBase-root {
+			padding: 5px 10px;
+			border: 1.4px solid $color-primary1;
+			textarea {
+				padding: 0;
+				font-weight: $font-weight-bold !important;
+			}
+			&.Mui-focused {
+				//border: none;
+				@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
+			}
 		}
 	}
 	.okr-field-actions {
@@ -101,14 +83,6 @@
 				height: 14px;
 				margin-right: 5px;
 			}
-			// &.delete-btn {
-			// 	color: $color-primary2;
-			// 	svg {
-			// 		path {
-			// 			fill: $color-primary2;
-			// 		}
-			// 	}
-			// }
 		}
 		.MuiButton-text.settings-btn-disable {
 			color: $color-input-field;
@@ -129,6 +103,18 @@
 					margin-right: 0px;
 					path {
 						fill: $color-text-info;
+					}
+				}
+			}
+		}
+		.set-timeline-area {
+			margin-left: 0;
+			margin-right: 15px;
+			.timeline-field{
+				.calendar-btn{
+					button{
+						margin-right: 0;
+						line-height: 1;
 					}
 				}
 			}
