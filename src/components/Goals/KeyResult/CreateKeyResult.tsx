@@ -24,6 +24,7 @@ import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -659,39 +660,35 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								(Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar) ? (
 									<Fragment>
 										<Box className='okr-col2 contributors'>
-											<Box className='contributors-avatar-group'>
-												<UserAvatarGroup
-													{...props}
-													contributorDetails={
-														keyData?.contributors && keyData?.contributors.length
-															? keyData?.contributors
-																	.slice(1, keyData?.contributors.length)
-																	.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-															: []
-													}
-													avatarClassName=''
-													isButtonVisible={false}
-													max={3}
-													handleAddUserClick={() => {}}
-													loginUserAvatar={loginUserAvatar}
-													currentUser={false}
-													contributorDetailsType={true}
-													fullEmailId={true}
-												/>
-												{keyData?.contributors.length <= 0 && (
-													<AvatarGroup max={3} className='contributor-list'>
-														<Skeleton variant='circle' animation={false}>
-															<Avatar />
-														</Skeleton>
-														<Skeleton variant='circle' animation={false}>
-															<Avatar />
-														</Skeleton>
-													</AvatarGroup>
-												)}
-											</Box>
+											
+											<OKRListProgressBar
+												{...props}
+												parentOkr={objectiveDetail}
+												kr={keyData}
+												/* loginUserAvatar={
+													keyData.contributors && keyData.contributors.length
+														? keyData.contributors.find((items: any) => items.isSource)
+															? keyData.contributors.find((items: any) => items.isSource)
+															: keyData
+														: keyData
+												} */
+												contributorDetails={
+													keyData?.contributors && keyData?.contributors.length
+														? keyData?.contributors
+																.slice(1, keyData?.contributors.length)
+																.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+														: []
+												}
+												krObj={keyData}
+												type={'kr'}
+												setOpenKrId={() => {}}
+												newKr={true}
+												showEditLoader={{}}
+												loginUserAvatar={loginUserAvatar}
+											/>
 										</Box>
-										{/* <Box className='okr-col3'>
-											<Box className='set-timeline-area'>
+										<Box className='okr-col3'>
+											{/*<Box className='set-timeline-area'>
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
@@ -788,8 +785,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														</Box>
 													</Box>
 												</Box>
-											)}
-										</Box> */}
+											)} */}
+										</Box>
 									</Fragment>
 								) : (
 									<></>
