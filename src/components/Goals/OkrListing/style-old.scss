@@ -442,17 +442,17 @@
 				}
 			}
 		}
-		&.no-okr-listing {
-			opacity: 0.3;
-			.my-obj-listing-inner {
-				&:hover {
-					box-shadow: unset;
-				}
-				ul {
-					padding: 0.75em 0;
-				}
-			}
-		}
+		// &.no-okr-listing {
+		// 	opacity: 0.3;
+		// 	.my-obj-listing-inner {
+		// 		&:hover {
+		// 			box-shadow: unset;
+		// 		}
+		// 		ul {
+		// 			padding: 0.75em 0;
+		// 		}
+		// 	}
+		// }
 		&.kr-listing-content {
 			.my-obj-listing-inner {
 				cursor: default;
