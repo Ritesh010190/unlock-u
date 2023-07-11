@@ -463,9 +463,9 @@
 			}
 			.set-timeline-area {
 				margin-right: 15px;
-				.timeline-field{
-					.calendar-btn{
-						button{
+				.timeline-field {
+					.calendar-btn {
+						button {
 							line-height: 1;
 						}
 					}
@@ -837,7 +837,7 @@
 				@include align-items(center);
 				.user-img {
 					position: relative;
-					padding-left: 16px;
+					padding-left: 15px;
 					.arrow-icon {
 						position: absolute;
 						left: 0px;
@@ -1158,7 +1158,7 @@
 		.group-progress-left {
 			width: 33%;
 			padding-right: 15px;
-			padding-left: 17px;
+			padding-left: 15px;
 			.MuiTypography-body1 {
 				padding-top: 8px;
 			}
@@ -1235,47 +1235,47 @@
 		}
 	}
 }
-.contributor-details-popover{
-	&.obj-contributiors-list{
+.contributor-details-popover {
+	&.obj-contributiors-list {
 		margin-top: -54px;
 		margin-left: -12px;
 		min-width: 332px;
 		max-width: 332px;
-		@include box-shadow(2px 0px 10px rgba($color-primary2,0.12));
-		.contributor-details-list{
+		@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
+		.contributor-details-list {
 			padding-top: 10px;
-			li{
+			li {
 				padding: 5px 20px 5px 15px;
-				h4{
+				h4 {
 					font-weight: $font-weight-regular;
 				}
-				.contributordetails-left{
+				.contributordetails-left {
 					padding: 0;
-					.MuiListItemAvatar-root{
+					.MuiListItemAvatar-root {
 						min-width: 36px;
 						margin-right: 7px;
-						&.owner-avatar{
+						&.owner-avatar {
 							width: 36px;
 							height: 36px;
 						}
 					}
-					.contributor-name{
-						.MuiListItemText-secondary{
+					.contributor-name {
+						.MuiListItemText-secondary {
 							margin-left: 10px;
 							padding: 0.5px 7px;
 							color: $color-secondary1;
 							background: $color-secondary2;
 							@include border-radius(23px);
-							svg{
-								display:none;
+							svg {
+								display: none;
 							}
-							.MuiTypography-root{
+							.MuiTypography-root {
 								text-transform: uppercase;
 							}
 						}
 					}
 				}
-				&:hover{
+				&:hover {
 					background-color: transparent;
 				}
 			}
