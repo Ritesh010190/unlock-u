@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
-import { Avatar, Box, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Badge, Box, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import { AvatarGroup } from '@material-ui/lab';
@@ -205,6 +205,17 @@ export const TaskListItem: FC<any> = (props) => {
 						<Box className='task-aligned-users'>
 							{task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
 								<Box className='task-assigned-by'>
+									{task?.assignedBy?.isActive ? (
+										<></>
+									) : (
+										<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={t('userDeleted')}>
+											<Badge
+												className={'badge-icon delegated-badge-icon'}
+												overlap='rectangular'
+												badgeContent={<AlertInfoIcon />}
+											></Badge>
+										</Tooltip>
+									)}
 									<Tooltip
 										arrow
 										title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName} delegated the task to ${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}
@@ -229,6 +240,17 @@ export const TaskListItem: FC<any> = (props) => {
 								</Box>
 							) : (
 								<Box className='task-assigned-by'>
+									{task?.assignedBy?.isActive ? (
+										<></>
+									) : (
+										<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={t('userDeleted')}>
+											<Badge
+												className={'badge-icon delegated-badge-icon'}
+												overlap='rectangular'
+												badgeContent={<AlertInfoIcon />}
+											></Badge>
+										</Tooltip>
+									)}
 									<Tooltip
 										arrow
 										title={
@@ -285,6 +307,7 @@ export const TaskListItem: FC<any> = (props) => {
 													? true
 													: false
 											}
+											isUserDeleted={task?.assignedTo?.isActive ? false : true}
 										/>
 									</Box>
 								</>
@@ -306,6 +329,7 @@ export const TaskListItem: FC<any> = (props) => {
 											}
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+											isUserDeleted={task?.assignedTo?.isActive ? false : true}
 										/>
 									</Box>
 								</>
