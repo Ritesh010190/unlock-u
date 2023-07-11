@@ -712,7 +712,7 @@ export const LaunchTemplate = (props: any) => {
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
 			const { pagingInfo, entity } = taskListResp || {};
-			const { totalPages, pageIndex } = pagingInfo || {};
+			const { totalPages, pageIndex = 0 } = pagingInfo || {};
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);

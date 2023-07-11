@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
-import { Avatar, Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
-
+import { Avatar, Badge, Box, ClickAwayListener, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import {
-	AlertInfoIcon,
-	HighPriorityIcon,
-	LowPriorityIcon,
-	MediumPriorityIcon,
-	NoUserIcon,
-	SearchIcon,
-} from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, NoUserIcon, SearchIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
 import { SearchUsers } from '../Common/SearchUsers';
@@ -92,7 +84,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		<>
 			{formDetails?.assignedTo && formDetails?.userDetails ? (
 				<Box className={`selected-item selected-delegate ${open.active ? 'active-popup' : ''}`}>
-					{!isUserDeleted  ? (
+					{!isUserDeleted ? (
 						<></>
 					) : (
 						<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={t('userDeleted')}>

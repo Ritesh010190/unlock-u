@@ -927,7 +927,7 @@ export const Request1on1 = (props: any) => {
 					const newTask = {
 						taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
 						taskName: task?.taskName ? task?.taskName.trim() : '',
-						dueDate: formatOneOnOneRequestDate(task?.dueDate || new Date()),
+						dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
 						goalTypeId: task?.goalTypeId || Enums.THREE,
 						goalId: task?.goalId || Enums.ZERO,
 						taskType: task?.taskTypeId || Enums.THREE,
