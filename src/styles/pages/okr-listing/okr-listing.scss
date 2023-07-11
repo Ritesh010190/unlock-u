@@ -453,6 +453,14 @@
 			}
 			.set-timeline-area {
 				margin-right: 15px;
+				.timeline-field{
+					.calendar-btn{
+						button{
+							margin-right: 0;
+							line-height: 1;
+						}
+					}
+				}
 			}
 		}
 		&.highlighted-okr {

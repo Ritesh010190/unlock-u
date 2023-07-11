@@ -13,6 +13,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
+import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -319,11 +320,94 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
 							/>
+							{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
+								<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
+									<Box className='set-timeline-area'>
+										<Box className='timeline-field'>
+											<Box className='calendar-btn'>
+												<OKRButton
+													text={'Aug 31 (Q3, 2023)'}
+													title={<Typography variant='h6'>{`${t('blankSelection')}`}</Typography>}
+													icon={<CalendarIcon />}
+													handleClick={(e) => {
+														props.updateCalloutPanel('');
+														setTimeout(() => {
+															props.updateCalloutPanel('okrDrawer');
+														}, 500);
+														setCallOut(initialCallout);
+														handleDrawerOpen(e);
+													}}
+												/>
+											</Box>
+										</Box>
+									</Box>
+									<OKRButton
+										className={
+											!checkMandatoryFieldforObjective() && finalSubmitted
+												? 'settings-btn settings-btn-error'
+												: 'settings-btn'
+										}
+										id='objective-setting-btn'
+										icon={<SettingsIcon />}
+										handleClick={(e) => {
+											props.updateCalloutPanel('');
+											setTimeout(() => {
+												props.updateCalloutPanel('okrDrawer');
+											}, 500);
+											setCallOut(initialCallout);
+											handleDrawerOpen(e);
+										}}
+										handleOver={(e) => {
+											if (!getLocalStorageItem('showCallouts')) {
+												props.updateCalloutPanel('');
+												setCallOut(initialCallout);
+											}
+										}}
+										text={t('attributesLabel')}
+										title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
+										tooltipClassName='tooltip-layout3'
+									/>
+									<OKRButton
+										className='delete-btn'
+										id='objective-delete-btn'
+										icon={<DeleteIcon />}
+										handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
+										handleOver={(e) => {}}
+										text={t('delete')}
+										title={
+											!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''
+										}
+									/>
+									{objectiveDetail?.isTyped && isAutoSaving ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										objectiveDetail?.isTyped &&
+										isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
+									)}
+								</Typography>
+							) : getLocalStorageItem('showCallouts') ? (
+								//This is non clickable button to show callouts
+								<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
+									<OKRButton
+										className='settings-btn settings-btn-disable'
+										icon={<SettingsIcon />}
+										handleClick={(e) => {}}
+										text={t('attributesLabel')}
+										id='objective-setting-btn'
+									/>
+								</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Fragment>
-								<Box className='okr-col2 contributors'>
-									<Box className='contributors-avatar-group'>
+								<Box className='okr-col2'>
+									{/* <Box className='contributors-avatar-group'>
 										<UserAvatarGroup
 											{...props}
 											contributorDetails={objectiveDetail?.contributors}
@@ -337,85 +421,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											showTarget={false}
 											fullEmailId={true}
 										/>
-									</Box>
+									</Box> */}
+									{/* <OKRListProgressBar {...props} /> */}
 								</Box>
 							</Fragment>
 						) : (
 							<></>
 						)}
 					</Box>
-					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
-						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
-							<Box className='set-timeline-area'>
-								<Box className='timeline-field'>
-									<Box className='calendar-btn'>
-										<OKRButton
-											text={'Aug 31 (Q3, 2023)'}
-											title={<Typography variant='h6'>{`${t('blankSelection')}`}</Typography>}
-										/>
-									</Box>
-								</Box>
-							</Box>
-							<OKRButton
-								className={
-									!checkMandatoryFieldforObjective() && finalSubmitted
-										? 'settings-btn settings-btn-error'
-										: 'settings-btn'
-								}
-								id='objective-setting-btn'
-								icon={<SettingsIcon />}
-								handleClick={(e) => {
-									props.updateCalloutPanel('');
-									setTimeout(() => {
-										props.updateCalloutPanel('okrDrawer');
-									}, 500);
-									setCallOut(initialCallout);
-									handleDrawerOpen(e);
-								}}
-								handleOver={(e) => {
-									if (!getLocalStorageItem('showCallouts')) {
-										props.updateCalloutPanel('');
-										setCallOut(initialCallout);
-									}
-								}}
-								text={t('attributesLabel')}
-								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
-								tooltipClassName='tooltip-layout3'
-							/>
-							<OKRButton
-								className='delete-btn'
-								id='objective-delete-btn'
-								icon={<DeleteIcon />}
-								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
-								handleOver={(e) => {}}
-								text={t('delete')}
-								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''}
-							/>
-							{objectiveDetail?.isTyped && isAutoSaving ? (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
-								</Box>
-							) : (
-								objectiveDetail?.isTyped &&
-								isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
-							)}
-						</Typography>
-					) : getLocalStorageItem('showCallouts') ? (
-						//This is non clickable button to show callouts
-						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
-							<OKRButton
-								className='settings-btn settings-btn-disable'
-								icon={<SettingsIcon />}
-								handleClick={(e) => {}}
-								text={t('attributesLabel')}
-								id='objective-setting-btn'
-							/>
-						</Typography>
-					) : (
-						<></>
-					)}
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails?.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (
