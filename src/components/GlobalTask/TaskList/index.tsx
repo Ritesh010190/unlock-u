@@ -396,7 +396,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			)}
-			{allTaskList && allTaskList.length === Enums.ZERO ? (
+			{allTaskList && allTaskList.length === Enums.ZERO && taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
 				<>
 					{(!globalTaskRequest?.startDate && !globalTaskRequest?.endDate) || callingFrom === 'CheckInTask' ? (
 						<Box className='welcome-content'>
