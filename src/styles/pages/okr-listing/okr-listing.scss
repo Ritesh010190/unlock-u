@@ -163,11 +163,15 @@
 				padding-bottom: 20px;
 				padding-right: 10px;
 				position: relative;
-				> .drag-icon {
+				> svg,
+				.drag-icon {
 					position: absolute;
 					top: 50%;
 					left: 0.5em;
 					transform: translateY(-50%);
+					z-index: 9;
+					display: block;
+					height: 20px;
 				}
 				.card-toggle {
 					.btn-blue-chip {
