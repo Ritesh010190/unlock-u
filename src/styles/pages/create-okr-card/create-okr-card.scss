@@ -14,6 +14,7 @@
 		left: -15px;
 		top: 19px;
 		z-index: 9;
+		border: 1.4px solid $color-white;
 	}
 	.okr-col1 {
 		width: 45%;
@@ -41,6 +42,10 @@
 		@include transition-default;
 		@include animation(slide-down 1s);
 		position: relative;
+		.generate-okr-btn {
+			left: 25px;
+			top: 10px;
+		}
 		.create-obj-col {
 			padding: 2px;
 			min-height: 98px;
@@ -49,10 +54,15 @@
 			@include align-items(center);
 			background: $color-bg-teamstag;
 			@include border-radius(6px);
+<<<<<<< HEAD
+			.okr-col1-inner{
+				padding-left: 30px;
+=======
 			.okr-col1-inner {
 				padding-left: 18px;
 				padding-top: 12px;
 				padding-bottom: 18px;
+>>>>>>> 76c7c1cb4d0723afa0b60d827b5ba9a8f0106046
 			}
 		}
 	}
@@ -60,14 +70,18 @@
 	.add-kr {
 		width: 85%;
 		.MuiInputBase-root {
+			margin-left: -10px;
 			padding: 5px 10px;
-			border: 1.4px solid $color-primary1;
+			border: 1.4px solid transparent;
 			textarea {
 				padding: 0;
 				font-weight: $font-weight-bold !important;
 			}
+			&:hover{
+				border: 1.4px solid rgba($color-input-field, 0.5);
+			}
 			&.Mui-focused {
-				//border: none;
+				border: 1.4px solid $color-primary1;
 				@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
 			}
 		}
@@ -122,7 +136,7 @@
 		}
 	}
 	.create-okr-actions {
-		padding-top: 0.5em;
+		margin: 15px 10px 30px 0;
 		visibility: visible;
 		opacity: 1;
 		@include align-items(center);

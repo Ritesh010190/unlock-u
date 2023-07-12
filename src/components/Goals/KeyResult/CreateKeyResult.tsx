@@ -602,7 +602,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														icon={<SettingsIcon />}
 														text={t('attributesLabel')}
 														title={
-															!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('krHoverText') : ''
+															!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''
 														}
 														handleOver={(e) => {
 															if (!getLocalStorageItem('showCallouts')) {
@@ -617,11 +617,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														handleClick={(event) => deleteAddedKR(event, keyData)}
 														icon={<DeleteIcon />}
 														text={t('delete')}
-														title={
-															!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																? t('deleteKeyResult')
-																: ''
-														}
+														title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''}
 													/>
 													{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 													{keyData?.isTyped && isAutoSaving ? (
@@ -660,7 +656,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								(Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar) ? (
 									<Fragment>
 										<Box className='okr-col2 contributors'>
-											
 											<OKRListProgressBar
 												{...props}
 												parentOkr={objectiveDetail}
