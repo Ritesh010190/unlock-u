@@ -375,9 +375,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
 										handleOver={(e) => {}}
 										text={t('delete')}
-										title={
-											!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''
-										}
+										title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''}
 									/>
 									{objectiveDetail?.isTyped && isAutoSaving ? (
 										<Box className='spinner'>
