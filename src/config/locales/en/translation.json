@@ -1620,5 +1620,7 @@
 	"noTasksCreated":"No Tasks Created Yet.",
 	"givenByYou":"Assigned",
 	"selfAlignedLabel": "Self-Aligned",
-	"oneOnOneMeetingUpdate": "Meeting template updated successfully."
+	"oneOnOneMeetingUpdate": "Meeting template updated successfully.",
+	"dragDropText":"Drag and drop <br/> to reorder"
+	
 }
