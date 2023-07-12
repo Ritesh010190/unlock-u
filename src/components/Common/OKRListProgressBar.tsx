@@ -322,7 +322,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 					anchorEl={anchorEl}
 					placement='bottom'
 					transition
-					className={`popper-okr-progress-bar`}
+					className={`popper-okr-progress-bar ${
+						parentOkr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr
+							? 'popper-progress-new-kr'
+							: ''
+					}`}
 					//className={`popper-okr-progress-bar popper-progress-bar popper-progress-bar-bottom`}
 					modifiers={{
 						preventOverflow: {
@@ -529,7 +533,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															<Typography variant='h5'>
 																{!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																	? '--'
-																	: loginUserAvatar.actualContribution ? loginUserAvatar.actualContribution : 0 + '%'}
+																	: loginUserAvatar.actualContribution
+																	? loginUserAvatar.actualContribution
+																	: 0 + '%'}
 															</Typography>
 														</Box>
 													</Box>
@@ -763,7 +769,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																	<Box className='progress-contributor-right'>
-																		<Typography variant='h5'>{item.actualContribution ? item.actualContribution : 0}%</Typography>
+																		<Typography variant='h5'>
+																			{item.actualContribution ? item.actualContribution : 0}%
+																		</Typography>
 																	</Box>
 																</Box>
 															)
