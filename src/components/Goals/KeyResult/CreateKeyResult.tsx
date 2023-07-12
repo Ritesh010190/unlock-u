@@ -679,8 +679,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												setOpenKrId={() => {}}
 												newKr={true}
 												showEditLoader={{}}
-												loginUserAvatar={loginUserAvatar}
+												loginUserAvatar={keyData.contributors && keyData.contributors.length ? keyData.contributors[0] : keyData}
 												isEditable={false}
+												classNames={'create-progress-bar'}
 											/>
 										</Box>
 										<Box className='okr-col3'>
