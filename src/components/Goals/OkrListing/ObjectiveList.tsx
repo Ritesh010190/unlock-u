@@ -1819,7 +1819,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													contributorDetails={
 														kr.contributors && kr.contributors.length
 															? kr.contributors.filter(
-																	(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+																	(items: any) => !items.isSource
 															  )
 															: []
 													}
@@ -1840,6 +1840,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													appDrawerInfo={props.appDrawerInfo}
 													setOpenKrId={setOpenKrId}
 													handleCfrOpen={handleCfrOpen}
+													isEditable={
+														!(
+															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+															isLocked ||
+															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+														)
+													}
 												/>
 											</ListItem>
 										</List>
