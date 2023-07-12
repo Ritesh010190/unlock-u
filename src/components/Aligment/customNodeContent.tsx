@@ -226,9 +226,9 @@ const CustomNodeContent = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='kr-col3'>
-							<Tooltip title={props.okrMasterData.confidenceMapping[krData.confidenceId].name} arrow>
+							{/* <Tooltip title={props.okrMasterData.confidenceMapping[krData.confidenceId].name} arrow>
 								<Box className='alignment-card-confidence'>{confidenceIcon(krData.confidenceId || '')}</Box>
-							</Tooltip>
+							</Tooltip> */}
 
 							<Box className='progress-value'>
 								<Typography variant='body2' style={{ color: getProgressColor(krData) }}>

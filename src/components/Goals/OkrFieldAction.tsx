@@ -107,7 +107,8 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
 							id={`setting-btn-${id}`}
 							icon={<SettingsIcon />}
-							title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
+							//title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
+							title={`${t('attributesLabel')}`}
 							handleClick={(e: any) => {
 								if (!apiCallWip) {
 									props.updateCalloutPanel('');

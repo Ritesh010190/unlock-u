@@ -457,10 +457,9 @@
 			}
 			.set-timeline-area {
 				margin-right: 15px;
-				.timeline-field{
-					.calendar-btn{
-						button{
-							margin-right: 0;
+				.timeline-field {
+					.calendar-btn {
+						button {
 							line-height: 1;
 						}
 					}
@@ -728,10 +727,10 @@
 	z-index: 10000;
 	//	transform: none !important;
 	//padding-top: 75px;
-	width: calc(100% + 4px);
+	width: calc(100% + 2px);
 	@include border-radius(0px);
 	margin-top: -6px;
-	margin-left: 1px;
+	margin-left: 3px;
 	.MuiPaper-root {
 		background-color: $color-bg-form;
 		@include border-radius(0px 0px 6px 6px);
@@ -914,7 +913,7 @@
 				@include align-items(center);
 				.user-img {
 					position: relative;
-					padding-left: 16px;
+					padding-left: 15px;
 					.arrow-icon {
 						position: absolute;
 						left: 0px;
@@ -1235,7 +1234,7 @@
 		.group-progress-left {
 			width: 33%;
 			padding-right: 15px;
-			padding-left: 17px;
+			padding-left: 15px;
 			.MuiTypography-body1 {
 				padding-top: 8px;
 			}
@@ -1313,7 +1312,7 @@
 	}
 }
 .contributor-details-popover {
-	&.obj-contributiors-list {
+	&.obj-contributors-list {
 		margin-top: -54px;
 		margin-left: -12px;
 		min-width: 332px;
