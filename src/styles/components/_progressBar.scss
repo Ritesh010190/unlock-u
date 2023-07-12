@@ -10,7 +10,7 @@
 		}
 		.obj-progress-slider {
 			@include flex;
-			@include align-items(flex-end);
+			@include align-items(center);
 			.progress-timestamp-info {
 				width: 43px;
 				margin-right: 10px;

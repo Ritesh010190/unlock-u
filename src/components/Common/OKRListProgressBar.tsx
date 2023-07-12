@@ -410,7 +410,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					</Typography>
 																				</Box>
 																			) : (
-																				<></>
+																				<Box className='popup-progress-value'>
+																					<Typography variant='h6'></Typography>
+																				</Box>
 																			)}
 																			<Box className='popup-progress-rail'>
 																				<Slider
