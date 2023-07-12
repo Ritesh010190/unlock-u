@@ -426,7 +426,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 																contributorDetailsType={true}
 																showTarget={false}
 																fullEmailId={true}
+																viewType='okrList'
+																addButtonClassName='add-btn grey-out-section'
+
 															/>
+															
 														</Box>
 													</Box>
 												</Box>
