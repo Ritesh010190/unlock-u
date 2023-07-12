@@ -212,6 +212,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												krObj={item}
 												setOpenKrId={() => {}}
 												newKr={true}
+												loginUserAvatar={item.contributors && item.contributors.length ? item.contributors[0] : item}
 												contributorDetails={
 													item?.contributors && item?.contributors.length
 														? item?.contributors
@@ -220,7 +221,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 														: []
 												}
 												isEditable={false}
-												classNames={''}
+												classNames={'create-progress-bar'}
 											/>
 										</ListItem>
 									) : (

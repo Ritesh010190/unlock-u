@@ -1391,7 +1391,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					) : (
-						<></>
+						<Box className='kr-settings-value no-right-margin'>
+							<Typography variant='h6'>
+							</Typography>
+						</Box>
 					)}
 				</Box>
 			</Box>
@@ -1707,7 +1710,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					) : (
-						<></>
+						<Box className='kr-settings-value no-right-margin'>
+							<Typography variant='h6'>
+							</Typography>
+						</Box>
 					)}
 				</Box>
 			</Box>
@@ -1858,6 +1864,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</Box>
+					<Box className='kr-progress-bottom'>
+					</Box>
 				</Box>
 			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.createKr ? (
 				<Box className='kr-progress orphan-kr-progress'>
@@ -1875,6 +1883,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								0<sup>%</sup>
 							</Typography>
 						</Box>
+					</Box>
+					<Box className='kr-progress-bottom'>
 					</Box>
 				</Box>
 			) : type === 'okr' ? (
