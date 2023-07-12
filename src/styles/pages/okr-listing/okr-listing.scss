@@ -457,9 +457,9 @@
 			}
 			.set-timeline-area {
 				margin-right: 15px;
-				.timeline-field{
-					.calendar-btn{
-						button{
+				.timeline-field {
+					.calendar-btn {
+						button {
 							margin-right: 0;
 							line-height: 1;
 						}
@@ -725,9 +725,7 @@
 
 /**popper progress bar css start here**/
 .popper-okr-progress-bar {
-	z-index: 10000;
-	//	transform: none !important;
-	//padding-top: 75px;
+	z-index: 9;
 	width: calc(100% + 4px);
 	@include border-radius(0px);
 	margin-top: -6px;
