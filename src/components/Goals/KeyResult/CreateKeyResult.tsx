@@ -671,7 +671,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													keyData?.contributors && keyData?.contributors.length
 														? keyData?.contributors
 																.slice(1, keyData?.contributors.length)
-																.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+																.filter((items: any) => !items.isSource)
 														: []
 												}
 												krObj={keyData}
@@ -680,6 +680,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												newKr={true}
 												showEditLoader={{}}
 												loginUserAvatar={loginUserAvatar}
+												isEditable={false}
 											/>
 										</Box>
 										<Box className='okr-col3'>

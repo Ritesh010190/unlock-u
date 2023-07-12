@@ -8,7 +8,7 @@
 	@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
 	@include border-radius(6px);
 	background: $color-white;
-	border:1.4px solid $color-border-tile;
+	border: 1.4px solid $color-border-tile;
 	.generate-okr-btn {
 		position: absolute;
 		left: -15px;
@@ -26,7 +26,7 @@
 	}
 	.okr-col2 {
 		width: 55%;
-		min-width: 55%;	
+		min-width: 55%;
 	}
 	.create-obj {
 		min-height: 98px;
@@ -47,16 +47,22 @@
 			top: 10px;
 		}
 		.create-obj-col {
-			padding-top: 12px;
-			padding-bottom: 18px;
+			padding: 2px;
 			min-height: 98px;
 			@include flex;
 			@include justify-content(space-between);
-			@include align-items(flex-start);
+			@include align-items(center);
 			background: $color-bg-teamstag;
 			@include border-radius(6px);
+<<<<<<< HEAD
 			.okr-col1-inner{
 				padding-left: 30px;
+=======
+			.okr-col1-inner {
+				padding-left: 18px;
+				padding-top: 12px;
+				padding-bottom: 18px;
+>>>>>>> 76c7c1cb4d0723afa0b60d827b5ba9a8f0106046
 			}
 		}
 	}
@@ -119,9 +125,9 @@
 		.set-timeline-area {
 			margin-left: 0;
 			margin-right: 15px;
-			.timeline-field{
-				.calendar-btn{
-					button{
+			.timeline-field {
+				.calendar-btn {
+					button {
 						margin-right: 0;
 						line-height: 1;
 					}

@@ -406,28 +406,51 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Fragment>
 								<Box className='okr-col2'>
-									<Box className='contributors-avatar-group'>
-										<UserAvatarGroup
-											{...props}
-											contributorDetails={objectiveDetail?.contributors}
-											avatarClassName=''
-											isButtonVisible={false}
-											max={3}
-											handleAddUserClick={() => {}}
-											loginUserAvatar={loginUserAvatar}
-											currentUser={false}
-											contributorDetailsType={true}
-											showTarget={false}
-											fullEmailId={true}
-										/>
-									</Box>
-									<Box className='obj-progress'>
-										<Box className='obj-progress-slider'>
-											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-											<Box className='progress-timestamp-info'>
-												<Typography variant='h2'>
-													0<sup>%</sup>
-												</Typography>
+									<Box className='okr-list-progressbar'>
+										<Box className='okr-list-progressbar-inner'>
+											<Box className='okr-list-progress-head'>
+												<Box className='contributor-avatar-section'>
+													<Box className='contributors'>
+														<Box className='contributors-avatar-group'>
+															<UserAvatarGroup
+																{...props}
+																contributorDetails={objectiveDetail?.contributors}
+																avatarClassName=''
+																isButtonVisible={false}
+																max={3}
+																handleAddUserClick={() => {}}
+																loginUserAvatar={loginUserAvatar}
+																currentUser={false}
+																contributorDetailsType={true}
+																showTarget={false}
+																fullEmailId={true}
+																viewType='okrList'
+																addButtonClassName='add-btn grey-out-section'
+
+															/>
+															
+														</Box>
+													</Box>
+												</Box>
+												<Box className='progress-bar-section'>
+													<Box className='progress-slider'>
+														<Box className='obj-progress'>
+															<Box className='obj-progress-slider'>
+																<Slider
+																	aria-label={t('MyGoalProgressSlider')}
+																	valueLabelDisplay='off'
+																	marks={false}
+																	disabled
+																/>
+																<Box className='progress-timestamp-info'>
+																	<Typography variant='h2'>
+																		0<sup>%</sup>
+																	</Typography>
+																</Box>
+															</Box>
+														</Box>
+													</Box>
+												</Box>
 											</Box>
 										</Box>
 									</Box>
