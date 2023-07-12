@@ -751,7 +751,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='h5' className='popper-progress-title'>
 									{t('confidenceLevel')}
 								</Typography>
-								<Box className='progress-confidence-box'>
+								{/* <Box className='progress-confidence-box'>
 									<KrConfidence
 										{...props}
 										handleConfidenceClick={(confidenceValue: number) => {
@@ -760,7 +760,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										confidenceValue={krConfidence}
 										showConfidenceLevelLabel={true}
 									/>
-								</Box>
+								</Box> */}
 							</Box>
 							{/* <OKRButton
 								className='btn-link-type1'
@@ -1104,7 +1104,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='h5' className='popper-progress-title'>
 									{t('confidenceLevel')}
 								</Typography>
-								<Box className='progress-confidence-box'>
+								{/* <Box className='progress-confidence-box'>
 									<KrConfidence
 										{...props}
 										handleConfidenceClick={(confidenceValue: number) => {
@@ -1113,7 +1113,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										confidenceValue={krConfidence}
 										showConfidenceLevelLabel={true}
 									/>
-								</Box>
+								</Box> */}
 							</Box>
 							{/* <OKRButton
 								className='btn-link-type1'
