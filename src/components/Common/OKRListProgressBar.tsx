@@ -258,7 +258,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		return Number(percentage) < 0 ? 0 : Number(percentage);
 	};
 	return (
-		<Box className='okr-list-progressbar' style={{ width: '100%' }}>
+		<Box className={`okr-list-progressbar ${classNames ? classNames : ''}`} style={{ width: '100%' }}>
 			<div
 				className={`okr-list-progressbar-inner ${openProgressDetail ? 'progressbar-active' : ''}`}
 				onClick={(e: any) => {
@@ -529,7 +529,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															<Typography variant='h5'>
 																{!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																	? '--'
-																	: loginUserAvatar.actualContribution + '%'}
+																	: loginUserAvatar.actualContribution ? loginUserAvatar.actualContribution : 0 + '%'}
 															</Typography>
 														</Box>
 													</Box>
@@ -763,7 +763,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																	<Box className='progress-contributor-right'>
-																		<Typography variant='h5'>{item.actualContribution}%</Typography>
+																		<Typography variant='h5'>{item.actualContribution ? item.actualContribution : 0}%</Typography>
 																	</Box>
 																</Box>
 															)
