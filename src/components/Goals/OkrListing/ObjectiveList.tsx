@@ -1097,8 +1097,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				name={'ObjectiveTitle'}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
-				<Box className='okr-listing-wrapper-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
-					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''}`}>
+				<Box
+					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''}`}
+					onClick={(e) => expandKeyResult(e, okr, 'expand')}
+				>
+					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''} `}>
 						<Tooltip
 							title={
 								<>
@@ -1818,9 +1821,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													}
 													contributorDetails={
 														kr.contributors && kr.contributors.length
-															? kr.contributors.filter(
-																	(items: any) => !items.isSource
-															  )
+															? kr.contributors.filter((items: any) => !items.isSource)
 															: []
 													}
 													parentOkr={okr}

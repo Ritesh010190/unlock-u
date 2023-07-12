@@ -709,6 +709,7 @@
 		@include align-items(center);
 		max-width: calc(100% - 53px);
 		padding: 0 5px;
+		min-height: 16px;
 		.MuiTypography-h6 {
 			@include transition-default;
 			margin-left: 0px !important;
@@ -889,6 +890,7 @@
 				display: flex;
 				justify-content: flex-end;
 				padding: 0 5px;
+				min-height: 10px;
 				.MuiTypography-h6 {
 					@include flex;
 					@include align-items(center);
@@ -1125,7 +1127,7 @@
 							color: rgba($color-primary2, 0.5);
 						}
 						.popup-progress-track {
-							padding-top: 16px;
+							//padding-top: 16px;
 							.MuiSlider-root {
 								height: 7px;
 								cursor: default;
@@ -1139,6 +1141,9 @@
 									height: 7px;
 								}
 							}
+							.popup-progress-value {
+								min-height: 16px;
+							}
 						}
 					}
 				}
@@ -1148,6 +1153,44 @@
 
 	&.progress-popper-unsaved {
 		animation: mymove 0.75s 4;
+	}
+	&.popper-progress-new-kr {
+		.MuiPaper-root {
+			.popup-progress-box {
+				> .MuiTypography-h6 {
+					width: auto;
+				}
+				.popup-progress-track {
+					width: calc(100% - 24px);
+				}
+			}
+			.progress-contributor-list {
+				.progress-contributor-row {
+					&.contributor-list-info {
+						.progress-contributor-left {
+							padding-top: 8px;
+							padding-bottom: 8px;
+
+							.progress-contributor-progress {
+								.progress-contributor-progress-inner {
+									width: calc(100% - 32px);
+								}
+							}
+						}
+					}
+					&.progress-not-set {
+						.progress-contributor-left {
+							padding-top: 18px;
+							padding-bottom: 20px;
+						}
+					}
+				}
+			}
+			.progress-kebab-icon {
+				width: auto;
+				padding: 0px;
+			}
+		}
 	}
 }
 
@@ -1402,5 +1445,22 @@
 				background-color: transparent;
 			}
 		}
+	}
+}
+/** draft okr progress css **/
+.my-obj-listing {
+	.draft-okr {
+		.okr-head {
+			.kr-progress {
+				.MuiSlider-root {
+					height: 22px;
+					border-radius: 22px;
+					.MuiSlider-rail {
+						height: 22px;
+					}
+				}
+			}
+		}
+		.
 	}
 }
