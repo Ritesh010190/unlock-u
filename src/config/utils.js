@@ -17,7 +17,15 @@ import {
 } from '../action/signalR';
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
-import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
+import {
+	HappyEmoji,
+	NuetralEmoji,
+	SadEmoji,
+	NotSetEmoji,
+	MediumPriorityIcon,
+	HighPriorityIcon,
+	LowPriorityIcon,
+} from './svg/CommonSvg';
 import {
 	ratingLabels,
 	PASSWORD_REGEX,
@@ -25,6 +33,8 @@ import {
 	globalTaskSourceLabels,
 	globalTaskDaysFilterLabels,
 	openIdConnectType,
+	globalTaskPriorityLabels,
+	globalTaskDaysNewFilterLabels,
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
@@ -129,6 +139,24 @@ export const getMonthDate = (time) => {
 
 export const getMonthDateYear = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
+};
+
+export const getGlobalTaskListDueDate = (date) => {
+	const today = moment().startOf('day');
+	const tomorrow = moment().add(1, 'day').startOf('day');
+	const yesterday = moment().subtract(1, 'day').startOf('day');
+
+	const inputDate = moment(date).startOf('day');
+
+	if (inputDate.isSame(today, 'day')) {
+		return 'Today';
+	} else if (inputDate.isSame(tomorrow, 'day')) {
+		return 'Tomorrow';
+	} else if (inputDate.isSame(yesterday, 'day')) {
+		return 'Yesterday';
+	}
+
+	return inputDate.format('MMM D, YYYY');
 };
 
 export const getMonthDateYearTime = (date) => {
@@ -1185,8 +1213,16 @@ export const getGlobalTaskSourceDetails = (indexValue) => {
 	return indexValue ? globalTaskSourceLabels[indexValue] : '';
 };
 
+export const getGlobalTaskPriorityDetails = (indexValue) => {
+	return indexValue ? globalTaskPriorityLabels[indexValue] : '';
+};
+
 export const getGlobalTaskDaysFilterDetails = (indexValue) => {
 	return indexValue ? globalTaskDaysFilterLabels[indexValue] : '';
+};
+
+export const getGlobalTaskDaysFilterNewDetails = (indexValue) => {
+	return indexValue ? globalTaskDaysNewFilterLabels[indexValue] : '';
 };
 
 export const getOpenIdConnectType = (indexValue) => {
@@ -1335,4 +1371,88 @@ export const copyTextToClipboard = async (text) => {
 	} else {
 		return document.execCommand('copy', true, text);
 	}
+};
+
+export const getPriorityName = (t, priority) => {
+	const priorityNames = {
+		[Enums.TWO]: t('mediumLabel'),
+		[Enums.THREE]: t('highLabel'),
+	};
+
+	return priorityNames[priority] || t('lowLabel');
+};
+
+export const getPriorityIcon = (priority) => {
+	const priorityIcons = {
+		[Enums.TWO]: <MediumPriorityIcon />,
+		[Enums.THREE]: <HighPriorityIcon />,
+	};
+
+	return priorityIcons[priority] || <LowPriorityIcon />;
+};
+
+export const getPriorityClass = (priority) => {
+	const priorityClasses = {
+		[Enums.TWO]: 'medium-priority',
+		[Enums.THREE]: 'high-priority',
+	};
+
+	return priorityClasses[priority] || 'low-priority';
+};
+
+export const checkIsInitialListCall = (defaultTaskListRequest, globalTaskRequest) => {
+	if (
+		defaultTaskListRequest?.isCompleted === globalTaskRequest?.isCompleted &&
+		defaultTaskListRequest?.order === globalTaskRequest?.order &&
+		defaultTaskListRequest?.sortingText === globalTaskRequest?.sortingText &&
+		defaultTaskListRequest?.finder?.length === globalTaskRequest?.finder?.length &&
+		defaultTaskListRequest?.startDate === globalTaskRequest?.startDate &&
+		defaultTaskListRequest?.endDate === globalTaskRequest?.endDate &&
+		defaultTaskListRequest?.taskGroupById === globalTaskRequest?.taskGroupById &&
+		defaultTaskListRequest?.taskGroupByType === globalTaskRequest?.taskGroupByType &&
+		defaultTaskListRequest?.taskFilter?.dueDate?.length === globalTaskRequest?.taskFilter?.dueDate?.length &&
+		defaultTaskListRequest?.taskFilter?.taskType?.length === globalTaskRequest?.taskFilter?.taskType?.length &&
+		defaultTaskListRequest?.taskFilter?.priority?.length === globalTaskRequest?.taskFilter?.priority?.length
+	) {
+		return true;
+	} else {
+		return false;
+	}
+};
+
+export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
+	const defaultFormDetails = {
+		taskName: task?.taskName || '',
+		priority: task?.priorityId || Enums.ONE,
+		taskDueDate: task?.dueDate ? new Date(task?.dueDate) : null,
+		assignedTo: userFlag
+			? task?.assignedTo && task?.assignedTo?.employeeId
+				? task?.assignedTo?.employeeId
+				: Enums.ZERO
+			: Enums.ZERO,
+		userDetails: userFlag ? task?.assignedTo || null : null,
+		goalTypeId: task?.goalTypeId, // task?.goalTypeId === Enums.TWO ? task?.goalTypeId : Enums.ZERO,
+		goalId:
+			task?.goalLinkDetails?.isActive === false
+				? Enums.ZERO
+				: task?.goalTypeId === Enums.ZERO
+				? Enums.ZERO
+				: task?.goalId || Enums.ZERO,
+		linkedKRDetails: task?.goalLinkDetails
+			? {
+					...task?.goalLinkDetails,
+			  }
+			: null,
+		createdOn: task?.createdOn || null,
+		completeDate: task?.completeDate || null,
+		taskType: task?.taskType || '',
+		taskTypeId: task?.taskTypeId || 0,
+		requestLinkDetails: task?.requestLinkDetails || null,
+		dueDateText: task?.dueDateText || '',
+		isOverDue: task?.isOverDue || false,
+		overDueText: task?.overDueText || '',
+		isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
+	};
+
+	return defaultFormDetails;
 };

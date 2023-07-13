@@ -28,8 +28,8 @@ export const Notes: React.FC<any> = (props) => {
 		setIsCfrUpdated,
 		setIsTaskEdited,
 		isTaskEdited,
-		setShowDialog,
 		isPastCycle,
+		setUnsavedCfrProps,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -49,6 +49,7 @@ export const Notes: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
 
 	React.useEffect(() => {
 		setListPending(true);
@@ -123,9 +124,10 @@ export const Notes: React.FC<any> = (props) => {
 	};
 
 	const handleClick = (event: any, data: any) => {
-		if (isTaskEdited === true) {
-			setShowDialog(true);
+		if (isTaskEdited) {
+			setModalProps({ open: true, event: event });
 		} else {
+			setModalProps({ open: false, event: {} });
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpen(true);
 			setClickedData(data);
@@ -261,6 +263,14 @@ export const Notes: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleCloseModal = (event: any, type: number) => {
+		setModalProps({ open: false, event: {} });
+		if (type === 1) {
+			setIsTaskEdited(false);
+			setShowEditor(false);
+			setNotesContent('');
+		}
+	};
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
@@ -288,7 +298,7 @@ export const Notes: React.FC<any> = (props) => {
 						isAdded={true}
 						isTaskEdited={isTaskEdited}
 						setIsTaskEdited={setIsTaskEdited}
-						setShowDialog={setShowDialog}
+						setUnsavedCfrProps={setUnsavedCfrProps}
 					/>
 				) : null}
 				<Box className='count-head'>
@@ -320,7 +330,7 @@ export const Notes: React.FC<any> = (props) => {
 														setEditedNote={setEditedNote}
 														isTaskEdited={isTaskEdited}
 														setIsTaskEdited={setIsTaskEdited}
-														setShowDialog={setShowDialog}
+														setUnsavedCfrProps={setUnsavedCfrProps}
 													/>
 												) : (
 													<>
@@ -413,6 +423,14 @@ export const Notes: React.FC<any> = (props) => {
 					}
 				></PopperMenu>
 			</Box>
+
+			{modalProps.open && (
+				<AlertDialog
+					message={t('taskUnsavedChanges')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 			{openDeleteDialog && (
 				<AlertDialog
 					module='information'

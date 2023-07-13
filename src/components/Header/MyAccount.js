@@ -24,7 +24,7 @@ import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../config/constant';
 import { ProfileInfoDrawer } from '../Common/ProfileInfoDrawer';
 import { getEncryptString, getQuarterStartEnd } from '../../config/utils';
-import { getVersionDetails } from '../../action/common';
+import { getVersionDetails, showOnCreatePopup } from '../../action/common';
 import Dialog from '@material-ui/core/Dialog';
 import '../../styles/pages/about/about.scss';
 import { Link } from 'react-router-dom';
@@ -113,6 +113,8 @@ export default function MyAccount(props) {
 	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
 	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
+	const dispatch = useDispatch();
+	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 
 	const openAboutUs = (e, value) => {
 		e.preventDefault();
@@ -137,8 +139,14 @@ export default function MyAccount(props) {
 		setOpen(false);
 	};
 
-	const handleOpen = () => {
-		setOpen((prev) => !prev);
+	const handleOpen = (event, isOpen) => {
+		if (0 && okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
+			return false;
+		}
+		setOpen(isOpen);
 	};
 	const handleClose = (event) => {
 		if (event && anchorRef.current && anchorRef.current.contains(event.target)) {
@@ -159,42 +167,52 @@ export default function MyAccount(props) {
 
 	return (
 		<>
-			<ClickAwayListener onClickAway={(e) => handleClickAway(e)}>
-				<Box className='user-tab'>
-					<Tooltip
-						title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
-						arrow
-						placement='right'
+			<Box className='user-tab'>
+				<Tooltip
+					title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
+					arrow
+					placement='right'
+				>
+					<IconButton
+						className='profile-btn check-un-save'
+						type='button'
+						ref={anchorRef}
+						aria-controls={open ? 'menu-list-grow' : undefined}
+						onClick={(e) => {
+							handleOpen(e, open ? false : true);
+						}}
+						id='profile-btn'
 					>
-						<IconButton
-							className='profile-btn check-un-save'
-							type='button'
-							ref={anchorRef}
-							aria-controls={open ? 'menu-list-grow' : undefined}
-							onClick={handleOpen}
-							id='profile-btn'
-						>
-							{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-								<Avatar className='check-un-save' src={userDetail.imagePath} />
-							) : userDetail && userDetail.firstName ? (
-								<Avatar className='check-un-save'>{getUserName(userDetail)}</Avatar>
-							) : (
-								<Avatar></Avatar>
-							)}
-						</IconButton>
-					</Tooltip>
-					{open && (
-						<ProfileInfoDrawer
-							{...props}
-							open={open}
-							handleClose={handleClose}
-							profileOpen={profileOpen}
-							setProfileOpen={setProfileOpen}
-							openAboutUs={openAboutUs}
-						/>
-					)}
-				</Box>
-			</ClickAwayListener>
+						{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+							<Avatar className='check-un-save' src={userDetail.imagePath} />
+						) : userDetail && userDetail.firstName ? (
+							<Avatar className='check-un-save'>{getUserName(userDetail)}</Avatar>
+						) : (
+							<Avatar></Avatar>
+						)}
+					</IconButton>
+				</Tooltip>
+			</Box>
+			{open && (
+				<ClickAwayListener
+					onClickAway={(e) => {
+						handleClickAway(e);
+					}}
+				>
+					<Box>
+						{open && (
+							<ProfileInfoDrawer
+								{...props}
+								open={open}
+								handleClose={handleClose}
+								profileOpen={profileOpen}
+								setProfileOpen={setProfileOpen}
+								openAboutUs={openAboutUs}
+							/>
+						)}
+					</Box>
+				</ClickAwayListener>
+			)}
 			{feedbackRedirection && Boolean(showPersonalFeedback) && (
 				<PersonalFeedbackMenu
 					{...props}

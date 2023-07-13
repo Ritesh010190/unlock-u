@@ -109,7 +109,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
-	const [showDialog, setShowDialog] = React.useState<boolean>(false);
+	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
 	const userDetail: any = getUserDetails();
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => setKrFocus(true);
@@ -242,10 +242,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			props.resetNotes();
 		} else if (type === 'cancel') {
 			if (isTaskModified) {
-				setShowDialog(true);
+				setUnsavedCfrProps({ open: true, event: null, source: 'close' });
 			} else {
 				setOpenCFR(false);
-				setShowDialog(false);
+				setUnsavedCfrProps({ open: false, event: null, source: 'close' });
 			}
 		}
 	};
@@ -379,7 +379,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					document.body.appendChild(elem);
 					props.showLoader(true);
 					const getConversationResponse = await props.getConversationById(
-						`conversationId=${hightLightConversation.conversationsReplyId ? hightLightConversation.conversationsReplyId : hightLightConversation.conversationId}`
+						`conversationId=${
+							hightLightConversation.conversationsReplyId
+								? hightLightConversation.conversationsReplyId
+								: hightLightConversation.conversationId
+						}`
 					);
 					if (getConversationResponse && getConversationResponse.data && getConversationResponse.data.status === 200) {
 						if (getConversationResponse.data.entity) {
@@ -1399,7 +1403,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									}
 									currentUser={currentUser}
 									contributorDetailsType={true}
-									isOnHoverVisible={!currentUser && !props.teamsOkr}
+									isOnHoverVisible={true}
 									viewType='okrList'
 									handleViewAllVirtualAlignments={handleViewAllVirtualAlignments}
 									virtualAlignmentList={virtualAlignmentList}
@@ -2096,10 +2100,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							okr={modalCfrData.okr}
 							type={modalCfrData.type}
 							setIsTaskModified={setIsTaskModified}
-							setShowDialog={setShowDialog}
-							showDialog={showDialog}
 							openCFR={openCFR}
 							setOpenCFR={setOpenCFR}
+							setUnsavedCfrProps={setUnsavedCfrProps}
+							unsavedCfrProps={unsavedCfrProps}
 						/>
 					}
 					moreButton={false}

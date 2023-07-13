@@ -1,0 +1,252 @@
+import React, { Fragment, useState } from 'react';
+import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
+
+import { useTranslation } from 'react-i18next';
+import {
+	CompletedDateIcon,
+	CreatedDateIcon,
+	DueDateIcon,
+	LinkIcon,
+	LinkKrIcon,
+	LowPriorityIcon,
+	NoUserIcon,
+} from '../../config/svg/CommonSvg';
+import { CancelIcon } from '../../config/svg/Action';
+import { OKRButton } from '../Common/OKRButton';
+import { TaskPriorityPopper } from './TaskPriorityPopper';
+import { Enums } from '../../config/enums';
+import ReactDateRangePicker from '../Common/ReactDateRangePicker';
+import { TaskDelegatePopper } from './TaskDelegatePopper';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { TaskKrLinkPopper } from './TaskKrLinkPopper';
+import { BackArrow } from '../../config/svg/GlobalSvg';
+import { getMonthDateYearTime } from '../../config/utils';
+import { globalTaskSourceLabels } from '../../config/constant';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
+
+export const TaskQuickLinks: React.FC<any> = (props: any) => {
+	const {
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		formDetails,
+		setFormDetails,
+		handleAddTaskDueDateChange,
+		curCycleData,
+		startDateValue,
+		maxDateValue,
+		completeByDate,
+		setCompleteBy,
+		handleResetButtonClick,
+		onSelectedUser,
+		handleRemoveAssignee,
+		defaultRecentUserList,
+		isCreateTask = false,
+		uniqueId,
+		isActionable,
+		setIsCreateLinkPopupOpen,
+		callingFrom = 'GlobalTask',
+		isKRandDueDateRemove,
+		dueDateErrorMessage,
+		setDueDateErrorMessage,
+		dueDateErrorId = '',
+		isDateError = false,
+	} = props;
+	const { t } = useTranslation();
+	const getTaskName = (typeId: number) => {
+		const globalTaskSourceLabelsVal: any = { ...globalTaskSourceLabels };
+		return globalTaskSourceLabelsVal && globalTaskSourceLabelsVal[typeId];
+	};
+
+	return (
+		<Box className='quick-links-btn'>
+			<Box className='links-col priority-links'>
+				<TaskPriorityPopper
+					{...props}
+					isCreateTask={isCreateTask}
+					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+				/>
+			</Box>
+			{isCreateTask ? (
+				<Box className='links-col delegate-to-links'>
+					<TaskDelegatePopper
+						formDetails={formDetails}
+						onSelectedUser={onSelectedUser}
+						handleRemoveAssignee={handleRemoveAssignee}
+						defaultRecentUserList={defaultRecentUserList}
+						isActionable={true}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
+			{!isCreateTask ? (
+				<Box className='links-col created-on-links'>
+					<OKRButton
+						className='created-btn btn-link-type1'
+						icon={<CreatedDateIcon />}
+						text={formDetails?.createdOn ? getMonthDateYearTime(formDetails?.createdOn) : ''}
+						title={t('createOnLabelNew')}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
+			{/* {callingFrom === 'GlobalTask' ? ( */}
+			<Box className='links-col due-on-links'>
+				<Box
+					className={`due-timeline-area ${
+						dueDateErrorMessage && dueDateErrorMessage?.isError
+							? 'custom-error-field helperText-bottom'
+							: dueDateErrorId && isDateError
+							? 'custom-error-field helperText-bottom'
+							: ''
+					}`}
+				>
+					<ReactDateRangePicker
+						type={'GlobalTask'}
+						{...props}
+						calendarTitle={t('dueDateCalenderTitle')}
+						startDateValue={formDetails?.taskDueDate ? new Date(formDetails?.taskDueDate) : null}
+						selectedCycleDetails={curCycleData || {}}
+						minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+						maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (start && range) {
+								setDueDateErrorMessage && setDueDateErrorMessage({ isError: false, errMsg: '' });
+								handleAddTaskDueDateChange(start, range);
+							}
+						}}
+						isDateRangeTextFieldVisible={true}
+						isOnlyDueDateVisible={false}
+						allCycleDetails={[]}
+						isCycleVisible={false}
+						isEndOfMonthVisible={false}
+						numberOfCalendars={Enums.ONE}
+						selectionType={'single'}
+						selectedDateRange={completeByDate}
+						setSelectedDateRange={setCompleteBy}
+						placeholderText={t('selectedDate')}
+						isDatePickerDisable={isCreateTask ? false : !isActionable}
+						isResetButtonVisible={true}
+						handleResetButtonClick={handleResetButtonClick}
+						isCreateTaskDetails={{
+							isCreateTask: isCreateTask || false,
+							dueDateText: formDetails?.dueDateText || '',
+							isOverDue: formDetails?.isOverDue || false,
+							overDueText: formDetails?.overDueText || '',
+							isKRandDueDateRemove: isKRandDueDateRemove || false,
+						}}
+					/>
+					{dueDateErrorMessage && dueDateErrorMessage?.isError ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {dueDateErrorMessage?.errMsg}
+						</Typography>
+					) : (
+						<></>
+					)}
+					{dueDateErrorId && isDateError ? (
+						<Typography id={dueDateErrorId} style={{ display: 'none' }} className='error-field'>
+							<ErrorIcon /> Please select a due date
+						</Typography>
+					) : (
+						<></>
+					)}
+				</Box>
+			</Box>
+			{/* // ) : (
+			// 	<></>
+			// )} */}
+			{!isCreateTask && formDetails?.completeDate && callingFrom === 'GlobalTask' && (
+				<Box className='links-col created-on-links'>
+					<OKRButton
+						className='created-btn btn-link-type1'
+						icon={<CompletedDateIcon />}
+						text={formDetails?.completeDate ? getMonthDateYearTime(formDetails?.completeDate) : ''}
+						title={t('completedDate')}
+					/>
+				</Box>
+			)}
+			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
+				<Box className='links-col kr-linking'>
+					<TaskKrLinkPopper
+						{...props}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
+			{!isCreateTask && callingFrom === 'GlobalTask' && (
+				<>
+					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
+						<Box className='links-col one-on-one-link'>
+							<Tooltip
+								arrow
+								classes={{ popper: 'tooltip-layout12' }}
+								title={
+									formDetails?.requestLinkDetails?.isLinkGreyedOut ? (
+										<>
+											{formDetails?.requestLinkDetails?.toolTipText
+												? formDetails?.requestLinkDetails?.toolTipText
+												: `1-on-1 between ${formDetails?.requestLinkDetails?.reciverName} and ${
+														formDetails?.requestLinkDetails?.senderName || 'You'
+												  }`}
+											<br />
+											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										</>
+									) : (
+										<>
+											{formDetails?.requestLinkDetails?.toolTipText
+												? formDetails?.requestLinkDetails?.toolTipText
+												: `${formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with ${
+														formDetails?.requestLinkDetails?.reciverName
+												  }`}
+											<br />
+											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										</>
+									)
+								}
+							>
+								<Box
+									className={`task-1-on-1-list ${
+										formDetails?.requestLinkDetails?.isLinkGreyedOut ? 'disable-chip' : ''
+									}`}
+								>
+									{/* <Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}> */}
+									<span className='requested-by'>{formDetails?.requestLinkDetails?.reciverName}</span>
+									{/* </Tooltip> */}
+									<span className='request-arrow arrow-left'>
+										<BackArrow />
+									</span>
+									<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
+
+									{formDetails?.requestLinkDetails?.oneToOneTitel ? (
+										// <Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
+										<span className='meeting-title'>{formDetails?.requestLinkDetails?.oneToOneTitel}</span>
+									) : (
+										// </Tooltip>
+										<></>
+									)}
+								</Box>
+							</Tooltip>
+						</Box>
+					) : (
+						<></>
+					)}
+					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' ? (
+						<Box className='links-col task-source'>
+							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
+								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
+							</Box>
+						</Box>
+					) : (
+						<></>
+					)}
+				</>
+			)}
+		</Box>
+	);
+};

@@ -104,6 +104,15 @@ body {
 			}
 		}
 	}
+	.btn-link-type2 {
+		@extend .btn-link-type1;
+		color: $color-secondary1;
+		svg {
+			path {
+				fill: $color-secondary1;
+			}
+		}
+	}
 	.btn-small-text {
 		padding: 0;
 		@include transition(0.25s);
@@ -711,6 +720,11 @@ body {
 		&:hover {
 			background: none;
 		}
+		&.btn-collapsed {
+			svg {
+				@include transform(rotate(90deg));
+			}
+		}
 	}
 	.blue-filled-btn {
 		width: 30px;
@@ -749,6 +763,95 @@ body {
 		}
 		&:hover {
 			background: $color-border-tile;
+		}
+	}
+	.blue-btn {
+		width: 14px;
+		height: 14px;
+		//margin-right: 15px !important;
+		padding: 0px !important;
+		@include border-radius(100%);
+		svg {
+			width: 14px;
+			height: 14px;
+			path {
+				fill: $color-primary1;
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		&:hover {
+			background: none;
+		}
+		&.link-icon-btn {
+			svg {
+				path {
+					stroke: $color-primary1;
+					stroke-width: 0.3;
+				}
+			}
+		}
+	}
+
+	.low-priority,
+	.low-priority.Mui-disabled,
+	.quick-links-btn .links-col .low-priority.Mui-disabled {
+		color: $color-low-priority;
+		svg {
+			path {
+				fill: $color-low-priority !important;
+			}
+		}
+		&.active {
+			background: $color-low-priority;
+			color: $color-white;
+			border-color: $color-low-priority !important;
+			svg {
+				path {
+					fill: $color-white !important;
+				}
+			}
+		}
+	}
+	.high-priority,
+	.high-priority.Mui-disabled,
+	.quick-links-btn .links-col .high-priority.Mui-disabled {
+		color: $color-high-priority;
+		svg {
+			path {
+				fill: $color-high-priority !important;
+			}
+		}
+		&.active {
+			background: $color-high-priority;
+			color: $color-white;
+			border-color: $color-high-priority !important;
+			svg {
+				path {
+					fill: $color-white !important;
+				}
+			}
+		}
+	}
+	.medium-priority,
+	.medium-priority.Mui-disabled,
+	.quick-links-btn .links-col .medium-priority.Mui-disabled {
+		color: $color-medium-priority;
+		svg {
+			path {
+				fill: $color-medium-priority !important;
+			}
+		}
+		&.active {
+			background: $color-medium-priority;
+			border-color: $color-medium-priority !important;
+			color: $color-white;
+			svg {
+				path {
+					fill: $color-white !important;
+				}
+			}
 		}
 	}
 }

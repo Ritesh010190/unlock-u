@@ -11,15 +11,19 @@ import { updateGetUserVersion } from '../../action/common';
 
 export default function LeftBottomMenu(props) {
 	const { t } = useTranslation();
+	const { checkEditOkr } = props;
 	const dispatch = useDispatch();
 	const { userVersion } = useSelector((state) => state?.commonReducer);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const openJiraIssueCollector = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
-		// props.handleToggle(2);
+		let navigate = checkEditOkr(e);
+		if (navigate) {
+			e.preventDefault();
+			e.stopPropagation();
+			// props.handleToggle(2);
 
-		document.getElementById('atlwdg-trigger').click();
+			document.getElementById('atlwdg-trigger').click();
+		}
 	};
 
 	useEffect(() => {

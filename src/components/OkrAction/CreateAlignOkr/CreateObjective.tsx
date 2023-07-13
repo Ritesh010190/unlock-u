@@ -23,6 +23,7 @@ import { getKeyDetailObject, getGoalDetailObject } from '../../Common/OkrUtil';
 import { Box } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiKr, updateAiKr } from '../../../action/OkrAi';
+import { setOkrCreationInProgress } from '../../../action/common';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -1038,6 +1039,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setKrFocus(false);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
+				dispatch(setOkrCreationInProgress(false));
 				if (type !== 4) {
 					type === 3 && isTrialVersion() && GAevent('SaveasDraft', 'Clicked Save as Draft', 'Save as Draft');
 					removeLocalStorageItem('showCallouts');
@@ -1092,6 +1094,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const debouncedNoAutoSave = useCallback(
 		debounce(async (objectiveDetails: any) => {
+			dispatch(setOkrCreationInProgress(objectiveDetails.objectiveName.trim() !== '' ? true : false));
 			const { myGoalsDetails } = objectiveDetails;
 			if (myGoalsDetails && myGoalsDetails.length > 0) {
 				let hasBlank = false;
@@ -1236,6 +1239,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			)}
 			{showKr && (
 				<CreateKeyResult
+					isAddContributor={props.isAddContributor}
+					setIsAddContributor={props.setIsAddContributor}
 					currentCycleEndDate={currentCycleEndDate}
 					objectiveEndDate={objectiveDetail.endDate || new Date()}
 					objectiveStartDate={objectiveDetail.startDate || new Date()}

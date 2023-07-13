@@ -46,10 +46,10 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (props.selectedUser && props.selectedDateRange) {
+		if (props.selectedUser) {
 			getTeamDetailsRecognition();
 		}
-	}, [props.selectedUser, props.selectedDateRange, userDetail.employeeId]);
+	}, [props.selectedUser, userDetail.employeeId]);
 
 	useEffect(() => {
 		if (selectedTeamRecog && selectedTeamRecog?.teamId) {
@@ -64,16 +64,12 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 
 	const getTeamDetailsRecognition = async () => {
 		setIsToggle(false);
-		const startDate = props.selectedDateRange?.start?._d || props.startDateValue;
-		const endDate = props.selectedDateRange?.end?._d || new Date();
 		let data: any = {
 			id: props.selectedUserDetail?.teamId
 				? props.selectedUserDetail.teamId
 				: props.selectedUserDetail.employeeId
 				? props.selectedUserDetail?.employeeId
 				: userDetail.employeeId,
-			startDate: formatFeedbackDate(startDate),
-			endDate: formatFeedbackDate(endDate),
 			searchType: props.selectedUserDetail?.teamId ? 2 : 1,
 		};
 		const response: any = await dispatch(getTeamsByEmployeeList(data));
@@ -91,8 +87,6 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	};
 
 	const getTeamSelectionData = async (teamId: number) => {
-		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
-		const endDate = props.selectedDateRange?.end?._d || new Date();
 		let data: any = {
 			id: teamId
 				? teamId
@@ -101,8 +95,6 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 				: props.selectedUserDetail.employeeId
 				? props.selectedUserDetail?.employeeId
 				: userDetail.employeeId,
-			startDate: formatFeedbackDate(startDate),
-			endDate: formatFeedbackDate(endDate),
 			searchType: teamId || props.selectedUserDetail?.teamId ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
 		};
 		const response: any = await dispatch(getAllTeamData(data));

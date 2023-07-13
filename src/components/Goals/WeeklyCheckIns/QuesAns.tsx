@@ -7,9 +7,6 @@ import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
 import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { Enums } from '../../../config/enums';
-// import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
-// import { toolbarNoSimleySettings, toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
-// import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
@@ -259,7 +256,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											{props.isOldVersion ? (
 												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
-													<Typography variant='h3' className='ques-head'>
+													<Typography variant='h4' className='ques-head'>
 														{item.checkInPoints}
 													</Typography>
 													<Box className='ans-box editior-pane'>
@@ -326,7 +323,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
 													<Box className='accomplish-ques-title'>
-														<Typography variant='h3'>{item.checkInPoints}</Typography>
+														<Typography variant='h4'>{item.checkInPoints}</Typography>
 														{props.checkInResult?.isImportButtonVisible &&
 															selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
 																<OKRButton
@@ -354,7 +351,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									) : (
 										<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Typography variant='h3' className='ques-head'>
+											<Typography variant='h4' className='ques-head'>
 												{item.checkInPoints}
 											</Typography>
 											<Box className='ans-box editior-pane'>
@@ -424,10 +421,12 @@ export const QuesAns: React.FC<any> = (props) => {
 				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
-							{/* <Typography
+							<Typography
 								className='short-des-text'
-								dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
-							></Typography> */}
+								// dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
+							>
+								{t('checkinsNotesText')}
+							</Typography>
 						</Box>
 						<Box className='ques-and-action'>
 							<OKRButton

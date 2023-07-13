@@ -470,6 +470,12 @@ export const UNLOCKUTOKEN = '8c06e56a98f5f531e8de75f0e368995c';
 export const FREE_COURSES_UNLOCKU_TOCKEN = 'core_user_get_academy_list'; // 'core_user_get_free_or_featured_courses';
 export const TRENDING_COURSES_UNLOCKU_TOCKEN = 'get_free_courses_of_okr_academy'; // 'core_user_get_trending_courses';
 
+export const globalTaskPriorityLabels = {
+	1: 'Low',
+	2: 'Medium',
+	3: 'High',
+};
+
 export const globalTaskSourceLabels = {
 	1: 'OKRs',
 	2: 'Check-ins',
@@ -501,4 +507,12 @@ export const downloadReportsDropdownText = {
 	6: 'Last 9 Months',
 	7: 'Last 1 Year',
 	8: 'From Inception',
+};
+
+export const globalTaskDaysNewFilterLabels = {
+	1: 'No Due',
+	2: 'Overdue',
+	3: 'Today',
+	4: 'Tomorrow',
+	5: 'This Week',
 };

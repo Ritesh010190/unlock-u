@@ -8,8 +8,6 @@ import TeamView from '../containers/TeamView';
 import Header from '../containers/Header';
 import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
-import AlignmentMap from '../containers/AlignmentMap';
-import PeopleMap from '../containers/PeopleMap';
 import Admin from '../containers/Admin';
 import {
 	getLocalStorageItem,
@@ -22,8 +20,6 @@ import {
 	HOME,
 	USER_ROUTES,
 	ADMIN_ROUTES,
-	ALIGNMENTMAPS,
-	PEOPLEMAPS,
 	MY_GOAL,
 	USER_VIEW,
 	PRIVACY_POLICY,
@@ -38,6 +34,7 @@ import {
 	DASHBOARD,
 	PERFORM,
 	RECOGNIZE,
+	GLOBAL_Task,
 } from './app-url';
 import {
 	updateRoute,
@@ -69,6 +66,7 @@ import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
 import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
+import { GlobalTask } from '../components/GlobalTask';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -91,9 +89,7 @@ export default function AppRoutes(props) {
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
-			if (url === ALIGNMENTMAPS) {
-				isTrialVersion() && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
-			} else if (url === REPORTS) {
+			if (url === REPORTS) {
 				isTrialVersion() && GAevent('Reports', 'Clicked Reports Section', 'Reports');
 			}
 			history.push(url);
@@ -101,9 +97,7 @@ export default function AppRoutes(props) {
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
-			if (url === ALIGNMENTMAPS) {
-				isTrialVersion() && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
-			} else if (url === REPORTS) {
+			 if (url === REPORTS) {
 				isTrialVersion() && GAevent('Reports', 'Clicked Reports Section', 'Reports');
 			}
 			store.dispatch(updateRoute(url));
@@ -530,8 +524,6 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={HOME} exact component={Dashboard} />
 				<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
 				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
-				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
-				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
 				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
@@ -539,6 +531,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 				<PrivateRoute path={PERFORM} exact component={Perform} />
 				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
+				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 			</RenderRoute>
 		</Switch>
 	);
