@@ -4,7 +4,7 @@ import { Enums } from '../../../config/enums';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { GAevent, isTrialVersion } from '../../../config/utils';
+import { GAevent, getMonthDate, getMonthDateYear, isTrialVersion } from '../../../config/utils';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
@@ -327,8 +327,20 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										<Box className='timeline-field'>
 											<Box className='calendar-btn'>
 												<OKRButton
-													text={'Aug 31 (Q3, 2023)'}
-													title={<Typography variant='h6'>{`${t('blankSelection')}`}</Typography>}
+													title={
+														props.isCreationFlow
+															? t('blankSelection')
+															: objectiveDetail.endDate
+															? `${getMonthDateYear(objectiveDetail.endDate)}`
+															: ''
+													}
+													text={
+														objectiveDetail.endDate
+															? `${getMonthDate(objectiveDetail.endDate)} (${selectedCycleDetails?.symbol}, ${
+																	selectedCycleDetails?.year
+															  })`
+															: ''
+													}
 													icon={<CalendarIcon />}
 													handleClick={(e) => {
 														props.updateCalloutPanel('');
@@ -426,9 +438,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 																fullEmailId={true}
 																viewType='okrList'
 																addButtonClassName='add-btn grey-out-section'
-
 															/>
-															
 														</Box>
 													</Box>
 												</Box>

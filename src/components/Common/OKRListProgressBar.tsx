@@ -111,7 +111,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setOpenPopperMenu(false);
 	};
 	const userDetail = getUserDetails();
-
 	const [progressPercentageValue, setProgressPercentageValue] = useState<number>();
 	const [progressValue, setProgressValue] = useState<any>(kr?.myScore);
 	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
@@ -405,16 +404,16 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					<Typography variant='h6'>
 																						{getTargetValueFormated(
 																							loginUserAvatar?.ownStartValue,
-																							loginUserAvatar?.metricId,
-																							loginUserAvatar?.currencyId,
+																							kr?.metricId,
+																							kr?.currencyId,
 																							props.okrMasterData
 																						)}
 																					</Typography>
 																					<Typography variant='h6'>
 																						{getTargetValueFormated(
 																							loginUserAvatar?.ownTargetValue,
-																							loginUserAvatar?.metricId,
-																							loginUserAvatar?.currencyId,
+																							kr?.metricId,
+																							kr?.currencyId,
 																							props.okrMasterData
 																						)}
 																					</Typography>
@@ -446,7 +445,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		</Box>
 																		{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) ? (
 																			<Typography variant='h6'>
-																				{editAllowed() ? progressValuePercentage : loginUserAvatar.realScore}
+																				{!isEditable
+																					? 0
+																					: editAllowed()
+																					? progressValuePercentage
+																					: loginUserAvatar.realScore}
 																				{'%'}
 																			</Typography>
 																		) : (
@@ -562,7 +565,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		<Box className='progress-contributor-info'>
 																			<Box className='user-info'>
 																				<Box className='user-img'>
-																					{item.isAssigned && (
+																					{(item.isAssigned || !isEditable) && (
 																						<Tooltip title={t('givenByYou')} arrow>
 																							<Box className='arrow-icon assign-arrow-icon'>
 																								<AlignNewArrow />
@@ -644,16 +647,16 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							<Typography variant='h6'>
 																								{getTargetValueFormated(
 																									item?.ownStartValue,
-																									item?.metricId,
-																									item?.currencyId,
+																									kr?.metricId,
+																									kr?.currencyId,
 																									props.okrMasterData
 																								)}
 																							</Typography>
 																							<Typography variant='h6'>
 																								{getTargetValueFormated(
 																									item?.ownTargetValue,
-																									item?.metricId,
-																									item?.currencyId,
+																									kr?.metricId,
+																									kr?.currencyId,
 																									props.okrMasterData
 																								)}
 																							</Typography>
@@ -680,7 +683,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						</Box>
 																					</Box>
 																					<Typography variant='h6'>
-																						{item.employeeId === userDetail.employeeId && editAllowed()
+																						{!isEditable
+																							? 0
+																							: item.employeeId === userDetail.employeeId && editAllowed()
 																							? progressValuePercentage
 																							: item.realScore}
 																						{'%'}
@@ -750,8 +755,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																								<Typography variant='h6'>
 																									{getTargetValueFormated(
 																										item?.myScore,
-																										item?.metricId,
-																										item?.currencyId,
+																										kr?.metricId,
+																										kr?.currencyId,
 																										props.okrMasterData
 																									)}
 																								</Typography>
@@ -762,7 +767,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				</Box>
 																			</Box>
 																			<Box className='progress-kebab-icon'>
-																				{editAllowed() && item.employeeId !== userDetail.employeeId && (
+																				{item.employeeId !== userDetail.employeeId && isEditable && (
 																					<OKRButton
 																						className={'more-btn'}
 																						title={t('moreActionsLevel')}
@@ -805,6 +810,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 												setIsProgressUpdated={setIsProgressUpdated}
 												popperError={popperError}
 												setPopperError={setPopperError}
+												isEditable={isEditable}
 											/>
 										)}
 									</Box>

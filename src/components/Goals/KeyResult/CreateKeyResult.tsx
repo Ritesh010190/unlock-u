@@ -13,6 +13,8 @@ import {
 	getDifferenceBetweenDates,
 	getDueDays,
 	getDueDaysText,
+	getMonthDate,
+	getMonthDateYear,
 	getUserDetails,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
@@ -567,8 +569,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														<Box className='timeline-field'>
 															<Box className='calendar-btn'>
 																<OKRButton
-																	text={'Aug 31 (Q3, 2023)'}
-																	title={<Typography variant='h6'>{`${t('blankSelection')}`}</Typography>}
+																	title={keyData.dueDate ? `${getMonthDateYear(keyData.dueDate)}` : ''}
+																	text={
+																		keyData.dueDate
+																			? `${getMonthDate(keyData.dueDate)} (${selectedCycleDetails?.symbol}, ${
+																					selectedCycleDetails?.year
+																			  })`
+																			: ''
+																	}
 																	icon={<CalendarIcon />}
 																	handleClick={(e) => {
 																		props.updateCalloutPanel && props.updateCalloutPanel('');
@@ -679,7 +687,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												setOpenKrId={() => {}}
 												newKr={true}
 												showEditLoader={{}}
-												loginUserAvatar={keyData.contributors && keyData.contributors.length ? keyData.contributors[0] : keyData}
+												loginUserAvatar={
+													keyData.contributors && keyData.contributors.length ? keyData.contributors[0] : keyData
+												}
 												isEditable={false}
 												classNames={'create-progress-bar'}
 											/>
