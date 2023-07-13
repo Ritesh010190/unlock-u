@@ -581,7 +581,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
 		setOpenCalender(() => false);
-		console.log('up', key, data);
 		setKeyAttribute((attr: any) => {
 			return { ...attr, [key]: data };
 		});

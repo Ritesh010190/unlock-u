@@ -143,7 +143,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 	}, [resetTeamListData]);
 
 	const onHandleAddUserClick = (event: any, isUnderAssignedAlertBack: any = false, isSelectedTeamIds: any = false) => {
-		debugger;
 		if (goalTypeId === 2 || isContributorOnly === true) {
 			if (!isUnderAssignedAlertBack) {
 				prepareIndividualData();
