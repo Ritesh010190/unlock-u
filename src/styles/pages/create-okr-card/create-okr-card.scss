@@ -16,6 +16,26 @@
 		z-index: 9;
 		border: 1.4px solid $color-white;
 	}
+	.no-contributor {
+		.kr-progress {
+			.kr-progress-slider {
+				.progress-timestamp-info {
+					.MuiTypography-h2 {
+						color: rgba($color-primary2, 0.5) !important;
+					}
+				}
+			}
+		}
+		.obj-progress {
+			.obj-progress-slider {
+				.progress-timestamp-info {
+					.MuiTypography-h2 {
+						color: rgba($color-primary2, 0.5) !important;
+					}
+				}
+			}
+		}
+	}
 	.okr-col1 {
 		width: 45%;
 		min-width: 45%;
@@ -74,6 +94,13 @@
 				min-height: 94px;
 				padding-top: 12px;
 				padding-bottom: 12px;
+			}
+		}
+		&:hover {
+			.okr-list-progressbar {
+				.okr-list-progressbar-inner {
+					background: $color-white;
+				}
 			}
 		}
 	}

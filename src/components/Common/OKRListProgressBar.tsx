@@ -268,7 +268,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 					}
 				}}
 			>
-				<Box className='okr-list-progress-head'>
+				<Box
+					className={`okr-list-progress-head ${
+						contributorDetails && contributorDetails.length > 0 ? '' : 'no-contributor'
+					}`}
+				>
 					<Box className='contributor-avatar-section'>
 						<Badge
 							color='primary'
@@ -367,7 +371,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 												{(currentUser || loginUserAvatar.employeeId === userDetail.employeeId) && (
 													<Box
 														className={`progress-contributor-row ${
-															!currentUser && isEditable ? 'progress-parent-row' : 'contributor-list-info'
+															!currentUser && isEditable
+																? 'progress-parent-row'
+																: 'contributor-list-info contributor-list-info-first'
 														} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
 															!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																? 'progress-not-set'
