@@ -580,17 +580,6 @@
 								}
 							}
 						}
-						&.no-contributor {
-							.kr-progress {
-								.kr-progress-slider {
-									.progress-timestamp-info {
-										.MuiTypography-h2 {
-											color: rgba($color-primary2, 0.5) !important;
-										}
-									}
-								}
-							}
-						}
 					}
 				}
 			}
@@ -1485,6 +1474,20 @@
 					border-radius: 22px;
 					.MuiSlider-rail {
 						height: 22px;
+					}
+				}
+				.kr-progress-slider {
+					@include align-items(center);
+				}
+			}
+		}
+		.no-contributor {
+			.kr-progress {
+				.kr-progress-slider {
+					.progress-timestamp-info {
+						.MuiTypography-h2 {
+							color: rgba($color-primary2, 0.5) !important;
+						}
 					}
 				}
 			}
