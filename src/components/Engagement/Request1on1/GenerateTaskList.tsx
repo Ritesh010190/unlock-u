@@ -200,14 +200,20 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 								<Tooltip
 									arrow
 									title={
-										task?.assignedTo === userDetail?.employeeId
-											? `${t('assignTo')}  ${openLaunchForm?.details?.firstName || ''} ${
-													openLaunchForm?.details?.lastName || ''
-											  }`
-											: `${t('removeAssignee')}`
+										!isOther && userDetail?.employeeId === task?.assignedBy
+											? task?.assignedTo === userDetail?.employeeId
+												? `${t('assignTo')}  ${openLaunchForm?.details?.firstName || ''} ${
+														openLaunchForm?.details?.lastName || ''
+												  }`
+												: `${t('removeAssignee')}`
+											: ''
 									}
 								>
-									<Box className='user-avatar assigned-user'>
+									<Box
+										className={`user-avatar assigned-user ${
+											!isOther && userDetail?.employeeId === task?.assignedBy ? '' : 'assigned-tooltip'
+										}`}
+									>
 										{task?.assignedTo === userDetail?.employeeId ? (
 											<>
 												{Boolean(userDetail?.imagePath) ? (
@@ -245,26 +251,29 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 												)}
 											</>
 										)}
-
-										<Typography component={'span'} className='hover-action'>
-											{task?.assignedTo === userDetail?.employeeId ? (
-												<Button
-													onClick={(e: any) => {
-														handleAssignUserListChange(taskIndex, true);
-													}}
-												>
-													<AddIconSvg />
-												</Button>
-											) : (
-												<Button
-													onClick={(e: any) => {
-														handleAssignUserListChange(taskIndex, false);
-													}}
-												>
-													<CrossIcon />
-												</Button>
-											)}
-										</Typography>
+										{!isOther && userDetail?.employeeId === task?.assignedBy ? (
+											<Typography component={'span'} className='hover-action'>
+												{task?.assignedTo === userDetail?.employeeId ? (
+													<Button
+														onClick={(e: any) => {
+															handleAssignUserListChange(taskIndex, true);
+														}}
+													>
+														<AddIconSvg />
+													</Button>
+												) : (
+													<Button
+														onClick={(e: any) => {
+															handleAssignUserListChange(taskIndex, false);
+														}}
+													>
+														<CrossIcon />
+													</Button>
+												)}
+											</Typography>
+										) : (
+											<></>
+										)}
 									</Box>
 								</Tooltip>
 								{/* )} */}

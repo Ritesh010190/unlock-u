@@ -51,6 +51,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setSelectedUsersData,
 		selectedTeamIds,
 		setSelectedTeamIds,
+		openScreen,
+		setOpenScreen,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -65,18 +67,21 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [targetValue, setTargetValue] = useState<number>(0);
 	const [krStartValue, setKRStartValue] = useState<number>(0);
 	const [defaultIsGroupTargetValue, setDefaultIsGroupTargetValue] = useState<boolean>(
-		selectedMetricDetail.selectedMetric?.metricId === Enums.ONE
-			? false
-			: keyAttribute?.id?.includes('-')
-			? keyAttribute?.isGroupTarget
-			: keyAttribute?.isGroupTarget || false
+		keyAttribute?.isGroupTarget || false
 	);
 
 	useEffect(() => {
+		setDefaultIsGroupTargetValue(keyAttribute?.isGroupTarget || false);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
 		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
 			setTeamDetails(completeOrgData[0]);
+			if (openScreen !== 0) {
+				handleNext(openScreen);
+			}
 		}
-	}, [completeOrgData]);
+	}, [completeOrgData, openScreen]);
 
 	useEffect(() => {
 		if (deletedContributor && deletedContributor.employeeId) {
@@ -115,10 +120,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const handleClose = () => {
 		setOpen(false);
 		setCurrentScreen(0);
+		setOpenScreen(0);
 	};
 
 	const deleteContributorFromKR = async (contributor: any, showMessage: boolean) => {
-		await deleteContributor(contributor, false, showMessage);
+		await deleteContributor(contributor, false, showMessage, true);
 	};
 
 	const handleCloseModal = (e: any, action: any) => {

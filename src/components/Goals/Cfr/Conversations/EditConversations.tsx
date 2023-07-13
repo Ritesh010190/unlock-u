@@ -10,6 +10,7 @@ export const EditConversations: React.FC<any> = (props) => {
 		editedConversation,
 		canEditOrModify,
 		setIsTaskEdited,
+		setUnsavedCfrProps,
 	} = props;
 	const [showEditEditor, setShowEditEditor] = useState(true);
 	const [editedConversationsContent, setEditedConversationsContent] = React.useState<string>('');
@@ -61,6 +62,7 @@ export const EditConversations: React.FC<any> = (props) => {
 				setDisableBtn={setDisableEditBtn}
 				uploadCase={'CONVERSATION'}
 				avatarUserDetails={editedConversation}
+				setUnsavedCfrProps={setUnsavedCfrProps}
 			/>
 		</>
 	);

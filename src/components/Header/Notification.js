@@ -53,9 +53,12 @@ import {
 	currentDashboardTabForSONotificationRedirection,
 	setNomineeDetailsForRedirection,
 	updateRoute,
+	showOnCreatePopup,
 } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
+import { GLOBAL_Task } from '../../config/app-url';
+import { getAllGlobalTaskDirect, globalTaskNotificationRedirection } from '../../action/globalTask';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -127,6 +130,7 @@ export default function Notification(props) {
 	const [requestOneOnOne, setRequestOneOnOne] = useState({});
 	const [openOneOnOneDrawer, setOpenOneOnOneDrawer] = useState(false);
 	const [oneOnOneEntity, setOneOnOneEntity] = useState({});
+	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -262,7 +266,13 @@ export default function Notification(props) {
 	};
 
 	/** open notification drawer */
-	const handleNotificationOpen = () => {
+	const handleNotificationOpen = (event) => {
+		if (okrCreationInProgress) {
+			event.preventDefault();
+			event.stopPropagation();
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
+			return false;
+		}
 		props.showNotification(false);
 		setNotificationData([]);
 		setValue(0);
@@ -984,6 +994,84 @@ export default function Notification(props) {
 				dispatch(currentDashboardTabForSO(true));
 				history.push(HOME);
 				props.updateRoute(HOME);
+			} else if (item.url && item.url.includes('task/')) {
+				const itemArray = item.url && item.url.split('/');
+				const globalTaskId = itemArray[1] ? itemArray[1].trim() : 0;
+				const globalTaskTabId = itemArray[2] ? itemArray[2].trim() : 0;
+				if (globalTaskId && parseInt(globalTaskId)) {
+					const defaultTaskListRequest = {
+						isMyTask: parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.TWO ? false : true,
+						isCompleted: false,
+						pageSize: Enums.FIVE,
+						pageIndex: Enums.ONE,
+						order: '',
+						sortingText: '',
+						finder: [],
+						taskFilter: {
+							dueDate: [],
+							taskType: [],
+							priority: [],
+						},
+						startDate: null,
+						endDate: null,
+						taskGroupById: Enums.ZERO,
+						taskGroupByType: Enums.ZERO,
+						moduleId: Enums.FOUR,
+						taskId: parseInt(globalTaskId),
+					};
+					const taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
+					if (taskListResp && taskListResp?.data?.status === Enums.STATUS_SUCCESS) {
+						const { entity } = taskListResp?.data || {};
+						const { taskListings } = entity || {};
+						if (taskListings && taskListings?.length) {
+							const taskName = taskListings[0]?.taskName || '';
+							const isCompleted = taskListings[0]?.isCompleted || false;
+							if (taskName) {
+								setLocalStorageItem('taskRedirected', true);
+								handleNotificationClose();
+								dispatch(
+									globalTaskNotificationRedirection({
+										isRedirected: true,
+										taskName,
+										taskId: parseInt(globalTaskId),
+										tabId: parseInt(globalTaskTabId) || Enums.ONE,
+										isCompleted,
+									})
+								);
+								history.push(GLOBAL_Task);
+								props.updateRoute(GLOBAL_Task);
+							}
+						} else {
+							setLocalStorageItem('taskRedirected', true);
+							handleNotificationClose();
+							dispatch(
+								globalTaskNotificationRedirection({
+									isRedirected: true,
+									taskName: '',
+									taskId: Enums.ZERO,
+									tabId: parseInt(globalTaskTabId) || Enums.ONE,
+									isCompleted: false,
+								})
+							);
+							history.push(GLOBAL_Task);
+							props.updateRoute(GLOBAL_Task);
+						}
+					}
+				} else {
+					setLocalStorageItem('taskRedirected', true);
+					handleNotificationClose();
+					dispatch(
+						globalTaskNotificationRedirection({
+							isRedirected: true,
+							taskName: '',
+							taskId: Enums.ZERO,
+							tabId: parseInt(globalTaskTabId) || Enums.ONE,
+							isCompleted: false,
+						})
+					);
+					history.push(GLOBAL_Task);
+					props.updateRoute(GLOBAL_Task);
+				}
 			}
 		} catch (err) {}
 	};
@@ -1556,7 +1644,9 @@ export default function Notification(props) {
 				<IconButton
 					className={'notification-btn'}
 					aria-label='open notification'
-					onClick={handleNotificationOpen}
+					onClick={(e) => {
+						handleNotificationOpen(e);
+					}}
 					id='notification-btn'
 				>
 					{props.notificationHighLight ? (

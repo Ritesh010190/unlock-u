@@ -8,9 +8,19 @@ import { getHeaders } from '../../../config/auth';
 import * as EmojiJson from './EmojiJson';
 import { defaultToolbar, ImageUploadToolbar, EmoticonsToolbar } from './CkEditorEnums';
 
-function SpecialCharactersEmoji(editor) {
-	editor.plugins.get('SpecialCharacters').addItems('Emoji', EmojiJson.symbolIcons, { label: 'Symbols' });
-}
+export const SpecialCharactersEmoji = (editor) => {
+	editor.ui.componentFactory.add('localizedSpecialCharacter', (locale) => {
+		const fontButton = editor.ui.componentFactory.create('specialCharacters');
+		fontButton.buttonView.label = 'Emoji';
+		fontButton.buttonView.tooltip = 'Emoji';
+		fontButton.buttonView.icon = '';
+		fontButton.buttonView.class = 'ow-icon-editor-emoji';
+		fontButton.buttonView.icon =
+			"<svg width='25' height='25' viewBox='0 0 25 25' fill='none' xmlns='http://www.w3.org/2000/svg'> 		<path 			d='M12.6719 24.2314C19.2993 24.2314 24.6719 18.8589 24.6719 12.2314C24.6719 5.60403 19.2993 0.231445 12.6719 0.231445C6.04446 0.231445 0.671875 5.60403 0.671875 12.2314C0.671875 18.8589 6.04446 24.2314 12.6719 24.2314Z' 			fill='#FFD700' 		/> 		<path 			d='M12.6719 19.9442C9.16261 19.9442 6.10486 17.5674 5.23636 14.1654C5.16811 13.8977 5.32936 13.6254 5.59711 13.5572C5.86336 13.4874 6.13636 13.6502 6.20461 13.9179C6.96061 16.8774 9.61936 18.9444 12.6711 18.9444C15.7229 18.9444 18.3824 16.8774 19.1376 13.9179C19.2051 13.6502 19.4774 13.4874 19.7459 13.5572C20.0136 13.6254 20.1749 13.8977 20.1066 14.1654C19.2389 17.5674 16.1811 19.9442 12.6719 19.9442Z' 			fill='#3E4347' 		/> 		<path 			d='M24.6723 12.2319C24.6723 18.8619 19.2986 24.2319 12.6723 24.2319C8.8998 24.2319 5.5323 22.4919 3.33105 19.7656C5.3898 21.4306 8.01105 22.4244 10.8648 22.4244C17.4911 22.4244 22.8648 17.0544 22.8648 10.4244C22.8648 7.57063 21.8711 4.94938 20.2061 2.89062C22.9286 5.09188 24.6723 8.45938 24.6723 12.2319Z' 			fill='black' 			fill-opacity='0.05' 		/> 		<path 			d='M8.79701 12.744C9.81266 12.744 10.636 11.7656 10.636 10.5585C10.636 9.35153 9.81266 8.37305 8.79701 8.37305C7.78136 8.37305 6.95801 9.35153 6.95801 10.5585C6.95801 11.7656 7.78136 12.744 8.79701 12.744Z' 			fill='#3E4347' 		/> 		<path 			d='M9.62593 10.0881C9.48268 10.2006 9.24718 10.1451 9.09643 9.96208C8.94568 9.77908 8.93818 9.53383 9.08143 9.42133C9.22393 9.30358 9.46018 9.35907 9.61018 9.54208C9.76168 9.73033 9.76318 9.97108 9.62593 10.0881Z' 			fill='#5A5F63' 		/> 		<path 			d='M16.549 12.744C17.5646 12.744 18.388 11.7656 18.388 10.5585C18.388 9.35153 17.5646 8.37305 16.549 8.37305C15.5333 8.37305 14.71 9.35153 14.71 10.5585C14.71 11.7656 15.5333 12.744 16.549 12.744Z' 			fill='#3E4347' 		/> 		<path 			d='M17.3769 10.0881C17.2337 10.2006 16.9982 10.1451 16.8474 9.96208C16.6967 9.77908 16.6892 9.53383 16.8324 9.42133C16.9749 9.30358 17.2104 9.35907 17.3612 9.54208C17.5127 9.73033 17.5142 9.97108 17.3769 10.0881Z' 			fill='#5A5F63' 		/> 	</svg>";
+		return fontButton;
+	});
+	editor.plugins.get('SpecialCharacters').addItems('Emoji', EmojiJson.symbolIcons, { label: 'Emoji' });
+};
 
 function MentionCustomization(editor) {
 	// The upcast converter will convert view <a class="mention" href="" data-user-id="">
@@ -113,19 +123,19 @@ export default class CkEditor extends React.Component {
 		super(props);
 		let toolbarOptions = props.toolbar ? props.toolbar : defaultToolbar;
 		if (props.noToolbar) {
-			toolbarOptions = []
+			toolbarOptions = [];
 		} else {
 			if (props.uploadImage) {
-				toolbarOptions = [...toolbarOptions, ...ImageUploadToolbar]
+				toolbarOptions = [...toolbarOptions, ...ImageUploadToolbar];
 			}
 			if (props.showEmoticons) {
-				toolbarOptions = [...toolbarOptions, ...EmoticonsToolbar]
+				toolbarOptions = [...toolbarOptions, ...EmoticonsToolbar];
 			}
 		}
 		this.state = {
 			editorValue: props.value,
 			extraConfig: props.extraConfig ? props.extraConfig : {},
-			toolbar: toolbarOptions
+			toolbar: toolbarOptions,
 		};
 	}
 
@@ -166,12 +176,19 @@ export default class CkEditor extends React.Component {
 						}}
 						onReady={(a) => {
 							a?.setData && this.props.value && a.setData(this.props.value);
-						}} 
+						}}
 						data={this.props.value}
 						config={{
 							...this.state.extraConfig,
 							toolbar: this.state.toolbar,
-							removePlugins: ['SpecialCharactersEssentials','SpecialCharactersArrows', 'SpecialCharactersCurrency', 'SpecialCharactersLatin', 'SpecialCharactersMathematical', 'SpecialCharactersText'],
+							removePlugins: [
+								'SpecialCharactersEssentials',
+								'SpecialCharactersArrows',
+								'SpecialCharactersCurrency',
+								'SpecialCharactersLatin',
+								'SpecialCharactersMathematical',
+								'SpecialCharactersText',
+							],
 							extraPlugins: this.props.uploadImage
 								? [MentionCustomization, SpecialCharactersEmoji, MyCustomUploadAdapterPlugin]
 								: [MentionCustomization, SpecialCharactersEmoji],

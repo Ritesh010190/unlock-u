@@ -4,7 +4,6 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/reports/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
-import ProgressChart from '../Charts/ProgressChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { HeaderTooltip } from '../HeaderTooltip';
 import { useSnackbar } from 'notistack';
@@ -67,15 +66,6 @@ const OrgReports: React.FC<any> = (props: any) => {
 								chartHight={'140'}
 								paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
 							/>
-							{/* <ProgressChart
-								progress={orgData?.entity?.teamProgress}
-								memberCount={orgData?.entity?.memberCount}
-								okrCount={orgData?.entity?.okrCount}
-								krCount={orgData?.entity?.krCount}
-								progressColor={'#E3E0AF'}
-								opacity={0.5}
-								t={t}
-							/> */}
 						</Box>
 					</Box>
 					<Box className='report-col col-two-thirds'>

@@ -94,9 +94,13 @@ const Home: React.FC<any> = (props: any) => {
 				const { taskListings, toDoCount } = entity || {};
 				setGlobalTaskData(taskListings || []);
 				setToDoTaskCount(toDoCount || 0);
+			} else {
+				setGlobalTaskData([]);
+				setToDoTaskCount(0);
 			}
 			setGlobalTaskLoading(false);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus]);
 
 	const getCheckinDetails = async () => {
@@ -175,7 +179,7 @@ const Home: React.FC<any> = (props: any) => {
 			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
 			//dispatch(currentDashboardTab(1));
-			if(data && data.recognitionId) {
+			if (data && data.recognitionId) {
 				dispatch(praiseRecognizeId(data.recognitionId));
 			}
 			dispatch(updateRoute(RECOGNIZE));
@@ -215,16 +219,23 @@ const Home: React.FC<any> = (props: any) => {
 
 	const getGlobalTaskList = () => {
 		let data = {
-			taskType: [],
+			isMyTask: true,
 			isCompleted: false,
-			pageIndex: 1,
-			pageSize: 3,
-			sortingText: '',
+			pageSize: Enums.FIVE,
+			pageIndex: Enums.ONE,
 			order: '',
+			sortingText: '',
 			finder: [],
-			dueDateFilter: [0],
-			startDate: startDateValue,
-			endDate: endDateValue,
+			taskFilter: {
+				dueDate: [],
+				taskType: [],
+				priority: [],
+			},
+			startDate: null,
+			endDate: null,
+			taskGroupById: Enums.ZERO,
+			taskGroupByType: Enums.ZERO,
+			moduleId: Enums.FOUR,
 		};
 		setGlobalTaskLoading(true);
 		dispatch(getAllGlobalTask(data, true));
@@ -252,10 +263,10 @@ const Home: React.FC<any> = (props: any) => {
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(postData));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 				getGlobalTaskList();
-				enqueueSnackbar(t('taskUpdate'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				// enqueueSnackbar(t('taskUpdate'), {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
 				dispatch(showLoader(false));
 			} else {
 				const responseAPI = taskCompleteResponse?.data?.messageList || {};
@@ -316,89 +327,118 @@ const Home: React.FC<any> = (props: any) => {
 						</Box> */}
 					</Box>
 				</Box>
-				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
-					<Box className='col-left landing-progress-section white-box'>
-						<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
-					</Box>
-					<Box className='col-right landing-task-section'>
-						<TaskWidget
-							{...props}
-							globalTaskData={globalTaskData}
-							globalTaskLoading={globalTaskLoading}
-							toDoTaskCount={toDoTaskCount}
-							handleCompleteTask={handleCompleteTask}
-						/>
-					</Box>
-				</Box>
+				<Box className='landing-page-col-layout'>
+					<Box className='landing-page-col-left'>
+						<Box className='landing-page-box landing-page-row-1 landing-page-row'>
+							<Box className='landing-progress-section white-box'>
+								<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
+							</Box>
+						</Box>
+						<Box className='landing-page-box landing-page-row'>
+							<Box className='landing-page-middle-left'>
+								{isDataLoaded && (
+									<Box
+										className={`${
+											widgetData?.isActiveCycle
+												? 'landing-page-row landing-page-row-2 activeCycle'
+												: 'landing-page-row landing-page-row-2'
+										}`}
+									>
+										<Box
+											className={`middle-widget-wrap ${
+												widgetData?.isActiveCycle && widgetData?.isSelfRatingPercentage && widgetData?.isDirectReportees
+													? 'no-direct-report'
+													: widgetData?.isActiveCycle &&
+													  !widgetData?.isDirectReportees &&
+													  !widgetData?.isSelfRatingPercentage
+													? 'no-self-report'
+													: widgetData?.isActiveCycle && widgetData?.isExcludedUser
+													? 'no-direct-report'
+													: ''
+											}`}
+										>
+											{checkInData && (
+												<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
+											)}
 
-				<Box className='landing-page-box landing-page-row'>
-					<Box className='landing-page-middle-left col-left'>
-						{isDataLoaded && (
-							<Box
-								className={`${
-									widgetData?.isActiveCycle
-										? 'landing-page-row landing-page-row-2 activeCycle'
-										: 'landing-page-row landing-page-row-2'
-								}`}
-							>
-								<Box
-									className={`middle-widget-wrap ${
-										widgetData?.isActiveCycle && widgetData?.isSelfRatingPercentage && widgetData?.isDirectReportees
-											? 'no-direct-report'
-											: widgetData?.isActiveCycle &&
-											  !widgetData?.isDirectReportees &&
-											  !widgetData?.isSelfRatingPercentage
-											? 'no-self-report'
-											: widgetData?.isActiveCycle && widgetData?.isExcludedUser
-											? 'no-direct-report'
-											: ''
-									}`}
-								>
-									{checkInData && (
-										<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
-									)}
+											<DashboardPillerBox
+												icon={<FeedbackColorIcon />}
+												mainHead={
+													feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')
+												}
+												subHead={''}
+												description={''}
+												feebackData={feebackData}
+												isAssessment={false}
+												type={'feedBackRequest'}
+												bgColor={'white-color'}
+												handleCardClick={handleCardClick}
+											/>
+											<DashboardPillerBox
+												icon={<RequestColorIcon />}
+												mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
+												subHead={''}
+												description={''}
+												feebackData={feebackData}
+												isAssessment={false}
+												type={'requestOneOnOne'}
+												bgColor={'white-color'}
+												handleCardClick={handleCardClick}
+											/>
 
-									<DashboardPillerBox
-										icon={<FeedbackColorIcon />}
-										mainHead={feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')}
-										subHead={''}
-										description={''}
-										feebackData={feebackData}
-										isAssessment={false}
-										type={'feedBackRequest'}
-										bgColor={'white-color'}
-										handleCardClick={handleCardClick}
-									/>
-									<DashboardPillerBox
-										icon={<RequestColorIcon />}
-										mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
-										subHead={''}
-										description={''}
-										feebackData={feebackData}
-										isAssessment={false}
-										type={'requestOneOnOne'}
-										bgColor={'white-color'}
-										handleCardClick={handleCardClick}
-									/>
+											{widgetData?.isActiveCycle && !widgetData?.isExcludedUser ? (
+												<>
+													{widgetData?.isSelfRatingPercentage && (
+														<DashboardPillerBox
+															icon={<FinalAssessmentIcon />}
+															mainHead={
+																!widgetData.isSelfAssessmentDone || !widgetData.isManagerAssessmentDone
+																	? t('performanceAssessment')
+																	: widgetData.isSelfAssessmentDone &&
+																	  widgetData.isManagerAssessmentDone &&
+																	  !widgetData.finalScore
+																	? t('performanceAssessment')
+																	: widgetData.isSelfAssessmentDone &&
+																	  widgetData.isManagerAssessmentDone &&
+																	  widgetData.finalScore > 0
+																	? t('performanceAssessment')
+																	: ''
+															}
+															subHead={''} //widgetData?.performanceCycleName
+															description={''}
+															bgColor={'white-color'}
+															feebackData={feebackData}
+															isAssessment={true}
+															type={'assessment'}
+															widgetData={widgetData}
+															assessmentText={assessmentType(widgetData)}
+															handleCardClick={handleCardClick}
+														/>
+													)}
 
-									{widgetData?.isActiveCycle && !widgetData?.isExcludedUser ? (
-										<>
-											{widgetData?.isSelfRatingPercentage && (
+													{widgetData?.isDirectReportees && (
+														<DashboardPillerBox
+															icon={<DirectReportColorIcon />}
+															mainHead={t('directReportPending')}
+															subHead={''} //t('performanceAssessment')
+															description={''}
+															bgColor={'white-color'}
+															feebackData={feebackData}
+															isAssessment={true}
+															type={'assessment'}
+															widgetData={widgetData}
+															isDirectReports={true}
+															handleCardClick={handleCardClick}
+														/>
+													)}
+												</>
+											) : !widgetData?.isActiveCycle &&
+											  !widgetData?.isExcludedUser &&
+											  widgetData?.performanceCycleName &&
+											  widgetData?.isSelfRatingPercentage ? (
 												<DashboardPillerBox
 													icon={<FinalAssessmentIcon />}
-													mainHead={
-														!widgetData.isSelfAssessmentDone || !widgetData.isManagerAssessmentDone
-															? t('performanceAssessment')
-															: widgetData.isSelfAssessmentDone &&
-															  widgetData.isManagerAssessmentDone &&
-															  !widgetData.finalScore
-															? t('performanceAssessment')
-															: widgetData.isSelfAssessmentDone &&
-															  widgetData.isManagerAssessmentDone &&
-															  widgetData.finalScore > 0
-															? t('performanceAssessment')
-															: ''
-													}
+													mainHead={t('performanceAssessment') || ''}
 													subHead={''} //widgetData?.performanceCycleName
 													description={''}
 													bgColor={'white-color'}
@@ -406,96 +446,72 @@ const Home: React.FC<any> = (props: any) => {
 													isAssessment={true}
 													type={'assessment'}
 													widgetData={widgetData}
-													assessmentText={assessmentType(widgetData)}
+													assessmentText={widgetData?.finalScore || 0}
 													handleCardClick={handleCardClick}
-												/>
-											)}
-
-											{widgetData?.isDirectReportees && (
-												<DashboardPillerBox
-													icon={<DirectReportColorIcon />}
-													mainHead={t('directReportPending')}
-													subHead={''} //t('performanceAssessment')
-													description={''}
-													bgColor={'white-color'}
-													feebackData={feebackData}
-													isAssessment={true}
-													type={'assessment'}
-													widgetData={widgetData}
 													isDirectReports={true}
-													handleCardClick={handleCardClick}
+													assessmentFinalRatingText={widgetData?.finalRating || '--'}
 												/>
-											)}
-										</>
-									) : !widgetData?.isActiveCycle &&
-									  !widgetData?.isExcludedUser &&
-									  widgetData?.performanceCycleName &&
-									  widgetData?.isSelfRatingPercentage ? (
-										<DashboardPillerBox
-											icon={<FinalAssessmentIcon />}
-											mainHead={t('performanceAssessment') || ''}
-											subHead={''} //widgetData?.performanceCycleName
-											description={''}
-											bgColor={'white-color'}
-											feebackData={feebackData}
-											isAssessment={true}
-											type={'assessment'}
-											widgetData={widgetData}
-											assessmentText={widgetData?.finalScore || 0}
-											handleCardClick={handleCardClick}
-											isDirectReports={true}
-											assessmentFinalRatingText={widgetData?.finalRating || '--'}
-										/>
-									) : (
-										<>
-											<DashboardPillerBox
-												mainHead={t('finalAssessmentHead')}
-												description={''}
-												bgColor={'white-color box-two-col'}
-												tileImg={AssessmentImg}
-												type={'assessment'}
-												handleCardClick={handleCardClick}
-											/>
+											) : (
+												<>
+													<DashboardPillerBox
+														mainHead={t('finalAssessmentHead')}
+														description={''}
+														bgColor={'white-color box-two-col'}
+														tileImg={AssessmentImg}
+														type={'assessment'}
+														handleCardClick={handleCardClick}
+													/>
 
-											{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
-												<DashboardPillerBox
-													icon={<DirectReportColorIcon />}
-													mainHead={t('directReportPending')}
-													subHead={''} //t('performanceAssessment')
-													description={''}
-													bgColor={'white-color'}
-													feebackData={feebackData}
-													isAssessment={true}
-													type={'assessment'}
-													widgetData={widgetData}
-													isDirectReports={true}
-													handleCardClick={handleCardClick}
-												/>
+													{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
+														<DashboardPillerBox
+															icon={<DirectReportColorIcon />}
+															mainHead={t('directReportPending')}
+															subHead={''} //t('performanceAssessment')
+															description={''}
+															bgColor={'white-color'}
+															feebackData={feebackData}
+															isAssessment={true}
+															type={'assessment'}
+															widgetData={widgetData}
+															isDirectReports={true}
+															handleCardClick={handleCardClick}
+														/>
+													)}
+												</>
 											)}
-										</>
-									)}
+										</Box>
+									</Box>
+								)}
+
+								<Box
+									className='landing-col-row landing-page-row-3'
+									style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
+								>
+									<Box className='col-left recommended-courses white-box'>
+										<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
+									</Box>
+									<Box className='col-right to-do-courses white-box'>
+										<Typography variant='h6'>{t('toDoCourses')}</Typography>
+										<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
+									</Box>
 								</Box>
-							</Box>
-						)}
-
-						<Box
-							className='landing-col-row landing-page-row-3'
-							style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
-						>
-							<Box className='col-left recommended-courses white-box'>
-								<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
-							</Box>
-							<Box className='col-right to-do-courses white-box'>
-								<Typography variant='h6'>{t('toDoCourses')}</Typography>
-								<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
+								{(!coursesDataLoaded || !trendingCoursesLoaded) && (
+									<Box className='loading-center-type1'>{t('loading')}</Box>
+								)}
 							</Box>
 						</Box>
-						{(!coursesDataLoaded || !trendingCoursesLoaded) && (
-							<Box className='loading-center-type1'>{t('loading')}</Box>
-						)}
 					</Box>
-					<Box className='landing-page-middle-right col-right'>
-						<PraiseWallWidget handleCardClick={handleCardClick}/>
+					<Box className='landing-page-col-right'>
+						<Box className='landing-task-section'>
+							<TaskWidget
+								{...props}
+								globalTaskData={globalTaskData}
+								globalTaskLoading={globalTaskLoading}
+								toDoTaskCount={toDoTaskCount}
+								handleCompleteTask={handleCompleteTask}
+							/>
+						</Box>
+						<PraiseWallWidget handleCardClick={handleCardClick} />
 					</Box>
 				</Box>
 			</Box>

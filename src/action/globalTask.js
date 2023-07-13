@@ -6,6 +6,8 @@ import {
 	GLOBAL_TASK_SOURCE_PENDING,
 	GLOBAL_TASK_SOURCE_SUCCESS,
 	GLOBAL_TASK_SOURCE_FAILED,
+	GLOBAL_TASK_NOTIFICATION_REDIRECTION,
+	GLOBAL_TASK_CREATE_LINK_UN_SAVE_CHECK,
 } from './actionTypes';
 import {
 	getAllGlobalTaskAPI,
@@ -14,6 +16,7 @@ import {
 	createGlobalTaskAPI,
 	updateGlobalTaskAPI,
 	deleteGlobalTaskAPI,
+	getRecentAssigneeAPI,
 } from '../services/GlobalTaskService';
 
 // Get global task
@@ -54,7 +57,11 @@ export const getAllGlobalTask = (data, isDashboardTask) => {
 			});
 	};
 };
-
+export const getAllGlobalTaskDirect = (data) => {
+	return () => {
+		return getAllGlobalTaskAPI(data);
+	};
+};
 // Get global task source
 
 const fetchGlobalTaskSourcePending = () => ({
@@ -113,3 +120,22 @@ export const deleteGlobalTask = (data) => {
 		return deleteGlobalTaskAPI(data);
 	};
 };
+
+/**
+ * New Global Task Action Start Here
+ */
+export const getRecentAssignee = (payload) => {
+	return () => {
+		return getRecentAssigneeAPI(payload);
+	};
+};
+
+export const globalTaskNotificationRedirection = (payload) => ({
+	type: GLOBAL_TASK_NOTIFICATION_REDIRECTION,
+	payload,
+});
+
+export const globalTaskCreateLinkUnSaveCheck = (payload) => ({
+	type: GLOBAL_TASK_CREATE_LINK_UN_SAVE_CHECK,
+	payload,
+});

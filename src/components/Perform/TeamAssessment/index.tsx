@@ -31,7 +31,6 @@ import {
 	performanceAssessmentQuickStatusReport,
 	showLoader,
 } from '../../../action/common';
-import { Item } from '@syncfusion/ej2-react-navigations';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';

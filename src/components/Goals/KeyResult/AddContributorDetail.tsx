@@ -95,8 +95,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: null;
 			selectedCurrencyDetail = selectedCurrency;
 		}
-		const updatedStartValue = metricId === Enums.ONE ? 0 : isGroupTarget ? startValue : 0;
-		const updatedTargetValue = metricId === Enums.ONE ? 0 : isGroupTarget ? targetValue : 0;
+		const updatedStartValue = isGroupTarget ? startValue : 0;
+		const updatedTargetValue = isGroupTarget ? targetValue : 0;
 
 		if (type === 3) {
 			setKRContributorDetail({
@@ -220,11 +220,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 	const isStartTargetDisable = () => {
 		const { metricId, isGroupTarget } = keyAttribute;
-		if (metricId === Enums.ONE) {
-			return false;
-		} else if (isGroupTarget) {
+		if (isGroupTarget) {
 			return true;
 		}
+		return false;
 	};
 
 	const getDateDifference = (date: any, keyName: string) => {

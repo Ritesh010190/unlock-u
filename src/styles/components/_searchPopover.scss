@@ -1,5 +1,7 @@
 .user-quick-search-popover {
-	.MuiPopover-paper {
+	z-index: 9999;
+	.MuiPopover-paper,
+	.MuiPaper-root {
 		width: 360px;
 		min-height: 88px;
 		max-height: unset;
@@ -49,7 +51,7 @@
 		box-shadow: none;
 		border-top: 1.4px solid $color-hover;
 		margin-top: 1.5em;
-		@include custom-scrollbar-small-width;
+		@include custom-scrollbar;
 		border-radius: 0px;
 		&:before {
 			position: absolute;

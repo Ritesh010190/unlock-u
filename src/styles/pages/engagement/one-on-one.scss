@@ -288,7 +288,14 @@
 /**launch template css start here**/
 .launch-template {
 	.launch-template-row {
-		margin-bottom: 30px;
+		margin-bottom: 40px;
+		.btn-toggle {
+			@include flex;
+			@include transition(0.15s);
+			svg {
+				@include transition(0.15s);
+			}
+		}
 		&.first-row {
 			margin-bottom: 20px;
 		}
@@ -316,94 +323,81 @@
 		.user-head {
 			@include flex;
 			@include align-items(flex-start);
-			.user-col {
-				width: 50%;
-				padding: 0px 20px 10px;
-				&.other-col {
-					.no-cal-icon {
-						button {
-							.MuiButton-label {
-								color: rgba($color-primary1, 0.5) !important;
-								.icon {
-									opacity: 0;
-								}
-							}
-						}
-					}
-				}
-			}
+			// .user-col {
+			// 	width: 50%;
+			// 	padding: 0px 20px 10px;
+			// 	&.other-col {
+			// 		.no-cal-icon {
+			// 			button {
+			// 				.MuiButton-label {
+			// 					color: rgba($color-primary1, 0.5) !important;
+			// 					.icon {
+			// 						opacity: 0;
+			// 					}
+			// 				}
+			// 			}
+			// 		}
+			// 	}
+			// }
 			.owner-chip {
-				background: rgba($color-white, 0.5);
+				background: $color-bg-tag;
 				@include border-radius(100px);
-				color: $color-secondary1 !important;
+				color: $color-primary2 !important;
 				text-transform: uppercase;
-				margin: 0 10px 0 5px;
-			}
-			.MuiTypography-h6 {
-				margin-left: 10px;
+				margin: 0 0px 0 5px;
 			}
 		}
 		.user-content {
-			@include flex;
-			//	@include align-items(flex-start);
-			padding: 0px;
-			height: 100%;
-			.user-col {
-				width: 50%;
-				padding: 20px;
-				border-right: 1.4px solid $color-secondary2;
-				&:last-child {
-					border: 0px;
-				}
-			}
 			.user-content-row {
 				background: $color-bg-form;
-				padding: 20px 15px;
+				padding: 24px 30px;
 				margin-bottom: 20px;
 				@include border-radius(6px);
+				border: 1.4px solid $color-border-tile;
 				h4 {
 					margin-bottom: 15px;
 				}
 				&:last-child {
 					margin-bottom: 0px;
 				}
-				&.task-row-scroll {
-					padding-left: 0px;
-					padding-right: 0px;
-					> h4,
-					.task-head-row,
-					.count-head {
-						padding-left: 15px;
-						padding-right: 15px;
-					}
-					.task-list-wrap {
-						padding-left: 15px;
-						padding-right: 15px;
-						&.scroll-active {
-							overflow-y: auto;
-							overflow-y: overlay;
-							@include custom-scrollbar;
-						}
-					}
-				}
-				&.collapsed-private-notes {
+				// &.task-row-scroll {
+				// 	padding-left: 0px;
+				// 	padding-right: 0px;
+				// 	> h4,
+				// 	.task-head-row,
+				// 	.count-head {
+				// 		padding-left: 15px;
+				// 		padding-right: 15px;
+				// 	}
+				// 	.task-list-wrap {
+				// 		padding-left: 15px;
+				// 		padding-right: 15px;
+				// 		&.scroll-active {
+				// 			overflow-y: auto;
+				// 			overflow-y: overlay;
+				// 			@include custom-scrollbar;
+				// 		}
+				// 	}
+				// }
+				.collapsed-private-notes {
 					background: none;
-					padding: 10px 15px 20px;
-				}
-				&.open-private-notes {
-					padding: 10px 15px 20px;
+					padding: 15px 0 0;
+					width: 100%;
+					.btn-toggle {
+						@include flex;
+					}
 				}
 			}
-			.contributor-notes {
-				background: $color-white;
-				padding: 20px;
-				border: 1.4px solid rgba($color-input-field, 0.5);
-				@include border-radius(6px);
-				opacity: 0.7 !important;
-				max-height: 400px;
-				overflow: auto;
-				@include custom-scrollbar;
-			}
+			// .contributor-notes {
+			// 	background: $color-white;
+			// 	padding: 20px;
+			// 	border: 1.4px solid rgba($color-input-field, 0.5);
+			// 	@include border-radius(6px);
+			// 	opacity: 0.7 !important;
+			// 	max-height: 400px;
+			// 	overflow: auto;
+			// 	@include custom-scrollbar;
+			// }
 		}
 		.toggle-wrap-field {
 			.ck-editor-box {
@@ -467,11 +461,13 @@
 	background: $color-white;
 	position: fixed;
 	bottom: 0px;
-	width: calc(100% - 65px);
-	left: 65px;
-	padding: 10px 25px;
+	width: calc(100% - 105px);
+	left: 85px;
+	padding: 10px 16px;
 	z-index: 99;
-	@include box-shadow(0px 4px 18px rgba($color-primary2, 0.25));
+	border-top: 1.4px solid $color-border-tile;
+	@include border-radius(6px 6px 0px 0px);
+	@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
 }
 
 /**team list right panel css start here**/
@@ -601,459 +597,459 @@
 }
 
 /**Request 1-on-1 css start here**/
-.one-on-one-task {
-	.one-on-one-task-row {
-		@include flex;
-		@include flex-direction(column);
-		//@include align-items(center);
-		//margin-top: 13px;
-		margin-top: 4px;
-		.set-timeline-area {
-			margin-top: 10px;
-			margin-left: 30px;
-			.timeline-field {
-				.calendar-btn {
-					button {
-						.MuiButton-label {
-							@include justify-content(flex-start);
-						}
-						&.Mui-disabled {
-							.MuiButton-label {
-								color: rgba($color-primary1, 0.7);
-								.icon {
-									svg {
-										path {
-											fill: rgba($color-primary1, 0.7);
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			&.no-cal-icon {
-				button {
-					&.Mui-disabled {
-						.MuiButton-label {
-							color: rgba($color-primary1, 1) !important;
-							.icon {
-								opacity: 0;
-							}
-						}
-					}
-				}
-			}
-		}
-		&.task-head-row {
-			.ans-box {
-				width: 100%;
-				//flex: initial;
-				.set-timeline-area {
-					position: absolute;
-					right: 0px;
-					top: 9px;
-					margin: 0px;
-					.error-field {
-						min-width: 173px;
-						left: -45px;
-						bottom: -42px;
-					}
-					.calender-date {
-						&.calender-date-error {
-							.calendar-btn {
-								button {
-									.MuiButton-label {
-										color: $color-text-info;
-										svg {
-											path {
-												fill: $color-text-info;
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		.assigned-by-box {
-			padding-left: 37px;
-			p {
-				color: rgba($color-primary2, 0.5);
-			}
-		}
-	}
-	.ans-box {
-		position: relative;
-		flex: 1 1;
-		.MuiFormControl-root {
-			min-width: 100%;
-		}
-		.inactive {
-			textarea {
-				background: $color-hover !important;
-			}
-		}
-		.MuiInputBase-root {
-			padding: 0;
-			//border: 1.4px solid transparent;
-			@include border-radius(6px);
-			@include transition(0.25s);
-			&:before,
-			&:after {
-				display: none;
-			}
-			.MuiInputBase-input {
-				@include transition(0.25s);
-				height: auto;
-				padding: 7px 12px;
-				font-size: $font-size-h5;
-				line-height: 1.25;
-				//border: 1.4px solid rgba($color-input-field, 0.5);
-				@include border-radius(6px);
-				//background: $color-white;
-			}
-			&.Mui-focused {
-				textarea {
-					@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
-				}
-			}
-		}
-		.MuiTypography-body2 {
-			font-size: $font-size-h5;
-			line-height: 19px;
-			color: $color-primary2;
-			font-weight: $font-weight-regular;
-		}
-		.accomplish-answer {
-			.MuiInputBase-root {
-				position: relative;
-				background-color: transparent;
-				padding-right: 104px;
-				@include align-items(flex-start);
-				.MuiInputBase-input {
-					box-sizing: border-box;
-					background-color: transparent;
-					padding-left: 8px;
-				}
-				&.Mui-focused {
-					.MuiInputBase-input {
-						box-shadow: none;
-					}
-				}
-				.MuiInputAdornment-root {
-					margin-right: 0;
-					margin-left: 8px;
-					margin-top: 16px;
-					svg {
-						width: 10px;
-						height: 10px;
-						path {
-							fill: $color-primary1;
-						}
-					}
-					.MuiTypography-body1 {
-						font-size: $font-size-h5;
-						color: rgba($color-primary2, 0.5);
-					}
-				}
-			}
-			.MuiInputBase-root {
-				&.Mui-disabled {
-					opacity: 1;
-				}
-			}
-			.MuiInputBase-input {
-				&.Mui-disabled {
-					color: rgba($color-primary2, 0.6);
-					opacity: 1;
-				}
-			}
-			&.accomplish-ans-edit {
-				.MuiInputBase-root {
-					border: 1.4px solid $color-primary1 !important;
-					@include border-radius(6px 6px 0 6px);
-				}
-			}
-		}
+// .one-on-one-task {
+// 	.one-on-one-task-row {
+// 		@include flex;
+// 		@include flex-direction(column);
+// 		//@include align-items(center);
+// 		//margin-top: 13px;
+// 		margin-top: 4px;
+// 		.set-timeline-area {
+// 			margin-top: 10px;
+// 			margin-left: 30px;
+// 			.timeline-field {
+// 				.calendar-btn {
+// 					button {
+// 						.MuiButton-label {
+// 							@include justify-content(flex-start);
+// 						}
+// 						&.Mui-disabled {
+// 							.MuiButton-label {
+// 								color: rgba($color-primary1, 0.7);
+// 								.icon {
+// 									svg {
+// 										path {
+// 											fill: rgba($color-primary1, 0.7);
+// 										}
+// 									}
+// 								}
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 			&.no-cal-icon {
+// 				button {
+// 					&.Mui-disabled {
+// 						.MuiButton-label {
+// 							color: rgba($color-primary1, 1) !important;
+// 							.icon {
+// 								opacity: 0;
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 		&.task-head-row {
+// 			.ans-box {
+// 				width: 100%;
+// 				//flex: initial;
+// 				.set-timeline-area {
+// 					position: absolute;
+// 					right: 0px;
+// 					top: 9px;
+// 					margin: 0px;
+// 					.error-field {
+// 						min-width: 173px;
+// 						left: -45px;
+// 						bottom: -42px;
+// 					}
+// 					.calender-date {
+// 						&.calender-date-error {
+// 							.calendar-btn {
+// 								button {
+// 									.MuiButton-label {
+// 										color: $color-text-info;
+// 										svg {
+// 											path {
+// 												fill: $color-text-info;
+// 											}
+// 										}
+// 									}
+// 								}
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 		.assigned-by-box {
+// 			padding-left: 37px;
+// 			p {
+// 				color: rgba($color-primary2, 0.5);
+// 			}
+// 		}
+// 	}
+// 	.ans-box {
+// 		position: relative;
+// 		flex: 1 1;
+// 		.MuiFormControl-root {
+// 			min-width: 100%;
+// 		}
+// 		.inactive {
+// 			textarea {
+// 				background: $color-hover !important;
+// 			}
+// 		}
+// 		.MuiInputBase-root {
+// 			padding: 0;
+// 			//border: 1.4px solid transparent;
+// 			@include border-radius(6px);
+// 			@include transition(0.25s);
+// 			&:before,
+// 			&:after {
+// 				display: none;
+// 			}
+// 			.MuiInputBase-input {
+// 				@include transition(0.25s);
+// 				height: auto;
+// 				padding: 7px 12px;
+// 				font-size: $font-size-h5;
+// 				line-height: 1.25;
+// 				//border: 1.4px solid rgba($color-input-field, 0.5);
+// 				@include border-radius(6px);
+// 				//background: $color-white;
+// 			}
+// 			&.Mui-focused {
+// 				textarea {
+// 					@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+// 				}
+// 			}
+// 		}
+// 		.MuiTypography-body2 {
+// 			font-size: $font-size-h5;
+// 			line-height: 19px;
+// 			color: $color-primary2;
+// 			font-weight: $font-weight-regular;
+// 		}
+// 		.accomplish-answer {
+// 			.MuiInputBase-root {
+// 				position: relative;
+// 				background-color: transparent;
+// 				padding-right: 104px;
+// 				@include align-items(flex-start);
+// 				.MuiInputBase-input {
+// 					box-sizing: border-box;
+// 					background-color: transparent;
+// 					padding-left: 8px;
+// 				}
+// 				&.Mui-focused {
+// 					.MuiInputBase-input {
+// 						box-shadow: none;
+// 					}
+// 				}
+// 				.MuiInputAdornment-root {
+// 					margin-right: 0;
+// 					margin-left: 8px;
+// 					margin-top: 16px;
+// 					svg {
+// 						width: 10px;
+// 						height: 10px;
+// 						path {
+// 							fill: $color-primary1;
+// 						}
+// 					}
+// 					.MuiTypography-body1 {
+// 						font-size: $font-size-h5;
+// 						color: rgba($color-primary2, 0.5);
+// 					}
+// 				}
+// 			}
+// 			.MuiInputBase-root {
+// 				&.Mui-disabled {
+// 					opacity: 1;
+// 				}
+// 			}
+// 			.MuiInputBase-input {
+// 				&.Mui-disabled {
+// 					color: rgba($color-primary2, 0.6);
+// 					opacity: 1;
+// 				}
+// 			}
+// 			&.accomplish-ans-edit {
+// 				.MuiInputBase-root {
+// 					border: 1.4px solid $color-primary1 !important;
+// 					@include border-radius(6px 6px 0 6px);
+// 				}
+// 			}
+// 		}
 
-		.accomplish-task-actions {
-			position: absolute;
-			right: 0;
-			top: 100%;
-			z-index: 1;
-			@include flex;
-			@include align-items(flex-start);
-			background: $color-bg-form;
-			button {
-				padding: 4px 5px;
-				&:hover {
-					background-color: transparent;
-				}
-				&.acc-task-save-btn {
-					@include border-radius(0 0 6px 6px);
-					background-color: $color-primary1;
-					svg {
-						width: 14px;
-						height: 14px;
-						path {
-							fill: $color-white;
-						}
-					}
-				}
-				&.acc-task-cancel-btn {
-					//background: $color-bg-form;
-					margin-right: 3px;
-					svg {
-						width: 12px;
-						height: 14px;
-						path {
-							fill: $color-primary1;
-							stroke: $color-primary1;
-						}
-					}
-				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
-			}
-		}
-	}
+// 		.accomplish-task-actions {
+// 			position: absolute;
+// 			right: 0;
+// 			top: 100%;
+// 			z-index: 1;
+// 			@include flex;
+// 			@include align-items(flex-start);
+// 			background: $color-bg-form;
+// 			button {
+// 				padding: 4px 5px;
+// 				&:hover {
+// 					background-color: transparent;
+// 				}
+// 				&.acc-task-save-btn {
+// 					@include border-radius(0 0 6px 6px);
+// 					background-color: $color-primary1;
+// 					svg {
+// 						width: 14px;
+// 						height: 14px;
+// 						path {
+// 							fill: $color-white;
+// 						}
+// 					}
+// 				}
+// 				&.acc-task-cancel-btn {
+// 					//background: $color-bg-form;
+// 					margin-right: 3px;
+// 					svg {
+// 						width: 12px;
+// 						height: 14px;
+// 						path {
+// 							fill: $color-primary1;
+// 							stroke: $color-primary1;
+// 						}
+// 					}
+// 				}
+// 				.MuiTouchRipple-root {
+// 					display: none;
+// 				}
+// 			}
+// 		}
+// 	}
 
-	.count-head {
-		.count-head-text {
-			padding: 15px 0 8px;
-		}
-		.count-head-no-task {
-			padding: 18px 0 0;
-			@include flex;
-			@include justify-content(center);
-			@include align-items(center);
-			.no-task-img {
-				margin-right: 15px;
-			}
-			.no-task-content {
-				h6 {
-					&:first-child {
-						color: $color-primary2;
-					}
-				}
-			}
-		}
-	}
-	.accomplish-task {
-		.ans-box {
-			.accomplish-ans-box {
-				@include flex;
-				@include align-items(center);
-				&:hover {
-					.MuiInputBase-root {
-						border: 1.4px solid rgba($color-input-field, 0.5);
-						&.Mui-focused {
-							border: 1.4px solid $color-primary1;
-						}
-					}
-					.delete-btn {
-						opacity: 1;
-					}
-				}
-				&.not-editable {
-					&:hover {
-						.MuiInputBase-root {
-							border: 1.4px solid transparent;
-						}
-					}
-					.set-timeline-area {
-						.timeline-field {
-							.calendar-btn {
-								button {
-									.MuiButton-label {
-										color: rgba($color-primary1, 0.7) !important;
-									}
-								}
-							}
-						}
-					}
-					.MuiInputBase-root {
-						opacity: 1 !important;
-					}
-					.MuiInputBase-input {
-						color: rgba($color-primary2, 0.6) !important;
-						opacity: 1 !important;
-					}
-				}
-				.MuiInputBase-root {
-					border: 1.4px solid transparent;
-					padding-right: 104px;
-					.MuiInputBase-input {
-						padding-left: 35px;
-					}
-					&.Mui-focused {
-						border: 1.4px solid $color-primary1;
-					}
-				}
-				.MuiCheckbox-root {
-					position: absolute;
-					left: 0;
-					top: 0;
-					z-index: 1;
-					&:hover {
-						background-color: transparent !important;
-					}
-					.MuiTouchRipple-root {
-						display: none;
-					}
-				}
-				.accomplish-task-box {
-					position: relative;
-					flex: 1;
-					&.completed-task {
-						//text-decoration: line-through;
-						.MuiInputBase-root {
-							opacity: 1;
-						}
-						.MuiInputBase-input {
-							color: rgba($color-primary2, 1);
-							opacity: 1;
-						}
-					}
-				}
+// 	.count-head {
+// 		.count-head-text {
+// 			padding: 15px 0 8px;
+// 		}
+// 		.count-head-no-task {
+// 			padding: 18px 0 0;
+// 			@include flex;
+// 			@include justify-content(center);
+// 			@include align-items(center);
+// 			.no-task-img {
+// 				margin-right: 15px;
+// 			}
+// 			.no-task-content {
+// 				h6 {
+// 					&:first-child {
+// 						color: $color-primary2;
+// 					}
+// 				}
+// 			}
+// 		}
+// 	}
+// 	.accomplish-task {
+// 		.ans-box {
+// 			.accomplish-ans-box {
+// 				@include flex;
+// 				@include align-items(center);
+// 				&:hover {
+// 					.MuiInputBase-root {
+// 						border: 1.4px solid rgba($color-input-field, 0.5);
+// 						&.Mui-focused {
+// 							border: 1.4px solid $color-primary1;
+// 						}
+// 					}
+// 					.delete-btn {
+// 						opacity: 1;
+// 					}
+// 				}
+// 				&.not-editable {
+// 					&:hover {
+// 						.MuiInputBase-root {
+// 							border: 1.4px solid transparent;
+// 						}
+// 					}
+// 					.set-timeline-area {
+// 						.timeline-field {
+// 							.calendar-btn {
+// 								button {
+// 									.MuiButton-label {
+// 										color: rgba($color-primary1, 0.7) !important;
+// 									}
+// 								}
+// 							}
+// 						}
+// 					}
+// 					.MuiInputBase-root {
+// 						opacity: 1 !important;
+// 					}
+// 					.MuiInputBase-input {
+// 						color: rgba($color-primary2, 0.6) !important;
+// 						opacity: 1 !important;
+// 					}
+// 				}
+// 				.MuiInputBase-root {
+// 					border: 1.4px solid transparent;
+// 					padding-right: 104px;
+// 					.MuiInputBase-input {
+// 						padding-left: 35px;
+// 					}
+// 					&.Mui-focused {
+// 						border: 1.4px solid $color-primary1;
+// 					}
+// 				}
+// 				.MuiCheckbox-root {
+// 					position: absolute;
+// 					left: 0;
+// 					top: 0;
+// 					z-index: 1;
+// 					&:hover {
+// 						background-color: transparent !important;
+// 					}
+// 					.MuiTouchRipple-root {
+// 						display: none;
+// 					}
+// 				}
+// 				.accomplish-task-box {
+// 					position: relative;
+// 					flex: 1;
+// 					&.completed-task {
+// 						//text-decoration: line-through;
+// 						.MuiInputBase-root {
+// 							opacity: 1;
+// 						}
+// 						.MuiInputBase-input {
+// 							color: rgba($color-primary2, 1);
+// 							opacity: 1;
+// 						}
+// 					}
+// 				}
 
-				.delete-btn {
-					position: absolute;
-					left: 100%;
-					top: 5px;
-					@include transition(0.25s);
-					opacity: 0;
-					padding: 5px;
-					svg {
-						path {
-							fill: $color-primary1;
-						}
-					}
-					&:hover {
-						background-color: transparent;
-					}
-					.MuiTouchRipple-root {
-						display: none;
-					}
-				}
-				.set-timeline-area {
-					position: absolute;
-					right: 0px;
-					top: 9px;
-					margin: 0px;
-				}
-			}
-		}
-		&.edit-mode {
-			.accomplish-task-box {
-				&.completed-task {
-					//text-decoration: line-through;
-					.MuiInputBase-root.Mui-disabled {
-						opacity: 1;
-					}
-					.MuiInputBase-input.Mui-disabled {
-						color: rgba($color-primary2, 0.6);
-						opacity: 1;
-					}
-				}
-			}
-			.set-timeline-area {
-				.timeline-field {
-					.calendar-btn {
-						button {
-							&.Mui-disabled {
-								.MuiButton-label {
-									color: rgba($color-primary1, 0.7) !important;
-									.icon {
-										svg {
-											path {
-												fill: rgba($color-primary1, 0.7);
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+// 				.delete-btn {
+// 					position: absolute;
+// 					left: 100%;
+// 					top: 5px;
+// 					@include transition(0.25s);
+// 					opacity: 0;
+// 					padding: 5px;
+// 					svg {
+// 						path {
+// 							fill: $color-primary1;
+// 						}
+// 					}
+// 					&:hover {
+// 						background-color: transparent;
+// 					}
+// 					.MuiTouchRipple-root {
+// 						display: none;
+// 					}
+// 				}
+// 				.set-timeline-area {
+// 					position: absolute;
+// 					right: 0px;
+// 					top: 9px;
+// 					margin: 0px;
+// 				}
+// 			}
+// 		}
+// 		&.edit-mode {
+// 			.accomplish-task-box {
+// 				&.completed-task {
+// 					//text-decoration: line-through;
+// 					.MuiInputBase-root.Mui-disabled {
+// 						opacity: 1;
+// 					}
+// 					.MuiInputBase-input.Mui-disabled {
+// 						color: rgba($color-primary2, 0.6);
+// 						opacity: 1;
+// 					}
+// 				}
+// 			}
+// 			.set-timeline-area {
+// 				.timeline-field {
+// 					.calendar-btn {
+// 						button {
+// 							&.Mui-disabled {
+// 								.MuiButton-label {
+// 									color: rgba($color-primary1, 0.7) !important;
+// 									.icon {
+// 										svg {
+// 											path {
+// 												fill: rgba($color-primary1, 0.7);
+// 											}
+// 										}
+// 									}
+// 								}
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 	}
 
-	/**task-list-self assigned user css start here**/
-	.task-list-self,
-	&.task-left-col {
-		.one-on-one-task-row,
-		&.assigned-user-task {
-			width: 89%;
-			.assigned-user-box {
-				position: absolute;
-				right: -34px;
-				top: 6px;
-				cursor: pointer;
-				.user-avatar {
-					position: relative;
-					.MuiAvatar-root {
-						width: 24px;
-						height: 24px;
-						font-size: 10px;
-					}
-					.hover-action {
-						background: rgba($color-primary2, 0.5);
-						width: 24px;
-						height: 24px;
-						@include border-radius(50%);
-						@include flex;
-						@include align-items(center);
-						@include justify-content(center);
-						position: absolute;
-						top: 0px;
-						left: 0px;
-						svg {
-							width: 10px;
-							height: 10px;
-							path {
-								fill: $color-white;
-								stroke: $color-white;
-							}
-						}
-					}
-					&.assigned-user {
-						.hover-action {
-							opacity: 0;
-						}
-						&:hover {
-							.hover-action {
-								opacity: 1;
-							}
-						}
-					}
-				}
-				&.disabled {
-					.user-avatar {
-						cursor: default;
-					}
-				}
-			}
+// 	/**task-list-self assigned user css start here**/
+// 	.task-list-self,
+// 	&.task-left-col {
+// 		.one-on-one-task-row,
+// 		&.assigned-user-task {
+// 			width: 89%;
+// 			.assigned-user-box {
+// 				position: absolute;
+// 				right: -34px;
+// 				top: 6px;
+// 				cursor: pointer;
+// 				.user-avatar {
+// 					position: relative;
+// 					.MuiAvatar-root {
+// 						width: 24px;
+// 						height: 24px;
+// 						font-size: 10px;
+// 					}
+// 					.hover-action {
+// 						background: rgba($color-primary2, 0.5);
+// 						width: 24px;
+// 						height: 24px;
+// 						@include border-radius(50%);
+// 						@include flex;
+// 						@include align-items(center);
+// 						@include justify-content(center);
+// 						position: absolute;
+// 						top: 0px;
+// 						left: 0px;
+// 						svg {
+// 							width: 10px;
+// 							height: 10px;
+// 							path {
+// 								fill: $color-white;
+// 								stroke: $color-white;
+// 							}
+// 						}
+// 					}
+// 					&.assigned-user {
+// 						.hover-action {
+// 							opacity: 0;
+// 						}
+// 						&:hover {
+// 							.hover-action {
+// 								opacity: 1;
+// 							}
+// 						}
+// 					}
+// 				}
+// 				&.disabled {
+// 					.user-avatar {
+// 						cursor: default;
+// 					}
+// 				}
+// 			}
 
-			.ans-box {
-				.accomplish-ans-box {
-					.delete-btn {
-						left: auto;
-						right: -65px;
-					}
-				}
-			}
-		}
-		&.assigned-user-task {
-			width: 89.5%;
-		}
-	}
-}
+// 			.ans-box {
+// 				.accomplish-ans-box {
+// 					.delete-btn {
+// 						left: auto;
+// 						right: -65px;
+// 					}
+// 				}
+// 			}
+// 		}
+// 		&.assigned-user-task {
+// 			width: 89.5%;
+// 		}
+// 	}
+// }
 .launch-agenda-content {
 	background: $color-white;
 	padding: 8px 1em;
@@ -1230,28 +1226,42 @@
 						margin: 0 10px 0 5px;
 					}
 				}
-				.participants-private-head {
+				.participants-private-notes-wrap {
+					background: $color-okr-highlighter;
+					padding: 20px;
+					margin-top: 30px;
+					@include border-radius(6px);
+				}
+				.user-notes-head {
 					@include flex;
 					@include justify-content(space-between);
-					padding: 30px 0 10px;
+					padding: 0px 0 12px;
 				}
-				.participants-user-notes,
-				.participants-private-notes {
-					max-height: 107px;
-					overflow: auto;
-					@include custom-scrollbar;
+				.participants-user-notes {
+					.user-notes-head {
+						.MuiTypography-h6 {
+							text-transform: uppercase;
+						}
+					}
 				}
 				.participants-task-section {
 					padding-top: 30px;
+					.participants-task-list {
+						margin-left: -10px;
+					}
 					.task-count-head {
 						padding-bottom: 6px;
+						.MuiTypography-h6 {
+							text-transform: uppercase;
+						}
 					}
 					.task-row {
-						padding: 15px 0;
+						padding: 15px 10px 15px 0;
 						@include flex;
 						position: relative;
+						@include border-radius(6px);
 						&:hover {
-							background: $color-hover;
+							background: $color-bg-teamstag;
 						}
 						&:last-child {
 							&::after {
@@ -1260,7 +1270,7 @@
 						}
 						&::after {
 							content: '';
-							background: #cee3ff;
+							background: $color-border-tile;
 							width: calc(100% - 35px);
 							height: 1px;
 							position: absolute;
@@ -1268,23 +1278,28 @@
 							left: 35px;
 						}
 						.col-1 {
-							width: calc(100% - 96px);
-							padding-right: 55px;
+							width: calc(100% - 135px);
+							padding-right: 30px;
 						}
 						.col-2 {
-							width: 62px;
+							width: 110px;
 							padding-right: 32px;
 						}
 						.col-3 {
-							width: 34px;
-							padding-right: 10px;
+							width: 25px;
+							//padding-right: 10px;
 						}
 						.task-title {
 							@include flex;
 							@include align-items(flex-start);
+							padding-left: 36px;
+							position: relative;
+
 							.MuiCheckbox-root {
-								padding-top: 4px;
-								padding-bottom: 0;
+								position: absolute;
+								left: 10px;
+								top: 3px;
+								padding: 0;
 							}
 							.MuiTypography-subtitle1 {
 								padding-top: 0px;
@@ -1298,6 +1313,40 @@
 								}
 								&:hover {
 									background-color: initial !important;
+								}
+							}
+						}
+						.quick-links-btn {
+							margin-top: 14px;
+							padding-left: 35px;
+							min-height: 0px;
+							.created-btn {
+								&.btn-link-type1 {
+									color: $color-secondary1;
+									cursor: default;
+									svg {
+										path {
+											fill: $color-secondary1;
+										}
+									}
+									.alert-due-on {
+										svg {
+											path {
+												fill: $color-white;
+											}
+										}
+									}
+								}
+							}
+							.priority-links {
+								.blue-btn {
+									cursor: default;
+								}
+							}
+							.kr-linking-name {
+								cursor: default;
+								h6 {
+									max-width: calc(150px - 20px);
 								}
 							}
 						}
@@ -1322,6 +1371,58 @@
 								margin: 0px;
 							}
 						}
+						.task-assigned-user {
+							.user-avatar-group {
+								.task-aligned-users {
+									@include flex;
+									@include align-items(center);
+									.MuiAvatar-root {
+										width: 40px;
+										height: 40px;
+										margin-left: 5px;
+									}
+									.task-assigned-by {
+										position: relative;
+										.align-arrow {
+											position: absolute;
+											right: -7px;
+											bottom: 0;
+											margin: 0 5px;
+											width: 14px;
+											height: 14px;
+											@include border-radius(100%);
+											background: $color-border-tile;
+											@include flex;
+											@include align-items(center);
+											@include justify-content(center);
+											@include transform(rotate(180deg));
+											svg {
+												width: 10px;
+												height: 10px;
+												path {
+													fill: $color-secondary1;
+												}
+											}
+										}
+									}
+									.task-assigned-to {
+										.MuiAvatar-root {
+											width: 30px;
+											height: 30px;
+										}
+										.blue-btn {
+											width: 16px;
+											height: 16px;
+											margin-left: 5px;
+											svg {
+												width: 16px;
+												height: 16px;
+											}
+										}
+									}
+								}
+							}
+						}
 					}
 				}
 			}
@@ -1344,20 +1445,9 @@
 		}
 	}
 }
-// .launch-meeting-link {
-// 	@include flex;
-// 	@include align-items(center);
-// 	.join-link {
-// 		text-align: center;
-// 		line-height: 26px;
-// 	}
-// 	.join-link,
-// 	.editIcon {
-// 		margin-right: 10px;
-// 		margin-left: 0;
-// 	}
-// }
-
+.no-task-create {
+	margin-top: 15px !important;
+}
 /**edit meeting popup link css start here**/
 
 .meeting-link-row {
@@ -1398,25 +1488,25 @@
 		margin-left: 10px;
 	}
 }
-.one-on-one-task {
-	.set-timeline-area {
-		.timeline-field {
-			.calendar-btn {
-				&.show-red {
-					button,
-					.MuiButton-label {
-						color: $color-text-info !important;
-						svg {
-							path {
-								fill: $color-text-info !important;
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-}
+// .one-on-one-task {
+// 	.set-timeline-area {
+// 		.timeline-field {
+// 			.calendar-btn {
+// 				&.show-red {
+// 					button,
+// 					.MuiButton-label {
+// 						color: $color-text-info !important;
+// 						svg {
+// 							path {
+// 								fill: $color-text-info !important;
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 	}
+// }
 .eng-calender-date-error {
 	position: relative;
 	.error-field {
@@ -1425,5 +1515,43 @@
 		left: -45px !important;
 		bottom: auto !important;
 		top: 24px !important;
+	}
+}
+.assigned-tooltip {
+	.MuiAvatar-root {
+		cursor: default;
+	}
+}
+
+/**one on one task new design css start here**/
+.one-on-one-task {
+	.create-task-block {
+		padding: 0px;
+		background: none;
+		border: 0px;
+		border-radius: 0px;
+		.textfield-wrap {
+			.MuiInputBase-root {
+				background: transparent;
+			}
+		}
+	}
+
+	/**not found screen css start here**/
+	.not-found-screen {
+		text-align: center;
+		h4 {
+			margin-bottom: 0px !important;
+		}
+		h5 {
+			font-weight: normal;
+		}
+		.blank-bg {
+			width: 100%;
+			height: 100px;
+			@include border-radius(6px);
+			background: $color-white;
+			margin-top: 25px;
+		}
 	}
 }

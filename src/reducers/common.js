@@ -47,6 +47,8 @@ const INITIAL_STATE = {
 	removedKr: null,
 	newKrInOkr: null,
 	removedKrInOkr: null,
+	okrCreationInProgress: false,
+	okrCreationPopup: { open: false, type: '', data: {}, event: null },
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -190,10 +192,9 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.CURRENT_ENGAGE_TAB:
 			return { ...state, currentEngageTab: action.payload };
-		case actionTypes.GLOBAL_TASK_DRAWER:
+		case actionTypes.GLOBAL_TASK_AUTO_FOCUS:
 			return {
 				...state,
-				globalTaskDrawerOpen: action.globalTaskDrawerOpen,
 				globalTaskAutoFocus: action.globalTaskAutoFocus,
 			};
 		case actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION:
@@ -214,6 +215,10 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, newKrInOkr: action.payload };
 		case actionTypes.REMOVE_AI_EDIT_KR:
 			return { ...state, removedKrInOkr: action.payload };
+		case actionTypes.OKR_CREATION_INPROGRESS:
+			return { ...state, okrCreationInProgress: action.payload };
+		case actionTypes.OKR_CREATION_POPUP:
+			return { ...state, okrCreationPopup: action.payload };
 		default:
 			return { ...state };
 	}

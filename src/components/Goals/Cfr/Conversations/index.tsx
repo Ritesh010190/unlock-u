@@ -53,8 +53,10 @@ export const Conversations: React.FC<any> = (props) => {
 		// setIsCfrUpdated,
 		setIsTaskEdited,
 		isTaskEdited,
-		setShowDialog,
 		isPastCycle,
+		setUnsavedCfrProps,
+		setHideBox,
+		hideBox,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -81,6 +83,7 @@ export const Conversations: React.FC<any> = (props) => {
 	const [replyHighlight, setReplyHighlight] = useState(false);
 	const [replyUser, setReplyUser] = useState<any>(null);
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
 
 	React.useEffect(() => {
 		setListPending(true);
@@ -147,6 +150,15 @@ export const Conversations: React.FC<any> = (props) => {
 		}
 	}, [showEditor]);
 
+	React.useEffect(() => {
+		if (hideBox) {
+			setHideBox(false);
+			setShowReplyBox(false);
+			setEditedConversation({});
+			setClickedData({});
+		}
+	}, [hideBox]);
+
 	const getSourceId = () => {
 		let sourceId = 0;
 		if (type === 1) {
@@ -176,9 +188,10 @@ export const Conversations: React.FC<any> = (props) => {
 	};
 
 	const handleClick = (event: any, data: any) => {
-		if (isTaskEdited === true) {
-			setShowDialog(true);
+		if (isTaskEdited) {
+			setModalProps({ open: true, event: event });
 		} else {
+			setModalProps({ open: false, event: {} });
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpen(true);
 			setClickedData(data);
@@ -440,6 +453,14 @@ export const Conversations: React.FC<any> = (props) => {
 		setOpenLike(false);
 		setLikedId(0);
 	};
+
+	const handleCloseModal = (event: any, type: number) => {
+		setModalProps({ open: false, event: {} });
+		if (type === 1) {
+			setShowReplyBox(false);
+			setIsTaskEdited(false);
+		}
+	};
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
@@ -471,7 +492,7 @@ export const Conversations: React.FC<any> = (props) => {
 					isAdded={true}
 					isTaskEdited={isTaskEdited}
 					setIsTaskEdited={setIsTaskEdited}
-					setShowDialog={setShowDialog}
+					setUnsavedCfrProps={setUnsavedCfrProps}
 				/>
 				{/* // ) : (
 				// 	<Box className='task-help-text'>
@@ -531,7 +552,7 @@ export const Conversations: React.FC<any> = (props) => {
 																		setEditedConversation={setEditedConversation}
 																		isTaskEdited={isTaskEdited}
 																		setIsTaskEdited={setIsTaskEdited}
-																		setShowDialog={setShowDialog}
+																		setUnsavedCfrProps={setUnsavedCfrProps}
 																	/>
 																) : (
 																	<ReadMore {...props} text={item.description} isHtmlContent={true} />
@@ -797,13 +818,16 @@ export const Conversations: React.FC<any> = (props) => {
 													replyHighlight={replyHighlight}
 													setReplyHighlight={setReplyHighlight}
 													getSourceId={getSourceId}
-													setShowDialog={setShowDialog}
+													setUnsavedCfrProps={setUnsavedCfrProps}
 													setIsTaskEdited={setIsTaskEdited}
 													isTaskEdited={isTaskEdited}
 													scrollTo={scrollTo}
 													replyUser={replyUser}
 													setReplyUser={setReplyUser}
 													setPrefilledUser={setPrefilledUser}
+													setModalProps={setModalProps}
+													setHideBox={setHideBox}
+													hideBox={hideBox}
 												/>
 											) : (
 												<></>
@@ -868,6 +892,14 @@ export const Conversations: React.FC<any> = (props) => {
 					}
 				></PopperMenu>
 			</Box>
+
+			{modalProps.open && (
+				<AlertDialog
+					message={t('taskUnsavedChanges')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 			{openDeleteDialog && (
 				<AlertDialog
 					module='information'

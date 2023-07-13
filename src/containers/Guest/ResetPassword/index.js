@@ -5,7 +5,7 @@ import { withRouter } from 'react-router-dom';
 import { resetPasswordAction, generateResetPasswordMail, updateStatus } from '../../../action/resetPassword';
 import ResetPassword from '../../../components/Guest/ResetPassword';
 import { updateRoute, showLoader, updatePage } from '../../../action/common';
-import { createPassword, forgetPassword } from '../../../action/signin';
+import { createPassword, forgetPassword, tenantActionOKR } from '../../../action/signin';
 
 const mapStateToProps = (state) => {
 	return {
@@ -28,6 +28,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateStatus,
 			createPassword,
 			forgetPassword,
+			tenantActionOKR,
 		},
 		dispatch
 	);
