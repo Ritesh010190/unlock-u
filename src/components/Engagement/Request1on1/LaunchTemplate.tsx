@@ -712,7 +712,7 @@ export const LaunchTemplate = (props: any) => {
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
 			const { pagingInfo, entity } = taskListResp || {};
-			const { totalPages, pageIndex } = pagingInfo || {};
+			const { totalPages, pageIndex = 0 } = pagingInfo || {};
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
@@ -1115,9 +1115,10 @@ export const LaunchTemplate = (props: any) => {
 			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
 		}
 	};
-	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
-		const requestPayload = { ...task, assignedTo: null };
-		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+	// const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
+	// 	const requestPayload = { ...task, assignedTo: null };
+	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false) => {
+		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
 		// updatedSelectedTaskItem(requestPayload, 'assignedTo');
 		callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
 	};

@@ -360,6 +360,21 @@
 				}
 				.task-assigned-by {
 					position: relative;
+					.delegated-badge-icon {
+						position: absolute;
+						left: 5px;
+						top: 6px;
+						padding: 0px;
+						.MuiBadge-badge {
+							padding: 0;
+							width: 16px;
+							height: 16px;
+							svg {
+								width: 14px;
+								height: 14px;
+							}
+						}
+					}
 					.align-arrow {
 						position: absolute;
 						right: -7px;
@@ -383,6 +398,21 @@
 					}
 				}
 				.task-assigned-to {
+					.delegated-badge-icon {
+						position: absolute;
+						left: 5px;
+						top: 6px;
+						padding: 0px;
+						.MuiBadge-badge {
+							padding: 0;
+							width: 16px;
+							height: 16px;
+							svg {
+								width: 14px;
+								height: 14px;
+							}
+						}
+					}
 					.MuiAvatar-root {
 						width: 30px;
 						height: 30px;

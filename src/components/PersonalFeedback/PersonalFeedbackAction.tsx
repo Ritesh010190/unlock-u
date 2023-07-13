@@ -234,22 +234,22 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 														<ListItemText primary={t('viewOkr')} />
 													</MenuItem>
 												),
-												props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
-													<MenuItem
-														id='ppl-nudge-person-btn'
-														onClick={(e) => {
-															e.preventDefault();
-															e.stopPropagation();
-															setAnchorEl(null);
-															nudgePerson();
-														}}
-													>
-														<ListItemIcon>
-															<NudgeTeamIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('nudgePerson')} />
-													</MenuItem>
-												),
+												// props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+												// 	<MenuItem
+												// 		id='ppl-nudge-person-btn'
+												// 		onClick={(e) => {
+												// 			e.preventDefault();
+												// 			e.stopPropagation();
+												// 			setAnchorEl(null);
+												// 			nudgePerson();
+												// 		}}
+												// 	>
+												// 		<ListItemIcon>
+												// 			<NudgeTeamIcon />
+												// 		</ListItemIcon>
+												// 		<ListItemText primary={t('nudgePerson')} />
+												// 	</MenuItem>
+												// ),
 											]}
 											{!props.peopleAlignmentMap && (
 												<MenuItem

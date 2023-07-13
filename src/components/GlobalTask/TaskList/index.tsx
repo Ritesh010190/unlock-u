@@ -315,8 +315,12 @@ export const TaskList: React.FC<any> = (props: any) => {
 			) : (
 				<Box className='task-list-head'>
 					<Box className='task-list-head-left'>
-						{callingFrom === 'GlobalTask' ? (
-							<TaskGroupBy filterDetails={filterDetails} handleGroupByFilterClick={handleGroupByFilterClick} />
+						{callingFrom === 'GlobalTask' || callingFrom === 'KrTask' || callingFrom === 'CheckInTask' ? (
+							<TaskGroupBy
+								callingFrom={callingFrom}
+								filterDetails={filterDetails}
+								handleGroupByFilterClick={handleGroupByFilterClick}
+							/>
 						) : (
 							<></>
 						)}

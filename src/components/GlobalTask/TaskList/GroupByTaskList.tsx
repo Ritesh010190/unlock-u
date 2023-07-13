@@ -115,23 +115,23 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 															{record?.taskGroupByName || ''}
 														</Typography>
 													</Box>
-													{callingFrom !== 'CheckInTask' ? (
-														<>
-															{record?.taskGroupById === userDetail?.employeeId ? (
-																<Typography component='span' className='owner-chip' variant='body2'>
-																	{t('mySelfLabel')}
-																</Typography>
-															) : record?.isContributor ? (
-																<Typography component='span' className='owner-chip' variant='body2'>
-																	{t('contributorLabel')}
-																</Typography>
-															) : (
-																<></>
-															)}
-														</>
-													) : (
+													{/* {callingFrom !== 'CheckInTask' ? ( */}
+													<>
+														{record?.taskGroupById === userDetail?.employeeId ? (
+															<Typography component='span' className='owner-chip' variant='body2'>
+																{t('mySelfLabel')}
+															</Typography>
+														) : record?.isContributor ? (
+															<Typography component='span' className='owner-chip' variant='body2'>
+																{t('contributorLabel')}
+															</Typography>
+														) : (
+															<></>
+														)}
+													</>
+													{/* ) : (
 														<></>
-													)}
+													)} */}
 												</Box>
 												{record?.isActive === false ? <>Deleted</> : <></>}
 												<Typography variant='h6'>Tasks ({record?.taskCount})</Typography>
