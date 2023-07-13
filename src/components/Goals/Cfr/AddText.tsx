@@ -8,6 +8,8 @@ import { useState, useEffect } from 'react';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
+import { useDispatch } from 'react-redux';
+import { recognitionSearch } from '../../../action/search';
 
 export const AddText: React.FC<any> = (props) => {
 	const {
@@ -39,6 +41,8 @@ export const AddText: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
+	const dispatch = useDispatch();
+	
 	useEffect(() => {
 		if (setShowEditor) {
 			setShowEditor(false);
@@ -48,6 +52,11 @@ export const AddText: React.FC<any> = (props) => {
 	useEffect(() => {
 		setErrorText('');
 	}, [showEditor]);
+	
+	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
+		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
+	};
+
 	return (
 		<Box className={`add-cfr-text ${showEditor ? 'editor-visible' : ''}`}>
 			{!showEditor && (
@@ -145,6 +154,7 @@ export const AddText: React.FC<any> = (props) => {
 								uploadCase={uploadCase}
 								uploadImage={true}
 								showEmoticons={true}
+								globalSearchAPIWithTeam={searchCustomEmployee}
 							/>
 						</Box>
 					</Box>

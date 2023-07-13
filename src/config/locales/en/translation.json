@@ -1410,7 +1410,7 @@
 	"recognizedTo":"Recognized to",
 	"selectBadge":"Select Badge",
 	"noteLaunchHead":"Note: You can modify tasks and notes multiple time",
-	"noteLaunchSubHead":"Both the participants in 1-on-1 will be able to see each other's tasks and notes, expect the private note.",
+	"noteLaunchSubHead":"Both the participants in 1-on-1 will be able to see each other's tasks and notes, except the private note.",
 	"alertLaunchEdit":"Are you sure you want to relaunch the meeting or edit the meeting notes?",
 	"alertLaunchStart":"Are you sure you want to start the meeting?",
 	"virtualLinksLabel":"Virtual Links",
@@ -1617,5 +1617,8 @@
 	"noOtherUserNotesSubHeadText":"Notes will appear here, once added.",
 	"noOtherUserTaskText": "{{userName}} has not written any task so far",
 	"noOtherUserTaskSubHeadText":"Tasks will appear here, once added.",
-	"noTasksCreated":"No Tasks Created Yet."
+	"noTasksCreated":"No Tasks Created Yet.",
+	"givenByYou":"Assigned",
+	"selfAlignedLabel": "Self-Aligned",
+	"oneOnOneMeetingUpdate": "Meeting template updated successfully."
 }

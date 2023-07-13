@@ -80,7 +80,7 @@ export default function MeetingNotesDownload(props) {
 				{show && meetingDetail && (
 					<PDFDownloadLink
 						document={meetingDetail && <MeetingDetailPdf data={meetingDetail} {...props} />}
-						fileName={meetingDetail && `${'MOM_Notes'}.pdf`}
+						fileName={meetingDetail && `${'MoM_'}${meetingDetail.oneToOneTitle}.pdf`}
 						style={{ display: 'none' }}
 					>
 						<Tooltip title={t('downloadMOM')} arrow>

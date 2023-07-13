@@ -1308,3 +1308,8 @@ export const getRecentSearchAndDirectReporterList = (data) => {
 		return getRecentSearchAndDirectReporterListAPI(data);
 	};
 };
+
+export const dragDisabled = (payload) => ({
+	type: actionTypes.DRAG_DISABLED,
+	payload,
+});

@@ -678,17 +678,18 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											) : (
 												<Box className='kr-progress'>
 													<Box className='kr-progress-slider'>
-														<Box className='progress-timestamp-info'>
-															<Typography variant='h2'>
-																0<sup>%</sup>
-															</Typography>
-														</Box>
+													
 														<Slider
 															aria-label={t('MyGoalProgressSlider')}
 															valueLabelDisplay='off'
 															marks={false}
 															disabled
 														/>
+															<Box className='progress-timestamp-info'>
+															<Typography variant='h2'>
+																0<sup>%</sup>
+															</Typography>
+														</Box>
 														{/* <Typography variant='h6'>{t('noMetricSelected')}</Typography> */}
 													</Box>
 												</Box>

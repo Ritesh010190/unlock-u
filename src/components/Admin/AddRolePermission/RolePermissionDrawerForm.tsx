@@ -121,6 +121,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 												handleDescription(value);
 											}}
 											removedPlugins={roleRemovePlugin}
+											showEmoticons={true}
 										/>
 									</Box>
 								</Collapse>

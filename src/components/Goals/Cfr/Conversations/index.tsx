@@ -57,6 +57,8 @@ export const Conversations: React.FC<any> = (props) => {
 		setUnsavedCfrProps,
 		setHideBox,
 		hideBox,
+		userTagged,
+		setUserTaggged,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -84,6 +86,25 @@ export const Conversations: React.FC<any> = (props) => {
 	const [replyUser, setReplyUser] = useState<any>(null);
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
+
+	React.useEffect(() => {
+		if (userTagged && userTagged.employeeId) {
+			let userId = userTagged.firstName + '' + userTagged.lastName;
+			setConversationContent(
+				'<p><a class="mention tagged-name" data-mention="@' +
+					userId +
+					'" data-user-id="' +
+					userTagged.employeeId +
+					'" rel="' +
+					userTagged.employeeId +
+					'">@' +
+					userId +
+					'</a></p>'
+			);
+			setUserTaggged({});
+			setShowEditor(true);
+		}
+	}, [userTagged]);
 
 	React.useEffect(() => {
 		setListPending(true);
@@ -244,8 +265,14 @@ export const Conversations: React.FC<any> = (props) => {
 		for (let i = 0; i < tagged.length; i++) {
 			let employeeId: any = tagged[i].getAttribute('rel');
 			if (employeeId) {
+				let searchType = 1;
+				if (employeeId.includes('_teamId')) {
+					searchType = 2;
+					employeeId = employeeId.replace('_teamId', '');
+				}
 				payload.employeeTags.push({
-					employeeId: parseInt(employeeId),
+					id: parseInt(employeeId),
+					searchType: searchType,
 				});
 			}
 		}
@@ -516,7 +543,10 @@ export const Conversations: React.FC<any> = (props) => {
 							<>
 								<List className='cfr-list comment-list' disablePadding>
 									{listData.map((item: any, index: any) => (
-										<ListItem id={`${'recogConversationPost-' + item.conversationId}`} className={`${savedId === item.conversationId ? 'highlight' : ''}`}>
+										<ListItem
+											id={`${'recogConversationPost-' + item.conversationId}`}
+											className={`${savedId === item.conversationId ? 'highlight' : ''}`}
+										>
 											<Box className='conversation-list-content'>
 												{item.imagePath ? (
 													<Avatar className={'user-avtar'} src={item.imagePath} />

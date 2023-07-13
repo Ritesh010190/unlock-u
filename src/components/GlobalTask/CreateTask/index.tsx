@@ -79,15 +79,20 @@ export const CreateTask: React.FC<any> = (props: any) => {
 						? formatOneOnOneRequestDate(formDetails?.taskDueDate)
 						: callingFrom === 'KrTask' && props?.dueDate
 						? formatOneOnOneRequestDate(props?.dueDate)
+						: callingFrom === 'CheckInTask' && props?.dueDate
+						? formatOneOnOneRequestDate(props?.dueDate)
 						: null,
 					priority: formDetails?.priority || Enums.ONE,
 					assignedTo: formDetails?.assignedTo || Enums.ZERO,
 					goalTypeId:
 						callingFrom === 'KrTask' ? props?.goalTypeId || Enums.ZERO : formDetails?.goalTypeId || Enums.ZERO,
 					goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
-					taskType: callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
+					taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 					isCompleted: false,
 				};
+				if (callingFrom === 'CheckInTask') {
+					requestPayload.startDate = props?.startDate || null;
+				}
 				// if (callingFrom === 'GlobalTask') {
 				// 	requestPayload = { ...requestPayload, assignedTo: formDetails?.assignedTo || Enums.ZERO };
 				// }
@@ -120,12 +125,25 @@ export const CreateTask: React.FC<any> = (props: any) => {
 						response = await dispatch(createGlobalTask(requestPayload));
 					}
 					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-						const { entity } = response?.data || {};
+						const { entity, messageList } = response?.data || {};
 
-						if (callingFrom === 'KrTask') {
+						if (callingFrom === 'KrTask' || callingFrom === 'CheckInTask') {
 							setLoader(false);
 							resetTabDetails(false);
 							props.getAllTaskCallBack(globalTaskRequest || null);
+
+							if (callingFrom === 'CheckInTask') {
+								const responseAPI = messageList || {};
+								const keys = Object.keys(responseAPI);
+								const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : [''];
+								// if (messages && messages.join('')) {
+								// 	enqueueSnackbar(messages, {
+								// 		variant: 'success',
+								// 		autoHideDuration: 3000,
+								// 	});
+								// }
+								handleSaveCallBack && handleSaveCallBack(messages && messages.join('') ? messages.join('') : '');
+							}
 						} else {
 							if (entity) {
 								let taskListResp: any = null;

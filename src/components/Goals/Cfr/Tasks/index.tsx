@@ -1,18 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
-import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon } from '../../../../config/svg/CommonSvg';
-import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
-import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
-import { NoRecord } from '../NoRecord';
+import { Box, Typography } from '@material-ui/core';
+// import { OKRButton } from '../../../Common/OKRButton';
+// import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+// import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
+// import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
+// import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../Common/Dialog';
 import {
 	getCurrentUserDetails,
-	getTime,
-	GAevent,
-	isTrialVersion,
+	// getTime,
+	// GAevent,
+	// isTrialVersion,
 	getUserDetails,
 	formatOneOnOneRequestDate,
 	getPriorityName,
@@ -20,14 +20,15 @@ import {
 	getGlobalTaskListDueDate,
 	checkIsInitialListCall,
 } from '../../../../config/utils';
-import { AddText } from '../AddText';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+// import { AddText } from '../AddText';
+// import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { Enums } from '../../../../config/enums';
 import { CreateTask } from '../../../GlobalTask/CreateTask';
 import '../../../../styles/pages/drawer/krTaskDrawer.scss';
 import {
 	completedGlobalTask,
 	deleteGlobalTask,
+	fetchGlobalTaskPending,
 	getAllGlobalTask,
 	getRecentAssignee,
 } from '../../../../action/globalTask';
@@ -397,6 +398,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [tabSelectedVal, setTabSelectedVal] = useState(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
@@ -409,6 +411,7 @@ export const Tasks: React.FC<any> = (props) => {
 	}, [isLaunchFormEdited]);
 	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
+			dispatch(fetchGlobalTaskPending());
 			getAllTask(defaultTaskListRequest);
 			resetTabDetails(false);
 		}
@@ -423,7 +426,7 @@ export const Tasks: React.FC<any> = (props) => {
 		if (globalTaskListStatus) {
 			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
 				const { pagingInfo, entity } = globalTaskListResponse || {};
-				const { totalPages, pageIndex } = pagingInfo || {};
+				const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
 				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 				setCompletedTaskCount(completedCount || Enums.ZERO);
 				setToDoTaskCount(toDoCount || Enums.ZERO);
@@ -673,7 +676,13 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -689,7 +698,13 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -699,7 +714,14 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -730,6 +752,7 @@ export const Tasks: React.FC<any> = (props) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
@@ -770,6 +793,7 @@ export const Tasks: React.FC<any> = (props) => {
 			task.disabled = false;
 		});
 		setAllTaskList([...tasksCopy]);
+		setIsTaskEdited(false);
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
@@ -1002,6 +1026,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -1119,6 +1144,7 @@ export const Tasks: React.FC<any> = (props) => {
 						taskGroupByList={taskGroupByList}
 						handleCollapseTask={handleCollapseTask}
 						openGroupByTask={openGroupByTask}
+						setOpenGroupByTask={setOpenGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
 						searchTextArray={searchTextArray}
 						setSearchTextArray={setSearchTextArray}

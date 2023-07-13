@@ -28,6 +28,7 @@ import OkrNature from '../../Common/OkrNature';
 import { SearchField } from '../../Common/SearchField';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import NouserImg from '../../../images/search-placeholder.svg';
+import '../../Goals/OkrListing/style-old.scss';
 
 export const SOObjectiveList: React.FC<any> = (props) => {
 	const {
