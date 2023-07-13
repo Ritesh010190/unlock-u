@@ -1425,7 +1425,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col2'>
 								<Box className='okr-list-progressbar'>
 									<Box className='okr-list-progressbar-inner'>
-										<Box className='okr-list-progress-head'>
+										<Box
+											className={`okr-list-progress-head ${
+												okr.contributors && okr.contributors.length > 0 ? '' : 'no-contributor'
+											}`}
+										>
 											<Box className='contributor-avatar-section'>
 												{
 													<UserAvatarGroup
