@@ -39,8 +39,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ||
-			(!currentUser && team?.keyCount && team?.keyCount > 0) ? (
+			{!currentUser && type === 'teams' && checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
 				<OKRButton
 					id='team-menu-btn'
 					title={t('moreOptions')}
@@ -86,7 +85,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												<></>
 											),
 										]}
-									{!currentUser && team?.keyCount && team?.keyCount > 0
+									{/* {!currentUser && team?.keyCount && team?.keyCount > 0
 										? [
 												<MenuItem
 													key={'nudge-team'}
@@ -105,7 +104,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('nudgeTeam')} />
 												</MenuItem>,
 										  ]
-										: []}
+										: []} */}
 									{/* {!currentUser &&
 										isTeamsDashboard && [
 											checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (

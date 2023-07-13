@@ -793,7 +793,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
-							
+
 							keys.myScore = newScore;
 							keys.ownTargetValue = ownTargetValue;
 							keys.ownStartValue = ownStartValue;
@@ -1342,33 +1342,6 @@ export const OkrListing: React.FC<any> = (props) => {
 														<Typography variant='h2'>Welcome to Unlock:Talent</Typography>
 													</Box>
 													<Box className='okr-popup-link'>
-														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
-															<Box
-																className='create-align-card so-obj-crd'
-																onClick={(e) => {
-																	dispatch(currentDashboardTabForSO(true));
-																}}
-															>
-																<Box className='module-icon'>
-																	<StrategicObjColorIcon />
-																</Box>
-																<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
-															</Box>
-														) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
-															<Box
-																className='create-align-card so-obj-crd'
-																onClick={(e) => {
-																	dispatch(currentDashboardTabForSO(true));
-																}}
-															>
-																<Box className='module-icon'>
-																	<StrategicObjColorIcon />
-																</Box>
-																<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
-															</Box>
-														) : (
-															<></>
-														)}
 														<Box
 															className='create-align-card create-new-obj-card'
 															onClick={(e) => {
@@ -1406,6 +1379,33 @@ export const OkrListing: React.FC<any> = (props) => {
 															</Box>
 															<Typography variant='h5'>{t('contributeToColleague')}</Typography>
 														</Box>
+														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
+															</Box>
+														) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
+															</Box>
+														) : (
+															<></>
+														)}
 													</Box>
 													<SearchUserPopover
 														{...props}

@@ -56,7 +56,9 @@ export const OkrListingHead: React.FC<any> = (props) => {
 					props.currentUser && props.currentUser.employeeId ? props.currentUser.employeeId : userDetail?.employeeId;
 				let requestParam = `cycleId=${cycleId}&employeeId=${userId}`;
 				if (props.currentOrgData && props.currentOrgData.teamId) {
-					requestParam += `&TeamId=${props.currentOrgData.teamId}`;
+					requestParam += `&teamId=${props.currentOrgData.teamId}`;
+				} else if (props?.teamsOKR && props?.teamsOKR?.teamId) {
+					requestParam += `&teamId=${props?.teamsOKR?.teamId}`;
 				}
 				const response: any = await dispatch(exportMyOkrReport(requestParam));
 				if (response) {
@@ -106,7 +108,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 					</Box>
 				)}
-				{tabValue === 0 ? (
+				{tabValue === 0 || tabValue === 1 ? (
 					<OKRButton
 						handleClick={handleExportMyOkrReport}
 						className='btn-circle-white download-btn'

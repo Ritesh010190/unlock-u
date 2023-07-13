@@ -182,6 +182,7 @@
 			color: $color-input-field;
 		}
 		&.hidden-actions {
+			pointer-events: none;
 			button,
 			p {
 				visibility: hidden;
