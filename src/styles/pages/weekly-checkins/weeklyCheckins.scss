@@ -733,7 +733,7 @@
 						@include align-items(center);
 						.task-list-head-left {
 							.is-complted-switch {
-								margin-left: 0;
+								//margin-left: 0;
 							}
 						}
 						.task-list-head-right {
@@ -892,7 +892,7 @@
 	.MuiTabs-root {
 		min-height: 36px;
 		background: $color-bg-tabscroller;
-		padding: 0;
+		padding: 0 30px 0 0;
 		@include border-radius(100px);
 		max-height: 74px;
 	}

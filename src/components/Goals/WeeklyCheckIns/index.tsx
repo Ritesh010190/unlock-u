@@ -569,7 +569,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		moduleId: Enums.TWO,
 		employeeId: Enums.ZERO,
 		moduleItemKeyId: Enums.ZERO,
-		krSourceId: Enums.ZERO,
+		krParentId: Enums.ZERO,
 	};
 	const myRef = useRef<any>(null);
 	const { isCreateLinkPopupEnable } = useSelector((state: any) => state.globalTaskReducer);

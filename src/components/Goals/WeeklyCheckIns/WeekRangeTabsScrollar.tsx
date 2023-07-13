@@ -236,11 +236,11 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 								setSelectedDateRange={setCompleteBy}
 								placeholderText={t('selectedDate')}
 								isDatePickerDisable={false}
-								// extraParams={
-								// 	dateRanges && dateRanges.length
-								// 		? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
-								// 		: {}
-								// }
+								extraParams={
+									dateRanges && dateRanges.length
+										? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+										: {}
+								}
 							/>
 						) : (
 							<Tooltip
@@ -284,11 +284,11 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 										setSelectedDateRange={setCompleteBy}
 										placeholderText={t('selectedDate')}
 										isDatePickerDisable={false}
-										// extraParams={
-										// 	dateRanges && dateRanges.length
-										// 		? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
-										// 		: {}
-										// }
+										extraParams={
+											dateRanges && dateRanges.length
+												? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+												: {}
+										}
 									/>
 								</Box>
 							</Tooltip>

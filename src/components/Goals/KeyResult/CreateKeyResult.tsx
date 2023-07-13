@@ -609,7 +609,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																setCallOut && setCallOut(initialCallout);
 															}
 														}}
-														tooltipClassName='tooltip-layout4'
+														tooltipClassName={`tooltip-layout3 ${
+															!checkMandatoryFieldforKR() && finalSubmitted ? 'tooltip-error-new' : ''
+														}`}
 													/>
 													<OKRButton
 														className='delete-btn'
@@ -679,7 +681,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												setOpenKrId={() => {}}
 												newKr={true}
 												showEditLoader={{}}
-												loginUserAvatar={keyData.contributors && keyData.contributors.length ? keyData.contributors[0] : keyData}
+												loginUserAvatar={
+													keyData.contributors && keyData.contributors.length ? keyData.contributors[0] : keyData
+												}
 												isEditable={false}
 												classNames={'create-progress-bar'}
 											/>
