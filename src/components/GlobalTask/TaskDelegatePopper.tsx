@@ -1,14 +1,7 @@
 import React, { useState } from 'react';
-import { Avatar, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
-
+import { Avatar, Badge, Box, ClickAwayListener, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import {
-	HighPriorityIcon,
-	LowPriorityIcon,
-	MediumPriorityIcon,
-	NoUserIcon,
-	SearchIcon,
-} from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, NoUserIcon, SearchIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
 import { SearchUsers } from '../Common/SearchUsers';
@@ -30,6 +23,8 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		isCreateTask,
 		setIsCreateLinkPopupOpen,
 		callingFrom,
+		isRemovable = false,
+		isUserDeleted = false,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -89,6 +84,17 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		<>
 			{formDetails?.assignedTo && formDetails?.userDetails ? (
 				<Box className={`selected-item selected-delegate ${open.active ? 'active-popup' : ''}`}>
+					{!isUserDeleted ? (
+						<></>
+					) : (
+						<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={t('userDeleted')}>
+							<Badge
+								className={'badge-icon delegated-badge-icon'}
+								overlap='rectangular'
+								badgeContent={<AlertInfoIcon />}
+							></Badge>
+						</Tooltip>
+					)}
 					<Tooltip arrow title={`${formDetails?.userDetails?.firstName} ${formDetails?.userDetails?.lastName}`}>
 						{formDetails?.userDetails?.imagePath && formDetails?.userDetails?.imagePath.trim() !== '' ? (
 							<Avatar
@@ -117,8 +123,13 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Tooltip>
-					{isActionable ? (
-						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleRemoveAssignee} />
+					{isActionable || isRemovable ? (
+						<OKRButton
+							className='cancel-btn'
+							title={isRemovable ? 'Remove the task from your list' : null}
+							icon={<CancelIcon />}
+							handleClick={handleRemoveAssignee}
+						/>
 					) : (
 						<></>
 					)}
