@@ -26,8 +26,8 @@
 						@include align-items(center);
 						position: relative;
 						.generate-okr-btn {
-							left: -37px;
-							top: -1px;
+							left: -56px;
+							top: 12px;
 						}
 						.draft-chip {
 							margin-right: 7px;
@@ -139,7 +139,7 @@
 		.generate-okr-btn {
 			position: absolute;
 			left: -13px;
-			top: 5px;
+			top: 12px;
 			z-index: 9;
 		}
 		.okr-listing-wrapper-inner {
@@ -1469,7 +1469,8 @@
 }
 /** draft okr progress css **/
 .my-obj-listing {
-	.draft-okr {
+	.draft-okr,
+	.new-kr {
 		.okr-head {
 			.kr-progress {
 				.MuiSlider-root {
@@ -1484,13 +1485,11 @@
 				}
 			}
 		}
-		.no-contributor {
-			.kr-progress {
-				.kr-progress-slider {
-					.progress-timestamp-info {
-						.MuiTypography-h2 {
-							color: rgba($color-primary2, 0.5) !important;
-						}
+		.kr-progress {
+			.kr-progress-slider {
+				.progress-timestamp-info {
+					.MuiTypography-h2 {
+						color: rgba($color-primary2, 0.5) !important;
 					}
 				}
 			}
