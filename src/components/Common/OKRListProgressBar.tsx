@@ -264,9 +264,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 				onClick={(e: any) => {
 					if (1 || newKr) {
 						handleToggle(e);
-						handlePopperScroll(e, 'kr-popper-progress-detail');
+						handlePopperScroll(e, `kr-popper-progress-detail-${kr.goalKeyId || kr.krId}`);
 					}
 				}}
+				id={`okr-progress-${kr.goalKeyId || kr.krId}`}
 			>
 				<Box
 					className={`okr-list-progress-head ${
@@ -342,7 +343,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							enabled: false, // true by default
 						},
 					}}
-					id={`kr-popper-progress-detail`}
+					id={`kr-popper-progress-detail-${kr.goalKeyId || kr.krId}`}
 					container={anchorEl}
 				>
 					{({ TransitionProps }) => (
