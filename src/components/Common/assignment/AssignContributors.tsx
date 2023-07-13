@@ -143,6 +143,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	}, [resetTeamListData]);
 
 	const onHandleAddUserClick = (event: any, isUnderAssignedAlertBack: any = false, isSelectedTeamIds: any = false) => {
+		debugger;
 		if (goalTypeId === 2 || isContributorOnly === true) {
 			if (!isUnderAssignedAlertBack) {
 				prepareIndividualData();
@@ -230,6 +231,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				goalId: childData && childData ? childData.goalId : 0,
 			});
 		});
+		
+		setSelectedUsersData(contributorDetails);
 		setSelectedValues(selVal);
 		setTreeNodesData(contributorsList);
 		setCompleteOrgData(contributorsList);
@@ -302,6 +305,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		} else if (contributorDetails && contributorDetails.length > 0) {
 			contributor = contributorDetails;
 		}
+		setSelectedUsersData(contributor);
 		if (contributor.length === 0) {
 			if (keyAttribute.teamId) {
 				selValParent.push(keyAttribute.teamId);
@@ -819,7 +823,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
 		let sourceType = Enums.TWO;
 		const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
-		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
+		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}&isMetricChange=${ keyAttribute.isMetricChanged ? true : false}`;
 		const resp = await checkAlignStatus(apiData);
 		const { entity } = resp.data;
 		let isAligned = false;
