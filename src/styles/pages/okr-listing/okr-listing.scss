@@ -1236,13 +1236,13 @@
 	}
 }
 .contributor-details-popover {
-	&.obj-contributiors-list {
+	&.obj-contributors-list {
 		margin-top: -54px;
 		margin-left: -12px;
 		min-width: 332px;
 		max-width: 332px;
 		@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
-		max-height: 272px;
+		max-height: 260px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		.contributor-details-list {
