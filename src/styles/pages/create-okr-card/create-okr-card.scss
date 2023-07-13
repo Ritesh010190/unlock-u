@@ -76,6 +76,13 @@
 				padding-bottom: 12px;
 			}
 		}
+		&:hover {
+			.okr-list-progressbar {
+				.okr-list-progressbar-inner {
+					background: $color-white;
+				}
+			}
+		}
 	}
 	.add-objective,
 	.add-kr {
