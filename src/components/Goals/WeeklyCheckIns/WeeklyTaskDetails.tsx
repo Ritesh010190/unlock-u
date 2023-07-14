@@ -13,7 +13,7 @@ import {
 	getUserDetails,
 	validateFilterSelection,
 } from '../../../config/utils';
-import { completedGlobalTask, deleteGlobalTask } from '../../../action/globalTask';
+import { completedGlobalTask, deleteGlobalTask, getAllGlobalTaskDirect } from '../../../action/globalTask';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 import { TaskList } from '../../GlobalTask/TaskList';
@@ -170,7 +170,12 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			} else {
 				setTaskGroupByList([]);
 			}
-			const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
+			const updatedTaskListingsData =
+				taskListings && taskListings.length
+					? taskListings?.filter((rec: any) => rec.taskId !== newTask?.taskId)
+					: taskListings;
+			const newTaskList = newTask ? [newTask, ...updatedTaskListingsData] : updatedTaskListingsData || [];
+			// const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
 			const updatedTaskListings =
 				newTaskList && newTaskList.length
 					? newTaskList.map((rec: any) => ({
@@ -237,16 +242,20 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			taskGroupByType: Enums.ZERO,
 		};
 		setGlobalTaskRequest(data);
+		let taskListResp: any = await dispatch(getAllGlobalTaskDirect(data));
+		if (taskListResp && taskListResp?.data) {
+			renderTaskListDetails(taskListResp?.data, entity || null);
+		}
 		// let taskListResp: any = await dispatch(getAllGlobalTaskDirect(data));
 		// if (taskListResp && taskListResp?.data) {
 		// 	renderTaskListDetails(taskListResp?.data, entity || null);
 		// } else {
 		// resetTabDetails(false);
-		if (allTaskList && allTaskList.length) {
-			entity ? setAllTaskList([entity, ...allTaskList]) : setAllTaskList([...allTaskList]);
-		} else {
-			entity ? setAllTaskList([entity]) : setAllTaskList([]);
-		}
+		// if (allTaskList && allTaskList.length) {
+		// 	entity ? setAllTaskList([entity, ...allTaskList]) : setAllTaskList([...allTaskList]);
+		// } else {
+		// 	entity ? setAllTaskList([entity]) : setAllTaskList([]);
+		// }
 		// }
 	};
 	// const getRecentSearchesList = () => {

@@ -721,7 +721,12 @@ export const LaunchTemplate = (props: any) => {
 			} else {
 				setTaskGroupByList([]);
 			}
-			const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
+			const updatedTaskListingsData =
+				taskListings && taskListings.length
+					? taskListings?.filter((rec: any) => rec.taskId !== newTask?.taskId)
+					: taskListings;
+			const newTaskList = newTask ? [newTask, ...updatedTaskListingsData] : updatedTaskListingsData || [];
+			// const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
 
 			const updatedTaskListings =
 				newTaskList && newTaskList.length
