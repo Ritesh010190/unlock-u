@@ -21,7 +21,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData, textValue)}>
 			<Box className='edit-okr-field'>
 				<TextField
-					rows={2}
+					maxRows={2}
 					multiline
 					value={textValue}
 					autoFocus

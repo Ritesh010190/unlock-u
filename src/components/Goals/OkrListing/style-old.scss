@@ -230,10 +230,10 @@
 				max-width: 100%;
 				min-height: 2em;
 				position: relative;
-				.okr-after-edit {
-					display: inline-block !important;
-					overflow: inherit !important;
-				}
+				// .okr-after-edit {
+				// 	display: inline-block !important;
+				// 	overflow: inherit !important;
+				// }
 				.edit-okr-field {
 					position: relative;
 					@include animation(fade-in 1.1s);
