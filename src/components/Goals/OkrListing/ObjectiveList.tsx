@@ -1556,7 +1556,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	className='okr-after-edit'
 																	onClick={(e: any) => handleListAction(e, okr, kr, 2)}
 																>
-																	<Typography variant='h5'>{kr?.keyDescription}</Typography>
+																	<Typography variant='h4'>{kr?.keyDescription}</Typography>
 																</Box>
 															) : (
 																<OkrTextEdit

@@ -33,9 +33,9 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 					inputRef={inputRef}
 					onFocus={(e) => enterFocus(e)}
 				/>
-				<Box className='edit-okr-actions'>
+				<Box className='textfield-action-btn'>
 					<OKRButton
-						className='edit-okr-cancel'
+						className='cancel-btn'
 						icon={<CancelIcon />}
 						handleClick={(e) => {
 							e.preventDefault();
@@ -45,7 +45,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 						}}
 					/>
 					<OKRButton
-						className='edit-okr-save'
+						className='save-btn'
 						icon={<TickIcon />}
 						handleClick={(e) => {
 							e.preventDefault();
