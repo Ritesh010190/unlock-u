@@ -1553,14 +1553,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															{!kr.edit ? (
 																<Box id={`kr-name-${kr?.goalKeyId}`} className='okr-after-edit'>
 																	<Typography variant='h5'>{kr?.keyDescription}</Typography>
-																	{/* <ListTooltip
-																		{...props}
-																		type={2}
-																		kr={kr}
-																		objName={kr?.keyDescription || ''}
-																		description={kr?.keyNotes || ''}
-																		showTasks={kr.totalTask > 0 ? true : false}
-																	/> */}
 																</Box>
 															) : (
 																<OkrTextEdit
