@@ -110,6 +110,8 @@
 			border: 1.4px solid transparent;
 			textarea {
 				padding: 0;
+				font-size: $font-size-base;
+				line-height: $line-height2;
 				font-weight: $font-weight-bold !important;
 			}
 			&:hover {
@@ -118,6 +120,13 @@
 			&.Mui-focused {
 				border: 1.4px solid $color-primary1;
 				@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
+			}
+		}
+	}
+	.add-kr {
+		.MuiInputBase-root {
+			textarea {
+				font-weight: $font-weight-regular !important;
 			}
 		}
 	}
