@@ -1154,7 +1154,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Box
 													id={`obj-name-${okr?.goalObjectiveId}`}
 													className='okr-after-edit'
-													onClick={(e: any) => handleListAction(e, okr, kr, type)}
+													onClick={(e: any) => handleListAction(e, okr, kr, 1)}
 												>
 													<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
 												</Box>
@@ -1551,7 +1551,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															}}
 														>
 															{!kr.edit ? (
-																<Box id={`kr-name-${kr?.goalKeyId}`} className='okr-after-edit'>
+																<Box
+																	id={`kr-name-${kr?.goalKeyId}`}
+																	className='okr-after-edit'
+																	onClick={(e: any) => handleListAction(e, okr, kr, 2)}
+																>
 																	<Typography variant='h5'>{kr?.keyDescription}</Typography>
 																</Box>
 															) : (
