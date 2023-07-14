@@ -1294,6 +1294,7 @@
 		&.no-editable {
 			.popup-progress-track {
 				.MuiSlider-root {
+					cursor: default;
 					.MuiSlider-thumb {
 						display: none;
 					}
