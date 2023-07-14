@@ -331,7 +331,11 @@
 			align-items: unset;
 			background: $color-bg-form;
 			@include border-radius(6px);
-
+			.editor-active {
+				.ck.ck-editor__main > .ck-content {
+					@include border-radius(0px 0px 0px 6px !important);
+				}
+			}
 			.accomplish-ques-title {
 				@include flex;
 				@include justify-content(space-between);
