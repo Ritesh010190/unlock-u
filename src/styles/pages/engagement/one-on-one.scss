@@ -124,6 +124,13 @@
 		ul {
 			li {
 				padding: 0 10px 0 20px;
+				.sortable-label {
+					.txt-wrap {
+						span {
+							text-transform: initial;
+						}
+					}
+				}
 			}
 		}
 	}

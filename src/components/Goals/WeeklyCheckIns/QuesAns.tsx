@@ -363,7 +363,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																<OKRButton
 																	className='acc-task-import-btn'
 																	icon={<ImportTaskIcon />}
-																	text='Pull incomplete task'
+																	text={t('pullIncompleteTasks')}
 																	handleClick={handleImportTask}
 																/>
 															)}

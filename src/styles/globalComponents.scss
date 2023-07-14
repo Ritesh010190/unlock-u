@@ -2154,7 +2154,7 @@ body {
 			@include box-shadow(2px 8px 10px rgba($color-primary2, 0.12));
 			@include border-radius(0 0 6px 6px);
 			margin-top: 21px;
-			max-height: 202px !important;
+			max-height: 252px !important;
 			overflow-y: auto;
 			position: relative !important;
 			transform: none !important;
@@ -2198,6 +2198,15 @@ body {
 				.MuiAvatar-root {
 					margin-top: 0px;
 				}
+			}
+		}
+		.search-no-record {
+			padding: 0;
+			h2 {
+				margin-bottom: 5px;
+			}
+			object {
+				margin-top: 20px;
 			}
 		}
 	}
@@ -2322,6 +2331,7 @@ body {
 	.my-kr-list-box {
 		padding: 10px 20px;
 		border-bottom: 1px solid $color-hover;
+		cursor: pointer;
 		.my-kr-info {
 			margin-top: 7px;
 			@include flex;
