@@ -1612,6 +1612,7 @@
 	"noTaskFoundTitle":"No tasks found",
 	"noTaskFoundSubTitle":"Create or delegate tasks to peers and direct reports for improved productivity",
 	"contributorLabel":"Contributor",
+	"directReportLabel": "Direct Report",
 	"checkinsNotesText":"Note: Reflection will be shared with your reporting manager",
 	"noOtherUserNotesText": "{{userName}} has not written any notes so far",
 	"noOtherUserNotesSubHeadText":"Notes will appear here, once added.",
