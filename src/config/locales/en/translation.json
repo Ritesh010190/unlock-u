@@ -1618,5 +1618,6 @@
 	"givenByYou":"Assigned",
 	"selfAlignedLabel": "Self-Aligned",
 	"oneOnOneMeetingUpdate": "Meeting template updated successfully.",
-	"userDeleted":"This user is deleted"
+	"userDeleted":"This user is deleted",
+	"dragDropText":"Drag and drop <br/>to reorder"
 }
