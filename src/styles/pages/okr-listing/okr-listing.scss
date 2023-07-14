@@ -66,11 +66,19 @@
 					padding: 5px 10px;
 					border: 1.4px solid transparent;
 					@include border-radius(6px);
-					&:hover{
+					@include flex;
+					width: 100%;
+					cursor: pointer;
+					&:hover {
 						border: 1.4px solid rgba($color-input-field, 0.5);
 					}
-					.MuiTypography-h4{
-						cursor: pointer;
+					.MuiTypography-h4 {
+						-webkit-line-clamp: 2;
+						-webkit-box-orient: vertical;
+						display: -webkit-box;
+						overflow: hidden;
+						text-overflow: ellipsis;
+						overflow-wrap: break-word;
 					}
 				}
 				.edit-okr-field {
@@ -96,7 +104,7 @@
 							@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
 						}
 					}
-					.textfield-action-btn{
+					.textfield-action-btn {
 						margin-right: 10px;
 						position: absolute;
 						right: 0;
@@ -306,16 +314,16 @@
 					padding-left: 30px;
 					padding-top: 12px;
 					padding-bottom: 12px;
-					.okr-objective{
-						.okr-after-edit{
-							.MuiTypography-h4{
+					.okr-objective {
+						.okr-after-edit {
+							.MuiTypography-h4 {
 								font-weight: $font-weight-regular;
 							}
 						}
-						.edit-okr-field{
-							.MuiInputBase-root{
-								textarea{
-									font-weight: $font-weight-regular!important;
+						.edit-okr-field {
+							.MuiInputBase-root {
+								textarea {
+									font-weight: $font-weight-regular !important;
 								}
 							}
 						}
