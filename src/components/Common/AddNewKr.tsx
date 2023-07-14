@@ -12,7 +12,7 @@ import { Enums } from '../../config/enums';
 import { KrConfidencePopper } from './KrConfidencePopper';
 import { OKRListProgressBar } from './OKRListProgressBar';
 import { CancelIcon } from '../../config/svg/Action';
-import { TickIcon } from '../../config/svg/CommonSvgIcon';
+import { CalendarIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -149,6 +149,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																					</Typography>
 																				</>
 																			}
+																			icon={<CalendarIcon />}
 																		/>
 																	</Box>
 																</Box>
@@ -168,6 +169,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																					</Typography>
 																				</>
 																			}
+																			icon={<CalendarIcon />}
 																		/>
 																	</Box>
 																</Box>
@@ -176,7 +178,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													</Box>
 													<Box className='okr-field-actions'>
 														<OKRButton
-															title={t('KrAttributeText')}
+															title={t('okrHoverText')}
 															className={
 																!checkMandatoryFieldforKR(item) && finalSubmitted
 																	? 'settings-btn settings-btn-error'
@@ -192,6 +194,9 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																removeLocalStorageItem('showCallouts');
 															}}
 															icon={<SettingsIcon />}
+															tooltipClassName={`tooltip-layout3 ${
+																!checkMandatoryFieldforKR(item) && finalSubmitted ? 'tooltip-error-new' : ''
+															}`}
 														/>
 
 														<OKRButton

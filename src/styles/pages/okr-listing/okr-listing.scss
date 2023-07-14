@@ -24,7 +24,10 @@
 					.okr-status-info {
 						@include flex;
 						@include align-items(center);
-						position: relative;
+						position: absolute;
+						bottom: calc(100% - 7px);
+						z-index: 1;
+						background: $color-white;
 						.generate-okr-btn {
 							left: -56px;
 							top: 12px;
@@ -194,7 +197,7 @@
 				min-width: auto;
 			}
 			.okr-head {
-				padding-top: 5px;
+				padding-top: 18px;
 				padding-bottom: 20px;
 				padding-right: 10px;
 				position: relative;
@@ -356,7 +359,11 @@
 						}
 					}
 				}
-
+				.okr-list-progressbar {
+					.okr-list-progressbar-inner {
+						min-height: 80px;
+					}
+				}
 				&:hover {
 					.okr-list-progressbar {
 						.okr-list-progressbar-inner {
@@ -530,14 +537,6 @@
 					width: 16px;
 					height: 16px;
 				}
-				&.delete-btn {
-					color: $color-primary2;
-					svg {
-						path {
-							fill: $color-primary2;
-						}
-					}
-				}
 				&.kebab-icon {
 					width: auto;
 					height: auto;
@@ -645,7 +644,6 @@
 		width: 100%;
 		cursor: pointer;
 		position: relative;
-		min-height: 80px;
 		&.progressbar-active {
 			background: $color-white;
 			@include border-radius(6px 4px 4px 6px);
@@ -1502,13 +1500,16 @@
 			.MuiInputBase-root {
 				margin-left: -10px;
 				padding: 5px 10px;
-				border: 1.4px solid $color-primary1;
+				border: 1.4px solid transparent;
 				@include border-radius(6px);
 				textarea {
 					padding: 0;
 					font-size: $font-size-base;
 					line-height: $line-height2;
 					font-weight: $font-weight-regular;
+				}
+				&:hover{
+					border: 1.4px solid rgba($color-input-field, 0.5);
 				}
 				&.Mui-focused {
 					border: 1.4px solid $color-primary1;
