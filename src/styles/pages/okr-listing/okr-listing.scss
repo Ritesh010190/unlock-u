@@ -1300,6 +1300,15 @@
 		padding: 18px 40px 20px 20px;
 		@include flex;
 		background: $color-secondary2;
+		&.no-editable {
+			.popup-progress-track {
+				.MuiSlider-root {
+					.MuiSlider-thumb {
+						display: none;
+					}
+				}
+			}
+		}
 		.group-progress-left {
 			width: 33%;
 			padding-right: 15px;
