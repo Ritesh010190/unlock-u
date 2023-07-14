@@ -63,6 +63,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		getItemStyle,
 		snapshot,
 		okr,
+		kr,
+		type,
 		t,
 		updateTextValue,
 		updateName,
@@ -1149,7 +1151,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											}}
 										>
 											{!okr.edit ? (
-												<Box id={`obj-name-${okr?.goalObjectiveId}`} className='okr-after-edit'>
+												<Box
+													id={`obj-name-${okr?.goalObjectiveId}`}
+													className='okr-after-edit'
+													onClick={(e: any) => handleListAction(e, okr, kr, type)}
+												>
 													<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
 												</Box>
 											) : (

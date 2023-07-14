@@ -52,11 +52,20 @@
 			}
 			.okr-objective {
 				max-width: 100%;
-				min-height: 2em;
+				//min-height: 2em;
 				position: relative;
+				// .okr-after-edit {
+				// 	display: inline-block !important;
+				// 	overflow: inherit !important;
+				// }
 				.okr-after-edit {
-					display: inline-block !important;
-					overflow: inherit !important;
+					margin-left: -10px;
+					padding: 5px 10px;
+					border: 1.4px solid transparent;
+					@include border-radius(6px);
+					&:hover{
+						border: 1.4px solid rgba($color-input-field, 0.5);
+					}
 				}
 				.edit-okr-field {
 					position: relative;
@@ -113,7 +122,7 @@
 			}
 			&.okr-drag-wrap {
 				.card-toggle {
-					padding-top: 0.1875em;
+					padding-top: 7px;
 				}
 			}
 			.date-settings {
