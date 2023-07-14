@@ -1156,7 +1156,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													className='okr-after-edit'
 													onClick={(e: any) => handleListAction(e, okr, kr, 1)}
 												>
-													<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
+													<Tooltip arrow title={okr?.objectiveName || ''}>
+														<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
+													</Tooltip>
 												</Box>
 											) : (
 												<Fragment>
@@ -1556,7 +1558,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	className='okr-after-edit'
 																	onClick={(e: any) => handleListAction(e, okr, kr, 2)}
 																>
-																	<Typography variant='h4'>{kr?.keyDescription}</Typography>
+																	<Tooltip arrow title={kr?.keyDescription || ''}>
+																		<Typography variant='h4'>{kr?.keyDescription}</Typography>
+																	</Tooltip>
 																</Box>
 															) : (
 																<OkrTextEdit
