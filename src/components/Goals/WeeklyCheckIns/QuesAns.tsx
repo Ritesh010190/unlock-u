@@ -15,6 +15,7 @@ import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
 // import { TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
 import { WeeklyTaskDetails } from './WeeklyTaskDetails';
+import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -468,6 +469,37 @@ export const QuesAns: React.FC<any> = (props) => {
 														dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
 													></Box>
 												)}
+												{canCheckInEdit() && checkInData && checkInData.length > 0 && (
+													<Box className='ques-ans-list-bottom'>
+														<Box className='ques-ans-notes'>
+															<Typography className='short-des-text'>{t('checkinsNotesText')}</Typography>
+														</Box>
+														<Box className='ques-and-action'>
+															<Box className='textfield-action-btn'>
+																<OKRButton className='cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
+																<OKRButton
+																	className='save-btn'
+																	id={'save-btn'}
+																	icon={<TickIcon />}
+																	disabled={isDataSaving || checkIfHasEmptyData()}
+																	handleClick={(e: any) => {
+																		setIsFormEdited(false);
+																		handleCheckInUpdate();
+																	}}
+																/>
+															</Box>
+															{/* <OKRButton
+																handleClick={(e) => {
+																	setIsFormEdited(false);
+																	handleCheckInUpdate();
+																}}
+																className='btn-primary'
+																disabled={isDataSaving || checkIfHasEmptyData()}
+																text={t('submit')}
+															/> */}
+														</Box>
+													</Box>
+												)}
 											</Box>
 										</Box>
 									)}
@@ -476,31 +508,6 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				)}
 
-				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
-					<Box className='ques-ans-list-bottom'>
-						<Box className='ques-ans-notes'>
-							<Typography
-								className='short-des-text'
-								// dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
-							>
-								{t('checkinsNotesText')}
-							</Typography>
-						</Box>
-						<Box className='ques-and-action'>
-							<OKRButton
-								handleClick={(e) => {
-									setIsFormEdited(false);
-									handleCheckInUpdate();
-								}}
-								className='btn-primary'
-								disabled={isDataSaving || checkIfHasEmptyData()}
-								text={t('submit')}
-								// disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
-								// text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
-							/>
-						</Box>
-					</Box>
-				)}
 				{modalProps.open && (
 					<AlertDialog
 						message={t('checkinUnsavedMessage')}
