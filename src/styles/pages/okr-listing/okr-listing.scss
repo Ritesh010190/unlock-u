@@ -93,6 +93,11 @@
 							@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
 						}
 					}
+					.textfield-action-btn{
+						margin-right: 10px;
+						position: absolute;
+						right: 0;
+					}
 					.edit-okr-actions {
 						position: absolute;
 						right: 0;
@@ -299,6 +304,11 @@
 					padding-top: 12px;
 					padding-bottom: 12px;
 					.okr-objective{
+						.okr-after-edit{
+							.MuiTypography-h4{
+								font-weight: $font-weight-regular;
+							}
+						}
 						.edit-okr-field{
 							.MuiInputBase-root{
 								textarea{
@@ -874,9 +884,6 @@
 				margin-right: 10px;
 				text-align: right;
 				.textfield-action-btn {
-					margin-right: 10px;
-					position: absolute;
-					right: 0;
 					@include justify-content(flex-end);
 					.save-btn {
 						&.Mui-disabled {
@@ -1469,13 +1476,10 @@
 
 /**add text field css **/
 .add-kr-textfield {
-	width: 100%;
-	//margin-bottom: 0.5em;
-	//min-height: 5em;
+	width: 90%;
 	padding-left: 30px;
 	padding-top: 12px;
 	padding-bottom: 12px;
-	//background: $color-bg-tag;
 	border-radius: 6px;
 	@include transition-default;
 	@include animation(slide-down 1s);
@@ -1485,18 +1489,22 @@
 	}
 	.kr-field {
 		.add-kr {
-			width: 77.5%;
+			width: 100%;
 			min-height: 2em;
 			.MuiInputBase-root {
-				//padding: 0px;
-				//border: 0px;
+				margin-left: -10px;
+				padding: 5px 10px;
+				border: 1.4px solid $color-primary1;
+				@include border-radius(6px);
 				textarea {
-					//font-weight: $font-weight-bold !important;
-					//border: 0px;
-					//padding: 0;
+					padding: 0;
+					font-size: $font-size-base;
+					line-height: $line-height2;
+					font-weight: $font-weight-regular;
 				}
 				&.Mui-focused {
-					//box-shadow: none;
+					border: 1.4px solid $color-primary1;
+					@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
 				}
 			}
 		}

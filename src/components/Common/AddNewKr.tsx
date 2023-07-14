@@ -11,6 +11,8 @@ import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 import { Enums } from '../../config/enums';
 import { KrConfidencePopper } from './KrConfidencePopper';
 import { OKRListProgressBar } from './OKRListProgressBar';
+import { CancelIcon } from '../../config/svg/Action';
+import { TickIcon } from '../../config/svg/CommonSvgIcon';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -90,7 +92,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											key={`newly_added_key_${item.id}`}
 											onClick={handleUserClickOnCard}
 										>
-											<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+											<Box className='kr-field'>
 												<TextField
 													value={item.keyDescription}
 													className='add-kr'
