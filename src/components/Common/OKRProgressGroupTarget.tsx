@@ -203,13 +203,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='group-progress-block'>
-			<Box
-				className={`group-progress-top ${
-					!currentUser && isEditable ? 'progress-parent-row' : 'contributor-list-info contributor-list-info-first'
-				} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
-					!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? 'progress-not-set' : ''
-				}`}
-			>
+			<Box className={`group-progress-top ${!currentUser && isEditable ? '' : 'no-editable'} `}>
 				<Box className='group-progress-left'>
 					<Typography>Group Progress</Typography>
 				</Box>
