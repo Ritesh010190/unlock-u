@@ -123,7 +123,7 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 															</Typography>
 														) : record?.isContributor ? (
 															<Typography component='span' className='owner-chip' variant='body2'>
-																{t('contributorLabel')}
+																{callingFrom === 'CheckInTask' ? t('directReportLabel') : t('contributorLabel')}
 															</Typography>
 														) : (
 															<></>
