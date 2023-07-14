@@ -894,7 +894,7 @@
 			}
 			.popup-progress-value-bottom {
 				margin-top: 0px;
-				width: calc(100% - 46px);
+				width: calc(100% - 51px);
 				margin-right: 0px;
 				display: flex;
 				justify-content: flex-end;
@@ -1303,6 +1303,7 @@
 		&.no-editable {
 			.popup-progress-track {
 				.MuiSlider-root {
+					cursor: default;
 					.MuiSlider-thumb {
 						display: none;
 					}
@@ -1334,6 +1335,7 @@
 				position: static;
 			}
 		}
+
 		&:hover {
 			background: $color-bg-teamstag;
 		}
