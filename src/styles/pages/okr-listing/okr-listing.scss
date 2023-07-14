@@ -359,7 +359,11 @@
 						}
 					}
 				}
-
+				.okr-list-progressbar {
+					.okr-list-progressbar-inner {
+						min-height: 80px;
+					}
+				}
 				&:hover {
 					.okr-list-progressbar {
 						.okr-list-progressbar-inner {
@@ -640,7 +644,6 @@
 		width: 100%;
 		cursor: pointer;
 		position: relative;
-		min-height: 80px;
 		&.progressbar-active {
 			background: $color-white;
 			@include border-radius(6px 4px 4px 6px);
