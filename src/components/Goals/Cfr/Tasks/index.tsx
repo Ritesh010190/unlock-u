@@ -30,6 +30,7 @@ import {
 	deleteGlobalTask,
 	fetchGlobalTaskPending,
 	getAllGlobalTask,
+	getAllGlobalTaskDirect,
 	getRecentAssignee,
 } from '../../../../action/globalTask';
 import { useDispatch, useSelector } from 'react-redux';
@@ -570,7 +571,11 @@ export const Tasks: React.FC<any> = (props) => {
 			} else {
 				setTaskGroupByList([]);
 			}
-			const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
+			const updatedTaskListingsData =
+				taskListings && taskListings.length
+					? taskListings?.filter((rec: any) => rec.taskId !== newTask?.taskId)
+					: taskListings;
+			const newTaskList = newTask ? [newTask, ...updatedTaskListingsData] : updatedTaskListingsData || [];
 
 			const updatedTaskListings =
 				newTaskList && newTaskList.length
@@ -609,16 +614,17 @@ export const Tasks: React.FC<any> = (props) => {
 		setPageIndex(1);
 		const data = { ...globalTaskRequest, taskGroupByType: Enums.ZERO };
 		setGlobalTaskRequest(data);
-		// let taskListResp: any = await dispatch(getAllGlobalTaskDirect(data));
-		// if (taskListResp && taskListResp?.data) {
-		// 	renderTaskListDetails(taskListResp?.data, entity || null);
-		// } else {
-		// 	resetTabDetails(false);
-		if (allTaskList && allTaskList.length) {
-			entity ? setAllTaskList([entity, ...allTaskList]) : setAllTaskList([...allTaskList]);
-		} else {
-			entity ? setAllTaskList([entity]) : setAllTaskList([]);
+		let taskListResp: any = await dispatch(getAllGlobalTaskDirect(data));
+		if (taskListResp && taskListResp?.data) {
+			renderTaskListDetails(taskListResp?.data, entity || null);
 		}
+		//  else {
+		// 	resetTabDetails(false);
+		// if (allTaskList && allTaskList.length) {
+		// 	entity ? setAllTaskList([entity, ...allTaskList]) : setAllTaskList([...allTaskList]);
+		// } else {
+		// 	entity ? setAllTaskList([entity]) : setAllTaskList([]);
+		// }
 		// }
 	};
 	const getRecentSearchesList = () => {
