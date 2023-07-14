@@ -1556,15 +1556,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	className='okr-after-edit'
 																	onClick={(e: any) => handleListAction(e, okr, kr, 2)}
 																>
-																	<Typography variant='h5'>{kr?.keyDescription}</Typography>
-																	{/* <ListTooltip
-																		{...props}
-																		type={2}
-																		kr={kr}
-																		objName={kr?.keyDescription || ''}
-																		description={kr?.keyNotes || ''}
-																		showTasks={kr.totalTask > 0 ? true : false}
-																	/> */}
+																	<Typography variant='h4'>{kr?.keyDescription}</Typography>
 																</Box>
 															) : (
 																<OkrTextEdit

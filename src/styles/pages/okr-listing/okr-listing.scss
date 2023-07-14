@@ -66,6 +66,9 @@
 					&:hover{
 						border: 1.4px solid rgba($color-input-field, 0.5);
 					}
+					.MuiTypography-h4{
+						cursor: pointer;
+					}
 				}
 				.edit-okr-field {
 					position: relative;
@@ -75,10 +78,20 @@
 						display: none;
 					}
 					.MuiInputBase-root {
-						padding: 0.25em 0.5em;
-						border: 1px solid $color-input-field;
-						border-radius: 6px 6px 0;
-						box-shadow: none;
+						margin-left: -10px;
+						padding: 5px 10px;
+						border: 1.4px solid $color-primary1;
+						@include border-radius(6px 6px 0);
+						textarea {
+							padding: 0;
+							font-size: $font-size-base;
+							line-height: $line-height2;
+							font-weight: $font-weight-bold !important;
+						}
+						&.Mui-focused {
+							border: 1.4px solid $color-primary1;
+							@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
+						}
 					}
 					.edit-okr-actions {
 						position: absolute;
@@ -285,6 +298,15 @@
 					padding-left: 30px;
 					padding-top: 12px;
 					padding-bottom: 12px;
+					.okr-objective{
+						.edit-okr-field{
+							.MuiInputBase-root{
+								textarea{
+									font-weight: $font-weight-regular!important;
+								}
+							}
+						}
+					}
 				}
 				ul {
 					background-color: $color-bg-teamstag;
@@ -852,6 +874,9 @@
 				margin-right: 10px;
 				text-align: right;
 				.textfield-action-btn {
+					margin-right: 10px;
+					position: absolute;
+					right: 0;
 					@include justify-content(flex-end);
 					.save-btn {
 						&.Mui-disabled {

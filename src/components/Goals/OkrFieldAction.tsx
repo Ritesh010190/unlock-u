@@ -154,13 +154,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						}
 						handleClick={(e: any) => handleOpen(e, 'notes')}
 					/> */}
-					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
-						<Box className='spinner'>
-							<Box className='bounce1'></Box>
-							<Box className='bounce2'></Box>
-							<Box className='bounce3'></Box>
-						</Box>
-					)}
 				</Box>
 			) : (
 				<></>
