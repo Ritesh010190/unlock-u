@@ -129,7 +129,14 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					if (callingFrom === 'KrTask' || callingFrom === 'CheckInTask') {
 						setLoader(false);
 						resetTabDetails(true);
-						props.getAllTaskCallBack(entity || null);
+
+						const updatedRecord = {
+							...entity,
+							momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+							historyDate: entity?.dueDate || null,
+							history: entity.taskName || '',
+						};
+						props.getAllTaskCallBack(updatedRecord || null);
 
 						if (callingFrom === 'CheckInTask') {
 							const responseAPI = messageList || {};
@@ -150,14 +157,20 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								resetTabDetails(true);
 								taskListResp = await dispatch(getAllGlobalTaskDirect(defaultTaskListRequest));
 							}
+							const updatedRecord = {
+								...entity,
+								momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+								historyDate: entity?.dueDate || null,
+								history: entity.taskName || '',
+							};
 							if (taskListResp && taskListResp?.data) {
-								renderTaskListDetails(taskListResp?.data, entity);
+								renderTaskListDetails(taskListResp?.data, updatedRecord);
 							} else {
 								resetTabDetails(false);
 								if (allTaskList && allTaskList.length) {
-									setAllTaskList([entity, ...allTaskList]);
+									setAllTaskList([updatedRecord, ...allTaskList]);
 								} else {
-									setAllTaskList([entity]);
+									setAllTaskList([updatedRecord]);
 								}
 							}
 						}
