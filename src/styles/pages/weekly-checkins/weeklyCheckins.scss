@@ -331,14 +331,18 @@
 			align-items: unset;
 			background: $color-bg-form;
 			@include border-radius(6px);
-
+			.editor-active {
+				.ck.ck-editor__main > .ck-content {
+					@include border-radius(0px 0px 0px 6px !important);
+				}
+			}
 			.accomplish-ques-title {
 				@include flex;
 				@include justify-content(space-between);
 				margin-bottom: 11px;
 				.acc-task-import-btn {
 					padding: 0;
-					max-width: 140px;
+					max-width: 240px;
 					font-size: $font-size-h6;
 					font-weight: $font-weight-bold;
 					line-height: $line-height5;
@@ -819,12 +823,13 @@
 	.ques-ans-list-bottom {
 		@include flex;
 		@include justify-content(space-between);
-		@include align-items(center);
-		padding: 0 30px 30px;
+		//@include align-items(center);
+		padding: 0;
 		background: $color-bg-form;
 		@include border-radius(0 0 6px 6px);
 		.ques-ans-notes {
 			max-width: 450px;
+			padding-top: 11px;
 			.short-des-text {
 				font-size: $font-size-h6;
 				font-weight: $font-weight-regular;

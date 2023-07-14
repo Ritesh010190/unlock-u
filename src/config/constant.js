@@ -478,7 +478,7 @@ export const globalTaskPriorityLabels = {
 
 export const globalTaskSourceLabels = {
 	1: 'OKRs',
-	2: 'Check-ins',
+	2: 'Check-in',
 	3: '1-on-1',
 	4: 'Generic',
 };
