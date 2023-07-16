@@ -94,6 +94,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		readOnlyView,
 		isFutureCycle = true,
 		isPastCycle,
+		setShowAddGoal,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
@@ -2466,6 +2467,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								setEditModee={setEditModee}
 								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 								handleOpenImportDrawer={handleOpenImportDrawer}
+								setShowAddGoal={setShowAddGoal}
 							/>
 						</>
 					)}

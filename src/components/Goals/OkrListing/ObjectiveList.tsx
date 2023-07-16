@@ -694,13 +694,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			let isInvalid = false;
 			if (!checkMandatoryFieldforObjective(okr) && saveType !== 3) {
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryObjectiveField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			} else if (
 				saveType !== 3 &&
 				(newKeyList.find(
@@ -711,14 +705,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							!checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
 					))
 			) {
+				setShowTooltip(true);
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryOkrField'),
-					module: 'validateForm',
-					data: {},
-				});
 			}
 
 			if (isError === true) {
@@ -745,13 +733,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 				saveChanges(event, updatedDetails, saveType);
 			} else if (saveType !== 3) {
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryOkrField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			}
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
@@ -763,13 +745,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			let isInvalid = false;
 			if (saveType !== 3 && !checkMandatoryFieldforObjective(okr)) {
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryObjectiveField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			} else if (
 				saveType !== 3 &&
 				okr.myGoalsDetails.find(
@@ -777,13 +753,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				)
 			) {
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryOkrField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			}
 			if (!isInvalid) {
 				saveChanges(event, okr, saveType);
@@ -1080,6 +1050,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setOpenWeeklyTrendDrawer({ open: true, data: { okr: kr, type, confidenceValue, rootDetail: okr } });
 	};
 
+	const [showTooltip, setShowTooltip] = useState(false);
+	useEffect(() => {
+		if (showTooltip) {
+			console.log('adssadaddas');
+			setTimeout(() => {
+				setShowTooltip(false);
+			}, 3000);
+		}
+	}, [showTooltip]);
+
+	const isValidOkrKr = (data: any, type: string) => {
+		if(type === 'okr') { 
+			return showTooltip && !checkMandatoryFieldforObjective(data) && finalSubmitted
+		} else if(type === 'kr') {
+			return showTooltip && !checkMandatoryFieldforKR(data) && finalSubmitted
+		}
+		return false;
+	};
 	return (
 		<Fragment>
 			<Box
@@ -1325,6 +1313,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														? 'settings-btn settings-btn-error'
 														: 'settings-btn'
 												}
+												showTooltip={isValidOkrKr(okr, 'okr')}
 												{...props}
 											/>
 										)}
@@ -1347,6 +1336,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														? 'settings-btn settings-btn-error'
 														: 'settings-btn'
 												}
+												showTooltip={isValidOkrKr(okr, 'okr')}
 												{...props}
 											/>
 										) : (
@@ -1368,6 +1358,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															? 'settings-btn settings-btn-error'
 															: 'settings-btn'
 													}
+													showTooltip={isValidOkrKr(okr, 'okr')}
 													{...props}
 													openCFR={openCFR}
 													setOpenCFR={setOpenCFR}
@@ -1389,6 +1380,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														? 'settings-btn settings-btn-error'
 														: 'settings-btn'
 												}
+												showTooltip={isValidOkrKr(okr, 'okr')}
 												{...props}
 												openCFR={openCFR}
 												setOpenCFR={setOpenCFR}
@@ -1522,7 +1514,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box
 									className={`okr-listing-wrapper kr-listing-content ${
 										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
-									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''}`}
+									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
+										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
+									}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1741,6 +1735,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			? 'settings-btn settings-btn-error'
 																			: 'settings-btn'
 																	}
+																	showTooltip={isValidOkrKr(kr, 'kr')}
 																/>
 															)}
 														{currentUser && !isPastCycle && !props.isTeamView && (
@@ -1761,6 +1756,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		? 'settings-btn settings-btn-error'
 																		: 'settings-btn'
 																}
+																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
 														{isPastCycle && !props.isTeamView && (
@@ -1780,6 +1776,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		? 'settings-btn settings-btn-error'
 																		: 'settings-btn'
 																}
+																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
 														{props.readOnlyView === true ? (
@@ -1867,6 +1864,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<AddNewKr
 							{...props}
 							okr={okr}
+							isValidOkrKr={isValidOkrKr}
 							newKeyList={newKeyList}
 							handleKRFocus={handleKRFocus}
 							handleKRBlur={handleKRBlur}

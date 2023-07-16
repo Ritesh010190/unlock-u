@@ -22,6 +22,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		peopleViewActions,
 		handleCfrOpen,
 		isPastCycle,
+		showTooltip,
 	} = props;
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -104,11 +105,14 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					) : null} */}
 					{!peopleViewActions && !isOnlyEdit && !isPastCycle ? (
 						<OKRButton
-							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
+							className={` ${settingBtnclassName ? settingBtnclassName : 'settings-btn'} ${
+								showTooltip ? 'settings-btn-error' : ''
+							}`}
+							tooltipClassName={`tooltip-layout3 ${showTooltip ? 'tooltip-error-new' : ''}`}
 							id={`setting-btn-${id}`}
 							icon={<SettingsIcon />}
 							//title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
-							title={`${t('attributesLabel')}`}
+							title={`${!showTooltip ? t('attributesLabel') : t('okrHoverText')}`}
 							handleClick={(e: any) => {
 								if (!apiCallWip) {
 									props.updateCalloutPanel('');
@@ -120,6 +124,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 									removeLocalStorageItem('showCallouts');
 								}
 							}}
+							openTooltip={showTooltip}
 						/>
 					) : isPastCycle ? (
 						<></>

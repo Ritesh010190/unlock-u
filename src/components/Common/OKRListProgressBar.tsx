@@ -261,10 +261,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			<div
 				className={`okr-list-progressbar-inner ${openProgressDetail ? 'progressbar-active' : ''}`}
 				onClick={(e: any) => {
-					if (1 || newKr) {
-						handleToggle(e);
-						handlePopperScroll(e, `kr-popper-progress-detail-${kr.goalKeyId || kr.krId}`);
-					}
+					handleToggle(e);
+					handlePopperScroll(e, `kr-popper-progress-detail-${kr.goalKeyId || kr.krId}`);
 				}}
 				id={`okr-progress-${kr.goalKeyId || kr.krId}`}
 			>
@@ -556,7 +554,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															item && (
 																<Box
 																	className={`progress-contributor-row ${
-																		item.employeeId === userDetail.employeeId
+																		!currentUser && item.employeeId === userDetail.employeeId
 																			? 'progress-parent-row'
 																			: 'contributor-list-info'
 																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}

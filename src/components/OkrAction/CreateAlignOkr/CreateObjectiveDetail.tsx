@@ -147,13 +147,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {
-			setModalPropsOKR({
-				open: true,
-				type: 'validateForm',
-				message: t('confirmMandatoryOkrField'),
-				module: 'validateForm',
-				data: {},
-			});
+			setShowTooltip(true);
 		}
 	};
 
@@ -287,6 +281,18 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		objectiveDetail?.cycleDetailData && setSelectedCycleDetails(objectiveDetail?.cycleDetailData);
 	}, [objectiveDetail]);
 
+	
+
+	const [showTooltip, setShowTooltip] = useState(false);
+	useEffect(() => {
+		if (showTooltip) {
+			setTimeout(() => {
+				setShowTooltip(false);
+			}, 3000);
+		}
+	}, [showTooltip]);
+	
+
 	return (
 		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
 			<Box className='create-okr-card' id='create-okr-card'>
@@ -381,6 +387,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										tooltipClassName={`tooltip-layout3 ${
 											!checkMandatoryFieldforObjective() && finalSubmitted ? 'tooltip-error-new' : ''
 										}`}
+										openTooltip={!checkMandatoryFieldforObjective() && finalSubmitted ? true : false}
 									/>
 									<OKRButton
 										className='delete-btn'
