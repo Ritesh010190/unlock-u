@@ -620,6 +620,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														tooltipClassName={`tooltip-layout3 ${
 															!checkMandatoryFieldforKR() && finalSubmitted ? 'tooltip-error-new' : ''
 														}`}
+														openTooltip={!checkMandatoryFieldforKR() && finalSubmitted ? true : false}
 													/>
 													<OKRButton
 														className='delete-btn'

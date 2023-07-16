@@ -547,6 +547,13 @@
 				}
 			}
 		}
+		&.kr-level-error {
+			.card-toggle {
+				.okr-field-actions {
+					opacity: 1;
+				}
+			}
+		}
 	}
 	.no-record-message {
 		padding-top: 2em;
