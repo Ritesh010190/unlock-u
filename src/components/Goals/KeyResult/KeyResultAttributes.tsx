@@ -504,16 +504,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated && setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
-		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
-			const updatedContributorDetails = contributorDetails.map((item: any) => ({
-				...item,
-				targetValue: value,
-			}));
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
-		} else {
-			updateOwnerData('targetValue', value);
-		}
+		updateOwnerData('targetValue', value);
 	};
 
 	const handleCurrencySelection = (selectedCurrency: any) => {
