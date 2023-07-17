@@ -108,7 +108,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							className={` ${settingBtnclassName ? settingBtnclassName : 'settings-btn'} ${
 								showTooltip ? 'settings-btn-error' : ''
 							}`}
-							tooltipClassName={`tooltip-layout3 ${showTooltip ? 'tooltip-error-new' : ''}`}
+							tooltipClassName={`${showTooltip ? 'tooltip-layout3 tooltip-error-new' : ''}`}
 							id={`setting-btn-${id}`}
 							icon={<SettingsIcon />}
 							//title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}

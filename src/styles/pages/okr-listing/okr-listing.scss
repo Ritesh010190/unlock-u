@@ -310,6 +310,20 @@
 					}
 				}
 			}
+			&.obj-title-edited{
+				.okr-head{
+					.okr-status-info,
+					.drag-icon{
+						display: none;
+					}
+					.card-toggle{
+						.btn-blue-chip,
+						.teams-chips{
+							display: none;
+						}
+					}
+				}
+			}
 		}
 
 		&.kr-listing-content {
@@ -380,6 +394,7 @@
 						}
 					}
 				}
+				
 			}
 			&.openKrAdd {
 				ul {
@@ -394,6 +409,14 @@
 				}
 				ul {
 					box-shadow: 0px 10px 15px rgba($color-primary2, 0.3) !important;
+				}
+			}
+			&.kr-title-edited{
+				.card-toggle{
+					.btn-weight,
+					.teams-chips{
+						display: none;
+					}
 				}
 			}
 		}
@@ -464,9 +487,10 @@
 			@include inline-flex;
 			@include align-items(center);
 			.btn-blue-chip {
+				margin-right: 15px;
 				svg {
 					@include transition-rotate;
-					margin-right: 0.25em;
+					margin-right: 4px;
 					width: 10px;
 					height: 10px;
 					path {
@@ -499,7 +523,7 @@
 				margin: 0;
 				.MuiChip-root {
 					height: 20px;
-					margin: 0 0 0 12px;
+					margin: 0 15px 0 0;
 					padding: 0;
 					background: #e5eabe;
 					color: #798902;
@@ -520,7 +544,7 @@
 				}
 			}
 			.set-timeline-area {
-				margin-right: 15px;
+				margin: 0 15px 0 0;
 				.timeline-field {
 					.calendar-btn {
 						button {
@@ -528,6 +552,9 @@
 						}
 					}
 				}
+			}
+			.btn-weight{
+				margin-right: 15px;
 			}
 		}
 		&.highlighted-okr {
@@ -553,6 +580,9 @@
 						background: transparent;
 					}
 				}
+			}
+			.settings-btn{
+				margin-right:15px;
 			}
 		}
 		&.kr-level-error {
