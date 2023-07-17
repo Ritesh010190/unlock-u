@@ -17,10 +17,10 @@ import { useTranslation } from 'react-i18next';
 import { ContentCopyIcon, DueDateIcon, SearchIcon } from '../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../..//Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
-import { CrossIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { AlignNewArrow, UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { AlignNewArrow, UpArrowIcon, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { completedOneOneOneTask, getAllMomDetails } from '../../../action/oneOnOneRequest';
@@ -908,30 +908,30 @@ export const MomDrawer = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
-					<Box className='drawer-blue-bg-full'>
-						<Box className='drawer-input-field'>
-							{momDetails && momDetails?.length === 0 ? (
-								<Box className='search-no-record-global'>
-									<Box className='no-record-message'>
-										<Typography variant='h2' component='h2'>
-											{t('NoRecord')}
-										</Typography>
-										{/* <Typography variant='h6' className='no-sentence-case'>
+
+					<Box className='mom-list-outer'>
+						{momDetails && momDetails?.length === 0 ? (
+							<Box className='search-no-record-global'>
+								<Box className='no-record-message'>
+									<Typography variant='h2' component='h2'>
+										{t('NoRecord')}
+									</Typography>
+									{/* <Typography variant='h6' className='no-sentence-case'>
 											{t('searchHighlightNotFound')}
 										</Typography> */}
-										<AnimatedIcon
-											className=''
-											width='230'
-											type='image/svg+xml'
-											alt={t('globalSearchNoRecord')}
-											imagePath={noRecordFound}
-										/>
-									</Box>
+									<AnimatedIcon
+										className=''
+										width='230'
+										type='image/svg+xml'
+										alt={t('globalSearchNoRecord')}
+										imagePath={noRecordFound}
+									/>
 								</Box>
-							) : null}
-							{momDetails && momDetails?.length ? (
-								<Box className='mom-meeting-list'>
-									{/* <Box className='mom-meeting-head'>
+							</Box>
+						) : null}
+						{momDetails && momDetails?.length ? (
+							<Box className='mom-meeting-list'>
+								{/* <Box className='mom-meeting-head'>
 										{isDateRangeChanged ? (
 											<Typography variant='body2' className='short-des-text'>
 												{t('momDateSelected')}
@@ -942,17 +942,26 @@ export const MomDrawer = (props: any) => {
 											</Typography>
 										)}
 									</Box> */}
-									{/* tile repeat start */}
-									{momDetails?.map((item: any, index: number) => {
-										return (
-											<Box className='mom-meeting-list-row'>
-												<Box
-													className={`mom-meeting-list-head ${
-														expandedList.indexOf(item?.oneToOneDetailId) !== -1 ? 'expand-head' : 'collapse-head'
-													}`}
-													onClick={(e) => handleManageDepartment(e, item?.oneToOneDetailId)}
-												>
-													<Box className='mom-meeting-list-head-inner'>
+								{/* tile repeat start */}
+								{momDetails?.map((item: any, index: number) => {
+									return (
+										<Box className='mom-meeting-list-row'>
+											<Box
+												className={`mom-meeting-list-head ${
+													expandedList.indexOf(item?.oneToOneDetailId) !== -1 ? 'expand-head' : 'collapse-head'
+												}`}
+												onClick={(e) => handleManageDepartment(e, item?.oneToOneDetailId)}
+											>
+												<Box className='mom-meeting-list-head-inner'>
+													<Tooltip
+														arrow
+														title={
+															expandedList.indexOf(item?.oneToOneDetailId) !== -1
+																? t('collapseLabel')
+																: t('expendLabel')
+														}
+														placement={'top'}
+													>
 														<Box
 															className={`rotating-arrow ${
 																expandedList.indexOf(item?.oneToOneDetailId) !== -1 ? 'expand' : 'collapse'
@@ -960,58 +969,58 @@ export const MomDrawer = (props: any) => {
 														>
 															<RightArrowIcon />
 														</Box>
-														<Box className='mom-meeting-title'>
-															<Typography>{item?.oneToOneTitle}</Typography>
-															<Typography variant='h6'>{getMonthDateYear(item?.createdOn)}</Typography>
-														</Box>
+													</Tooltip>
+													<Box className='mom-meeting-title'>
+														<Typography>{item?.oneToOneTitle}</Typography>
+														<Typography variant='h6'>{getMonthDateYear(item?.createdOn)}</Typography>
 													</Box>
 												</Box>
-												<Collapse
-													className='mom-meeting-list-content'
-													in={expandedList.indexOf(item?.oneToOneDetailId) !== -1}
-												>
-													{item?.isNotesTask ? (
-														<RenderSelfDetails record={item} type={'Self'} indexVal={index} />
-													) : (
-														<Box className='meeting-participant-info'>
-															<Box className='participants-no-data'>
-																<Box className='no-task-content'>
-																	<Typography variant='h6'>{t('noNotesTask')}</Typography>
-																</Box>
+											</Box>
+											<Collapse
+												className='mom-meeting-list-content'
+												in={expandedList.indexOf(item?.oneToOneDetailId) !== -1}
+											>
+												{item?.isNotesTask ? (
+													<RenderSelfDetails record={item} type={'Self'} indexVal={index} />
+												) : (
+													<Box className='meeting-participant-info'>
+														<Box className='participants-no-data'>
+															<Box className='no-task-content'>
+																<Typography variant='h6'>{t('noNotesTask')}</Typography>
 															</Box>
 														</Box>
-													)}
-												</Collapse>
-											</Box>
-										);
-									})}
-									{/* tile repeat end */}
-									{showLoadMore ? (
-										<Box className='load-more-area'>
-											<OKRButton
-												className='load-more-btn btn-small-text'
-												handleClick={() => {
-													getAllMomDetailsAPICall(pageIndexVal || Enums.ZERO, '');
-												}}
-												text={
-													loader ? (
-														<Box className='spinner'>
-															<Box className='bounce1'></Box>
-															<Box className='bounce2'></Box>
-															<Box className='bounce3'></Box>
-														</Box>
-													) : (
-														t('Load more')
-													)
-												}
-											/>
+													</Box>
+												)}
+											</Collapse>
 										</Box>
-									) : (
-										<></>
-									)}
-								</Box>
-							) : null}
-						</Box>
+									);
+								})}
+								{/* tile repeat end */}
+								{showLoadMore ? (
+									<Box className='load-more-area'>
+										<OKRButton
+											className='load-more-btn btn-small-text'
+											handleClick={() => {
+												getAllMomDetailsAPICall(pageIndexVal || Enums.ZERO, '');
+											}}
+											text={
+												loader ? (
+													<Box className='spinner'>
+														<Box className='bounce1'></Box>
+														<Box className='bounce2'></Box>
+														<Box className='bounce3'></Box>
+													</Box>
+												) : (
+													t('Load more')
+												)
+											}
+										/>
+									</Box>
+								) : (
+									<></>
+								)}
+							</Box>
+						) : null}
 					</Box>
 				</Box>
 			</Box>

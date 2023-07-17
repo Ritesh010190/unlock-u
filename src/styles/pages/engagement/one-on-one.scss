@@ -1158,58 +1158,75 @@
 		}
 	}
 	.mom-meeting-list {
-		padding: 30px 0 0;
+		padding: 0px 0 0;
+		.load-more-area {
+			padding: 0 50px;
+		}
+		.MuiCollapse-wrapperInner {
+			padding: 0 60px;
+		}
 		.mom-meeting-head {
 			margin-bottom: 10px;
 		}
 		.mom-meeting-list-row {
 			margin-bottom: 10px;
+			background: $color-bg-form;
 			.mom-meeting-list-head {
-				border: 1.4px solid $color-border-tile;
-				@include border-radius(0.375em);
+				//border: 1.4px solid $color-border-tile;
+				//@include border-radius(0.375em);
 				position: relative;
-				background-color: $color-white;
-				@include border-radius(0.375em);
-				transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-				transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-				transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+				// background-color: $color-white;
+				// @include border-radius(0.375em);
+				// transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+				// transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+				// transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 
 				&.expand-head {
 					.mom-meeting-list-head-inner {
-						@include box-shadow(2px 0 20px rgba(41, 41, 41, 0.12));
+						//@include box-shadow(2px 0 20px rgba(41, 41, 41, 0.12));
 					}
 				}
 			}
 			.mom-meeting-list-head-inner {
 				position: relative;
-				padding: 12px 40px;
+				padding: 22px 60px;
 				cursor: pointer;
 
 				.rotating-arrow {
 					cursor: pointer;
 					position: absolute;
-					width: 22px;
-					height: 100%;
-					left: -1.4px;
-					top: 0px;
-					background: rgba($color-secondary2, 0.5);
+					width: 24px;
+					height: 24px;
+					left: 34px;
+					top: 22px;
 					opacity: 1;
+					@include border-radius(50%);
 					@include flex;
 					@include align-items(center);
 					@include justify-content(center);
 					@include transition(0.5s);
 					svg {
 						@include transition(0.5s);
+						width: 10px;
+						height: 10px;
+						path {
+							fill: $color-primary2;
+							stroke: $color-primary2;
+						}
 					}
 					&.expand {
 						svg {
 							@include transform(rotate(90deg));
 						}
 					}
+					&:hover {
+						background: rgba($color-secondary2, 1);
+					}
 				}
 				.mom-meeting-title {
 					.MuiTypography-body1 {
 						margin-bottom: 8px;
+						font-weight: $font-weight-bold;
 					}
 				}
 			}
@@ -1217,6 +1234,9 @@
 				padding-top: 30px;
 				padding-bottom: 30px;
 				border-bottom: 1.4px solid $color-border-tile;
+				&:first-child {
+					padding-top: 3px;
+				}
 				&:last-child {
 					border-bottom: 0px;
 				}
