@@ -28,12 +28,13 @@
 						bottom: calc(100% - 7px);
 						z-index: 1;
 						background: $color-white;
+						@include border-radius(16px);
 						.generate-okr-btn {
 							left: -56px;
 							top: 12px;
 						}
 						.draft-chip {
-							margin-right: 7px;
+							//margin-right: 7px;
 							height: auto;
 							padding: 0px;
 							background: $color-okr-highlighter;
@@ -44,6 +45,13 @@
 								color: $color-tags;
 								line-height: $line-height5;
 								text-transform: uppercase;
+							}
+						}
+						.okr-nature-type-tag {
+							.MuiTypography-subtitle2{
+								line-height: 16px;
+								padding: 0 4px 0 7px;
+								@include border-radius(16px);
 							}
 						}
 					}
