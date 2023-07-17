@@ -528,6 +528,29 @@
 	&.highlight-task {
 		background-color: $color-okr-highlighter !important;
 	}
+	&.task-list-panel-grey-out {
+		opacity: 0.5;
+		.quick-links-btn {
+			.links-col {
+				.btn-link-type1,
+				.link-icon-btn {
+					color: rgba($color-primary2, 0.5) !important;
+					svg {
+						path {
+							fill: rgba($color-primary2, 0.5) !important;
+						}
+					}
+					.alert-due-on {
+						svg {
+							path {
+								fill: $color-white !important;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }
 .load-more-area {
 	.btn-small-text {
