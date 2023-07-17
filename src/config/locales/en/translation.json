@@ -1623,5 +1623,7 @@
 	"dragDropText":"Drag and drop <br/>to reorder",
 	"pullIncompleteTasks":"Pull incomplete tasks from last week",
 	"requestedOn":"Requested on",
-	"oneOnOneWithHtml":"<span>1-on-1</span> with"
+	"oneOnOneWithHtml":"<span>1-on-1</span> with",
+	"expendLabel": "Expand",
+	"collapseLabel": "Collapse"
 }
