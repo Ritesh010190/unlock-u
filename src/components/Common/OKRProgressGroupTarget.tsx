@@ -82,6 +82,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		setIsProgressUpdated,
 		popperError,
 		setPopperError,
+		isEditable,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -127,7 +128,11 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			setScoreInNumber('');
 		}
 
-		let percentage = getPercentageOfKr(loginUserAvatar?.ownStartValue, loginUserAvatar?.currentValue, loginUserAvatar?.ownTargetValue);
+		let percentage = getPercentageOfKr(
+			loginUserAvatar?.ownStartValue,
+			loginUserAvatar?.currentValue,
+			loginUserAvatar?.ownTargetValue
+		);
 		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
@@ -196,10 +201,9 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	const editAllowed = () => {
 		return !isScoreLocked && !currentUser;
 	};
-	console.log(kr);
 	return (
 		<Box className='group-progress-block'>
-			<Box className='group-progress-top'>
+			<Box className={`group-progress-top ${!currentUser && isEditable ? '' : 'no-editable'} `}>
 				<Box className='group-progress-left'>
 					<Typography>Group Progress</Typography>
 				</Box>
@@ -209,10 +213,20 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 							<Box className='popup-progress-track'>
 								<Box className='popup-progress-value'>
 									<Typography variant='h6'>
-										{getTargetValueFormated(loginUserAvatar?.ownStartValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
+										{getTargetValueFormated(
+											loginUserAvatar?.ownStartValue,
+											kr?.metricId,
+											kr?.currencyId,
+											props.okrMasterData
+										)}
 									</Typography>
 									<Typography variant='h6'>
-										{getTargetValueFormated(loginUserAvatar?.ownTargetValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
+										{getTargetValueFormated(
+											loginUserAvatar?.ownTargetValue,
+											kr?.metricId,
+											kr?.currencyId,
+											props.okrMasterData
+										)}
 									</Typography>
 								</Box>
 								<Box className='popup-progress-rail'>
@@ -232,58 +246,66 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 									/>
 								</Box>
 							</Box>
-							<Typography variant='h6'>{progressValuePercentage}%</Typography>
+							<Typography variant='h6'>{progressValuePercentage ? progressValuePercentage : 0}%</Typography>
 						</Box>
-						<Box className='progress-input-area'>
-							{editAllowed() ? (
-								<Box className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}>
-									<TextField
-										placeholder={'100.00'}
-										inputProps={{
-											inputType: 'numberFieldProgress',
-										}}
-										className={`${popperError ? 'progress-input-unsaved' : ''}`}
-										value={scoreInNumber}
-										name='percentage'
-										InputProps={{
-											startAdornment: <InputAdornment position='start'>%</InputAdornment>,
-										}}
-										onChange={(e: any) => {
-											handleFieldChange(e.target.value);
-										}}
-									/>
-									{isProgressUpdated && (
-										<Box className='textfield-action-btn'>
-											<OKRButton
-												className='cancel-btn'
-												id={'cancel-btn'}
-												icon={<CancelIcon />}
-												handleClick={() => resetProgress()}
-											/>
-											<OKRButton
-												className='save-btn'
-												id={'save-btn'}
-												icon={<TickIcon />}
-												disabled={!isProgressUpdated}
-												handleClick={(e: any) => {
-													saveProgress();
-												}}
-											/>
-										</Box>
-									)}
-								</Box>
-							) : (
-								<Box className='popup-progress-value-bottom'>
-									<Typography variant='h6'>
-										{getTargetValueFormated(loginUserAvatar?.currentValue, kr?.metricId, kr?.currencyId, props.okrMasterData)}
-									</Typography>
-								</Box>
-							)}
-							<Box className='progress-link-icon'></Box>
-						</Box>
+						{isEditable && (
+							<Box className='progress-input-area'>
+								{editAllowed() ? (
+									<Box className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}>
+										<TextField
+											placeholder={'100.00'}
+											inputProps={{
+												inputType: 'numberFieldProgress',
+											}}
+											className={`${popperError ? 'progress-input-unsaved' : ''}`}
+											value={scoreInNumber}
+											name='percentage'
+											InputProps={{
+												startAdornment: <InputAdornment position='start'>%</InputAdornment>,
+											}}
+											onChange={(e: any) => {
+												handleFieldChange(e.target.value);
+											}}
+										/>
+										{isProgressUpdated && (
+											<Box className='textfield-action-btn'>
+												<OKRButton
+													className='cancel-btn'
+													id={'cancel-btn'}
+													icon={<CancelIcon />}
+													handleClick={() => resetProgress()}
+												/>
+												<OKRButton
+													className='save-btn'
+													id={'save-btn'}
+													icon={<TickIcon />}
+													disabled={!isProgressUpdated}
+													handleClick={(e: any) => {
+														saveProgress();
+													}}
+												/>
+											</Box>
+										)}
+									</Box>
+								) : (
+									<Box className='popup-progress-value-bottom'>
+										<Typography variant='h6'>
+											{getTargetValueFormated(
+												loginUserAvatar?.currentValue,
+												kr?.metricId,
+												kr?.currencyId,
+												props.okrMasterData
+											)}
+										</Typography>
+									</Box>
+								)}
+								<Box className='progress-link-icon'></Box>
+							</Box>
+						)}
 					</Box>
 				</Box>
 			</Box>
+
 			<Box className='group-progress-bottom'>
 				<Box className='group-progress-contributor-list'>
 					<Box className='group-progress-contributor-row'>
@@ -311,7 +333,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 										<Box className='progress-contributor-info'>
 											<Box className='user-info'>
 												<Box className='user-img'>
-													{item.isAssigned && (
+													{(item.isAssigned || !isEditable) && (
 														<Tooltip title={t('givenByYou')} arrow>
 															<Box className='arrow-icon assign-arrow-icon'>
 																<AlignNewArrow />
@@ -336,15 +358,17 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 													{item.employeeId === loginUserAvatar.employeeId && (
 														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 													)}
-													<Box className='progress-kebab-icon'>
-														<OKRButton
-															className={'more-btn'}
-															title={t('moreActionsLevel')}
-															icon={<KebabIcon />}
-															handleClick={(e: any) => handleMenuClick(e, item)}
-															tooltipPlacement={'top'}
-														/>
-													</Box>
+													{isEditable && (
+														<Box className='progress-kebab-icon'>
+															<OKRButton
+																className={'more-btn'}
+																title={t('moreActionsLevel')}
+																icon={<KebabIcon />}
+																handleClick={(e: any) => handleMenuClick(e, item)}
+																tooltipPlacement={'top'}
+															/>
+														</Box>
+													)}
 												</Box>
 											</Box>
 										</Box>

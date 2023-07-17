@@ -973,6 +973,7 @@ export const Goals: React.FC<any> = (props) => {
 						}
 						isPastCycle={props?.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID}
 						redirectToCycleId={redirectToCycle}
+						setShowAddGoal={setShowAddGoal}
 					/>
 				</Box>
 			</Box>

@@ -63,6 +63,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		getItemStyle,
 		snapshot,
 		okr,
+		kr,
+		type,
 		t,
 		updateTextValue,
 		updateName,
@@ -692,13 +694,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			let isInvalid = false;
 			if (!checkMandatoryFieldforObjective(okr) && saveType !== 3) {
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryObjectiveField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			} else if (
 				saveType !== 3 &&
 				(newKeyList.find(
@@ -709,14 +705,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							!checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
 					))
 			) {
+				setShowTooltip(true);
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryOkrField'),
-					module: 'validateForm',
-					data: {},
-				});
 			}
 
 			if (isError === true) {
@@ -743,13 +733,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 				saveChanges(event, updatedDetails, saveType);
 			} else if (saveType !== 3) {
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryOkrField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			}
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
@@ -761,13 +745,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			let isInvalid = false;
 			if (saveType !== 3 && !checkMandatoryFieldforObjective(okr)) {
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryObjectiveField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			} else if (
 				saveType !== 3 &&
 				okr.myGoalsDetails.find(
@@ -775,13 +753,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				)
 			) {
 				isInvalid = true;
-				setModalPropsOKR({
-					open: true,
-					type: 'validateForm',
-					message: t('confirmMandatoryOkrField'),
-					module: 'validateForm',
-					data: {},
-				});
+				setShowTooltip(true);
 			}
 			if (!isInvalid) {
 				saveChanges(event, okr, saveType);
@@ -1078,6 +1050,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setOpenWeeklyTrendDrawer({ open: true, data: { okr: kr, type, confidenceValue, rootDetail: okr } });
 	};
 
+	const [showTooltip, setShowTooltip] = useState(false);
+	useEffect(() => {
+		if (showTooltip) {
+			console.log('adssadaddas');
+			setTimeout(() => {
+				setShowTooltip(false);
+			}, 3000);
+		}
+	}, [showTooltip]);
+
+	const isValidOkrKr = (data: any, type: string) => {
+		if(type === 'okr') { 
+			return showTooltip && !checkMandatoryFieldforObjective(data) && finalSubmitted
+		} else if(type === 'kr') {
+			return showTooltip && !checkMandatoryFieldforKR(data) && finalSubmitted
+		}
+		return false;
+	};
 	return (
 		<Fragment>
 			<Box
@@ -1097,9 +1087,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				name={'ObjectiveTitle'}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
-				<Box className='okr-listing-wrapper-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
-					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''}`}>
-						<DragIndicator />
+				<Box
+					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''}`}
+					onClick={(e) => expandKeyResult(e, okr, 'expand')}
+				>
+					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''} `}>
+						<Tooltip
+							title={
+								<>
+									<span dangerouslySetInnerHTML={{ __html: t('dragDropText') }}></span>
+								</>
+							}
+							arrow
+						>
+							<span className='drag-icon'>
+								<DragIndicator />
+							</span>
+						</Tooltip>
+
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-col1-left'>
@@ -1134,8 +1139,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											}}
 										>
 											{!okr.edit ? (
-												<Box id={`obj-name-${okr?.goalObjectiveId}`} className='okr-after-edit'>
-													<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
+												<Box
+													id={`obj-name-${okr?.goalObjectiveId}`}
+													className='okr-after-edit'
+													onClick={(e: any) => handleListAction(e, okr, kr, 1)}
+												>
+													<Tooltip arrow title={okr?.objectiveName || ''}>
+														<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
+													</Tooltip>
 												</Box>
 											) : (
 												<Fragment>
@@ -1302,6 +1313,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														? 'settings-btn settings-btn-error'
 														: 'settings-btn'
 												}
+												showTooltip={isValidOkrKr(okr, 'okr')}
 												{...props}
 											/>
 										)}
@@ -1324,6 +1336,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														? 'settings-btn settings-btn-error'
 														: 'settings-btn'
 												}
+												showTooltip={isValidOkrKr(okr, 'okr')}
 												{...props}
 											/>
 										) : (
@@ -1345,6 +1358,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															? 'settings-btn settings-btn-error'
 															: 'settings-btn'
 													}
+													showTooltip={isValidOkrKr(okr, 'okr')}
 													{...props}
 													openCFR={openCFR}
 													setOpenCFR={setOpenCFR}
@@ -1366,6 +1380,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														? 'settings-btn settings-btn-error'
 														: 'settings-btn'
 												}
+												showTooltip={isValidOkrKr(okr, 'okr')}
 												{...props}
 												openCFR={openCFR}
 												setOpenCFR={setOpenCFR}
@@ -1410,7 +1425,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col2'>
 								<Box className='okr-list-progressbar'>
 									<Box className='okr-list-progressbar-inner'>
-										<Box className='okr-list-progress-head'>
+										<Box
+											className={`okr-list-progress-head ${
+												okr.contributors && okr.contributors.length > 0 ? '' : 'no-contributor'
+											}`}
+										>
 											<Box className='contributor-avatar-section'>
 												{
 													<UserAvatarGroup
@@ -1495,7 +1514,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box
 									className={`okr-listing-wrapper kr-listing-content ${
 										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
-									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''}`}
+									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
+										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
+									}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1526,16 +1547,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															}}
 														>
 															{!kr.edit ? (
-																<Box id={`kr-name-${kr?.goalKeyId}`} className='okr-after-edit'>
-																	<Typography variant='h5'>{kr?.keyDescription}</Typography>
-																	{/* <ListTooltip
-																		{...props}
-																		type={2}
-																		kr={kr}
-																		objName={kr?.keyDescription || ''}
-																		description={kr?.keyNotes || ''}
-																		showTasks={kr.totalTask > 0 ? true : false}
-																	/> */}
+																<Box
+																	id={`kr-name-${kr?.goalKeyId}`}
+																	className='okr-after-edit'
+																	onClick={(e: any) => handleListAction(e, okr, kr, 2)}
+																>
+																	<Tooltip arrow title={kr?.keyDescription || ''}>
+																		<Typography variant='h4'>{kr?.keyDescription}</Typography>
+																	</Tooltip>
 																</Box>
 															) : (
 																<OkrTextEdit
@@ -1716,6 +1735,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			? 'settings-btn settings-btn-error'
 																			: 'settings-btn'
 																	}
+																	showTooltip={isValidOkrKr(kr, 'kr')}
 																/>
 															)}
 														{currentUser && !isPastCycle && !props.isTeamView && (
@@ -1736,6 +1756,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		? 'settings-btn settings-btn-error'
 																		: 'settings-btn'
 																}
+																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
 														{isPastCycle && !props.isTeamView && (
@@ -1755,6 +1776,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		? 'settings-btn settings-btn-error'
 																		: 'settings-btn'
 																}
+																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
 														{props.readOnlyView === true ? (
@@ -1806,9 +1828,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													}
 													contributorDetails={
 														kr.contributors && kr.contributors.length
-															? kr.contributors.filter(
-																	(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-															  )
+															? kr.contributors.filter((items: any) => !items.isSource)
 															: []
 													}
 													parentOkr={okr}
@@ -1828,6 +1848,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													appDrawerInfo={props.appDrawerInfo}
 													setOpenKrId={setOpenKrId}
 													handleCfrOpen={handleCfrOpen}
+													isEditable={
+														!(
+															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+															isLocked ||
+															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+														)
+													}
 												/>
 											</ListItem>
 										</List>
@@ -1837,6 +1864,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<AddNewKr
 							{...props}
 							okr={okr}
+							isValidOkrKr={isValidOkrKr}
 							newKeyList={newKeyList}
 							handleKRFocus={handleKRFocus}
 							handleKRBlur={handleKRBlur}

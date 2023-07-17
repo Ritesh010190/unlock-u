@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { debounce } from 'lodash';
 import { DurationCycleDetailProps } from '../../Goals/dataTypes';
 import { GoalAttributes } from '../../Goals/CreateObjective/GoalAttributes';
@@ -12,6 +12,7 @@ import {
 	getSelectedCycle,
 	isTrialVersion,
 	GAevent,
+	checkUnSavePopUpVisible,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
@@ -51,6 +52,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		editModee,
 		setEditModee,
 		handleOpenGenerateKrDrawer,
+		setShowAddGoal,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -181,6 +183,17 @@ export const CreateObjective: React.FC<any> = (props) => {
 				symbol: props.userSelectedCycle.symbol,
 			});
 		}
+		let hasData = false;
+		if (objectiveDetail.objectiveName?.trim() !== '') {
+			hasData = true;
+		}
+		let filteredData =
+			objectiveDetail?.myGoalsDetails.length > 0 &&
+			objectiveDetail?.myGoalsDetails.filter((kr: any) => kr.keyDescription?.trim() !== '');
+		if (filteredData.length > 0) {
+			hasData = true;
+		}
+		myStateRef.current = hasData;
 	}, [objectiveDetail]);
 
 	useEffect(() => {
@@ -884,6 +897,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				}
 				removeLocalStorageItem('showCallouts');
 				props.updateCalloutPanel('');
+			} else if (modalProps.type === 'outClick') {
+				setShowAddGoal(false);
+				setObjectiveDetail({ myGoalsDetails: [] });
 			}
 		} else if (type === 2) {
 			if (modalProps.type === 'Goal') {
@@ -1173,108 +1189,139 @@ export const CreateObjective: React.FC<any> = (props) => {
 		});
 	};
 
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+	}, [showAddGoal]);
+
+	const ref = useRef<any>(null);
+	const myStateRef = React.useRef(false);
+	const handleClickOutside = (event: any) => {
+		if (ref.current && !checkUnSavePopUpVisible(event) && !ref.current?.contains(event.target) && showAddGoal) {
+			const dialogDiv = document.getElementsByClassName('MuiDrawer-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				if (myStateRef?.current) {
+					setModalProps({
+						open: true,
+						type: 'outClick',
+						message: t('unSavedItemAlert'),
+						module: 'user',
+						details: { id: '' },
+					});
+				} else {
+					setShowAddGoal(false);
+				}
+			}
+		}
+	};
+
 	/** render component elements */
 	return (
 		<Box className='pad-container'>
-			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
-			<CreateObjectiveDetail
-				t={t}
-				addNewKR={addNewKR}
-				deleteAddedKR={deleteAddedKR}
-				updateFormDetail={updateFormDetail}
-				resetKeyAttributeById={resetKeyAttributeById}
-				openCalender={openCalender}
-				handleSaveObjective={handleSaveObjective}
-				showAddGoal={showAddGoal}
-				durationCycleDetail={durationCycleDetail}
-				handleKeyboardButtonClick={handleKeyboardButtonClick}
-				quarterSymbol={quarterSymbol}
-				handleDrawerOpen={handleDrawerOpen}
-				handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-				handleCloseCreateGoal={handleCloseCreateGoal}
-				objectiveDetail={objectiveDetail}
-				handleObjectiveNameChange={handleObjectiveNameChange}
-				handleDateChange={handleDateChange}
-				currentCycleEndDate={currentCycleEndDate}
-				formSubmit={formSubmit}
-				year={year}
-				goalFormError={goalFormError}
-				setShowKr={setShowKr}
-				{...props}
-				autoSaveData={autoSaveData}
-				isAutoSaving={isAutoSaving}
-				isDataSaved={isDataSaved}
-				setIsDataSaved={setIsDataSaved}
-				setFinalSubmitted={setFinalSubmitted}
-				finalSubmitted={finalSubmitted}
-				krFocus={krFocus}
-				editModee={editModee}
-				setEditModee={setEditModee}
-				goalsAttribute={goalsAttribute}
-				handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
-			/>
-			{openDrawer && (
-				<GoalAttributes
-					durationCycleDetail={durationCycleDetail}
-					currentCycleEndDate={currentCycleEndDate}
-					open={openDrawer}
-					handleDrawerClose={handleDrawerClose}
-					objectiveDetail={objectiveDetail}
-					t={t}
-					{...props}
-					isGoalAttributeUpdated={isGoalAttributeUpdated}
-					goalAttrDateError={goalAttrDateError}
-					setIsSaveDisabled={setIsSaveDisabled}
-					setGoalsAttribute={setGoalsAttribute}
-					goalsAttribute={goalsAttribute}
-					setGaolAttrDateError={setGaolAttrDateError}
-					loader={loader}
-					updateFormDetail={updateFormDetail}
-					keyData={goalDetail.kr}
-					parentKeyAttribute={parentKeyAttribute}
-					resToUseInCalendar={resToUseInCalendar}
-					editModee={editModee}
-					setEditModee={setEditModee}
-				/>
-			)}
-			{showKr && (
-				<CreateKeyResult
-					isAddContributor={props.isAddContributor}
-					setIsAddContributor={props.setIsAddContributor}
-					currentCycleEndDate={currentCycleEndDate}
-					objectiveEndDate={objectiveDetail.endDate || new Date()}
-					objectiveStartDate={objectiveDetail.startDate || new Date()}
-					objectiveDetail={objectiveDetail}
-					durationCycleDetail={durationCycleDetail}
-					defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
+			<div ref={ref}>
+				{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
+
+				<CreateObjectiveDetail
 					t={t}
 					addNewKR={addNewKR}
+					deleteAddedKR={deleteAddedKR}
 					updateFormDetail={updateFormDetail}
 					resetKeyAttributeById={resetKeyAttributeById}
-					keyData={goalDetail.kr}
-					deleteAddedKR={deleteAddedKR}
-					goalDetail={goalDetail}
-					setSnackbarProps={setSnackbarProps}
-					setGoalDetail={setGoalDetail}
+					openCalender={openCalender}
+					handleSaveObjective={handleSaveObjective}
+					showAddGoal={showAddGoal}
+					durationCycleDetail={durationCycleDetail}
+					handleKeyboardButtonClick={handleKeyboardButtonClick}
+					quarterSymbol={quarterSymbol}
+					handleDrawerOpen={handleDrawerOpen}
+					handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+					handleCloseCreateGoal={handleCloseCreateGoal}
+					objectiveDetail={objectiveDetail}
+					handleObjectiveNameChange={handleObjectiveNameChange}
+					handleDateChange={handleDateChange}
+					currentCycleEndDate={currentCycleEndDate}
+					formSubmit={formSubmit}
+					year={year}
+					goalFormError={goalFormError}
 					setShowKr={setShowKr}
+					{...props}
 					autoSaveData={autoSaveData}
 					isAutoSaving={isAutoSaving}
-					quarterSymbol={quarterSymbol}
-					setParentKeyAttribute={setParentKeyAttribute}
-					setCallOut={() => {}}
-					setAnchorElCallouts={() => {}}
+					isDataSaved={isDataSaved}
+					setIsDataSaved={setIsDataSaved}
+					setFinalSubmitted={setFinalSubmitted}
+					finalSubmitted={finalSubmitted}
 					krFocus={krFocus}
-					{...props}
+					editModee={editModee}
+					setEditModee={setEditModee}
+					goalsAttribute={goalsAttribute}
+					handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 				/>
-			)}
-			{modalProps.open && (
-				<AlertDialog
-					module={modalProps.module ? modalProps.module : 'user'}
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
+				{openDrawer && (
+					<GoalAttributes
+						durationCycleDetail={durationCycleDetail}
+						currentCycleEndDate={currentCycleEndDate}
+						open={openDrawer}
+						handleDrawerClose={handleDrawerClose}
+						objectiveDetail={objectiveDetail}
+						t={t}
+						{...props}
+						isGoalAttributeUpdated={isGoalAttributeUpdated}
+						goalAttrDateError={goalAttrDateError}
+						setIsSaveDisabled={setIsSaveDisabled}
+						setGoalsAttribute={setGoalsAttribute}
+						goalsAttribute={goalsAttribute}
+						setGaolAttrDateError={setGaolAttrDateError}
+						loader={loader}
+						updateFormDetail={updateFormDetail}
+						keyData={goalDetail.kr}
+						parentKeyAttribute={parentKeyAttribute}
+						resToUseInCalendar={resToUseInCalendar}
+						editModee={editModee}
+						setEditModee={setEditModee}
+					/>
+				)}
+				{showKr && (
+					<CreateKeyResult
+						isAddContributor={props.isAddContributor}
+						setIsAddContributor={props.setIsAddContributor}
+						currentCycleEndDate={currentCycleEndDate}
+						objectiveEndDate={objectiveDetail.endDate || new Date()}
+						objectiveStartDate={objectiveDetail.startDate || new Date()}
+						objectiveDetail={objectiveDetail}
+						durationCycleDetail={durationCycleDetail}
+						defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
+						t={t}
+						addNewKR={addNewKR}
+						updateFormDetail={updateFormDetail}
+						resetKeyAttributeById={resetKeyAttributeById}
+						keyData={goalDetail.kr}
+						deleteAddedKR={deleteAddedKR}
+						goalDetail={goalDetail}
+						setSnackbarProps={setSnackbarProps}
+						setGoalDetail={setGoalDetail}
+						setShowKr={setShowKr}
+						autoSaveData={autoSaveData}
+						isAutoSaving={isAutoSaving}
+						quarterSymbol={quarterSymbol}
+						setParentKeyAttribute={setParentKeyAttribute}
+						setCallOut={() => {}}
+						setAnchorElCallouts={() => {}}
+						krFocus={krFocus}
+						{...props}
+					/>
+				)}
+				{modalProps.open && (
+					<AlertDialog
+						module={modalProps.module ? modalProps.module : 'user'}
+						message={modalProps.message}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)}
+			</div>
 		</Box>
 	);
 };

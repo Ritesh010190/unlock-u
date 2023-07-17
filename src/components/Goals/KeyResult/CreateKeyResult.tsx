@@ -13,6 +13,8 @@ import {
 	getDifferenceBetweenDates,
 	getDueDays,
 	getDueDaysText,
+	getMonthDate,
+	getMonthDateYear,
 	getUserDetails,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
@@ -23,6 +25,8 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../services/Stor
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -533,68 +537,168 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							)}
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>
-									<TextField
-										className='add-kr'
-										id='create-keyresult-field'
-										value={keyData.keyDescription}
-										onChange={handleKRNameChange}
-										onFocus={handleKRFocus}
-										onBlur={handleKRBlur}
-										multiline
-										error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
-										helperText={
-											(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
-										}
-										rows={2}
-										placeholder={placeHolderTxt}
-										InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-										disabled={
-											(!objectiveDetail?.objectiveName &&
-												objectiveDetail?.objectiveName?.length === 0 &&
-												!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
-											isAutoSaving ||
-											objectiveDetail?.objectiveName?.trim() === ''
-										}
-										inputRef={index === 0 ? inputRefKrType : inputRefKrTypeOther}
-									/>
+									<Box className='okr-col1-inner'>
+										<TextField
+											className='add-kr'
+											id='create-keyresult-field'
+											value={keyData.keyDescription}
+											onChange={handleKRNameChange}
+											onFocus={handleKRFocus}
+											onBlur={handleKRBlur}
+											multiline
+											error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
+											helperText={
+												(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
+											}
+											maxRows={2}
+											placeholder={placeHolderTxt}
+											InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+											disabled={
+												(!objectiveDetail?.objectiveName &&
+													objectiveDetail?.objectiveName?.length === 0 &&
+													!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
+												isAutoSaving ||
+												objectiveDetail?.objectiveName?.trim() === ''
+											}
+											inputRef={index === 0 ? inputRefKrType : inputRefKrTypeOther}
+										/>
+										<Box {...({ ref: index === 0 ? inputRefkrSetting : inputRefkrSettingOther } as any)}>
+											{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+												<Typography component='div' className='okr-field-actions'>
+													<Box className='set-timeline-area'>
+														<Box className='timeline-field'>
+															<Box className='calendar-btn'>
+																<OKRButton
+																	title={keyData.dueDate ? `${getMonthDateYear(keyData.dueDate)}` : ''}
+																	text={
+																		keyData.dueDate
+																			? `${getMonthDate(keyData.dueDate)} (${selectedCycleDetails?.symbol}, ${
+																					selectedCycleDetails?.year
+																			  })`
+																			: ''
+																	}
+																	icon={<CalendarIcon />}
+																	handleClick={(e) => {
+																		props.updateCalloutPanel && props.updateCalloutPanel('');
+																		setTimeout(() => {
+																			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+																		}, 500);
+
+																		setCallOut && setCallOut(initialCallout);
+																		handleDrawerOpen(e);
+																	}}
+																/>
+															</Box>
+														</Box>
+													</Box>
+													<OKRButton
+														className={
+															!checkMandatoryFieldforKR() && finalSubmitted
+																? 'settings-btn settings-btn-error'
+																: 'settings-btn'
+														}
+														id='kr-setting-btn'
+														handleClick={(e) => {
+															props.updateCalloutPanel && props.updateCalloutPanel('');
+															setTimeout(() => {
+																props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+															}, 500);
+
+															setCallOut && setCallOut(initialCallout);
+															handleDrawerOpen(e);
+														}}
+														icon={<SettingsIcon />}
+														text={t('attributesLabel')}
+														title={
+															!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''
+														}
+														handleOver={(e) => {
+															if (!getLocalStorageItem('showCallouts')) {
+																setCallOut && setCallOut(initialCallout);
+															}
+														}}
+														tooltipClassName={`tooltip-layout3 ${
+															!checkMandatoryFieldforKR() && finalSubmitted ? 'tooltip-error-new' : ''
+														}`}
+														openTooltip={!checkMandatoryFieldforKR() && finalSubmitted ? true : false}
+													/>
+													<OKRButton
+														className='delete-btn'
+														id='kr-delete-btn'
+														handleClick={(event) => deleteAddedKR(event, keyData)}
+														icon={<DeleteIcon />}
+														text={t('delete')}
+														title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''}
+													/>
+													{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
+													{keyData?.isTyped && isAutoSaving ? (
+														<Box className='spinner'>
+															<Box className='bounce1'></Box>
+															<Box className='bounce2'></Box>
+															<Box className='bounce3'></Box>
+														</Box>
+													) : (
+														keyData?.isTyped &&
+														isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
+													)}
+												</Typography>
+											) : getLocalStorageItem('showCallouts') ? (
+												<>
+													{/* This is non clickable button to show callouts */}
+													{index === 0 && (
+														<Typography component='div' className='okr-field-actions'>
+															<OKRButton
+																className='settings-btn settings-btn-disable'
+																handleClick={(e) => {}}
+																icon={<SettingsIcon />}
+																text={t('attributesLabel')}
+																id='kr-setting-btn'
+															/>
+														</Typography>
+													)}
+												</>
+											) : (
+												<> </>
+											)}
+										</Box>
+									</Box>
 								</Box>
 								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
 								(Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar) ? (
 									<Fragment>
 										<Box className='okr-col2 contributors'>
-											<Box className='contributors-avatar-group'>
-												<UserAvatarGroup
-													{...props}
-													contributorDetails={
-														keyData?.contributors && keyData?.contributors.length
-															? keyData?.contributors
-																	.slice(1, keyData?.contributors.length)
-																	.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-															: []
-													}
-													avatarClassName=''
-													isButtonVisible={false}
-													max={3}
-													handleAddUserClick={() => {}}
-													loginUserAvatar={loginUserAvatar}
-													currentUser={false}
-													contributorDetailsType={true}
-													fullEmailId={true}
-												/>
-												{keyData?.contributors.length <= 0 && (
-													<AvatarGroup max={3} className='contributor-list'>
-														<Skeleton variant='circle' animation={false}>
-															<Avatar />
-														</Skeleton>
-														<Skeleton variant='circle' animation={false}>
-															<Avatar />
-														</Skeleton>
-													</AvatarGroup>
-												)}
-											</Box>
+											<OKRListProgressBar
+												{...props}
+												parentOkr={objectiveDetail}
+												kr={keyData}
+												/* loginUserAvatar={
+													keyData.contributors && keyData.contributors.length
+														? keyData.contributors.find((items: any) => items.isSource)
+															? keyData.contributors.find((items: any) => items.isSource)
+															: keyData
+														: keyData
+												} */
+												contributorDetails={
+													keyData?.contributors && keyData?.contributors.length
+														? keyData?.contributors
+																.slice(1, keyData?.contributors.length)
+																.filter((items: any) => !items.isSource)
+														: []
+												}
+												krObj={keyData}
+												type={'kr'}
+												setOpenKrId={() => {}}
+												newKr={true}
+												showEditLoader={{}}
+												loginUserAvatar={
+													keyData.contributors && keyData.contributors.length ? keyData.contributors[0] : keyData
+												}
+												isEditable={false}
+												classNames={'create-progress-bar'}
+											/>
 										</Box>
 										<Box className='okr-col3'>
-											<Box className='set-timeline-area'>
+											{/*<Box className='set-timeline-area'>
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
@@ -678,96 +782,24 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											) : (
 												<Box className='kr-progress'>
 													<Box className='kr-progress-slider'>
-													
 														<Slider
 															aria-label={t('MyGoalProgressSlider')}
 															valueLabelDisplay='off'
 															marks={false}
 															disabled
 														/>
-															<Box className='progress-timestamp-info'>
+														<Box className='progress-timestamp-info'>
 															<Typography variant='h2'>
 																0<sup>%</sup>
 															</Typography>
 														</Box>
-														{/* <Typography variant='h6'>{t('noMetricSelected')}</Typography> */}
 													</Box>
 												</Box>
-											)}
+											)} */}
 										</Box>
 									</Fragment>
 								) : (
 									<></>
-								)}
-							</Box>
-							<Box {...({ ref: index === 0 ? inputRefkrSetting : inputRefkrSettingOther } as any)}>
-								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-									<Typography component='div' className='okr-field-actions'>
-										<OKRButton
-											className={
-												!checkMandatoryFieldforKR() && finalSubmitted
-													? 'settings-btn settings-btn-error'
-													: 'settings-btn'
-											}
-											id='kr-setting-btn'
-											handleClick={(e) => {
-												props.updateCalloutPanel && props.updateCalloutPanel('');
-												setTimeout(() => {
-													props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-												}, 500);
-
-												setCallOut && setCallOut(initialCallout);
-												handleDrawerOpen(e);
-											}}
-											icon={<SettingsIcon />}
-											text={t('attributesLabel')}
-											title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('krHoverText') : ''}
-											handleOver={(e) => {
-												if (!getLocalStorageItem('showCallouts')) {
-													setCallOut && setCallOut(initialCallout);
-												}
-											}}
-											tooltipClassName='tooltip-layout4'
-										/>
-										<OKRButton
-											className='delete-btn'
-											id='kr-delete-btn'
-											handleClick={(event) => deleteAddedKR(event, keyData)}
-											icon={<DeleteIcon />}
-											text={t('delete')}
-											title={
-												!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('deleteKeyResult') : ''
-											}
-										/>
-										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
-										{keyData?.isTyped && isAutoSaving ? (
-											<Box className='spinner'>
-												<Box className='bounce1'></Box>
-												<Box className='bounce2'></Box>
-												<Box className='bounce3'></Box>
-											</Box>
-										) : (
-											keyData?.isTyped &&
-											isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
-										)}
-									</Typography>
-								) : getLocalStorageItem('showCallouts') ? (
-									<>
-										{/* This is non clickable button to show callouts */}
-										{index === 0 && (
-											<Typography component='div' className='okr-field-actions'>
-												<OKRButton
-													className='settings-btn settings-btn-disable'
-													handleClick={(e) => {}}
-													icon={<SettingsIcon />}
-													text={t('attributesLabel')}
-													id='kr-setting-btn'
-												/>
-											</Typography>
-										)}
-									</>
-								) : (
-									<> </>
 								)}
 							</Box>
 						</Box>
