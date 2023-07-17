@@ -216,6 +216,14 @@ body {
 				}
 			}
 		}
+		&.tooltip-error-new{
+			.MuiTooltip-tooltip {
+				background: $color-text-info;
+			}
+			.MuiTooltip-arrow {
+				color: $color-text-info;
+			}
+		}
 	}
 
 	/**tooltip html css start here**/
