@@ -754,6 +754,7 @@ body {
 		padding: 0px;
 		background: $color-border-tile;
 		cursor: pointer;
+		border: 1.4px solid $color-white;
 		.MuiTouchRipple-root {
 			display: none;
 		}

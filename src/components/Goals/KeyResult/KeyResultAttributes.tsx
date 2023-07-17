@@ -483,16 +483,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		checkNumber(value, 'startValue');
 		setIsUpdated && setIsUpdated(true);
 		setIsStartValueUpdated(true);
-		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
-			const updatedContributorDetails = contributorDetails.map((item: any) => ({
-				...item,
-				startValue: value,
-			}));
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
-		} else {
-			updateOwnerData('startValue', value);
-		}
+		updateOwnerData('startValue', value);
 	};
 
 	const handelTargetValueChange = (event: any) => {
@@ -504,16 +495,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated && setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
-		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
-			const updatedContributorDetails = contributorDetails.map((item: any) => ({
-				...item,
-				targetValue: value,
-			}));
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
-		} else {
-			updateOwnerData('targetValue', value);
-		}
+		updateOwnerData('targetValue', value);
 	};
 
 	const handleCurrencySelection = (selectedCurrency: any) => {
@@ -811,6 +793,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		) {
 			let ownerContrib = Object.assign({}, contributorDetails[0]);
 			ownerContrib[key] = value;
+			switch (key) {
+				case 'startValue':
+					ownerContrib['ownStartValue'] = value;
+					break;
+				case 'targetValue':
+					ownerContrib['ownTargetValue'] = value;
+					break;
+				default:
+					break;
+			}
 			contributorDetails[0] = ownerContrib;
 			updateKeyAttrDetail('contributors', contributorDetails);
 		}

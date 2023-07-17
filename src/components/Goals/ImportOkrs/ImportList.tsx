@@ -11,7 +11,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName }
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
-import '../../Goals/OkrListing/style-old.scss';
+//import '../../Goals/OkrListing/style-old.scss';
 
 export const ImportList: React.FC<any> = (props) => {
 	const {
