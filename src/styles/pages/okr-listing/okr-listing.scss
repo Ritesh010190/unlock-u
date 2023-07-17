@@ -419,6 +419,15 @@
 					}
 				}
 			}
+			&.new-kr-title-creation{
+				.okr-listing-wrapper-inner{
+					.card-toggle{
+						.okr-field-actions{
+							opacity: 1;
+						}
+					}
+				}
+			}
 		}
 		&.kr-panel-expanded {
 			.okr-listing-wrapper-inner {
