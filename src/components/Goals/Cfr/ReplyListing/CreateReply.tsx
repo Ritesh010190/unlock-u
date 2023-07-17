@@ -81,6 +81,7 @@ export const CreateReply = (props: any) => {
 					}
 					data.employeeTags.push({
 						employeeId: parseInt(employeeId),
+						id: parseInt(employeeId),
 						searchType: searchType,
 					});
 				}
