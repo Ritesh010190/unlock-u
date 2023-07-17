@@ -243,7 +243,7 @@
 					}
 				}
 				.okr-list-progress-head {
-					padding: 18px 35px 0;
+					padding: 0px 35px 0;
 				}
 			}
 			.okr-keys-listing {
@@ -749,7 +749,7 @@
 	.obj-progress {
 		max-width: 100% !important;
 		min-height: auto !important;
-		padding-top: 12px;
+		padding-top: 18px;
 		.kr-progress-bottom {
 			@include justify-content(flex-start);
 		}
@@ -1354,6 +1354,16 @@
 					}
 				}
 			}
+			.progress-input-area {
+				.progress-link-icon {
+					width: 26px;
+					height: 10px;
+					background: url(../../../images/progress-value-connector-contri.svg) 0 0 no-repeat;
+					position: absolute;
+					right: 22px;
+					top: 0;
+				}
+			}
 		}
 		.group-progress-left {
 			width: 33%;
@@ -1515,7 +1525,7 @@
 					line-height: $line-height2;
 					font-weight: $font-weight-regular;
 				}
-				&:hover{
+				&:hover {
 					border: 1.4px solid rgba($color-input-field, 0.5);
 				}
 				&.Mui-focused {
