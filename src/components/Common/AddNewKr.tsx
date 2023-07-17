@@ -75,7 +75,9 @@ const AddNewKr: React.FC<any> = (props: any) => {
 				newKeyList.map((item: any) => (
 					<Box className=''>
 						<Box
-							className={`okr-listing-wrapper kr-listing-content new-kr ${!checkMandatoryFieldforKR(item) && finalSubmitted ? 'kr-level-error' : ''}`}
+							className={`okr-listing-wrapper kr-listing-content new-kr ${
+								!checkMandatoryFieldforKR(item) && finalSubmitted ? 'kr-level-error' : ''
+							}`}
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
@@ -196,8 +198,10 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																removeLocalStorageItem('showCallouts');
 															}}
 															icon={<SettingsIcon />}
-															tooltipClassName={`tooltip-layout3 ${
-																!checkMandatoryFieldforKR(item) && finalSubmitted ? 'tooltip-error-new' : ''
+															tooltipClassName={` ${
+																!checkMandatoryFieldforKR(item) && finalSubmitted
+																	? 'tooltip-layout3 tooltip-error-new'
+																	: ''
 															}`}
 														/>
 
