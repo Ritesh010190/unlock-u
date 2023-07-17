@@ -50,6 +50,7 @@ const INITIAL_STATE = {
 	krList: [],
 	krListDataStatus: [],
 	dragDisabled: false,
+	progressPopupOpenKrId: false
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -586,7 +587,8 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.DRAG_DISABLED: {
 			return {
 				...state,
-				dragDisabled: action.payload,
+				dragDisabled: action.payload > 0 ? true : false,
+				progressPopupOpenKrId: action.payload,
 			};
 		}
 		default:

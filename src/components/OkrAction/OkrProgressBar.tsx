@@ -1387,7 +1387,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					{drawerOpen ? (
 						<Box className='kr-settings-value no-right-margin'>
 							<Typography variant='h6'>
-								{getMetricFullValue(okr.targetValue, okr?.metricId, drawerOpen, okr?.currencyId, okrMasterData)}
+								{getMetricFullValue(okr.overallScore, okr?.metricId, drawerOpen, okr?.currencyId, okrMasterData)}
 							</Typography>
 						</Box>
 					) : (
@@ -1705,7 +1705,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					{drawerOpen ? (
 						<Box className='kr-settings-value no-right-margin'>
 							<Typography variant='h6'>
-								{getMetricFullValue(okr.targetValue, okr?.metricId, drawerOpen, okr?.currencyId, okrMasterData)}
+								{getMetricFullValue(okr.overallScore, okr?.metricId, drawerOpen, okr?.currencyId, okrMasterData)}
 							</Typography>
 						</Box>
 					) : (

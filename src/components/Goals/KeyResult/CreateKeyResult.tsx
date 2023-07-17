@@ -27,6 +27,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
+import { useSelector } from 'react-redux';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -510,6 +511,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		});
 	}, [keyData, dateCycle]);
 
+	const { progressPopupOpenKrId } = useSelector((state: any) => state.okrReducer);
 	return (
 		<Fragment>
 			{keyData && (
@@ -517,7 +519,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 
 					{!Boolean(goalDetail.okr) && (
-						<Box className='create-kr'>
+						<Box className={`${progressPopupOpenKrId && progressPopupOpenKrId === keyData.id ? 'add-shadow' : ''} create-kr`}>
 							{!(
 								(!objectiveDetail?.objectiveName &&
 									objectiveDetail?.objectiveName?.length === 0 &&

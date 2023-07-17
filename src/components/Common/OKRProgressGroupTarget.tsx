@@ -89,7 +89,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	const [progressValuePercentage, setProgressValuePercentage] = useState<any>(kr?.myScore);
 
 	useEffect(() => {
-		dispatch(dragDisabled(openProgressDetail));
+		dispatch(dragDisabled(openProgressDetail ? (kr.id ? kr.id: kr.goalKeyId) : 0));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openProgressDetail]);
 
@@ -199,7 +199,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		}
 	};
 	const editAllowed = () => {
-		return !isScoreLocked && !currentUser;
+		return !isScoreLocked && !currentUser && isEditable;
 	};
 	return (
 		<Box className='group-progress-block'>
