@@ -281,8 +281,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		objectiveDetail?.cycleDetailData && setSelectedCycleDetails(objectiveDetail?.cycleDetailData);
 	}, [objectiveDetail]);
 
-	
-
 	const [showTooltip, setShowTooltip] = useState(false);
 	useEffect(() => {
 		if (showTooltip) {
@@ -291,7 +289,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			}, 3000);
 		}
 	}, [showTooltip]);
-	
 
 	return (
 		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
@@ -384,8 +381,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										}}
 										text={t('attributesLabel')}
 										title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
-										tooltipClassName={`tooltip-layout3 ${
-											!checkMandatoryFieldforObjective() && finalSubmitted ? 'tooltip-error-new' : ''
+										tooltipClassName={`${
+											!checkMandatoryFieldforObjective() && finalSubmitted ? 'tooltip-layout3 tooltip-error-new' : ''
 										}`}
 										openTooltip={!checkMandatoryFieldforObjective() && finalSubmitted ? true : false}
 									/>

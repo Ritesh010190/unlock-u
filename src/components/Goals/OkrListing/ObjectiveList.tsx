@@ -1089,7 +1089,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			>
 				<Box
 					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''} ${
-						okr.edit ? 'okr-edited' : ''
+						okr.edit ? 'obj-title-edited' : ''
 					}`}
 					onClick={(e) => expandKeyResult(e, okr, 'expand')}
 				>
@@ -1519,7 +1519,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
 									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
-									} ${kr.edit ? 'kr-edited' : ''}`}
+									} ${kr.edit ? 'kr-title-edited' : ''}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}

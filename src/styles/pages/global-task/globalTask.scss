@@ -520,11 +520,11 @@
 		height: 1px;
 		background: $color-hover;
 	}
-	// &:last-child {
-	// 	&:after {
-	// 		display: none;
-	// 	}
-	// }
+	&:last-child {
+		&:after {
+			display: none;
+		}
+	}
 	&.highlight-task {
 		background-color: $color-okr-highlighter !important;
 	}
