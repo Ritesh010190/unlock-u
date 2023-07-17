@@ -77,7 +77,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 						<Box
 							className={`okr-listing-wrapper kr-listing-content new-kr ${
 								!checkMandatoryFieldforKR(item) && finalSubmitted ? 'kr-level-error' : ''
-							}`}
+							} ${item.keyDescription && item.keyDescription.trim() !== '' ? 'new-kr-title-creation' : ''}`}
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>

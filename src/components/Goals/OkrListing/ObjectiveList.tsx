@@ -1088,9 +1088,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
 				<Box
-					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''} ${
-						okr.edit ? 'obj-title-edited' : ''
-					}`}
+					className={`okr-listing-wrapper-inner ${
+						!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''
+					} ${okr.edit ? 'obj-title-edited' : ''}`}
 					onClick={(e) => expandKeyResult(e, okr, 'expand')}
 				>
 					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''} `}>
