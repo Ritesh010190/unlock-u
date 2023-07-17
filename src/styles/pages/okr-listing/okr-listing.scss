@@ -312,6 +312,10 @@
 			}
 			&.obj-title-edited{
 				.okr-head{
+					.okr-status-info,
+					.drag-icon{
+						display: none;
+					}
 					.card-toggle{
 						.btn-blue-chip,
 						.teams-chips{
