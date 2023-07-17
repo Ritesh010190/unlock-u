@@ -916,9 +916,9 @@ export const MomDrawer = (props: any) => {
 										<Typography variant='h2' component='h2'>
 											{t('NoRecord')}
 										</Typography>
-										<Typography variant='h6' className='no-sentence-case'>
+										{/* <Typography variant='h6' className='no-sentence-case'>
 											{t('searchHighlightNotFound')}
-										</Typography>
+										</Typography> */}
 										<AnimatedIcon
 											className=''
 											width='230'
