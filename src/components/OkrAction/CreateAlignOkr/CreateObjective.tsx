@@ -1190,10 +1190,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		document.addEventListener('click', handleClickOutside, true);
+		/*document.addEventListener('click', handleClickOutside, true);
 		return () => {
 			document.removeEventListener('click', handleClickOutside, true);
-		};
+		};*/
 	}, [showAddGoal]);
 
 	const ref = useRef<any>(null);
