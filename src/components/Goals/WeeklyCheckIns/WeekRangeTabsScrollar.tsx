@@ -58,7 +58,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 	const [showCheckinsTooltip, setShowCheckinsTooltip] = useState(false);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 6);
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 6);
 	const { t } = useTranslation();
