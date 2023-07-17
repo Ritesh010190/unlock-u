@@ -400,7 +400,6 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		getAllTask(data);
 	};
 	const handleTaskNameClick = (e: any, task: any, index: number) => {
-		debugger;
 		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		if (!task.isCompleted) {
 			tasksCopy.forEach((taskVal: any) => {
