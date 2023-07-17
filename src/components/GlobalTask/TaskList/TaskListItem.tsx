@@ -365,7 +365,7 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{!callForOther && task?.isEditEnable ? (
+				{!callForOther && task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) ? (
 					callingFrom === 'CheckInTask' && task?.isImported ? (
 						<></>
 					) : (
