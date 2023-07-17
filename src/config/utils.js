@@ -754,13 +754,14 @@ export const formatNumberWithCommas = (num) => {
 	return num;
 };
 
-export const getMetricFullValue = (value, metricId, full = false, currencyId = 0) => {
+export const getMetricFullValue = (value, metricId, full = false, currencyId = 0, okrMasterData) => {
 	if (metricId === 1) {
 		return abbreviateNumber(value) + '%';
 	} else if (metricId === 2) {
-		return getCurrencyIcon(getCurrencyName(metricId, currencyId)) + '' + full
-			? formatNumberWithCommas(value)
-			: abbreviateNumber(value);
+		console.log(metricId, currencyId);
+		return (
+			<>{getCurrencyIcon(getCurrencyName(metricId, currencyId, okrMasterData))} {full ? formatNumberWithCommas(value) : abbreviateNumber(value)}</>
+		);
 	} else {
 		return full ? '#' + formatNumberWithCommas(value) : '#' + abbreviateNumber(value);
 	}

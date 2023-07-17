@@ -131,7 +131,17 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			} else {
 				percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 			}
-			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
+			if (loginUserAvatar.employeeId === userDetail.employeeId) {
+				setProgressValuePercentage(loginUserAvatar.realScore);
+			} else {
+				let curContributor =
+					contributorDetails && contributorDetails.length > 0
+						? contributorDetails.filter((item: any) => item.employeeId === userDetail.employeeId)
+						: [];
+				if (curContributor.length > 0) {
+					setProgressValuePercentage(curContributor[0].realScore);
+				}
+			}
 			setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
@@ -156,7 +166,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		} else {
 			percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 		}
-		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
+		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
 	};
@@ -186,7 +196,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 				score = getPercentageOfKr(kr.ownStartValue, newValue, kr.ownTargetValue);
 				percentage = getPercentageOfKr(kr.ownStartValue, newValue, kr.ownTargetValue);
 			}
-			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
+			setProgressValuePercentage(Math.floor(Number(percentage)));
 			setProgressValue(score < 0 ? 0 : score);
 			setPopperError(false);
 		}
@@ -205,7 +215,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setScoreInNumber(score);
 		}
 		setProgressPercentageValue(percentage);
-		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
+		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setIsProgressUpdated(true);
 	};
 
@@ -247,15 +257,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		}, 100);
 	};
 
-	const getPercentage = (user: any) => {
-		let percentage: any;
-		if (user?.ownStartValue === 0 && user?.ownTargetValue === 0) {
-			percentage = getPercentageOfKr(user?.startValue, user?.currentValue, user?.targetValue);
-		} else {
-			percentage = getPercentageOfKr(user?.ownStartValue, user?.currentValue, user?.ownTargetValue);
-		}
-		return Number(percentage) < 0 ? 0 : Number(percentage);
-	};
 	return (
 		<Box className={`okr-list-progressbar ${classNames ? classNames : ''}`} style={{ width: '100%' }}>
 			<div
@@ -542,7 +543,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																{!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																	? '--'
 																	: loginUserAvatar.actualContribution
-																	? loginUserAvatar.actualContribution
+																	? loginUserAvatar.actualContribution + '%'
 																	: 0 + '%'}
 															</Typography>
 														</Box>

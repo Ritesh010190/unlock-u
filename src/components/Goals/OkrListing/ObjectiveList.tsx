@@ -1061,10 +1061,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [showTooltip]);
 
 	const isValidOkrKr = (data: any, type: string) => {
-		if(type === 'okr') { 
-			return showTooltip && !checkMandatoryFieldforObjective(data) && finalSubmitted
-		} else if(type === 'kr') {
-			return showTooltip && !checkMandatoryFieldforKR(data) && finalSubmitted
+		if (type === 'okr') {
+			return showTooltip && !checkMandatoryFieldforObjective(data) && finalSubmitted;
+		} else if (type === 'kr') {
+			return showTooltip && !checkMandatoryFieldforKR(data) && finalSubmitted;
 		}
 		return false;
 	};
@@ -1088,7 +1088,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
 				<Box
-					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''}`}
+					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''} ${
+						okr.edit ? 'okr-edited' : ''
+					}`}
 					onClick={(e) => expandKeyResult(e, okr, 'expand')}
 				>
 					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''} `}>
@@ -1414,6 +1416,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														currentUser={currentUser}
 														handleDeleteOkr={handleDeleteOkr}
 														{...props}
+														handleCfrOpen={handleCfrOpen}
 														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 													/>
 												)
@@ -1516,7 +1519,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
 									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
-									}`}
+									} ${kr.edit ? 'kr-edited' : ''}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
