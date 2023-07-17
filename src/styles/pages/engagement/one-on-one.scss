@@ -1089,6 +1089,7 @@
 		font-weight: bold;
 		text-transform: uppercase !important;
 		color: $color-white !important;
+		z-index: 9;
 		&:hover {
 			background: $color-primary1;
 		}
