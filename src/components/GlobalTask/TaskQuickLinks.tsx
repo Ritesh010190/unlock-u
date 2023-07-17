@@ -238,7 +238,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					)}
 					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' && callingFrom !== 'CheckInTask' ? (
 						<Box className='links-col task-source'>
-							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
+							<Box
+								className={`chip-tag source-tag ${
+									formDetails?.taskTypeId === 1 || formDetails?.taskTypeId === 3 ? 'no-uppercase' : ''
+								}`}
+							>
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
 							</Box>
 						</Box>

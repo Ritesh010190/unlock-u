@@ -78,7 +78,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 						<Box
 							className={`okr-listing-wrapper kr-listing-content new-kr ${
 								!checkMandatoryFieldforKR(item) && finalSubmitted ? 'kr-level-error' : ''
-							} ${progressPopupOpenKrId && progressPopupOpenKrId === item.id ? 'add-shadow' : ''}`}
+							} ${progressPopupOpenKrId && progressPopupOpenKrId === item.id ? 'add-shadow' : ''}
+							 ${item.keyDescription && item.keyDescription.trim() !== '' ? 'new-kr-title-creation' : ''}`}
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
@@ -199,8 +200,10 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																removeLocalStorageItem('showCallouts');
 															}}
 															icon={<SettingsIcon />}
-															tooltipClassName={`tooltip-layout3 ${
-																!checkMandatoryFieldforKR(item) && finalSubmitted ? 'tooltip-error-new' : ''
+															tooltipClassName={` ${
+																!checkMandatoryFieldforKR(item) && finalSubmitted
+																	? 'tooltip-layout3 tooltip-error-new'
+																	: ''
 															}`}
 														/>
 

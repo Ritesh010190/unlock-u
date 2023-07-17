@@ -58,7 +58,9 @@ export const TaskListItem: FC<any> = (props) => {
 
 	return (
 		<Box
-			className={`task-list-panel ${highlightRedirectedTask === task?.taskId ? 'highlight-task' : ''}`}
+			className={`task-list-panel ${highlightRedirectedTask === task?.taskId ? 'highlight-task' : ''} ${
+				callingFrom === 'CheckInTask' && task?.isImported ? 'task-list-panel-grey-out' : ' '
+			}`}
 			key={`global_task_list_item_index_${index + 1}`}
 			id={`global_task_list_item_index_${task?.taskId}`}
 		>
@@ -363,7 +365,7 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{!callForOther && task?.isEditEnable ? (
+				{!callForOther && task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) ? (
 					callingFrom === 'CheckInTask' && task?.isImported ? (
 						<></>
 					) : (

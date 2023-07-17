@@ -28,12 +28,13 @@
 						bottom: calc(100% - 7px);
 						z-index: 1;
 						background: $color-white;
+						@include border-radius(16px);
 						.generate-okr-btn {
 							left: -56px;
 							top: 12px;
 						}
 						.draft-chip {
-							margin-right: 7px;
+							//margin-right: 7px;
 							height: auto;
 							padding: 0px;
 							background: $color-okr-highlighter;
@@ -44,6 +45,13 @@
 								color: $color-tags;
 								line-height: $line-height5;
 								text-transform: uppercase;
+							}
+						}
+						.okr-nature-type-tag {
+							.MuiTypography-subtitle2{
+								line-height: 16px;
+								padding: 0 4px 0 7px;
+								@include border-radius(16px);
 							}
 						}
 					}
@@ -302,6 +310,20 @@
 					}
 				}
 			}
+			&.obj-title-edited{
+				.okr-head{
+					.okr-status-info,
+					.drag-icon{
+						display: none;
+					}
+					.card-toggle{
+						.btn-blue-chip,
+						.teams-chips{
+							display: none;
+						}
+					}
+				}
+			}
 		}
 
 		&.kr-listing-content {
@@ -372,6 +394,7 @@
 						}
 					}
 				}
+				
 			}
 			&.openKrAdd {
 				ul {
@@ -386,6 +409,23 @@
 				}
 				ul {
 					box-shadow: 0px 10px 15px rgba($color-primary2, 0.3) !important;
+				}
+			}
+			&.kr-title-edited{
+				.card-toggle{
+					.btn-weight,
+					.teams-chips{
+						display: none;
+					}
+				}
+			}
+			&.new-kr-title-creation{
+				.okr-listing-wrapper-inner{
+					.card-toggle{
+						.okr-field-actions{
+							opacity: 1;
+						}
+					}
 				}
 			}
 		}
@@ -456,9 +496,10 @@
 			@include inline-flex;
 			@include align-items(center);
 			.btn-blue-chip {
+				margin-right: 15px;
 				svg {
 					@include transition-rotate;
-					margin-right: 0.25em;
+					margin-right: 4px;
 					width: 10px;
 					height: 10px;
 					path {
@@ -491,7 +532,7 @@
 				margin: 0;
 				.MuiChip-root {
 					height: 20px;
-					margin: 0 0 0 12px;
+					margin: 0 15px 0 0;
 					padding: 0;
 					background: #e5eabe;
 					color: #798902;
@@ -512,7 +553,7 @@
 				}
 			}
 			.set-timeline-area {
-				margin-right: 15px;
+				margin: 0 15px 0 0;
 				.timeline-field {
 					.calendar-btn {
 						button {
@@ -520,6 +561,9 @@
 						}
 					}
 				}
+			}
+			.btn-weight{
+				margin-right: 15px;
 			}
 		}
 		&.highlighted-okr {
@@ -545,6 +589,9 @@
 						background: transparent;
 					}
 				}
+			}
+			.settings-btn{
+				margin-right:15px;
 			}
 		}
 		&.kr-level-error {
