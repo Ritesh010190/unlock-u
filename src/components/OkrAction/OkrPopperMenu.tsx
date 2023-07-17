@@ -1084,7 +1084,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												) : (
 													<></>
 												),
-												!isLocked && okr.teamId < 1 && (
+												!isLocked && (
 													<MenuItem
 														key={'notes-okr'}
 														id={'notes-okr'}

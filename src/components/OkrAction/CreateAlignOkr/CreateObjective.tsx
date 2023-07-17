@@ -1190,10 +1190,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		/*document.addEventListener('click', handleClickOutside, true);
+		document.addEventListener('click', handleClickOutside, true);
 		return () => {
 			document.removeEventListener('click', handleClickOutside, true);
-		};*/
+		};
 	}, [showAddGoal]);
 
 	const ref = useRef<any>(null);
@@ -1203,13 +1203,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const dialogDiv = document.getElementsByClassName('MuiDrawer-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				if (myStateRef?.current) {
-					setModalProps({
+					/*setModalProps({
 						open: true,
 						type: 'outClick',
 						message: t('unSavedItemAlert'),
 						module: 'user',
 						details: { id: '' },
-					});
+					});*/
 				} else {
 					setShowAddGoal(false);
 				}
