@@ -762,7 +762,7 @@ export const getMetricFullValue = (value, metricId, full = false, currencyId = 0
 			? formatNumberWithCommas(value)
 			: abbreviateNumber(value);
 	} else {
-		return full ? '#'+formatNumberWithCommas(value) : '#'+abbreviateNumber(value);
+		return full ? '#' + formatNumberWithCommas(value) : '#' + abbreviateNumber(value);
 	}
 	return '';
 };
@@ -783,6 +783,9 @@ export const dateDifferenceInDays = (startDate, endDate) => {
 };
 
 export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMasterData) => {
+	if (!targetValue) {
+		targetValue = 0;
+	}
 	return (
 		<>
 			{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}

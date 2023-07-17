@@ -11,6 +11,8 @@ import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 import { Enums } from '../../config/enums';
 import { KrConfidencePopper } from './KrConfidencePopper';
 import { OKRListProgressBar } from './OKRListProgressBar';
+import { CancelIcon } from '../../config/svg/Action';
+import { CalendarIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -42,6 +44,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		setNewKeyList,
 		selectedCycleDetails,
 		handleOpenGenerateKrDrawer,
+		isValidOkrKr,
 	} = props;
 
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
@@ -72,7 +75,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 				newKeyList.map((item: any) => (
 					<Box className=''>
 						<Box
-							className='okr-listing-wrapper kr-listing-content new-kr'
+							className={`okr-listing-wrapper kr-listing-content new-kr ${!checkMandatoryFieldforKR(item) && finalSubmitted ? 'kr-level-error' : ''}`}
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
@@ -90,7 +93,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											key={`newly_added_key_${item.id}`}
 											onClick={handleUserClickOnCard}
 										>
-											<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+											<Box className='kr-field'>
 												<TextField
 													value={item.keyDescription}
 													className='add-kr'
@@ -147,6 +150,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																					</Typography>
 																				</>
 																			}
+																			icon={<CalendarIcon />}
 																		/>
 																	</Box>
 																</Box>
@@ -166,6 +170,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																					</Typography>
 																				</>
 																			}
+																			icon={<CalendarIcon />}
 																		/>
 																	</Box>
 																</Box>
@@ -174,7 +179,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													</Box>
 													<Box className='okr-field-actions'>
 														<OKRButton
-															title={t('KrAttributeText')}
+															title={t('okrHoverText')}
+															openTooltip={isValidOkrKr(item, 'kr')}
 															className={
 																!checkMandatoryFieldforKR(item) && finalSubmitted
 																	? 'settings-btn settings-btn-error'
@@ -190,6 +196,9 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																removeLocalStorageItem('showCallouts');
 															}}
 															icon={<SettingsIcon />}
+															tooltipClassName={`tooltip-layout3 ${
+																!checkMandatoryFieldforKR(item) && finalSubmitted ? 'tooltip-error-new' : ''
+															}`}
 														/>
 
 														<OKRButton
@@ -205,7 +214,24 @@ const AddNewKr: React.FC<any> = (props: any) => {
 									</ListItem>
 									{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
 										<ListItem className='okr-col2 '>
-											<OKRListProgressBar {...props} kr={{}} setOpenKrId={() => {}} newKr={true} />
+											<OKRListProgressBar
+												{...props}
+												parentOkr={okr}
+												kr={item}
+												krObj={item}
+												setOpenKrId={() => {}}
+												newKr={true}
+												loginUserAvatar={item.contributors && item.contributors.length ? item.contributors[0] : item}
+												contributorDetails={
+													item?.contributors && item?.contributors.length
+														? item?.contributors
+																.slice(1, item?.contributors.length)
+																.filter((items: any) => !items.isSource)
+														: []
+												}
+												isEditable={false}
+												classNames={'create-progress-bar'}
+											/>
 										</ListItem>
 									) : (
 										''

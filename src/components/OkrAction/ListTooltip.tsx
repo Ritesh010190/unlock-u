@@ -223,11 +223,11 @@ export const ListTooltip: React.FC<any> = (props) => {
 								<Tooltip title={objName} arrow classes={{ popper: 'tooltip-layout5' }}>
 									<span className='obj-tooltip-txt'>{objName}</span>
 								</Tooltip>
-								{showTasks && (
+								{/* {showTasks && (
 									<Tooltip title={'Tasks'} arrow>
 										<span ref={divToolRef} className='des-without-tooltip'></span>
 									</Tooltip>
-								)}
+								)} */}
 							</Typography>
 						</Fragment>
 					) : (
@@ -235,19 +235,18 @@ export const ListTooltip: React.FC<any> = (props) => {
 							<Typography variant='h4' className='without-tooltip' ref={divRef}>
 								<Fragment>
 									{objName}
-									{showTasks && (
+									{/* {showTasks && (
 										<Tooltip title={'Tasks'} arrow>
 											<span ref={divToolRef} className='des-without-tooltip'></span>
 										</Tooltip>
-									)}
+									)} */}
 								</Fragment>
 							</Typography>
 						</Fragment>
 					)}
-					{showTasks && (
+					{/* {showTasks && (
 						<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
 							<ClickAwayListener onClickAway={handleClose}>
-								{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
 								<List className='task-lists tasks-expand'>
 									{allTasks &&
 										allTasks.length > 0 &&
@@ -263,14 +262,13 @@ export const ListTooltip: React.FC<any> = (props) => {
 														onChange={(e) => handleCompleteTask(e, task)}
 													/>
 													<Typography>{task.taskName}</Typography>
-													{/* <TextField disabled value={task.taskName} /> */}
 												</Box>
 											</ListItem>
 										))}
 								</List>
 							</ClickAwayListener>
 						</Popper>
-					)}
+					)} */}
 				</Fragment>
 			)}
 		</Fragment>

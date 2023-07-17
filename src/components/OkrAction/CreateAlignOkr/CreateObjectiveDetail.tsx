@@ -4,7 +4,7 @@ import { Enums } from '../../../config/enums';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { GAevent, isTrialVersion } from '../../../config/utils';
+import { GAevent, getMonthDate, getMonthDateYear, isTrialVersion } from '../../../config/utils';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
@@ -13,6 +13,8 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
+import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -145,13 +147,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {
-			setModalPropsOKR({
-				open: true,
-				type: 'validateForm',
-				message: t('confirmMandatoryOkrField'),
-				module: 'validateForm',
-				data: {},
-			});
+			setShowTooltip(true);
 		}
 	};
 
@@ -285,6 +281,18 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		objectiveDetail?.cycleDetailData && setSelectedCycleDetails(objectiveDetail?.cycleDetailData);
 	}, [objectiveDetail]);
 
+	
+
+	const [showTooltip, setShowTooltip] = useState(false);
+	useEffect(() => {
+		if (showTooltip) {
+			setTimeout(() => {
+				setShowTooltip(false);
+			}, 3000);
+		}
+	}, [showTooltip]);
+	
+
 	return (
 		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
 			<Box className='create-okr-card' id='create-okr-card'>
@@ -314,177 +322,156 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								autoFocus={true}
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
-								minRows={2}
+								maxRows={2}
 								placeholder={t('AddAnobjective')} //listOkrResult?.isFirstTimeUser ? t('AddFirstObjective')
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
 							/>
+							{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
+								<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
+									<Box className='set-timeline-area'>
+										<Box className='timeline-field'>
+											<Box className='calendar-btn'>
+												<OKRButton
+													title={
+														props.isCreationFlow
+															? t('blankSelection')
+															: objectiveDetail.endDate
+															? `${getMonthDateYear(objectiveDetail.endDate)}`
+															: ''
+													}
+													text={
+														objectiveDetail.endDate
+															? `${getMonthDate(objectiveDetail.endDate)} (${selectedCycleDetails?.symbol}, ${
+																	selectedCycleDetails?.year
+															  })`
+															: ''
+													}
+													icon={<CalendarIcon />}
+													handleClick={(e) => {
+														props.updateCalloutPanel('');
+														setTimeout(() => {
+															props.updateCalloutPanel('okrDrawer');
+														}, 500);
+														setCallOut(initialCallout);
+														handleDrawerOpen(e);
+													}}
+												/>
+											</Box>
+										</Box>
+									</Box>
+									<OKRButton
+										className={
+											!checkMandatoryFieldforObjective() && finalSubmitted
+												? 'settings-btn settings-btn-error'
+												: 'settings-btn'
+										}
+										id='objective-setting-btn'
+										icon={<SettingsIcon />}
+										handleClick={(e) => {
+											props.updateCalloutPanel('');
+											setTimeout(() => {
+												props.updateCalloutPanel('okrDrawer');
+											}, 500);
+											setCallOut(initialCallout);
+											handleDrawerOpen(e);
+										}}
+										handleOver={(e) => {
+											if (!getLocalStorageItem('showCallouts')) {
+												props.updateCalloutPanel('');
+												setCallOut(initialCallout);
+											}
+										}}
+										text={t('attributesLabel')}
+										title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
+										tooltipClassName={`tooltip-layout3 ${
+											!checkMandatoryFieldforObjective() && finalSubmitted ? 'tooltip-error-new' : ''
+										}`}
+										openTooltip={!checkMandatoryFieldforObjective() && finalSubmitted ? true : false}
+									/>
+									<OKRButton
+										className='delete-btn'
+										id='objective-delete-btn'
+										icon={<DeleteIcon />}
+										handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
+										handleOver={(e) => {}}
+										text={t('delete')}
+										title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''}
+									/>
+									{objectiveDetail?.isTyped && isAutoSaving ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										objectiveDetail?.isTyped &&
+										isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
+									)}
+								</Typography>
+							) : getLocalStorageItem('showCallouts') ? (
+								//This is non clickable button to show callouts
+								<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
+									<OKRButton
+										className='settings-btn settings-btn-disable'
+										icon={<SettingsIcon />}
+										handleClick={(e) => {}}
+										text={t('attributesLabel')}
+										id='objective-setting-btn'
+									/>
+								</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Fragment>
-								<Box className='okr-col2 contributors'>
-									<Box className='contributors-avatar-group'>
-										<UserAvatarGroup
-											{...props}
-											contributorDetails={objectiveDetail?.contributors}
-											avatarClassName=''
-											isButtonVisible={false}
-											max={3}
-											handleAddUserClick={() => {}}
-											loginUserAvatar={loginUserAvatar}
-											currentUser={false}
-											contributorDetailsType={true}
-											showTarget={false}
-											fullEmailId={true}
-										/>
-									</Box>
-								</Box>
-								<Box className='okr-col3'>
-									<Box className='set-timeline-area'>
-										<Box className='calender-date' id={'create-okr-cal-date'}>
-											<ReactDateRangePicker
-												type={'CreateObjectiveAttribute'}
-												currentCycleEndDate={currentCycleEndDate}
-												durationCycleDetail={durationCycleDetail}
-												startDateValue={objectiveDetail.startDate}
-												endDateValue={objectiveDetail.endDate}
-												minimumDate={selectedCycleDetails?.startDate}
-												maximumDate={selectedCycleDetails.endDate}
-												isDateRangeTextFieldVisible={false}
-												isOnlyDueDateVisible={true}
-												handleDateSelection={(
-													range: any,
-													start: any,
-													end: any,
-													selectionType: String,
-													isCycleChanged: Boolean,
-													selectedQuarterData: any
-												) => {
-													if (!isCycleChanged) {
-														// dateChangeHandler(range, start, end, selectionType);
-														// setSelectedDateRange(range);
-														// console.log(range);
-														if (!isDisabled()) {
-															setModalPropsOKR({
-																open: true,
-																type: 'updateDateForOKR',
-																message: hasContributor(objectiveDetail)
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
-																module: 'user',
-																data: { date: end, okr: objectiveDetail, startDate: start },
-																dateRange: range,
-																selectedQuarterData: selectedQuarterData,
-															});
-														} else {
-															handleDateChange(end, '', start, selectedCycleDetails);
-															setUserCycleChanged(false);
-															// if (isDisabled()) {
-															// 	handleDateChange(end, '', start, selectedCycleDetails);
-															// 	setUserCycleChanged(false);
-															// } else {
-															// 	setModalPropsOKR({
-															// 		open: true,
-															// 		type: 'updateDateForOKR',
-															// 		message: hasContributor(objectiveDetail)
-															// 			? t('updateObjectiveAttribute')
-															// 			: t('updateObjAttrNoContributor'),
-															// 		module: 'user',
-															// 		data: { date: end, okr: objectiveDetail, startDate: start },
-															// 		dateRange: range,
-															// 		selectedQuarterData: selectedQuarterData,
-															// 	});
-															// }
-														}
-													} else {
-														if (isDisabled()) {
-															handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
-															setSelectedDateRange(range);
-															setUserCycleChanged(true);
-														} else {
-															setModalPropsOKRCalendar({
-																open: true,
-																type: 'updateDateForOKR',
-																message: hasContributor(objectiveDetail)
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
-																module: 'user',
-																data: { date: end, okr: objectiveDetail, startDate: start },
-																dateRange: range,
-															});
-														}
-														// setSelectedDateRange(range);
-														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
-													}
-												}}
-												bottomChildComponent={getDueDaysText(
-													objectiveDetail?.startDate,
-													objectiveDetail.endDate,
-													selectedCycleDetails
-												)}
-												allCycleDetails={allCycleDetails}
-												selectedCycleDetails={selectedCycleDetails}
-												setSelectedCycleDetails={setSelectedCycleDetails}
-												// dueDaysDiff={dueDaysDiff}
-												// setDueDaysDiff={setDueDaysDiff}
-												isCurrentCycle={props.userSelectedCycle}
-												isCycleVisible={true}
-												isEndOfMonthVisible={false}
-												numberOfCalendars={Enums.TWO}
-												// selectionType={'range'}
-												selectedDateRange={selectedDateRange}
-												setSelectedDateRange={setSelectedDateRange}
-												isCreationFlow={true}
-												KRDateRangeDetail={OKRDateRangeDetail || null}
-											/>
-											{/* <DatePicker
-												className='calender-popup'
-												value={objectiveDetail.endDate}
-												handleDateChange={(date: any) => {
-													setModalPropsOKR({
-														open: true,
-														type: 'updateDateForOKR',
-														message: hasContributor(objectiveDetail)
-															? t('updateObjectiveAttribute')
-															: t('updateObjAttrNoContributor'),
-														module: 'user',
-														data: { date: date, okr: objectiveDetail },
-													});
-												}}
-												name={''}
-												showLabel={false}
-												minDate={new Date()}
-												maxDate={new Date(currentCycleEndDate)}
-												error={''}
-												helperText={''}
-												format='MMM d'
-												open={openCalender}
-												handleKeyboardButtonClick={handleKeyboardButtonClick}
-												disableToolbar={false}
-												durationCycleDetail={durationCycleDetail}
-												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-												module='goal'
-												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
-											/> */}
+								<Box className='okr-col2'>
+									<Box className='okr-list-progressbar'>
+										<Box className='okr-list-progressbar-inner'>
+											<Box className='okr-list-progress-head'>
+												<Box className='contributor-avatar-section'>
+													<Box className='contributors'>
+														<Box className='contributors-avatar-group'>
+															<UserAvatarGroup
+																{...props}
+																contributorDetails={objectiveDetail?.contributors}
+																avatarClassName=''
+																isButtonVisible={false}
+																max={3}
+																handleAddUserClick={() => {}}
+																loginUserAvatar={loginUserAvatar}
+																currentUser={false}
+																contributorDetailsType={true}
+																showTarget={false}
+																fullEmailId={true}
+																viewType='okrList'
+																addButtonClassName='add-btn grey-out-section'
+															/>
+														</Box>
+													</Box>
+												</Box>
+												<Box className='progress-bar-section'>
+													<Box className='progress-slider'>
+														<Box className='obj-progress'>
+															<Box className='obj-progress-slider'>
+																<Slider
+																	aria-label={t('MyGoalProgressSlider')}
+																	valueLabelDisplay='off'
+																	marks={false}
+																	disabled
+																/>
+																<Box className='progress-timestamp-info'>
+																	<Typography variant='h2'>
+																		0<sup>%</sup>
+																	</Typography>
+																</Box>
+															</Box>
+														</Box>
+													</Box>
+												</Box>
+											</Box>
 										</Box>
-										{/* <Typography variant='h6'>{`${t('cycle')} ${
-											selectedCycleDetails?.symbol ? selectedCycleDetails.symbol : props.userSelectedCycle?.symbol
-										}, ${
-											selectedCycleDetails?.year ? selectedCycleDetails.year : props.userSelectedCycle?.year
-										}`}</Typography> */}
-									</Box>
-								</Box>
-								<Box className='okr-col4'>
-									<Box className='obj-progress'>
-										<Box className='obj-progress-slider'>
-											
-											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-											<Box className='progress-timestamp-info'>
-												<Typography variant='h2'>
-													0<sup>%</sup>
-												</Typography>
-											</Box></Box>
-										{/* <Typography variant='h6'>{t('notSubmitted')}</Typography> */}
 									</Box>
 								</Box>
 							</Fragment>
@@ -492,68 +479,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
-						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
-							<OKRButton
-								className={
-									!checkMandatoryFieldforObjective() && finalSubmitted
-										? 'settings-btn settings-btn-error'
-										: 'settings-btn'
-								}
-								id='objective-setting-btn'
-								icon={<SettingsIcon />}
-								handleClick={(e) => {
-									props.updateCalloutPanel('');
-									setTimeout(() => {
-										props.updateCalloutPanel('okrDrawer');
-									}, 500);
-									setCallOut(initialCallout);
-									handleDrawerOpen(e);
-								}}
-								handleOver={(e) => {
-									if (!getLocalStorageItem('showCallouts')) {
-										props.updateCalloutPanel('');
-										setCallOut(initialCallout);
-									}
-								}}
-								text={t('attributesLabel')}
-								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
-								tooltipClassName='tooltip-layout3'
-							/>
-							<OKRButton
-								className='delete-btn'
-								id='objective-delete-btn'
-								icon={<DeleteIcon />}
-								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
-								handleOver={(e) => {}}
-								text={t('delete')}
-								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''}
-							/>
-							{objectiveDetail?.isTyped && isAutoSaving ? (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
-								</Box>
-							) : (
-								objectiveDetail?.isTyped &&
-								isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
-							)}
-						</Typography>
-					) : getLocalStorageItem('showCallouts') ? (
-						//This is non clickable button to show callouts
-						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
-							<OKRButton
-								className='settings-btn settings-btn-disable'
-								icon={<SettingsIcon />}
-								handleClick={(e) => {}}
-								text={t('attributesLabel')}
-								id='objective-setting-btn'
-							/>
-						</Typography>
-					) : (
-						<></>
-					)}
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails?.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (

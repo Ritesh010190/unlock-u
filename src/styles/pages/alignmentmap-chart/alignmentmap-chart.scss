@@ -490,6 +490,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 				@include flex;
 				@include justify-content(flex-start);
 				margin: 3px 5px 3px 0;
+				order: 1;
 				h5 {
 					color: $color-threshold;
 					sup {
@@ -509,6 +510,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 				margin: 3px 0;
 				@include border-radius(7px);
 				overflow: hidden;
+				order: 2;
 				.MuiSlider-rail {
 					height: 7px;
 					opacity: 1;
