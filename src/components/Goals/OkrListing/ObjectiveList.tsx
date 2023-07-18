@@ -101,6 +101,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		updateConfidence,
 		handleOpenGenerateKrDrawer,
 	} = props;
+	const cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const cycleId = parseInt(getLocalStorageItem('cycleId') || '0');
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
@@ -1014,8 +1016,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId;
 	};
 
-	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
-	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(props.cycleIdDetails);
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
