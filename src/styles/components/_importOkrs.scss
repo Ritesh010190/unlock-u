@@ -311,6 +311,7 @@
 			margin: 3px 0;
 			@include border-radius(22px);
 			overflow: hidden;
+			order: 2;
 			.MuiSlider-rail {
 				height: 22px;
 				opacity: 1;
@@ -334,6 +335,7 @@
 			@include border-radius(16px);
 			overflow: hidden;
 			cursor: default;
+			order: 2;
 			.MuiSlider-rail {
 				height: 16px;
 				@include border-radius(16px);
