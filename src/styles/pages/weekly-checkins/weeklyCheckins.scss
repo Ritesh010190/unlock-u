@@ -18,9 +18,11 @@
 			}
 		}
 		.check-ins-head-left {
-			//@include flex;
-			display: block;
+			@include flex;
 			@include align-items(baseline);
+			.MuiTypography-h2{
+				margin-right: 20px;
+			}
 		}
 		.check-ins-head-right {
 			@include flex;

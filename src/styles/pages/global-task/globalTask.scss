@@ -753,5 +753,11 @@
 				background-color: $color-border-tile;
 			}
 		}
+		.task-list-panel-head{
+			padding-left: 0;
+			.task-list-panel-inner{
+				margin-left: -10px;
+			}
+		}
 	}
 }
