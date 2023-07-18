@@ -170,6 +170,9 @@ export const QuesAns: React.FC<any> = (props) => {
 			if (Boolean(importResponse) && importResponse.data.isSuccess) {
 				props.showApiMsgs(t('taskImportedSuccess'), 'success');
 				props.fetchCheckInData();
+				setTimeout(() => {
+					handleSaveCallBack('');
+				}, 1000);
 			} else {
 				props.handleAPImessages(importResponse.data.messageList, 'error');
 			}

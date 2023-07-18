@@ -10,7 +10,7 @@ import { getUserById, updatePage } from '../../action/common';
 import { useDispatch } from 'react-redux';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { Highlighter } from 'react-bootstrap-typeahead';
-import { globalTaskCreateLinkUnSaveCheck } from '../../action/globalTask';
+import { globalTaskCreateLinkUnSaveCheck, globalTaskCreatePopupDetails } from '../../action/globalTask';
 
 export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 	const {
@@ -36,6 +36,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		if (isCreateTask || callingFrom === 'OneOnOneTask') {
 			setIsCreateLinkPopupOpen(true);
 			dispatch(globalTaskCreateLinkUnSaveCheck(true));
+			dispatch(globalTaskCreatePopupDetails('krDelegatePopup'));
 		}
 		setOpen({ active: true, type: typePopper });
 	};
@@ -44,6 +45,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 		if (isCreateTask || callingFrom === 'OneOnOneTask') {
 			setIsCreateLinkPopupOpen(false);
 			dispatch(globalTaskCreateLinkUnSaveCheck(false));
+			dispatch(globalTaskCreatePopupDetails(null));
 		}
 		setOpen({ active: false, type: '' });
 		setCustomStyle(false);

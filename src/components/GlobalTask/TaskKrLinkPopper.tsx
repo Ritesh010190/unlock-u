@@ -19,7 +19,7 @@ import { CancelIcon } from '../../config/svg/Action';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/search-placeholder.svg';
-import { globalTaskCreateLinkUnSaveCheck } from '../../action/globalTask';
+import { globalTaskCreateLinkUnSaveCheck, globalTaskCreatePopupDetails } from '../../action/globalTask';
 import { useDispatch } from 'react-redux';
 
 export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
@@ -59,6 +59,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			if (isCreateTask || callingFrom === 'OneOnOneTask') {
 				setIsCreateLinkPopupOpen(true);
 				dispatch(globalTaskCreateLinkUnSaveCheck(true));
+				dispatch(globalTaskCreatePopupDetails('krLinkPopup'));
 			}
 			setOpen(true);
 		} else {
@@ -70,6 +71,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 		if (isCreateTask || callingFrom === 'OneOnOneTask') {
 			setIsCreateLinkPopupOpen(false);
 			dispatch(globalTaskCreateLinkUnSaveCheck(false));
+			dispatch(globalTaskCreatePopupDetails(null));
 		}
 		setOpen(false);
 		clearKrListSearch();

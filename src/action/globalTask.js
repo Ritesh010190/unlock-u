@@ -8,6 +8,7 @@ import {
 	GLOBAL_TASK_SOURCE_FAILED,
 	GLOBAL_TASK_NOTIFICATION_REDIRECTION,
 	GLOBAL_TASK_CREATE_LINK_UN_SAVE_CHECK,
+	GLOBAL_TASK_CREATE_POP_UP_DETAILS,
 } from './actionTypes';
 import {
 	getAllGlobalTaskAPI,
@@ -137,5 +138,9 @@ export const globalTaskNotificationRedirection = (payload) => ({
 
 export const globalTaskCreateLinkUnSaveCheck = (payload) => ({
 	type: GLOBAL_TASK_CREATE_LINK_UN_SAVE_CHECK,
+	payload,
+});
+export const globalTaskCreatePopupDetails = (payload) => ({
+	type: GLOBAL_TASK_CREATE_POP_UP_DETAILS,
 	payload,
 });
