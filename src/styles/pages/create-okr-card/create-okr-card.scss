@@ -65,6 +65,11 @@
 		@include transition-default;
 		@include animation(slide-down 1s);
 		position: relative;
+		&.add-shadow {
+			.create-obj-col {
+				@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
+			}
+		}
 		.generate-okr-btn {
 			left: 25px;
 			top: 10px;
