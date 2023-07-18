@@ -48,7 +48,7 @@
 							}
 						}
 						.okr-nature-type-tag {
-							.MuiTypography-subtitle2{
+							.MuiTypography-subtitle2 {
 								line-height: 16px;
 								padding: 0 4px 0 7px;
 								@include border-radius(16px);
@@ -201,6 +201,13 @@
 			&.active-okr-list {
 				@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
 			}
+			&.non-editable-case {
+				.okr-objective {
+					.okr-after-edit {
+						border-color: transparent;
+					}
+				}
+			}
 			.kebab-icon {
 				min-width: auto;
 			}
@@ -310,15 +317,15 @@
 					}
 				}
 			}
-			&.obj-title-edited{
-				.okr-head{
+			&.obj-title-edited {
+				.okr-head {
 					.okr-status-info,
-					.drag-icon{
+					.drag-icon {
 						display: none;
 					}
-					.card-toggle{
+					.card-toggle {
 						.btn-blue-chip,
-						.teams-chips{
+						.teams-chips {
 							display: none;
 						}
 					}
@@ -394,7 +401,6 @@
 						}
 					}
 				}
-				
 			}
 			&.openKrAdd {
 				ul {
@@ -411,18 +417,18 @@
 					box-shadow: 0px 10px 15px rgba($color-primary2, 0.3) !important;
 				}
 			}
-			&.kr-title-edited{
-				.card-toggle{
+			&.kr-title-edited {
+				.card-toggle {
 					.btn-weight,
-					.teams-chips{
+					.teams-chips {
 						display: none;
 					}
 				}
 			}
-			&.new-kr-title-creation{
-				.okr-listing-wrapper-inner{
-					.card-toggle{
-						.okr-field-actions{
+			&.new-kr-title-creation {
+				.okr-listing-wrapper-inner {
+					.card-toggle {
+						.okr-field-actions {
 							opacity: 1;
 						}
 					}
@@ -562,7 +568,7 @@
 					}
 				}
 			}
-			.btn-weight{
+			.btn-weight {
 				margin-right: 15px;
 			}
 		}
@@ -590,8 +596,8 @@
 					}
 				}
 			}
-			.settings-btn{
-				margin-right:15px;
+			.settings-btn {
+				margin-right: 15px;
 			}
 		}
 		&.kr-level-error {
@@ -1594,6 +1600,15 @@
 	}
 }
 /** draft okr progress css **/
+.new-kr {
+	&.add-shadow {
+		.okr-listing-wrapper-inner {
+			ul {
+				@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
+			}
+		}
+	}
+}
 .my-obj-listing {
 	.draft-okr,
 	.new-kr {
