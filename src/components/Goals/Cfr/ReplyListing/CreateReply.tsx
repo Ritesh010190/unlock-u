@@ -53,10 +53,11 @@ export const CreateReply = (props: any) => {
 		}
 	}, [props.replyData, replyUser]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
+		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
 	const saveReply = async () => {
 		if (postText) {
+			setIsTaskEdited(false);
 			setSaveClicked(true);
 			let data: any = {
 				description: postText,
