@@ -1241,6 +1241,9 @@
 .select-checkin {
 	@include flex;
 	@include align-items(center);
+	.MuiTabs-root {
+		min-height: 53px;
+	}
 	.calendar-btn {
 		@include flex;
 		width: 14px;

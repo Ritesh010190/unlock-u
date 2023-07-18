@@ -623,7 +623,10 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			const deleteTaskResponse: any = await dispatch(deleteGlobalTask(requestParams));
 			if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
 				const data = { ...globalTaskRequest };
-				getAllTask(data);
+				getAllTask(data, true);
+				setTimeout(() => {
+					handleSaveCallBack('');
+				}, 1000);
 
 				setLoader(false);
 			} else {
