@@ -572,7 +572,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		krParentId: Enums.ZERO,
 	};
 	const myRef = useRef<any>(null);
-	const { isCreateLinkPopupEnable } = useSelector((state: any) => state.globalTaskReducer);
+	const { isCreateLinkPopupEnable, createLinkPopupDetail } = useSelector((state: any) => state.globalTaskReducer);
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
 	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
@@ -603,12 +603,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
 		// } else {
+		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
 		if (
 			myRef.current &&
 			!myRef.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!isCreateLinkPopupEnable
+			!id?.contains(event.target)
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
