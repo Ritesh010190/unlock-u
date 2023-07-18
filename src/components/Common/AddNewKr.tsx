@@ -133,7 +133,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																<Box className='timeline-field'>
 																	<Box className='calendar-btn'>
 																		<OKRButton
-																			tooltipClassName='tooltip-layout3'
+																			//tooltipClassName='tooltip-layout3'
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
 																			handleClick={(e: any) => {
 																				props.updateCalloutPanel && props.updateCalloutPanel('');
@@ -146,12 +146,13 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																			}}
 																			title={
 																				<>
-																					<Typography variant='h6'>
+																					{t('blankSelection')}
+																					{/* <Typography variant='h6'>
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
 																						{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
-																					</Typography>
+																					</Typography> */}
 																				</>
 																			}
 																			icon={<CalendarIcon />}
@@ -162,16 +163,17 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																<Box className='timeline-field'>
 																	<Box className='calendar-btn'>
 																		<OKRButton
-																			tooltipClassName='tooltip-layout3'
+																			//tooltipClassName='tooltip-layout3'
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
 																			title={
 																				<>
-																					<Typography variant='h6'>
+																					{t('blankSelection')}
+																					{/* <Typography variant='h6'>
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
 																						{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
-																					</Typography>
+																					</Typography> */}
 																				</>
 																			}
 																			icon={<CalendarIcon />}
@@ -203,7 +205,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 															tooltipClassName={` ${
 																!checkMandatoryFieldforKR(item) && finalSubmitted
 																	? 'tooltip-layout3 tooltip-error-new'
-																	: ''
+																	: 'tooltip-layout3'
 															}`}
 														/>
 
