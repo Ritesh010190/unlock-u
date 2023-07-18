@@ -292,7 +292,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							<OkrProgressBar
 								{...props}
 								parentOkr={okr}
-								okr={kr}
+								okr={{...kr, score: kr.overallScorePercentage}}
 								type={'kr'}
 								t={t}
 								updateProgress={updateProgress}
