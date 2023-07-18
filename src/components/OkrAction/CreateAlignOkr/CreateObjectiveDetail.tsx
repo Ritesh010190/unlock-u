@@ -331,11 +331,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											<Box className='calendar-btn'>
 												<OKRButton
 													title={
-														props.isCreationFlow
-															? t('blankSelection')
-															: objectiveDetail.endDate
-															? `${getMonthDateYear(objectiveDetail.endDate)}`
-															: ''
+														t('blankSelection')
+														// props.isCreationFlow
+														// 	? t('blankSelection')
+														// 	: objectiveDetail.endDate
+														// 	? `${getMonthDateYear(objectiveDetail.endDate)}`
+														// 	: ''
 													}
 													text={
 														objectiveDetail.endDate
