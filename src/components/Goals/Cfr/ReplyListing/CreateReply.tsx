@@ -57,6 +57,7 @@ export const CreateReply = (props: any) => {
 	};
 	const saveReply = async () => {
 		if (postText) {
+			setIsTaskEdited(false);
 			setSaveClicked(true);
 			let data: any = {
 				description: postText,
