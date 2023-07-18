@@ -519,7 +519,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 
 					{!Boolean(goalDetail.okr) && (
-						<Box className={`${progressPopupOpenKrId && progressPopupOpenKrId === keyData.id ? 'add-shadow' : ''} create-kr`}>
+						<Box
+							className={`${
+								progressPopupOpenKrId && progressPopupOpenKrId === keyData.id ? 'add-shadow' : ''
+							} create-kr`}
+						>
 							{!(
 								(!objectiveDetail?.objectiveName &&
 									objectiveDetail?.objectiveName?.length === 0 &&
@@ -571,7 +575,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														<Box className='timeline-field'>
 															<Box className='calendar-btn'>
 																<OKRButton
-																	title={keyData.dueDate ? `${getMonthDateYear(keyData.dueDate)}` : ''}
+																	title={t('blankSelection')}
 																	text={
 																		keyData.dueDate
 																			? `${getMonthDate(keyData.dueDate)} (${selectedCycleDetails?.symbol}, ${
