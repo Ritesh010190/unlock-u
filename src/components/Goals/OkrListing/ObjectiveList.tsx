@@ -1254,7 +1254,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
 															<OKRButton
-																tooltipClassName='tooltip-layout3'
+																tooltipClassName={`${
+																	!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? '' : 'tooltip-layout3'
+																}`}
 																text={`${getMonthDate(okr.dueDate)} (${okr?.dueCycle})`}
 																handleClick={(e: any) => {
 																	props.updateCalloutPanel('');
@@ -1263,12 +1265,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}}
 																title={
 																	<>
-																		<Typography variant='h6'>
-																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
-																		</Typography>
-																		<Typography variant='h6'>
-																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
-																		</Typography>
+																		{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+																			t('blankSelection')
+																		) : (
+																			<>
+																				<Typography variant='h6'>
+																					{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
+																				</Typography>
+																				<Typography variant='h6'>
+																					{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
+																				</Typography>
+																			</>
+																		)}
 																	</>
 																}
 																icon={<CalendarIcon />}
@@ -1279,18 +1287,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
 															<OKRButton
-																tooltipClassName='tooltip-layout3'
+																tooltipClassName={`${
+																	!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? '' : 'tooltip-layout3'
+																}`}
 																disabled
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
 																buttonType={'disableButtonTooltip'}
 																title={
 																	<>
-																		<Typography variant='h6'>
-																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
-																		</Typography>
-																		<Typography variant='h6'>
-																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
-																		</Typography>
+																		{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+																			t('blankSelection')
+																		) : (
+																			<>
+																				<Typography variant='h6'>
+																					{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
+																				</Typography>
+																				<Typography variant='h6'>
+																					{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
+																				</Typography>
+																			</>
+																		)}
 																	</>
 																}
 																icon={<CalendarIcon />}
@@ -1642,7 +1658,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
-																				tooltipClassName='tooltip-layout3'
+																				tooltipClassName={`${
+																					!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT
+																						? ''
+																						: 'tooltip-layout3'
+																				}`}
 																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				handleClick={(e: any) => {
 																					props.updateCalloutPanel('');
@@ -1651,12 +1671,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																				}}
 																				title={
 																					<>
-																						<Typography variant='h6'>
-																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
-																						</Typography>
-																						<Typography variant='h6'>
-																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
-																						</Typography>
+																						{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+																							t('blankSelection')
+																						) : (
+																							<>
+																								<Typography variant='h6'>
+																									{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(
+																										kr.dueDate
+																									)}`}
+																								</Typography>
+																								<Typography variant='h6'>
+																									{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
+																								</Typography>
+																							</>
+																						)}
 																					</>
 																				}
 																				icon={<CalendarIcon />}
@@ -1667,18 +1695,30 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
-																				tooltipClassName='tooltip-layout3'
+																				tooltipClassName={`${
+																					!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT
+																						? ''
+																						: 'tooltip-layout3'
+																				}`}
 																				disabled
 																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				buttonType={'disableButtonTooltip'}
 																				title={
 																					<>
-																						<Typography variant='h6'>
-																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
-																						</Typography>
-																						<Typography variant='h6'>
-																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
-																						</Typography>
+																						{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+																							t('blankSelection')
+																						) : (
+																							<>
+																								<Typography variant='h6'>
+																									{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(
+																										kr.dueDate
+																									)}`}
+																								</Typography>
+																								<Typography variant='h6'>
+																									{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
+																								</Typography>
+																							</>
+																						)}
 																					</>
 																				}
 																				icon={<CalendarIcon />}

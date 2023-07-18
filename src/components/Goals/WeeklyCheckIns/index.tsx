@@ -714,7 +714,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				<Box className='check-ins-head'>
 					<Box className='check-ins-head-left'>
 						<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-						<Typography variant='h5' className={checkInResult?.isAlert ? 'red' : ''}>
+						<Typography variant='h6' className={checkInResult?.isAlert ? 'red' : ''}>
 							{checkInResult.remainingDays}
 						</Typography>
 					</Box>
