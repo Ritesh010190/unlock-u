@@ -82,7 +82,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	const [popperError, setPopperError] = useState(false);
 
 	useEffect(() => {
-		dispatch(dragDisabled(openProgressDetail));
+		dispatch(dragDisabled(openProgressDetail ? (kr.id ? kr.id: kr.goalKeyId) : 0));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openProgressDetail]);
 	const handleToggle = (e: any) => {

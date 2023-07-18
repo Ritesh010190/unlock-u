@@ -733,6 +733,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				ownStartValue,
 				realScore,
 				actualContribution,
+				overallScore,
 			} = respData;
 			let newScore = 0;
 			if (respData?.score) {
@@ -759,6 +760,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.ownStartValue = ownStartValue;
 						item.realScore = realScore;
 						item.actualContribution = actualContribution;
+						item.overallScore = overallScore;
 						// item.goalStatusId = respData.goalStatusId;
 						// item.okrProgress = 4;
 						item.contributors =
@@ -772,6 +774,7 @@ export const OkrListing: React.FC<any> = (props) => {
 											member.ownStartValue = ownStartValue;
 											member.realScore = realScore;
 											member.actualContribution = actualContribution;
+											member.overallScore = overallScore;
 										}
 										return member;
 								  })
@@ -800,6 +803,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							keys.ownStartValue = ownStartValue;
 							keys.realScore = realScore;
 							keys.actualContribution = actualContribution;
+							item.overallScore = overallScore;
 							// item.goalStatusId = respData.goalStatusId;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
@@ -816,6 +820,7 @@ export const OkrListing: React.FC<any> = (props) => {
 												member.ownStartValue = ownStartValue;
 												member.realScore = realScore;
 												member.actualContribution = actualContribution;
+												member.overallScore = overallScore;
 											}
 											return member;
 									  })

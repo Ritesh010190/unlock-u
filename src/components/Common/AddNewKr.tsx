@@ -13,6 +13,7 @@ import { KrConfidencePopper } from './KrConfidencePopper';
 import { OKRListProgressBar } from './OKRListProgressBar';
 import { CancelIcon } from '../../config/svg/Action';
 import { CalendarIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
+import { useSelector } from 'react-redux';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -67,7 +68,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		}, 2000);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [newKeyList]);
-
+	const { progressPopupOpenKrId } = useSelector((state: any) => state.okrReducer);
 	return (
 		<>
 			{newKeyList &&
@@ -77,7 +78,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 						<Box
 							className={`okr-listing-wrapper kr-listing-content new-kr ${
 								!checkMandatoryFieldforKR(item) && finalSubmitted ? 'kr-level-error' : ''
-							} ${item.keyDescription && item.keyDescription.trim() !== '' ? 'new-kr-title-creation' : ''}`}
+							} ${progressPopupOpenKrId && progressPopupOpenKrId === item.id ? 'add-shadow' : ''}
+							 ${item.keyDescription && item.keyDescription.trim() !== '' ? 'new-kr-title-creation' : ''}`}
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
