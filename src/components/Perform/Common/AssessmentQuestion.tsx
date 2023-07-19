@@ -260,7 +260,7 @@ export const AssessmentQuestion = (props: any) => {
 							className='help-doc'
 							id='help-document'
 							target='_blank'
-							href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'
+							href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch_V_1.pdf'
 						>
 							{t('helpDocument')}
 						</Link>
