@@ -108,6 +108,7 @@ export const EmployeeAssessment = (props: any) => {
 					if (!employeeAssessmentResponse?.isSelfRatingPercentage) {
 						setAssesmentData([
 							{
+								managerRating: true,
 								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
 								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
 							},
@@ -116,6 +117,7 @@ export const EmployeeAssessment = (props: any) => {
 						setAssesmentData([
 							...assesmentData,
 							{
+								managerRating: true,
 								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
 								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
 							},
@@ -139,6 +141,7 @@ export const EmployeeAssessment = (props: any) => {
 						setAssesmentData([
 							{
 								...employeeAssessmentResponse,
+								managerRating: true,
 								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
 								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
 							},
@@ -156,6 +159,7 @@ export const EmployeeAssessment = (props: any) => {
 					setAssesmentData([
 						{
 							...employeeAssessmentResponse,
+							managerRating: true,
 							employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
 							employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
 						},
