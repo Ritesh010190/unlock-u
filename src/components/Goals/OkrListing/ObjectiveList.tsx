@@ -1258,9 +1258,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
 															<OKRButton
-																tooltipClassName={`${
-																	!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? '' : 'tooltip-layout3'
-																}`}
+																tooltipClassName={'tooltip-layout3'}
 																text={`${getMonthDate(okr.dueDate)} (${okr?.dueCycle})`}
 																handleClick={(e: any) => {
 																	props.updateCalloutPanel('');
@@ -1269,18 +1267,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}}
 																title={
 																	<>
-																		{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-																			t('blankSelection')
-																		) : (
-																			<>
-																				<Typography variant='h6'>
-																					{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
-																				</Typography>
-																				<Typography variant='h6'>
-																					{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
-																				</Typography>
-																			</>
-																		)}
+																		<Typography variant='h6'>
+																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
+																		</Typography>
+																		<Typography variant='h6'>
+																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
+																		</Typography>
 																	</>
 																}
 																icon={<CalendarIcon />}
@@ -1291,26 +1283,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
 															<OKRButton
-																tooltipClassName={`${
-																	!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? '' : 'tooltip-layout3'
-																}`}
+																tooltipClassName={'tooltip-layout3'}
 																disabled
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
 																buttonType={'disableButtonTooltip'}
 																title={
 																	<>
-																		{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-																			t('blankSelection')
-																		) : (
-																			<>
-																				<Typography variant='h6'>
-																					{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
-																				</Typography>
-																				<Typography variant='h6'>
-																					{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
-																				</Typography>
-																			</>
-																		)}
+																		<Typography variant='h6'>
+																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
+																		</Typography>
+																		<Typography variant='h6'>
+																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
+																		</Typography>
 																	</>
 																}
 																icon={<CalendarIcon />}
@@ -1539,7 +1523,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
 									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
-									} ${kr.edit ? 'kr-title-edited' : ''} ${currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''}`}
+									} ${kr.edit ? 'kr-title-edited' : ''} ${
+										currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''
+									}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1666,11 +1652,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
-																				tooltipClassName={`${
-																					!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT
-																						? ''
-																						: 'tooltip-layout3'
-																				}`}
+																				tooltipClassName={'tooltip-layout3'}
 																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				handleClick={(e: any) => {
 																					props.updateCalloutPanel('');
@@ -1679,20 +1661,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																				}}
 																				title={
 																					<>
-																						{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-																							t('blankSelection')
-																						) : (
-																							<>
-																								<Typography variant='h6'>
-																									{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(
-																										kr.dueDate
-																									)}`}
-																								</Typography>
-																								<Typography variant='h6'>
-																									{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
-																								</Typography>
-																							</>
-																						)}
+																						<Typography variant='h6'>
+																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
+																						</Typography>
+																						<Typography variant='h6'>
+																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
+																						</Typography>
 																					</>
 																				}
 																				icon={<CalendarIcon />}
@@ -1703,30 +1677,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
-																				tooltipClassName={`${
-																					!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT
-																						? ''
-																						: 'tooltip-layout3'
-																				}`}
+																				tooltipClassName={'tooltip-layout3'}
 																				disabled
 																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				buttonType={'disableButtonTooltip'}
 																				title={
 																					<>
-																						{!currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-																							t('blankSelection')
-																						) : (
-																							<>
-																								<Typography variant='h6'>
-																									{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(
-																										kr.dueDate
-																									)}`}
-																								</Typography>
-																								<Typography variant='h6'>
-																									{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
-																								</Typography>
-																							</>
-																						)}
+																						<Typography variant='h6'>
+																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
+																						</Typography>
+																						<Typography variant='h6'>
+																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
+																						</Typography>
 																					</>
 																				}
 																				icon={<CalendarIcon />}
