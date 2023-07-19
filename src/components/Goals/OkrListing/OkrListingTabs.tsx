@@ -63,22 +63,20 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 								t('archive')
 							) : (
 								<Box className='btn-text-wrap'>
-									{props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? (
+									{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
+									{props.confidenceAlertData?.isNewOkrAlert ? (
 										<Tooltip
 											placement='top'
 											arrow
 											classes={{ popper: 'tooltip-alert' }}
 											title={
-												props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
-													<List>
-														<ListItem>{t('receivedNewRequest')}</ListItem>
-														<ListItem>{t('updateConfidence')}</ListItem>
-													</List>
-												) : props.confidenceAlertData?.isNewOkrAlert ? (
-													t('receivedNewRequest')
-												) : (
-													t('updateConfidence')
-												)
+												// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+												// 	<List>
+												// 		<ListItem>{t('receivedNewRequest')}</ListItem>
+												// 		{/* <ListItem>{t('updateConfidence')}</ListItem> */}
+												// 	</List>
+												// ) :
+												props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
 											}
 										>
 											<Badge
@@ -131,7 +129,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(2)}
 					/>
 				)}
-				
+
 				{/* {!props.isFutureCycle && (
 					<Tab
 						icon={<CheckInsIcon />}
