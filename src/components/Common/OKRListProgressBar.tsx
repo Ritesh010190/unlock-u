@@ -646,7 +646,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						<Box className='popup-progress-value'>
 																							<Typography variant='h6'>
 																								{getTargetValueFormated(
-																									item?.ownStartValue,
+																									item?.startValue,
 																									kr?.metricId,
 																									kr?.currencyId,
 																									props.okrMasterData
@@ -654,7 +654,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							</Typography>
 																							<Typography variant='h6'>
 																								{getTargetValueFormated(
-																									item?.ownTargetValue,
+																									item?.targetValue,
 																									kr?.metricId,
 																									kr?.currencyId,
 																									props.okrMasterData
