@@ -279,12 +279,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					}));
 
 					if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+						let onlyOwner = fetchOnlyOwner(
+							contributorDetails,
+							selectedMetricId,
+							selectedMetric,
+							selectedCurrencyDetail
+						);
 						setKeyAttribute((prev: any) => ({
 							...keyAttribute,
-							contributors: [],
+							contributors: onlyOwner,
 						}));
 						setIsMetricChanged(true);
-						setContributorDetails([]);
+						setContributorDetails(onlyOwner);
 					} else {
 						setContributorDetails(updatedContributorDetails);
 						updateKeyAttrDetail('contributors', updatedContributorDetails);
@@ -323,6 +329,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		setModalProps(staticModalProps);
 	};
+	const fetchOnlyOwner = (
+		contributorsList: any[],
+		selectedMetricId: any,
+		selectedMetric: any,
+		selectedCurrencyDetail: any
+	) => {
+		let onlyOwner = contributorsList.filter((item: any) => item.isKrOwner);
+		if (onlyOwner.length > 0) {
+			onlyOwner[0].startValue = Enums.ZERO;
+			onlyOwner[0].targetValue = Enums.ZERO;
+			onlyOwner[0].metricId = selectedMetricId;
+			onlyOwner[0].metricName = selectedMetric && selectedMetric?.name ? selectedMetric?.name : '';
+			onlyOwner[0].currencyName =
+				selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '';
+		}
+		return onlyOwner;
+	};
 
 	const handleMetricValidation = (contributorDetails: any) => {
 		if (
@@ -355,11 +378,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
+	let onlyOwner: any[] = [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
 			const currencyList = Boolean(data) && data.metricDataMaster;
 			const selectedCurrencyDetails = currencyList && currencyList.length > 0 ? currencyList[0] : null;
+			onlyOwner = fetchOnlyOwner(contributorDetails, data.metricId, data, selectedCurrencyDetails);
 			//setSelectedCurrency(selectedCurrencyDetails);
 			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
@@ -368,11 +393,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setKeyAttribute({ ...keyAttribute, contributors: [], isMetricChanged: true });
 			}
 		} else {
+			onlyOwner = fetchOnlyOwner(contributorDetails, data.metricId, data, null);
 			setAnchorEl(null);
 			setOpenMenu(false);
 			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
-				setKeyAttribute({ ...keyAttribute, currencyId: 0, contributors: [], isMetricChanged: true });
-			} else {
+				setKeyAttribute({ ...keyAttribute, currencyId: 0, contributors: onlyOwner, isMetricChanged: true });
+ 			} else {
 				setKeyAttribute({ ...keyAttribute, currencyId: 0 });
 			}
 		}
@@ -478,16 +504,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated && setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
-		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
-			const updatedContributorDetails = contributorDetails.map((item: any) => ({
-				...item,
-				targetValue: value,
-			}));
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
-		} else {
-			updateOwnerData('targetValue', value);
-		}
+		updateOwnerData('targetValue', value);
 	};
 
 	const handleCurrencySelection = (selectedCurrency: any) => {
@@ -780,8 +797,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const updateOwnerData = (key: string, value: any) => {
 		if (
 			contributorDetails.length > 0 &&
-			contributorDetails[0].isKrOwner === true &&
-			contributorDetails[0].checkEdited
+			contributorDetails[0].isKrOwner === true
 		) {
 			let ownerContrib = Object.assign({}, contributorDetails[0]);
 			ownerContrib[key] = value;

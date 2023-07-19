@@ -1874,7 +1874,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</ListItem>
 											<ListItem className='okr-col4'>
-												{kr.hasRecent === true &&
+												{/*kr.hasRecent === true &&
 													checkIfOkrList() &&
 													props.userSelectedCycle.cycleStatus === Enums.CURRENT_CYCLE_ID &&
 													kr.contributors.length > 0 &&
@@ -1882,7 +1882,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														checkTeamIdAndCreatedBy(okr) ||
 														(okr.goalTypeId !== 1 && okr.myGoalsDetails)) && (
 														<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
-													)}
+													)*/}
 												<OkrProgressBar
 													{...props}
 													parentOkr={okr}
