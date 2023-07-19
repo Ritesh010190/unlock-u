@@ -293,6 +293,7 @@
 	@include justify-content(space-between);
 	@include align-items(center);
 	@include border-radius(6px);
+	margin-left: -10px;
 	.task-list-panel-left {
 		min-width: calc(100% - 190px);
 		max-width: calc(100% - 190px);
