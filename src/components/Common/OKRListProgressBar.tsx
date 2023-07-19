@@ -246,7 +246,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setLocalStorageItem('goalType', krId);
 	};
 	const editAllowed = () => {
-		return !isScoreLocked && !currentUser && isEditable; // && !isTeamView;
+		return !isScoreLocked && !currentUser && !props.isTeamView && isEditable; // && !isTeamView;
 	};
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {
@@ -292,7 +292,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							<OkrProgressBar
 								{...props}
 								parentOkr={okr}
-								okr={kr}
+								okr={{...kr, score: kr.overallScorePercentage}}
 								type={'kr'}
 								t={t}
 								updateProgress={updateProgress}
@@ -351,7 +351,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 									<Box>
 										{!kr.isGroupTarget ? (
 											<Box className={`progress-contributor-list`}>
-												{!currentUser && loginUserAvatar.employeeId !== userDetail.employeeId && (
+												{!currentUser && !props.isTeamView && loginUserAvatar.employeeId !== userDetail.employeeId && (
 													<Box className='assign-align-user-info'>
 														<Chip
 															avatar={<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />}
@@ -367,10 +367,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 													</Box>
 												)}
-												{(currentUser || loginUserAvatar.employeeId === userDetail.employeeId) && (
+												{(currentUser || props.isTeamView || loginUserAvatar.employeeId === userDetail.employeeId) && (
 													<Box
 														className={`progress-contributor-row ${
-															!currentUser && isEditable
+															!currentUser && !props.isTeamView && isEditable
 																? 'progress-parent-row'
 																: 'contributor-list-info contributor-list-info-first'
 														} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
@@ -555,7 +555,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															item && (
 																<Box
 																	className={`progress-contributor-row ${
-																		!currentUser && item.employeeId === userDetail.employeeId
+																		!currentUser && !props.isTeamView && item.employeeId === userDetail.employeeId
 																			? 'progress-parent-row'
 																			: 'contributor-list-info'
 																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}

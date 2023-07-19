@@ -101,6 +101,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		updateConfidence,
 		handleOpenGenerateKrDrawer,
 	} = props;
+	const cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const cycleId = parseInt(getLocalStorageItem('cycleId') || '0');
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
@@ -1014,8 +1016,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId;
 	};
 
-	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
-	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(props.cycleIdDetails);
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
@@ -1090,7 +1090,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				<Box
 					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''} ${
 						okr.edit ? 'obj-title-edited' : ''
-					} ${currentUser || isPastCycle ? 'non-editable-case' : ''}`}
+					} ${currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''}`}
 					onClick={(e) => expandKeyResult(e, okr, 'expand')}
 				>
 					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''} `}>
@@ -1144,7 +1144,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Box
 													id={`obj-name-${okr?.goalObjectiveId}`}
 													className='okr-after-edit'
-													onClick={(e: any) => handleListAction(e, okr, kr, 1)}
+													onClick={(e: any) => {
+														if (!currentUser && !props.isPastCycle && !props.isTeamView) {
+															handleListAction(e, okr, kr, 1);
+														}
+													}}
 												>
 													<Tooltip arrow title={okr?.objectiveName || ''}>
 														<Typography variant='h4'>{okr?.objectiveName || ''}</Typography>
@@ -1535,7 +1539,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										highlightKR === kr.goalKeyId ? ' show-highlighted' : ''
 									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
-									} ${kr.edit ? 'kr-title-edited' : ''} ${currentUser || isPastCycle ? 'non-editable-case' : ''}`}
+									} ${kr.edit ? 'kr-title-edited' : ''} ${currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''}`}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1569,7 +1573,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<Box
 																	id={`kr-name-${kr?.goalKeyId}`}
 																	className='okr-after-edit'
-																	onClick={(e: any) => handleListAction(e, okr, kr, 2)}
+																	onClick={(e: any) => {
+																		if (!currentUser && !props.isPastCycle && !props.isTeamView) {
+																			handleListAction(e, okr, kr, 2);
+																		}
+																	}}
 																>
 																	<Tooltip arrow title={kr?.keyDescription || ''}>
 																		<Typography variant='h4'>{kr?.keyDescription}</Typography>
@@ -1836,26 +1844,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															</Box>
 														)}
-														{!isLocked &&
-															(currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-																<></>
-															) : (
-																<Box className='okr-field-actions'>
-																	<OkrPopperMenu
-																		okr={okr}
-																		kr={kr}
-																		type={2}
-																		t={t}
-																		handleDeleteOkr={handleDeleteOkr}
-																		{...props}
-																		currentUser={currentUser}
-																		isDeleteBtnVisible={
-																			props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
-																		}
-																		handleCfrOpen={handleCfrOpen}
-																	/>
-																</Box>
-															))}
+														<Box className='okr-field-actions'>
+															<OkrPopperMenu
+																okr={okr}
+																kr={kr}
+																type={2}
+																t={t}
+																handleDeleteOkr={handleDeleteOkr}
+																{...props}
+																currentUser={currentUser}
+																isDeleteBtnVisible={
+																	props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
+																}
+																handleCfrOpen={handleCfrOpen}
+															/>
+														</Box>
 													</Box>
 												</Box>
 											</ListItem>

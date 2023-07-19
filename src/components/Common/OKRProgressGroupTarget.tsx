@@ -199,11 +199,11 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		}
 	};
 	const editAllowed = () => {
-		return !isScoreLocked && !currentUser && isEditable;
+		return !isScoreLocked && !currentUser && !props.isTeamView && isEditable;
 	};
 	return (
 		<Box className='group-progress-block'>
-			<Box className={`group-progress-top ${!currentUser && isEditable ? '' : 'no-editable'} `}>
+			<Box className={`group-progress-top ${!currentUser && !props.isTeamView && isEditable ? '' : 'no-editable'} `}>
 				<Box className='group-progress-left'>
 					<Typography>Group Progress</Typography>
 				</Box>
