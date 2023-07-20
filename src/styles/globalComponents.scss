@@ -2321,6 +2321,15 @@ body {
 			width: 250px;
 		}
 	}
+	&.task-link-text-popup {
+		max-width: 500px;
+		.MuiPaper-root {
+			padding: 10px;
+			.ck.ck-editor {
+				box-shadow: none;
+			}
+		}
+	}
 }
 
 /**task link kr list css start here**/
@@ -2419,4 +2428,8 @@ body {
 }
 .disable-button-wrap {
 	@include flex;
+}
+
+/**task link text popover css start here**/
+.task-link-text-popup {
 }

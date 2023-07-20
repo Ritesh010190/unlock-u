@@ -23,6 +23,7 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getMonthDateYearTime } from '../../config/utils';
 import { globalTaskSourceLabels } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
+import { TaskLinkPopper } from './TaskLinkPopper';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -179,6 +180,9 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
+			<Box className='links-col text-linking'>
+				<TaskLinkPopper {...props} />
+			</Box>
 			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
