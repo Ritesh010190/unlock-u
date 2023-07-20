@@ -20,7 +20,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 
 export const AssessmentHeader = (props: any) => {
-	const { employeeAssessmentResponse, handleOneOnOneClick, ref1, ref2 } = props;
+	const { employeeAssessmentResponse, handleOneOnOneClick, ref1, ref2, okrMasterData } = props;
 	// const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
@@ -214,7 +214,9 @@ export const AssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='box-content'>
 							<Typography variant='h5'>{t('selfAssessment')}</Typography>
-							<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
+							<Typography variant='h6'>
+								{okrMasterData?.performanceAssessmentTextResponses[0]?.constantDescription || ''}
+							</Typography>
 						</Box>
 					</Box>
 				) : (
@@ -284,7 +286,9 @@ export const AssessmentHeader = (props: any) => {
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('managerAssessment')}</Typography>
-						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
+						<Typography variant='h6'>
+							{okrMasterData?.performanceAssessmentTextResponses[1]?.constantDescription || ''}
+						</Typography>
 					</Box>
 				</Box>
 				{(employeeAssessmentResponse.isThreeSixtyEnabled || employeeAssessmentResponse.isThreeSixtyVisible) && (
@@ -317,7 +321,10 @@ export const AssessmentHeader = (props: any) => {
 						)}
 						<Box className='box-content'>
 							<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
-							<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
+							<Typography variant='h6'>
+								{okrMasterData?.performanceAssessmentTextResponses[2]?.constantDescription ||
+									t('assessment360degreeDes')}
+							</Typography>
 						</Box>
 					</Box>
 				)}
@@ -342,7 +349,9 @@ export const AssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='box-content'>
 							<Typography variant='h5'>{t('committedOKRs')}</Typography>
-							<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
+							<Typography variant='h6'>
+								{okrMasterData?.performanceAssessmentTextResponses[3]?.constantDescription || ''}
+							</Typography>
 						</Box>
 					</Box>
 				) : (
@@ -400,7 +409,9 @@ export const AssessmentHeader = (props: any) => {
 
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('finalRating')}</Typography>
-								<Typography variant='h6'>{t('finalRatingDes1')}</Typography>
+								<Typography variant='h6'>
+									{okrMasterData?.performanceAssessmentTextResponses[4]?.constantDescription || ''}
+								</Typography>
 							</Box>
 						</Box>
 						{open && (

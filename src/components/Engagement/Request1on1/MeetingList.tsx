@@ -182,7 +182,7 @@ export const MeetingList = (props: any) => {
 									<Box className='user-actions'>
 										<OKRButton
 											className='btn-link btn-edit-link'
-											text={t('launch')}
+											text={''}
 											icon={<MissionVisionIcon />}
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
@@ -219,7 +219,7 @@ export const MeetingList = (props: any) => {
 									<Box className='user-actions'>
 										<OKRButton
 											className='btn-link btn-edit-link'
-											text={t('editLabel')}
+											text={''}
 											icon={<EditTemplateIcon />}
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}
