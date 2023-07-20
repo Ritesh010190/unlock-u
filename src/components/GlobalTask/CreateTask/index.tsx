@@ -46,6 +46,16 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [dueDateErrorMessage, setDueDateErrorMessage] = useState<any>({ isError: false, errMsg: '' });
 
+	useEffect(() => {
+		const updatedTaskList = allTaskList;
+		if (updatedTaskList && updatedTaskList?.length && updatedTaskList.find((rec: any) => rec?.isRecentlyAdded)) {
+			setTimeout(() => {
+				resetHighlightTask(updatedTaskList);
+			}, 10000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [allTaskList]);
+
 	const handleTaskNameChange = (e: any) => {
 		try {
 			const { value } = e?.target || {};
@@ -135,6 +145,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
 							historyDate: entity?.dueDate || null,
 							history: entity.taskName || '',
+							isRecentlyAdded: true,
 						};
 						props.getAllTaskCallBack(updatedRecord || null);
 
@@ -162,6 +173,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
 								historyDate: entity?.dueDate || null,
 								history: entity.taskName || '',
+								isRecentlyAdded: true,
 							};
 							if (taskListResp && taskListResp?.data) {
 								renderTaskListDetails(taskListResp?.data, updatedRecord);
@@ -199,6 +211,15 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			});
 		}
 	};
+	const resetHighlightTask = (updatedTaskList: any) => {
+		const tasksCopy = updatedTaskList && updatedTaskList?.length ? [...updatedTaskList] : [];
+		tasksCopy.forEach((taskVal: any) => {
+			taskVal.isRecentlyAdded = false;
+		});
+
+		setAllTaskList([...tasksCopy]);
+	};
+
 	const handlePriorityChange = (e: any, taskType: number) => {
 		try {
 			setFormDetails({ ...formDetails, priority: taskType || Enums.ONE });

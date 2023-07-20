@@ -1803,7 +1803,7 @@ export const LaunchTemplate = (props: any) => {
 												setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 												callingFrom={'OneOnOneTask'}
 												handleSearchText={handleSearchText}
-												callForOther={true}
+												callForOther={false}
 												searchedInEmpId={'Other'}
 											/>
 										</>

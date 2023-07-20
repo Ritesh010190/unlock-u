@@ -76,6 +76,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		highlightRedirectedTask,
 		callForOther = false,
 		searchedInEmpId = '',
+		checkInUserEmpId = 0,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -471,6 +472,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 							callForOther={callForOther || false}
 							searchedInEmpId={searchedInEmpId}
 							completedTaskCount={completedTaskCount}
+							checkInUserEmpId={checkInUserEmpId}
 						/>
 					) : (
 						<>
@@ -507,6 +509,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 								callForOther={callForOther || false}
 								searchedInEmpId={searchedInEmpId}
 								completedTaskCount={completedTaskCount}
+								checkInUserEmpId={checkInUserEmpId}
 							/>
 						</>
 					)}
