@@ -82,7 +82,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 	const [popperError, setPopperError] = useState(false);
 
 	useEffect(() => {
-		dispatch(dragDisabled(openProgressDetail ? (kr.id ? kr.id: kr.goalKeyId) : 0));
+		dispatch(dragDisabled(openProgressDetail ? (kr.id ? kr.id : kr.goalKeyId) : 0));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openProgressDetail]);
 	const handleToggle = (e: any) => {
@@ -292,7 +292,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 							<OkrProgressBar
 								{...props}
 								parentOkr={okr}
-								okr={{...kr, score: kr.overallScorePercentage}}
+								okr={{ ...kr, score: kr.overallScorePercentage }}
 								type={'kr'}
 								t={t}
 								updateProgress={updateProgress}
@@ -380,6 +380,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 														}`}
 													>
 														<Box className='progress-contributor-left'>
+															{/* add deleted-user class for deleted user */}
 															<Box className='progress-contributor-info'>
 																<Box className='user-info'>
 																	<Box className='user-img'>
@@ -392,9 +393,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			</Typography>
 																		</Tooltip>
 																		<Typography className='parent-chip'>{t('parentLabel')}</Typography>
+																		{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
 																	</Box>
 																</Box>
 															</Box>
+															{/* add deleted-user class for deleted user */}
 															<Box className='progress-contributor-progress'>
 																<Box className='progress-contributor-progress-inner'>
 																	<Box className='popup-progress-box'>
@@ -562,6 +565,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																>
 																	{' '}
 																	<Box className='progress-contributor-left'>
+																		{/* add deleted-user class for deleted user */}
 																		<Box className='progress-contributor-info'>
 																			<Box className='user-info'>
 																				<Box className='user-img'>
@@ -590,6 +594,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					{item.employeeId === loginUserAvatar.employeeId && (
 																						<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 																					)}
+																					{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
 																					<Box className='kr-clap-icon'>
 																						{userDetail.employeeId !== item.employeeId &&
 																							userDetail.employeeId === loginUserAvatar.employeeId &&
@@ -639,6 +644,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				</Box>
 																			</Box>
 																		</Box>
+																		{/* add deleted-user class for deleted user */}
 																		<Box className='progress-contributor-progress'>
 																			<Box className='progress-contributor-progress-inner'>
 																				<Box className='popup-progress-box'>
