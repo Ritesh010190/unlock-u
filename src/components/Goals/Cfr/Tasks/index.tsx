@@ -351,6 +351,7 @@ export const Tasks: React.FC<any> = (props) => {
 		goalTypeId: Enums.ZERO,
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
+		taskLinks:[]
 	};
 	const defaultTaskListRequest = {
 		isMyTask: true,
@@ -457,12 +458,17 @@ export const Tasks: React.FC<any> = (props) => {
 		// 	//
 		// } else {
 		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+		const id2 = document.getElementById('taskLinkTextPopup');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
+		console.log(id2);
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!id?.contains(event.target)
+			!id?.contains(event.target) &&
+			!id2?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {

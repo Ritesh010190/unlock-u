@@ -51,6 +51,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		setDueDateErrorMessage,
 		dueDateErrorId = '',
 		isDateError = false,
+		handleTaskLinkChange,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -181,7 +182,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				<></>
 			)}
 			<Box className='links-col text-linking'>
-				<TaskLinkPopper {...props} />
+				<TaskLinkPopper {...props} handleTaskLinkChange={handleTaskLinkChange} formDetails={formDetails}/>
 			</Box>
 			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>

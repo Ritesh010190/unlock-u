@@ -191,12 +191,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// 	//
 		// } else {
 		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+		const id2 = document.getElementById('taskLinkTextPopup');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!id?.contains(event.target)
+			!id?.contains(event.target) &&
+			!id2?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {

@@ -58,11 +58,24 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setIsLaunchFormEdited(false);
 		}
 	};
+	
+	const handleTaskLinkChange = (value: string) => {
+		try {
+			setFormDetails({ ...formDetails, taskLinks: value && value.trim() ? value : '' });
+
+			setIsLaunchFormEdited(Boolean(value && value.trim() !== ''));
+		} catch (error) {
+			console.error(error);
+			setFormDetails({ ...formDetails, taskLinks: '' });
+			setIsLaunchFormEdited(false);
+		}
+	};
 	const handleCancelCreateTaskClick = (e: any) => {
 		resetTabDetails(false);
 	};
 	const handleSaveCreateTaskClick = async (e: any) => {
 		try {
+			debugger;
 			// if (callingFrom === 'OneOnOneTask' && !formDetails?.taskDueDate) {
 			// 	// enqueueSnackbar('Please select due date', {
 			// 	// 	variant: 'error',
@@ -300,6 +313,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							isKRandDueDateRemove={false}
 							dueDateErrorMessage={dueDateErrorMessage}
 							setDueDateErrorMessage={setDueDateErrorMessage}
+							handleTaskLinkChange={handleTaskLinkChange}
 						/>
 					) : null}
 					{formDetails?.taskName ? (

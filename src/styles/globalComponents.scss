@@ -2323,6 +2323,7 @@ body {
 	}
 	&.task-link-text-popup {
 		max-width: 500px;
+		min-width: 500px;
 		.MuiPaper-root {
 			padding: 10px;
 			.ck.ck-editor {

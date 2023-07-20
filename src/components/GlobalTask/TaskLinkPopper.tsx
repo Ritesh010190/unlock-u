@@ -2,15 +2,17 @@ import React, { useState } from 'react';
 import { Box, ClickAwayListener, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
-import { CancelIcon } from '../../config/svg/Action';
+import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import { LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
+import { OnlyLinkToolbar } from '../Common/CkEditor/CkEditorEnums';
 
 export const TaskLinkPopper: React.FC<any> = (props: any) => {
-	const { callingFrom } = props;
+	const { callingFrom, handleTaskLinkChange, formDetails } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
+	const [linkData, setLinkData] = React.useState(formDetails.taskLinks);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -18,6 +20,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
+		setLinkData('');
 	};
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {
@@ -26,6 +29,19 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
 			}
 		}, 100);
+	};
+
+	const checkDisable = () => {
+		if (formDetails && formDetails.taskLinks) {
+			return false;
+		}
+		return true;
+	};
+
+	const handleSaveData = (e: any) => {
+		console.log('dsfdssd');
+		handleTaskLinkChange(linkData);
+		handleClose();
 	};
 	return (
 		<>
@@ -64,24 +80,44 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					},
 				}}
 				id={'taskLinkTextPopup'}
-				container={callingFrom === 'GlobalTask' ? document.body : document.getElementById('kr-task-drawer')}
+				container={callingFrom === 'GlobalTask' ? anchorEl : document.getElementById('kr-task-drawer')}
 			>
 				<Paper>
-					<ClickAwayListener onClickAway={handleClose}>
-						<Box className='task-link-text-popper'>
-							<CkEditor
-								{...props}
-								className={'inactive' || ''}
-								value={''}
-								skipBlankCheck={true}
-								// handleEditorChange={(value: string) => {
-								// 	handleAgendaChange(value);
-								// }}
-								editorId={`requestOneOnOneAgenda`}
-								//	removedPlugins={roleRemovePlugin}
-								placeHolderText={t('Write Link')}
-								showEmoticons={true}
-							/>
+					<ClickAwayListener onClickAway={() => {}}>
+						<Box>
+							<Box className='task-link-text-popper'>
+								<CkEditor
+									{...props}
+									className={'inactive' || ''}
+									value={formDetails && formDetails.taskLinks ? formDetails.taskLinks : ''}
+									skipBlankCheck={true}
+									handleEditorChange={(value: string) => {
+										setLinkData(value);
+									}}
+									editorId={`requestOneOnOneAgenda`}
+									placeHolderText={t('Write Link')}
+									toolbar={OnlyLinkToolbar}
+								/>
+							</Box>
+							<Box className='task-link-popup-actions'>
+								<OKRButton
+									className='task-link-cancel'
+									id={'task-link-cancel'}
+									icon={<CancelIcon />}
+									handleClick={(e) => {
+										handleClose();
+									}}
+								/>
+								<OKRButton
+									className={`task-link-save ${checkDisable() && 'btn-disabled'}`}
+									id={'progress-save'}
+									icon={<TickIcon />}
+									disabled={!linkData}
+									handleClick={(e: any) => {
+										linkData && handleSaveData(e);
+									}}
+								/>
+							</Box>
 						</Box>
 					</ClickAwayListener>
 				</Paper>
