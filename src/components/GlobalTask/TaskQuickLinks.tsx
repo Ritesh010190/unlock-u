@@ -181,9 +181,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-			<Box className='links-col text-linking'>
-				<TaskLinkPopper {...props} handleTaskLinkChange={handleTaskLinkChange} formDetails={formDetails}/>
-			</Box>
+			{isCreateTask && (
+				<Box className='links-col text-linking' id='text-linking'>
+					<TaskLinkPopper {...props} handleTaskLinkChange={handleTaskLinkChange} formDetails={formDetails} />
+				</Box>
+			)}
 			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (

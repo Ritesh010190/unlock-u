@@ -3,7 +3,7 @@ import { Box, ClickAwayListener, Paper, Popper, Tooltip, Typography } from '@mat
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
-import { LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
+import { EditIcon, LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { OnlyLinkToolbar } from '../Common/CkEditor/CkEditorEnums';
 
@@ -15,7 +15,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	const [linkData, setLinkData] = React.useState(formDetails.taskLinks);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
+		setOpen((prev) => !prev);
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -47,6 +47,15 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		<>
 			<OKRButton
 				className='blue-btn link-icon-btn'
+				icon={<EditIcon />}
+				title={t('Edit link')}
+				handleClick={(e: any) => {
+					handleClick(e);
+					handlePopperScroll(e, 'taskLinkTextPopup');
+				}}
+			/>
+			<OKRButton
+				className='blue-btn link-icon-btn'
 				icon={<LinkIcon />}
 				title={t('Add link')}
 				handleClick={(e: any) => {
@@ -68,60 +77,63 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				</Tooltip>
 				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
 			</Box>
-
-			<Popper
-				className='task-kr-link-popup task-link-text-popup'
-				open={open}
-				anchorEl={anchorEl}
-				placement='bottom-start'
-				modifiers={{
-					flip: {
-						enabled: false,
-					},
-				}}
-				id={'taskLinkTextPopup'}
-				container={callingFrom === 'GlobalTask' ? anchorEl : document.getElementById('kr-task-drawer')}
-			>
-				<Paper>
-					<ClickAwayListener onClickAway={() => {}}>
-						<Box>
-							<Box className='task-link-text-popper'>
-								<CkEditor
-									{...props}
-									className={'inactive' || ''}
-									value={formDetails && formDetails.taskLinks ? formDetails.taskLinks : ''}
-									skipBlankCheck={true}
-									handleEditorChange={(value: string) => {
-										setLinkData(value);
-									}}
-									editorId={`requestOneOnOneAgenda`}
-									placeHolderText={t('Write Link')}
-									toolbar={OnlyLinkToolbar}
-								/>
+			{open && (
+				<Popper
+					className='task-kr-link-popup task-link-text-popup'
+					open={open}
+					anchorEl={anchorEl}
+					placement='bottom-start'
+					modifiers={{
+						flip: {
+							enabled: false,
+						},
+					}}
+					id={'taskLinkTextPopup'}
+					container={document.getElementById('text-linking')}
+				>
+					<Paper>
+						<ClickAwayListener onClickAway={() => {}}>
+							<Box>
+								<Box className={`task-link-text-popper ${!linkData ? 'no-data' : ''}`}>
+									<CkEditor
+										{...props}
+										className={'inactive' || ''}
+										value={formDetails && formDetails.taskLinks ? formDetails.taskLinks : ''}
+										skipBlankCheck={true}
+										handleEditorChange={(value: string) => {
+											setLinkData(value);
+										}}
+										editorId={`requestOneOnOneAgenda`}
+										placeHolderText={t('Write Link')}
+										toolbar={OnlyLinkToolbar}
+									/>
+								</Box>
+								<Box className='task-link-popup-actions'>
+									<Box className='textfield-action-btn'>
+										<OKRButton
+											className='cross-btn'
+											id={'cancel-btn'}
+											icon={<CancelIcon />}
+											handleClick={(e) => {
+												handleClose();
+											}}
+										/>
+										<OKRButton
+											className='save-btn'
+											id={'save-btn'}
+											icon={<TickIcon />}
+											disabled={!linkData}
+											handleClick={(e: any) => {
+												linkData && handleSaveData(e);
+											}}
+										/>
+									</Box>
+								</Box>
 							</Box>
-							<Box className='task-link-popup-actions'>
-								<OKRButton
-									className='task-link-cancel'
-									id={'task-link-cancel'}
-									icon={<CancelIcon />}
-									handleClick={(e) => {
-										handleClose();
-									}}
-								/>
-								<OKRButton
-									className={`task-link-save ${checkDisable() && 'btn-disabled'}`}
-									id={'progress-save'}
-									icon={<TickIcon />}
-									disabled={!linkData}
-									handleClick={(e: any) => {
-										linkData && handleSaveData(e);
-									}}
-								/>
-							</Box>
-						</Box>
-					</ClickAwayListener>
-				</Paper>
-			</Popper>
+						</ClickAwayListener>
+					</Paper>
+				</Popper>
+			)}
 		</>
 	);
 };

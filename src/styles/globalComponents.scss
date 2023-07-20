@@ -1802,14 +1802,15 @@ body {
 			}
 		}
 	}
-	.cancel-btn {
+	.cancel-btn,
+	.cross-btn {
 		width: 28px;
 		height: 28px;
 		svg {
 			width: 14px;
 			path {
-				fill: $color-primary1;
-				stroke: $color-primary1;
+				fill: $color-primary1 !important;
+				stroke: $color-primary1 !important;
 			}
 		}
 		&:hover {
@@ -2326,8 +2327,41 @@ body {
 		min-width: 500px;
 		.MuiPaper-root {
 			padding: 10px;
+			.task-link-text-popper {
+				.ck.ck-editor__main > .ck-content {
+					@include border-radius(0px 0px 0px 6px !important);
+				}
+			}
 			.ck.ck-editor {
 				box-shadow: none;
+			}
+			.ck.ck-icon.ck-icon_inherit-color :not([fill]) {
+				fill: currentColor !important;
+				stroke-width: 0;
+			}
+			.textfield-action-btn {
+				@include align-items(flex-end);
+				@include justify-content(flex-end);
+				.cancel-btn {
+					position: static;
+				}
+				.save-btn {
+					svg {
+						path {
+							fill: $color-white !important;
+							stroke: $color-white !important;
+							stroke-width: 0;
+						}
+					}
+					&.Mui-disabled {
+						opacity: 0.7 !important;
+						svg {
+							path {
+								fill: $color-white;
+							}
+						}
+					}
+				}
 			}
 		}
 	}
@@ -2429,8 +2463,4 @@ body {
 }
 .disable-button-wrap {
 	@include flex;
-}
-
-/**task link text popover css start here**/
-.task-link-text-popup {
 }
