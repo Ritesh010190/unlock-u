@@ -48,7 +48,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 			<OKRButton
 				className='blue-btn link-icon-btn'
 				icon={<LinkIcon />}
-				title={t('Add Link')}
+				title={t('Add link')}
 				handleClick={(e: any) => {
 					handleClick(e);
 					handlePopperScroll(e, 'taskLinkTextPopup');
