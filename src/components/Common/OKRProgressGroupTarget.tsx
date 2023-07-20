@@ -89,7 +89,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	const [progressValuePercentage, setProgressValuePercentage] = useState<any>(kr?.myScore);
 
 	useEffect(() => {
-		dispatch(dragDisabled(openProgressDetail ? (kr.id ? kr.id: kr.goalKeyId) : 0));
+		dispatch(dragDisabled(openProgressDetail ? (kr.id ? kr.id : kr.goalKeyId) : 0));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openProgressDetail]);
 
@@ -309,6 +309,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			<Box className='group-progress-bottom'>
 				<Box className='group-progress-contributor-list'>
 					<Box className='group-progress-contributor-row'>
+						{/* add deleted-user class for deleted user */}
 						<Box className='progress-contributor-info'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -321,6 +322,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 										</Typography>
 									</Tooltip>
 									<Typography className='parent-chip'>{t('parentLabel')}</Typography>
+									{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
 								</Box>
 							</Box>
 						</Box>
@@ -330,6 +332,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 							(item: any) =>
 								item && (
 									<Box className='group-progress-contributor-row'>
+										{/* add deleted-user class for deleted user */}
 										<Box className='progress-contributor-info'>
 											<Box className='user-info'>
 												<Box className='user-img'>
@@ -358,6 +361,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 													{item.employeeId === loginUserAvatar.employeeId && (
 														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 													)}
+													{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
 													{isEditable && (
 														<Box className='progress-kebab-icon'>
 															<OKRButton

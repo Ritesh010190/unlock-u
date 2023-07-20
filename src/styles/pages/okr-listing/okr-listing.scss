@@ -1018,6 +1018,26 @@
 			@media screen and (min-width: 1600px) {
 				width: 32%;
 			}
+			&.deleted-user {
+				.user-info {
+					.user-info-details {
+						.user-name {
+							color: rgba($color-primary2, 0.5);
+						}
+					}
+					.user-img {
+						.MuiAvatar-root {
+							background: $color-avatar-disable;
+							color: rgba($color-primary2, 0.5);
+							img {
+								filter: grayscale(100%);
+								-webkit-filter: grayscale(100%);
+								opacity: 0.5;
+							}
+						}
+					}
+				}
+			}
 			.user-info {
 				padding-top: 8px;
 				@include align-items(center);
@@ -1124,6 +1144,19 @@
 						@include align-items(center);
 						@media screen and (min-width: 1600px) {
 							width: 78%;
+						}
+						&.deleted-user {
+							.progress-kebab-icon {
+								.more-btn {
+									cursor: default;
+									pointer-events: none;
+									svg {
+										path {
+											fill: rgba($color-primary2, 0.5);
+										}
+									}
+								}
+							}
 						}
 						.progress-contributor-progress-inner {
 							width: calc(100% - 42px);
@@ -1353,6 +1386,9 @@
 	@include border-radius(23px);
 	margin-left: 8px;
 	margin-right: 8px;
+	& + .delete-chip {
+		margin-left: 2px;
+	}
 }
 /**assign align user info css start here**/
 .assign-align-user-info {
@@ -1635,6 +1671,23 @@
 					}
 				}
 			}
+		}
+	}
+}
+.delete-chip {
+	&.MuiChip-root {
+		height: auto;
+		padding: 0px;
+		background: $color-okr-highlighter;
+		border: 1px solid $color-border-info;
+		margin-left: 10px;
+		.MuiChip-label {
+			font-size: $font-size-subtitle2 !important;
+			font-weight: $font-weight-bold;
+			color: $color-tags;
+			line-height: $line-height5;
+			text-transform: uppercase;
+			padding: 0 7px;
 		}
 	}
 }
