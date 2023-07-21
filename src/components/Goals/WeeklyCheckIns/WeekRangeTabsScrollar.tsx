@@ -294,8 +294,35 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							</Tooltip>
 						)
 					) : (
-						<Tooltip title={'View Check-in weeks'} classes={{ popper: 'future-week-tooltip' }} arrow>
-							<Box className='selected-cal-chip'>
+						<ReactDateRangePicker
+							type={'FutureCheckIns'}
+							startDateValue={null}
+							selectedCycleDetails={{}}
+							minimumDate={minDateValue}
+							maximumDate={maxDateValue}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								if (range) {
+									getCheckInWeekDate(range, start);
+								}
+							}}
+							isDateRangeTextFieldVisible={false}
+							isOnlyDueDateVisible={true}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.ONE}
+							selectionType={'single'}
+							selectedDateRange={completeByDate}
+							setSelectedDateRange={setCompleteBy}
+							placeholderText={'View Check-in weeks'}
+							isDatePickerDisable={false}
+							extraParams={
+								dateRanges && dateRanges.length
+									? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+									: {}
+							}
+							futureCheckInsDisplayDate={checkinNewChip.displayDate}
+							futureCheckInsIcon={
 								<span
 									className={`week-status ${
 										checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
@@ -309,38 +336,8 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 											: ''
 									}`}
 								></span>
-								{/* <span>{checkinNewChip.displayDate}</span> */}
-								<ReactDateRangePicker
-									type={'FutureCheckIns'}
-									startDateValue={null}
-									selectedCycleDetails={{}}
-									minimumDate={minDateValue}
-									maximumDate={maxDateValue}
-									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-										if (range) {
-											getCheckInWeekDate(range, start);
-										}
-									}}
-									isDateRangeTextFieldVisible={false}
-									isOnlyDueDateVisible={true}
-									allCycleDetails={[]}
-									isCycleVisible={false}
-									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.ONE}
-									selectionType={'single'}
-									selectedDateRange={completeByDate}
-									setSelectedDateRange={setCompleteBy}
-									//placeholderText={'View Check-in weeks'}
-									isDatePickerDisable={false}
-									extraParams={
-										dateRanges && dateRanges.length
-											? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
-											: {}
-									}
-									futureCheckInsDisplayDate={checkinNewChip.displayDate}
-								/>
-							</Box>
-						</Tooltip>
+							}
+						/>
 					)}
 				</Box>
 			</Box>

@@ -96,6 +96,7 @@ export default function ReactDateRangePicker(props) {
 		callingFrom,
 		extraParams = {},
 		futureCheckInsDisplayDate = '',
+		futureCheckInsIcon = null,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -310,26 +311,47 @@ export default function ReactDateRangePicker(props) {
 		<>
 			{type === 'FutureCheckIns' && (
 				<>
-					{/* <span
-						handleClick={(e) => {
-							handleCalenderToggle(e);
-						}}
-					>
-						{futureCheckInsDisplayDate}
-					</span> */}
-					<Box className='timeline-field'>
-						<Box className='calendar-btn'>
-							<OKRButton
-								title={placeholderText ? placeholderText : ''}
-								text={futureCheckInsDisplayDate ? futureCheckInsDisplayDate : ''}
-								icon={futureCheckInsDisplayDate ? null : <CalendarIcon />}
-								className={'editIcon'}
-								handleClick={(e) => {
+					{futureCheckInsDisplayDate ? (
+						<Tooltip title={'View Check-in weeks'} classes={{ popper: 'future-week-tooltip' }} arrow>
+							<Box
+								className='selected-cal-chip'
+								onClick={(e) => {
 									handleCalenderToggle(e);
 								}}
-							/>
-						</Box>
-					</Box>
+							>
+								{futureCheckInsIcon ? futureCheckInsIcon : <></>}
+								<Box className='timeline-field'>
+									<Box className='calendar-btn'>
+										<OKRButton
+											// title={placeholderText ? placeholderText : ''}
+											text={futureCheckInsDisplayDate ? futureCheckInsDisplayDate : ''}
+											icon={futureCheckInsDisplayDate ? null : <CalendarIcon />}
+											className={'editIcon'}
+											// handleClick={(e) => {
+											// 	handleCalenderToggle(e);
+											// }}
+										/>
+									</Box>
+								</Box>
+							</Box>
+						</Tooltip>
+					) : (
+						<>
+							<Box className='timeline-field'>
+								<Box className='calendar-btn'>
+									<OKRButton
+										title={placeholderText ? placeholderText : ''}
+										text={futureCheckInsDisplayDate ? futureCheckInsDisplayDate : ''}
+										icon={futureCheckInsDisplayDate ? null : <CalendarIcon />}
+										className={'editIcon'}
+										handleClick={(e) => {
+											handleCalenderToggle(e);
+										}}
+									/>
+								</Box>
+							</Box>
+						</>
+					)}
 				</>
 			)}
 			{type !== 'FutureCheckIns' && type === 'EditSOTimeFrame' && (

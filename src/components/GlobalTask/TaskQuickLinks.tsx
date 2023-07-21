@@ -56,6 +56,14 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		const globalTaskSourceLabelsVal: any = { ...globalTaskSourceLabels };
 		return globalTaskSourceLabelsVal && globalTaskSourceLabelsVal[typeId];
 	};
+	const getTitleName = (sender: any, receiver: any) => {
+		if (sender && sender?.toLowerCase() === 'you') {
+			return `1-on-1 between ${sender} and ${receiver}`;
+		} else {
+			return `1-on-1 between ${sender} and ${receiver}`;
+		}
+	};
+	console.log(formDetails?.requestLinkDetails);
 
 	return (
 		<Box className='quick-links-btn'>
@@ -191,9 +199,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										<>
 											{formDetails?.requestLinkDetails?.toolTipText
 												? formDetails?.requestLinkDetails?.toolTipText
-												: `1-on-1 between ${formDetails?.requestLinkDetails?.reciverName} and ${
-														formDetails?.requestLinkDetails?.senderName || 'You'
-												  }`}
+												: getTitleName(
+														formDetails?.requestLinkDetails?.senderName || 'You',
+														formDetails?.requestLinkDetails?.reciverName
+												  )}
 											<br />
 											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
 										</>
@@ -201,9 +210,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										<>
 											{formDetails?.requestLinkDetails?.toolTipText
 												? formDetails?.requestLinkDetails?.toolTipText
-												: `1-on-1 between ${formDetails?.requestLinkDetails?.senderName || 'You'} and ${
+												: getTitleName(
+														formDetails?.requestLinkDetails?.senderName || 'You',
 														formDetails?.requestLinkDetails?.reciverName
-												  }`}
+												  )}
 											<br />
 											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
 										</>
@@ -215,19 +225,15 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										formDetails?.requestLinkDetails?.isLinkGreyedOut ? 'disable-chip' : ''
 									}`}
 								>
-									{/* <Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}> */}
-									<span className='requested-by'>{formDetails?.requestLinkDetails?.reciverName}</span>
-									{/* </Tooltip> */}
+									<span className='requested-by'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
 									<span className='request-arrow arrow-left'>
 										<BackArrow />
 									</span>
-									<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
+									<span className='requested-to'>{formDetails?.requestLinkDetails?.reciverName}</span>
 
 									{formDetails?.requestLinkDetails?.oneToOneTitel ? (
-										// <Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
 										<span className='meeting-title'>{formDetails?.requestLinkDetails?.oneToOneTitel}</span>
 									) : (
-										// </Tooltip>
 										<></>
 									)}
 								</Box>
