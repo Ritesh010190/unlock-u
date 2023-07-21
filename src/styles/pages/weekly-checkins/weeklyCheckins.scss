@@ -1318,6 +1318,12 @@
 			font-weight: $font-weight-bold;
 			line-height: $line-height5;
 			text-transform: none;
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&:hover {
+				background: none;
+			}
 		}
 
 		&:hover {
