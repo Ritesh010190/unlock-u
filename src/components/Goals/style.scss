@@ -79,7 +79,7 @@
 		text-transform: uppercase !important;
 		&:hover {
 			background-color: $color-white;
-			box-shadow: 6px 9px 26px rgba($color-input-field, 0.2);
+			@include box-shadow(6px 9px 26px rgba($color-input-field, 0.2));
 		}
 		&.Mui-disabled {
 			color: $color-hover;
