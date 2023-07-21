@@ -208,52 +208,10 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							</Tooltip>
 						))}
 				</Tabs>
-			</Box>
-			<Box className='select-checkin'>
-				{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
-				{!checkinNewChip ? (
-					!showFutureWeekMessage ? (
-						<ReactDateRangePicker
-							type={'FutureCheckIns'}
-							startDateValue={null}
-							selectedCycleDetails={{}}
-							minimumDate={minDateValue}
-							maximumDate={maxDateValue}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								if (range) {
-									getCheckInWeekDate(range, start);
-								}
-							}}
-							isDateRangeTextFieldVisible={false}
-							isOnlyDueDateVisible={true}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.ONE}
-							selectionType={'single'}
-							selectedDateRange={completeByDate}
-							setSelectedDateRange={setCompleteBy}
-							placeholderText={'View Check-in weeks'}
-							isDatePickerDisable={false}
-							extraParams={
-								dateRanges && dateRanges.length
-									? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
-									: {}
-							}
-						/>
-					) : (
-						<Tooltip
-							open={showCheckinsTooltip}
-							title={
-								<Box className='tooltip-text'>
-									<EmojiDoneIcon />
-									<Typography dangerouslySetInnerHTML={{ __html: showFutureWeekMessage }}></Typography>
-								</Box>
-							}
-							placement='top'
-							arrow
-							classes={{ popper: 'checkins-future-week-tooltip' }}
-						>
+				<Box className='select-checkin'>
+					{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
+					{!checkinNewChip ? (
+						!showFutureWeekMessage ? (
 							<Box className='select-week-btn'>
 								<ReactDateRangePicker
 									type={'FutureCheckIns'}
@@ -284,27 +242,20 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-						</Tooltip>
-					)
-				) : (
-					<Tabs>
-						<Tab
-							label={
-								<>
-									<span
-										className={`week-status ${
-											checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
-												? 'checked-in-missed'
-												: checkinNewChip.checkInStatus === Enums.NOT_YET_CHECKED_IN
-												? 'not-yet-checked'
-												: checkinNewChip.checkInStatus === Enums.STATUS_CHECKED_ID
-												? 'checked-in'
-												: checkinNewChip.checkInStatus === Enums.CHECKED_IN_NO_DATA
-												? 'checked-no-data'
-												: ''
-										}`}
-									></span>
-									{/* <span>{checkinNewChip.displayDate}</span> */}
+						) : (
+							<Tooltip
+								open={showCheckinsTooltip}
+								title={
+									<Box className='tooltip-text'>
+										<EmojiDoneIcon />
+										<Typography dangerouslySetInnerHTML={{ __html: showFutureWeekMessage }}></Typography>
+									</Box>
+								}
+								placement='top'
+								arrow
+								classes={{ popper: 'checkins-future-week-tooltip' }}
+							>
+								<Box className='select-week-btn'>
 									<ReactDateRangePicker
 										type={'FutureCheckIns'}
 										startDateValue={null}
@@ -338,16 +289,60 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 												? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
 												: {}
 										}
-										futureCheckInsDisplayDate={checkinNewChip.displayDate}
 									/>
-								</>
-							}
-							className={' Mui-selected'}
-							{...a11yProps(checkInDates.length + 1, checkinNewChip)}
-							onClick={(e) => {}}
-						/>
-					</Tabs>
-				)}
+								</Box>
+							</Tooltip>
+						)
+					) : (
+						<Tooltip title={'View Check-in weeks'} classes={{ popper: 'future-week-tooltip' }} arrow>
+							<Box className='selected-cal-chip'>
+								<span
+									className={`week-status ${
+										checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
+											? 'checked-in-missed'
+											: checkinNewChip.checkInStatus === Enums.NOT_YET_CHECKED_IN
+											? 'not-yet-checked'
+											: checkinNewChip.checkInStatus === Enums.STATUS_CHECKED_ID
+											? 'checked-in'
+											: checkinNewChip.checkInStatus === Enums.CHECKED_IN_NO_DATA
+											? 'checked-no-data'
+											: ''
+									}`}
+								></span>
+								{/* <span>{checkinNewChip.displayDate}</span> */}
+								<ReactDateRangePicker
+									type={'FutureCheckIns'}
+									startDateValue={null}
+									selectedCycleDetails={{}}
+									minimumDate={minDateValue}
+									maximumDate={maxDateValue}
+									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+										if (range) {
+											getCheckInWeekDate(range, start);
+										}
+									}}
+									isDateRangeTextFieldVisible={false}
+									isOnlyDueDateVisible={true}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.ONE}
+									selectionType={'single'}
+									selectedDateRange={completeByDate}
+									setSelectedDateRange={setCompleteBy}
+									//placeholderText={'View Check-in weeks'}
+									isDatePickerDisable={false}
+									extraParams={
+										dateRanges && dateRanges.length
+											? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+											: {}
+									}
+									futureCheckInsDisplayDate={checkinNewChip.displayDate}
+								/>
+							</Box>
+						</Tooltip>
+					)}
+				</Box>
 			</Box>
 		</>
 	);
