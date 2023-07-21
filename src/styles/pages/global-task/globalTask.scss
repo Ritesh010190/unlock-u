@@ -616,7 +616,7 @@
 	.MuiPaper-elevation1 {
 		margin-top: 10px;
 		border-radius: 6px;
-		@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+		@include default-shadow;
 		position: relative;
 		&::after,
 		&:before {

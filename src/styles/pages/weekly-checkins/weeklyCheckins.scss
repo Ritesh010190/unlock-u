@@ -414,7 +414,7 @@
 					}
 					&.Mui-focused {
 						textarea {
-							@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+							@include default-shadow;
 						}
 					}
 				}
@@ -1067,7 +1067,7 @@
 	width: 80%;
 	max-height: 348px;
 	border: 1.4px solid rgba($color-primary1, 0.5);
-	@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+	@include default-shadow;
 	@include border-radius(6px);
 	background-color: $color-white;
 	max-height: 240px;

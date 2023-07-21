@@ -660,7 +660,7 @@
 	position: relative;
 	//padding-bottom: 50px !important;
 	&.white-box {
-		padding: 15px 8px;
+		padding: 15px 8px 0;
 	}
 	.dashboard-widget-head {
 		padding-left: 7px;
@@ -751,15 +751,15 @@
 		}
 	}
 	.task-widget-list {
-		max-height: 202px;
+		max-height: 217px;
 		overflow-y: auto;
-		@include custom-scrollbar;
+		@include custom-scrollbar-small-width;
 		&.no-task {
 			@include flex;
 			@include align-items(center);
 			@include justify-content(center);
 			height: 88%;
-			min-height: 202px;
+			min-height: 217px;
 		}
 	}
 	.no-todo-task {
@@ -801,7 +801,7 @@
 	width: 100%;
 	z-index: 9;
 	&.white-box {
-		padding: 15px 8px !important;
+		padding: 15px 8px 0!important;
 	}
 	.dashboard-widget-head {
 		padding-left: 7px;
@@ -811,7 +811,7 @@
 .praise-wall-widget-content {
 	max-height: 420px;
 	overflow-y: auto;
-	@include custom-scrollbar;
+	@include custom-scrollbar-small-width;
 	min-height: 200px;
 	padding-left: 7px;
 	padding-right: 7px;

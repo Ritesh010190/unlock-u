@@ -406,7 +406,7 @@
 				border: 1.4px solid rgba($color-input-field, 0.5);
 				@include border-radius(6px);
 				@include transition-default;
-				box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
+				@include default-shadow;
 				&:before,
 				&:after {
 					display: none;
