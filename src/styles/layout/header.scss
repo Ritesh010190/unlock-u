@@ -25,7 +25,7 @@ body {
 		}
 		.MuiDrawer-paper {
 			width: 303px;
-			@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+			@include default-shadow;
 			@include flex;
 			@include justify-content(space-between);
 			@include custom-scrollbar;
