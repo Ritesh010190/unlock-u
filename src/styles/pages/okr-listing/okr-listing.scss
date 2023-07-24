@@ -208,6 +208,18 @@
 						cursor: default;
 					}
 				}
+				.card-toggle{
+					.set-timeline-area{
+						cursor: default;
+						.timeline-field{
+							.calendar-btn{
+								button{
+									cursor: default;
+								}
+							}
+						}
+					}
+				}
 			}
 			.kebab-icon {
 				min-width: auto;
