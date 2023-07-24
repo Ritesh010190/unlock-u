@@ -1501,7 +1501,21 @@
 						padding-top: 0;
 					}
 					.progress-kebab-icon {
-						width: 24px;
+						width: auto;
+						padding-right: 0px;
+					}
+					&.deleted-user {
+						.progress-kebab-icon {
+							.more-btn {
+								cursor: default;
+								pointer-events: none;
+								svg {
+									path {
+										fill: rgba($color-primary2, 0.5);
+									}
+								}
+							}
+						}
 					}
 				}
 			}
