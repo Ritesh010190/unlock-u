@@ -158,6 +158,11 @@ body {
 				//min-width: 320px;
 			}
 		}
+		&.future-week-tooltip {
+			.MuiTooltip-tooltip {
+				margin-top: 5px;
+			}
+		}
 		&.add-another-tooltip {
 			.MuiTooltip-tooltip {
 				margin: 0px 0 0px -46px;
@@ -199,9 +204,9 @@ body {
 			}
 		}
 		&.checkins-future-week-tooltip {
-			margin-left: -35px;
+			margin-left: 4px;
 			.MuiTooltip-tooltip {
-				max-width: 445px;
+				max-width: 379px;
 				margin: 0 0 25px 0;
 				padding: 6px 10px 6px 5px;
 			}
@@ -216,7 +221,7 @@ body {
 				}
 			}
 		}
-		&.tooltip-error-new{
+		&.tooltip-error-new {
 			.MuiTooltip-tooltip {
 				background: $color-text-info;
 			}
