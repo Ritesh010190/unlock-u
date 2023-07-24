@@ -381,7 +381,13 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 													>
 														<Box className='progress-contributor-left'>
 															{/* add deleted-user class for deleted user */}
-															<Box className='progress-contributor-info'>
+															<Box
+																className={`${
+																	loginUserAvatar.isActive === false
+																		? 'progress-contributor-info deleted-user'
+																		: 'progress-contributor-info'
+																}`}
+															>
 																<Box className='user-info'>
 																	<Box className='user-img'>
 																		<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
@@ -393,12 +399,20 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			</Typography>
 																		</Tooltip>
 																		<Typography className='parent-chip'>{t('parentLabel')}</Typography>
-																		{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
+																		{loginUserAvatar.isActive === false && (
+																			<Chip className='delete-chip' label={t('Deleted')} />
+																		)}
 																	</Box>
 																</Box>
 															</Box>
 															{/* add deleted-user class for deleted user */}
-															<Box className='progress-contributor-progress'>
+															<Box
+																className={`${
+																	loginUserAvatar.isActive === false
+																		? 'progress-contributor-progress deleted-user'
+																		: 'progress-contributor-progress'
+																}`}
+															>
 																<Box className='progress-contributor-progress-inner'>
 																	<Box className='popup-progress-box'>
 																		<Box className='popup-progress-track'>
@@ -566,7 +580,13 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																	{' '}
 																	<Box className='progress-contributor-left'>
 																		{/* add deleted-user class for deleted user */}
-																		<Box className='progress-contributor-info'>
+																		<Box
+																			className={`${
+																				item.isActive === false
+																					? 'progress-contributor-info deleted-user'
+																					: 'progress-contributor-info'
+																			}`}
+																		>
 																			<Box className='user-info'>
 																				<Box className='user-img'>
 																					{(item.isAssigned || !isEditable) && (
@@ -594,7 +614,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					{item.employeeId === loginUserAvatar.employeeId && (
 																						<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 																					)}
-																					{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
+																					{item.isActive === false && (
+																						<Chip className='delete-chip' label={t('Deleted')} />
+																					)}
+
 																					<Box className='kr-clap-icon'>
 																						{userDetail.employeeId !== item.employeeId &&
 																							userDetail.employeeId === loginUserAvatar.employeeId &&
@@ -645,7 +668,13 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			</Box>
 																		</Box>
 																		{/* add deleted-user class for deleted user */}
-																		<Box className='progress-contributor-progress'>
+																		<Box
+																			className={`${
+																				item.isActive === false
+																					? 'progress-contributor-progress deleted-user'
+																					: 'progress-contributor-progress'
+																			}`}
+																		>
 																			<Box className='progress-contributor-progress-inner'>
 																				<Box className='popup-progress-box'>
 																					<Box className='popup-progress-track'>

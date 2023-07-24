@@ -310,7 +310,13 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 				<Box className='group-progress-contributor-list'>
 					<Box className='group-progress-contributor-row'>
 						{/* add deleted-user class for deleted user */}
-						<Box className='progress-contributor-info'>
+						<Box
+							className={`${
+								loginUserAvatar.isActive === false
+									? 'progress-contributor-info deleted-user'
+									: 'progress-contributor-info'
+							}`}
+						>
 							<Box className='user-info'>
 								<Box className='user-img'>
 									<AvatarUser userDetail={loginUserAvatar} className='' />
@@ -322,7 +328,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 										</Typography>
 									</Tooltip>
 									<Typography className='parent-chip'>{t('parentLabel')}</Typography>
-									{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
+									{loginUserAvatar.isActive === false && <Chip className='delete-chip' label={t('Deleted')} />}
 								</Box>
 							</Box>
 						</Box>
@@ -333,7 +339,11 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 								item && (
 									<Box className='group-progress-contributor-row'>
 										{/* add deleted-user class for deleted user */}
-										<Box className='progress-contributor-info'>
+										<Box
+											className={`${
+												item.isActive === false ? 'progress-contributor-info deleted-user' : 'progress-contributor-info'
+											}`}
+										>
 											<Box className='user-info'>
 												<Box className='user-img'>
 													{(item.isAssigned || !isEditable) && (
@@ -361,7 +371,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 													{item.employeeId === loginUserAvatar.employeeId && (
 														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 													)}
-													{/* <Chip className='delete-chip' label={t('Deleted')} /> */}
+													{item.isActive === false && <Chip className='delete-chip' label={t('Deleted')} />}
 													{isEditable && (
 														<Box className='progress-kebab-icon'>
 															<OKRButton
