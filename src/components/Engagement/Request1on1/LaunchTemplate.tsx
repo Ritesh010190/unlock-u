@@ -1322,6 +1322,7 @@ export const LaunchTemplate = (props: any) => {
 			requestLinkDetails: null,
 			isError: requestPayload?.isError || false,
 			copiedTaskId: requestPayload?.copiedTaskId || null,
+			isRecentlyAdded: requestPayload?.isRecentlyAdded || false,
 		};
 		// console.log('handleSaveCallBack ===> newTask ===> ', newTask);
 		if (type === 'direct') {
@@ -1803,7 +1804,7 @@ export const LaunchTemplate = (props: any) => {
 												setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 												callingFrom={'OneOnOneTask'}
 												handleSearchText={handleSearchText}
-												callForOther={true}
+												callForOther={false}
 												searchedInEmpId={'Other'}
 											/>
 										</>

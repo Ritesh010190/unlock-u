@@ -474,6 +474,7 @@ export const MomDrawer = (props: any) => {
 														className='task-checkbox'
 														icon={<BorderCheckboxIcon />}
 														checkedIcon={<CheckedIcon />}
+														disabled={Boolean(item?.assignedBy?.employeeId !== userDetail?.employeeId)}
 														aria-label='Task Checkbox'
 														onChange={(e: any) => handleTaskCompleteFromMom(e, item)}
 													/>
@@ -704,7 +705,7 @@ export const MomDrawer = (props: any) => {
 									<Box className='col-1 task-info'>
 										<Box className='task-title'>
 											<Checkbox
-												disabled
+												disabled={Boolean(item?.assignedBy?.employeeId !== userDetail?.employeeId)}
 												checked={item?.isCompleted || false}
 												className='task-checkbox'
 												icon={<BorderCheckboxIcon />}

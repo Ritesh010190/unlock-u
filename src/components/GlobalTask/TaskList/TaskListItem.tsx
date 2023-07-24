@@ -45,6 +45,7 @@ export const TaskListItem: FC<any> = (props) => {
 		searchedInEmpId,
 		index,
 		task,
+		checkInUserEmpId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -56,11 +57,16 @@ export const TaskListItem: FC<any> = (props) => {
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
+	const validateUserEmpId = () => {
+		const empId = callingFrom === 'CheckInTask' && checkInUserEmpId ? checkInUserEmpId : userDetail?.employeeId;
+		return empId;
+	};
+
 	return (
 		<Box
 			className={`task-list-panel ${highlightRedirectedTask === task?.taskId ? 'highlight-task' : ''} ${
 				callingFrom === 'CheckInTask' && task?.isImported ? 'task-list-panel-grey-out' : ' '
-			}`}
+			} ${Boolean(task?.isRecentlyAdded) ? 'highlight-task' : ''}`}
 			key={`global_task_list_item_index_${index + 1}`}
 			id={`global_task_list_item_index_${task?.taskId}`}
 		>
@@ -72,7 +78,13 @@ export const TaskListItem: FC<any> = (props) => {
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
 						disabled={
-							callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
+							Boolean(task?.assignedBy?.employeeId !== validateUserEmpId())
+								? true
+								: callingFrom === 'CheckInTask' && task?.isImported
+								? true
+								: callForOther
+								? true
+								: !task?.isEditEnable
 						}
 						aria-label='Task Checkbox'
 						onChange={(e: any) => {
@@ -85,12 +97,12 @@ export const TaskListItem: FC<any> = (props) => {
 						className={`task-name ${
 							callingFrom === 'CheckInTask' && task?.isImported
 								? ''
-								: !task.isCompleted && task?.assignedBy?.employeeId === userDetail?.employeeId
+								: !task.isCompleted && task?.assignedBy?.employeeId === validateUserEmpId()
 								? 'task-hover-active'
 								: ''
 						} ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
 						onClick={(event) => {
-							if (task?.assignedBy?.employeeId === userDetail?.employeeId) {
+							if (task?.assignedBy?.employeeId === validateUserEmpId()) {
 								if (callingFrom === 'CheckInTask' && task?.isImported) {
 									// No Edit call
 								} else {
@@ -111,7 +123,7 @@ export const TaskListItem: FC<any> = (props) => {
 											? true
 											: callForOther
 											? true
-											: task?.assignedBy?.employeeId === userDetail?.employeeId
+											: task?.assignedBy?.employeeId === validateUserEmpId()
 											? task.isCompleted
 												? true
 												: false
@@ -164,7 +176,7 @@ export const TaskListItem: FC<any> = (props) => {
 										? false
 										: task?.isCompleted
 										? false
-										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										: task?.assignedBy?.employeeId === validateUserEmpId()
 										? true
 										: false
 								} // task?.isEditEnable
@@ -176,10 +188,10 @@ export const TaskListItem: FC<any> = (props) => {
 										: callingFrom === 'GlobalTask'
 										? task?.taskTypeId === Enums.TWO
 											? true
-											: task?.assignedBy?.employeeId === userDetail?.employeeId
+											: task?.assignedBy?.employeeId === validateUserEmpId()
 											? false
 											: true
-										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										: task?.assignedBy?.employeeId === validateUserEmpId()
 										? false
 										: true
 								}
@@ -273,10 +285,10 @@ export const TaskListItem: FC<any> = (props) => {
 										arrow
 										title={
 											searchedInEmpId === 'Current'
-												? task?.assignedBy?.employeeId === userDetail?.employeeId
+												? task?.assignedBy?.employeeId === validateUserEmpId()
 													? `Delegated to me`
 													: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
-												: task?.assignedBy?.employeeId === userDetail?.employeeId
+												: task?.assignedBy?.employeeId === validateUserEmpId()
 												? `Delegated to me`
 												: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
 										}
@@ -313,7 +325,7 @@ export const TaskListItem: FC<any> = (props) => {
 													: task?.isCompleted
 													? false
 													: task?.isEditEnable &&
-													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
+													  Boolean(task?.assignedBy?.employeeId === validateUserEmpId()) &&
 													  task?.assignedBy?.isActive
 											}
 											isCreateTask={false}
@@ -348,7 +360,7 @@ export const TaskListItem: FC<any> = (props) => {
 													: task?.isCompleted
 													? false
 													: task?.isEditEnable &&
-													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
+													  Boolean(task?.assignedBy?.employeeId === validateUserEmpId()) &&
 													  task?.assignedBy?.isActive
 											}
 											isCreateTask={false}
@@ -365,7 +377,7 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{!callForOther && task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) ? (
+				{!callForOther && task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === validateUserEmpId()) ? (
 					callingFrom === 'CheckInTask' && task?.isImported ? (
 						<></>
 					) : (
