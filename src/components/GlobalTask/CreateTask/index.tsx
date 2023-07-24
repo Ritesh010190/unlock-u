@@ -111,6 +111,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					oneToOneDetailId: formDetails?.oneToOneDetailId,
 					linkedKRDetails: formDetails?.linkedKRDetails || null,
 					priorityId: formDetails?.priority || Enums.ONE,
+					isRecentlyAdded: true,
 					delegateTo: formDetails?.userDetails
 						? {
 								employeeId: formDetails?.userDetails?.employeeId || Enums.ZERO,

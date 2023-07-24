@@ -63,7 +63,6 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			return `1-on-1 between ${sender} and ${receiver}`;
 		}
 	};
-	console.log(formDetails?.requestLinkDetails);
 
 	return (
 		<Box className='quick-links-btn'>
