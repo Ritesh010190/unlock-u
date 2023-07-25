@@ -76,7 +76,7 @@
 			}
 			.user-info {
 				margin-right: 60px;
-				max-width: 310px;
+				max-width: 205px;
 				@include align-items(center);
 			}
 		}
@@ -757,8 +757,8 @@
 							}
 						}
 					}
-					.task-list-panel-area{
-						.task-list-panel-head{
+					.task-list-panel-area {
+						.task-list-panel-head {
 							padding-left: 0;
 						}
 					}
