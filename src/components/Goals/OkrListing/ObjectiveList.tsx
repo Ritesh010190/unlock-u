@@ -100,6 +100,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		isPastCycle,
 		updateConfidence,
 		handleOpenGenerateKrDrawer,
+		isScoreLocked,
 	} = props;
 	const cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = parseInt(getLocalStorageItem('cycleId') || '0');
@@ -1859,7 +1860,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-															isLocked ||
+															isScoreLocked ||
 															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 														)
 													}

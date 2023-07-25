@@ -372,7 +372,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 														<Typography className='parent-chip'>{t('parentLabel')}</Typography>
 													)}
 													{item.isActive === false && <Chip className='delete-chip' label={t('Deleted')} />}
-													{isEditable && (
+													{item.employeeId !== userDetail.employeeId && isEditable && (
 														<Box className='progress-kebab-icon'>
 															<OKRButton
 																className={'more-btn'}
