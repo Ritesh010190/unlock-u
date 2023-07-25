@@ -332,6 +332,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			}
 			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
 				setCheckInFutureDates(upcomingWeeklyDatesResponse);
+			} else {
+				setCheckInFutureDates([]);
 			}
 		}
 	};
@@ -351,6 +353,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
 				setCheckInFutureDates(upcomingWeeklyDatesResponse);
+			} else {
+				setCheckInFutureDates([]);
 			}
 		}
 	};
@@ -452,11 +456,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setActiveClass(true);
 	};
 
-	const handleGoBack = useCallback(() => {
+	const handleGoBack = () => {
 		setIsDataLoaded(false);
 		setSelectedUser(userDetail);
 		setIsFirstLoad(true);
-	}, [selectedUser]);
+
+		setUpcomingDateDetails(null);
+		setCheckinNewChip(null);
+	};
 
 	const canCheckInEdit = () => {
 		if (selectedUser.employeeId === userDetail.employeeId) {
