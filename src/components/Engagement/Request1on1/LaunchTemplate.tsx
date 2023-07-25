@@ -886,7 +886,13 @@ export const LaunchTemplate = (props: any) => {
 		setFilterDetails({ ...filterDetails, sortingText, order });
 	};
 	const handleTaskNameClick = (e: any, task: any, index: number) => {
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		let tasksCopy: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
 		if (!task.isCompleted) {
 			tasksCopy.forEach((taskVal: any) => {
 				if (taskVal.taskId === task.taskId) {
@@ -898,11 +904,21 @@ export const LaunchTemplate = (props: any) => {
 				}
 			});
 
-			setAllTaskList([...tasksCopy]);
+			if (select1on1Tab === Enums.ONE) {
+				setAllTaskList([...tasksCopy]);
+			} else if (select1on1Tab === Enums.TWO) {
+				setOtherAllTaskList([...tasksCopy]);
+			}
 		}
 	};
 	const handleTaskChange = (e: any, index: any, allTasks: any) => {
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		let tasksCopy: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
 
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
@@ -913,7 +929,12 @@ export const LaunchTemplate = (props: any) => {
 			}
 		});
 
-		setAllTaskList([...tasksCopy]);
+		// setAllTaskList([...tasksCopy]);
+		if (select1on1Tab === Enums.ONE) {
+			setAllTaskList([...tasksCopy]);
+		} else if (select1on1Tab === Enums.TWO) {
+			setOtherAllTaskList([...tasksCopy]);
+		}
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
@@ -924,14 +945,25 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 	const handleEditTaskClose = (event: any, index: any, task: any) => {
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		let tasksCopy: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
 		tasksCopy[index].taskName = task?.history || '';
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
 		tasksCopy.forEach((task: any) => {
 			task.disabled = false;
 		});
-		setAllTaskList([...tasksCopy]);
+		// setAllTaskList([...tasksCopy]);
+		if (select1on1Tab === Enums.ONE) {
+			setAllTaskList([...tasksCopy]);
+		} else if (select1on1Tab === Enums.TWO) {
+			setOtherAllTaskList([...tasksCopy]);
+		}
 	};
 	const callUpdateOthersTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
 		if (task?.taskId) {
@@ -1035,13 +1067,24 @@ export const LaunchTemplate = (props: any) => {
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
 			// setLoader(true);
-			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			let tasksCopy: any[] = [];
+			if (select1on1Tab === Enums.ONE) {
+				tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			} else if (select1on1Tab === Enums.TWO) {
+				tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+			}
 			tasksCopy[index].isEditMode = false;
 			tasksCopy[index].openEditMode = false;
 			tasksCopy.forEach((task: any) => {
 				task.disabled = false;
 			});
-			setAllTaskList([...tasksCopy]);
+			// setAllTaskList([...tasksCopy]);
+			if (select1on1Tab === Enums.ONE) {
+				setAllTaskList([...tasksCopy]);
+			} else if (select1on1Tab === Enums.TWO) {
+				setOtherAllTaskList([...tasksCopy]);
+			}
 
 			// callUpdateTaskDetailsAPI(taskDetail);
 		} else {
