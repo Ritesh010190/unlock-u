@@ -488,6 +488,15 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
+	const getEmployeeId = (type: number) => {
+		return type === Enums.ONE
+			? userDetail?.employeeId || Enums.ZERO
+			: type === Enums.TWO
+			? openLaunchForm?.details?.requestedTo !== userDetail?.employeeId
+				? openLaunchForm?.details?.requestedTo
+				: openLaunchForm?.details?.requestedFrom || Enums.ZERO
+			: Enums.ZERO;
+	};
 	const handleAPIResponse = async (response: any, requestType: string, type: string) => {
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
@@ -542,7 +551,7 @@ export const Request1on1 = (props: any) => {
 						const data = {
 							...defaultTaskListRequest,
 							moduleItemKeyId: details?.oneToOneDetailId || Enums.ZERO,
-							employeeId: userDetail?.employeeId || Enums.ZERO,
+							employeeId: getEmployeeId(select1on1Tab),
 							isMyTask: true,
 						};
 						dispatch(getAllGlobalTask(data, false));
@@ -906,7 +915,12 @@ export const Request1on1 = (props: any) => {
 		setIsLaunchFormEdited(false);
 		const taskCreateRequests: any = [];
 		const noteCreateRequests: any = [];
-		const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		let myTasks: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			myTasks = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
 		if (requestPayload && myTasks?.length) {
 			// const { myTasks } = requestPayload?.tasksDetails;
 			// const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];

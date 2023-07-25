@@ -933,7 +933,37 @@ export const LaunchTemplate = (props: any) => {
 		});
 		setAllTaskList([...tasksCopy]);
 	};
+	const callUpdateOthersTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
+		if (task?.taskId) {
+			let tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+			tasksCopy = tasksCopy.map((taskVal: any) => {
+				if (taskVal.taskId === task.taskId) {
+					// taskVal = data;
+					taskVal.isEditMode = false;
+					if (key1) {
+						if (key1 === 'assignedTo' && !task[key1]) {
+							taskVal[key1] = task?.assignedBy || null;
+						} else {
+							taskVal[key1] = task[key1];
+						}
+					}
+					if (key2) {
+						taskVal[key2] = task[key2];
+					}
+					if (key3) {
+						taskVal[key3] = task[key3];
+					}
+					if (key4) {
+						taskVal[key4] = task[key4];
+					}
+				}
+				return taskVal;
+			});
 
+			setOtherAllTaskList([...tasksCopy]);
+		}
+		getRecentSearchesList();
+	};
 	const callUpdateTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
 		// let tasksCopy = [...allTaskList];
 		// let data = {
@@ -1057,7 +1087,7 @@ export const LaunchTemplate = (props: any) => {
 
 	// 	setAllTaskList([...tasksCopy]);
 	// };
-	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
+	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any, type: number) => {
 		try {
 			const requestPayload = {
 				...task,
@@ -1065,12 +1095,16 @@ export const LaunchTemplate = (props: any) => {
 				priorityId: taskType || Enums.ONE,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
-			callUpdateTaskDetailsAPI(requestPayload, 'priority', 'priorityId');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'priority', 'priorityId');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'priority', 'priorityId');
+			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
-	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
+	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any, type: number) => {
 		try {
 			const requestPayload = {
 				...task,
@@ -1080,17 +1114,25 @@ export const LaunchTemplate = (props: any) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
-	const handleResetButtonClickOnEdit = (task: any) => {
+	const handleResetButtonClickOnEdit = (task: any, type: number) => {
 		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+		if (type === Enums.ONE) {
+			callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+		} else {
+			callUpdateOthersTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+		}
 	};
-	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
+	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any, type: number) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
 			const requestPayload = {
 				...task,
@@ -1099,10 +1141,14 @@ export const LaunchTemplate = (props: any) => {
 				goalLinkDetails: selectedKR,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
-			callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+			}
 		}
 	};
-	const handleRemoveKROnEdit = (e: any, task: any) => {
+	const handleRemoveKROnEdit = (e: any, task: any, type: number) => {
 		const requestPayload = {
 			...task,
 			goalTypeId: Enums.ZERO,
@@ -1110,33 +1156,49 @@ export const LaunchTemplate = (props: any) => {
 			goalLinkDetails: null,
 		};
 		// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
-		callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+		if (type === Enums.ONE) {
+			callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+		} else {
+			callUpdateOthersTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+		}
 	};
-	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
+	const onSelectedUserOnEdit = (selectedUser: any, task: any, type: number) => {
 		if (selectedUser && selectedUser?.employeeId) {
 			const requestPayload = { ...task, assignedTo: selectedUser };
-			// console.log('onSelectedUserOnEdit ===> ', requestPayload);
 			// updatedSelectedTaskItem(requestPayload, 'assignedTo');
-			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'assignedTo');
+			}
 		}
 	};
 	// const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
 	// 	const requestPayload = { ...task, assignedTo: null };
-	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false) => {
+	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false, type: number) => {
 		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
 		// updatedSelectedTaskItem(requestPayload, 'assignedTo');
-		callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+		if (type === Enums.ONE) {
+			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+		} else {
+			callUpdateOthersTaskDetailsAPI(requestPayload, 'assignedTo');
+		}
 	};
-	const handleCompleteTaskOnEdit = async (e: any, task: any) => {
+	const handleCompleteTaskOnEdit = async (e: any, task: any, type: number) => {
 		try {
 			const { checked } = e.target;
 			const updatedTaskDetails = { ...task, isCompleted: checked };
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+
 			if (task?.taskId && task?.isTaskAddedNew) {
 				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
 			} else {
 				setLoader(true);
-				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				if (type === Enums.ONE) {
+					callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				} else {
+					callUpdateOthersTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				}
 				const requestPayload = { taskId: task.taskId, isCompleted: checked };
 				const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
 				if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
@@ -1147,13 +1209,13 @@ export const LaunchTemplate = (props: any) => {
 					const responseAPI = taskCompleteResponse?.data?.messageList || {};
 					const keys = Object.keys(responseAPI);
 					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-					console.log('handleCompleteTaskOnEdit ===> Error ', messages);
+					console.error('handleCompleteTaskOnEdit ===> Error ', messages);
 					// showApiMsgs(`${messages} `, 'error');
 					setLoader(false);
 				}
 			}
 		} catch (error) {
-			console.log('handleCompleteTaskOnEdit ===> Error ', error);
+			console.error('handleCompleteTaskOnEdit ===> Error ', error);
 			// showApiMsgs(t('someErrorOccurred'), 'error');
 		}
 	};
@@ -1614,14 +1676,24 @@ export const LaunchTemplate = (props: any) => {
 											handleEditTaskClose={handleEditTaskClose}
 											handleTaskUpdate={handleTaskUpdate}
 											setIsLaunchFormEdited={setIsLaunchFormEdited}
-											handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-											handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-											handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-											onSelectedUserOnEdit={onSelectedUserOnEdit}
-											handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-											handleKRLinkOnEdit={handleKRLinkOnEdit}
-											handleRemoveKROnEdit={handleRemoveKROnEdit}
-											handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+											handlePriorityChangeOnEdit={(e: any, taskType: number, task: any) =>
+												handlePriorityChangeOnEdit(e, taskType, task, 1)
+											}
+											handleAddTaskDueDateChangeOnEdit={(value: any, range: any, task: any) =>
+												handleAddTaskDueDateChangeOnEdit(value, range, task, 1)
+											}
+											handleResetButtonClickOnEdit={(task: any) => handleResetButtonClickOnEdit(task, 1)}
+											onSelectedUserOnEdit={(selectedUser: any, task: any) =>
+												onSelectedUserOnEdit(selectedUser, task, 1)
+											}
+											handleRemoveAssigneeOnEdit={(e: any, task: any, isAssigneeSelfRemoved = false) =>
+												handleRemoveAssigneeOnEdit(e, task, isAssigneeSelfRemoved, 1)
+											}
+											handleKRLinkOnEdit={(e: any, selectedKR: any, task: any) =>
+												handleKRLinkOnEdit(e, selectedKR, task, 1)
+											}
+											handleRemoveKROnEdit={(e: any, task: any) => handleRemoveKROnEdit(e, task, 1)}
+											handleCompleteTaskOnEdit={(e: any, task: any) => handleCompleteTaskOnEdit(e, task, 1)}
 											handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 											taskGroupByList={taskGroupByList}
 											handleCollapseTask={handleCollapseTask}
@@ -1779,14 +1851,24 @@ export const LaunchTemplate = (props: any) => {
 												handleEditTaskClose={handleEditTaskClose}
 												handleTaskUpdate={handleTaskUpdate}
 												setIsLaunchFormEdited={setIsLaunchFormEdited}
-												handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-												handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-												handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-												onSelectedUserOnEdit={onSelectedUserOnEdit}
-												handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-												handleKRLinkOnEdit={handleKRLinkOnEdit}
-												handleRemoveKROnEdit={handleRemoveKROnEdit}
-												handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+												handlePriorityChangeOnEdit={(e: any, taskType: number, task: any) =>
+													handlePriorityChangeOnEdit(e, taskType, task, 2)
+												}
+												handleAddTaskDueDateChangeOnEdit={(value: any, range: any, task: any) =>
+													handleAddTaskDueDateChangeOnEdit(value, range, task, 2)
+												}
+												handleResetButtonClickOnEdit={(task: any) => handleResetButtonClickOnEdit(task, 2)}
+												onSelectedUserOnEdit={(selectedUser: any, task: any) =>
+													onSelectedUserOnEdit(selectedUser, task, 2)
+												}
+												handleRemoveAssigneeOnEdit={(e: any, task: any, isAssigneeSelfRemoved = false) =>
+													handleRemoveAssigneeOnEdit(e, task, isAssigneeSelfRemoved, 2)
+												}
+												handleKRLinkOnEdit={(e: any, selectedKR: any, task: any) =>
+													handleKRLinkOnEdit(e, selectedKR, task, 2)
+												}
+												handleRemoveKROnEdit={(e: any, task: any) => handleRemoveKROnEdit(e, task, 2)}
+												handleCompleteTaskOnEdit={(e: any, task: any) => handleCompleteTaskOnEdit(e, task, 2)}
 												handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 												taskGroupByList={taskGroupByList}
 												handleCollapseTask={handleCollapseTask}
