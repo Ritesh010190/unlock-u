@@ -78,13 +78,7 @@ export const TaskListItem: FC<any> = (props) => {
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
 						disabled={
-							Boolean(task?.assignedBy?.employeeId !== validateUserEmpId())
-								? true
-								: callingFrom === 'CheckInTask' && task?.isImported
-								? true
-								: callForOther
-								? true
-								: !task?.isEditEnable
+							callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
 						}
 						aria-label='Task Checkbox'
 						onChange={(e: any) => {
@@ -118,17 +112,7 @@ export const TaskListItem: FC<any> = (props) => {
 									maxRows={3}
 									inputProps={{ maxLength: 150 }}
 									multiline
-									disabled={
-										callingFrom === 'CheckInTask' && task?.isImported
-											? true
-											: callForOther
-											? true
-											: task?.assignedBy?.employeeId === validateUserEmpId()
-											? task.isCompleted
-												? true
-												: false
-											: true
-									}
+									disabled={callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : false}
 									value={task.taskName}
 									autoFocus
 									fullWidth
