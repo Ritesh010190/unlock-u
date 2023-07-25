@@ -548,9 +548,20 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			let upcomingDate: any = checkInDataResponse.data.entity.upcomingWeeklyDatesResponse;
 			upcomingDate.endDate = formatFeedbackDate(new Date(upcomingDate.endDate));
 			upcomingDate.startDate = formatFeedbackDate(new Date(upcomingDate.startDate));
-			setCheckinNewChip({ ...upcomingDate });
-			setSelectedDate({ ...upcomingDate });
-			setUpcomingDateDetails(start);
+			if (upcomingDate?.checkInWeekType === Enums.ONE) {
+				setCheckinNewChip({ ...upcomingDate });
+				setSelectedDate({ ...upcomingDate });
+				setUpcomingDateDetails(start);
+			} else {
+				setCheckinNewChip(null);
+				setSelectedDate({ ...upcomingDate });
+				setUpcomingDateDetails(start);
+				const displayDateIndex =
+					checkInDates && checkInDates?.length
+						? checkInDates?.findIndex((rec: any) => rec?.displayDate === upcomingDate?.displayDate)
+						: -1;
+				handleTabChange({}, displayDateIndex);
+			}
 		} else {
 		}
 	};
