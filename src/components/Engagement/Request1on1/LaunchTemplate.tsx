@@ -66,6 +66,7 @@ export const LaunchTemplate = (props: any) => {
 		setOtherAllTaskList,
 		setCopiedTaskList,
 		updateTaskList,
+		resetHighlightOneOnOneTask,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -1508,6 +1509,7 @@ export const LaunchTemplate = (props: any) => {
 										renderTaskListDetails={renderTaskListDetails}
 										getRecentSearchesList={getRecentSearchesList}
 										handleSaveCallBack={handleSaveCallBack}
+										resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
 									/>
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&

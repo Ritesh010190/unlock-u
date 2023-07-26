@@ -917,7 +917,15 @@ export const Request1on1 = (props: any) => {
 			setOtherAllTaskList([...updatedTaskListings]);
 		}
 	};
-	console.log(allTaskList);
+	const resetHighlightOneOnOneTask = () => {
+		const updatedTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		const tasksCopy = updatedTaskList && updatedTaskList?.length ? [...updatedTaskList] : [];
+		tasksCopy.forEach((taskVal: any) => {
+			taskVal.isRecentlyAdded = false;
+		});
+
+		setAllTaskList([...tasksCopy]);
+	};
 	const handleSaveLaunchEditRequestAPICall = async (e: any, requestPayload: any) => {
 		e.preventDefault();
 		setLoader(true);
@@ -1489,6 +1497,7 @@ export const Request1on1 = (props: any) => {
 							OtherAllTaskList={OtherAllTaskList}
 							setOtherAllTaskList={setOtherAllTaskList}
 							updateTaskList={updateTaskList}
+							resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
 						/>
 					</div>
 				) : (
