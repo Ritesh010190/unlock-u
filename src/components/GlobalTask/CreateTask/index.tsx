@@ -34,6 +34,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		renderTaskListDetails,
 		getRecentSearchesList,
 		handleSaveCallBack,
+		resetHighlightOneOnOneTask = null,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -47,11 +48,17 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const [dueDateErrorMessage, setDueDateErrorMessage] = useState<any>({ isError: false, errMsg: '' });
 
 	useEffect(() => {
-		const updatedTaskList = allTaskList;
+		const updatedTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		if (updatedTaskList && updatedTaskList?.length && updatedTaskList.find((rec: any) => rec?.isRecentlyAdded)) {
-			setTimeout(() => {
-				resetHighlightTask(updatedTaskList);
-			}, 10000);
+			if (callingFrom === 'OneOnOneTask') {
+				setTimeout(() => {
+					resetHighlightOneOnOneTask && resetHighlightOneOnOneTask();
+				}, 1500);
+			} else {
+				setTimeout(() => {
+					resetHighlightTask(updatedTaskList);
+				}, 10000);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [allTaskList]);
