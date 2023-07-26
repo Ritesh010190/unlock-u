@@ -909,6 +909,15 @@ export const Request1on1 = (props: any) => {
 			element?.scrollIntoView({ behavior: 'smooth' });
 		}
 	};
+	const updateTaskList = (updatedTaskListings: any[], tabType: number) => {
+		if (tabType === Enums.ONE) {
+			setAllTaskList([...updatedTaskListings]);
+		}
+		if (tabType === Enums.TWO) {
+			setOtherAllTaskList([...updatedTaskListings]);
+		}
+	};
+	console.log(allTaskList);
 	const handleSaveLaunchEditRequestAPICall = async (e: any, requestPayload: any) => {
 		e.preventDefault();
 		setLoader(true);
@@ -921,12 +930,9 @@ export const Request1on1 = (props: any) => {
 		} else if (select1on1Tab === Enums.TWO) {
 			myTasks = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
 		}
-		if (requestPayload && myTasks?.length) {
-			// const { myTasks } = requestPayload?.tasksDetails;
-			// const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-			if (myTasks && myTasks.length) {
-				// Removed Due Date Validation for copy task
-				/*const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
+		if (requestPayload && myTasks && myTasks.length) {
+			// Removed Due Date Validation for copy task
+			/*const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
 				const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
 				if (isDueDateRec && !isDueDateRec?.dueDate) {
 					const eleId = `due_date_Copy_Error_${isDueDateRec?.taskId}_${errorTaskIndex}`;
@@ -938,28 +944,27 @@ export const Request1on1 = (props: any) => {
 					moveScrollToBox('my_task_list');
 					return;
 				}*/
-				myTasks?.forEach((task: any) => {
-					const newTask = {
-						taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
-						taskName: task?.taskName ? task?.taskName.trim() : '',
-						dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
-						goalTypeId: task?.goalTypeId || Enums.THREE,
-						goalId: task?.goalId || Enums.ZERO,
-						taskType: task?.taskTypeId || Enums.THREE,
-						isCompleted: task?.isCompleted || false,
-						// assignedTo: task?.assignedTo || Enums.ZERO,
-						priority: task?.priorityId || Enums.ONE,
-						assignedTo:
-							task?.assignedBy?.employeeId === task?.assignedTo?.employeeId
-								? Enums.ZERO
-								: task?.assignedTo?.employeeId || Enums.ZERO,
-						sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
-					};
-					taskCreateRequests.push(newTask);
-				});
-			}
+			myTasks?.forEach((task: any) => {
+				const newTask = {
+					// taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
+					taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
+					taskName: task?.taskName ? task?.taskName.trim() : '',
+					dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
+					goalTypeId: task?.goalTypeId || Enums.THREE,
+					goalId: task?.goalId || Enums.ZERO,
+					taskType: task?.taskTypeId || Enums.THREE,
+					isCompleted: task?.isCompleted || false,
+					// assignedTo: task?.assignedTo || Enums.ZERO,
+					priority: task?.priorityId || Enums.ONE,
+					assignedTo:
+						task?.assignedBy?.employeeId === task?.assignedTo?.employeeId
+							? Enums.ZERO
+							: task?.assignedTo?.employeeId || Enums.ZERO,
+					sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
+				};
+				taskCreateRequests.push(newTask);
+			});
 		}
-
 		if (requestPayload && (requestPayload?.oneToOnePublicNotes || requestPayload?.publicNoteId)) {
 			const publicNotesRequestPayload = {
 				noteId: requestPayload?.publicNoteId || 0,
@@ -1483,6 +1488,7 @@ export const Request1on1 = (props: any) => {
 							setAllTaskList={setAllTaskList}
 							OtherAllTaskList={OtherAllTaskList}
 							setOtherAllTaskList={setOtherAllTaskList}
+							updateTaskList={updateTaskList}
 						/>
 					</div>
 				) : (

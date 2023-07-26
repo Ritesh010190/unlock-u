@@ -65,6 +65,7 @@ export const LaunchTemplate = (props: any) => {
 		OtherAllTaskList,
 		setOtherAllTaskList,
 		setCopiedTaskList,
+		updateTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -162,31 +163,6 @@ export const LaunchTemplate = (props: any) => {
 			let updatedRecord = { ...record };
 			const allFinalTask: any = [];
 			copiedTaskList?.forEach((copyTask: any) => {
-				// const requestPayload = {
-				// 	goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
-				// 	taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
-				// 	dueDate: null, // formatOneOnOneRequestDate(formDetails?.taskDueDate || new Date()),
-				// 	goalTypeId: Enums.THREE,
-				// 	taskType: Enums.THREE,
-				// 	isCompleted: false,
-				// 	assignedTo: userDetail?.employeeId || 0,
-				// 	assignedBy: userDetail?.employeeId || 0,
-				// 	assignedByEmailId: userDetail?.emailId || '',
-				// 	assignedByFirstName: userDetail?.firstName || '',
-				// 	assignedByLastName: userDetail?.lastName || '',
-				// 	assignedByImagePath: userDetail?.imagePath || '',
-				// 	isError: true,
-				// 	copiedTaskId: copyTask?.taskId || null,
-				// };
-				// const extraParams = {
-				// 	taskId: createUUID(),
-				// 	isTaskAddedNew: true,
-				// 	isEdited: false,
-				// 	disabled: false,
-				// 	dueDate: null,
-				// 	momentDueDate: null,
-				// };
-				// allFinalTask.push({ ...requestPayload, ...extraParams });
 				let requestPayload1: any = {
 					taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
 					dueDate: null,
@@ -230,21 +206,15 @@ export const LaunchTemplate = (props: any) => {
 			setOpenLaunchForm(finalDetails);
 		} else {
 			const record = openLaunchForm?.details || formDetails;
-			// let updatedTasksDetails = null;
-			let updatedRecord = { ...record };
+			let updatedRecord = record ? { ...record } : {};
 			const allFinalTask: any = [];
-			// const { tasksDetails } = record || {};
 			const updatedAllTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			if (updatedAllTaskList?.length) {
-				// const { myTasks, otherTasks } = tasksDetails || {};
 				const myTasksData = updatedAllTaskList?.filter((it: any) => !it?.copiedTaskId);
-				// updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
 				setAllTaskList([...myTasksData]);
 			} else {
-				// updatedTasksDetails = [...allFinalTask];
 				setAllTaskList([...allFinalTask]);
 			}
-			// updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
 			const finalDetails = {
 				...openLaunchForm,
 				details: { ...updatedRecord, isTaskAddUpdated: true },
@@ -711,8 +681,8 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
-			const { pagingInfo, entity } = taskListResp || {};
-			const { totalPages, pageIndex = 0 } = pagingInfo || {};
+			const { entity } = taskListResp || {};
+			// const { totalPages, pageIndex = 0 } = pagingInfo || {};
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
@@ -726,7 +696,6 @@ export const LaunchTemplate = (props: any) => {
 					? taskListings?.filter((rec: any) => rec.taskId !== newTask?.taskId)
 					: taskListings;
 			const newTaskList = newTask ? [newTask, ...updatedTaskListingsData] : updatedTaskListingsData || [];
-			// const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
 
 			const updatedTaskListings =
 				newTaskList && newTaskList.length
@@ -737,39 +706,7 @@ export const LaunchTemplate = (props: any) => {
 							history: rec.taskName,
 					  }))
 					: [];
-
-			// if (totalPages > Enums.ONE && totalPages > pageIndex) {
-			// 	setShowLoadMore(true);
-			// } else {
-			// 	setShowLoadMore(false);
-			// }
-
-			// if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-			// 	if (select1on1Tab === Enums.ONE) {
-			// 		setAllTaskList(updatedTaskListings || []);
-			// 	}
-			// 	if (select1on1Tab === Enums.TWO) {
-			// 		setOtherAllTaskList(updatedTaskListings || []);
-			// 	}
-			// } else {
-			// 	if (allTaskList && allTaskList.length) {
-			// 		// setAllTaskList([...allTaskList, ...updatedTaskListings]);
-			// 	if (select1on1Tab === Enums.ONE) {
-			// 		setAllTaskList([...allTaskList, ...updatedTaskListings]);
-			// 	}
-			// 	if (select1on1Tab === Enums.TWO) {
-			// 		setOtherAllTaskList([...OtherAllTaskList, ...updatedTaskListings]);
-			// 	}
-			// } else {
-			// setAllTaskList([...updatedTaskListings]);
-			if (select1on1Tab === Enums.ONE) {
-				setAllTaskList([...updatedTaskListings]);
-			}
-			if (select1on1Tab === Enums.TWO) {
-				setOtherAllTaskList([...updatedTaskListings]);
-			}
-			// 	}
-			// }
+			updateTaskList(updatedTaskListings, select1on1Tab);
 		}
 	};
 	const getMyTaskDetails = () => {
@@ -904,11 +841,7 @@ export const LaunchTemplate = (props: any) => {
 				}
 			});
 
-			if (select1on1Tab === Enums.ONE) {
-				setAllTaskList([...tasksCopy]);
-			} else if (select1on1Tab === Enums.TWO) {
-				setOtherAllTaskList([...tasksCopy]);
-			}
+			updateTaskList(tasksCopy, select1on1Tab);
 		}
 	};
 	const handleTaskChange = (e: any, index: any, allTasks: any) => {
@@ -929,12 +862,7 @@ export const LaunchTemplate = (props: any) => {
 			}
 		});
 
-		// setAllTaskList([...tasksCopy]);
-		if (select1on1Tab === Enums.ONE) {
-			setAllTaskList([...tasksCopy]);
-		} else if (select1on1Tab === Enums.TWO) {
-			setOtherAllTaskList([...tasksCopy]);
-		}
+		updateTaskList(tasksCopy, select1on1Tab);
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
@@ -958,12 +886,8 @@ export const LaunchTemplate = (props: any) => {
 		tasksCopy.forEach((task: any) => {
 			task.disabled = false;
 		});
-		// setAllTaskList([...tasksCopy]);
-		if (select1on1Tab === Enums.ONE) {
-			setAllTaskList([...tasksCopy]);
-		} else if (select1on1Tab === Enums.TWO) {
-			setOtherAllTaskList([...tasksCopy]);
-		}
+
+		updateTaskList(tasksCopy, select1on1Tab);
 	};
 	const callUpdateOthersTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
 		if (task?.taskId) {
@@ -992,23 +916,11 @@ export const LaunchTemplate = (props: any) => {
 				return taskVal;
 			});
 
-			setOtherAllTaskList([...tasksCopy]);
+			updateTaskList(tasksCopy, select1on1Tab);
 		}
 		getRecentSearchesList();
 	};
 	const callUpdateTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
-		// let tasksCopy = [...allTaskList];
-		// let data = {
-		// 	taskId: task?.taskId || Enums.ZERO,
-		// 	taskName: task?.taskName.trim(),
-		// 	taskType: Enums.ONE,
-		// 	goalId: task?.goalId || Enums.ZERO,
-		// 	goalTypeId: Enums.TWO,
-		// 	dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
-		// 	priority: task?.priorityId || Enums.ONE,
-		// 	isCompleted: task?.isCompleted || false,
-		// 	assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
-		// };
 		if (task?.taskId) {
 			let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			tasksCopy = tasksCopy.map((taskVal: any) => {
@@ -1035,39 +947,12 @@ export const LaunchTemplate = (props: any) => {
 				return taskVal;
 			});
 
-			setAllTaskList([...tasksCopy]);
+			updateTaskList(tasksCopy, select1on1Tab);
 		}
 		getRecentSearchesList();
-		/* setLoader(true);
-		let updateTaskResponse: any = await dispatch(updateTask(data));
-		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
-			const { entity } = updateTaskResponse?.data || {};
-			if (entity) {
-				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-				tasksCopy = tasksCopy.map((taskVal: any) => {
-					if (taskVal.taskId === data.taskId) {
-						taskVal = data;
-						taskVal.isEditMode = false;
-					}
-					return taskVal;
-				});
-
-				setAllTaskList([...tasksCopy]);
-			}
-			getRecentSearchesList();
-			setLoader(false);
-		} else {
-			const responseAPI = updateTaskResponse.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			console.log(messages);
-			setLoader(false);
-		}*/
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
-			// setLoader(true);
-			// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			let tasksCopy: any[] = [];
 			if (select1on1Tab === Enums.ONE) {
 				tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
@@ -1079,14 +964,8 @@ export const LaunchTemplate = (props: any) => {
 			tasksCopy.forEach((task: any) => {
 				task.disabled = false;
 			});
-			// setAllTaskList([...tasksCopy]);
-			if (select1on1Tab === Enums.ONE) {
-				setAllTaskList([...tasksCopy]);
-			} else if (select1on1Tab === Enums.TWO) {
-				setOtherAllTaskList([...tasksCopy]);
-			}
 
-			// callUpdateTaskDetailsAPI(taskDetail);
+			updateTaskList(tasksCopy, select1on1Tab);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
 		}
@@ -1112,24 +991,6 @@ export const LaunchTemplate = (props: any) => {
 	/**
 	 * Task Name Change action end here
 	 */
-	// const updatedSelectedTaskItem = (task: any, keyName: string, keyName2?: string, keyName3?: string) => {
-	// 	const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-	// 	tasksCopy.forEach((taskVal: any) => {
-	// 		if (taskVal.taskId === task.taskId) {
-	// 			if (keyName) {
-	// 				taskVal[keyName] = task[keyName];
-	// 			}
-	// 			if (keyName2) {
-	// 				taskVal[keyName2] = task[keyName2];
-	// 			}
-	// 			if (keyName3) {
-	// 				taskVal[keyName3] = task[keyName3];
-	// 			}
-	// 		}
-	// 	});
-
-	// 	setAllTaskList([...tasksCopy]);
-	// };
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any, type: number) => {
 		try {
 			const requestPayload = {
@@ -1262,32 +1123,6 @@ export const LaunchTemplate = (props: any) => {
 			// showApiMsgs(t('someErrorOccurred'), 'error');
 		}
 	};
-	// const handleCompleteTask = async (e: any, task: any) => {
-	// 	const currentTasks = [...allTaskList];
-	// 	const { checked } = e.target;
-	// 	let updateTask = currentTasks.map((item: any) => {
-	// 		if (item.taskId === task.taskId) {
-	// 			return {
-	// 				...item,
-	// 				isCompleted: checked,
-	// 				isUpdatingMode: true,
-	// 			};
-	// 		} else {
-	// 			return {
-	// 				...item,
-	// 			};
-	// 		}
-	// 	});
-	// 	let postData = { taskId: task.taskId, isCompleted: checked };
-	// 	setLoader(true);
-	// 	setAllTaskList(updateTask);
-	// 	const taskCompleteResponse = await props.taskCompleted(postData);
-	// 	if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
-	// 		// showApiMsgs(t('taskUpdate'), 'success');
-	// 		// setIsCfrUpdated(true);
-	// 		getAllTask();
-	// 	}
-	// };
 	const handleDeleteTaskOnEdit = (e: any, task: any) => {
 		if (task?.taskId && task?.isTaskAddedNew) {
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
@@ -1429,7 +1264,6 @@ export const LaunchTemplate = (props: any) => {
 			copiedTaskId: requestPayload?.copiedTaskId || null,
 			isRecentlyAdded: requestPayload?.isRecentlyAdded || false,
 		};
-		// console.log('handleSaveCallBack ===> newTask ===> ', newTask);
 		if (type === 'direct') {
 			return newTask;
 		} else {
