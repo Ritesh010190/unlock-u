@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Box, ClickAwayListener, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Link, Paper, Popper, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
-import { EditIcon, LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { OnlyLinkToolbar } from '../Common/CkEditor/CkEditorEnums';
 
@@ -45,7 +45,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			<OKRButton
+			{/* <OKRButton
 				className='blue-btn link-icon-btn'
 				icon={<EditIcon />}
 				title={t('Edit link')}
@@ -53,7 +53,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					handleClick(e);
 					handlePopperScroll(e, 'taskLinkTextPopup');
 				}}
-			/>
+			/> */}
 			<OKRButton
 				className='blue-btn link-icon-btn'
 				icon={<LinkIcon />}
@@ -63,7 +63,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					handlePopperScroll(e, 'taskLinkTextPopup');
 				}}
 			/>
-			<Box className={`selected-item selected-kr-linking ${open ? 'active-popup' : ''}`}>
+			{/* <Box className={`selected-item selected-kr-linking ${open ? 'active-popup' : ''}`}>
 				<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={<Box className='tooltip-text'>test</Box>}>
 					<Box
 						className={`kr-linking-name `}
@@ -76,7 +76,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					</Box>
 				</Tooltip>
 				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-			</Box>
+			</Box> */}
 			{open && (
 				<Popper
 					className='task-kr-link-popup task-link-text-popup'
@@ -92,8 +92,49 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					container={document.getElementById('text-linking')}
 				>
 					<Paper>
-						<ClickAwayListener onClickAway={() => {}}>
-							<Box>
+						<ClickAwayListener
+							onClickAway={() => {
+								handleClose();
+							}}
+						>
+							<Box className='task-popper-link'>
+								<Box className='link-textfield'>
+									<TextField
+										className='user-search-field'
+										id='add-link-field'
+										placeholder={t('Add  Link')}
+										fullWidth
+										//onChange={searchUser}
+										//value={searchEmployeeText}
+									/>
+									<OKRButton text={'Add'} className='btn-secondary' />
+								</Box>
+								<Box className='added-link-list'>
+									<Box className='link-row'>
+										<Box className='link-text'>
+											<Link target='_blank' rel='noopener noreferrer' href={'https://qa.unlockokr.com/admin'}>
+												https://qa.unlockokr.com/admin
+											</Link>
+										</Box>
+										<Box className='btn-wrap'>
+											<OKRButton id={'edit-btn'} className={'editIcon'} icon={<EditIcon />} title={t('editLabel')} />
+											<OKRButton id={'delete-btn'} className={'editIcon'} icon={<DeleteIcon />} title={t('delete')} />
+										</Box>
+									</Box>
+									<Box className='link-row'>
+										<Box className='link-text'>
+											<Link target='_blank' rel='noopener noreferrer' href={'https://qa.unlockokr.com/admin'}>
+												https://qa.unlockokr.com/admin
+											</Link>
+										</Box>
+										<Box className='btn-wrap'>
+											<OKRButton id={'edit-btn'} className={'editIcon'} icon={<EditIcon />} title={t('editLabel')} />
+											<OKRButton id={'delete-btn'} className={'editIcon'} icon={<DeleteIcon />} title={t('delete')} />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+							{/* <Box>
 								<Box className={`task-link-text-popper ${!linkData ? 'no-data' : ''}`}>
 									<CkEditor
 										{...props}
@@ -129,7 +170,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 										/>
 									</Box>
 								</Box>
-							</Box>
+							</Box> */}
 						</ClickAwayListener>
 					</Paper>
 				</Popper>

@@ -2363,6 +2363,41 @@ body {
 					}
 				}
 			}
+			.task-popper-link {
+				.link-textfield {
+					@include flex;
+					@include align-items(center);
+				}
+				.MuiInputBase-root {
+					@include border-radius(6px);
+				}
+				.added-link-list {
+					padding-top: 15px;
+					.link-row {
+						@include flex;
+						@include justify-content(space-between);
+						padding: 5px 0;
+
+						.link-text {
+							max-width: 80%;
+							a {
+								color: $color-primary1;
+								word-wrap: break-word;
+								max-width: 100%;
+							}
+						}
+						.btn-wrap {
+							opacity: 0;
+							@include transition-default;
+						}
+						&:hover {
+							.btn-wrap {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }
