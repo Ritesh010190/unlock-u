@@ -64,21 +64,6 @@ export const Settings: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='settings-page-area'>
-			{/* {!settingDropdownSelected?.open && (
-				<Tabs
-					className='okr-tab-button settings-grey-tab'
-					value={tabSelected}
-					onChange={handleTabChange}
-					aria-label='Admin Tabs'
-				>
-					{checkSupportPermissionType(supportModulePerform) ? (
-						<Tab label={t('performReviewLevel')} value={0} {...a11yProps(0)} />
-					) : (
-						<></>
-					)}
-					<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
-				</Tabs>
-			)} */}
 			<Box className='settings-tab-panel-wrap'>
 				{currentSettingTab === 'strategicObj' ? <StrategicObjectiveSetting {...props} /> : <></>}
 				{currentSettingTab === 'align' ? <AlignSetting {...props} /> : <></>}
@@ -95,6 +80,8 @@ export const Settings: React.FC<any> = (props: any) => {
 							setAssessmentTabSelected={setAssessmentTabSelected}
 							assessmentTabSelected={assessmentTabSelected}
 							tabSelected={tabSelected}
+							handleTabChange={handleTabChange}
+							a11yProps={a11yProps}
 						/>
 					) : (
 						<></>
