@@ -918,9 +918,8 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const resetHighlightOneOnOneTask = () => {
-		const updatedTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-		const tasksCopy = updatedTaskList && updatedTaskList?.length ? [...updatedTaskList] : [];
-		tasksCopy.forEach((taskVal: any) => {
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		tasksCopy?.forEach((taskVal: any) => {
 			taskVal.isRecentlyAdded = false;
 		});
 

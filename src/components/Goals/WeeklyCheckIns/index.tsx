@@ -872,6 +872,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 									myRef={myRef}
 									handleSaveCallBack={handleSaveCallBack}
+									checkIfNotLoggedInUser={checkIfNotLoggedInUser}
 								/>
 							) : (
 								<Box className='loading-center'>
