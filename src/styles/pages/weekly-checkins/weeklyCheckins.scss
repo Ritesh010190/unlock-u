@@ -1177,13 +1177,28 @@
 		.userCount {
 			padding-top: 0px;
 		}
+		.user-info {
+			width: 100%;
+			.user-info-details {
+				width: calc(100% - 50px);
+			}
+		}
 		.user-name {
 			@include flex;
 			@include align-items(center);
+			width: 100%;
+			.MuiTypography-h4 {
+				word-break: break-all;
+				max-width: 100%;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				white-space: nowrap;
+			}
 			.owner-tag {
 				@include flex;
 				@include align-items(center);
 				margin-left: 5px;
+				min-width: 102px;
 			}
 		}
 	}

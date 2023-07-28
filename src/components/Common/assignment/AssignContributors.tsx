@@ -225,7 +225,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: childData.krAssignerMessage,
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
-				isActive: childData.isActive || 1,
+				isActive: childData.isActive,
 				isGroupTarget: childData?.isGroupTarget || false,
 				goalId: childData && childData ? childData.goalId : 0,
 			});
@@ -461,7 +461,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					teamcolorCode: orgData.colorCode,
 					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 					isAlreadyAligned: childData.isAlreadyAligned,
-					isActive: childData.isActive || 1,
+					isActive: childData.isActive,
 					goalId: contribObj && contribObj[0] ? contribObj[0].goalId : 0,
 				};
 				if (isExists === true) {
@@ -484,7 +484,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: nodesData[childKey]['colorCode'],
 						isKrOwner: nodesData[childKey]['isKrOwner'],
 						checkEdited: nodesData[childKey]['checkEdited'],
-						isActive: nodesData[childKey]['isActive'] || true,
+						isActive: nodesData[childKey]['isActive'],
 					});
 					teamObj.expanded = true;
 				} else {
