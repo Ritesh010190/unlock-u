@@ -19,6 +19,7 @@ import {
 	RECOGNITION_REPORT,
 	CHECK_IN_REPORT,
 	EXPORT_MY_OKR_REPORT,
+	TENANT_DOWNTIME,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -58,3 +59,4 @@ export const oneOnOneReportAPI = (data) => downloadXLSFile(`${ONE_ON_ONE_REPORT}
 export const recognitionReportAPI = (data) => downloadXLSFile(`${RECOGNITION_REPORT}?${data}`, data);
 export const checkInReportAPI = (data) => downloadXLSFile(`${CHECK_IN_REPORT}?${data}`, data);
 export const exportMyOkrReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_OKR_REPORT}?${data}`, data);
+export const getTenantDowntimeApi = (data) => postRequest(`${TENANT_DOWNTIME}`, data);

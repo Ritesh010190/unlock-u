@@ -22,6 +22,7 @@ interface OKRButtonProps {
 	tooltipPlacement?: any;
 	disableRipple?: boolean;
 	wrapClassName?: string;
+	openTooltip?: boolean;
 }
 
 export const OKRButton: React.FC<OKRButtonProps> = (props) => {
@@ -42,32 +43,12 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 		tooltipPlacement,
 		disableRipple,
 		wrapClassName,
+		openTooltip = false,
 	} = props;
 
-	return (
-		<Tooltip title={title || ''} arrow classes={{ popper: tooltipClassName || '' }} placement={tooltipPlacement}>
-			{buttonType === 'createOkr' || buttonType === 'disableButtonTooltip' ? (
-				<span className={wrapClassName || ''}>
-					<Button
-						className={className || ''}
-						onClick={handleClick}
-						disabled={disabled || false}
-						style={style || {}}
-						onMouseOver={handleOver}
-						onMouseLeave={handleLeave}
-						id={id ? id : ''}
-						disableRipple={disableRipple}
-						aria-label='button'
-					>
-						<span className='icon'>{icon}</span> {text || ''}
-						{percentage && !isNaN(percentage?.teamScore) && (
-							<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
-								{minTwoDigits(percentage.teamScore)}%
-							</span>
-						)}
-					</Button>
-				</span>
-			) : (
+	const getChildren = () => {
+		return buttonType === 'createOkr' || buttonType === 'disableButtonTooltip' ? (
+			<span className={wrapClassName || ''}>
 				<Button
 					className={className || ''}
 					onClick={handleClick}
@@ -86,7 +67,54 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 						</span>
 					)}
 				</Button>
-			)}
+			</span>
+		) : (
+			<Button
+				className={className || ''}
+				onClick={handleClick}
+				disabled={disabled || false}
+				style={style || {}}
+				onMouseOver={handleOver}
+				onMouseLeave={handleLeave}
+				id={id ? id : ''}
+				disableRipple={disableRipple}
+				aria-label='button'
+			>
+				<span className='icon'>{icon}</span> {text || ''}
+				{percentage && !isNaN(percentage?.teamScore) && (
+					<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
+						{minTwoDigits(percentage.teamScore)}%
+					</span>
+				)}
+			</Button>
+		);
+	};
+	return openTooltip ? (
+		<TooltipSection
+			title={title || ''}
+			tooltipClassName={tooltipClassName}
+			tooltipPlacement={tooltipPlacement}
+			getChildren={getChildren}
+		/>
+	) : (
+		<Tooltip title={title || ''} arrow classes={{ popper: tooltipClassName || '' }} placement={tooltipPlacement}>
+			{getChildren()}
+		</Tooltip>
+	);
+};
+
+export const TooltipSection: React.FC<any> = (props: any) => {
+	const { title, tooltipClassName, tooltipPlacement } = props;
+
+	return (
+		<Tooltip
+			title={title || ''}
+			arrow
+			classes={{ popper: tooltipClassName || '' }}
+			placement={tooltipPlacement}
+			open={true}
+		>
+			{props.getChildren()}
 		</Tooltip>
 	);
 };

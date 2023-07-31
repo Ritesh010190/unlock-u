@@ -26,6 +26,7 @@ export const Cfr: React.FC<any> = (props) => {
 		setOpenCFR,
 		setUnsavedCfrProps,
 		unsavedCfrProps,
+		taggedUser,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
@@ -39,9 +40,15 @@ export const Cfr: React.FC<any> = (props) => {
 	const [isTaskEdited, setIsTaskEdited] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [hideBox, setHideBox] = React.useState<boolean>(false);
+	const [userTagged, setUserTaggged] = React.useState<any>({});
+
+	useEffect(() => {
+		setUserTaggged(taggedUser);
+	}, [taggedUser]);
 
 	useEffect(() => {
 		setIsTaskModified(isTaskEdited);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isTaskEdited]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -112,7 +119,7 @@ export const Cfr: React.FC<any> = (props) => {
 
 	const handleCloseModal = async (ev: any, type: number) => {
 		if (type === 1) {
-			await setIsTaskEdited(false);
+			// await setIsTaskEdited(false);
 			triggerClickEvent();
 		} else {
 			setUnsavedCfrProps({ open: false, event: null, source: '' });
@@ -129,6 +136,7 @@ export const Cfr: React.FC<any> = (props) => {
 			setOpenCFR(false);
 		}
 		setUnsavedCfrProps({ open: false, event: null, source: '' });
+		setIsTaskEdited(false);
 	};
 	return (
 		<>
@@ -174,6 +182,8 @@ export const Cfr: React.FC<any> = (props) => {
 								setUnsavedCfrProps={setUnsavedCfrProps}
 								setHideBox={setHideBox}
 								hideBox={hideBox}
+								userTagged={userTagged}
+								setUserTaggged={setUserTaggged}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import { getPriorityClass, getPriorityIcon, getPriorityName } from '../../config/utils';
-import { globalTaskCreateLinkUnSaveCheck } from '../../action/globalTask';
+import { globalTaskCreateLinkUnSaveCheck, globalTaskCreatePopupDetails } from '../../action/globalTask';
 import { useDispatch } from 'react-redux';
 
 export const TaskPriorityPopper: React.FC<any> = (props: any) => {
@@ -28,6 +28,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 		if (isCreateTask || callingFrom === 'OneOnOneTask') {
 			setIsCreateLinkPopupOpen(true);
 			dispatch(globalTaskCreateLinkUnSaveCheck(true));
+			dispatch(globalTaskCreatePopupDetails('priorityPopup'));
 		}
 	};
 	const handleClose = () => {
@@ -36,6 +37,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 		if (isCreateTask || callingFrom === 'OneOnOneTask') {
 			setIsCreateLinkPopupOpen(false);
 			dispatch(globalTaskCreateLinkUnSaveCheck(false));
+			dispatch(globalTaskCreatePopupDetails(null));
 		}
 	};
 	const getPriorityActive = (priority: number) => {

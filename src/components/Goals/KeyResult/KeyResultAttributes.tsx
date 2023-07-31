@@ -346,7 +346,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		return onlyOwner;
 	};
-
 	const handleMetricValidation = (contributorDetails: any) => {
 		if (
 			contributorDetails &&
@@ -378,7 +377,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
-	let onlyOwner: any[] = [];
+		let onlyOwner: any[] = [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
@@ -390,7 +389,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setIsBoolean(null);
 			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
 			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
-				setKeyAttribute({ ...keyAttribute, contributors: [], isMetricChanged: true });
+				setKeyAttribute({ ...keyAttribute, contributors: onlyOwner, isMetricChanged: true });
 			}
 		} else {
 			onlyOwner = fetchOnlyOwner(contributorDetails, data.metricId, data, null);
@@ -398,7 +397,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setOpenMenu(false);
 			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
 				setKeyAttribute({ ...keyAttribute, currencyId: 0, contributors: onlyOwner, isMetricChanged: true });
- 			} else {
+			} else {
 				setKeyAttribute({ ...keyAttribute, currencyId: 0 });
 			}
 		}
@@ -483,16 +482,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		checkNumber(value, 'startValue');
 		setIsUpdated && setIsUpdated(true);
 		setIsStartValueUpdated(true);
-		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
-			const updatedContributorDetails = contributorDetails.map((item: any) => ({
-				...item,
-				startValue: value,
-			}));
-			setContributorDetails(updatedContributorDetails);
-			updateKeyAttrDetail('contributors', updatedContributorDetails);
-		} else {
-			updateOwnerData('startValue', value);
-		}
+		updateOwnerData('startValue', value);
 	};
 
 	const handelTargetValueChange = (event: any) => {
@@ -795,12 +785,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const updateOwnerData = (key: string, value: any) => {
-		if (
-			contributorDetails.length > 0 &&
-			contributorDetails[0].isKrOwner === true
-		) {
+		if (contributorDetails.length > 0 && contributorDetails[0].isKrOwner === true) {
 			let ownerContrib = Object.assign({}, contributorDetails[0]);
 			ownerContrib[key] = value;
+			switch (key) {
+				case 'startValue':
+					ownerContrib['ownStartValue'] = value;
+					break;
+				case 'targetValue':
+					ownerContrib['ownTargetValue'] = value;
+					break;
+				default:
+					break;
+			}
 			contributorDetails[0] = ownerContrib;
 			updateKeyAttrDetail('contributors', contributorDetails);
 		}
@@ -986,7 +983,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									showBottomText={true}
 								/>
 							</Box>
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<KrConfidence
 									{...props}
 									confidenceLabel={true}
@@ -1003,7 +1000,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										!props.isFutureCycle
 									}
 								/>
-							</Box>
+							</Box> */}
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 								<FormLabel id='metric-label' className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}

@@ -18,9 +18,11 @@
 			}
 		}
 		.check-ins-head-left {
-			//@include flex;
-			display: block;
+			@include flex;
 			@include align-items(baseline);
+			.MuiTypography-h2 {
+				margin-right: 20px;
+			}
 		}
 		.check-ins-head-right {
 			@include flex;
@@ -74,7 +76,7 @@
 			}
 			.user-info {
 				margin-right: 60px;
-				max-width: 310px;
+				max-width: 205px;
 				@include align-items(center);
 			}
 		}
@@ -331,14 +333,18 @@
 			align-items: unset;
 			background: $color-bg-form;
 			@include border-radius(6px);
-
+			.editor-active {
+				.ck.ck-editor__main > .ck-content {
+					@include border-radius(0px 0px 0px 6px !important);
+				}
+			}
 			.accomplish-ques-title {
 				@include flex;
 				@include justify-content(space-between);
 				margin-bottom: 11px;
 				.acc-task-import-btn {
 					padding: 0;
-					max-width: 140px;
+					max-width: 240px;
 					font-size: $font-size-h6;
 					font-weight: $font-weight-bold;
 					line-height: $line-height5;
@@ -408,7 +414,7 @@
 					}
 					&.Mui-focused {
 						textarea {
-							@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+							@include default-shadow;
 						}
 					}
 				}
@@ -715,17 +721,122 @@
 				margin-bottom: 0px;
 				@include border-radius(6px 6px 0 0);
 			}
+			.checkins-task-area {
+				.create-task-block {
+					padding: 0px;
+					background: none;
+					border: 0px;
+					border-radius: 0px;
+					.textfield-wrap {
+						.MuiInputBase-root {
+							background: transparent;
+						}
+					}
+				}
+				.task-list-area {
+					.task-list-head {
+						margin-bottom: 20px;
+						@include align-items(center);
+						.task-list-head-left {
+							.is-complted-switch {
+								//margin-left: 0;
+							}
+						}
+						.task-list-head-right {
+							.list-filter-btn,
+							.task-sorting-btn {
+								background: $color-bg-filterbtn;
+								&.active {
+									background: $color-white;
+								}
+							}
+							.user-search {
+								.MuiInputBase-root {
+									background: $color-white;
+								}
+							}
+						}
+					}
+					.task-list-panel-area {
+						.task-list-panel-head {
+							padding-left: 0;
+						}
+					}
+				}
+			}
+			/* Planned and Accomplished New design*/
+			// &.planned-accomplished {
+			// 	padding: 0;
+			// 	background: transparent;
+			// 	.accomplish-ques-title {
+			// 		margin: 0;
+			// 		padding: 30px 30px 12px;
+			// 		background: $color-bg-form;
+			// 		@include border-radius(6px 6px 0 0);
+			// 	}
+			// 	.checkins-task-area {
+			// 		.create-task-block {
+			// 			padding: 0px 30px;
+			// 			background: $color-bg-form;
+			// 			border: 0px;
+			// 			border-radius: 0px;
+			// 			.textfield-wrap {
+			// 				.MuiInputBase-root {
+			// 					background: transparent;
+			// 				}
+			// 			}
+			// 		}
+			// 		.task-list-area {
+			// 			.task-list-head {
+			// 				margin: 0;
+			// 				padding: 25px 30px 10px;
+			// 				@include align-items(center);
+			// 				background: $color-bg-form;
+			// 				.task-list-head-left {
+			// 					.is-complted-switch {
+			// 						margin-left: 0;
+			// 					}
+			// 				}
+			// 				.task-list-head-right {
+			// 					.list-filter-btn,
+			// 					.task-sorting-btn {
+			// 						background: $color-bg-filterbtn;
+			// 						&.active {
+			// 							background: $color-white;
+			// 						}
+			// 					}
+			// 					.user-search {
+			// 						.MuiInputBase-root {
+			// 							background: $color-white;
+			// 						}
+			// 					}
+			// 				}
+			// 			}
+			// 			.full-rectangular-card {
+			// 				margin-top: 0;
+			// 				background: $color-bg-form;
+			// 				border: 0px;
+			// 			}
+			// 			.task-list-panel {
+			// 				&:after {
+			// 					background-color: $color-border-tile;
+			// 				}
+			// 			}
+			// 		}
+			// 	}
+			// }
 		}
 	}
 	.ques-ans-list-bottom {
 		@include flex;
 		@include justify-content(space-between);
-		@include align-items(center);
-		padding: 0 30px 30px;
+		//@include align-items(center);
+		padding: 0;
 		background: $color-bg-form;
 		@include border-radius(0 0 6px 6px);
 		.ques-ans-notes {
 			max-width: 450px;
+			padding-top: 11px;
 			.short-des-text {
 				font-size: $font-size-h6;
 				font-weight: $font-weight-regular;
@@ -773,10 +884,12 @@
 }
 .tab-scroller {
 	width: auto;
-	max-width: 697px;
+	max-width: 872px;
 	margin-top: 0;
 	position: relative;
 	@include flex;
+	background: $color-bg-tabscroller;
+	@include border-radius(100px);
 	.accomplished-text {
 		position: absolute;
 		left: 58px;
@@ -792,9 +905,9 @@
 
 	.MuiTabs-root {
 		min-height: 36px;
-		background: $color-bg-tabscroller;
-		padding: 0;
-		@include border-radius(100px);
+		//background: $color-bg-tabscroller;
+		padding: 0 5px 0 0;
+		//	@include border-radius(100px);
 		max-height: 74px;
 	}
 	.MuiTab-root {
@@ -936,25 +1049,6 @@
 			}
 		}
 	}
-	.select-week-btn {
-		padding: 0;
-		position: absolute;
-		right: 15px;
-		top: 30px;
-		svg {
-			width: 14px;
-			height: 14px;
-			path {
-				fill: $color-primary1;
-			}
-		}
-		.MuiTouchRipple-root {
-			display: none;
-		}
-		&:hover {
-			background: transparent;
-		}
-	}
 }
 
 .loading-center {
@@ -978,7 +1072,7 @@
 	width: 80%;
 	max-height: 348px;
 	border: 1.4px solid rgba($color-primary1, 0.5);
-	@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+	@include default-shadow;
 	@include border-radius(6px);
 	background-color: $color-white;
 	max-height: 240px;
@@ -1083,13 +1177,28 @@
 		.userCount {
 			padding-top: 0px;
 		}
+		.user-info {
+			width: 100%;
+			.user-info-details {
+				width: calc(100% - 50px);
+			}
+		}
 		.user-name {
 			@include flex;
 			@include align-items(center);
+			width: 100%;
+			.MuiTypography-h4 {
+				word-break: break-all;
+				max-width: 100%;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				white-space: nowrap;
+			}
 			.owner-tag {
 				@include flex;
 				@include align-items(center);
 				margin-left: 5px;
+				min-width: 102px;
 			}
 		}
 	}
@@ -1149,5 +1258,108 @@
 	margin-bottom: 5px;
 	.MuiTypography-h6 {
 		color: rgba($color-primary2, 0.5) !important;
+	}
+}
+.select-checkin {
+	@include flex;
+	@include align-items(center);
+	margin-right: 15px;
+	.MuiTabs-root {
+		min-height: 53px;
+	}
+	.select-week-btn {
+		.calendar-btn {
+			@include flex;
+			width: 14px;
+			height: 14px;
+			//margin-left: -28px;
+			//margin-top: -10px;
+			.MuiButton-root {
+				padding: 0;
+				height: auto !important;
+				margin: -5px 0 0 0 !important;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				&:hover {
+					background: transparent;
+				}
+			}
+		}
+	}
+
+	.selected-cal-chip {
+		margin: -21px 0 0 0;
+		opacity: 1;
+		position: relative;
+		overflow: initial;
+		padding: 5px 6px;
+		@include border-radius(100px);
+		font-size: $font-size-h6;
+		font-weight: $font-weight-bold;
+		line-height: $line-height5;
+		text-transform: none;
+		color: $color-primary2;
+		border: 1.4px solid $color-primary1;
+		min-width: 145px;
+		min-height: 32px;
+		background: $color-white;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
+		box-shadow: 4px 5px 9px 0px rgba($color-primary1, 0.3);
+		cursor: pointer;
+		&::after {
+			position: absolute;
+			left: 0px;
+			top: 100%;
+			pointer-events: none;
+			width: 100%;
+			text-align: center;
+			font-size: $font-size-h6;
+			line-height: 12px;
+			font-weight: $font-weight-bold;
+			color: rgba($color-primary2, 0.5);
+			//text-transform: uppercase;
+			margin-top: 6px;
+			content: 'Upcoming Week';
+		}
+		.editIcon {
+			width: auto;
+			height: auto;
+			font-size: $font-size-h6;
+			font-weight: $font-weight-bold;
+			line-height: $line-height5;
+			text-transform: none;
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&:hover {
+				background: none;
+			}
+		}
+
+		&:hover {
+			box-shadow: 4px 5px 9px 0px rgba($color-primary1, 0.3);
+		}
+	}
+}
+
+@media screen and (max-width: 1400px) {
+	.weekly-check-ins-wrap {
+		.check-ins-content {
+			.check-ins-content-head {
+				.user-info {
+					margin-right: 15px;
+				}
+			}
+		}
 	}
 }

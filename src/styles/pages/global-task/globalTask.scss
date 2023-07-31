@@ -240,7 +240,7 @@
 			@include border-radius(100px);
 			color: $color-primary2 !important;
 			text-transform: uppercase;
-			margin: 0 0px 0 5px;
+			margin: 0 0 0 5px;
 			padding: 0 5px;
 		}
 	}
@@ -293,6 +293,7 @@
 	@include justify-content(space-between);
 	@include align-items(center);
 	@include border-radius(6px);
+	margin-left: -10px;
 	.task-list-panel-left {
 		min-width: calc(100% - 190px);
 		max-width: calc(100% - 190px);
@@ -302,7 +303,7 @@
 			.task-checkbox {
 				position: absolute;
 				left: 10px;
-				top: 7px;
+				top: 9px;
 				padding: 0;
 			}
 			.task-name {
@@ -360,6 +361,21 @@
 				}
 				.task-assigned-by {
 					position: relative;
+					.delegated-badge-icon {
+						position: absolute;
+						left: 5px;
+						top: 6px;
+						padding: 0px;
+						.MuiBadge-badge {
+							padding: 0;
+							width: 16px;
+							height: 16px;
+							svg {
+								width: 14px;
+								height: 14px;
+							}
+						}
+					}
 					.align-arrow {
 						position: absolute;
 						right: -7px;
@@ -383,6 +399,21 @@
 					}
 				}
 				.task-assigned-to {
+					.delegated-badge-icon {
+						position: absolute;
+						left: 5px;
+						top: 6px;
+						padding: 0px;
+						.MuiBadge-badge {
+							padding: 0;
+							width: 16px;
+							height: 16px;
+							svg {
+								width: 14px;
+								height: 14px;
+							}
+						}
+					}
 					.MuiAvatar-root {
 						width: 30px;
 						height: 30px;
@@ -490,13 +521,36 @@
 		height: 1px;
 		background: $color-hover;
 	}
-	// &:last-child {
-	// 	&:after {
-	// 		display: none;
-	// 	}
-	// }
+	&:last-child {
+		&:after {
+			display: none;
+		}
+	}
 	&.highlight-task {
 		background-color: $color-okr-highlighter !important;
+	}
+	&.task-list-panel-grey-out {
+		opacity: 0.5;
+		.quick-links-btn {
+			.links-col {
+				.btn-link-type1,
+				.link-icon-btn {
+					color: rgba($color-primary2, 0.5) !important;
+					svg {
+						path {
+							fill: rgba($color-primary2, 0.5) !important;
+						}
+					}
+					.alert-due-on {
+						svg {
+							path {
+								fill: $color-white !important;
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }
 .load-more-area {
@@ -562,7 +616,7 @@
 	.MuiPaper-elevation1 {
 		margin-top: 10px;
 		border-radius: 6px;
-		@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+		@include default-shadow;
 		position: relative;
 		&::after,
 		&:before {
@@ -698,6 +752,12 @@
 		.task-list-panel {
 			&:after {
 				background-color: $color-border-tile;
+			}
+		}
+		.task-list-panel-head{
+			padding-left: 0;
+			.task-list-panel-inner{
+				margin-left: -10px;
 			}
 		}
 	}

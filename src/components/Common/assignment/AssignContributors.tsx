@@ -225,7 +225,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: childData.krAssignerMessage,
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
-				isActive: childData.isActive || 1,
+				isActive: childData.isActive,
 				isGroupTarget: childData?.isGroupTarget || false,
 				goalId: childData && childData ? childData.goalId : 0,
 			});
@@ -464,7 +464,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					teamcolorCode: orgData.colorCode,
 					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 					isAlreadyAligned: childData.isAlreadyAligned,
-					isActive: childData.isActive || 1,
+					isActive: childData.isActive,
 					goalId: contribObj && contribObj[0] ? contribObj[0].goalId : 0,
 				};
 				if (isExists === true) {
@@ -487,7 +487,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: nodesData[childKey]['colorCode'],
 						isKrOwner: nodesData[childKey]['isKrOwner'],
 						checkEdited: nodesData[childKey]['checkEdited'],
-						isActive: nodesData[childKey]['isActive'] || true,
+						isActive: nodesData[childKey]['isActive'],
 					});
 					teamObj.expanded = true;
 				} else {
@@ -576,6 +576,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 				dueDate: isParent === true ? contributorDetail.dueDate : selectedTeam.dueDate,
 				startValue: isParent === true ? contributorDetail.startValue : selectedTeam.startValue,
 				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
+				myScore: 0,
+				ownTargetValue:parseInt(isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue) || 0,
+				ownStartValue: parseInt(isParent === true ? contributorDetail.startValue : selectedTeam.startValue) || 0,
+				realScore: 0,
+				actualContribution: 0,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: actionType === 'editKR' ? okr.goalStatusId || 2 : 2,
@@ -641,6 +646,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 				dueDate: selectedTeam.dueDate,
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
+				myScore: 0,
+				ownTargetValue: parseInt(selectedTeam.targetValue) || 0,
+				ownStartValue: parseInt(selectedTeam.startValue) || 0,
+				realScore: 0,
+				actualContribution: 0,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: actionType === 'editKR' ? okr.goalStatusId || 2 : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,

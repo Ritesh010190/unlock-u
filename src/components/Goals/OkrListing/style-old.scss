@@ -152,7 +152,7 @@
 							top: -1px;
 						}
 						.draft-chip {
-							margin-right: 7px;
+							//margin-right: 7px;
 							height: auto;
 							padding: 0px;
 							background: $color-okr-highlighter;
@@ -230,10 +230,10 @@
 				max-width: 100%;
 				min-height: 2em;
 				position: relative;
-				.okr-after-edit {
-					display: inline-block !important;
-					overflow: inherit !important;
-				}
+				// .okr-after-edit {
+				// 	display: inline-block !important;
+				// 	overflow: inherit !important;
+				// }
 				.edit-okr-field {
 					position: relative;
 					@include animation(fade-in 1.1s);
@@ -427,13 +427,6 @@
 							}
 						}
 					}
-					.orphen-kr-content {
-						.my-obj-listing-inner {
-							ul {
-								padding-left: 0px;
-							}
-						}
-					}
 				}
 				.obj-progress {
 					@include flex;
@@ -449,17 +442,17 @@
 				}
 			}
 		}
-		&.no-okr-listing {
-			opacity: 0.3;
-			.my-obj-listing-inner {
-				&:hover {
-					box-shadow: unset;
-				}
-				ul {
-					padding: 0.75em 0;
-				}
-			}
-		}
+		// &.no-okr-listing {
+		// 	opacity: 0.3;
+		// 	.my-obj-listing-inner {
+		// 		&:hover {
+		// 			box-shadow: unset;
+		// 		}
+		// 		ul {
+		// 			padding: 0.75em 0;
+		// 		}
+		// 	}
+		// }
 		&.kr-listing-content {
 			.my-obj-listing-inner {
 				cursor: default;
@@ -509,143 +502,66 @@
 				}
 			}
 		}
-		&.orphen-kr-content {
-			.my-obj-listing-inner {
-				ul {
-					padding-left: 2.5625em;
-				}
-				> svg {
-					position: absolute;
-					top: 50%;
-					left: 0.5em;
-					transform: translateY(-50%);
-					z-index: 1;
-				}
+		.drafted-okr-actions {
+			@include flex;
+			@include justify-content(flex-end);
+			@include align-items(center);
+			padding: 0 2.5625em 0.5em;
+			p {
+				margin-right: 1em;
+				font-size: $font-size-h5;
+				font-style: italic;
+				color: $color-input-field;
+				text-transform: lowercase;
 			}
-			.card-toggle {
-				.btn-blue-chip {
+			svg {
+				width: 1em;
+				height: 1em;
+				margin-right: 0.625em;
+			}
+			button {
+				@include transition-default;
+
+				&.draft-btn {
+					margin-right: 2em;
+				}
+				svg {
+					vertical-align: bottom;
+				}
+				&.draft-btn {
+					svg {
+						path {
+							fill: $color-primary1;
+						}
+					}
+				}
+				&.draft-delete-btn {
+					padding: 0;
+					color: $color-primary2;
+					@include transition-default;
+					opacity: 0.5;
 					svg {
 						path {
 							fill: $color-primary2;
-							stroke: $color-primary2;
 						}
 					}
-				}
-			}
-			.orphen-action-btn {
-				@include flex;
-				@include align-items(center);
-				position: absolute;
-				top: -0.1875em;
-				left: 1em;
-				background: $color-bg-tag;
-				opacity: 0;
-				@include transition(all ease-in-out 0.6s);
-				@include border-radius(1em);
-				.MuiButton-root {
-					margin-right: 0.25em;
-				}
-			}
-			&:hover {
-				.action-message-wrap {
-					.orphen-action-btn {
+					.MuiTouchRipple-root {
+						display: none;
+					}
+					&:hover {
+						background-color: transparent;
 						opacity: 1;
 					}
-					.action-message {
-						opacity: 0;
-						@include transition-default;
-					}
-				}
-				.card-toggle {
-					.okr-field-actions {
-						opacity: 1;
-					}
-				}
-			}
-		}
-		&.obj-listing-content {
-			border: 1.4px solid $color-border-tile;
-			@include border-radius(0.375em);
-			.draft-action-message {
-				@include flex;
-				@include align-items(center);
-				position: absolute;
-				top: 0;
-				left: 0.3125em;
-				opacity: 0;
-				@include transition-default;
-				.MuiTypography-body2 {
-					margin-left: 0.3125em;
-				}
-			}
-			.okr-head {
-				&:hover {
-					.action-message-wrap {
-						.draft-action-message {
-							opacity: 1;
-						}
-						.action-message {
-							opacity: 0;
-							@include transition-default;
-						}
-					}
-				}
-			}
-
-			.drafted-okr-actions {
-				@include flex;
-				@include justify-content(flex-end);
-				@include align-items(center);
-				padding: 0 2.5625em 0.5em;
-				p {
-					margin-right: 1em;
-					font-size: $font-size-h5;
-					font-style: italic;
-					color: $color-input-field;
-					text-transform: lowercase;
-				}
-				svg {
-					width: 1em;
-					height: 1em;
-					margin-right: 0.625em;
-				}
-				button {
-					@include transition-default;
-
-					&.draft-btn {
-						margin-right: 2em;
-					}
-					svg {
-						vertical-align: bottom;
-					}
-					&.draft-btn {
-						svg {
-							path {
-								fill: $color-primary1;
-							}
-						}
-					}
-					&.draft-delete-btn {
-						padding: 0;
-						color: $color-primary2;
-						@include transition-default;
-						opacity: 0.5;
-						svg {
-							path {
-								fill: $color-primary2;
-							}
-						}
-						.MuiTouchRipple-root {
-							display: none;
-						}
+					&.Mui-disabled {
+						pointer-events: unset;
 						&:hover {
-							background-color: transparent;
-							opacity: 1;
+							background: $color-hover;
 						}
 					}
 				}
 			}
 		}
+
 		.card-toggle {
 			@include inline-flex;
 			@include align-items(center);
@@ -754,51 +670,9 @@
 		}
 	}
 }
-.key-result-action {
-	padding-bottom: 0.3125em;
-}
-.add-kr-textfield {
-	width: 100%;
-	margin-bottom: 0.5em;
-	min-height: 5em;
-	padding: 1.125em 1.5em 0em 2.5625em;
-	background: $color-bg-tag;
-	border-radius: 6px;
-	@include transition-default;
-	@include animation(slide-down 1s);
-
-	&:hover {
-		background-color: $color-bg-tag;
-	}
-	.kr-field {
-		.add-kr {
-			width: 77.5%;
-			min-height: 2.75em;
-			.MuiInputBase-root {
-				padding: 0px;
-				border: 0px;
-				textarea {
-					font-weight: $font-weight-bold !important;
-					border: 0px;
-					padding: 0;
-				}
-				&.Mui-focused {
-					box-shadow: none;
-				}
-			}
-		}
-		.delete-btn {
-			min-width: auto;
-			padding: 0;
-			.MuiTouchRipple-root {
-				display: none;
-			}
-			&:hover {
-				background-color: transparent;
-			}
-		}
-	}
-}
+// .key-result-action {
+// 	padding-bottom: 0.3125em;
+// }
 
 // .my-obj-title {
 // 	@include flex;

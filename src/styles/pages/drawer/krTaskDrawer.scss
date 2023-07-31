@@ -8,9 +8,10 @@
 		}
 	}
 	.welcome-content {
-		margin-top: 40px;
+		margin-top: 50px;
 		object {
 			width: 230px;
+			margin-top: 30px;
 		}
 	}
 	.create-task-block {
@@ -26,7 +27,7 @@
 			margin-bottom: 20px;
 			.task-list-head-left {
 				.is-complted-switch {
-					margin-left: 0px;
+					//margin-left: 0px;
 				}
 			}
 			.task-list-head-right {

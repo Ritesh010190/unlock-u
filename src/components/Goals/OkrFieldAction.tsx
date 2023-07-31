@@ -22,6 +22,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		peopleViewActions,
 		handleCfrOpen,
 		isPastCycle,
+		showTooltip,
 	} = props;
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -80,7 +81,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		<>
 			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 				<Box className='okr-field-actions'>
-					{!peopleViewActions && isOnlyEdit === true && !isPastCycle ? (
+					{/* {!peopleViewActions && isOnlyEdit === true && !isPastCycle ? (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 							id={`edit-btn-${id}`}
@@ -101,13 +102,17 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						/>
 					) : isPastCycle ? (
 						<></>
-					) : null}
+					) : null} */}
 					{!peopleViewActions && !isOnlyEdit && !isPastCycle ? (
 						<OKRButton
-							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
+							className={` ${settingBtnclassName ? settingBtnclassName : 'settings-btn'} ${
+								showTooltip ? 'settings-btn-error' : ''
+							}`}
+							tooltipClassName={`${showTooltip ? 'tooltip-layout3 tooltip-error-new' : ''}`}
 							id={`setting-btn-${id}`}
 							icon={<SettingsIcon />}
-							title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
+							//title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
+							title={`${!showTooltip ? t('attributesLabel') : t('okrHoverText')}`}
 							handleClick={(e: any) => {
 								if (!apiCallWip) {
 									props.updateCalloutPanel('');
@@ -119,6 +124,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 									removeLocalStorageItem('showCallouts');
 								}
 							}}
+							openTooltip={showTooltip}
 						/>
 					) : isPastCycle ? (
 						<></>
@@ -141,25 +147,18 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							handleClick={(e: any) => handleOpen(e, 'task')}
 						/>
 					)}
-					<OKRButton
+					{/* <OKRButton
 						className={`note-btn`}
 						id={`note-btn-${id}`}
 						icon={<NotesIcon />}
 						title={
 							<>
 								{t('notesLabel')}
-								{/* t('notesNumberText', { toalNotes: type === 2 ? kr.totalNotes : okr.totalNotes }) */}
+								{t('notesNumberText', { toalNotes: type === 2 ? kr.totalNotes : okr.totalNotes })}
 							</>
 						}
 						handleClick={(e: any) => handleOpen(e, 'notes')}
-					/>
-					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
-						<Box className='spinner'>
-							<Box className='bounce1'></Box>
-							<Box className='bounce2'></Box>
-							<Box className='bounce3'></Box>
-						</Box>
-					)}
+					/> */}
 				</Box>
 			) : (
 				<></>

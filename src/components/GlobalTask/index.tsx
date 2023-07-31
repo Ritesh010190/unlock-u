@@ -20,6 +20,7 @@ import LinearLoader from '../Common/Loader';
 import {
 	completedGlobalTask,
 	deleteGlobalTask,
+	fetchGlobalTaskPending,
 	getAllGlobalTask,
 	getRecentAssignee,
 	globalTaskNotificationRedirection,
@@ -39,8 +40,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
 	const taskRedirected = getLocalStorageItem('taskRedirected') || false;
-	const { globalTaskListResponse, globalTaskListStatus, isRedirectedFromNotification, isCreateLinkPopupEnable } =
-		useSelector((state: any) => state.globalTaskReducer);
+	const {
+		globalTaskListResponse,
+		globalTaskListStatus,
+		isRedirectedFromNotification,
+		isCreateLinkPopupEnable,
+		createLinkPopupDetail,
+	} = useSelector((state: any) => state.globalTaskReducer);
 	const { krList } = useSelector((state: any) => state.okrReducer);
 	const ref = useRef<any>(null);
 	// const ref3 = useRef<any>(null);
@@ -90,6 +96,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [loader, setLoader] = useState(false);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
 	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
 	const [pageIndexVal, setPageIndex] = useState<number>(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
@@ -108,6 +115,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		dispatch(fetchGlobalTaskPending());
 		if (!taskRedirected) {
 			fetchGlobalTask(Enums.ZERO);
 		}
@@ -183,12 +191,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
 		// } else {
+		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!isCreateLinkPopupEnable
+			!id?.contains(event.target)
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -234,6 +243,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -246,7 +256,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
 			const { pagingInfo, entity } = taskListResp || {};
-			const { totalPages, pageIndex } = pagingInfo || {};
+			const { totalPages, pageIndex = 0 } = pagingInfo || {};
+			setTaskPagingInfo(pagingInfo);
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
@@ -255,7 +266,12 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			} else {
 				setTaskGroupByList([]);
 			}
-			const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
+			const updatedTaskListingsData =
+				taskListings && taskListings.length
+					? taskListings?.filter((rec: any) => rec.taskId !== newTask?.taskId)
+					: taskListings;
+			const newTaskList = newTask ? [newTask, ...updatedTaskListingsData] : updatedTaskListingsData || [];
+			// const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
 
 			const updatedTaskListings =
 				newTaskList && newTaskList.length
@@ -305,6 +321,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setShowLoadMore(false);
 			setTaskGroupByList([]);
 			setAllTaskList([]);
+			setTaskPagingInfo({});
 		}
 	};
 
@@ -336,6 +353,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (newValue === Enums.ONE || newValue === Enums.TWO) {
 			window.scrollTo(0, 0);
 			setAllTaskList(null);
+			setTaskPagingInfo({});
 			setLoader(true);
 			setPageIndex(1);
 			let data: any = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false, isCompleted };
@@ -432,7 +450,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({
@@ -447,7 +471,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -456,7 +486,14 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 		setFilterDetails({ ...filterDetails, sortingText, order });
@@ -468,6 +505,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		});
 		if (taskGroupById !== openGroupByTask?.taskGroupById) {
 			setAllTaskList(null);
+			setTaskPagingInfo({});
 			setLoader(true);
 			setPageIndex(1);
 			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
@@ -573,6 +611,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
@@ -695,9 +734,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			callUpdateTaskDetailsAPI(requestPayload);
 		}
 	};
-	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
-		const requestPayload = { ...task, assignedTo: null };
-		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false) => {
+		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
 		updatedSelectedTaskItem(requestPayload, 'assignedTo');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
@@ -817,6 +855,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 								renderTaskListDetails={renderTaskListDetails}
 								getRecentSearchesList={getRecentSearchesList}
+								taskPagingInfo={taskPagingInfo}
+								setTaskPagingInfo={setTaskPagingInfo}
 							/>
 						</div>
 						{allTaskList &&
@@ -848,6 +888,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setTabSelected={setTabSelected}
 								filterDetails={filterDetails}
 								allTaskList={allTaskList}
+								taskPagingInfo={taskPagingInfo}
 								completedTaskCount={completedTaskCount}
 								toDoTaskCount={toDoTaskCount}
 								handleFilterCompletedOnly={handleFilterCompletedOnly}
@@ -874,6 +915,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								taskGroupByList={taskGroupByList}
 								handleCollapseTask={handleCollapseTask}
 								openGroupByTask={openGroupByTask}
+								setOpenGroupByTask={setOpenGroupByTask}
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}
@@ -915,6 +957,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: false }}
 								renderTaskListDetails={renderTaskListDetails}
 								getRecentSearchesList={getRecentSearchesList}
+								taskPagingInfo={taskPagingInfo}
+								setTaskPagingInfo={setTaskPagingInfo}
 							/>
 						</div>
 						{allTaskList &&
@@ -946,6 +990,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setTabSelected={setTabSelected}
 								filterDetails={filterDetails}
 								allTaskList={allTaskList}
+								taskPagingInfo={taskPagingInfo}
 								completedTaskCount={completedTaskCount}
 								toDoTaskCount={toDoTaskCount}
 								handleFilterCompletedOnly={handleFilterCompletedOnly}
@@ -972,6 +1017,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								taskGroupByList={taskGroupByList}
 								handleCollapseTask={handleCollapseTask}
 								openGroupByTask={openGroupByTask}
+								setOpenGroupByTask={setOpenGroupByTask}
 								defaultRecentUserList={defaultRecentUserList}
 								searchTextArray={searchTextArray}
 								setSearchTextArray={setSearchTextArray}

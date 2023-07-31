@@ -14,6 +14,8 @@ import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
 // import { TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
+import { WeeklyTaskDetails } from './WeeklyTaskDetails';
+import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -32,9 +34,25 @@ export const QuesAns: React.FC<any> = (props) => {
 		isDataSaving,
 		fetchCheckInTaskData,
 		getCheckInDatesFromTask,
+		// =================================
+		defaultTaskListRequest,
+		globalTaskRequest,
+		setGlobalTaskRequest,
+		defaultRecentUserList,
+		setDefaultRecentUserList,
+		getAllTask,
+		getRecentSearchesList,
+		krList,
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
+		setIsCreateLinkPopupOpen,
+		myRef,
+		handleSaveCallBack,
+		checkInResult,
+		checkIfNotLoggedInUser,
 	} = props;
 	const { t } = useTranslation();
-	const ref = useRef<any>(null);
+	// const ref = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [isNewTaskEdited, setIsNewTaskEdited] = useState<boolean>(false);
 	const [isTaskEdited, setIsTaskEdited] = useState<boolean>(false);
@@ -72,8 +90,8 @@ export const QuesAns: React.FC<any> = (props) => {
 	};
 	const handleClickOutside = (event: any) => {
 		if (
-			ref.current &&
-			!ref.current?.contains(event.target) &&
+			myRef.current &&
+			!myRef.current?.contains(event.target) &&
 			((isFormEdited && isDataChanged()) || isNewTaskEdited || isTaskEdited) &&
 			checkUnSavePopUpVisible(event)
 		) {
@@ -154,14 +172,36 @@ export const QuesAns: React.FC<any> = (props) => {
 			if (Boolean(importResponse) && importResponse.data.isSuccess) {
 				props.showApiMsgs(t('taskImportedSuccess'), 'success');
 				props.fetchCheckInData();
+				setTimeout(() => {
+					handleSaveCallBack('');
+				}, 1000);
 			} else {
 				props.handleAPImessages(importResponse.data.messageList, 'error');
 			}
 		}
 	};
+	const checkIfHasEmptyData = () => {
+		let hasEmptyData = false;
+		if (checkInData && checkInData.length > 0) {
+			checkInData.map((item: any, index: number) => {
+				if (
+					item.checkInPointsId === 2 &&
+					(item.checkInDetails.trim() === '' ||
+						item.checkInDetails.trim() === '<p></p>' ||
+						item.checkInDetails.trim() === '<p><br></p>' ||
+						item.checkInDetails === item.historyText)
+				) {
+					hasEmptyData = true;
+				}
+			});
+		} else {
+			hasEmptyData = true;
+		}
+		return hasEmptyData;
+	};
 	return (
 		<>
-			<div className='ques-ans-area' ref={ref}>
+			<div className='ques-ans-area' ref={myRef}>
 				<Box className='ques-ans-head'>
 					{/* {showQuestionHeading() ? (
 						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
@@ -282,6 +322,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																		id={`question-${index}`}
 																		editorId={`question-${index}`}
 																		removedPlugins={roleRemovePlugin}
+																		showEmoticons={true}
 																		// handleBlur={(value: string) => {
 																		// 	handleBlur(value, item, index);
 																		// }}
@@ -324,17 +365,18 @@ export const QuesAns: React.FC<any> = (props) => {
 													<Typography className='qa-list-index'>{index + 1}</Typography>
 													<Box className='accomplish-ques-title'>
 														<Typography variant='h4'>{item.checkInPoints}</Typography>
-														{props.checkInResult?.isImportButtonVisible &&
+														{!checkIfNotLoggedInUser() &&
+															checkInResult?.isImportButtonVisible &&
 															selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
 																<OKRButton
 																	className='acc-task-import-btn'
 																	icon={<ImportTaskIcon />}
-																	text='Pull incomplete task'
+																	text={t('pullIncompleteTasks')}
 																	handleClick={handleImportTask}
 																/>
 															)}
 													</Box>
-													<WeeklyTasks
+													{/* <WeeklyTasks
 														linkedKr={linkedKr}
 														openKrList={openKrList}
 														setIsNewTaskEdited={setIsNewTaskEdited}
@@ -344,6 +386,29 @@ export const QuesAns: React.FC<any> = (props) => {
 														fetchCheckInTaskData={fetchCheckInTaskData}
 														getCheckInDatesFromTask={getCheckInDatesFromTask}
 														{...props}
+													/> */}
+													<WeeklyTaskDetails
+														linkedKr={linkedKr}
+														openKrList={openKrList}
+														setIsNewTaskEdited={setIsNewTaskEdited}
+														setIsTaskEdited={setIsTaskEdited}
+														handleKrListClickAway={handleKrListClickAway}
+														getCheckInDates={props.getCheckInDates}
+														fetchCheckInTaskData={fetchCheckInTaskData}
+														getCheckInDatesFromTask={getCheckInDatesFromTask}
+														{...props}
+														defaultTaskListRequest={defaultTaskListRequest}
+														globalTaskRequest={globalTaskRequest}
+														setGlobalTaskRequest={setGlobalTaskRequest}
+														defaultRecentUserList={defaultRecentUserList}
+														setDefaultRecentUserList={setDefaultRecentUserList}
+														getAllTask={getAllTask}
+														getRecentSearchesList={getRecentSearchesList}
+														krList={krList}
+														isLaunchFormEdited={isLaunchFormEdited}
+														setIsLaunchFormEdited={setIsLaunchFormEdited}
+														setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+														handleSaveCallBack={handleSaveCallBack}
 													/>
 												</Box>
 											)}
@@ -354,7 +419,11 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography variant='h4' className='ques-head'>
 												{item.checkInPoints}
 											</Typography>
-											<Box className='ans-box editior-pane'>
+											<Box
+												className={`ans-box editior-pane ${
+													isDataSaving || !checkIfHasEmptyData() ? 'editor-active' : ''
+												}`}
+											>
 												{canCheckInEdit() ? (
 													<>
 														{/* <ClickAwayListener
@@ -377,6 +446,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																id={`question-${index}`}
 																editorId={`question-${index}`}
 																removedPlugins={roleRemovePlugin}
+																showEmoticons={true}
 																// handleBlur={(value: string) => {
 																// 	handleBlur(value, item, index);
 																// }}
@@ -410,6 +480,50 @@ export const QuesAns: React.FC<any> = (props) => {
 														dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
 													></Box>
 												)}
+												{canCheckInEdit() && checkInData && checkInData.length > 0 && (
+													<Box className='ques-ans-list-bottom'>
+														<Box className='ques-ans-notes'>
+															<Typography className='short-des-text'>{t('checkinsNotesText')}</Typography>
+														</Box>
+														{isDataSaving || !checkIfHasEmptyData() ? (
+															<Box className='ques-and-action'>
+																<Box className='textfield-action-btn'>
+																	<OKRButton
+																		className='cancel-btn'
+																		id={'cancel-btn'}
+																		icon={<CancelIcon />}
+																		handleClick={(e: any) => {
+																			setIsFormEdited(false);
+																			// handleCheckInCancel();
+																			handleQuestionChange(item?.historyText || '', item, index);
+																		}}
+																	/>
+																	<OKRButton
+																		className='save-btn'
+																		id={'save-btn'}
+																		icon={<TickIcon />}
+																		disabled={isDataSaving || checkIfHasEmptyData()}
+																		handleClick={(e: any) => {
+																			setIsFormEdited(false);
+																			handleCheckInUpdate();
+																		}}
+																	/>
+																</Box>
+																{/* <OKRButton
+																handleClick={(e) => {
+																	setIsFormEdited(false);
+																	handleCheckInUpdate();
+																}}
+																className='btn-primary'
+																disabled={isDataSaving || checkIfHasEmptyData()}
+																text={t('submit')}
+															/> */}
+															</Box>
+														) : (
+															<></>
+														)}
+													</Box>
+												)}
 											</Box>
 										</Box>
 									)}
@@ -418,31 +532,6 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				)}
 
-				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
-					<Box className='ques-ans-list-bottom'>
-						<Box className='ques-ans-notes'>
-							<Typography
-								className='short-des-text'
-								// dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
-							>
-								{t('checkinsNotesText')}
-							</Typography>
-						</Box>
-						<Box className='ques-and-action'>
-							<OKRButton
-								handleClick={(e) => {
-									setIsFormEdited(false);
-									handleCheckInUpdate();
-								}}
-								className='btn-primary'
-								disabled={isDataSaving}
-								text={t('submit')}
-								// disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
-								// text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
-							/>
-						</Box>
-					</Box>
-				)}
 				{modalProps.open && (
 					<AlertDialog
 						message={t('checkinUnsavedMessage')}

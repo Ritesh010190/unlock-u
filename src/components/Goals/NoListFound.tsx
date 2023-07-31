@@ -4,6 +4,10 @@ import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { OKRButton } from '../Common/OKRButton';
+import { NewFilterIcon } from '../../config/svg/CommonSvgIcon';
+import { DownArrowIcon } from '../../config/svg/ArrowSvg';
 
 export const NoListFound: React.FC<any> = (props) => {
 	const { showSkeleton } = props;
@@ -12,24 +16,81 @@ export const NoListFound: React.FC<any> = (props) => {
 		<Box className='my-obj-listing pad-container'>
 			{showSkeleton ? (
 				<Box className='my-obj-listing-content no-okr-listing'>
+					<Box className='okr-listing-head '>
+						<Box className='okr-listing-head-left'>
+							<Box className='expand-all'>
+								<Typography className='sort-obj-title' variant='h2'>
+									{t('OkrLevel')}
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='okr-listing-head-right'>
+							<OKRButton
+								className={`list-filter-btn`}
+								icon={<NewFilterIcon />}
+								text={
+									<span className='filter-txt'>
+										{t('filterLabel')}
+										{<DownArrowIcon />}
+									</span>
+								}
+								id='dashboard-filter-btn'
+							/>
+
+							<Button className={'add-btn'} color='primary' id='cokr-bn'>
+								<AddIconSvg />
+							</Button>
+						</Box>
+					</Box>
 					<Box className='my-obj-listing-inner'>
 						<Box className='okr-head'>
 							<List component='ul'>
 								<ListItem className='okr-col1 okr-drag-wrap'>
 									<Box className='okr-objective'>
-										<Skeleton width='80%' animation={false}>
+										<Skeleton width='85%' animation={false}>
 											<Typography>.</Typography>
 										</Skeleton>
-										<Skeleton width='70%' animation={false}>
+										<Skeleton width='50%' animation={false}>
 											<Typography>.</Typography>
 										</Skeleton>
-										<Skeleton width='25%' animation={false}>
-											<Button className='btn-blue-chip'></Button>
-										</Skeleton>
+										<Box className='okr-objective-bottom'>
+											<Skeleton width='10%' animation={false}>
+												<Typography>.</Typography>
+											</Skeleton>
+											<Skeleton width='5%' animation={false}>
+												<Typography>.</Typography>
+											</Skeleton>
+											<Skeleton width='10%' animation={false}>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
 									</Box>
 								</ListItem>
 								<ListItem className='okr-col2'>
-									<Box className='contributors'>
+									<Box className='okr-list-progressbar'>
+										<Box className='okr-list-progressbar-inner'>
+											<Box className='okr-list-progress-head'>
+												<Box className='contributor-avatar-section'>
+													<Skeleton variant='circle' animation={false}>
+														<Avatar className='contributor-owner' />
+													</Skeleton>
+												</Box>
+												<Box className='progress-bar-section'>
+													<Box className='progress-slider'>
+														<Skeleton width='100%' animation={false}>
+															<Typography>.</Typography>
+														</Skeleton>
+													</Box>
+													<Box className='progress-time'>
+														<Skeleton variant='circle' animation={false}>
+															<Avatar />
+														</Skeleton>
+													</Box>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+									{/* <Box className='contributors'>
 										<Box className='contributors-avatar-group'>
 											<Skeleton variant='circle' animation={false}>
 												<Avatar className='contributor-owner' />
@@ -49,26 +110,7 @@ export const NoListFound: React.FC<any> = (props) => {
 										<Skeleton variant='circle' width={30} height={30} animation={false}>
 											<Button className='add-btn2'></Button>
 										</Skeleton>
-									</Box>
-								</ListItem>
-								<ListItem className='okr-col3'>
-									<Skeleton width='40%' animation={false}>
-										<Typography>.</Typography>
-									</Skeleton>
-									<Skeleton width='60%' animation={false}>
-										<Typography>.</Typography>
-									</Skeleton>
-								</ListItem>
-								<ListItem className='okr-col4'>
-									<Box className='obj-progress'>
-										<Skeleton width='15%' animation={false}>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton width='90%' animation={false} />
-										<Skeleton width='60%' animation={false}>
-											<Typography>.</Typography>
-										</Skeleton>
-									</Box>
+									</Box> */}
 								</ListItem>
 							</List>
 						</Box>

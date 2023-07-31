@@ -49,7 +49,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('1-on-1 With')}</span>
+								<span className='txt-wrap' dangerouslySetInnerHTML={{ __html: t('oneOnOneWithHtml') }}></span>
 							</span>
 						</Typography>
 					</ListItem>
@@ -61,7 +61,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Title')}</span>
+								<span className='txt-wrap'>{t('titleLabel')}</span>
 							</span>
 						</Typography>
 					</ListItem>
@@ -72,7 +72,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Requested on')}</span> <SortingIcon />
+								<span className='txt-wrap'>{t('requestedOn')}</span> <SortingIcon />
 							</span>
 						</Typography>
 					</ListItem>
@@ -83,7 +83,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Last Modified')}</span> <SortingIcon />
+								<span className='txt-wrap'>{t('lastModifiedLabel')}</span> <SortingIcon />
 							</span>
 						</Typography>
 					</ListItem>
@@ -182,7 +182,7 @@ export const MeetingList = (props: any) => {
 									<Box className='user-actions'>
 										<OKRButton
 											className='btn-link btn-edit-link'
-											text={t('launch')}
+											text={''}
 											icon={<MissionVisionIcon />}
 											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickStartLaunch(e, item)}
@@ -219,7 +219,7 @@ export const MeetingList = (props: any) => {
 									<Box className='user-actions'>
 										<OKRButton
 											className='btn-link btn-edit-link'
-											text={t('editLabel')}
+											text={''}
 											icon={<EditTemplateIcon />}
 											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickEditLaunch(e, item)}

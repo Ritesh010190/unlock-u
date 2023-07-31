@@ -125,7 +125,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>,
 										]}
-									{!isLocked &&
+									{/* {!isLocked &&
 									!currentUser &&
 									((team?.keyCount && team?.keyCount > 0) || (team?.keyResultCount && team?.keyResultCount > 0))
 										? [
@@ -144,7 +144,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('nudgeTeam')} />
 												</MenuItem>,
 										  ]
-										: []}
+										: []} */}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
