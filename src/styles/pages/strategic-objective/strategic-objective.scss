@@ -188,7 +188,7 @@
 				}
 				.so-okr-card-mid {
 					opacity: 0;
-					padding: 0 25px 0 60px;
+					padding: 0 25px;
 					position: relative;
 					@include flex;
 					@include align-items(center);
@@ -216,7 +216,7 @@
 					}
 				}
 				.so-okr-card-bottom {
-					padding: 10px 25px 25px 60px;
+					padding: 10px 25px 25px;
 					.so-okr-tags {
 						@include flex;
 						@include align-items(center);
