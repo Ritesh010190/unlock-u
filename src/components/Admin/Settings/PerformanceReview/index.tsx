@@ -55,6 +55,7 @@ import { ScaleIcon } from '../../../../config/svg/AssessmentSvg';
 import { PerformanceCyclesList } from './PerformanceCyclesList';
 import { AssessmentFormsList } from './AssessmentFormsList';
 import { ManageScale } from './ManageScale';
+import { AddAssessmentForm } from './AddAssessmentForm';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -69,6 +70,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		tabSelected,
 		handleTabChange,
 		a11yProps,
+		handleAddAssessmentFormBtnClick,
+		settingAssessmentFormSelected,
+		setAssessmentFormType,
+		assessmentFormType,
 	} = props;
 
 	const { t } = useTranslation();
@@ -101,6 +106,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		},
 	];
 	const refObject = useRef<any>(null);
+	const refObjectAssessmentForm = useRef<any>(null);
 	// const ref1 = useRef<any>(null);
 	// const ref2 = useRef<any>(null);
 
@@ -127,6 +133,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [editableDetails, setEditableDetails] = useState<any>(null);
 	const [searchValue, setSearchValue] = useState<string>('');
 	const [isPerformanceFormEdited, setIsPerformanceFormEdited] = useState<boolean>(false);
+	const [isAssessmentFormEdited, setIsAssessmentFormEdited] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
@@ -698,6 +705,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		handleAddPerformanceReviewBtnClick({}, false, 'Add');
 		handleClickPerformReview();
 	};
+	const handleBacAssessmentFormButtonClick = () => {
+		setAssessmentFormType('Add');
+		// setEditableDetails(null);
+		// setSelectedTemplateDetails([]);
+		// setSelectedCoreValueTemplateDetails([]);
+		handleAddAssessmentFormBtnClick({}, false, 'Add');
+		// handleClickPerformReview();
+	};
 	const handleDeletePerformanceReviewForm = (
 		performanceFormDataValue: any,
 		editableDetailsValue: any,
@@ -951,6 +966,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleManageScale = (event: any) => {
 		setOpenManageScaleDrawer(true);
 	};
+	console.log(settingDropdownSelected, settingAssessmentFormSelected);
 	return checkSupportPermissionType(supportModulePerform) ? (
 		<>
 			{loader && (
@@ -958,7 +974,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			{!settingDropdownSelected?.open ? (
+			{!settingDropdownSelected?.open && !settingAssessmentFormSelected?.open ? (
 				<Box className='perform-settings'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
@@ -1085,7 +1101,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						</SettingsTabPanel>
 					</Box>
 				</Box>
-			) : (
+			) : settingDropdownSelected?.open ? (
 				<AddPerformanceReview
 					{...props}
 					loader={loader}
@@ -1111,6 +1127,19 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					openUserDrawer={openUserDrawer}
 					setOpenUserDrawer={setOpenUserDrawer}
 				/>
+			) : settingAssessmentFormSelected?.open ? (
+				<AddAssessmentForm
+					{...props}
+					loader={loader}
+					setLoader={setLoader}
+					type={assessmentFormType || 'Add'}
+					isAssessmentFormEdited={isAssessmentFormEdited}
+					setIsAssessmentFormEdited={setIsAssessmentFormEdited}
+					refObjectAssessmentForm={refObjectAssessmentForm}
+					handleBacAssessmentFormButtonClick={handleBacAssessmentFormButtonClick}
+				/>
+			) : (
+				<></>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
 				<MainDrawer

@@ -31,6 +31,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setAssessmentTabSelected,
 		setOpenRecognizeDrawer,
 		handleTabMenuChange,
+		handleAddAssessmentFormBtnClick,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -213,7 +214,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('addPerformReview')} />
 										</ListItem>
-										<ListItem
+										{/* <ListItem
 											id='add-review-tab'
 											onClick={(e: any) => {
 												handleClose(e);
@@ -225,6 +226,18 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ReviewTempIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('addReviewTemplate')} />
+										</ListItem> */}
+										<ListItem
+											id='add-review-tab'
+											onClick={(e: any) => {
+												handleClose(e);
+												handleAddAssessmentFormBtnClick(e, true, '');
+											}}
+										>
+											<ListItemAvatar>
+												<ReviewTempIcon />
+											</ListItemAvatar>
+											<ListItemText primary={'Assessment Form'} />
 										</ListItem>
 									</>
 								}
