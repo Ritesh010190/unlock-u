@@ -53,7 +53,8 @@ import { setLocalStorageItem } from '../../../../services/StorageService';
 import { SettingsTabPanel } from '..';
 import { ScaleIcon } from '../../../../config/svg/AssessmentSvg';
 import { PerformanceCyclesList } from './PerformanceCyclesList';
-import { AssessmentFormList, AssessmentFormsList } from './AssessmentFormsList';
+import { AssessmentFormsList } from './AssessmentFormsList';
+import { ManageScale } from './ManageScale';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -129,6 +130,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
+	const [openManageScaleDrawer, setOpenManageScaleDrawer] = useState<any>(false);
+	const [manageScaleTabSelected, setManageScaleTabSelected] = useState<any>(0);
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
@@ -945,7 +948,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalPerformanceProps({ open: false, message: '', details: '' });
 		}
 	};
-
+	const handleManageScale = (event: any) => {
+		setOpenManageScaleDrawer(true);
+	};
 	return checkSupportPermissionType(supportModulePerform) ? (
 		<>
 			{loader && (
@@ -979,7 +984,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									) : (
 										<></>
 									)} */}
-									<OKRButton className='btn-link' text={t('manageScale')} icon={<ScaleIcon />} />
+									<OKRButton
+										className='btn-link'
+										text={t('manageScale')}
+										icon={<ScaleIcon />}
+										handleClick={handleManageScale}
+									/>
 								</Box>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
@@ -1174,7 +1184,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
 				/>
 			)}
-
+			{openManageScaleDrawer && (
+				<ManageScale
+					{...props}
+					setOpenManageScaleDrawer={setOpenManageScaleDrawer}
+					openManageScaleDrawer={openManageScaleDrawer}
+					setManageScaleTabSelected={setManageScaleTabSelected}
+					manageScaleTabSelected={manageScaleTabSelected}
+				/>
+			)}
 			{assessmentPreview && assessmentPreview?.open ? (
 				<AssessmentPreviewDialog
 					assessmentPreview={assessmentPreview}

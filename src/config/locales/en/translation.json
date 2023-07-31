@@ -1632,5 +1632,19 @@
 	"totalSections":"Total Sections",
 	"totalQuestions":"Total Questions",
 	"assessmentFormNameLevel": "Assessment Form Name",
-	"lastUpdatedLevel":"Last Updated"
+	"lastUpdatedLevel":"Last Updated",
+	"customScale":"Custom Scale",
+	"scaleNamePlaceholder":"Enter scale name",
+	"scaleName":"Scale Name",
+	"selectQuestionType":"-- Select question type --",
+	"starRating":"Star Rating",
+	"multipleChoice":"Multiple Choice",
+	"slider":"Slider",
+	"scaleType":"Scale Type",
+	"points":"Points",
+	"pointsTooltip":"Points will be considered during the score calculation",
+	"ratingPlaceholder":"Enter star rating scale",
+	"charactersRemaining":"Characters remaining",
+	"customScaleNote":"Note: The custom scale is applicable to all the assessment forms. You can add upto 10 options.",
+	"addOption":"Add Option"
 }
