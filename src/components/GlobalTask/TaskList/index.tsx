@@ -77,6 +77,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		callForOther = false,
 		searchedInEmpId = '',
 		checkInUserEmpId = 0,
+		taskPagingInfo = {},
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -444,6 +445,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					{filterDetails && filterDetails?.taskGroupByType === Enums.ZERO ? (
 						<TaskListDetails
 							allTaskList={allTaskList}
+							taskPagingInfo={taskPagingInfo}
 							showLoadMore={showLoadMore}
 							pageIndexVal={pageIndexVal}
 							fetchGlobalTask={fetchGlobalTask}
