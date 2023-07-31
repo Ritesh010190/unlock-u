@@ -82,7 +82,6 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 			setGroupedMyGoalKRList(null);
 		}
 	}, [myGoalKRList]);
-
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
@@ -131,6 +130,12 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 			<></>
 		);
 	};
+	const getListInformation = () => {
+		const okrList = groupedMyGoalList && Object.keys(groupedMyGoalList)?.length ? Object.keys(groupedMyGoalList) : null;
+		const krList =
+			groupedMyGoalKRList && Object.keys(groupedMyGoalKRList)?.length ? Object.keys(groupedMyGoalKRList) : null;
+		return okrList ? okrList : krList ? krList : null;
+	};
 
 	return (
 		<Box className='so-objective-list'>
@@ -172,7 +177,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 					<></>
 				)}
 				<Box className='drawer-input-field'>
-					{myGoalList && myGoalList.length ? (
+					{(myGoalList && myGoalList.length) || (myGoalKRList && myGoalKRList.length) ? (
 						<Box className='department-content'>
 							{/* {isLinkingTab ? (
 								<Box className='department-title'>
@@ -183,16 +188,29 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 							) : (
 								<></>
 							)} */}
-							{groupedMyGoalList && Object.keys(groupedMyGoalList)?.length ? (
-								Object.keys(groupedMyGoalList).map((rec: any) => {
-									const items = rec ? groupedMyGoalList[rec] : null;
+							{getListInformation() && getListInformation()?.length ? (
+								getListInformation()?.map((rec: any) => {
+									const items =
+										myGoalList && myGoalList?.length
+											? rec && groupedMyGoalList[rec]
+												? groupedMyGoalList[rec]
+												: null
+											: null;
+									const krItems =
+										isLinkingTab && myGoalKRList && myGoalKRList?.length
+											? rec && groupedMyGoalKRList[rec]
+												? groupedMyGoalKRList[rec]
+												: null
+											: null;
 									return (
 										<>
 											{isLinkingTab ? (
 												<Box className='linked-okr-grouped-by'>
 													<Typography variant='h4'>{rec || ''}</Typography>
 													<Typography variant='h6'>
-														Objective ({items?.length}) And Key Result ({items?.length})
+														{items ? `Objective (${items?.length})` : ''}
+														{items && items?.length && krItems && krItems?.length ? ' And' : ''}
+														{krItems && krItems?.length ? ` Key Result (${krItems?.length})` : ''}
 													</Typography>
 												</Box>
 											) : (
@@ -459,6 +477,137 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
+											{isLinkingTab && myGoalKRList && myGoalKRList.length ? (
+												<Box className='department-content so-link-kr-group'>
+													<Box className={`import-okr-list import-myokr-list`}>
+														{krItems && krItems?.length ? (
+															krItems.map((kr: any) => (
+																<Box className='import-kr-list '>
+																	<Box className='import-kr-content'>
+																		<Box className='import-kr-row import-kr-row-linked'>
+																			<Box className='import-kr-col'>
+																				<Box className='kr-title-section'>
+																					<Typography>{kr?.keyDescription || ''}</Typography>
+																					<Box className='import-kr-actions'>
+																						<OKRButton
+																							title={t('weightHover')}
+																							className='btn-oval-shape'
+																							text={`${kr.krWeight}x`}
+																							buttonType={'disableButtonTooltip'}
+																							wrapClassName='btn-weight'
+																							disabled={true}
+																						/>
+																						<Box className='teams-info-chip'>
+																							{kr.teamName && kr.teamName.length > 0 ? (
+																								<Tooltip title={kr.teamName} arrow>
+																									<Chip
+																										className='team-avatar-smaller'
+																										style={{
+																											backgroundColor: getRandomBackgroundColor(
+																												kr?.backGroundColorCode
+																											),
+																											color: getRandomColor(kr?.colorCode),
+																										}}
+																										label={getUserName({
+																											firstName: '',
+																											lastName: '',
+																											fullName: kr.teamName || '',
+																										})}
+																									/>
+																								</Tooltip>
+																							) : (
+																								<></>
+																							)}
+																							{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
+																								<Tooltip title={kr.parentTeamDetail.teamName} arrow>
+																									<Chip
+																										className='team-avatar-smaller'
+																										style={{
+																											backgroundColor: getRandomBackgroundColor(
+																												kr.parentTeamDetail.backGroundColorCode
+																											),
+																											color: getRandomColor(kr.parentTeamDetail.colorCode),
+																										}}
+																										icon={parentTeamIcon(kr.parentTeamDetail.colorCode)}
+																										label={getUserName({
+																											firstName: '',
+																											lastName: '',
+																											fullName: kr.parentTeamDetail.teamName || '',
+																										})}
+																									/>
+																								</Tooltip>
+																							) : (
+																								<></>
+																							)}
+																						</Box>
+																						{isLinkingTab ? (
+																							<Typography variant='h6' className='cycle-info'>
+																								{`${getMonthDate(kr.dueDate)} (${getCycleInfo(kr)})`}
+																							</Typography>
+																						) : (
+																							<></>
+																						)}
+																					</Box>
+																				</Box>
+																				{isLinkingTab ? userInfo(kr) : <></>}
+																			</Box>
+																			<Box className='import-kr-progress-col'>
+																				<Box className='import-progress import-kr-progress'>
+																					<OkrProgressBar
+																						{...props}
+																						parentOkr={[]}
+																						okr={kr}
+																						type={'kr'}
+																						t={t}
+																						updateProgress={() => {}}
+																						showEditLoader={false}
+																						currentUser={{}}
+																						okrMasterData={okrMasterData}
+																						teamsOkr={false}
+																						showArchiveList={false}
+																						isScoreLocked={true}
+																						enqueueSnackbar={() => {}}
+																						hideProgressText={true}
+																					/>
+																				</Box>
+																				<Box className='link-toggle'>
+																					<Tooltip
+																						arrow
+																						title={
+																							!soPermissionDetails?.isCreatorRights
+																								? ''
+																								: Boolean(kr?.isSelected)
+																								? t('switchToUnLink')
+																								: t('switchToLink')
+																						}
+																					>
+																						<FormControlLabel
+																							control={
+																								<Switch
+																									disabled={!soPermissionDetails?.isCreatorRights}
+																									checked={Boolean(kr?.isSelected)}
+																									onChange={(event: any) =>
+																										handleObjectiveKRLinkingChange(event, 'KR', kr?.okrDetails, kr)
+																									}
+																								/>
+																							}
+																							label={''}
+																						/>
+																					</Tooltip>
+																				</Box>
+																			</Box>
+																		</Box>
+																	</Box>
+																</Box>
+															))
+														) : (
+															<></>
+														)}
+													</Box>
+												</Box>
+											) : (
+												<></>
+											)}
 										</>
 									);
 								})
@@ -602,16 +751,16 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 									</Box>
 								</Box> */}
 
-								{groupedMyGoalKRList && Object.keys(groupedMyGoalKRList)?.length ? (
+								{/* {groupedMyGoalKRList && Object.keys(groupedMyGoalKRList)?.length ? (
 									Object.keys(groupedMyGoalKRList).map((rec: any) => {
-										const items = rec ? groupedMyGoalKRList[rec] : null;
+										const krItems = rec ? groupedMyGoalKRList[rec] : null;
 										return (
 											<>
 												<Box>
-													{rec || ''} Key Result {items?.length}
+													{rec || ''} Key Result {krItems?.length}
 												</Box>
-												{items && items?.length ? (
-													items.map((kr: any) => (
+												{krItems && krItems?.length ? (
+													krItems.map((kr: any) => (
 														<Box className='import-kr-list '>
 															<Box className='import-kr-content'>
 																<Box className='import-kr-row import-kr-row-linked'>
@@ -736,7 +885,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 									})
 								) : (
 									<></>
-								)}
+								)} */}
 								{/* {myGoalKRList.map((kr: any) => ())} */}
 							</Box>
 						</Box>
