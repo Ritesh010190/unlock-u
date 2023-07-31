@@ -1624,8 +1624,8 @@ export const StarTypeIcon = () => (
 );
 export const RadioTypeIcon = () => (
 	<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30' fill='none'>
-		<rect x='0.7' y='0.7' width='28.6' height='28.6' rx='14.3' fill='white' stroke='#0664B1' stroke-width='1.4' />
-		<rect x='6.90527' y='6.90527' width='16.1895' height='16.1895' rx='8.09473' fill='#0664B1' />
+		<rect x='0.7' y='0.7' width='28.6' height='28.6' rx='14.3' fill='white' stroke='#292929' stroke-width='1.4' />
+		<rect x='6.90527' y='6.90527' width='16.1895' height='16.1895' rx='8.09473' fill='#292929' />
 	</svg>
 );
 export const SliderIcon = () => (

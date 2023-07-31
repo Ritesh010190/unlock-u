@@ -686,6 +686,7 @@
 .point-tooltip {
 	margin-top: 32px;
 	padding: 15px 5px 15px 20px;
+	@include box-shadow(0 0px 30px rgba($color-primary2, 0.2));
 	&::before {
 		right: 37px;
 		left: auto;

@@ -13,6 +13,7 @@ export const ManageScale: React.FC<any> = (props: any) => {
 	return (
 		<MainDrawer
 			open={openManageScaleDrawer}
+			drawerClassName={`main-drawer-panel ${manageScaleTabSelected === 0 ? 'main-drawer-no-footer' : ''}`}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			headerTitle={t('Manage Scale')}
 			//loader={ratingFormLoader}
@@ -28,7 +29,8 @@ export const ManageScale: React.FC<any> = (props: any) => {
 			saveButtonText={t('saveBtn')}
 			rightCloseBtn={false}
 			isSaveDraft={false}
-			isSaveButtonVisible={false}
+			isFooterVisible={manageScaleTabSelected === 0 ? false : true}
+			isSaveButtonVisible={true}
 			//isSaveButtonDisabled={loader}
 			//isDraftButtonDisabled={loader}
 			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
