@@ -189,8 +189,11 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 									return (
 										<>
 											{isLinkingTab ? (
-												<Box>
-													{rec || ''} Objective {items?.length}
+												<Box className='linked-okr-grouped-by'>
+													<Typography variant='h4'>{rec || ''}</Typography>
+													<Typography variant='h6'>
+														Objective ({items?.length}) And Key Result ({items?.length})
+													</Typography>
 												</Box>
 											) : (
 												<></>
