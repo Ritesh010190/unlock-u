@@ -12,11 +12,11 @@
 				}
 			}
 		}
-		.okr-tab-button{
-			min-height: auto!important;
-			.MuiTab-root{
+		.okr-tab-button {
+			min-height: auto !important;
+			.MuiTab-root {
 				background: $color-white;
-				&.Mui-selected{
+				&.Mui-selected {
 					background: $color-secondary2;
 				}
 			}
@@ -32,6 +32,7 @@
 		}
 	}
 }
+/** Performance cycle and Assessment form css **/
 .assessment-list-content,
 .performance-listing-content {
 	min-height: 80px;
@@ -146,7 +147,8 @@
 		@include default-shadow;
 		z-index: 1;
 		li {
-			&.perform-col1 {
+			&.perform-col1,
+			&.assessment-col1 {
 				.perform-review-actions {
 					button {
 						opacity: 1;
@@ -184,7 +186,7 @@
 		}
 	}
 }
-.assessment-forms-listing{
+.assessment-forms-listing {
 	.okr-list-panel-head,
 	.assessment-list-content {
 		ul {
@@ -211,7 +213,148 @@
 		}
 	}
 }
-
+/** manage scale drawer listing css **/
+.manage-scale-form {
+	.manage-scale-listing {
+		padding: 30px 50px;
+		background: $color-bg-form;
+		.okr-list-panel-head,
+		.manage-scale-list-content {
+			ul {
+				li {
+					padding: 0 10px;
+					&.manage-scale-col1 {
+						width: 37%;
+					}
+					&.manage-scale-col2,
+					&.manage-scale-col3,
+					&.manage-scale-col4 {
+						width: 21%;
+					}
+				}
+			}
+		}
+		.okr-list-panel-head {
+			ul {
+				li {
+					&:before {
+						bottom: auto;
+						top: 11px;
+					}
+				}
+			}
+		}
+		.manage-scale-list-content {
+			padding: 20px 0;
+			cursor: pointer;
+			@include transition(0.3s);
+			border-bottom: 1.4px solid $color-border-tile;
+			ul {
+				@include flex;
+				@include align-items(center);
+				padding: 0;
+				li {
+					flex: auto;
+					&.manage-scale-col1 {
+						padding: 0 10px;
+					}
+					&.manage-scale-col2 {
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 7px;
+							rect {
+								stroke: $color-primary2;
+							}
+						}
+					}
+					&.manage-scale-col3,
+					&.manage-scale-col4 {
+						.MuiTypography-body2 {
+							color: $color-secondary1;
+							font-weight: $font-weight-regular;
+							line-height: $line-height2;
+							min-height: 22px;
+						}
+					}
+					&.manage-scale-col3 {
+						.MuiChip-root {
+							padding: 0 7px;
+							color: $color-primary2;
+							line-height: 1;
+							border: 1px solid $color-bg-tag;
+							&.draft-chip {
+								color: $color-tags;
+								border: 1px solid $color-tags;
+								background-color: $color-okr-highlighter;
+							}
+						}
+					}
+					&.manage-scale-col4 {
+						@include flex;
+						@include justify-content(space-between);
+						.status-switch {
+							.MuiFormControlLabel-root {
+								margin-left: 0;
+								.MuiSwitch-root {
+									.MuiSwitch-switchBase {
+										padding: 3px;
+										.MuiSwitch-thumb {
+											width: 8px;
+											height: 8px;
+										}
+										&.Mui-checked + .MuiSwitch-track {
+											background: $color-completed;
+										}
+									}
+									.MuiSwitch-track {
+										background: rgba($color-primary2, 0.5);
+									}
+								}
+							}
+						}
+						.assessment-actions {
+							@include flex;
+							@include align-items(center);
+							button {
+								padding: 0;
+								min-width: auto;
+								width: 24px;
+								height: 24px;
+								@include border-radius(100%);
+								margin-left: 5px;
+								@include transition(0.25s);
+								color: $color-primary1;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+							&.visible {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				background: rgba($color-hover, 0.5);
+				li {
+					&.manage-scale-col4 {
+						.assessment-actions {
+							button {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
 /**assessment manage form**/
 // .assessment-manage-form {
 // 	padding: 0 3.75em 1.875em;
@@ -517,5 +660,195 @@
 		background: $color-white;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
+	}
+}
+/**custom scale css start here**/
+.custom-scale-form {
+	.custom-scale-top {
+		.drawer-input-field {
+			&:first-child {
+				padding-bottom: 15px !important;
+			}
+		}
+		.okr-team-dropdown {
+			min-width: 297px;
+			max-width: 297px;
+			.dropdown-button {
+				width: 297px;
+			}
+			.MuiList-root {
+				.MuiListItem-root {
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-right: 10px;
+					}
+				}
+			}
+		}
+	}
+	.scale-name-field {
+		padding-bottom: 15px;
+		.drawer-input-field {
+			@include flex;
+			@include justify-content(flex-start);
+			@include align-items(center);
+			.field-col2 {
+				max-width: 297px;
+			}
+			.role-status-field {
+				padding-top: 30px;
+				margin-left: 30px;
+				.MuiGrid-container {
+					@include align-items(center);
+					.MuiGrid-item {
+						&:last-child {
+							padding-left: 5px;
+						}
+					}
+				}
+			}
+		}
+	}
+	.drawer-blue-bg-full {
+		margin-bottom: 10px !important;
+	}
+	.note-text {
+		padding: 0px 3.75em 32px !important;
+		.MuiTypography-h6 {
+			font-weight: normal;
+			max-width: 320px;
+		}
+	}
+}
+.rating-type-listing {
+	padding: 30px 0;
+	.rating-type-head {
+		.col-2 {
+			.MuiTypography-root {
+				margin-bottom: 3px;
+			}
+		}
+		.weightage-head {
+			@include flex;
+			.MuiTypography-root {
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+				}
+			}
+			.filter-info-box {
+				margin-left: 10px;
+				.info-icon {
+					padding: 3px 0;
+					background: none;
+					margin-top: -2px;
+					margin-left: 0px;
+					svg {
+						width: 16px;
+						height: 16px;
+						path {
+							fill: $color-primary1;
+						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+			}
+		}
+	}
+	.rating-row {
+		@include flex;
+		@include justify-content(space-between);
+		margin-bottom: 20px;
+		&:last-child {
+			margin-bottom: 0px;
+		}
+		.MuiFormLabel-root {
+			padding: 0px;
+		}
+		.MuiInputBase-root {
+			background: $color-white;
+		}
+		.col-1 {
+			width: calc(100% - 184px);
+		}
+		.col-2 {
+			width: 154px;
+		}
+		.question-text {
+			@include flex;
+			@include align-items(flex-start);
+			position: relative;
+			.question-label {
+				position: relative;
+				min-height: 39px;
+				@include flex;
+				@include align-items(center);
+				> svg {
+					position: absolute;
+					left: -22px;
+					top: 50%;
+					width: 14px;
+					height: 14px;
+					margin-top: -7px;
+				}
+				.MuiTypography-root {
+					width: 90px;
+					@include flex;
+					@include align-items(center);
+				}
+			}
+			.textbox-wrap {
+				width: calc(100% - 90px);
+				position: relative;
+				.MuiFormControl-root {
+					width: 100%;
+				}
+			}
+		}
+		.weightage-wrap {
+			@include flex;
+			@include align-items(center);
+			.MuiButton-root {
+				margin-left: 15px !important;
+				min-width: 24px;
+				min-height: 24px;
+			}
+		}
+		&.rating-row-option {
+			.MuiTypography-h5 {
+				opacity: 0.5;
+			}
+		}
+	}
+}
+/** point header tooltip css start here*/
+.point-tooltip {
+	margin-top: 32px;
+	padding: 15px 5px 15px 20px;
+	@include box-shadow(0 0px 30px rgba($color-primary2, 0.2));
+	&::before {
+		right: 37px;
+		left: auto;
+	}
+	&[x-placement~='top-start'] {
+		margin-top: 0px;
+		margin-bottom: 10px;
+		&::before {
+			bottom: -10px;
+			top: auto;
+			@include transform(rotate(180deg));
+		}
+	}
+	.textarea-expand {
+		min-width: 310px;
+		width: 310px;
+		height: 95px;
+		padding-right: 15px;
+		resize: none;
+		@include custom-scrollbar-small-width;
 	}
 }
