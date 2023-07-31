@@ -230,6 +230,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				goalId: childData && childData ? childData.goalId : 0,
 			});
 		});
+		
+		setSelectedUsersData(contributorDetails);
 		setSelectedValues(selVal);
 		setTreeNodesData(contributorsList);
 		setCompleteOrgData(contributorsList);
@@ -302,6 +304,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		} else if (contributorDetails && contributorDetails.length > 0) {
 			contributor = contributorDetails;
 		}
+		setSelectedUsersData(contributor);
 		if (contributor.length === 0) {
 			if (keyAttribute.teamId) {
 				selValParent.push(keyAttribute.teamId);
