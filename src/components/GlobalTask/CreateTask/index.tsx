@@ -35,6 +35,8 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		getRecentSearchesList,
 		handleSaveCallBack,
 		resetHighlightOneOnOneTask = null,
+		taskPagingInfo,
+		setTaskPagingInfo,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -191,6 +193,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 									setAllTaskList([updatedRecord, ...allTaskList]);
 								} else {
 									setAllTaskList([updatedRecord]);
+								}
+								if (!isEdit) {
+									setTaskPagingInfo({ ...taskPagingInfo, totalRecords: taskPagingInfo.totalRecords + 1 });
 								}
 							}
 						}
