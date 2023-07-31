@@ -151,7 +151,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 								  })
 								: [];
 
-						data.isSelected = checked ? validateAllKRCheck(data) : false;
+						data.isSelected = false; // checked ? validateAllKRCheck(data) : false;
 					}
 
 					return { ...data };
