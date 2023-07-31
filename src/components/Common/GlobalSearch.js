@@ -235,14 +235,13 @@ const GlobalSearch = (props) => {
 
 	const _handleOnChange = (selected) => {
 		props.updatePage(1);
-
 		if (
 			props.module === 'feedback' ||
 			props.module === 'myGoal' ||
 			props.module === 'profile' ||
 			props.module === 'peopleSearch'
 		) {
-			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
+			if (isOwnerSearch || !selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
 				setSearchClass(false);
 			}
