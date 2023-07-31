@@ -26,6 +26,7 @@ import {
 	performanceCycleLinkedForm,
 	publishPerformanceCycle,
 	ratingFormCreate,
+	ratingFormList,
 	ratingFormUpdate,
 	updateCompetencyRatingSettingTabValue,
 	updatePerformanceCycle,
@@ -108,6 +109,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const refObjectAssessmentForm = useRef<any>(null);
 	// const ref1 = useRef<any>(null);
 	// const ref2 = useRef<any>(null);
+
+	const [totalAssessmentListUser, setTotalAssessmentListUser] = useState(0);
+	const [assessmentListPageIndex, setAssessmentListPageIndex] = useState<any>(0);
+	const [assessmentListPageSize, setAssessmentListPageSize] = useState<any>(Enums.TEN);
+	const [reviewFormList, setReviewFormList] = useState<any>(null);
+	const [searchAssessmentListValue, setSearchAssessmentListValue] = useState<string>('');
+	const [searchAssessmentListTextArray, setSearchAssessmentListTextArray] = useState<string>('');
+	const [sortAssessmentListOrder, setSortAssessmentListOrder] = useState<string>('asc');
+	const [sortingAssessmentListColumn, setSortingAssessmentListColumn] = useState<string>('');
 
 	const [totalUser, setTotalUser] = useState(0);
 	const [loader, setLoader] = useState<any>(false);
@@ -960,7 +970,113 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalPerformanceProps({ open: false, message: '', details: '' });
 		}
 	};
-	console.log(settingDropdownSelected, settingAssessmentFormSelected);
+
+	// ===============================================================================
+	const getRatingFormListDetails = async (requestPayload: any) => {
+		setLoader(true);
+		const response: any = await dispatch(ratingFormList(requestPayload));
+		if (response) {
+			!reviewFormList && setReviewFormList({ records: [] });
+			if (response && response.data && response.data.status === 200) {
+				const { entity } = response.data;
+				const { records } = entity;
+				const updatedData = { records: records };
+				setReviewFormList(updatedData);
+				setTotalAssessmentListUser(entity && entity.totalRecords);
+				setLoader(false);
+			} else {
+				const updatedData = { records: [] };
+				setTotalAssessmentListUser(0);
+				setReviewFormList(updatedData);
+				setLoader(false);
+			}
+		}
+		setLoader(false);
+	};
+	const handleAssessmentListChangePage = (event: any, newPage: number) => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		newPage = newPage + 1;
+		setAssessmentListPageIndex(newPage);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			finder: searchAssessmentListTextArray,
+			pageIndex: newPage,
+			sortingText: sortingAssessmentListColumn,
+			order: sortAssessmentListOrder,
+			pageSize: assessmentListPageSize,
+		});
+	};
+
+	const handleAssessmentListChangeRowsPerPage = async (event: any) => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		const pSize = event.target.value;
+		setAssessmentListPageSize(pSize);
+		setAssessmentListPageIndex(1);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			finder: searchAssessmentListTextArray,
+			pageIndex: 1,
+			sortingText: sortingAssessmentListColumn,
+			order: sortAssessmentListOrder,
+			pageSize: pSize,
+		});
+	};
+
+	const handleAssessmentListChange = (e: any) => {
+		setSearchAssessmentListValue(e.target.value);
+	};
+	const searchAssessmentListClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleAssessmentListSearch(e.target.value);
+			}
+			setSearchAssessmentListValue('');
+		}
+	};
+	const handleAssessmentListSearch = (value: any) => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		setAssessmentListPageIndex(1);
+		setSearchAssessmentListTextArray(value);
+		setLoader(true);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: value,
+			pageSize: assessmentListPageSize,
+		});
+	};
+	const clearAssessmentListSearch = () => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		setAssessmentListPageIndex(1);
+		setSearchAssessmentListTextArray('');
+		setLoader(true);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: '',
+			pageSize: assessmentListPageSize,
+		});
+	};
+	const resetTabDetailsAndChange = (event: any, newValue: Number) => {
+		setSearchTextArray('');
+		setPageIndex(1);
+		setPageSize(Enums.TEN);
+		setSortOrder('asc');
+
+		setSearchAssessmentListTextArray('');
+		setAssessmentListPageIndex(1);
+		setAssessmentListPageSize(Enums.TEN);
+		setSortAssessmentListOrder('asc');
+		setTotalAssessmentListUser(0);
+		setReviewFormList(null);
+
+		handleTabChange(event, newValue);
+	};
+
 	return checkSupportPermissionType(supportModulePerform) ? (
 		<>
 			{loader && (
@@ -973,7 +1089,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
-								<Tabs className='okr-tab-button' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
+								<Tabs
+									className='okr-tab-button'
+									value={tabSelected}
+									onChange={resetTabDetailsAndChange}
+									aria-label='Admin Tabs'
+								>
 									{checkSupportPermissionType(supportModulePerform) ? (
 										<Tab icon={<PerformanceIcon />} label={t('performanceCyclesLevel')} value={0} {...a11yProps(0)} />
 									) : (
@@ -997,53 +1118,65 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									<OKRButton className='btn-link' text={t('manageScale')} icon={<ScaleIcon />} />
 								</Box>
 							</Box>
-							<Box className='admin-tabpanel-head-right'>
-								<Box>
-									{totalUser ? (
-										<TablePagination
-											component='div'
-											className='user-list-pagination'
-											count={totalUser}
-											page={pageIndex > 1 ? pageIndex - 1 : 0}
-											//onChangePage={handleChangePage}
-											onPageChange={handleChangePage}
-											rowsPerPage={pageSize}
-											onRowsPerPageChange={handleChangeRowsPerPage}
-											SelectProps={{
-												MenuProps: {
-													PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-												},
+							{tabSelected === 0 ? (
+								<Box className='admin-tabpanel-head-right'>
+									<Box>
+										{totalUser ? (
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={totalUser}
+												page={pageIndex > 1 ? pageIndex - 1 : 0}
+												//onChangePage={handleChangePage}
+												onPageChange={handleChangePage}
+												rowsPerPage={pageSize}
+												onRowsPerPageChange={handleChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
+									<Box className='user-search'>
+										<TextField
+											className='search-text-field'
+											id='user-src-field'
+											placeholder={t('searchPeople')}
+											fullWidth
+											value={searchValue}
+											onChange={(e) => handleChange(e)}
+											onKeyDown={(e) => searchClicked(e)}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														<SearchIcon />
+													</InputAdornment>
+												),
 											}}
 										/>
-									) : (
-										<></>
-									)}
-								</Box>
-								<Box className='user-search'>
-									<TextField
-										className='search-text-field'
-										id='user-src-field'
-										placeholder={t('searchPeople')}
-										fullWidth
-										value={searchValue}
-										onChange={(e) => handleChange(e)}
-										onKeyDown={(e) => searchClicked(e)}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													<SearchIcon />
-												</InputAdornment>
-											),
-										}}
-									/>
-									{searchTextArray && (
-										<Box className='user-search-chip'>
-											<List>
-												<ListItem>
-													{searchTextArray.length > 20 ? (
-														<Tooltip title={searchTextArray} arrow>
+										{searchTextArray && (
+											<Box className='user-search-chip'>
+												<List>
+													<ListItem>
+														{searchTextArray.length > 20 ? (
+															<Tooltip title={searchTextArray} arrow>
+																<Chip
+																	label={searchTextArray.substring(0, 20) + '...'}
+																	onDelete={clearSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															</Tooltip>
+														) : (
 															<Chip
-																label={searchTextArray.substring(0, 20) + '...'}
+																label={searchTextArray}
 																onDelete={clearSearch}
 																deleteIcon={
 																	<span>
@@ -1051,24 +1184,89 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 																	</span>
 																}
 															/>
-														</Tooltip>
-													) : (
-														<Chip
-															label={searchTextArray}
-															onDelete={clearSearch}
-															deleteIcon={
-																<span>
-																	<CrossIcon />
-																</span>
-															}
-														/>
-													)}
-												</ListItem>
-											</List>
-										</Box>
-									)}
+														)}
+													</ListItem>
+												</List>
+											</Box>
+										)}
+									</Box>
 								</Box>
-							</Box>
+							) : tabSelected === 1 ? (
+								<Box className='admin-tabpanel-head-right'>
+									<Box>
+										{totalAssessmentListUser ? (
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={totalAssessmentListUser}
+												page={assessmentListPageIndex > 1 ? assessmentListPageIndex - 1 : 0}
+												// onChangePage={handleAssessmentListChangePage}
+												onPageChange={handleAssessmentListChangePage}
+												rowsPerPage={assessmentListPageSize}
+												onRowsPerPageChange={handleAssessmentListChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
+									<Box className='user-search'>
+										<TextField
+											className='search-text-field'
+											id='user-src-field'
+											placeholder={t('searchPeople')}
+											fullWidth
+											value={searchAssessmentListValue}
+											onChange={(e) => handleAssessmentListChange(e)}
+											onKeyDown={(e) => searchAssessmentListClicked(e)}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														<SearchIcon />
+													</InputAdornment>
+												),
+											}}
+										/>
+										{searchAssessmentListTextArray && (
+											<Box className='user-search-chip'>
+												<List>
+													<ListItem>
+														{searchAssessmentListTextArray.length > 20 ? (
+															<Tooltip title={searchAssessmentListTextArray} arrow>
+																<Chip
+																	label={searchAssessmentListTextArray.substring(0, 20) + '...'}
+																	onDelete={clearAssessmentListSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															</Tooltip>
+														) : (
+															<Chip
+																label={searchAssessmentListTextArray}
+																onDelete={clearAssessmentListSearch}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														)}
+													</ListItem>
+												</List>
+											</Box>
+										)}
+									</Box>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<PerformanceCyclesList
@@ -1086,6 +1284,22 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								setAssessmentTabSelected={setAssessmentTabSelected}
 								handleSelectedManageRatingItem={handleSelectedManageRatingItem}
 								setAssessmentPreview={setAssessmentPreview}
+								totalAssessmentListUser={totalAssessmentListUser}
+								setTotalAssessmentListUser={setTotalAssessmentListUser}
+								assessmentListPageIndex={assessmentListPageIndex}
+								setAssessmentListPageIndex={setAssessmentListPageIndex}
+								assessmentListPageSize={assessmentListPageSize}
+								setAssessmentListPageSize={setAssessmentListPageSize}
+								publishType={openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1}
+								reviewFormList={reviewFormList}
+								setReviewFormList={setReviewFormList}
+								searchAssessmentListTextArray={searchAssessmentListTextArray}
+								setSearchAssessmentListTextArray={setSearchAssessmentListTextArray}
+								sortAssessmentListOrder={sortAssessmentListOrder}
+								setSortAssessmentListOrder={setSortAssessmentListOrder}
+								sortingAssessmentListColumn={sortingAssessmentListColumn}
+								setSortingAssessmentListColumn={setSortingAssessmentListColumn}
+								getRatingFormListDetails={getRatingFormListDetails}
 							/>
 						</SettingsTabPanel>
 					</Box>

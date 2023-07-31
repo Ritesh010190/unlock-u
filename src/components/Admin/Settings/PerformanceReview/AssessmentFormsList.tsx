@@ -1,5 +1,15 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography, Tooltip } from '@material-ui/core';
+import {
+	Box,
+	Chip,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Typography,
+	Tooltip,
+	TablePagination,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CloneIcon, EditIcon, SortingIcon, TickIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -23,6 +33,22 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		handleSelectedManageRatingItem,
 		// assessmentPreview,
 		setAssessmentPreview,
+		totalAssessmentListUser,
+		setTotalAssessmentListUser,
+		assessmentListPageIndex,
+		setAssessmentListPageIndex,
+		assessmentListPageSize,
+		setAssessmentListPageSize,
+		getRatingFormListDetails,
+		publishType,
+		reviewFormList,
+		setReviewFormList,
+		searchAssessmentListTextArray,
+		setSearchAssessmentListTextArray,
+		sortAssessmentListOrder,
+		setSortAssessmentListOrder,
+		sortingAssessmentListColumn,
+		setSortingAssessmentListColumn,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -31,65 +57,64 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
-	const [reviewFormList, setReviewFormList] = useState<any>(null);
-	const [totalUser, setTotalUser] = useState(0);
-	const [pageIndex, setPageIndex] = useState<any>(0);
+	// const [reviewFormList, setReviewFormList] = useState<any>(null);
+	// const [totalUser, setTotalUser] = useState(0);
+	// const [pageIndex, setPageIndex] = useState<any>(0);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [searchTextArray, setSearchTextArray] = useState<string>('');
-	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	const [sortOrder, setSortOrder] = useState<string>('asc');
-	const [sortingColumn, setSortingColumn] = useState<string>('');
+	// const [searchAssessmentListTextArray, setSearchTextArray] = useState<string>('');
+	// const [pageSize, setPageSize] = useState<any>(Enums.TEN);
+	// const [sortAssessmentListOrder, setSortAssessmentListOrder] = useState<string>('asc');
+	// const [sortingAssessmentListColumn, setSortingAssessmentListColumn] = useState<string>('');
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
-	const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
 
 	useEffect(() => {
 		getRatingFormListDetails({
 			publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
-			finder: searchTextArray,
+			finder: searchAssessmentListTextArray,
 			pageIndex: 1,
-			sortingText: sortingColumn,
-			order: sortOrder,
-			pageSize: pageSize,
+			sortingText: sortingAssessmentListColumn,
+			order: sortAssessmentListOrder,
+			pageSize: assessmentListPageSize,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	const getRatingFormListDetails = async (requestPayload: any) => {
-		setLoader(true);
-		const response: any = await dispatch(ratingFormList(requestPayload));
-		if (response) {
-			!reviewFormList && setReviewFormList({ records: [] });
-			if (response && response.data && response.data.status === 200) {
-				const { entity } = response.data;
-				const { records } = entity;
-				const updatedData = { records: records };
-				setReviewFormList(updatedData);
-				setTotalUser(entity && entity.totalRecords);
-				setLoader(false);
-			} else {
-				setLoader(false);
-			}
-		}
-		setLoader(false);
-	};
+	// const getRatingFormListDetails = async (requestPayload: any) => {
+	// 	setLoader(true);
+	// 	const response: any = await dispatch(ratingFormList(requestPayload));
+	// 	if (response) {
+	// 		!reviewFormList && setReviewFormList({ records: [] });
+	// 		if (response && response.data && response.data.status === 200) {
+	// 			const { entity } = response.data;
+	// 			const { records } = entity;
+	// 			const updatedData = { records: records };
+	// 			setReviewFormList(updatedData);
+	// 			setTotalAssessmentListUser(entity && entity.totalRecords);
+	// 			setLoader(false);
+	// 		} else {
+	// 			setLoader(false);
+	// 		}
+	// 	}
+	// 	setLoader(false);
+	// };
 	const sortUserList = (e: any, column: any) => {
 		let newSortOrder = 'desc';
-		if (column === sortingColumn) {
-			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		if (column === sortingAssessmentListColumn) {
+			setSortAssessmentListOrder(sortAssessmentListOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortAssessmentListOrder === 'asc' ? 'desc' : 'asc';
 		} else {
-			setSortOrder('desc');
+			setSortAssessmentListOrder('desc');
 		}
 
 		getRatingFormListDetails({
 			publishType: publishType || 1,
-			finder: searchTextArray,
+			finder: searchAssessmentListTextArray,
 			pageIndex: 1,
 			sortingText: column,
 			order: newSortOrder,
-			pageSize: pageSize,
+			pageSize: assessmentListPageSize,
 		});
-		setSortingColumn(column);
+		setSortingAssessmentListColumn(column);
 	};
 
 	const handleClose = () => {
@@ -163,11 +188,11 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 					});
 					getRatingFormListDetails({
 						publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
-						finder: searchTextArray,
+						finder: searchAssessmentListTextArray,
 						pageIndex: 1,
-						sortingText: sortingColumn,
-						order: sortOrder,
-						pageSize: pageSize,
+						sortingText: sortingAssessmentListColumn,
+						order: sortAssessmentListOrder,
+						pageSize: assessmentListPageSize,
 					});
 				} else {
 					const { messageList } = response.data;
@@ -193,7 +218,9 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'name')}
-								className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								className={
+									sortingAssessmentListColumn === 'name' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
+								}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>
@@ -206,7 +233,11 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'isPublish')}
-								className={sortingColumn === 'isPublish' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								className={
+									sortingAssessmentListColumn === 'isPublish'
+										? `sort-title ${sortAssessmentListOrder}`
+										: 'sort-title asc'
+								}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
@@ -219,7 +250,11 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'isPublish')}
-								className={sortingColumn === 'isPublish' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								className={
+									sortingAssessmentListColumn === 'isPublish'
+										? `sort-title ${sortAssessmentListOrder}`
+										: 'sort-title asc'
+								}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
@@ -232,7 +267,11 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'isPublish')}
-								className={sortingColumn === 'isPublish' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								className={
+									sortingAssessmentListColumn === 'isPublish'
+										? `sort-title ${sortAssessmentListOrder}`
+										: 'sort-title asc'
+								}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
