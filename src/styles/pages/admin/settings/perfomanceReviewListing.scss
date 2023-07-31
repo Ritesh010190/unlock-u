@@ -3,12 +3,21 @@
 	.admin-tabpanel-head-left {
 		.setting-header-actions {
 			//padding-top: 15px;
-			margin-left: 20px;
+			//margin-left: 20px;
 			button {
 				font-size: $font-size-h5 !important;
 				&.btn-link {
 					height: auto;
 					line-height: 1;
+				}
+			}
+		}
+		.okr-tab-button {
+			min-height: auto !important;
+			.MuiTab-root {
+				background: $color-white;
+				&.Mui-selected {
+					background: $color-secondary2;
 				}
 			}
 		}
@@ -23,6 +32,7 @@
 		}
 	}
 }
+.assessment-list-content,
 .performance-listing-content {
 	min-height: 80px;
 	position: relative;
@@ -41,7 +51,8 @@
 		li {
 			padding: 0 12px 0 20px;
 			flex: auto;
-			&.perform-col1 {
+			&.perform-col1,
+			&.assessment-col1 {
 				@include flex;
 				@include justify-content(space-between);
 				.perform-review-name {
@@ -69,7 +80,8 @@
 					}
 				}
 			}
-			&.perform-col2 {
+			&.perform-col2,
+			&.assessment-col2 {
 				.performance-review-status {
 					@include flex;
 					@include align-items(center);
@@ -110,7 +122,10 @@
 				}
 			}
 			&.perform-col5,
-			&.perform-col6 {
+			&.perform-col6,
+			&.perform-col7,
+			&.assessment-col5,
+			&.assessment-col6 {
 				.MuiTypography-h4 {
 					font-weight: $font-weight-regular;
 				}
@@ -152,202 +167,235 @@
 				width: 12%;
 			}
 			&.perform-col3 {
-				width: 19%;
+				width: 18%;
 			}
 			&.perform-col4 {
-				width: 10%;
+				width: 9%;
 			}
 			&.perform-col5 {
-				width: 12%;
+				width: 11%;
 			}
 			&.perform-col6 {
-				width: 12%;
+				width: 11%;
+			}
+			&.perform-col7 {
+				width: 11%;
+			}
+		}
+	}
+}
+.assessment-forms-listing {
+	.okr-list-panel-head,
+	.assessment-list-content {
+		ul {
+			li {
+				&.assessment-col1 {
+					width: 28%;
+				}
+				&.assessment-col2 {
+					width: 12%;
+				}
+				&.assessment-col3 {
+					width: 15%;
+				}
+				&.assessment-col4 {
+					width: 15%;
+				}
+				&.assessment-col5 {
+					width: 15%;
+				}
+				&.assessment-col6 {
+					width: 15%;
+				}
 			}
 		}
 	}
 }
 
 /**assessment manage form**/
-.assessment-manage-form {
-	padding: 0 3.75em 1.875em;
-	.drawer-input-field {
-		padding: 0 0 1.875em !important;
-	}
-	.assessment-listing {
-		.okr-list-panel-head,
-		.assessment-list-content {
-			ul {
-				li {
-					padding: 0 10px;
-					&.assessment-col1 {
-						width: 32.5%;
-						padding: 0 10px 0 0;
-					}
-					&.assessment-col2 {
-						width: 17.5%;
-					}
-					&.assessment-col3 {
-						width: 17.5%;
-					}
-					&.assessment-col4 {
-						width: 32.5%;
-					}
-				}
-			}
-		}
-		.okr-list-panel-head {
-			ul {
-				li {
-					&:before {
-						bottom: auto;
-						top: 11px;
-					}
-				}
-			}
-		}
-		.assessment-list-content {
-			padding: 0.6875em 0;
-			cursor: pointer;
-			@include transition(0.3s);
-			border-bottom: 1px solid $color-hover;
-			ul {
-				@include flex;
-				@include align-items(center);
-				padding: 0;
-				li {
-					flex: auto;
-					&.assessment-col1 {
-						padding: 0 10px;
-					}
-					&.assessment-col2 {
-						.MuiChip-root {
-							padding: 0 7px;
-							color: $color-primary2;
-							line-height: 1;
-							border: 1px solid $color-bg-tag;
-							&.draft-chip {
-								color: $color-tags;
-								border: 1px solid $color-tags;
-								background-color: $color-okr-highlighter;
-							}
-						}
-					}
-					&.assessment-col3,
-					&.assessment-col4 {
-						.MuiTypography-body2 {
-							color: $color-secondary1;
-							font-weight: $font-weight-regular;
-							line-height: $line-height2;
-							min-height: 22px;
-						}
-					}
-					&.assessment-col4 {
-						@include flex;
-						@include justify-content(space-between);
-						.assessment-actions {
-							@include flex;
-							@include align-items(center);
-							button {
-								padding: 0;
-								min-width: auto;
-								width: 24px;
-								height: 24px;
-								@include border-radius(100%);
-								margin-left: 5px;
-								@include transition(0.25s);
-								opacity: 0;
-								color: $color-primary1;
-								svg {
-									width: 14px;
-									height: 14px;
-									path {
-										fill: $color-primary1;
-									}
-								}
-							}
-							&.visible {
-								opacity: 1;
-							}
-						}
-					}
-				}
-			}
-			&:hover {
-				background: rgba($color-hover, 0.5);
-				li {
-					&.assessment-col4 {
-						.assessment-actions {
-							button {
-								opacity: 1;
-							}
-						}
-					}
-				}
-			}
-		}
-		&.assessment-template-listing {
-			.okr-list-panel-head,
-			.assessment-list-content {
-				ul {
-					li {
-						padding: 0 10px;
-						&.assessment-col1 {
-							width: 40%;
-							padding: 0 10px 0 0;
-						}
-						&.assessment-col4 {
-							width: 25%;
-						}
-					}
-				}
-			}
-			.assessment-list-content {
-				ul {
-					li {
-						&.assessment-col1 {
-							padding: 0 10px;
-							.apply-btn {
-								margin-right: 10px;
-								width: 30px;
-								height: 30px;
-								background-color: $color-white;
-								border: 1.4px solid rgba($color-input-field, 0.5);
-								@include border-radius(100px);
-								color: $color-primary1;
-								svg {
-									width: 14px;
-									height: 14px;
-									path {
-										fill: rgba($color-input-field, 0.5);
-									}
-								}
-								&:hover,
-								&.active {
-									border: 1.4px solid $color-primary1;
-									svg {
-										path {
-											fill: $color-primary1;
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	.user-list-pagination {
-		@include justify-content(flex-end);
-		margin: 0px;
-		flex: 1;
-	}
-	.sub-head-button {
-		@include flex;
-		@include align-items(center);
-		@include justify-content(space-between);
-	}
-}
+// .assessment-manage-form {
+// 	padding: 0 3.75em 1.875em;
+// 	.drawer-input-field {
+// 		padding: 0 0 1.875em !important;
+// 	}
+// 	.assessment-forms-listing {
+// 		.okr-list-panel-head,
+// 		.assessment-list-content {
+// 			ul {
+// 				li {
+// 					padding: 0 10px;
+// 					&.assessment-col1 {
+// 						width: 32.5%;
+// 						padding: 0 10px 0 0;
+// 					}
+// 					&.assessment-col2 {
+// 						width: 17.5%;
+// 					}
+// 					&.assessment-col3 {
+// 						width: 17.5%;
+// 					}
+// 					&.assessment-col4 {
+// 						width: 32.5%;
+// 					}
+// 					&.assessment-col4 {
+// 						width: 32.5%;
+// 					}
+// 				}
+// 			}
+// 		}
+// 		.okr-list-panel-head {
+// 			ul {
+// 				li {
+// 					&:before {
+// 						bottom: auto;
+// 						top: 11px;
+// 					}
+// 				}
+// 			}
+// 		}
+// 		.assessment-list-content {
+// 			padding: 0.6875em 0;
+// 			cursor: pointer;
+// 			@include transition(0.3s);
+// 			border-bottom: 1px solid $color-hover;
+// 			ul {
+// 				@include flex;
+// 				@include align-items(center);
+// 				padding: 0;
+// 				li {
+// 					flex: auto;
+// 					&.assessment-col1 {
+// 						padding: 0 10px;
+// 					}
+// 					&.assessment-col2 {
+// 						.MuiChip-root {
+// 							padding: 0 7px;
+// 							color: $color-primary2;
+// 							line-height: 1;
+// 							border: 1px solid $color-bg-tag;
+// 							&.draft-chip {
+// 								color: $color-tags;
+// 								border: 1px solid $color-tags;
+// 								background-color: $color-okr-highlighter;
+// 							}
+// 						}
+// 					}
+// 					&.assessment-col3,
+// 					&.assessment-col4 {
+// 						.MuiTypography-body2 {
+// 							color: $color-secondary1;
+// 							font-weight: $font-weight-regular;
+// 							line-height: $line-height2;
+// 							min-height: 22px;
+// 						}
+// 					}
+// 					&.assessment-col4 {
+// 						@include flex;
+// 						@include justify-content(space-between);
+// 						.assessment-actions {
+// 							@include flex;
+// 							@include align-items(center);
+// 							button {
+// 								padding: 0;
+// 								min-width: auto;
+// 								width: 24px;
+// 								height: 24px;
+// 								@include border-radius(100%);
+// 								margin-left: 5px;
+// 								@include transition(0.25s);
+// 								opacity: 0;
+// 								color: $color-primary1;
+// 								svg {
+// 									width: 14px;
+// 									height: 14px;
+// 									path {
+// 										fill: $color-primary1;
+// 									}
+// 								}
+// 							}
+// 							&.visible {
+// 								opacity: 1;
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 			&:hover {
+// 				background: rgba($color-hover, 0.5);
+// 				li {
+// 					&.assessment-col4 {
+// 						.assessment-actions {
+// 							button {
+// 								opacity: 1;
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 		&.assessment-template-listing {
+// 			.okr-list-panel-head,
+// 			.assessment-list-content {
+// 				ul {
+// 					li {
+// 						padding: 0 10px;
+// 						&.assessment-col1 {
+// 							width: 40%;
+// 							padding: 0 10px 0 0;
+// 						}
+// 						&.assessment-col4 {
+// 							width: 25%;
+// 						}
+// 					}
+// 				}
+// 			}
+// 			.assessment-list-content {
+// 				ul {
+// 					li {
+// 						&.assessment-col1 {
+// 							padding: 0 10px;
+// 							.apply-btn {
+// 								margin-right: 10px;
+// 								width: 30px;
+// 								height: 30px;
+// 								background-color: $color-white;
+// 								border: 1.4px solid rgba($color-input-field, 0.5);
+// 								@include border-radius(100px);
+// 								color: $color-primary1;
+// 								svg {
+// 									width: 14px;
+// 									height: 14px;
+// 									path {
+// 										fill: rgba($color-input-field, 0.5);
+// 									}
+// 								}
+// 								&:hover,
+// 								&.active {
+// 									border: 1.4px solid $color-primary1;
+// 									svg {
+// 										path {
+// 											fill: $color-primary1;
+// 										}
+// 									}
+// 								}
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 	}
+// 	.user-list-pagination {
+// 		@include justify-content(flex-end);
+// 		margin: 0px;
+// 		flex: 1;
+// 	}
+// 	.sub-head-button {
+// 		@include flex;
+// 		@include align-items(center);
+// 		@include justify-content(space-between);
+// 	}
+// }
 .manage-form-popper-menu {
 	z-index: 9999;
 	width: 203px;
@@ -469,5 +517,195 @@
 		background: $color-white;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
+	}
+}
+/**custom scale css start here**/
+.custom-scale-form {
+	.custom-scale-top {
+		.drawer-input-field {
+			&:first-child {
+				padding-bottom: 15px !important;
+			}
+		}
+		.okr-team-dropdown {
+			min-width: 297px;
+			max-width: 297px;
+			.dropdown-button {
+				width: 297px;
+			}
+			.MuiList-root {
+				.MuiListItem-root {
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-right: 10px;
+					}
+				}
+			}
+		}
+	}
+	.scale-name-field {
+		padding-bottom: 15px;
+		.drawer-input-field {
+			@include flex;
+			@include justify-content(flex-start);
+			@include align-items(center);
+			.field-col2 {
+				max-width: 297px;
+			}
+			.role-status-field {
+				padding-top: 30px;
+				margin-left: 30px;
+				.MuiGrid-container {
+					@include align-items(center);
+					.MuiGrid-item {
+						&:last-child {
+							padding-left: 5px;
+						}
+					}
+				}
+			}
+		}
+	}
+	.drawer-blue-bg-full {
+		margin-bottom: 10px !important;
+	}
+	.note-text {
+		padding: 0px 3.75em 32px !important;
+		.MuiTypography-h6 {
+			font-weight: normal;
+			max-width: 320px;
+		}
+	}
+}
+.rating-type-listing {
+	padding: 30px 0;
+	.rating-type-head {
+		.col-2 {
+			.MuiTypography-root {
+				margin-bottom: 3px;
+			}
+		}
+		.weightage-head {
+			@include flex;
+			.MuiTypography-root {
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+				}
+			}
+			.filter-info-box {
+				margin-left: 10px;
+				.info-icon {
+					padding: 3px 0;
+					background: none;
+					margin-top: -2px;
+					margin-left: 0px;
+					svg {
+						width: 16px;
+						height: 16px;
+						path {
+							fill: $color-primary1;
+						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+			}
+		}
+	}
+	.rating-row {
+		@include flex;
+		@include justify-content(space-between);
+		margin-bottom: 20px;
+		&:last-child {
+			margin-bottom: 0px;
+		}
+		.MuiFormLabel-root {
+			padding: 0px;
+		}
+		.MuiInputBase-root {
+			background: $color-white;
+		}
+		.col-1 {
+			width: calc(100% - 184px);
+		}
+		.col-2 {
+			width: 154px;
+		}
+		.question-text {
+			@include flex;
+			@include align-items(flex-start);
+			position: relative;
+			.question-label {
+				position: relative;
+				min-height: 39px;
+				@include flex;
+				@include align-items(center);
+				> svg {
+					position: absolute;
+					left: -22px;
+					top: 50%;
+					width: 14px;
+					height: 14px;
+					margin-top: -7px;
+				}
+				.MuiTypography-root {
+					width: 90px;
+					@include flex;
+					@include align-items(center);
+				}
+			}
+			.textbox-wrap {
+				width: calc(100% - 90px);
+				position: relative;
+				.MuiFormControl-root {
+					width: 100%;
+				}
+			}
+		}
+		.weightage-wrap {
+			@include flex;
+			@include align-items(center);
+			.MuiButton-root {
+				margin-left: 15px !important;
+				min-width: 24px;
+				min-height: 24px;
+			}
+		}
+		&.rating-row-option {
+			.MuiTypography-h5 {
+				opacity: 0.5;
+			}
+		}
+	}
+}
+/** point header tooltip css start here*/
+.point-tooltip {
+	margin-top: 32px;
+	padding: 15px 5px 15px 20px;
+	@include box-shadow(0 0px 30px rgba($color-primary2, 0.2));
+	&::before {
+		right: 37px;
+		left: auto;
+	}
+	&[x-placement~='top-start'] {
+		margin-top: 0px;
+		margin-bottom: 10px;
+		&::before {
+			bottom: -10px;
+			top: auto;
+			@include transform(rotate(180deg));
+		}
+	}
+	.textarea-expand {
+		min-width: 310px;
+		width: 310px;
+		height: 95px;
+		padding-right: 15px;
+		resize: none;
+		@include custom-scrollbar-small-width;
 	}
 }
