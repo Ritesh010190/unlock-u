@@ -1544,3 +1544,14 @@ export const groupArrayByProperty = (arr, property) => {
 		return acc;
 	}, {});
 };
+
+export const getRemainingCharacter = (currentValue = '', maxLimit = 0) => {
+	const remaining = Math.max(maxLimit - currentValue.length, 0);
+	return remaining;
+	// const curLength = currentValue?.length;
+	// if (curLength > maxLimit) {
+	// 	return 0;
+	// } else {
+	// 	return maxLimit - curLength;
+	// }
+};

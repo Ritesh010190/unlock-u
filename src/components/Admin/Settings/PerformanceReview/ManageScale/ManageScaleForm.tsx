@@ -32,6 +32,7 @@ import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { PopperMenu } from '../../../CommonComponent/PopperMenu';
 
 export const ManageScaleForm: React.FC<any> = (props: any) => {
+	const { handleTabChange, customScaleDetails, setCustomScaleDetails } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -41,7 +42,7 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 	return (
 		<Box className='manage-scale-form'>
 			<Box className='drawer-input-field sub-head-button'>
-				<Box className='add-user-field'>
+				<Box className='add-user-field' onClick={(event: any) => handleTabChange(event, 1)}>
 					<OKRButton className='add-btn2' id={'add-member-btn'} icon={<AddIconSvg />} color='primary' />
 					<Typography variant='subtitle1'>
 						<em>{t('addForm')}</em>

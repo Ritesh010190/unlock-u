@@ -149,6 +149,17 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const [openManageScaleDrawer, setOpenManageScaleDrawer] = useState<any>(false);
 	const [manageScaleTabSelected, setManageScaleTabSelected] = useState<any>(0);
+	const [customScaleDetails, setCustomScaleDetails] = useState({
+		scaleType: t('starRating'),
+		scaleTypeId: 1,
+		scaleName: '',
+		isScaleActive: true,
+		defaultRatingScale: Enums.TWO,
+		ratingScaleDetails: [],
+	});
+	const [customScaleFormError, setCustomScaleFormError] = useState({
+		scaleName: false,
+	});
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
@@ -974,7 +985,34 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleManageScale = (event: any) => {
+		setManageScaleTabSelected(Enums.ZERO);
 		setOpenManageScaleDrawer(true);
+	};
+	const handleScaleNameChange = (event: any) => {
+		try {
+			const { name, value } = event?.target || {};
+			setCustomScaleDetails({ ...customScaleDetails, [name]: value });
+		} catch (e) {
+			setCustomScaleDetails({ ...customScaleDetails, scaleName: '' });
+			console.error(e);
+		}
+	};
+	const handleScaleActiveToggleClick = (event: any) => {
+		try {
+			const { name, checked } = event?.target || {};
+			setCustomScaleDetails({ ...customScaleDetails, [name]: checked });
+		} catch (e) {
+			setCustomScaleDetails({ ...customScaleDetails, isScaleActive: false });
+			console.error(e);
+		}
+	};
+	const handleScaleTypeChange = (id = 0, name: '') => {
+		try {
+			setCustomScaleDetails({ ...customScaleDetails, scaleType: name, scaleTypeId: id });
+		} catch (e) {
+			setCustomScaleDetails({ ...customScaleDetails, scaleType: '', scaleTypeId: 0 });
+			console.error(e);
+		}
 	};
 
 	// ===============================================================================
@@ -1108,8 +1146,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									)}
 									<Tab icon={<AssessmentFormsIcon />} label={t('assessmentForms')} value={1} {...a11yProps(1)} />
 								</Tabs>
-								<Box className='setting-header-actions'>
-									{/* {checkSupportPermissionType(supportModulePerform) ? (
+								{tabSelected === 1 ? (
+									<Box className='setting-header-actions'>
+										{/* {checkSupportPermissionType(supportModulePerform) ? (
 										<>
 											<OKRButton
 												handleClick={handleManageReviewForm}
@@ -1121,13 +1160,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									) : (
 										<></>
 									)} */}
-									<OKRButton
-										className='btn-link'
-										text={t('manageScale')}
-										icon={<ScaleIcon />}
-										handleClick={handleManageScale}
-									/>
-								</Box>
+										<OKRButton
+											className='btn-link'
+											text={t('manageScale')}
+											icon={<ScaleIcon />}
+											handleClick={handleManageScale}
+										/>
+									</Box>
+								) : (
+									<></>
+								)}
 							</Box>
 							{tabSelected === 0 ? (
 								<Box className='admin-tabpanel-head-right'>
@@ -1434,6 +1476,13 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					openManageScaleDrawer={openManageScaleDrawer}
 					setManageScaleTabSelected={setManageScaleTabSelected}
 					manageScaleTabSelected={manageScaleTabSelected}
+					customScaleDetails={customScaleDetails}
+					setCustomScaleDetails={setCustomScaleDetails}
+					handleScaleNameChange={handleScaleNameChange}
+					handleScaleActiveToggleClick={handleScaleActiveToggleClick}
+					customScaleFormError={customScaleFormError}
+					setCustomScaleFormError={setCustomScaleFormError}
+					handleScaleTypeChange={handleScaleTypeChange}
 				/>
 			)}
 			{assessmentPreview && assessmentPreview?.open ? (
