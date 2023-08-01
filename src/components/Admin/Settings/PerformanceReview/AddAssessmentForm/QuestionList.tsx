@@ -68,7 +68,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 					</FormLabel>
 					<ScaleNameDropdown />
 				</Box>
-				<OKRButton icon={<AddIconSvg />} className='' text={t('addCustomScale')} />
+				<OKRButton icon={<AddIconSvg />} className='btn-add-type1' text={t('addCustomScale')} />
 			</Box>
 		</Box>
 	);
