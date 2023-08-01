@@ -55,24 +55,60 @@
 .assessment-section-list-row {
 	.assessment-form-collapse {
 		padding: 0;
+		&.expand-row {
+			.assessment-section-head {
+				.rotating-arrow {
+					svg {
+						@include transform(rotate(90deg));
+					}
+				}
+			}
+		}
 		.assessment-section-head {
 			position: relative;
-			padding: 20px 20px 10px;
+			padding: 20px 20px 20px;
+			cursor: pointer;
 			.assessment-section-inner {
 				position: relative;
 			}
 			.rotating-arrow {
 				position: absolute;
-				left: -14px;
-				top: 0;
+				left: -11px;
+				top: 22px;
+				width: 10px;
+				height: 10px;
+				@include transition(0.5s);
 				svg {
+					@include transition(0.5s);
 					width: 10px;
+					height: 10px;
+					display: block;
+					path {
+						fill: $color-primary2;
+						stroke: $color-primary2;
+					}
 				}
 			}
+			.section-count {
+				padding: 0px 9px 0px;
+				line-height: 10px;
+			}
 		}
+
+		/**assessment section title css start here**/
 		.assessment-section-title {
-			width: 48%;
+			.section-title-wrap {
+				@include flex;
+				@include justify-content(space-between);
+				.title-read-mode {
+					width: 48%;
+				}
+				.MuiButtonBase-root {
+					margin-top: 4px;
+				}
+			}
 			.title-edit-mode {
+				width: 48%;
 				.MuiTextField-root {
 					width: 100%;
 				}
@@ -81,20 +117,92 @@
 				}
 			}
 		}
+
+		/**assessment section des css start here**/
 		.assessment-section-des {
 			width: 100%;
-			margin-top: 7px;
+			margin-top: 2px;
+			.MuiTypography-h5 {
+				font-weight: normal;
+				line-height: 22px;
+			}
 			.title-edit-mode {
 				.MuiTextField-root {
 					width: 100%;
 				}
 				.MuiInput-input {
 					font-size: $font-size-h5;
+					font-weight: normal;
 				}
 			}
 		}
 		.assessment-section-content {
-			padding: 0px 20px 20px;
+			.assessment-section-content-inner {
+				padding: 0px 20px 20px;
+			}
+		}
+
+		/**question row css start here**/
+		.assessment-question-row {
+			background: $color-bg-form;
+			padding: 20px;
+			@include border-radius(6px);
+			.okr-team-dropdown {
+				width: 100%;
+				min-width: 100%;
+				max-width: 100%;
+				background: $color-white;
+				.dropdown-button {
+					width: 100%;
+					min-width: 100%;
+					max-width: 100%;
+				}
+			}
+			.MuiFormLabel-root {
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+					vertical-align: middle;
+				}
+			}
+			.question-info {
+				@include flex;
+				@include justify-content(space-between);
+				margin-bottom: 15px;
+				.col-1 {
+					width: 66.66%;
+				}
+				.col-2 {
+					width: 33.33%;
+					padding-left: 20px;
+					@include flex;
+					@include align-items(center);
+					.helperText-bottom {
+						width: calc(100% - 40px);
+					}
+					.editIcon {
+						margin-left: 20px !important;
+						margin-top: 28px;
+					}
+				}
+				.MuiFormControl-root {
+					width: 100%;
+				}
+				.MuiInputBase-root {
+					width: 100%;
+					background: $color-white;
+				}
+			}
+			.scale-info {
+				@include flex;
+				@include align-items(center);
+
+				.helperText-bottom {
+					width: 25%;
+					margin-right: 30px;
+				}
+			}
 		}
 	}
 }

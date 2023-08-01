@@ -10,6 +10,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 import AlertDialog from '../../../../Common/Dialog';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
+import { OKRButton } from '../../../../Common/OKRButton';
+import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
+import { QuestionList } from './QuestionList';
 
 export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const {
@@ -28,6 +31,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+	const [open, setOpen] = useState(false);
 
 	const {
 		performanceReviewRoleList,
@@ -68,6 +72,11 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '' });
 		}
 	};
+	const handleSectionClick = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setOpen(!open);
+	};
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
@@ -84,6 +93,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 							<Typography variant='h2'>{'Assessment Form'}</Typography>
 						</Box>
 					</Box>
+					{/* assessment title start */}
 					<Box className='assessment-card'>
 						<Box className='assessment-form-title'>
 							<Box className='title-read-mode'>
@@ -116,27 +126,37 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
+					{/* assessment title end */}
+
+					{/* assessment section start */}
 					<Box className='assessment-section-list-row'>
-						<Box className='assessment-form-collapse full-rectangular-card'>
-							<Box className={`assessment-section-head`}>
+						<Box className={`assessment-form-collapse full-rectangular-card ${open ? 'expand-row' : ''}`}>
+							<Box className={`assessment-section-head`} onClick={(e: any) => handleSectionClick(e)}>
 								<Box className='assessment-section-inner'>
-									<Tooltip arrow title={t('collapseLabel')} placement={'top'}>
+									<Tooltip arrow title={open ? t('collapseLabel') : t('expendLabel')} placement={'top'}>
 										<Box className={`rotating-arrow `}>
 											<RightArrowIcon />
 										</Box>
 									</Tooltip>
 									<Box className='assessment-section-head-inner'>
 										<Box className='assessment-section-title'>
-											<Box className='title-read-mode'>
-												<Typography>{'Growth & Development'}</Typography>
+											<Typography variant='subtitle2' className='section-count'>
+												Section 1 of 2
+											</Typography>
+											<Box className='section-title-wrap'>
+												<Box className='title-read-mode'>
+													<Typography>{'Growth & Development'}</Typography>
+												</Box>
+												<OKRButton icon={<DeleteIcon />} className={'editIcon'} title={t('delete')} />
 											</Box>
+
 											<Box className='title-edit-mode'>
 												<TextField
 													id='section-title'
 													className='helperText-bottom'
 													maxRows={3}
 													multiline
-													placeholder={t('Growth & Development')}
+													placeholder={t('Add section name (e.g. Growth & Development)')}
 													//value={getUserFieldData(userDataFields.firstName)}
 													name={t('growthDevelopment')}
 													//error={''}
@@ -153,6 +173,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													}}
 													InputProps={{ 'aria-label': t('growthDevelopment'), disableUnderline: true }}
 												/>
+												<Typography variant='h6'>Remaining characters: 50</Typography>
 											</Box>
 										</Box>
 										<Box className='assessment-section-des'>
@@ -167,7 +188,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													className='helperText-bottom'
 													maxRows={3}
 													multiline
-													placeholder={t('Reflection on users growth & development since their last assessment.')}
+													placeholder={t(
+														'Add section description (e.g. Reflection on user’s growth & development since their last assessment.)'
+													)}
 													//value={getUserFieldData(userDataFields.firstName)}
 													name={t('sectionDes')}
 													//error={''}
@@ -184,16 +207,20 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													}}
 													InputProps={{ 'aria-label': t('sectionDes'), disableUnderline: true }}
 												/>
+												<Typography variant='h6'>Remaining characters: 50</Typography>
 											</Box>
 										</Box>
 									</Box>
 								</Box>
 							</Box>
-							<Collapse className='assessment-section-content' in={true}>
-								fsdfds
+							<Collapse className='assessment-section-content' in={open} timeout='auto'>
+								<Box className='assessment-section-content-inner'>
+									<QuestionList {...props} />
+								</Box>
 							</Collapse>
 						</Box>
 					</Box>
+					{/* assessment section start */}
 				</Box>
 			</div>
 

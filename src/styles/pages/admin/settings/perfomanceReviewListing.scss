@@ -520,27 +520,35 @@
 	}
 }
 /**custom scale css start here**/
+.okr-team-dropdown.scale-type-dropdown {
+	min-width: 297px;
+	max-width: 297px;
+	.dropdown-button {
+		width: 297px;
+	}
+	.MuiList-root {
+		border-top: 1.4px solid $color-hover;
+		.MuiListItem-root {
+			border-bottom: 1px solid rgba($color-input-field, 0.2);
+			padding: 10px 1em;
+			max-height: 215px;
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 10px;
+			}
+			.MuiTypography-body1 {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+			}
+		}
+	}
+}
 .custom-scale-form {
 	.custom-scale-top {
 		.drawer-input-field {
 			&:first-child {
 				padding-bottom: 15px !important;
-			}
-		}
-		.okr-team-dropdown {
-			min-width: 297px;
-			max-width: 297px;
-			.dropdown-button {
-				width: 297px;
-			}
-			.MuiList-root {
-				.MuiListItem-root {
-					svg {
-						width: 14px;
-						height: 14px;
-						margin-right: 10px;
-					}
-				}
 			}
 		}
 	}
