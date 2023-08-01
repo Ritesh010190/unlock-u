@@ -715,6 +715,21 @@
 						}
 					}
 				}
+				.MuiSwitch-root {
+					.MuiSwitch-switchBase {
+						padding: 3px;
+						.MuiSwitch-thumb {
+							width: 8px;
+							height: 8px;
+						}
+						&.Mui-checked + .MuiSwitch-track {
+							background: $color-completed;
+						}
+					}
+					.MuiSwitch-track {
+						background: rgba($color-primary2, 0.5);
+					}
+				}
 			}
 		}
 	}
@@ -728,6 +743,16 @@
 			max-width: 320px;
 		}
 	}
+	.rating-type-listing {
+		.rating-row {
+			.col-1 {
+				width: calc(100% - 178px);
+			}
+			.col-2 {
+				width: 148px;
+			}
+		}
+	}
 }
 .rating-type-listing {
 	padding: 30px 0;
@@ -739,6 +764,9 @@
 		}
 		.weightage-head {
 			@include flex;
+			.MuiTypography-h5 {
+				font-weight: normal;
+			}
 			.MuiTypography-root {
 				svg {
 					width: 14px;
@@ -779,22 +807,27 @@
 		}
 		.MuiInputBase-root {
 			background: $color-white;
+			&.Mui-disabled {
+				background: $color-bg-teamstag;
+			}
 		}
 		.col-1 {
-			width: calc(100% - 184px);
+			width: calc(100% - 139px);
 		}
 		.col-2 {
-			width: 154px;
+			width: 109px;
 		}
 		.question-text {
 			@include flex;
 			@include align-items(flex-start);
+			@include justify-content(space-between);
 			position: relative;
 			.question-label {
 				position: relative;
 				min-height: 39px;
 				@include flex;
 				@include align-items(center);
+				width: 60px;
 				> svg {
 					position: absolute;
 					left: -22px;
@@ -804,9 +837,9 @@
 					margin-top: -7px;
 				}
 				.MuiTypography-root {
-					width: 90px;
 					@include flex;
 					@include align-items(center);
+					font-weight: normal;
 				}
 			}
 			.textbox-wrap {
@@ -858,5 +891,13 @@
 		padding-right: 15px;
 		resize: none;
 		@include custom-scrollbar-small-width;
+	}
+	&.point-tooltip-page {
+		margin-top: 7px;
+		margin-left: 0px;
+		&::before {
+			right: 54px;
+			left: auto;
+		}
 	}
 }

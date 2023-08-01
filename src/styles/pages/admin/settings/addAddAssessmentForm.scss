@@ -146,6 +146,10 @@
 		.assessment-question-row {
 			background: $color-bg-form;
 			padding: 20px;
+			margin-bottom: 10px;
+			&:last-child {
+				margin-bottom: 0px;
+			}
 			@include border-radius(6px);
 			.okr-team-dropdown {
 				width: 100%;
@@ -169,7 +173,7 @@
 			.question-info {
 				@include flex;
 				@include justify-content(space-between);
-				margin-bottom: 15px;
+
 				.col-1 {
 					width: 66.66%;
 				}
@@ -197,13 +201,51 @@
 			.scale-info {
 				@include flex;
 				@include align-items(center);
-
+				margin-top: 15px;
 				.helperText-bottom {
 					width: 25%;
 					margin-right: 30px;
 				}
 				.btn-add-type1 {
 					margin-top: 28px;
+				}
+			}
+			.rating-type-listing {
+				width: 60%;
+				padding-top: 10px;
+				.rating-row {
+					margin-bottom: 5px;
+				}
+			}
+			.question-action {
+				@include flex;
+				.col {
+					margin-right: 30px;
+					.MuiGrid-container {
+						@include align-items(center);
+						.MuiGrid-item {
+							font-size: $font-size-h5;
+							line-height: $line-height4;
+							&:last-child {
+								padding-left: 5px;
+							}
+						}
+					}
+					.MuiSwitch-root {
+						.MuiSwitch-switchBase {
+							padding: 3px;
+							.MuiSwitch-thumb {
+								width: 8px;
+								height: 8px;
+							}
+							&.Mui-checked + .MuiSwitch-track {
+								background: $color-completed;
+							}
+						}
+						.MuiSwitch-track {
+							background: rgba($color-primary2, 0.5);
+						}
+					}
 				}
 			}
 		}
