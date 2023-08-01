@@ -1,0 +1,100 @@
+@import '../../../sass-utils/variables';
+
+.add-assessment-form {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			@include justify-content(flex-start);
+			padding-bottom: 20px;
+			padding-top: 10px;
+			min-height: auto;
+			.back-to-main {
+				padding-bottom: 0px;
+				a {
+					margin-right: 14px;
+				}
+			}
+		}
+	}
+}
+/**assessment card css start here**/
+.assessment-card {
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	padding: 20px;
+	margin-bottom: 10px;
+	&.active {
+		@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
+	}
+	.assessment-form-title {
+		width: 40%;
+		.MuiTextField-root {
+			width: 100%;
+			margin-bottom: 5px;
+		}
+	}
+}
+.title-read-mode {
+	border: 1.4px solid transparent;
+	padding: 4px 7px;
+	@include border-radius(6px);
+	&:hover {
+		border: 1.4px solid rgba($color-input-field, 0.5);
+	}
+}
+.title-edit-mode {
+	.MuiInputBase-root {
+		padding: 4px 7px;
+	}
+	.MuiInput-input {
+		line-height: $line-height2;
+		font-size: $font-size-base;
+		font-weight: $font-weight-bold;
+	}
+}
+.assessment-section-list-row {
+	.assessment-form-collapse {
+		padding: 0;
+		.assessment-section-head {
+			position: relative;
+			padding: 20px 20px 10px;
+			.assessment-section-inner {
+				position: relative;
+			}
+			.rotating-arrow {
+				position: absolute;
+				left: -14px;
+				top: 0;
+				svg {
+					width: 10px;
+				}
+			}
+		}
+		.assessment-section-title {
+			width: 48%;
+			.title-edit-mode {
+				.MuiTextField-root {
+					width: 100%;
+				}
+				.MuiInput-input {
+					font-weight: normal;
+				}
+			}
+		}
+		.assessment-section-des {
+			width: 100%;
+			margin-top: 7px;
+			.title-edit-mode {
+				.MuiTextField-root {
+					width: 100%;
+				}
+				.MuiInput-input {
+					font-size: $font-size-h5;
+				}
+			}
+		}
+		.assessment-section-content {
+			padding: 0px 20px 20px;
+		}
+	}
+}

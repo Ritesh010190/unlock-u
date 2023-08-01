@@ -1646,5 +1646,6 @@
 	"ratingPlaceholder":"Enter star rating scale",
 	"charactersRemaining":"Characters remaining",
 	"customScaleNote":"Note: The custom scale is applicable to all the assessment forms. You can add upto 10 options.",
-	"addOption":"Add Option"
+	"addOption":"Add Option",
+	"addAssessmentFormName":"Add assessment form name"
 }

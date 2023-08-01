@@ -1,14 +1,15 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormControlLabel, Link, Switch, Typography } from '@material-ui/core';
+import { Box, Collapse, FormControlLabel, Link, Switch, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
-import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
+import '../../../../../styles/pages/admin/settings/addAddAssessmentForm.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 import AlertDialog from '../../../../Common/Dialog';
+import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 
 export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const {
@@ -70,7 +71,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
-				<Box className='add-perform-review'>
+				<Box className='add-assessment-form'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='back-to-main'>
@@ -81,6 +82,116 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 								</Typography>
 							</Box>
 							<Typography variant='h2'>{'Assessment Form'}</Typography>
+						</Box>
+					</Box>
+					<Box className='assessment-card'>
+						<Box className='assessment-form-title'>
+							<Box className='title-read-mode'>
+								<Typography variant='h4'>Performance Assessment and Rating Matrix</Typography>
+							</Box>
+							<Box className='title-edit-mode'>
+								<TextField
+									id='add-assessment-form-name'
+									className='helperText-bottom'
+									maxRows={3}
+									multiline
+									placeholder={t('addAssessmentFormName')}
+									//value={getUserFieldData(userDataFields.firstName)}
+									name={t('addAssessmentFormName')}
+									//error={''}
+									// helperText={
+									// 	<>
+									// 		<ErrorIcon /> {formError[userDataFields.firstName] || ''}
+									// 	</>
+									// }
+									// onChange={(e) => {
+
+									// }}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('addAssessmentFormName'), disableUnderline: true }}
+								/>
+								<Typography variant='h6'>Remaining characters: 50</Typography>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='assessment-section-list-row'>
+						<Box className='assessment-form-collapse full-rectangular-card'>
+							<Box className={`assessment-section-head`}>
+								<Box className='assessment-section-inner'>
+									<Tooltip arrow title={t('collapseLabel')} placement={'top'}>
+										<Box className={`rotating-arrow `}>
+											<RightArrowIcon />
+										</Box>
+									</Tooltip>
+									<Box className='assessment-section-head-inner'>
+										<Box className='assessment-section-title'>
+											<Box className='title-read-mode'>
+												<Typography>{'Growth & Development'}</Typography>
+											</Box>
+											<Box className='title-edit-mode'>
+												<TextField
+													id='section-title'
+													className='helperText-bottom'
+													maxRows={3}
+													multiline
+													placeholder={t('Growth & Development')}
+													//value={getUserFieldData(userDataFields.firstName)}
+													name={t('growthDevelopment')}
+													//error={''}
+													// helperText={
+													// 	<>
+													// 		<ErrorIcon /> {formError[userDataFields.firstName] || ''}
+													// 	</>
+													// }
+													// onChange={(e) => {
+
+													// }}
+													InputLabelProps={{
+														shrink: true,
+													}}
+													InputProps={{ 'aria-label': t('growthDevelopment'), disableUnderline: true }}
+												/>
+											</Box>
+										</Box>
+										<Box className='assessment-section-des'>
+											<Box className='title-read-mode'>
+												<Typography variant='h5'>
+													{'Reflection on users growth & development since their last assessment.'}
+												</Typography>
+											</Box>
+											<Box className='title-edit-mode'>
+												<TextField
+													id='section-des'
+													className='helperText-bottom'
+													maxRows={3}
+													multiline
+													placeholder={t('Reflection on users growth & development since their last assessment.')}
+													//value={getUserFieldData(userDataFields.firstName)}
+													name={t('sectionDes')}
+													//error={''}
+													// helperText={
+													// 	<>
+													// 		<ErrorIcon /> {formError[userDataFields.firstName] || ''}
+													// 	</>
+													// }
+													// onChange={(e) => {
+
+													// }}
+													InputLabelProps={{
+														shrink: true,
+													}}
+													InputProps={{ 'aria-label': t('sectionDes'), disableUnderline: true }}
+												/>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+							<Collapse className='assessment-section-content' in={true}>
+								fsdfds
+							</Collapse>
 						</Box>
 					</Box>
 				</Box>
