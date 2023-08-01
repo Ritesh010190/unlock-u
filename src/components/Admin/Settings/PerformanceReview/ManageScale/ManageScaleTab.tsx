@@ -33,7 +33,7 @@ export const ManageScaleTab: React.FC<any> = (props: any) => {
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
 						{manageScaleTabSelected === 0 && (
 							<>
-								<ManageScaleForm {...props} />
+								<ManageScaleForm {...props} handleTabChange={handleTabChange} />
 							</>
 						)}
 						{manageScaleTabSelected === 1 && (

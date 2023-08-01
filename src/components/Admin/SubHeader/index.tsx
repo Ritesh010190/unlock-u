@@ -2,7 +2,7 @@ import { Box, Button, ListItem, ListItemAvatar, ListItemText, Tooltip, Typograph
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DashIcon, PerformanceColoredIcon } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams, supportModulePerform } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
@@ -10,6 +10,7 @@ import {
 	AddRoleIcon,
 	AddTeamsIcon,
 	AddUserIcon,
+	AssessmentFormsColoredIcon,
 	PerformReviewIcon,
 	ResetTypeIcon,
 	ReviewTempIcon,
@@ -210,9 +211,9 @@ export const SubHeader: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemAvatar>
-												<PerformReviewIcon />
+												<PerformanceColoredIcon />
 											</ListItemAvatar>
-											<ListItemText primary={t('addPerformReview')} />
+											<ListItemText primary={t('performanceCycleLevel')} />
 										</ListItem>
 										{/* <ListItem
 											id='add-review-tab'
@@ -235,9 +236,9 @@ export const SubHeader: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemAvatar>
-												<ReviewTempIcon />
+												<AssessmentFormsColoredIcon />
 											</ListItemAvatar>
-											<ListItemText primary={'Assessment Form'} />
+											<ListItemText primary={t('assessmentFormLevel')} />
 										</ListItem>
 									</>
 								}

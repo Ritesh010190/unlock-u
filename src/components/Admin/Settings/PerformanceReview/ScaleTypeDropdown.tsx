@@ -6,6 +6,7 @@ import { BottomArrowIcon, RadioTypeIcon, StarTypeIcon, SliderIcon } from '../../
 import ClickAwayListener from '@material-ui/core/ClickAwayListener';
 
 export const ScaleTypeDropdown: React.FC<any> = (props: any) => {
+	const { customScaleDetails, handleScaleTypeChange } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 
@@ -22,7 +23,7 @@ export const ScaleTypeDropdown: React.FC<any> = (props: any) => {
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={t('selectQuestionType')}
+				text={customScaleDetails?.scaleType || t('selectQuestionType')}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
@@ -30,15 +31,36 @@ export const ScaleTypeDropdown: React.FC<any> = (props: any) => {
 						<Box className='team-dropdown-inner'>
 							<Box className='dropdown-multi-list-sub-panel'>
 								<List component='div' disablePadding>
-									<ListItem component='div' className={'active'}>
+									<ListItem
+										component='div'
+										className={customScaleDetails?.scaleTypeId === 1 ? 'active' : ''}
+										onClick={() => {
+											handleScaleTypeChange(1, t('starRating'));
+											handleClickAway();
+										}}
+									>
 										<StarTypeIcon />
 										<ListItemText>{t('starRating')}</ListItemText>
 									</ListItem>
-									<ListItem component='div'>
+									<ListItem
+										component='div'
+										className={customScaleDetails?.scaleTypeId === 2 ? 'active' : ''}
+										onClick={() => {
+											handleScaleTypeChange(2, t('multipleChoice'));
+											handleClickAway();
+										}}
+									>
 										<RadioTypeIcon />
 										<ListItemText>{t('multipleChoice')}</ListItemText>
 									</ListItem>
-									<ListItem component='div'>
+									<ListItem
+										component='div'
+										className={customScaleDetails?.scaleTypeId === 3 ? 'active' : ''}
+										onClick={() => {
+											handleScaleTypeChange(3, t('slider'));
+											handleClickAway();
+										}}
+									>
 										<SliderIcon />
 										<ListItemText>{t('slider')}</ListItemText>
 									</ListItem>

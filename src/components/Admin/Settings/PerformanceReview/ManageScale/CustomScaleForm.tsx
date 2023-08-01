@@ -5,9 +5,22 @@ import { ScaleTypeDropdown } from '../ScaleTypeDropdown';
 import { MultiChoiceIcon, ReportsTooltipIcon, ScaleName, ScaleType } from '../../../../../config/svg/CommonSvgIcon';
 import { DeleteIcon, DragIndicator, WeightIcon } from '../../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
+import { Enums } from '../../../../../config/enums';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import { getRemainingCharacter } from '../../../../../config/utils';
 
 export const CustomScaleForm: React.FC<any> = (props: any) => {
+	const {
+		customScaleDetails,
+		setCustomScaleDetails,
+		handleScaleNameChange,
+		handleScaleActiveToggleClick,
+		customScaleFormError,
+		setCustomScaleFormError,
+	} = props;
 	const { t } = useTranslation();
+	const ratingScaleNameMaxLength = 30;
+
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleOpen = (event: any) => {
@@ -18,6 +31,8 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 		setOpen(false);
 		setAnchorEl(null);
 	};
+	console.log('customScaleDetails ===> ', customScaleDetails, customScaleDetails?.defaultRatingScale);
+
 	return (
 		<Box className='custom-scale-form'>
 			<Box className='custom-scale-top'>
@@ -32,7 +47,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 				<Box className='scale-name-field'>
 					<Box className='drawer-input-field '>
 						<TextField
-							id='firstName'
+							id='scaleNameCustomScale'
 							className='field-col2 helperText-bottom'
 							label={
 								<Fragment>
@@ -41,17 +56,18 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 								</Fragment>
 							}
 							placeholder={t('scaleNamePlaceholder')}
-							//value={getUserFieldData(userDataFields.firstName)}
-							name={t('scaleName')}
-							//error={''}
-							// helperText={
-							// 	<>
-							// 		<ErrorIcon /> {formError[userDataFields.firstName] || ''}
-							// 	</>
-							// }
-							// onChange={(e) => {
-
-							// }}
+							value={customScaleDetails?.scaleName || ''}
+							name={'scaleName'}
+							error={customScaleFormError?.scaleName || false}
+							helperText={
+								customScaleFormError?.scaleName ? (
+									<>
+										<ErrorIcon /> {'Please enter scale name'}
+									</>
+								) : null
+							}
+							onChange={handleScaleNameChange}
+							inputProps={{ maxLength: 150 }}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -62,10 +78,10 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 								<Grid item>
 									<Box>
 										<Switch
-											id='roleStatus'
-											name='isActive'
-											//checked={cloneObj.isActive}
-											//onChange={handleCloneForm}
+											id='isScaleActive'
+											name='isScaleActive'
+											checked={customScaleDetails?.isScaleActive || false}
+											onChange={handleScaleActiveToggleClick}
 											inputProps={{ 'aria-label': 'controlled' }}
 										/>
 									</Box>
@@ -74,6 +90,9 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 							</Grid>
 						</Box>
 					</Box>
+					<Typography variant='h6'>
+						{t('charactersRemaining')}: {getRemainingCharacter(customScaleDetails?.scaleName, 150)}
+					</Typography>
 				</Box>
 			</Box>
 			<Box className='drawer-blue-bg-full'>
@@ -143,12 +162,15 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 											// onChange={(e) => {
 
 											// }}
+											inputProps={{ maxLength: ratingScaleNameMaxLength }}
 											InputLabelProps={{
 												shrink: true,
 											}}
 											InputProps={{ 'aria-label': t('ratingPlaceholder'), disableUnderline: true }}
 										/>
-										<Typography variant='h6'>{t('charactersRemaining')}: 85</Typography>
+										<Typography variant='h6'>
+											{t('charactersRemaining')}: {ratingScaleNameMaxLength}
+										</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -169,6 +191,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 										// onChange={(e) => {
 
 										// }}
+										inputProps={{ maxLength: ratingScaleNameMaxLength }}
 										InputLabelProps={{
 											shrink: true,
 										}}
@@ -211,7 +234,9 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 											}}
 											InputProps={{ 'aria-label': t('Enter slide rating scale'), disableUnderline: true }}
 										/>
-										<Typography variant='h6'>{t('charactersRemaining')}: 85</Typography>
+										<Typography variant='h6'>
+											{t('charactersRemaining')}: {ratingScaleNameMaxLength}
+										</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -274,7 +299,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 											}}
 											InputProps={{ 'aria-label': t('addOption'), disableUnderline: true }}
 										/>
-										{/* <Typography variant='h6'>Characters remaining: 85</Typography> */}
+										{/* <Typography variant='h6'>Characters remaining: {ratingScaleNameMaxLength}</Typography> */}
 									</Box>
 								</Box>
 							</Box>

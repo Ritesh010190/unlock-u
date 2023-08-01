@@ -1149,6 +1149,7 @@
 	"accomplishmentPlaceholder": "Write your accomplishments",
 	"organizationOkrsLevel": "Organization OKRs",
 	"performReviewLevel": "Perform",
+	"performanceCycleLevel": "Performance Cycle",
 	"performanceCyclesLevel": "Performance Cycles",
 	"addPerformReview": "Add Performance Cycle",
 	"editPerformReview": "Edit Performance Cycle",
@@ -1649,7 +1650,8 @@
 	"addOption":"Add Option",
 	"addAssessmentFormName":"Add assessment form name",
 	"questionPlaceholder":"Enter your question",
-	"questionType":"Question Type",
 	"scale":"Scale",
-	"addCustomScale":"Add Custom Scale"
+	"addCustomScale":"Add Custom Scale",
+	"questionType":"Question Type",
+	"customLevel":"Custom"
 }
