@@ -1394,9 +1394,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												handleCfrOpen={handleCfrOpen}
 											/>
 										)}
-										{props.readOnlyView === true ? (
-											<></>
-										) : (
+										
 											<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
 												<Conversation
 													selectTab={'conversation'}
@@ -1408,7 +1406,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													{...props}
 												/>
 											</Box>
-										)}
+										
 										<Box className='okr-field-actions' onClick={handleUserClickOnCard}>
 											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 												<></>
@@ -1793,9 +1791,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
-														{props.readOnlyView === true ? (
-															<></>
-														) : (
+														
 															<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
 																<Conversation
 																	selectTab={'conversation'}
@@ -1806,7 +1802,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	{...props}
 																/>
 															</Box>
-														)}
+														
 														<Box className='okr-field-actions'>
 															<OkrPopperMenu
 																okr={okr}
