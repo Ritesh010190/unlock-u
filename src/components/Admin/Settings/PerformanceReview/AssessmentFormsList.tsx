@@ -249,9 +249,9 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='assessment-col3'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'isPublish')}
+								onClick={(e) => sortUserList(e, 'totalSectionsCount')}
 								className={
-									sortingAssessmentListColumn === 'isPublish'
+									sortingAssessmentListColumn === 'totalSectionsCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -266,9 +266,9 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='assessment-col4'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'isPublish')}
+								onClick={(e) => sortUserList(e, 'totalQuestionsCount')}
 								className={
-									sortingAssessmentListColumn === 'isPublish'
+									sortingAssessmentListColumn === 'totalQuestionsCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -351,10 +351,10 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 									)}
 								</ListItem>
 								<ListItem className='assessment-col3'>
-									<Typography>123</Typography>
+									<Typography>{record?.totalSectionsCount}</Typography>
 								</ListItem>
 								<ListItem className='assessment-col4'>
-									<Typography>123</Typography>
+									<Typography>{record?.totalQuestionsCount || 0}</Typography>
 								</ListItem>
 								<ListItem className='assessment-col5'>
 									<Box>

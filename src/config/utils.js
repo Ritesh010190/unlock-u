@@ -38,6 +38,7 @@ import {
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
+import { MultiChoiceIcon } from './svg/CommonSvgIcon';
 
 const signalR = require('@microsoft/signalr');
 
@@ -1554,4 +1555,28 @@ export const getRemainingCharacter = (currentValue = '', maxLimit = 0) => {
 	// } else {
 	// 	return maxLimit - curLength;
 	// }
+};
+
+export const getScaleNameBasedOnType = (scaleTypeId = Enums.ONE, scaleType = '') => {
+	const scaleTypeName = {
+		[Enums.TWO]: <MultiChoiceIcon />,
+		[Enums.THREE]: 'Slide',
+	};
+
+	return scaleTypeName[scaleTypeId] || 'Star';
+};
+
+export const getScaleNamePlaceholderBasedOnType = (scaleTypeId = Enums.ONE, scaleType = '') => {
+	const scaleTypeName = {
+		[Enums.TWO]: 'multi choice',
+		[Enums.THREE]: 'slide',
+	};
+
+	return scaleTypeName[scaleTypeId] || 'star';
+};
+
+export const numberOnly = (inputVal = '') => {
+	const numericRegex = /^[0-9]*$/;
+
+	return numericRegex.test(inputVal);
 };

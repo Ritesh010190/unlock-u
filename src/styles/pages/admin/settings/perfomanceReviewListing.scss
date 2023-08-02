@@ -668,12 +668,14 @@
 	max-width: 297px;
 	.dropdown-button {
 		width: 297px;
+		padding: 4px 7px;
+		line-height: 22px;
 	}
 	.MuiList-root {
 		border-top: 1.4px solid $color-hover;
 		.MuiListItem-root {
 			border-bottom: 1px solid rgba($color-input-field, 0.2);
-			padding: 10px 1em;
+			padding: 10px 7px;
 			max-height: 215px;
 			svg {
 				width: 14px;
@@ -685,6 +687,9 @@
 				line-height: $line-height4;
 			}
 		}
+	}
+	.team-dropdown {
+		padding-top: 30px;
 	}
 }
 .custom-scale-form {
@@ -729,6 +734,12 @@
 					.MuiSwitch-track {
 						background: rgba($color-primary2, 0.5);
 					}
+				}
+			}
+			.MuiInputBase-root {
+				padding: 4px 7px;
+				.MuiInputBase-input {
+					line-height: 22px;
 				}
 			}
 		}
@@ -844,8 +855,13 @@
 					@include flex;
 					@include align-items(center);
 					font-weight: $font-weight-regular;
+					span {
+						margin-right: 5px;
+						font-size: $font-size-h5;
+						line-height: $line-height3;
+					}
 					svg {
-						margin-left: 10px;
+						margin-left: 5px;
 					}
 				}
 			}
