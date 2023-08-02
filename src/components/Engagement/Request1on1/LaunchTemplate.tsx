@@ -66,8 +66,7 @@ export const LaunchTemplate = (props: any) => {
 		setOtherAllTaskList,
 		setCopiedTaskList,
 		updateTaskList,
-		resetHighlightOneOnOneTask,
-		taskPagingInfo
+		resetHighlightOneOnOneTask
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -86,6 +85,7 @@ export const LaunchTemplate = (props: any) => {
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
 	};
+	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
 
 	const [formDetails, setFormDetails] = useState<any>({
 		taskName: '',
@@ -360,6 +360,7 @@ export const LaunchTemplate = (props: any) => {
 			setCompleteBy(null);
 			setIsUserAssigned(false);
 			setAssignedEmployeeId(userDetail?.employeeId);
+
 		} else {
 			console.log('handleAddNewTask ===> ', taskDueDateError, taskNameError);
 		}
@@ -683,11 +684,13 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
-			const { entity } = taskListResp || {};
+			const { entity, pagingInfo } = taskListResp || {};
 			// const { totalPages, pageIndex = 0 } = pagingInfo || {};
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
+			setTaskPagingInfo(pagingInfo);
+
 			if (taskGroupByResponses && taskGroupByResponses.length) {
 				setTaskGroupByList(taskGroupByResponses);
 			} else {
@@ -1134,6 +1137,7 @@ export const LaunchTemplate = (props: any) => {
 			let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
 			updatedCopiedTaskList = updatedCopiedTaskList?.filter((rec: any) => rec.taskId !== task?.copiedTaskId);
 			setCopiedTaskList([...updatedCopiedTaskList]);
+			setTaskPagingInfo({ ...taskPagingInfo, totalRecords: myTasksData.length });
 		} else {
 			// setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
 			setOpenDeleteDialog({ open: true, details: { task } });
@@ -1271,6 +1275,7 @@ export const LaunchTemplate = (props: any) => {
 		} else {
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			setAllTaskList([newTask, ...tasksCopy]);
+			setTaskPagingInfo({ ...taskPagingInfo, totalRecords: taskPagingInfo.totalRecords + 1 });
 		}
 	};
 
@@ -1511,6 +1516,8 @@ export const LaunchTemplate = (props: any) => {
 										getRecentSearchesList={getRecentSearchesList}
 										handleSaveCallBack={handleSaveCallBack}
 										resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
+										taskPagingInfo={taskPagingInfo}
+								        setTaskPagingInfo={setTaskPagingInfo}
 									/>
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
