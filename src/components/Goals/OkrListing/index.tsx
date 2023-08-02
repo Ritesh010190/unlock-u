@@ -1351,7 +1351,7 @@ export const OkrListing: React.FC<any> = (props) => {
 											<Box className='okr-blank-popup' id='no-okr-blank-page'>
 												<Box className='okr-popup-inner'>
 													<Box className='okr-blank-head'>
-														<Typography variant='h2'>Welcome to Unlock:Talent</Typography>
+														<Typography variant='h2'>Welcome to Unlock:U</Typography>
 													</Box>
 													<Box className='okr-popup-link'>
 														<Box

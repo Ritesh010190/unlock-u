@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
 						<a target='_blank' rel='noopener noreferrer' href='https://unlockokr.com/'>
 							www.unlockokr.com
 						</a>{' '}
-						(the "Site") and all products and services, including the Unlock:Talent SaaS platform (the "Services").
+						(the "Site") and all products and services, including the Unlock:U SaaS platform (the "Services").
 					</Typography>
 					<Typography variant='h3'>Personal identification information</Typography>
 					<Typography>
