@@ -1644,10 +1644,11 @@
 	"scaleType":"Scale Type",
 	"points":"Points",
 	"pointsTooltip":"Points will be considered during the score calculation",
-	"ratingPlaceholder":"Enter star rating scale",
+	"ratingPlaceholder":"Enter {{scaleType}} rating scale",
 	"charactersRemaining":"Characters remaining",
 	"customScaleNote":"Note: The custom scale is applicable to all the assessment forms. You can add upto 10 options.",
 	"addOption":"Add Option",
 	"questionType":"Question Type",
-	"customLevel":"Custom"
+	"customLevel":"Custom",
+	"deleteRatingScale": "Are you sure you want to delete"
 }

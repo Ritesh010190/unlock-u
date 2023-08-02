@@ -5,10 +5,21 @@ import { MainDrawer } from '../../../CommonComponent/MainDrawer';
 import { ManageScaleTab } from './ManageScaleTab';
 
 export const ManageScale: React.FC<any> = (props: any) => {
-	const { openManageScaleDrawer, setOpenManageScaleDrawer, manageScaleTabSelected, setManageScaleTabSelected } = props;
+	const {
+		openManageScaleDrawer,
+		setOpenManageScaleDrawer,
+		manageScaleTabSelected,
+		setManageScaleTabSelected,
+		resetCustomScaleTabData,
+		handleSaveCustomScaleForm,
+	} = props;
 	const { t } = useTranslation();
 	const handleDrawerClose = (event: any, type: string) => {
-		setOpenManageScaleDrawer(false);
+		if (type === 'close' || type === 'cancel') {
+			resetCustomScaleTabData(0, 1);
+		} else if (type === 'save' || type === 'draft') {
+			handleSaveCustomScaleForm(event);
+		}
 	};
 	return (
 		<MainDrawer

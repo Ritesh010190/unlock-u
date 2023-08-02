@@ -5,10 +5,10 @@ import { ManageScaleForm } from './ManageScaleForm';
 import { CustomScaleForm } from './CustomScaleForm';
 
 export const ManageScaleTab: React.FC<any> = (props: any) => {
-	const { manageScaleTabSelected, setManageScaleTabSelected } = props;
+	const { manageScaleTabSelected, setManageScaleTabSelected, resetCustomScaleTabData } = props;
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
-		setManageScaleTabSelected(newValue);
+		resetCustomScaleTabData(newValue, 2);
 	};
 	function a11yProps(index: number) {
 		return {

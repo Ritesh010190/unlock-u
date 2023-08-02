@@ -108,6 +108,19 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	];
 	const refObject = useRef<any>(null);
 	const refObjectAssessmentForm = useRef<any>(null);
+	const defaultCustomScaleCreateData = {
+		scaleType: t('starRating'),
+		scaleTypeId: Enums.ONE,
+		scaleName: '',
+		isScaleActive: true,
+		defaultRatingScaleCount: Enums.TWO,
+		maxRatingScaleCount: Enums.TEN,
+		ratingScaleDetails: [
+			{ ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '' },
+			{ ratingScale: '', point: 0, scaleIndex: 2, isDisable: false, isError: false, errorMessage: '' },
+			{ ratingScale: '', point: 0, scaleIndex: 3, isDisable: true, isError: false, errorMessage: '' },
+		],
+	};
 	// const ref1 = useRef<any>(null);
 	// const ref2 = useRef<any>(null);
 
@@ -149,16 +162,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const [openManageScaleDrawer, setOpenManageScaleDrawer] = useState<any>(false);
 	const [manageScaleTabSelected, setManageScaleTabSelected] = useState<any>(0);
-	const [customScaleDetails, setCustomScaleDetails] = useState({
-		scaleType: t('starRating'),
-		scaleTypeId: 1,
-		scaleName: '',
-		isScaleActive: true,
-		defaultRatingScale: Enums.TWO,
-		ratingScaleDetails: [],
-	});
+	const [customScaleDetails, setCustomScaleDetails] = useState(defaultCustomScaleCreateData);
 	const [customScaleFormError, setCustomScaleFormError] = useState({
 		scaleName: false,
+	});
+	const [isCustomScaleEdited, setIsCustomScaleEdited] = useState(false);
+	const [modalCustomScaleProps, setModalCustomScaleProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		alertType: '',
 	});
 
 	useEffect(() => {
@@ -984,6 +997,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalPerformanceProps({ open: false, message: '', details: '' });
 		}
 	};
+	// ==============================================================================
+	// ==============================================================================
 	const handleManageScale = (event: any) => {
 		setManageScaleTabSelected(Enums.ZERO);
 		setOpenManageScaleDrawer(true);
@@ -992,8 +1007,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		try {
 			const { name, value } = event?.target || {};
 			setCustomScaleDetails({ ...customScaleDetails, [name]: value });
+			setIsCustomScaleEdited(true);
 		} catch (e) {
 			setCustomScaleDetails({ ...customScaleDetails, scaleName: '' });
+			setIsCustomScaleEdited(true);
 			console.error(e);
 		}
 	};
@@ -1001,20 +1018,115 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		try {
 			const { name, checked } = event?.target || {};
 			setCustomScaleDetails({ ...customScaleDetails, [name]: checked });
+			setIsCustomScaleEdited(true);
 		} catch (e) {
 			setCustomScaleDetails({ ...customScaleDetails, isScaleActive: false });
+			setIsCustomScaleEdited(true);
 			console.error(e);
 		}
 	};
 	const handleScaleTypeChange = (id = 0, name: '') => {
 		try {
 			setCustomScaleDetails({ ...customScaleDetails, scaleType: name, scaleTypeId: id });
+			setIsCustomScaleEdited(true);
 		} catch (e) {
 			setCustomScaleDetails({ ...customScaleDetails, scaleType: '', scaleTypeId: 0 });
+			setIsCustomScaleEdited(true);
 			console.error(e);
 		}
 	};
+	const updateRatingScale = (scale: any, key: string, value: any) => {
+		// console.log('updateRatingScale ===> ', scale, key, value);
+		const { ratingScaleDetails } = customScaleDetails || {};
+		let copyRatingScaleDetails = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
+		copyRatingScaleDetails.map((rec: any) => {
+			if (rec?.scaleIndex === scale?.scaleIndex) {
+				rec[key] = value;
+				rec.isDisable = false;
+			}
+			return rec;
+		});
+		const lastRec =
+			copyRatingScaleDetails && copyRatingScaleDetails?.length
+				? copyRatingScaleDetails[copyRatingScaleDetails.length - 1]
+				: null;
+		if (scale && lastRec && lastRec.scaleIndex < Enums.TEN && scale?.scaleIndex === lastRec?.scaleIndex) {
+			copyRatingScaleDetails.push({
+				ratingScale: '',
+				point: 0,
+				scaleIndex: lastRec && lastRec?.scaleIndex ? lastRec.scaleIndex + 1 : 1,
+				isDisable: true,
+				isError: false,
+				errorMessage: '',
+			});
+		}
+		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...copyRatingScaleDetails] });
+		setIsCustomScaleEdited(true);
+	};
+	const handleConfirmDeleteRatingScaleClick = (e: any, scale: any) => {
+		// console.log('handleConfirmDeleteRatingScaleClick ===> ', scale);
+		const { ratingScaleDetails } = customScaleDetails || {};
+		const copyRatingScaleDetails = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
+		const updatedRatingScaleDetails = copyRatingScaleDetails
+			.filter((rec: any) => rec?.scaleIndex !== scale?.scaleIndex)
+			.map((rec: any, indexVal: number) => ({ ...rec, scaleIndex: indexVal + 1 }));
 
+		const lastRec = updatedRatingScaleDetails[updatedRatingScaleDetails.length - 1];
+		if (
+			updatedRatingScaleDetails &&
+			updatedRatingScaleDetails?.length &&
+			updatedRatingScaleDetails?.length < Enums.TEN &&
+			!lastRec?.isDisable
+		) {
+			updatedRatingScaleDetails.push({
+				ratingScale: '',
+				point: 0,
+				scaleIndex: lastRec && lastRec?.scaleIndex ? lastRec.scaleIndex + 1 : 1,
+				isDisable: true,
+				isError: false,
+				errorMessage: '',
+			});
+		}
+		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...updatedRatingScaleDetails] });
+	};
+	const resetCustomScaleTabData = (tabIndex = 0, type = 1) => {
+		if (isCustomScaleEdited) {
+			setModalCustomScaleProps({
+				open: true,
+				message: t('taskUnsavedChanges'),
+				details: type,
+				alertType: 'unSaveCustomScale',
+			});
+		} else {
+			setCustomScaleDetails(defaultCustomScaleCreateData);
+			setManageScaleTabSelected(tabIndex);
+			type === 1 && setOpenManageScaleDrawer(false);
+			setIsCustomScaleEdited(false);
+		}
+	};
+	const handleSaveCustomScaleForm = async (event: any) => {
+		try {
+			console.log('handleSaveCustomScaleForm ===> ', customScaleDetails);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCustomScaleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			const { alertType, details } = modalCustomScaleProps;
+			if (alertType === 'unSaveCustomScale') {
+				setCustomScaleDetails(defaultCustomScaleCreateData);
+				setManageScaleTabSelected(0);
+				details === 1 && setOpenManageScaleDrawer(false);
+			}
+			setIsCustomScaleEdited(false);
+			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
+		} else {
+			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
+		}
+	};
+	// ==============================================================================
 	// ===============================================================================
 	const getRatingFormListDetails = async (requestPayload: any) => {
 		setLoader(true);
@@ -1483,6 +1595,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					customScaleFormError={customScaleFormError}
 					setCustomScaleFormError={setCustomScaleFormError}
 					handleScaleTypeChange={handleScaleTypeChange}
+					updateRatingScale={updateRatingScale}
+					handleConfirmDeleteRatingScaleClick={handleConfirmDeleteRatingScaleClick}
+					resetCustomScaleTabData={resetCustomScaleTabData}
+					isCustomScaleEdited={isCustomScaleEdited}
+					setIsCustomScaleEdited={setIsCustomScaleEdited}
+					handleSaveCustomScaleForm={handleSaveCustomScaleForm}
 				/>
 			)}
 			{assessmentPreview && assessmentPreview?.open ? (
@@ -1524,6 +1642,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					message={modalPerformanceProps?.message || ''}
 					handleCloseModal={handlePerformanceCloseModal}
 					modalOpen={modalPerformanceProps.open}
+				/>
+			)}
+			{modalCustomScaleProps && modalCustomScaleProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalCustomScaleProps?.message || ''}
+					handleCloseModal={handleCustomScaleCloseModal}
+					modalOpen={modalCustomScaleProps.open}
 				/>
 			)}
 		</>
