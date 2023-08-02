@@ -59,7 +59,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setIsCreateLinkPopupOpen,
 		selectedDate,
 		handleSaveCallBack,
-		selectedUser,
+		selectedUser
 	} = props;
 	// console.log('WeeklyTaskDetails ===> ', props);
 
@@ -72,6 +72,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
 	const { loaderStatus } = useSelector((state: any) => state.commonReducer);
+	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
 
 	const defaultFormDetails = {
 		taskName: '',
@@ -165,6 +166,8 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
+			setTaskPagingInfo(pagingInfo);
+
 			if (taskGroupByResponses && taskGroupByResponses.length) {
 				setTaskGroupByList(taskGroupByResponses);
 			} else {
@@ -734,6 +737,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						globalTaskRequest={globalTaskRequest}
 						setGlobalTaskRequest={setGlobalTaskRequest}
 						setPageIndex={setPageIndex}
+						taskPagingInfo={taskPagingInfo}
 						setTabSelected={setTabSelectedVal}
 						filterDetails={filterDetails}
 						allTaskList={allTaskList}
