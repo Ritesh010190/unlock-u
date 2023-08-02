@@ -60,6 +60,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		selectedDate,
 		handleSaveCallBack,
 		selectedUser,
+		taskPagingInfo
 	} = props;
 	// console.log('WeeklyTaskDetails ===> ', props);
 
@@ -734,6 +735,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						globalTaskRequest={globalTaskRequest}
 						setGlobalTaskRequest={setGlobalTaskRequest}
 						setPageIndex={setPageIndex}
+						taskPagingInfo={taskPagingInfo}
 						setTabSelected={setTabSelectedVal}
 						filterDetails={filterDetails}
 						allTaskList={allTaskList}

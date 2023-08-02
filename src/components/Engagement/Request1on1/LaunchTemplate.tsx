@@ -67,6 +67,7 @@ export const LaunchTemplate = (props: any) => {
 		setCopiedTaskList,
 		updateTaskList,
 		resetHighlightOneOnOneTask,
+		taskPagingInfo
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -1540,6 +1541,7 @@ export const LaunchTemplate = (props: any) => {
 											setPageIndex={setPageIndex}
 											setTabSelected={setSelect1on1Tab}
 											filterDetails={filterDetails}
+											taskPagingInfo={taskPagingInfo}
 											allTaskList={allTaskList}
 											completedTaskCount={completedTaskCount}
 											toDoTaskCount={toDoTaskCount}
@@ -1723,6 +1725,7 @@ export const LaunchTemplate = (props: any) => {
 												handleSortingFilterClick={handleSortingFilterClick}
 												showLoadMore={showLoadMore}
 												pageIndexVal={pageIndexVal}
+												taskPagingInfo={taskPagingInfo}
 												fetchGlobalTask={fetchGlobalTask}
 												handleTaskNameClick={handleTaskNameClick}
 												handleTaskChange={handleTaskChange}

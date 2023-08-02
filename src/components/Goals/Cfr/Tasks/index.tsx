@@ -49,6 +49,7 @@ export const Tasks: React.FC<any> = (props) => {
 		kr,
 		tabSelected,
 		taskStatus,
+		taskPagingInfo,
 		// tasks,
 		// 	setTaskCount,
 		// 	setLoader,
@@ -1144,6 +1145,7 @@ export const Tasks: React.FC<any> = (props) => {
 						setGlobalTaskRequest={setGlobalTaskRequest}
 						setPageIndex={setPageIndex}
 						setTabSelected={setTabSelectedVal}
+						taskPagingInfo={taskPagingInfo}
 						filterDetails={filterDetails}
 						allTaskList={allTaskList}
 						completedTaskCount={completedTaskCount}
