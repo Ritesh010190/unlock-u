@@ -555,7 +555,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId === idVal);
 			}
 			let contData = {
-				employeeId: selectedTeam.isParent ? 0 : idVal,
+				employeeId: selectedTeam.isParent ? 0 : parseInt(idVal),
 				assignmentTypeId: 2,
 				isExternal: selectedTeam.isExternal === true ? true : false,
 				objectiveName: contributorDetail.objectiveName,

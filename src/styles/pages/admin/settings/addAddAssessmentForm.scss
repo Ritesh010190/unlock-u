@@ -15,6 +15,9 @@
 			}
 		}
 	}
+	.input-label-pad {
+		padding: 0 8.4px 0;
+	}
 }
 /**assessment card css start here**/
 .assessment-card {
@@ -91,7 +94,6 @@
 				}
 			}
 			.section-count {
-				padding: 0px 9px 0px;
 				line-height: 10px;
 			}
 		}
@@ -142,7 +144,15 @@
 				padding: 0px 20px 20px;
 			}
 		}
-
+		.section-actions {
+			.btn-text {
+				margin-left: 14px;
+				color: $color-primary1;
+			}
+		}
+		.section-actions {
+			margin-top: 20px;
+		}
 		/**question row css start here**/
 		.assessment-question-row {
 			background: $color-bg-form;
@@ -158,9 +168,23 @@
 				max-width: 100%;
 				background: $color-white;
 				.dropdown-button {
+					padding: 4px 7px;
 					width: 100%;
 					min-width: 100%;
 					max-width: 100%;
+					span {
+						&.MuiButton-label {
+							min-height: 22px;
+						}
+					}
+				}
+				.team-dropdown {
+					padding-top: 30px;
+					.MuiList-root {
+						.MuiListItem-root {
+							padding: 10px 7px;
+						}
+					}
 				}
 			}
 			.MuiFormLabel-root {
@@ -195,8 +219,12 @@
 					width: 100%;
 				}
 				.MuiInputBase-root {
+					padding: 4px 7px;
 					width: 100%;
 					background: $color-white;
+					.MuiInput-input {
+						line-height: 22px;
+					}
 				}
 			}
 			.scale-info {
