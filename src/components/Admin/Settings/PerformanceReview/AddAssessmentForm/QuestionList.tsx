@@ -75,7 +75,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 						</FormLabel>
 						<ScaleTypeDropdown {...props} />
 					</Box>
-					<OKRButton icon={<DeleteIcon />} className='editIcon' />
+					<OKRButton icon={<DeleteIcon />} className='editIcon' title={t('delete')} />
 				</Box>
 			</Box>
 			<Box className='scale-info'>
