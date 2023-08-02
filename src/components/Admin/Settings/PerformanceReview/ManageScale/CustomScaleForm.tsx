@@ -2,7 +2,13 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { Box, ClickAwayListener, FormLabel, Grid, Popper, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ScaleTypeDropdown } from '../ScaleTypeDropdown';
-import { MultiChoiceIcon, ReportsTooltipIcon, ScaleName, ScaleType } from '../../../../../config/svg/CommonSvgIcon';
+import {
+	MultiChoiceIcon,
+	PointIcon,
+	ReportsTooltipIcon,
+	ScaleName,
+	ScaleType,
+} from '../../../../../config/svg/CommonSvgIcon';
 import { DeleteIcon, DragIndicator, WeightIcon } from '../../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Enums } from '../../../../../config/enums';
@@ -192,7 +198,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 														<Box className='question-label'>
 															{/* <DragIndicator /> */}
 															<Typography variant='h5'>
-																{scaleIndex}
+																<Typography component='span'>{scaleIndex}</Typography>
 																{getScaleNameBasedOnType(
 																	customScaleDetails?.scaleTypeId,
 																	customScaleDetails?.scaleType

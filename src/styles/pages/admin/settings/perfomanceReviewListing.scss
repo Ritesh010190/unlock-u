@@ -663,27 +663,40 @@
 	}
 }
 /**custom scale css start here**/
+.okr-team-dropdown.scale-type-dropdown {
+	min-width: 297px;
+	max-width: 297px;
+	.dropdown-button {
+		width: 297px;
+		padding: 4px 7px;
+		line-height: 22px;
+	}
+	.MuiList-root {
+		border-top: 1.4px solid $color-hover;
+		.MuiListItem-root {
+			border-bottom: 1px solid rgba($color-input-field, 0.2);
+			padding: 10px 7px;
+			max-height: 215px;
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 10px;
+			}
+			.MuiTypography-body1 {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+			}
+		}
+	}
+	.team-dropdown {
+		padding-top: 30px;
+	}
+}
 .custom-scale-form {
 	.custom-scale-top {
 		.drawer-input-field {
 			&:first-child {
 				padding-bottom: 15px !important;
-			}
-		}
-		.okr-team-dropdown {
-			min-width: 297px;
-			max-width: 297px;
-			.dropdown-button {
-				width: 297px;
-			}
-			.MuiList-root {
-				.MuiListItem-root {
-					svg {
-						width: 14px;
-						height: 14px;
-						margin-right: 10px;
-					}
-				}
 			}
 		}
 	}
@@ -707,6 +720,27 @@
 						}
 					}
 				}
+				.MuiSwitch-root {
+					.MuiSwitch-switchBase {
+						padding: 3px;
+						.MuiSwitch-thumb {
+							width: 8px;
+							height: 8px;
+						}
+						&.Mui-checked + .MuiSwitch-track {
+							background: $color-completed;
+						}
+					}
+					.MuiSwitch-track {
+						background: rgba($color-primary2, 0.5);
+					}
+				}
+			}
+			.MuiInputBase-root {
+				padding: 4px 7px;
+				.MuiInputBase-input {
+					line-height: 22px;
+				}
 			}
 		}
 	}
@@ -720,6 +754,16 @@
 			max-width: 320px;
 		}
 	}
+	.rating-type-listing {
+		.rating-row {
+			.col-1 {
+				width: calc(100% - 178px);
+			}
+			.col-2 {
+				width: 148px;
+			}
+		}
+	}
 }
 .rating-type-listing {
 	padding: 30px 0;
@@ -731,6 +775,9 @@
 		}
 		.weightage-head {
 			@include flex;
+			.MuiTypography-h5 {
+				font-weight: normal;
+			}
 			.MuiTypography-root {
 				svg {
 					width: 14px;
@@ -770,23 +817,32 @@
 			padding: 0px;
 		}
 		.MuiInputBase-root {
+			padding: 4px 7px;
 			background: $color-white;
+			&.Mui-disabled {
+				background: $color-bg-teamstag;
+			}
+			.MuiInput-input {
+				line-height: 22px;
+			}
 		}
 		.col-1 {
-			width: calc(100% - 184px);
+			width: calc(100% - 139px);
 		}
 		.col-2 {
-			width: 154px;
+			width: 109px;
 		}
 		.question-text {
 			@include flex;
 			@include align-items(flex-start);
+			@include justify-content(space-between);
 			position: relative;
 			.question-label {
 				position: relative;
-				min-height: 39px;
+				min-height: 33px;
 				@include flex;
 				@include align-items(center);
+				width: 60px;
 				> svg {
 					position: absolute;
 					left: -22px;
@@ -796,9 +852,17 @@
 					margin-top: -7px;
 				}
 				.MuiTypography-root {
-					width: 90px;
 					@include flex;
 					@include align-items(center);
+					font-weight: $font-weight-regular;
+					span {
+						margin-right: 5px;
+						font-size: $font-size-h5;
+						line-height: $line-height3;
+					}
+					svg {
+						margin-left: 5px;
+					}
 				}
 			}
 			.textbox-wrap {
@@ -850,5 +914,13 @@
 		padding-right: 15px;
 		resize: none;
 		@include custom-scrollbar-small-width;
+	}
+	&.point-tooltip-page {
+		margin-top: 7px;
+		margin-left: 0px;
+		&::before {
+			right: 54px;
+			left: auto;
+		}
 	}
 }
