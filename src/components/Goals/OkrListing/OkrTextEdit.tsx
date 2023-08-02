@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ClickAwayListener, TextField, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-import './style.scss';
+//import './style.scss';
 import { useDispatch } from 'react-redux';
 import { setOkrCreationInProgress } from '../../../action/common';
 
@@ -21,21 +21,21 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData, textValue)}>
 			<Box className='edit-okr-field'>
 				<TextField
-					rows={2}
+					maxRows={2}
 					multiline
 					value={textValue}
 					autoFocus
 					fullWidth
 					onChange={(e) => {
-						setTextValue(e.target.value)
+						setTextValue(e.target.value);
 						dispatch(setOkrCreationInProgress(true));
 					}}
 					inputRef={inputRef}
 					onFocus={(e) => enterFocus(e)}
 				/>
-				<Box className='edit-okr-actions'>
+				<Box className='textfield-action-btn'>
 					<OKRButton
-						className='edit-okr-cancel'
+						className='cancel-btn'
 						icon={<CancelIcon />}
 						handleClick={(e) => {
 							e.preventDefault();
@@ -45,7 +45,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 						}}
 					/>
 					<OKRButton
-						className='edit-okr-save'
+						className='save-btn'
 						icon={<TickIcon />}
 						handleClick={(e) => {
 							e.preventDefault();

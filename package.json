@@ -1,6 +1,6 @@
 {
 	"name": "okr-portal",
-	"version": "3.4.0",
+	"version": "3.4.1",
 	"private": true,
 	"devDependencies": {
 		"@azure/msal-browser": "^2.14.2",
@@ -127,7 +127,7 @@
 	},
 	"scripts": {
 		"start": "set HTTPS=true&&react-scripts start",
-		"build": "react-scripts --max_old_space_size=4096 build",
+		"build": "react-scripts --max_old_space_size=8000 build",
 		"build:dev": "env-cmd -f ./.env.dev npm run-script build",
 		"build:qa": "env-cmd -f ./.env.qa npm run-script build",
 		"build:trial": "env-cmd -f ./.env.trial npm run-script build",

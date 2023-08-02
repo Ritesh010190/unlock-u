@@ -218,6 +218,34 @@ export const AssessmentQuestion = (props: any) => {
 			}
 		}
 	};
+	const getRatingValue = (ratingValue: any, type = 1) => {
+		let ratingVal = type === 1 ? getPerformanceRatings(performanceRatings, ratingValue) : ratingValue;
+		return !props.fromTeamAssessment ? (
+			!employeeAssessmentResponse.isVisibleIfEachCompleted &&
+			!employeeAssessmentResponse.isVisibleIfFinalCompleted &&
+			!employeeAssessmentResponse.isVisibleOnlyFinalIfFinalCompleted ? (
+				<>{employeeAssessmentResponse.isManagerAssessmentDone ? 'Done' : '- -'}</>
+			) : employeeAssessmentResponse.isVisibleIfFinalCompleted ? (
+				<>
+					{!employeeAssessmentResponse.isManagerAssessmentDone
+						? '- -'
+						: employeeAssessmentResponse.finalRatingId !== 0 && employeeAssessmentResponse.isManagerAssessmentDone
+						? ratingVal
+						: 'Done'}
+				</>
+			) : employeeAssessmentResponse.isVisibleOnlyFinalIfFinalCompleted ? (
+				<>{employeeAssessmentResponse.isManagerAssessmentDone ? 'Done' : '- -'}</>
+			) : employeeAssessmentResponse.isVisibleIfEachCompleted && employeeAssessmentResponse.isManagerAssessmentDone ? (
+				ratingVal
+			) : (
+				<>- -</>
+			)
+		) : props.fromTeamAssessment && ratingValue ? (
+			ratingVal
+		) : (
+			'- -'
+		);
+	};
 	return (
 		<>
 			<Box className='perform-assess-head'>
@@ -360,8 +388,7 @@ export const AssessmentQuestion = (props: any) => {
 									<TableRow className='assessment-ques-list'>
 										<TableCell colSpan={employeeList.length + 2}>
 											<Table style={{ width: '100%' }}>
-												{questionList?.ratingQuestions &&
-													questionList?.ratingQuestions.length &&
+												{questionList?.ratingQuestions && questionList?.ratingQuestions.length ? (
 													questionList.ratingQuestions.map((question: any, index: number) => (
 														<>
 															<TableRow key={index} className='assessment-ques-row'>
@@ -412,12 +439,12 @@ export const AssessmentQuestion = (props: any) => {
 																									</>
 																								) : !props.canEditQuestionsWithRating && !props.finalSubmitted ? (
 																									<>Rating Not Done</>
+																								) : item.ratingValue !== null ? (
+																									<Typography variant='h5'>
+																										{getRatingValue(item.ratingValue, 1)}
+																									</Typography>
 																								) : (
-																									item.ratingValue !== null && (
-																										<Typography variant='h5'>
-																											{getPerformanceRatings(performanceRatings, item.ratingValue)}
-																										</Typography>
-																									)
+																									'--'
 																								)}
 																							</Box>
 																						)
@@ -430,7 +457,10 @@ export const AssessmentQuestion = (props: any) => {
 																<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 															</TableRow>
 														</>
-													))}
+													))
+												) : (
+													<></>
+												)}
 											</Table>
 										</TableCell>
 									</TableRow>
@@ -506,9 +536,13 @@ export const AssessmentQuestion = (props: any) => {
 																											/>
 																										) : !props.canEditQuestionsWithRating && !props.finalSubmitted ? (
 																											<>Rating Not Done</>
+																										) : item.ratingValue !== null ? (
+																											<Typography variant='h5' className='font-weight-normal'>
+																												{getRatingValue(item.ratingValue, 2)}
+																											</Typography>
 																										) : (
 																											<Typography variant='h5' className='font-weight-normal'>
-																												{item.ratingValue}
+																												{'- -'}
 																											</Typography>
 																										)}
 																									</>

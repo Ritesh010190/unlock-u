@@ -8,6 +8,7 @@ import { DownloadIcon } from '../../../config/svg/CommonSvg';
 import { getMeetingNotes } from '../../../action/oneOnOneRequest';
 import { getUserDetails } from '../../../config/utils';
 import { MeetingDetailPdf } from './MeetingDetailPdf';
+import { getMonthDateYearTime } from '../../../config/utils';
 
 export default function MeetingNotesDownload(props) {
 	const { itemDetail, setLoader } = props;
@@ -66,7 +67,6 @@ export default function MeetingNotesDownload(props) {
 		setLoader(true);
 		fetchOkrDetail(e, item);
 	};
-
 	return (
 		<Fragment>
 			{/* {loader && <LinearLoader />} */}
@@ -80,7 +80,12 @@ export default function MeetingNotesDownload(props) {
 				{show && meetingDetail && (
 					<PDFDownloadLink
 						document={meetingDetail && <MeetingDetailPdf data={meetingDetail} {...props} />}
-						fileName={meetingDetail && `${'MOM_Notes'}.pdf`}
+						fileName={
+							meetingDetail &&
+							`${'MoM_'}${
+								meetingDetail?.launchCompletedDate ? getMonthDateYearTime(meetingDetail?.launchCompletedDate) : ''
+							}${meetingDetail?.launchCompletedDate ? '_' : ''}${meetingDetail.oneToOneTitle}.pdf`
+						}
 						style={{ display: 'none' }}
 					>
 						<Tooltip title={t('downloadMOM')} arrow>

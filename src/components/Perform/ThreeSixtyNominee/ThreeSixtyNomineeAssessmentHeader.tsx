@@ -25,6 +25,7 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const [isShowTakeAssessment, setIsShowTakeAssessment] = useState<boolean>(false);
 	const dispatch = useDispatch();
@@ -185,7 +186,8 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='box-content'>
 							<Typography variant='h5'>{t('selfAssessment')}</Typography>
-							<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
+							{/* <Typography variant='h6'>{t('selfAssessmentDes')}</Typography> */}
+							{okrMasterData?.performanceAssessmentTextResponses[0]?.constantDescription || ''}
 						</Box>
 					</Box>
 				) : (
@@ -201,7 +203,6 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 					}`}
 					onClick={() => {
 						if (employeeAssessmentResponse.managerAssessmentScore) {
-							
 							props.setShowEvaluationType(
 								props.showEvaluationType === 1 // if 360
 									? 3 // set manager
@@ -231,7 +232,10 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('managerAssessment')}</Typography>
-						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
+						{/* <Typography variant='h6'>{t('managerAssessmentDes')}</Typography> */}
+						<Typography variant='h6'>
+							{okrMasterData?.performanceAssessmentTextResponses[1]?.constantDescription || ''}
+						</Typography>
 					</Box>
 				</Box>
 				{employeeAssessmentResponse.isThreeSixtyEnabled && (
@@ -244,9 +248,7 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.threeSixtyScore
-									? employeeAssessmentResponse.threeSixtyScore
-									: '- -'}
+								{employeeAssessmentResponse.threeSixtyScore ? employeeAssessmentResponse.threeSixtyScore : '- -'}
 							</Typography>
 						</Box>
 						<Box className='box-setting-des'>
@@ -257,7 +259,11 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='box-content'>
 							<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
-							<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
+							{/* <Typography variant='h6'>{t('assessment360degreeDes')}</Typography> */}
+							<Typography variant='h6'>
+								{okrMasterData?.performanceAssessmentTextResponses[2]?.constantDescription ||
+									t('assessment360degreeDes')}
+							</Typography>
 						</Box>
 					</Box>
 				)}
@@ -282,7 +288,10 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='box-content'>
 							<Typography variant='h5'>{t('committedOKRs')}</Typography>
-							<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
+							{/* <Typography variant='h6'>{t('committedOKRsDes')}</Typography> */}
+							<Typography variant='h6'>
+								{okrMasterData?.performanceAssessmentTextResponses[3]?.constantDescription || ''}
+							</Typography>
 						</Box>
 					</Box>
 				) : (
@@ -328,7 +337,10 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('finalRating')}</Typography>
-								<Typography variant='h6'>{t('finalRatingDes1')}</Typography>
+								{/* <Typography variant='h6'>{t('finalRatingDes1')}</Typography> */}
+								<Typography variant='h6'>
+									{okrMasterData?.performanceAssessmentTextResponses[4]?.constantDescription || ''}
+								</Typography>
 							</Box>
 						</Box>
 						{open && (

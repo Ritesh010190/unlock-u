@@ -158,6 +158,11 @@ body {
 				//min-width: 320px;
 			}
 		}
+		&.future-week-tooltip {
+			.MuiTooltip-tooltip {
+				margin-top: 5px;
+			}
+		}
 		&.add-another-tooltip {
 			.MuiTooltip-tooltip {
 				margin: 0px 0 0px -46px;
@@ -196,6 +201,32 @@ body {
 					left: 109px !important;
 					margin-left: 0;
 				}
+			}
+		}
+		&.checkins-future-week-tooltip {
+			margin-left: 4px;
+			.MuiTooltip-tooltip {
+				max-width: 379px;
+				margin: 0 0 25px 0;
+				padding: 6px 10px 6px 5px;
+			}
+			.tooltip-text {
+				@include flex;
+				@include align-items(flex-start);
+				svg {
+					height: 16px;
+					min-width: 16px;
+					margin-right: 5px;
+					margin-top: 5px;
+				}
+			}
+		}
+		&.tooltip-error-new {
+			.MuiTooltip-tooltip {
+				background: $color-text-info;
+			}
+			.MuiTooltip-arrow {
+				color: $color-text-info;
 			}
 		}
 	}

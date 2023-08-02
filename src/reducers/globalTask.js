@@ -12,6 +12,7 @@ const INITIAL_STATE = {
 	 */
 	isRedirectedFromNotification: { isRedirected: false, taskName: '', taskId: 0, tabId: 0, isCompleted: false },
 	isCreateLinkPopupEnable: false,
+	createLinkPopupDetail: null,
 };
 
 export default function globalTaskReducer(state = INITIAL_STATE, action) {
@@ -19,6 +20,7 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GLOBAL_TASK_PENDING:
 			return {
 				...state,
+				globalTaskListResponse: {},
 				globalTaskListStatus: false,
 			};
 		case actionTypes.GLOBAL_TASK_SUCCESS:
@@ -36,7 +38,7 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GLOBAL_TASK_FAILED:
 			return {
 				...state,
-				globalTaskListResponse: [],
+				globalTaskListResponse: {},
 				globalTaskListStatus: true,
 			};
 		case actionTypes.IS_DATA_LOADING:
@@ -79,6 +81,12 @@ export default function globalTaskReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				isCreateLinkPopupEnable: action?.payload || false,
+			};
+
+		case actionTypes.GLOBAL_TASK_CREATE_POP_UP_DETAILS:
+			return {
+				...state,
+				createLinkPopupDetail: action?.payload || null,
 			};
 
 		default:

@@ -89,7 +89,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		if (globalTaskListStatus) {
 			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
 				const { pagingInfo, entity } = globalTaskListResponse || {};
-				const { totalPages, pageIndex } = pagingInfo || {};
+				const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
 				const { completedCount, toDoCount, taskListings, taskSourceResponses } = entity || {};
 				setCompletedTaskCount(completedCount || 0);
 				setToDoTaskCount(toDoCount || 0);
