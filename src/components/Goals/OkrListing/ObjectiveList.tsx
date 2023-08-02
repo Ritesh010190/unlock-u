@@ -1922,7 +1922,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													});
 												}}
 												icon={<AddIconSvg />}
-												text={'Add Key Result'}
+												text={t('addKeyResult')}
 												id={`add-key-btn-${okr.goalObjectiveId}`}
 											/>
 										</Fragment>

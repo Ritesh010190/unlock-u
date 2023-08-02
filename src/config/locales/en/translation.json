@@ -1213,7 +1213,7 @@
 	"quesCommentBox": "These questions will only have a comment box.",
 	"enterQuestion": "Enter Question",
 	"questionLabel": "Question",
-	"addQuestion": "Add Questions",
+	"addQuestion": "Add Question",
 	"addFormNote": "You can add up to 150 questions.",
 	"selectAssessmentTemplateLevel": "Select Assessment Form",
 	"assessmentTemplateLevel": "Assessment Form",
@@ -1653,5 +1653,6 @@
 	"scale":"Scale",
 	"addCustomScale":"Add Custom Scale",
 	"questionType":"Question Type",
-	"customLevel":"Custom"
+	"customLevel":"Custom",
+	"addSectionLevel":"Add Section"
 }

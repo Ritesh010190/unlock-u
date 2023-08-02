@@ -11,7 +11,7 @@ import { getLocalStorageItem } from '../../../../../services/StorageService';
 import AlertDialog from '../../../../Common/Dialog';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon } from '../../../../../config/svg/CommonSvg';
 import { QuestionList } from './QuestionList';
 
 export const AddAssessmentForm: React.FC<any> = (props: any) => {
@@ -122,7 +122,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 									}}
 									InputProps={{ 'aria-label': t('addAssessmentFormName'), disableUnderline: true }}
 								/>
-								<Typography variant='h6'>Remaining characters: 50</Typography>
+								<Typography variant='h6' className='input-label-pad'>
+									Remaining characters: 50
+								</Typography>
 							</Box>
 						</Box>
 					</Box>
@@ -140,7 +142,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 									</Tooltip>
 									<Box className='assessment-section-head-inner'>
 										<Box className='assessment-section-title'>
-											<Typography variant='subtitle2' className='section-count'>
+											<Typography variant='subtitle2' className='section-count input-label-pad'>
 												Section 1 of 2
 											</Typography>
 											<Box className='section-title-wrap'>
@@ -173,7 +175,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													}}
 													InputProps={{ 'aria-label': t('growthDevelopment'), disableUnderline: true }}
 												/>
-												<Typography variant='h6'>Remaining characters: 50</Typography>
+												<Typography variant='h6' className='input-label-pad'>
+													Remaining characters: 50
+												</Typography>
 											</Box>
 										</Box>
 										<Box className='assessment-section-des'>
@@ -207,7 +211,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													}}
 													InputProps={{ 'aria-label': t('sectionDes'), disableUnderline: true }}
 												/>
-												<Typography variant='h6'>Remaining characters: 50</Typography>
+												<Typography variant='h6' className='input-label-pad'>
+													Remaining characters: 50
+												</Typography>
 											</Box>
 										</Box>
 									</Box>
@@ -216,6 +222,15 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 							<Collapse className='assessment-section-content' in={open} timeout='auto'>
 								<Box className='assessment-section-content-inner'>
 									<QuestionList {...props} />
+									<Box className='section-actions'>
+										<OKRButton
+											className='btn-add-key'
+											icon={<AddIconSvg />}
+											text={t('addQuestion')}
+											id={'add-ques-btn'}
+										/>
+										<OKRButton className='btn-text' text={t('addSectionLevel')} id={'add-section-btn'} />
+									</Box>
 								</Box>
 							</Collapse>
 						</Box>

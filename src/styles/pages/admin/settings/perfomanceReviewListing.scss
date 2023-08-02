@@ -806,9 +806,13 @@
 			padding: 0px;
 		}
 		.MuiInputBase-root {
+			padding: 4px 7px;
 			background: $color-white;
 			&.Mui-disabled {
 				background: $color-bg-teamstag;
+			}
+			.MuiInput-input {
+				line-height: 22px;
 			}
 		}
 		.col-1 {
