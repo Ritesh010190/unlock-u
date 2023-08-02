@@ -235,7 +235,12 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 							</Collapse>
 						</Box>
 					</Box>
-					{/* assessment section start */}
+					{/* assessment section end */}
+					<Box className='add-assessment-actions'>
+						<OKRButton className='btn-link' id='assess-preview' text={t('preview')} />
+						<OKRButton className='btn-link' id='assess-draft' text={t('saveAsDraft')} />
+						<OKRButton className='btn-primary' id='submit-assess-btn' text={t('submit')} />
+					</Box>
 				</Box>
 			</div>
 

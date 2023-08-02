@@ -828,7 +828,7 @@
 			position: relative;
 			.question-label {
 				position: relative;
-				min-height: 39px;
+				min-height: 33px;
 				@include flex;
 				@include align-items(center);
 				width: 60px;
@@ -843,7 +843,10 @@
 				.MuiTypography-root {
 					@include flex;
 					@include align-items(center);
-					font-weight: normal;
+					font-weight: $font-weight-regular;
+					svg {
+						margin-left: 10px;
+					}
 				}
 			}
 			.textbox-wrap {

@@ -147,6 +147,7 @@
 			.btn-text {
 				margin-left: 14px;
 				color: $color-primary1;
+				font-size: $font-size-base;
 			}
 		}
 
@@ -234,6 +235,16 @@
 				.rating-row {
 					margin-bottom: 5px;
 				}
+				&.short-answer-type {
+					width: 100%;
+					.rating-row {
+						width: calc(100% - 44px);
+						.MuiFormControl-root,
+						.MuiInputBase-root {
+							width: 100%;
+						}
+					}
+				}
 			}
 			.question-action {
 				@include flex;
@@ -268,4 +279,8 @@
 			}
 		}
 	}
+}
+.add-assessment-actions {
+	@include flex;
+	@include justify-content(flex-end);
 }
