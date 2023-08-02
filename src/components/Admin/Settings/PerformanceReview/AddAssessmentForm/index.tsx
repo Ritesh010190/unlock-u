@@ -11,7 +11,7 @@ import { getLocalStorageItem } from '../../../../../services/StorageService';
 import AlertDialog from '../../../../Common/Dialog';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { AddIconSvg, DeleteIcon } from '../../../../../config/svg/CommonSvg';
+import { DeleteIcon, DraftIcon, AddIconSvg } from '../../../../../config/svg/CommonSvg';
 import { QuestionList } from './QuestionList';
 
 export const AddAssessmentForm: React.FC<any> = (props: any) => {
@@ -235,11 +235,15 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 							</Collapse>
 						</Box>
 					</Box>
-					{/* assessment section end */}
-					<Box className='add-assessment-actions'>
-						<OKRButton className='btn-link' id='assess-preview' text={t('preview')} />
-						<OKRButton className='btn-link' id='assess-draft' text={t('saveAsDraft')} />
-						<OKRButton className='btn-primary' id='submit-assess-btn' text={t('submit')} />
+					{/* assessment section start */}
+
+					{/* assessment form action */}
+					<Box className='add-assessment-action'>
+						<Box className='dot-wrap'>
+							<OKRButton className={'btn-link btn-preview'} id={'btn-preview'} text={t('preview')} />
+						</Box>
+						<OKRButton icon={<DraftIcon />} className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
+						<OKRButton className={'btn-primary'} id={'btn-publish'} text={t('publishLabel')} />
 					</Box>
 				</Box>
 			</div>

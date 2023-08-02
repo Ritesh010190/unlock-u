@@ -59,6 +59,7 @@
 	.assessment-form-collapse {
 		padding: 0;
 		&.expand-row {
+			@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
 			.assessment-section-head {
 				.rotating-arrow {
 					svg {
@@ -150,7 +151,9 @@
 				font-size: $font-size-base;
 			}
 		}
-
+		.section-actions {
+			margin-top: 20px;
+		}
 		/**question row css start here**/
 		.assessment-question-row {
 			background: $color-bg-form;
@@ -173,6 +176,14 @@
 					span {
 						&.MuiButton-label {
 							min-height: 22px;
+						}
+					}
+				}
+				.team-dropdown {
+					padding-top: 30px;
+					.MuiList-root {
+						.MuiListItem-root {
+							padding: 10px 7px;
 						}
 					}
 				}
@@ -280,7 +291,33 @@
 		}
 	}
 }
-.add-assessment-actions {
+.add-assessment-action {
+	margin-top: 20px;
 	@include flex;
 	@include justify-content(flex-end);
+	@include align-items(center);
+	.dot-wrap {
+		position: relative;
+		padding-right: 17px;
+		margin-right: 17px;
+		@include flex;
+		&:after {
+			content: '';
+			position: absolute;
+			right: 0;
+			width: 3px;
+			height: 3px;
+			border-radius: 3px;
+			background-color: $color-bg-dot;
+			opacity: 0.5;
+			top: 11px;
+		}
+		.btn-link {
+			margin-right: 0px !important;
+		}
+	}
+	.btn-link {
+		height: auto !important;
+		line-height: 20px !important;
+	}
 }
