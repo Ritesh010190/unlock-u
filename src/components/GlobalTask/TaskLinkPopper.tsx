@@ -85,6 +85,13 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	const handleEditTaskLink = (editTaskLinkId: any, linkIndex: any) => {
 		setEditTaskLinkId({ ...editTaskLinkId, linkIndex: linkIndex });
 	};
+	const handleDeleteTaskLink = (linkIndex: any) => {
+		let linkListCopy = [...linkList];
+		linkListCopy.splice(linkIndex, 1);
+		setLinkList(linkListCopy);
+
+
+	};
 	return (
 		<>
 			{/* <OKRButton
@@ -216,7 +223,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 											) : (
 												<Box className='link-row'>
 													<Box className='link-text'>
-														<Link target='_blank' rel='noopener noreferrer' href={'https://qa.unlockokr.com/admin'}>
+														<Link target='_blank' rel='noopener noreferrer' href={linkData.link}>
 															{linkData.link}
 														</Link>
 													</Box>
@@ -235,22 +242,15 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 															className={'editIcon'}
 															icon={<DeleteIcon />}
 															title={t('delete')}
+															handleClick={() => {
+																handleDeleteTaskLink(index);
+															}}
 														/>
 													</Box>
 												</Box>
 											);
 										})}
-									<Box className='link-row'>
-										<Box className='link-text'>
-											<Link target='_blank' rel='noopener noreferrer' href={'https://qa.unlockokr.com/admin'}>
-												https://qa.unlockokr.com/admin
-											</Link>
-										</Box>
-										<Box className='btn-wrap'>
-											<OKRButton id={'edit-btn'} className={'editIcon'} icon={<EditIcon />} title={t('editLabel')} />
-											<OKRButton id={'delete-btn'} className={'editIcon'} icon={<DeleteIcon />} title={t('delete')} />
-										</Box>
-									</Box>
+									
 								</Box>
 							</Box>
 							{/* <Box>
