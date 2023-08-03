@@ -13,6 +13,7 @@ export const ManageScale: React.FC<any> = (props: any) => {
 		resetCustomScaleTabData,
 		handleSaveCustomScaleForm,
 		loader,
+		customScaleType,
 	} = props;
 	const { t } = useTranslation();
 	const handleDrawerClose = (event: any, type: string) => {
@@ -34,12 +35,12 @@ export const ManageScale: React.FC<any> = (props: any) => {
 					<ManageScaleTab {...props} />
 				</Box>
 			}
-			saveButtonText={t('saveBtn')}
+			saveButtonText={customScaleType === 'Edit' ? t('update') : t('saveBtn')}
 			rightCloseBtn={false}
 			isSaveDraft={false}
 			isFooterVisible={manageScaleTabSelected === 0 ? false : true}
 			isSaveButtonVisible={true}
-			//isSaveButtonDisabled={loader}
+			isSaveButtonDisabled={customScaleType === 'View' ? true : false}
 			//isDraftButtonDisabled={loader}
 			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}

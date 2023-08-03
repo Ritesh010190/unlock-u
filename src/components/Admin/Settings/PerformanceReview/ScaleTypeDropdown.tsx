@@ -8,7 +8,7 @@ import ClickAwayListener from '@material-ui/core/ClickAwayListener';
 import { getScaleTypeIcon } from '../../../../config/utils';
 
 export const ScaleTypeDropdown: React.FC<any> = (props: any) => {
-	const { customScaleDetails, handleScaleTypeChange, questionTypeMasterData, callingFrom } = props;
+	const { customScaleDetails, handleScaleTypeChange, questionTypeMasterData, callingFrom, customScaleType } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 
@@ -27,6 +27,7 @@ export const ScaleTypeDropdown: React.FC<any> = (props: any) => {
 		<Box className={`okr-team-dropdown scale-type-dropdown  ${open ? 'active' : ''} `}>
 			<OKRButton
 				className={'dropdown-button'}
+				disabled={customScaleType === 'View' || customScaleType === 'Edit' ? true : false}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				text={customScaleDetails?.scaleType || t('selectQuestionType')}

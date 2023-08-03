@@ -110,6 +110,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 									</Fragment>
 								}
 								placeholder={t('scaleNamePlaceholder')}
+								disabled={customScaleType === 'View' ? true : false}
 								value={customScaleDetails?.scaleName || ''}
 								name={'scaleName'}
 								error={customScaleFormError?.scaleName || false}
@@ -134,6 +135,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 											<Switch
 												id='isScaleActive'
 												name='isScaleActive'
+												disabled={customScaleType === 'View' ? true : false}
 												checked={customScaleDetails?.isScaleActive || false}
 												onChange={handleScaleActiveToggleClick}
 												inputProps={{ 'aria-label': 'controlled' }}
@@ -246,6 +248,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 																				),
 																		  })
 																}
+																disabled={customScaleType === 'View' ? true : false}
 																value={ratingScale || ''}
 																name={isDisable ? t('AddOption') : t('slideRating')}
 																error={isError || false}
@@ -290,6 +293,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 																className='field-col2 helperText-bottom'
 																label={<></>}
 																placeholder={t('points')}
+																disabled={customScaleType === 'View' ? true : false}
 																value={point}
 																onChange={(e: any) => handleRatingScalePointChange(e, scale)}
 																error={isPointError || false}
@@ -306,9 +310,10 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 																}}
 																InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
 															/>
-															{checkRatingScaleLength() ? (
+															{checkRatingScaleLength() && customScaleType !== 'View' ? (
 																<OKRButton
 																	icon={<DeleteIcon />}
+																	disabled={customScaleType === 'View' ? true : false}
 																	handleClick={(e: any) => handleDeleteRatingScaleItem(e, scale)}
 																	className='editIcon'
 																/>

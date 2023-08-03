@@ -37,6 +37,7 @@ import {
 	updateCompetencyRatingSettingTabValue,
 	updateManageScaleStatus,
 	updatePerformanceCycle,
+	updateScaleDetails,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import {
@@ -118,6 +119,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const refObject = useRef<any>(null);
 	const refObjectAssessmentForm = useRef<any>(null);
 	const defaultCustomScaleCreateData: {
+		performanceScaleId: number | string;
 		scaleType: string;
 		scaleTypeId: number;
 		scaleName: string;
@@ -126,6 +128,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		maxRatingScaleCount: number;
 		ratingScaleDetails: any;
 	} = {
+		performanceScaleId: Enums.ZERO,
 		scaleType: t('starRating'),
 		scaleTypeId: 1,
 		scaleName: '',
@@ -134,6 +137,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		maxRatingScaleCount: 10,
 		ratingScaleDetails: [
 			{
+				performanceScaleDetailId: Enums.ZERO,
 				ratingScale: '',
 				point: 0,
 				scaleIndex: 1,
@@ -144,6 +148,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				pointErrorMessage: '',
 			},
 			{
+				performanceScaleDetailId: Enums.ZERO,
 				ratingScale: '',
 				point: 0,
 				scaleIndex: 2,
@@ -154,6 +159,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				pointErrorMessage: '',
 			},
 			{
+				performanceScaleDetailId: Enums.ZERO,
 				ratingScale: '',
 				point: 0,
 				scaleIndex: 3,
@@ -1292,15 +1298,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (validateCustomScaleForm()) {
 				setLoader(true);
 				setCustomScaleFormError({ scaleName: false, errorMessage: '' });
-				// { ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '', isPointError: false,pointErrorMessage: '' },
-				const { scaleTypeId, scaleName, isScaleActive, ratingScaleDetails } = customScaleDetails || {};
+				const { scaleTypeId, scaleName, isScaleActive, ratingScaleDetails, performanceScaleId } =
+					customScaleDetails || {};
 				const performanceScaleDetailResponse: any[] = [];
 				ratingScaleDetails &&
 					ratingScaleDetails?.length &&
 					ratingScaleDetails.forEach((element: any) => {
 						if (!element?.isDisable && !element?.isError) {
 							performanceScaleDetailResponse.push({
-								performanceScaleDetailId: Enums.ZERO,
+								performanceScaleDetailId: element?.performanceScaleDetailId || Enums.ZERO,
 								name: element?.ratingScale || '',
 								weightage: element?.point ? parseInt(element?.point) : Enums.ZERO,
 								sequence: element?.scaleIndex || Enums.ONE,
@@ -1308,13 +1314,19 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						}
 					});
 				const requestPayload = {
+					performanceScaleId: performanceScaleId || Enums.ZERO,
 					questionsTypeId: scaleTypeId || Enums.ONE,
 					name: scaleName,
 					status: isScaleActive ? Enums.ONE : Enums.ZERO,
 					performanceScaleDetailResponse,
 				};
 
-				const response: any = await dispatch(addScaleDetails(requestPayload));
+				let response: any = null; //await dispatch(addScaleDetails(requestPayload));
+				if (customScaleType?.type === 'Add') {
+					response = await dispatch(addScaleDetails(requestPayload));
+				} else if (customScaleType?.type === 'Edit') {
+					response = await dispatch(updateScaleDetails(requestPayload));
+				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					if (customScaleType?.type === 'Add') {
 						setManageScaleList(null);
@@ -1359,9 +1371,65 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
 		}
 	};
+	const convertScaleItem = (scaleItem: any, customScaleType: string) => {
+		try {
+			const ratingScaleDetails: any[] = [];
+			scaleItem?.manageScaleDetailResponses &&
+				scaleItem?.manageScaleDetailResponses?.length &&
+				scaleItem.manageScaleDetailResponses.forEach((rec: any, indexVal: number) => {
+					ratingScaleDetails.push({
+						performanceScaleDetailId:
+							customScaleType === 'Clone' ? Enums.ZERO : rec?.performanceScaleDetailId || Enums.ZERO,
+						ratingScale: rec?.name || '',
+						point: rec?.weightage || Enums.ZERO,
+						scaleIndex: rec?.sequence || indexVal,
+						isDisable: false,
+						isError: false,
+						errorMessage: '',
+						isPointError: false,
+						pointErrorMessage: '',
+					});
+				});
+			const lastRec = ratingScaleDetails[ratingScaleDetails.length - 1];
+			if (
+				ratingScaleDetails &&
+				ratingScaleDetails?.length &&
+				ratingScaleDetails?.length < customScaleDetails?.maxRatingScaleCount &&
+				!lastRec?.isDisable &&
+				customScaleType !== 'View'
+			) {
+				ratingScaleDetails.push({
+					performanceScaleDetailId: Enums.ZERO,
+					ratingScale: '',
+					point: 0,
+					scaleIndex: lastRec && lastRec?.scaleIndex ? lastRec.scaleIndex + 1 : Enums.ONE,
+					isDisable: true,
+					isError: false,
+					errorMessage: '',
+					isPointError: false,
+					pointErrorMessage: '',
+				});
+			}
+			const convertedObject = {
+				...customScaleDetails,
+				performanceScaleId: customScaleType === 'Clone' ? Enums.ZERO : scaleItem?.performanceScaleId || Enums.ZERO,
+				scaleName: scaleItem?.scaleName || '',
+				scaleType: scaleItem?.questionType || customScaleDetails?.scaleType,
+				scaleTypeId: scaleItem?.questionTypeId || customScaleDetails?.scaleTypeId,
+				isScaleActive: scaleItem?.status === Enums.ONE ? true : false,
+				ratingScaleDetails,
+			};
+
+			return convertedObject;
+		} catch (error) {
+			console.error(error);
+			return customScaleDetails;
+		}
+	};
 	const handleScaleEditFromListClick = (e: any, scaleItem: any) => {
 		try {
-			console.log('handleScaleEditFromListClick ===> ', scaleItem);
+			const convertedObject = convertScaleItem(scaleItem, 'Edit');
+			setCustomScaleDetails({ ...convertedObject });
 			setCustomScaleType({ type: 'Edit', scaleDetails: scaleItem });
 			setManageScaleTabSelected(Enums.ONE);
 		} catch (error) {
@@ -1370,7 +1438,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const handleScaleCloneFromListClick = (e: any, scaleItem: any) => {
 		try {
-			console.log('handleScaleCloneFromListClick ===> ', scaleItem);
+			const convertedObject = convertScaleItem(scaleItem, 'Clone');
+			setCustomScaleDetails({ ...convertedObject });
 			setCustomScaleType({ type: 'Clone', scaleDetails: scaleItem });
 			setManageScaleTabSelected(Enums.ONE);
 		} catch (error) {
@@ -1379,7 +1448,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const handleScaleViewFromListClick = (e: any, scaleItem: any) => {
 		try {
-			console.log('handleScaleViewFromListClick ===> ', scaleItem);
+			const convertedObject = convertScaleItem(scaleItem, 'View');
+			setCustomScaleDetails({ ...convertedObject });
 			setCustomScaleType({ type: 'View', scaleDetails: scaleItem });
 			setManageScaleTabSelected(Enums.ONE);
 		} catch (error) {
