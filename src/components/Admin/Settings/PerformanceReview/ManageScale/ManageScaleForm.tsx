@@ -215,7 +215,7 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 																				<ListItemAvatar>
 																					<ListViewIcon />
 																				</ListItemAvatar>
-																				<ListItemText primary={t('clone')} />
+																				<ListItemText primary={t('viewCourse')} />
 																			</ListItem>
 																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
 																				<ListItemAvatar>
