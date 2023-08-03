@@ -158,7 +158,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													className='helperText-bottom'
 													maxRows={3}
 													multiline
-													placeholder={t('Add section name (e.g. Growth & Development)')}
+													placeholder={t('Section Name - E.g. Growth and development/Company Value')}
 													//value={getUserFieldData(userDataFields.firstName)}
 													name={t('growthDevelopment')}
 													//error={''}
@@ -193,7 +193,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													maxRows={3}
 													multiline
 													placeholder={t(
-														'Add section description (e.g. Reflection on user’s growth & development since their last assessment.)'
+														`Description - E.g. Reflection on users' growth and development/company values since their last assessment`
 													)}
 													//value={getUserFieldData(userDataFields.firstName)}
 													name={t('sectionDes')}
@@ -242,8 +242,8 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 						<Box className='dot-wrap'>
 							<OKRButton className={'btn-link btn-preview'} id={'btn-preview'} text={t('preview')} />
 						</Box>
-						<OKRButton icon={<DraftIcon />} className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
-						<OKRButton className={'btn-primary'} id={'btn-publish'} text={t('publishLabel')} />
+						<OKRButton className={'btn-link'} id={'btn-save-draft'} text={t('saveAsDraft')} />
+						<OKRButton className={'btn-primary'} id={'btn-publish'} text={t('submit')} />
 					</Box>
 				</Box>
 			</div>
