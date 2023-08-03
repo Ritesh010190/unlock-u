@@ -1255,7 +1255,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
 			const data = { ...rating };
 			if (data?.isError && index === firstErrorIndex) {
-				data.errorMessage = 'Add label description';
+				data.errorMessage = 'Label description mandatory';
 			}
 			if (data?.isPointError && index === firstPointErrorIndex) {
 				data.pointErrorMessage = 'Adding point is mandatory';
