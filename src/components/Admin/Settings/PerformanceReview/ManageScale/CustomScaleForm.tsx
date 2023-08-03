@@ -116,7 +116,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 								helperText={
 									customScaleFormError?.scaleName ? (
 										<>
-											<ErrorIcon /> {'Please enter scale name'}
+											<ErrorIcon /> {customScaleFormError?.errorMessage || ''}
 										</>
 									) : null
 								}
@@ -190,7 +190,16 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 						<Box className='rating-type-content'>
 							{customScaleDetails?.ratingScaleDetails && customScaleDetails?.ratingScaleDetails?.length ? (
 								customScaleDetails?.ratingScaleDetails.map((scale: any, indexVal: number) => {
-									const { ratingScale, point, scaleIndex, isDisable, isError, errorMessage } = scale;
+									const {
+										ratingScale,
+										point,
+										scaleIndex,
+										isDisable,
+										isError,
+										errorMessage,
+										isPointError,
+										pointErrorMessage,
+									} = scale;
 
 									return (
 										<>
@@ -283,14 +292,14 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 																placeholder={t('points')}
 																value={point}
 																onChange={(e: any) => handleRatingScalePointChange(e, scale)}
-																// error={isError || false}
-																// helperText={
-																// 	isError ? (
-																// 		<>
-																// 			<ErrorIcon /> {errorMessage || ''}
-																// 		</>
-																// 	) : null
-																// }
+																error={isPointError || false}
+																helperText={
+																	isPointError ? (
+																		<>
+																			<ErrorIcon /> {pointErrorMessage || ''}
+																		</>
+																	) : null
+																}
 																inputProps={{ maxLength: ratingScaleNameMaxLength }}
 																InputLabelProps={{
 																	shrink: true,

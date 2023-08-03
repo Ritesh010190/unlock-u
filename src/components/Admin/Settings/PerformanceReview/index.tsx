@@ -207,8 +207,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [openManageScaleDrawer, setOpenManageScaleDrawer] = useState<any>(false);
 	const [manageScaleTabSelected, setManageScaleTabSelected] = useState<any>(0);
 	const [customScaleDetails, setCustomScaleDetails] = useState(defaultCustomScaleCreateData);
-	const [customScaleFormError, setCustomScaleFormError] = useState({
+	const [customScaleFormError, setCustomScaleFormError] = useState<any>({
 		scaleName: false,
+		errorMessage: '',
 	});
 	const [isCustomScaleEdited, setIsCustomScaleEdited] = useState(false);
 	const [modalCustomScaleProps, setModalCustomScaleProps] = useState<any>({
@@ -1127,11 +1128,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			const { name, value } = event?.target || {};
 			setCustomScaleDetails({ ...customScaleDetails, [name]: value });
 			setIsCustomScaleEdited(true);
-			setCustomScaleFormError({ scaleName: false });
+			setCustomScaleFormError({ scaleName: false, errorMessage: '' });
 		} catch (e) {
 			setCustomScaleDetails({ ...customScaleDetails, scaleName: '' });
 			setIsCustomScaleEdited(true);
-			setCustomScaleFormError({ scaleName: false });
+			setCustomScaleFormError({ scaleName: false, errorMessage: '' });
 			console.error(e);
 		}
 	};
@@ -1259,6 +1260,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (data?.isPointError && index === firstPointErrorIndex) {
 				data.pointErrorMessage = 'Adding point is mandatory';
 			}
+			// Duplicate label description
 
 			return data;
 		});
@@ -1269,10 +1271,17 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const validateCustomScaleForm = () => {
 		if (!customScaleDetails?.scaleName) {
-			setCustomScaleFormError({ scaleName: true });
+			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name mandatory' });
 			return false;
 		} else if (customScaleDetails?.scaleName && customScaleDetails?.scaleName.trim() === '') {
-			setCustomScaleFormError({ scaleName: true });
+			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name mandatory' });
+			return false;
+		} else if (
+			manageScaleList &&
+			manageScaleList?.length &&
+			manageScaleList?.find((rec: any) => rec?.scaleName === customScaleDetails?.scaleName)
+		) {
+			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name already exists' });
 			return false;
 		} else {
 			return checkRatingScale();
@@ -1282,7 +1291,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		try {
 			if (validateCustomScaleForm()) {
 				setLoader(true);
-				setCustomScaleFormError({ scaleName: false });
+				setCustomScaleFormError({ scaleName: false, errorMessage: '' });
 				// { ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '', isPointError: false,pointErrorMessage: '' },
 				const { scaleTypeId, scaleName, isScaleActive, ratingScaleDetails } = customScaleDetails || {};
 				const performanceScaleDetailResponse: any[] = [];
@@ -1307,7 +1316,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 				const response: any = await dispatch(addScaleDetails(requestPayload));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					setManageScaleListHighlightItemIndex(true);
+					if (customScaleType?.type === 'Add') {
+						setManageScaleList(null);
+						setManageScaleListHighlightItemIndex(true);
+					}
 					setTimeout(() => {
 						// Reset Custom Scale form and close drawer
 						setCustomScaleDetails(defaultCustomScaleCreateData);
