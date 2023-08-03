@@ -190,7 +190,11 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							} else {
 								resetTabDetails(false);
 								if (allTaskList && allTaskList.length) {
-									setAllTaskList([updatedRecord, ...allTaskList]);
+									let newList: any[] = [];
+									newList.push(updatedRecord);
+									let copiedList = allTaskList.map((item: any) => item);
+									newList = [...newList, ...copiedList];
+									setAllTaskList(newList);
 								} else {
 									setAllTaskList([updatedRecord]);
 								}

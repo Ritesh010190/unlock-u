@@ -4,9 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import { DeleteIcon, EditIcon, LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
-import CkEditor from '../Common/CkEditor/CkEditor';
-import { OnlyLinkToolbar } from '../Common/CkEditor/CkEditorEnums';
-import { link } from 'fs';
 import { urlPatternValidation } from '../../config/utils';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 
@@ -21,12 +18,15 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		setOpen((prev) => !prev);
 	};
 	const [editTaskLinkId, setEditTaskLinkId] = useState<any>({});
+	const [linkAddedOrEdited, setLinkAddedOrEdited] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
 		//setFormDetails({ ...formDetails, link: linkList });
-		handleTaskLinkChange(linkList);
+		if (linkAddedOrEdited) {
+			handleTaskLinkChange(linkList);
+		}
 		setLinkText('');
 		setErrorMessage(staticErrorObject);
 		setEditTaskLinkId({});
@@ -79,6 +79,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				setLinkList([...linkList, linkObject]);
 				setLinkText('');
 			}
+			setLinkAddedOrEdited(true);
 		}
 	};
 
@@ -89,20 +90,10 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		let linkListCopy = [...linkList];
 		linkListCopy.splice(linkIndex, 1);
 		setLinkList(linkListCopy);
-
-
+		setLinkAddedOrEdited(true);
 	};
 	return (
 		<>
-			{/* <OKRButton
-				className='blue-btn link-icon-btn'
-				icon={<EditIcon />}
-				title={t('Edit link')}
-				handleClick={(e: any) => {
-					handleClick(e);
-					handlePopperScroll(e, 'taskLinkTextPopup');
-				}}
-			/> */}
 			<OKRButton
 				className='blue-btn link-icon-btn'
 				icon={<LinkIcon />}
@@ -110,22 +101,11 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				handleClick={(e: any) => {
 					handleClick(e);
 					handlePopperScroll(e, 'taskLinkTextPopup');
+					setLinkAddedOrEdited(false);
+					setLinkList(formDetails.link || []);
 				}}
 			/>
-			{/* <Box className={`selected-item selected-kr-linking ${open ? 'active-popup' : ''}`}>
-				<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={<Box className='tooltip-text'>test</Box>}>
-					<Box
-						className={`kr-linking-name `}
-						onClick={(e: any) => {
-							handleClick(e);
-							handlePopperScroll(e, 'taskLinkTextPopup');
-						}}
-					>
-						<Typography variant='h6'>Link text</Typography>
-					</Box>
-				</Tooltip>
-				<OKRButton className='cancel-btn' icon={<CancelIcon />} />
-			</Box> */}
+
 			{open && (
 				<Popper
 					className='task-kr-link-popup task-link-text-popup'
@@ -175,6 +155,12 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 													id={'cancel-btn'}
 													icon={<CancelIcon />}
 													//handleClick={handleCancelCreateTaskClick}
+													disabled={linkText.trim() === ''}
+													handleClick={() => {
+														setLinkText('');
+														setEditTaskLinkId({});
+														setErrorMessage(staticErrorObject);
+													}}
 												/>
 												<OKRButton
 													className='save-btn'
@@ -183,13 +169,14 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 													handleClick={() => {
 														addLinkTask();
 													}}
+													disabled={linkText.trim() === ''}
 												/>
 											</Box>
 										</Box>
 										{/* <OKRButton
 											text={'Add'}
 											className='btn-secondary'
-											disabled={linkText.trim() === ''}
+											
 											handleClick={() => {
 												addLinkTask();
 											}}
@@ -230,6 +217,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 																handleClick={() => {
 																	setLinkText('');
 																	setEditTaskLinkId({});
+																	setErrorMessage(staticErrorObject);
 																}}
 															/>
 															<OKRButton
@@ -291,46 +279,8 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 												</Box>
 											);
 										})}
-									
 								</Box>
 							</Box>
-							{/* <Box>
-								<Box className={`task-link-text-popper ${!linkData ? 'no-data' : ''}`}>
-									<CkEditor
-										{...props}
-										className={'inactive' || ''}
-										value={formDetails && formDetails.taskLinks ? formDetails.taskLinks : ''}
-										skipBlankCheck={true}
-										handleEditorChange={(value: string) => {
-											setLinkData(value);
-										}}
-										editorId={`requestOneOnOneAgenda`}
-										placeHolderText={t('Write Link')}
-										toolbar={OnlyLinkToolbar}
-									/>
-								</Box>
-								<Box className='task-link-popup-actions'>
-									<Box className='textfield-action-btn'>
-										<OKRButton
-											className='cross-btn'
-											id={'cancel-btn'}
-											icon={<CancelIcon />}
-											handleClick={(e) => {
-												handleClose();
-											}}
-										/>
-										<OKRButton
-											className='save-btn'
-											id={'save-btn'}
-											icon={<TickIcon />}
-											disabled={!linkData}
-											handleClick={(e: any) => {
-												linkData && handleSaveData(e);
-											}}
-										/>
-									</Box>
-								</Box>
-							</Box> */}
 						</ClickAwayListener>
 					</Paper>
 				</Popper>
