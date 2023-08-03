@@ -54,7 +54,14 @@
 		font-size: $font-size-base;
 		font-weight: $font-weight-bold;
 	}
+	.disable-state {
+		.MuiInputBase-root {
+			border-color: transparent;
+			pointer-events: none;
+		}
+	}
 }
+
 .assessment-section-list-row {
 	.assessment-form-collapse {
 		padding: 0;
@@ -95,6 +102,9 @@
 			}
 			.section-count {
 				line-height: 10px;
+				&.disable-state {
+					opacity: 0.5;
+				}
 			}
 		}
 
@@ -142,18 +152,50 @@
 		.assessment-section-content {
 			.assessment-section-content-inner {
 				padding: 0px 20px 20px;
+				&.disable-state {
+					.assessment-question-row {
+						opacity: 0.5;
+						mix-blend-mode: luminosity;
+						pointer-events: none;
+						.question-info {
+							.editIcon {
+								svg {
+									path {
+										fill: rgba($color-primary2, 0.7);
+									}
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 		.section-actions {
+			margin-top: 20px;
 			.btn-text {
 				margin-left: 14px;
 				color: $color-primary1;
 				font-size: $font-size-base;
 			}
+			&.disable-state {
+				opacity: 0.5;
+				mix-blend-mode: luminosity;
+				.btn-add-key {
+					color: rgba($color-primary2, 0.8);
+					pointer-events: none;
+					.MuiButton-label {
+						span {
+							background: rgba($color-primary2, 0.8);
+						}
+					}
+				}
+				.btn-text {
+					pointer-events: none;
+					color: rgba($color-primary2, 0.8);
+				}
+			}
 		}
-		.section-actions {
-			margin-top: 20px;
-		}
+
 		/**question row css start here**/
 		.assessment-question-row {
 			background: $color-bg-form;

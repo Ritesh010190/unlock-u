@@ -155,7 +155,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 								<Box className='col-2'>
 									<Box className='weightage-head'>
 										<Typography variant='h5'>
-											<WeightIcon />
+											<PointIcon />
 											{t('points')}
 										</Typography>
 										<Box
