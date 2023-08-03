@@ -6,22 +6,39 @@ import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import { DeleteIcon, EditIcon, LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { OnlyLinkToolbar } from '../Common/CkEditor/CkEditorEnums';
+import { link } from 'fs';
+import { urlPatternValidation } from '../../config/utils';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export const TaskLinkPopper: React.FC<any> = (props: any) => {
-	const { callingFrom, handleTaskLinkChange, formDetails } = props;
+	const { callingFrom, handleTaskLinkChange, formDetails, setFormDetails } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
-	const [linkData, setLinkData] = React.useState(formDetails.taskLinks);
+	//const [linkData, setLinkData] = React.useState(formDetails.link);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen((prev) => !prev);
 	};
+	const [editTaskLinkId, setEditTaskLinkId] = useState<any>({});
+
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
-		setLinkData('');
+		//setFormDetails({ ...formDetails, link: linkList });
+		handleTaskLinkChange(linkList);
+		setLinkText('');
+				setErrorMessage(staticErrorObject);
+				setEditTaskLinkId({});
 	};
+	const [linkList, setLinkList] = useState<any>(formDetails.link || []);
+	const staticErrorObject = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
+	const [errorMessage, setErrorMessage] = useState<any>(staticErrorObject);
+	const [linkText, setLinkText] = useState('');
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {
 			let element = document.getElementById(elementId);
@@ -31,6 +48,10 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		}, 100);
 	};
 
+	const handleLinkChange = (e: any) => {
+		setLinkText(e.target.value);
+		setErrorMessage(staticErrorObject);
+	};
 	const checkDisable = () => {
 		if (formDetails && formDetails.taskLinks) {
 			return false;
@@ -38,10 +59,31 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		return true;
 	};
 
-	const handleSaveData = (e: any) => {
-		console.log('dsfdssd');
-		handleTaskLinkChange(linkData);
-		handleClose();
+	const addLinkTask = (isEdit = false) => {
+		if (!urlPatternValidation(linkText)) {
+			setErrorMessage({
+				error: true,
+				helperText: 'Please enter valid link',
+				type: 'oneToOneTitle',
+			});
+		} else {
+			if (isEdit) {
+				let linkListCopy = [...linkList];
+				linkListCopy[editTaskLinkId.linkIndex].link = linkText;
+				setLinkList(linkListCopy);
+				setLinkText('');
+				setErrorMessage(staticErrorObject);
+				setEditTaskLinkId({});
+			} else {
+				const linkObject = { taskLinkMappingId: 0, link: linkText, taskId: 0 };
+				setLinkList([...linkList, linkObject]);
+				setLinkText('');
+			}
+		}
+	};
+
+	const handleEditTaskLink = (editTaskLinkId: any, linkIndex: any) => {
+		setEditTaskLinkId({ ...editTaskLinkId, linkIndex: linkIndex });
 	};
 	return (
 		<>
@@ -89,7 +131,6 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 						},
 					}}
 					id={'taskLinkTextPopup'}
-					container={document.getElementById('text-linking')}
 				>
 					<Paper>
 						<ClickAwayListener
@@ -98,29 +139,107 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 							}}
 						>
 							<Box className='task-popper-link'>
-								<Box className='link-textfield'>
-									<TextField
-										className='user-search-field'
-										id='add-link-field'
-										placeholder={t('Add  Link')}
-										fullWidth
-										//onChange={searchUser}
-										//value={searchEmployeeText}
-									/>
-									<OKRButton text={'Add'} className='btn-secondary' />
-								</Box>
-								<Box className='added-link-list'>
-									<Box className='link-row'>
-										<Box className='link-text'>
-											<Link target='_blank' rel='noopener noreferrer' href={'https://qa.unlockokr.com/admin'}>
-												https://qa.unlockokr.com/admin
-											</Link>
-										</Box>
-										<Box className='btn-wrap'>
-											<OKRButton id={'edit-btn'} className={'editIcon'} icon={<EditIcon />} title={t('editLabel')} />
-											<OKRButton id={'delete-btn'} className={'editIcon'} icon={<DeleteIcon />} title={t('delete')} />
-										</Box>
+								{editTaskLinkId && (editTaskLinkId.linkIndex || editTaskLinkId.linkIndex === 0) ? (
+									<> </>
+								) : (
+									<Box className='link-textfield'>
+										<TextField
+											className='user-search-field'
+											id='add-link-field'
+											placeholder={t('Add  Link')}
+											fullWidth
+											onChange={(e) => handleLinkChange(e)}
+											value={linkText}
+											error={errorMessage?.error || false}
+											helperText={
+												(errorMessage?.error && (
+													<>
+														<ErrorIcon />
+														{errorMessage?.helperText || ''}
+													</>
+												)) ||
+												''
+											}
+										/>
+										<OKRButton
+											text={'Add'}
+											className='btn-secondary'
+											disabled={linkText.trim() === ''}
+											handleClick={() => {
+												addLinkTask();
+											}}
+										/>
 									</Box>
+								)}
+								<Box className='added-link-list'>
+									{linkList.length > 0 &&
+										linkList.map((linkData: any, index: any) => {
+											return editTaskLinkId.linkIndex === index ? (
+												<Box className='link-textfield'>
+													<TextField
+														className='user-search-field'
+														id='add-link-field'
+														placeholder={t('Add  Link')}
+														fullWidth
+														onChange={(e) => handleLinkChange(e)}
+														//value={linkText}
+														defaultValue={linkData.link}
+														error={errorMessage?.error || false}
+														helperText={
+															(errorMessage?.error && (
+																<>
+																	<ErrorIcon />
+																	{errorMessage?.helperText || ''}
+																</>
+															)) ||
+															''
+														}
+													/>
+													<OKRButton
+														text={'Update'}
+														className='btn-secondary'
+														disabled={linkText.trim() === ''}
+														handleClick={() => {
+															addLinkTask(true);
+														}}
+													/>
+													<OKRButton
+														text={'Cancel'}
+														className='btn-secondary'
+														disabled={linkText.trim() === ''}
+														handleClick={() => {
+															setLinkText('');
+															setEditTaskLinkId({});
+														}}
+													/>
+												</Box>
+											) : (
+												<Box className='link-row'>
+													<Box className='link-text'>
+														<Link target='_blank' rel='noopener noreferrer' href={'https://qa.unlockokr.com/admin'}>
+															{linkData.link}
+														</Link>
+													</Box>
+													<Box className='btn-wrap'>
+														<OKRButton
+															id={'edit-btn'}
+															className={'editIcon'}
+															icon={<EditIcon />}
+															title={t('editLabel')}
+															handleClick={() => {
+																handleEditTaskLink(linkData, index);
+															}}
+														/>
+														<OKRButton
+															id={'delete-btn'}
+															className={'editIcon'}
+															icon={<DeleteIcon />}
+															title={t('delete')}
+														/>
+													</Box>
+												</Box>
+											);
+										})}
 									<Box className='link-row'>
 										<Box className='link-text'>
 											<Link target='_blank' rel='noopener noreferrer' href={'https://qa.unlockokr.com/admin'}>

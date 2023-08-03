@@ -30,6 +30,7 @@ export const TaskListItem: FC<any> = (props) => {
 		handleTaskUpdate,
 		handlePriorityChangeOnEdit,
 		handleAddTaskDueDateChangeOnEdit,
+		handleTaskLinkChange,
 		handleResetButtonClickOnEdit,
 		onSelectedUserOnEdit,
 		handleRemoveAssigneeOnEdit,
@@ -145,6 +146,9 @@ export const TaskListItem: FC<any> = (props) => {
 								handlePriorityChange={(e: any, taskType: number) => handlePriorityChangeOnEdit(e, taskType, task)}
 								handleAddTaskDueDateChange={(value: any, range: any) =>
 									handleAddTaskDueDateChangeOnEdit(value, range, task)
+								}
+								handleTaskLinkChange={(links: any[]) =>
+									handleTaskLinkChange(links, task)
 								}
 								curCycleData={curCycleData}
 								startDateValue={startDateValue}

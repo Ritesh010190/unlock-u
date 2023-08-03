@@ -823,7 +823,7 @@ export const TeamsAssessment = (props: any) => {
 																										handleClick={(e: any) => {
 																											teamTakeAssessment(e, user);
 																										}}
-																										disabled={!teamAssessmentResponse?.isManagerRatingEnabled}
+																										//disabled={!teamAssessmentResponse?.isManagerRatingEnabled}
 																									/>
 																								) : performanceCycle?.isCycleCompleted ||
 																								  !teamAssessmentResponse?.isManagerRatingEnabled ? (

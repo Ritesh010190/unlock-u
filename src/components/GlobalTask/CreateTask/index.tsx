@@ -59,11 +59,14 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		}
 	};
 	
-	const handleTaskLinkChange = (value: string) => {
+	const handleTaskLinkChange = (links: any[]) => {
 		try {
-			setFormDetails({ ...formDetails, taskLinks: value && value.trim() ? value : '' });
-
-			setIsLaunchFormEdited(Boolean(value && value.trim() !== ''));
+			let formTaskLink: any[] = [];
+			links.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			setFormDetails({ ...formDetails, link: links });
+			setIsLaunchFormEdited(true);
 		} catch (error) {
 			console.error(error);
 			setFormDetails({ ...formDetails, taskLinks: '' });
@@ -85,6 +88,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setLoader(true);
 			const isEdit = false;
 			setDueDateErrorMessage({ isError: false, errMsg: '' });
+			let formTaskLink: any[] = [];
+			formDetails?.link.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
 			let requestPayload: any = {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
 				dueDate: formDetails?.taskDueDate
@@ -100,7 +107,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
 				taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
+				link:formTaskLink
 			};
+
+			
 			if (callingFrom === 'CheckInTask') {
 				requestPayload.startDate = props?.startDate || null;
 			}

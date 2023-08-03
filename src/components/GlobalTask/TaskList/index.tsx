@@ -50,6 +50,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 		setIsLaunchFormEdited,
 		handlePriorityChangeOnEdit,
 		handleAddTaskDueDateChangeOnEdit,
+		handleTaskLinkChange,
 		handleResetButtonClickOnEdit,
 		onSelectedUserOnEdit,
 		handleRemoveAssigneeOnEdit,
@@ -456,6 +457,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 							setIsLaunchFormEdited={setIsLaunchFormEdited}
 							handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
 							handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+							handleTaskLinkChange={handleTaskLinkChange}
 							handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
 							onSelectedUserOnEdit={onSelectedUserOnEdit}
 							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
