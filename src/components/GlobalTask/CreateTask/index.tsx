@@ -299,7 +299,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					fullWidth
 					multiline
 					maxRows={3}
-					inputProps={{ maxLength: 150 }}
+					//inputProps={{ maxLength: 150 }}
 					placeholder={'Add task'}
 					InputProps={{
 						startAdornment: (
