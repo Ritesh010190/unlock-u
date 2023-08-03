@@ -77,9 +77,9 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 		<Box className='manage-scale-form'>
 			<Box className='drawer-input-field sub-head-button'>
 				<Box className='add-user-field' onClick={(event: any) => handleTabChange(event, 1)}>
-					<OKRButton className='add-btn2' id={'add-member-btn'} icon={<AddIconSvg />} color='primary' />
+					<OKRButton className='add-btn2' id={'add-custom-scale-btn'} icon={<AddIconSvg />} color='primary' />
 					<Typography variant='subtitle1'>
-						<em>{t('addForm')}</em>
+						<em>{t('customScale')}</em>
 					</Typography>
 				</Box>
 			</Box>
