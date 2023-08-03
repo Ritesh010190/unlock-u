@@ -33,6 +33,8 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 		handleConfirmDeleteRatingScaleClick,
 		// isCustomScaleEdited,
 		// setIsCustomScaleEdited,
+		customScaleType,
+		scaleDetails,
 	} = props;
 	const { t } = useTranslation();
 	const ratingScaleNameMaxLength = 30;
@@ -82,7 +84,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 			setOpenDeleteDialog({ open: false, details: null });
 		}
 	};
-	// console.log('customScaleDetails ===> ', customScaleDetails);
+	// console.log('customScaleDetails ===> ', customScaleDetails, customScaleType, scaleDetails);
 
 	return (
 		<>
@@ -93,7 +95,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 							<ScaleType />
 							{t('scaleType')}
 						</FormLabel>
-						<ScaleTypeDropdown {...props} />
+						<ScaleTypeDropdown {...props} callingFrom={'manageScale'} />
 					</Box>
 
 					<Box className='scale-name-field'>
@@ -228,7 +230,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 																name={isDisable ? t('AddOption') : t('slideRating')}
 																error={isError || false}
 																helperText={
-																	isError ? (
+																	isError && errorMessage ? (
 																		<>
 																			<ErrorIcon /> {errorMessage || ''}
 																		</>
@@ -270,14 +272,14 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 																placeholder={t('points')}
 																value={point}
 																onChange={(e: any) => handleRatingScalePointChange(e, scale)}
-																error={isError || false}
-																helperText={
-																	isError ? (
-																		<>
-																			<ErrorIcon /> {errorMessage || ''}
-																		</>
-																	) : null
-																}
+																// error={isError || false}
+																// helperText={
+																// 	isError ? (
+																// 		<>
+																// 			<ErrorIcon /> {errorMessage || ''}
+																// 		</>
+																// 	) : null
+																// }
 																inputProps={{ maxLength: ratingScaleNameMaxLength }}
 																InputLabelProps={{
 																	shrink: true,

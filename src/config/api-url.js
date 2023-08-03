@@ -346,6 +346,11 @@ export const PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE = `${UserManagement}/Performance
 export const RATING_FORM_LIST = `${UserManagement}/RatingForm/List`;
 export const RATING_FORM = `${UserManagement}/RatingForm`;
 export const RATING_FORM_DETAILS = `${UserManagement}/RatingForm/RatingFormDetails`;
+// Manage Scale
+export const QUESTION_TYPE_MASTER = `${UserManagement}/Master/QuestionType`;
+export const MANAGE_SCALE_LIST = `${UserManagement}/PerformanceScale/ManageScale`;
+export const ADD_UPDATE_SCALE = `${UserManagement}/PerformanceScale`;
+export const PERFORMANCE_TAB_COUNT = `${UserManagement}/RatingForm/PerformanceTabCount`;
 
 /**
  * Perform

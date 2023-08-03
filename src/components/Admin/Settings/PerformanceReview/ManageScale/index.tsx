@@ -7,9 +7,9 @@ import { ManageScaleTab } from './ManageScaleTab';
 export const ManageScale: React.FC<any> = (props: any) => {
 	const {
 		openManageScaleDrawer,
-		setOpenManageScaleDrawer,
+		// setOpenManageScaleDrawer,
 		manageScaleTabSelected,
-		setManageScaleTabSelected,
+		// setManageScaleTabSelected,
 		resetCustomScaleTabData,
 		handleSaveCustomScaleForm,
 	} = props;
@@ -30,11 +30,7 @@ export const ManageScale: React.FC<any> = (props: any) => {
 			//loader={ratingFormLoader}
 			children={
 				<Box className='drawer-inner-content'>
-					<ManageScaleTab
-						manageScaleTabSelected={manageScaleTabSelected}
-						setManageScaleTabSelected={setManageScaleTabSelected}
-						{...props}
-					/>
+					<ManageScaleTab {...props} />
 				</Box>
 			}
 			saveButtonText={t('saveBtn')}
