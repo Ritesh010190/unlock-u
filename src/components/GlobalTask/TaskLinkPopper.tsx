@@ -28,8 +28,8 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		//setFormDetails({ ...formDetails, link: linkList });
 		handleTaskLinkChange(linkList);
 		setLinkText('');
-				setErrorMessage(staticErrorObject);
-				setEditTaskLinkId({});
+		setErrorMessage(staticErrorObject);
+		setEditTaskLinkId({});
 	};
 	const [linkList, setLinkList] = useState<any>(formDetails.link || []);
 	const staticErrorObject = {
@@ -142,9 +142,9 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 								{editTaskLinkId && (editTaskLinkId.linkIndex || editTaskLinkId.linkIndex === 0) ? (
 									<> </>
 								) : (
-									<Box className='link-textfield'>
+									<Box className='link-textfield textfield-wrap'>
 										<TextField
-											className='user-search-field'
+											className='user-search-field helperText-bottom'
 											id='add-link-field'
 											placeholder={t('Add  Link')}
 											fullWidth
@@ -161,23 +161,41 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 												''
 											}
 										/>
-										<OKRButton
+										<Box className='action-btn-wrap'>
+											<Box className='textfield-action-btn'>
+												<OKRButton
+													className='cancel-btn'
+													id={'cancel-btn'}
+													icon={<CancelIcon />}
+													//handleClick={handleCancelCreateTaskClick}
+												/>
+												<OKRButton
+													className='save-btn'
+													id={'save-btn'}
+													icon={<TickIcon />}
+													handleClick={() => {
+														addLinkTask();
+													}}
+												/>
+											</Box>
+										</Box>
+										{/* <OKRButton
 											text={'Add'}
 											className='btn-secondary'
 											disabled={linkText.trim() === ''}
 											handleClick={() => {
 												addLinkTask();
 											}}
-										/>
+										/> */}
 									</Box>
 								)}
 								<Box className='added-link-list'>
 									{linkList.length > 0 &&
 										linkList.map((linkData: any, index: any) => {
 											return editTaskLinkId.linkIndex === index ? (
-												<Box className='link-textfield'>
+												<Box className='link-textfield textfield-wrap'>
 													<TextField
-														className='user-search-field'
+														className='user-search-field helperText-bottom'
 														id='add-link-field'
 														placeholder={t('Add  Link')}
 														fullWidth
@@ -195,7 +213,30 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 															''
 														}
 													/>
-													<OKRButton
+													<Box className='action-btn-wrap'>
+														<Box className='textfield-action-btn'>
+															<OKRButton
+																className='cancel-btn'
+																id={'cancel-btn'}
+																icon={<CancelIcon />}
+																disabled={linkText.trim() === ''}
+																handleClick={() => {
+																	setLinkText('');
+																	setEditTaskLinkId({});
+																}}
+															/>
+															<OKRButton
+																className='save-btn'
+																id={'save-btn'}
+																icon={<TickIcon />}
+																disabled={linkText.trim() === ''}
+																handleClick={() => {
+																	addLinkTask(true);
+																}}
+															/>
+														</Box>
+													</Box>
+													{/* <OKRButton
 														text={'Update'}
 														className='btn-secondary'
 														disabled={linkText.trim() === ''}
@@ -211,7 +252,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 															setLinkText('');
 															setEditTaskLinkId({});
 														}}
-													/>
+													/> */}
 												</Box>
 											) : (
 												<Box className='link-row'>
