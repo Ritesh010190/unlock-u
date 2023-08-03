@@ -287,6 +287,9 @@
 				padding-top: 10px;
 				.rating-row {
 					margin-bottom: 5px;
+					&:last-child {
+						margin-bottom: 0px;
+					}
 				}
 				&.short-answer-type {
 					width: 100%;

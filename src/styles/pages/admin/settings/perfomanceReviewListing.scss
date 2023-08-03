@@ -718,7 +718,7 @@
 						font-size: $font-size-h5;
 						line-height: $line-height4;
 						&:last-child {
-							padding-left: 5px;
+							padding-left: 10px;
 						}
 					}
 				}
@@ -770,15 +770,14 @@
 .rating-type-listing {
 	padding: 30px 0;
 	.rating-type-head {
-		.col-2 {
-			.MuiTypography-root {
-				margin-bottom: 3px;
-			}
-		}
 		.weightage-head {
 			@include flex;
+			@include align-items(center);
+			margin-bottom: 3px;
 			.MuiTypography-h5 {
 				font-weight: normal;
+				@include flex;
+				@include align-items(center);
 			}
 			.MuiTypography-root {
 				svg {
@@ -789,10 +788,11 @@
 			}
 			.filter-info-box {
 				margin-left: 10px;
+				@include flex;
 				.info-icon {
-					padding: 3px 0;
+					padding: 0;
 					background: none;
-					margin-top: -2px;
+					margin-top: 0px;
 					margin-left: 0px;
 					svg {
 						width: 16px;
@@ -878,6 +878,9 @@
 		.weightage-wrap {
 			@include flex;
 			@include align-items(center);
+			.MuiTextField-root {
+				max-width: 109px;
+			}
 			.MuiButton-root {
 				margin-left: 15px !important;
 				min-width: 24px;
