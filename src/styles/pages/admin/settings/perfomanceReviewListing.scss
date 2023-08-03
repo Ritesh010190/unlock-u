@@ -888,6 +888,10 @@
 		.weightage-wrap {
 			@include flex;
 			@include align-items(center);
+			.MuiFormHelperText-root {
+				min-width: 188px;
+				margin-left: -30px;
+			}
 			.MuiTextField-root {
 				max-width: 109px;
 			}
