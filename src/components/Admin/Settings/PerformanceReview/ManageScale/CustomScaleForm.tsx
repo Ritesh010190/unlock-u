@@ -200,10 +200,19 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 														<Box className='question-label'>
 															{/* <DragIndicator /> */}
 															<Typography variant='h5'>
-																<Typography component='span'>{scaleIndex}</Typography>
+																{customScaleDetails?.scaleTypeId !== Enums.THREE ? (
+																	<Typography component='span'>{scaleIndex}</Typography>
+																) : (
+																	<></>
+																)}
 																{getScaleNameBasedOnType(
 																	customScaleDetails?.scaleTypeId,
 																	customScaleDetails?.scaleType
+																)}
+																{customScaleDetails?.scaleTypeId === Enums.THREE ? (
+																	<Typography component='span'>{scaleIndex}</Typography>
+																) : (
+																	<></>
 																)}
 															</Typography>
 															{/* <Typography variant='h5'>
