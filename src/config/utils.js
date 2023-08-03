@@ -38,7 +38,7 @@ import {
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
-import { MultiChoiceIcon, RadioTypeIcon, SliderIcon, StarTypeIcon } from './svg/CommonSvgIcon';
+import { MultiChoiceIcon, RadioTypeIcon, SliderIcon, StarTypeIcon, ShortAnswerIcon } from './svg/CommonSvgIcon';
 
 const signalR = require('@microsoft/signalr');
 
@@ -1585,7 +1585,7 @@ export const getScaleTypeIcon = (scaleTypeId = 1) => {
 	const scaleTypeIcons = {
 		[Enums.TWO]: <RadioTypeIcon />,
 		[Enums.THREE]: <SliderIcon />,
-		[Enums.FOUR]: <SliderIcon />,
+		[Enums.FOUR]: <ShortAnswerIcon />,
 	};
 
 	return scaleTypeIcons[scaleTypeId] || <StarTypeIcon />;

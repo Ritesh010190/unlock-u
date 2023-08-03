@@ -210,7 +210,9 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 																	customScaleDetails?.scaleType
 																)}
 																{customScaleDetails?.scaleTypeId === Enums.THREE ? (
-																	<Typography component='span'>{scaleIndex}</Typography>
+																	<Typography component='span' className='slide-txt'>
+																		{scaleIndex}
+																	</Typography>
 																) : (
 																	<></>
 																)}

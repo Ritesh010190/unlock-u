@@ -1691,6 +1691,12 @@ export const SliderIcon = () => (
 		<circle cx='15' cy='15' r='4.25' fill='#292929' />
 	</svg>
 );
+export const ShortAnswerIcon = () => (
+	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect y='9.24756' width='30' height='4' rx='2' fill='#292929' />
+		<rect y='16.7523' width='23.2505' height='4' rx='2' fill='#292929' />
+	</svg>
+);
 export const QuestionIcon = () => (
 	<svg xmlns='http://www.w3.org/2000/svg' width='30' height='31' viewBox='0 0 30 31' fill='none'>
 		<path

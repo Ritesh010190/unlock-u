@@ -199,36 +199,39 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 														/>
 													</Box>
 													<Box className='assessment-actions'>
-														{item?.category ? (
-															<>
-																<OKRButton
-																	icon={<ListViewIcon />}
-																	title={t('viewCourse')}
-																	handleClick={(e) => handleScaleViewFromListClick(e, item)}
-																/>
-																<OKRButton
-																	icon={<CloneIcon />}
-																	title={t('clone')}
-																	handleClick={(e) => handleScaleCloneFromListClick(e, item)}
-																/>
-															</>
-														) : (
-															<>
-																<OKRButton
-																	icon={<EditIcon />}
-																	title={t('editLabel')}
-																	handleClick={(e) => handleScaleEditFromListClick(e, item)}
-																/>
-																<PopperMenu
-																	popperClassName={'popper-menu manage-form-popper-menu'}
-																	anchorEl={anchorEl}
-																	handleClose={handleClose}
-																	includeKebabMenu={true}
-																	menuClicked={popperMenuClicked}
-																	setPopperMenuClicked={setPopperMenuClicked}
-																	{...props}
-																	children={
+														<PopperMenu
+															popperClassName={'popper-menu manage-form-popper-menu'}
+															anchorEl={anchorEl}
+															handleClose={handleClose}
+															includeKebabMenu={true}
+															menuClicked={popperMenuClicked}
+															setPopperMenuClicked={setPopperMenuClicked}
+															{...props}
+															children={
+																<>
+																	{item?.category ? (
 																		<>
+																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																				<ListItemAvatar>
+																					<ListViewIcon />
+																				</ListItemAvatar>
+																				<ListItemText primary={t('clone')} />
+																			</ListItem>
+																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																				<ListItemAvatar>
+																					<CloneIcon />
+																				</ListItemAvatar>
+																				<ListItemText primary={t('clone')} />
+																			</ListItem>
+																		</>
+																	) : (
+																		<>
+																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																				<ListItemAvatar>
+																					<EditIcon />
+																				</ListItemAvatar>
+																				<ListItemText primary={t('editLabel')} />
+																			</ListItem>
 																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
 																				<ListItemAvatar>
 																					<CloneIcon />
@@ -242,10 +245,10 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 																				<ListItemText primary={t('delete')} />
 																			</ListItem>
 																		</>
-																	}
-																/>
-															</>
-														)}
+																	)}
+																</>
+															}
+														/>
 													</Box>
 												</ListItem>
 											</List>

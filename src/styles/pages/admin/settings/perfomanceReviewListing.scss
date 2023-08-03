@@ -352,6 +352,9 @@
 					}
 				}
 			}
+			&.highlight-row {
+				background-color: $color-okr-highlighter;
+			}
 		}
 	}
 }
@@ -861,6 +864,9 @@
 						margin-right: 5px;
 						font-size: $font-size-h5;
 						line-height: $line-height3;
+						&.slide-txt {
+							margin-left: 5px;
+						}
 					}
 					svg {
 						margin-left: 5px;

@@ -270,7 +270,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Is question mandatory')}</Grid>
+							<Grid item>{t('isQuesMandatory')}</Grid>
 						</Grid>
 					</Box>
 					<Box className='col'>
@@ -286,7 +286,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Add comment box')}</Grid>
+							<Grid item>{t('addCommentBox')}</Grid>
 						</Grid>
 					</Box>
 					<Box className='col'>
@@ -302,7 +302,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Is comment mandatory?')}</Grid>
+							<Grid item>{t('isCommentMandatory')}</Grid>
 						</Grid>
 					</Box>
 				</Box>
@@ -532,7 +532,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Is question mandatory')}</Grid>
+							<Grid item>{t('isQuesMandatory')}</Grid>
 						</Grid>
 					</Box>
 					<Box className='col'>
@@ -548,7 +548,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Add comment box')}</Grid>
+							<Grid item>{t('addCommentBox')}</Grid>
 						</Grid>
 					</Box>
 					<Box className='col'>
@@ -564,7 +564,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Is comment mandatory?')}</Grid>
+							<Grid item>{t('isCommentMandatory')}</Grid>
 						</Grid>
 					</Box>
 				</Box>
@@ -790,7 +790,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Is question mandatory')}</Grid>
+							<Grid item>{t('isQuesMandatory')}</Grid>
 						</Grid>
 					</Box>
 					<Box className='col'>
@@ -806,7 +806,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Add comment box')}</Grid>
+							<Grid item>{t('addCommentBox')}</Grid>
 						</Grid>
 					</Box>
 					<Box className='col'>
@@ -822,7 +822,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Is comment mandatory?')}</Grid>
+							<Grid item>{t('isCommentMandatory')}</Grid>
 						</Grid>
 					</Box>
 				</Box>
@@ -899,7 +899,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</Grid>
-							<Grid item>{t('Is question mandatory')}</Grid>
+							<Grid item>{t('isQuesMandatory')}</Grid>
 						</Grid>
 					</Box>
 				</Box>
