@@ -43,9 +43,9 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 		<Box className='manage-scale-form'>
 			<Box className='drawer-input-field sub-head-button'>
 				<Box className='add-user-field' onClick={(event: any) => handleTabChange(event, 1)}>
-					<OKRButton className='add-btn2' id={'add-member-btn'} icon={<AddIconSvg />} color='primary' />
+					<OKRButton className='add-btn2' id={'add-custom-scale-btn'} icon={<AddIconSvg />} color='primary' />
 					<Typography variant='subtitle1'>
-						<em>{t('addForm')}</em>
+						<em>{t('customScale')}</em>
 					</Typography>
 				</Box>
 
@@ -142,7 +142,6 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 										/>
 									</Box>
 									<Box className='assessment-actions'>
-										<OKRButton icon={<EditIcon />} title={t('editLabel')} />
 										<PopperMenu
 											popperClassName={'popper-menu manage-form-popper-menu'}
 											anchorEl={anchorEl}
@@ -153,6 +152,18 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 											{...props}
 											children={
 												<>
+													<ListItem>
+														<ListItemAvatar>
+															<EditIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('editLabel')} />
+													</ListItem>
+													<ListItem>
+														<ListItemAvatar>
+															<ListViewIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('viewCourse')} />
+													</ListItem>
 													<ListItem>
 														<ListItemAvatar>
 															<CloneIcon />
@@ -190,8 +201,43 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 										<FormControlLabel control={<Switch name='Manage Scale Status' />} label={''} />
 									</Box>
 									<Box className='assessment-actions'>
-										<OKRButton icon={<ListViewIcon />} title={t('viewCourse')} />
-										<OKRButton icon={<CloneIcon />} title={t('clone')} />
+										<PopperMenu
+											popperClassName={'popper-menu manage-form-popper-menu'}
+											anchorEl={anchorEl}
+											handleClose={handleClose}
+											includeKebabMenu={true}
+											menuClicked={popperMenuClicked}
+											setPopperMenuClicked={setPopperMenuClicked}
+											{...props}
+											children={
+												<>
+													<ListItem>
+														<ListItemAvatar>
+															<EditIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('editLabel')} />
+													</ListItem>
+													<ListItem>
+														<ListItemAvatar>
+															<ListViewIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('viewCourse')} />
+													</ListItem>
+													<ListItem>
+														<ListItemAvatar>
+															<CloneIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('clone')} />
+													</ListItem>
+													<ListItem>
+														<ListItemAvatar>
+															<DeleteIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('delete')} />
+													</ListItem>
+												</>
+											}
+										/>
 									</Box>
 								</ListItem>
 							</List>
@@ -214,8 +260,43 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 										<FormControlLabel control={<Switch name='Manage Scale Status' />} label={''} />
 									</Box>
 									<Box className='assessment-actions'>
-										<OKRButton icon={<ListViewIcon />} title={t('viewCourse')} />
-										<OKRButton icon={<CloneIcon />} title={t('clone')} />
+										<PopperMenu
+											popperClassName={'popper-menu manage-form-popper-menu'}
+											anchorEl={anchorEl}
+											handleClose={handleClose}
+											includeKebabMenu={true}
+											menuClicked={popperMenuClicked}
+											setPopperMenuClicked={setPopperMenuClicked}
+											{...props}
+											children={
+												<>
+													<ListItem>
+														<ListItemAvatar>
+															<EditIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('editLabel')} />
+													</ListItem>
+													<ListItem>
+														<ListItemAvatar>
+															<ListViewIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('viewCourse')} />
+													</ListItem>
+													<ListItem>
+														<ListItemAvatar>
+															<CloneIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('clone')} />
+													</ListItem>
+													<ListItem>
+														<ListItemAvatar>
+															<DeleteIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('delete')} />
+													</ListItem>
+												</>
+											}
+										/>
 									</Box>
 								</ListItem>
 							</List>
