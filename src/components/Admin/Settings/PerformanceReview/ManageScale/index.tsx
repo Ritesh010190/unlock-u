@@ -12,6 +12,7 @@ export const ManageScale: React.FC<any> = (props: any) => {
 		// setManageScaleTabSelected,
 		resetCustomScaleTabData,
 		handleSaveCustomScaleForm,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const handleDrawerClose = (event: any, type: string) => {
@@ -27,7 +28,7 @@ export const ManageScale: React.FC<any> = (props: any) => {
 			drawerClassName={`main-drawer-panel ${manageScaleTabSelected === 0 ? 'main-drawer-no-footer' : ''}`}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			headerTitle={t('Manage Scale')}
-			//loader={ratingFormLoader}
+			loader={loader}
 			children={
 				<Box className='drawer-inner-content'>
 					<ManageScaleTab {...props} />

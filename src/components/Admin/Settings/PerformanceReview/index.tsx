@@ -21,6 +21,7 @@ import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
 import {
 	addPerformanceCycle,
 	addScaleDetails,
+	deleteManageScale,
 	deletePerformanceCycle,
 	getManageScaleList,
 	getManageScaleListWIthReduxState,
@@ -34,6 +35,7 @@ import {
 	ratingFormList,
 	ratingFormUpdate,
 	updateCompetencyRatingSettingTabValue,
+	updateManageScaleStatus,
 	updatePerformanceCycle,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
@@ -131,9 +133,36 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		defaultRatingScaleCount: 2,
 		maxRatingScaleCount: 10,
 		ratingScaleDetails: [
-			{ ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '' },
-			{ ratingScale: '', point: 0, scaleIndex: 2, isDisable: false, isError: false, errorMessage: '' },
-			{ ratingScale: '', point: 0, scaleIndex: 3, isDisable: true, isError: false, errorMessage: '' },
+			{
+				ratingScale: '',
+				point: 0,
+				scaleIndex: 1,
+				isDisable: false,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			},
+			{
+				ratingScale: '',
+				point: 0,
+				scaleIndex: 2,
+				isDisable: false,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			},
+			{
+				ratingScale: '',
+				point: 0,
+				scaleIndex: 3,
+				isDisable: true,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			},
 		],
 	};
 	// const ref1 = useRef<any>(null);
@@ -193,7 +222,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [manageScaleList, setManageScaleList] = useState<any>(null);
 	const [customScaleType, setCustomScaleType] = useState<any>({ type: 'Add', scaleDetails: null });
 	const [tabsCount, setTabsCount] = useState<any>(null);
-	const [manageScaleListHighlightItemIndex, setManageScaleListHighlightItemIndex] = useState<any>(null);
+	const [manageScaleListHighlightItemIndex, setManageScaleListHighlightItemIndex] = useState<boolean>(false);
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
@@ -1135,6 +1165,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				rec.isDisable = false;
 				rec.isError = false;
 				rec.errorMessage = '';
+				rec.isPointError = false;
+				rec.pointErrorMessage = '';
 			}
 			return rec;
 		});
@@ -1150,6 +1182,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				isDisable: true,
 				isError: false,
 				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
 			});
 		}
 		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...copyRatingScaleDetails] });
@@ -1176,6 +1210,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				isDisable: true,
 				isError: false,
 				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
 			});
 		}
 		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...updatedRatingScaleDetails] });
@@ -1207,13 +1243,21 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				data.isError = true;
 				data.errorMessage = null;
 			}
+			if (data?.point === '' && !data?.isDisable) {
+				data.isPointError = true;
+				data.pointErrorMessage = null;
+			}
 			return data;
 		});
 		const firstErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isError);
+		const firstPointErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isPointError);
 		updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
 			const data = { ...rating };
 			if (data?.isError && index === firstErrorIndex) {
-				data.errorMessage = 'Please enter rating scale';
+				data.errorMessage = 'Label description mandatory';
+			}
+			if (data?.isPointError && index === firstPointErrorIndex) {
+				data.pointErrorMessage = 'Adding point is mandatory';
 			}
 
 			return data;
@@ -1239,7 +1283,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (validateCustomScaleForm()) {
 				setLoader(true);
 				setCustomScaleFormError({ scaleName: false });
-				// { ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '' },
+				// { ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '', isPointError: false,pointErrorMessage: '' },
 				const { scaleTypeId, scaleName, isScaleActive, ratingScaleDetails } = customScaleDetails || {};
 				const performanceScaleDetailResponse: any[] = [];
 				ratingScaleDetails &&
@@ -1263,7 +1307,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 				const response: any = await dispatch(addScaleDetails(requestPayload));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					setManageScaleListHighlightItemIndex(1);
+					setManageScaleListHighlightItemIndex(true);
 					setTimeout(() => {
 						// Reset Custom Scale form and close drawer
 						setCustomScaleDetails(defaultCustomScaleCreateData);
@@ -1303,21 +1347,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
 		}
 	};
-	const handleScaleToggleUpdateFromListClick = (e: any, scaleItem: any) => {
-		try {
-			const { checked } = e?.target || {};
-			console.log('handleScaleToggleUpdateFromListClick ===> ', checked, scaleItem);
-		} catch (error) {
-			console.error(error);
-		}
-	};
-	const handleScaleDeleteFromListClick = (e: any, scaleItem: any) => {
-		try {
-			console.log('handleScaleDeleteFromListClick ===> ', scaleItem);
-		} catch (error) {
-			console.error(error);
-		}
-	};
 	const handleScaleEditFromListClick = (e: any, scaleItem: any) => {
 		try {
 			console.log('handleScaleEditFromListClick ===> ', scaleItem);
@@ -1343,6 +1372,67 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setManageScaleTabSelected(Enums.ONE);
 		} catch (error) {
 			console.error(error);
+		}
+	};
+	const handleScaleToggleUpdateFromListClick = async (e: any, scaleItem: any) => {
+		try {
+			setLoader(true);
+			const { checked } = e?.target || {};
+			const status = checked ? 1 : 0;
+			const queryParams = `performanceScaleId=${scaleItem?.performanceScaleId}&status=${status}`;
+			const response: any = await dispatch(updateManageScaleStatus({}, queryParams));
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const copyManageScaleList = manageScaleList && manageScaleList?.length ? [...manageScaleList] : [];
+				const updatedManageScaleList = copyManageScaleList?.map((rec: any) => {
+					if (rec?.performanceScaleId === scaleItem?.performanceScaleId) {
+						rec.status = status;
+					}
+					return rec;
+				});
+				setManageScaleList(updatedManageScaleList);
+				// const requestParam = {
+				// 	pageIndex: Enums.ONE,
+				// 	pageSize: Enums.MAX_USER_SIZE,
+				// 	sortingText: sortingManageScaleListColumn,
+				// 	order: sortManageScaleListOrder,
+				// };
+				// getManageScaleListDetails(requestParam);
+			} else {
+			}
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleScaleDeleteFromListClick = async (e: any, scaleItem: any) => {
+		try {
+			setOpenDeleteDialog({ open: true, details: { scaleItem } });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleDialogCancelClick = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			const { scaleItem } = openDeleteDialog?.details || {};
+			if (scaleItem) {
+				setOpenDeleteDialog({ open: false, details: null });
+				setLoader(true);
+				const queryParams = `performanceScaleId=${scaleItem?.performanceScaleId}`;
+				const response: any = await dispatch(deleteManageScale(queryParams));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const copyManageScaleList = manageScaleList && manageScaleList?.length ? [...manageScaleList] : [];
+					const updatedManageScaleList = copyManageScaleList?.filter(
+						(rec: any) => rec?.performanceScaleId !== scaleItem?.performanceScaleId
+					);
+					setManageScaleList(updatedManageScaleList);
+				} else {
+				}
+				setLoader(false);
+			}
+		} else {
+			setOpenDeleteDialog({ open: false, details: null });
 		}
 	};
 	// ==============================================================================
@@ -1813,6 +1903,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			{openManageScaleDrawer && (
 				<ManageScale
 					{...props}
+					loader={loader}
 					customScaleType={customScaleType?.type || 'Add'}
 					scaleDetails={customScaleType?.scaleDetails || null}
 					questionTypeMasterData={questionTypeMasterData}
@@ -1893,6 +1984,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					message={modalCustomScaleProps?.message || ''}
 					handleCloseModal={handleCustomScaleCloseModal}
 					modalOpen={modalCustomScaleProps.open}
+				/>
+			)}
+
+			{openDeleteDialog && openDeleteDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('deleteRatingScale')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
 		</>

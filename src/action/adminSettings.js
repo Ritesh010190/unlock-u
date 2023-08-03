@@ -25,6 +25,8 @@ import {
 	addScaleDetailsAPI,
 	updateScaleDetailsAPI,
 	getPerformanceTabCountAPI,
+	updateManageScaleStatusAPI,
+	deleteManageScaleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -284,5 +286,15 @@ export const updateScaleDetails = (payload) => {
 export const getPerformanceTabCount = (payload) => {
 	return () => {
 		return getPerformanceTabCountAPI(payload);
+	};
+};
+export const updateManageScaleStatus = (payload, queryParams) => {
+	return () => {
+		return updateManageScaleStatusAPI(payload, queryParams);
+	};
+};
+export const deleteManageScale = (payload) => {
+	return () => {
+		return deleteManageScaleAPI(payload);
 	};
 };

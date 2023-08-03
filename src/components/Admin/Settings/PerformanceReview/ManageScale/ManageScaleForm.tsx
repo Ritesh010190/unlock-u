@@ -7,12 +7,10 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Typography,
-	TablePagination,
-	Tooltip,
 	FormControlLabel,
 	Switch,
 } from '@material-ui/core';
-import Dialog from '@material-ui/core/Dialog';
+// import Dialog from '@material-ui/core/Dialog';
 import { useTranslation } from 'react-i18next';
 import {
 	AddIconSvg,
@@ -20,15 +18,11 @@ import {
 	DeleteIcon,
 	EditIcon,
 	ListViewIcon,
-	MultipleChoiceIcon,
-	SliderIcon,
 	SortingIcon,
-	StarTypeIcon,
-	TickIcon,
 } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 // import { NoRecord } from '../../CommonComponent/NoRecord';
-import { Visibility } from '../../../../../config/svg/ProfileSvg';
+// import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { PopperMenu } from '../../../CommonComponent/PopperMenu';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import { getScaleTypeIcon } from '../../../../../config/utils';
@@ -58,12 +52,12 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (manageScaleListHighlightItemIndex && manageScaleList && manageScaleList?.length) {
-			const selectedEl = document.getElementById(`scale_list_item_index_${manageScaleListHighlightItemIndex}`);
-			if (selectedEl) {
-				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-			}
+			// const selectedEl = document.getElementById(`scale_list_item_index_${manageScaleListHighlightItemIndex}`);
+			// if (selectedEl) {
+			// 	selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+			// }
 			setTimeout(() => {
-				setManageScaleListHighlightItemIndex(null);
+				setManageScaleListHighlightItemIndex(false);
 			}, 10000);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -71,6 +65,7 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 
 	const handleClose = () => {
 		setAnchorEl(null);
+		setPopperMenuClicked(false);
 	};
 
 	return (
@@ -168,7 +163,7 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 									return (
 										<Box
 											className={`manage-scale-list-content ${
-												item?.performanceScaleId === manageScaleListHighlightItemIndex ? 'highlight-row' : ''
+												manageScaleListHighlightItemIndex && indexVal === Enums.ZERO ? 'highlight-row' : ''
 											}`}
 											key={`scale_list_item_index_${indexVal}`}
 											id={`scale_list_item_index_${item?.performanceScaleId}`}
@@ -211,13 +206,23 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 																<>
 																	{item?.category ? (
 																		<>
-																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																			<ListItem
+																				onClick={(e) => {
+																					handleClose();
+																					handleScaleViewFromListClick(e, item);
+																				}}
+																			>
 																				<ListItemAvatar>
 																					<ListViewIcon />
 																				</ListItemAvatar>
 																				<ListItemText primary={t('viewCourse')} />
 																			</ListItem>
-																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																			<ListItem
+																				onClick={(e) => {
+																					handleClose();
+																					handleScaleCloneFromListClick(e, item);
+																				}}
+																			>
 																				<ListItemAvatar>
 																					<CloneIcon />
 																				</ListItemAvatar>
@@ -226,19 +231,34 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 																		</>
 																	) : (
 																		<>
-																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																			<ListItem
+																				onClick={(e) => {
+																					handleClose();
+																					handleScaleEditFromListClick(e, item);
+																				}}
+																			>
 																				<ListItemAvatar>
 																					<EditIcon />
 																				</ListItemAvatar>
 																				<ListItemText primary={t('editLabel')} />
 																			</ListItem>
-																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																			<ListItem
+																				onClick={(e) => {
+																					handleClose();
+																					handleScaleCloneFromListClick(e, item);
+																				}}
+																			>
 																				<ListItemAvatar>
 																					<CloneIcon />
 																				</ListItemAvatar>
 																				<ListItemText primary={t('clone')} />
 																			</ListItem>
-																			<ListItem onClick={(e) => handleScaleDeleteFromListClick(e, item)}>
+																			<ListItem
+																				onClick={(e) => {
+																					handleClose();
+																					handleScaleDeleteFromListClick(e, item);
+																				}}
+																			>
 																				<ListItemAvatar>
 																					<DeleteIcon />
 																				</ListItemAvatar>

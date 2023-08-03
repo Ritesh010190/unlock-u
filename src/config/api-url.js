@@ -351,6 +351,8 @@ export const QUESTION_TYPE_MASTER = `${UserManagement}/Master/QuestionType`;
 export const MANAGE_SCALE_LIST = `${UserManagement}/PerformanceScale/ManageScale`;
 export const ADD_UPDATE_SCALE = `${UserManagement}/PerformanceScale`;
 export const PERFORMANCE_TAB_COUNT = `${UserManagement}/RatingForm/PerformanceTabCount`;
+export const UPDATE_MANAGE_SCALE_STATUS = `${UserManagement}/PerformanceScale/UpdateStatus`;
+export const DELETE_MANAGE_SCALE = `${UserManagement}/PerformanceScale/DeleteScale`;
 
 /**
  * Perform
