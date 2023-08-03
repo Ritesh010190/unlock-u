@@ -30,15 +30,49 @@ import { OKRButton } from '../../../../Common/OKRButton';
 // import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { PopperMenu } from '../../../CommonComponent/PopperMenu';
+import { NoRecord } from '../../../CommonComponent/NoRecord';
+import { getScaleTypeIcon } from '../../../../../config/utils';
+import { Enums } from '../../../../../config/enums';
 
 export const ManageScaleForm: React.FC<any> = (props: any) => {
-	const { handleTabChange, customScaleDetails, setCustomScaleDetails } = props;
+	const {
+		handleTabChange,
+		// customScaleDetails,
+		// setCustomScaleDetails,
+		manageScaleList,
+		// setManageScaleList,
+		sortingManageScaleListColumn,
+		sortManageScaleListOrder,
+		sortManageScaleList,
+		handleScaleToggleUpdateFromListClick,
+		handleScaleDeleteFromListClick,
+		handleScaleEditFromListClick,
+		handleScaleCloneFromListClick,
+		handleScaleViewFromListClick,
+		manageScaleListHighlightItemIndex,
+		setManageScaleListHighlightItemIndex,
+	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (manageScaleListHighlightItemIndex && manageScaleList && manageScaleList?.length) {
+			const selectedEl = document.getElementById(`scale_list_item_index_${manageScaleListHighlightItemIndex}`);
+			if (selectedEl) {
+				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+			}
+			setTimeout(() => {
+				setManageScaleListHighlightItemIndex(null);
+			}, 10000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [manageScaleListHighlightItemIndex, manageScaleList]);
+
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
+
 	return (
 		<Box className='manage-scale-form'>
 			<Box className='drawer-input-field sub-head-button'>
@@ -48,263 +82,190 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 						<em>{t('customScale')}</em>
 					</Typography>
 				</Box>
-
-				{/* <>
-					{totalUser ? (
-						<TablePagination
-							component='div'
-							className='user-list-pagination'
-							count={totalUser}
-							page={pageIndex > 1 ? pageIndex - 1 : 0}
-							onChangePage={handleChangePage}
-							onPageChange={handleChangePage}
-							rowsPerPage={pageSize}
-							onRowsPerPageChange={handleChangeRowsPerPage}
-							SelectProps={{
-								MenuProps: {
-									PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-								},
-							}}
-						/>
-					) : (
-						<></>
-					)}
-				</> */}
 			</Box>
-			<Fragment>
-				<Box className={'manage-scale-listing'}>
-					<Fragment>
-						<Box className='okr-list-panel-head'>
-							<List component='ul' disablePadding>
-								<ListItem className='manage-scale-col1'>
-									<Typography variant='body2' className={'sort-title asc'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>
-												{t('scaleName')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='manage-scale-col2'>
-									<Typography variant='body2' className={'sort-title asc'}>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{t('questionType')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='manage-scale-col3'>
-									<Typography variant='body2' className={'sort-title asc'}>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{t('categoryLevel')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='manage-scale-col4'>
-									<Typography variant='body2' className={'sort-title asc'}>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{t('statusLabel')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-							</List>
-						</Box>
-						<Box className='manage-scale-list-content'>
-							<List component='ul' disablePadding key={`review-form-list-`}>
-								<ListItem className='manage-scale-col1'>
-									<Typography>Numbers (1-10)</Typography>
-								</ListItem>
-								<ListItem className='manage-scale-col2'>
-									<StarTypeIcon /> {t('starRating')}
-								</ListItem>
-								<ListItem className='manage-scale-col3'>
-									<Box>
-										<Chip label={t('customLevel')} />
-									</Box>
-								</ListItem>
-								<ListItem className='manage-scale-col4'>
-									<Box className='status-switch'>
-										<FormControlLabel
-											control={
-												<Switch
-													name='Manage Scale Status'
-													//checked={manageBadgesData.isActive}
-													//value={manageBadgesData.isActive}
-													//onChange={(e) => toggleStatusBadges(manageBadgesData, e)}
-												/>
-											}
-											label={''}
-										/>
-									</Box>
-									<Box className='assessment-actions'>
-										<PopperMenu
-											popperClassName={'popper-menu manage-form-popper-menu'}
-											anchorEl={anchorEl}
-											handleClose={handleClose}
-											includeKebabMenu={true}
-											menuClicked={popperMenuClicked}
-											setPopperMenuClicked={setPopperMenuClicked}
-											{...props}
-											children={
-												<>
-													<ListItem>
-														<ListItemAvatar>
-															<EditIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('editLabel')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<ListViewIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('viewCourse')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<CloneIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('clone')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<DeleteIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('delete')} />
-													</ListItem>
-												</>
-											}
-										/>
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
-						<Box className='manage-scale-list-content'>
-							<List component='ul' disablePadding key={`review-form-list-`}>
-								<ListItem className='manage-scale-col1'>
-									<Typography>Disagree - Agree (1-5)</Typography>
-								</ListItem>
-								<ListItem className='manage-scale-col2'>
-									<SliderIcon /> {t('slider')}
-								</ListItem>
-								<ListItem className='manage-scale-col3'>
-									<Box>
-										<Chip label={t('defaultLable')} />
-									</Box>
-								</ListItem>
-								<ListItem className='manage-scale-col4'>
-									<Box className='status-switch'>
-										<FormControlLabel control={<Switch name='Manage Scale Status' />} label={''} />
-									</Box>
-									<Box className='assessment-actions'>
-										<PopperMenu
-											popperClassName={'popper-menu manage-form-popper-menu'}
-											anchorEl={anchorEl}
-											handleClose={handleClose}
-											includeKebabMenu={true}
-											menuClicked={popperMenuClicked}
-											setPopperMenuClicked={setPopperMenuClicked}
-											{...props}
-											children={
-												<>
-													<ListItem>
-														<ListItemAvatar>
-															<EditIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('editLabel')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<ListViewIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('viewCourse')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<CloneIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('clone')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<DeleteIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('delete')} />
-													</ListItem>
-												</>
-											}
-										/>
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
-						<Box className='manage-scale-list-content'>
-							<List component='ul' disablePadding key={`review-form-list-`}>
-								<ListItem className='manage-scale-col1'>
-									<Typography>Disagree - Agree (1-5)</Typography>
-								</ListItem>
-								<ListItem className='manage-scale-col2'>
-									<MultipleChoiceIcon /> {t('multipleChoice')}
-								</ListItem>
-								<ListItem className='manage-scale-col3'>
-									<Box>
-										<Chip label={t('defaultLable')} />
-									</Box>
-								</ListItem>
-								<ListItem className='manage-scale-col4'>
-									<Box className='status-switch'>
-										<FormControlLabel control={<Switch name='Manage Scale Status' />} label={''} />
-									</Box>
-									<Box className='assessment-actions'>
-										<PopperMenu
-											popperClassName={'popper-menu manage-form-popper-menu'}
-											anchorEl={anchorEl}
-											handleClose={handleClose}
-											includeKebabMenu={true}
-											menuClicked={popperMenuClicked}
-											setPopperMenuClicked={setPopperMenuClicked}
-											{...props}
-											children={
-												<>
-													<ListItem>
-														<ListItemAvatar>
-															<EditIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('editLabel')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<ListViewIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('viewCourse')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<CloneIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('clone')} />
-													</ListItem>
-													<ListItem>
-														<ListItemAvatar>
-															<DeleteIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('delete')} />
-													</ListItem>
-												</>
-											}
-										/>
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
-					</Fragment>
-				</Box>
-				{/* <NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} /> */}
-			</Fragment>
+			<>
+				{manageScaleList && manageScaleList?.length ? (
+					<Box className={'manage-scale-listing'}>
+						<>
+							{manageScaleList && manageScaleList?.length ? (
+								<Box className='okr-list-panel-head'>
+									<List component='ul' disablePadding>
+										<ListItem className='manage-scale-col1'>
+											<Typography
+												variant='body2'
+												onClick={(e) => sortManageScaleList(e, 'scaleName')}
+												className={
+													sortingManageScaleListColumn === 'scaleName'
+														? `sort-title ${sortManageScaleListOrder}`
+														: 'sort-title asc'
+												}
+											>
+												<span className='sortable-label'>
+													<span className='txt-wrap'>
+														{t('scaleName')} <SortingIcon />
+													</span>
+												</span>
+											</Typography>
+										</ListItem>
+										<ListItem className='manage-scale-col2'>
+											<Typography
+												variant='body2'
+												onClick={(e) => sortManageScaleList(e, 'questionTypeId')}
+												className={
+													sortingManageScaleListColumn === 'questionTypeId'
+														? `sort-title ${sortManageScaleListOrder}`
+														: 'sort-title asc'
+												}
+											>
+												<span className={`sortable-label `}>
+													<span className='txt-wrap'>
+														{t('questionType')} <SortingIcon />
+													</span>
+												</span>
+											</Typography>
+										</ListItem>
+										<ListItem className='manage-scale-col3'>
+											<Typography
+												variant='body2'
+												onClick={(e) => sortManageScaleList(e, 'category')}
+												className={
+													sortingManageScaleListColumn === 'category'
+														? `sort-title ${sortManageScaleListOrder}`
+														: 'sort-title asc'
+												}
+											>
+												<span className={`sortable-label `}>
+													<span className='txt-wrap'>
+														{t('categoryLevel')} <SortingIcon />
+													</span>
+												</span>
+											</Typography>
+										</ListItem>
+										<ListItem className='manage-scale-col4'>
+											<Typography
+												variant='body2'
+												onClick={(e) => sortManageScaleList(e, 'status')}
+												className={
+													sortingManageScaleListColumn === 'status'
+														? `sort-title ${sortManageScaleListOrder}`
+														: 'sort-title asc'
+												}
+											>
+												<span className={`sortable-label `}>
+													<span className='txt-wrap'>
+														{t('statusLabel')} <SortingIcon />
+													</span>
+												</span>
+											</Typography>
+										</ListItem>
+									</List>
+								</Box>
+							) : (
+								<></>
+							)}
+							{manageScaleList && manageScaleList?.length ? (
+								manageScaleList?.map((item: any, indexVal: number) => {
+									return (
+										<Box
+											className={`manage-scale-list-content ${
+												item?.performanceScaleId === manageScaleListHighlightItemIndex ? 'highlight-row' : ''
+											}`}
+											key={`scale_list_item_index_${indexVal}`}
+											id={`scale_list_item_index_${item?.performanceScaleId}`}
+										>
+											<List component='ul' disablePadding key={`review-form-list-`}>
+												<ListItem className='manage-scale-col1'>
+													<Typography>{item?.scaleName || ''}</Typography>
+												</ListItem>
+												<ListItem className='manage-scale-col2'>
+													{getScaleTypeIcon(item?.questionTypeId)} {item?.questionType}
+												</ListItem>
+												<ListItem className='manage-scale-col3'>
+													<Box>
+														{item?.category ? <Chip label={t('defaultLable')} /> : <Chip label={t('customLevel')} />}
+													</Box>
+												</ListItem>
+												<ListItem className='manage-scale-col4'>
+													<Box className='status-switch'>
+														<FormControlLabel
+															control={
+																<Switch
+																	id={`status_active_id_${indexVal}`}
+																	checked={item?.status === Enums.ONE ? true : false}
+																	onChange={(e) => handleScaleToggleUpdateFromListClick(e, item)}
+																/>
+															}
+															label={''}
+														/>
+													</Box>
+													<Box className='assessment-actions'>
+														{item?.category ? (
+															<>
+																<OKRButton
+																	icon={<ListViewIcon />}
+																	title={t('viewCourse')}
+																	handleClick={(e) => handleScaleViewFromListClick(e, item)}
+																/>
+																<OKRButton
+																	icon={<CloneIcon />}
+																	title={t('clone')}
+																	handleClick={(e) => handleScaleCloneFromListClick(e, item)}
+																/>
+															</>
+														) : (
+															<>
+																<OKRButton
+																	icon={<EditIcon />}
+																	title={t('editLabel')}
+																	handleClick={(e) => handleScaleEditFromListClick(e, item)}
+																/>
+																<PopperMenu
+																	popperClassName={'popper-menu manage-form-popper-menu'}
+																	anchorEl={anchorEl}
+																	handleClose={handleClose}
+																	includeKebabMenu={true}
+																	menuClicked={popperMenuClicked}
+																	setPopperMenuClicked={setPopperMenuClicked}
+																	{...props}
+																	children={
+																		<>
+																			<ListItem onClick={(e) => handleScaleCloneFromListClick(e, item)}>
+																				<ListItemAvatar>
+																					<CloneIcon />
+																				</ListItemAvatar>
+																				<ListItemText primary={t('clone')} />
+																			</ListItem>
+																			<ListItem onClick={(e) => handleScaleDeleteFromListClick(e, item)}>
+																				<ListItemAvatar>
+																					<DeleteIcon />
+																				</ListItemAvatar>
+																				<ListItemText primary={t('delete')} />
+																			</ListItem>
+																		</>
+																	}
+																/>
+															</>
+														)}
+													</Box>
+												</ListItem>
+											</List>
+										</Box>
+									);
+								})
+							) : (
+								<></>
+							)}
+						</>
+					</Box>
+				) : (
+					<></>
+				)}
+				{manageScaleList && manageScaleList?.length === 0 ? (
+					<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} />
+				) : (
+					<></>
+				)}
+			</>
 		</Box>
 	);
 };

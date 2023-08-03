@@ -20,8 +20,13 @@ import { AssessmentFormsIcon, CloneIcon, CrossIcon, SortingIcon } from '../../..
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
 import {
 	addPerformanceCycle,
+	addScaleDetails,
 	deletePerformanceCycle,
+	getManageScaleList,
+	getManageScaleListWIthReduxState,
 	getPerformanceCycleList,
+	getPerformanceTabCount,
+	getQuestionTypeMasterData,
 	performanceCycleExcludeEmployeeList,
 	performanceCycleLinkedForm,
 	publishPerformanceCycle,
@@ -80,7 +85,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
-	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
+	const { competencyRatingSettingTabValue, questionTypeMasterData, manageScaleListResponse } = useSelector(
+		(state: any) => state?.adminSettingReducer
+	);
 	const { okrMasterDataStatus, okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const maxLen = 12;
@@ -108,13 +115,21 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	];
 	const refObject = useRef<any>(null);
 	const refObjectAssessmentForm = useRef<any>(null);
-	const defaultCustomScaleCreateData = {
+	const defaultCustomScaleCreateData: {
+		scaleType: string;
+		scaleTypeId: number;
+		scaleName: string;
+		isScaleActive: boolean;
+		defaultRatingScaleCount: number;
+		maxRatingScaleCount: number;
+		ratingScaleDetails: any;
+	} = {
 		scaleType: t('starRating'),
-		scaleTypeId: Enums.ONE,
+		scaleTypeId: 1,
 		scaleName: '',
 		isScaleActive: true,
-		defaultRatingScaleCount: Enums.TWO,
-		maxRatingScaleCount: Enums.TEN,
+		defaultRatingScaleCount: 2,
+		maxRatingScaleCount: 10,
 		ratingScaleDetails: [
 			{ ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '' },
 			{ ratingScale: '', point: 0, scaleIndex: 2, isDisable: false, isError: false, errorMessage: '' },
@@ -173,6 +188,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		details: '',
 		alertType: '',
 	});
+	const [sortManageScaleListOrder, setSortManageScaleListOrder] = useState<string>('asc');
+	const [sortingManageScaleListColumn, setSortingManageScaleListColumn] = useState<string>('');
+	const [manageScaleList, setManageScaleList] = useState<any>(null);
+	const [customScaleType, setCustomScaleType] = useState<any>({ type: 'Add', scaleDetails: null });
+	const [tabsCount, setTabsCount] = useState<any>(null);
+	const [manageScaleListHighlightItemIndex, setManageScaleListHighlightItemIndex] = useState<any>(null);
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
@@ -184,7 +205,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		) {
 			const backBtn = document.getElementById('back-btn');
 			if (backBtn) {
-				// console.log('useEffect Inside ===> ', settingDropdownSelected);
 				if (isPerformanceFormEdited) {
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
 				} else {
@@ -199,6 +219,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		if (!Boolean(okrMasterData)) {
 			dispatch(getOkrMasterData());
 		}
+		if (!questionTypeMasterData) {
+			dispatch(getQuestionTypeMasterData());
+		}
+		getPerformanceTabsCount();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [settingDropdownSelected]);
 
@@ -268,7 +292,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			isPerformanceFormEdited
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			// console.log('handleClickOutside ===> dialogDiv ==> ', dialogDiv);
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
@@ -999,18 +1022,86 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	};
 	// ==============================================================================
 	// ==============================================================================
+	useEffect(() => {
+		if (manageScaleListResponse) {
+			setManageScaleList(manageScaleListResponse?.length ? manageScaleListResponse : []);
+			setLoader(false);
+		}
+	}, [manageScaleListResponse]);
+	const getPerformanceTabsCount = async () => {
+		try {
+			const response: any = await dispatch(getPerformanceTabCount());
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data;
+				setTabsCount(entity || null);
+			} else {
+				setTabsCount(null);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const sortManageScaleList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingManageScaleListColumn) {
+			setSortManageScaleListOrder(sortManageScaleListOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortManageScaleListOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortManageScaleListOrder('desc');
+		}
+
+		const requestParam = {
+			pageIndex: Enums.ONE,
+			pageSize: Enums.MAX_USER_SIZE,
+			sortingText: column,
+			order: newSortOrder,
+		};
+		getManageScaleListDetails(requestParam);
+		setSortingManageScaleListColumn(column);
+	};
+	const getManageScaleListDetails = async (requestParam: any) => {
+		try {
+			setLoader(true);
+			dispatch(getManageScaleListWIthReduxState(requestParam));
+			/*
+			const response: any = await dispatch(getManageScaleList(requestParam));
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data;
+				const { records } = entity || {};
+				setManageScaleList(records && records?.length ? records : []);
+			} else {
+				setManageScaleList([]);
+			}
+			setLoader(false);
+			*/
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
 	const handleManageScale = (event: any) => {
 		setManageScaleTabSelected(Enums.ZERO);
 		setOpenManageScaleDrawer(true);
+		if (tabSelected === Enums.ONE) {
+			const requestParam = {
+				pageIndex: Enums.ONE,
+				pageSize: Enums.MAX_USER_SIZE,
+				sortingText: sortingManageScaleListColumn,
+				order: sortManageScaleListOrder,
+			};
+			getManageScaleListDetails(requestParam);
+		}
 	};
 	const handleScaleNameChange = (event: any) => {
 		try {
 			const { name, value } = event?.target || {};
 			setCustomScaleDetails({ ...customScaleDetails, [name]: value });
 			setIsCustomScaleEdited(true);
+			setCustomScaleFormError({ scaleName: false });
 		} catch (e) {
 			setCustomScaleDetails({ ...customScaleDetails, scaleName: '' });
 			setIsCustomScaleEdited(true);
+			setCustomScaleFormError({ scaleName: false });
 			console.error(e);
 		}
 	};
@@ -1025,24 +1116,25 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			console.error(e);
 		}
 	};
-	const handleScaleTypeChange = (id = 0, name: '') => {
+	const handleScaleTypeChange = (id = 1, name: '', scaleType: any) => {
 		try {
 			setCustomScaleDetails({ ...customScaleDetails, scaleType: name, scaleTypeId: id });
 			setIsCustomScaleEdited(true);
 		} catch (e) {
-			setCustomScaleDetails({ ...customScaleDetails, scaleType: '', scaleTypeId: 0 });
+			setCustomScaleDetails({ ...customScaleDetails, scaleType: '', scaleTypeId: 1 });
 			setIsCustomScaleEdited(true);
 			console.error(e);
 		}
 	};
 	const updateRatingScale = (scale: any, key: string, value: any) => {
-		// console.log('updateRatingScale ===> ', scale, key, value);
 		const { ratingScaleDetails } = customScaleDetails || {};
 		let copyRatingScaleDetails = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
 		copyRatingScaleDetails.map((rec: any) => {
 			if (rec?.scaleIndex === scale?.scaleIndex) {
 				rec[key] = value;
 				rec.isDisable = false;
+				rec.isError = false;
+				rec.errorMessage = '';
 			}
 			return rec;
 		});
@@ -1064,7 +1156,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setIsCustomScaleEdited(true);
 	};
 	const handleConfirmDeleteRatingScaleClick = (e: any, scale: any) => {
-		// console.log('handleConfirmDeleteRatingScaleClick ===> ', scale);
 		const { ratingScaleDetails } = customScaleDetails || {};
 		const copyRatingScaleDetails = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
 		const updatedRatingScaleDetails = copyRatingScaleDetails
@@ -1075,7 +1166,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		if (
 			updatedRatingScaleDetails &&
 			updatedRatingScaleDetails?.length &&
-			updatedRatingScaleDetails?.length < Enums.TEN &&
+			updatedRatingScaleDetails?.length < customScaleDetails?.maxRatingScaleCount &&
 			!lastRec?.isDisable
 		) {
 			updatedRatingScaleDetails.push({
@@ -1102,11 +1193,97 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setManageScaleTabSelected(tabIndex);
 			type === 1 && setOpenManageScaleDrawer(false);
 			setIsCustomScaleEdited(false);
+			if (type === 2) {
+				setCustomScaleType({ type: 'Add', scaleDetails: null });
+			}
+		}
+	};
+	const checkRatingScale = () => {
+		const { ratingScaleDetails } = customScaleDetails || {};
+		const ratingScaleDetailsData = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
+		let updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: any) => {
+			const data = { ...rating };
+			if ((!data?.ratingScale || (data?.ratingScale && data?.ratingScale?.trim() === '')) && !data?.isDisable) {
+				data.isError = true;
+				data.errorMessage = null;
+			}
+			return data;
+		});
+		const firstErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isError);
+		updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
+			const data = { ...rating };
+			if (data?.isError && index === firstErrorIndex) {
+				data.errorMessage = 'Please enter rating scale';
+			}
+
+			return data;
+		});
+		const isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError);
+		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...updatedRatingScaleDetailsData] });
+
+		return !Boolean(isErrorAvailable);
+	};
+	const validateCustomScaleForm = () => {
+		if (!customScaleDetails?.scaleName) {
+			setCustomScaleFormError({ scaleName: true });
+			return false;
+		} else if (customScaleDetails?.scaleName && customScaleDetails?.scaleName.trim() === '') {
+			setCustomScaleFormError({ scaleName: true });
+			return false;
+		} else {
+			return checkRatingScale();
 		}
 	};
 	const handleSaveCustomScaleForm = async (event: any) => {
 		try {
-			console.log('handleSaveCustomScaleForm ===> ', customScaleDetails);
+			if (validateCustomScaleForm()) {
+				setLoader(true);
+				setCustomScaleFormError({ scaleName: false });
+				// { ratingScale: '', point: 0, scaleIndex: 1, isDisable: false, isError: false, errorMessage: '' },
+				const { scaleTypeId, scaleName, isScaleActive, ratingScaleDetails } = customScaleDetails || {};
+				const performanceScaleDetailResponse: any[] = [];
+				ratingScaleDetails &&
+					ratingScaleDetails?.length &&
+					ratingScaleDetails.forEach((element: any) => {
+						if (!element?.isDisable && !element?.isError) {
+							performanceScaleDetailResponse.push({
+								performanceScaleDetailId: Enums.ZERO,
+								name: element?.ratingScale || '',
+								weightage: element?.point ? parseInt(element?.point) : Enums.ZERO,
+								sequence: element?.scaleIndex || Enums.ONE,
+							});
+						}
+					});
+				const requestPayload = {
+					questionsTypeId: scaleTypeId || Enums.ONE,
+					name: scaleName,
+					status: isScaleActive ? Enums.ONE : Enums.ZERO,
+					performanceScaleDetailResponse,
+				};
+
+				const response: any = await dispatch(addScaleDetails(requestPayload));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					setManageScaleListHighlightItemIndex(1);
+					setTimeout(() => {
+						// Reset Custom Scale form and close drawer
+						setCustomScaleDetails(defaultCustomScaleCreateData);
+						setManageScaleTabSelected(Enums.ZERO);
+						setIsCustomScaleEdited(false);
+
+						setSortManageScaleListOrder('asc');
+						setSortingManageScaleListColumn('');
+						const requestParam = {
+							pageIndex: Enums.ONE,
+							pageSize: Enums.MAX_USER_SIZE,
+							sortingText: '',
+							order: 'asc',
+						};
+						getManageScaleListDetails(requestParam);
+					}, 1000);
+				} else {
+					setLoader(false);
+				}
+			}
 		} catch (error) {
 			console.error(error);
 		}
@@ -1124,6 +1301,48 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
 		} else {
 			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
+		}
+	};
+	const handleScaleToggleUpdateFromListClick = (e: any, scaleItem: any) => {
+		try {
+			const { checked } = e?.target || {};
+			console.log('handleScaleToggleUpdateFromListClick ===> ', checked, scaleItem);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleScaleDeleteFromListClick = (e: any, scaleItem: any) => {
+		try {
+			console.log('handleScaleDeleteFromListClick ===> ', scaleItem);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleScaleEditFromListClick = (e: any, scaleItem: any) => {
+		try {
+			console.log('handleScaleEditFromListClick ===> ', scaleItem);
+			setCustomScaleType({ type: 'Edit', scaleDetails: scaleItem });
+			setManageScaleTabSelected(Enums.ONE);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleScaleCloneFromListClick = (e: any, scaleItem: any) => {
+		try {
+			console.log('handleScaleCloneFromListClick ===> ', scaleItem);
+			setCustomScaleType({ type: 'Clone', scaleDetails: scaleItem });
+			setManageScaleTabSelected(Enums.ONE);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleScaleViewFromListClick = (e: any, scaleItem: any) => {
+		try {
+			console.log('handleScaleViewFromListClick ===> ', scaleItem);
+			setCustomScaleType({ type: 'View', scaleDetails: scaleItem });
+			setManageScaleTabSelected(Enums.ONE);
+		} catch (error) {
+			console.error(error);
 		}
 	};
 	// ==============================================================================
@@ -1252,11 +1471,21 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									aria-label='Admin Tabs'
 								>
 									{checkSupportPermissionType(supportModulePerform) ? (
-										<Tab icon={<PerformanceIcon />} label={t('performanceCyclesLevel')} value={0} {...a11yProps(0)} />
+										<Tab
+											icon={<PerformanceIcon />}
+											label={`${t('performanceCyclesLevel')} (${tabsCount?.performanceCycleCount || 0})`}
+											value={0}
+											{...a11yProps(0)}
+										/>
 									) : (
 										<></>
 									)}
-									<Tab icon={<AssessmentFormsIcon />} label={t('assessmentForms')} value={1} {...a11yProps(1)} />
+									<Tab
+										icon={<AssessmentFormsIcon />}
+										label={`${t('assessmentForms')} (${tabsCount?.assessmentFormsCount || 0})`}
+										value={1}
+										{...a11yProps(1)}
+									/>
 								</Tabs>
 								{tabSelected === 1 ? (
 									<Box className='setting-header-actions'>
@@ -1584,6 +1813,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			{openManageScaleDrawer && (
 				<ManageScale
 					{...props}
+					customScaleType={customScaleType?.type || 'Add'}
+					scaleDetails={customScaleType?.scaleDetails || null}
+					questionTypeMasterData={questionTypeMasterData}
 					setOpenManageScaleDrawer={setOpenManageScaleDrawer}
 					openManageScaleDrawer={openManageScaleDrawer}
 					setManageScaleTabSelected={setManageScaleTabSelected}
@@ -1601,6 +1833,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					isCustomScaleEdited={isCustomScaleEdited}
 					setIsCustomScaleEdited={setIsCustomScaleEdited}
 					handleSaveCustomScaleForm={handleSaveCustomScaleForm}
+					manageScaleList={manageScaleList}
+					setManageScaleList={setManageScaleList}
+					sortManageScaleListOrder={sortManageScaleListOrder}
+					sortingManageScaleListColumn={sortingManageScaleListColumn}
+					sortManageScaleList={sortManageScaleList}
+					handleScaleToggleUpdateFromListClick={handleScaleToggleUpdateFromListClick}
+					handleScaleDeleteFromListClick={handleScaleDeleteFromListClick}
+					handleScaleEditFromListClick={handleScaleEditFromListClick}
+					handleScaleCloneFromListClick={handleScaleCloneFromListClick}
+					handleScaleViewFromListClick={handleScaleViewFromListClick}
+					manageScaleListHighlightItemIndex={manageScaleListHighlightItemIndex}
+					setManageScaleListHighlightItemIndex={setManageScaleListHighlightItemIndex}
 				/>
 			)}
 			{assessmentPreview && assessmentPreview?.open ? (
@@ -1612,7 +1856,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-
 			{/* {modalProps && modalProps.open && (
 				<AlertDialog
 					module='PerformanceReviewList'
@@ -1623,7 +1866,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				/>
 			)} */}
 			{/* Delete user dialog */}
-
 			{modalProps && modalProps.open && (
 				<DialogComponent
 					module='confirmation'
