@@ -215,6 +215,10 @@
 }
 /** manage scale drawer listing css **/
 .manage-scale-form {
+	.add-user-field {
+		max-width: 116px;
+		cursor: pointer;
+	}
 	.manage-scale-listing {
 		padding: 30px 50px;
 		background: $color-bg-form;
