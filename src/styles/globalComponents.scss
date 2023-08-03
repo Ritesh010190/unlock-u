@@ -2326,7 +2326,7 @@ body {
 		max-width: 500px;
 		min-width: 500px;
 		.MuiPaper-root {
-			padding: 10px;
+			padding: 15px;
 			.task-link-text-popper {
 				.ck.ck-editor__main > .ck-content {
 					@include border-radius(0px 0px 0px 6px !important);
@@ -2365,14 +2365,16 @@ body {
 			}
 			.task-popper-link {
 				.link-textfield {
-					@include flex;
-					@include align-items(center);
+					.action-btn-wrap {
+						@include flex;
+						@include justify-content(flex-end);
+					}
 				}
 				.MuiInputBase-root {
-					@include border-radius(6px);
+					@include border-radius(6px 6px 0px 6px);
 				}
 				.added-link-list {
-					padding-top: 15px;
+					padding-top: 5px;
 					.link-row {
 						@include flex;
 						@include justify-content(space-between);
