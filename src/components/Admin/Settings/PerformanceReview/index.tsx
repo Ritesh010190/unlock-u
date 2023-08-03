@@ -1263,7 +1263,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 				const response: any = await dispatch(addScaleDetails(requestPayload));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					setManageScaleListHighlightItemIndex(28);
+					setManageScaleListHighlightItemIndex(1);
 					setTimeout(() => {
 						// Reset Custom Scale form and close drawer
 						setCustomScaleDetails(defaultCustomScaleCreateData);
