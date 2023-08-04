@@ -20,7 +20,7 @@
 		.check-ins-head-left {
 			@include flex;
 			@include align-items(baseline);
-			.MuiTypography-h2{
+			.MuiTypography-h2 {
 				margin-right: 20px;
 			}
 		}
@@ -76,7 +76,7 @@
 			}
 			.user-info {
 				margin-right: 60px;
-				max-width: 310px;
+				max-width: 205px;
 				@include align-items(center);
 			}
 		}
@@ -414,7 +414,7 @@
 					}
 					&.Mui-focused {
 						textarea {
-							@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+							@include default-shadow;
 						}
 					}
 				}
@@ -757,6 +757,11 @@
 							}
 						}
 					}
+					.task-list-panel-area {
+						.task-list-panel-head {
+							padding-left: 0;
+						}
+					}
 				}
 			}
 			/* Planned and Accomplished New design*/
@@ -879,10 +884,12 @@
 }
 .tab-scroller {
 	width: auto;
-	max-width: 727px;
+	max-width: 872px;
 	margin-top: 0;
 	position: relative;
 	@include flex;
+	background: $color-bg-tabscroller;
+	@include border-radius(100px);
 	.accomplished-text {
 		position: absolute;
 		left: 58px;
@@ -898,9 +905,9 @@
 
 	.MuiTabs-root {
 		min-height: 36px;
-		background: $color-bg-tabscroller;
-		padding: 0 30px 0 0;
-		@include border-radius(100px);
+		//background: $color-bg-tabscroller;
+		padding: 0 5px 0 0;
+		//	@include border-radius(100px);
 		max-height: 74px;
 	}
 	.MuiTab-root {
@@ -1065,7 +1072,7 @@
 	width: 80%;
 	max-height: 348px;
 	border: 1.4px solid rgba($color-primary1, 0.5);
-	@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+	@include default-shadow;
 	@include border-radius(6px);
 	background-color: $color-white;
 	max-height: 240px;
@@ -1170,13 +1177,28 @@
 		.userCount {
 			padding-top: 0px;
 		}
+		.user-info {
+			width: 100%;
+			.user-info-details {
+				width: calc(100% - 50px);
+			}
+		}
 		.user-name {
 			@include flex;
 			@include align-items(center);
+			width: 100%;
+			.MuiTypography-h4 {
+				word-break: break-all;
+				max-width: 100%;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				white-space: nowrap;
+			}
 			.owner-tag {
 				@include flex;
 				@include align-items(center);
 				margin-left: 5px;
+				min-width: 102px;
 			}
 		}
 	}
@@ -1241,72 +1263,91 @@
 .select-checkin {
 	@include flex;
 	@include align-items(center);
+	margin-right: 15px;
 	.MuiTabs-root {
 		min-height: 53px;
 	}
-	.calendar-btn {
-		@include flex;
-		width: 14px;
-		height: 14px;
-		margin-left: -28px;
-		margin-top: -10px;
-		.MuiButton-root {
-			padding: 0;
-			svg {
-				width: 14px;
-				height: 14px;
-				path {
-					fill: $color-primary1;
+	.select-week-btn {
+		.calendar-btn {
+			@include flex;
+			width: 14px;
+			height: 14px;
+			//margin-left: -28px;
+			//margin-top: -10px;
+			.MuiButton-root {
+				padding: 0;
+				height: auto !important;
+				margin: -5px 0 0 0 !important;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
 				}
-			}
-			.MuiTouchRipple-root {
-				display: none;
-			}
-			&:hover {
-				background: transparent;
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				&:hover {
+					background: transparent;
+				}
 			}
 		}
 	}
-	.MuiTab-root {
-		margin: 0px 5px 0px;
+
+	.selected-cal-chip {
+		margin: -21px 0 0 0;
 		opacity: 1;
 		position: relative;
 		overflow: initial;
-		padding: 6px 6px;
+		padding: 5px 6px;
 		@include border-radius(100px);
 		font-size: $font-size-h6;
 		font-weight: $font-weight-bold;
 		line-height: $line-height5;
 		text-transform: none;
 		color: $color-primary2;
-		border: 1.4px solid $color-white;
+		border: 1.4px solid $color-primary1;
 		min-width: 145px;
 		min-height: 32px;
 		background: $color-white;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(center);
-
-		.MuiTouchRipple-root {
-			display: none;
+		box-shadow: 4px 5px 9px 0px rgba($color-primary1, 0.3);
+		cursor: pointer;
+		&::after {
+			position: absolute;
+			left: 0px;
+			top: 100%;
+			pointer-events: none;
+			width: 100%;
+			text-align: center;
+			font-size: $font-size-h6;
+			line-height: 12px;
+			font-weight: $font-weight-bold;
+			color: rgba($color-primary2, 0.5);
+			//text-transform: uppercase;
+			margin-top: 6px;
+			content: 'Upcoming Week';
 		}
-
-		.MuiTab-wrapper {
-			@include flex-direction(row);
-		}
-		&:hover {
-			box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
-		}
-		&.Mui-selected {
-			border: 1.4px solid $color-primary1;
-			&.planning-tab {
-				// background: $color-secondary1;
-				// color: $color-white;
-				// border-color: $color-white;
-				// @include box-shadow(-3px 5px 9px rgba($color-secondary1, 0.3));
-				border: 1.4px solid $color-primary1;
-				box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+		.editIcon {
+			width: auto;
+			height: auto;
+			font-size: $font-size-h6;
+			font-weight: $font-weight-bold;
+			line-height: $line-height5;
+			text-transform: none;
+			.MuiTouchRipple-root {
+				display: none;
 			}
+			&:hover {
+				background: none;
+			}
+		}
+
+		&:hover {
+			box-shadow: 4px 5px 9px 0px rgba($color-primary1, 0.3);
 		}
 	}
 }

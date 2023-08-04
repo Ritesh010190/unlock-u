@@ -243,8 +243,18 @@
 				@include justify-content(flex-start);
 				margin-right: 10px;
 				&.btn-edit-link {
-					min-width: 45px;
+					width: 24px;
+					height: 24px;
+					@include align-items(center);
+					@include justify-content(center);
+					@include border-radius(100%);
 					margin-right: 10px;
+					&:hover {
+						background-color: rgba(0, 0, 0, 0.04);
+					}
+					svg {
+						margin: 0px;
+					}
 				}
 				&.download-btn {
 					margin: 0px 5px 0 0px !important;
@@ -280,7 +290,7 @@
 		}
 	}
 	&:hover {
-		box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+		@include default-shadow;
 		z-index: 1;
 		ul {
 			li {

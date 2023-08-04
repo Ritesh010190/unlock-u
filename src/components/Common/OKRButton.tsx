@@ -103,8 +103,6 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 	);
 };
 
-
-
 export const TooltipSection: React.FC<any> = (props: any) => {
 	const { title, tooltipClassName, tooltipPlacement } = props;
 

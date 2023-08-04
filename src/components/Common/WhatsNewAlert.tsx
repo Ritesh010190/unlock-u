@@ -35,7 +35,7 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 			//update force logout flag
 			const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 			const userData: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-			if (userData.emailId === tenantData.userEmail) {
+			if (!userData.isImpersonatedUser) {
 				// logout only for logged in user not for impersonate user
 				const requestParam = {
 					tenantId: tenantData.tenantId,

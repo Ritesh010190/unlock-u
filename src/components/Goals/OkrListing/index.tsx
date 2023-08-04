@@ -1249,6 +1249,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	isScoreLocked={props.listOkrResult && props.listOkrResult.isScoreLocked}
 																	showArchiveList={showArchiveList}
 																	ObjectiveList={ObjectiveList}
 																	currentCycleEndDate={currentCycleEndDate}

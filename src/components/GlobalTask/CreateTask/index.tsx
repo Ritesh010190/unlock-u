@@ -34,6 +34,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		renderTaskListDetails,
 		getRecentSearchesList,
 		handleSaveCallBack,
+		resetHighlightOneOnOneTask = null,
+		taskPagingInfo,
+		setTaskPagingInfo,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -45,6 +48,22 @@ export const CreateTask: React.FC<any> = (props: any) => {
 
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [dueDateErrorMessage, setDueDateErrorMessage] = useState<any>({ isError: false, errMsg: '' });
+
+	useEffect(() => {
+		const updatedTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		if (updatedTaskList && updatedTaskList?.length && updatedTaskList.find((rec: any) => rec?.isRecentlyAdded)) {
+			if (callingFrom === 'OneOnOneTask') {
+				setTimeout(() => {
+					resetHighlightOneOnOneTask && resetHighlightOneOnOneTask();
+				}, 1500);
+			} else {
+				setTimeout(() => {
+					resetHighlightTask(updatedTaskList);
+				}, 10000);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [allTaskList]);
 
 	const handleTaskNameChange = (e: any) => {
 		try {
@@ -123,6 +142,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					oneToOneDetailId: formDetails?.oneToOneDetailId,
 					linkedKRDetails: formDetails?.linkedKRDetails || null,
 					priorityId: formDetails?.priority || Enums.ONE,
+					isRecentlyAdded: true,
 					delegateTo: formDetails?.userDetails
 						? {
 								employeeId: formDetails?.userDetails?.employeeId || Enums.ZERO,
@@ -158,6 +178,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
 							historyDate: entity?.dueDate || null,
 							history: entity.taskName || '',
+							isRecentlyAdded: true,
 						};
 						props.getAllTaskCallBack(updatedRecord || null);
 
@@ -185,6 +206,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
 								historyDate: entity?.dueDate || null,
 								history: entity.taskName || '',
+								isRecentlyAdded: true,
 							};
 							if (taskListResp && taskListResp?.data) {
 								renderTaskListDetails(taskListResp?.data, updatedRecord);
@@ -198,6 +220,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 									setAllTaskList(newList);
 								} else {
 									setAllTaskList([updatedRecord]);
+								}
+								if (!isEdit) {
+									setTaskPagingInfo({ ...taskPagingInfo, totalRecords: taskPagingInfo.totalRecords + 1 });
 								}
 							}
 						}
@@ -226,6 +251,15 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			});
 		}
 	};
+	const resetHighlightTask = (updatedTaskList: any) => {
+		const tasksCopy = updatedTaskList && updatedTaskList?.length ? [...updatedTaskList] : [];
+		tasksCopy.forEach((taskVal: any) => {
+			taskVal.isRecentlyAdded = false;
+		});
+
+		setAllTaskList([...tasksCopy]);
+	};
+
 	const handlePriorityChange = (e: any, taskType: number) => {
 		try {
 			setFormDetails({ ...formDetails, priority: taskType || Enums.ONE });

@@ -332,6 +332,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			}
 			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
 				setCheckInFutureDates(upcomingWeeklyDatesResponse);
+			} else {
+				setCheckInFutureDates([]);
 			}
 		}
 	};
@@ -351,6 +353,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
 				setCheckInFutureDates(upcomingWeeklyDatesResponse);
+			} else {
+				setCheckInFutureDates([]);
 			}
 		}
 	};
@@ -452,11 +456,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setActiveClass(true);
 	};
 
-	const handleGoBack = useCallback(() => {
+	const handleGoBack = () => {
 		setIsDataLoaded(false);
 		setSelectedUser(userDetail);
 		setIsFirstLoad(true);
-	}, [selectedUser]);
+
+		setUpcomingDateDetails(null);
+		setCheckinNewChip(null);
+	};
 
 	const canCheckInEdit = () => {
 		if (selectedUser.employeeId === userDetail.employeeId) {
@@ -541,9 +548,24 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			let upcomingDate: any = checkInDataResponse.data.entity.upcomingWeeklyDatesResponse;
 			upcomingDate.endDate = formatFeedbackDate(new Date(upcomingDate.endDate));
 			upcomingDate.startDate = formatFeedbackDate(new Date(upcomingDate.startDate));
-			setCheckinNewChip({ ...upcomingDate });
-			setSelectedDate({ ...upcomingDate });
-			setUpcomingDateDetails(start);
+			const displayDateIndex =
+				checkInDates && checkInDates?.length
+					? checkInDates?.findIndex((rec: any) => rec?.displayDate === upcomingDate?.displayDate)
+					: -1;
+			if (upcomingDate?.checkInWeekType === Enums.ONE && displayDateIndex === -1) {
+				setCheckinNewChip({ ...upcomingDate });
+				setSelectedDate({ ...upcomingDate });
+				setUpcomingDateDetails(start);
+			} else {
+				setCheckinNewChip(null);
+				setSelectedDate({ ...upcomingDate });
+				setUpcomingDateDetails(start);
+				// const displayDateIndex =
+				// 	checkInDates && checkInDates?.length
+				// 		? checkInDates?.findIndex((rec: any) => rec?.displayDate === upcomingDate?.displayDate)
+				// 		: -1;
+				handleTabChange({}, displayDateIndex);
+			}
 		} else {
 		}
 	};
@@ -852,6 +874,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 									myRef={myRef}
 									handleSaveCallBack={handleSaveCallBack}
+									checkIfNotLoggedInUser={checkIfNotLoggedInUser}
 								/>
 							) : (
 								<Box className='loading-center'>

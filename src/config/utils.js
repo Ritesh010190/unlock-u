@@ -760,7 +760,10 @@ export const getMetricFullValue = (value, metricId, full = false, currencyId = 0
 	} else if (metricId === 2) {
 		console.log(metricId, currencyId);
 		return (
-			<>{getCurrencyIcon(getCurrencyName(metricId, currencyId, okrMasterData))} {full ? formatNumberWithCommas(value) : abbreviateNumber(value)}</>
+			<>
+				{getCurrencyIcon(getCurrencyName(metricId, currencyId, okrMasterData))}{' '}
+				{full ? formatNumberWithCommas(value) : abbreviateNumber(value)}
+			</>
 		);
 	} else {
 		return full ? '#' + formatNumberWithCommas(value) : '#' + abbreviateNumber(value);
@@ -1530,4 +1533,15 @@ export const getOrdinalSuffix = (day) => {
 		default:
 			return 'th';
 	}
+};
+
+export const groupArrayByProperty = (arr, property) => {
+	return arr.reduce((acc, obj) => {
+		const key = obj[property];
+		if (!acc[key]) {
+			acc[key] = [];
+		}
+		acc[key].push(obj);
+		return acc;
+	}, {});
 };

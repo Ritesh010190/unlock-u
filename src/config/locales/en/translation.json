@@ -925,7 +925,7 @@
 	"checkInSubmittted": "Check-in submitted successfully",
 	"taskUnsavedChanges": "You've unsaved changes that will be lost if you proceed without saving. Do you want to proceed without saving? ",
 	"savingChangesText": "Saving Changes",
-	"notYetCheckedInSecondaryText": "Remind {{userName}} for his thoughts of the week.",
+	"notYetCheckedInSecondaryText": "Remind {{userName}} to fill out Check-in.",
 	"checkinsHeading": "Reasons to be proud of this week?",
 	"checkinsHeading2": "Reasons to be proud.",
 	"itwasMissedPrimaryText": "It was Missed",

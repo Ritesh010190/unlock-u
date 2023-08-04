@@ -225,11 +225,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: childData.krAssignerMessage,
 				isKrOwner: childData.isKrOwner,
 				checkEdited: childData.checkEdited,
-				isActive: childData.isActive || 1,
+				isActive: childData.isActive,
 				isGroupTarget: childData?.isGroupTarget || false,
 				goalId: childData && childData ? childData.goalId : 0,
 			});
 		});
+		
+		setSelectedUsersData(contributorDetails);
 		setSelectedValues(selVal);
 		setTreeNodesData(contributorsList);
 		setCompleteOrgData(contributorsList);
@@ -302,6 +304,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		} else if (contributorDetails && contributorDetails.length > 0) {
 			contributor = contributorDetails;
 		}
+		setSelectedUsersData(contributor);
 		if (contributor.length === 0) {
 			if (keyAttribute.teamId) {
 				selValParent.push(keyAttribute.teamId);
@@ -461,7 +464,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					teamcolorCode: orgData.colorCode,
 					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 					isAlreadyAligned: childData.isAlreadyAligned,
-					isActive: childData.isActive || 1,
+					isActive: childData.isActive,
 					goalId: contribObj && contribObj[0] ? contribObj[0].goalId : 0,
 				};
 				if (isExists === true) {
@@ -484,7 +487,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: nodesData[childKey]['colorCode'],
 						isKrOwner: nodesData[childKey]['isKrOwner'],
 						checkEdited: nodesData[childKey]['checkEdited'],
-						isActive: nodesData[childKey]['isActive'] || true,
+						isActive: nodesData[childKey]['isActive'],
 					});
 					teamObj.expanded = true;
 				} else {
@@ -555,7 +558,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId === idVal);
 			}
 			let contData = {
-				employeeId: selectedTeam.isParent ? 0 : idVal,
+				employeeId: selectedTeam.isParent ? 0 : parseInt(idVal),
 				assignmentTypeId: 2,
 				isExternal: selectedTeam.isExternal === true ? true : false,
 				objectiveName: contributorDetail.objectiveName,

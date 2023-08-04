@@ -798,6 +798,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						handleCollapseTask={handleCollapseTask}
 						resetCalendarDate={resetCalendarDate}
 						handleTaskLinkChange={handleTaskLinkChange}
+						checkInUserEmpId={0}
 						// searchedInEmpId={'Current'}
 					/>
 				)}

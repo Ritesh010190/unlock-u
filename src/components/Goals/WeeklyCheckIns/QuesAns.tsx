@@ -48,6 +48,8 @@ export const QuesAns: React.FC<any> = (props) => {
 		setIsCreateLinkPopupOpen,
 		myRef,
 		handleSaveCallBack,
+		checkInResult,
+		checkIfNotLoggedInUser,
 	} = props;
 	const { t } = useTranslation();
 	// const ref = useRef<any>(null);
@@ -363,7 +365,8 @@ export const QuesAns: React.FC<any> = (props) => {
 													<Typography className='qa-list-index'>{index + 1}</Typography>
 													<Box className='accomplish-ques-title'>
 														<Typography variant='h4'>{item.checkInPoints}</Typography>
-														{props.checkInResult?.isImportButtonVisible &&
+														{!checkIfNotLoggedInUser() &&
+															checkInResult?.isImportButtonVisible &&
 															selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
 																<OKRButton
 																	className='acc-task-import-btn'
