@@ -2325,6 +2325,7 @@ body {
 	&.task-link-text-popup {
 		max-width: 500px;
 		min-width: 500px;
+		z-index:99999;
 		.MuiPaper-root {
 			padding: 15px;
 			.task-link-text-popper {

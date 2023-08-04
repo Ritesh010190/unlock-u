@@ -509,6 +509,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 								callForOther={callForOther || false}
 								searchedInEmpId={searchedInEmpId}
 								completedTaskCount={completedTaskCount}
+								handleTaskLinkChange={handleTaskLinkChange}
 							/>
 						</>
 					)}

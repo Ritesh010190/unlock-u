@@ -649,7 +649,7 @@ export const Tasks: React.FC<any> = (props) => {
 	 */
 	const callUpdateTaskDetailsAPI = async (task: any) => {
 		// let tasksCopy = [...allTaskList];
-		let data = {
+		let data: any = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
 			taskType: Enums.ONE,
@@ -660,6 +660,10 @@ export const Tasks: React.FC<any> = (props) => {
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
+		
+		if (task.link) {
+			data.link = task.link;
+		}
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
@@ -844,6 +848,25 @@ export const Tasks: React.FC<any> = (props) => {
 			callUpdateTaskDetailsAPI(taskDetail);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
+		}
+	};
+	const handleTaskLinkChange = (links: any[], task: any) => {
+		try {
+			let formTaskLink: any[] = [];
+			links.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			const requestPayload = {
+				...task,
+				link: formTaskLink,
+			};
+			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy[index].link = links;
+			setAllTaskList([...tasksCopy]);
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
 		}
 	};
 	const resetCalendarDate = (isDirect: boolean) => {
@@ -1192,6 +1215,7 @@ export const Tasks: React.FC<any> = (props) => {
 						callingFrom={'KrTask'}
 						handleSearchText={handleSearchText}
 						searchedInEmpId={isPeopleView() ? 'Other' : 'Current'}
+						handleTaskLinkChange={handleTaskLinkChange}
 					/>
 				)}
 			</Box>

@@ -210,6 +210,7 @@ export const Request1on1 = (props: any) => {
 			//
 		} else {
 			const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+			const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
 			if (
 				ref.current &&
 				// (ref1.current?.contains(event.target) ||
@@ -217,7 +218,8 @@ export const Request1on1 = (props: any) => {
 				(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
 				checkUnSavePopUpVisible(event) &&
 				isLaunchFormEdited &&
-				!id?.contains(event.target)
+				!id?.contains(event.target) &&
+				!taskLinkTextPopup?.contains(event.target)
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -925,6 +927,10 @@ export const Request1on1 = (props: any) => {
 					return;
 				}*/
 				myTasks?.forEach((task: any) => {
+					let formTaskLink: any[] = [];
+					task?.link?.forEach((linkArray: any) => {
+						formTaskLink.push(linkArray.link);
+					});
 					const newTask = {
 						taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
 						taskName: task?.taskName ? task?.taskName.trim() : '',
@@ -940,6 +946,7 @@ export const Request1on1 = (props: any) => {
 								? Enums.ZERO
 								: task?.assignedTo?.employeeId || Enums.ZERO,
 						sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
+						link:formTaskLink
 					};
 					taskCreateRequests.push(newTask);
 				});

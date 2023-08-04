@@ -66,7 +66,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				formTaskLink.push(linkArray.link);
 			});
 			setFormDetails({ ...formDetails, link: links });
-			setIsLaunchFormEdited(true);
+			//setIsLaunchFormEdited(true);
 		} catch (error) {
 			console.error(error);
 			setFormDetails({ ...formDetails, taskLinks: '' });
@@ -89,7 +89,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			const isEdit = false;
 			setDueDateErrorMessage({ isError: false, errMsg: '' });
 			let formTaskLink: any[] = [];
-			formDetails?.link.forEach((linkArray: any) => {
+			formDetails?.link?.forEach((linkArray: any) => {
 				formTaskLink.push(linkArray.link);
 			});
 			let requestPayload: any = {
@@ -133,6 +133,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								emailId: formDetails?.userDetails?.emailId || '',
 						  }
 						: null,
+					link:formDetails?.link,
 				};
 
 				handleSaveCallBack && handleSaveCallBack(requestPayload);
