@@ -248,9 +248,9 @@ export const SoListing: React.FC<any> = (props: any) => {
 										item.perspectiveTags.slice(0, 3).map((tag: any, index: any) => {
 											return (
 												<>
-													{tag?.perspectiveNameTag.length > 8 ? (
+													{tag?.perspectiveNameTag.length > 12 ? (
 														<Tooltip title={tag?.perspectiveNameTag} arrow>
-															<Chip label={tag?.perspectiveNameTag.substring(0, 8) + '...'} />
+															<Chip label={tag?.perspectiveNameTag.substring(0, 12) + '...'} />
 														</Tooltip>
 													) : (
 														<Chip label={tag?.perspectiveNameTag} />

@@ -77,6 +77,8 @@ export const TaskList: React.FC<any> = (props: any) => {
 		highlightRedirectedTask,
 		callForOther = false,
 		searchedInEmpId = '',
+		checkInUserEmpId = 0,
+		taskPagingInfo = {},
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -444,6 +446,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 					{filterDetails && filterDetails?.taskGroupByType === Enums.ZERO ? (
 						<TaskListDetails
 							allTaskList={allTaskList}
+							taskPagingInfo={taskPagingInfo}
 							showLoadMore={showLoadMore}
 							pageIndexVal={pageIndexVal}
 							fetchGlobalTask={fetchGlobalTask}
@@ -473,6 +476,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 							callForOther={callForOther || false}
 							searchedInEmpId={searchedInEmpId}
 							completedTaskCount={completedTaskCount}
+							checkInUserEmpId={checkInUserEmpId}
 						/>
 					) : (
 						<>
@@ -510,6 +514,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 								searchedInEmpId={searchedInEmpId}
 								completedTaskCount={completedTaskCount}
 								handleTaskLinkChange={handleTaskLinkChange}
+								checkInUserEmpId={checkInUserEmpId}
 							/>
 						</>
 					)}

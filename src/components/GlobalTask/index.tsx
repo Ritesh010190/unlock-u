@@ -96,6 +96,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [loader, setLoader] = useState(false);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
 	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
 	const [pageIndexVal, setPageIndex] = useState<number>(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
@@ -260,6 +261,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
 			const { pagingInfo, entity } = taskListResp || {};
 			const { totalPages, pageIndex = 0 } = pagingInfo || {};
+			setTaskPagingInfo(pagingInfo);
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
@@ -323,6 +325,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			setShowLoadMore(false);
 			setTaskGroupByList([]);
 			setAllTaskList([]);
+			setTaskPagingInfo({});
 		}
 	};
 
@@ -354,6 +357,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		if (newValue === Enums.ONE || newValue === Enums.TWO) {
 			window.scrollTo(0, 0);
 			setAllTaskList(null);
+			setTaskPagingInfo({});
 			setLoader(true);
 			setPageIndex(1);
 			let data: any = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false, isCompleted };
@@ -505,6 +509,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		});
 		if (taskGroupById !== openGroupByTask?.taskGroupById) {
 			setAllTaskList(null);
+			setTaskPagingInfo({});
 			setLoader(true);
 			setPageIndex(1);
 			const data = { ...globalTaskRequest, pageIndex: 1, taskGroupById: taskGroupById, isMyTask: getMyTaskDetails() };
@@ -872,6 +877,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 								renderTaskListDetails={renderTaskListDetails}
 								getRecentSearchesList={getRecentSearchesList}
+								taskPagingInfo={taskPagingInfo}
+								setTaskPagingInfo={setTaskPagingInfo}
 							/>
 						</div>
 						{allTaskList &&
@@ -903,6 +910,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setTabSelected={setTabSelected}
 								filterDetails={filterDetails}
 								allTaskList={allTaskList}
+								taskPagingInfo={taskPagingInfo}
 								completedTaskCount={completedTaskCount}
 								toDoTaskCount={toDoTaskCount}
 								handleFilterCompletedOnly={handleFilterCompletedOnly}
@@ -972,6 +980,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: false }}
 								renderTaskListDetails={renderTaskListDetails}
 								getRecentSearchesList={getRecentSearchesList}
+								taskPagingInfo={taskPagingInfo}
+								setTaskPagingInfo={setTaskPagingInfo}
 							/>
 						</div>
 						{allTaskList &&
@@ -1003,6 +1013,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setTabSelected={setTabSelected}
 								filterDetails={filterDetails}
 								allTaskList={allTaskList}
+								taskPagingInfo={taskPagingInfo}
 								completedTaskCount={completedTaskCount}
 								toDoTaskCount={toDoTaskCount}
 								handleFilterCompletedOnly={handleFilterCompletedOnly}

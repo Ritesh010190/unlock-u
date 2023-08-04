@@ -208,40 +208,40 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							</Tooltip>
 						))}
 				</Tabs>
-			</Box>
-			<Box className='select-checkin'>
-				{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
-				{selectedUser.employeeId === userDetail.employeeId ? (
-					!checkinNewChip ? (
+				<Box className='select-checkin'>
+					{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
+					{!checkinNewChip ? (
 						!showFutureWeekMessage ? (
-							<ReactDateRangePicker
-								type={'ContributorList'}
-								startDateValue={null}
-								selectedCycleDetails={{}}
-								minimumDate={minDateValue}
-								maximumDate={maxDateValue}
-								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									if (range) {
-										getCheckInWeekDate(range, start);
+							<Box className='select-week-btn'>
+								<ReactDateRangePicker
+									type={'FutureCheckIns'}
+									startDateValue={null}
+									selectedCycleDetails={{}}
+									minimumDate={minDateValue}
+									maximumDate={maxDateValue}
+									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+										if (range) {
+											getCheckInWeekDate(range, start);
+										}
+									}}
+									isDateRangeTextFieldVisible={false}
+									isOnlyDueDateVisible={true}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.ONE}
+									selectionType={'single'}
+									selectedDateRange={completeByDate}
+									setSelectedDateRange={setCompleteBy}
+									placeholderText={'View Check-in weeks'}
+									isDatePickerDisable={false}
+									extraParams={
+										dateRanges && dateRanges.length
+											? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+											: {}
 									}
-								}}
-								isDateRangeTextFieldVisible={false}
-								isOnlyDueDateVisible={true}
-								allCycleDetails={[]}
-								isCycleVisible={false}
-								isEndOfMonthVisible={false}
-								numberOfCalendars={Enums.ONE}
-								selectionType={'single'}
-								selectedDateRange={completeByDate}
-								setSelectedDateRange={setCompleteBy}
-								placeholderText={t('selectedDate')}
-								isDatePickerDisable={false}
-								extraParams={
-									dateRanges && dateRanges.length
-										? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
-										: {}
-								}
-							/>
+								/>
+							</Box>
 						) : (
 							<Tooltip
 								open={showCheckinsTooltip}
@@ -257,7 +257,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							>
 								<Box className='select-week-btn'>
 									<ReactDateRangePicker
-										type={'ContributorList'}
+										type={'FutureCheckIns'}
 										startDateValue={null}
 										selectedCycleDetails={{}}
 										minimumDate={minDateValue}
@@ -282,7 +282,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 										selectionType={'single'}
 										selectedDateRange={completeByDate}
 										setSelectedDateRange={setCompleteBy}
-										placeholderText={t('selectedDate')}
+										placeholderText={'View Check-in weeks'}
 										isDatePickerDisable={false}
 										extraParams={
 											dateRanges && dateRanges.length
@@ -294,35 +294,52 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							</Tooltip>
 						)
 					) : (
-						<Tabs>
-							<Tab
-								label={
-									<>
-										<span
-											className={`week-status ${
-												checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
-													? 'checked-in-missed'
-													: checkinNewChip.checkInStatus === Enums.NOT_YET_CHECKED_IN
-													? 'not-yet-checked'
-													: checkinNewChip.checkInStatus === Enums.STATUS_CHECKED_ID
-													? 'checked-in'
-													: checkinNewChip.checkInStatus === Enums.CHECKED_IN_NO_DATA
-													? 'checked-no-data'
-													: ''
-											}`}
-										></span>
-										<span>{checkinNewChip.displayDate}</span>
-									</>
+						<ReactDateRangePicker
+							type={'FutureCheckIns'}
+							startDateValue={null}
+							selectedCycleDetails={{}}
+							minimumDate={minDateValue}
+							maximumDate={maxDateValue}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								if (range) {
+									getCheckInWeekDate(range, start);
 								}
-								className={' Mui-selected'}
-								{...a11yProps(checkInDates.length + 1, checkinNewChip)}
-								onClick={(e) => {}}
-							/>
-						</Tabs>
-					)
-				) : (
-					<></>
-				)}
+							}}
+							isDateRangeTextFieldVisible={false}
+							isOnlyDueDateVisible={true}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.ONE}
+							selectionType={'single'}
+							selectedDateRange={completeByDate}
+							setSelectedDateRange={setCompleteBy}
+							placeholderText={'View Check-in weeks'}
+							isDatePickerDisable={false}
+							extraParams={
+								dateRanges && dateRanges.length
+									? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
+									: {}
+							}
+							futureCheckInsDisplayDate={checkinNewChip.displayDate}
+							futureCheckInsIcon={
+								<span
+									className={`week-status ${
+										checkinNewChip.checkInStatus === Enums.CHECKED_IN_MISSED
+											? 'checked-in-missed'
+											: checkinNewChip.checkInStatus === Enums.NOT_YET_CHECKED_IN
+											? 'not-yet-checked'
+											: checkinNewChip.checkInStatus === Enums.STATUS_CHECKED_ID
+											? 'checked-in'
+											: checkinNewChip.checkInStatus === Enums.CHECKED_IN_NO_DATA
+											? 'checked-no-data'
+											: ''
+									}`}
+								></span>
+							}
+						/>
+					)}
+				</Box>
 			</Box>
 		</>
 	);
