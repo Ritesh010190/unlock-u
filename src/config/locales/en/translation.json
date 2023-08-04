@@ -1625,5 +1625,8 @@
 	"requestedOn":"Requested on",
 	"oneOnOneWithHtml":"<span>1-on-1</span> with",
 	"expendLabel": "Expand",
-	"collapseLabel": "Collapse"
+	"collapseLabel": "Collapse",
+	"generatePerformScores":"Generate performance scores",
+	"other":"Other",
+	"performScoreRadioLabel":"Performance score to be calculated upon"
 }

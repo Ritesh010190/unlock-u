@@ -1,5 +1,16 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormControlLabel, Link, Switch, Typography } from '@material-ui/core';
+import {
+	Box,
+	FormControl,
+	FormControlLabel,
+	FormLabel,
+	Link,
+	Radio,
+	RadioGroup,
+	Switch,
+	Typography,
+	TextField,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
@@ -1002,7 +1013,35 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								<Typography>{t('performanceInputsStream')}</Typography>
 							</Box>
 							{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
-
+							<Box className='perform-score-switch'>
+								<FormControlLabel
+									control={
+										<Switch
+											name='isVisibleIfEachCompleted'
+											checked={true}
+											//onChange={handlePerformanceReviewValueChange}
+										/>
+									}
+									label={t('generatePerformScores')}
+								/>
+							</Box>
+							<Box className='perform-score-radio'>
+								<FormControl>
+									<FormLabel id='perform-score-radio-label'>{t('performScoreRadioLabel')}</FormLabel>
+									<RadioGroup aria-labelledby='perform-score-buttons-label' defaultValue='5' name='perform-score-group'>
+										<FormControlLabel value='5' control={<Radio />} label='5' />
+										<FormControlLabel value='10' control={<Radio />} label='10' />
+										<FormControlLabel value='15' control={<Radio />} label='15' />
+										<FormControlLabel value='20' control={<Radio />} label='20' />
+										<FormControlLabel
+											className='other-score'
+											value='Other'
+											control={<Radio />}
+											label={<TextField placeholder={t('other')} />}
+										/>
+									</RadioGroup>
+								</FormControl>
+							</Box>
 							<PerformanceInputStream
 								{...props}
 								performanceFormData={performanceFormData}
