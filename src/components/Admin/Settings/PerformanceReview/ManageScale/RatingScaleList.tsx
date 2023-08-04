@@ -117,7 +117,7 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 												onChange={(e: any) => handleRatingScalePointChange(e, scale)}
 												error={isPointError || false}
 												helperText={
-													isPointError ? (
+													isPointError && pointErrorMessage ? (
 														<>
 															<ErrorIcon /> {pointErrorMessage || ''}
 														</>
