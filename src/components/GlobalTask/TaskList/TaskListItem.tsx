@@ -110,7 +110,7 @@ export const TaskListItem: FC<any> = (props) => {
 								<TextField
 									ref={(ref) => ref && ref.focus()}
 									maxRows={3}
-									inputProps={{ maxLength: 150 }}
+									//inputProps={{ maxLength: 150 }}
 									multiline
 									disabled={callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : false}
 									value={task.taskName}
