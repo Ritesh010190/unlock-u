@@ -43,6 +43,7 @@ import { Enums } from '../../../../config/enums';
 import {
 	checkSupportPermissionType,
 	checkUnSavePopUpVisible,
+	findDuplicateNames,
 	getFullName,
 	getMonthDateYear,
 } from '../../../../config/utils';
@@ -1270,7 +1271,31 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 			return data;
 		});
-		const isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError);
+		let isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+		if (!isErrorAvailable) {
+			const duplicateNamesArray = findDuplicateNames(updatedRatingScaleDetailsData, 'ratingScale');
+			if (duplicateNamesArray && duplicateNamesArray?.length) {
+				const bds = new Set(duplicateNamesArray);
+				updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any) => {
+					const data = { ...rating };
+					if (bds.has(data?.ratingScale) && !data?.isDisable) {
+						data.isError = true;
+						data.errorMessage = null;
+					}
+					return data;
+				});
+				const dupFirstErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isError);
+				updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
+					const data = { ...rating };
+					if (data?.isError && index === dupFirstErrorIndex) {
+						data.errorMessage = 'Duplicate label description';
+					}
+
+					return data;
+				});
+				isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+			}
+		}
 		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...updatedRatingScaleDetailsData] });
 
 		return !Boolean(isErrorAvailable);
@@ -1307,7 +1332,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						if (!element?.isDisable && !element?.isError) {
 							performanceScaleDetailResponse.push({
 								performanceScaleDetailId: element?.performanceScaleDetailId || Enums.ZERO,
-								name: element?.ratingScale || '',
+								name: element?.ratingScale ? element?.ratingScale?.trim() : '',
 								weightage: element?.point ? parseInt(element?.point) : Enums.ZERO,
 								sequence: element?.scaleIndex || Enums.ONE,
 							});
@@ -1316,7 +1341,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					performanceScaleId: performanceScaleId || Enums.ZERO,
 					questionsTypeId: scaleTypeId || Enums.ONE,
-					name: scaleName,
+					name: scaleName ? scaleName.trim() : '',
 					status: isScaleActive ? Enums.ONE : Enums.ZERO,
 					performanceScaleDetailResponse,
 				};

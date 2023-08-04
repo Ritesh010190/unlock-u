@@ -1590,3 +1590,17 @@ export const getScaleTypeIcon = (scaleTypeId = 1) => {
 
 	return scaleTypeIcons[scaleTypeId] || <StarTypeIcon />;
 };
+
+export const findDuplicateNames = (arr, keyName) => {
+	const nameSet = new Set();
+	const duplicateNames = arr.reduce((duplicates, obj) => {
+		if (nameSet.has(obj[keyName].trim())) {
+			duplicates.push(obj[keyName]);
+		} else {
+			nameSet.add(obj[keyName].trim());
+		}
+		return duplicates;
+	}, []);
+
+	return [...new Set(duplicateNames)];
+};
