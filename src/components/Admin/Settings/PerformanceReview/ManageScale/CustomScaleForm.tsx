@@ -54,7 +54,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 		const { value } = event?.target || {};
 		// Validate input using regular expression
 		if (numberOnly(value)) {
-			updateRatingScale(scale, 'point', parseInt(value));
+			updateRatingScale(scale, 'point', value ? parseInt(value) : value);
 		}
 	};
 	const handleDeleteRatingScaleItem = (event: any, scale: any) => {
