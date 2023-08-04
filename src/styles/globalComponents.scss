@@ -1802,14 +1802,15 @@ body {
 			}
 		}
 	}
-	.cancel-btn {
+	.cancel-btn,
+	.cross-btn {
 		width: 28px;
 		height: 28px;
 		svg {
 			width: 14px;
 			path {
-				fill: $color-primary1;
-				stroke: $color-primary1;
+				fill: $color-primary1 !important;
+				stroke: $color-primary1 !important;
 			}
 		}
 		&:hover {
@@ -2319,6 +2320,87 @@ body {
 		object {
 			margin-top: 1.5625em;
 			width: 250px;
+		}
+	}
+	&.task-link-text-popup {
+		max-width: 500px;
+		min-width: 500px;
+		//z-index:99999;
+		.MuiPaper-root {
+			padding: 15px;
+			.task-link-text-popper {
+				.ck.ck-editor__main > .ck-content {
+					@include border-radius(0px 0px 0px 6px !important);
+				}
+			}
+			.ck.ck-editor {
+				box-shadow: none;
+			}
+			.ck.ck-icon.ck-icon_inherit-color :not([fill]) {
+				fill: currentColor !important;
+				stroke-width: 0;
+			}
+			.textfield-action-btn {
+				@include align-items(flex-end);
+				@include justify-content(flex-end);
+				.cancel-btn {
+					position: static;
+				}
+				.save-btn {
+					svg {
+						path {
+							fill: $color-white !important;
+							stroke: $color-white !important;
+							stroke-width: 0;
+						}
+					}
+					&.Mui-disabled {
+						opacity: 0.7 !important;
+						svg {
+							path {
+								fill: $color-white;
+							}
+						}
+					}
+				}
+			}
+			.task-popper-link {
+				.link-textfield {
+					.action-btn-wrap {
+						@include flex;
+						@include justify-content(flex-end);
+					}
+				}
+				.MuiInputBase-root {
+					@include border-radius(6px 6px 0px 6px);
+				}
+				.added-link-list {
+					padding-top: 5px;
+					.link-row {
+						@include flex;
+						@include justify-content(space-between);
+						padding: 5px 0;
+
+						.link-text {
+							max-width: 80%;
+							a {
+								color: $color-primary1;
+								word-wrap: break-word;
+								max-width: 100%;
+							}
+						}
+						.btn-wrap {
+							opacity: 0;
+							@include transition-default;
+						}
+						&:hover {
+							.btn-wrap {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

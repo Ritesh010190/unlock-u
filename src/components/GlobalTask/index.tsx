@@ -192,12 +192,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		// 	//
 		// } else {
 		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+		const id2 = document.getElementById('taskLinkTextPopup');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!id?.contains(event.target)
+			!id?.contains(event.target) &&
+			!id2?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -522,7 +526,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		try {
 			if (taskDetail && taskDetail?.taskId) {
 				setLoader(true);
-				const requestPayload = {
+				const requestPayload: any = {
 					goalId: taskDetail?.goalId || Enums.ZERO,
 					goalTypeId: taskDetail?.goalId ? Enums.TWO : Enums.ZERO,
 					taskId: taskDetail?.taskId || 0,
@@ -533,6 +537,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					assignedTo: taskDetail?.assignedTo?.employeeId || Enums.ZERO,
 					isCompleted: taskDetail?.isCompleted || false,
 				};
+				if (taskDetail.link) {
+					requestPayload.link = taskDetail.link;
+				}
 				const response: any = await dispatch(updateGlobalTask(requestPayload));
 				setLoader(false);
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -694,6 +701,21 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleTaskLinkChange = (links: any[], task: any) => {
+		try {
+			let formTaskLink: any[] = [];
+			links.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			const requestPayload = {
+				...task,
+				link: formTaskLink,
+			};
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
 			console.error(error);
@@ -905,6 +927,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setIsLaunchFormEdited={setIsLaunchFormEdited}
 								handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
 								handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+								handleTaskLinkChange={handleTaskLinkChange}
 								handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
 								onSelectedUserOnEdit={onSelectedUserOnEdit}
 								handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
@@ -1007,6 +1030,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setIsLaunchFormEdited={setIsLaunchFormEdited}
 								handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
 								handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+								handleTaskLinkChange={handleTaskLinkChange}
 								handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
 								onSelectedUserOnEdit={onSelectedUserOnEdit}
 								handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}

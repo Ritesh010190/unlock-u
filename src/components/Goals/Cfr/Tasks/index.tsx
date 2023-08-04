@@ -351,6 +351,7 @@ export const Tasks: React.FC<any> = (props) => {
 		goalTypeId: Enums.ZERO,
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
+		taskLinks:[]
 	};
 	const defaultTaskListRequest = {
 		isMyTask: true,
@@ -457,12 +458,16 @@ export const Tasks: React.FC<any> = (props) => {
 		// 	//
 		// } else {
 		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+		const id2 = document.getElementById('taskLinkTextPopup');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!id?.contains(event.target)
+			!id?.contains(event.target) &&
+			!id2?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -643,7 +648,7 @@ export const Tasks: React.FC<any> = (props) => {
 	 */
 	const callUpdateTaskDetailsAPI = async (task: any) => {
 		// let tasksCopy = [...allTaskList];
-		let data = {
+		let data: any = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
 			taskType: Enums.ONE,
@@ -654,6 +659,10 @@ export const Tasks: React.FC<any> = (props) => {
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
+		
+		if (task.link) {
+			data.link = task.link;
+		}
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
@@ -838,6 +847,25 @@ export const Tasks: React.FC<any> = (props) => {
 			callUpdateTaskDetailsAPI(taskDetail);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
+		}
+	};
+	const handleTaskLinkChange = (links: any[], task: any) => {
+		try {
+			let formTaskLink: any[] = [];
+			links.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			const requestPayload = {
+				...task,
+				link: formTaskLink,
+			};
+			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy[index].link = links;
+			setAllTaskList([...tasksCopy]);
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
 		}
 	};
 	const resetCalendarDate = (isDirect: boolean) => {
@@ -1186,6 +1214,7 @@ export const Tasks: React.FC<any> = (props) => {
 						callingFrom={'KrTask'}
 						handleSearchText={handleSearchText}
 						searchedInEmpId={isPeopleView() ? 'Other' : 'Current'}
+						handleTaskLinkChange={handleTaskLinkChange}
 					/>
 				)}
 			</Box>

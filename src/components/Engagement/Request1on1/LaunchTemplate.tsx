@@ -971,6 +971,25 @@ export const LaunchTemplate = (props: any) => {
 			console.log('handleTaskUpdate ===> ', taskDetail);
 		}
 	};
+	const handleTaskLinkChange = (links: any[], task: any) => {
+		try {
+			let formTaskLink: any[] = [];
+			links.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			const requestPayload = {
+				...task,
+				link: formTaskLink,
+			};
+			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy[index].link = links;
+			setAllTaskList([...tasksCopy]);
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const resetCalendarDate = (isDirect: boolean) => {
 		if (isDirect) {
 			setSelectedFilterDateRange(null);
@@ -1263,6 +1282,7 @@ export const LaunchTemplate = (props: any) => {
 			requestLinkDetails: null,
 			isError: requestPayload?.isError || false,
 			copiedTaskId: requestPayload?.copiedTaskId || null,
+			link: requestPayload.link,
 			isRecentlyAdded: requestPayload?.isRecentlyAdded || false,
 		};
 		if (type === 'direct') {
@@ -1591,6 +1611,7 @@ export const LaunchTemplate = (props: any) => {
 											callingFrom={'OneOnOneTask'}
 											handleSearchText={handleSearchText}
 											searchedInEmpId={'Current'}
+											handleTaskLinkChange={handleTaskLinkChange}
 										/>
 									)}
 									{/* <OneOnOneTaskList
@@ -1767,6 +1788,7 @@ export const LaunchTemplate = (props: any) => {
 												handleSearchText={handleSearchText}
 												callForOther={false}
 												searchedInEmpId={'Other'}
+												handleTaskLinkChange={handleTaskLinkChange}
 											/>
 										</>
 									)}

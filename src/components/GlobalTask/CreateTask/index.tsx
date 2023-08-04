@@ -77,6 +77,21 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setIsLaunchFormEdited(false);
 		}
 	};
+	
+	const handleTaskLinkChange = (links: any[]) => {
+		try {
+			let formTaskLink: any[] = [];
+			links.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			setFormDetails({ ...formDetails, link: links });
+			//setIsLaunchFormEdited(true);
+		} catch (error) {
+			console.error(error);
+			setFormDetails({ ...formDetails, taskLinks: '' });
+			setIsLaunchFormEdited(false);
+		}
+	};
 	const handleCancelCreateTaskClick = (e: any) => {
 		resetTabDetails(false);
 	};
@@ -92,6 +107,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setLoader(true);
 			const isEdit = false;
 			setDueDateErrorMessage({ isError: false, errMsg: '' });
+			let formTaskLink: any[] = [];
+			formDetails?.link?.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
 			let requestPayload: any = {
 				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
 				dueDate: formDetails?.taskDueDate
@@ -107,7 +126,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
 				taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
+				link:formTaskLink
 			};
+
+			
 			if (callingFrom === 'CheckInTask') {
 				requestPayload.startDate = props?.startDate || null;
 			}
@@ -131,6 +153,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								emailId: formDetails?.userDetails?.emailId || '',
 						  }
 						: null,
+					link:formDetails?.link,
 				};
 
 				handleSaveCallBack && handleSaveCallBack(requestPayload);
@@ -190,7 +213,11 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							} else {
 								resetTabDetails(false);
 								if (allTaskList && allTaskList.length) {
-									setAllTaskList([updatedRecord, ...allTaskList]);
+									let newList: any[] = [];
+									newList.push(updatedRecord);
+									let copiedList = allTaskList.map((item: any) => item);
+									newList = [...newList, ...copiedList];
+									setAllTaskList(newList);
 								} else {
 									setAllTaskList([updatedRecord]);
 								}
@@ -334,6 +361,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							isKRandDueDateRemove={false}
 							dueDateErrorMessage={dueDateErrorMessage}
 							setDueDateErrorMessage={setDueDateErrorMessage}
+							handleTaskLinkChange={handleTaskLinkChange}
 						/>
 					) : null}
 					{formDetails?.taskName ? (

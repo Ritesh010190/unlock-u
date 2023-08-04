@@ -626,12 +626,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		// 	//
 		// } else {
 		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+		const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
 		if (
 			myRef.current &&
 			!myRef.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!id?.contains(event.target)
+			!id?.contains(event.target) &&
+			!taskLinkTextPopup?.contains(event.target)
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
