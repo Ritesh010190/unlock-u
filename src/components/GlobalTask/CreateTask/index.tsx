@@ -348,6 +348,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								className='save-btn'
 								id={'save-btn'}
 								icon={<TickIcon />}
+								disabled={loader}
 								handleClick={handleSaveCreateTaskClick}
 							/>
 						</Box>
