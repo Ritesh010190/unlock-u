@@ -118,6 +118,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 						},
 					}}
 					id={'taskLinkTextPopup'}
+					container={callingFrom === 'GlobalTask' ? document.body : document.getElementById('kr-task-drawer')}
 				>
 					<Paper>
 						<ClickAwayListener
