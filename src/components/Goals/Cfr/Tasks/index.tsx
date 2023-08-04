@@ -460,7 +460,6 @@ export const Tasks: React.FC<any> = (props) => {
 		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
 		const id2 = document.getElementById('taskLinkTextPopup');
 		const class1 = document.getElementsByClassName('ck-body-wrapper');
-		console.log(id2);
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
