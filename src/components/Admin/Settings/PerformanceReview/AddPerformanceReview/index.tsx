@@ -37,6 +37,7 @@ import { supportModuleAlign } from '../../../AdminConstant';
 import { Enums } from '../../../../../config/enums';
 import AlertDialog from '../../../../Common/Dialog';
 import { CancelIcon } from '../../../../../config/svg/Action';
+import { AssessmentFormRoleSettings } from './AssessmentFormRoleSettings';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -1207,6 +1208,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									<></>
 								)}
 							</Box>
+						</Box>
+						<Box className='perform-card perform-input-stream'>
+							<Box className='perform-card-head'>
+								<Box>
+									<Typography className='form-label-required'>{t('assessmentFormsLevel')}</Typography>
+								</Box>
+							</Box>
+							<AssessmentFormRoleSettings />
 						</Box>
 						<Box className='add-perform-action'>
 							{type !== 'Edit' ? (

@@ -560,3 +560,97 @@
 		margin-top: 10px;
 	}
 }
+.assessment-form-role-settings {
+	.okr-list-panel-head,
+	.assessment-form-role-listing {
+		ul {
+			li {
+				&.assessment-form-role-col1,
+				&.assessment-form-role-col2,
+				&.assessment-form-role-col3,
+				&.assessment-form-role-col4 {
+					width: 25%;
+				}
+			}
+		}
+	}
+	.assessment-form-role-listing {
+		.assessment-form-role-item {
+			min-height: 78px;
+			position: relative;
+			padding: 1em 0;
+			margin-bottom: -1px;
+			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			background-color: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			ul {
+				@include flex;
+				@include align-items(flex-start);
+				padding: 0;
+				li {
+					padding: 0 20px;
+					flex: auto;
+					@include align-items(flex-start);
+					p {
+						font-size: $font-size-h5;
+						line-height: $line-height2;
+					}
+					h6 {
+						font-weight: normal;
+					}
+					.rating-form-name {
+						width: 65%;
+						margin-right: 10px;
+					}
+					.btn-link {
+						margin-right: 0px;
+						height: auto;
+						font-size: $font-size-h6;
+						line-height: $line-height2;
+					}
+					.action-btn-wrap {
+						opacity: 0;
+						@include transition(0.3s);
+						button {
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							padding: 0px;
+							margin-right: 5px;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								//background: $color-secondary2;
+							}
+							&:last-child {
+								margin-right: 0px;
+							}
+							&.Mui-disabled {
+								svg {
+									path {
+										fill: rgba($color-primary2, 0.5);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				@include default-shadow;
+				z-index: 1;
+				.action-btn-wrap {
+					opacity: 1;
+				}
+			}
+		}
+	}
+}

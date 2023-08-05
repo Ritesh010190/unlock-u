@@ -1293,7 +1293,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					headerTitle={
 						openAssessmentForm?.ratingFormType === 'direct'
 							? t('selectAssessmentTemplateLevel')
-							: t('assessmentFormsLevel')
+							: t('assessmentFormLevel')
 					}
 					loader={ratingFormLoader}
 					children={

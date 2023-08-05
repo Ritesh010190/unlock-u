@@ -1195,7 +1195,8 @@
 	"selectedDateRange": "- Select date range -",
 	"selectedDate": "- Select date - ",
 	"excludeLabel": "Exclude",
-	"assessmentFormsLevel": "Assessment Form",
+	"assessmentFormLevel": "Assessment Form",
+	"assessmentFormsLevel": "Assessment Forms",
 	"manageForms": "Manage Forms",
 	"addForms": "Add Forms",
 	"cloneForms": "Clone Form",
@@ -1212,7 +1213,6 @@
 	"addQuestion": "Add Questions",
 	"addFormNote": "You can add up to 150 questions.",
 	"selectAssessmentTemplateLevel": "Select Assessment Form",
-	"assessmentTemplateLevel": "Assessment Form",
 	"addTemplatelevel": "Add Template",
 	"doneLevel": "Done",
 	"addFormInfo": "Because the performance cycle is still running, the template will not be added in the current cycle.",
@@ -1628,5 +1628,9 @@
 	"collapseLabel": "Collapse",
 	"generatePerformScores":"Generate performance scores",
 	"other":"Other",
-	"performScoreRadioLabel":"Performance score to be calculated upon"
+	"performScoreRadioLabel":"Performance score to be calculated upon",
+	"selfAssessmentForm":"Self assessment form",
+	"managerAssessmentForm":"Manager assessment form",
+	"threeSixtyAssessmentForm":"360 assessment form",
+	"isAssessmentReqMssg":"Is assessment required for all employees in the organization?"
 }
