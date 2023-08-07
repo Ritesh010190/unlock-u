@@ -46,7 +46,10 @@ import { Enums } from '../../../../../config/enums';
 
 export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-
+	const { setOpenAssessmentSettingForm } = props;
+	const handleClick = () => {
+		setOpenAssessmentSettingForm({ open: true });
+	};
 	return (
 		<>
 			<Box className='assessment-form-role-settings'>
@@ -99,7 +102,12 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
 								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+									<OKRButton
+										className='btn-link'
+										icon={<TemplateIcon />}
+										text={t('selectedRatingForm')}
+										handleClick={handleClick}
+									/>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>

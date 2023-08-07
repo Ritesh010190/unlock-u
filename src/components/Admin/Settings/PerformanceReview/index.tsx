@@ -48,6 +48,7 @@ import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import { setLocalStorageItem } from '../../../../services/StorageService';
+import { AssessmentFormsSettingDrawer } from './AssessmentFormsSetting/AssessmentFormsSettingDrawer';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -60,6 +61,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		performanceReviewFormType,
 		setPerformanceReviewFormType,
 		tabSelected,
+		assessmentSettingTabSelecte,
+		setAssessmentSettingTabSelected,
+		setOpenAssessmentSettingForm,
+		openAssessmentSettingForm,
 	} = props;
 
 	const { t } = useTranslation();
@@ -937,7 +942,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalPerformanceProps({ open: false, message: '', details: '' });
 		}
 	};
-
+	const handleDrawerAssessmentClose = (event: any, type: string) => {
+		setOpenAssessmentSettingForm({ open: false });
+	};
 	return checkSupportPermissionType(supportModulePerform) ? (
 		<>
 			{loader && (
@@ -1284,6 +1291,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					refObject={refObject}
 					openUserDrawer={openUserDrawer}
 					setOpenUserDrawer={setOpenUserDrawer}
+					openAssessmentSettingForm={openAssessmentSettingForm}
+					setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
@@ -1358,7 +1367,31 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
 				/>
 			)}
-
+			{openAssessmentSettingForm && openAssessmentSettingForm?.open && (
+				<MainDrawer
+					open={openAssessmentSettingForm?.open}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('assessmentFormLevel')}
+					//loader={ratingFormLoader}
+					children={
+						<Box className='drawer-inner-content'>
+							<AssessmentFormsSettingDrawer
+								{...props}
+								assessmentSettingTabSelected={assessmentSettingTabSelecte}
+								setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+							/>
+						</Box>
+					}
+					saveButtonText={t('Done')}
+					rightCloseBtn={false}
+					isSaveDraft={false}
+					isSaveButtonDisabled={loader}
+					isDraftButtonDisabled={loader}
+					handleDrawerClose={(event: any) => handleDrawerAssessmentClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerAssessmentClose(event, 'save')}
+					handleCancelClick={(event: any) => handleDrawerAssessmentClose(event, 'cancel')}
+				/>
+			)}
 			{assessmentPreview && assessmentPreview?.open ? (
 				<AssessmentPreviewDialog
 					assessmentPreview={assessmentPreview}

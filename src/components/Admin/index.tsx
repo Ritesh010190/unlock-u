@@ -35,7 +35,11 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
 		open: false,
 	});
+	const [openAssessmentSettingForm, setOpenAssessmentSettingForm] = useState<any>({
+		open: false,
+	});
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
+	const [assessmentSettingTabSelected, setAssessmentSettingTabSelected] = useState<any>({ activeTab: 0 });
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
@@ -186,6 +190,10 @@ export const Admin: React.FC<any> = (props: any) => {
 						openRecognizeDrawer={openRecognizeDrawer}
 						performanceReviewFormType={performanceReviewFormType}
 						setPerformanceReviewFormType={setPerformanceReviewFormType}
+						setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+						assessmentSettingTabSelected={assessmentSettingTabSelected}
+						setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+						openAssessmentSettingForm={openAssessmentSettingForm}
 					/>
 				</AdminTabPanel>
 

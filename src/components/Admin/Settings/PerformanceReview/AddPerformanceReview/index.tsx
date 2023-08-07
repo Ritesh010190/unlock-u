@@ -55,6 +55,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		setIsPerformanceFormEdited,
 		isPerformanceFormEdited,
 		refObject,
+		openAssessmentSettingForm,
+		setOpenAssessmentSettingForm,
 	} = props;
 
 	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
@@ -1215,7 +1217,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									<Typography className='form-label-required'>{t('assessmentFormsLevel')}</Typography>
 								</Box>
 							</Box>
-							<AssessmentFormRoleSettings />
+							<AssessmentFormRoleSettings {...props} setOpenAssessmentSettingForm={setOpenAssessmentSettingForm} />
 						</Box>
 						<Box className='add-perform-action'>
 							{type !== 'Edit' ? (
