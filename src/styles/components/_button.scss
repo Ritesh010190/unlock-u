@@ -466,8 +466,8 @@ body {
 	}
 	.btn-add-key {
 		border: 1px solid rgba($color-input-field, 0.5);
-		border-radius: 0.375em;
-		padding: 0.625em 1.125em;
+		@include border-radius(6px);
+		padding: 9px 18px;
 		color: $color-primary1;
 		min-width: 205px;
 		@include justify-content(flex-start);
@@ -852,6 +852,44 @@ body {
 				path {
 					fill: $color-white !important;
 				}
+			}
+		}
+	}
+	.btn-add-type1 {
+		height: auto;
+		font-size: $font-size-h5;
+		line-height: $line-height5;
+		font-weight: normal;
+		color: $color-primary1;
+		text-decoration: none !important;
+		margin: 0px;
+		padding: 0;
+		&.disabled,
+		&.Mui-disabled {
+			pointer-events: none;
+			opacity: 0.8;
+			color: rgba($color-primary2, 0.5);
+			svg {
+				opacity: 0.6;
+				path {
+					fill: rgba($color-primary2, 0.7);
+				}
+			}
+		}
+		&:hover {
+			background: none;
+			text-decoration: underline;
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			path {
+				fill: $color-primary1;
+				stroke: $color-primary1;
 			}
 		}
 	}

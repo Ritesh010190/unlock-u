@@ -41,6 +41,11 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
 	const [assessmentSettingTabSelected, setAssessmentSettingTabSelected] = useState<any>({ activeTab: 0 });
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
+	const [assessmentFormType, setAssessmentFormType] = useState<string>('Add');
+	const [settingAssessmentFormSelected, setSettingAssessmentFormSelected] = useState<SettingDropdownSelected>({
+		open: false,
+		formType: '',
+	});
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -66,6 +71,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		//setOrgDropdownSelected(null);
 		props.currentDashboardTab(newValue);
 		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
+		handleAddAssessmentFormBtnClick(event, false, assessmentFormType);
 		dispatch(updateCurrenTabSelection(newValue));
 		dispatch(currentOrgTabs(null));
 		dispatch(currentSettingTabs(null));
@@ -75,6 +81,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		props.refetchUserDetails();
 		props.currentDashboardTab(newValue);
 		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
+		handleAddAssessmentFormBtnClick(event, false, assessmentFormType);
 		dispatch(updateCurrenTabSelection(newValue));
 	};
 	useEffect(() => {
@@ -109,8 +116,19 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleAddPerformanceReviewBtnClick = (e: any, flag: boolean, formType: string) => {
 		if (settingDropdownSelected?.open && settingDropdownSelected?.formType !== 'Add') {
 			setSettingDropdownSelected({ open: flag, formType: 'Add' });
+			setSettingAssessmentFormSelected({ open: false, formType: 'Add' });
 		} else {
 			setSettingDropdownSelected({ open: flag, formType: flag ? formType : '' });
+			setSettingAssessmentFormSelected({ open: false, formType: 'Add' });
+		}
+	};
+	const handleAddAssessmentFormBtnClick = (e: any, flag: boolean, formType: string) => {
+		if (settingAssessmentFormSelected?.open && settingAssessmentFormSelected?.formType !== 'Add') {
+			setSettingAssessmentFormSelected({ open: flag, formType: 'Add' });
+			setSettingDropdownSelected({ open: false, formType: 'Add' });
+		} else {
+			setSettingAssessmentFormSelected({ open: flag, formType: flag ? formType : '' });
+			setSettingDropdownSelected({ open: false, formType: 'Add' });
 		}
 	};
 
@@ -130,6 +148,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				setOpenRecognizeDrawer={setOpenRecognizeDrawer}
 				openRecognizeDrawer={openRecognizeDrawer}
 				handleTabMenuChange={handleTabMenuChange}
+				handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -194,6 +213,10 @@ export const Admin: React.FC<any> = (props: any) => {
 						assessmentSettingTabSelected={assessmentSettingTabSelected}
 						setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
 						openAssessmentSettingForm={openAssessmentSettingForm}
+						settingAssessmentFormSelected={settingAssessmentFormSelected}
+						handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
+						assessmentFormType={assessmentFormType}
+						setAssessmentFormType={setAssessmentFormType}
 					/>
 				</AdminTabPanel>
 
