@@ -471,3 +471,34 @@
 		@include border-radius(6px);
 	}
 }
+/**form setting parameter css start here**/
+.form-setting-parameter {
+	padding: 22px 0;
+	.score-status-field {
+		.MuiGrid-container {
+			@include align-items(center);
+			.MuiGrid-item {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+				&:last-child {
+					padding-left: 10px;
+				}
+			}
+		}
+		.MuiSwitch-root {
+			.MuiSwitch-switchBase {
+				padding: 3px;
+				.MuiSwitch-thumb {
+					width: 8px;
+					height: 8px;
+				}
+				&.Mui-checked + .MuiSwitch-track {
+					background: $color-completed;
+				}
+			}
+			.MuiSwitch-track {
+				background: rgba($color-primary2, 0.5);
+			}
+		}
+	}
+}

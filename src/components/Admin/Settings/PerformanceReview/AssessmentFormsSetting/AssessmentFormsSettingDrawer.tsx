@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Box, Grid, Switch, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { FormSelectPopper } from './FormSelectPopper';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
@@ -28,7 +28,27 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 						<Box className=' drawer-input-field'>
 							<FormSelectPopper {...props} />
 						</Box>
-						<Box className='drawer-blue-bg-full'>dd</Box>
+						<Box className='drawer-blue-bg-full'>
+							<Box className='form-setting-parameter'>
+								<Box className='score-status-field'>
+									<Grid component='label' container>
+										<Grid item>
+											<Box>
+												<Switch
+													id='performanceScore'
+													name='performanceScore'
+													//disabled={customScaleType === 'View' ? true : false}
+													//checked={customScaleDetails?.isScaleActive || false}
+													//onChange={handleScaleActiveToggleClick}
+													inputProps={{ 'aria-label': 'controlled' }}
+												/>
+											</Box>
+										</Grid>
+										<Grid item>{t('Performance score calculation with weightage')}</Grid>
+									</Grid>
+								</Box>
+							</Box>
+						</Box>
 						<NoRecord {...props} noRecordMessage={t('assessmentFormHead1')} subHead={t('assessmentFormSubHead')} />
 					</form>
 				</Box>
