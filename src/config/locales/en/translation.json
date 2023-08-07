@@ -1632,5 +1632,7 @@
 	"selfAssessmentForm":"Self assessment form",
 	"managerAssessmentForm":"Manager assessment form",
 	"threeSixtyAssessmentForm":"360 assessment form",
-	"isAssessmentReqMssg":"Is assessment required for all employees in the organization?"
+	"isAssessmentReqMssg":"Is assessment required for all employees in the organization?",
+	"assessmentFormHead1":"Search and select an assessment form",
+	"assessmentFormSubHead":"Assessment form assists organizations in evaluating"
 }

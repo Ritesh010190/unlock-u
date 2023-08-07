@@ -2,6 +2,7 @@ import React, { Fragment, useState } from 'react';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { FormSelectPopper } from './FormSelectPopper';
+import { NoRecord } from '../../../CommonComponent/NoRecord';
 
 export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const { assessmentSettingTabSelected, setAssessmentSettingTabSelected } = props;
@@ -24,7 +25,11 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 				</Tabs>
 				<Box className='drawer-tabs-panel'>
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
-						<FormSelectPopper {...props} />
+						<Box className=' drawer-input-field'>
+							<FormSelectPopper {...props} />
+						</Box>
+						<Box className='drawer-blue-bg-full'>dd</Box>
+						<NoRecord {...props} noRecordMessage={t('assessmentFormHead1')} subHead={t('assessmentFormSubHead')} />
 					</form>
 				</Box>
 			</>
