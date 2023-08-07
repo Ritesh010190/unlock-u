@@ -1216,6 +1216,7 @@
 	"addQuestion": "Add Question",
 	"addFormNote": "You can add up to 150 questions.",
 	"selectAssessmentTemplateLevel": "Select Assessment Form",
+	"assessmentTemplateLevel": "Assessment Form",
 	"addTemplatelevel": "Add Template",
 	"doneLevel": "Done",
 	"addFormInfo": "Because the performance cycle is still running, the template will not be added in the current cycle.",
