@@ -74,8 +74,8 @@ export const styles = StyleSheet.create({
 	},
 
 	okr_logo: {
-		width: 122,
-		//height: 32,
+		//width: 128,
+		height: 25,
 	},
 	pageNumber: {
 		position: 'absolute',
