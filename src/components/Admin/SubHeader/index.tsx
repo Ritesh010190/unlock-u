@@ -228,7 +228,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('addReviewTemplate')} />
 										</ListItem> */}
-										<ListItem
+										{/* <ListItem
 											id='add-review-tab'
 											onClick={(e: any) => {
 												handleClose(e);
@@ -239,7 +239,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												<AssessmentFormsColoredIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('assessmentFormLevel')} />
-										</ListItem>
+										</ListItem> */}
 									</>
 								}
 								connectorIcon={true}

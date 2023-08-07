@@ -317,7 +317,7 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 									) : (
 										<Typography>{record?.name || ''}</Typography>
 									)}
-									<Box className='perform-review-actions'>
+									{/* <Box className='perform-review-actions'>
 										<OKRButton
 											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'clone')}
 											icon={<CloneIcon />}
@@ -341,7 +341,7 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 											icon={<DeleteIcon />}
 											title={t('delete')}
 										/>
-									</Box>
+									</Box> */}
 								</ListItem>
 								<ListItem className='assessment-col2'>
 									{record?.isPublish ? (

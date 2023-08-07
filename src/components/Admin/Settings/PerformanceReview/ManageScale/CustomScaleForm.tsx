@@ -78,7 +78,11 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 			<Box className='custom-scale-form'>
 				<Box className='custom-scale-top'>
 					<Box className='drawer-input-field helperText-bottom '>
-						<FormLabel id='scale-type' component='legend'>
+						<FormLabel
+							id='scale-type'
+							component='legend'
+							className={`${customScaleType === 'View' || customScaleType === 'Edit' ? 'disable-label-txt' : ''}`}
+						>
 							<ScaleType />
 							{t('scaleType')}
 						</FormLabel>

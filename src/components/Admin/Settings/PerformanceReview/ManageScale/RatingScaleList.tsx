@@ -138,6 +138,7 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 													disabled={customScaleType === 'View' ? true : false}
 													handleClick={(e: any) => handleDeleteRatingScaleItem(e, scale)}
 													className='editIcon'
+													title={t('delete')}
 												/>
 											) : (
 												<></>
