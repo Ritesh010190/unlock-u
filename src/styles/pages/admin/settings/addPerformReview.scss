@@ -482,3 +482,11 @@
 		margin-top: 10px;
 	}
 }
+.disable-label-txt {
+	color: rgba($color-primary2, 0.5) !important;
+	svg {
+		path {
+			fill: rgba($color-primary2, 0.5) !important;
+		}
+	}
+}
