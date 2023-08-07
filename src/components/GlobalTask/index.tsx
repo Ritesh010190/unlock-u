@@ -538,7 +538,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					isCompleted: taskDetail?.isCompleted || false,
 				};
 				if (taskDetail.link) {
-					requestPayload.link = taskDetail.link;
+					let formTaskLink: any[] = [];
+					taskDetail.link.forEach((linkArray: any) => {
+						formTaskLink.push(linkArray.link);
+					});
+					requestPayload.link = formTaskLink;
 				}
 				const response: any = await dispatch(updateGlobalTask(requestPayload));
 				setLoader(false);
@@ -708,13 +712,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	};
 	const handleTaskLinkChange = (links: any[], task: any) => {
 		try {
-			let formTaskLink: any[] = [];
-			links.forEach((linkArray: any) => {
-				formTaskLink.push(linkArray.link);
-			});
 			const requestPayload = {
 				...task,
-				link: formTaskLink,
+				link: links,
 			};
 			callUpdateTaskDetailsAPI(requestPayload);
 		} catch (error) {
