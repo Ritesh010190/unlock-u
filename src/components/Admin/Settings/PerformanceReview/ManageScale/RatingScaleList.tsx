@@ -37,19 +37,22 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 									<Box className='question-text'>
 										<Box className='question-label'>
 											<Typography variant='h5'>
-												{customScaleDetails?.scaleTypeId !== Enums.THREE ? (
+												{/* {customScaleDetails?.scaleTypeId !== Enums.THREE ? (
 													<Typography component='span'>{scaleIndex}</Typography>
 												) : (
 													<></>
-												)}
+												)} */}
 												{getScaleNameBasedOnType(customScaleDetails?.scaleTypeId, customScaleDetails?.scaleType)}
-												{customScaleDetails?.scaleTypeId === Enums.THREE ? (
+												{/* {customScaleDetails?.scaleTypeId === Enums.THREE ? (
 													<Typography component='span' className='slide-txt'>
 														{scaleIndex}
 													</Typography>
 												) : (
 													<></>
-												)}
+												)} */}
+												<Typography component='span' className='slide-txt'>
+													{scaleIndex}
+												</Typography>
 											</Typography>
 										</Box>
 										<Box className='textbox-wrap'>

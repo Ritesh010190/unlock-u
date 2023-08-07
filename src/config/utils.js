@@ -1559,7 +1559,7 @@ export const getRemainingCharacter = (currentValue = '', maxLimit = 0) => {
 
 export const getScaleNameBasedOnType = (scaleTypeId = Enums.ONE, scaleType = '') => {
 	const scaleTypeName = {
-		[Enums.TWO]: <MultiChoiceIcon />,
+		[Enums.TWO]: 'Option',
 		[Enums.THREE]: 'Slide',
 	};
 

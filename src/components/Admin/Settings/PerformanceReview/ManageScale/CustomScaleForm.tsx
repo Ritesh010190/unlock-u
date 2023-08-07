@@ -72,7 +72,6 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 			setOpenDeleteDialog({ open: false, details: null });
 		}
 	};
-	// console.log('customScaleDetails ===> ', customScaleDetails, customScaleType, scaleDetails);
 
 	return (
 		<>

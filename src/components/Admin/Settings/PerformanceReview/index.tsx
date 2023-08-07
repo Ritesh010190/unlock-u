@@ -1245,34 +1245,40 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const checkRatingScale = () => {
 		const { ratingScaleDetails } = customScaleDetails || {};
 		const ratingScaleDetailsData = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
-		let updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: any) => {
-			const data = { ...rating };
-			if ((!data?.ratingScale || (data?.ratingScale && data?.ratingScale?.trim() === '')) && !data?.isDisable) {
-				data.isError = true;
-				data.errorMessage = null;
-			}
-			if (data?.point === '' && !data?.isDisable) {
-				data.isPointError = true;
-				data.pointErrorMessage = null;
-			}
-			return data;
-		});
-		const firstErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isError);
-		const firstPointErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isPointError);
-		updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
-			const data = { ...rating };
-			if (data?.isError && index === firstErrorIndex) {
-				data.errorMessage = 'Label description mandatory';
-			}
-			if (data?.isPointError && index === firstPointErrorIndex) {
-				data.pointErrorMessage = 'Adding point is mandatory';
-			}
-			// Duplicate label description
-
-			return data;
-		});
-		let isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+		let isErrorAvailable = ratingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+		let updatedRatingScaleDetailsData = ratingScaleDetailsData;
+		let check = 0;
 		if (!isErrorAvailable) {
+			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: any) => {
+				const data = { ...rating };
+				if ((!data?.ratingScale || (data?.ratingScale && data?.ratingScale?.trim() === '')) && !data?.isDisable) {
+					data.isError = true;
+					data.errorMessage = null;
+				}
+				if (data?.point === '' && !data?.isDisable) {
+					data.isPointError = true;
+					data.pointErrorMessage = null;
+				}
+				return data;
+			});
+			const firstErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isError);
+			const firstPointErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isPointError);
+			updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
+				const data = { ...rating };
+				if (data?.isError && index === firstErrorIndex) {
+					data.errorMessage = 'Label description mandatory';
+				}
+				if (data?.isPointError && index === firstPointErrorIndex) {
+					data.pointErrorMessage = 'Adding point is mandatory';
+				}
+				// Duplicate label description
+
+				return data;
+			});
+			check = 1;
+		}
+		isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+		if (!isErrorAvailable || check === 0) {
 			const duplicateNamesArray = findDuplicateNames(updatedRatingScaleDetailsData, 'ratingScale');
 			if (duplicateNamesArray && duplicateNamesArray?.length) {
 				const bds = new Set(duplicateNamesArray);

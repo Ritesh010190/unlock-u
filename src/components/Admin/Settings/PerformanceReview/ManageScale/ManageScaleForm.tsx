@@ -67,6 +67,14 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 		setAnchorEl(null);
 		setPopperMenuClicked(false);
 	};
+	const getLabelDescNumber = (item: any) => {
+		const { manageScaleDetailResponses } = item || {};
+		let labelDescDetails = '';
+		if (manageScaleDetailResponses && manageScaleDetailResponses?.length) {
+			labelDescDetails = `(1-${manageScaleDetailResponses.length})`;
+		}
+		return labelDescDetails;
+	};
 
 	return (
 		<Box className='manage-scale-form'>
@@ -170,7 +178,7 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 										>
 											<List component='ul' disablePadding key={`review-form-list-`}>
 												<ListItem className='manage-scale-col1'>
-													<Typography>{item?.scaleName || ''}</Typography>
+													<Typography>{`${item?.scaleName || ''} ${getLabelDescNumber(item)}`}</Typography>
 												</ListItem>
 												<ListItem className='manage-scale-col2'>
 													{getScaleTypeIcon(item?.questionTypeId)} {item?.questionType}
@@ -204,7 +212,36 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 															{...props}
 															children={
 																<>
-																	{item?.category ? (
+																	{item?.questionTypeId === Enums.FOUR ? (
+																		<>
+																			<ListItem
+																				onClick={(e) => {
+																					handleClose();
+																					handleScaleViewFromListClick(e, item);
+																				}}
+																			>
+																				<ListItemAvatar>
+																					<ListViewIcon />
+																				</ListItemAvatar>
+																				<ListItemText primary={t('viewCourse')} />
+																			</ListItem>
+																			{!item?.category ? (
+																				<ListItem
+																					onClick={(e) => {
+																						handleClose();
+																						handleScaleDeleteFromListClick(e, item);
+																					}}
+																				>
+																					<ListItemAvatar>
+																						<DeleteIcon />
+																					</ListItemAvatar>
+																					<ListItemText primary={t('delete')} />
+																				</ListItem>
+																			) : (
+																				<></>
+																			)}
+																		</>
+																	) : item?.category ? (
 																		<>
 																			<ListItem
 																				onClick={(e) => {
