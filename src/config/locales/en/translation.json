@@ -1200,10 +1200,6 @@
 	"selectedDate": "- Select date - ",
 	"excludeLabel": "Exclude",
 	"assessmentFormLevel": "Assessment Form",
-<<<<<<< HEAD
-	"assessmentFormsLevel": "Assessment Forms",
-=======
->>>>>>> 73d09c4aa06d00ef82b6e856c0645bc80a178865
 	"manageForms": "Manage Forms",
 	"addForms": "Add Forms",
 	"cloneForms": "Clone Form",
