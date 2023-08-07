@@ -285,7 +285,11 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
 		if (task.link) {
-			data.link = task.link;
+			let formTaskLink: any[] = [];
+			task.link.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			data.link = formTaskLink;
 		}
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
@@ -469,13 +473,9 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	};
 	const handleTaskLinkChange = (links: any[], task: any) => {
 		try {
-			let formTaskLink: any[] = [];
-			links.forEach((linkArray: any) => {
-				formTaskLink.push(linkArray.link);
-			});
 			const requestPayload = {
 				...task,
-				link: formTaskLink,
+				link: links,
 			};
 			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
