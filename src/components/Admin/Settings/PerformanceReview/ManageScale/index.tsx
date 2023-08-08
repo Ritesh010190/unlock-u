@@ -40,7 +40,7 @@ export const ManageScale: React.FC<any> = (props: any) => {
 			isSaveDraft={false}
 			isFooterVisible={manageScaleTabSelected === 0 ? false : true}
 			isSaveButtonVisible={true}
-			isSaveButtonDisabled={customScaleType === 'View' ? true : false}
+			isSaveButtonDisabled={customScaleType === 'View' || loader ? true : false}
 			//isDraftButtonDisabled={loader}
 			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
