@@ -1314,10 +1314,13 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name mandatory' });
 			return false;
 		} else if (
-			customScaleType?.type !== 'Edit' &&
 			manageScaleList &&
 			manageScaleList?.length &&
-			manageScaleList?.find((rec: any) => rec?.scaleName === customScaleDetails?.scaleName)
+			manageScaleList?.find(
+				(rec: any) =>
+					rec?.scaleName === customScaleDetails?.scaleName &&
+					rec?.performanceScaleId !== customScaleDetails?.performanceScaleId
+			)
 		) {
 			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name already exists' });
 			return false;
