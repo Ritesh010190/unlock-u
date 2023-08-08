@@ -207,6 +207,18 @@
 		// 	}
 		// }
 	}
+	&.calender-checkins-popover {
+		.DateRangePicker {
+			.DateRangePicker__MonthDates {
+				.DateRangePicker__Date.DateRangePicker__Date--today {
+					.DateRangePicker__FullDateStates {
+						@include border-radius(0px);
+						border: 0px;
+					}
+				}
+			}
+		}
+	}
 
 	.DateRangePicker__HalfDateStates {
 		transform: none;
