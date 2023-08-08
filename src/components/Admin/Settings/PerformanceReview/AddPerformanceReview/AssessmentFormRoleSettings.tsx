@@ -15,6 +15,7 @@ import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateCompetencyRatingSettingTabValue } from '../../../../../action/adminSettings';
 import { Enums } from '../../../../../config/enums';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 // export const AssessmentFormSettings: React.FC<any> = (props: any) => {
 // 	const { children, value, index, ...other } = props;
@@ -92,7 +93,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 					</List>
 				</Box>
 				<Box className='assessment-form-role-listing'>
-					<Box className='assessment-form-role-item'>
+					<Box className='assessment-form-role-item error-row'>
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box>
@@ -101,13 +102,16 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
-								<Box>
+								<Box className='helperText-bottom error-btn'>
 									<OKRButton
 										className='btn-link'
 										icon={<TemplateIcon />}
 										text={t('selectedRatingForm')}
 										handleClick={handleClick}
 									/>
+									<Typography className='error-field'>
+										<ErrorIcon /> Because this form has changed, you must redeficate the section weightage.
+									</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>

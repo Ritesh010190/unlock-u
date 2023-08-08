@@ -586,6 +586,33 @@
 			background-color: $color-white;
 			border: 1.4px solid $color-border-tile;
 			@include border-radius(6px);
+			&.error-row {
+				border-color: $color-text-info;
+				.error-btn {
+					.MuiButtonBase-root {
+						color: $color-text-info;
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+					}
+					.error-field {
+						bottom: auto;
+						top: -61px;
+						min-width: 272px;
+						left: -20px;
+						font-size: $font-size-h6;
+
+						&::before,
+						&::after {
+							top: 97%;
+							left: 43px;
+							@include transform(rotate(270deg));
+						}
+					}
+				}
+			}
 			ul {
 				@include flex;
 				@include align-items(flex-start);
@@ -647,6 +674,7 @@
 			&:hover {
 				@include default-shadow;
 				z-index: 1;
+				background: rgba($color-hover, 0.5);
 				.action-btn-wrap {
 					opacity: 1;
 				}

@@ -1110,3 +1110,105 @@
 		}
 	}
 }
+
+/**assessment select form css start here**/
+.assessment-form-select {
+	.react-select__indicators {
+		display: none;
+	}
+	.react-select__control {
+		.react-select__value-container {
+			// background: url(../../../../images/search-sprite.svg) no-repeat 0 0;
+			// background-position: 10px 12px;
+			//padding-left: 30px;
+			padding-left: 20px;
+			padding-right: 20px;
+			min-height: 37px;
+			.react-select__multi-value {
+				padding-right: 0;
+				width: 99%;
+				@include border-radius(0px!important);
+				background: none !important;
+				.react-select__multi-value__label {
+					width: 100%;
+					.search-user-result {
+						padding-left: 0px;
+					}
+				}
+			}
+			.react-select__multi-value__remove {
+				position: absolute;
+				right: 0;
+				width: 14px;
+				padding: 0;
+				margin: 0 5px;
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+			.react-select__placeholder {
+				//margin-left: 10px !important;
+			}
+			.react-select__input-container {
+				// background: none !important;
+				// padding-left: 0 !important;
+			}
+		}
+	}
+	.react-select__menu {
+		.react-select__menu-list {
+			.react-select__option {
+				padding: 9px 20px;
+				border-bottom: 1.4px solid $color-hover;
+			}
+		}
+	}
+	.search-user-result {
+		@include flex;
+		@include align-items(center);
+		.col-1 {
+			width: calc(60% - 50px);
+			min-width: calc(60% - 50px);
+			margin-right: 50px;
+		}
+		.col-2 {
+			width: calc(35% - 50px);
+			min-width: calc(35% - 50px);
+			margin-right: 50px;
+			@include flex;
+			@include align-items(center);
+		}
+		.col-3 {
+			width: 5%;
+			min-width: 5%;
+		}
+		.form-name {
+			.MuiTypography-body1 {
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				overflow: hidden;
+			}
+		}
+		.section-count {
+			margin-right: 25px;
+		}
+		.section-count,
+		.questions-count {
+			@include flex;
+			@include align-items(center);
+			min-width: calc(50% - 25px);
+			.MuiTypography-body1 {
+				margin-right: 5px;
+			}
+			.MuiTypography-h6 {
+				font-weight: normal;
+			}
+		}
+		.preview {
+			@include flex;
+			@include justify-content(flex-end);
+		}
+	}
+}

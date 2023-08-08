@@ -1669,5 +1669,6 @@
 	"addCommentBox":"Add comment box",
 	"isCommentMandatory":"Is comment mandatory?",
 	"weightageValidation":"Weightage of all sections should be 100%",
-	"sectionWeightage":"Section Weightage"
+	"sectionWeightage":"Section Weightage",
+	"selectForm":"Select form"
 }

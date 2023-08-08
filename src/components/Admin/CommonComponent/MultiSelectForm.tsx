@@ -8,6 +8,7 @@ import { LeaderIcon, TeamCountIcon } from '../../../config/svg/formElementIcons'
 import { NoSearchRecord } from './NoSearchRecord';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
+import { Visibility } from '../../../config/svg/ProfileSvg';
 
 export const MultiSelectForm: React.FC<any> = (props) => {
 	const {
@@ -95,92 +96,54 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 		if (context && context.context === 'value') {
 			return (
 				<Box className='search-user-result' id={`${'option-' + value}`}>
-					<Box className='search-user-img'>
-						{imagePath ? (
-							<Avatar src={imagePath} />
-						) : (
-							<Avatar
-								style={{
-									backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-									color: getRandomColor(colorCode),
-								}}
-							>
-								{getUserName({ fullName: label, firstName: '', lastName: '' })}
-							</Avatar>
-						)}
-					</Box>
-					<Box className='search-user-info'>
-						{label.length > 25 ? (
-							<Tooltip arrow title={label} aria-label='Team Name'>
-								<Typography
-									variant='h4'
-									style={{
-										color: getRandomColor(colorCode),
-									}}
-								>
-									{label.substring(0, 25)}...
-								</Typography>
+					<Box className='col-1'>
+						<Box className='form-name'>
+							<Tooltip title={'Employee Performance Assessment'} arrow>
+								<Typography>Employee Performance Assessment</Typography>
 							</Tooltip>
-						) : (
-							<Typography
-								variant='h4'
-								style={{
-									color: getRandomColor(colorCode),
-								}}
-							>
-								{label}
-							</Typography>
-						)}
+						</Box>
+					</Box>
+					<Box className='col-2'>
+						<Box className='section-count'>
+							<Typography>4</Typography>
+							<Typography variant='h6'>Sections</Typography>
+						</Box>
+						<Box className='questions-count'>
+							<Typography>4</Typography>
+							<Typography variant='h6'>Questions</Typography>
+						</Box>
+					</Box>
+					<Box className='col-3'>
+						<Box className='preview'>
+							<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} />
+						</Box>
 					</Box>
 				</Box>
 			);
 		}
 		return (
 			<Box className='search-user-result' id={`${'option-' + value}`}>
-				<Box className='search-user-img'>
-					{imagePath ? (
-						<Avatar src={imagePath} />
-					) : (
-						<Avatar
-							style={{
-								backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-								color: getRandomColor(colorCode),
-							}}
-						>
-							{getUserName({ fullName: label, firstName: '', lastName: '' })}
-						</Avatar>
-					)}
-				</Box>
-				<Box className='search-user-info'>
-					{label.length > 25 ? (
-						<Tooltip arrow title={label} aria-label='Team Name'>
-							<Typography variant='h4'>{label.substring(0, 25)}...</Typography>
+				<Box className='col-1'>
+					<Box className='form-name'>
+						<Tooltip title={'Employee Performance Assessment'} arrow>
+							<Typography>Employee Performance Assessment</Typography>
 						</Tooltip>
-					) : (
-						<Typography variant='h4'>{label}</Typography>
-					)}
-					{secondaryText ? (
-						<List component='ul' disablePadding>
-							<ListItem>
-								<Typography variant='subtitle2'>
-									<TeamCountIcon />
-									{count}
-								</Typography>
-							</ListItem>
-							{secondaryText.trim() !== '' ? (
-								<ListItem>
-									<Typography variant='subtitle2'>
-										<LeaderIcon />
-										{secondaryText}
-									</Typography>
-								</ListItem>
-							) : (
-								<></>
-							)}
-						</List>
-					) : (
-						<></>
-					)}
+					</Box>
+				</Box>
+				<Box className='col-2'>
+					<Box className='section-count'>
+						<Typography>4</Typography>
+						<Typography variant='h6'>Sections</Typography>
+					</Box>
+					<Box className='questions-count'>
+						<Typography>4</Typography>
+						<Typography variant='h6'>Questions</Typography>
+					</Box>
+				</Box>
+				<Box className='col-3'>
+					<Box className='preview'>
+						<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} />
+					</Box>
 				</Box>
 			</Box>
 		);
@@ -299,6 +262,7 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 				isDisabled={disabled === true}
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
+				//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>
