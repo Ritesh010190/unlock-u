@@ -3,7 +3,7 @@ import { Box, ClickAwayListener, Grid, Popper, Switch, Tab, Tabs, TextField, Typ
 import { useTranslation } from 'react-i18next';
 import { FormSelectPopper } from './FormSelectPopper';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
-import { PointIcon, ReportsTooltipIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { PointIcon, ReportsTooltipIcon, WeightageIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
@@ -68,8 +68,8 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 											<Box className='col-2'>
 												<Box className='weightage-head'>
 													<Typography variant='h5'>
-														<PointIcon />
-														{t('Section Weightage')}
+														<WeightageIcon />
+														{t('sectionWeightage')}
 													</Typography>
 													<Box
 														aria-owns={open ? 'mouse-over-popover' : undefined}
