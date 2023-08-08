@@ -1214,7 +1214,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='perform-card perform-input-stream'>
 							<Box className='perform-card-head'>
 								<Box>
-									<Typography className='form-label-required'>{t('assessmentFormsLevel')}</Typography>
+									<Typography className='form-label-required'>{t('assessmentForms')}</Typography>
 								</Box>
 							</Box>
 							<AssessmentFormRoleSettings {...props} setOpenAssessmentSettingForm={setOpenAssessmentSettingForm} />
