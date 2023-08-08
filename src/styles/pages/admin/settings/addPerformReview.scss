@@ -588,6 +588,7 @@
 			@include border-radius(6px);
 			&.error-row {
 				border-color: $color-text-info;
+				z-index: 1;
 				.error-btn {
 					.MuiButtonBase-root {
 						color: $color-text-info;
