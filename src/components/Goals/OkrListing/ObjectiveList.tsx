@@ -1700,7 +1700,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{userDetail?.isSystemUser ? (
 															<></>
 														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-														  (currentUser || kr.isCollaborator) &&
+														  (currentUser || props.isTeamView || kr.isCollaborator) &&
 														  !kr.isContributor &&
 														  !isLocked ? (
 															<Box className='okr-field-actions'>
@@ -1750,7 +1750,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	showTooltip={isValidOkrKr(kr, 'kr')}
 																/>
 															)}
-														{currentUser && !isPastCycle && !props.isTeamView && (
+														{((currentUser || props.isTeamView) && !isPastCycle) && (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
