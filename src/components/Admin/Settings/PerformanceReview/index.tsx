@@ -1314,6 +1314,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name mandatory' });
 			return false;
 		} else if (
+			customScaleType?.type !== 'Edit' &&
 			manageScaleList &&
 			manageScaleList?.length &&
 			manageScaleList?.find((rec: any) => rec?.scaleName === customScaleDetails?.scaleName)
@@ -1353,13 +1354,13 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				};
 
 				let response: any = null; //await dispatch(addScaleDetails(requestPayload));
-				if (customScaleType?.type === 'Add') {
+				if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
 					response = await dispatch(addScaleDetails(requestPayload));
 				} else if (customScaleType?.type === 'Edit') {
 					response = await dispatch(updateScaleDetails(requestPayload));
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					if (customScaleType?.type === 'Add') {
+					if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
 						setManageScaleList(null);
 						setManageScaleListHighlightItemIndex(true);
 					}
@@ -1381,6 +1382,13 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					}, 1000);
 				} else {
 					setLoader(false);
+					const { messageList } = response?.data || {};
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Some error occurred', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
 				}
 			}
 		} catch (error) {
