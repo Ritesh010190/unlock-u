@@ -1443,7 +1443,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														contributorDetails={
 															okr.contributors && okr.contributors.length
 																? okr.contributors.filter(
-																		(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+																		(items: any) => !items.isSource
 																  )
 																: // .slice(1, okr.contributors.length)
 																  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
