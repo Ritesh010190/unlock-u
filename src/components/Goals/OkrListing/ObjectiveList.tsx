@@ -1443,7 +1443,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														contributorDetails={
 															okr.contributors && okr.contributors.length
 																? okr.contributors.filter(
-																		(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+																		(items: any) => !items.isSource
 																  )
 																: // .slice(1, okr.contributors.length)
 																  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
@@ -1700,7 +1700,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{userDetail?.isSystemUser ? (
 															<></>
 														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-														  (currentUser || kr.isCollaborator) &&
+														  (currentUser || props.isTeamView || kr.isCollaborator) &&
 														  !kr.isContributor &&
 														  !isLocked ? (
 															<Box className='okr-field-actions'>
@@ -1750,7 +1750,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	showTooltip={isValidOkrKr(kr, 'kr')}
 																/>
 															)}
-														{currentUser && !isPastCycle && !props.isTeamView && (
+														{((currentUser || props.isTeamView) && !isPastCycle) && (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
