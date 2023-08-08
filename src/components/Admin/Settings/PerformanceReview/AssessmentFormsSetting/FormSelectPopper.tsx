@@ -19,12 +19,17 @@ import { CancelIcon } from '../../../../../config/svg/Action';
 import { AnimatedIcon } from '../../../../Common/AnimatedIcon';
 import noRecordFound from '../../../../../images/search-placeholder.svg';
 import { MultiSelectForm } from '../../../CommonComponent/MultiSelectForm';
+import { getParentTeam } from '../../../../../action/organization';
+import { useDispatch } from 'react-redux';
 
 export const FormSelectPopper: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+	const [teamFormData, setTeamFormData] = useState<any>({ parentId: 0 });
+
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -42,11 +47,13 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 			}
 		}, 100);
 	};
-	const getParentTeam = [
-		{ value: 'chocolate', label: 'Chocolate' },
-		{ value: 'strawberry', label: 'Strawberry' },
-		{ value: 'vanilla', label: 'Vanilla' },
-	];
+	const getParentTeamCall = async (data: any) => {
+		return await dispatch(getParentTeam(data));
+	};
+	const setTeamFieldData = (field: string, value: any) => {
+		setTeamFormData({ ...teamFormData, [field]: value });
+	};
+
 	return (
 		<>
 			{/* <OKRButton
@@ -124,10 +131,10 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 			<MultiSelectForm
 				key={'parentId'}
 				id='team-org-dropdown'
-				//selectedOptions={teamFormData.parentId}
-				// onSelectOption={(value: any) => {
-				// 	setTeamFieldData('parentId', value);
-				// }}
+				selectedOptions={teamFormData.parentId}
+				onSelectOption={(value: any) => {
+					setTeamFieldData('parentId', value);
+				}}
 				fieldMap={{
 					label: 'teamName',
 					value: 'teamId',
@@ -138,7 +145,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				placeHolder={t('searcTeamLabel')}
 				isMulti={true}
 				isSingleSelection={true}
-				getOptions={getParentTeam}
+				getOptions={getParentTeamCall}
 				closeMenuOnSelect={true}
 				selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 				selectClassNamePrefix={'react-select'}
