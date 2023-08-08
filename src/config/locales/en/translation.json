@@ -1667,5 +1667,6 @@
 	"deleteRatingScale": "Are you sure you want to delete",
 	"isQuesMandatory":"Is question mandatory?",
 	"addCommentBox":"Add comment box",
-	"isCommentMandatory":"Is comment mandatory?"
+	"isCommentMandatory":"Is comment mandatory?",
+	"weightageValidation":"Weightage of all sections should be 100%"
 }

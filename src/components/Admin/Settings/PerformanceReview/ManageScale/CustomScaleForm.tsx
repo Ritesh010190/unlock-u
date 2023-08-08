@@ -167,7 +167,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 												open={open}
 												anchorEl={anchorEl}
 												transition
-												placement={'right-start'}
+												placement={'bottom-end'}
 											>
 												<ClickAwayListener onClickAway={handleClose}>
 													<Box className='textarea-expand generate-okr-filter-selected'>
