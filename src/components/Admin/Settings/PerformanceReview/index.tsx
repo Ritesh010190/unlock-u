@@ -1234,6 +1234,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			});
 		} else {
 			setCustomScaleDetails(defaultCustomScaleCreateData);
+			setCustomScaleFormError({
+				scaleName: false,
+				errorMessage: '',
+			});
 			setManageScaleTabSelected(tabIndex);
 			type === 1 && setOpenManageScaleDrawer(false);
 			setIsCustomScaleEdited(false);
@@ -1300,6 +1304,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					return data;
 				});
 				isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+			} else {
+				updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any) => {
+					const data = { ...rating };
+					if (!data?.isDisable) {
+						data.isError = false;
+						data.errorMessage = null;
+					}
+					return data;
+				});
 			}
 		}
 		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...updatedRatingScaleDetailsData] });
@@ -1404,6 +1417,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			const { alertType, details } = modalCustomScaleProps;
 			if (alertType === 'unSaveCustomScale') {
 				setCustomScaleDetails(defaultCustomScaleCreateData);
+				setCustomScaleFormError({
+					scaleName: false,
+					errorMessage: '',
+				});
 				setManageScaleTabSelected(0);
 				details === 1 && setOpenManageScaleDrawer(false);
 			}
@@ -1660,8 +1677,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setAssessmentListPageIndex(1);
 		setAssessmentListPageSize(Enums.TEN);
 		setSortAssessmentListOrder('asc');
-		setTotalAssessmentListUser(0);
-		setReviewFormList(null);
+		// setTotalAssessmentListUser(0);
+		// setReviewFormList(null);
 
 		handleTabChange(event, newValue);
 	};
