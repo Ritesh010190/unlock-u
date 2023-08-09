@@ -119,7 +119,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 								}}
 								InputProps={{ 'aria-label': t('scaleNamePlaceholder'), disableUnderline: true }}
 							/>
-							<Box className='role-status-field'>
+							<Box className={`role-status-field ${customScaleType === 'View' ? 'disable-radio' : ''}`}>
 								<Grid component='label' container>
 									<Grid item>
 										<Box>
