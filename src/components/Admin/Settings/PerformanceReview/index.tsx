@@ -1917,6 +1917,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								sortingAssessmentListColumn={sortingAssessmentListColumn}
 								setSortingAssessmentListColumn={setSortingAssessmentListColumn}
 								getRatingFormListDetails={getRatingFormListDetails}
+								handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
+								setAssessmentFormType={setAssessmentFormType}
 							/>
 						</SettingsTabPanel>
 					</Box>

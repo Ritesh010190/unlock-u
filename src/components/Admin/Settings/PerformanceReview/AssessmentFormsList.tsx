@@ -49,6 +49,8 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		setSortAssessmentListOrder,
 		sortingAssessmentListColumn,
 		setSortingAssessmentListColumn,
+		handleAddAssessmentFormBtnClick,
+		setAssessmentFormType,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -155,7 +157,7 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		if (record && record.ratingFormId) {
-			if (type === 'delete') {
+			if (type === 'Delete') {
 				setModalProps({
 					open: true,
 					message: t('deleteConfirmationForAlignment', {
@@ -163,10 +165,15 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 					}),
 					details: record,
 				});
-			} else if (type === 'clone') {
-				setAssessmentTabSelected({ activeTab: 1, cloneDetails: record });
-			} else if (type === 'edit') {
-				setAssessmentTabSelected({ activeTab: 1, editDetails: record });
+			} else if (type === 'Clone') {
+				setAssessmentFormType(type);
+				handleAddAssessmentFormBtnClick({}, true, type);
+			} else if (type === 'Edit') {
+				setAssessmentFormType(type);
+				handleAddAssessmentFormBtnClick({}, true, type);
+			} else if (type === 'View') {
+				// setAssessmentFormType(type);
+				// handleAddAssessmentFormBtnClick({}, true, type);
 			}
 		}
 	};
@@ -319,7 +326,7 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 									)}
 									<Box className='perform-review-actions'>
 										<OKRButton
-											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'clone')}
+											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Clone')}
 											icon={<CloneIcon />}
 											title={t('clone')}
 										/>
