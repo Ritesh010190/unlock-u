@@ -739,10 +739,16 @@
 						&.Mui-checked + .MuiSwitch-track {
 							background: $color-completed;
 						}
+						&.Mui-disabled + .MuiSwitch-track {
+							opacity: 1;
+						}
 					}
 					.MuiSwitch-track {
 						background: rgba($color-primary2, 0.5);
 					}
+				}
+				&.disable-radio {
+					opacity: 0.5;
 				}
 			}
 			.MuiInputBase-root {
