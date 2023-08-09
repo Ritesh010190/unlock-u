@@ -598,6 +598,9 @@
 							}
 						}
 					}
+					sup {
+						color: $color-text-info;
+					}
 					.error-field {
 						bottom: auto;
 						top: -61px;
@@ -638,6 +641,10 @@
 						height: auto;
 						font-size: $font-size-h6;
 						line-height: $line-height2;
+						sup {
+							margin-left: 2px;
+							color: $color-primary2;
+						}
 					}
 					.action-btn-wrap {
 						opacity: 0;

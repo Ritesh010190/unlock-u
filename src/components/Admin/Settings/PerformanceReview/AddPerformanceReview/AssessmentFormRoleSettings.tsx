@@ -106,7 +106,12 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 									<OKRButton
 										className='btn-link'
 										icon={<TemplateIcon />}
-										text={t('selectedRatingForm')}
+										text={
+											<>
+												{t('selectedRatingForm')}
+												<sup>*</sup>
+											</>
+										}
 										handleClick={handleClick}
 									/>
 									<Typography className='error-field'>
@@ -116,12 +121,30 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
 								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+									<OKRButton
+										className='btn-link'
+										icon={<TemplateIcon />}
+										text={
+											<>
+												{t('selectedRatingForm')}
+												<sup>*</sup>
+											</>
+										}
+									/>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col4'>
 								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+									<OKRButton
+										className='btn-link'
+										icon={<TemplateIcon />}
+										text={
+											<>
+												{t('selectedRatingForm')}
+												<sup>*</sup>
+											</>
+										}
+									/>
 								</Box>
 							</ListItem>
 						</List>
