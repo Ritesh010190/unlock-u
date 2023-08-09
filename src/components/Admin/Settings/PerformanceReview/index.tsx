@@ -1318,7 +1318,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			manageScaleList?.length &&
 			manageScaleList?.find(
 				(rec: any) =>
-					rec?.scaleName === customScaleDetails?.scaleName &&
+					rec?.scaleName?.trim() === customScaleDetails?.scaleName?.trim() &&
 					rec?.performanceScaleId !== customScaleDetails?.performanceScaleId
 			)
 		) {

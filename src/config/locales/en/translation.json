@@ -1655,7 +1655,7 @@
 	"questionType":"Question Type",
 	"customLevel":"Custom",
 	"addSectionLevel":"Add Section",
-	"deleteRatingScale": "Are you sure you want to delete",
+	"deleteRatingScale": "Are you sure you want to delete?",
 	"isQuesMandatory":"Is question mandatory?",
 	"addCommentBox":"Add comment box",
 	"isCommentMandatory":"Is comment mandatory?"
