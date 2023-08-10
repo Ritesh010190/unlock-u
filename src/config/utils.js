@@ -1604,3 +1604,12 @@ export const findDuplicateNames = (arr, keyName) => {
 
 	return [...new Set(duplicateNames)];
 };
+
+export const getLabelDescNumber = (item) => {
+	const { manageScaleDetailResponses } = item || {};
+	let labelDescDetails = '';
+	if (manageScaleDetailResponses && manageScaleDetailResponses?.length) {
+		labelDescDetails = `(1-${manageScaleDetailResponses.length})`;
+	}
+	return labelDescDetails;
+};

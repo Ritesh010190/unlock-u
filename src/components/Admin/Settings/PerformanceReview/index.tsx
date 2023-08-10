@@ -1978,6 +1978,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					setIsAssessmentFormEdited={setIsAssessmentFormEdited}
 					refObjectAssessmentForm={refObjectAssessmentForm}
 					handleBacAssessmentFormButtonClick={handleBacAssessmentFormButtonClick}
+					questionTypeMasterData={questionTypeMasterData}
+					getManageScaleListDetails={getManageScaleListDetails}
+					manageScaleList={manageScaleList}
 				/>
 			) : (
 				<></>

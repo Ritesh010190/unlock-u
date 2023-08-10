@@ -15,20 +15,22 @@ import { DeleteIcon, AddIconSvg } from '../../../../../config/svg/CommonSvg';
 import { QuestionList } from './QuestionList';
 import { getRemainingCharacter } from '../../../../../config/utils';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import { Enums } from '../../../../../config/enums';
 
 interface RatingFormDetailRequest {
 	ratingFormDetailsId: number;
 	questionsName: string | null;
 	questionsType: number;
+	questionsTypeName: string;
 	performanceScaleId: number;
 	isQuestionsMandatory: boolean;
 	isCommentBoxAvailable: boolean;
 	isCommentBoxMandatory: boolean;
 	sequence: number;
 	isSectionQuestionNameError?: boolean;
-	sectionQuestionNameError?: string | null;
+	sectionQuestionNameErrorMessage?: string | null;
 	isSectionQuestionTypeError?: boolean;
-	sectionQuestionTypeError?: string | null;
+	sectionQuestionTypeErrorMessage?: string | null;
 }
 interface RatingFormSectionRequest {
 	ratingFormSectionId: number;
@@ -62,6 +64,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		isAssessmentFormEdited,
 		refObjectAssessmentForm,
 		handleBacAssessmentFormButtonClick,
+		questionTypeMasterData,
+		getManageScaleListDetails,
+		manageScaleList,
 	} = props;
 	const defaultAssessmentFormObject = {
 		ratingFormId: 0,
@@ -87,15 +92,16 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 						ratingFormDetailsId: 0,
 						questionsName: '',
 						questionsType: 0,
+						questionsTypeName: '',
 						performanceScaleId: 0,
 						isQuestionsMandatory: false,
 						isCommentBoxAvailable: false,
 						isCommentBoxMandatory: false,
 						sequence: 1,
 						isSectionQuestionNameError: false,
-						sectionQuestionNameError: '',
+						sectionQuestionNameErrorMessage: '',
 						isSectionQuestionTypeError: false,
-						sectionQuestionTypeError: '',
+						sectionQuestionTypeErrorMessage: '',
 					},
 				],
 			},
@@ -135,6 +141,27 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	});
 	// const [isAssessmentFormEdited, setIsAssessmentFormEdited] = useState(false);
 
+	useEffect(() => {
+		const requestParam = {
+			pageIndex: Enums.ONE,
+			pageSize: Enums.MAX_USER_SIZE,
+			sortingText: '',
+			order: 'asc',
+		};
+		getManageScaleListDetails(requestParam);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const getScaleListByType = (scaleName: any, scaleType: any) => {
+		try {
+			return manageScaleList && manageScaleList?.length
+				? manageScaleList.filter((item: any) => item?.questionTypeId === scaleType)
+				: [];
+		} catch (error) {
+			console.error(error);
+			return [];
+		}
+	};
 	const handleBackButtonOnClick = () => {
 		// console.log('handleBackButtonOnClick ===>', isPerformanceFormEdited);
 		if (isAssessmentFormEdited) {
@@ -185,26 +212,28 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			console.error(e);
 		}
 	};
-	const updateFormSection = (section: RatingFormSectionRequest, key: string, value: any) => {
+	const updateFormSection = (section: RatingFormSectionRequest, key: string, value: any, updateType: any) => {
 		try {
 			const { ratingFormSectionRequest } = assessmentFormDetails;
 			let copyRatingFormSectionRequest =
 				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
-			copyRatingFormSectionRequest = copyRatingFormSectionRequest.map((rec: RatingFormSectionRequest) => {
-				if (rec?.sequence === section?.sequence) {
-					if (key === 'name') {
-						rec.name = value;
-						rec.isSectionNameError = false;
-						rec.sectionNameErrorMessage = '';
+			if (updateType === 'section') {
+				copyRatingFormSectionRequest = copyRatingFormSectionRequest.map((rec: RatingFormSectionRequest) => {
+					if (rec?.sequence === section?.sequence) {
+						if (key === 'name') {
+							rec.name = value;
+							rec.isSectionNameError = false;
+							rec.sectionNameErrorMessage = '';
+						}
+						if (key === 'description') {
+							rec.description = value;
+							rec.isSectionDescriptionError = false;
+							rec.sectionDescriptionErrorMessage = '';
+						}
 					}
-					if (key === 'description') {
-						rec.description = value;
-						rec.isSectionDescriptionError = false;
-						rec.sectionDescriptionErrorMessage = '';
-					}
-				}
-				return rec;
-			});
+					return rec;
+				});
+			}
 			setAssessmentFormDetails({
 				...assessmentFormDetails,
 				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
@@ -215,14 +244,122 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	};
 	const handleFormSectionNameChange = (event: any, section: RatingFormSectionRequest) => {
 		const { value } = event?.target || {};
-		updateFormSection(section, 'name', value);
+		updateFormSection(section, 'name', value, 'section');
 	};
 	const handleFormSectionDescriptionChange = (event: any, section: RatingFormSectionRequest) => {
 		const { value } = event?.target || {};
-		updateFormSection(section, 'description', value);
+		updateFormSection(section, 'description', value, 'section');
 	};
-
-	console.log('assessmentFormDetails ===>', type, assessmentFormDetails);
+	// =================================================================
+	const updateQuestionDetails = (
+		section: RatingFormSectionRequest,
+		key: string,
+		value: any,
+		updateType: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		sectionIndex: number
+	) => {
+		try {
+			const { ratingFormSectionRequest } = assessmentFormDetails;
+			let copyRatingFormSectionRequest =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? ratingFormSectionRequest : [];
+			if (updateType === 'question') {
+				const sectionDetails = copyRatingFormSectionRequest[sectionIndex];
+				const { ratingFormDetailRequest } = sectionDetails || {};
+				const questionDetails =
+					ratingFormDetailRequest && ratingFormDetailRequest?.length ? ratingFormDetailRequest[questionIndex] : null;
+				if (questionDetails) {
+					if (key === 'questionsName') {
+						questionDetails.questionsName = value;
+					}
+					if (key === 'questionsType') {
+						questionDetails.questionsType = value;
+					}
+					if (key === 'questionsTypeName') {
+						questionDetails.questionsTypeName = value;
+					}
+					if (key === 'performanceScaleId') {
+						questionDetails.performanceScaleId = value;
+					}
+				}
+			}
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+			});
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleFormSectionQuestionNameChange = (
+		e: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		try {
+			const { value } = e?.target || {};
+			updateQuestionDetails(section, 'questionsName', value, 'question', question, questionIndex, sectionIndex);
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			setIsAssessmentFormEdited(true);
+			console.error(e);
+		}
+	};
+	const handleFormSectionQuestionScaleTypeChange = (
+		id = 0,
+		name: '',
+		scaleType: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		try {
+			updateQuestionDetails(section, 'questionsType', id, 'question', question, questionIndex, sectionIndex);
+			updateQuestionDetails(section, 'questionsTypeName', name, 'question', question, questionIndex, sectionIndex);
+			const selectedItem = getScaleListByType(name, id);
+			const firstItemDetails = selectedItem && selectedItem?.length > 0 ? selectedItem[0] : null;
+			updateQuestionDetails(
+				section,
+				'performanceScaleId',
+				firstItemDetails?.performanceScaleId || 0,
+				'question',
+				question,
+				questionIndex,
+				sectionIndex
+			);
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			setIsAssessmentFormEdited(true);
+			console.error(e);
+		}
+	};
+	const handleScaleNameChange = (
+		e: any,
+		item: any,
+		questionIndex: number,
+		sectionIndex: number,
+		question: RatingFormDetailRequest,
+		section: RatingFormSectionRequest
+	) => {
+		try {
+			updateQuestionDetails(
+				section,
+				'performanceScaleId',
+				item?.performanceScaleId || 0,
+				'question',
+				question,
+				questionIndex,
+				sectionIndex
+			);
+		} catch (e) {
+			setIsAssessmentFormEdited(true);
+			console.error(e);
+		}
+	};
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
@@ -294,10 +431,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 								return (
 									<Box className='assessment-section-list-row'>
 										<Box className={`assessment-form-collapse full-rectangular-card ${open ? 'expand-row' : ''}`}>
-											<Box className={`assessment-section-head`} onClick={(e: any) => handleSectionClick(e)}>
+											<Box className={`assessment-section-head`}>
 												<Box className='assessment-section-inner'>
 													<Tooltip arrow title={open ? t('collapseLabel') : t('expendLabel')} placement={'top'}>
-														<Box className={`rotating-arrow `}>
+														<Box className={`rotating-arrow`} onClick={(e: any) => handleSectionClick(e)}>
 															<RightArrowIcon />
 														</Box>
 													</Tooltip>
@@ -404,13 +541,36 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 											</Box>
 											<Collapse className='assessment-section-content' in={open} timeout='auto'>
 												<Box className='assessment-section-content-inner'>
-													<QuestionList {...props} />
+													{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length ? (
+														section?.ratingFormDetailRequest.map(
+															(question: RatingFormDetailRequest, questionIndex: number) => (
+																<>
+																	<QuestionList
+																		section={section}
+																		question={question}
+																		sequence={question.sequence}
+																		questionIndex={questionIndex}
+																		sectionIndex={indexVal}
+																		callingFrom={'AssessmentForm'}
+																		customScaleType={'Add'}
+																		questionTypeMasterData={questionTypeMasterData}
+																		handleFormSectionQuestionNameChange={handleFormSectionQuestionNameChange}
+																		handleFormSectionQuestionScaleTypeChange={handleFormSectionQuestionScaleTypeChange}
+																		getScaleListByType={getScaleListByType}
+																		handleScaleNameChange={handleScaleNameChange}
+																	/>
+																</>
+															)
+														)
+													) : (
+														<></>
+													)}
 													<Box className='section-actions'>
 														<OKRButton
 															className='btn-add-key'
 															icon={<AddIconSvg />}
 															text={t('addQuestion')}
-															id={'add-ques-btn'}
+															// id={'add-ques-btn'}
 														/>
 														<OKRButton className='btn-text' text={t('addSectionLevel')} id={'add-section-btn'} />
 													</Box>
@@ -430,7 +590,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					{/* assessment form action */}
 					<Box className='add-assessment-action'>
 						<Box className='dot-wrap'>
-							<OKRButton className={'btn-link btn-preview'} id={'btn-preview'} text={t('preview')} />
+							<OKRButton disabled={true} className={'btn-link btn-preview'} id={'btn-preview'} text={t('preview')} />
 						</Box>
 						<OKRButton disabled={loader} className={'btn-link'} id={'btn-save-draft'} text={t('saveAsDraft')} />
 						<OKRButton disabled={loader} className={'btn-primary'} id={'btn-publish'} text={t('submit')} />

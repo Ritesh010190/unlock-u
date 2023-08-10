@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon, RadioTypeIcon, StarTypeIcon, SliderIcon } from '../../../../../config/svg/CommonSvgIcon';
 import ClickAwayListener from '@material-ui/core/ClickAwayListener';
+import { getLabelDescNumber } from '../../../../../config/utils';
 
 export const ScaleNameDropdown: React.FC<any> = (props: any) => {
+	const { getScaleListByType, performanceScaleId, handleScaleNameChange, getSelectedScaleDetails } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 
@@ -22,7 +24,7 @@ export const ScaleNameDropdown: React.FC<any> = (props: any) => {
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={t('Disagree - Agree (1-5)')}
+				text={getSelectedScaleDetails(performanceScaleId) || ''}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
@@ -30,15 +32,18 @@ export const ScaleNameDropdown: React.FC<any> = (props: any) => {
 						<Box className='team-dropdown-inner'>
 							<Box className='dropdown-multi-list-sub-panel'>
 								<List component='div' disablePadding>
-									<ListItem component='div' className={'active'}>
-										<ListItemText>Disagree - Agree (1-5)</ListItemText>
-									</ListItem>
-									<ListItem component='div'>
-										<ListItemText>Yes/No (1-2)</ListItemText>
-									</ListItem>
-									<ListItem component='div'>
-										<ListItemText>Never - Always (1-5)</ListItemText>
-									</ListItem>
+									{getScaleListByType().map((item: any) => (
+										<ListItem
+											component='div'
+											onClick={(e: any) => {
+												handleScaleNameChange(e, item);
+												handleClickAway();
+											}}
+											className={item?.performanceScaleId === performanceScaleId ? 'active' : ''}
+										>
+											<ListItemText>{`${item?.scaleName || ''} ${getLabelDescNumber(item)}`}</ListItemText>
+										</ListItem>
+									))}
 								</List>
 							</Box>
 						</Box>
