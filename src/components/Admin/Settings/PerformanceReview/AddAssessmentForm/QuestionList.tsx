@@ -45,6 +45,10 @@ export const QuestionList: React.FC<any> = (props: any) => {
 		sectionIndex,
 		getScaleListByType,
 		handleScaleNameChange,
+		handleDeleteQuestion,
+		getItemStyle,
+		provided,
+		snapshot,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -92,7 +96,13 @@ export const QuestionList: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box className='assessment-question-row'>
+			<Box
+				ref={provided.innerRef}
+				{...provided.draggableProps}
+				{...provided.dragHandleProps}
+				className='assessment-question-row'
+				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
+			>
 				<Box className='question-info'>
 					<Box className='col-1'>
 						<TextField
@@ -150,7 +160,11 @@ export const QuestionList: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 						{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length > 1 ? (
-							<OKRButton icon={<DeleteIcon />} className='editIcon' />
+							<OKRButton
+								icon={<DeleteIcon />}
+								className='editIcon'
+								handleClick={(e: any) => handleDeleteQuestion(e, question, questionIndex, section, sectionIndex)}
+							/>
 						) : (
 							<></>
 						)}

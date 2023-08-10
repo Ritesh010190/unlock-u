@@ -16,6 +16,7 @@ import { QuestionList } from './QuestionList';
 import { getRemainingCharacter } from '../../../../../config/utils';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../config/enums';
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 
 interface RatingFormDetailRequest {
 	ratingFormDetailsId: number;
@@ -191,15 +192,135 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		// const updatedAssessmentFormDetails = { ...assessmentFormDetails };
 		setAssessmentFormDetails({ ...assessmentFormDetails, isEditEnable: true });
 	};
+	const handleDeleteSection = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
+		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+		const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+		let copyRatingFormSectionRequest =
+			ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+		copyRatingFormSectionRequest = copyRatingFormSectionRequest
+			.filter((itemX: RatingFormSectionRequest, indexVal: number) => indexVal !== sectionIndex)
+			?.map((item: RatingFormSectionRequest, indexVal: number) => {
+				item.sequence = indexVal + 1;
+				return item;
+			});
+		setAssessmentFormDetails({
+			...assessmentFormDetails,
+			ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+		});
+		setIsAssessmentFormEdited(true);
+	};
+	const handleAddNewQuestionSection = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
+		try {
+			const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+			let copyRatingFormSectionRequest =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length
+					? ratingFormSectionRequest.map((item: RatingFormSectionRequest, indexVal: number) => {
+							let copyRatingFormDetailRequest =
+								item && item?.ratingFormDetailRequest && item?.ratingFormDetailRequest?.length
+									? [...item?.ratingFormDetailRequest]
+									: [];
+							if (indexVal === sectionIndex) {
+								const lastIndex =
+									copyRatingFormDetailRequest && copyRatingFormDetailRequest?.length > 0
+										? copyRatingFormDetailRequest[copyRatingFormDetailRequest.length - 1]
+										: null;
+								copyRatingFormDetailRequest?.push({
+									ratingFormDetailsId: 0,
+									questionsName: '',
+									questionsType: 0,
+									questionsTypeName: '',
+									performanceScaleId: 0,
+									isQuestionsMandatory: false,
+									isCommentBoxAvailable: false,
+									isCommentBoxMandatory: false,
+									sequence: lastIndex && lastIndex?.sequence ? lastIndex?.sequence + 1 : 1,
+									isSectionQuestionNameError: false,
+									sectionQuestionNameErrorMessage: '',
+									isSectionQuestionTypeError: false,
+									sectionQuestionTypeErrorMessage: '',
+								});
+							}
+							return { ...item, ratingFormDetailRequest: [...copyRatingFormDetailRequest] };
+					  })
+					: null;
+			if (copyRatingFormSectionRequest && copyRatingFormSectionRequest?.length) {
+				setAssessmentFormDetails({
+					...assessmentFormDetails,
+					ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+				});
+			}
+			setIsAssessmentFormEdited(true);
+		} catch (error) {
+			// setIsAssessmentFormEdited(true);
+			console.error(error);
+		}
+	};
+	const handleAddNewSection = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
+		try {
+			const sectionObjectToInsert = {
+				ratingFormSectionId: 0,
+				name: '',
+				description: '',
+				sequence: 1,
+				isSectionEditable: true,
+				isDescriptionEditable: true,
+				isSectionNameError: false,
+				sectionNameErrorMessage: '',
+				isSectionDescriptionError: false,
+				sectionDescriptionErrorMessage: '',
+				ratingFormDetailRequest: [
+					{
+						ratingFormDetailsId: 0,
+						questionsName: '',
+						questionsType: 0,
+						questionsTypeName: '',
+						performanceScaleId: 0,
+						isQuestionsMandatory: false,
+						isCommentBoxAvailable: false,
+						isCommentBoxMandatory: false,
+						sequence: 1,
+						isSectionQuestionNameError: false,
+						sectionQuestionNameErrorMessage: '',
+						isSectionQuestionTypeError: false,
+						sectionQuestionTypeErrorMessage: '',
+					},
+				],
+			};
+			const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+			let copyRatingFormSectionRequest: any[] = [];
+			if (ratingFormSectionRequest && ratingFormSectionRequest?.length) {
+				copyRatingFormSectionRequest = [...ratingFormSectionRequest];
+				copyRatingFormSectionRequest.splice(sectionIndex + 1, 0, sectionObjectToInsert);
+				copyRatingFormSectionRequest = copyRatingFormSectionRequest?.map(
+					(item: RatingFormSectionRequest, indexVal: number) => {
+						item.sequence = indexVal + 1;
+						return item;
+					}
+				);
+			}
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+			});
+			setIsAssessmentFormEdited(true);
+		} catch (error) {
+			// setIsAssessmentFormEdited(true);
+			console.error(error);
+		}
+	};
 	const handleEditSectionName = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
 		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
 		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isSectionEditable = true;
 		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
+		setIsAssessmentFormEdited(true);
 	};
 	const handleEditSectionDescription = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
 		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
 		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isDescriptionEditable = true;
 		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
+		setIsAssessmentFormEdited(true);
 	};
 	const handleAssessmentFormNameChange = (event: any) => {
 		try {
@@ -238,17 +359,21 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				...assessmentFormDetails,
 				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
 			});
+			setIsAssessmentFormEdited(true);
 		} catch (error) {
+			// setIsAssessmentFormEdited(true);
 			console.error(error);
 		}
 	};
 	const handleFormSectionNameChange = (event: any, section: RatingFormSectionRequest) => {
 		const { value } = event?.target || {};
 		updateFormSection(section, 'name', value, 'section');
+		setOpen(true);
 	};
 	const handleFormSectionDescriptionChange = (event: any, section: RatingFormSectionRequest) => {
 		const { value } = event?.target || {};
 		updateFormSection(section, 'description', value, 'section');
+		setOpen(true);
 	};
 	// =================================================================
 	const updateQuestionDetails = (
@@ -292,6 +417,38 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleDeleteQuestion = (
+		e: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		try {
+			const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+			let copyRatingFormSectionRequest =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			copyRatingFormSectionRequest = copyRatingFormSectionRequest?.map((item: RatingFormSectionRequest) => {
+				item.ratingFormDetailRequest = item?.ratingFormDetailRequest
+					?.filter((itemX: RatingFormDetailRequest, indexVal: number) => indexVal !== questionIndex)
+					?.map((item: RatingFormDetailRequest, indexVal: number) => {
+						item.sequence = indexVal + 1;
+						return item;
+					});
+
+				return item;
+			});
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+			});
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			// setIsAssessmentFormEdited(true);
+			console.error(e);
+		}
+	};
 	const handleFormSectionQuestionNameChange = (
 		e: any,
 		question: RatingFormDetailRequest,
@@ -304,7 +461,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			updateQuestionDetails(section, 'questionsName', value, 'question', question, questionIndex, sectionIndex);
 			setIsAssessmentFormEdited(true);
 		} catch (e) {
-			setIsAssessmentFormEdited(true);
+			// setIsAssessmentFormEdited(true);
 			console.error(e);
 		}
 	};
@@ -333,7 +490,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			);
 			setIsAssessmentFormEdited(true);
 		} catch (e) {
-			setIsAssessmentFormEdited(true);
+			// setIsAssessmentFormEdited(true);
 			console.error(e);
 		}
 	};
@@ -356,10 +513,70 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				sectionIndex
 			);
 		} catch (e) {
-			setIsAssessmentFormEdited(true);
+			// setIsAssessmentFormEdited(true);
 			console.error(e);
 		}
 	};
+	// =========================================================== \\
+	// ======== Question Draggable Method Start here ============= \\
+	// =========================================================== \\
+	const getItemStyle = (isDragging: any, draggableStyle: any) => ({
+		// styles we need to apply on draggable
+		...draggableStyle,
+		...(isDragging && {
+			background: 'rgb(235,235,235)',
+		}),
+	});
+	const reorder = (list: any, startIndex: number, endIndex: number) => {
+		try {
+			const result = Array.from(list);
+			const [removed] = result.splice(startIndex, 1);
+			result.splice(endIndex, 0, removed);
+			return result;
+		} catch (e) {
+			console.error(e);
+			return [];
+		}
+	};
+	const onDragEnd = (result: any, questionList: any, sectionIndex: number) => {
+		try {
+			if (!result.destination) {
+				return;
+			} else if (result.source?.index === result.destination?.index) {
+				return;
+			}
+
+			const items = reorder(questionList, result.source.index, result.destination.index);
+			const data = items.map((ele: any, indexVal: number) => {
+				ele.sequence = indexVal + 1;
+				return ele;
+			});
+
+			const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+			let copyRatingFormSectionRequest =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			copyRatingFormSectionRequest = copyRatingFormSectionRequest?.map(
+				(item: RatingFormSectionRequest, indexVal: number) => {
+					if (indexVal === sectionIndex) {
+						item.ratingFormDetailRequest = data && data?.length ? data : item.ratingFormDetailRequest;
+					}
+
+					return item;
+				}
+			);
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+			});
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			console.error(e);
+		}
+	};
+	// =========================================================== \\
+	// ======== Question Draggable Method End here =============== \\
+	// =========================================================== \\
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
@@ -441,7 +658,17 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 													<Box className='assessment-section-head-inner'>
 														<Box className='assessment-section-title'>
 															<Typography variant='subtitle2' className='section-count input-label-pad'>
-																{`Section ${indexVal} of ${assessmentFormDetails?.ratingFormSectionRequest?.length}`}
+																{`Section ${section.sequence} of ${assessmentFormDetails?.ratingFormSectionRequest?.length}`}
+																{assessmentFormDetails?.ratingFormSectionRequest?.length > 1 ? (
+																	<OKRButton
+																		icon={<DeleteIcon />}
+																		className={'editIcon'}
+																		title={t('delete')}
+																		handleClick={(e: any) => handleDeleteSection(e, section, indexVal)}
+																	/>
+																) : (
+																	<></>
+																)}
 															</Typography>
 															{!section?.isSectionEditable ? (
 																<Box className='section-title-wrap'>
@@ -451,7 +678,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																	>
 																		<Typography>{section?.name || ''}</Typography>
 																	</Box>
-																	<OKRButton icon={<DeleteIcon />} className={'editIcon'} title={t('delete')} />
+																	{/* <OKRButton icon={<DeleteIcon />} className={'editIcon'} title={t('delete')} /> */}
 																</Box>
 															) : (
 																<></>
@@ -542,26 +769,61 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 											<Collapse className='assessment-section-content' in={open} timeout='auto'>
 												<Box className='assessment-section-content-inner'>
 													{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length ? (
-														section?.ratingFormDetailRequest.map(
-															(question: RatingFormDetailRequest, questionIndex: number) => (
-																<>
-																	<QuestionList
-																		section={section}
-																		question={question}
-																		sequence={question.sequence}
-																		questionIndex={questionIndex}
-																		sectionIndex={indexVal}
-																		callingFrom={'AssessmentForm'}
-																		customScaleType={'Add'}
-																		questionTypeMasterData={questionTypeMasterData}
-																		handleFormSectionQuestionNameChange={handleFormSectionQuestionNameChange}
-																		handleFormSectionQuestionScaleTypeChange={handleFormSectionQuestionScaleTypeChange}
-																		getScaleListByType={getScaleListByType}
-																		handleScaleNameChange={handleScaleNameChange}
-																	/>
-																</>
-															)
-														)
+														<Fragment>
+															<DragDropContext
+																onDragEnd={(result: any) =>
+																	onDragEnd(result, section?.ratingFormDetailRequest, indexVal)
+																}
+															>
+																<Droppable droppableId='list'>
+																	{(provided: any) => (
+																		<div ref={provided.innerRef} className='pad-container' {...provided.droppableProps}>
+																			{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length ? (
+																				section?.ratingFormDetailRequest.map(
+																					(question: RatingFormDetailRequest, questionIndex: number) => (
+																						<Draggable
+																							key={`draggable_${question.sequence}_index_${questionIndex}_section_${indexVal}`}
+																							draggableId={`draggable_${question.sequence}_questionIndex_${questionIndex}`}
+																							index={questionIndex}
+																							isDragDisabled={false}
+																						>
+																							{(provided: any, snapshot: any) => (
+																								<Fragment>
+																									<QuestionList
+																										provided={provided}
+																										snapshot={snapshot}
+																										getItemStyle={getItemStyle}
+																										section={section}
+																										question={question}
+																										sequence={question.sequence}
+																										questionIndex={questionIndex}
+																										sectionIndex={indexVal}
+																										callingFrom={'AssessmentForm'}
+																										customScaleType={'Add'}
+																										questionTypeMasterData={questionTypeMasterData}
+																										handleFormSectionQuestionNameChange={
+																											handleFormSectionQuestionNameChange
+																										}
+																										handleFormSectionQuestionScaleTypeChange={
+																											handleFormSectionQuestionScaleTypeChange
+																										}
+																										getScaleListByType={getScaleListByType}
+																										handleScaleNameChange={handleScaleNameChange}
+																										handleDeleteQuestion={handleDeleteQuestion}
+																									/>
+																								</Fragment>
+																							)}
+																						</Draggable>
+																					)
+																				)
+																			) : (
+																				<></>
+																			)}
+																		</div>
+																	)}
+																</Droppable>
+															</DragDropContext>
+														</Fragment>
 													) : (
 														<></>
 													)}
@@ -570,9 +832,14 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 															className='btn-add-key'
 															icon={<AddIconSvg />}
 															text={t('addQuestion')}
-															// id={'add-ques-btn'}
+															handleClick={(e: any) => handleAddNewQuestionSection(e, section, indexVal)}
 														/>
-														<OKRButton className='btn-text' text={t('addSectionLevel')} id={'add-section-btn'} />
+														<OKRButton
+															className='btn-text'
+															text={t('addSectionLevel')}
+															id={'add-section-btn'}
+															handleClick={(e: any) => handleAddNewSection(e, section, indexVal)}
+														/>
 													</Box>
 												</Box>
 											</Collapse>

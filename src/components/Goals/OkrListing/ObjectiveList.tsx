@@ -1394,19 +1394,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												handleCfrOpen={handleCfrOpen}
 											/>
 										)}
-										
-											<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
-												<Conversation
-													selectTab={'conversation'}
-													handleCfrOpen={handleCfrOpen}
-													modalCfrData={modalCfrData}
-													type={1}
-													okr={okr}
-													currentUser={currentUser}
-													{...props}
-												/>
-											</Box>
-										
+
+										<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+											<Conversation
+												selectTab={'conversation'}
+												handleCfrOpen={handleCfrOpen}
+												modalCfrData={modalCfrData}
+												type={1}
+												okr={okr}
+												currentUser={currentUser}
+												{...props}
+											/>
+										</Box>
+
 										<Box className='okr-field-actions' onClick={handleUserClickOnCard}>
 											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 												<></>
@@ -1442,9 +1442,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														contributorDetails={
 															okr.contributors && okr.contributors.length
-																? okr.contributors.filter(
-																		(items: any) => !items.isSource
-																  )
+																? okr.contributors.filter((items: any) => !items.isSource)
 																: // .slice(1, okr.contributors.length)
 																  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 																  []
@@ -1750,7 +1748,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	showTooltip={isValidOkrKr(kr, 'kr')}
 																/>
 															)}
-														{((currentUser || props.isTeamView) && !isPastCycle) && (
+														{(currentUser || props.isTeamView) && !isPastCycle && (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
@@ -1791,18 +1789,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
-														
-															<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
-																<Conversation
-																	selectTab={'conversation'}
-																	handleCfrOpen={handleCfrOpen}
-																	modalCfrData={modalCfrData}
-																	kr={kr}
-																	type={2}
-																	{...props}
-																/>
-															</Box>
-														
+
+														<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+															<Conversation
+																selectTab={'conversation'}
+																handleCfrOpen={handleCfrOpen}
+																modalCfrData={modalCfrData}
+																kr={kr}
+																type={2}
+																{...props}
+															/>
+														</Box>
+
 														<Box className='okr-field-actions'>
 															<OkrPopperMenu
 																okr={okr}
