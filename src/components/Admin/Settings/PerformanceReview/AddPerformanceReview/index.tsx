@@ -38,6 +38,7 @@ import { Enums } from '../../../../../config/enums';
 import AlertDialog from '../../../../Common/Dialog';
 import { CancelIcon } from '../../../../../config/svg/Action';
 import { AssessmentFormRoleSettings } from './AssessmentFormRoleSettings';
+import { AssessmentSettingVisibility } from './AssessmentSettingVisibility';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -1159,6 +1160,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
+						<Box className={`perform-card perform-input-stream assessment-visibility`}>
+							<Box className='perform-card-head'>
+								<Box>
+									<Typography>{t('assessmentVisibility')}</Typography>
+								</Box>
+							</Box>
+							<AssessmentSettingVisibility {...props} />
+						</Box>
 						<Box className='perform-card perform-input-stream'>
 							<Box className='perform-card-head'>
 								<Box>
@@ -1257,7 +1266,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								) : (
 									<Box>
 										<OKRButton
-											icon={<DraftIcon />}
+											// icon={<DraftIcon />}
 											disabled={loader ? true : false}
 											handleClick={savePerformanceAsDraft}
 											className={'btn-link'}

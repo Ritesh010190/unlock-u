@@ -1221,7 +1221,7 @@
 	"doneLevel": "Done",
 	"addFormInfo": "Because the performance cycle is still running, the template will not be added in the current cycle.",
 	"quesType": "Questions Type",
-	"saveDraft": "Save Draft",
+	"saveDraft": "Save as Draft",
 	"performLabel": "Perform",
 	"excludeCurrentCycle": "Exclude from current performance cycle",
 	"noAssessmentTemp": "No Assessment Template Found!",
@@ -1670,5 +1670,16 @@
 	"isCommentMandatory":"Is comment mandatory?",
 	"weightageValidation":"Weightage of all sections should be 100%",
 	"sectionWeightage":"Section Weightage",
-	"selectForm":"Select form"
+	"selectForm":"Select form",
+	"assessmentVisibility":"Assessment Score Visibility",
+	"selfRatingScore":"Self Rating Score",
+	"managerRatingScore":"Manager Rating Score",
+	"threeSixty":"360&#176;",
+	"finalRatingScore":"Final Rating Score",
+	"afterSelfRating":"After Self rating",
+	"hide":"Hide",
+	"afterManagerRating":"After manager rating",
+	"afterFinalManagerRating":"After final rating by manager",
+	"afterFinalScorePublishes":"After final score publishes",
+	"afterTSixty":"After 360&#176; rating"
 }
