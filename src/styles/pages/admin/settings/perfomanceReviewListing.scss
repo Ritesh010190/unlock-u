@@ -250,7 +250,7 @@
 		}
 		.manage-scale-list-content {
 			padding: 20px 0;
-			cursor: pointer;
+			//cursor: pointer;
 			@include transition(0.3s);
 			border-bottom: 1.4px solid $color-border-tile;
 			ul {
