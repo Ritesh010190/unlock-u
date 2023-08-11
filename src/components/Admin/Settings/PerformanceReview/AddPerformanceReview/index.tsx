@@ -39,6 +39,7 @@ import AlertDialog from '../../../../Common/Dialog';
 import { CancelIcon } from '../../../../../config/svg/Action';
 import { AssessmentFormRoleSettings } from './AssessmentFormRoleSettings';
 import { AssessmentSettingVisibility } from './AssessmentSettingVisibility';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -1017,7 +1018,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								<Typography>{t('performanceInputsStream')}</Typography>
 							</Box>
 							{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
-							<Box className='perform-score-switch'>
+							{/* <Box className='perform-score-switch'>
 								<FormControlLabel
 									control={
 										<Switch
@@ -1028,7 +1029,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									}
 									label={t('generatePerformScores')}
 								/>
-							</Box>
+							</Box> */}
 							<Box className='perform-score-radio'>
 								<FormControl>
 									<FormLabel id='perform-score-radio-label'>{t('performScoreRadioLabel')}</FormLabel>
@@ -1037,13 +1038,22 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 										<FormControlLabel value='10' control={<Radio />} label='10' />
 										<FormControlLabel value='15' control={<Radio />} label='15' />
 										<FormControlLabel value='20' control={<Radio />} label='20' />
-										<FormControlLabel
-											className='other-score'
-											value='Other'
-											control={<Radio />}
-											label={<TextField placeholder={t('other')} />}
-										/>
 									</RadioGroup>
+									<Box className='other-score'>
+										<TextField
+											id='other'
+											//value={''}
+											fullWidth
+											placeholder={t('other')}
+											//error={''}
+											helperText={
+												<>
+													<ErrorIcon />
+													{t('otherValidation')}
+												</>
+											}
+										/>
+									</Box>
 								</FormControl>
 							</Box>
 							<PerformanceInputStream

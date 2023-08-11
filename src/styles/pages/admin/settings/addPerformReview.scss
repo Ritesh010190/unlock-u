@@ -130,25 +130,17 @@
 				&.Mui-disabled {
 					opacity: 1 !important;
 				}
-				&.other-score {
-					.MuiFormControlLabel-label {
-						padding: 0;
-						border: none;
-						.MuiFormControl-root {
-							.MuiInputBase-root {
-								max-width: 73px;
-								padding: 6px 10px;
-							}
-						}
+			}
+			.other-score {
+				.MuiFormControl-root {
+					.MuiInputBase-root {
+						max-width: 73px;
+						padding: 6px 10px;
 					}
-					.MuiButtonBase-root {
-						&.Mui-checked {
-							& + .MuiFormControlLabel-label {
-								background: $color-white;
-								color: $color-primary2;
-							}
-						}
-					}
+				}
+				.MuiFormHelperText-root {
+					top: 0px !important;
+					min-width: 274px;
 				}
 			}
 		}
@@ -685,6 +677,12 @@
 				background: rgba($color-hover, 0.5);
 				.action-btn-wrap {
 					opacity: 1;
+				}
+			}
+			.drawer-date-field {
+				width: 100%;
+				input.form-control {
+					width: 100%;
 				}
 			}
 		}

@@ -698,6 +698,26 @@
 	.team-dropdown {
 		padding-top: 30px;
 	}
+	&.visibility-type-dropdown {
+		width: 100%;
+		min-width: 100%;
+		max-width: 100%;
+		.dropdown-button {
+			width: 100%;
+			min-width: 100%;
+			max-width: 100%;
+			padding: 10px 1em;
+			line-height: $line-height4;
+		}
+		.team-dropdown {
+			padding-top: 38px;
+			.MuiList-root {
+				.MuiListItem-root {
+					padding: 10px 14px;
+				}
+			}
+		}
+	}
 }
 .custom-scale-form {
 	.custom-scale-top {
@@ -1122,6 +1142,7 @@
 	.react-select__indicators {
 		display: none;
 	}
+
 	.react-select__control {
 		.react-select__value-container {
 			// background: url(../../../../images/search-sprite.svg) no-repeat 0 0;
@@ -1135,11 +1156,17 @@
 				width: 99%;
 				@include border-radius(0px!important);
 				background: none !important;
+				margin: 0px !important;
 				.react-select__multi-value__label {
 					width: 100%;
 					.search-user-result {
 						padding-left: 0px;
 					}
+				}
+				& + .react-select__input-container {
+					padding-left: 0px !important;
+					position: absolute;
+					opacity: 0;
 				}
 			}
 			.react-select__multi-value__remove {
@@ -1155,11 +1182,11 @@
 				}
 			}
 			.react-select__placeholder {
-				//margin-left: 10px !important;
+				margin-left: 12px !important;
 			}
 			.react-select__input-container {
-				// background: none !important;
-				// padding-left: 0 !important;
+				margin-left: -11px;
+				padding-left: 22px !important;
 			}
 		}
 	}
@@ -1216,5 +1243,22 @@
 			@include flex;
 			@include justify-content(flex-end);
 		}
+	}
+}
+/**assessment visibility css start here**/
+.assessment-visibility {
+	.assessment-form-role-settings {
+		.assessment-form-role-listing {
+			.assessment-form-role-item {
+				ul {
+					@include align-items(center);
+				}
+			}
+		}
+	}
+}
+.required-field {
+	sup {
+		margin-left: 2px;
 	}
 }
