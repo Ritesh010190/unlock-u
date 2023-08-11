@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SOObjectiveList } from './SOObjectiveList';
 import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 import { getCycleDefaultSelection, getUserDetails } from '../../../config/utils';
+import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 
 export const LinkSO: React.FC<any> = (props: any) => {
 	const {
@@ -30,6 +31,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 	const [currentCycleSelection, setCurrentCycleSelection] = useState<any[]>([]);
 	const [myGoalList, setMyGoalList] = useState<any>(null);
 	const [myGoalKRList, setMyGoalKRList] = useState<any>(null);
+	const [checkItemUnlinked, setCheckItemUnlinked] = useState(false);
 
 	useEffect(() => {
 		if (cycleDetail && cycleDetail.cycleDetails && cycleDetail.cycleDetails.length) {
@@ -147,7 +149,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 										return krObj;
 								  })
 								: [];
-
+						data.onlyKrLinked = false;
 						data.isSelected = checked || false;
 						data.isLinkTab = true;
 					}
@@ -170,7 +172,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 										return krObj;
 								  })
 								: [];
-
+						data.onlyKrLinked = true;
 						data.isSelected = false; // checked ? validateAllKRCheck(data) : false;
 					}
 
@@ -181,6 +183,28 @@ export const LinkSO: React.FC<any> = (props: any) => {
 					objectiveListPeopleTab && objectiveListPeopleTab.length
 						? [...objectiveListPeopleTab]
 						: objectiveListPeopleTab;
+			}
+			const isOkrUnlinked =
+				updatedMainList && updatedMainList?.length
+					? updatedMainList?.filter((item: any) => !item?.onlyKrLinked)?.some((item: any) => item.isSelected === false)
+					: false;
+			if (isOkrUnlinked) {
+				setCheckItemUnlinked(isOkrUnlinked);
+			} else {
+				let isUnlinked = false;
+				const onlyKrLinkedList =
+					updatedMainList && updatedMainList?.length ? updatedMainList?.filter((item: any) => item?.onlyKrLinked) : [];
+
+				onlyKrLinkedList.forEach((item: any) => {
+					const isKrUnlinked =
+						item?.linkedKrResponses && item?.linkedKrResponses.length
+							? item?.linkedKrResponses.some((krItem: any) => krItem.isSelected === false)
+							: false;
+					if (isKrUnlinked) {
+						isUnlinked = isKrUnlinked;
+					}
+				});
+				setCheckItemUnlinked(isUnlinked);
 			}
 
 			if (okrType === 'my') {
@@ -203,6 +227,13 @@ export const LinkSO: React.FC<any> = (props: any) => {
 
 	return (
 		<Fragment>
+			{/* {checkItemUnlinked ? (
+				<>
+					<InformationMessage messageText={t('soUnlinkedMessage')} icon={true} />
+				</>
+			) : (
+				<></>
+			)} */}
 			<SOObjectiveList
 				cycleId={cycleId}
 				cycleDetail={cycleDetail}
@@ -226,6 +257,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 				myGoalKRList={myGoalKRList}
 				setMyGoalKRList={setMyGoalKRList}
 				soPermissionDetails={soPermissionDetails}
+				isAnyItemUnlinked={checkItemUnlinked}
 			/>
 			{/* <NoRecord noRecordMessage={t('linkSoHead')} subHead={t('linkSoSubHead')} /> */}
 		</Fragment>
