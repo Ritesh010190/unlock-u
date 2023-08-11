@@ -35,6 +35,7 @@ import { SearchField } from '../../Common/SearchField';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import NouserImg from '../../../images/search-placeholder.svg';
 import '../../Goals/OkrListing/style-old.scss';
+import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 
 export const SOObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -60,6 +61,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 		myGoalKRList,
 		setMyGoalKRList,
 		soPermissionDetails,
+		isAnyItemUnlinked = false,
 	} = props;
 	const { t } = useTranslation();
 	const selectedKRCount = getLinkedKeyResultCount(myGoalList);
@@ -140,6 +142,13 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 	return (
 		<Box className='so-objective-list'>
 			<Box className='drawer-form-fields'>
+				{/* {isLinkingTab && isAnyItemUnlinked ? (
+					<>
+						<InformationMessage messageText={t('soUnlinkedMessage')} icon={true} />
+					</>
+				) : (
+					<></>
+				)} */}
 				{!isLinkingTab ? (
 					<Box className='drawer-input-field src-okr-head-wrap'>
 						<Box className='src-okr-head'>
