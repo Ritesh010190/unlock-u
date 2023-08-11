@@ -445,3 +445,45 @@
 		}
 	}
 }
+
+.so-create-drawer {
+	.drawer-area {
+		.drawer-content {
+			.drawer-inner-content {
+				.drawer-tabs-panel {
+					padding-top: 0px !important;
+					.so-attributes,
+					.search-so-tab,
+					.so-objective-list {
+						padding-top: 1.875em;
+					}
+					/**information message css start here**/
+					.information-message {
+						position: sticky;
+						position: -webkit-sticky;
+						z-index: 99;
+						width: 100%;
+						left: 0;
+						top: 0;
+						padding: 3px 3.75em;
+						background: $color-bg-info;
+						@include animation(slideUp 0.8s);
+						.MuiTypography-h6 {
+							@include inline-flex;
+							@include align-items(center);
+							color: $color-text-info;
+							text-transform: initial;
+							line-height: 14px;
+							svg {
+								margin-right: 0.25em;
+								path {
+									fill: $color-text-info;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

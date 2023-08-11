@@ -227,13 +227,13 @@ export const LinkSO: React.FC<any> = (props: any) => {
 
 	return (
 		<Fragment>
-			{/* {checkItemUnlinked ? (
+			{checkItemUnlinked ? (
 				<>
 					<InformationMessage messageText={t('soUnlinkedMessage')} icon={true} />
 				</>
 			) : (
 				<></>
-			)} */}
+			)}
 			<SOObjectiveList
 				cycleId={cycleId}
 				cycleDetail={cycleDetail}

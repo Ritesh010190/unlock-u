@@ -142,13 +142,13 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 	return (
 		<Box className='so-objective-list'>
 			<Box className='drawer-form-fields'>
-				{isLinkingTab && isAnyItemUnlinked ? (
+				{/* {isLinkingTab && isAnyItemUnlinked ? (
 					<>
 						<InformationMessage messageText={t('soUnlinkedMessage')} icon={true} />
 					</>
 				) : (
 					<></>
-				)}
+				)} */}
 				{!isLinkingTab ? (
 					<Box className='drawer-input-field src-okr-head-wrap'>
 						<Box className='src-okr-head'>
