@@ -12,13 +12,13 @@ import AlertDialog from '../../../../Common/Dialog';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { DeleteIcon, AddIconSvg } from '../../../../../config/svg/CommonSvg';
-import { QuestionList } from './QuestionList';
 import { getRemainingCharacter } from '../../../../../config/utils';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../config/enums';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { QuestionListWrapper } from './QuestionListWrapper';
 
-interface RatingFormDetailRequest {
+export interface RatingFormDetailRequest {
 	ratingFormDetailsId: number;
 	questionsName: string | null;
 	questionsType: number;
@@ -33,7 +33,7 @@ interface RatingFormDetailRequest {
 	isSectionQuestionTypeError?: boolean;
 	sectionQuestionTypeErrorMessage?: string | null;
 }
-interface RatingFormSectionRequest {
+export interface RatingFormSectionRequest {
 	ratingFormSectionId: number;
 	name: string | null;
 	description: string | null;
@@ -44,9 +44,10 @@ interface RatingFormSectionRequest {
 	sectionNameErrorMessage?: string | null;
 	isSectionDescriptionError?: boolean;
 	sectionDescriptionErrorMessage?: string | null;
+	isExpand: boolean;
 	ratingFormDetailRequest: RatingFormDetailRequest[];
 }
-interface AssessmentFormDetails {
+export interface AssessmentFormDetails {
 	ratingFormId: number;
 	isPublish: boolean;
 	formName: string | null;
@@ -88,6 +89,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				sectionNameErrorMessage: '',
 				isSectionDescriptionError: false,
 				sectionDescriptionErrorMessage: '',
+				isExpand: false,
 				ratingFormDetailRequest: [
 					{
 						ratingFormDetailsId: 0,
@@ -182,10 +184,14 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '' });
 		}
 	};
-	const handleSectionClick = (e: any) => {
+	const handleSectionClick = (e: any, sectionIndex: number) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setOpen(!open);
+		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isExpand =
+			!updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isExpand;
+		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
+		// setOpen(!open);
 	};
 
 	const handleEditFormName = (event: any) => {
@@ -269,6 +275,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				sectionNameErrorMessage: '',
 				isSectionDescriptionError: false,
 				sectionDescriptionErrorMessage: '',
+				isExpand: true,
 				ratingFormDetailRequest: [
 					{
 						ratingFormDetailsId: 0,
@@ -351,6 +358,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 							rec.isSectionDescriptionError = false;
 							rec.sectionDescriptionErrorMessage = '';
 						}
+						rec.isExpand = true;
 					}
 					return rec;
 				});
@@ -368,12 +376,12 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const handleFormSectionNameChange = (event: any, section: RatingFormSectionRequest) => {
 		const { value } = event?.target || {};
 		updateFormSection(section, 'name', value, 'section');
-		setOpen(true);
+		// setOpen(true);
 	};
 	const handleFormSectionDescriptionChange = (event: any, section: RatingFormSectionRequest) => {
 		const { value } = event?.target || {};
 		updateFormSection(section, 'description', value, 'section');
-		setOpen(true);
+		// setOpen(true);
 	};
 	// =================================================================
 	const updateQuestionDetails = (
@@ -577,6 +585,32 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	// =========================================================== \\
 	// ======== Question Draggable Method End here =============== \\
 	// =========================================================== \\
+	const onDragEndSection = (result: any, sectionList: RatingFormSectionRequest[]) => {
+		try {
+			if (!result.destination) {
+				return;
+			} else if (result.source?.index === result.destination?.index) {
+				return;
+			}
+
+			const items = reorder(sectionList, result.source.index, result.destination.index);
+			const data = items.map((ele: any, indexVal: number) => {
+				ele.sequence = indexVal + 1;
+				return ele;
+			});
+
+			const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+			let copyRatingFormSectionRequest = data && data?.length ? data : ratingFormSectionRequest;
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+			});
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			console.error(e);
+		}
+	};
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
@@ -643,211 +677,240 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					{assessmentFormDetails &&
 					assessmentFormDetails?.ratingFormSectionRequest &&
 					assessmentFormDetails?.ratingFormSectionRequest?.length ? (
-						assessmentFormDetails?.ratingFormSectionRequest.map(
-							(section: RatingFormSectionRequest, indexVal: number) => {
-								return (
-									<Box className='assessment-section-list-row'>
-										<Box className={`assessment-form-collapse full-rectangular-card ${open ? 'expand-row' : ''}`}>
-											<Box className={`assessment-section-head`}>
-												<Box className='assessment-section-inner'>
-													<Tooltip arrow title={open ? t('collapseLabel') : t('expendLabel')} placement={'top'}>
-														<Box className={`rotating-arrow`} onClick={(e: any) => handleSectionClick(e)}>
-															<RightArrowIcon />
-														</Box>
-													</Tooltip>
-													<Box className='assessment-section-head-inner'>
-														<Box className='assessment-section-title'>
-															<Typography variant='subtitle2' className='section-count input-label-pad'>
-																{`Section ${section.sequence} of ${assessmentFormDetails?.ratingFormSectionRequest?.length}`}
-																{assessmentFormDetails?.ratingFormSectionRequest?.length > 1 ? (
-																	<OKRButton
-																		icon={<DeleteIcon />}
-																		className={'editIcon'}
-																		title={t('delete')}
-																		handleClick={(e: any) => handleDeleteSection(e, section, indexVal)}
-																	/>
-																) : (
-																	<></>
-																)}
-															</Typography>
-															{!section?.isSectionEditable ? (
-																<Box className='section-title-wrap'>
-																	<Box
-																		className='title-read-mode'
-																		onClick={(e: any) => handleEditSectionName(e, section, indexVal)}
-																	>
-																		<Typography>{section?.name || ''}</Typography>
-																	</Box>
-																	{/* <OKRButton icon={<DeleteIcon />} className={'editIcon'} title={t('delete')} /> */}
-																</Box>
-															) : (
-																<></>
-															)}
-
-															{section?.isSectionEditable ? (
-																<Box className='title-edit-mode'>
-																	<TextField
-																		id='section-title'
-																		className='helperText-bottom'
-																		maxRows={3}
-																		multiline
-																		placeholder={t('Section Name - E.g. Growth and development/Company Value')}
-																		value={section?.name || ''}
-																		name={t('growthDevelopment')}
-																		error={section?.isSectionNameError || false}
-																		helperText={
-																			section?.isSectionNameError && section?.sectionNameErrorMessage ? (
-																				<>
-																					<ErrorIcon /> {section?.sectionNameErrorMessage || ''}
-																				</>
-																			) : null
-																		}
-																		onChange={(e: any) => handleFormSectionNameChange(e, section)}
-																		inputProps={{ maxLength: 50 }}
-																		InputLabelProps={{
-																			shrink: true,
-																		}}
-																		InputProps={{ 'aria-label': t('growthDevelopment'), disableUnderline: true }}
-																	/>
-																	<Typography variant='h6' className='input-label-pad'>
-																		{t('charactersRemaining')}: {getRemainingCharacter(section?.name || '', 50)}
-																	</Typography>
-																</Box>
-															) : (
-																<></>
-															)}
-														</Box>
-														<Box className='assessment-section-des'>
-															{!section?.isDescriptionEditable ? (
-																<Box
-																	className='title-read-mode'
-																	onClick={(e: any) => handleEditSectionDescription(e, section, indexVal)}
-																>
-																	<Typography variant='h5'>{section?.description || ''}</Typography>
-																</Box>
-															) : (
-																<></>
-															)}
-															{section?.isDescriptionEditable ? (
-																<Box className='title-edit-mode'>
-																	<TextField
-																		id='section-des'
-																		className='helperText-bottom'
-																		maxRows={3}
-																		multiline
-																		placeholder={t(
-																			`Description - E.g. Reflection on users' growth and development/company values since their last assessment`
-																		)}
-																		value={section?.description || ''}
-																		// name={t('sectionDes')}
-																		error={section?.isSectionDescriptionError || false}
-																		helperText={
-																			section?.isSectionDescriptionError && section?.sectionDescriptionErrorMessage ? (
-																				<>
-																					<ErrorIcon /> {section?.sectionDescriptionErrorMessage || ''}
-																				</>
-																			) : null
-																		}
-																		onChange={(e: any) => handleFormSectionDescriptionChange(e, section)}
-																		inputProps={{ maxLength: 50 }}
-																		InputLabelProps={{
-																			shrink: true,
-																		}}
-																		InputProps={{ 'aria-label': t('sectionDes'), disableUnderline: true }}
-																	/>
-																	<Typography variant='h6' className='input-label-pad'>
-																		{t('charactersRemaining')}: {getRemainingCharacter(section?.description || '', 50)}
-																	</Typography>
-																</Box>
-															) : (
-																<></>
-															)}
-														</Box>
-													</Box>
-												</Box>
-											</Box>
-											<Collapse className='assessment-section-content' in={open} timeout='auto'>
-												<Box className='assessment-section-content-inner'>
-													{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length ? (
-														<Fragment>
-															<DragDropContext
-																onDragEnd={(result: any) =>
-																	onDragEnd(result, section?.ratingFormDetailRequest, indexVal)
-																}
+						<Fragment>
+							<DragDropContext
+								onDragEnd={(result: any) => onDragEndSection(result, assessmentFormDetails?.ratingFormSectionRequest)}
+							>
+								<Droppable droppableId='list'>
+									{(provided: any) => (
+										<div ref={provided.innerRef} className='pad-container' {...provided.droppableProps}>
+											{assessmentFormDetails &&
+											assessmentFormDetails?.ratingFormSectionRequest &&
+											assessmentFormDetails?.ratingFormSectionRequest?.length ? (
+												assessmentFormDetails?.ratingFormSectionRequest.map(
+													(section: RatingFormSectionRequest, indexVal: number) => {
+														return (
+															<Draggable
+																key={`draggable_${section.sequence}_index_${indexVal}_section_`}
+																draggableId={`draggable_${section.sequence}_questionIndex_`}
+																index={indexVal}
+																isDragDisabled={false}
 															>
-																<Droppable droppableId='list'>
-																	{(provided: any) => (
-																		<div ref={provided.innerRef} className='pad-container' {...provided.droppableProps}>
-																			{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length ? (
-																				section?.ratingFormDetailRequest.map(
-																					(question: RatingFormDetailRequest, questionIndex: number) => (
-																						<Draggable
-																							key={`draggable_${question.sequence}_index_${questionIndex}_section_${indexVal}`}
-																							draggableId={`draggable_${question.sequence}_questionIndex_${questionIndex}`}
-																							index={questionIndex}
-																							isDragDisabled={false}
+																{(provided: any, snapshot: any) => (
+																	<Fragment>
+																		<Box
+																			ref={provided.innerRef}
+																			{...provided.draggableProps}
+																			{...provided.dragHandleProps}
+																			style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
+																			className='assessment-section-list-row'
+																		>
+																			<Box
+																				className={`assessment-form-collapse full-rectangular-card ${
+																					section.isExpand ? 'expand-row' : ''
+																				}`}
+																			>
+																				<Box className={`assessment-section-head`}>
+																					<Box className='assessment-section-inner'>
+																						<Tooltip
+																							arrow
+																							title={section.isExpand ? t('collapseLabel') : t('expendLabel')}
+																							placement={'top'}
 																						>
-																							{(provided: any, snapshot: any) => (
-																								<Fragment>
-																									<QuestionList
-																										provided={provided}
-																										snapshot={snapshot}
-																										getItemStyle={getItemStyle}
-																										section={section}
-																										question={question}
-																										sequence={question.sequence}
-																										questionIndex={questionIndex}
-																										sectionIndex={indexVal}
-																										callingFrom={'AssessmentForm'}
-																										customScaleType={'Add'}
-																										questionTypeMasterData={questionTypeMasterData}
-																										handleFormSectionQuestionNameChange={
-																											handleFormSectionQuestionNameChange
+																							<Box
+																								className={`rotating-arrow`}
+																								onClick={(e: any) => handleSectionClick(e, indexVal)}
+																							>
+																								<RightArrowIcon />
+																							</Box>
+																						</Tooltip>
+																						<Box className='assessment-section-head-inner'>
+																							<Box className='assessment-section-title'>
+																								<Typography
+																									variant='subtitle2'
+																									className='section-count input-label-pad'
+																								>
+																									{`Section ${section.sequence} of ${assessmentFormDetails?.ratingFormSectionRequest?.length}`}
+																									{assessmentFormDetails?.ratingFormSectionRequest?.length > 1 ? (
+																										<OKRButton
+																											icon={<DeleteIcon />}
+																											className={'editIcon'}
+																											title={t('delete')}
+																											handleClick={(e: any) =>
+																												handleDeleteSection(e, section, indexVal)
+																											}
+																										/>
+																									) : (
+																										<></>
+																									)}
+																								</Typography>
+																								{!section?.isSectionEditable ? (
+																									<Box className='section-title-wrap'>
+																										<Box
+																											className='title-read-mode'
+																											onClick={(e: any) => handleEditSectionName(e, section, indexVal)}
+																										>
+																											<Typography>{section?.name || ''}</Typography>
+																										</Box>
+																										{/* <OKRButton icon={<DeleteIcon />} className={'editIcon'} title={t('delete')} /> */}
+																									</Box>
+																								) : (
+																									<></>
+																								)}
+
+																								{section?.isSectionEditable ? (
+																									<Box className='title-edit-mode'>
+																										<TextField
+																											id='section-title'
+																											className='helperText-bottom'
+																											maxRows={3}
+																											multiline
+																											placeholder={t(
+																												'Section Name - E.g. Growth and development/Company Value'
+																											)}
+																											value={section?.name || ''}
+																											name={t('growthDevelopment')}
+																											error={section?.isSectionNameError || false}
+																											helperText={
+																												section?.isSectionNameError &&
+																												section?.sectionNameErrorMessage ? (
+																													<>
+																														<ErrorIcon /> {section?.sectionNameErrorMessage || ''}
+																													</>
+																												) : null
+																											}
+																											onChange={(e: any) => handleFormSectionNameChange(e, section)}
+																											inputProps={{ maxLength: 50 }}
+																											InputLabelProps={{
+																												shrink: true,
+																											}}
+																											InputProps={{
+																												'aria-label': t('growthDevelopment'),
+																												disableUnderline: true,
+																											}}
+																										/>
+																										<Typography variant='h6' className='input-label-pad'>
+																											{t('charactersRemaining')}:{' '}
+																											{getRemainingCharacter(section?.name || '', 50)}
+																										</Typography>
+																									</Box>
+																								) : (
+																									<></>
+																								)}
+																							</Box>
+																							<Box className='assessment-section-des'>
+																								{!section?.isDescriptionEditable ? (
+																									<Box
+																										className='title-read-mode'
+																										onClick={(e: any) =>
+																											handleEditSectionDescription(e, section, indexVal)
 																										}
-																										handleFormSectionQuestionScaleTypeChange={
-																											handleFormSectionQuestionScaleTypeChange
-																										}
-																										getScaleListByType={getScaleListByType}
-																										handleScaleNameChange={handleScaleNameChange}
-																										handleDeleteQuestion={handleDeleteQuestion}
-																									/>
-																								</Fragment>
-																							)}
-																						</Draggable>
-																					)
-																				)
-																			) : (
-																				<></>
-																			)}
-																		</div>
-																	)}
-																</Droppable>
-															</DragDropContext>
-														</Fragment>
-													) : (
-														<></>
-													)}
-													<Box className='section-actions'>
-														<OKRButton
-															className='btn-add-key'
-															icon={<AddIconSvg />}
-															text={t('addQuestion')}
-															handleClick={(e: any) => handleAddNewQuestionSection(e, section, indexVal)}
-														/>
-														<OKRButton
-															className='btn-text'
-															text={t('addSectionLevel')}
-															id={'add-section-btn'}
-															handleClick={(e: any) => handleAddNewSection(e, section, indexVal)}
-														/>
-													</Box>
-												</Box>
-											</Collapse>
-										</Box>
-									</Box>
-								);
-							}
-						)
+																									>
+																										<Typography variant='h5'>{section?.description || ''}</Typography>
+																									</Box>
+																								) : (
+																									<></>
+																								)}
+																								{section?.isDescriptionEditable ? (
+																									<Box className='title-edit-mode'>
+																										<TextField
+																											id='section-des'
+																											className='helperText-bottom'
+																											maxRows={3}
+																											multiline
+																											placeholder={t(
+																												`Description - E.g. Reflection on users' growth and development/company values since their last assessment`
+																											)}
+																											value={section?.description || ''}
+																											// name={t('sectionDes')}
+																											error={section?.isSectionDescriptionError || false}
+																											helperText={
+																												section?.isSectionDescriptionError &&
+																												section?.sectionDescriptionErrorMessage ? (
+																													<>
+																														<ErrorIcon />{' '}
+																														{section?.sectionDescriptionErrorMessage || ''}
+																													</>
+																												) : null
+																											}
+																											onChange={(e: any) =>
+																												handleFormSectionDescriptionChange(e, section)
+																											}
+																											inputProps={{ maxLength: 50 }}
+																											InputLabelProps={{
+																												shrink: true,
+																											}}
+																											InputProps={{
+																												'aria-label': t('sectionDes'),
+																												disableUnderline: true,
+																											}}
+																										/>
+																										<Typography variant='h6' className='input-label-pad'>
+																											{t('charactersRemaining')}:{' '}
+																											{getRemainingCharacter(section?.description || '', 50)}
+																										</Typography>
+																									</Box>
+																								) : (
+																									<></>
+																								)}
+																							</Box>
+																						</Box>
+																					</Box>
+																				</Box>
+																				<Collapse
+																					className='assessment-section-content'
+																					in={section.isExpand}
+																					timeout='auto'
+																				>
+																					<Box className='assessment-section-content-inner'>
+																						<QuestionListWrapper
+																							onDragEnd={onDragEnd}
+																							getItemStyle={getItemStyle}
+																							section={section}
+																							sectionIndex={indexVal}
+																							questionTypeMasterData={questionTypeMasterData}
+																							handleFormSectionQuestionNameChange={handleFormSectionQuestionNameChange}
+																							handleFormSectionQuestionScaleTypeChange={
+																								handleFormSectionQuestionScaleTypeChange
+																							}
+																							getScaleListByType={getScaleListByType}
+																							handleScaleNameChange={handleScaleNameChange}
+																							handleDeleteQuestion={handleDeleteQuestion}
+																						/>
+																						<Box className='section-actions'>
+																							<OKRButton
+																								className='btn-add-key'
+																								icon={<AddIconSvg />}
+																								text={t('addQuestion')}
+																								handleClick={(e: any) =>
+																									handleAddNewQuestionSection(e, section, indexVal)
+																								}
+																							/>
+																							<OKRButton
+																								className='btn-text'
+																								text={t('addSectionLevel')}
+																								id={'add-section-btn'}
+																								handleClick={(e: any) => handleAddNewSection(e, section, indexVal)}
+																							/>
+																						</Box>
+																					</Box>
+																				</Collapse>
+																			</Box>
+																		</Box>
+																	</Fragment>
+																)}
+															</Draggable>
+														);
+													}
+												)
+											) : (
+												<></>
+											)}
+										</div>
+									)}
+								</Droppable>
+							</DragDropContext>
+						</Fragment>
 					) : (
 						<></>
 					)}

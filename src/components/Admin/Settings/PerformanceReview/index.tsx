@@ -1169,6 +1169,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			console.error(e);
 		}
 	};
+	const handleUpdateDragDropSequence = (updatedDetails: any) => {
+		try {
+			const copyRatingScaleDetails: any[] =
+				updatedDetails && updatedDetails?.length ? [...updatedDetails] : customScaleDetails?.ratingScaleDetails;
+			setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...copyRatingScaleDetails] });
+			setIsCustomScaleEdited(true);
+		} catch (error) {}
+	};
 	const updateRatingScale = (scale: any, key: string, value: any) => {
 		const { ratingScaleDetails } = customScaleDetails || {};
 		let copyRatingScaleDetails = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
@@ -2093,6 +2101,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleScaleViewFromListClick={handleScaleViewFromListClick}
 					manageScaleListHighlightItemIndex={manageScaleListHighlightItemIndex}
 					setManageScaleListHighlightItemIndex={setManageScaleListHighlightItemIndex}
+					handleUpdateDragDropSequence={handleUpdateDragDropSequence}
 				/>
 			)}
 			{openAssessmentSettingForm && openAssessmentSettingForm?.open && (

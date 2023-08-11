@@ -86,12 +86,12 @@ export const ratingLabels = {
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
 
 //**** For MS Login Regular Use****************************************** */
-// export const DefaultOrigin = 'https://dev.unlockokr.com';
-// export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
+// export const DefaultOrigin = 'https://dev.unlocku.com';
+// export const WithoutHttpDefaultOrigin = 'dev.unlocku.com';
 
 //For Checking Custom Created Instance for DB Login ********************
-export const DefaultOrigin = 'https://dev.unlockokr.com';
-export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
+export const DefaultOrigin = 'https://dev.unlocku.com';
+export const WithoutHttpDefaultOrigin = 'dev.unlocku.com';
 //********** END ******************************************************** */
 
 export const AZURE_LOGOUTURI =

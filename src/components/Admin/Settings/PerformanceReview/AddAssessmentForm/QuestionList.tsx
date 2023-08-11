@@ -100,8 +100,8 @@ export const QuestionList: React.FC<any> = (props: any) => {
 				ref={provided.innerRef}
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
-				className='assessment-question-row'
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
+				className='assessment-question-row'
 			>
 				<Box className='question-info'>
 					<Box className='col-1'>

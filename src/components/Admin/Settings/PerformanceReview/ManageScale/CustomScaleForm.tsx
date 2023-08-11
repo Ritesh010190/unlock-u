@@ -23,6 +23,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 		// setIsCustomScaleEdited,
 		customScaleType,
 		// scaleDetails,
+		handleUpdateDragDropSequence,
 	} = props;
 	const { t } = useTranslation();
 	// const ratingScaleNameMaxLength = 30;
@@ -188,6 +189,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 							handleRatingScalePointChange={handleRatingScalePointChange}
 							checkRatingScaleLength={checkRatingScaleLength}
 							handleDeleteRatingScaleItem={handleDeleteRatingScaleItem}
+							handleUpdateDragDropSequence={handleUpdateDragDropSequence}
 						/>
 					</Box>
 				</Box>
