@@ -1143,7 +1143,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														goalDetail?.actionType === 'editKR' &&
 														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
 														!changeMetricModalProps.metricPopupDisplayed &&
-														keyAttribute?.contributors.length > 1
+														keyAttribute?.contributors.length > 0
 													) {
 														if (!changeMetricModalProps.open) {
 															setChangeMetricModalProps({
@@ -1230,7 +1230,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														goalDetail?.actionType === 'editKR' &&
 														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
 														!changeMetricModalProps.metricPopupDisplayed &&
-														keyAttribute?.contributors.length > 1
+														keyAttribute?.contributors.length > 0
 													) {
 														if (!changeMetricModalProps.open) {
 															setChangeMetricModalProps({
