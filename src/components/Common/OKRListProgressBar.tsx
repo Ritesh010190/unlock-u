@@ -733,7 +733,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					)}
 																				</Box>
 																				<Box className='progress-input-area'>
-																					{!item?.ownTargetValue && !item?.ownStartValue ? (
+																					{(!item?.ownTargetValue && !item?.ownStartValue) && item.employeeId === userDetail.employeeId ? (
 																						<Box className='popup-progress-value-bottom'>
 																							<Typography variant='h6'>Target not set</Typography>
 																						</Box>
@@ -828,7 +828,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																	</Box>
 																	<Box className='progress-contributor-right'>
 																		<Typography variant='h5'>
-																			{!item?.ownTargetValue && !item?.ownStartValue
+																			{(!item?.ownTargetValue && !item?.ownStartValue) && item.employeeId === userDetail.employeeId
 																				? '--'
 																				: item.actualContribution
 																				? item.actualContribution + '%'
