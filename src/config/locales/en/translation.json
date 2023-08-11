@@ -1496,8 +1496,8 @@
 	"createTimeframe":"Create Timeframe",
 	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
-	"switchToLink":"Link",
-	"switchToUnLink":"Unlink",
+	"switchToLink":"Switch to Link",
+	"switchToUnLink":"Switch to Unlink",
 	"linkSoHead":"Search and Link your or Colleagues OKRs",
 	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives",
 	"missionLabel":"Mission",
@@ -1658,5 +1658,6 @@
 	"deleteRatingScale": "Are you sure you want to delete?",
 	"isQuesMandatory":"Is question mandatory?",
 	"addCommentBox":"Add comment box",
-	"isCommentMandatory":"Is comment mandatory?"
+	"isCommentMandatory":"Is comment mandatory?",
+	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes"
 }
