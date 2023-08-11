@@ -1,10 +1,10 @@
 import React, { Fragment, useState } from 'react';
-import { Box, FormControlLabel, List, ListItem, Switch, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, List, ListItem, ListItemText, Switch, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
-import { SortingIcon, TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../../../Common/OKRButton';
-import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import { VisibilitySettingDropdown } from './VisibilitySettingDropdown';
+import { Enums } from '../../../../../config/enums';
+import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 
 export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -29,7 +29,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						</ListItem>
 						<ListItem className='assessment-form-role-col4'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
-								<span className='txt-wrap'>{t('threeSixtyAssessmentForm')}</span>
+								<span className='txt-wrap' dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
 							</Typography>
 						</ListItem>
 					</List>
@@ -48,9 +48,25 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
-								<Box>
-									<Typography>dropdown</Typography>
-								</Box>
+								<VisibilitySettingDropdown
+									{...props}
+									children={
+										<>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('hide')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={'active'}>
+												<ListItemText>{t('afterSelfRating')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
+											</ListItem>
+										</>
+									}
+								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col4'>
 								<Box>
@@ -67,9 +83,25 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
-								<Box>
-									<Typography>Dropdown</Typography>
-								</Box>
+								<VisibilitySettingDropdown
+									{...props}
+									children={
+										<>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('hide')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('afterManagerRating')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={'active'}>
+												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
+											</ListItem>
+										</>
+									}
+								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
 								<Box>
@@ -87,22 +119,60 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box>
-									<Typography dangerouslySetInnerHTML={{ __html: t('threeSixty') }}></Typography>
+									<Typography dangerouslySetInnerHTML={{ __html: t('threeSixtyRatingScore') }}></Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
-								<Box>
-									<Typography>dropdown</Typography>
-								</Box>
+								<VisibilitySettingDropdown
+									{...props}
+									children={
+										<>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('hide')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>
+													<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
+												</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={'active'}>
+												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
+											</ListItem>
+										</>
+									}
+								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
-								<Box>
-									<Typography>dropdown</Typography>
-								</Box>
+								<VisibilitySettingDropdown
+									{...props}
+									children={
+										<>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('hide')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={'active'}>
+												<ListItemText>
+													<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
+												</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
+											</ListItem>
+											<ListItem component='div' className={''}>
+												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
+											</ListItem>
+										</>
+									}
+								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col4'>
 								<Box>
-									<Typography>{t('afterTSixty')}</Typography>
+									<Typography>
+										<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
+									</Typography>
 								</Box>
 							</ListItem>
 						</List>
@@ -110,13 +180,34 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 					<Box className='assessment-form-role-item'>
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
-								<Box>
-									<Typography>{t('finalRatingScore')}</Typography>
+								<Box className='required-field'>
+									<Typography>
+										{t('finalRatingScore')}
+										<sup>*</sup>
+									</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
-								<Box>
-									<Typography>date</Typography>
+								<Box className='drawer-date-field'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										startDateValue={null}
+										selectedCycleDetails={{}}
+										minimumDate={new Date()}
+										maximumDate={new Date()}
+										handleDateSelection={{}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={() => {}}
+										setSelectedDateRange={() => {}}
+										placeholderText={t('selectedDate')}
+										isDatePickerDisable={false}
+									/>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
