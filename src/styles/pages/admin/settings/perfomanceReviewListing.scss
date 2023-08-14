@@ -893,13 +893,18 @@
 				@include flex;
 				@include align-items(center);
 				width: 60px;
-				> svg {
+				> .drag-icon {
 					position: absolute;
 					left: -22px;
 					top: 50%;
 					width: 14px;
 					height: 14px;
 					margin-top: -7px;
+					@include flex;
+					svg {
+						width: 14px;
+						height: 14px;
+					}
 				}
 				.MuiTypography-root {
 					@include flex;

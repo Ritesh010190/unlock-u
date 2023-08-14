@@ -65,6 +65,19 @@
 .assessment-section-list-row {
 	.assessment-form-collapse {
 		padding: 0;
+		position: relative;
+		> .drag-icon {
+			position: absolute;
+			left: -21px;
+			top: 40px;
+			width: 14px;
+			height: 14px;
+			@include flex;
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+		}
 		&.expand-row {
 			@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
 			.assessment-section-head {
@@ -201,6 +214,19 @@
 			background: $color-bg-form;
 			padding: 20px;
 			margin-bottom: 10px;
+			position: relative;
+			> .drag-icon {
+				position: absolute;
+				left: -17px;
+				top: 55px;
+				width: 14px;
+				height: 14px;
+				@include flex;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+			}
 			&:last-child {
 				margin-bottom: 0px;
 			}

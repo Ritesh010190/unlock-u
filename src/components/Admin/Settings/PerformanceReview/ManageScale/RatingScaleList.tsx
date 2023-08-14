@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
-import { Box, TextField, Typography } from '@material-ui/core';
+import { Box, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
+import { DeleteIcon, DragIndicator } from '../../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Enums } from '../../../../../config/enums';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
@@ -109,6 +109,11 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																<Box className='col-1'>
 																	<Box className='question-text'>
 																		<Box className='question-label'>
+																			<Tooltip arrow title={t('dragDropLabel')}>
+																				<span className='drag-icon'>
+																					<DragIndicator />
+																				</span>
+																			</Tooltip>
 																			<Typography variant='h5'>
 																				{getScaleNameBasedOnType(
 																					customScaleDetails?.scaleTypeId,

@@ -24,7 +24,7 @@ import {
 } from '../../../../../config/svg/CommonSvgIcon';
 import { ScaleTypeDropdown } from '../ScaleTypeDropdown';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { AddIconSvg, DeleteIcon, WeightIcon } from '../../../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, DragIndicator, WeightIcon } from '../../../../../config/svg/CommonSvg';
 import { ScaleNameDropdown } from './ScaleNameDropdown';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../config/enums';
@@ -103,6 +103,12 @@ export const QuestionList: React.FC<any> = (props: any) => {
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 				className='assessment-question-row'
 			>
+				<Tooltip arrow title={t('dragDropLabel')}>
+					<span className='drag-icon'>
+						<DragIndicator />
+					</span>
+				</Tooltip>
+
 				<Box className='question-info'>
 					<Box className='col-1'>
 						<TextField

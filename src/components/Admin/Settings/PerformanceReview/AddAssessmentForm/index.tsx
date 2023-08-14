@@ -11,7 +11,7 @@ import { getLocalStorageItem } from '../../../../../services/StorageService';
 import AlertDialog from '../../../../Common/Dialog';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { DeleteIcon, AddIconSvg } from '../../../../../config/svg/CommonSvg';
+import { DeleteIcon, AddIconSvg, DragIndicator } from '../../../../../config/svg/CommonSvg';
 import { getRemainingCharacter } from '../../../../../config/utils';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../config/enums';
@@ -710,6 +710,11 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																					section.isExpand ? 'expand-row' : ''
 																				}`}
 																			>
+																				<Tooltip arrow title={t('dragDropLabel')}>
+																					<span className='drag-icon'>
+																						<DragIndicator />
+																					</span>
+																				</Tooltip>
 																				<Box className={`assessment-section-head`}>
 																					<Box className='assessment-section-inner'>
 																						<Tooltip
