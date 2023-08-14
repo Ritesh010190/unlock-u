@@ -969,7 +969,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								</Typography>
 							</Box>
 						</Box>
-						<Box className='perform-card' id='general_setting_scroll'>
+						<Box className='perform-card general-settings' id='general_setting_scroll'>
 							<Box className='perform-card-head'>
 								<Typography>{t('generalSettings')}</Typography>
 							</Box>

@@ -22,6 +22,14 @@
 	@include border-radius(6px);
 	padding: 30px;
 	margin-bottom: 10px;
+	&.general-settings {
+		.col-full {
+			@include align-items(flex-start);
+		}
+		.setting-blue-box {
+			min-height: 191px;
+		}
+	}
 	.perform-card-head {
 		margin-bottom: 20px;
 		@include flex;
@@ -197,6 +205,9 @@
 	@include flex;
 	@include justify-content(space-between);
 	margin-bottom: 25px;
+	.full-width-field {
+		width: 100%;
+	}
 	input[disabled] {
 		background: $color-white;
 		opacity: 0.7;
