@@ -25,6 +25,7 @@ export const ScaleNameDropdown: React.FC<any> = (props: any) => {
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				text={getSelectedScaleDetails(performanceScaleId) || ''}
+				title={getSelectedScaleDetails(performanceScaleId) || ''}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>

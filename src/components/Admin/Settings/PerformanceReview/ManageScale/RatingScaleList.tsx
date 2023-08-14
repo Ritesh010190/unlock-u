@@ -76,7 +76,7 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 					<DragDropContext onDragEnd={(result: any) => onDragEnd(result, customScaleDetails?.ratingScaleDetails)}>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
-								<div ref={provided.innerRef} className='pad-container' {...provided.droppableProps}>
+								<div ref={provided.innerRef} className='' {...provided.droppableProps}>
 									{customScaleDetails?.ratingScaleDetails && customScaleDetails?.ratingScaleDetails?.length ? (
 										customScaleDetails?.ratingScaleDetails.map((scale: any, indexVal: number) => {
 											const {

@@ -26,7 +26,7 @@ export const QuestionListWrapper: React.FC<any> = (props: any) => {
 					>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
-								<div ref={provided.innerRef} className='pad-container' {...provided.droppableProps}>
+								<div ref={provided.innerRef} className='' {...provided.droppableProps}>
 									{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length ? (
 										section?.ratingFormDetailRequest.map((question: RatingFormDetailRequest, questionIndex: number) => (
 											<Draggable
