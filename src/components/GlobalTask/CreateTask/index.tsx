@@ -59,7 +59,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			} else {
 				setTimeout(() => {
 					resetHighlightTask(updatedTaskList);
-				}, 10000);
+				}, 5000);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
