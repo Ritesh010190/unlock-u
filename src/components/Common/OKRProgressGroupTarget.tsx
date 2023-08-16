@@ -37,6 +37,7 @@ import {
 	getFullName,
 	getOkrProgressDetails,
 	getPercentageOfKr,
+	getPercentageUpperValue,
 	getTargetValueFormated,
 	getUserDetails,
 	getUserName,
@@ -110,7 +111,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			} else {
 				percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 			}
-			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
+			setProgressValuePercentage(loginUserAvatar.realScore);
 			//setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 			setProgressValue(loginUserAvatar.contributorsContribution);
 			setOpenKrId(kr.goalKeyId);
@@ -233,7 +234,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 								<Box className='popup-progress-rail'>
 									<Slider
 										aria-label={t('MyGoalProgressSlider')}
-										value={!currentUser ? progressValue : loginUserAvatar.contributorsContribution}
+										value={!currentUser && !props.isTeamView ? progressValue : loginUserAvatar.contributorsContribution}
 										min={0}
 										max={100}
 										disabled={!editAllowed()}
@@ -247,7 +248,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 									/>
 								</Box>
 							</Box>
-							<Typography variant='h6'>{progressValuePercentage ? progressValuePercentage : 0}%</Typography>
+							<Typography variant='h6'>{progressValuePercentage ? getPercentageUpperValue(progressValuePercentage) : 0}%</Typography>
 						</Box>
 						{isEditable && (
 							<Box className='progress-input-area'>
