@@ -111,7 +111,8 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 				percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 			}
 			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
-			setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
+			//setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
+			setProgressValue(loginUserAvatar.contributorsContribution);
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
 		} else {
