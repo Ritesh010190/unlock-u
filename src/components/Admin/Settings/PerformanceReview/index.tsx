@@ -1472,7 +1472,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			const convertedObject = {
 				...customScaleDetails,
 				performanceScaleId: customScaleType === 'Clone' ? Enums.ZERO : scaleItem?.performanceScaleId || Enums.ZERO,
-				scaleName: scaleItem?.scaleName || '',
+				scaleName: customScaleType === 'Clone' ? `cloned ${scaleItem?.scaleName || ''}` : scaleItem?.scaleName || '',
 				scaleType: scaleItem?.questionType || customScaleDetails?.scaleType,
 				scaleTypeId: scaleItem?.questionTypeId || customScaleDetails?.scaleTypeId,
 				isScaleActive: scaleItem?.status === Enums.ONE ? true : false,
