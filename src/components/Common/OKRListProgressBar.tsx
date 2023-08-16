@@ -725,8 +725,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							{!isEditable
 																								? 0
 																								: item.employeeId === userDetail.employeeId && editAllowed()
-																								? progressValuePercentage
-																								: item.realScore}
+																								? getPercentageUpperValue(progressValuePercentage)
+																								: getPercentageUpperValue(item.realScore)}
 																							{'%'}
 																						</Typography>
 																					) : (
@@ -836,7 +836,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			item.employeeId === userDetail.employeeId
 																				? '--'
 																				: item.actualContribution
-																				? item.actualContribution + '%'
+																				? getPercentageUpperValue(item.actualContribution) + '%'
 																				: 0 + '%'}
 																		</Typography>
 																	</Box>
