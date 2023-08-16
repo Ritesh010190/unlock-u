@@ -147,22 +147,20 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 			open={openSettingDrawer}
 			//loader={loader}
 			transitionDuration={{ enter: 500, exit: 1000 }}
-			drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
+			drawerClassName={'main-drawer-panel main-drawer-panel-space'}
 			headerTitle={<>{t('checkInsVisibilitySettings')}</>}
 			children={
 				<Box className='drawer-inner-content'>
-					<Box className='drawer-content-panel'>
-						<CheckInVisibilitySettings
-							{...props}
-							checkinSettingList={checkinSettingList}
-							setCheckinSettingList={setCheckinSettingList}
-							pagingInfo={pagingInfo}
-							checkinSettingData={checkinSettingData}
-							deleteCheckin={deleteCheckin}
-							selectedTab={selectedTab}
-							setSelectedTab={setSelectedTab}
-						/>
-					</Box>
+					<CheckInVisibilitySettings
+						{...props}
+						checkinSettingList={checkinSettingList}
+						setCheckinSettingList={setCheckinSettingList}
+						pagingInfo={pagingInfo}
+						checkinSettingData={checkinSettingData}
+						deleteCheckin={deleteCheckin}
+						selectedTab={selectedTab}
+						setSelectedTab={setSelectedTab}
+					/>
 				</Box>
 			}
 			moreButton={false}

@@ -1625,5 +1625,10 @@
 	"requestedOn":"Requested on",
 	"oneOnOneWithHtml":"<span>1-on-1</span> with",
 	"expendLabel": "Expand",
-	"collapseLabel": "Collapse"
+	"collapseLabel": "Collapse",
+	"checkinTopMsg":"All members in the organization have access to search and view your check-in",
+	"checkinSrcBottomText":"Search and add people, to make your name appear on their easy/quick access list to view your check-in",
+	"visibilitySettings":"Visibility Settings",
+	"checkinNoDirectReports":"You have No Direct Reports",
+	"checkinNoDirectReportsDes":"Based on Organization and individual user settings, you can still search and view other's check-in"
 }

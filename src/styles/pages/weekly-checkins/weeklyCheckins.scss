@@ -240,7 +240,7 @@
 
 		li {
 			padding: 10px 0.625em;
-			@include align-items(flex-start);
+			@include align-items(center);
 			margin-bottom: 8px;
 			@include border-radius(6px);
 			cursor: pointer;
@@ -1174,6 +1174,29 @@
 /**checkins visibility settings css start here**/
 .checkins-drawer-setting {
 	.users-listing {
+		padding-top: 30px;
+		padding-bottom: 30px;
+		.users-list-row {
+			margin: 0 -0.75em;
+			.MuiList-root {
+				@include align-items(center);
+			}
+			&:hover {
+				background: $color-bg-teamstag;
+			}
+		}
+		.okr-list-panel-head {
+			padding: 0px 0 15px;
+			.txt-wrap {
+				font-weight: normal;
+				font-size: $font-size-h6;
+			}
+			> ul {
+				> li {
+					height: 16px;
+				}
+			}
+		}
 		.userCount {
 			padding-top: 0px;
 		}
@@ -1183,11 +1206,26 @@
 				width: calc(100% - 50px);
 			}
 		}
+		.user-col2 {
+			.MuiTypography-body1 {
+				word-break: break-all;
+				max-width: 100%;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				white-space: nowrap;
+				padding-right: 20px;
+			}
+			.btn-cross {
+				right: 0px;
+				top: 50%;
+				margin-top: -9px;
+			}
+		}
 		.user-name {
 			@include flex;
 			@include align-items(center);
 			width: 100%;
-			.MuiTypography-h4 {
+			.MuiTypography-body1 {
 				word-break: break-all;
 				max-width: 100%;
 				text-overflow: ellipsis;
@@ -1197,9 +1235,21 @@
 			.owner-tag {
 				@include flex;
 				@include align-items(center);
-				margin-left: 5px;
-				min-width: 102px;
+				margin-left: 10px;
+				min-width: 125px;
+				.owner-chip {
+					@include border-radius(23px);
+					color: $color-secondary1 !important;
+					text-transform: uppercase;
+					padding: 0 7px !important;
+				}
 			}
+		}
+	}
+	.search-field-row {
+		.MuiTypography-h6 {
+			margin-top: 8px;
+			font-weight: normal;
 		}
 	}
 }
