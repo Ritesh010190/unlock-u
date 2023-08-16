@@ -1496,8 +1496,8 @@
 	"createTimeframe":"Create Timeframe",
 	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
-	"switchToLink":"Link",
-	"switchToUnLink":"Unlink",
+	"switchToLink":"Switch to Link",
+	"switchToUnLink":"Switch to Unlink",
 	"linkSoHead":"Search and Link your or Colleagues OKRs",
 	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives",
 	"missionLabel":"Mission",
@@ -1687,5 +1687,6 @@
 	"performancePeriod":"Performance period",
 	"performancePeriodLabel":"For which the users will be assessed",
 	"assessmentPeriodLabel":"Users will be able to take the assessment by this period",
-	"dragDropLabel":"Drag & drop"
+	"dragDropLabel":"Drag & drop",
+	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes"
 }
