@@ -1216,8 +1216,8 @@
 				padding-right: 20px;
 			}
 			.btn-cross {
-				right: 0px;
-				top: 50%;
+				right: 0px !important;
+				top: 50% !important;
 				margin-top: -9px;
 			}
 		}
@@ -1388,6 +1388,7 @@
 			font-weight: $font-weight-bold;
 			line-height: $line-height5;
 			text-transform: none;
+			margin-left: 0px !important;
 			.MuiTouchRipple-root {
 				display: none;
 			}

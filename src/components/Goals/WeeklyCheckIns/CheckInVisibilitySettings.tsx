@@ -120,7 +120,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						<GlobalSearch
 							{...props}
 							module={'myGoal'}
-							//onSelectedUser={userSelected}
+							onSelectedUser={onSelectedUser}
 							fetchCycleUsers={true}
 							placeHolderText={t('searchPeopleText')}
 							defaultFocus={true}
