@@ -736,18 +736,6 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																									className='section-count input-label-pad'
 																								>
 																									{`Section ${section.sequence} of ${assessmentFormDetails?.ratingFormSectionRequest?.length}`}
-																									{assessmentFormDetails?.ratingFormSectionRequest?.length > 1 ? (
-																										<OKRButton
-																											icon={<DeleteIcon />}
-																											className={'editIcon'}
-																											title={t('delete')}
-																											handleClick={(e: any) =>
-																												handleDeleteSection(e, section, indexVal)
-																											}
-																										/>
-																									) : (
-																										<></>
-																									)}
 																								</Typography>
 																								{!section?.isSectionEditable ? (
 																									<Box className='section-title-wrap'>
@@ -764,40 +752,54 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																								)}
 
 																								{section?.isSectionEditable ? (
-																									<Box className='title-edit-mode'>
-																										<TextField
-																											id='section-title'
-																											className='helperText-bottom'
-																											maxRows={3}
-																											multiline
-																											placeholder={t(
-																												'Section Name - E.g. Growth and development/Company Value'
-																											)}
-																											value={section?.name || ''}
-																											name={t('growthDevelopment')}
-																											error={section?.isSectionNameError || false}
-																											helperText={
-																												section?.isSectionNameError &&
-																												section?.sectionNameErrorMessage ? (
-																													<>
-																														<ErrorIcon /> {section?.sectionNameErrorMessage || ''}
-																													</>
-																												) : null
-																											}
-																											onChange={(e: any) => handleFormSectionNameChange(e, section)}
-																											inputProps={{ maxLength: 50 }}
-																											InputLabelProps={{
-																												shrink: true,
-																											}}
-																											InputProps={{
-																												'aria-label': t('growthDevelopment'),
-																												disableUnderline: true,
-																											}}
-																										/>
-																										<Typography variant='h6' className='input-label-pad'>
-																											{t('charactersRemaining')}:{' '}
-																											{getRemainingCharacter(section?.name || '', 50)}
-																										</Typography>
+																									<Box className='section-title-wrap'>
+																										<Box className='title-edit-mode'>
+																											<TextField
+																												id='section-title'
+																												className='helperText-bottom'
+																												maxRows={3}
+																												multiline
+																												placeholder={t(
+																													'Section Name - E.g. Growth and development/Company Value'
+																												)}
+																												value={section?.name || ''}
+																												name={t('growthDevelopment')}
+																												error={section?.isSectionNameError || false}
+																												helperText={
+																													section?.isSectionNameError &&
+																													section?.sectionNameErrorMessage ? (
+																														<>
+																															<ErrorIcon /> {section?.sectionNameErrorMessage || ''}
+																														</>
+																													) : null
+																												}
+																												onChange={(e: any) => handleFormSectionNameChange(e, section)}
+																												inputProps={{ maxLength: 50 }}
+																												InputLabelProps={{
+																													shrink: true,
+																												}}
+																												InputProps={{
+																													'aria-label': t('growthDevelopment'),
+																													disableUnderline: true,
+																												}}
+																											/>
+																											<Typography variant='h6' className='input-label-pad'>
+																												{t('charactersRemaining')}:{' '}
+																												{getRemainingCharacter(section?.name || '', 50)}
+																											</Typography>
+																										</Box>
+																										{assessmentFormDetails?.ratingFormSectionRequest?.length > 1 ? (
+																											<OKRButton
+																												icon={<DeleteIcon />}
+																												className={'editIcon'}
+																												title={t('delete')}
+																												handleClick={(e: any) =>
+																													handleDeleteSection(e, section, indexVal)
+																												}
+																											/>
+																										) : (
+																											<></>
+																										)}
 																									</Box>
 																								) : (
 																									<></>
