@@ -115,7 +115,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										handleClick={handleClick}
 									/>
 									<Typography className='error-field'>
-										<ErrorIcon /> Because this form has changed, you must redeficate the section weightage.
+										<ErrorIcon /> {t('addAssessmentForm')}
 									</Typography>
 								</Box>
 							</ListItem>

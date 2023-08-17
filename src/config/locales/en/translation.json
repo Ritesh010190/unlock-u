@@ -1159,8 +1159,8 @@
 	"generalSettings": "General Settings",
 	"performanceReviewName": "Performance Review Name",
 	"reviewName": "Enter performance review name",
-	"setaDuration": "Assessment period",
-	"completeBy": "Grace period",
+	"setaDuration": "Assessment Period",
+	"completeBy": "Grace Period",
 	"completeByNote": "Allow user to complete assessment by this period",
 	"durationLevel": "Duration",
 	"assessesLevel": "Assesses",
@@ -1684,9 +1684,13 @@
 	"afterTSixty":"After 360&#176; rating",
 	"threeSixtyRatingScore":"360&#176; rating Score",
 	"otherValidation":"Please enter the number between 5 to 100",
-	"performancePeriod":"Performance period",
+	"performancePeriod":"Performance Period",
 	"performancePeriodLabel":"For which the users will be assessed",
 	"assessmentPeriodLabel":"Users will be able to take the assessment by this period",
 	"dragDropLabel":"Drag & drop",
-	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes"
+	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes",
+	"assessment360Rating":"360&#176; Rating",
+	"addAssessmentForm":"Add an assessment form"
+
+	
 }
