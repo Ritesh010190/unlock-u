@@ -240,7 +240,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 				<Box className='setting-blue-box-head'>
 					<Box className='head-left'>
 						<Perform360Icon />
-						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360Rating') }}></Typography>
 					</Box>
 					<FormControlLabel
 						control={

@@ -288,18 +288,46 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 							</Typography>
 						</ListItem>
 						<ListItem className='assessment-col5'>
-							<Typography variant='body2' className='sort-title' id={'created-on'}>
+							{/* <Typography variant='body2' className='sort-title' id={'created-on'}>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('createdLevel')}</span>
-									{/* <BottomArrowIcon /> */}
+								</span>
+							</Typography> */}
+							<Typography
+								variant='body2'
+								onClick={(e) => sortUserList(e, 'createdOn')}
+								className={
+									sortingAssessmentListColumn === 'createdOn'
+										? `sort-title ${sortAssessmentListOrder}`
+										: 'sort-title asc'
+								}
+							>
+								<span className={`sortable-label `}>
+									<span className='txt-wrap'>
+										{t('createdLevel')} <SortingIcon />
+									</span>
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='assessment-col6'>
-							<Typography variant='body2' className='sort-title' id={'created-on'}>
+							{/* <Typography variant='body2' className='sort-title' id={'created-on'}>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('lastUpdatedLevel')}</span>
-									{/* <BottomArrowIcon /> */}
+								</span>
+							</Typography> */}
+							<Typography
+								variant='body2'
+								onClick={(e) => sortUserList(e, 'updatedOn')}
+								className={
+									sortingAssessmentListColumn === 'updatedOn'
+										? `sort-title ${sortAssessmentListOrder}`
+										: 'sort-title asc'
+								}
+							>
+								<span className={`sortable-label `}>
+									<span className='txt-wrap'>
+										{t('lastUpdatedLevel')} <SortingIcon />
+									</span>
 								</span>
 							</Typography>
 						</ListItem>

@@ -53,12 +53,24 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 			} else if (result.source?.index === result.destination?.index) {
 				return;
 			}
-
 			const items = reorder(questionList, result.source.index, result.destination.index);
-			const data = items.map((ele: any, indexVal: number) => {
-				ele.scaleIndex = indexVal + 1;
-				return ele;
-			});
+			let data = items;
+			const addOptionIndex = items.findIndex((rec: any) => rec.isDisable);
+			if (addOptionIndex !== items.length - 1) {
+				const lastRecord = items[addOptionIndex];
+				let filterData = [...items].filter((item: any) => !item.isDisable);
+				filterData = lastRecord ? [...filterData, lastRecord] : [...filterData];
+				data = filterData.map((ele: any, indexVal: number) => {
+					ele.scaleIndex = indexVal + 1;
+					return ele;
+				});
+			} else {
+				data = items.map((ele: any, indexVal: number) => {
+					ele.scaleIndex = indexVal + 1;
+					return ele;
+				});
+			}
+
 			console.log(data);
 			handleUpdateDragDropSequence(data);
 		} catch (e) {
@@ -109,11 +121,15 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																<Box className='col-1'>
 																	<Box className='question-text'>
 																		<Box className='question-label'>
-																			<Tooltip arrow title={t('dragDropLabel')}>
-																				<span className='drag-icon'>
-																					<DragIndicator />
-																				</span>
-																			</Tooltip>
+																			{customScaleType === 'View' ? (
+																				<></>
+																			) : (
+																				<Tooltip arrow title={t('dragDropLabel')}>
+																					<span className='drag-icon'>
+																						<DragIndicator />
+																					</span>
+																				</Tooltip>
+																			)}
 																			<Typography variant='h5'>
 																				{getScaleNameBasedOnType(
 																					customScaleDetails?.scaleTypeId,

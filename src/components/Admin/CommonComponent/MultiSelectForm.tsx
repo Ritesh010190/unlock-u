@@ -100,7 +100,7 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 					</Box>
 					<Box className='col-3'>
 						<Box className='preview'>
-							<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} />
+							<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} disabled={true} />
 						</Box>
 					</Box>
 				</Box>
@@ -127,7 +127,7 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 				</Box>
 				<Box className='col-3'>
 					<Box className='preview'>
-						<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} />
+						<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} disabled={true} />
 					</Box>
 				</Box>
 			</Box>
