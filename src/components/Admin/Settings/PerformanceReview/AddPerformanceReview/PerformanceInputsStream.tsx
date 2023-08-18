@@ -497,7 +497,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								</>
 							}
 							disabled={true}
-							value={performanceFormData?.finalRatingPercentage || '100'}
+							value={parseInt(performanceFormData?.okrProgressPercentage) + parseInt(performanceFormData?.selfRatingPercentage) + parseInt(performanceFormData?.threeSixtyPercentage) + parseInt(performanceFormData?.managerRatingPercentage) || '100'}
 							name={'finalRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,

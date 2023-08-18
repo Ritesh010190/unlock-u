@@ -1688,6 +1688,7 @@
 	"performancePeriodLabel":"For which the users will be assessed",
 	"assessmentPeriodLabel":"Users will be able to take the assessment by this period",
 	"dragDropLabel":"Drag & drop",
+	"performanceCycleName":"Performance Cycle Name",
 	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes",
 	"assessment360Rating":"360&#176; Rating",
 	"addAssessmentForm":"Add an assessment form"
