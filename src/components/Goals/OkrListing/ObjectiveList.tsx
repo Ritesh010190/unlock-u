@@ -1854,7 +1854,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-															isScoreLocked ||
 															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 														)
 													}

@@ -240,7 +240,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 				<Box className='setting-blue-box-head'>
 					<Box className='head-left'>
 						<Perform360Icon />
-						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360Rating') }}></Typography>
 					</Box>
 					<FormControlLabel
 						control={
@@ -497,7 +497,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								</>
 							}
 							disabled={true}
-							value={performanceFormData?.finalRatingPercentage || '100'}
+							value={parseInt(performanceFormData?.okrProgressPercentage) + parseInt(performanceFormData?.selfRatingPercentage) + parseInt(performanceFormData?.threeSixtyPercentage) + parseInt(performanceFormData?.managerRatingPercentage) || '100'}
 							name={'finalRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,

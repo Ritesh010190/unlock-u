@@ -41,43 +41,28 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 		if (hideLoadMore) {
 			pageSize = 200;
 		}
-		const response = await getOptions('finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize);
+		const response = await getOptions({ finder, pageIndex, pageSize });
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
-			let finalOptions = response.data.entityList.map((fieldValue: any) => {
+			let finalOptions = response.data.entity.records.map((fieldValue: any) => {
 				if (optionId === 0) {
-					optionId = fieldValue[fieldMap['value']];
+					optionId = fieldValue['ratingFormId'];
 				}
-				let fieldData: any = {};
-				if (fieldMap['label']) {
-					fieldData.label = fieldValue[fieldMap['label']];
-				}
-				if (fieldMap['value']) {
-					fieldData.value = fieldValue[fieldMap['value']];
-				}
-				if (fieldMap['imagePath']) {
-					fieldData.imagePath = fieldValue[fieldMap['imagePath']];
-				}
-				if (fieldMap['secondaryText']) {
-					fieldData.secondaryText = fieldValue[fieldMap['secondaryText']];
-				}
-				if (fieldMap['count']) {
-					fieldData.count = fieldValue[fieldMap['count']];
-				}
-				if (fieldValue['colorcode']) {
-					fieldData.colorCode = fieldValue['colorcode'];
-				}
-				if (fieldValue['backGroundColorCode']) {
-					fieldData.backGroundColorCode = fieldValue['backGroundColorCode'];
-				}
-				return fieldData;
+				fieldValue.label = fieldValue['name'];
+				fieldValue.value = fieldValue['ratingFormId'];
+				return fieldValue;
 			});
 			if (append === true) {
 				finalOptions = options.concat(finalOptions);
 			}
 			setOptionsList(finalOptions);
-			setPaggingInfo(response.data.paggingInfo);
+			setPaggingInfo({
+				pageIndex: response.data.entity.pageIndex,
+				pageSize: response.data.entity.pageSize,
+				totalPages: response.data.entity.totalPages,
+				totalRecords: response.data.entity.totalRecords,
+			});
 			setTimeout(() => {
 				const selectedEl = document.getElementById('option-' + optionId);
 				if (selectedEl) {
@@ -98,24 +83,24 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 				<Box className='search-user-result' id={`${'option-' + value}`}>
 					<Box className='col-1'>
 						<Box className='form-name'>
-							<Tooltip title={'Employee Performance Assessment'} arrow>
-								<Typography>Employee Performance Assessment</Typography>
+							<Tooltip title={props.name} arrow>
+								<Typography>{props.name}</Typography>
 							</Tooltip>
 						</Box>
 					</Box>
 					<Box className='col-2'>
 						<Box className='section-count'>
-							<Typography>4</Typography>
+							<Typography>{props.totalSectionsCount}</Typography>
 							<Typography variant='h6'>Sections</Typography>
 						</Box>
 						<Box className='questions-count'>
-							<Typography>4</Typography>
+							<Typography>{props.totalQuestionsCount}</Typography>
 							<Typography variant='h6'>Questions</Typography>
 						</Box>
 					</Box>
 					<Box className='col-3'>
 						<Box className='preview'>
-							<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} />
+							<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} disabled={true} />
 						</Box>
 					</Box>
 				</Box>
@@ -125,24 +110,24 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 			<Box className='search-user-result' id={`${'option-' + value}`}>
 				<Box className='col-1'>
 					<Box className='form-name'>
-						<Tooltip title={'Employee Performance Assessment'} arrow>
-							<Typography>Employee Performance Assessment</Typography>
+						<Tooltip title={props.name} arrow>
+							<Typography>{props.name}</Typography>
 						</Tooltip>
 					</Box>
 				</Box>
 				<Box className='col-2'>
 					<Box className='section-count'>
-						<Typography>4</Typography>
+						<Typography>{props.totalSectionsCount}</Typography>
 						<Typography variant='h6'>Sections</Typography>
 					</Box>
 					<Box className='questions-count'>
-						<Typography>4</Typography>
+						<Typography>{props.totalQuestionsCount}</Typography>
 						<Typography variant='h6'>Questions</Typography>
 					</Box>
 				</Box>
 				<Box className='col-3'>
 					<Box className='preview'>
-						<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} />
+						<OKRButton className={'editIcon'} icon={<Visibility />} title={t('preview')} disabled={true} />
 					</Box>
 				</Box>
 			</Box>

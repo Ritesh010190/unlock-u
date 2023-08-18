@@ -3,15 +3,32 @@ import { useTranslation } from 'react-i18next';
 import { MultiSelectForm } from '../../../CommonComponent/MultiSelectForm';
 import { getParentTeam } from '../../../../../action/organization';
 import { useDispatch } from 'react-redux';
+import { ratingFormList } from '../../../../../action/adminSettings';
 
 export const FormSelectPopper: React.FC<any> = (props: any) => {
+	const {
+		setLoader,
+		
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 	const [teamFormData, setTeamFormData] = useState<any>({ parentId: 0 });
+	const [reviewFormList, setReviewFormList] = useState<any>(null);
+	const [totalUser, setTotalUser] = useState(0);
+	const [pageIndex, setPageIndex] = useState<any>(0);
 
 	const getParentTeamCall = async (data: any) => {
-		return await dispatch(getParentTeam(data));
+		//setLoader(true);
+		const response: any = await dispatch(ratingFormList({publishType: 1,
+			finder: data.finder,
+			pageIndex: data.pageIndex,
+			sortingText: '',
+			order: '',
+			pageSize: data.pageSize}));
+		
+		return response
+		//setLoader(false);
 	};
 	const setTeamFieldData = (field: string, value: any) => {
 		setTeamFormData({ ...teamFormData, [field]: value });

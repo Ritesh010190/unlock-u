@@ -41,7 +41,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setExcludedUseList,
 		handleCompleteByDateChange,
 	} = props;
-
+	console.log(curCycleData);
 	const { t } = useTranslation();
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
 
@@ -272,8 +272,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								selectedCycleDetails={curCycleData || {}}
 								startDateValue={type !== 'Add' && editableDetails ? editableDetails?.startDate : null}
 								endDateValue={type !== 'Add' && editableDetails ? editableDetails?.endDate : null}
-								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
+								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 									range && handleDateOverlapCheck(range, start, end);
 								}}

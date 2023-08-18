@@ -27,7 +27,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 								id={'performance-review-name'}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('performanceReviewName')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('performanceCycleName')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -51,7 +51,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 								id={'duration'}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('durationLevel')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('setaDuration')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -63,7 +63,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 								id={'assesses'}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('assessesLevel')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('performancePeriod')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>

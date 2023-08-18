@@ -107,6 +107,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		isVisibleIfFinalCompleted: false,
 		isVisibleOnlyFinalIfFinalCompleted: false,
 		isVisibleThreeSixtyCompleted: true,
+		scoreCalculatedUponRadio:5,
+		scoreCalculatedUpon:5
 	};
 	const staticData = {
 		selectedUser: [],
@@ -804,6 +806,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({ ...performanceFormData, [name]: value });
 			}
+		} else if (name === 'scoreCalculatedUponText') {
+			if (value === '' || regexp.test(value)) {
+				setIsPerformanceFormEdited(true);
+				setPerformanceFormData({ ...performanceFormData, [name]: value, scoreCalculatedUponRadio: '' });
+			}
 		} else if (
 			name === 'isVisibleIfEachCompleted' ||
 			name === 'isVisibleIfFinalCompleted' ||
@@ -944,6 +951,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		return false;
 	};
 
+	const handleScoreChange = (e: any, value: any) => {
+		console.log(e, value);
+		setIsPerformanceFormEdited(true);
+		setPerformanceFormData({
+			...performanceFormData,
+			scoreCalculatedUpon: parseInt(value),
+			scoreCalculatedUponRadio: parseInt(value),
+			scoreCalculatedUponText: '',
+		});
+	};
 	return (
 		<>
 			<div ref={refObject}>
@@ -1033,16 +1050,40 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							<Box className='perform-score-radio'>
 								<FormControl>
 									<FormLabel id='perform-score-radio-label'>{t('performScoreRadioLabel')}</FormLabel>
-									<RadioGroup aria-labelledby='perform-score-buttons-label' defaultValue='5' name='perform-score-group'>
-										<FormControlLabel value='5' control={<Radio />} label='5' />
-										<FormControlLabel value='10' control={<Radio />} label='10' />
-										<FormControlLabel value='15' control={<Radio />} label='15' />
-										<FormControlLabel value='20' control={<Radio />} label='20' />
+									<RadioGroup
+										aria-labelledby='perform-score-buttons-label'
+										name='perform-score-group'
+										onChange={handleScoreChange}
+									>
+										<FormControlLabel
+											checked={performanceFormData.scoreCalculatedUponRadio === 5}
+											value={5}
+											control={<Radio />}
+											label='5'
+										/>
+										<FormControlLabel
+											value={10}
+											control={<Radio />}
+											label='10'
+											checked={performanceFormData.scoreCalculatedUponRadio === 10}
+										/>
+										<FormControlLabel
+											value={15}
+											control={<Radio />}
+											label='15'
+											checked={performanceFormData.scoreCalculatedUponRadio === 15}
+										/>
+										<FormControlLabel
+											value={20}
+											control={<Radio />}
+											label='20'
+											checked={performanceFormData.scoreCalculatedUponRadio === 20}
+										/>
 									</RadioGroup>
 									<Box className='other-score'>
 										<TextField
 											id='other'
-											//value={''}
+											value={performanceFormData.scoreCalculatedUponText}
 											fullWidth
 											placeholder={t('other')}
 											//error={''}
@@ -1052,6 +1093,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 													{t('otherValidation')}
 												</>
 											}
+											name={'scoreCalculatedUponText'}
+											onChange={handlePerformanceReviewValueChange}
 										/>
 									</Box>
 								</FormControl>
@@ -1096,7 +1139,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								)}
 							</Box>
 						</Box>
-						<Box className={`perform-card perform-input-stream perform-visibility`}>
+						{/* <Box className={`perform-card perform-input-stream perform-visibility`}>
 							<Box className='perform-card-head'>
 								<Box>
 									<Typography>{t('performVisibilitySettings')}</Typography>
@@ -1169,7 +1212,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							</Box>
-						</Box>
+						</Box> */}
 						<Box className={`perform-card perform-input-stream assessment-visibility`}>
 							<Box className='perform-card-head'>
 								<Box>
@@ -1178,58 +1221,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							</Box>
 							<AssessmentSettingVisibility {...props} />
 						</Box>
-						<Box className='perform-card perform-input-stream'>
-							<Box className='perform-card-head'>
-								<Box>
-									<Typography className='form-label-required'>
-										<>
-											{t('competencySettings')}
-											<sup>*</sup>
-										</>
-									</Typography>
-									<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
-								</Box>
 
-								<OKRButton
-									disabled={type === 'View' ? true : false}
-									handleClick={handleManageReviewForm}
-									className={'btn-link'}
-									icon={<TemplateIcon />}
-									text={t('mngRatingForm')}
-								/>
-							</Box>
-							{/* {competencyRatingFormError &&
-							competencyRatingFormError?.type === 'ratingForm' &&
-							competencyRatingFormError?.helperText ? (
-								<InformationMessage messageText={competencyRatingFormError?.helperText} icon={true} />
-							) : (
-								<></>
-							)} */}
-							<CompetencyRatingSettings
-								{...props}
-								performanceFormData={performanceFormData}
-								setPerformanceFormData={setPerformanceFormData}
-								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
-								performanceReviewRoleList={performanceReviewRoleList}
-								performanceReviewRoleError={performanceReviewRoleError}
-								performanceReviewCoreValueList={performanceReviewCoreValueList}
-								performanceReviewCoreValueError={performanceReviewCoreValueError}
-								competencyRatingFormError={competencyRatingFormError}
-							/>
-
-							<Box id='competency_rating_form_scroll' className='setting-box-error'>
-								{isCompetencyRatingFormError() ? (
-									<Typography variant='body2'>
-										<>
-											<sup>*</sup>
-											{t('competencyRatingFormErrorMsg')}
-										</>
-									</Typography>
-								) : (
-									<></>
-								)}
-							</Box>
-						</Box>
 						<Box className='perform-card perform-input-stream'>
 							<Box className='perform-card-head'>
 								<Box>
@@ -1284,7 +1276,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											text={t('saveDraft')}
 										/>
 
-										{isFormFilled ? (
+										{1 || isFormFilled ? (
 											<OKRButton
 												disabled={!isFormFilled || loader ? true : false}
 												handleClick={savePerformanceAsPublish}
