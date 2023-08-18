@@ -114,7 +114,11 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
-				<InformationMessage className={'information-message-user'} messageText={t('checkinTopMsg')} icon={true} />
+				{selectedTab === 2 ? (
+					<></>
+				) : (
+					<InformationMessage className={'information-message-user'} messageText={t('checkinTopMsg')} icon={true} />
+				)}
 				<Box className='drawer-form-fields checkins-drawer-setting'>
 					<Box className='drawer-field-row search-field-row'>
 						<GlobalSearch

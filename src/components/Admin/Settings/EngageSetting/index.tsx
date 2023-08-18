@@ -132,7 +132,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 			teamId: organisationDetails.teamId,
 			cadenceDays: organisationDetails.cadenceDays,
 			checkInVisibilty: organisationDetails.checkInVisibilty,
-			isChangeCheckInVisibilty: organisationDetails?.isChangeCheckInVisibilty,
+			// isChangeCheckInVisibilty: organisationDetails?.isChangeCheckInVisibilty,
 		};
 
 		const response = await props.updateEngageSettings(orgData);
@@ -271,7 +271,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 										/>
 									</Box>
 								</Box>
-								<Box className='engage-setting-switch'>
+								{/* <Box className='engage-setting-switch'>
 									<FormControlLabel
 										control={
 											<Switch
@@ -286,7 +286,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 										label={t('checkinsVisibilitySwitch')}
 										labelPlacement='end'
 									/>
-								</Box>
+								</Box> */}
 							</Box>
 						</Box>
 					</Box>
