@@ -1687,5 +1687,7 @@
 	"performancePeriod":"Performance period",
 	"performancePeriodLabel":"For which the users will be assessed",
 	"assessmentPeriodLabel":"Users will be able to take the assessment by this period",
-	"dragDropLabel":"Drag & drop"
+	"dragDropLabel":"Drag & drop",
+	"performanceCycleName":"Performance Cycle Name"
+	
 }
