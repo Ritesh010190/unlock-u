@@ -35,6 +35,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		deleteCheckin,
 		selectedTab,
 		setSelectedTab,
+		setIsVisibilitySettingEdited,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -81,6 +82,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 					user[0].isNew = true;
 					setCheckinSettingList([...checkinSettingList, user[0]]);
 					setAddUserOpen(false);
+					setIsVisibilitySettingEdited(true);
 				}
 			} else {
 				enqueueSnackbar(t('someErrorOccurred'), {
