@@ -167,6 +167,11 @@ export const QuestionList: React.FC<any> = (props: any) => {
 								callingFrom={callingFrom}
 								customScaleType={customScaleType}
 							/>
+							{question.isSectionQuestionTypeError ? (
+								<Typography style={{ color: 'red' }}>{question?.sectionQuestionTypeErrorMessage || ''}</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 						{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length > 1 ? (
 							<OKRButton

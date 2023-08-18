@@ -46,6 +46,7 @@ export interface RatingFormSectionRequest {
 	isSectionDescriptionError?: boolean;
 	sectionDescriptionErrorMessage?: string | null;
 	isExpand: boolean;
+	isQuestionMandatoryError: boolean;
 	ratingFormDetailRequest: RatingFormDetailRequest[];
 }
 export interface AssessmentFormDetails {
@@ -91,6 +92,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				isSectionDescriptionError: false,
 				sectionDescriptionErrorMessage: '',
 				isExpand: false,
+				isQuestionMandatoryError: false,
 				ratingFormDetailRequest: [
 					{
 						ratingFormDetailsId: 0,
@@ -136,7 +138,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	};
 
 	const [open, setOpen] = useState(false);
-	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type });
 	const [assessmentFormDetails, setAssessmentFormDetails] =
 		useState<AssessmentFormDetails>(defaultAssessmentFormObject);
 	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
@@ -166,10 +168,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			return [];
 		}
 	};
-	const handleBackButtonOnClick = () => {
-		// console.log('handleBackButtonOnClick ===>', isPerformanceFormEdited);
-		if (isAssessmentFormEdited) {
-			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+	const handleBackButtonOnClick = (direct = false) => {
+		if (isAssessmentFormEdited && direct === false) {
+			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'unSave' });
 		} else {
 			setIsAssessmentFormEdited(false);
 			handleBacAssessmentFormButtonClick();
@@ -178,11 +179,15 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setIsAssessmentFormEdited(false);
-			handleBacAssessmentFormButtonClick();
-			setModalProps({ open: false, message: '', details: '' });
+			const { type } = modalProps || {};
+			if (type === 'unSave') {
+				setIsAssessmentFormEdited(false);
+				handleBacAssessmentFormButtonClick();
+			} else if (type === 'QuestionError') {
+			}
+			setModalProps({ open: false, message: '', details: '', type: '' });
 		} else {
-			setModalProps({ open: false, message: '', details: '' });
+			setModalProps({ open: false, message: '', details: '', type: '' });
 		}
 	};
 	const handleSectionClick = (e: any, sectionIndex: number) => {
@@ -333,7 +338,12 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const handleAssessmentFormNameChange = (event: any) => {
 		try {
 			const { name, value } = event?.target || {};
-			setAssessmentFormDetails({ ...assessmentFormDetails, [name]: value, formNameError: '' });
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				[name]: value,
+				formNameError: '',
+				isFormNameError: false,
+			});
 			setIsAssessmentFormEdited(true);
 		} catch (e) {
 			setAssessmentFormDetails({ ...assessmentFormDetails, formName: '' });
@@ -406,9 +416,13 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				if (questionDetails) {
 					if (key === 'questionsName') {
 						questionDetails.questionsName = value;
+						questionDetails.isSectionQuestionNameError = false;
+						questionDetails.sectionQuestionNameErrorMessage = '';
 					}
 					if (key === 'questionsType') {
 						questionDetails.questionsType = value;
+						questionDetails.isSectionQuestionTypeError = false;
+						questionDetails.sectionQuestionTypeErrorMessage = '';
 					}
 					if (key === 'questionsTypeName') {
 						questionDetails.questionsTypeName = value;
@@ -418,6 +432,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					}
 					if (key === 'isQuestionsMandatory') {
 						questionDetails.isQuestionsMandatory = value;
+						sectionDetails.isQuestionMandatoryError = false;
 					}
 					if (key === 'isCommentBoxAvailable') {
 						questionDetails.isCommentBoxAvailable = value;
@@ -727,16 +742,199 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			console.error(e);
 		}
 	};
+	const validateAssessmentForm = () => {
+		if (!assessmentFormDetails?.formName) {
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				isFormNameError: true,
+				formNameError: 'Please enter Form Name',
+			});
+
+			return false;
+		} else if (assessmentFormDetails?.formName && assessmentFormDetails?.formName?.trim() === '') {
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				isFormNameError: true,
+				formNameError: 'Please enter Form Name',
+			});
+
+			return false;
+		} else {
+			return true;
+		}
+	};
+	const validateFormSection = () => {
+		try {
+			const { ratingFormSectionRequest } = assessmentFormDetails;
+			const ratingScaleDetailsData =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			let updatedRatingScaleDetailsData = ratingScaleDetailsData;
+			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: RatingFormSectionRequest) => {
+				const data = { ...rating };
+				if (!data?.name || (data?.name && data?.name?.trim() === '')) {
+					data.isSectionNameError = true;
+					data.sectionNameErrorMessage = null;
+				}
+				if (!data?.description || (data?.description && data?.description?.trim() === '')) {
+					data.isSectionDescriptionError = true;
+					data.sectionDescriptionErrorMessage = null;
+				}
+
+				return data;
+			});
+			const firstErrorIndex = updatedRatingScaleDetailsData?.findIndex(
+				(rec: RatingFormSectionRequest) => rec?.isSectionNameError
+			);
+			const firstDescriptionErrorIndex = updatedRatingScaleDetailsData?.findIndex(
+				(rec: RatingFormSectionRequest) => rec?.isSectionDescriptionError
+			);
+			updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
+				const data = { ...rating };
+				if (data?.isSectionNameError && index === firstErrorIndex) {
+					data.sectionNameErrorMessage = 'Section name is mandatory';
+				}
+				if (data?.isSectionDescriptionError && index === firstDescriptionErrorIndex) {
+					data.sectionDescriptionErrorMessage = 'Section description is mandatory';
+				}
+				// Duplicate label description
+
+				return data;
+			});
+			const isErrorAvailable = updatedRatingScaleDetailsData.find(
+				(rec: RatingFormSectionRequest) => rec.isSectionNameError || rec.isSectionDescriptionError
+			);
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: updatedRatingScaleDetailsData,
+			});
+			return !Boolean(isErrorAvailable);
+		} catch (error) {
+			return false;
+		}
+	};
+	const validateSectionQuestion = () => {
+		try {
+			let isErrorAvailable = true;
+			let errorCount = 0;
+			let errorTypeCount = 0;
+			const { ratingFormSectionRequest } = assessmentFormDetails;
+			const ratingScaleDetailsData =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			let updatedRatingScaleDetailsData = ratingScaleDetailsData;
+			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: RatingFormSectionRequest) => {
+				const data = { ...rating };
+				data.ratingFormDetailRequest.map((question: RatingFormDetailRequest) => {
+					if (!question?.questionsName || (question?.questionsName && question?.questionsName?.trim() === '')) {
+						question.isSectionQuestionNameError = true;
+						if (errorCount === 0) {
+							question.sectionQuestionNameErrorMessage = 'Question name is mandatory';
+						} else {
+							question.sectionQuestionNameErrorMessage = null;
+						}
+						isErrorAvailable = false;
+						errorCount = errorCount + 1;
+					}
+					if (!question?.questionsType) {
+						question.isSectionQuestionTypeError = true;
+						if (errorTypeCount === 0) {
+							question.sectionQuestionTypeErrorMessage = 'Question type is mandatory';
+						} else {
+							question.sectionQuestionTypeErrorMessage = null;
+						}
+						isErrorAvailable = false;
+						errorTypeCount = errorTypeCount + 1;
+					}
+					return question;
+				});
+
+				return data;
+			});
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: updatedRatingScaleDetailsData,
+			});
+
+			return isErrorAvailable;
+		} catch (error) {
+			return false;
+		}
+	};
+	const validateSectionRatingQuestionMandatory = () => {
+		try {
+			let isErrorAvailable = null;
+			const { ratingFormSectionRequest } = assessmentFormDetails;
+			const ratingScaleDetailsData =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			let updatedRatingScaleDetailsData = ratingScaleDetailsData;
+			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: RatingFormSectionRequest) => {
+				const data = { ...rating };
+				const isQuestionMandatoryData = data.ratingFormDetailRequest.filter(
+					(question: RatingFormDetailRequest) => question.questionsType === Enums.FOUR
+				);
+				if (isQuestionMandatoryData?.length === data.ratingFormDetailRequest?.length) {
+					data.isQuestionMandatoryError = true;
+				} else {
+					data.isQuestionMandatoryError = false;
+				}
+				return data;
+			});
+			isErrorAvailable = updatedRatingScaleDetailsData?.find(
+				(rating: RatingFormSectionRequest) => rating.isQuestionMandatoryError
+			);
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: updatedRatingScaleDetailsData,
+			});
+
+			return !Boolean(isErrorAvailable);
+		} catch (error) {
+			return false;
+		}
+	};
+	const validateSectionQuestionMandatory = () => {
+		try {
+			let isErrorAvailable = null;
+			const { ratingFormSectionRequest } = assessmentFormDetails;
+			const ratingScaleDetailsData =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			let updatedRatingScaleDetailsData = ratingScaleDetailsData;
+			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: RatingFormSectionRequest) => {
+				const data = { ...rating };
+				const isQuestionMandatoryData = data.ratingFormDetailRequest.find(
+					(question: RatingFormDetailRequest) => question.isQuestionsMandatory
+				);
+				if (!isQuestionMandatoryData) {
+					data.isQuestionMandatoryError = true;
+				} else {
+					data.isQuestionMandatoryError = false;
+				}
+				return data;
+			});
+			isErrorAvailable = updatedRatingScaleDetailsData?.find(
+				(rating: RatingFormSectionRequest) => rating.isQuestionMandatoryError
+			);
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: updatedRatingScaleDetailsData,
+			});
+
+			return !Boolean(isErrorAvailable);
+		} catch (error) {
+			return false;
+		}
+	};
 	const handleAssessmentFormSaveAsDraft = async (e: any) => {
 		try {
-			setLoader(true);
-			const requestPayload = { ...assessmentFormDetails, isPublish: false };
-			if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
-				const response: any = await dispatch(ratingFormUpdate(requestPayload));
-				createUpdateAPIResponse(response, 'Draft');
-			} else {
-				const response: any = await dispatch(ratingFormCreate(requestPayload));
-				createUpdateAPIResponse(response, 'Draft');
+			if (validateAssessmentForm()) {
+				setLoader(true);
+				const requestPayload = { ...assessmentFormDetails, isPublish: false };
+				if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
+					const response: any = await dispatch(ratingFormUpdate(requestPayload));
+					createUpdateAPIResponse(response, 'Draft');
+				} else {
+					const response: any = await dispatch(ratingFormCreate(requestPayload));
+					createUpdateAPIResponse(response, 'Draft');
+				}
 			}
 		} catch (error) {
 			console.error(error);
@@ -744,14 +942,38 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	};
 	const handleAssessmentFormPublish = async (e: any) => {
 		try {
-			setLoader(true);
-			const requestPayload = { ...assessmentFormDetails, isPublish: true };
-			if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
-				const response: any = await dispatch(ratingFormUpdate(requestPayload));
-				createUpdateAPIResponse(response, 'Publish');
-			} else {
-				const response: any = await dispatch(ratingFormCreate(requestPayload));
-				createUpdateAPIResponse(response, 'Publish');
+			if (validateAssessmentForm()) {
+				if (validateFormSection()) {
+					if (validateSectionQuestion()) {
+						if (validateSectionRatingQuestionMandatory()) {
+							if (validateSectionQuestionMandatory()) {
+								setLoader(true);
+								const requestPayload = { ...assessmentFormDetails, isPublish: true };
+								if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
+									const response: any = await dispatch(ratingFormUpdate(requestPayload));
+									createUpdateAPIResponse(response, 'Publish');
+								} else {
+									const response: any = await dispatch(ratingFormCreate(requestPayload));
+									createUpdateAPIResponse(response, 'Publish');
+								}
+							} else {
+								setModalProps({
+									open: true,
+									message: 'Question needs to be mandatory',
+									details: '',
+									type: 'QuestionError',
+								});
+							}
+						} else {
+							setModalProps({
+								open: true,
+								message: 'There should be at least one mandatory rating question',
+								details: '',
+								type: 'QuestionError',
+							});
+						}
+					}
+				}
 			}
 		} catch (error) {
 			console.error(error);
@@ -761,8 +983,8 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		if (response) {
 			setLoader(false);
 			if (response?.data && response?.data?.status === 200) {
-				console.log(response?.data);
 				setIsAssessmentFormEdited(false);
+				handleBackButtonOnClick(true);
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
@@ -793,7 +1015,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head'>
 							<Box className='back-to-main'>
 								<Typography variant='body2'>
-									<Link id='back-btn' onClick={handleBackButtonOnClick}>
+									<Link id='back-btn' onClick={(e) => handleBackButtonOnClick(false)}>
 										<BackArrow /> {t('back')}
 									</Link>
 								</Typography>
@@ -882,7 +1104,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																			<Box
 																				className={`assessment-form-collapse full-rectangular-card ${
 																					section.isExpand ? 'expand-row' : ''
-																				}`}
+																				} ${section.isQuestionMandatoryError ? 'show-error' : ''}`}
 																			>
 																				<Tooltip arrow title={t('dragDropLabel')}>
 																					<span className='drag-icon'>
@@ -1127,7 +1349,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			{modalProps && modalProps.open && (
 				<AlertDialog
 					module='PerformanceReviewList'
-					isCancel={false}
+					isCancel={modalProps?.type === 'QuestionError' ? true : false}
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
