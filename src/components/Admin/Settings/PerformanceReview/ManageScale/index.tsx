@@ -35,11 +35,12 @@ export const ManageScale: React.FC<any> = (props: any) => {
 					<ManageScaleTab {...props} />
 				</Box>
 			}
+			cancelBtnText={customScaleType === 'View' ? t('back') : t('cancelBtn')}
 			saveButtonText={customScaleType === 'Edit' ? t('update') : t('saveBtn')}
 			rightCloseBtn={false}
 			isSaveDraft={false}
 			isFooterVisible={manageScaleTabSelected === 0 ? false : true}
-			isSaveButtonVisible={true}
+			isSaveButtonVisible={customScaleType === 'View' ? false : true}
 			isSaveButtonDisabled={customScaleType === 'View' || loader ? true : false}
 			//isDraftButtonDisabled={loader}
 			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
