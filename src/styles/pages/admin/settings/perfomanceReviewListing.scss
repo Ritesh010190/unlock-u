@@ -117,7 +117,8 @@
 					}
 				}
 			}
-			&.perform-col3 {
+			&.perform-col3,
+			&.perform-col4 {
 				.MuiTypography-body1 {
 					font-size: $font-size-h5;
 				}
@@ -172,16 +173,16 @@
 				width: 18%;
 			}
 			&.perform-col4 {
-				width: 9%;
+				width: 18%;
 			}
 			&.perform-col5 {
 				width: 11%;
 			}
 			&.perform-col6 {
-				width: 11%;
+				width: 12%;
 			}
 			&.perform-col7 {
-				width: 11%;
+				width: 12%;
 			}
 		}
 	}
