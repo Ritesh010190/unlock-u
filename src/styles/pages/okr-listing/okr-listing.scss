@@ -208,12 +208,12 @@
 						cursor: default;
 					}
 				}
-				.card-toggle{
-					.set-timeline-area{
+				.card-toggle {
+					.set-timeline-area {
 						cursor: default;
-						.timeline-field{
-							.calendar-btn{
-								button{
+						.timeline-field {
+							.calendar-btn {
+								button {
 									cursor: default;
 								}
 							}
@@ -1027,8 +1027,10 @@
 		}
 		.progress-contributor-info {
 			width: 42%;
+			min-width: 42%;
 			@media screen and (min-width: 1600px) {
 				width: 32%;
+				min-width: 32%;
 			}
 			&.deleted-user {
 				.user-info {
@@ -1151,11 +1153,13 @@
 
 					.progress-contributor-progress {
 						width: 58%;
+						min-width: 58%;
 						padding: 0 0 0 15px;
 						@include flex;
 						@include align-items(center);
 						@media screen and (min-width: 1600px) {
-							width: 78%;
+							width: 68%;
+							min-width: 68%;
 						}
 						&.deleted-user {
 							.progress-kebab-icon {
@@ -1509,6 +1513,7 @@
 				padding: 10px 20px;
 				.progress-contributor-info {
 					width: 100%;
+					min-width: 100%;
 					.user-info {
 						padding-top: 0;
 					}
