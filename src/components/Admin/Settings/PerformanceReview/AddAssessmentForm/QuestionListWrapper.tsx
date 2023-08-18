@@ -15,6 +15,9 @@ export const QuestionListWrapper: React.FC<any> = (props: any) => {
 		getScaleListByType,
 		handleScaleNameChange,
 		handleDeleteQuestion,
+		handleIsQuestionMandatory,
+		handleIsCommentBoxAvailable,
+		handleIsCommentBoxMandatory,
 	} = props;
 
 	return (
@@ -54,6 +57,9 @@ export const QuestionListWrapper: React.FC<any> = (props: any) => {
 															getScaleListByType={getScaleListByType}
 															handleScaleNameChange={handleScaleNameChange}
 															handleDeleteQuestion={handleDeleteQuestion}
+															handleIsQuestionMandatory={handleIsQuestionMandatory}
+															handleIsCommentBoxAvailable={handleIsCommentBoxAvailable}
+															handleIsCommentBoxMandatory={handleIsCommentBoxMandatory}
 														/>
 													</Fragment>
 												)}

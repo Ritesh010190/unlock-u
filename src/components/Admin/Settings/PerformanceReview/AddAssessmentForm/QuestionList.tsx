@@ -49,6 +49,9 @@ export const QuestionList: React.FC<any> = (props: any) => {
 		getItemStyle,
 		provided,
 		snapshot,
+		handleIsQuestionMandatory,
+		handleIsCommentBoxAvailable,
+		handleIsCommentBoxMandatory,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -205,10 +208,12 @@ export const QuestionList: React.FC<any> = (props: any) => {
 											<Grid item>
 												<Box>
 													<Switch
-														id='isQuestionMandatory'
-														name='isQuestionMandatory'
-														checked={false}
-														//onChange={handleScaleActiveToggleClick}
+														// id='isQuestionMandatory'
+														// name='isQuestionMandatory'
+														checked={question?.isQuestionsMandatory}
+														onChange={(e) =>
+															handleIsQuestionMandatory(e, question, questionIndex, section, sectionIndex)
+														}
 														inputProps={{ 'aria-label': 'controlled' }}
 													/>
 												</Box>
@@ -311,10 +316,12 @@ export const QuestionList: React.FC<any> = (props: any) => {
 													<Grid item>
 														<Box>
 															<Switch
-																id='isQuestionMandatory'
-																name='isQuestionMandatory'
-																checked={false}
-																//onChange={handleScaleActiveToggleClick}
+																// id='isQuestionMandatory'
+																// name='isQuestionMandatory'
+																checked={question?.isQuestionsMandatory}
+																onChange={(e) =>
+																	handleIsQuestionMandatory(e, question, questionIndex, section, sectionIndex)
+																}
 																inputProps={{ 'aria-label': 'controlled' }}
 															/>
 														</Box>
@@ -327,10 +334,13 @@ export const QuestionList: React.FC<any> = (props: any) => {
 													<Grid item>
 														<Box>
 															<Switch
-																id='addCommentBox'
-																name='addCommentBox'
-																checked={false}
-																//onChange={handleScaleActiveToggleClick}
+																// id='addCommentBox'
+																// name='addCommentBox'
+																disabled={!question?.isQuestionsMandatory && !question?.isQuestionsMandatory}
+																checked={question?.isCommentBoxAvailable}
+																onChange={(e) =>
+																	handleIsCommentBoxAvailable(e, question, questionIndex, section, sectionIndex)
+																}
 																inputProps={{ 'aria-label': 'controlled' }}
 															/>
 														</Box>
@@ -343,10 +353,13 @@ export const QuestionList: React.FC<any> = (props: any) => {
 													<Grid item>
 														<Box>
 															<Switch
-																id='isCommentMandatory'
-																name='isCommentMandatory'
-																checked={false}
-																//onChange={handleScaleActiveToggleClick}
+																// id='isCommentMandatory'
+																// name='isCommentMandatory'
+																disabled={!question?.isCommentBoxAvailable}
+																checked={question?.isCommentBoxMandatory}
+																onChange={(e) =>
+																	handleIsCommentBoxMandatory(e, question, questionIndex, section, sectionIndex)
+																}
 																inputProps={{ 'aria-label': 'controlled' }}
 															/>
 														</Box>

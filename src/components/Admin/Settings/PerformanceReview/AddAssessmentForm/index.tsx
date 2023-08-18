@@ -17,6 +17,7 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../config/enums';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { QuestionListWrapper } from './QuestionListWrapper';
+import { ratingFormCreate, ratingFormUpdate } from '../../../../../action/adminSettings';
 
 export interface RatingFormDetailRequest {
 	ratingFormDetailsId: number;
@@ -415,6 +416,15 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					if (key === 'performanceScaleId') {
 						questionDetails.performanceScaleId = value;
 					}
+					if (key === 'isQuestionsMandatory') {
+						questionDetails.isQuestionsMandatory = value;
+					}
+					if (key === 'isCommentBoxAvailable') {
+						questionDetails.isCommentBoxAvailable = value;
+					}
+					if (key === 'isCommentBoxMandatory') {
+						questionDetails.isCommentBoxMandatory = value;
+					}
 				}
 			}
 			setAssessmentFormDetails({
@@ -491,6 +501,112 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				section,
 				'performanceScaleId',
 				firstItemDetails?.performanceScaleId || 0,
+				'question',
+				question,
+				questionIndex,
+				sectionIndex
+			);
+			updateQuestionDetails(section, 'isQuestionsMandatory', false, 'question', question, questionIndex, sectionIndex);
+			updateQuestionDetails(section, 'isCommentBoxAvailable', false, 'question', question, questionIndex, sectionIndex);
+			updateQuestionDetails(section, 'isCommentBoxMandatory', false, 'question', question, questionIndex, sectionIndex);
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			// setIsAssessmentFormEdited(true);
+			console.error(e);
+		}
+	};
+	const handleIsQuestionMandatory = (
+		e: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		try {
+			const { checked } = e?.target || {};
+			updateQuestionDetails(
+				section,
+				'isQuestionsMandatory',
+				checked,
+				'question',
+				question,
+				questionIndex,
+				sectionIndex
+			);
+			if (!checked) {
+				updateQuestionDetails(
+					section,
+					'isCommentBoxAvailable',
+					false,
+					'question',
+					question,
+					questionIndex,
+					sectionIndex
+				);
+				updateQuestionDetails(
+					section,
+					'isCommentBoxMandatory',
+					false,
+					'question',
+					question,
+					questionIndex,
+					sectionIndex
+				);
+			}
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			// setIsAssessmentFormEdited(true);
+			console.error(e);
+		}
+	};
+	const handleIsCommentBoxAvailable = (
+		e: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		try {
+			const { checked } = e?.target || {};
+			updateQuestionDetails(
+				section,
+				'isCommentBoxAvailable',
+				checked,
+				'question',
+				question,
+				questionIndex,
+				sectionIndex
+			);
+			if (!checked) {
+				updateQuestionDetails(
+					section,
+					'isCommentBoxMandatory',
+					false,
+					'question',
+					question,
+					questionIndex,
+					sectionIndex
+				);
+			}
+			setIsAssessmentFormEdited(true);
+		} catch (e) {
+			// setIsAssessmentFormEdited(true);
+			console.error(e);
+		}
+	};
+	const handleIsCommentBoxMandatory = (
+		e: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		try {
+			const { checked } = e?.target || {};
+			updateQuestionDetails(
+				section,
+				'isCommentBoxMandatory',
+				checked,
 				'question',
 				question,
 				questionIndex,
@@ -611,6 +727,64 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			console.error(e);
 		}
 	};
+	const handleAssessmentFormSaveAsDraft = async (e: any) => {
+		try {
+			setLoader(true);
+			const requestPayload = { ...assessmentFormDetails, isPublish: false };
+			if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
+				const response: any = await dispatch(ratingFormUpdate(requestPayload));
+				createUpdateAPIResponse(response, 'Draft');
+			} else {
+				const response: any = await dispatch(ratingFormCreate(requestPayload));
+				createUpdateAPIResponse(response, 'Draft');
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleAssessmentFormPublish = async (e: any) => {
+		try {
+			setLoader(true);
+			const requestPayload = { ...assessmentFormDetails, isPublish: true };
+			if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
+				const response: any = await dispatch(ratingFormUpdate(requestPayload));
+				createUpdateAPIResponse(response, 'Publish');
+			} else {
+				const response: any = await dispatch(ratingFormCreate(requestPayload));
+				createUpdateAPIResponse(response, 'Publish');
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const createUpdateAPIResponse = (response: any, type: string) => {
+		if (response) {
+			setLoader(false);
+			if (response?.data && response?.data?.status === 200) {
+				console.log(response?.data);
+				setIsAssessmentFormEdited(false);
+				// const { messageList } = response.data;
+				// const keys = Object.keys(messageList);
+				// const messages = keys.map((item) => messageList[item]);
+				// enqueueSnackbar(messages || 'Rating form created successfully', {
+				// 	variant: 'success',
+				// 	autoHideDuration: 3000,
+				// });
+				// setAssessmentTabSelected({ activeTab: 0 });
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while adding assessment form', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		} else {
+			setLoader(false);
+		}
+	};
+
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
@@ -881,6 +1055,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																							getScaleListByType={getScaleListByType}
 																							handleScaleNameChange={handleScaleNameChange}
 																							handleDeleteQuestion={handleDeleteQuestion}
+																							handleIsQuestionMandatory={handleIsQuestionMandatory}
+																							handleIsCommentBoxAvailable={handleIsCommentBoxAvailable}
+																							handleIsCommentBoxMandatory={handleIsCommentBoxMandatory}
 																						/>
 																						<Box className='section-actions'>
 																							<OKRButton
@@ -924,11 +1101,23 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 
 					{/* assessment form action */}
 					<Box className='add-assessment-action'>
-						<Box className='dot-wrap'>
+						{/* <Box className='dot-wrap'>
 							<OKRButton disabled={true} className={'btn-link btn-preview'} id={'btn-preview'} text={t('preview')} />
-						</Box>
-						<OKRButton disabled={loader} className={'btn-link'} id={'btn-save-draft'} text={t('saveAsDraft')} />
-						<OKRButton disabled={loader} className={'btn-primary'} id={'btn-publish'} text={t('submit')} />
+						</Box> */}
+						<OKRButton
+							disabled={loader}
+							className={'btn-link'}
+							id={'btn-save-draft'}
+							text={t('saveAsDraft')}
+							handleClick={handleAssessmentFormSaveAsDraft}
+						/>
+						<OKRButton
+							disabled={loader}
+							className={'btn-primary'}
+							id={'btn-publish'}
+							text={t('submit')}
+							handleClick={handleAssessmentFormPublish}
+						/>
 					</Box>
 				</Box>
 			</div>
