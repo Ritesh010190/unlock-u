@@ -983,13 +983,13 @@
 		@include custom-scrollbar-small-width;
 	}
 	&.point-tooltip-page {
-		margin-top: 7px;
-		margin-left: 0px;
-		&::before {
-			right: 54px;
-			left: auto;
-		}
-	}
+	// 	margin-top: 7px;
+	// 	margin-left: 0px;
+	// 	&::before {
+	// 		right: 54px;
+	// 		left: auto;
+	// 	}
+	// }
 }
 /**assessment setting drawer css start here**/
 .assessment-setting-drawer {
@@ -1281,5 +1281,20 @@
 .required-field {
 	sup {
 		margin-left: 2px;
+	}
+}
+.assessment-list-content {
+	.assessment-chip {
+		&.MuiChip-root {
+			padding: 0 7px;
+			color: $color-primary2;
+			line-height: 1;
+			border: 1px solid $color-bg-tag;
+			&.draft-chip {
+				color: $color-tags;
+				border: 1px solid $color-tags;
+				background-color: $color-okr-highlighter;
+			}
+		}
 	}
 }

@@ -37,6 +37,11 @@
 		}
 	}
 }
+.error-top-pos {
+	.MuiFormHelperText-root {
+		top: 0px;
+	}
+}
 .title-read-mode {
 	border: 1.4px solid transparent;
 	padding: 4px 7px;
@@ -88,6 +93,9 @@
 				}
 			}
 		}
+		&.show-error {
+			border-color: $color-text-info;
+		}
 		.assessment-section-head {
 			position: relative;
 			padding: 20px 20px 20px;
@@ -131,6 +139,11 @@
 				}
 				.MuiButtonBase-root {
 					margin-top: 4px;
+				}
+				.error-top-pos {
+					.MuiFormHelperText-root {
+						min-width: 190px;
+					}
 				}
 			}
 			.title-edit-mode {
@@ -295,6 +308,21 @@
 						line-height: 22px;
 					}
 				}
+				.error-text-field {
+					.MuiFormLabel-root {
+						color: $color-text-info;
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+					}
+					.okr-team-dropdown {
+						.dropdown-button {
+							border-color: $color-text-info;
+						}
+					}
+				}
 			}
 			.scale-info {
 				@include flex;
@@ -355,6 +383,16 @@
 						}
 						.MuiSwitch-track {
 							background: rgba($color-primary2, 0.5);
+						}
+					}
+					&.disable-radio {
+						.MuiGrid-item {
+							opacity: 0.5;
+						}
+						.MuiSwitch-root {
+							.MuiSwitch-track {
+								background: $color-primary2;
+							}
 						}
 					}
 				}

@@ -1037,7 +1037,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 								<Box className='title-edit-mode'>
 									<TextField
 										id='add-assessment-form-name'
-										className='helperText-bottom'
+										className='error-top-pos'
 										maxRows={3}
 										multiline
 										placeholder={t('addAssessmentFormName')}
@@ -1152,7 +1152,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																										<Box className='title-edit-mode'>
 																											<TextField
 																												id='section-title'
-																												className='helperText-bottom'
+																												className='error-top-pos'
 																												maxRows={3}
 																												multiline
 																												placeholder={t(

@@ -380,9 +380,9 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 								</ListItem>
 								<ListItem className='assessment-col2'>
 									{record?.isPublish ? (
-										<Chip label={t('publishedLevel')} />
+										<Chip className='assessment-chip' label={t('publishedLevel')} />
 									) : (
-										<Chip className='draft-chip' label={t('draftLevel')} />
+										<Chip className='assessment-chip draft-chip' label={t('draftLevel')} />
 									)}
 								</ListItem>
 								<ListItem className='assessment-col3'>
