@@ -64,6 +64,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		setLoader,
 		loader,
 		type,
+		editableFormDetails,
 		setIsAssessmentFormEdited,
 		isAssessmentFormEdited,
 		refObjectAssessmentForm,
@@ -71,6 +72,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		questionTypeMasterData,
 		getManageScaleListDetails,
 		manageScaleList,
+		handleManageScale,
 	} = props;
 	const defaultAssessmentFormObject = {
 		ratingFormId: 0,
@@ -158,6 +160,91 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	useEffect(() => {
+		if (manageScaleList && manageScaleList?.length) {
+			if (type === 'Edit') {
+				renderDetails(editableFormDetails);
+			} else if (type === 'Clone') {
+				renderDetails(editableFormDetails);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [manageScaleList, type]);
+
+	const renderDetails = (details: any) => {
+		try {
+			const object = { ...defaultAssessmentFormObject };
+			object.formName = details?.name || '';
+			object.isPublish = details?.isPublish;
+			object.ratingFormId = type === 'Edit' ? details?.ratingFormId : 0;
+			object.ratingFormSectionRequest =
+				details?.ratingFormSectionResponse && details?.ratingFormSectionResponse?.length
+					? details?.ratingFormSectionResponse.map((rec: any) => {
+							const data = {
+								ratingFormSectionId: type === 'Edit' ? rec?.ratingFormSectionId : 0,
+								name: rec?.name || '',
+								description: rec?.description || '',
+								sequence: rec?.sequence || 1,
+								isSectionEditable: true,
+								isDescriptionEditable: true,
+								isSectionNameError: false,
+								sectionNameErrorMessage: '',
+								isSectionDescriptionError: false,
+								sectionDescriptionErrorMessage: '',
+								isExpand: true,
+								isQuestionMandatoryError: false,
+								ratingFormDetailRequest:
+									rec?.ratingFormDetailsResponse && rec?.ratingFormDetailsResponse?.length
+										? rec?.ratingFormDetailsResponse.map((item: any) => {
+												const itemX = {
+													ratingFormDetailsId: type === 'Edit' ? item?.ratingFormDetailsId : 0,
+													questionsName: item?.questionsName || '',
+													questionsType: item?.questionsType || 0,
+													questionsTypeName:
+														item?.questionsType && questionTypeMasterData && questionTypeMasterData?.length
+															? questionTypeMasterData.find((it: any) => it.questionTypeId === item?.questionsType)
+																	?.name
+															: '',
+													performanceScaleId: item?.performanceScaleResponse?.performanceScaleId || 0,
+													isQuestionsMandatory: item?.isQuestionsMandatory,
+													isCommentBoxAvailable: item?.isCommentBoxAvailable,
+													isCommentBoxMandatory: item?.isCommentBoxMandatory,
+													sequence: item?.sequence || 1,
+													isSectionQuestionNameError: false,
+													sectionQuestionNameErrorMessage: '',
+													isSectionQuestionTypeError: false,
+													sectionQuestionTypeErrorMessage: '',
+												};
+												return itemX;
+										  })
+										: [
+												{
+													ratingFormDetailsId: 0,
+													questionsName: '',
+													questionsType: 0,
+													questionsTypeName: '',
+													performanceScaleId: 0,
+													isQuestionsMandatory: false,
+													isCommentBoxAvailable: false,
+													isCommentBoxMandatory: false,
+													sequence: 1,
+													isSectionQuestionNameError: false,
+													sectionQuestionNameErrorMessage: '',
+													isSectionQuestionTypeError: false,
+													sectionQuestionTypeErrorMessage: '',
+												},
+										  ],
+							};
+							return data;
+					  })
+					: object.ratingFormSectionRequest;
+
+			// console.log(object);
+			setAssessmentFormDetails({ ...object });
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const getScaleListByType = (scaleName: any, scaleType: any) => {
 		try {
 			return manageScaleList && manageScaleList?.length
@@ -1282,6 +1369,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																							handleIsQuestionMandatory={handleIsQuestionMandatory}
 																							handleIsCommentBoxAvailable={handleIsCommentBoxAvailable}
 																							handleIsCommentBoxMandatory={handleIsCommentBoxMandatory}
+																							handleManageScale={handleManageScale}
 																						/>
 																						<Box className='section-actions'>
 																							<OKRButton

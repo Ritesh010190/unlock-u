@@ -18,6 +18,7 @@ export const QuestionListWrapper: React.FC<any> = (props: any) => {
 		handleIsQuestionMandatory,
 		handleIsCommentBoxAvailable,
 		handleIsCommentBoxMandatory,
+		handleManageScale,
 	} = props;
 
 	return (
@@ -60,6 +61,7 @@ export const QuestionListWrapper: React.FC<any> = (props: any) => {
 															handleIsQuestionMandatory={handleIsQuestionMandatory}
 															handleIsCommentBoxAvailable={handleIsCommentBoxAvailable}
 															handleIsCommentBoxMandatory={handleIsCommentBoxMandatory}
+															handleManageScale={handleManageScale}
 														/>
 													</Fragment>
 												)}
