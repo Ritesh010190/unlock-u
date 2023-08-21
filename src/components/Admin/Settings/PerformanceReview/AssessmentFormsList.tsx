@@ -166,10 +166,10 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 					details: record,
 				});
 			} else if (type === 'Clone') {
-				setAssessmentFormType(type);
+				setAssessmentFormType({ type: type, details: record });
 				handleAddAssessmentFormBtnClick({}, true, type);
 			} else if (type === 'Edit') {
-				setAssessmentFormType(type);
+				setAssessmentFormType({ type: type, details: record });
 				handleAddAssessmentFormBtnClick({}, true, type);
 			} else if (type === 'View') {
 				// setAssessmentFormType(type);

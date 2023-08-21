@@ -1,11 +1,11 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment } from 'react';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ManageScaleForm } from './ManageScaleForm';
 import { CustomScaleForm } from './CustomScaleForm';
 
 export const ManageScaleTab: React.FC<any> = (props: any) => {
-	const { manageScaleTabSelected, setManageScaleTabSelected, resetCustomScaleTabData } = props;
+	const { manageScaleTabSelected, resetCustomScaleTabData, scaleDetailsFromAssessmentForm } = props;
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		resetCustomScaleTabData(newValue, 2);
@@ -26,7 +26,16 @@ export const ManageScaleTab: React.FC<any> = (props: any) => {
 					onChange={handleTabChange}
 					aria-label='Manage Scale Tabs'
 				>
-					<Tab label={t('manageScale')} value={0} {...a11yProps(0)} />
+					<Tab
+						label={t('manageScale')}
+						value={0}
+						{...a11yProps(0)}
+						disabled={
+							scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm'
+								? true
+								: false
+						}
+					/>
 					<Tab label={t('customScale')} value={1} {...a11yProps(1)} />
 				</Tabs>
 				<Box className='drawer-tabs-panel'>

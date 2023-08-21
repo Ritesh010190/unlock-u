@@ -24,6 +24,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 		customScaleType,
 		// scaleDetails,
 		handleUpdateDragDropSequence,
+		scaleDetailsFromAssessmentForm,
 	} = props;
 	const { t } = useTranslation();
 	// const ratingScaleNameMaxLength = 30;
@@ -82,12 +83,26 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 						<FormLabel
 							id='scale-type'
 							component='legend'
-							className={`${customScaleType === 'View' || customScaleType === 'Edit' ? 'disable-label-txt' : ''}`}
+							className={`${
+								customScaleType === 'View' ||
+								customScaleType === 'Edit' ||
+								(scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm')
+									? 'disable-label-txt'
+									: ''
+							}`}
 						>
 							<ScaleType />
 							{t('scaleType')}
 						</FormLabel>
-						<ScaleTypeDropdown {...props} callingFrom={'manageScale'} />
+						<ScaleTypeDropdown
+							{...props}
+							customScaleType={
+								scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm'
+									? 'View'
+									: customScaleType
+							}
+							callingFrom={'manageScale'}
+						/>
 					</Box>
 
 					<Box className='scale-name-field'>

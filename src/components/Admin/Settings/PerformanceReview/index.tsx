@@ -806,7 +806,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		handleClickPerformReview();
 	};
 	const handleBacAssessmentFormButtonClick = () => {
-		setAssessmentFormType('Add');
+		setAssessmentFormType({ type: 'Add', details: null });
 		// setEditableDetails(null);
 		// setSelectedTemplateDetails([]);
 		// setSelectedCoreValueTemplateDetails([]);
@@ -1123,17 +1123,26 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const handleManageScale = (event: any) => {
-		setManageScaleTabSelected(Enums.ZERO);
-		setOpenManageScaleDrawer(true);
-		if (tabSelected === Enums.ONE) {
-			const requestParam = {
-				pageIndex: Enums.ONE,
-				pageSize: Enums.MAX_USER_SIZE,
-				sortingText: sortingManageScaleListColumn,
-				order: sortManageScaleListOrder,
-			};
-			getManageScaleListDetails(requestParam);
+	const [scaleDetailsFromAssessmentForm, setScaleDetailsFromAssessmentForm] = useState<any>(null);
+	const handleManageScale = (event: any, callingFrom = '', scaleName = '', scaleType = 0) => {
+		if (callingFrom === 'AssessmentForm') {
+			setCustomScaleDetails({ ...defaultCustomScaleCreateData, scaleType: scaleName, scaleTypeId: scaleType });
+			setScaleDetailsFromAssessmentForm({ callingFrom, scaleName, scaleType });
+			setManageScaleTabSelected(Enums.ONE);
+			setOpenManageScaleDrawer(true);
+		} else {
+			setScaleDetailsFromAssessmentForm(null);
+			setManageScaleTabSelected(Enums.ZERO);
+			setOpenManageScaleDrawer(true);
+			if (tabSelected === Enums.ONE) {
+				const requestParam = {
+					pageIndex: Enums.ONE,
+					pageSize: Enums.MAX_USER_SIZE,
+					sortingText: sortingManageScaleListColumn,
+					order: sortManageScaleListOrder,
+				};
+				getManageScaleListDetails(requestParam);
+			}
 		}
 	};
 	const handleScaleNameChange = (event: any) => {
@@ -1391,16 +1400,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					response = await dispatch(updateScaleDetails(requestPayload));
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
-						setManageScaleList(null);
-						setManageScaleListHighlightItemIndex(true);
-					}
-					setTimeout(() => {
-						// Reset Custom Scale form and close drawer
+					if (scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm') {
+						setOpenManageScaleDrawer(false);
 						setCustomScaleDetails(defaultCustomScaleCreateData);
 						setManageScaleTabSelected(Enums.ZERO);
 						setIsCustomScaleEdited(false);
-
 						setSortManageScaleListOrder('asc');
 						setSortingManageScaleListColumn('');
 						const requestParam = {
@@ -1410,7 +1414,28 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							order: 'asc',
 						};
 						getManageScaleListDetails(requestParam);
-					}, 1000);
+					} else {
+						if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
+							setManageScaleList(null);
+							setManageScaleListHighlightItemIndex(true);
+						}
+						setTimeout(() => {
+							// Reset Custom Scale form and close drawer
+							setCustomScaleDetails(defaultCustomScaleCreateData);
+							setManageScaleTabSelected(Enums.ZERO);
+							setIsCustomScaleEdited(false);
+
+							setSortManageScaleListOrder('asc');
+							setSortingManageScaleListColumn('');
+							const requestParam = {
+								pageIndex: Enums.ONE,
+								pageSize: Enums.MAX_USER_SIZE,
+								sortingText: '',
+								order: 'asc',
+							};
+							getManageScaleListDetails(requestParam);
+						}, 1000);
+					}
 				} else {
 					setLoader(false);
 					const { messageList } = response?.data || {};
@@ -1982,7 +2007,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					{...props}
 					loader={loader}
 					setLoader={setLoader}
-					type={assessmentFormType || 'Add'}
+					type={assessmentFormType?.type || 'Add'}
+					editableFormDetails={assessmentFormType?.details || null}
 					isAssessmentFormEdited={isAssessmentFormEdited}
 					setIsAssessmentFormEdited={setIsAssessmentFormEdited}
 					refObjectAssessmentForm={refObjectAssessmentForm}
@@ -1990,6 +2016,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					questionTypeMasterData={questionTypeMasterData}
 					getManageScaleListDetails={getManageScaleListDetails}
 					manageScaleList={manageScaleList}
+					handleManageScale={handleManageScale}
 				/>
 			) : (
 				<></>
@@ -2103,6 +2130,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					manageScaleListHighlightItemIndex={manageScaleListHighlightItemIndex}
 					setManageScaleListHighlightItemIndex={setManageScaleListHighlightItemIndex}
 					handleUpdateDragDropSequence={handleUpdateDragDropSequence}
+					scaleDetailsFromAssessmentForm={scaleDetailsFromAssessmentForm}
+					setScaleDetailsFromAssessmentForm={setScaleDetailsFromAssessmentForm}
 				/>
 			)}
 			{openAssessmentSettingForm && openAssessmentSettingForm?.open && (

@@ -52,6 +52,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 		handleIsQuestionMandatory,
 		handleIsCommentBoxAvailable,
 		handleIsCommentBoxMandatory,
+		handleManageScale,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -249,7 +250,14 @@ export const QuestionList: React.FC<any> = (props: any) => {
 											}
 										/>
 									</Box>
-									<OKRButton icon={<AddIconSvg />} className='btn-add-type1' text={t('addCustomScale')} />
+									<OKRButton
+										icon={<AddIconSvg />}
+										handleClick={(e: any) =>
+											handleManageScale(e, 'AssessmentForm', question?.questionsTypeName, question?.questionsType)
+										}
+										className='btn-add-type1'
+										text={t('addCustomScale')}
+									/>
 								</Box>
 								{question?.performanceScaleId ? (
 									<>
