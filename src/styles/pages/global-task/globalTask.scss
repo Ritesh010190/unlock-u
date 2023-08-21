@@ -615,7 +615,7 @@
 	margin-top: 0px;
 	.MuiPaper-elevation1 {
 		margin-top: 10px;
-		border-radius: 6px;
+		@include border-radius(6px);
 		@include default-shadow;
 		position: relative;
 		&::after,
