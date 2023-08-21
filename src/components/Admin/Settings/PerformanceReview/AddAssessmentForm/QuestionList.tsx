@@ -142,7 +142,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 					<Box className='col-2'>
-						<Box className='helperText-bottom'>
+						<Box className={`helperText-bottom ${question.isSectionQuestionTypeError ? 'error-text-field' : ''}`}>
 							<FormLabel component='legend'>
 								<ScaleType />
 								{t('questionType')}
@@ -167,6 +167,13 @@ export const QuestionList: React.FC<any> = (props: any) => {
 								callingFrom={callingFrom}
 								customScaleType={customScaleType}
 							/>
+							{question.isSectionQuestionTypeError ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {question?.sectionQuestionTypeErrorMessage || ''}
+								</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 						{section?.ratingFormDetailRequest && section?.ratingFormDetailRequest?.length > 1 ? (
 							<OKRButton
@@ -329,7 +336,11 @@ export const QuestionList: React.FC<any> = (props: any) => {
 													<Grid item>{t('isQuesMandatory')}</Grid>
 												</Grid>
 											</Box>
-											<Box className='col'>
+											<Box
+												className={`col ${
+													!question?.isQuestionsMandatory && !question?.isQuestionsMandatory ? 'disable-radio' : ''
+												}`}
+											>
 												<Grid component='label' container>
 													<Grid item>
 														<Box>
@@ -348,7 +359,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 													<Grid item>{t('addCommentBox')}</Grid>
 												</Grid>
 											</Box>
-											<Box className='col'>
+											<Box className={`col ${!question?.isCommentBoxAvailable ? 'disable-radio' : ''}`}>
 												<Grid component='label' container>
 													<Grid item>
 														<Box>

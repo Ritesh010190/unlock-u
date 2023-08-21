@@ -812,6 +812,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		// setSelectedCoreValueTemplateDetails([]);
 		handleAddAssessmentFormBtnClick({}, false, 'Add');
 		// handleClickPerformReview();
+		resetTabDetailsAndChange({}, 1);
 	};
 	const handleDeletePerformanceReviewForm = (
 		performanceFormDataValue: any,
