@@ -1,13 +1,13 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Collapse, Link, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import * as Moment from 'moment';
-import { extendMoment } from 'moment-range';
+// import * as Moment from 'moment';
+// import { extendMoment } from 'moment-range';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
 import '../../../../../styles/pages/admin/settings/addAddAssessmentForm.scss';
-import { useDispatch, useSelector } from 'react-redux';
-import { getLocalStorageItem } from '../../../../../services/StorageService';
+import { useDispatch } from 'react-redux';
+// import { getLocalStorageItem } from '../../../../../services/StorageService';
 import AlertDialog from '../../../../Common/Dialog';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
@@ -115,38 +115,38 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			},
 		],
 	};
-	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
-	const {
-		performanceReviewRoleList,
-		performanceReviewRoleError,
-		performanceReviewCoreValueList,
-		performanceReviewCoreValueError,
-	} = useSelector((state: any) => state?.adminSettingReducer);
-	const currentCycleDetails = getLocalStorageItem('currentCycle');
-	const moment = extendMoment(Moment);
+	// const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
+	// const {
+	// 	performanceReviewRoleList,
+	// 	performanceReviewRoleError,
+	// 	performanceReviewCoreValueList,
+	// 	performanceReviewCoreValueError,
+	// } = useSelector((state: any) => state?.adminSettingReducer);
+	// const currentCycleDetails = getLocalStorageItem('currentCycle');
+	// const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
-	const staticErrorObj = {
-		error: '',
-		helperText: '',
-		type: '',
-	};
-	const staticData = {
-		selectedUser: [],
-		raisedForId: [],
-	};
+	// const staticErrorObj = {
+	// 	error: '',
+	// 	helperText: '',
+	// 	type: '',
+	// };
+	// const staticData = {
+	// 	selectedUser: [],
+	// 	raisedForId: [],
+	// };
 
-	const [open, setOpen] = useState(false);
+	// const [open, setOpen] = useState(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type });
 	const [assessmentFormDetails, setAssessmentFormDetails] =
 		useState<AssessmentFormDetails>(defaultAssessmentFormObject);
-	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
-		formName: false,
-		errorMessage: '',
-	});
+	// const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
+	// 	formName: false,
+	// 	errorMessage: '',
+	// });
 	// const [isAssessmentFormEdited, setIsAssessmentFormEdited] = useState(false);
 
 	useEffect(() => {
@@ -1326,7 +1326,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																											onChange={(e: any) =>
 																												handleFormSectionDescriptionChange(e, section)
 																											}
-																											inputProps={{ maxLength: 50 }}
+																											inputProps={{ maxLength: 150 }}
 																											InputLabelProps={{
 																												shrink: true,
 																											}}
@@ -1337,7 +1337,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																										/>
 																										<Typography variant='h6' className='input-label-pad'>
 																											{t('charactersRemaining')}:{' '}
-																											{getRemainingCharacter(section?.description || '', 50)}
+																											{getRemainingCharacter(section?.description || '', 150)}
 																										</Typography>
 																									</Box>
 																								) : (

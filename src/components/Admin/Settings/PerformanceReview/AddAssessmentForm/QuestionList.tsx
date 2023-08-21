@@ -1,12 +1,9 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import {
 	Box,
 	ClickAwayListener,
-	Collapse,
-	FormControlLabel,
 	FormLabel,
 	Grid,
-	Link,
 	Popper,
 	Switch,
 	TextField,
@@ -15,7 +12,6 @@ import {
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import {
-	MultiChoiceIcon,
 	PointIcon,
 	QuestionIcon,
 	ReportsTooltipIcon,
@@ -24,7 +20,7 @@ import {
 } from '../../../../../config/svg/CommonSvgIcon';
 import { ScaleTypeDropdown } from '../ScaleTypeDropdown';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { AddIconSvg, DeleteIcon, DragIndicator, WeightIcon } from '../../../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, DragIndicator } from '../../../../../config/svg/CommonSvg';
 import { ScaleNameDropdown } from './ScaleNameDropdown';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../config/enums';
