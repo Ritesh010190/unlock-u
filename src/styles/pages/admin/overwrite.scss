@@ -78,7 +78,7 @@
 		}
 		.connections-btn {
 			background: $color-primary1;
-			border-radius: 6px;
+			@include border-radius(6px);
 			color: $color-white;
 			border-color: $color-primary1;
 			margin-top: 1em;
