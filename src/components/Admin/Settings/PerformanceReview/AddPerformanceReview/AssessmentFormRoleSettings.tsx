@@ -46,6 +46,7 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 // }
 
 export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
+	const { performanceReviewRoleList } = props;
 	const { t } = useTranslation();
 	const { setOpenAssessmentSettingForm } = props;
 	const handleClick = () => {
@@ -93,16 +94,17 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 					</List>
 				</Box>
 				<Box className='assessment-form-role-listing'>
-					<Box className='assessment-form-role-item error-row'>
+					{performanceReviewRoleList?.entityList.map((record: any) => (<Box className='assessment-form-role-item'>{/*error-row class for error */}
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box>
-									<Typography>Top level management</Typography>
-									<Typography variant='h6'># of Assesses: 80</Typography>
+									<Typography>{record.performanceRoleName}</Typography>
+									<Typography variant='h6'># of Assesses: {record.employeeCount}</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
-								<Box className='helperText-bottom error-btn'>
+{/* 								error class name error-btn  helperText-bottom
+ */}								<Box className=''>
 									<OKRButton
 										className='btn-link'
 										icon={<TemplateIcon />}
@@ -114,9 +116,9 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										}
 										handleClick={handleClick}
 									/>
-									<Typography className='error-field'>
+									{/* <Typography className='error-field'>
 										<ErrorIcon /> {t('addAssessmentForm')}
-									</Typography>
+									</Typography> */}
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
@@ -130,6 +132,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 												<sup>*</sup>
 											</>
 										}
+										handleClick={handleClick}
 									/>
 								</Box>
 							</ListItem>
@@ -144,61 +147,13 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 												<sup>*</sup>
 											</>
 										}
+										handleClick={handleClick}
 									/>
 								</Box>
 							</ListItem>
 						</List>
-					</Box>
-					<Box className='assessment-form-role-item'>
-						<List disablePadding>
-							<ListItem className='assessment-form-role-col1'>
-								<Box>
-									<Typography>Middle Management</Typography>
-									<Typography variant='h6'># of Assesses: 80</Typography>
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col2'>
-								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col3'>
-								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col4'>
-								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
-					<Box className='assessment-form-role-item'>
-						<List disablePadding>
-							<ListItem className='assessment-form-role-col1'>
-								<Box>
-									<Typography>Middle Management Level - 2</Typography>
-									<Typography variant='h6'># of Assesses: 80</Typography>
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col2'>
-								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col3'>
-								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col4'>
-								<Box>
-									<OKRButton className='btn-link' icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
+					</Box>))}
+				
 				</Box>
 			</Box>
 		</>

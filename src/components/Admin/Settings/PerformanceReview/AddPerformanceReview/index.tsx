@@ -107,8 +107,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		isVisibleIfFinalCompleted: false,
 		isVisibleOnlyFinalIfFinalCompleted: false,
 		isVisibleThreeSixtyCompleted: true,
-		scoreCalculatedUponRadio:5,
-		scoreCalculatedUpon:5
+		scoreCalculatedUponRadio: 5,
+		scoreCalculatedUpon: 5,
 	};
 	const staticData = {
 		selectedUser: [],
@@ -120,6 +120,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [isDraftCreated, setIsDraftCreated] = useState<boolean>(false);
 	const [isFormFilled, setIsFormFilled] = useState<boolean>(false);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [selectedPerformacePeriodDateRange, setSelectedPerformacePeriodDateRange] = useState<any>(null);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [performanceFormData, setPerformanceFormData] = useState<any>(null);
 	const [performanceReviewError, setPerformanceReviewError] = useState<any>(staticErrorObj);
@@ -134,6 +135,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [isAssessmentVisibilitySettingSelected, setIsAssessmentVisibilitySettingSelected] = useState<boolean>(false);
 	const [minDateValueForAssessmentInputs, setMinDateValueForAssessmentInputs] = useState<any>(new Date());
 	const [selfRatingDuration, setSelfRatingDuration] = useState<any>(null);
+	const [scoreVisibilityDuration, setScoreVisibilityDuration] = useState<any>(null);
 	const [managerRatingDuration, setManagerRatingDuration] = useState<any>(null);
 	const [threeSixtyRatingDuration, setThreeSixtyRatingDuration] = useState<any>(null);
 	const [finalRatingDuration, setFinalRatingDuration] = useState<any>(null);
@@ -141,6 +143,32 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [managerRatingDurationError, setManagerRatingDurationError] = useState<any>(staticErrorObj);
 	const [threeSixtyRatingDurationError, setThreeSixtyRatingDurationError] = useState<any>(staticErrorObj);
 	const [finalRatingDurationError, setFinalRatingDurationError] = useState<any>(staticErrorObj);
+
+	const visibilitySettingObject = [
+		{
+			assessmentType: 1,
+			selfScoreVisibilty: 2,
+			managerScoreVisibilty: 1,
+			threeSixtyScoreVisibilty: 1,
+			finalScoreVisibilty: 0,
+			finalScoreVisibleFrom: '',
+		},
+		{
+			assessmentType: 2,
+			selfScoreVisibilty: 1,
+			managerScoreVisibilty: 3,
+			threeSixtyScoreVisibilty: 1,
+			finalScoreVisibilty: 5,
+		},
+		{
+			assessmentType: 3,
+			selfScoreVisibilty: 1,
+			managerScoreVisibilty: 1,
+			threeSixtyScoreVisibilty: 4,
+			finalScoreVisibilty: 1,
+		},
+	];
+	const [performanceVisibility, setPerformanceVisibility] = useState<any>(visibilitySettingObject);
 
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
@@ -724,15 +752,35 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
 				startDate: startDate ? formatFeedbackDate(startDate) : '',
 				endDate: endDate ? formatFeedbackDate(endDate) : '',
+				performancePeriodStartDate: '2023-08-16T09:29:52.094Z',
+				performancePeriodEndDate: '2023-08-16T09:29:52.094Z',
 				reviewDate: reviewDate ? formatFeedbackDate(reviewDate) : '',
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
+				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon,
+
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
 				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
 				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
 				selfRatingPercentage: parseFloat(performanceFormData?.selfRatingPercentage) || 0,
 				managerRatingPercentage: parseFloat(performanceFormData?.managerRatingPercentage) || 0,
 				ratingFormType: 1,
-				performanceRoleLinkedFormRequest: [],
+				performanceRoleLinkedFormRequest: [
+					{
+						performanceRoleLinkedFormId: 0,
+						performanceRoleId: 0,
+						ratingFormId: 0,
+						assessmentType: 1,
+						ratingFormName: 'gf',
+						isScoreCalculatedWithWeightage: true,
+						performanceRoleLinkedFormSectionRequest: [
+							{
+								ratingFormSectionId: 0,
+								weightagePercentage: 0,
+							},
+						],
+					},
+				],
+				performanceVisibiltySettingRequest: performanceVisibility,
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 				status: statusType,
 				isThreeSixtyEnabled: performanceFormData?.isThreeSixtyEnabled || false,
@@ -952,7 +1000,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 
 	const handleScoreChange = (e: any, value: any) => {
-		console.log(e, value);
 		setIsPerformanceFormEdited(true);
 		setPerformanceFormData({
 			...performanceFormData,
@@ -1013,6 +1060,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								excludedUseList={excludedUseList}
 								setExcludedUseList={setExcludedUseList}
 								handleCompleteByDateChange={handleCompleteByDateChange}
+								selectedPerformacePeriodDateRange={selectedPerformacePeriodDateRange}
+								setSelectedPerformacePeriodDateRange={setSelectedPerformacePeriodDateRange}
 							/>
 							<Box className='setting-box-error'>
 								{isGeneralSettingError() ? (
@@ -1056,10 +1105,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 										onChange={handleScoreChange}
 									>
 										<FormControlLabel
-											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 											value={5}
 											control={<Radio />}
 											label='5'
+											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 										/>
 										<FormControlLabel
 											value={10}
@@ -1219,7 +1268,15 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									<Typography>{t('assessmentVisibility')}</Typography>
 								</Box>
 							</Box>
-							<AssessmentSettingVisibility {...props} />
+							<AssessmentSettingVisibility
+								{...props}
+								finalRatingDuration={finalRatingDuration}
+								setScoreVisibilityDuration={setScoreVisibilityDuration}
+								scoreVisibilityDuration={scoreVisibilityDuration}
+								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
+								performanceVisibility={performanceVisibility}
+								setPerformanceVisibility={setPerformanceVisibility}
+							/>
 						</Box>
 
 						<Box className='perform-card perform-input-stream'>
@@ -1228,7 +1285,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									<Typography className='form-label-required'>{t('assessmentForms')}</Typography>
 								</Box>
 							</Box>
-							<AssessmentFormRoleSettings {...props} setOpenAssessmentSettingForm={setOpenAssessmentSettingForm} />
+							<AssessmentFormRoleSettings
+								{...props}
+								performanceReviewRoleList={performanceReviewRoleList}
+								setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+							/>
 						</Box>
 						<Box className='add-perform-action'>
 							{type !== 'Edit' ? (
