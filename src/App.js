@@ -20,6 +20,19 @@ const App = (props) => {
 	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);
 
 	useEffect(() => {
+		if (window.location.host === 'dev.unlockokr.com') {
+			window.location.replace('https://dev.unlocku.com/');
+		} else if (window.location.host === 'qa.unlockokr.com') {
+			window.location.replace('https://qa.unlocku.com/');
+		} else if (window.location.host === 'uat.unlockokr.com') {
+			window.location.replace('https://uat.unlocku.com/');
+		}
+		// else if (window.location.host === 'localhost:3000') {
+		// 	window.location.replace('https://dev.unlocku.com/');
+		// }
+	}, []);
+
+	useEffect(() => {
 		isTrialVersion() && GApageView(window.location.pathname + window.location.search);
 		//console.log = console.warn = console.error = () => {};
 	}, []);
