@@ -3,12 +3,21 @@ import { Box, FormControlLabel, List, ListItem, ListItemText, Switch, Typography
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { VisibilitySettingDropdown } from './VisibilitySettingDropdown';
-import { Enums } from '../../../../../config/enums';
+import { EnumPerformanceScoreVisibilitySettings, Enums } from '../../../../../config/enums';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 
 export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
+	const { finalRatingDuration, setScoreVisibilityDuration, setIsPerformanceFormEdited, scoreVisibilityDuration, setPerformanceVisibility, performanceVisibility } =
+		props;
 	const { t } = useTranslation();
 
+	const handleDropdownChange = (name: string, id: any, type: number) => {
+		let performanceVisibilityCopy  = performanceVisibility.map((item:any) => item);
+		performanceVisibilityCopy[type][name] = id;
+		setPerformanceVisibility(performanceVisibilityCopy);
+
+
+	};
 	return (
 		<>
 			<Box className='assessment-form-role-settings'>
@@ -50,22 +59,20 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							<ListItem className='assessment-form-role-col3'>
 								<VisibilitySettingDropdown
 									{...props}
-									children={
-										<>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('hide')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={'active'}>
-												<ListItemText>{t('afterSelfRating')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
-											</ListItem>
-										</>
-									}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 1);
+									}}
+									selectedValue={performanceVisibility[1]?.selfScoreVisibilty}
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+										{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'selfScoreVisibilty'}
 								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col4'>
@@ -85,22 +92,24 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							<ListItem className='assessment-form-role-col2'>
 								<VisibilitySettingDropdown
 									{...props}
-									children={
-										<>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('hide')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('afterManagerRating')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={'active'}>
-												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
-											</ListItem>
-										</>
-									}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 0);
+									}}
+									selectedValue={performanceVisibility[0]?.managerScoreVisibilty}
+
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'managerScoreVisibilty'}
 								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
@@ -125,47 +134,47 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							<ListItem className='assessment-form-role-col2'>
 								<VisibilitySettingDropdown
 									{...props}
-									children={
-										<>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('hide')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>
-													<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
-												</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={'active'}>
-												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
-											</ListItem>
-										</>
-									}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 0);
+									}}
+									selectedValue={performanceVisibility[0]?.threeSixtyScoreVisibilty}
+
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'threeSixtyScoreVisibilty'}
 								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
 								<VisibilitySettingDropdown
 									{...props}
-									children={
-										<>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('hide')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={'active'}>
-												<ListItemText>
-													<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
-												</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('afterFinalManagerRating')}</ListItemText>
-											</ListItem>
-											<ListItem component='div' className={''}>
-												<ListItemText>{t('afterFinalScorePublishes')}</ListItemText>
-											</ListItem>
-										</>
-									}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 1);
+									}}
+									selectedValue={performanceVisibility[1]?.threeSixtyScoreVisibilty}
+
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'threeSixtyScoreVisibilty'}
 								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col4'>
@@ -193,9 +202,28 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										type={'ContributorList'}
 										startDateValue={null}
 										selectedCycleDetails={{}}
-										minimumDate={new Date()}
-										maximumDate={new Date()}
-										handleDateSelection={{}}
+										minimumDate={
+											finalRatingDuration && finalRatingDuration.start
+												? new Date(finalRatingDuration.start)
+												: new Date()
+										}
+										maximumDate={
+											finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()
+										}
+										handleDateSelection={(
+											range: any,
+											start: any,
+											end: any,
+											selectionType: any,
+											isCycleChanged: any
+										) => {
+											if (range) {
+												//setSelfRatingDurationError(staticErrorObj);
+												setScoreVisibilityDuration(range);
+												setIsPerformanceFormEdited(true);
+												handleDropdownChange('finalScoreVisibleFrom', range.start,0);
+											}
+										}}
 										isDateRangeTextFieldVisible={true}
 										isOnlyDueDateVisible={false}
 										allCycleDetails={[]}
@@ -203,10 +231,10 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										isEndOfMonthVisible={false}
 										numberOfCalendars={Enums.ONE}
 										selectionType={'single'}
-										selectedDateRange={() => {}}
-										setSelectedDateRange={() => {}}
+										selectedDateRange={scoreVisibilityDuration}
+										setSelectedDateRange={setScoreVisibilityDuration}
 										placeholderText={t('selectedDate')}
-										isDatePickerDisable={false}
+										//isDatePickerDisable={finalRatingDuration === null}
 									/>
 								</Box>
 							</ListItem>

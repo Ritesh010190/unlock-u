@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -15,9 +15,10 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
-	const { children } = props;
+	const { itemData, name, handleDropdownChange, selectedValue } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
+	const [selectedDropdownValue, setSelectedDropdownValue] = useState<any>({});
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
@@ -25,6 +26,17 @@ export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+	const handleChange = (item: any) => {
+		handleDropdownChange(name, item);
+		handleClickAway();
+	};
+	useEffect(() => {
+		let selected = itemData?.filter((item: any) => item.id === selectedValue);
+		console.log(selectedValue, selected);
+		if (selected && selected.length > 0) {
+			setSelectedDropdownValue(selected[0]);
+		}
+	}, [selectedValue]);
 
 	return (
 		<>
@@ -33,7 +45,7 @@ export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
 					className={'dropdown-button'}
 					icon={<BottomArrowIcon />}
 					handleClick={handleClick}
-					text={t('hide')}
+					text={selectedDropdownValue && selectedDropdownValue.label ? <span dangerouslySetInnerHTML={{ __html: selectedDropdownValue.label }}></span> : t('hide')}
 				/>
 				{open && (
 					<ClickAwayListener onClickAway={handleClickAway}>
@@ -41,7 +53,19 @@ export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
 							<Box className='team-dropdown-inner'>
 								<Box className='dropdown-multi-list-sub-panel'>
 									<List component='div' disablePadding>
-										{children}
+										{itemData.map((item: any) => (
+											<ListItem
+												component='div'
+												className={''}
+												onClick={(event) => {
+													handleChange(item);
+												}}
+											>
+												<ListItemText>
+													<span dangerouslySetInnerHTML={{ __html: item.label }}></span>
+												</ListItemText>
+											</ListItem>
+										))}
 									</List>
 								</Box>
 							</Box>

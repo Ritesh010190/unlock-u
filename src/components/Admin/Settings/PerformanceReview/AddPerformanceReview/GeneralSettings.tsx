@@ -40,6 +40,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		excludedUseList,
 		setExcludedUseList,
 		handleCompleteByDateChange,
+		selectedPerformacePeriodDateRange, setSelectedPerformacePeriodDateRange,
 	} = props;
 	console.log(curCycleData);
 	const { t } = useTranslation();
@@ -275,7 +276,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
 								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									range && handleDateOverlapCheck(range, start, end);
+									range && setSelectedPerformacePeriodDateRange(range);
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
@@ -284,8 +285,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								isEndOfMonthVisible={false}
 								numberOfCalendars={Enums.TWO}
 								selectionType={'range'}
-								selectedDateRange={selectedDateRange}
-								setSelectedDateRange={setSelectedDateRange}
+								selectedDateRange={selectedPerformacePeriodDateRange}
+								setSelectedDateRange={setSelectedPerformacePeriodDateRange}
 								placeholderText={t('selectedDateRange')}
 								isDatePickerDisable={
 									type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
