@@ -577,7 +577,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				startValue: isParent === true ? contributorDetail.startValue : selectedTeam.startValue,
 				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
 				myScore: 0,
-				ownTargetValue:parseInt(isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue) || 0,
+				ownTargetValue: parseInt(isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue) || 0,
 				ownStartValue: parseInt(isParent === true ? contributorDetail.startValue : selectedTeam.startValue) || 0,
 				realScore: 0,
 				actualContribution: 0,
@@ -832,7 +832,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 		const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
 		let sourceType = Enums.TWO;
 		const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
-		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}&isMetricChange=${ keyAttribute.isMetricChanged ? true : false}`;
+		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${
+			selectedUser.employeeId
+		}&isMetricChange=${keyAttribute.isMetricChanged ? true : false}`;
 		const resp = await checkAlignStatus(apiData);
 		const { entity } = resp.data;
 		let isAligned = false;
