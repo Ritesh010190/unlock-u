@@ -9,7 +9,7 @@ import './styles/syncfusion.css';
 import { GAinitialize, GApageView, isTrialVersion } from './config/utils';
 import './styles/base.scss';
 import AlertDialog from './components/Common/Dialog';
-import { clearLocalStorage, setLocalStorageItem, getLocalStorageItem } from './services/StorageService';
+import { clearLocalStorage } from './services/StorageService';
 import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
 import { AuthProvider } from 'react-oidc-context';
 import { oidcConfigData } from './config/oidcAuthConfig';
@@ -20,16 +20,9 @@ const App = (props) => {
 	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);
 
 	useEffect(() => {
-		if (window.location.host === 'dev.unlockokr.com') {
-			window.location.replace('https://dev.unlocku.com/');
-		} else if (window.location.host === 'qa.unlockokr.com') {
-			window.location.replace('https://qa.unlocku.com/');
-		} else if (window.location.host === 'uat.unlockokr.com') {
-			window.location.replace('https://uat.unlocku.com/');
+		if (window.location.origin.includes('.unlockokr.com')) {
+			window.location.replace(window.location.origin.replaceAll('.unlockokr.com', '.unlocku.com'));
 		}
-		// else if (window.location.host === 'localhost:3000') {
-		// 	window.location.replace('https://dev.unlocku.com/');
-		// }
 	}, []);
 
 	useEffect(() => {
