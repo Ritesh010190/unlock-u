@@ -120,7 +120,7 @@
 		min-height: 6.5em;
 		padding: 1em 0;
 		background: $color-bg-tag;
-		border-radius: 6px;
+		@include border-radius(6px);
 		@include transition-default;
 		@include animation(slide-down 1s);
 		position: relative;

@@ -1246,7 +1246,6 @@
 	"performanceSnapshot": "Snapshot",
 	"viewPerformanceSnapshot": "View Snapshot",
 	"teamAssessStatus": "One or more users manager assessment was previously submitted, the latest responses would be updated for them.",
-    "isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
 	"takeAssessment": "Take Assessment",
 	"validateAssessment": "All answers are mandatory before submitting",
 	"managerAssessmentSaved": "Manager assessment submitted successfully",
@@ -1659,5 +1658,7 @@
 	"isQuesMandatory":"Is question mandatory?",
 	"addCommentBox":"Add comment box",
 	"isCommentMandatory":"Is comment mandatory?",
-	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes"
+	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes",
+	"createNewObjAssociateWith":"Create New Objective to associate with.",
+	"alignWithGoal":"Align with Goal or Create new"
 }
