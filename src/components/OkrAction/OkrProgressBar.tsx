@@ -28,6 +28,7 @@ import {
 	getValueFromPercentage,
 	getPercentageOfKr,
 	getMetricFullValue,
+	getPercentageUpperValue,
 } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
@@ -1217,24 +1218,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							<Tooltip arrow title={`${okr?.actualValue}%`}>
-								<Slider
-									aria-label={t('MyGoalProgressSlider')}
-									style={{ color }}
-									value={okr.score}
-									// valueLabelDisplay='on'
-									// valueLabelFormat={() => {
-									// 	return (
-									// 		<Fragment>
-									// 			<Typography variant='h4'>{okr.score}%</Typography>
-									// 		</Fragment>
-									// 	);
-									// }}
-								/>
-							</Tooltip>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+								// valueLabelDisplay='on'
+								// valueLabelFormat={() => {
+								// 	return (
+								// 		<Fragment>
+								// 			<Typography variant='h4'>{okr.score}%</Typography>
+								// 		</Fragment>
+								// 	);
+								// }}
+							/>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1277,7 +1276,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Tooltip>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1306,7 +1305,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Tooltip>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1332,7 +1331,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1358,7 +1357,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1384,7 +1383,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						)
 					)}
-					{drawerOpen ? (
+					{drawerOpen && okr.metricId !== 1 ? (
 						<Box className='kr-settings-value no-right-margin'>
 							<Typography variant='h6'>
 								{getMetricFullValue(okr.overallScore, okr?.metricId, drawerOpen, okr?.currencyId, okrMasterData)}
@@ -1527,24 +1526,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							<Tooltip arrow title={`${okr?.actualValue}%`}>
-								<Slider
-									aria-label={t('MyGoalProgressSlider')}
-									style={{ color }}
-									value={okr.score}
-									// valueLabelDisplay='on'
-									// valueLabelFormat={() => {
-									// 	return (
-									// 		<Fragment>
-									// 			<Typography variant='h4'>{okr.score}%</Typography>
-									// 		</Fragment>
-									// 	);
-									// }}
-								/>
-							</Tooltip>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+								// valueLabelDisplay='on'
+								// valueLabelFormat={() => {
+								// 	return (
+								// 		<Fragment>
+								// 			<Typography variant='h4'>{okr.score}%</Typography>
+								// 		</Fragment>
+								// 	);
+								// }}
+							/>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1587,7 +1584,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Tooltip>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1616,7 +1613,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Tooltip>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1642,7 +1639,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1668,7 +1665,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1681,7 +1678,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Slider aria-label={t('MyGoalProgressSlider')} style={{ color }} value={okr.score} />
 							<Box className='progress-timestamp-info'>
 								<Typography variant='h2'>
-									{okr.score}
+									{getPercentageUpperValue(okr.score)}
 									<sup>%</sup>
 								</Typography>
 							</Box>
@@ -1905,7 +1902,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						/>
 						<Box className='progress-timestamp-info'>
 							<Typography variant='h2'>
-								{okr.score}
+								{getPercentageUpperValue(okr.score)}
 								<sup>%</sup>
 							</Typography>
 						</Box>
