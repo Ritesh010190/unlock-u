@@ -141,6 +141,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 
 	// const [open, setOpen] = useState(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type });
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null, type: '' });
 	const [assessmentFormDetails, setAssessmentFormDetails] =
 		useState<AssessmentFormDetails>(defaultAssessmentFormObject);
 	// const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
@@ -292,21 +293,30 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		setAssessmentFormDetails({ ...assessmentFormDetails, isEditEnable: true });
 	};
 	const handleDeleteSection = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
-		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
-		const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
-		let copyRatingFormSectionRequest =
-			ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
-		copyRatingFormSectionRequest = copyRatingFormSectionRequest
-			.filter((itemX: RatingFormSectionRequest, indexVal: number) => indexVal !== sectionIndex)
-			?.map((item: RatingFormSectionRequest, indexVal: number) => {
-				item.sequence = indexVal + 1;
-				return item;
+		event.preventDefault();
+		event.stopPropagation();
+		setOpenDeleteDialog({ open: true, details: { section, sectionIndex }, type: 'Section' });
+	};
+	const handleDeleteSectionDetails = (section: RatingFormSectionRequest, sectionIndex: number) => {
+		try {
+			const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+			let copyRatingFormSectionRequest =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			copyRatingFormSectionRequest = copyRatingFormSectionRequest
+				.filter((itemX: RatingFormSectionRequest, indexVal: number) => indexVal !== sectionIndex)
+				?.map((item: RatingFormSectionRequest, indexVal: number) => {
+					item.sequence = indexVal + 1;
+					return item;
+				});
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
 			});
-		setAssessmentFormDetails({
-			...assessmentFormDetails,
-			ratingFormSectionRequest: [...copyRatingFormSectionRequest],
-		});
-		setIsAssessmentFormEdited(true);
+			setIsAssessmentFormEdited(true);
+		} catch (error) {
+			console.error(error);
+		}
 	};
 	const handleAddNewQuestionSection = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
 		try {
@@ -547,6 +557,16 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	};
 	const handleDeleteQuestion = (
 		e: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setOpenDeleteDialog({ open: true, details: { question, questionIndex, section, sectionIndex }, type: 'Question' });
+	};
+	const handleDeleteQuestionDetails = (
 		question: RatingFormDetailRequest,
 		questionIndex: number,
 		section: RatingFormSectionRequest,
@@ -1104,6 +1124,27 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const handleDialogDeleteClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			if (openDeleteDialog?.type === 'Section') {
+				const { section, sectionIndex } = openDeleteDialog?.details || {};
+				if (section) {
+					setOpenDeleteDialog({ open: false, details: null, type: '' });
+					handleDeleteSectionDetails(section, sectionIndex);
+				}
+			} else if (openDeleteDialog?.type === 'Question') {
+				const { question, questionIndex, section, sectionIndex } = openDeleteDialog?.details || {};
+				if (question && section) {
+					setOpenDeleteDialog({ open: false, details: null, type: '' });
+					handleDeleteQuestionDetails(question, questionIndex, section, sectionIndex);
+				}
+			}
+		} else {
+			setOpenDeleteDialog({ open: false, details: null, type: '' });
+		}
+	};
+
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
@@ -1462,6 +1503,14 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{openDeleteDialog && openDeleteDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('deleteRatingScale')}
+					handleCloseModal={handleDialogDeleteClick}
+					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
 		</>
