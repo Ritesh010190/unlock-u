@@ -67,6 +67,7 @@ import { PerformanceCyclesList } from './PerformanceCyclesList';
 import { AssessmentFormsList } from './AssessmentFormsList';
 import { ManageScale } from './ManageScale';
 import { AddAssessmentForm } from './AddAssessmentForm';
+import { AssessmentFormsSettingMainDrawer } from './AssessmentFormsSetting/AssessmentFormsSettingMainDrawer';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -81,8 +82,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		tabSelected,
 		assessmentSettingTabSelected,
 		setAssessmentSettingTabSelected,
-		setOpenAssessmentSettingForm,
-		openAssessmentSettingForm,
 		handleTabChange,
 		a11yProps,
 		handleAddAssessmentFormBtnClick,
@@ -91,6 +90,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		assessmentFormType,
 	} = props;
 
+	const [openAssessmentSettingForm, setOpenAssessmentSettingForm] = useState<any>({
+		open: false,
+	});
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -237,6 +239,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [tabsCount, setTabsCount] = useState<any>(null);
 	const [manageScaleListHighlightItemIndex, setManageScaleListHighlightItemIndex] = useState<boolean>(false);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
+	const [assessmentFormSetting, setAssessmentFormSetting] = useState<any>({});
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
@@ -702,7 +705,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setLoader(true);
 		const updatedRequestPayload = { ...requestPayload };
 		let performanceRoleLinkedFormRequest: any = [];
-		if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
+		/* if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
 			selectedTemplateDetails.forEach((item: any) => {
 				performanceRoleLinkedFormRequest.push({
 					performanceRoleLinkedFormId: item?.performanceRoleLinkedFormId || 0,
@@ -711,8 +714,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					ratingFormName: item?.ratingFormDetails?.name || '',
 				});
 			});
-		}
-		if (
+		} */
+		/* if (
 			selectedCoreValueTemplateDetails &&
 			selectedCoreValueTemplateDetails.length > 0 &&
 			competencyRatingSettingTabValue === 1
@@ -726,7 +729,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				});
 			});
 		}
-		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest;
+		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest; */
 		updatedRequestPayload.ratingFormType = competencyRatingSettingTabValue === 0 ? 1 : 2;
 		let response: any = null;
 		if (type === 'Edit') {
@@ -2001,6 +2004,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					setOpenUserDrawer={setOpenUserDrawer}
 					openAssessmentSettingForm={openAssessmentSettingForm}
 					setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+					assessmentFormSetting={assessmentFormSetting}
+					setAssessmentFormSetting={setAssessmentFormSetting}
 				/>
 			) : settingAssessmentFormSelected?.open ? (
 				<AddAssessmentForm
@@ -2135,28 +2140,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				/>
 			)}
 			{openAssessmentSettingForm && openAssessmentSettingForm?.open && (
-				<MainDrawer
-					open={openAssessmentSettingForm?.open}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('assessmentFormLevel')}
-					//loader={ratingFormLoader}
-					children={
-						<Box className='drawer-inner-content'>
-							<AssessmentFormsSettingDrawer
-								{...props}
-								assessmentSettingTabSelected={assessmentSettingTabSelected}
-								setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
-							/>
-						</Box>
-					}
-					saveButtonText={t('Done')}
-					rightCloseBtn={false}
-					isSaveDraft={false}
-					isSaveButtonDisabled={loader}
-					isDraftButtonDisabled={loader}
-					handleDrawerClose={(event: any) => handleDrawerAssessmentClose(event, 'close')}
-					handleSaveClick={(event: any) => handleDrawerAssessmentClose(event, 'save')}
-					handleCancelClick={(event: any) => handleDrawerAssessmentClose(event, 'cancel')}
+				<AssessmentFormsSettingMainDrawer
+					{...props}
+					assessmentSettingTabSelected={assessmentSettingTabSelected}
+					setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+					openAssessmentSettingForm={openAssessmentSettingForm}
+					setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+					assessmentFormSetting={assessmentFormSetting}
+					setAssessmentFormSetting={setAssessmentFormSetting}
 				/>
 			)}
 			{assessmentPreview && assessmentPreview?.open ? (

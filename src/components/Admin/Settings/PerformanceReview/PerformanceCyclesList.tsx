@@ -172,7 +172,6 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 											record?.endDate
 										)}`}</Typography>
 									</ListItem>
-									{console.log(record)}
 									<ListItem className='perform-col4'>
 										<Typography>{`${getMonthDateYear(record?.performancePeriodStartDate)} - ${getMonthDateYear(
 											record?.performancePeriodEndDate

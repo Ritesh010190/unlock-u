@@ -6,32 +6,67 @@ import { useDispatch } from 'react-redux';
 import { ratingFormList } from '../../../../../action/adminSettings';
 
 export const FormSelectPopper: React.FC<any> = (props: any) => {
-	const {
-		setLoader,
-		
-	} = props;
+	const { setLoader, setFormObjectData, formObjectData, setToggleClick } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-	const [teamFormData, setTeamFormData] = useState<any>({ parentId: 0 });
 	const [reviewFormList, setReviewFormList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
+	const [selectedValue, setSelectedValue] = useState<any>([]);
 
+	useEffect(() => {
+		if (formObjectData?.ratingFormId) {
+			setSelectedValue([
+				{
+					ratingFormId: formObjectData.ratingFormId,
+					ratingFormName: formObjectData.ratingFormName,
+					name: formObjectData.ratingFormName,
+					label: formObjectData.ratingFormName,
+					totalSectionsCount: formObjectData.totalSectionsCount,
+					totalQuestionsCount: formObjectData.totalQuestionsCount,
+				},
+			]);
+		}
+	}, []);
 	const getParentTeamCall = async (data: any) => {
 		//setLoader(true);
-		const response: any = await dispatch(ratingFormList({publishType: 1,
-			finder: data.finder,
-			pageIndex: data.pageIndex,
-			sortingText: '',
-			order: '',
-			pageSize: data.pageSize}));
-		
-		return response
+		const response: any = await dispatch(
+			ratingFormList({
+				publishType: 1,
+				finder: data.finder,
+				pageIndex: data.pageIndex,
+				sortingText: '',
+				order: '',
+				pageSize: data.pageSize,
+			})
+		);
+
+		return response;
 		//setLoader(false);
 	};
-	const setTeamFieldData = (field: string, value: any) => {
-		setTeamFormData({ ...teamFormData, [field]: value });
+	const setTeamFieldData = (field: string, values: any) => {
+		if (values && values.length > 0) {
+			let value = values[0];
+			let formObjectDataCopy: any = {
+				ratingFormId: 0,
+				ratingFormName: '',
+				performanceRoleLinkedFormSectionRequest: [],
+			};
+			value.ratingFormSectionResponse.forEach((element: any) => {
+				formObjectDataCopy.performanceRoleLinkedFormSectionRequest.push({ ...element, weightagePercentage: 0 });
+			});
+			formObjectDataCopy.ratingFormId = value.ratingFormId;
+			formObjectDataCopy.ratingFormName = value.name;
+			formObjectDataCopy.totalSectionsCount = value.totalSectionsCount;
+			formObjectDataCopy.totalQuestionsCount = value.totalQuestionsCount;
+			setFormObjectData(formObjectDataCopy);
+			setSelectedValue(values);
+		} else {
+			setSelectedValue([]);
+			setFormObjectData({ ratingFormId: 0, ratingFormName: '', performanceRoleLinkedFormSectionRequest: [] });
+		}
+		setToggleClick(false);
 	};
 
 	return (
@@ -39,7 +74,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 			<MultiSelectForm
 				key={'parentId'}
 				id='team-org-dropdown'
-				selectedOptions={teamFormData.parentId}
+				selectedOptions={selectedValue}
 				onSelectOption={(value: any) => {
 					setTeamFieldData('parentId', value);
 				}}
