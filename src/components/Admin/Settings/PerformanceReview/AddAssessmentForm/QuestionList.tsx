@@ -164,7 +164,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 								callingFrom={callingFrom}
 								customScaleType={customScaleType}
 							/>
-							{question.isSectionQuestionTypeError ? (
+							{question.isSectionQuestionTypeError && question?.sectionQuestionTypeErrorMessage ? (
 								<Typography className='error-field'>
 									<ErrorIcon /> {question?.sectionQuestionTypeErrorMessage || ''}
 								</Typography>

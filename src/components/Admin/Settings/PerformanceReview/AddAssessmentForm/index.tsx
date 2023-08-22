@@ -174,7 +174,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const renderDetails = (details: any) => {
 		try {
 			const object = { ...defaultAssessmentFormObject };
-			object.formName = details?.name || '';
+			object.formName = type === 'Clone' ? `Clone ${details?.name || ''}` : details?.name || '';
 			object.isPublish = details?.isPublish;
 			object.ratingFormId = type === 'Edit' ? details?.ratingFormId : 0;
 			object.ratingFormSectionRequest =
@@ -191,7 +191,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 								sectionNameErrorMessage: '',
 								isSectionDescriptionError: false,
 								sectionDescriptionErrorMessage: '',
-								isExpand: true,
+								isExpand: type === 'Clone' ? false : true,
 								isQuestionMandatoryError: false,
 								ratingFormDetailRequest:
 									rec?.ratingFormDetailsResponse && rec?.ratingFormDetailsResponse?.length
@@ -411,12 +411,16 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleEditSectionName = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
 		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isSectionEditable = true;
 		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
 		setIsAssessmentFormEdited(true);
 	};
 	const handleEditSectionDescription = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
 		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isDescriptionEditable = true;
 		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
@@ -472,11 +476,15 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleFormSectionNameChange = (event: any, section: RatingFormSectionRequest) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const { value } = event?.target || {};
 		updateFormSection(section, 'name', value, 'section');
 		// setOpen(true);
 	};
 	const handleFormSectionDescriptionChange = (event: any, section: RatingFormSectionRequest) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const { value } = event?.target || {};
 		updateFormSection(section, 'description', value, 'section');
 		// setOpen(true);
@@ -862,6 +870,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					data.isSectionNameError = true;
 					data.sectionNameErrorMessage = null;
 				}
+				// Added check for Section Description
 				if (!data?.description || (data?.description && data?.description?.trim() === '')) {
 					data.isSectionDescriptionError = true;
 					data.sectionDescriptionErrorMessage = null;
@@ -880,6 +889,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				if (data?.isSectionNameError && index === firstErrorIndex) {
 					data.sectionNameErrorMessage = 'Section name is mandatory';
 				}
+				// Added check for Section Description
 				if (data?.isSectionDescriptionError && index === firstDescriptionErrorIndex) {
 					data.sectionDescriptionErrorMessage = 'Section description is mandatory';
 				}
@@ -1198,7 +1208,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																						<DragIndicator />
 																					</span>
 																				</Tooltip>
-																				<Box className={`assessment-section-head`}>
+																				<Box
+																					className={`assessment-section-head`}
+																					onClick={(e: any) => handleSectionClick(e, indexVal)}
+																				>
 																					<Box className='assessment-section-inner'>
 																						<Tooltip
 																							arrow
@@ -1256,6 +1269,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																														</>
 																													) : null
 																												}
+																												onClick={(event: any) => {
+																													event.preventDefault();
+																													event.stopPropagation();
+																												}}
 																												onChange={(e: any) => handleFormSectionNameChange(e, section)}
 																												inputProps={{ maxLength: 50 }}
 																												InputLabelProps={{
@@ -1326,6 +1343,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																											onChange={(e: any) =>
 																												handleFormSectionDescriptionChange(e, section)
 																											}
+																											onClick={(event: any) => {
+																												event.preventDefault();
+																												event.stopPropagation();
+																											}}
 																											inputProps={{ maxLength: 150 }}
 																											InputLabelProps={{
 																												shrink: true,
