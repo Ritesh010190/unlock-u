@@ -798,7 +798,9 @@ export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMas
 		</>
 	);
 };
-
+export const getPercentageUpperValue = (actualContribution) => {
+	return actualContribution > 999 ? '999+' : actualContribution;
+};
 export const getSignByType = (metricId, currencyId, okrMasterData) => {
 	if (metricId === Enums.ONE) {
 		//metric Type Percentage
