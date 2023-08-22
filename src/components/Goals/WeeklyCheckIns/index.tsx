@@ -587,7 +587,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		startDate: null,
 		endDate: null,
 		taskGroupById: Enums.ZERO,
-		taskGroupByType: Enums.ONE,
+		taskGroupByType: Enums.ZERO,
 		moduleId: Enums.TWO,
 		employeeId: Enums.ZERO,
 		moduleItemKeyId: Enums.ZERO,

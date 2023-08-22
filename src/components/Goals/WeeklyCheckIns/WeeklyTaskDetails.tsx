@@ -85,7 +85,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	};
 	const staticFilterObj = {
 		isCompleted: false,
-		taskGroupByType: Enums.ONE,
+		taskGroupByType: Enums.ZERO,
 		sortingText: '',
 		order: '',
 	};
