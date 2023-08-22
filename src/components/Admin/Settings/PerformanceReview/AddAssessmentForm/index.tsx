@@ -1,13 +1,13 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Collapse, Link, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import * as Moment from 'moment';
-import { extendMoment } from 'moment-range';
+// import * as Moment from 'moment';
+// import { extendMoment } from 'moment-range';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
 import '../../../../../styles/pages/admin/settings/addAddAssessmentForm.scss';
-import { useDispatch, useSelector } from 'react-redux';
-import { getLocalStorageItem } from '../../../../../services/StorageService';
+import { useDispatch } from 'react-redux';
+// import { getLocalStorageItem } from '../../../../../services/StorageService';
 import AlertDialog from '../../../../Common/Dialog';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
@@ -115,38 +115,39 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			},
 		],
 	};
-	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
-	const {
-		performanceReviewRoleList,
-		performanceReviewRoleError,
-		performanceReviewCoreValueList,
-		performanceReviewCoreValueError,
-	} = useSelector((state: any) => state?.adminSettingReducer);
-	const currentCycleDetails = getLocalStorageItem('currentCycle');
-	const moment = extendMoment(Moment);
+	// const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
+	// const {
+	// 	performanceReviewRoleList,
+	// 	performanceReviewRoleError,
+	// 	performanceReviewCoreValueList,
+	// 	performanceReviewCoreValueError,
+	// } = useSelector((state: any) => state?.adminSettingReducer);
+	// const currentCycleDetails = getLocalStorageItem('currentCycle');
+	// const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
-	const staticErrorObj = {
-		error: '',
-		helperText: '',
-		type: '',
-	};
-	const staticData = {
-		selectedUser: [],
-		raisedForId: [],
-	};
+	// const staticErrorObj = {
+	// 	error: '',
+	// 	helperText: '',
+	// 	type: '',
+	// };
+	// const staticData = {
+	// 	selectedUser: [],
+	// 	raisedForId: [],
+	// };
 
-	const [open, setOpen] = useState(false);
+	// const [open, setOpen] = useState(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type });
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, message: '', details: null, type: '' });
 	const [assessmentFormDetails, setAssessmentFormDetails] =
 		useState<AssessmentFormDetails>(defaultAssessmentFormObject);
-	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
-		formName: false,
-		errorMessage: '',
-	});
+	// const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
+	// 	formName: false,
+	// 	errorMessage: '',
+	// });
 	// const [isAssessmentFormEdited, setIsAssessmentFormEdited] = useState(false);
 
 	useEffect(() => {
@@ -174,7 +175,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const renderDetails = (details: any) => {
 		try {
 			const object = { ...defaultAssessmentFormObject };
-			object.formName = details?.name || '';
+			object.formName = type === 'Clone' ? `Clone ${details?.name || ''}` : details?.name || '';
 			object.isPublish = details?.isPublish;
 			object.ratingFormId = type === 'Edit' ? details?.ratingFormId : 0;
 			object.ratingFormSectionRequest =
@@ -191,7 +192,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 								sectionNameErrorMessage: '',
 								isSectionDescriptionError: false,
 								sectionDescriptionErrorMessage: '',
-								isExpand: true,
+								isExpand: type === 'Clone' ? false : true,
 								isQuestionMandatoryError: false,
 								ratingFormDetailRequest:
 									rec?.ratingFormDetailsResponse && rec?.ratingFormDetailsResponse?.length
@@ -292,21 +293,35 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		setAssessmentFormDetails({ ...assessmentFormDetails, isEditEnable: true });
 	};
 	const handleDeleteSection = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
-		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
-		const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
-		let copyRatingFormSectionRequest =
-			ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
-		copyRatingFormSectionRequest = copyRatingFormSectionRequest
-			.filter((itemX: RatingFormSectionRequest, indexVal: number) => indexVal !== sectionIndex)
-			?.map((item: RatingFormSectionRequest, indexVal: number) => {
-				item.sequence = indexVal + 1;
-				return item;
-			});
-		setAssessmentFormDetails({
-			...assessmentFormDetails,
-			ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+		event.preventDefault();
+		event.stopPropagation();
+		setOpenDeleteDialog({
+			open: true,
+			message: t('deleteRatingScale'),
+			details: { section, sectionIndex },
+			type: 'Section',
 		});
-		setIsAssessmentFormEdited(true);
+	};
+	const handleDeleteSectionDetails = (section: RatingFormSectionRequest, sectionIndex: number) => {
+		try {
+			const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
+			let copyRatingFormSectionRequest =
+				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
+			copyRatingFormSectionRequest = copyRatingFormSectionRequest
+				.filter((itemX: RatingFormSectionRequest, indexVal: number) => indexVal !== sectionIndex)
+				?.map((item: RatingFormSectionRequest, indexVal: number) => {
+					item.sequence = indexVal + 1;
+					return item;
+				});
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
+			});
+			setIsAssessmentFormEdited(true);
+		} catch (error) {
+			console.error(error);
+		}
 	};
 	const handleAddNewQuestionSection = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
 		try {
@@ -411,12 +426,16 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleEditSectionName = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
 		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isSectionEditable = true;
 		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
 		setIsAssessmentFormEdited(true);
 	};
 	const handleEditSectionDescription = (event: any, section: RatingFormSectionRequest, sectionIndex: number) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
 		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isDescriptionEditable = true;
 		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
@@ -472,11 +491,15 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleFormSectionNameChange = (event: any, section: RatingFormSectionRequest) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const { value } = event?.target || {};
 		updateFormSection(section, 'name', value, 'section');
 		// setOpen(true);
 	};
 	const handleFormSectionDescriptionChange = (event: any, section: RatingFormSectionRequest) => {
+		event.preventDefault();
+		event.stopPropagation();
 		const { value } = event?.target || {};
 		updateFormSection(section, 'description', value, 'section');
 		// setOpen(true);
@@ -539,6 +562,21 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	};
 	const handleDeleteQuestion = (
 		e: any,
+		question: RatingFormDetailRequest,
+		questionIndex: number,
+		section: RatingFormSectionRequest,
+		sectionIndex: number
+	) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setOpenDeleteDialog({
+			open: true,
+			message: t('deleteRatingScale'),
+			details: { question, questionIndex, section, sectionIndex },
+			type: 'Question',
+		});
+	};
+	const handleDeleteQuestionDetails = (
 		question: RatingFormDetailRequest,
 		questionIndex: number,
 		section: RatingFormSectionRequest,
@@ -862,6 +900,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					data.isSectionNameError = true;
 					data.sectionNameErrorMessage = null;
 				}
+				// Added check for Section Description
 				if (!data?.description || (data?.description && data?.description?.trim() === '')) {
 					data.isSectionDescriptionError = true;
 					data.sectionDescriptionErrorMessage = null;
@@ -880,6 +919,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				if (data?.isSectionNameError && index === firstErrorIndex) {
 					data.sectionNameErrorMessage = 'Section name is mandatory';
 				}
+				// Added check for Section Description
 				if (data?.isSectionDescriptionError && index === firstDescriptionErrorIndex) {
 					data.sectionDescriptionErrorMessage = 'Section description is mandatory';
 				}
@@ -1094,6 +1134,27 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const handleDialogDeleteClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			if (openDeleteDialog?.type === 'Section') {
+				const { section, sectionIndex } = openDeleteDialog?.details || {};
+				if (section) {
+					setOpenDeleteDialog({ open: false, message: '', details: null, type: '' });
+					handleDeleteSectionDetails(section, sectionIndex);
+				}
+			} else if (openDeleteDialog?.type === 'Question') {
+				const { question, questionIndex, section, sectionIndex } = openDeleteDialog?.details || {};
+				if (question && section) {
+					setOpenDeleteDialog({ open: false, message: '', details: null, type: '' });
+					handleDeleteQuestionDetails(question, questionIndex, section, sectionIndex);
+				}
+			}
+		} else {
+			setOpenDeleteDialog({ open: false, message: '', details: null, type: '' });
+		}
+	};
+
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
@@ -1198,7 +1259,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																						<DragIndicator />
 																					</span>
 																				</Tooltip>
-																				<Box className={`assessment-section-head`}>
+																				<Box
+																					className={`assessment-section-head`}
+																					onClick={(e: any) => handleSectionClick(e, indexVal)}
+																				>
 																					<Box className='assessment-section-inner'>
 																						<Tooltip
 																							arrow
@@ -1256,6 +1320,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																														</>
 																													) : null
 																												}
+																												onClick={(event: any) => {
+																													event.preventDefault();
+																													event.stopPropagation();
+																												}}
 																												onChange={(e: any) => handleFormSectionNameChange(e, section)}
 																												inputProps={{ maxLength: 50 }}
 																												InputLabelProps={{
@@ -1326,7 +1394,11 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																											onChange={(e: any) =>
 																												handleFormSectionDescriptionChange(e, section)
 																											}
-																											inputProps={{ maxLength: 50 }}
+																											onClick={(event: any) => {
+																												event.preventDefault();
+																												event.stopPropagation();
+																											}}
+																											inputProps={{ maxLength: 150 }}
 																											InputLabelProps={{
 																												shrink: true,
 																											}}
@@ -1337,7 +1409,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																										/>
 																										<Typography variant='h6' className='input-label-pad'>
 																											{t('charactersRemaining')}:{' '}
-																											{getRemainingCharacter(section?.description || '', 50)}
+																											{getRemainingCharacter(section?.description || '', 150)}
 																										</Typography>
 																									</Box>
 																								) : (
@@ -1441,6 +1513,14 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{openDeleteDialog && openDeleteDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={openDeleteDialog?.message || t('deleteRatingScale')}
+					handleCloseModal={handleDialogDeleteClick}
+					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
 		</>
