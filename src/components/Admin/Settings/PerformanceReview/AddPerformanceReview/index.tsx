@@ -59,8 +59,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		refObject,
 		openAssessmentSettingForm,
 		setOpenAssessmentSettingForm,
+		assessmentFormSetting,
+		setAssessmentFormSetting,
 	} = props;
-
 	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
@@ -176,6 +177,23 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		getPerformanceReviewCycle();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		setPerformanceVisibility(editableDetails.performanceVisibiltySettingRequest);
+	}, [editableDetails.performanceVisibiltySettingRequest]);
+
+	useEffect(() => {
+		let formsData: any = {};
+		editableDetails.performanceRoleLinkedFormList.forEach((element: any) => {
+			if (element.assessmentType) {
+				if (!formsData[element.performanceRoleId]) {
+					formsData[element.performanceRoleId] = {};
+				}
+				formsData[element.performanceRoleId][element.assessmentType] = element;
+			}
+		});
+		setAssessmentFormSetting(formsData);
+	}, [editableDetails.performanceRoleLinkedFormList]);
 
 	useEffect(() => {
 		if (type === 'Add') {
@@ -757,30 +775,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				reviewDate: reviewDate ? formatFeedbackDate(reviewDate) : '',
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
 				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon,
-
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
 				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
 				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
 				selfRatingPercentage: parseFloat(performanceFormData?.selfRatingPercentage) || 0,
 				managerRatingPercentage: parseFloat(performanceFormData?.managerRatingPercentage) || 0,
 				ratingFormType: 1,
-				performanceRoleLinkedFormRequest: [
-					{
-						performanceRoleLinkedFormId: 0,
-						performanceRoleId: 0,
-						ratingFormId: 0,
-						assessmentType: 1,
-						ratingFormName: 'gf',
-						isScoreCalculatedWithWeightage: true,
-						performanceRoleLinkedFormSectionRequest: [
-							{
-								ratingFormSectionId: 0,
-								weightagePercentage: 0,
-							},
-						],
-					},
-				],
-				performanceVisibiltySettingRequest: performanceVisibility,
+				performanceRoleLinkedFormRequest: [],
+				performanceVisibiltySettingRequest: performanceVisibility, //filter
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 				status: statusType,
 				isThreeSixtyEnabled: performanceFormData?.isThreeSixtyEnabled || false,
@@ -798,6 +800,46 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,
 				isVisibleThreeSixtyCompleted: performanceFormData?.isVisibleThreeSixtyCompleted || false,
 			};
+
+			let performanceVisibilityCopy = [...performanceVisibility];
+			let performanceVisibilityFinalData: any[] = [];
+			performanceVisibilityCopy.forEach((item: any) => {
+				let element = Object.assign({}, item);
+				if (
+					(!performanceFormData.isSelfRatingPercentage && element.assessmentType === 1) ||
+					(!performanceFormData.isThreeSixtyEnabled && element.assessmentType === 3)
+				) {
+				} else {
+					if (!performanceFormData.isSelfRatingPercentage) {
+						delete element['selfScoreVisibilty'];
+					}
+					if (!performanceFormData.isThreeSixtyEnabled) {
+						delete element['threeSixtyScoreVisibilty'];
+					}
+					performanceVisibilityFinalData.push(element);
+				}
+			});
+			const keys = Object.keys(assessmentFormSetting);
+			let performanceAssessmentFinalData: any[] = [];
+			if (keys.length > 0) {
+				keys.forEach((performanceKey: any) => {
+					const roleKeys = Object.keys(assessmentFormSetting[performanceKey]);
+					roleKeys.forEach((roleKey: any) => {
+						let roleKeyVal = parseInt(roleKey);
+						let element = Object.assign({}, assessmentFormSetting[performanceKey][roleKey]);
+						if (
+							(!performanceFormData.isSelfRatingPercentage && roleKeyVal === 1) ||
+							(!performanceFormData.isThreeSixtyEnabled && roleKeyVal === 3)
+						) {
+						} else {
+							performanceAssessmentFinalData.push(element);
+						}
+					});
+				});
+			}
+			requestPayload.performanceVisibiltySettingRequest = performanceVisibilityFinalData;
+			requestPayload.performanceRoleLinkedFormRequest = performanceAssessmentFinalData;
+
 			if (type === 'Edit' && editableDetails) {
 				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
 			}
@@ -1276,6 +1318,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 								performanceVisibility={performanceVisibility}
 								setPerformanceVisibility={setPerformanceVisibility}
+								performanceFormData={performanceFormData}
 							/>
 						</Box>
 
@@ -1285,10 +1328,24 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									<Typography className='form-label-required'>{t('assessmentForms')}</Typography>
 								</Box>
 							</Box>
+							{/* <CompetencyRatingSettings
+								{...props}
+								performanceFormData={performanceFormData}
+								setPerformanceFormData={setPerformanceFormData}
+								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
+								performanceReviewRoleList={performanceReviewRoleList}
+								performanceReviewRoleError={performanceReviewRoleError}
+								performanceReviewCoreValueList={performanceReviewCoreValueList}
+								performanceReviewCoreValueError={performanceReviewCoreValueError}
+								competencyRatingFormError={competencyRatingFormError}
+							/> */}
 							<AssessmentFormRoleSettings
 								{...props}
 								performanceReviewRoleList={performanceReviewRoleList}
 								setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+								assessmentFormSetting={assessmentFormSetting}
+								setAssessmentFormSetting={setAssessmentFormSetting}
+								performanceFormData={performanceFormData}
 							/>
 						</Box>
 						<Box className='add-perform-action'>

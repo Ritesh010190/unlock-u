@@ -21,7 +21,7 @@ interface SettingDropdownSelected {
 }
 
 export const Admin: React.FC<any> = (props: any) => {
-	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [tabSelected, setTabSelected] = useState<Number>(3);
 	const dispatch = useDispatch();
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
@@ -33,9 +33,6 @@ export const Admin: React.FC<any> = (props: any) => {
 	});
 	const [openRecognizeDrawer, setOpenRecognizeDrawer] = useState<boolean>(false);
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
-		open: false,
-	});
-	const [openAssessmentSettingForm, setOpenAssessmentSettingForm] = useState<any>({
 		open: false,
 	});
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
@@ -57,7 +54,7 @@ export const Admin: React.FC<any> = (props: any) => {
 			: 3;
 
 		dispatch(updateCurrenTabSelection(tabValue));
-		setTabSelected(tabValue);
+		setTabSelected(3);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.getPermissionResult?.employeePermissions]);
 
@@ -85,7 +82,8 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(updateCurrenTabSelection(newValue));
 	};
 	useEffect(() => {
-		setTabSelected(props.dashboardCurrentTab);
+		setTabSelected(3);
+		dispatch(currentSettingTabs('performReview'));
 	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
@@ -211,8 +209,6 @@ export const Admin: React.FC<any> = (props: any) => {
 						setPerformanceReviewFormType={setPerformanceReviewFormType}
 						setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
 						assessmentSettingTabSelected={assessmentSettingTabSelected}
-						setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
-						openAssessmentSettingForm={openAssessmentSettingForm}
 						settingAssessmentFormSelected={settingAssessmentFormSelected}
 						handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
 						assessmentFormType={assessmentFormType}

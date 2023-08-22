@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, ClickAwayListener, Grid, Popper, Switch, Tab, Tabs, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { FormSelectPopper } from './FormSelectPopper';
@@ -8,11 +8,27 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
-	const { assessmentSettingTabSelected, setAssessmentSettingTabSelected } = props;
+	const {
+		assessmentSettingTabSelected,
+		setAssessmentSettingTabSelected,
+		formObjectData,
+		setFormObjectData,
+		toggleClick,
+		setToggleClick,
+		errorMsg,
+			setErrorMsg
+	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [totalWeightageValue, setTotalWeightageValue] = useState<number>(0);
 
+	useEffect(() => {
+		if (formObjectData?.performanceRoleLinkedFormSectionRequest) {
+			setTotalWeightage();
+		}
+	}, [formObjectData.performanceRoleLinkedFormSectionRequest]);
+	
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
@@ -24,6 +40,36 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const handleTabChange = (event: any, newValue: Number) => {
 		setAssessmentSettingTabSelected({ activeTab: newValue });
 	};
+
+	const handleWeightageActiveToggleClick = (e: any) => {
+		let weightageValue = 0;
+		if (e.target.checked) {
+			weightageValue = 100 / formObjectData.performanceRoleLinkedFormSectionRequest.length;
+		}
+		let weightageDataCopy = formObjectData.performanceRoleLinkedFormSectionRequest.map((item: any) => {
+			return { ...item, weightagePercentage: weightageValue };
+		});
+		setFormObjectData({ ...formObjectData, performanceRoleLinkedFormSectionRequest: weightageDataCopy });
+
+		setToggleClick(e.target.checked);
+	};
+	const setTotalWeightage = () => {
+		let weightage = 0;
+		formObjectData.performanceRoleLinkedFormSectionRequest.forEach((element: any) => {
+			weightage = weightage + element.weightagePercentage;
+		});
+		setTotalWeightageValue(weightage);
+	};
+
+	const handleWeightageChange = (e: any, index: any) => {
+		let weightageDataCopy = formObjectData.performanceRoleLinkedFormSectionRequest.map((item: any) => item);
+		weightageDataCopy[index]['weightagePercentage'] = parseInt(e.target.value || 0);
+		setFormObjectData({ ...formObjectData, performanceRoleLinkedFormSectionRequest: weightageDataCopy });
+		setErrorMsg(false)
+	};
+
+	
+
 	function a11yProps(index: number) {
 		return {
 			id: `assessment-tabpanel-${index}`,
@@ -40,196 +86,137 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 				<Box className='drawer-tabs-panel'>
 					<form className='drawer-form-fields assessment-setting-drawer' noValidate autoComplete='off'>
 						<Box className=' drawer-input-field'>
-							<FormSelectPopper {...props} />
+							<FormSelectPopper
+								{...props}
+								formObjectData={formObjectData}
+								setFormObjectData={setFormObjectData}
+								setToggleClick={setToggleClick}
+							/>
 						</Box>
-						<Box className='drawer-blue-bg-full'>
-							<Box className='form-setting-parameter'>
-								<Box className='score-status-field'>
-									<Grid component='label' container>
-										<Grid item>
-											<Box>
-												<Switch
-													id='performanceScore'
-													name='performanceScore'
-													//disabled={customScaleType === 'View' ? true : false}
-													//checked={customScaleDetails?.isScaleActive || false}
-													//onChange={handleScaleActiveToggleClick}
-													inputProps={{ 'aria-label': 'controlled' }}
-												/>
+						{formObjectData.ratingFormId !== 0 ? (
+							<>
+								<Box className='drawer-blue-bg-full'>
+									<Box className='form-setting-parameter'>
+										<Box className='score-status-field'>
+											<Grid component='label' container>
+												<Grid item>
+													<Box>
+														<Switch
+															id='performanceScore'
+															name='performanceScore'
+															checked={toggleClick}
+															onChange={handleWeightageActiveToggleClick}
+															inputProps={{ 'aria-label': 'controlled' }}
+														/>
+													</Box>
+												</Grid>
+												<Grid item>{t('Performance score calculation with weightage')}</Grid>
+											</Grid>
+										</Box>
+										<Box className='score-list-field'>
+											<Box className='score-type-head'>
+												<Box className='score-row'>
+													<Box className='col-1'></Box>
+													<Box className='col-2'>
+														<Box className='weightage-head'>
+															<Typography variant='h5'>
+																<WeightageIcon />
+																{t('sectionWeightage')}
+															</Typography>
+															<Box
+																aria-owns={open ? 'mouse-over-popover' : undefined}
+																aria-haspopup='true'
+																onClick={handleOpen}
+																//onMouseLeave={handleClose}
+																component={'div'}
+																className='filter-info-box'
+															>
+																<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
+																<Popper
+																	className={'role-description-popup point-tooltip'}
+																	open={open}
+																	anchorEl={anchorEl}
+																	transition
+																	placement={'bottom-end'}
+																>
+																	<ClickAwayListener onClickAway={handleClose}>
+																		<Box className='textarea-expand generate-okr-filter-selected'>
+																			<Typography variant='body1'>{t('pointsTooltip')}</Typography>
+																		</Box>
+																	</ClickAwayListener>
+																</Popper>
+															</Box>
+														</Box>
+													</Box>
+												</Box>
 											</Box>
-										</Grid>
-										<Grid item>{t('Performance score calculation with weightage')}</Grid>
-									</Grid>
-								</Box>
-								<Box className='score-list-field'>
-									<Box className='score-type-head'>
-										<Box className='score-row'>
-											<Box className='col-1'></Box>
-											<Box className='col-2'>
-												<Box className='weightage-head'>
-													<Typography variant='h5'>
-														<WeightageIcon />
-														{t('sectionWeightage')}
-													</Typography>
-													<Box
-														aria-owns={open ? 'mouse-over-popover' : undefined}
-														aria-haspopup='true'
-														onClick={handleOpen}
-														//onMouseLeave={handleClose}
-														component={'div'}
-														className='filter-info-box'
-													>
-														<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
-														<Popper
-															className={'role-description-popup point-tooltip'}
-															open={open}
-															anchorEl={anchorEl}
-															transition
-															placement={'bottom-end'}
-														>
-															<ClickAwayListener onClickAway={handleClose}>
-																<Box className='textarea-expand generate-okr-filter-selected'>
-																	<Typography variant='body1'>{t('pointsTooltip')}</Typography>
-																</Box>
-															</ClickAwayListener>
-														</Popper>
+											<Box className='score-type-content'>
+												{formObjectData.performanceRoleLinkedFormSectionRequest.map((item: any, index: number) => (
+													<Box className='score-row'>
+														<Box className='col-1'>
+															<Typography variant='h5'>{item.name}</Typography>
+														</Box>
+														<Box className='col-2'>
+															<Box className='weightage-wrap'>
+																<TextField
+																	className='field-col2 '
+																	placeholder={t('points')}
+																	value={item.weightagePercentage}
+																	name={t('points')}
+																
+																	onChange={(e) => {
+																		handleWeightageChange(e, index);
+																	}}
+																	//inputProps={{ maxLength: ratingScaleNameMaxLength }}
+																	disabled={!toggleClick}
+																	InputLabelProps={{
+																		shrink: true,
+																	}}
+																	InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
+																/>
+															</Box>
+														</Box>
+													</Box>
+												))}
+
+												<Box className='score-row'>
+													<Box className='col-1'>
+														<Typography variant='h5'>Total Weightage</Typography>
+													</Box>
+													<Box className='col-2'>
+														<Box className='weightage-wrap total-weightage'>
+															<TextField
+																className='field-col2 helperText-bottom'
+																placeholder={t('points')}
+																value={totalWeightageValue}
+																helperText={
+																	errorMsg && <>
+																		<ErrorIcon /> {t('weightageValidation')}
+																	</> 
+																}
+																//inputProps={{ maxLength: ratingScaleNameMaxLength }}
+																disabled={true}
+																InputLabelProps={{
+																	shrink: true,
+																}}
+																InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
+															/>
+														</Box>
 													</Box>
 												</Box>
 											</Box>
 										</Box>
 									</Box>
-									<Box className='score-type-content'>
-										<Box className='score-row'>
-											<Box className='col-1'>
-												<Typography variant='h5'>Growth & Development</Typography>
-											</Box>
-											<Box className='col-2'>
-												<Box className='weightage-wrap'>
-													<TextField
-														className='field-col2 '
-														placeholder={t('points')}
-														value={1}
-														name={t('points')}
-														//error={''}
-														// helperText={
-														// 	<>
-														// 		<ErrorIcon /> {formError[userDataFields.firstName] || ''}
-														// 	</>
-														// }
-														// onChange={(e) => {
-
-														// }}
-														//inputProps={{ maxLength: ratingScaleNameMaxLength }}
-														disabled={false}
-														InputLabelProps={{
-															shrink: true,
-														}}
-														InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
-													/>
-												</Box>
-											</Box>
-										</Box>
-										<Box className='score-row'>
-											<Box className='col-1'>
-												<Typography variant='h5'>Company Values</Typography>
-											</Box>
-											<Box className='col-2'>
-												<Box className='weightage-wrap'>
-													<TextField
-														className='field-col2 '
-														placeholder={t('points')}
-														value={1}
-														name={t('points')}
-														//error={''}
-														// helperText={
-														// 	<>
-														// 		<ErrorIcon /> {formError[userDataFields.firstName] || ''}
-														// 	</>
-														// }
-														// onChange={(e) => {
-
-														// }}
-														//inputProps={{ maxLength: ratingScaleNameMaxLength }}
-														disabled={false}
-														InputLabelProps={{
-															shrink: true,
-														}}
-														InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
-													/>
-												</Box>
-											</Box>
-										</Box>
-										<Box className='score-row'>
-											<Box className='col-1'>
-												<Typography variant='h5'>Leadership Competencies</Typography>
-											</Box>
-											<Box className='col-2'>
-												<Box className='weightage-wrap'>
-													<TextField
-														className='field-col2 '
-														placeholder={t('points')}
-														value={1}
-														name={t('points')}
-														//error={''}
-														helperText={
-															<>
-																<ErrorIcon /> This new section has been added to the form; please provide the section
-																weightage for this.
-															</>
-														}
-														// onChange={(e) => {
-
-														// }}
-														//inputProps={{ maxLength: ratingScaleNameMaxLength }}
-														disabled={false}
-														InputLabelProps={{
-															shrink: true,
-														}}
-														InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
-													/>
-												</Box>
-											</Box>
-										</Box>
-										<Box className='score-row'>
-											<Box className='col-1'>
-												<Typography variant='h5'>Total Weightage</Typography>
-											</Box>
-											<Box className='col-2'>
-												<Box className='weightage-wrap total-weightage'>
-													<TextField
-														className='field-col2 helperText-bottom'
-														placeholder={t('points')}
-														value={1}
-														name={t('points')}
-														//error={''}
-														helperText={
-															<>
-																<ErrorIcon /> {t('weightageValidation')}
-															</>
-														}
-														// onChange={(e) => {
-
-														// }}
-														//inputProps={{ maxLength: ratingScaleNameMaxLength }}
-														disabled={true}
-														InputLabelProps={{
-															shrink: true,
-														}}
-														InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
-													/>
-												</Box>
-											</Box>
-										</Box>
-									</Box>
 								</Box>
-							</Box>
-						</Box>
-						<Box className='note-text'>
-							<Typography variant='h6'>
-								Note: These settings will apply only to this specific form assignment
-							</Typography>
-						</Box>
-						<NoRecord {...props} noRecordMessage={t('assessmentFormHead1')} subHead={t('assessmentFormSubHead')} />
+								<Box className='note-text'>
+									<Typography variant='h6'>
+										Note: These settings will apply only to this specific form assignment
+									</Typography>
+								</Box>
+							</>
+						) : (
+							<NoRecord {...props} noRecordMessage={t('assessmentFormHead1')} subHead={t('assessmentFormSubHead')} />
+						)}
 					</form>
 				</Box>
 			</>

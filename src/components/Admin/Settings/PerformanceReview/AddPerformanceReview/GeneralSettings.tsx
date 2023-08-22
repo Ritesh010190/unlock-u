@@ -42,7 +42,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		handleCompleteByDateChange,
 		selectedPerformacePeriodDateRange, setSelectedPerformacePeriodDateRange,
 	} = props;
-	console.log(curCycleData);
 	const { t } = useTranslation();
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
 

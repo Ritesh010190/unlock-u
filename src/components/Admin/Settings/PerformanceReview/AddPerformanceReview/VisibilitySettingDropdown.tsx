@@ -32,7 +32,6 @@ export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
 	};
 	useEffect(() => {
 		let selected = itemData?.filter((item: any) => item.id === selectedValue);
-		console.log(selectedValue, selected);
 		if (selected && selected.length > 0) {
 			setSelectedDropdownValue(selected[0]);
 		}
