@@ -52,6 +52,10 @@ export const Settings: React.FC<any> = (props: any) => {
 		assessmentTabSelected,
 		setOpenRecognizeDrawer,
 		openRecognizeDrawer,
+		assessmentSettingTabSelected,
+		setAssessmentSettingTabSelected,
+		setOpenAssessmentSettingForm,
+		openAssessmentSettingForm,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
@@ -80,6 +84,10 @@ export const Settings: React.FC<any> = (props: any) => {
 							setAssessmentTabSelected={setAssessmentTabSelected}
 							assessmentTabSelected={assessmentTabSelected}
 							tabSelected={tabSelected}
+							assessmentSettingTabSelected={assessmentSettingTabSelected}
+							setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+							setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+							openAssessmentSettingForm={openAssessmentSettingForm}
 							handleTabChange={handleTabChange}
 							a11yProps={a11yProps}
 						/>

@@ -14,11 +14,13 @@ export const ManageScale: React.FC<any> = (props: any) => {
 		handleSaveCustomScaleForm,
 		loader,
 		customScaleType,
+		setScaleDetailsFromAssessmentForm,
 	} = props;
 	const { t } = useTranslation();
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'close' || type === 'cancel') {
 			resetCustomScaleTabData(0, 1);
+			setScaleDetailsFromAssessmentForm(null);
 		} else if (type === 'save' || type === 'draft') {
 			handleSaveCustomScaleForm(event);
 		}

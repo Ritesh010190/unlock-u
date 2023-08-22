@@ -1,0 +1,257 @@
+import React, { Fragment, useState } from 'react';
+import { Box, FormControlLabel, List, ListItem, ListItemText, Switch, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
+import { VisibilitySettingDropdown } from './VisibilitySettingDropdown';
+import { EnumPerformanceScoreVisibilitySettings, Enums } from '../../../../../config/enums';
+import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
+
+export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
+	const { finalRatingDuration, setScoreVisibilityDuration, setIsPerformanceFormEdited, scoreVisibilityDuration, setPerformanceVisibility, performanceVisibility } =
+		props;
+	const { t } = useTranslation();
+
+	const handleDropdownChange = (name: string, id: any, type: number) => {
+		let performanceVisibilityCopy  = performanceVisibility.map((item:any) => item);
+		performanceVisibilityCopy[type][name] = id;
+		setPerformanceVisibility(performanceVisibilityCopy);
+
+
+	};
+	return (
+		<>
+			<Box className='assessment-form-role-settings'>
+				<Box className='okr-list-panel-head'>
+					<List component='ul'>
+						<ListItem className='assessment-form-role-col1'>
+							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-name'}></Typography>
+						</ListItem>
+						<ListItem className='assessment-form-role-col2'>
+							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
+								<span className='txt-wrap'>{t('self')}</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='assessment-form-role-col3'>
+							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-manager'}>
+								<span className='txt-wrap'>{t('Manager')}</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='assessment-form-role-col4'>
+							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
+								<span className='txt-wrap' dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
+							</Typography>
+						</ListItem>
+					</List>
+				</Box>
+				<Box className='assessment-form-role-listing'>
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box>
+									<Typography>{t('selfRatingScore')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<Box>
+									<Typography>{t('afterSelfRating')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 1);
+									}}
+									selectedValue={performanceVisibility[1]?.selfScoreVisibilty}
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+										{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'selfScoreVisibilty'}
+								/>
+							</ListItem>
+							<ListItem className='assessment-form-role-col4'>
+								<Box>
+									<Typography>{t('hide')}</Typography>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box>
+									<Typography>{t('managerRatingScore')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 0);
+									}}
+									selectedValue={performanceVisibility[0]?.managerScoreVisibilty}
+
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'managerScoreVisibilty'}
+								/>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								<Box>
+									<Typography>{t('afterManagerRating')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col4'>
+								<Box>
+									<Typography>{t('hide')}</Typography>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box>
+									<Typography dangerouslySetInnerHTML={{ __html: t('threeSixtyRatingScore') }}></Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 0);
+									}}
+									selectedValue={performanceVisibility[0]?.threeSixtyScoreVisibilty}
+
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'threeSixtyScoreVisibilty'}
+								/>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 1);
+									}}
+									selectedValue={performanceVisibility[1]?.threeSixtyScoreVisibilty}
+
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									name={'threeSixtyScoreVisibilty'}
+								/>
+							</ListItem>
+							<ListItem className='assessment-form-role-col4'>
+								<Box>
+									<Typography>
+										<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
+									</Typography>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box className='required-field'>
+									<Typography>
+										{t('finalRatingScore')}
+										<sup>*</sup>
+									</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<Box className='drawer-date-field'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										startDateValue={null}
+										selectedCycleDetails={{}}
+										minimumDate={
+											finalRatingDuration && finalRatingDuration.start
+												? new Date(finalRatingDuration.start)
+												: new Date()
+										}
+										maximumDate={
+											finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()
+										}
+										handleDateSelection={(
+											range: any,
+											start: any,
+											end: any,
+											selectionType: any,
+											isCycleChanged: any
+										) => {
+											if (range) {
+												//setSelfRatingDurationError(staticErrorObj);
+												setScoreVisibilityDuration(range);
+												setIsPerformanceFormEdited(true);
+												handleDropdownChange('finalScoreVisibleFrom', range.start,0);
+											}
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={scoreVisibilityDuration}
+										setSelectedDateRange={setScoreVisibilityDuration}
+										placeholderText={t('selectedDate')}
+										//isDatePickerDisable={finalRatingDuration === null}
+									/>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								<Box>
+									<Typography>{t('afterFinalManagerRating')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col4'>
+								<Box>
+									<Typography>{t('hide')}</Typography>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+				</Box>
+			</Box>
+		</>
+	);
+};

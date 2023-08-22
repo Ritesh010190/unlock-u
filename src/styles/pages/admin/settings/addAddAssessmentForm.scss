@@ -37,6 +37,11 @@
 		}
 	}
 }
+.error-top-pos {
+	.MuiFormHelperText-root {
+		top: 0px;
+	}
+}
 .title-read-mode {
 	border: 1.4px solid transparent;
 	padding: 4px 7px;
@@ -65,6 +70,19 @@
 .assessment-section-list-row {
 	.assessment-form-collapse {
 		padding: 0;
+		position: relative;
+		> .drag-icon {
+			position: absolute;
+			left: -21px;
+			top: 40px;
+			width: 14px;
+			height: 14px;
+			@include flex;
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+		}
 		&.expand-row {
 			@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
 			.assessment-section-head {
@@ -74,6 +92,9 @@
 					}
 				}
 			}
+		}
+		&.show-error {
+			border-color: $color-text-info;
 		}
 		.assessment-section-head {
 			position: relative;
@@ -118,6 +139,11 @@
 				}
 				.MuiButtonBase-root {
 					margin-top: 4px;
+				}
+				.error-top-pos {
+					.MuiFormHelperText-root {
+						min-width: 190px;
+					}
 				}
 			}
 			.title-edit-mode {
@@ -201,6 +227,19 @@
 			background: $color-bg-form;
 			padding: 20px;
 			margin-bottom: 10px;
+			position: relative;
+			> .drag-icon {
+				position: absolute;
+				left: -17px;
+				top: 55px;
+				width: 14px;
+				height: 14px;
+				@include flex;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+			}
 			&:last-child {
 				margin-bottom: 0px;
 			}
@@ -269,6 +308,21 @@
 						line-height: 22px;
 					}
 				}
+				.error-text-field {
+					.MuiFormLabel-root {
+						color: $color-text-info;
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+					}
+					.okr-team-dropdown {
+						.dropdown-button {
+							border-color: $color-text-info;
+						}
+					}
+				}
 			}
 			.scale-info {
 				@include flex;
@@ -329,6 +383,16 @@
 						}
 						.MuiSwitch-track {
 							background: rgba($color-primary2, 0.5);
+						}
+					}
+					&.disable-radio {
+						.MuiGrid-item {
+							opacity: 0.5;
+						}
+						.MuiSwitch-root {
+							.MuiSwitch-track {
+								background: $color-primary2;
+							}
 						}
 					}
 				}

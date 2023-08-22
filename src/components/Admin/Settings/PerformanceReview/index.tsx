@@ -60,6 +60,7 @@ import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import { setLocalStorageItem } from '../../../../services/StorageService';
+import { AssessmentFormsSettingDrawer } from './AssessmentFormsSetting/AssessmentFormsSettingDrawer';
 import { SettingsTabPanel } from '..';
 import { ScaleIcon } from '../../../../config/svg/AssessmentSvg';
 import { PerformanceCyclesList } from './PerformanceCyclesList';
@@ -78,6 +79,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		performanceReviewFormType,
 		setPerformanceReviewFormType,
 		tabSelected,
+		assessmentSettingTabSelected,
+		setAssessmentSettingTabSelected,
+		setOpenAssessmentSettingForm,
+		openAssessmentSettingForm,
 		handleTabChange,
 		a11yProps,
 		handleAddAssessmentFormBtnClick,
@@ -801,12 +806,13 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		handleClickPerformReview();
 	};
 	const handleBacAssessmentFormButtonClick = () => {
-		setAssessmentFormType('Add');
+		setAssessmentFormType({ type: 'Add', details: null });
 		// setEditableDetails(null);
 		// setSelectedTemplateDetails([]);
 		// setSelectedCoreValueTemplateDetails([]);
 		handleAddAssessmentFormBtnClick({}, false, 'Add');
 		// handleClickPerformReview();
+		resetTabDetailsAndChange({}, 1);
 	};
 	const handleDeletePerformanceReviewForm = (
 		performanceFormDataValue: any,
@@ -1117,17 +1123,26 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const handleManageScale = (event: any) => {
-		setManageScaleTabSelected(Enums.ZERO);
-		setOpenManageScaleDrawer(true);
-		if (tabSelected === Enums.ONE) {
-			const requestParam = {
-				pageIndex: Enums.ONE,
-				pageSize: Enums.MAX_USER_SIZE,
-				sortingText: sortingManageScaleListColumn,
-				order: sortManageScaleListOrder,
-			};
-			getManageScaleListDetails(requestParam);
+	const [scaleDetailsFromAssessmentForm, setScaleDetailsFromAssessmentForm] = useState<any>(null);
+	const handleManageScale = (event: any, callingFrom = '', scaleName = '', scaleType = 0) => {
+		if (callingFrom === 'AssessmentForm') {
+			setCustomScaleDetails({ ...defaultCustomScaleCreateData, scaleType: scaleName, scaleTypeId: scaleType });
+			setScaleDetailsFromAssessmentForm({ callingFrom, scaleName, scaleType });
+			setManageScaleTabSelected(Enums.ONE);
+			setOpenManageScaleDrawer(true);
+		} else {
+			setScaleDetailsFromAssessmentForm(null);
+			setManageScaleTabSelected(Enums.ZERO);
+			setOpenManageScaleDrawer(true);
+			if (tabSelected === Enums.ONE) {
+				const requestParam = {
+					pageIndex: Enums.ONE,
+					pageSize: Enums.MAX_USER_SIZE,
+					sortingText: sortingManageScaleListColumn,
+					order: sortManageScaleListOrder,
+				};
+				getManageScaleListDetails(requestParam);
+			}
 		}
 	};
 	const handleScaleNameChange = (event: any) => {
@@ -1163,6 +1178,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setIsCustomScaleEdited(true);
 			console.error(e);
 		}
+	};
+	const handleUpdateDragDropSequence = (updatedDetails: any) => {
+		try {
+			const copyRatingScaleDetails: any[] =
+				updatedDetails && updatedDetails?.length ? [...updatedDetails] : customScaleDetails?.ratingScaleDetails;
+			setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...copyRatingScaleDetails] });
+			setIsCustomScaleEdited(true);
+		} catch (error) {}
 	};
 	const updateRatingScale = (scale: any, key: string, value: any) => {
 		const { ratingScaleDetails } = customScaleDetails || {};
@@ -1327,6 +1350,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name mandatory' });
 			return false;
 		} else if (
+			customScaleType?.type !== 'Edit' &&
 			manageScaleList &&
 			manageScaleList?.length &&
 			manageScaleList?.find(
@@ -1376,16 +1400,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					response = await dispatch(updateScaleDetails(requestPayload));
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
-						setManageScaleList(null);
-						setManageScaleListHighlightItemIndex(true);
-					}
-					setTimeout(() => {
-						// Reset Custom Scale form and close drawer
+					if (scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm') {
+						setOpenManageScaleDrawer(false);
 						setCustomScaleDetails(defaultCustomScaleCreateData);
 						setManageScaleTabSelected(Enums.ZERO);
 						setIsCustomScaleEdited(false);
-
 						setSortManageScaleListOrder('asc');
 						setSortingManageScaleListColumn('');
 						const requestParam = {
@@ -1395,7 +1414,28 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							order: 'asc',
 						};
 						getManageScaleListDetails(requestParam);
-					}, 1000);
+					} else {
+						if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
+							setManageScaleList(null);
+							setManageScaleListHighlightItemIndex(true);
+						}
+						setTimeout(() => {
+							// Reset Custom Scale form and close drawer
+							setCustomScaleDetails(defaultCustomScaleCreateData);
+							setManageScaleTabSelected(Enums.ZERO);
+							setIsCustomScaleEdited(false);
+
+							setSortManageScaleListOrder('asc');
+							setSortingManageScaleListColumn('');
+							const requestParam = {
+								pageIndex: Enums.ONE,
+								pageSize: Enums.MAX_USER_SIZE,
+								sortingText: '',
+								order: 'asc',
+							};
+							getManageScaleListDetails(requestParam);
+						}, 1000);
+					}
 				} else {
 					setLoader(false);
 					const { messageList } = response?.data || {};
@@ -1682,7 +1722,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 		handleTabChange(event, newValue);
 	};
-
+	//////////
+	const handleDrawerAssessmentClose = (event: any, type: string) => {
+		setOpenAssessmentSettingForm({ open: false });
+	};
 	return checkSupportPermissionType(supportModulePerform) ? (
 		<>
 			{loader && (
@@ -1925,6 +1968,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								sortingAssessmentListColumn={sortingAssessmentListColumn}
 								setSortingAssessmentListColumn={setSortingAssessmentListColumn}
 								getRatingFormListDetails={getRatingFormListDetails}
+								handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
+								setAssessmentFormType={setAssessmentFormType}
 							/>
 						</SettingsTabPanel>
 					</Box>
@@ -1954,17 +1999,24 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					refObject={refObject}
 					openUserDrawer={openUserDrawer}
 					setOpenUserDrawer={setOpenUserDrawer}
+					openAssessmentSettingForm={openAssessmentSettingForm}
+					setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
 				/>
 			) : settingAssessmentFormSelected?.open ? (
 				<AddAssessmentForm
 					{...props}
 					loader={loader}
 					setLoader={setLoader}
-					type={assessmentFormType || 'Add'}
+					type={assessmentFormType?.type || 'Add'}
+					editableFormDetails={assessmentFormType?.details || null}
 					isAssessmentFormEdited={isAssessmentFormEdited}
 					setIsAssessmentFormEdited={setIsAssessmentFormEdited}
 					refObjectAssessmentForm={refObjectAssessmentForm}
 					handleBacAssessmentFormButtonClick={handleBacAssessmentFormButtonClick}
+					questionTypeMasterData={questionTypeMasterData}
+					getManageScaleListDetails={getManageScaleListDetails}
+					manageScaleList={manageScaleList}
+					handleManageScale={handleManageScale}
 				/>
 			) : (
 				<></>
@@ -2077,6 +2129,34 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleScaleViewFromListClick={handleScaleViewFromListClick}
 					manageScaleListHighlightItemIndex={manageScaleListHighlightItemIndex}
 					setManageScaleListHighlightItemIndex={setManageScaleListHighlightItemIndex}
+					handleUpdateDragDropSequence={handleUpdateDragDropSequence}
+					scaleDetailsFromAssessmentForm={scaleDetailsFromAssessmentForm}
+					setScaleDetailsFromAssessmentForm={setScaleDetailsFromAssessmentForm}
+				/>
+			)}
+			{openAssessmentSettingForm && openAssessmentSettingForm?.open && (
+				<MainDrawer
+					open={openAssessmentSettingForm?.open}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('assessmentFormLevel')}
+					//loader={ratingFormLoader}
+					children={
+						<Box className='drawer-inner-content'>
+							<AssessmentFormsSettingDrawer
+								{...props}
+								assessmentSettingTabSelected={assessmentSettingTabSelected}
+								setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+							/>
+						</Box>
+					}
+					saveButtonText={t('Done')}
+					rightCloseBtn={false}
+					isSaveDraft={false}
+					isSaveButtonDisabled={loader}
+					isDraftButtonDisabled={loader}
+					handleDrawerClose={(event: any) => handleDrawerAssessmentClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerAssessmentClose(event, 'save')}
+					handleCancelClick={(event: any) => handleDrawerAssessmentClose(event, 'cancel')}
 				/>
 			)}
 			{assessmentPreview && assessmentPreview?.open ? (

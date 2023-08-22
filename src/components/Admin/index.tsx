@@ -35,9 +35,13 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
 		open: false,
 	});
+	const [openAssessmentSettingForm, setOpenAssessmentSettingForm] = useState<any>({
+		open: false,
+	});
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
+	const [assessmentSettingTabSelected, setAssessmentSettingTabSelected] = useState<any>({ activeTab: 0 });
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
-	const [assessmentFormType, setAssessmentFormType] = useState<string>('Add');
+	const [assessmentFormType, setAssessmentFormType] = useState<any>({ type: 'Add', details: null });
 	const [settingAssessmentFormSelected, setSettingAssessmentFormSelected] = useState<SettingDropdownSelected>({
 		open: false,
 		formType: '',
@@ -67,7 +71,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		//setOrgDropdownSelected(null);
 		props.currentDashboardTab(newValue);
 		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
-		handleAddAssessmentFormBtnClick(event, false, assessmentFormType);
+		handleAddAssessmentFormBtnClick(event, false, assessmentFormType?.type);
 		dispatch(updateCurrenTabSelection(newValue));
 		dispatch(currentOrgTabs(null));
 		dispatch(currentSettingTabs(null));
@@ -77,7 +81,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		props.refetchUserDetails();
 		props.currentDashboardTab(newValue);
 		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
-		handleAddAssessmentFormBtnClick(event, false, assessmentFormType);
+		handleAddAssessmentFormBtnClick(event, false, assessmentFormType?.type);
 		dispatch(updateCurrenTabSelection(newValue));
 	};
 	useEffect(() => {
@@ -205,6 +209,10 @@ export const Admin: React.FC<any> = (props: any) => {
 						openRecognizeDrawer={openRecognizeDrawer}
 						performanceReviewFormType={performanceReviewFormType}
 						setPerformanceReviewFormType={setPerformanceReviewFormType}
+						setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+						assessmentSettingTabSelected={assessmentSettingTabSelected}
+						setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+						openAssessmentSettingForm={openAssessmentSettingForm}
 						settingAssessmentFormSelected={settingAssessmentFormSelected}
 						handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
 						assessmentFormType={assessmentFormType}

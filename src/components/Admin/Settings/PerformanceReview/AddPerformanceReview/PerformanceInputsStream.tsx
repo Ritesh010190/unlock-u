@@ -239,121 +239,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
 					<Box className='head-left'>
-						<TeamReviewIcon />
-						<Typography>{t('managerRating')}</Typography>
-					</Box>
-					<FormControlLabel
-						control={
-							<Switch
-								disabled={true}
-								name='isManagerRatingPercentage'
-								onChange={handlePerformanceReviewValueChange}
-								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
-							/>
-						}
-						label={''}
-					/>
-				</Box>
-				<Box className='setting-user-action'>
-					<Box className='setting-des perform-txt-field'>
-						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
-						<TextField
-							fullWidth
-							className='helperText-bottom'
-							placeholder={t('percentScore')}
-							label={
-								<>
-									<WeightIcon /> {t('Weightage')}
-								</>
-							}
-							disabled={
-								!performanceFormData?.isManagerRatingPercentage ||
-								type === 'View' ||
-								(type === 'Edit' && editableDetails.status === Enums.TWO)
-									? true
-									: false
-							}
-							value={performanceFormData?.managerRatingPercentage || '0'}
-							onChange={handlePerformanceReviewValueChange}
-							name={'managerRatingPercentage'}
-							InputLabelProps={{
-								shrink: true,
-							}}
-							inputProps={{
-								maxLength: Enums.FIVE,
-								inputType: 'numberFieldProgress',
-							}}
-							InputProps={{
-								inputComponent: NumberFormatComponent,
-								'aria-label': t('percentScore'),
-								disableUnderline: true,
-								endAdornment: (
-									<InputAdornment position='end'>
-										<>%</>
-									</InputAdornment>
-								),
-							}}
-						/>
-					</Box>
-				</Box>
-				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${
-						managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
-							? 'custom-error-field'
-							: ''
-					}`}
-				>
-					<FormLabel
-						id='set-a-duration'
-						component='legend'
-						className={`${isDateRangeDisable(performanceFormData?.isManagerRatingPercentage) ? 'disable-label' : ''}`}
-					>
-						<CalendarIcon />
-						{t('durationLevel')}
-						<sup>*</sup>
-					</FormLabel>
-					<ReactDateRangePicker
-						type={'ContributorList'}
-						selectedCycleDetails={{}}
-						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingStartDate : null}
-						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingEndDate : null}
-						minimumDate={minDateValueForAssessmentInputs || new Date()}
-						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
-						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-							if (range) {
-								setManagerRatingDurationError(staticErrorObj);
-								setManagerRatingDuration(range);
-								setIsPerformanceFormEdited(true);
-							}
-						}}
-						isDateRangeTextFieldVisible={true}
-						isOnlyDueDateVisible={false}
-						allCycleDetails={[]}
-						isCycleVisible={false}
-						isEndOfMonthVisible={false}
-						numberOfCalendars={2}
-						selectionType={'range'}
-						selectedDateRange={managerRatingDuration}
-						setSelectedDateRange={setManagerRatingDuration}
-						placeholderText={t('selectedDateRange')}
-						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isManagerRatingPercentage)}
-						isTooltip={true}
-					/>
-
-					{/* {managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
-						<Typography className='error-field'>
-							<ErrorIcon /> {managerRatingDurationError?.helperText}
-						</Typography>
-					) : (
-						<></>
-					)} */}
-				</Box>
-			</Box>
-			<Box className='setting-blue-box'>
-				<Box className='setting-blue-box-head'>
-					<Box className='head-left'>
 						<Perform360Icon />
-						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360Rating') }}></Typography>
 					</Box>
 					<FormControlLabel
 						control={
@@ -465,6 +352,120 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					)} */}
 				</Box>
 			</Box>
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<Box className='head-left'>
+						<TeamReviewIcon />
+						<Typography>{t('managerRating')}</Typography>
+					</Box>
+					{/* <FormControlLabel
+						control={
+							<Switch
+								disabled={true}
+								name='isManagerRatingPercentage'
+								onChange={handlePerformanceReviewValueChange}
+								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
+							/>
+						}
+						label={''}
+					/> */}
+				</Box>
+				<Box className='setting-user-action'>
+					<Box className='setting-des perform-txt-field'>
+						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
+						<TextField
+							fullWidth
+							className='helperText-bottom'
+							placeholder={t('percentScore')}
+							label={
+								<>
+									<WeightIcon /> {t('Weightage')}
+								</>
+							}
+							disabled={
+								!performanceFormData?.isManagerRatingPercentage ||
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									? true
+									: false
+							}
+							value={performanceFormData?.managerRatingPercentage || '0'}
+							onChange={handlePerformanceReviewValueChange}
+							name={'managerRatingPercentage'}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
+							}}
+						/>
+					</Box>
+				</Box>
+				<Box
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
+				>
+					<FormLabel
+						id='set-a-duration'
+						component='legend'
+						className={`${isDateRangeDisable(performanceFormData?.isManagerRatingPercentage) ? 'disable-label' : ''}`}
+					>
+						<CalendarIcon />
+						{t('durationLevel')}
+						<sup>*</sup>
+					</FormLabel>
+					<ReactDateRangePicker
+						type={'ContributorList'}
+						selectedCycleDetails={{}}
+						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingStartDate : null}
+						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingEndDate : null}
+						minimumDate={minDateValueForAssessmentInputs || new Date()}
+						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (range) {
+								setManagerRatingDurationError(staticErrorObj);
+								setManagerRatingDuration(range);
+								setIsPerformanceFormEdited(true);
+							}
+						}}
+						isDateRangeTextFieldVisible={true}
+						isOnlyDueDateVisible={false}
+						allCycleDetails={[]}
+						isCycleVisible={false}
+						isEndOfMonthVisible={false}
+						numberOfCalendars={2}
+						selectionType={'range'}
+						selectedDateRange={managerRatingDuration}
+						setSelectedDateRange={setManagerRatingDuration}
+						placeholderText={t('selectedDateRange')}
+						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isManagerRatingPercentage)}
+						isTooltip={true}
+					/>
+
+					{/* {managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {managerRatingDurationError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)} */}
+				</Box>
+			</Box>
+
 			<Box className='setting-blue-box final-rating-box'>
 				<Box className='setting-blue-box-head'>
 					<Box className='head-left'>
@@ -496,7 +497,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								</>
 							}
 							disabled={true}
-							value={performanceFormData?.finalRatingPercentage || '100'}
+							value={parseInt(performanceFormData?.okrProgressPercentage) + parseInt(performanceFormData?.selfRatingPercentage) + parseInt(performanceFormData?.threeSixtyPercentage) + parseInt(performanceFormData?.managerRatingPercentage) || '100'}
 							name={'finalRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
