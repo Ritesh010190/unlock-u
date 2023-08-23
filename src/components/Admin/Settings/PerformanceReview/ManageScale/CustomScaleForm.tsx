@@ -23,6 +23,8 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 		// setIsCustomScaleEdited,
 		customScaleType,
 		// scaleDetails,
+		handleUpdateDragDropSequence,
+		scaleDetailsFromAssessmentForm,
 	} = props;
 	const { t } = useTranslation();
 	// const ratingScaleNameMaxLength = 30;
@@ -81,12 +83,26 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 						<FormLabel
 							id='scale-type'
 							component='legend'
-							className={`${customScaleType === 'View' || customScaleType === 'Edit' ? 'disable-label-txt' : ''}`}
+							className={`${
+								customScaleType === 'View' ||
+								customScaleType === 'Edit' ||
+								(scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm')
+									? 'disable-label-txt'
+									: ''
+							}`}
 						>
 							<ScaleType />
 							{t('scaleType')}
 						</FormLabel>
-						<ScaleTypeDropdown {...props} callingFrom={'manageScale'} />
+						<ScaleTypeDropdown
+							{...props}
+							customScaleType={
+								scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm'
+									? 'View'
+									: customScaleType
+							}
+							callingFrom={'manageScale'}
+						/>
 					</Box>
 
 					<Box className='scale-name-field'>
@@ -167,7 +183,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 												open={open}
 												anchorEl={anchorEl}
 												transition
-												placement={'right-start'}
+												placement={'bottom-end'}
 											>
 												<ClickAwayListener onClickAway={handleClose}>
 													<Box className='textarea-expand generate-okr-filter-selected'>
@@ -188,6 +204,7 @@ export const CustomScaleForm: React.FC<any> = (props: any) => {
 							handleRatingScalePointChange={handleRatingScalePointChange}
 							checkRatingScaleLength={checkRatingScaleLength}
 							handleDeleteRatingScaleItem={handleDeleteRatingScaleItem}
+							handleUpdateDragDropSequence={handleUpdateDragDropSequence}
 						/>
 					</Box>
 				</Box>

@@ -1,24 +1,14 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import {
-	Box,
-	Chip,
-	List,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Typography,
-	Tooltip,
-	TablePagination,
-} from '@material-ui/core';
+import { Box, Chip, List, ListItem, Typography, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CloneIcon, EditIcon, SortingIcon, TickIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CloneIcon, EditIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 // import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
-import { PopperMenu } from '../../CommonComponent/PopperMenu';
+// import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { useDispatch } from 'react-redux';
-import { ratingFormDelete, ratingFormList } from '../../../../action/adminSettings';
+import { ratingFormDelete } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { getFullName, getMonthDateYear } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
@@ -28,35 +18,37 @@ import { NoRecord } from '../../CommonComponent/NoRecord';
 export const AssessmentFormsList: React.FC<any> = (props: any) => {
 	const {
 		setLoader,
-		openAssessmentForm,
-		setAssessmentTabSelected,
-		handleSelectedManageRatingItem,
+		// openAssessmentForm,
+		// setAssessmentTabSelected,
+		// handleSelectedManageRatingItem,
 		// assessmentPreview,
-		setAssessmentPreview,
-		totalAssessmentListUser,
-		setTotalAssessmentListUser,
-		assessmentListPageIndex,
-		setAssessmentListPageIndex,
+		// setAssessmentPreview,
+		// totalAssessmentListUser,
+		// setTotalAssessmentListUser,
+		// assessmentListPageIndex,
+		// setAssessmentListPageIndex,
 		assessmentListPageSize,
-		setAssessmentListPageSize,
+		// setAssessmentListPageSize,
 		getRatingFormListDetails,
 		publishType,
 		reviewFormList,
-		setReviewFormList,
+		// setReviewFormList,
 		searchAssessmentListTextArray,
-		setSearchAssessmentListTextArray,
+		// setSearchAssessmentListTextArray,
 		sortAssessmentListOrder,
 		setSortAssessmentListOrder,
 		sortingAssessmentListColumn,
 		setSortingAssessmentListColumn,
+		handleAddAssessmentFormBtnClick,
+		setAssessmentFormType,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const maxLen = 15;
 
-	const [anchorEl, setAnchorEl] = useState(null);
-	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	// const [anchorEl, setAnchorEl] = useState(null);
+	// const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	// const [reviewFormList, setReviewFormList] = useState<any>(null);
 	// const [totalUser, setTotalUser] = useState(0);
 	// const [pageIndex, setPageIndex] = useState<any>(0);
@@ -117,31 +109,31 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		setSortingAssessmentListColumn(column);
 	};
 
-	const handleClose = () => {
-		setAnchorEl(null);
-	};
-	const handleOpenAssessmentPreview = (event: any, record: any) => {
-		setAssessmentPreview({ open: true, details: record });
-	};
+	// const handleClose = () => {
+	// 	setAnchorEl(null);
+	// };
+	// const handleOpenAssessmentPreview = (event: any, record: any) => {
+	// 	setAssessmentPreview({ open: true, details: record });
+	// };
 
-	const handleSelectRatingItem = (e: any, record: any, index: number, performanceCompetencyRecord: any) => {
-		const updatedReviewFormList =
-			reviewFormList && reviewFormList?.records && reviewFormList?.records?.length
-				? reviewFormList.records.map((item: any) => {
-						if (item.ratingFormId === record.ratingFormId) {
-							item.selectedItem = true;
-						} else {
-							item.selectedItem = false;
-						}
+	// const handleSelectRatingItem = (e: any, record: any, index: number, performanceCompetencyRecord: any) => {
+	// 	const updatedReviewFormList =
+	// 		reviewFormList && reviewFormList?.records && reviewFormList?.records?.length
+	// 			? reviewFormList.records.map((item: any) => {
+	// 					if (item.ratingFormId === record.ratingFormId) {
+	// 						item.selectedItem = true;
+	// 					} else {
+	// 						item.selectedItem = false;
+	// 					}
 
-						return item;
-				  })
-				: [];
+	// 					return item;
+	// 			  })
+	// 			: [];
 
-		handleSelectedManageRatingItem({ ...record, selectedItem: true }, performanceCompetencyRecord);
+	// 	handleSelectedManageRatingItem({ ...record, selectedItem: true }, performanceCompetencyRecord);
 
-		setReviewFormList({ records: [...updatedReviewFormList] });
-	};
+	// 	setReviewFormList({ records: [...updatedReviewFormList] });
+	// };
 
 	const handleCloseModal = async (e: any, type: any) => {
 		//e.preventDefault();
@@ -155,7 +147,7 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		if (record && record.ratingFormId) {
-			if (type === 'delete') {
+			if (type === 'Delete') {
 				setModalProps({
 					open: true,
 					message: t('deleteConfirmationForAlignment', {
@@ -163,10 +155,15 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 					}),
 					details: record,
 				});
-			} else if (type === 'clone') {
-				setAssessmentTabSelected({ activeTab: 1, cloneDetails: record });
-			} else if (type === 'edit') {
-				setAssessmentTabSelected({ activeTab: 1, editDetails: record });
+			} else if (type === 'Clone') {
+				setAssessmentFormType({ type: type, details: record });
+				handleAddAssessmentFormBtnClick({}, true, type);
+			} else if (type === 'Edit') {
+				setAssessmentFormType({ type: type, details: record });
+				handleAddAssessmentFormBtnClick({}, true, type);
+			} else if (type === 'View') {
+				// setAssessmentFormType(type);
+				// handleAddAssessmentFormBtnClick({}, true, type);
 			}
 		}
 	};
@@ -345,9 +342,9 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 									) : (
 										<Typography>{record?.name || ''}</Typography>
 									)}
-									{/* <Box className='perform-review-actions'>
+									<Box className='perform-review-actions'>
 										<OKRButton
-											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'clone')}
+											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Clone')}
 											icon={<CloneIcon />}
 											title={t('clone')}
 										/>
@@ -369,13 +366,13 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 											icon={<DeleteIcon />}
 											title={t('delete')}
 										/>
-									</Box> */}
+									</Box>
 								</ListItem>
 								<ListItem className='assessment-col2'>
 									{record?.isPublish ? (
-										<Chip label={t('publishedLevel')} />
+										<Chip className='assessment-chip' label={t('publishedLevel')} />
 									) : (
-										<Chip className='draft-chip' label={t('draftLevel')} />
+										<Chip className='assessment-chip draft-chip' label={t('draftLevel')} />
 									)}
 								</ListItem>
 								<ListItem className='assessment-col3'>

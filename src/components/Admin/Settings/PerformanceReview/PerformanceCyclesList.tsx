@@ -27,7 +27,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 								id={'performance-review-name'}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('performanceReviewName')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('performanceCycleName')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -51,7 +51,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 								id={'duration'}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('durationLevel')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('setaDuration')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -63,18 +63,18 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 								id={'assesses'}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('assessesLevel')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('performancePeriod')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='perform-col5'>
+						{/* <ListItem className='perform-col5'>
 							<Typography variant='body2' className='sort-title' id={'published-on'}>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('publishedLevel')}</span>
-									{/* <BottomArrowIcon /> */}
+									<BottomArrowIcon />
 								</span>
 							</Typography>
-						</ListItem>
+						</ListItem> */}
 						<ListItem className='perform-col6'>
 							<Typography variant='body2' className='sort-title' id={'created-on'}>
 								<span className='sortable-label'>
@@ -173,13 +173,15 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 										)}`}</Typography>
 									</ListItem>
 									<ListItem className='perform-col4'>
-										<Typography>{record?.assessesCount || ''}</Typography>
+										<Typography>{`${getMonthDateYear(record?.performancePeriodStartDate)} - ${getMonthDateYear(
+											record?.performancePeriodEndDate
+										)}`}</Typography>
 									</ListItem>
-									<ListItem className='perform-col5'>
+									{/* <ListItem className='perform-col5'>
 										{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
 											<Box className='published'>
 												<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
-												{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
+												<Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography>
 												{creatureName && creatureName.length > maxLen ? (
 													<Tooltip arrow title={creatureName} aria-label='Email'>
 														<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
@@ -191,7 +193,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 										) : (
 											<></>
 										)}
-									</ListItem>
+									</ListItem> */}
 									<ListItem className='perform-col6'>
 										<Box className='created'>
 											<Typography variant='h4'>{getMonthDateYear(record?.createdOn)}</Typography>

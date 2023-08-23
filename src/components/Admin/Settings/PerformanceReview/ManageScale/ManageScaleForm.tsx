@@ -25,7 +25,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 // import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { PopperMenu } from '../../../CommonComponent/PopperMenu';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
-import { getScaleTypeIcon } from '../../../../../config/utils';
+import { getLabelDescNumber, getScaleTypeIcon } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 
 export const ManageScaleForm: React.FC<any> = (props: any) => {
@@ -66,14 +66,6 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 		setPopperMenuClicked(false);
-	};
-	const getLabelDescNumber = (item: any) => {
-		const { manageScaleDetailResponses } = item || {};
-		let labelDescDetails = '';
-		if (manageScaleDetailResponses && manageScaleDetailResponses?.length) {
-			labelDescDetails = `(1-${manageScaleDetailResponses.length})`;
-		}
-		return labelDescDetails;
 	};
 
 	return (

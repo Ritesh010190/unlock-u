@@ -117,7 +117,8 @@
 					}
 				}
 			}
-			&.perform-col3 {
+			&.perform-col3,
+			&.perform-col4 {
 				.MuiTypography-body1 {
 					font-size: $font-size-h5;
 				}
@@ -172,16 +173,16 @@
 				width: 18%;
 			}
 			&.perform-col4 {
-				width: 9%;
+				width: 18%;
 			}
 			&.perform-col5 {
 				width: 11%;
 			}
 			&.perform-col6 {
-				width: 11%;
+				width: 12%;
 			}
 			&.perform-col7 {
-				width: 11%;
+				width: 12%;
 			}
 		}
 	}
@@ -677,6 +678,21 @@
 		width: 297px;
 		padding: 4px 7px;
 		line-height: 22px;
+		span.MuiButton-label {
+			text-overflow: ellipsis;
+			overflow: hidden;
+			white-space: nowrap;
+			max-width: 100%;
+			display: inline-block;
+			padding-right: 12px;
+			text-align: left;
+			.icon {
+				position: absolute;
+				right: 7px;
+				top: 50%;
+				margin-top: -3px;
+			}
+		}
 	}
 	.MuiList-root {
 		border-top: 1.4px solid $color-hover;
@@ -697,6 +713,34 @@
 	}
 	.team-dropdown {
 		padding-top: 30px;
+	}
+	&.visibility-type-dropdown {
+		width: 100%;
+		min-width: 100%;
+		max-width: 100%;
+		.dropdown-button {
+			width: 100%;
+			min-width: 100%;
+			max-width: 100%;
+			padding: 10px 1em;
+			line-height: $line-height4;
+			.text-content {
+				display: inline-block;
+				text-align: left;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				white-space: nowrap;
+				max-width: 100%;
+			}
+		}
+		.team-dropdown {
+			padding-top: 38px;
+			.MuiList-root {
+				.MuiListItem-root {
+					padding: 10px 14px;
+				}
+			}
+		}
 	}
 }
 .custom-scale-form {
@@ -858,13 +902,18 @@
 				@include flex;
 				@include align-items(center);
 				width: 60px;
-				> svg {
+				> .drag-icon {
 					position: absolute;
 					left: -22px;
 					top: 50%;
 					width: 14px;
 					height: 14px;
 					margin-top: -7px;
+					@include flex;
+					svg {
+						width: 14px;
+						height: 14px;
+					}
 				}
 				.MuiTypography-root {
 					@include flex;
@@ -916,7 +965,8 @@
 }
 /** point header tooltip css start here*/
 .point-tooltip {
-	margin-top: 32px;
+	margin-top: 12px;
+	margin-right: -40px;
 	padding: 15px 5px 15px 20px;
 	@include box-shadow(0 0px 30px rgba($color-primary2, 0.2));
 	&::before {
@@ -940,12 +990,319 @@
 		resize: none;
 		@include custom-scrollbar-small-width;
 	}
-	&.point-tooltip-page {
-		margin-top: 7px;
-		margin-left: 0px;
-		&::before {
-			right: 54px;
-			left: auto;
+	// &.point-tooltip-page {
+	// 	margin-top: 7px;
+	// 	margin-left: 0px;
+	// 	&::before {
+	// 		right: 54px;
+	// 		left: auto;
+	// 	}
+	// }
+}
+/**assessment setting drawer css start here**/
+.assessment-setting-drawer {
+	&.drawer-form-fields {
+		.drawer-blue-bg-full {
+			margin-bottom: 5px;
+		}
+		.user-no-record {
+			.MuiTypography-h4 {
+				margin-bottom: 5px;
+			}
+			.no-sentence-case {
+				font-weight: normal;
+				text-transform: none;
+			}
+		}
+	}
+
+	.note-text {
+		padding-top: 0px !important;
+		.MuiTypography-h6 {
+			font-weight: normal;
+		}
+	}
+}
+/**form setting parameter css start here**/
+.form-setting-parameter {
+	padding: 22px 0;
+	.score-status-field {
+		.MuiGrid-container {
+			@include align-items(center);
+			.MuiGrid-item {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+				&:last-child {
+					padding-left: 10px;
+				}
+			}
+		}
+		.MuiSwitch-root {
+			.MuiSwitch-switchBase {
+				padding: 3px;
+				.MuiSwitch-thumb {
+					width: 8px;
+					height: 8px;
+				}
+				&.Mui-checked + .MuiSwitch-track {
+					background: $color-completed;
+				}
+			}
+			.MuiSwitch-track {
+				background: rgba($color-primary2, 0.5);
+			}
+		}
+	}
+
+	.score-list-field {
+		.score-row {
+			@include flex;
+			@include align-items(center);
+			//@include justify-content(space-between);
+			.col-1 {
+				width: 280px;
+				padding-right: 30px;
+			}
+			.col-2 {
+				width: 162px;
+			}
+		}
+	}
+	.score-list-field {
+		padding: 30px 0;
+		.MuiTypography-h5 {
+			font-weight: normal;
+		}
+		.score-type-head {
+			.weightage-head {
+				@include flex;
+				@include align-items(center);
+				margin-bottom: 3px;
+				.MuiTypography-h5 {
+					font-weight: normal;
+					@include flex;
+					@include align-items(center);
+				}
+				.MuiTypography-root {
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-right: 5px;
+					}
+				}
+				.filter-info-box {
+					margin-left: 10px;
+					@include flex;
+					.info-icon {
+						padding: 0;
+						background: none;
+						margin-top: 0px;
+						margin-left: 0px;
+						svg {
+							width: 16px;
+							height: 16px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+
+		.score-row {
+			margin-bottom: 10px;
+			&:last-child {
+				margin-bottom: 0px;
+			}
+			.MuiFormLabel-root {
+				padding: 0px;
+			}
+			.MuiInputBase-root {
+				padding: 4px 7px;
+				background: $color-white;
+				max-width: 132px;
+				&.Mui-disabled {
+					background: $color-bg-teamstag;
+				}
+				.MuiInput-input {
+					line-height: 22px;
+				}
+			}
+			.weightage-wrap {
+				.MuiFormHelperText-root {
+					min-width: 295px;
+					top: 50%;
+					margin-top: -25px;
+					&::before {
+						top: 50%;
+						margin-top: -5px;
+					}
+					&::after {
+						top: 50%;
+						margin-top: -6px;
+					}
+				}
+			}
+			.total-weightage {
+				.MuiFormHelperText-root {
+					min-width: 180px;
+					left: 50%;
+					margin-left: -90px;
+					bottom: auto;
+					top: 100%;
+					margin-top: 0px;
+					&::before,
+					&::after {
+						top: auto;
+						margin-top: 0px;
+					}
+				}
+			}
+		}
+	}
+}
+
+/**assessment select form css start here**/
+.assessment-form-select {
+	.react-select__indicators {
+		display: none;
+	}
+
+	.react-select__control {
+		.react-select__value-container {
+			// background: url(../../../../images/search-sprite.svg) no-repeat 0 0;
+			// background-position: 10px 12px;
+			//padding-left: 30px;
+			padding-left: 20px;
+			padding-right: 20px;
+			min-height: 37px;
+			.react-select__multi-value {
+				padding-right: 0;
+				width: 99%;
+				@include border-radius(0px!important);
+				background: none !important;
+				margin: 0px !important;
+				.react-select__multi-value__label {
+					width: 100%;
+					.search-user-result {
+						padding-left: 0px;
+					}
+				}
+				& + .react-select__input-container {
+					padding-left: 0px !important;
+					position: absolute;
+					opacity: 0;
+				}
+			}
+			.react-select__multi-value__remove {
+				position: absolute;
+				right: 0;
+				width: 14px;
+				padding: 0;
+				margin: 0 5px;
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+			.react-select__placeholder {
+				margin-left: 12px !important;
+			}
+			.react-select__input-container {
+				margin-left: -11px;
+				padding-left: 22px !important;
+			}
+		}
+	}
+	.react-select__menu {
+		.react-select__menu-list {
+			.react-select__option {
+				padding: 9px 20px;
+				border-bottom: 1.4px solid $color-hover;
+			}
+		}
+	}
+	.search-user-result {
+		@include flex;
+		@include align-items(center);
+		.col-1 {
+			width: calc(60% - 50px);
+			min-width: calc(60% - 50px);
+			margin-right: 50px;
+		}
+		.col-2 {
+			width: calc(35% - 50px);
+			min-width: calc(35% - 50px);
+			margin-right: 50px;
+			@include flex;
+			@include align-items(center);
+		}
+		.col-3 {
+			width: 5%;
+			min-width: 5%;
+		}
+		.form-name {
+			.MuiTypography-body1 {
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				overflow: hidden;
+			}
+		}
+		.section-count {
+			margin-right: 25px;
+		}
+		.section-count,
+		.questions-count {
+			@include flex;
+			@include align-items(center);
+			min-width: calc(50% - 25px);
+			.MuiTypography-body1 {
+				margin-right: 5px;
+			}
+			.MuiTypography-h6 {
+				font-weight: normal;
+			}
+		}
+		.preview {
+			@include flex;
+			@include justify-content(flex-end);
+		}
+	}
+}
+/**assessment visibility css start here**/
+.assessment-visibility {
+	.assessment-form-role-settings {
+		.assessment-form-role-listing {
+			.assessment-form-role-item {
+				ul {
+					@include align-items(center);
+				}
+			}
+		}
+	}
+}
+.required-field {
+	sup {
+		margin-left: 2px;
+	}
+}
+.assessment-list-content {
+	.assessment-chip {
+		&.MuiChip-root {
+			padding: 0 7px;
+			color: $color-primary2;
+			line-height: 1;
+			border: 1px solid $color-bg-tag;
+			&.draft-chip {
+				color: $color-tags;
+				border: 1px solid $color-tags;
+				background-color: $color-okr-highlighter;
+			}
 		}
 	}
 }
