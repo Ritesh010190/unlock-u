@@ -8,7 +8,8 @@
 		@include align-items(baseline);
 		@include justify-content(space-between);
 		padding: 0.8em 0 0.8em 0.625em;
-		h5 {
+		h5,
+		h6 {
 			color: $color-primary2;
 			opacity: 0.5;
 			//margin-left: 0.625em;
