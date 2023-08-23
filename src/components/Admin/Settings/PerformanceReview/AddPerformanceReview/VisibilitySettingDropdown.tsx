@@ -44,7 +44,13 @@ export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
 					className={'dropdown-button'}
 					icon={<BottomArrowIcon />}
 					handleClick={handleClick}
-					text={selectedDropdownValue && selectedDropdownValue.label ? <span dangerouslySetInnerHTML={{ __html: selectedDropdownValue.label }}></span> : t('hide')}
+					text={
+						selectedDropdownValue && selectedDropdownValue.label ? (
+							<span className='text-content' dangerouslySetInnerHTML={{ __html: selectedDropdownValue.label }}></span>
+						) : (
+							t('hide')
+						)
+					}
 				/>
 				{open && (
 					<ClickAwayListener onClickAway={handleClickAway}>
@@ -55,7 +61,9 @@ export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
 										{itemData.map((item: any) => (
 											<ListItem
 												component='div'
-												className={''}
+												className={`${
+													selectedDropdownValue && selectedDropdownValue.label === item.label ? 'active' : ''
+												}`}
 												onClick={(event) => {
 													handleChange(item);
 												}}
