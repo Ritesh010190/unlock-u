@@ -36,6 +36,9 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		selectedTab,
 		setSelectedTab,
 		setIsVisibilitySettingEdited,
+		sortOrder,
+		sortingColumn,
+		sortUserList,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -211,7 +214,12 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							<Box className='okr-list-panel-head'>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
-										<Typography variant='body2' className={`sort-title  asc`} id={'name-sort'}>
+										<Typography
+											onClick={(e) => sortUserList(e, 'firstName')}
+											variant='body2'
+											className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											id={'name-sort'}
+										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
 													{t('nameLabel')} <SortingIcon />
@@ -220,7 +228,12 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 										</Typography>
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Typography variant='body2' className={`sort-title asc`} id={'emailid-sort'}>
+										<Typography
+											onClick={(e) => sortUserList(e, 'emailId')}
+											variant='body2'
+											className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											id={'emailid-sort'}
+										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
 													{t('emailLabel')} <SortingIcon />

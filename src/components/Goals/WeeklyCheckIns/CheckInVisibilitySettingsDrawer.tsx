@@ -15,7 +15,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails, sortArrayByOrder } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 
@@ -27,6 +27,9 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const userDetail: any = getUserDetails();
 	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedTab, setSelectedTab] = React.useState<Number>(2);
 	const [isVisibilitySettingEdited, setIsVisibilitySettingEdited] = useState<boolean>(false);
@@ -159,6 +162,20 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 			});
 		}
 	};
+	const sortUserList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		let copyCheckinSettingList = checkinSettingList && checkinSettingList?.length ? [...checkinSettingList] : [];
+		if (column === sortingColumn) {
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortOrder('desc');
+		}
+		copyCheckinSettingList = sortArrayByOrder(copyCheckinSettingList, column, newSortOrder);
+		setCheckinSettingList([...copyCheckinSettingList]);
+		setSortingColumn(column);
+	};
+
 	return (
 		<>
 			<OKRDrawer
@@ -179,6 +196,9 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 							selectedTab={selectedTab}
 							setSelectedTab={setSelectedTab}
 							setIsVisibilitySettingEdited={setIsVisibilitySettingEdited}
+							sortOrder={sortOrder}
+							sortingColumn={sortingColumn}
+							sortUserList={sortUserList}
 						/>
 					</Box>
 				}
