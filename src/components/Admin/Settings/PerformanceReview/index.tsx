@@ -730,7 +730,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			});
 		}
 		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest; */
-		updatedRequestPayload.ratingFormType = competencyRatingSettingTabValue === 0 ? 1 : 2;
+		//updatedRequestPayload.ratingFormType = competencyRatingSettingTabValue === 0 ? 1 : 2;
 		let response: any = null;
 		if (type === 'Edit') {
 			if (updatedRequestPayload.status === 1) {

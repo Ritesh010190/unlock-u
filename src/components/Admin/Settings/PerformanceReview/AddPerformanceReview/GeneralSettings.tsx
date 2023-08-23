@@ -40,7 +40,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		excludedUseList,
 		setExcludedUseList,
 		handleCompleteByDateChange,
-		selectedPerformacePeriodDateRange, setSelectedPerformacePeriodDateRange,
+		performancePeriodByError,
+		selectedPerformacePeriodDateRange, setSelectedPerformacePeriodDateRange, setPerformancePeriodByError
 	} = props;
 	const { t } = useTranslation();
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
@@ -259,7 +260,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Box className='full-width-field'>
 						<Box
 							className={`helperText-bottom ${
-								completeByError?.type === 'reviewDate' && completeByError?.helperText ? 'custom-error-field' : ''
+								performancePeriodByError?.type === 'performancePeriod' && performancePeriodByError?.helperText ? 'custom-error-field' : ''
 							}`}
 						>
 							<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
@@ -275,7 +276,17 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
 								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									range && setSelectedPerformacePeriodDateRange(range);
+									
+									if (range) {
+										setPerformancePeriodByError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
+										// setCompleteBy(range);
+										// setIsPerformanceFormEdited(true);
+										setSelectedPerformacePeriodDateRange(range);
+									}
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
