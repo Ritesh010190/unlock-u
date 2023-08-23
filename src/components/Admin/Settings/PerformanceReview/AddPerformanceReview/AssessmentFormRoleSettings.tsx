@@ -46,11 +46,33 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 // }
 
 export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
-	const { performanceReviewRoleList } = props;
+	const { performanceReviewRoleList, assessmentFormSetting, performanceFormData } = props;
 	const { t } = useTranslation();
 	const { setOpenAssessmentSettingForm } = props;
-	const handleClick = () => {
-		setOpenAssessmentSettingForm({ open: true });
+	const handleClick = (record: any, type: number) => {
+		setOpenAssessmentSettingForm({ open: true, data: record, type });
+	};
+
+	const getAssementFormLabel = (record: any, type: number) => {
+		if (
+			assessmentFormSetting &&
+			assessmentFormSetting[record.performanceRoleId] &&
+			assessmentFormSetting[record.performanceRoleId][type]
+		) {
+			return assessmentFormSetting[record.performanceRoleId][type].ratingFormName;
+		}
+		return (
+			<>
+				{t('selectedRatingForm')}
+				<sup>*</sup>
+			</>
+		);
+	};
+	const isSelfRatingOn = () => {
+		return performanceFormData.isSelfRatingPercentage;
+	};
+	const isThreeSixtyOn = () => {
+		return performanceFormData.isThreeSixtyEnabled;
 	};
 	return (
 		<>
@@ -70,13 +92,13 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='assessment-form-role-col2'>
+						{isSelfRatingOn() && (<ListItem className='assessment-form-role-col2'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('selfAssessmentForm')}</span> <SortingIcon />
 								</span>
 							</Typography>
-						</ListItem>
+						</ListItem>)}
 						<ListItem className='assessment-form-role-col3'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-manager'}>
 								<span className='sortable-label'>
@@ -84,76 +106,70 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='assessment-form-role-col4'>
+						{isThreeSixtyOn() && (<ListItem className='assessment-form-role-col4'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('threeSixtyAssessmentForm')}</span> <SortingIcon />
 								</span>
 							</Typography>
-						</ListItem>
+						</ListItem>)}
 					</List>
 				</Box>
 				<Box className='assessment-form-role-listing'>
-					{performanceReviewRoleList?.entityList.map((record: any) => (<Box className='assessment-form-role-item'>{/*error-row class for error */}
-						<List disablePadding>
-							<ListItem className='assessment-form-role-col1'>
-								<Box>
-									<Typography>{record.performanceRoleName}</Typography>
-									<Typography variant='h6'># of Assesses: {record.employeeCount}</Typography>
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col2'>
-{/* 								error class name error-btn  helperText-bottom
- */}								<Box className=''>
-									<OKRButton
-										className='btn-link'
-										icon={<TemplateIcon />}
-										text={
-											<>
-												{t('selectedRatingForm')}
-												<sup>*</sup>
-											</>
-										}
-										handleClick={handleClick}
-									/>
-									{/* <Typography className='error-field'>
+					{performanceReviewRoleList?.entityList.map((record: any) => (
+						<Box className='assessment-form-role-item'>
+							{/*error-row class for error */}
+							<List disablePadding>
+								<ListItem className='assessment-form-role-col1'>
+									<Box>
+										<Typography>{record.performanceRoleName}</Typography>
+										<Typography variant='h6'># of Assesses: {record.employeeCount}</Typography>
+									</Box>
+								</ListItem>
+								{isSelfRatingOn() && (<ListItem className='assessment-form-role-col2'>
+									{/* 								error class name error-btn  helperText-bottom
+									 */}{' '}
+									<Box className=''>
+										<OKRButton
+											className='btn-link'
+											icon={<TemplateIcon />}
+											text={<>{getAssementFormLabel(record, 1)}</>}
+											handleClick={() => {
+												handleClick(record, 1);
+											}}
+										/>
+										{/* <Typography className='error-field'>
 										<ErrorIcon /> {t('addAssessmentForm')}
 									</Typography> */}
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col3'>
-								<Box>
-									<OKRButton
-										className='btn-link'
-										icon={<TemplateIcon />}
-										text={
-											<>
-												{t('selectedRatingForm')}
-												<sup>*</sup>
-											</>
-										}
-										handleClick={handleClick}
-									/>
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-form-role-col4'>
-								<Box>
-									<OKRButton
-										className='btn-link'
-										icon={<TemplateIcon />}
-										text={
-											<>
-												{t('selectedRatingForm')}
-												<sup>*</sup>
-											</>
-										}
-										handleClick={handleClick}
-									/>
-								</Box>
-							</ListItem>
-						</List>
-					</Box>))}
-				
+									</Box>
+								</ListItem>)}
+								<ListItem className='assessment-form-role-col3'>
+									<Box>
+										<OKRButton
+											className='btn-link'
+											icon={<TemplateIcon />}
+											text={<>{getAssementFormLabel(record, 2)}</>}
+											handleClick={() => {
+												handleClick(record, 2);
+											}}
+										/>
+									</Box>
+								</ListItem>
+								{isThreeSixtyOn() && (<ListItem className='assessment-form-role-col4'>
+									<Box>
+										<OKRButton
+											className='btn-link'
+											icon={<TemplateIcon />}
+											text={<>{getAssementFormLabel(record, 3)}</>}
+											handleClick={() => {
+												handleClick(record, 3);
+											}}
+										/>
+									</Box>
+								</ListItem>)}
+							</List>
+						</Box>
+					))}
 				</Box>
 			</Box>
 		</>
