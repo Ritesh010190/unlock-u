@@ -127,6 +127,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [performanceReviewError, setPerformanceReviewError] = useState<any>(staticErrorObj);
 	const [cycleDurationError, setCycleDurationError] = useState<any>(staticErrorObj);
 	const [completeByError, setCompleteByError] = useState<any>(staticErrorObj);
+	const [performancePeriodByError, setPerformancePeriodByError] = useState<any>(staticErrorObj);
 	const [totalValueCount, setTotalValueCount] = useState<number>(0);
 	const [minDateValue, setMinDateValue] = useState<any>(null);
 	const [completeByMinDateValue, setCompleteByMinDateValue] = useState<any>(new Date());
@@ -170,6 +171,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		},
 	];
 	const [performanceVisibility, setPerformanceVisibility] = useState<any>(visibilitySettingObject);
+	const [toggleCoreClick, setToggleCoreClick] = useState<boolean>(false);
 
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
@@ -180,10 +182,27 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (editableDetails?.performanceVisibiltySettingRequest) {
-			setPerformanceVisibility(editableDetails?.performanceVisibiltySettingRequest);
+			let performanceVisibilityCopy = [...performanceVisibility];
+			editableDetails?.performanceVisibiltySettingRequest.forEach((element: any) => {
+				const indexVal = performanceVisibility.findIndex((rec: any) => rec?.assessmentType === element.assessmentType);
+				if (indexVal !== -1) {
+					performanceVisibilityCopy[indexVal] = Object.assign({}, element);
+				}
+				if (element.assessmentType === 1) {
+					setScoreVisibilityDuration(
+						element.finalScoreVisibleFrom ? moment().range(new Date(element?.finalScoreVisibleFrom), new Date()) : null
+					);
+				}
+			});
+			setPerformanceVisibility(performanceVisibilityCopy);
 		}
 	}, [editableDetails?.performanceVisibiltySettingRequest]);
 
+	useEffect(() => {
+		if (editableDetails?.ratingFormType) {
+			setToggleCoreClick(editableDetails.ratingFormType === 2 ? true : false);
+		}
+	}, [editableDetails?.ratingFormType]);
 	useEffect(() => {
 		let formsData: any = {};
 		editableDetails?.performanceRoleLinkedFormList.forEach((element: any) => {
@@ -656,6 +675,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
+		if (!selectedPerformacePeriodDateRange) {
+			setPerformancePeriodByError({
+				error: t('completeByErrorMsg'),
+				helperText: t('completeByErrorMsg'),
+				type: 'performancePeriod',
+			});
+			moveScrollToBox('general_setting_scroll');
+
+			returnFlag = false;
+		}
 		if (performanceFormData.scoreCalculatedUponText > 100) {
 			setCalculatedError(true);
 		}
@@ -752,6 +781,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
+			setPerformancePeriodByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
 			setSelfRatingDurationError(staticErrorObj);
 			setManagerRatingDurationError(staticErrorObj);
@@ -785,7 +815,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
 				selfRatingPercentage: parseFloat(performanceFormData?.selfRatingPercentage) || 0,
 				managerRatingPercentage: parseFloat(performanceFormData?.managerRatingPercentage) || 0,
-				ratingFormType: 1,
+				ratingFormType: toggleCoreClick ? 2 : 1,
 				performanceRoleLinkedFormRequest: [],
 				performanceVisibiltySettingRequest: performanceVisibility, //filter
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
@@ -842,6 +872,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					});
 				});
 			}
+			console.log(performanceAssessmentFinalData);
 			requestPayload.performanceVisibiltySettingRequest = performanceVisibilityFinalData;
 			requestPayload.performanceRoleLinkedFormRequest = performanceAssessmentFinalData;
 
@@ -952,6 +983,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		} else {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
+			setPerformancePeriodByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
 			setSelfRatingDurationError(staticErrorObj);
 			setManagerRatingDurationError(staticErrorObj);
@@ -966,6 +998,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
+			setPerformancePeriodByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
 			setSelfRatingDurationError(staticErrorObj);
 			setManagerRatingDurationError(staticErrorObj);
@@ -1011,6 +1044,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			return true;
 		}
 		if (completeByError?.type === 'reviewDate' && completeByError?.helperText) {
+			return true;
+		}
+		if (performancePeriodByError?.type === 'reviewDate' && performancePeriodByError?.helperText) {
 			return true;
 		}
 
@@ -1092,6 +1128,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								cycleDurationError={cycleDurationError}
 								completeByError={completeByError}
 								setCompleteByError={setCompleteByError}
+								setPerformancePeriodByError={setPerformancePeriodByError}
 								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
@@ -1353,6 +1390,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								assessmentFormSetting={assessmentFormSetting}
 								setAssessmentFormSetting={setAssessmentFormSetting}
 								performanceFormData={performanceFormData}
+								toggleCoreClick={toggleCoreClick}
+								setToggleCoreClick={setToggleCoreClick}
 							/>
 						</Box>
 						<Box className='add-perform-action'>
@@ -1403,11 +1442,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 										{1 || isFormFilled ? (
 											<OKRButton
-												disabled={!isFormFilled || loader ? true : false}
+												//disabled={!isFormFilled || loader ? true : false}
 												handleClick={savePerformanceAsPublish}
 												className={'btn-primary'}
 												id={'btn-publish'}
-												text={t('publishLabel')}
+												text={t('Submit')}
 											/>
 										) : (
 											<></>

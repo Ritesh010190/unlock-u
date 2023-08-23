@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, FormControlLabel, List, ListItem, Switch, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
@@ -46,9 +46,11 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 // }
 
 export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
-	const { performanceReviewRoleList, assessmentFormSetting, performanceFormData } = props;
+	const { performanceReviewRoleList, assessmentFormSetting, performanceFormData, setToggleCoreClick, toggleCoreClick, setAssessmentFormSetting } =
+		props;
 	const { t } = useTranslation();
 	const { setOpenAssessmentSettingForm } = props;
+	const coreRecord:any = {performanceRoleId:0}
 	const handleClick = (record: any, type: number) => {
 		setOpenAssessmentSettingForm({ open: true, data: record, type });
 	};
@@ -74,12 +76,19 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 	const isThreeSixtyOn = () => {
 		return performanceFormData.isThreeSixtyEnabled;
 	};
+	const HandleCoreToggleChange = (e: any) => {
+		setAssessmentFormSetting({})
+		setToggleCoreClick(e.target.checked);
+
+	};
 	return (
 		<>
 			<Box className='assessment-form-role-settings'>
 				<Box className='perform-score-switch'>
 					<FormControlLabel
-						control={<Switch name='isVisibleIfEachCompleted' checked={false} />}
+						control={
+							<Switch name='isVisibleIfEachCompleted' checked={toggleCoreClick} onChange={HandleCoreToggleChange} />
+						}
 						label={t('isAssessmentReqMssg')}
 					/>
 				</Box>
@@ -92,13 +101,15 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						{isSelfRatingOn() && (<ListItem className='assessment-form-role-col2'>
-							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('selfAssessmentForm')}</span> <SortingIcon />
-								</span>
-							</Typography>
-						</ListItem>)}
+						{isSelfRatingOn() && (
+							<ListItem className='assessment-form-role-col2'>
+								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('selfAssessmentForm')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+						)}
 						<ListItem className='assessment-form-role-col3'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-manager'}>
 								<span className='sortable-label'>
@@ -106,70 +117,135 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						{isThreeSixtyOn() && (<ListItem className='assessment-form-role-col4'>
-							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('threeSixtyAssessmentForm')}</span> <SortingIcon />
-								</span>
-							</Typography>
-						</ListItem>)}
+						{isThreeSixtyOn() && (
+							<ListItem className='assessment-form-role-col4'>
+								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('threeSixtyAssessmentForm')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+						)}
 					</List>
 				</Box>
 				<Box className='assessment-form-role-listing'>
-					{performanceReviewRoleList?.entityList.map((record: any) => (
+					{toggleCoreClick ? (
 						<Box className='assessment-form-role-item'>
 							{/*error-row class for error */}
 							<List disablePadding>
 								<ListItem className='assessment-form-role-col1'>
 									<Box>
-										<Typography>{record.performanceRoleName}</Typography>
-										<Typography variant='h6'># of Assesses: {record.employeeCount}</Typography>
+										<Typography>{'All Employees'}</Typography>
+										<Typography variant='h6'>{'All Employees included in performance cycle'}</Typography>
 									</Box>
 								</ListItem>
-								{isSelfRatingOn() && (<ListItem className='assessment-form-role-col2'>
-									{/* 								error class name error-btn  helperText-bottom
-									 */}{' '}
-									<Box className=''>
-										<OKRButton
-											className='btn-link'
-											icon={<TemplateIcon />}
-											text={<>{getAssementFormLabel(record, 1)}</>}
-											handleClick={() => {
-												handleClick(record, 1);
-											}}
-										/>
-										{/* <Typography className='error-field'>
+								{isSelfRatingOn() && (
+									<ListItem className='assessment-form-role-col2'>
+										{/* 								error class name error-btn  helperText-bottom
+										 */}{' '}
+										<Box className=''>
+											<OKRButton
+												className='btn-link'
+												icon={<TemplateIcon />}
+												text={<>{getAssementFormLabel(coreRecord, 1)}</>}
+												handleClick={() => {
+													handleClick(coreRecord, 1);
+												}}
+											/>
+											{/* <Typography className='error-field'>
 										<ErrorIcon /> {t('addAssessmentForm')}
 									</Typography> */}
-									</Box>
-								</ListItem>)}
+										</Box>
+									</ListItem>
+								)}
 								<ListItem className='assessment-form-role-col3'>
 									<Box>
 										<OKRButton
 											className='btn-link'
 											icon={<TemplateIcon />}
-											text={<>{getAssementFormLabel(record, 2)}</>}
+											text={<>{getAssementFormLabel(coreRecord, 2)}</>}
 											handleClick={() => {
-												handleClick(record, 2);
+												handleClick(coreRecord, 2);
 											}}
 										/>
 									</Box>
 								</ListItem>
-								{isThreeSixtyOn() && (<ListItem className='assessment-form-role-col4'>
-									<Box>
-										<OKRButton
-											className='btn-link'
-											icon={<TemplateIcon />}
-											text={<>{getAssementFormLabel(record, 3)}</>}
-											handleClick={() => {
-												handleClick(record, 3);
-											}}
-										/>
-									</Box>
-								</ListItem>)}
+								{isThreeSixtyOn() && (
+									<ListItem className='assessment-form-role-col4'>
+										<Box>
+											<OKRButton
+												className='btn-link'
+												icon={<TemplateIcon />}
+												text={<>{getAssementFormLabel(coreRecord, 3)}</>}
+												handleClick={() => {
+													handleClick(coreRecord, 3);
+												}}
+											/>
+										</Box>
+									</ListItem>
+								)}
 							</List>
 						</Box>
-					))}
+					) : (
+						performanceReviewRoleList?.entityList.map((record: any) => (
+							<Box className='assessment-form-role-item'>
+								{/*error-row class for error */}
+								<List disablePadding>
+									<ListItem className='assessment-form-role-col1'>
+										<Box>
+											<Typography>{record.performanceRoleName}</Typography>
+											<Typography variant='h6'># of Assesses: {record.employeeCount}</Typography>
+										</Box>
+									</ListItem>
+									{isSelfRatingOn() && (
+										<ListItem className='assessment-form-role-col2'>
+											{/* 								error class name error-btn  helperText-bottom
+											 */}{' '}
+											<Box className=''>
+												<OKRButton
+													className='btn-link'
+													icon={<TemplateIcon />}
+													text={<>{getAssementFormLabel(record, 1)}</>}
+													handleClick={() => {
+														handleClick(record, 1);
+													}}
+												/>
+												{/* <Typography className='error-field'>
+										<ErrorIcon /> {t('addAssessmentForm')}
+									</Typography> */}
+											</Box>
+										</ListItem>
+									)}
+									<ListItem className='assessment-form-role-col3'>
+										<Box>
+											<OKRButton
+												className='btn-link'
+												icon={<TemplateIcon />}
+												text={<>{getAssementFormLabel(record, 2)}</>}
+												handleClick={() => {
+													handleClick(record, 2);
+												}}
+											/>
+										</Box>
+									</ListItem>
+									{isThreeSixtyOn() && (
+										<ListItem className='assessment-form-role-col4'>
+											<Box>
+												<OKRButton
+													className='btn-link'
+													icon={<TemplateIcon />}
+													text={<>{getAssementFormLabel(record, 3)}</>}
+													handleClick={() => {
+														handleClick(record, 3);
+													}}
+												/>
+											</Box>
+										</ListItem>
+									)}
+								</List>
+							</Box>
+						))
+					)}
 				</Box>
 			</Box>
 		</>
