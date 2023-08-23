@@ -21,7 +21,7 @@ interface SettingDropdownSelected {
 }
 
 export const Admin: React.FC<any> = (props: any) => {
-	const [tabSelected, setTabSelected] = useState<Number>(3);
+	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const dispatch = useDispatch();
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
@@ -54,8 +54,7 @@ export const Admin: React.FC<any> = (props: any) => {
 			: 3;
 
 		dispatch(updateCurrenTabSelection(tabValue));
-		setTabSelected(3);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		setTabSelected(tabValue);		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.getPermissionResult?.employeePermissions]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -82,8 +81,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(updateCurrenTabSelection(newValue));
 	};
 	useEffect(() => {
-		setTabSelected(3);
-		dispatch(currentSettingTabs('performReview'));
+		setTabSelected(props.dashboardCurrentTab);
 	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
