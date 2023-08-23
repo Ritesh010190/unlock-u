@@ -724,6 +724,14 @@
 			max-width: 100%;
 			padding: 10px 1em;
 			line-height: $line-height4;
+			.text-content {
+				display: inline-block;
+				text-align: left;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				white-space: nowrap;
+				max-width: 100%;
+			}
 		}
 		.team-dropdown {
 			padding-top: 38px;
