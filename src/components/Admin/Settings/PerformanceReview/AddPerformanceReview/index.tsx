@@ -144,7 +144,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [managerRatingDurationError, setManagerRatingDurationError] = useState<any>(staticErrorObj);
 	const [threeSixtyRatingDurationError, setThreeSixtyRatingDurationError] = useState<any>(staticErrorObj);
 	const [finalRatingDurationError, setFinalRatingDurationError] = useState<any>(staticErrorObj);
-
+	const [calculatedError, setCalculatedError] = useState<boolean>(false);
 	const visibilitySettingObject = [
 		{
 			assessmentType: 1,
@@ -179,12 +179,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	}, []);
 
 	useEffect(() => {
-		setPerformanceVisibility(editableDetails.performanceVisibiltySettingRequest);
-	}, [editableDetails.performanceVisibiltySettingRequest]);
+		if (editableDetails?.performanceVisibiltySettingRequest) {
+			setPerformanceVisibility(editableDetails?.performanceVisibiltySettingRequest);
+		}
+	}, [editableDetails?.performanceVisibiltySettingRequest]);
 
 	useEffect(() => {
 		let formsData: any = {};
-		editableDetails.performanceRoleLinkedFormList.forEach((element: any) => {
+		editableDetails?.performanceRoleLinkedFormList.forEach((element: any) => {
 			if (element.assessmentType) {
 				if (!formsData[element.performanceRoleId]) {
 					formsData[element.performanceRoleId] = {};
@@ -193,7 +195,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 		});
 		setAssessmentFormSetting(formsData);
-	}, [editableDetails.performanceRoleLinkedFormList]);
+	}, [editableDetails?.performanceRoleLinkedFormList]);
 
 	useEffect(() => {
 		if (type === 'Add') {
@@ -653,6 +655,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			moveScrollToBox('general_setting_scroll');
 
 			returnFlag = false;
+		}
+		if (performanceFormData.scoreCalculatedUponText > 100) {
+			setCalculatedError(true);
 		}
 		// else {
 		// 	returnFlag = true;
@@ -1179,10 +1184,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											placeholder={t('other')}
 											//error={''}
 											helperText={
-												<>
-													<ErrorIcon />
-													{t('otherValidation')}
-												</>
+												calculatedError && (
+													<>
+														<ErrorIcon />
+														{t('otherValidation')}
+													</>
+												)
 											}
 											name={'scoreCalculatedUponText'}
 											onChange={handlePerformanceReviewValueChange}
