@@ -102,6 +102,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 				{...provided.dragHandleProps}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 				className='assessment-question-row'
+				id={`form_section_item_index_${sectionIndex}_question_index_${questionIndex}`}
 			>
 				<Tooltip arrow title={t('dragDropLabel')}>
 					<span className='drag-icon'>
@@ -176,6 +177,7 @@ export const QuestionList: React.FC<any> = (props: any) => {
 							<OKRButton
 								icon={<DeleteIcon />}
 								className='editIcon'
+								title={t('delete')}
 								handleClick={(e: any) => handleDeleteQuestion(e, question, questionIndex, section, sectionIndex)}
 							/>
 						) : (

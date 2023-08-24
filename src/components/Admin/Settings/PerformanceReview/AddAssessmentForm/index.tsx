@@ -449,6 +449,14 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				[name]: value,
 				formNameError: '',
 				isFormNameError: false,
+				// ratingFormSectionRequest: assessmentFormDetails?.formName
+				// 	? assessmentFormDetails?.ratingFormSectionRequest
+				// 	: assessmentFormDetails?.ratingFormSectionRequest?.length
+				// 	? assessmentFormDetails?.ratingFormSectionRequest.map((rec: RatingFormSectionRequest) => {
+				// 			rec.isExpand = true;
+				// 			return rec;
+				// 	  })
+				// 	: assessmentFormDetails?.ratingFormSectionRequest,
 			});
 			setIsAssessmentFormEdited(true);
 		} catch (e) {
@@ -918,10 +926,12 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				const data = { ...rating };
 				if (data?.isSectionNameError && index === firstErrorIndex) {
 					data.sectionNameErrorMessage = 'Section name is mandatory';
+					moveScrollToBox(`form_section_item_index_${index}`);
 				}
 				// Added check for Section Description
 				if (data?.isSectionDescriptionError && index === firstDescriptionErrorIndex) {
 					data.sectionDescriptionErrorMessage = 'Section description is mandatory';
+					moveScrollToBox(`form_section_item_index_${index}`);
 				}
 				// Duplicate label description
 
@@ -948,34 +958,38 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			const ratingScaleDetailsData =
 				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
 			let updatedRatingScaleDetailsData = ratingScaleDetailsData;
-			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: RatingFormSectionRequest) => {
-				const data = { ...rating };
-				data.ratingFormDetailRequest.map((question: RatingFormDetailRequest) => {
-					if (!question?.questionsName || (question?.questionsName && question?.questionsName?.trim() === '')) {
-						question.isSectionQuestionNameError = true;
-						if (errorCount === 0) {
-							question.sectionQuestionNameErrorMessage = 'Question name is mandatory';
-						} else {
-							question.sectionQuestionNameErrorMessage = null;
+			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map(
+				(rating: RatingFormSectionRequest, sectionIndex: number) => {
+					const data = { ...rating };
+					data.ratingFormDetailRequest.map((question: RatingFormDetailRequest, questionIndex: number) => {
+						if (!question?.questionsName || (question?.questionsName && question?.questionsName?.trim() === '')) {
+							question.isSectionQuestionNameError = true;
+							if (errorCount === 0) {
+								question.sectionQuestionNameErrorMessage = 'Question name is mandatory';
+								moveScrollToBox(`form_section_item_index_${sectionIndex}_question_index_${questionIndex}`);
+							} else {
+								question.sectionQuestionNameErrorMessage = null;
+							}
+							isErrorAvailable = false;
+							errorCount = errorCount + 1;
 						}
-						isErrorAvailable = false;
-						errorCount = errorCount + 1;
-					}
-					if (!question?.questionsType) {
-						question.isSectionQuestionTypeError = true;
-						if (errorTypeCount === 0) {
-							question.sectionQuestionTypeErrorMessage = 'Question type is mandatory';
-						} else {
-							question.sectionQuestionTypeErrorMessage = null;
+						if (!question?.questionsType) {
+							question.isSectionQuestionTypeError = true;
+							if (errorTypeCount === 0) {
+								question.sectionQuestionTypeErrorMessage = 'Question type is mandatory';
+								moveScrollToBox(`form_section_item_index_${sectionIndex}_question_index_${questionIndex}`);
+							} else {
+								question.sectionQuestionTypeErrorMessage = null;
+							}
+							isErrorAvailable = false;
+							errorTypeCount = errorTypeCount + 1;
 						}
-						isErrorAvailable = false;
-						errorTypeCount = errorTypeCount + 1;
-					}
-					return question;
-				});
+						return question;
+					});
 
-				return data;
-			});
+					return data;
+				}
+			);
 			setAssessmentFormDetails({
 				...assessmentFormDetails,
 				ratingFormSectionRequest: updatedRatingScaleDetailsData,
@@ -1062,6 +1076,8 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					const response: any = await dispatch(ratingFormCreate(requestPayload));
 					createUpdateAPIResponse(response, 'Draft');
 				}
+			} else {
+				moveScrollToBox('assessment_form_name_header');
 			}
 		} catch (error) {
 			console.error(error);
@@ -1101,6 +1117,8 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 						}
 					}
 				}
+			} else {
+				moveScrollToBox('assessment_form_name_header');
 			}
 		} catch (error) {
 			console.error(error);
@@ -1154,12 +1172,18 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			setOpenDeleteDialog({ open: false, message: '', details: null, type: '' });
 		}
 	};
+	const moveScrollToBox = (elementId: string) => {
+		const element = document.getElementById(elementId);
+		if (element) {
+			element?.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 
 	return (
 		<>
 			<div ref={refObjectAssessmentForm}>
 				<Box className='add-assessment-form'>
-					<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-inner' id='assessment_form_name_header'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='back-to-main'>
 								<Typography variant='body2'>
@@ -1248,6 +1272,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																			{...provided.dragHandleProps}
 																			style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 																			className='assessment-section-list-row'
+																			id={`form_section_item_index_${indexVal}`}
 																		>
 																			<Box
 																				className={`assessment-form-collapse full-rectangular-card ${
