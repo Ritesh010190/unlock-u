@@ -861,8 +861,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			validateForm(statusType) &&
 			totalValueCount === 100 &&
 			!isAssessmentVisibilitySettingSelected &&
-			validateAssessmentDuration(statusType) &&
-			validateCompetencyRatingForm(statusType)
+			validateAssessmentDuration(statusType)
 		) {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
@@ -959,7 +958,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					});
 				});
 			}
-			console.log(performanceAssessmentFinalData);
 			requestPayload.performanceVisibiltySettingRequest = performanceVisibilityFinalData;
 			requestPayload.performanceRoleLinkedFormRequest = performanceAssessmentFinalData;
 
