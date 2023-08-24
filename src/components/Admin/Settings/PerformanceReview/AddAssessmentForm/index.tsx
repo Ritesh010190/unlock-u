@@ -872,7 +872,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			setAssessmentFormDetails({
 				...assessmentFormDetails,
 				isFormNameError: true,
-				formNameError: 'Please enter Form Name',
+				formNameError: 'Add a form name',
 			});
 
 			return false;
@@ -880,7 +880,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			setAssessmentFormDetails({
 				...assessmentFormDetails,
 				isFormNameError: true,
-				formNameError: 'Please enter Form Name',
+				formNameError: 'Add a form name',
 			});
 
 			return false;
