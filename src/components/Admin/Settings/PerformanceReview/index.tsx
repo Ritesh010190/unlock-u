@@ -1144,6 +1144,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setCustomScaleDetails({ ...defaultCustomScaleCreateData, scaleType: scaleName, scaleTypeId: scaleType });
 			setScaleDetailsFromAssessmentForm({ callingFrom, scaleName, scaleType });
 			setManageScaleTabSelected(Enums.ONE);
+			setCustomScaleType({ type: 'Add', scaleDetails: null });
 			setOpenManageScaleDrawer(true);
 		} else {
 			setScaleDetailsFromAssessmentForm(null);
