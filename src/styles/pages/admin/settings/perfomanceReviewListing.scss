@@ -1305,4 +1305,7 @@
 			}
 		}
 	}
+	&.heighlight-row {
+		background-color: $color-okr-highlighter !important;
+	}
 }
