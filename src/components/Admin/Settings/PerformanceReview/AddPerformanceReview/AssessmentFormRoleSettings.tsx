@@ -13,9 +13,10 @@ import {
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateCompetencyRatingSettingTabValue } from '../../../../../action/adminSettings';
+import { updateCompetencyRatingSettingTabValue, userVersionUpdateCompleted } from '../../../../../action/adminSettings';
 import { Enums } from '../../../../../config/enums';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import _ from 'lodash';
 
 // export const AssessmentFormSettings: React.FC<any> = (props: any) => {
 // 	const { children, value, index, ...other } = props;
@@ -62,7 +63,14 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 	const handleClick = (record: any, type: number) => {
 		setOpenAssessmentSettingForm({ open: true, data: record, type });
 	};
-
+	const [sortOrder, setSortOrder] = useState<any>('asc');
+	const dispatch = useDispatch();
+	const handleSortRoles = () => {
+		let performaceRoleCopy = Object.assign({}, performanceReviewRoleList);
+		performaceRoleCopy.entityList = _.orderBy(performaceRoleCopy.entityList, [(role: any) => role.performanceRoleName.toLowerCase()], sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		dispatch(userVersionUpdateCompleted(performaceRoleCopy));
+	};
 	const getAssementFormLabel = (record: any, type: number) => {
 		if (
 			assessmentFormSetting &&
@@ -121,14 +129,14 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 				<Box className='okr-list-panel-head'>
 					<List component='ul'>
 						<ListItem className='assessment-form-role-col1'>
-							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-name'}>
+							<Typography variant='body2' className={`sort-title ${sortOrder === 'asc' ? 'desc' : 'asc'}`} id={'assessment-form-role-name'}  onClick={handleSortRoles} >
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('roleLabel')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						{isSelfRatingOn() && (
-							<ListItem className='assessment-form-role-col2'>
+							<ListItem className='assessment-form-role-col2'> 
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>{t('selfAssessmentForm')}</span>

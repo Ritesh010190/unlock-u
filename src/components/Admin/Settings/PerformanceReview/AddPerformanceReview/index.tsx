@@ -78,6 +78,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		performanceReviewCoreValueError,
 	} = useSelector((state: any) => state?.adminSettingReducer);
 
+	const [performanceReviewRoleListData, setPerformanceReviewRoleListData] = useState<any>(null);
 	const staticErrorObj = {
 		error: '',
 		helperText: '',
