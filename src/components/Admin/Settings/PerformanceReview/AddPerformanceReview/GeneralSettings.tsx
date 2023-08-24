@@ -260,7 +260,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Box className='full-width-field'>
 						<Box
 							className={`helperText-bottom ${
-								performancePeriodByError?.type === 'performancePeriod' && performancePeriodByError?.helperText ? 'custom-error-field' : ''
+								performancePeriodByError?.type === 'performancePeriod' && performancePeriodByError?.helperText === 'performancePeriod' ? 'custom-error-field' : ''
 							}`}
 						>
 							<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
