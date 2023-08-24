@@ -611,8 +611,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const validateAssessmentForm = () => {
 		if (!assessmentFormData?.formName) {
 			setAssessmentFormNameError({
-				error: 'Please enter Form Name',
-				helperText: 'Please enter Form Name',
+				error: 'Add a form name',
+				helperText: 'Add a form name',
 				type: 'formName',
 			});
 			return false;
