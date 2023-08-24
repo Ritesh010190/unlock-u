@@ -17,11 +17,20 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 		performanceFormData,
 	} = props;
 	const { t } = useTranslation();
-	
 
 	const handleDropdownChange = (name: string, id: any, type: number) => {
-		let performanceVisibilityCopy = performanceVisibility.map((item: any) => item);
-		performanceVisibilityCopy[type][name] = id;
+		let currentIndex = -1;
+		let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
+			if (item.assessmentType === type) {
+				currentIndex = index;
+			}
+			return item;
+		});
+		if (currentIndex === -1) {
+
+		} else{
+			performanceVisibilityCopy[currentIndex][name] = id;
+		}
 		setPerformanceVisibility(performanceVisibilityCopy);
 	};
 	const isSelfRatingOn = () => {
@@ -29,6 +38,16 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	};
 	const isThreeSixtyOn = () => {
 		return performanceFormData.isThreeSixtyEnabled;
+	};
+	const getValue = (name: string, type: number) => {
+		let currentIndex = 0;
+		let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
+			if (item.assessmentType === type) {
+				currentIndex = index;
+			}
+			return item;
+		});
+		return performanceVisibilityCopy[currentIndex][name];
 	};
 	return (
 		<>
@@ -77,9 +96,9 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									<VisibilitySettingDropdown
 										{...props}
 										handleDropdownChange={(name: string, item: any) => {
-											handleDropdownChange(name, item.id, 1);
+											handleDropdownChange(name, item.id, 2);
 										}}
-										selectedValue={performanceVisibility[1]?.selfScoreVisibilty}
+										selectedValue={getValue('selfScoreVisibilty', 2)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
 											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
@@ -114,9 +133,9 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									<VisibilitySettingDropdown
 										{...props}
 										handleDropdownChange={(name: string, item: any) => {
-											handleDropdownChange(name, item.id, 0);
+											handleDropdownChange(name, item.id, 1);
 										}}
-										selectedValue={performanceVisibility[0]?.managerScoreVisibilty}
+										selectedValue={getValue('managerScoreVisibilty', 1)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
 											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
@@ -160,9 +179,9 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										<VisibilitySettingDropdown
 											{...props}
 											handleDropdownChange={(name: string, item: any) => {
-												handleDropdownChange(name, item.id, 0);
+												handleDropdownChange(name, item.id, 1);
 											}}
-											selectedValue={performanceVisibility[0]?.threeSixtyScoreVisibilty}
+											selectedValue={getValue('threeSixtyScoreVisibilty', 1)}
 											itemData={[
 												{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
 												{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
@@ -183,9 +202,9 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									<VisibilitySettingDropdown
 										{...props}
 										handleDropdownChange={(name: string, item: any) => {
-											handleDropdownChange(name, item.id, 1);
+											handleDropdownChange(name, item.id, 2);
 										}}
-										selectedValue={performanceVisibility[1]?.threeSixtyScoreVisibilty}
+										selectedValue={getValue('threeSixtyScoreVisibilty', 2)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
 											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
@@ -226,7 +245,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									<Box className='drawer-date-field'>
 										<ReactDateRangePicker
 											type={'ContributorList'}
-											startDateValue={null}
+											startDateValue={getValue('finalScoreVisibleFrom', 1)}
 											selectedCycleDetails={{}}
 											minimumDate={
 												finalRatingDuration && finalRatingDuration.start
@@ -247,7 +266,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 													//setSelfRatingDurationError(staticErrorObj);
 													setScoreVisibilityDuration(range);
 													setIsPerformanceFormEdited(true);
-													handleDropdownChange('finalScoreVisibleFrom', range.start, 0);
+													handleDropdownChange('finalScoreVisibleFrom', new Date(start), 1);
 												}
 											}}
 											isDateRangeTextFieldVisible={true}
