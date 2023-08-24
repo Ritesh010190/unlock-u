@@ -15,6 +15,9 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 		setPerformanceVisibility,
 		performanceVisibility,
 		performanceFormData,
+		setVisibilityError,
+		visibilityError,
+		staticErrorObj,
 	} = props;
 	const { t } = useTranslation();
 
@@ -27,8 +30,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 			return item;
 		});
 		if (currentIndex === -1) {
-
-		} else{
+		} else {
 			performanceVisibilityCopy[currentIndex][name] = id;
 		}
 		setPerformanceVisibility(performanceVisibilityCopy);
@@ -242,7 +244,13 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							</ListItem>
 							{isSelfRatingOn() && (
 								<ListItem className='assessment-form-role-col2'>
-									<Box className='drawer-date-field'>
+									<Box
+										className={`drawer-date-field ${
+											visibilityError?.type === 'assessmentVisibility' && visibilityError?.error
+												? 'custom-error-field'
+												: ''
+										}`}
+									>
 										<ReactDateRangePicker
 											type={'ContributorList'}
 											startDateValue={getValue('finalScoreVisibleFrom', 1)}
@@ -266,6 +274,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 													//setSelfRatingDurationError(staticErrorObj);
 													setScoreVisibilityDuration(range);
 													setIsPerformanceFormEdited(true);
+													setVisibilityError(staticErrorObj);
 													handleDropdownChange('finalScoreVisibleFrom', new Date(start), 1);
 												}
 											}}

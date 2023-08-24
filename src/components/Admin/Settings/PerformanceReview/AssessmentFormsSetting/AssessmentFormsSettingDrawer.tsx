@@ -52,6 +52,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 		setFormObjectData({ ...formObjectData, performanceRoleLinkedFormSectionRequest: weightageDataCopy });
 
 		setToggleClick(e.target.checked);
+		setErrorMsg(false)
 	};
 	const setTotalWeightage = () => {
 		let weightage = 0;

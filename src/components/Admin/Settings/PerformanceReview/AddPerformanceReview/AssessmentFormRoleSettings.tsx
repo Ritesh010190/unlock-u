@@ -46,11 +46,19 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 // }
 
 export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
-	const { performanceReviewRoleList, assessmentFormSetting, performanceFormData, setToggleCoreClick, toggleCoreClick, setAssessmentFormSetting } =
-		props;
+	const {
+		performanceReviewRoleList,
+		assessmentFormSetting,
+		performanceFormData,
+		setToggleCoreClick,
+		toggleCoreClick,
+		setAssessmentFormSetting,
+		setAssessmentError,
+		assessmentError,
+	} = props;
 	const { t } = useTranslation();
 	const { setOpenAssessmentSettingForm } = props;
-	const coreRecord:any = {performanceRoleId:0}
+	const coreRecord: any = { performanceRoleId: 0 };
 	const handleClick = (record: any, type: number) => {
 		setOpenAssessmentSettingForm({ open: true, data: record, type });
 	};
@@ -60,13 +68,29 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 			assessmentFormSetting &&
 			assessmentFormSetting[record.performanceRoleId] &&
 			assessmentFormSetting[record.performanceRoleId][type]
-		) {
-			return assessmentFormSetting[record.performanceRoleId][type].ratingFormName;
+		) {return (
+			<>
+				<OKRButton
+					className='btn-link'
+					text={assessmentFormSetting[record.performanceRoleId][type].ratingFormName}
+					handleClick={() => {
+						handleClick(record, type);
+					}}
+				/>
+			</>
+		);
 		}
 		return (
 			<>
-				{t('selectedRatingForm')}
-				<sup>*</sup>
+				<OKRButton
+					className='btn-link'
+					icon={<TemplateIcon />}
+					text={<>{t('selectedRatingForm')}
+					<sup>*</sup></>}
+					handleClick={() => {
+						handleClick(record, type);
+					}}
+				/>
 			</>
 		);
 	};
@@ -77,13 +101,15 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 		return performanceFormData.isThreeSixtyEnabled;
 	};
 	const HandleCoreToggleChange = (e: any) => {
-		setAssessmentFormSetting({})
+		setAssessmentFormSetting({});
 		setToggleCoreClick(e.target.checked);
-
+	};
+	const hasError = (index: number) => {
+		return assessmentError && assessmentError.errorOn && assessmentError.errorOn.indexOf(index) !== -1;
 	};
 	return (
 		<>
-			<Box className='assessment-form-role-settings'>
+			<Box className='assessment-form-role-settings' id='assessment-form-role-settings-sec'>
 				<Box className='perform-score-switch'>
 					<FormControlLabel
 						control={
@@ -105,7 +131,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 							<ListItem className='assessment-form-role-col2'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('selfAssessmentForm')}</span> <SortingIcon />
+										<span className='txt-wrap'>{t('selfAssessmentForm')}</span>
 									</span>
 								</Typography>
 							</ListItem>
@@ -113,7 +139,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 						<ListItem className='assessment-form-role-col3'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-manager'}>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('managerAssessmentForm')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('managerAssessmentForm')}</span>
 								</span>
 							</Typography>
 						</ListItem>
@@ -121,7 +147,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 							<ListItem className='assessment-form-role-col4'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('threeSixtyAssessmentForm')}</span> <SortingIcon />
+										<span className='txt-wrap'>{t('threeSixtyAssessmentForm')}</span>
 									</span>
 								</Typography>
 							</ListItem>
@@ -130,7 +156,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='assessment-form-role-listing'>
 					{toggleCoreClick ? (
-						<Box className='assessment-form-role-item'>
+						<Box className={`assessment-form-role-item ${hasError(0) ? 'error-row' : 'no-error-class'}`}>
 							{/*error-row class for error */}
 							<List disablePadding>
 								<ListItem className='assessment-form-role-col1'>
@@ -144,14 +170,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										{/* 								error class name error-btn  helperText-bottom
 										 */}{' '}
 										<Box className=''>
-											<OKRButton
-												className='btn-link'
-												icon={<TemplateIcon />}
-												text={<>{getAssementFormLabel(coreRecord, 1)}</>}
-												handleClick={() => {
-													handleClick(coreRecord, 1);
-												}}
-											/>
+										{getAssementFormLabel(coreRecord, 1)}
 											{/* <Typography className='error-field'>
 										<ErrorIcon /> {t('addAssessmentForm')}
 									</Typography> */}
@@ -160,27 +179,13 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 								)}
 								<ListItem className='assessment-form-role-col3'>
 									<Box>
-										<OKRButton
-											className='btn-link'
-											icon={<TemplateIcon />}
-											text={<>{getAssementFormLabel(coreRecord, 2)}</>}
-											handleClick={() => {
-												handleClick(coreRecord, 2);
-											}}
-										/>
+									{getAssementFormLabel(coreRecord, 2)}
 									</Box>
 								</ListItem>
 								{isThreeSixtyOn() && (
 									<ListItem className='assessment-form-role-col4'>
 										<Box>
-											<OKRButton
-												className='btn-link'
-												icon={<TemplateIcon />}
-												text={<>{getAssementFormLabel(coreRecord, 3)}</>}
-												handleClick={() => {
-													handleClick(coreRecord, 3);
-												}}
-											/>
+										{getAssementFormLabel(coreRecord, 3)}
 										</Box>
 									</ListItem>
 								)}
@@ -188,7 +193,11 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 						</Box>
 					) : (
 						performanceReviewRoleList?.entityList.map((record: any) => (
-							<Box className='assessment-form-role-item'>
+							<Box
+								className={`assessment-form-role-item ${
+									hasError(record.performanceRoleId) ? 'error-row' : 'no-error-class'
+								}`}
+							>
 								{/*error-row class for error */}
 								<List disablePadding>
 									<ListItem className='assessment-form-role-col1'>
@@ -202,14 +211,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 											{/* 								error class name error-btn  helperText-bottom
 											 */}{' '}
 											<Box className=''>
-												<OKRButton
-													className='btn-link'
-													icon={<TemplateIcon />}
-													text={<>{getAssementFormLabel(record, 1)}</>}
-													handleClick={() => {
-														handleClick(record, 1);
-													}}
-												/>
+											{getAssementFormLabel(record, 1)}
 												{/* <Typography className='error-field'>
 										<ErrorIcon /> {t('addAssessmentForm')}
 									</Typography> */}
@@ -218,28 +220,12 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 									)}
 									<ListItem className='assessment-form-role-col3'>
 										<Box>
-											<OKRButton
-												className='btn-link'
-												icon={<TemplateIcon />}
-												text={<>{getAssementFormLabel(record, 2)}</>}
-												handleClick={() => {
-													handleClick(record, 2);
-												}}
-											/>
+										{getAssementFormLabel(record, 2)}
 										</Box>
 									</ListItem>
 									{isThreeSixtyOn() && (
 										<ListItem className='assessment-form-role-col4'>
-											<Box>
-												<OKRButton
-													className='btn-link'
-													icon={<TemplateIcon />}
-													text={<>{getAssementFormLabel(record, 3)}</>}
-													handleClick={() => {
-														handleClick(record, 3);
-													}}
-												/>
-											</Box>
+											<Box>{getAssementFormLabel(record, 3)}</Box>
 										</ListItem>
 									)}
 								</List>
