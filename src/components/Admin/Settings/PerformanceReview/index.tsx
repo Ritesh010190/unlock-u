@@ -240,6 +240,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [manageScaleListHighlightItemIndex, setManageScaleListHighlightItemIndex] = useState<boolean>(false);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 	const [assessmentFormSetting, setAssessmentFormSetting] = useState<any>({});
+	const [highlightRecordId, setHighlightRecordId] = useState<any>(null);
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
@@ -1983,6 +1984,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								getRatingFormListDetails={getRatingFormListDetails}
 								handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
 								setAssessmentFormType={setAssessmentFormType}
+								setHighlightRecordId={setHighlightRecordId}
+								highlightRecordId={highlightRecordId}
 							/>
 						</SettingsTabPanel>
 					</Box>
@@ -2032,6 +2035,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					getManageScaleListDetails={getManageScaleListDetails}
 					manageScaleList={manageScaleList}
 					handleManageScale={handleManageScale}
+					setHighlightRecordId={setHighlightRecordId}
 				/>
 			) : (
 				<></>
