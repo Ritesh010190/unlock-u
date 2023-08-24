@@ -344,7 +344,7 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 					return (
 						<Box
 							className={`assessment-list-content ${
-								highlightRecordId === record?.ratingFormId ? 'height-light-row' : ''
+								highlightRecordId === record?.ratingFormId ? 'heighlight-row' : ''
 							}`}
 						>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
