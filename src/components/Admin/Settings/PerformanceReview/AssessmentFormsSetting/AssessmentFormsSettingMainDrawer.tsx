@@ -24,7 +24,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 	const [formObjectData, setFormObjectData] = useState<any>({
 		ratingFormId: 0,
 		ratingFormName: '',
-		performanceRoleLinkedFormSectionRequest: [],
+		ratingFormSectionResponse: [],
 	});
 	const [toggleClick, setToggleClick] = useState<boolean>(false);
 	const [errorMsg, setErrorMsg] = useState<boolean>(false);
@@ -48,7 +48,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 	const handleDrawerAssessmentClose = (event: any, type: string) => {
 		if (type === 'save') {
 			let weightage = 0;
-		formObjectData.performanceRoleLinkedFormSectionRequest.forEach((element: any) => {
+		formObjectData.ratingFormSectionResponse.forEach((element: any) => {
 			weightage = weightage + element.weightagePercentage;
 		});
 		if(weightage !== 100){
@@ -71,7 +71,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 				totalSectionsCount: formObjectData.totalSectionsCount,
 				totalQuestionsCount: formObjectData.totalQuestionsCount,
 				isScoreCalculatedWithWeightage: toggleClick,
-				performanceRoleLinkedFormSectionRequest: formObjectData.performanceRoleLinkedFormSectionRequest.map(
+				ratingFormSectionResponse: formObjectData.ratingFormSectionResponse.map(
 					(item: any) => {
 						return {
 							ratingFormSectionId: item.ratingFormSectionId,

@@ -24,10 +24,10 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const [totalWeightageValue, setTotalWeightageValue] = useState<number>(0);
 
 	useEffect(() => {
-		if (formObjectData?.performanceRoleLinkedFormSectionRequest) {
+		if (formObjectData?.ratingFormSectionResponse) {
 			setTotalWeightage();
 		}
-	}, [formObjectData.performanceRoleLinkedFormSectionRequest]);
+	}, [formObjectData.ratingFormSectionResponse]);
 	
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -44,28 +44,28 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const handleWeightageActiveToggleClick = (e: any) => {
 		let weightageValue = 0;
 		if (e.target.checked) {
-			weightageValue = 100 / formObjectData.performanceRoleLinkedFormSectionRequest.length;
+			weightageValue = 100 / formObjectData.ratingFormSectionResponse.length;
 		}
-		let weightageDataCopy = formObjectData.performanceRoleLinkedFormSectionRequest.map((item: any) => {
+		let weightageDataCopy = formObjectData.ratingFormSectionResponse.map((item: any) => {
 			return { ...item, weightagePercentage: weightageValue };
 		});
-		setFormObjectData({ ...formObjectData, performanceRoleLinkedFormSectionRequest: weightageDataCopy });
+		setFormObjectData({ ...formObjectData, ratingFormSectionResponse: weightageDataCopy });
 
 		setToggleClick(e.target.checked);
 		setErrorMsg(false)
 	};
 	const setTotalWeightage = () => {
 		let weightage = 0;
-		formObjectData.performanceRoleLinkedFormSectionRequest.forEach((element: any) => {
+		formObjectData.ratingFormSectionResponse.forEach((element: any) => {
 			weightage = weightage + element.weightagePercentage;
 		});
 		setTotalWeightageValue(weightage);
 	};
 
 	const handleWeightageChange = (e: any, index: any) => {
-		let weightageDataCopy = formObjectData.performanceRoleLinkedFormSectionRequest.map((item: any) => item);
+		let weightageDataCopy = formObjectData.ratingFormSectionResponse.map((item: any) => item);
 		weightageDataCopy[index]['weightagePercentage'] = parseInt(e.target.value || 0);
-		setFormObjectData({ ...formObjectData, performanceRoleLinkedFormSectionRequest: weightageDataCopy });
+		setFormObjectData({ ...formObjectData, ratingFormSectionResponse: weightageDataCopy });
 		setErrorMsg(false)
 	};
 
@@ -152,7 +152,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='score-type-content'>
-												{formObjectData.performanceRoleLinkedFormSectionRequest.map((item: any, index: number) => (
+												{formObjectData.ratingFormSectionResponse.map((item: any, index: number) => (
 													<Box className='score-row'>
 														<Box className='col-1'>
 															<Typography variant='h5'>{item.name}</Typography>
