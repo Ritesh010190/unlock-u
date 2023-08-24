@@ -63,7 +63,7 @@ export const Tasks: React.FC<any> = (props) => {
 		// 	hideBox,
 	} = props;
 	const { t } = useTranslation();
-	
+
 	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
 	/**
 	 * New Implementation of Task start here
@@ -248,7 +248,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
-				krParentId: okr?.source || Enums.ZERO,
+				krParentId: okr?.importedId || Enums.ZERO,
 				employeeId: props?.okr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -260,7 +260,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
-				krParentId: kr?.source || Enums.ZERO,
+				krParentId: kr?.importedId || Enums.ZERO,
 				employeeId: props?.kr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
