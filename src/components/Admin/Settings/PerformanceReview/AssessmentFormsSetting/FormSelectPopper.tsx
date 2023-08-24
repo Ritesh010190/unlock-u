@@ -17,16 +17,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (formObjectData?.ratingFormId) {
-			setSelectedValue([
-				{
-					ratingFormId: formObjectData.ratingFormId,
-					ratingFormName: formObjectData.ratingFormName,
-					name: formObjectData.ratingFormName,
-					label: formObjectData.ratingFormName,
-					totalSectionsCount: formObjectData.totalSectionsCount,
-					totalQuestionsCount: formObjectData.totalQuestionsCount,
-				},
-			]);
+			setRatingFormData(formObjectData);
 		}
 	}, []);
 	const getParentTeamCall = async (data: any) => {
@@ -45,7 +36,28 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 		return response;
 		//setLoader(false);
 	};
-	const setTeamFieldData = (field: string, values: any) => {
+	const setRatingFormData = async (ratingForm: any) => {
+		const response = await getParentTeamCall({ finder: '', pageIndex: 1, pageSize: 200 });
+		if (response.data.status === 200) {
+			let ratingFormData = response.data.entity.records.filter(
+				(item: any) => item.ratingFormId === ratingForm.ratingFormId
+			);
+			if (ratingFormData.length > 0) {
+				ratingFormData[0].ratingFormSectionResponse.map((item: any) => {
+					const indexVal = ratingForm.performanceRoleLinkedFormSectionResponses.findIndex(
+						(rec: any) => rec?.ratingFormSectionId === item.ratingFormSectionId
+					);
+					if (indexVal > -1) {
+						item.weightagePercentage =
+							ratingForm.performanceRoleLinkedFormSectionResponses[indexVal].weightagePercentage;
+					}
+					return item;
+				});
+				setTeamFieldData('', ratingFormData, true);
+			}
+		}
+	};
+	const setTeamFieldData = (field: string, values: any, noToggle = false) => {
 		if (values && values.length > 0) {
 			let value = values[0];
 			let formObjectDataCopy: any = {
@@ -54,7 +66,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				performanceRoleLinkedFormSectionRequest: [],
 			};
 			value.ratingFormSectionResponse.forEach((element: any) => {
-				formObjectDataCopy.performanceRoleLinkedFormSectionRequest.push({ ...element, weightagePercentage: 0 });
+				formObjectDataCopy.performanceRoleLinkedFormSectionRequest.push({ ...element, weightagePercentage: element.weightagePercentage || 0 });
 			});
 			formObjectDataCopy.ratingFormId = value.ratingFormId;
 			formObjectDataCopy.ratingFormName = value.name;
@@ -66,7 +78,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 			setSelectedValue([]);
 			setFormObjectData({ ratingFormId: 0, ratingFormName: '', performanceRoleLinkedFormSectionRequest: [] });
 		}
-		setToggleClick(false);
+		!noToggle && setToggleClick(false);
 	};
 
 	return (
