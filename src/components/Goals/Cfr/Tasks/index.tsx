@@ -351,7 +351,7 @@ export const Tasks: React.FC<any> = (props) => {
 		goalTypeId: Enums.ZERO,
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
-		taskLinks:[]
+		taskLinks: [],
 	};
 	const defaultTaskListRequest = {
 		isMyTask: true,
@@ -515,7 +515,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
-				krParentId: okr?.source || Enums.ZERO,
+				krParentId: okr?.importedId || Enums.ZERO,
 				employeeId: props?.okr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -527,7 +527,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
-				krParentId: kr?.source || Enums.ZERO,
+				krParentId: kr?.importedId || Enums.ZERO,
 				employeeId: props?.kr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -659,7 +659,7 @@ export const Tasks: React.FC<any> = (props) => {
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
-		
+
 		if (task.link) {
 			let formTaskLink: any[] = [];
 			task.link.forEach((linkArray: any) => {
