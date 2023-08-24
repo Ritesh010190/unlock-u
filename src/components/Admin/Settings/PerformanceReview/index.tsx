@@ -1070,6 +1070,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	// ==============================================================================
 	// ==============================================================================
 	useEffect(() => {
+		const requestParam = {
+			pageIndex: Enums.ONE,
+			pageSize: Enums.MAX_USER_SIZE,
+			sortingText: '',
+			order: 'asc',
+		};
+		getManageScaleListDetails(requestParam);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
 		if (manageScaleListResponse) {
 			setManageScaleList(manageScaleListResponse?.length ? manageScaleListResponse : []);
 			setLoader(false);
