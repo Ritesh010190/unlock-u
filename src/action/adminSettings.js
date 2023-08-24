@@ -89,7 +89,7 @@ export const performanceCycleActiveCycle = (data) => {
 	};
 };
 
-const userVersionUpdateCompleted = (payload) => ({
+export const userVersionUpdateCompleted = (payload) => ({
 	type: PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS,
 	payload,
 });
