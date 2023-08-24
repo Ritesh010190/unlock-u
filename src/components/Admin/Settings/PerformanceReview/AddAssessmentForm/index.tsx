@@ -73,6 +73,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 		getManageScaleListDetails,
 		manageScaleList,
 		handleManageScale,
+		setHighlightRecordId,
 	} = props;
 	const defaultAssessmentFormObject = {
 		ratingFormId: 0,
@@ -595,16 +596,19 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			const { ratingFormSectionRequest } = updatedAssessmentFormDetails || {};
 			let copyRatingFormSectionRequest =
 				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
-			copyRatingFormSectionRequest = copyRatingFormSectionRequest?.map((item: RatingFormSectionRequest) => {
-				item.ratingFormDetailRequest = item?.ratingFormDetailRequest
-					?.filter((itemX: RatingFormDetailRequest, indexVal: number) => indexVal !== questionIndex)
-					?.map((item: RatingFormDetailRequest, indexVal: number) => {
-						item.sequence = indexVal + 1;
-						return item;
-					});
-
-				return item;
-			});
+			copyRatingFormSectionRequest = copyRatingFormSectionRequest?.map(
+				(item: RatingFormSectionRequest, secIndex: number) => {
+					if (secIndex === sectionIndex) {
+						item.ratingFormDetailRequest = item?.ratingFormDetailRequest
+							?.filter((itemX: RatingFormDetailRequest, indexVal: number) => indexVal !== questionIndex)
+							?.map((item: RatingFormDetailRequest, indexVal: number) => {
+								item.sequence = indexVal + 1;
+								return item;
+							});
+					}
+					return item;
+				}
+			);
 			setAssessmentFormDetails({
 				...assessmentFormDetails,
 				ratingFormSectionRequest: [...copyRatingFormSectionRequest],
@@ -1130,6 +1134,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			if (response?.data && response?.data?.status === 200) {
 				setIsAssessmentFormEdited(false);
 				handleBackButtonOnClick(true);
+				if (type !== 'Edit' && response?.data?.entity) {
+					setHighlightRecordId(response?.data?.entity);
+				}
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);

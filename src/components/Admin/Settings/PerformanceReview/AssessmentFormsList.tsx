@@ -41,6 +41,8 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		setSortingAssessmentListColumn,
 		handleAddAssessmentFormBtnClick,
 		setAssessmentFormType,
+		setHighlightRecordId,
+		highlightRecordId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -70,6 +72,14 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	useEffect(() => {
+		if (reviewFormList && reviewFormList?.length && highlightRecordId) {
+			setTimeout(() => {
+				setHighlightRecordId(null);
+			}, 12000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reviewFormList, highlightRecordId]);
 
 	// const getRatingFormListDetails = async (requestPayload: any) => {
 	// 	setLoader(true);
@@ -332,7 +342,11 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 					const userFullName = getFullName(record?.updatedByDetails);
 
 					return (
-						<Box className='assessment-list-content'>
+						<Box
+							className={`assessment-list-content ${
+								highlightRecordId === record?.ratingFormId ? 'heighlight-row' : ''
+							}`}
+						>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 								<ListItem className='assessment-col1'>
 									{record?.name && record?.name.length > 35 ? (
