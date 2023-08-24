@@ -150,16 +150,16 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	// });
 	// const [isAssessmentFormEdited, setIsAssessmentFormEdited] = useState(false);
 
-	useEffect(() => {
-		const requestParam = {
-			pageIndex: Enums.ONE,
-			pageSize: Enums.MAX_USER_SIZE,
-			sortingText: '',
-			order: 'asc',
-		};
-		getManageScaleListDetails(requestParam);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	// useEffect(() => {
+	// 	const requestParam = {
+	// 		pageIndex: Enums.ONE,
+	// 		pageSize: Enums.MAX_USER_SIZE,
+	// 		sortingText: '',
+	// 		order: 'asc',
+	// 	};
+	// 	getManageScaleListDetails(requestParam);
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
 
 	useEffect(() => {
 		if (manageScaleList && manageScaleList?.length) {
@@ -170,13 +170,13 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [manageScaleList, type]);
+	}, [type]);
 
 	const renderDetails = (details: any) => {
 		try {
 			const object = { ...defaultAssessmentFormObject };
 			object.formName = type === 'Clone' ? `Clone ${details?.name || ''}` : details?.name || '';
-			object.isPublish = details?.isPublish;
+			object.isPublish = type === 'Clone' ? false : details?.isPublish;
 			object.ratingFormId = type === 'Edit' ? details?.ratingFormId : 0;
 			object.ratingFormSectionRequest =
 				details?.ratingFormSectionResponse && details?.ratingFormSectionResponse?.length
@@ -1513,13 +1513,17 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 						{/* <Box className='dot-wrap'>
 							<OKRButton disabled={true} className={'btn-link btn-preview'} id={'btn-preview'} text={t('preview')} />
 						</Box> */}
-						<OKRButton
-							disabled={loader}
-							className={'btn-link'}
-							id={'btn-save-draft'}
-							text={t('saveAsDraft')}
-							handleClick={handleAssessmentFormSaveAsDraft}
-						/>
+						{assessmentFormDetails?.isPublish ? (
+							<></>
+						) : (
+							<OKRButton
+								disabled={loader}
+								className={'btn-link'}
+								id={'btn-save-draft'}
+								text={t('saveAsDraft')}
+								handleClick={handleAssessmentFormSaveAsDraft}
+							/>
+						)}
 						<OKRButton
 							disabled={loader}
 							className={'btn-primary'}
