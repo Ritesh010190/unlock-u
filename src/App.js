@@ -9,7 +9,7 @@ import './styles/syncfusion.css';
 import { GAinitialize, GApageView, isTrialVersion } from './config/utils';
 import './styles/base.scss';
 import AlertDialog from './components/Common/Dialog';
-import { clearLocalStorage, setLocalStorageItem, getLocalStorageItem } from './services/StorageService';
+import { clearLocalStorage } from './services/StorageService';
 import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
 import { AuthProvider } from 'react-oidc-context';
 import { oidcConfigData } from './config/oidcAuthConfig';
@@ -18,6 +18,12 @@ isTrialVersion() && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	const { t } = useTranslation();
 	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);
+
+	useEffect(() => {
+		if (window.location.origin.includes('.unlockokr.com')) {
+			window.location.replace(window.location.origin.replaceAll('.unlockokr.com', '.unlocku.com'));
+		}
+	}, []);
 
 	useEffect(() => {
 		isTrialVersion() && GApageView(window.location.pathname + window.location.search);

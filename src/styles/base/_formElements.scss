@@ -206,7 +206,7 @@ body {
 		width: 186px;
 		padding: 0.417em 1em;
 		margin: 0;
-		color: $color-text-info;
+		color: $color-text-info !important;
 		font-weight: $font-weight-bold;
 		background: $color-bg-info;
 		border: 1px solid $color-border-info;

@@ -1,7 +1,7 @@
 @import '../../../styles/sass-utils/variables';
 
 .popper-menu {
-	max-width: 14.6875em;
+	max-width: 213px;
 	width: 100%;
 	z-index: 999;
 	.popper-menu-inner {
@@ -46,8 +46,9 @@
 		ul {
 			padding: 0;
 			li {
-				padding-top: 0.9375em;
-				padding-bottom: 0.9375em;
+				padding-top: 12px;
+				padding-bottom: 12px;
+				padding-left: 20px;
 				cursor: pointer;
 				border-bottom: 1.4px solid $color-hover;
 				&:first-child {
@@ -60,14 +61,14 @@
 					line-height: $line-height3;
 				}
 				.MuiListItemAvatar-root {
-					min-width: 1.625em;
+					//min-width: 1.625em;
 					@include flex;
 					@include align-items(center);
-					margin-right: 0.625em;
+					margin-right: 10px;
 					margin-top: 0;
 					svg {
-						max-width: 17px;
-						max-height: 17px;
+						max-width: 14px;
+						max-height: 14px;
 					}
 				}
 				&:last-child {

@@ -63,7 +63,7 @@ export const Tasks: React.FC<any> = (props) => {
 		// 	hideBox,
 	} = props;
 	const { t } = useTranslation();
-	
+
 	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
 	/**
 	 * New Implementation of Task start here
@@ -186,6 +186,10 @@ export const Tasks: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
 
+	useEffect(() => {
+		setTaskPagingInfo({ ...taskPagingInfo, taskLength: allTaskList ? allTaskList.length : 0 });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [allTaskList]);
 	const handleCheckUnSaveData = (event: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
@@ -244,7 +248,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
-				krParentId: okr?.source || Enums.ZERO,
+				krParentId: okr?.importedId || Enums.ZERO,
 				employeeId: props?.okr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -256,7 +260,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
-				krParentId: kr?.source || Enums.ZERO,
+				krParentId: kr?.importedId || Enums.ZERO,
 				employeeId: props?.kr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -297,7 +301,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
 			const { pagingInfo, entity } = taskListResp || {};
-			setTaskPagingInfo(pagingInfo);
+			setTaskPagingInfo({ ...pagingInfo, taskLength: allTaskList ? allTaskList.length : 0 });
 			const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
@@ -328,16 +332,20 @@ export const Tasks: React.FC<any> = (props) => {
 			} else {
 				setShowLoadMore(false);
 			}
-
+			let finalTaskList: any[] = [];
 			if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-				setAllTaskList(updatedTaskListings || []);
+				finalTaskList = updatedTaskListings || [];
 			} else {
 				if (allTaskList && allTaskList.length) {
-					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+					finalTaskList = [...allTaskList, ...updatedTaskListings];
 				} else {
-					setAllTaskList([...updatedTaskListings]);
+					finalTaskList = [...updatedTaskListings] || [];
 				}
 			}
+			const filteredList = finalTaskList.filter(
+				(ele: any, ind: number) => ind === finalTaskList.findIndex((elem) => elem.taskId === ele.taskId)
+			);
+			setAllTaskList(filteredList);
 		} else {
 			setCompletedTaskCount(Enums.ZERO);
 			setToDoTaskCount(Enums.ZERO);
@@ -354,14 +362,6 @@ export const Tasks: React.FC<any> = (props) => {
 		if (taskListResp && taskListResp?.data) {
 			renderTaskListDetails(taskListResp?.data, entity || null);
 		}
-		//  else {
-		// 	resetTabDetails(false);
-		// if (allTaskList && allTaskList.length) {
-		// 	entity ? setAllTaskList([entity, ...allTaskList]) : setAllTaskList([...allTaskList]);
-		// } else {
-		// 	entity ? setAllTaskList([entity]) : setAllTaskList([]);
-		// }
-		// }
 	};
 	const getRecentSearchesList = () => {
 		try {
@@ -392,19 +392,8 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
-			// showApiMsgs(t('taskUpdate'), 'success');
-			// getAllTask(globalTaskRequest);
-			// let updateTask = tasksCopy.map((item: any) => {
-			// 	if (item.taskId === task.taskId) {
-			// 		item.isEditMode = false;
-			// 	}
-			// 	return item;
-			// });
-			// setAllTaskList(updateTask);
 			const { entity } = updateTaskResponse?.data || {};
 			if (entity) {
-				// const data = { ...globalTaskRequest };
-				//dispatch(getAllGlobalTask(data, false));
 				const updatedRecord = {
 					...entity,
 					momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
@@ -707,32 +696,6 @@ export const Tasks: React.FC<any> = (props) => {
 			showApiMsgs(t('someErrorOccurred'), 'error');
 		}
 	};
-	// const handleCompleteTask = async (e: any, task: any) => {
-	// 	const currentTasks = [...allTaskList];
-	// 	const { checked } = e.target;
-	// 	let updateTask = currentTasks.map((item: any) => {
-	// 		if (item.taskId === task.taskId) {
-	// 			return {
-	// 				...item,
-	// 				isCompleted: checked,
-	// 				isUpdatingMode: true,
-	// 			};
-	// 		} else {
-	// 			return {
-	// 				...item,
-	// 			};
-	// 		}
-	// 	});
-	// 	let postData = { taskId: task.taskId, isCompleted: checked };
-	// 	setLoader(true);
-	// 	setAllTaskList(updateTask);
-	// 	const taskCompleteResponse = await props.taskCompleted(postData);
-	// 	if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
-	// 		// showApiMsgs(t('taskUpdate'), 'success');
-	// 		// setIsCfrUpdated(true);
-	// 		getAllTask();
-	// 	}
-	// };
 	const handleDeleteTaskOnEdit = (e: any, task: any) => {
 		setOpenDeleteDialog({ open: true, details: { task } });
 	};
@@ -927,152 +890,6 @@ export const Tasks: React.FC<any> = (props) => {
 					/>
 				)}
 			</Box>
-			{/* OLD CODE */}
-			{/* <Box className='cfr-tab-inner-head'>
-				{canEditOrModify() ? (
-					<>
-						<AddText
-							{...props}
-							setId={'tasks-tab'}
-							handleSave={handleAddNewTask}
-							handleCancel={handleCancelTask}
-							showAvatar={false}
-							placeholderText={t('addTaskPlaceholdarText')}
-							setEditorText={setTaskText}
-							editorText={taskText}
-							showEditor={false}
-							setShowEditor={() => {}}
-							maxLength={150}
-							isAdded={true}
-							taskEditor={true}
-							handleEnterClick={handleEnterClick}
-							setUnsavedCfrProps={setUnsavedCfrProps}
-						/>
-						<Box className='task-help-text'>
-							<Typography className='helper-text'>
-								<strong>{t('note')}</strong>
-								{t('tasksHelpText')}
-							</Typography>
-						</Box>
-					</>
-				) : null}
-
-				<Box className='count-head'>
-					<Typography variant='body2'>
-						{taskCount.totalTask === 0
-							? t('zeroTask')
-							: t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask })}
-					</Typography>
-				</Box>
-			</Box> */}
-			{/* {allTasks && allTasks.length > 0 && (
-				<Box className='tab-panel-inner'>
-					<List className='task-lists'>
-						{taskText && <Box className='overlayTask' onClick={handleListClick}></Box>}
-						{allTasks.map((task: any, index: number) => (
-							<ListItem key={index} className={task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}>
-								<Box
-									className={`task-box ${
-										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
-									}`}
-								>
-									<Box className={`task-text-field ${'quick-hover'}`}>
-										<Checkbox
-											className='task-checkbox'
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											aria-label='Task Checkbox'
-											checked={task.isCompleted}
-											disabled={!canEditOrModify() || task.isEditMode || task.disabled}
-											onChange={(e) => handleCompleteTask(e, task)}
-										/>
-
-										{!task.openEditMode && (
-											<Typography onClick={(e) => handleEditMode(e, index)}>{task.taskName}</Typography>
-										)}
-										{task.openEditMode && (
-											<>
-												<TextField
-													disabled={!canEditOrModify() || task.isCompleted}
-													onChange={(e) => handleTaskChange(e, index)}
-													value={task.taskName}
-													autoFocus
-													multiline
-													rows={2}
-													inputProps={{ maxLength: 150 }}
-													onBlur={(e) => handleBlurTask(e, index)}
-													onKeyDown={(e) => handleTaskOnEnter(e, task)}
-												/>
-
-												{canEditOrModify() ? (
-													<Box className='task-edit-actions'>
-														<OKRButton
-															className='task-edit-cancel'
-															id='task-edit-cancel'
-															icon={<CancelIcon />}
-															handleClick={(e) => {
-																handleCancelUpdate(e, index);
-															}}
-														/>
-														<OKRButton
-															className='task-edit-save'
-															id='task-edit-save'
-															icon={<TickIcon />}
-															handleClick={(e) => {
-																handleTaskUpdate(task);
-															}}
-														/>
-													</Box>
-												) : null}
-											</>
-										)}
-									</Box>
-									<Box className='timestamp'>
-										<Typography variant='body2'>
-											
-											<>
-												{task.isCompleted ? (
-													<>Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}</>
-												) : (
-													<>Created {getTime(task.createdOn)}</>
-												)}
-											</>
-										
-										</Typography>
-									</Box>
-								</Box>
-								{canEditOrModify() && !task.disabled ? (
-									<OKRButton
-										handleClick={(e) => handleDeleteTask(e, task)}
-										className='delete-btn'
-										icon={<DeleteIcon />}
-									/>
-								) : null}
-							</ListItem>
-						))}
-					</List>
-				</Box>
-			)} */}
-			{/* {props.taskStatus === 'success' && allTasks.length === 0 && (
-				<Box className='tab-panel-inner no-record-available'>
-					<NoRecord
-						{...props}
-						noRecordHead={t('noTaskHead')}
-						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : ''}
-						noRecordImg={NotesImg}
-						noImgWidth={148}
-					/>
-				</Box>
-			)} */}
-
-			{/* {openDeleteDialog && (
-				<AlertDialog
-					module='deleteMyObjective'
-					message={t('taskDeleteMessage')}
-					handleCloseModal={handleDialogCancelClick}
-					modalOpen={openDeleteDialog}
-				/>
-			)} */}
 		</>
 	);
 };

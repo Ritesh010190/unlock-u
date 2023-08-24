@@ -59,7 +59,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setIsCreateLinkPopupOpen,
 		selectedDate,
 		handleSaveCallBack,
-		selectedUser
+		selectedUser,
 	} = props;
 	// console.log('WeeklyTaskDetails ===> ', props);
 

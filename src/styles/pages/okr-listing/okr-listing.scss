@@ -208,12 +208,12 @@
 						cursor: default;
 					}
 				}
-				.card-toggle{
-					.set-timeline-area{
+				.card-toggle {
+					.set-timeline-area {
 						cursor: default;
-						.timeline-field{
-							.calendar-btn{
-								button{
+						.timeline-field {
+							.calendar-btn {
+								button {
 									cursor: default;
 								}
 							}
@@ -1619,7 +1619,7 @@
 	padding-left: 30px;
 	padding-top: 12px;
 	padding-bottom: 12px;
-	border-radius: 6px;
+	@include border-radius(6px);
 	@include transition-default;
 	@include animation(slide-down 1s);
 

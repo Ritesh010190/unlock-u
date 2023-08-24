@@ -10,28 +10,40 @@ import {
 	Tooltip,
 	TextField,
 	InputAdornment,
+	Tabs,
+	Tab,
 } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, EditIcon, FormIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
-import { CloneIcon, CrossIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, FormIcon, PerformanceIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
+import { AssessmentFormsIcon, CloneIcon, CrossIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
 import {
 	addPerformanceCycle,
+	addScaleDetails,
+	deleteManageScale,
 	deletePerformanceCycle,
+	getManageScaleList,
+	getManageScaleListWIthReduxState,
 	getPerformanceCycleList,
+	getPerformanceTabCount,
+	getQuestionTypeMasterData,
 	performanceCycleExcludeEmployeeList,
 	performanceCycleLinkedForm,
 	publishPerformanceCycle,
 	ratingFormCreate,
+	ratingFormList,
 	ratingFormUpdate,
 	updateCompetencyRatingSettingTabValue,
+	updateManageScaleStatus,
 	updatePerformanceCycle,
+	updateScaleDetails,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import {
 	checkSupportPermissionType,
 	checkUnSavePopUpVisible,
+	findDuplicateNames,
 	getFullName,
 	getMonthDateYear,
 } from '../../../../config/utils';
@@ -48,6 +60,14 @@ import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import { setLocalStorageItem } from '../../../../services/StorageService';
+import { AssessmentFormsSettingDrawer } from './AssessmentFormsSetting/AssessmentFormsSettingDrawer';
+import { SettingsTabPanel } from '..';
+import { ScaleIcon } from '../../../../config/svg/AssessmentSvg';
+import { PerformanceCyclesList } from './PerformanceCyclesList';
+import { AssessmentFormsList } from './AssessmentFormsList';
+import { ManageScale } from './ManageScale';
+import { AddAssessmentForm } from './AddAssessmentForm';
+import { AssessmentFormsSettingMainDrawer } from './AssessmentFormsSetting/AssessmentFormsSettingMainDrawer';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -60,12 +80,25 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		performanceReviewFormType,
 		setPerformanceReviewFormType,
 		tabSelected,
+		assessmentSettingTabSelected,
+		setAssessmentSettingTabSelected,
+		handleTabChange,
+		a11yProps,
+		handleAddAssessmentFormBtnClick,
+		settingAssessmentFormSelected,
+		setAssessmentFormType,
+		assessmentFormType,
 	} = props;
 
+	const [openAssessmentSettingForm, setOpenAssessmentSettingForm] = useState<any>({
+		open: false,
+	});
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
-	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
+	const { competencyRatingSettingTabValue, questionTypeMasterData, manageScaleListResponse } = useSelector(
+		(state: any) => state?.adminSettingReducer
+	);
 	const { okrMasterDataStatus, okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const maxLen = 12;
@@ -92,8 +125,71 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		},
 	];
 	const refObject = useRef<any>(null);
+	const refObjectAssessmentForm = useRef<any>(null);
+	const defaultCustomScaleCreateData: {
+		performanceScaleId: number | string;
+		scaleType: string;
+		scaleTypeId: number;
+		scaleName: string;
+		isScaleActive: boolean;
+		defaultRatingScaleCount: number;
+		maxRatingScaleCount: number;
+		ratingScaleDetails: any;
+	} = {
+		performanceScaleId: Enums.ZERO,
+		scaleType: t('starRating'),
+		scaleTypeId: 1,
+		scaleName: '',
+		isScaleActive: true,
+		defaultRatingScaleCount: 2,
+		maxRatingScaleCount: 10,
+		ratingScaleDetails: [
+			{
+				performanceScaleDetailId: Enums.ZERO,
+				ratingScale: '',
+				point: 0,
+				scaleIndex: 1,
+				isDisable: false,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			},
+			{
+				performanceScaleDetailId: Enums.ZERO,
+				ratingScale: '',
+				point: 0,
+				scaleIndex: 2,
+				isDisable: false,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			},
+			{
+				performanceScaleDetailId: Enums.ZERO,
+				ratingScale: '',
+				point: 0,
+				scaleIndex: 3,
+				isDisable: true,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			},
+		],
+	};
 	// const ref1 = useRef<any>(null);
 	// const ref2 = useRef<any>(null);
+
+	const [totalAssessmentListUser, setTotalAssessmentListUser] = useState(0);
+	const [assessmentListPageIndex, setAssessmentListPageIndex] = useState<any>(0);
+	const [assessmentListPageSize, setAssessmentListPageSize] = useState<any>(Enums.TEN);
+	const [reviewFormList, setReviewFormList] = useState<any>(null);
+	const [searchAssessmentListValue, setSearchAssessmentListValue] = useState<string>('');
+	const [searchAssessmentListTextArray, setSearchAssessmentListTextArray] = useState<string>('');
+	const [sortAssessmentListOrder, setSortAssessmentListOrder] = useState<string>('asc');
+	const [sortingAssessmentListColumn, setSortingAssessmentListColumn] = useState<string>('');
 
 	const [totalUser, setTotalUser] = useState(0);
 	const [loader, setLoader] = useState<any>(false);
@@ -118,21 +214,45 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [editableDetails, setEditableDetails] = useState<any>(null);
 	const [searchValue, setSearchValue] = useState<string>('');
 	const [isPerformanceFormEdited, setIsPerformanceFormEdited] = useState<boolean>(false);
+	const [isAssessmentFormEdited, setIsAssessmentFormEdited] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
+	const [openManageScaleDrawer, setOpenManageScaleDrawer] = useState<any>(false);
+	const [manageScaleTabSelected, setManageScaleTabSelected] = useState<any>(0);
+	const [customScaleDetails, setCustomScaleDetails] = useState(defaultCustomScaleCreateData);
+	const [customScaleFormError, setCustomScaleFormError] = useState<any>({
+		scaleName: false,
+		errorMessage: '',
+	});
+	const [isCustomScaleEdited, setIsCustomScaleEdited] = useState(false);
+	const [modalCustomScaleProps, setModalCustomScaleProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		alertType: '',
+	});
+	const [sortManageScaleListOrder, setSortManageScaleListOrder] = useState<string>('asc');
+	const [sortingManageScaleListColumn, setSortingManageScaleListColumn] = useState<string>('');
+	const [manageScaleList, setManageScaleList] = useState<any>(null);
+	const [customScaleType, setCustomScaleType] = useState<any>({ type: 'Add', scaleDetails: null });
+	const [tabsCount, setTabsCount] = useState<any>(null);
+	const [manageScaleListHighlightItemIndex, setManageScaleListHighlightItemIndex] = useState<boolean>(false);
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
+	const [assessmentFormSetting, setAssessmentFormSetting] = useState<any>({});
+	const [highlightRecordId, setHighlightRecordId] = useState<any>(null);
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
 			setSelectedTemplateDetails([]);
 			setSelectedCoreValueTemplateDetails([]);
+			setAssessmentFormSetting({});
 		} else if (
 			settingDropdownSelected?.open &&
 			(performanceReviewFormType === 'Edit' || performanceReviewFormType === 'Clone')
 		) {
 			const backBtn = document.getElementById('back-btn');
 			if (backBtn) {
-				// console.log('useEffect Inside ===> ', settingDropdownSelected);
 				if (isPerformanceFormEdited) {
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
 				} else {
@@ -147,6 +267,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		if (!Boolean(okrMasterData)) {
 			dispatch(getOkrMasterData());
 		}
+		if (!questionTypeMasterData) {
+			dispatch(getQuestionTypeMasterData());
+		}
+		getPerformanceTabsCount();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [settingDropdownSelected]);
 
@@ -216,7 +340,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			isPerformanceFormEdited
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			// console.log('handleClickOutside ===> dialogDiv ==> ', dialogDiv);
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
@@ -490,8 +613,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const validateAssessmentForm = () => {
 		if (!assessmentFormData?.formName) {
 			setAssessmentFormNameError({
-				error: 'Please enter Form Name',
-				helperText: 'Please enter Form Name',
+				error: 'Add a form name',
+				helperText: 'Add a form name',
 				type: 'formName',
 			});
 			return false;
@@ -584,7 +707,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setLoader(true);
 		const updatedRequestPayload = { ...requestPayload };
 		let performanceRoleLinkedFormRequest: any = [];
-		if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
+		/* if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
 			selectedTemplateDetails.forEach((item: any) => {
 				performanceRoleLinkedFormRequest.push({
 					performanceRoleLinkedFormId: item?.performanceRoleLinkedFormId || 0,
@@ -593,8 +716,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					ratingFormName: item?.ratingFormDetails?.name || '',
 				});
 			});
-		}
-		if (
+		} */
+		/* if (
 			selectedCoreValueTemplateDetails &&
 			selectedCoreValueTemplateDetails.length > 0 &&
 			competencyRatingSettingTabValue === 1
@@ -608,8 +731,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				});
 			});
 		}
-		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest;
-		updatedRequestPayload.ratingFormType = competencyRatingSettingTabValue === 0 ? 1 : 2;
+		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest; */
+		//updatedRequestPayload.ratingFormType = competencyRatingSettingTabValue === 0 ? 1 : 2;
 		let response: any = null;
 		if (type === 'Edit') {
 			if (updatedRequestPayload.status === 1) {
@@ -686,6 +809,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setSelectedCoreValueTemplateDetails([]);
 		handleAddPerformanceReviewBtnClick({}, false, 'Add');
 		handleClickPerformReview();
+	};
+	const handleBacAssessmentFormButtonClick = () => {
+		setAssessmentFormType({ type: 'Add', details: null });
+		// setEditableDetails(null);
+		// setSelectedTemplateDetails([]);
+		// setSelectedCoreValueTemplateDetails([]);
+		handleAddAssessmentFormBtnClick({}, false, 'Add');
+		// handleClickPerformReview();
+		resetTabDetailsAndChange({}, 1);
 	};
 	const handleDeletePerformanceReviewForm = (
 		performanceFormDataValue: any,
@@ -937,7 +1069,679 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalPerformanceProps({ open: false, message: '', details: '' });
 		}
 	};
+	// ==============================================================================
+	// ==============================================================================
+	useEffect(() => {
+		const requestParam = {
+			pageIndex: Enums.ONE,
+			pageSize: Enums.MAX_USER_SIZE,
+			sortingText: '',
+			order: 'asc',
+		};
+		getManageScaleListDetails(requestParam);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (manageScaleListResponse) {
+			setManageScaleList(manageScaleListResponse?.length ? manageScaleListResponse : []);
+			setLoader(false);
+		}
+	}, [manageScaleListResponse]);
+	const getPerformanceTabsCount = async () => {
+		try {
+			const response: any = await dispatch(getPerformanceTabCount());
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data;
+				setTabsCount(entity || null);
+			} else {
+				setTabsCount(null);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const sortManageScaleList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingManageScaleListColumn) {
+			setSortManageScaleListOrder(sortManageScaleListOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortManageScaleListOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortManageScaleListOrder('desc');
+		}
 
+		const requestParam = {
+			pageIndex: Enums.ONE,
+			pageSize: Enums.MAX_USER_SIZE,
+			sortingText: column,
+			order: newSortOrder,
+		};
+		getManageScaleListDetails(requestParam);
+		setSortingManageScaleListColumn(column);
+	};
+	const getManageScaleListDetails = async (requestParam: any) => {
+		try {
+			setLoader(true);
+			dispatch(getManageScaleListWIthReduxState(requestParam));
+			/*
+			const response: any = await dispatch(getManageScaleList(requestParam));
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data;
+				const { records } = entity || {};
+				setManageScaleList(records && records?.length ? records : []);
+			} else {
+				setManageScaleList([]);
+			}
+			setLoader(false);
+			*/
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const [scaleDetailsFromAssessmentForm, setScaleDetailsFromAssessmentForm] = useState<any>(null);
+	const handleManageScale = (event: any, callingFrom = '', scaleName = '', scaleType = 0) => {
+		if (callingFrom === 'AssessmentForm') {
+			setCustomScaleDetails({ ...defaultCustomScaleCreateData, scaleType: scaleName, scaleTypeId: scaleType });
+			setScaleDetailsFromAssessmentForm({ callingFrom, scaleName, scaleType });
+			setManageScaleTabSelected(Enums.ONE);
+			setCustomScaleType({ type: 'Add', scaleDetails: null });
+			setOpenManageScaleDrawer(true);
+		} else {
+			setScaleDetailsFromAssessmentForm(null);
+			setManageScaleTabSelected(Enums.ZERO);
+			setOpenManageScaleDrawer(true);
+			if (tabSelected === Enums.ONE) {
+				const requestParam = {
+					pageIndex: Enums.ONE,
+					pageSize: Enums.MAX_USER_SIZE,
+					sortingText: sortingManageScaleListColumn,
+					order: sortManageScaleListOrder,
+				};
+				getManageScaleListDetails(requestParam);
+			}
+		}
+	};
+	const handleScaleNameChange = (event: any) => {
+		try {
+			const { name, value } = event?.target || {};
+			setCustomScaleDetails({ ...customScaleDetails, [name]: value });
+			setIsCustomScaleEdited(true);
+			setCustomScaleFormError({ scaleName: false, errorMessage: '' });
+		} catch (e) {
+			setCustomScaleDetails({ ...customScaleDetails, scaleName: '' });
+			setIsCustomScaleEdited(true);
+			setCustomScaleFormError({ scaleName: false, errorMessage: '' });
+			console.error(e);
+		}
+	};
+	const handleScaleActiveToggleClick = (event: any) => {
+		try {
+			const { name, checked } = event?.target || {};
+			setCustomScaleDetails({ ...customScaleDetails, [name]: checked });
+			setIsCustomScaleEdited(true);
+		} catch (e) {
+			setCustomScaleDetails({ ...customScaleDetails, isScaleActive: false });
+			setIsCustomScaleEdited(true);
+			console.error(e);
+		}
+	};
+	const handleScaleTypeChange = (id = 1, name: '', scaleType: any) => {
+		try {
+			setCustomScaleDetails({ ...customScaleDetails, scaleType: name, scaleTypeId: id });
+			setIsCustomScaleEdited(true);
+		} catch (e) {
+			setCustomScaleDetails({ ...customScaleDetails, scaleType: '', scaleTypeId: 1 });
+			setIsCustomScaleEdited(true);
+			console.error(e);
+		}
+	};
+	const handleUpdateDragDropSequence = (updatedDetails: any) => {
+		try {
+			const copyRatingScaleDetails: any[] =
+				updatedDetails && updatedDetails?.length ? [...updatedDetails] : customScaleDetails?.ratingScaleDetails;
+			setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...copyRatingScaleDetails] });
+			setIsCustomScaleEdited(true);
+		} catch (error) {}
+	};
+	const updateRatingScale = (scale: any, key: string, value: any) => {
+		const { ratingScaleDetails } = customScaleDetails || {};
+		let copyRatingScaleDetails = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
+		copyRatingScaleDetails.map((rec: any) => {
+			if (rec?.scaleIndex === scale?.scaleIndex) {
+				rec[key] = value;
+				rec.isDisable = false;
+				rec.isError = false;
+				rec.errorMessage = '';
+				rec.isPointError = false;
+				rec.pointErrorMessage = '';
+			}
+			return rec;
+		});
+		const lastRec =
+			copyRatingScaleDetails && copyRatingScaleDetails?.length
+				? copyRatingScaleDetails[copyRatingScaleDetails.length - 1]
+				: null;
+		if (scale && lastRec && lastRec.scaleIndex < Enums.TEN && scale?.scaleIndex === lastRec?.scaleIndex) {
+			copyRatingScaleDetails.push({
+				ratingScale: '',
+				point: 0,
+				scaleIndex: lastRec && lastRec?.scaleIndex ? lastRec.scaleIndex + 1 : 1,
+				isDisable: true,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			});
+		}
+		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...copyRatingScaleDetails] });
+		setIsCustomScaleEdited(true);
+	};
+	const handleConfirmDeleteRatingScaleClick = (e: any, scale: any) => {
+		const { ratingScaleDetails } = customScaleDetails || {};
+		const copyRatingScaleDetails = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
+		const updatedRatingScaleDetails = copyRatingScaleDetails
+			.filter((rec: any) => rec?.scaleIndex !== scale?.scaleIndex)
+			.map((rec: any, indexVal: number) => ({ ...rec, scaleIndex: indexVal + 1 }));
+
+		const lastRec = updatedRatingScaleDetails[updatedRatingScaleDetails.length - 1];
+		if (
+			updatedRatingScaleDetails &&
+			updatedRatingScaleDetails?.length &&
+			updatedRatingScaleDetails?.length < customScaleDetails?.maxRatingScaleCount &&
+			!lastRec?.isDisable
+		) {
+			updatedRatingScaleDetails.push({
+				ratingScale: '',
+				point: 0,
+				scaleIndex: lastRec && lastRec?.scaleIndex ? lastRec.scaleIndex + 1 : 1,
+				isDisable: true,
+				isError: false,
+				errorMessage: '',
+				isPointError: false,
+				pointErrorMessage: '',
+			});
+		}
+		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...updatedRatingScaleDetails] });
+	};
+	const resetCustomScaleTabData = (tabIndex = 0, type = 1) => {
+		if (isCustomScaleEdited) {
+			setModalCustomScaleProps({
+				open: true,
+				message: t('taskUnsavedChanges'),
+				details: type,
+				alertType: 'unSaveCustomScale',
+			});
+		} else {
+			setCustomScaleDetails(defaultCustomScaleCreateData);
+			setCustomScaleFormError({
+				scaleName: false,
+				errorMessage: '',
+			});
+			setManageScaleTabSelected(tabIndex);
+			type === 1 && setOpenManageScaleDrawer(false);
+			setIsCustomScaleEdited(false);
+			if (type === 2) {
+				setCustomScaleType({ type: 'Add', scaleDetails: null });
+			}
+		}
+	};
+	const checkRatingScale = () => {
+		const { ratingScaleDetails } = customScaleDetails || {};
+		const ratingScaleDetailsData = ratingScaleDetails && ratingScaleDetails?.length ? [...ratingScaleDetails] : [];
+		let isErrorAvailable = ratingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+		let updatedRatingScaleDetailsData = ratingScaleDetailsData;
+		let check = 0;
+		if (!isErrorAvailable) {
+			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map((rating: any) => {
+				const data = { ...rating };
+				if ((!data?.ratingScale || (data?.ratingScale && data?.ratingScale?.trim() === '')) && !data?.isDisable) {
+					data.isError = true;
+					data.errorMessage = null;
+				}
+				if (data?.point === '' && !data?.isDisable) {
+					data.isPointError = true;
+					data.pointErrorMessage = null;
+				}
+				return data;
+			});
+			const firstErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isError);
+			const firstPointErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isPointError);
+			updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
+				const data = { ...rating };
+				if (data?.isError && index === firstErrorIndex) {
+					data.errorMessage = 'Label description mandatory';
+				}
+				if (data?.isPointError && index === firstPointErrorIndex) {
+					data.pointErrorMessage = 'Adding point is mandatory';
+				}
+				// Duplicate label description
+
+				return data;
+			});
+			check = 1;
+		}
+		isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+		if (!isErrorAvailable || check === 0) {
+			const duplicateNamesArray = findDuplicateNames(updatedRatingScaleDetailsData, 'ratingScale');
+			if (duplicateNamesArray && duplicateNamesArray?.length) {
+				const bds = new Set(duplicateNamesArray);
+				updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any) => {
+					const data = { ...rating };
+					if (bds.has(data?.ratingScale) && !data?.isDisable) {
+						data.isError = true;
+						data.errorMessage = null;
+					}
+					return data;
+				});
+				const dupFirstErrorIndex = updatedRatingScaleDetailsData?.findIndex((rec: any) => rec?.isError);
+				updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any, index: number) => {
+					const data = { ...rating };
+					if (data?.isError && index === dupFirstErrorIndex) {
+						data.errorMessage = 'Duplicate label description';
+					}
+
+					return data;
+				});
+				isErrorAvailable = updatedRatingScaleDetailsData.find((rec: any) => rec.isError || rec.isPointError);
+			} else {
+				updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map((rating: any) => {
+					const data = { ...rating };
+					if (!data?.isDisable) {
+						data.isError = false;
+						data.errorMessage = null;
+					}
+					return data;
+				});
+			}
+		}
+		setCustomScaleDetails({ ...customScaleDetails, ratingScaleDetails: [...updatedRatingScaleDetailsData] });
+
+		return !Boolean(isErrorAvailable);
+	};
+	const validateCustomScaleForm = () => {
+		if (!customScaleDetails?.scaleName) {
+			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name mandatory' });
+			return false;
+		} else if (customScaleDetails?.scaleName && customScaleDetails?.scaleName.trim() === '') {
+			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name mandatory' });
+			return false;
+		} else if (
+			customScaleType?.type !== 'Edit' &&
+			manageScaleList &&
+			manageScaleList?.length &&
+			manageScaleList?.find(
+				(rec: any) =>
+					rec?.scaleName?.trim() === customScaleDetails?.scaleName?.trim() &&
+					rec?.performanceScaleId !== customScaleDetails?.performanceScaleId
+			)
+		) {
+			setCustomScaleFormError({ scaleName: true, errorMessage: 'Scale name already exists' });
+			return false;
+		} else {
+			return checkRatingScale();
+		}
+	};
+	const handleSaveCustomScaleForm = async (event: any) => {
+		try {
+			if (validateCustomScaleForm()) {
+				setLoader(true);
+				setCustomScaleFormError({ scaleName: false, errorMessage: '' });
+				const { scaleTypeId, scaleName, isScaleActive, ratingScaleDetails, performanceScaleId } =
+					customScaleDetails || {};
+				const performanceScaleDetailResponse: any[] = [];
+				ratingScaleDetails &&
+					ratingScaleDetails?.length &&
+					ratingScaleDetails.forEach((element: any) => {
+						if (!element?.isDisable && !element?.isError) {
+							performanceScaleDetailResponse.push({
+								performanceScaleDetailId: element?.performanceScaleDetailId || Enums.ZERO,
+								name: element?.ratingScale ? element?.ratingScale?.trim() : '',
+								weightage: element?.point ? parseInt(element?.point) : Enums.ZERO,
+								sequence: element?.scaleIndex || Enums.ONE,
+							});
+						}
+					});
+				const requestPayload = {
+					performanceScaleId: performanceScaleId || Enums.ZERO,
+					questionsTypeId: scaleTypeId || Enums.ONE,
+					name: scaleName ? scaleName.trim() : '',
+					status: isScaleActive ? Enums.ONE : Enums.ZERO,
+					performanceScaleDetailResponse,
+				};
+
+				let response: any = null; //await dispatch(addScaleDetails(requestPayload));
+				if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
+					response = await dispatch(addScaleDetails(requestPayload));
+				} else if (customScaleType?.type === 'Edit') {
+					response = await dispatch(updateScaleDetails(requestPayload));
+				}
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					if (scaleDetailsFromAssessmentForm && scaleDetailsFromAssessmentForm?.callingFrom === 'AssessmentForm') {
+						setOpenManageScaleDrawer(false);
+						setCustomScaleDetails(defaultCustomScaleCreateData);
+						setManageScaleTabSelected(Enums.ZERO);
+						setIsCustomScaleEdited(false);
+						setSortManageScaleListOrder('asc');
+						setSortingManageScaleListColumn('');
+						const requestParam = {
+							pageIndex: Enums.ONE,
+							pageSize: Enums.MAX_USER_SIZE,
+							sortingText: '',
+							order: 'asc',
+						};
+						getManageScaleListDetails(requestParam);
+					} else {
+						if (customScaleType?.type === 'Add' || customScaleType?.type === 'Clone') {
+							setManageScaleList(null);
+							setManageScaleListHighlightItemIndex(true);
+						}
+						setTimeout(() => {
+							// Reset Custom Scale form and close drawer
+							setCustomScaleDetails(defaultCustomScaleCreateData);
+							setManageScaleTabSelected(Enums.ZERO);
+							setIsCustomScaleEdited(false);
+
+							setSortManageScaleListOrder('asc');
+							setSortingManageScaleListColumn('');
+							const requestParam = {
+								pageIndex: Enums.ONE,
+								pageSize: Enums.MAX_USER_SIZE,
+								sortingText: '',
+								order: 'asc',
+							};
+							getManageScaleListDetails(requestParam);
+						}, 1000);
+					}
+				} else {
+					setLoader(false);
+					const { messageList } = response?.data || {};
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Some error occurred', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCustomScaleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			const { alertType, details } = modalCustomScaleProps;
+			if (alertType === 'unSaveCustomScale') {
+				setCustomScaleDetails(defaultCustomScaleCreateData);
+				setCustomScaleFormError({
+					scaleName: false,
+					errorMessage: '',
+				});
+				setManageScaleTabSelected(0);
+				details === 1 && setOpenManageScaleDrawer(false);
+			}
+			setIsCustomScaleEdited(false);
+			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
+		} else {
+			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
+		}
+	};
+	const convertScaleItem = (scaleItem: any, customScaleType: string) => {
+		try {
+			const ratingScaleDetails: any[] = [];
+			scaleItem?.manageScaleDetailResponses &&
+				scaleItem?.manageScaleDetailResponses?.length &&
+				scaleItem.manageScaleDetailResponses.forEach((rec: any, indexVal: number) => {
+					ratingScaleDetails.push({
+						performanceScaleDetailId:
+							customScaleType === 'Clone' ? Enums.ZERO : rec?.performanceScaleDetailId || Enums.ZERO,
+						ratingScale: rec?.name || '',
+						point: rec?.weightage || Enums.ZERO,
+						scaleIndex: rec?.sequence || indexVal,
+						isDisable: false,
+						isError: false,
+						errorMessage: '',
+						isPointError: false,
+						pointErrorMessage: '',
+					});
+				});
+			const lastRec = ratingScaleDetails[ratingScaleDetails.length - 1];
+			if (
+				ratingScaleDetails &&
+				ratingScaleDetails?.length &&
+				ratingScaleDetails?.length < customScaleDetails?.maxRatingScaleCount &&
+				!lastRec?.isDisable &&
+				customScaleType !== 'View'
+			) {
+				ratingScaleDetails.push({
+					performanceScaleDetailId: Enums.ZERO,
+					ratingScale: '',
+					point: 0,
+					scaleIndex: lastRec && lastRec?.scaleIndex ? lastRec.scaleIndex + 1 : Enums.ONE,
+					isDisable: true,
+					isError: false,
+					errorMessage: '',
+					isPointError: false,
+					pointErrorMessage: '',
+				});
+			}
+			const convertedObject = {
+				...customScaleDetails,
+				performanceScaleId: customScaleType === 'Clone' ? Enums.ZERO : scaleItem?.performanceScaleId || Enums.ZERO,
+				scaleName: customScaleType === 'Clone' ? `cloned ${scaleItem?.scaleName || ''}` : scaleItem?.scaleName || '',
+				scaleType: scaleItem?.questionType || customScaleDetails?.scaleType,
+				scaleTypeId: scaleItem?.questionTypeId || customScaleDetails?.scaleTypeId,
+				isScaleActive: scaleItem?.status === Enums.ONE ? true : false,
+				ratingScaleDetails,
+			};
+
+			return convertedObject;
+		} catch (error) {
+			console.error(error);
+			return customScaleDetails;
+		}
+	};
+	const handleScaleEditFromListClick = (e: any, scaleItem: any) => {
+		try {
+			const convertedObject = convertScaleItem(scaleItem, 'Edit');
+			setCustomScaleDetails({ ...convertedObject });
+			setCustomScaleType({ type: 'Edit', scaleDetails: scaleItem });
+			setManageScaleTabSelected(Enums.ONE);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleScaleCloneFromListClick = (e: any, scaleItem: any) => {
+		try {
+			const convertedObject = convertScaleItem(scaleItem, 'Clone');
+			setCustomScaleDetails({ ...convertedObject });
+			setCustomScaleType({ type: 'Clone', scaleDetails: scaleItem });
+			setManageScaleTabSelected(Enums.ONE);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleScaleViewFromListClick = (e: any, scaleItem: any) => {
+		try {
+			const convertedObject = convertScaleItem(scaleItem, 'View');
+			setCustomScaleDetails({ ...convertedObject });
+			setCustomScaleType({ type: 'View', scaleDetails: scaleItem });
+			setManageScaleTabSelected(Enums.ONE);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleScaleToggleUpdateFromListClick = async (e: any, scaleItem: any) => {
+		try {
+			setLoader(true);
+			const { checked } = e?.target || {};
+			const status = checked ? 1 : 0;
+			const queryParams = `performanceScaleId=${scaleItem?.performanceScaleId}&status=${status}`;
+			const response: any = await dispatch(updateManageScaleStatus({}, queryParams));
+			if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				const copyManageScaleList = manageScaleList && manageScaleList?.length ? [...manageScaleList] : [];
+				const updatedManageScaleList = copyManageScaleList?.map((rec: any) => {
+					if (rec?.performanceScaleId === scaleItem?.performanceScaleId) {
+						rec.status = status;
+					}
+					return rec;
+				});
+				setManageScaleList(updatedManageScaleList);
+				// const requestParam = {
+				// 	pageIndex: Enums.ONE,
+				// 	pageSize: Enums.MAX_USER_SIZE,
+				// 	sortingText: sortingManageScaleListColumn,
+				// 	order: sortManageScaleListOrder,
+				// };
+				// getManageScaleListDetails(requestParam);
+			} else {
+			}
+			setLoader(false);
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleScaleDeleteFromListClick = async (e: any, scaleItem: any) => {
+		try {
+			setOpenDeleteDialog({ open: true, details: { scaleItem } });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleDialogCancelClick = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			const { scaleItem } = openDeleteDialog?.details || {};
+			if (scaleItem) {
+				setOpenDeleteDialog({ open: false, details: null });
+				setLoader(true);
+				const queryParams = `performanceScaleId=${scaleItem?.performanceScaleId}`;
+				const response: any = await dispatch(deleteManageScale(queryParams));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const copyManageScaleList = manageScaleList && manageScaleList?.length ? [...manageScaleList] : [];
+					const updatedManageScaleList = copyManageScaleList?.filter(
+						(rec: any) => rec?.performanceScaleId !== scaleItem?.performanceScaleId
+					);
+					setManageScaleList(updatedManageScaleList);
+				} else {
+				}
+				setLoader(false);
+			}
+		} else {
+			setOpenDeleteDialog({ open: false, details: null });
+		}
+	};
+	// ==============================================================================
+	// ===============================================================================
+	const getRatingFormListDetails = async (requestPayload: any) => {
+		setLoader(true);
+		const response: any = await dispatch(ratingFormList(requestPayload));
+		if (response) {
+			!reviewFormList && setReviewFormList({ records: [] });
+			if (response && response.data && response.data.status === 200) {
+				const { entity } = response.data;
+				const { records } = entity;
+				const updatedData = { records: records };
+				setReviewFormList(updatedData);
+				setTotalAssessmentListUser(entity && entity.totalRecords);
+				setLoader(false);
+			} else {
+				const updatedData = { records: [] };
+				setTotalAssessmentListUser(0);
+				setReviewFormList(updatedData);
+				setLoader(false);
+			}
+		}
+		setLoader(false);
+	};
+	const handleAssessmentListChangePage = (event: any, newPage: number) => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		newPage = newPage + 1;
+		setAssessmentListPageIndex(newPage);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			finder: searchAssessmentListTextArray,
+			pageIndex: newPage,
+			sortingText: sortingAssessmentListColumn,
+			order: sortAssessmentListOrder,
+			pageSize: assessmentListPageSize,
+		});
+	};
+
+	const handleAssessmentListChangeRowsPerPage = async (event: any) => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		const pSize = event.target.value;
+		setAssessmentListPageSize(pSize);
+		setAssessmentListPageIndex(1);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			finder: searchAssessmentListTextArray,
+			pageIndex: 1,
+			sortingText: sortingAssessmentListColumn,
+			order: sortAssessmentListOrder,
+			pageSize: pSize,
+		});
+	};
+
+	const handleAssessmentListChange = (e: any) => {
+		setSearchAssessmentListValue(e.target.value);
+	};
+	const searchAssessmentListClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleAssessmentListSearch(e.target.value);
+			}
+			setSearchAssessmentListValue('');
+		}
+	};
+	const handleAssessmentListSearch = (value: any) => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		setAssessmentListPageIndex(1);
+		setSearchAssessmentListTextArray(value);
+		setLoader(true);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: value,
+			pageSize: assessmentListPageSize,
+		});
+	};
+	const clearAssessmentListSearch = () => {
+		const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
+		setAssessmentListPageIndex(1);
+		setSearchAssessmentListTextArray('');
+		setLoader(true);
+		getRatingFormListDetails({
+			publishType: publishType || 1,
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: '',
+			pageSize: assessmentListPageSize,
+		});
+	};
+	const resetTabDetailsAndChange = (event: any, newValue: Number) => {
+		setSearchTextArray('');
+		setPageIndex(1);
+		setPageSize(Enums.TEN);
+		setSortOrder('asc');
+
+		setSearchAssessmentListTextArray('');
+		setAssessmentListPageIndex(1);
+		setAssessmentListPageSize(Enums.TEN);
+		setSortAssessmentListOrder('asc');
+		// setTotalAssessmentListUser(0);
+		// setReviewFormList(null);
+
+		handleTabChange(event, newValue);
+	};
+	//////////
+	const handleDrawerAssessmentClose = (event: any, type: string) => {
+		setOpenAssessmentSettingForm({ open: false });
+	};
 	return checkSupportPermissionType(supportModulePerform) ? (
 		<>
 			{loader && (
@@ -945,21 +1749,38 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			{!settingDropdownSelected?.open ? (
+			{!settingDropdownSelected?.open && !settingAssessmentFormSelected?.open ? (
 				<Box className='perform-settings'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
-								<Typography variant='h2'>{t('performReviewLevel')}</Typography>
-								<Box className='setting-header-actions'>
-									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
+								<Tabs
+									className='okr-tab-button'
+									value={tabSelected}
+									onChange={resetTabDetailsAndChange}
+									aria-label='Admin Tabs'
+								>
 									{checkSupportPermissionType(supportModulePerform) ? (
+										<Tab
+											icon={<PerformanceIcon />}
+											label={`${t('performanceCyclesLevel')} (${tabsCount?.performanceCycleCount || 0})`}
+											value={0}
+											{...a11yProps(0)}
+										/>
+									) : (
+										<></>
+									)}
+									<Tab
+										icon={<AssessmentFormsIcon />}
+										label={`${t('assessmentForms')} (${tabsCount?.assessmentFormsCount || 0})`}
+										value={1}
+										{...a11yProps(1)}
+									/>
+								</Tabs>
+								{tabSelected === 1 ? (
+									<Box className='setting-header-actions'>
+										{/* {checkSupportPermissionType(supportModulePerform) ? (
 										<>
-											{/* <OKRButton
-												handleClick={handleClickPerformReview}
-												className='settings-grey-btn active'
-												text={t('performReviewLevel')}
-											/> */}
 											<OKRButton
 												handleClick={handleManageReviewForm}
 												className='btn-link'
@@ -969,56 +1790,77 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 										</>
 									) : (
 										<></>
-									)}
-								</Box>
+									)} */}
+										<OKRButton
+											className='btn-link'
+											text={t('manageScale')}
+											icon={<ScaleIcon />}
+											handleClick={handleManageScale}
+										/>
+									</Box>
+								) : (
+									<></>
+								)}
 							</Box>
-							<Box className='admin-tabpanel-head-right'>
-								<Box>
-									{totalUser ? (
-										<TablePagination
-											component='div'
-											className='user-list-pagination'
-											count={totalUser}
-											page={pageIndex > 1 ? pageIndex - 1 : 0}
-											onChangePage={handleChangePage}
-											onPageChange={handleChangePage}
-											rowsPerPage={pageSize}
-											onRowsPerPageChange={handleChangeRowsPerPage}
-											SelectProps={{
-												MenuProps: {
-													PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-												},
+							{tabSelected === 0 ? (
+								<Box className='admin-tabpanel-head-right'>
+									<Box>
+										{totalUser ? (
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={totalUser}
+												page={pageIndex > 1 ? pageIndex - 1 : 0}
+												//onChangePage={handleChangePage}
+												onPageChange={handleChangePage}
+												rowsPerPage={pageSize}
+												onRowsPerPageChange={handleChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
+									<Box className='user-search'>
+										<TextField
+											className='search-text-field'
+											id='user-src-field'
+											placeholder={t('searchPeople')}
+											fullWidth
+											value={searchValue}
+											onChange={(e) => handleChange(e)}
+											onKeyDown={(e) => searchClicked(e)}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														<SearchIcon />
+													</InputAdornment>
+												),
 											}}
 										/>
-									) : (
-										<></>
-									)}
-								</Box>
-								<Box className='user-search'>
-									<TextField
-										className='search-text-field'
-										id='user-src-field'
-										placeholder={t('searchPeople')}
-										fullWidth
-										value={searchValue}
-										onChange={(e) => handleChange(e)}
-										onKeyDown={(e) => searchClicked(e)}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													<SearchIcon />
-												</InputAdornment>
-											),
-										}}
-									/>
-									{searchTextArray && (
-										<Box className='user-search-chip'>
-											<List>
-												<ListItem>
-													{searchTextArray.length > 20 ? (
-														<Tooltip title={searchTextArray} arrow>
+										{searchTextArray && (
+											<Box className='user-search-chip'>
+												<List>
+													<ListItem>
+														{searchTextArray.length > 20 ? (
+															<Tooltip title={searchTextArray} arrow>
+																<Chip
+																	label={searchTextArray.substring(0, 20) + '...'}
+																	onDelete={clearSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															</Tooltip>
+														) : (
 															<Chip
-																label={searchTextArray.substring(0, 20) + '...'}
+																label={searchTextArray}
 																onDelete={clearSearch}
 																deleteIcon={
 																	<span>
@@ -1026,240 +1868,131 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 																	</span>
 																}
 															/>
-														</Tooltip>
-													) : (
-														<Chip
-															label={searchTextArray}
-															onDelete={clearSearch}
-															deleteIcon={
-																<span>
-																	<CrossIcon />
-																</span>
-															}
-														/>
-													)}
-												</ListItem>
-											</List>
-										</Box>
-									)}
+														)}
+													</ListItem>
+												</List>
+											</Box>
+										)}
+									</Box>
 								</Box>
-							</Box>
+							) : tabSelected === 1 ? (
+								<Box className='admin-tabpanel-head-right'>
+									<Box>
+										{totalAssessmentListUser ? (
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={totalAssessmentListUser}
+												page={assessmentListPageIndex > 1 ? assessmentListPageIndex - 1 : 0}
+												// onChangePage={handleAssessmentListChangePage}
+												onPageChange={handleAssessmentListChangePage}
+												rowsPerPage={assessmentListPageSize}
+												onRowsPerPageChange={handleAssessmentListChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
+									<Box className='user-search'>
+										<TextField
+											className='search-text-field'
+											id='user-src-field'
+											placeholder={t('searchPeople')}
+											fullWidth
+											value={searchAssessmentListValue}
+											onChange={(e) => handleAssessmentListChange(e)}
+											onKeyDown={(e) => searchAssessmentListClicked(e)}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														<SearchIcon />
+													</InputAdornment>
+												),
+											}}
+										/>
+										{searchAssessmentListTextArray && (
+											<Box className='user-search-chip'>
+												<List>
+													<ListItem>
+														{searchAssessmentListTextArray.length > 20 ? (
+															<Tooltip title={searchAssessmentListTextArray} arrow>
+																<Chip
+																	label={searchAssessmentListTextArray.substring(0, 20) + '...'}
+																	onDelete={clearAssessmentListSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															</Tooltip>
+														) : (
+															<Chip
+																label={searchAssessmentListTextArray}
+																onDelete={clearAssessmentListSearch}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														)}
+													</ListItem>
+												</List>
+											</Box>
+										)}
+									</Box>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
-						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
-							<Box className='okr-list-panel-head'>
-								<List component='ul'>
-									<ListItem className='perform-col1'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'name')}
-											variant='body2'
-											className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'performance-review-name'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('performanceReviewName')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col2'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'status')}
-											variant='body2'
-											className={sortingColumn === 'status' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'status'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col3'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'startDate')}
-											variant='body2'
-											className={sortingColumn === 'startDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'duration'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('durationLevel')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col4'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'assessesCount')}
-											variant='body2'
-											className={sortingColumn === 'assessesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'assesses'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('assessesLevel')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col5'>
-										<Typography variant='body2' className='sort-title' id={'published-on'}>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('publishedLevel')}</span>
-												{/* <BottomArrowIcon /> */}
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col6'>
-										<Typography variant='body2' className='sort-title' id={'created-on'}>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('createdLevel')}</span>
-												{/* <BottomArrowIcon /> */}
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col6'>
-										<Typography variant='body2' className='sort-title' id={'created-on'}>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{'Last Updated'}</span>
-												{/* <BottomArrowIcon /> */}
-											</span>
-										</Typography>
-									</ListItem>
-								</List>
-							</Box>
-						) : (
-							<></>
-						)}
-						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
-							<Box className='performance-listing-area'>
-								{performanceReviewList.records.map((record: any, index: number) => {
-									const creatureName = getFullName(record?.launchedByDetails);
-									const userFullName = getFullName(record?.updatedByDetails);
-									const userFullNameCreate = getFullName(record?.createdByDetails);
-
-									return (
-										<Box className='performance-listing-content' key={`performance_cycle_${index + 1}`}>
-											<List component='ul'>
-												<ListItem className='perform-col1'>
-													<Box className='perform-review-name'>
-														{record?.name && record?.name.length > 35 ? (
-															<Tooltip arrow title={record?.name || ''}>
-																<Typography>{record?.name.substring(0, 35)}...</Typography>
-															</Tooltip>
-														) : (
-															<Typography>{record?.name || ''}</Typography>
-														)}
-													</Box>
-													<Box className='perform-review-actions'>
-														<OKRButton
-															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Clone')}
-															icon={<CloneIcon />}
-															title={t('clone')}
-														/>
-														{record?.status === Enums.THREE ? (
-															<OKRButton
-																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'View')}
-																icon={<Visibility />}
-																title={'View'}
-															/>
-														) : (
-															<OKRButton
-																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Edit')}
-																icon={<EditIcon />}
-																title={t('editLabel')}
-															/>
-														)}
-														<OKRButton
-															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Delete')}
-															icon={<DeleteIcon />}
-															title={t('delete')}
-														/>
-													</Box>
-												</ListItem>
-												<ListItem className='perform-col2'>
-													{record?.status === Enums.TWO ? (
-														<Box className='performance-review-status'>
-															<Tooltip arrow title={'Active'} aria-label='Status'>
-																<span className='status'></span>
-															</Tooltip>
-															<Chip label={'Active'} />
-														</Box>
-													) : record?.status === Enums.THREE ? (
-														<Box className='performance-review-status'>
-															<Tooltip arrow title={t('completedLevel')} aria-label='Status'>
-																<span className='status published'></span>
-															</Tooltip>
-															<Chip label={t('completedLevel')} />
-														</Box>
-													) : (
-														<Box className='performance-review-status'>
-															<Tooltip arrow title={'Draft'} aria-label='Status'>
-																<span className='status no-status'></span>
-															</Tooltip>
-															<Chip className='draft-chip' label={t('draftLevel')} />
-														</Box>
-													)}
-												</ListItem>
-												<ListItem className='perform-col3'>
-													<Typography>{`${getMonthDateYear(record?.startDate)} - ${getMonthDateYear(
-														record?.endDate
-													)}`}</Typography>
-												</ListItem>
-												<ListItem className='perform-col4'>
-													<Typography>{record?.assessesCount || ''}</Typography>
-												</ListItem>
-												<ListItem className='perform-col5'>
-													{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
-														<Box className='published'>
-															<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
-															{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
-															{creatureName && creatureName.length > maxLen ? (
-																<Tooltip arrow title={creatureName} aria-label='Email'>
-																	<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
-																</Tooltip>
-															) : (
-																<Typography variant='body2'>{creatureName}</Typography>
-															)}
-														</Box>
-													) : (
-														<></>
-													)}
-												</ListItem>
-												<ListItem className='perform-col6'>
-													<Box className='created'>
-														<Typography variant='h4'>{getMonthDateYear(record?.createdOn)}</Typography>
-														{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
-														{userFullNameCreate && userFullNameCreate.length > maxLen ? (
-															<Tooltip arrow title={userFullNameCreate} aria-label='Email'>
-																<Typography variant='body2'>{userFullNameCreate.substring(0, maxLen)}...</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='body2'>{userFullNameCreate}</Typography>
-														)}
-													</Box>
-												</ListItem>
-												<ListItem className='perform-col6'>
-													<Box className='created'>
-														<Typography variant='h4'>{getMonthDateYear(record?.updatedOn)}</Typography>
-														{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
-														{userFullName && userFullName.length > maxLen ? (
-															<Tooltip arrow title={userFullName} aria-label='Email'>
-																<Typography variant='body2'>{userFullName.substring(0, maxLen)}...</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='body2'>{userFullName}</Typography>
-														)}
-													</Box>
-												</ListItem>
-											</List>
-										</Box>
-									);
-								})}
-							</Box>
-						) : performanceReviewList ? (
-							<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
-						) : (
-							<></>
-						)}
-						{/* <RecognizeSetting /> */}
+						<SettingsTabPanel value={tabSelected} index={0}>
+							<PerformanceCyclesList
+								performanceReviewList={performanceReviewList}
+								handlePerformanceReviewRecordAction={handlePerformanceReviewRecordAction}
+								sortUserList={sortUserList}
+								sortingColumn={sortingColumn}
+								sortOrder={sortOrder}
+								maxLen={maxLen}
+							/>
+						</SettingsTabPanel>
+						<SettingsTabPanel value={tabSelected} index={1}>
+							<AssessmentFormsList
+								setLoader={setLoader}
+								setAssessmentTabSelected={setAssessmentTabSelected}
+								handleSelectedManageRatingItem={handleSelectedManageRatingItem}
+								setAssessmentPreview={setAssessmentPreview}
+								totalAssessmentListUser={totalAssessmentListUser}
+								setTotalAssessmentListUser={setTotalAssessmentListUser}
+								assessmentListPageIndex={assessmentListPageIndex}
+								setAssessmentListPageIndex={setAssessmentListPageIndex}
+								assessmentListPageSize={assessmentListPageSize}
+								setAssessmentListPageSize={setAssessmentListPageSize}
+								publishType={openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1}
+								reviewFormList={reviewFormList}
+								setReviewFormList={setReviewFormList}
+								searchAssessmentListTextArray={searchAssessmentListTextArray}
+								setSearchAssessmentListTextArray={setSearchAssessmentListTextArray}
+								sortAssessmentListOrder={sortAssessmentListOrder}
+								setSortAssessmentListOrder={setSortAssessmentListOrder}
+								sortingAssessmentListColumn={sortingAssessmentListColumn}
+								setSortingAssessmentListColumn={setSortingAssessmentListColumn}
+								getRatingFormListDetails={getRatingFormListDetails}
+								handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
+								setAssessmentFormType={setAssessmentFormType}
+								setHighlightRecordId={setHighlightRecordId}
+								highlightRecordId={highlightRecordId}
+							/>
+						</SettingsTabPanel>
 					</Box>
 				</Box>
-			) : (
+			) : settingDropdownSelected?.open ? (
 				<AddPerformanceReview
 					{...props}
 					loader={loader}
@@ -1284,7 +2017,30 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					refObject={refObject}
 					openUserDrawer={openUserDrawer}
 					setOpenUserDrawer={setOpenUserDrawer}
+					openAssessmentSettingForm={openAssessmentSettingForm}
+					setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+					assessmentFormSetting={assessmentFormSetting}
+					setAssessmentFormSetting={setAssessmentFormSetting}
 				/>
+			) : settingAssessmentFormSelected?.open ? (
+				<AddAssessmentForm
+					{...props}
+					loader={loader}
+					setLoader={setLoader}
+					type={assessmentFormType?.type || 'Add'}
+					editableFormDetails={assessmentFormType?.details || null}
+					isAssessmentFormEdited={isAssessmentFormEdited}
+					setIsAssessmentFormEdited={setIsAssessmentFormEdited}
+					refObjectAssessmentForm={refObjectAssessmentForm}
+					handleBacAssessmentFormButtonClick={handleBacAssessmentFormButtonClick}
+					questionTypeMasterData={questionTypeMasterData}
+					getManageScaleListDetails={getManageScaleListDetails}
+					manageScaleList={manageScaleList}
+					handleManageScale={handleManageScale}
+					setHighlightRecordId={setHighlightRecordId}
+				/>
+			) : (
+				<></>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
 				<MainDrawer
@@ -1358,7 +2114,58 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
 				/>
 			)}
-
+			{openManageScaleDrawer && (
+				<ManageScale
+					{...props}
+					loader={loader}
+					customScaleType={customScaleType?.type || 'Add'}
+					scaleDetails={customScaleType?.scaleDetails || null}
+					questionTypeMasterData={questionTypeMasterData}
+					setOpenManageScaleDrawer={setOpenManageScaleDrawer}
+					openManageScaleDrawer={openManageScaleDrawer}
+					setManageScaleTabSelected={setManageScaleTabSelected}
+					manageScaleTabSelected={manageScaleTabSelected}
+					customScaleDetails={customScaleDetails}
+					setCustomScaleDetails={setCustomScaleDetails}
+					handleScaleNameChange={handleScaleNameChange}
+					handleScaleActiveToggleClick={handleScaleActiveToggleClick}
+					customScaleFormError={customScaleFormError}
+					setCustomScaleFormError={setCustomScaleFormError}
+					handleScaleTypeChange={handleScaleTypeChange}
+					updateRatingScale={updateRatingScale}
+					handleConfirmDeleteRatingScaleClick={handleConfirmDeleteRatingScaleClick}
+					resetCustomScaleTabData={resetCustomScaleTabData}
+					isCustomScaleEdited={isCustomScaleEdited}
+					setIsCustomScaleEdited={setIsCustomScaleEdited}
+					handleSaveCustomScaleForm={handleSaveCustomScaleForm}
+					manageScaleList={manageScaleList}
+					setManageScaleList={setManageScaleList}
+					sortManageScaleListOrder={sortManageScaleListOrder}
+					sortingManageScaleListColumn={sortingManageScaleListColumn}
+					sortManageScaleList={sortManageScaleList}
+					handleScaleToggleUpdateFromListClick={handleScaleToggleUpdateFromListClick}
+					handleScaleDeleteFromListClick={handleScaleDeleteFromListClick}
+					handleScaleEditFromListClick={handleScaleEditFromListClick}
+					handleScaleCloneFromListClick={handleScaleCloneFromListClick}
+					handleScaleViewFromListClick={handleScaleViewFromListClick}
+					manageScaleListHighlightItemIndex={manageScaleListHighlightItemIndex}
+					setManageScaleListHighlightItemIndex={setManageScaleListHighlightItemIndex}
+					handleUpdateDragDropSequence={handleUpdateDragDropSequence}
+					scaleDetailsFromAssessmentForm={scaleDetailsFromAssessmentForm}
+					setScaleDetailsFromAssessmentForm={setScaleDetailsFromAssessmentForm}
+				/>
+			)}
+			{openAssessmentSettingForm && openAssessmentSettingForm?.open && (
+				<AssessmentFormsSettingMainDrawer
+					{...props}
+					assessmentSettingTabSelected={assessmentSettingTabSelected}
+					setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+					openAssessmentSettingForm={openAssessmentSettingForm}
+					setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
+					assessmentFormSetting={assessmentFormSetting}
+					setAssessmentFormSetting={setAssessmentFormSetting}
+				/>
+			)}
 			{assessmentPreview && assessmentPreview?.open ? (
 				<AssessmentPreviewDialog
 					assessmentPreview={assessmentPreview}
@@ -1368,7 +2175,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-
 			{/* {modalProps && modalProps.open && (
 				<AlertDialog
 					module='PerformanceReviewList'
@@ -1379,7 +2185,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				/>
 			)} */}
 			{/* Delete user dialog */}
-
 			{modalProps && modalProps.open && (
 				<DialogComponent
 					module='confirmation'
@@ -1398,6 +2203,24 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					message={modalPerformanceProps?.message || ''}
 					handleCloseModal={handlePerformanceCloseModal}
 					modalOpen={modalPerformanceProps.open}
+				/>
+			)}
+			{modalCustomScaleProps && modalCustomScaleProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalCustomScaleProps?.message || ''}
+					handleCloseModal={handleCustomScaleCloseModal}
+					modalOpen={modalCustomScaleProps.open}
+				/>
+			)}
+
+			{openDeleteDialog && openDeleteDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('deleteRatingScale')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
 		</>
