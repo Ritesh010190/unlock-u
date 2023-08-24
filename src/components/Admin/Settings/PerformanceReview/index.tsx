@@ -245,6 +245,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		if (!settingDropdownSelected?.open) {
 			setSelectedTemplateDetails([]);
 			setSelectedCoreValueTemplateDetails([]);
+			setAssessmentFormSetting({});
 		} else if (
 			settingDropdownSelected?.open &&
 			(performanceReviewFormType === 'Edit' || performanceReviewFormType === 'Clone')

@@ -40,6 +40,7 @@ import { CancelIcon } from '../../../../../config/svg/Action';
 import { AssessmentFormRoleSettings } from './AssessmentFormRoleSettings';
 import { AssessmentSettingVisibility } from './AssessmentSettingVisibility';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -535,6 +536,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			isVisibleIfFinalCompleted: cycleDetails?.isVisibleIfFinalCompleted || false,
 			isVisibleOnlyFinalIfFinalCompleted: cycleDetails?.isVisibleOnlyFinalIfFinalCompleted || false,
 			isVisibleThreeSixtyCompleted: cycleDetails?.isVisibleThreeSixtyCompleted || false,
+			scoreCalculatedUponText: cycleDetails?.scoreCalculatedUpon,
 		});
 		setExcludedUseList({
 			selectedUser: cycleDetails?.excludedUsersList || [],
@@ -751,8 +753,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		// else {
 		// 	returnFlag = true;
 		// }
-		let validData = validateRoleForm();
-		if (!validData.valid) {
+		let validData: any = validateRoleForm();
+		if (statusType === 2 && !validData.valid) {
 			setAssessmentError({
 				error: t('cycleDurationErrorMsg'),
 				helperText: t('cycleDurationErrorMsg'),
@@ -764,7 +766,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 			returnFlag = false;
 		}
-		let validVisibilityData = validateVisibility();
+		let validVisibilityData: any = validateVisibility();
 		if (!validVisibilityData) {
 			setVisibilityError({
 				error: t('cycleDurationErrorMsg'),
@@ -951,6 +953,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							(!performanceFormData.isThreeSixtyEnabled && roleKeyVal === 3)
 						) {
 						} else {
+							element.performanceRoleLinkedFormSectionRequest = element.ratingFormSectionResponse;
 							performanceAssessmentFinalData.push(element);
 						}
 					});
@@ -1020,6 +1023,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (value === '' || regexp.test(value)) {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({ ...performanceFormData, [name]: value, scoreCalculatedUponRadio: '' });
+			} else {
+				setPerformanceFormData({ ...performanceFormData, [name]: '', scoreCalculatedUponRadio: '' });
 			}
 		} else if (
 			name === 'isVisibleIfEachCompleted' ||
@@ -1301,7 +1306,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									<Box className='other-score'>
 										<TextField
 											id='other'
-											value={performanceFormData.scoreCalculatedUponText}
+											value={performanceFormData?.scoreCalculatedUponText}
 											fullWidth
 											placeholder={t('other')}
 											//error={''}
@@ -1315,6 +1320,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											}
 											name={'scoreCalculatedUponText'}
 											onChange={handlePerformanceReviewValueChange}
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{
+												maxLength: Enums.FIVE,
+												inputType: 'numberFieldProgress',
+												inputComponent: NumberFormatComponent,
+											}}
 										/>
 									</Box>
 								</FormControl>
