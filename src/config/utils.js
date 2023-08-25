@@ -799,7 +799,6 @@ export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMas
 		</>
 	);
 };
-
 export const getPercentageUpperValue = (actualContribution) => {
 	return actualContribution > 999 ? '999+' : actualContribution;
 };
@@ -1515,6 +1514,7 @@ export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
 		isOverDue: task?.isOverDue || false,
 		overDueText: task?.overDueText || '',
 		isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
+		link: task?.link || [],
 	};
 
 	return defaultFormDetails;

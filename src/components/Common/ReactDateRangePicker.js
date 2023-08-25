@@ -583,7 +583,9 @@ export default function ReactDateRangePicker(props) {
 					setOpen={setOpenCalender}
 					anchorEl={calenderAnchorEl}
 					setAnchorEl={setCalenderAnchorEl}
-					popperClassName={`calender-control-popover ${type === 'GlobalTask' ? 'calender-global-popover' : ''}`}
+					popperClassName={`calender-control-popover ${type === 'GlobalTask' ? 'calender-global-popover' : ''}  ${
+						type === 'FutureCheckIns' ? 'calender-checkins-popover' : ''
+					}`}
 					popperInnerClass={'calender-control-inner'}
 					handlePopperClose={(event, reason) => {
 						// if (reason !== 'backdropClick') {

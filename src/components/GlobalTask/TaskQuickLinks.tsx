@@ -23,6 +23,7 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getMonthDateYearTime } from '../../config/utils';
 import { globalTaskSourceLabels } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
+import { TaskLinkPopper } from './TaskLinkPopper';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -50,6 +51,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		setDueDateErrorMessage,
 		dueDateErrorId = '',
 		isDateError = false,
+		handleTaskLinkChange,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
@@ -186,6 +188,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
+			
+				<Box className='links-col text-linking' id='text-linking'>
+					<TaskLinkPopper {...props} handleTaskLinkChange={handleTaskLinkChange} formDetails={formDetails} setFormDetails={setFormDetails}/>
+				</Box>
+			
 			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
