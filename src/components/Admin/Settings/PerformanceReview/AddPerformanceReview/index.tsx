@@ -1494,6 +1494,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setToggleCoreClick={setToggleCoreClick}
 								setAssessmentError={setAssessmentError}
 								assessmentError={assessmentError}
+								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
+
 							/>
 						</Box>
 						<Box className='add-perform-action'>
