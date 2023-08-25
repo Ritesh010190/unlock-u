@@ -77,7 +77,14 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setIsLaunchFormEdited(false);
 		}
 	};
-	
+	const handleTaskOnEnterEdit = (e: any) => {
+		if (e.keyCode === 13) {
+			handleSaveCreateTaskClick(e);
+		} else if (e.keyCode === 27) {
+			handleCancelCreateTaskClick(e);
+		}
+	};
+
 	const handleTaskLinkChange = (links: any[]) => {
 		try {
 			let formTaskLink: any[] = [];
@@ -126,10 +133,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
 				taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
-				link:formTaskLink
+				link: formTaskLink,
 			};
 
-			
 			if (callingFrom === 'CheckInTask') {
 				requestPayload.startDate = props?.startDate || null;
 			}
@@ -153,7 +159,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								emailId: formDetails?.userDetails?.emailId || '',
 						  }
 						: null,
-					link:formDetails?.link,
+					link: formDetails?.link,
 				};
 
 				handleSaveCallBack && handleSaveCallBack(requestPayload);
@@ -323,8 +329,13 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					name={'taskName'}
 					value={formDetails?.taskName || ''}
 					onChange={handleTaskNameChange}
+					onKeyDown={handleTaskOnEnterEdit}
+					onFocus={(e) => {
+						e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
+						e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
+					}}
 					fullWidth
-					multiline
+					multiline={false}
 					maxRows={3}
 					inputProps={{ maxLength: 150 }}
 					placeholder={'Add task'}

@@ -1849,12 +1849,12 @@ body {
 		button {
 			&.Mui-disabled {
 				opacity: 1 !important;
-				color: $color-secondary1 !important;
+				color: rgba($color-primary2, 0.5) !important;
 				cursor: default;
 				svg {
 					opacity: 1 !important;
 					path {
-						fill: $color-secondary1 !important;
+						fill: rgba($color-primary2, 0.5) !important;
 					}
 				}
 				.alert-due-on {
@@ -1873,6 +1873,13 @@ body {
 					}
 				}
 			}
+			&.error-btn {
+				svg {
+					path {
+						fill: $color-text-info;
+					}
+				}
+			}
 		}
 		.due-timeline-area {
 			@include flex;
@@ -1887,11 +1894,11 @@ body {
 		}
 		&.created-on-links {
 			.created-btn {
-				color: $color-secondary1;
+				color: rgba($color-primary2, 0.5);
 				cursor: default;
 				svg {
 					path {
-						fill: $color-secondary1;
+						fill: rgba($color-primary2, 0.5);
 					}
 				}
 			}
@@ -1968,6 +1975,8 @@ body {
 		font-weight: $font-weight-bold;
 		@include border-radius(20px);
 		svg {
+			width: 10px;
+			height: 10px;
 			margin-right: 5px;
 			path {
 				fill: $color-secondary1;

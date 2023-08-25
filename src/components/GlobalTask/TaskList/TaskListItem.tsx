@@ -143,9 +143,7 @@ export const TaskListItem: FC<any> = (props) => {
 								handleAddTaskDueDateChange={(value: any, range: any) =>
 									handleAddTaskDueDateChangeOnEdit(value, range, task)
 								}
-								handleTaskLinkChange={(links: any[]) =>
-									handleTaskLinkChange(links, task)
-								}
+								handleTaskLinkChange={(links: any[]) => handleTaskLinkChange(links, task)}
 								curCycleData={curCycleData}
 								startDateValue={startDateValue}
 								maxDateValue={maxDateValue}
