@@ -985,7 +985,8 @@
 	.textarea-expand {
 		min-width: 310px;
 		width: 310px;
-		height: 95px;
+		height: auto;
+		max-height: 95px;
 		padding-right: 15px;
 		resize: none;
 		@include custom-scrollbar-small-width;
