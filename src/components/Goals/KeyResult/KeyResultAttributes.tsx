@@ -383,7 +383,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setOpenMenu(anchorEl ? false : true);
 			const currencyList = Boolean(data) && data.metricDataMaster;
 			const selectedCurrencyDetails = currencyList && currencyList.length > 0 ? currencyList[0] : null;
-
 			onlyOwner = fetchOnlyOwner(contributorDetails, data.metricId, data, selectedCurrencyDetails);
 			//setSelectedCurrency(selectedCurrencyDetails);
 			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
@@ -786,11 +785,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const updateOwnerData = (key: string, value: any) => {
-		if (
-			contributorDetails.length > 0 &&
-			contributorDetails[0].isKrOwner === true &&
-			contributorDetails[0].checkEdited
-		) {
+		if (contributorDetails.length > 0 && contributorDetails[0].isKrOwner === true) {
 			let ownerContrib = Object.assign({}, contributorDetails[0]);
 			ownerContrib[key] = value;
 			switch (key) {

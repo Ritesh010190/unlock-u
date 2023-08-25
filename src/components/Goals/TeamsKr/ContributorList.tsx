@@ -501,7 +501,7 @@ export const ContributorList: React.FC<any> = (props) => {
 											{/* <Typography variant='h5' className='under-assigned'>
 												{t('underAssigned')}
 											</Typography> */}
-											{!isGroupTarget && keyAttribute?.keyValueDeviation > 0 && (
+											{!isGroupTarget && !keyAttribute?.isMetricChanged && keyAttribute?.keyValueDeviation > 0 && (
 												<Typography variant='h5' className='over-assigned'>
 													{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
 												</Typography>

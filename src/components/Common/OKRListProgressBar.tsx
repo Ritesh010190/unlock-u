@@ -143,7 +143,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 					setProgressValuePercentage(curContributor[0].realScore);
 				}
 			}
-			setProgressValue(loginUserAvatar.contributorsContribution);
+			setProgressValue(loginUserAvatar.realScore);
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
 			setPopperError(false);
@@ -445,9 +445,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				<Slider
 																					aria-label={t('MyGoalProgressSlider')}
 																					//style={{ color }}
-																					value={
-																						!currentUser ? progressValue : loginUserAvatar.contributorsContribution
-																					}
+																					value={!currentUser ? progressValue : loginUserAvatar.realScore}
 																					disabled={kr?.ownTargetValue === 0}
 																					min={0}
 																					max={100}
@@ -534,12 +532,13 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			<Box className='popup-progress-value-bottom'>
 																				{isEditable && (
 																					<Typography variant='h6'>
-																						{getTargetValueFormated(
-																							loginUserAvatar?.myScore,
-																							kr?.metricId,
-																							kr?.currencyId,
-																							props.okrMasterData
-																						)}
+																						{kr?.metricId !== Enums.ONE &&
+																							getTargetValueFormated(
+																								loginUserAvatar?.myScore,
+																								kr?.metricId,
+																								kr?.currencyId,
+																								props.okrMasterData
+																							)}
 																					</Typography>
 																				)}
 																			</Box>
@@ -577,7 +576,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			? 'progress-parent-row'
 																			: 'contributor-list-info'
 																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
-																		!item?.ownTargetValue && !item?.ownStartValue ? 'progress-not-set' : ''
+																		!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue
+																			? 'progress-not-set'
+																			: ''
 																	}`}
 																>
 																	{' '}
@@ -706,7 +707,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																								value={
 																									item.employeeId === userDetail.employeeId && editAllowed()
 																										? progressValue
-																										: item.contributorsContribution
+																										: item.realScore
 																								}
 																								min={0}
 																								max={100}
@@ -720,7 +721,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							/>
 																						</Box>
 																					</Box>
-																					{!(!item?.ownTargetValue && !item?.ownStartValue) ? (
+																					{!(!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue) ? (
 																						<Typography variant='h6'>
 																							{!isEditable
 																								? 0
@@ -799,7 +800,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						</Box>
 																					) : (
 																						<Box className='popup-progress-value-bottom'>
-																							{isEditable && (
+																							{isEditable && kr?.metricId !== Enums.ONE && (
 																								<Typography variant='h6'>
 																									{getTargetValueFormated(
 																										item?.myScore,
@@ -811,9 +812,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							)}
 																						</Box>
 																					)}
-																					{isEditable && !(!item?.ownTargetValue && !item?.ownStartValue) && (
-																						<Box className='progress-link-icon'></Box>
-																					)}
+																					{isEditable &&
+																						!(!item?.ownTargetValue && !item?.ownStartValue) &&
+																						kr?.metricId !== Enums.ONE && <Box className='progress-link-icon'></Box>}
 																				</Box>
 																			</Box>
 																			<Box className='progress-kebab-icon'>
