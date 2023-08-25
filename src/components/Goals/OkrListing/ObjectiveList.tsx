@@ -1394,21 +1394,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												handleCfrOpen={handleCfrOpen}
 											/>
 										)}
-										{props.readOnlyView === true ? (
-											<></>
-										) : (
-											<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
-												<Conversation
-													selectTab={'conversation'}
-													handleCfrOpen={handleCfrOpen}
-													modalCfrData={modalCfrData}
-													type={1}
-													okr={okr}
-													currentUser={currentUser}
-													{...props}
-												/>
-											</Box>
-										)}
+
+										<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+											<Conversation
+												selectTab={'conversation'}
+												handleCfrOpen={handleCfrOpen}
+												modalCfrData={modalCfrData}
+												type={1}
+												okr={okr}
+												currentUser={currentUser}
+												{...props}
+											/>
+										</Box>
+
 										<Box className='okr-field-actions' onClick={handleUserClickOnCard}>
 											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 												<></>
@@ -1444,9 +1442,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														contributorDetails={
 															okr.contributors && okr.contributors.length
-																? okr.contributors.filter(
-																		(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
-																  )
+																? okr.contributors.filter((items: any) => !items.isSource)
 																: // .slice(1, okr.contributors.length)
 																  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 																  []
@@ -1702,7 +1698,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{userDetail?.isSystemUser ? (
 															<></>
 														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-														  (currentUser || kr.isCollaborator) &&
+														  (currentUser || props.isTeamView || kr.isCollaborator) &&
 														  !kr.isContributor &&
 														  !isLocked ? (
 															<Box className='okr-field-actions'>
@@ -1752,7 +1748,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	showTooltip={isValidOkrKr(kr, 'kr')}
 																/>
 															)}
-														{currentUser && !isPastCycle && !props.isTeamView && (
+														{(currentUser || props.isTeamView) && !isPastCycle && (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
@@ -1793,20 +1789,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
-														{props.readOnlyView === true ? (
-															<></>
-														) : (
-															<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
-																<Conversation
-																	selectTab={'conversation'}
-																	handleCfrOpen={handleCfrOpen}
-																	modalCfrData={modalCfrData}
-																	kr={kr}
-																	type={2}
-																	{...props}
-																/>
-															</Box>
-														)}
+
+														<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+															<Conversation
+																selectTab={'conversation'}
+																handleCfrOpen={handleCfrOpen}
+																modalCfrData={modalCfrData}
+																kr={kr}
+																type={2}
+																{...props}
+															/>
+														</Box>
+
 														<Box className='okr-field-actions'>
 															<OkrPopperMenu
 																okr={okr}
@@ -1860,7 +1854,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-															isScoreLocked ||
 															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 														)
 													}
@@ -1922,7 +1915,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													});
 												}}
 												icon={<AddIconSvg />}
-												text={'Add Key Result'}
+												text={t('addKeyResult')}
 												id={`add-key-btn-${okr.goalObjectiveId}`}
 											/>
 										</Fragment>

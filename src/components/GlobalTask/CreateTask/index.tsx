@@ -59,7 +59,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			} else {
 				setTimeout(() => {
 					resetHighlightTask(updatedTaskList);
-				}, 10000);
+				}, 5000);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -326,7 +326,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					fullWidth
 					multiline
 					maxRows={3}
-					inputProps={{ maxLength: 150 }}
+					//inputProps={{ maxLength: 150 }}
 					placeholder={'Add task'}
 					InputProps={{
 						startAdornment: (
@@ -376,6 +376,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								className='save-btn'
 								id={'save-btn'}
 								icon={<TickIcon />}
+								disabled={loader}
 								handleClick={handleSaveCreateTaskClick}
 							/>
 						</Box>
