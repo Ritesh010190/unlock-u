@@ -56,6 +56,8 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 		setAssessmentFormSetting,
 		setAssessmentError,
 		assessmentError,
+		setIsPerformanceFormEdited
+
 	} = props;
 	const { t } = useTranslation();
 	const { setOpenAssessmentSettingForm } = props;
@@ -109,6 +111,8 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 		return performanceFormData.isThreeSixtyEnabled;
 	};
 	const HandleCoreToggleChange = (e: any) => {
+		setIsPerformanceFormEdited(true)
+
 		setAssessmentFormSetting({});
 		setToggleCoreClick(e.target.checked);
 	};

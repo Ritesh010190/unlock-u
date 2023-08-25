@@ -19,6 +19,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 		loader,
 		assessmentFormSetting,
 		setAssessmentFormSetting,
+		setIsPerformanceFormEdited
 	} = props;
 	const { t } = useTranslation();
 	const [formObjectData, setFormObjectData] = useState<any>({
@@ -47,9 +48,11 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 
 	const handleDrawerAssessmentClose = (event: any, type: string) => {
 		if (type === 'save') {
-			let weightage = 0;
+			setIsPerformanceFormEdited(true)
+						let weightage = 0;
 		formObjectData.ratingFormSectionResponse.forEach((element: any) => {
 			weightage = weightage + element.weightagePercentage;
+
 		});
 		if(weightage !== 100){
 			setErrorMsg(true);

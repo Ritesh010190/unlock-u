@@ -2149,6 +2149,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					setOpenAssessmentSettingForm={setOpenAssessmentSettingForm}
 					assessmentFormSetting={assessmentFormSetting}
 					setAssessmentFormSetting={setAssessmentFormSetting}
+					setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 				/>
 			)}
 			{assessmentPreview && assessmentPreview?.open ? (
