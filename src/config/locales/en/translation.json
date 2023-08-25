@@ -1625,5 +1625,9 @@
 	"requestedOn":"Requested on",
 	"oneOnOneWithHtml":"<span>1-on-1</span> with",
 	"expendLabel": "Expand",
-	"collapseLabel": "Collapse"
+	"collapseLabel": "Collapse",
+	"addLink":"Add link",
+	"addCheckIn" : "Add to Check-in",
+	"removeCheckIn":"Remove from Check-in",
+	"checkInValidation":"Due date required <br/> before check-in."
 }

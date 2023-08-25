@@ -3,7 +3,7 @@ import { Box, ClickAwayListener, Link, Paper, Popper, TextField, Tooltip, Typogr
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
-import { DeleteIcon, EditIcon, LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
+import { AddLinkIcon, DeleteIcon, EditIcon, LinkIcon, LinkKrIcon } from '../../config/svg/CommonSvg';
 import { urlPatternValidation } from '../../config/utils';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 
@@ -96,8 +96,8 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		<>
 			<OKRButton
 				className='blue-btn link-icon-btn'
-				icon={<LinkIcon />}
-				title={t('Add link')}
+				icon={<AddLinkIcon />}
+				title={t('addLink')}
 				handleClick={(e: any) => {
 					handleClick(e);
 					handlePopperScroll(e, 'taskLinkTextPopup');

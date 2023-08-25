@@ -153,7 +153,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 							}}
 							id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
 						>
-							<LinkIcon />
+							<LinkKrIcon />
 							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription || ''}</Typography>
 						</Box>
 					</Tooltip>

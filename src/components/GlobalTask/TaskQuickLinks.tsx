@@ -3,6 +3,7 @@ import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import {
+	CheckinLinkIcon,
 	CompletedDateIcon,
 	CreatedDateIcon,
 	DueDateIcon,
@@ -188,11 +189,32 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
-			
-				<Box className='links-col text-linking' id='text-linking'>
-					<TaskLinkPopper {...props} handleTaskLinkChange={handleTaskLinkChange} formDetails={formDetails} setFormDetails={setFormDetails}/>
+			<Box className='links-col checkin-tag-link '>
+				<Box className={`selected-item selected-chip `}>
+					<Tooltip
+						arrow
+						classes={{ popper: 'tooltip-layout12' }}
+						title={<Box className='tooltip-text'>{t('addCheckIn')}</Box>}
+					>
+						<Box className='chip-tag '>
+							<CheckinLinkIcon />
+							<Typography variant='h6'>{t('checkInsLabel')}</Typography>
+						</Box>
+					</Tooltip>
+					<OKRButton className='cancel-btn' icon={<CancelIcon />} title={t('removeCheckIn')} />
 				</Box>
-			
+
+				<OKRButton className='blue-btn link-icon-btn' icon={<CheckinLinkIcon />} title={t('addCheckIn')} />
+			</Box>
+			<Box className='links-col text-linking' id='text-linking'>
+				<TaskLinkPopper
+					{...props}
+					handleTaskLinkChange={handleTaskLinkChange}
+					formDetails={formDetails}
+					setFormDetails={setFormDetails}
+				/>
+			</Box>
+
 			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
