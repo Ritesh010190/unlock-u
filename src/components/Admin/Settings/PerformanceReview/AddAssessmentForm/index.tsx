@@ -176,7 +176,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const renderDetails = (details: any) => {
 		try {
 			const object = { ...defaultAssessmentFormObject };
-			object.formName = type === 'Clone' ? `Clone ${details?.name || ''}` : details?.name || '';
+			object.formName = details?.name || '';
 			object.isPublish = type === 'Clone' ? false : details?.isPublish;
 			object.ratingFormId = type === 'Edit' ? details?.ratingFormId : 0;
 			object.ratingFormSectionRequest =
@@ -1182,7 +1182,8 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const moveScrollToBox = (elementId: string) => {
 		const element = document.getElementById(elementId);
 		if (element) {
-			element?.scrollIntoView({ behavior: 'smooth' });
+			console.log(element);
+			element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		}
 	};
 
