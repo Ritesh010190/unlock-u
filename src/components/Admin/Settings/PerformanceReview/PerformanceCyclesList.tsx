@@ -149,7 +149,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 												{/* <Tooltip arrow title={'Active'} aria-label='Status'>
 													<span className='status'></span>
 												</Tooltip> */}
-												<Chip label={'Active'} />
+												<Chip label={'Ongoing'} />
 											</Box>
 										) : record?.status === Enums.THREE ? (
 											<Box className='performance-review-status'>
@@ -158,7 +158,14 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 												</Tooltip> */}
 												<Chip label={t('completedLevel')} />
 											</Box>
-										) : (
+										) : record?.status === Enums.FOUR ? (
+											<Box className='performance-review-status'>
+												{/* <Tooltip arrow title={t('completedLevel')} aria-label='Status'>
+													<span className='status published'></span>
+												</Tooltip> */}
+												<Chip label={'Submitted'} />
+											</Box>
+										) :(
 											<Box className='performance-review-status'>
 												{/* <Tooltip arrow title={'Draft'} aria-label='Status'>
 													<span className='status no-status'></span>
