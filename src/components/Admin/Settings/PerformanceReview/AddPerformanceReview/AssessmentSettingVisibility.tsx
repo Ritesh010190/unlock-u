@@ -22,6 +22,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 
 	const handleDropdownChange = (name: string, id: any, type: number) => {
+		setIsPerformanceFormEdited(true)
 		let currentIndex = -1;
 		let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
 			if (item.assessmentType === type) {
