@@ -1029,7 +1029,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (value === '' || regexp.test(value)) {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({ ...performanceFormData, [name]: value });
-				console.log('esadffffdssfd');
 				setFinalRatingTotalError(staticErrorObj);
 			}
 		} else if (name === 'scoreCalculatedUponText') {
