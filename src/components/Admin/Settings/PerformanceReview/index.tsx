@@ -249,7 +249,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setAssessmentFormSetting({});
 		} else if (
 			settingDropdownSelected?.open &&
-			(performanceReviewFormType === 'Edit' || performanceReviewFormType === 'Clone')
+			(performanceReviewFormType === 'Edit' ||
+				performanceReviewFormType === 'Clone' ||
+				performanceReviewFormType === 'View')
 		) {
 			const backBtn = document.getElementById('back-btn');
 			if (backBtn) {
