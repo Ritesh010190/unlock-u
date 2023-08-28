@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Box, ClickAwayListener, Link, Paper, Popper, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
@@ -12,6 +12,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
+	const inputRef: any = useRef(null);
 	//const [linkData, setLinkData] = React.useState(formDetails.link);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -66,6 +67,11 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				helperText: 'Please enter valid link',
 				type: 'oneToOneTitle',
 			});
+			setTimeout(() => {
+				if (inputRef) {
+					inputRef.current.focus();
+				}
+			}, 100);
 		} else {
 			if (isEdit) {
 				let linkListCopy = [...linkList];
@@ -85,6 +91,11 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 
 	const handleEditTaskLink = (editTaskLinkId: any, linkIndex: any) => {
 		setEditTaskLinkId({ ...editTaskLinkId, linkIndex: linkIndex });
+		setTimeout(() => {
+			if (inputRef) {
+				inputRef.current.focus();
+			}
+		}, 100);
 	};
 	const handleDeleteTaskLink = (linkIndex: any) => {
 		let linkListCopy = [...linkList];
@@ -92,19 +103,45 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		setLinkList(linkListCopy);
 		setLinkAddedOrEdited(true);
 	};
+	useEffect(() => {
+		setTimeout(() => {
+			if (inputRef) {
+				inputRef.current.focus();
+			}
+		}, 100);
+	}, [open]);
 	return (
 		<>
-			<OKRButton
-				className='blue-btn link-icon-btn'
-				icon={<AddLinkIcon />}
-				title={t('addLink')}
-				handleClick={(e: any) => {
-					handleClick(e);
-					handlePopperScroll(e, 'taskLinkTextPopup');
-					setLinkAddedOrEdited(false);
-					setLinkList(formDetails.link || []);
-				}}
-			/>
+			{linkList.length > 0 ? (
+				<Box
+					className={`selected-item selected-chip `}
+					onClick={(e: any) => {
+						handleClick(e);
+						handlePopperScroll(e, 'taskLinkTextPopup');
+						setLinkAddedOrEdited(false);
+						setLinkList(formDetails.link || []);
+					}}
+				>
+					<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={t('addLink')}>
+						<Box className='chip-tag '>
+							<AddLinkIcon />
+							<Typography variant='h6'>{linkList.length}</Typography>
+						</Box>
+					</Tooltip>
+				</Box>
+			) : (
+				<OKRButton
+					className='blue-btn link-icon-btn'
+					icon={<AddLinkIcon />}
+					title={t('addLink')}
+					handleClick={(e: any) => {
+						handleClick(e);
+						handlePopperScroll(e, 'taskLinkTextPopup');
+						setLinkAddedOrEdited(false);
+						setLinkList(formDetails.link || []);
+					}}
+				/>
+			)}
 
 			{open && (
 				<Popper
@@ -132,6 +169,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 								) : (
 									<Box className='link-textfield textfield-wrap'>
 										<TextField
+											inputRef={inputRef}
 											className='user-search-field helperText-bottom'
 											id='add-link-field'
 											placeholder={t('Add  Link')}
@@ -190,6 +228,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 											return editTaskLinkId.linkIndex === index ? (
 												<Box className='link-textfield textfield-wrap'>
 													<TextField
+														inputRef={inputRef}
 														className='user-search-field helperText-bottom'
 														id='add-link-field'
 														placeholder={t('Add  Link')}
