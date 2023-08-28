@@ -147,6 +147,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [managerRatingDurationError, setManagerRatingDurationError] = useState<any>(staticErrorObj);
 	const [threeSixtyRatingDurationError, setThreeSixtyRatingDurationError] = useState<any>(staticErrorObj);
 	const [finalRatingDurationError, setFinalRatingDurationError] = useState<any>(staticErrorObj);
+	const [finalRatingTotalError, setFinalRatingTotalError] = useState<any>(staticErrorObj);
 	const [calculatedError, setCalculatedError] = useState<boolean>(false);
 	const visibilitySettingObject = [
 		{
@@ -241,6 +242,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(true);
 		}
+		setSelectedPerformacePeriodDateRange(null);
 		// console.log('useEffect ==> setIsPerformanceFormEdited ===> ');
 		setIsPerformanceFormEdited(false);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -465,7 +467,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (
 				competencyRatingSettingTabValue === 0 &&
 				selectedTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item).length ===
-					performanceReviewRoleList?.entityList?.length
+				performanceReviewRoleList?.entityList?.length
 			) {
 				isPublish = true;
 			} else if (
@@ -586,9 +588,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setCycleDurationError(staticErrorObj);
 			const diff = moment(new Date(formatDate(end))).diff(new Date(formatDate(new Date()))) >= 0;
 
-			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}&performanceCycleId=${
-				editableDetails?.performanceCycleId || 0
-			}`;
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}&performanceCycleId=${editableDetails?.performanceCycleId || 0
+				}`;
 			const response: any = await dispatch(cycleDateOverlap(queryParams));
 			if (response) {
 				if (response?.data && response?.data?.status === 200) {
@@ -697,7 +698,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (performanceFormData.isSelfRatingPercentage) {
 			let selfData = performanceVisibility?.filter((item: any) => item.assessmentType === 1);
 			if (selfData.length > 0) {
-				if(!selfData[0].finalScoreVisibleFrom){
+				if (!selfData[0].finalScoreVisibleFrom) {
 					valid = false;
 				}
 			}
@@ -776,6 +777,17 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			});
 			if (returnFlag) {
 				moveScrollToBox('assessment-form-role-settings-sec');
+			}
+			returnFlag = false;
+		}
+		debugger;
+		if (statusType === 2 && isGeneralSettingError()) {
+			setFinalRatingTotalError({
+				helperText: t('finalRatingDurationErrorMsg'),
+				type: 'finalRatingTotal',
+			});
+			if (returnFlag) {
+				moveScrollToBox('performance_input_stream_scroll');
 			}
 			returnFlag = false;
 		}
@@ -1017,9 +1029,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (value === '' || regexp.test(value)) {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({ ...performanceFormData, [name]: value });
+				console.log('esadffffdssfd');
+				setFinalRatingTotalError(staticErrorObj);
 			}
 		} else if (name === 'scoreCalculatedUponText') {
-			if (value === '' || regexp.test(value)) {
+			if (value === '' || (regexp.test(value) && value >= 5 && value <= 100)) {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({ ...performanceFormData, [name]: value, scoreCalculatedUponRadio: '' });
 			} else {
@@ -1197,10 +1211,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									{type === 'Add'
 										? t('addPerformReview')
 										: type === 'Edit'
-										? t('editPerformReview')
-										: type === 'Clone'
-										? t('clonePerformReview')
-										: t('viewPerformReview')}
+											? t('editPerformReview')
+											: type === 'Clone'
+												? t('clonePerformReview')
+												: t('viewPerformReview')}
 								</Typography>
 							</Box>
 						</Box>
@@ -1256,7 +1270,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							<Box className='perform-card-head'>
 								<Typography>{t('performanceInputsStream')}</Typography>
 							</Box>
-							{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
 							{/* <Box className='perform-score-switch'>
 								<FormControlLabel
 									control={
@@ -1357,6 +1370,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setManagerRatingDurationError={setManagerRatingDurationError}
 								setThreeSixtyRatingDurationError={setThreeSixtyRatingDurationError}
 								setFinalRatingDurationError={setFinalRatingDurationError}
+								setFinalRatingTotalError={setFinalRatingTotalError}
+								finalRatingTotalError={finalRatingTotalError}
 							/>
 							<Box className='setting-box-error'>
 								{isPerformanceInputStreamError() ? (

@@ -9,6 +9,7 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
 import { AssessmentFormsSettingDrawer } from './AssessmentFormsSettingDrawer';
 import { set } from 'lodash';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -30,6 +31,13 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 	const [toggleClick, setToggleClick] = useState<boolean>(false);
 	const [errorMsg, setErrorMsg] = useState<boolean>(false);
 
+	const [modalCustomScaleProps, setModalCustomScaleProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		alertType: '',
+	});
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (
@@ -49,15 +57,15 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 	const handleDrawerAssessmentClose = (event: any, type: string) => {
 		if (type === 'save') {
 			setIsPerformanceFormEdited(true)
-						let weightage = 0;
-		formObjectData.ratingFormSectionResponse.forEach((element: any) => {
-			weightage = weightage + element.weightagePercentage;
+			let weightage = 0;
+			formObjectData.ratingFormSectionResponse.forEach((element: any) => {
+				weightage = weightage + element.weightagePercentage;
 
-		});
-		if(weightage !== 100){
-			setErrorMsg(true);
-			return false;
-		}			let roleId = openAssessmentSettingForm.data.performanceRoleId;
+			});
+			if (weightage !== 100) {
+				setErrorMsg(true);
+				return false;
+			} let roleId = openAssessmentSettingForm.data.performanceRoleId;
 			let roleName = openAssessmentSettingForm.data.performanceRoleName;
 			let selectionType = openAssessmentSettingForm.type;
 			let dataToSet: any = {};
@@ -87,12 +95,30 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 			assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId] = dataToSet;
 			setAssessmentFormSetting(assessmentFormSettingCopy);
 			setOpenAssessmentSettingForm({ open: false });
+		} else if (isFormEdited) {
+			setModalCustomScaleProps({
+				open: true,
+				message: t('taskUnsavedChanges'),
+				details: type,
+				alertType: 'unSaveCustomScale',
+			});
 		} else {
 			setOpenAssessmentSettingForm({ open: false });
 		}
 	};
+	
+	const handleCustomScaleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			setOpenAssessmentSettingForm({ open: false });
+			setIsFormEdited(false);
+			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
+		} else {
+			setModalCustomScaleProps({ open: false, message: '', details: '', alertType: '' });
+		}
+	};
 	return (
-		<MainDrawer
+		<><MainDrawer
 			open={openAssessmentSettingForm?.open}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			headerTitle={t('assessmentFormLevel')}
@@ -108,8 +134,9 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 						setFormObjectData={setFormObjectData}
 						toggleClick={toggleClick}
 						setToggleClick={setToggleClick}
-						errorMsg={errorMsg} 
-			setErrorMsg={setErrorMsg}
+						errorMsg={errorMsg}
+						setErrorMsg={setErrorMsg}
+						setIsFormEdited={setIsFormEdited}
 					/>
 				</Box>
 			}
@@ -121,7 +148,17 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 			handleDrawerClose={(event: any) => handleDrawerAssessmentClose(event, 'close')}
 			handleSaveClick={(event: any) => handleDrawerAssessmentClose(event, 'save')}
 			handleCancelClick={(event: any) => handleDrawerAssessmentClose(event, 'cancel')}
-			
+
 		/>
+
+			{modalCustomScaleProps && modalCustomScaleProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalCustomScaleProps?.message || ''}
+					handleCloseModal={handleCustomScaleCloseModal}
+					modalOpen={modalCustomScaleProps.open}
+				/>
+			)}</>
 	);
 };
