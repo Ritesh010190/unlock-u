@@ -216,7 +216,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 									classes={{ popper: 'tooltip-layout12' }}
 									title={<Box className='tooltip-text'>{t('addedCheckIn')}</Box>}
 								>
-									<Box className='chip-tag '>
+									<Box className={`chip-tag ${isCreateTask || isActionable ? '' : 'disable-chip'}`}>
 										<CheckinLinkIcon />
 										<Typography variant='h6'>{t('checkInsLabel')}</Typography>
 									</Box>
