@@ -308,15 +308,17 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' && callingFrom !== 'CheckInTask' ? (
+					{formDetails?.taskTypeId &&
+					formDetails?.taskTypeId === 3 &&
+					callingFrom !== 'OneOnOneTask' &&
+					callingFrom !== 'CheckInTask' ? (
 						<Box className='links-col task-source'>
 							<Box
 								className={`chip-tag source-tag ${
 									formDetails?.taskTypeId === 1 || formDetails?.taskTypeId === 3 ? 'no-uppercase' : ''
 								}`}
 							>
-								{/* Pleae remove the below condition once you develop the source only 1on1*/}
-								{formDetails?.taskTypeId === 3 ? <RequestOneOnOneIcon2 /> : ''}
+								<RequestOneOnOneIcon2 />
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
 							</Box>
 						</Box>

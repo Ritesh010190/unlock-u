@@ -305,6 +305,13 @@
 				left: 10px;
 				top: 9px;
 				padding: 0;
+				&.Mui-checked {
+					svg {
+						path {
+							fill: $color-white;
+						}
+					}
+				}
 			}
 			.task-name {
 				width: 100%;
@@ -754,9 +761,9 @@
 				background-color: $color-border-tile;
 			}
 		}
-		.task-list-panel-head{
+		.task-list-panel-head {
 			padding-left: 0;
-			.task-list-panel-inner{
+			.task-list-panel-inner {
 				margin-left: -10px;
 			}
 		}
