@@ -1960,7 +1960,8 @@ body {
 			}
 		}
 	}
-	.kr-linking-name {
+	.kr-linking-name,
+	.text-linking {
 		cursor: pointer;
 	}
 	.kr-linking-name,
@@ -2336,7 +2337,7 @@ body {
 		min-width: 500px;
 		//z-index:99999;
 		.MuiPaper-root {
-			padding: 15px;
+			padding: 0;
 			.task-link-text-popper {
 				.ck.ck-editor__main > .ck-content {
 					@include border-radius(0px 0px 0px 6px !important);
@@ -2374,7 +2375,12 @@ body {
 				}
 			}
 			.task-popper-link {
+				padding: 20px 0;
+				max-height: 319px;
+				overflow: auto;
+				@include custom-scrollbar;
 				.link-textfield {
+					padding: 0 20px;
 					.action-btn-wrap {
 						@include flex;
 						@include justify-content(flex-end);
@@ -2388,24 +2394,24 @@ body {
 					.link-row {
 						@include flex;
 						@include justify-content(space-between);
-						padding: 5px 0;
-
+						padding: 10px 20px;
+						border-bottom: 1px solid $color-hover;
 						.link-text {
 							max-width: 80%;
 							a {
 								color: $color-primary1;
 								word-wrap: break-word;
 								max-width: 100%;
+								font-size: $font-size-h5;
+								line-height: $line-height3;
 							}
 						}
 						.btn-wrap {
-							opacity: 0;
+							opacity: 1;
 							@include transition-default;
 						}
 						&:hover {
-							.btn-wrap {
-								opacity: 1;
-							}
+							background: $color-hover;
 						}
 					}
 				}
