@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux';
 import { ratingFormList } from '../../../../../action/adminSettings';
 
 export const FormSelectPopper: React.FC<any> = (props: any) => {
-	const { setLoader, setFormObjectData, formObjectData, setToggleClick } = props;
+	const { setLoader, setFormObjectData, formObjectData, setToggleClick, setIsFormEdited } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -79,7 +79,11 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 			setSelectedValue([]);
 			setFormObjectData({ ratingFormId: 0, ratingFormName: '', ratingFormSectionResponse: [] });
 		}
-		!noToggle && setToggleClick(false);
+		if (!noToggle) {
+
+			setToggleClick(false);
+			setIsFormEdited(true);
+		}
 	};
 
 	return (
