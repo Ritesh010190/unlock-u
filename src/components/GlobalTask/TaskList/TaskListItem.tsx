@@ -47,6 +47,10 @@ export const TaskListItem: FC<any> = (props) => {
 		index,
 		task,
 		checkInUserEmpId,
+		dueDateError = null,
+		setDueDateError = () => {},
+		handleCheckInSelectionOnEdit = () => {},
+		handleRemoveCheckInSelectionOnEdit = () => {},
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -183,6 +187,17 @@ export const TaskListItem: FC<any> = (props) => {
 								}
 								dueDateErrorId={`due_date_Copy_Error_${task?.taskId}_${index}`}
 								isDateError={task?.isError || false}
+								handleCheckInSelection={(e: any, isSelected: boolean) =>
+									handleCheckInSelectionOnEdit(e, isSelected, task)
+								}
+								handleRemoveCheckInSelection={(e: any, isSelected: boolean) =>
+									handleRemoveCheckInSelectionOnEdit(e, isSelected, task)
+								}
+								dueDateError={
+									dueDateError && dueDateError?.isError && dueDateError?.itemIndex === task?.taskId
+										? { isError: true }
+										: { isError: false }
+								}
 							/>
 							{!callForOther && task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>

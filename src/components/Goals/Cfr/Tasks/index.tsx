@@ -352,6 +352,7 @@ export const Tasks: React.FC<any> = (props) => {
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
 		taskLinks: [],
+		isCheckedInLinked: false,
 	};
 	const defaultTaskListRequest = {
 		isMyTask: true,
@@ -406,6 +407,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
+	const [dueDateError, setDueDateError] = useState<any>(null);
 
 	useEffect(() => {
 		setIsTaskEdited(isLaunchFormEdited);
@@ -648,6 +650,7 @@ export const Tasks: React.FC<any> = (props) => {
 	 */
 	const callUpdateTaskDetailsAPI = async (task: any) => {
 		// let tasksCopy = [...allTaskList];
+		setDueDateError(null);
 		let data: any = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
@@ -658,6 +661,7 @@ export const Tasks: React.FC<any> = (props) => {
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
+			isCheckedInLinked: task?.isCheckedInLinked || false,
 		};
 
 		if (task.link) {
@@ -908,6 +912,35 @@ export const Tasks: React.FC<any> = (props) => {
 
 		setAllTaskList([...tasksCopy]);
 	};
+
+	const handleCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			if (task?.dueDate) {
+				const requestPayload = {
+					...task,
+					isCheckedInLinked: isSelected,
+				};
+				callUpdateTaskDetailsAPI(requestPayload);
+				setDueDateError(null);
+			} else {
+				setDueDateError({ isError: true, itemIndex: task?.taskId });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleRemoveCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			const requestPayload = {
+				...task,
+				isCheckedInLinked: isSelected,
+			};
+			callUpdateTaskDetailsAPI(requestPayload);
+			setDueDateError(null);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
 			const requestPayload = {
@@ -1142,6 +1175,8 @@ export const Tasks: React.FC<any> = (props) => {
 							globalTaskRequest={globalTaskRequest}
 							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 							getRecentSearchesList={getRecentSearchesList}
+							dueDateError={dueDateError}
+							setDueDateError={setDueDateError}
 						/>
 					</div>
 				)}
@@ -1215,6 +1250,10 @@ export const Tasks: React.FC<any> = (props) => {
 						handleSearchText={handleSearchText}
 						searchedInEmpId={isPeopleView() ? 'Other' : 'Current'}
 						handleTaskLinkChange={handleTaskLinkChange}
+						dueDateError={dueDateError}
+						setDueDateError={setDueDateError}
+						handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+						handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 					/>
 				)}
 			</Box>

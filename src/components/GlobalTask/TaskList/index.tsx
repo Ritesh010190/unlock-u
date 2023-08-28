@@ -79,6 +79,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 		searchedInEmpId = '',
 		checkInUserEmpId = 0,
 		taskPagingInfo = {},
+		dueDateError = null,
+		setDueDateError = () => {},
+		handleCheckInSelectionOnEdit = () => {},
+		handleRemoveCheckInSelectionOnEdit = () => {},
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -477,6 +481,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 							searchedInEmpId={searchedInEmpId}
 							completedTaskCount={completedTaskCount}
 							checkInUserEmpId={checkInUserEmpId}
+							dueDateError={dueDateError}
+							setDueDateError={setDueDateError}
+							handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+							handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 						/>
 					) : (
 						<>
@@ -515,6 +523,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 								completedTaskCount={completedTaskCount}
 								handleTaskLinkChange={handleTaskLinkChange}
 								checkInUserEmpId={checkInUserEmpId}
+								dueDateError={dueDateError}
+								setDueDateError={setDueDateError}
+								handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+								handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 							/>
 						</>
 					)}

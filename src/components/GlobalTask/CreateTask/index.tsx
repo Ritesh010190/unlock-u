@@ -37,6 +37,8 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		resetHighlightOneOnOneTask = null,
 		taskPagingInfo,
 		setTaskPagingInfo,
+		dueDateError,
+		setDueDateError,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -111,6 +113,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			// 	// });
 			// 	setDueDateErrorMessage({ isError: true, errMsg: 'Please select a due date' });
 			// } else {
+			setDueDateError(null);
 			setLoader(true);
 			const isEdit = false;
 			setDueDateErrorMessage({ isError: false, errMsg: '' });
@@ -134,6 +137,8 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
 				link: formTaskLink,
+				isCheckedInLinked:
+					callingFrom === 'CheckInTask' && props?.dueDate ? true : formDetails?.isCheckedInLinked || false,
 			};
 
 			if (callingFrom === 'CheckInTask') {
@@ -266,6 +271,25 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		setAllTaskList([...tasksCopy]);
 	};
 
+	const handleRemoveCheckInSelection = (e: any, isSelected: boolean) => {
+		try {
+			setFormDetails({ ...formDetails, isCheckedInLinked: isSelected });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCheckInSelection = (e: any, isSelected: boolean) => {
+		try {
+			if (formDetails?.taskDueDate) {
+				setFormDetails({ ...formDetails, isCheckedInLinked: isSelected });
+				setDueDateError(null);
+			} else {
+				setDueDateError({ isError: true, itemIndex: Enums.ZERO });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handlePriorityChange = (e: any, taskType: number) => {
 		try {
 			setFormDetails({ ...formDetails, priority: taskType || Enums.ONE });
@@ -373,6 +397,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							dueDateErrorMessage={dueDateErrorMessage}
 							setDueDateErrorMessage={setDueDateErrorMessage}
 							handleTaskLinkChange={handleTaskLinkChange}
+							handleCheckInSelection={handleCheckInSelection}
+							handleRemoveCheckInSelection={handleRemoveCheckInSelection}
+							dueDateError={dueDateError && dueDateError?.itemIndex === 0 ? { isError: true } : { isError: false }}
 						/>
 					) : null}
 					{formDetails?.taskName ? (
