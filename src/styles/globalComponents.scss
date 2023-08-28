@@ -2005,10 +2005,16 @@ body {
 		}
 	}
 	.source-tag {
+		svg {
+			path {
+				fill: rgba($color-primary2, 0.5);
+			}
+		}
 		.MuiTypography-h6 {
+			color: rgba($color-primary2, 0.5);
 			font-size: $font-size-subtitle2;
 			line-height: $line-height5;
-			text-transform: uppercase;
+			font-weight: $font-weight-bold;
 		}
 		&.no-uppercase {
 			.MuiTypography-h6 {

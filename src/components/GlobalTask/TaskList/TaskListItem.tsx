@@ -3,7 +3,7 @@ import { Avatar, Badge, Box, Checkbox, TextField, Tooltip, Typography } from '@m
 import { useTranslation } from 'react-i18next';
 import { AlertInfoIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, CircleCheckboxIcon } from '../../../config/svg/formElementIcons';
 import { AvatarGroup } from '@material-ui/lab';
 import { TickIcon, UserAvtarIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
@@ -79,7 +79,7 @@ export const TaskListItem: FC<any> = (props) => {
 				<Box className='task-name-box textfield-wrap'>
 					<Checkbox
 						className='task-checkbox'
-						icon={<BorderCheckboxIcon />}
+						icon={<CircleCheckboxIcon />}
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
 						disabled={

@@ -465,3 +465,17 @@ export const TitleIcon = () => (
 		/>
 	</svg>
 );
+export const CircleCheckboxIcon = () => (
+	<svg width='16' height='17' viewBox='0 0 16 17' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect
+			x='0.7'
+			y='1.4002'
+			width='14.6'
+			height='14.6'
+			rx='7.3'
+			stroke='#292929'
+			stroke-opacity='0.5'
+			stroke-width='1.4'
+		/>
+	</svg>
+);
