@@ -25,6 +25,7 @@ import { getMonthDateYearTime } from '../../config/utils';
 import { globalTaskSourceLabels } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { TaskLinkPopper } from './TaskLinkPopper';
+import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -80,6 +81,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 				/>
 			</Box>
+			{console.log(formDetails)}
 			{isCreateTask ? (
 				<Box className='links-col delegate-to-links'>
 					<TaskDelegatePopper
@@ -306,13 +308,17 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' && callingFrom !== 'CheckInTask' ? (
+					{formDetails?.taskTypeId &&
+					formDetails?.taskTypeId === 3 &&
+					callingFrom !== 'OneOnOneTask' &&
+					callingFrom !== 'CheckInTask' ? (
 						<Box className='links-col task-source'>
 							<Box
 								className={`chip-tag source-tag ${
 									formDetails?.taskTypeId === 1 || formDetails?.taskTypeId === 3 ? 'no-uppercase' : ''
 								}`}
 							>
+								<RequestOneOnOneIcon2 />
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
 							</Box>
 						</Box>
