@@ -68,7 +68,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				type: 'oneToOneTitle',
 			});
 			setTimeout(() => {
-				if (inputRef) {
+				if (inputRef.current) {
 					inputRef.current.focus();
 				}
 			}, 100);
@@ -92,7 +92,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	const handleEditTaskLink = (editTaskLinkId: any, linkIndex: any) => {
 		setEditTaskLinkId({ ...editTaskLinkId, linkIndex: linkIndex });
 		setTimeout(() => {
-			if (inputRef) {
+			if (inputRef.current) {
 				inputRef.current.focus();
 			}
 		}, 100);
@@ -105,44 +105,45 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	};
 	useEffect(() => {
 		setTimeout(() => {
-			if (inputRef) {
+			if (inputRef.current) {
 				inputRef.current.focus();
 			}
 		}, 100);
 	}, [open]);
 	return (
 		<>
-			{linkList.length > 0 ? (
-				<Box
-					className={`selected-item selected-chip `}
-					onClick={(e: any) => {
-						handleClick(e);
-						handlePopperScroll(e, 'taskLinkTextPopup');
-						setLinkAddedOrEdited(false);
-						setLinkList(formDetails.link || []);
-					}}
-				>
-					<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={t('addLink')}>
-						<Box className='chip-tag '>
-							<AddLinkIcon />
-							<Typography variant='h6'>{linkList.length}</Typography>
-						</Box>
-					</Tooltip>
-				</Box>
-			) : (
-				<OKRButton
-					className='blue-btn link-icon-btn'
-					icon={<AddLinkIcon />}
-					title={t('addLink')}
-					handleClick={(e: any) => {
-						handleClick(e);
-						handlePopperScroll(e, 'taskLinkTextPopup');
-						setLinkAddedOrEdited(false);
-						setLinkList(formDetails.link || []);
-					}}
-				/>
-			)}
-
+			<Box
+				onClick={(e: any) => {
+					handleClick(e);
+					handlePopperScroll(e, 'taskLinkTextPopup');
+					setLinkAddedOrEdited(false);
+					setLinkList(formDetails.link || []);
+				}}
+				className='text-linking-wrap'
+			>
+				{linkList.length > 0 ? (
+					<Box className={`selected-item selected-chip `}>
+						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={t('addLink')}>
+							<Box className='chip-tag '>
+								<AddLinkIcon />
+								<Typography variant='h6'>{linkList.length}</Typography>
+							</Box>
+						</Tooltip>
+					</Box>
+				) : (
+					<OKRButton
+						className='blue-btn link-icon-btn'
+						icon={<AddLinkIcon />}
+						title={t('addLink')}
+						// handleClick={(e: any) => {
+						// 	handleClick(e);
+						// 	handlePopperScroll(e, 'taskLinkTextPopup');
+						// 	setLinkAddedOrEdited(false);
+						// 	setLinkList(formDetails.link || []);
+						// }}
+					/>
+				)}
+			</Box>
 			{open && (
 				<Popper
 					className='task-kr-link-popup task-link-text-popup'
