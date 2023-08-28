@@ -16,7 +16,8 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 		toggleClick,
 		setToggleClick,
 		errorMsg,
-			setErrorMsg
+		setErrorMsg,
+		setIsFormEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -28,7 +29,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 			setTotalWeightage();
 		}
 	}, [formObjectData.ratingFormSectionResponse]);
-	
+
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
@@ -53,6 +54,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 
 		setToggleClick(e.target.checked);
 		setErrorMsg(false)
+		setIsFormEdited(true);
 	};
 	const setTotalWeightage = () => {
 		let weightage = 0;
@@ -66,10 +68,9 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 		let weightageDataCopy = formObjectData.ratingFormSectionResponse.map((item: any) => item);
 		weightageDataCopy[index]['weightagePercentage'] = parseInt(e.target.value || 0);
 		setFormObjectData({ ...formObjectData, ratingFormSectionResponse: weightageDataCopy });
-		setErrorMsg(false)
+		setErrorMsg(false);
+		setIsFormEdited(true);
 	};
-
-	
 
 	function a11yProps(index: number) {
 		return {
@@ -92,6 +93,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 								formObjectData={formObjectData}
 								setFormObjectData={setFormObjectData}
 								setToggleClick={setToggleClick}
+								setIsFormEdited={setIsFormEdited}
 							/>
 						</Box>
 						{formObjectData.ratingFormId !== 0 ? (
@@ -164,7 +166,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 																	placeholder={t('points')}
 																	value={item.weightagePercentage}
 																	name={t('points')}
-																
+
 																	onChange={(e) => {
 																		handleWeightageChange(e, index);
 																	}}
@@ -193,7 +195,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 																helperText={
 																	errorMsg && <>
 																		<ErrorIcon /> {t('weightageValidation')}
-																	</> 
+																	</>
 																}
 																//inputProps={{ maxLength: ratingScaleNameMaxLength }}
 																disabled={true}

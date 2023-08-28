@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
@@ -10,6 +10,7 @@ import { checkSupportPermissionType } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { SelfReviewIcon, TeamReviewIcon, WeightIcon } from '../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const {
@@ -38,8 +39,11 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		setManagerRatingDurationError,
 		setThreeSixtyRatingDurationError,
 		setFinalRatingDurationError,
+		finalRatingTotalError,
 	} = props;
 	const { t } = useTranslation();
+	const [modalDateChanged, setModalDateChanged] = useState<any>({ open: false, message: '', range: '', key: '', isShown: false });
+console.log('finalRatingTotalError', finalRatingTotalError);
 	const staticErrorObj = {
 		error: '',
 		helperText: '',
@@ -52,6 +56,37 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		return isDateSelected ? isDisable : true; // && !selectedDateRange && !completeByDate ? true : false;
 	};
 
+	const handleDateChange = (range: any, key: string, skip = false) => {
+		if (type === 'Edit' && !skip && !modalDateChanged.isShown) {
+			setModalDateChanged({ open: true, message: 'test herr', key, range });
+		} else if (key === 'SelfRatingDuration') {
+			setSelfRatingDurationError(staticErrorObj);
+			setSelfRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		} else if (key === 'ThreeSixtyRatingDuration') {
+			setThreeSixtyRatingDurationError(staticErrorObj);
+			setThreeSixtyRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		} else if (key === 'ManagerRatingDuration') {
+			setManagerRatingDurationError(staticErrorObj);
+			setManagerRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		} else if (key === 'FinalRatingDuration') {
+			setFinalRatingDurationError(staticErrorObj);
+			setFinalRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		}
+	}
+
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleDateChange(modalDateChanged.range, modalDateChanged.key, true);
+			setModalDateChanged({ open: false, message: '', key: '', range: '', isShown: true });
+		} else {
+			setModalDateChanged({ open: false, message: '', key: '', range: '', isShown: false });
+		}
+	};
 	return (
 		<Box className='col-full '>
 			{checkSupportPermissionType(supportModuleAlign) ? (
@@ -88,8 +123,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								}
 								disabled={
 									!performanceFormData?.isOkrProgressPercentage ||
-									type === 'View' ||
-									(type === 'Edit' && editableDetails.status === Enums.TWO)
+										type === 'View' ||
+										(type === 'Edit' && editableDetails.status === Enums.TWO)
 										? true
 										: false
 								}
@@ -155,8 +190,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							}
 							disabled={
 								!performanceFormData?.isSelfRatingPercentage ||
-								type === 'View' ||
-								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									type === 'View' ||
+									(type === 'Edit' && editableDetails.status === Enums.TWO)
 									? true
 									: false
 							}
@@ -184,11 +219,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${
-						selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText
-							? 'custom-error-field'
-							: ''
-					}`}
+					className={`helperText-bottom perform-txt-field drawer-date-field ${selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText
+						? 'custom-error-field'
+						: ''
+						}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -208,9 +242,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
-								setSelfRatingDurationError(staticErrorObj);
-								setSelfRatingDuration(range);
-								setIsPerformanceFormEdited(true);
+								handleDateChange(range, 'SelfRatingDuration', false);
 							}
 						}}
 						isDateRangeTextFieldVisible={true}
@@ -269,8 +301,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							}
 							disabled={
 								!performanceFormData?.isThreeSixtyEnabled ||
-								type === 'View' ||
-								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									type === 'View' ||
+									(type === 'Edit' && editableDetails.status === Enums.TWO)
 									? true
 									: false
 							}
@@ -298,12 +330,11 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${
-						threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
+					className={`helperText-bottom perform-txt-field drawer-date-field ${threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
 						threeSixtyRatingDurationError?.helperText
-							? 'custom-error-field'
-							: ''
-					}`}
+						? 'custom-error-field'
+						: ''
+						}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -323,9 +354,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
-								setThreeSixtyRatingDurationError(staticErrorObj);
-								setThreeSixtyRatingDuration(range);
-								setIsPerformanceFormEdited(true);
+								handleDateChange(range, 'ThreeSixtyRatingDuration', false);
 							}
 						}}
 						isDateRangeTextFieldVisible={true}
@@ -384,8 +413,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							}
 							disabled={
 								!performanceFormData?.isManagerRatingPercentage ||
-								type === 'View' ||
-								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									type === 'View' ||
+									(type === 'Edit' && editableDetails.status === Enums.TWO)
 									? true
 									: false
 							}
@@ -413,11 +442,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${
-						managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
-							? 'custom-error-field'
-							: ''
-					}`}
+					className={`helperText-bottom perform-txt-field drawer-date-field ${managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
+						? 'custom-error-field'
+						: ''
+						}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -437,9 +465,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
-								setManagerRatingDurationError(staticErrorObj);
-								setManagerRatingDuration(range);
-								setIsPerformanceFormEdited(true);
+								handleDateChange(range, 'ManagerRatingDuration', false);
 							}
 						}}
 						isDateRangeTextFieldVisible={true}
@@ -516,15 +542,19 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 									</InputAdornment>
 								),
 							}}
+							error={
+								finalRatingTotalError?.type === 'finalRatingTotal' && finalRatingTotalError?.helperText
+									? true
+									: false
+							}
 						/>
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${
-						finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText
-							? 'custom-error-field'
-							: ''
-					}`}
+					className={`helperText-bottom perform-txt-field drawer-date-field ${finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText
+						? 'custom-error-field'
+						: ''
+						}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -544,9 +574,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
-								setFinalRatingDurationError(staticErrorObj);
-								setFinalRatingDuration(range);
-								setIsPerformanceFormEdited(true);
+								handleDateChange(range, 'FinalRatingDuration', false);
 							}
 						}}
 						isDateRangeTextFieldVisible={true}
@@ -561,13 +589,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.finalRatingPercentage)}
 						isTooltip={true}
-						// isDatePickerDisable={
-						// 	(!selectedDateRange && !completeByDate) ||
-						// 	type === 'View' ||
-						// 	(type === 'Edit' && editableDetails.status === Enums.TWO)
-						// 		? true
-						// 		: false
-						// }
+					// isDatePickerDisable={
+					// 	(!selectedDateRange && !completeByDate) ||
+					// 	type === 'View' ||
+					// 	(type === 'Edit' && editableDetails.status === Enums.TWO)
+					// 		? true
+					// 		: false
+					// }
 					/>
 
 					{/* {finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText ? (
@@ -579,6 +607,15 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					)} */}
 				</Box>
 			</Box>
+			{modalDateChanged && modalDateChanged.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalDateChanged?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalDateChanged.open}
+				/>
+			)}
 		</Box>
 	);
 };
