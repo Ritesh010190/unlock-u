@@ -25,6 +25,8 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useSelector } from 'react-redux';
 import { TaskDelegatePopper } from '../TaskDelegatePopper';
+import animatedCircleCheckboxIcon from '../../../images/animated-circle-checkbox-icon.svg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const TaskListItem: FC<any> = (props) => {
 	const {
@@ -82,21 +84,33 @@ export const TaskListItem: FC<any> = (props) => {
 		>
 			<Box className='task-list-panel-left'>
 				<Box className='task-name-box textfield-wrap'>
-					<Checkbox
-						className='task-checkbox'
-						icon={<CircleCheckboxIcon />}
-						checkedIcon={<FilledCircleCheckboxIcon />}
-						checked={task?.isCompleted || false}
-						disabled={
-							callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
-						}
-						aria-label='Task Checkbox'
-						onChange={(e: any) => {
-							handleEditTaskClose(e, index, task);
-							handleCompleteTaskOnEdit(e, task);
-						}}
-					/>
-
+					<Box className='task-checkbox-animation'>
+						{task?.isCompleted ? (
+							<AnimatedIcon
+								className=''
+								width='48'
+								type='image/svg+xml'
+								alt={t('globalSearchNoRecord')}
+								imagePath={animatedCircleCheckboxIcon}
+							/>
+						) : (
+							''
+						)}
+						<Checkbox
+							className='task-checkbox'
+							icon={<CircleCheckboxIcon />}
+							checkedIcon={<FilledCircleCheckboxIcon />}
+							checked={task?.isCompleted || false}
+							disabled={
+								callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
+							}
+							aria-label='Task Checkbox'
+							onChange={(e: any) => {
+								handleEditTaskClose(e, index, task);
+								handleCompleteTaskOnEdit(e, task);
+							}}
+						/>
+					</Box>
 					<Box
 						className={`task-name ${
 							callingFrom === 'CheckInTask' && task?.isImported
