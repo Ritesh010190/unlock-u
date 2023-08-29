@@ -134,6 +134,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			}
 			if (loginUserAvatar.employeeId === userDetail.employeeId) {
 				setProgressValuePercentage(loginUserAvatar.realScore);
+				setProgressValue(loginUserAvatar.realScore);
 			} else {
 				let curContributor =
 					contributorDetails && contributorDetails.length > 0
@@ -141,9 +142,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 						: [];
 				if (curContributor.length > 0) {
 					setProgressValuePercentage(curContributor[0].realScore);
+					setProgressValue(curContributor[0].realScore);
 				}
 			}
-			setProgressValue(loginUserAvatar.realScore);
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
 			setPopperError(false);
