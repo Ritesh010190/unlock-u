@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { Avatar, Badge, Box, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { AlertInfoIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DeleteIcon, NoUserIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import {
 	BorderCheckboxIcon,
@@ -389,6 +389,8 @@ export const TaskListItem: FC<any> = (props) => {
 										/>
 									</Box>
 								</>
+							) : callingFrom === 'OneOnOneTask' ? (
+								<OKRButton className='blue-btn disabled' disabled icon={<NoUserIcon />} title={t('delegateTo')} />
 							) : (
 								<></>
 							)}
