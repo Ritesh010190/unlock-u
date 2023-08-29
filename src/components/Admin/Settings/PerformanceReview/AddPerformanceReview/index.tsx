@@ -917,7 +917,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				performanceRoleLinkedFormRequest: [],
 				performanceVisibiltySettingRequest: performanceVisibility, //filter
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
-				status: statusType,
+				status: statusType == 2 ? 4 : statusType,
 				isThreeSixtyEnabled: performanceFormData?.isThreeSixtyEnabled || false,
 				threeSixtyPercentage: parseFloat(performanceFormData?.threeSixtyPercentage) || 0,
 				threeSixtyStartDate: threeSixtyStartDate ? formatFeedbackDate(threeSixtyStartDate) : null,
