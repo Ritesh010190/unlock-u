@@ -1396,6 +1396,7 @@
 	"byDueDate:":"By Due Date:",
 	"byDueDate":"By Due Date",
 	"bySource":"By Source",
+	"byCategory":"By Category",
 	"createTask":"Create task",
 	"groupBySources": "Group by",
 	"completedDate":"Completed on",
