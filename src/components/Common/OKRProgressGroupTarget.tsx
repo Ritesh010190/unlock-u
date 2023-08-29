@@ -263,7 +263,22 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 											value={scoreInNumber}
 											name='percentage'
 											InputProps={{
-												startAdornment: <InputAdornment position='start'>%</InputAdornment>,
+												inputComponent: NumberFormatComponent,
+												startAdornment: (
+													<InputAdornment position='start'>
+														{kr.metricId === 1
+															? '%'
+															: kr.metricId === 2
+															? getCurrencyIcon(
+																	getCurrencyName(
+																		kr?.metricId,
+																		kr?.currencyId,
+																		props.okrMasterData
+																	)
+															  )
+															: '#'}
+													</InputAdornment>
+												),
 											}}
 											onChange={(e: any) => {
 												handleFieldChange(e.target.value);
