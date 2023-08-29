@@ -193,18 +193,14 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? (
-				<Box className='links-col kr-linking'>
-					<TaskKrLinkPopper
-						{...props}
-						isCreateTask={isCreateTask}
-						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-					/>
-				</Box>
-			) : (
+			{/* {callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? ( */}
+			<Box className='links-col kr-linking'>
+				<TaskKrLinkPopper {...props} isCreateTask={isCreateTask} setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen} />
+			</Box>
+			{/* ) : (
 				<></>
-			)}
-			{callingFrom === 'CheckInTask' ? (
+			)} */}
+			{isCreateTask && callingFrom === 'CheckInTask' ? (
 				<></>
 			) : (
 				<Box className='links-col checkin-tag-link '>
@@ -255,7 +251,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 
 			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
-					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
+					{/* {formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
 						<Box className='links-col one-on-one-link'>
 							<Tooltip
 								arrow
@@ -307,21 +303,53 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						</Box>
 					) : (
 						<></>
-					)}
+					)} */}
 					{formDetails?.taskTypeId &&
-					formDetails?.taskTypeId === 3 &&
+					formDetails?.taskTypeId === Enums.THREE &&
 					callingFrom !== 'OneOnOneTask' &&
 					callingFrom !== 'CheckInTask' ? (
-						<Box className='links-col task-source'>
-							<Box
-								className={`chip-tag source-tag ${
-									formDetails?.taskTypeId === 1 || formDetails?.taskTypeId === 3 ? 'no-uppercase' : ''
-								}`}
-							>
-								<RequestOneOnOneIcon2 />
-								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
+						<Tooltip
+							arrow
+							classes={{ popper: 'tooltip-layout12' }}
+							title={
+								formDetails?.requestLinkDetails?.isLinkGreyedOut ? (
+									<>
+										{formDetails?.requestLinkDetails?.toolTipText
+											? formDetails?.requestLinkDetails?.toolTipText
+											: getTitleName(
+													formDetails?.requestLinkDetails?.senderName || 'You',
+													formDetails?.requestLinkDetails?.reciverName
+											  )}
+										<br />
+										{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+									</>
+								) : (
+									<>
+										{formDetails?.requestLinkDetails?.toolTipText
+											? formDetails?.requestLinkDetails?.toolTipText
+											: getTitleName(
+													formDetails?.requestLinkDetails?.senderName || 'You',
+													formDetails?.requestLinkDetails?.reciverName
+											  )}
+										<br />
+										{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+									</>
+								)
+							}
+						>
+							<Box className='links-col task-source'>
+								<Box
+									className={`chip-tag source-tag ${
+										formDetails?.taskTypeId === Enums.ONE || formDetails?.taskTypeId === Enums.THREE
+											? 'no-uppercase'
+											: ''
+									}`}
+								>
+									<RequestOneOnOneIcon2 />
+									<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
+								</Box>
 							</Box>
-						</Box>
+						</Tooltip>
 					) : (
 						<></>
 					)}

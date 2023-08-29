@@ -274,7 +274,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	/**
 	 * Task List Related
 	 */
-	const callUpdateTaskDetailsAPI = async (task: any, isDateChanged = false) => {
+	const callUpdateTaskDetailsAPI = async (task: any, updateType = '') => {
 		setDueDateError(null);
 		let data: any = {
 			taskId: task.taskId,
@@ -300,6 +300,11 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
 			const { entity } = updateTaskResponse?.data || {};
 			if (entity) {
+				let msg = null;
+				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged') {
+					msg = t('taskToastMessage');
+				}
+				msg && showApiMsgs(msg, 'success');
 				// if (isDateChanged) {
 				// 	if (
 				// 		task?.dueDate &&
@@ -551,7 +556,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				...task,
 				isCheckedInLinked: isSelected,
 			};
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'CheckInUnlink');
 			setDueDateError(null);
 		} catch (error) {
 			console.error(error);
@@ -580,7 +585,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload, true);
+			callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 		} catch (error) {
 			console.error(error);
 		}
@@ -595,7 +600,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			isOverDue: false,
 		};
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {

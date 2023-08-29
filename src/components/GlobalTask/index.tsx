@@ -524,7 +524,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	/**
 	 * Task Name Change action start here
 	 */
-	const callUpdateTaskDetailsAPI = async (taskDetail: any) => {
+	const callUpdateTaskDetailsAPI = async (taskDetail: any, updateType = '') => {
 		try {
 			if (taskDetail && taskDetail?.taskId) {
 				setLoader(true);
@@ -553,6 +553,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
 					if (entity) {
+						let msg = null;
+						if (updateType === 'DueDateChanged') {
+							msg = t('taskToastMessage');
+						}
+						if (msg) {
+							enqueueSnackbar(msg, {
+								variant: 'success',
+								autoHideDuration: 3000,
+							});
+						}
 						// const data = { ...globalTaskRequest };
 						//dispatch(getAllGlobalTask(data, false));
 						const updatedRecord = {
@@ -737,7 +747,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 		} catch (error) {
 			console.error(error);
 		}
@@ -756,7 +766,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const handleResetButtonClickOnEdit = (task: any) => {
 		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {

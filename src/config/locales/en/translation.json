@@ -1397,6 +1397,7 @@
 	"byDueDate":"By Due Date",
 	"bySource":"By Source",
 	"byCategory":"By Category",
+	"taskToastMessage": "Task modified, refresh to update",
 	"createTask":"Create task",
 	"groupBySources": "Group by",
 	"completedDate":"Completed on",

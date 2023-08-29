@@ -648,7 +648,7 @@ export const Tasks: React.FC<any> = (props) => {
 	/**
 	 * Task List Related
 	 */
-	const callUpdateTaskDetailsAPI = async (task: any) => {
+	const callUpdateTaskDetailsAPI = async (task: any, updateType = '') => {
 		// let tasksCopy = [...allTaskList];
 		setDueDateError(null);
 		let data: any = {
@@ -674,7 +674,11 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
-			// showApiMsgs(t('taskUpdate'), 'success');
+			let msg = null;
+			if (updateType === 'RemoveKR' || updateType === 'DueDateChanged') {
+				msg = t('taskToastMessage');
+			}
+			msg && showApiMsgs(msg, 'success');
 			// getAllTask(globalTaskRequest);
 			// let updateTask = tasksCopy.map((item: any) => {
 			// 	if (item.taskId === task.taskId) {
@@ -964,7 +968,7 @@ export const Tasks: React.FC<any> = (props) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 		} catch (error) {
 			console.error(error);
 		}
@@ -972,7 +976,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const handleResetButtonClickOnEdit = (task: any) => {
 		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
@@ -994,7 +998,7 @@ export const Tasks: React.FC<any> = (props) => {
 			linkedKRDetails: null,
 		};
 		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'RemoveKR');
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
 		if (selectedUser && selectedUser?.employeeId) {
