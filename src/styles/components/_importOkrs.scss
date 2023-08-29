@@ -60,14 +60,14 @@
 			top: 8.5px;
 		}
 	}
-	.linked-okr-grouped-by{
+	.linked-okr-grouped-by {
 		margin-bottom: 10px;
 		@include flex;
 		@include align-items(center);
-		h4{
+		h4 {
 			margin-right: 10px;
 		}
-		h6{
+		h6 {
 			text-transform: uppercase;
 		}
 	}
@@ -203,7 +203,7 @@
 				color: $color-tags;
 				line-height: $line-height5;
 				text-transform: uppercase;
-				padding: 0 5px;
+				padding: 0 7px;
 			}
 		}
 	}
