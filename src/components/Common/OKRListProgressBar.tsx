@@ -535,7 +535,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				{isEditable && (
 																					<Typography variant='h6'>
 																						{kr?.metricId !== Enums.ONE && getTargetValueFormated(
-																							loginUserAvatar?.myScore,
+																							loginUserAvatar?.overallScore,
 																							kr?.metricId,
 																							kr?.currencyId,
 																							props.okrMasterData
@@ -802,7 +802,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							{(isEditable && kr?.metricId !== Enums.ONE) && (
 																								<Typography variant='h6'>
 																									{getTargetValueFormated(
-																										item?.myScore,
+																										item?.overallScore,
 																										kr?.metricId,
 																										kr?.currencyId,
 																										props.okrMasterData
