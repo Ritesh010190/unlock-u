@@ -69,6 +69,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		getPermissionResult,
 		teamOkrFilterData,
 		handleCfrOpen,
+		setIsOpenedMoreAction,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
@@ -100,6 +101,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		if (props.diagramInstance) {
 			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
+		setIsOpenedMoreAction((prev: any) => !prev);
 	};
 
 	const handleClose = (event: any) => {
@@ -117,6 +119,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			employeeId: 0,
 			okrData: {},
 		});
+		setIsOpenedMoreAction(false);
 	};
 
 	const redirectViewOkr = async (employeeId: Number, tabName: string) => {

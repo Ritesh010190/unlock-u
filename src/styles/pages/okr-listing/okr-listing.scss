@@ -245,6 +245,11 @@
 						background: $color-border-tile;
 						@include border-radius(100px);
 					}
+					&.okr-actions-active {
+						.okr-field-actions {
+							opacity: 1;
+						}
+					}
 				}
 				&.okr-head-expand {
 					.card-toggle {
@@ -306,6 +311,11 @@
 						.card-toggle {
 							&.listing-add-kr {
 								padding: 0;
+							}
+							&.okr-actions-active {
+								.okr-field-actions {
+									opacity: 1;
+								}
 							}
 						}
 					}
