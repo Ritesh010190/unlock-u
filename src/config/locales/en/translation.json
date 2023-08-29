@@ -1629,5 +1629,6 @@
 	"addLink":"Add link",
 	"addCheckIn" : "Add to Check-in",
 	"removeCheckIn":"Remove from Check-in",
-	"checkInValidation":"Due date required <br/> before check-in."
+	"checkInValidation":"Due date required <br/> before check-in.",
+	"addedCheckIn" : "Added to Check-in"
 }

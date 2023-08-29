@@ -118,7 +118,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 							: dueDateErrorId && isDateError
 							? 'custom-error-field helperText-bottom'
 							: !formDetails?.taskDueDate && dueDateError && dueDateError?.isError
-							? 'custom-error-field helperText-bottom'
+							? 'custom-error-field helperText-bottom duedate-error'
 							: ''
 					}`}
 				>
@@ -173,7 +173,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					)}
 					{!formDetails?.taskDueDate && dueDateError && dueDateError?.isError ? (
 						<Typography className='error-field'>
-							<ErrorIcon /> Please select a due date
+							<ErrorIcon /> <span dangerouslySetInnerHTML={{ __html: t('checkInValidation') }}></span>
 						</Typography>
 					) : (
 						<></>
@@ -214,9 +214,9 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 								<Tooltip
 									arrow
 									classes={{ popper: 'tooltip-layout12' }}
-									title={<Box className='tooltip-text'>{t('addCheckIn')}</Box>}
+									title={<Box className='tooltip-text'>{t('addedCheckIn')}</Box>}
 								>
-									<Box className='chip-tag '>
+									<Box className={`chip-tag ${isCreateTask || isActionable ? '' : 'disable-chip'}`}>
 										<CheckinLinkIcon />
 										<Typography variant='h6'>{t('checkInsLabel')}</Typography>
 									</Box>

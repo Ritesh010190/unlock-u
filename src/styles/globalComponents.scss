@@ -1891,6 +1891,20 @@ body {
 				margin-left: -86px;
 				z-index: 9;
 			}
+			&.duedate-error {
+				button {
+					svg {
+						path {
+							fill: $color-text-info;
+						}
+					}
+				}
+				.error-field {
+					min-width: 148px;
+					line-height: $line-height3;
+					margin-left: -74px;
+				}
+			}
 		}
 		&.created-on-links {
 			.created-btn {
@@ -1963,6 +1977,9 @@ body {
 	.kr-linking-name,
 	.text-linking {
 		cursor: pointer;
+	}
+	.text-linking-wrap {
+		@include flex;
 	}
 	.kr-linking-name,
 	.chip-tag {
@@ -2418,6 +2435,9 @@ body {
 						}
 						&:hover {
 							background: $color-hover;
+						}
+						&:last-child {
+							border-bottom: 0px;
 						}
 					}
 				}
