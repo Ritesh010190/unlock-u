@@ -480,7 +480,7 @@ export const globalTaskSourceLabels = {
 	1: 'OKRs',
 	2: 'Check-in',
 	3: '1-on-1',
-	4: 'Generic',
+	4: 'Other',
 };
 
 export const globalTaskDaysFilterLabels = {
