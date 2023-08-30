@@ -128,10 +128,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		currentCycleEndDate,
 		dateCycle,
 		setEditModee,
-		handleOpenGenerateKrDrawer,
+		handleOpenGenerateKrDrawer
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
+	const [errorOpen, setErrorOpen] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
@@ -701,6 +702,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												}
 												isEditable={false}
 												classNames={'create-progress-bar'}
+												setErrorOpen={setErrorOpen}
+
 											/>
 										</Box>
 										<Box className='okr-col3'>
