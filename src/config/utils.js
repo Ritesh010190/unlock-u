@@ -727,9 +727,8 @@ export const minTwoDigits = (n) => {
 export const DrawerTransitionSetting = { enter: 300, exit: 300 };
 
 //to convert number into abbreviations
-export const abbreviateNumber = (num) => {
+export const abbreviateNumber = (num, fixed=1) => {
 	if (num) {
-		let fixed = 1;
 		if (num === null) {
 			return null;
 		} // terminate early
@@ -793,7 +792,7 @@ export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMas
 	return (
 		<>
 			{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
-			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue)}
+			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue,0)}
 			{metricId === Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
 		</>
 	);
