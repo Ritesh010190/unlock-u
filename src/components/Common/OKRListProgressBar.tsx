@@ -491,7 +491,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}
 																			>
 																				<TextField
-																					placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																					placeholder={kr.metricId === 2 ? '100' : '100'}
 																					className={`${popperError ? 'progress-input-unsaved' : ''}`}
 																					value={scoreInNumber}
 																					inputProps={{
@@ -753,7 +753,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							}`}
 																						>
 																							<TextField
-																								placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																								placeholder={kr.metricId === 2 ? '100' : '100'}
 																								className={`${popperError ? 'progress-input-unsaved' : ''}`}
 																								value={scoreInNumber}
 																								inputProps={{
