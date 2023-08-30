@@ -8,7 +8,7 @@ import { urlPatternValidation } from '../../config/utils';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export const TaskLinkPopper: React.FC<any> = (props: any) => {
-	const { callingFrom, handleTaskLinkChange, formDetails, setFormDetails } = props;
+	const { callingFrom, handleTaskLinkChange, formDetails, isCreateTask, isActionable } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
@@ -110,16 +110,22 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 			}
 		}, 100);
 	}, [open]);
+	const isDisable = () => {
+		const disabled = isCreateTask ? false : !isActionable;
+		return disabled;
+	};
 	return (
 		<>
 			<Box
 				onClick={(e: any) => {
-					handleClick(e);
-					handlePopperScroll(e, 'taskLinkTextPopup');
-					setLinkAddedOrEdited(false);
-					setLinkList(formDetails.link || []);
+					if (!isDisable()) {
+						handleClick(e);
+						handlePopperScroll(e, 'taskLinkTextPopup');
+						setLinkAddedOrEdited(false);
+						setLinkList(formDetails.link || []);
+					}
 				}}
-				className='text-linking-wrap'
+				className={`text-linking-wrap ${isDisable() ? 'disabled' : ''}`}
 			>
 				{linkList.length > 0 ? (
 					<Box className={`selected-item selected-chip `}>
