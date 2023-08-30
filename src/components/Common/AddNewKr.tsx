@@ -47,6 +47,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		handleOpenGenerateKrDrawer,
 		isValidOkrKr,
 	} = props;
+	const [errorOpen, setErrorOpen] = useState<boolean>(false);
 
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
 
@@ -239,6 +240,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												}
 												isEditable={false}
 												classNames={'create-progress-bar'}
+												setErrorOpen={setErrorOpen}
+
 											/>
 										</ListItem>
 									) : (

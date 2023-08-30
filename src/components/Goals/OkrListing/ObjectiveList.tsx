@@ -108,7 +108,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
 	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
-	const [showConfetti, setShowConfetti] = useState<boolean>(false);
+	const [errorOpen, setErrorOpen] = useState<boolean>(false);
 	const [krModalProps, setKrModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -774,15 +774,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-		if (e) {
-			e.preventDefault();
-			e.stopPropagation();
+		if (!errorOpen) {
+			if (e) {
+				e.preventDefault();
+				e.stopPropagation();
+			}
+			if (newKeyList && newKeyList.length > 0) {
+				let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
+				setNewKeyList(newKeyListFiltered);
+			}
+			showActionButton(e, okr, expand);
 		}
-		if (newKeyList && newKeyList.length > 0) {
-			let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
-			setNewKeyList(newKeyListFiltered);
-		}
-		showActionButton(e, okr, expand);
 	};
 
 	const expendKeyResult = (goal: any) => {
@@ -1872,6 +1874,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													appDrawerInfo={props.appDrawerInfo}
 													setOpenKrId={setOpenKrId}
 													handleCfrOpen={handleCfrOpen}
+													setErrorOpen={setErrorOpen}
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
