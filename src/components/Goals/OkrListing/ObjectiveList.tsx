@@ -132,7 +132,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 	const [openKrId, setOpenKrId] = useState<any>(0);
-	const [isOpenedMoreAction, setIsOpenedMoreAction] = useState<boolean>(false);
+	const [isOpenedMoreActionObj, setIsOpenedMoreActionObj] = useState<any>(null);
+	const [isOpenedMoreActionKr, setIsOpenedMoreActionKr] = useState<any>(null);
 
 	const { newKrInOkr, removedKrInOkr } = useSelector((state: any) => state.commonReducer);
 	const dispatch = useDispatch();
@@ -1170,7 +1171,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 									<Box
-										className={`okr-keys card-toggle ${isOpenedMoreAction === true ? 'okr-actions-active' : ''}`}
+										className={`okr-keys card-toggle ${
+											okr.goalObjectiveId === isOpenedMoreActionObj ? 'okr-actions-active' : ''
+										}`}
 										onClick={handleUserClickOnCard}
 									>
 										<OKRButton
@@ -1427,7 +1430,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														handleCfrOpen={handleCfrOpen}
 														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-														setIsOpenedMoreAction={setIsOpenedMoreAction}
+														setIsOpenedMoreActionObj={setIsOpenedMoreActionObj}
+														OkrId={okr.goalObjectiveId}
 													/>
 												)
 											)}
@@ -1531,7 +1535,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
 									} ${kr.edit ? 'kr-title-edited' : ''} ${
 										currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''
-									} ${isOpenedMoreAction === true ? 'okr-actions-active' : ''}`}
+									} `}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1588,7 +1592,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															)}
 														</Box>
 													</Box>
-													<Box className={`okr-keys card-toggle `}>
+													<Box
+														className={`okr-keys card-toggle ${
+															kr?.goalKeyId === isOpenedMoreActionKr ? 'okr-actions-active' : ''
+														}`}
+													>
 														<OKRButton
 															id={`kr-weight-${kr.goalKeyId}`}
 															title={t('weightHover')}
@@ -1825,7 +1833,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
 																}
 																handleCfrOpen={handleCfrOpen}
-																setIsOpenedMoreAction={setIsOpenedMoreAction}
+																setIsOpenedMoreActionKr={setIsOpenedMoreActionKr}
+																krId={kr.goalKeyId}
 															/>
 														</Box>
 													</Box>
