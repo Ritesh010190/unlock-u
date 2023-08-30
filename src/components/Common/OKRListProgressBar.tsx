@@ -70,6 +70,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		isTeamView,
 		isEditable = true,
 		classNames = '',
+		setErrorOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -147,6 +148,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			}
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
 			setPopperError(false);
 		} else {
 			setOpenKrId(0);
@@ -171,6 +173,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
+		setErrorOpen(false);
 	};
 
 	const handleFieldChange = (newValue: any) => {
@@ -185,6 +188,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setProgressPercentageValue(newValue);
 			if (!isReset) {
 				setIsProgressUpdated(true);
+				setErrorOpen(true);
 			} else {
 				setIsReset(false);
 			}
@@ -219,6 +223,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setProgressPercentageValue(percentage);
 		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setIsProgressUpdated(true);
+		setErrorOpen(true);
 	};
 
 	const saveProgress = () => {
@@ -231,6 +236,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
 		}
 	};
 	const handleProgressCfr = async (e: any) => {
@@ -624,7 +630,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 
 																					<Box className='kr-clap-icon'>
 																						{userDetail.employeeId !== item.employeeId &&
-																							userDetail.employeeId === loginUserAvatar.employeeId &&
 																							item?.praiseType !== Enums.PRAISE_HIDE && (
 																								<>
 																									{item?.praiseType === Enums.PRAISE_SEND ? (
