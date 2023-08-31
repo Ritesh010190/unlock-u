@@ -337,8 +337,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	) => {
 		let onlyOwner = contributorsList.filter((item: any) => item.isKrOwner);
 		if (onlyOwner.length > 0) {
-			onlyOwner[0].startValue = Enums.ZERO;
-			onlyOwner[0].targetValue = Enums.ZERO;
+			onlyOwner[0].startValue = parseInt(onlyOwner[0].startValue);
+			onlyOwner[0].targetValue = parseInt(onlyOwner[0].targetValue);
 			onlyOwner[0].metricId = selectedMetricId;
 			onlyOwner[0].metricName = selectedMetric && selectedMetric?.name ? selectedMetric?.name : '';
 			onlyOwner[0].currencyName =
