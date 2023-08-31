@@ -58,7 +58,7 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 
 	const handleDateChange = (range: any, key: string, skip = false) => {
 		if (type === 'Edit' && !skip && !modalDateChanged.isShown) {
-			setModalDateChanged({ open: true, message: 'Once the dates here are edited, admin will see a pop-up "Please note that adjusting the dates will automatically update the grace period as well', key, range });
+			setModalDateChanged({ open: true, message: 'Please note that adjusting the dates will automatically update the grace period as well.', key, range });
 		} else if (key === 'SelfRatingDuration') {
 			setSelfRatingDurationError(staticErrorObj);
 			setSelfRatingDuration(range);

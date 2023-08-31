@@ -43,7 +43,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				(item: any) => item.ratingFormId === ratingForm.ratingFormId
 			);
 			if (ratingFormData.length > 0) {
-				ratingFormData[0].ratingFormSectionResponse.map((item: any) => {
+				ratingFormData[0].formQuestionListRequest.map((item: any) => {
 					const indexVal = ratingForm.ratingFormSectionResponse.findIndex(
 						(rec: any) => rec?.ratingFormSectionId === item.ratingFormSectionId
 					);
