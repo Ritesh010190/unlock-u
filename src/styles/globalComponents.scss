@@ -2443,6 +2443,16 @@ body {
 				}
 			}
 		}
+		&.kr-drawer-link-popup {
+			.MuiPaper-root {
+				margin-right: -30px;
+				&:before,
+				&:after {
+					right: 11px;
+					left: auto;
+				}
+			}
+		}
 	}
 }
 

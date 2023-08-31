@@ -146,17 +146,29 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 			</Box>
 			{open && (
 				<Popper
-					className='task-kr-link-popup task-link-text-popup'
+					className={`task-kr-link-popup task-link-text-popup ${
+						callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask'
+							? ''
+							: 'kr-drawer-link-popup'
+					}`}
 					open={open}
 					anchorEl={anchorEl}
-					placement='bottom-start'
+					placement={
+						callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask'
+							? 'bottom-start'
+							: 'bottom-end'
+					}
 					modifiers={{
 						flip: {
 							enabled: false,
 						},
 					}}
 					id={'taskLinkTextPopup'}
-					container={callingFrom === 'GlobalTask' ? document.body : document.getElementById('kr-task-drawer')}
+					container={
+						callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask'
+							? document.body
+							: document.getElementById('kr-task-drawer')
+					}
 				>
 					<Paper>
 						<ClickAwayListener
