@@ -211,12 +211,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		let formsData: any = {};
 		editableDetails?.performanceRoleLinkedFormList.forEach((element: any) => {
-			if (element.assessmentType) {
+			//if (element.assessmentType) {
 				if (!formsData[element.performanceRoleId]) {
 					formsData[element.performanceRoleId] = {};
 				}
 				formsData[element.performanceRoleId][element.assessmentType] = element;
-			}
+			//}
 		});
 		setAssessmentFormSetting(formsData);
 	}, [editableDetails?.performanceRoleLinkedFormList]);
@@ -780,7 +780,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 			returnFlag = false;
 		}
-		debugger;
 		if (statusType === 2 && isGeneralSettingError()) {
 			setFinalRatingTotalError({
 				helperText: t('finalRatingDurationErrorMsg'),
@@ -1249,18 +1248,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								selectedPerformacePeriodDateRange={selectedPerformacePeriodDateRange}
 								setSelectedPerformacePeriodDateRange={setSelectedPerformacePeriodDateRange}
 							/>
-							<Box className='setting-box-error'>
-								{isGeneralSettingError() ? (
-									<Typography variant='body2'>
-										<>
-											<span>*</span>
-											{t('generalSettingErrorMsg')}
-										</>
-									</Typography>
-								) : (
-									<></>
-								)}
-							</Box>
+							
 						</Box>
 						<Box
 							id='performance_input_stream_scroll'

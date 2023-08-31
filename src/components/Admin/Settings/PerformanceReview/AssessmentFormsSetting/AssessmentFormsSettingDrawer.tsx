@@ -6,6 +6,7 @@ import { NoRecord } from '../../../CommonComponent/NoRecord';
 import { PointIcon, ReportsTooltipIcon, WeightageIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import { abbreviateNumber } from '../../../../../config/utils';
 
 export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -45,7 +46,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const handleWeightageActiveToggleClick = (e: any) => {
 		let weightageValue = 0;
 		if (e.target.checked) {
-			weightageValue = 100 / formObjectData.ratingFormSectionResponse.length;
+			weightageValue = abbreviateNumber(100 / (formObjectData.ratingFormSectionResponse.length || 1), 2)
 		}
 		let weightageDataCopy = formObjectData.ratingFormSectionResponse.map((item: any) => {
 			return { ...item, weightagePercentage: weightageValue };
@@ -59,9 +60,9 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const setTotalWeightage = () => {
 		let weightage = 0;
 		formObjectData.ratingFormSectionResponse.forEach((element: any) => {
-			weightage = weightage + element.weightagePercentage;
+			weightage = weightage + parseFloat(element.weightagePercentage);
 		});
-		setTotalWeightageValue(weightage);
+		setTotalWeightageValue(abbreviateNumber(weightage, 0));
 	};
 
 	const handleWeightageChange = (e: any, index: any) => {
