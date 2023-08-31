@@ -118,7 +118,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		<>
 			<Box
 				onClick={(e: any) => {
-					if (!isDisable()) {
+					if (!isDisable() || linkList.length > 0) {
 						handleClick(e);
 						handlePopperScroll(e, 'taskLinkTextPopup');
 						setLinkAddedOrEdited(false);
@@ -129,7 +129,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 			>
 				{linkList.length > 0 ? (
 					<Box className={`selected-item selected-chip `}>
-						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={t('addLink')}>
+						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={'URLs'}>
 							<Box className={`chip-tag ${isDisable() ? 'disable-chip' : ''}`}>
 								<AddLinkIcon />
 								<Typography variant='h6'>{linkList.length}</Typography>
@@ -140,7 +140,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					<OKRButton
 						className='blue-btn link-icon-btn'
 						icon={<AddLinkIcon />}
-						title={t('addLink')}
+						title={isDisable() ? t('disableQuickLinkTitle') : t('addLink')}
 						disabled={isDisable() ? true : false}
 						buttonType={'disableButtonTooltip'}
 						wrapClassName={'disable-button-wrap'}
@@ -186,50 +186,58 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 									<> </>
 								) : (
 									<Box className='link-textfield textfield-wrap'>
-										<TextField
-											inputRef={inputRef}
-											className='user-search-field helperText-bottom'
-											id='add-link-field'
-											placeholder={t('Add  Link')}
-											fullWidth
-											onChange={(e) => handleLinkChange(e)}
-											value={linkText}
-											error={errorMessage?.error || false}
-											helperText={
-												(errorMessage?.error && (
-													<>
-														<ErrorIcon />
-														{errorMessage?.helperText || ''}
-													</>
-												)) ||
-												''
-											}
-										/>
-										<Box className='action-btn-wrap'>
-											<Box className='textfield-action-btn'>
-												<OKRButton
-													className='cancel-btn'
-													id={'cancel-btn'}
-													icon={<CancelIcon />}
-													//handleClick={handleCancelCreateTaskClick}
-													disabled={linkText.trim() === ''}
-													handleClick={() => {
-														setLinkText('');
-														setEditTaskLinkId({});
-														setErrorMessage(staticErrorObject);
-													}}
-												/>
-												<OKRButton
-													className='save-btn'
-													id={'save-btn'}
-													icon={<TickIcon />}
-													handleClick={() => {
-														addLinkTask();
-													}}
-													disabled={linkText.trim() === ''}
-												/>
+										{!isDisable() ? (
+											<TextField
+												inputRef={inputRef}
+												className='user-search-field helperText-bottom'
+												id='add-link-field'
+												placeholder={t('Add  Link')}
+												fullWidth
+												onChange={(e) => handleLinkChange(e)}
+												value={linkText}
+												error={errorMessage?.error || false}
+												helperText={
+													(errorMessage?.error && (
+														<>
+															<ErrorIcon />
+															{errorMessage?.helperText || ''}
+														</>
+													)) ||
+													''
+												}
+											/>
+										) : (
+											<></>
+										)}
+										{!isDisable() ? (
+											<Box className='action-btn-wrap'>
+												<Box className='textfield-action-btn'>
+													<OKRButton
+														className='cancel-btn'
+														id={'cancel-btn'}
+														icon={<CancelIcon />}
+														//handleClick={handleCancelCreateTaskClick}
+														disabled={linkText.trim() === ''}
+														handleClick={() => {
+															setLinkText('');
+															setEditTaskLinkId({});
+															setErrorMessage(staticErrorObject);
+														}}
+													/>
+													<OKRButton
+														className='save-btn'
+														id={'save-btn'}
+														icon={<TickIcon />}
+														handleClick={() => {
+															addLinkTask();
+														}}
+														disabled={linkText.trim() === ''}
+													/>
+												</Box>
 											</Box>
-										</Box>
+										) : (
+											<></>
+										)}
 										{/* <OKRButton
 											text={'Add'}
 											className='btn-secondary'
@@ -265,30 +273,34 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 															''
 														}
 													/>
-													<Box className='action-btn-wrap'>
-														<Box className='textfield-action-btn'>
-															<OKRButton
-																className='cancel-btn'
-																id={'cancel-btn'}
-																icon={<CancelIcon />}
-																disabled={linkText.trim() === ''}
-																handleClick={() => {
-																	setLinkText('');
-																	setEditTaskLinkId({});
-																	setErrorMessage(staticErrorObject);
-																}}
-															/>
-															<OKRButton
-																className='save-btn'
-																id={'save-btn'}
-																icon={<TickIcon />}
-																disabled={linkText.trim() === ''}
-																handleClick={() => {
-																	addLinkTask(true);
-																}}
-															/>
+													{!isDisable() ? (
+														<Box className='action-btn-wrap'>
+															<Box className='textfield-action-btn'>
+																<OKRButton
+																	className='cancel-btn'
+																	id={'cancel-btn'}
+																	icon={<CancelIcon />}
+																	disabled={linkText.trim() === ''}
+																	handleClick={() => {
+																		setLinkText('');
+																		setEditTaskLinkId({});
+																		setErrorMessage(staticErrorObject);
+																	}}
+																/>
+																<OKRButton
+																	className='save-btn'
+																	id={'save-btn'}
+																	icon={<TickIcon />}
+																	disabled={linkText.trim() === ''}
+																	handleClick={() => {
+																		addLinkTask(true);
+																	}}
+																/>
+															</Box>
 														</Box>
-													</Box>
+													) : (
+														<></>
+													)}
 													{/* <OKRButton
 														text={'Update'}
 														className='btn-secondary'
@@ -314,26 +326,30 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 															{linkData.link}
 														</Link>
 													</Box>
-													<Box className='btn-wrap'>
-														<OKRButton
-															id={'edit-btn'}
-															className={'editIcon'}
-															icon={<EditIcon />}
-															title={t('editLabel')}
-															handleClick={() => {
-																handleEditTaskLink(linkData, index);
-															}}
-														/>
-														<OKRButton
-															id={'delete-btn'}
-															className={'editIcon'}
-															icon={<DeleteIcon />}
-															title={t('delete')}
-															handleClick={() => {
-																handleDeleteTaskLink(index);
-															}}
-														/>
-													</Box>
+													{!isDisable() ? (
+														<Box className='btn-wrap'>
+															<OKRButton
+																id={'edit-btn'}
+																className={'editIcon'}
+																icon={<EditIcon />}
+																title={t('editLabel')}
+																handleClick={() => {
+																	handleEditTaskLink(linkData, index);
+																}}
+															/>
+															<OKRButton
+																id={'delete-btn'}
+																className={'editIcon'}
+																icon={<DeleteIcon />}
+																title={t('delete')}
+																handleClick={() => {
+																	handleDeleteTaskLink(index);
+																}}
+															/>
+														</Box>
+													) : (
+														<></>
+													)}
 												</Box>
 											);
 										})}

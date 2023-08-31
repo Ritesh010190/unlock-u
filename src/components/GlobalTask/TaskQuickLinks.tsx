@@ -71,6 +71,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			return `1-on-1 between ${sender} and ${receiver}`;
 		}
 	};
+	const isDisable = () => {
+		const disabled = isCreateTask ? false : !isActionable;
+		return disabled;
+	};
 
 	return (
 		<Box className='quick-links-btn'>
@@ -241,7 +245,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 								handleClick={(e: any) => handleCheckInSelection(e, true)}
 								className='blue-btn link-icon-btn'
 								icon={<CheckinLinkIcon />}
-								title={t('addCheckIn')}
+								title={isDisable() ? t('disableQuickLinkTitle') : t('addCheckIn')}
 								buttonType={'disableButtonTooltip'}
 								wrapClassName={'disable-button-wrap'}
 							/>
