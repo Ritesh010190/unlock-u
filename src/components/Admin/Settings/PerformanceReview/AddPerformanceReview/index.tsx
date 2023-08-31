@@ -210,7 +210,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	}, [editableDetails?.ratingFormType]);
 	useEffect(() => {
 		let formsData: any = {};
-		debugger;
 		editableDetails?.performanceRoleLinkedFormList.forEach((element: any) => {
 			//if (element.assessmentType) {
 				if (!formsData[element.performanceRoleId]) {
@@ -781,7 +780,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 			returnFlag = false;
 		}
-		debugger;
 		if (statusType === 2 && isGeneralSettingError()) {
 			setFinalRatingTotalError({
 				helperText: t('finalRatingDurationErrorMsg'),
