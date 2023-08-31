@@ -20,6 +20,7 @@ import { TaskList } from '../../GlobalTask/TaskList';
 import { updateTask } from '../../../action/myGoal';
 import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
+import { useSnackbar } from 'notistack';
 
 export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	const {
@@ -64,6 +65,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	// console.log('WeeklyTaskDetails ===> ', props);
 
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
 	const dispatch = useDispatch();
 	const minDateValue = new Date();
@@ -298,13 +300,18 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
-			const { entity } = updateTaskResponse?.data || {};
+			const { entity, messageList } = updateTaskResponse?.data || {};
+			const keys = messageList ? Object.keys(messageList) : [];
+			const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : '';
 			if (entity) {
 				let msg = null;
 				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged') {
-					msg = t('taskToastMessage');
+					msg = messages || t('taskToastMessage');
+					enqueueSnackbar(msg, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
 				}
-				msg && showApiMsgs(msg, 'success');
 				// if (isDateChanged) {
 				// 	if (
 				// 		task?.dueDate &&
