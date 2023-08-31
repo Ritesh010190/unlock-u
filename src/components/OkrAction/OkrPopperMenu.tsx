@@ -73,6 +73,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		setIsOpenedMoreActionKr = () => {},
 		OkrId = 0,
 		krId = 0,
+		isOpenedMoreActionObj = [],
+		isOpenedMoreActionKr = [],
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
@@ -96,6 +98,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		setIsOpenedMoreActionObj([...isOpenedMoreActionObj, OkrId]);
+		setIsOpenedMoreActionKr([...isOpenedMoreActionKr, krId]);
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		setOpenMenu(anchorEl ? false : true);
 		if (handleKebabClick) {
@@ -104,8 +108,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		if (props.diagramInstance) {
 			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
-		setIsOpenedMoreActionObj(OkrId);
-		setIsOpenedMoreActionKr(krId);
 	};
 
 	const handleClose = (event: any) => {
@@ -123,8 +125,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			employeeId: 0,
 			okrData: {},
 		});
-		setIsOpenedMoreActionObj(null);
-		setIsOpenedMoreActionKr(null);
+		setIsOpenedMoreActionObj(isOpenedMoreActionObj.filter((item: any) => item !== OkrId));
+		setIsOpenedMoreActionKr(isOpenedMoreActionKr.filter((item: any) => item !== krId));
 	};
 
 	const redirectViewOkr = async (employeeId: Number, tabName: string) => {

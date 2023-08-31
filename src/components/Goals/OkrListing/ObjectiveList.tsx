@@ -132,8 +132,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 	const [openKrId, setOpenKrId] = useState<any>(0);
-	const [isOpenedMoreActionObj, setIsOpenedMoreActionObj] = useState<any>(null);
-	const [isOpenedMoreActionKr, setIsOpenedMoreActionKr] = useState<any>(null);
+	const [isOpenedMoreActionObj, setIsOpenedMoreActionObj] = useState<any>([]);
+	const [isOpenedMoreActionKr, setIsOpenedMoreActionKr] = useState<any>([]);
 
 	const { newKrInOkr, removedKrInOkr } = useSelector((state: any) => state.commonReducer);
 	const dispatch = useDispatch();
@@ -1174,7 +1174,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 									<Box
 										className={`okr-keys card-toggle ${
-											okr.goalObjectiveId === isOpenedMoreActionObj ? 'okr-actions-active' : ''
+											isOpenedMoreActionObj.includes(okr?.goalObjectiveId) ? 'okr-actions-active' : ''
 										}`}
 										onClick={handleUserClickOnCard}
 									>
@@ -1432,6 +1432,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														handleCfrOpen={handleCfrOpen}
 														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+														isOpenedMoreActionObj={isOpenedMoreActionObj}
 														setIsOpenedMoreActionObj={setIsOpenedMoreActionObj}
 														OkrId={okr.goalObjectiveId}
 													/>
@@ -1596,7 +1597,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 													<Box
 														className={`okr-keys card-toggle ${
-															kr?.goalKeyId === isOpenedMoreActionKr ? 'okr-actions-active' : ''
+															isOpenedMoreActionKr.includes(kr?.goalKeyId) ? 'okr-actions-active' : ''
 														}`}
 													>
 														<OKRButton
@@ -1835,6 +1836,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
 																}
 																handleCfrOpen={handleCfrOpen}
+																isOpenedMoreActionKr={isOpenedMoreActionKr}
 																setIsOpenedMoreActionKr={setIsOpenedMoreActionKr}
 																krId={kr.goalKeyId}
 															/>

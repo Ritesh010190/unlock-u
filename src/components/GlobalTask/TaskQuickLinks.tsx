@@ -81,7 +81,6 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 				/>
 			</Box>
-			{console.log(formDetails)}
 			{isCreateTask ? (
 				<Box className='links-col delegate-to-links'>
 					<TaskDelegatePopper
@@ -194,9 +193,17 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{/* {callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? ( */}
-			<Box className='links-col kr-linking'>
-				<TaskKrLinkPopper {...props} isCreateTask={isCreateTask} setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen} />
-			</Box>
+			{isCreateTask && callingFrom === 'KrTask' ? (
+				<></>
+			) : (
+				<Box className='links-col kr-linking'>
+					<TaskKrLinkPopper
+						{...props}
+						isCreateTask={isCreateTask}
+						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+					/>
+				</Box>
+			)}
 			{/* ) : (
 				<></>
 			)} */}
@@ -230,7 +237,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 							</>
 						) : (
 							<OKRButton
-								disabled={isCreateTask ? false : !formDetails?.isEditEnable}
+								disabled={isCreateTask ? false : !isActionable}
 								handleClick={(e: any) => handleCheckInSelection(e, true)}
 								className='blue-btn link-icon-btn'
 								icon={<CheckinLinkIcon />}
@@ -249,7 +256,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 				/>
 			</Box>
 
-			{!isCreateTask && callingFrom === 'GlobalTask' && (
+			{!isCreateTask && (
 				<>
 					{/* {formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
 						<Box className='links-col one-on-one-link'>
