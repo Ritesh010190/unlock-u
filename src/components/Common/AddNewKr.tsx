@@ -242,7 +242,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												isEditable={false}
 												classNames={'create-progress-bar'}
 												setErrorOpen={setErrorOpen}
-
 											/>
 										</ListItem>
 									) : (

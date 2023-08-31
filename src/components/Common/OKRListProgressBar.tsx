@@ -452,9 +452,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				<Slider
 																					aria-label={t('MyGoalProgressSlider')}
 																					//style={{ color }}
-																					value={
-																						!currentUser ? progressValue : loginUserAvatar.realScore
-																					}
+																					value={!currentUser ? progressValue : loginUserAvatar.realScore}
 																					disabled={kr?.ownTargetValue === 0}
 																					min={0}
 																					max={100}
@@ -541,12 +539,13 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			<Box className='popup-progress-value-bottom'>
 																				{isEditable && (
 																					<Typography variant='h6'>
-																						{kr?.metricId !== Enums.ONE && getTargetValueFormated(
-																							loginUserAvatar?.overallScore,
-																							kr?.metricId,
-																							kr?.currencyId,
-																							props.okrMasterData
-																						)}
+																						{kr?.metricId !== Enums.ONE &&
+																							getTargetValueFormated(
+																								loginUserAvatar?.overallScore,
+																								kr?.metricId,
+																								kr?.currencyId,
+																								props.okrMasterData
+																							)}
 																					</Typography>
 																				)}
 																			</Box>
@@ -584,7 +583,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			? 'progress-parent-row'
 																			: 'contributor-list-info'
 																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${
-																		!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue ? 'progress-not-set' : ''
+																		!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue
+																			? 'progress-not-set'
+																			: ''
 																	}`}
 																>
 																	{' '}
@@ -805,7 +806,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						</Box>
 																					) : (
 																						<Box className='popup-progress-value-bottom'>
-																							{(isEditable && kr?.metricId !== Enums.ONE) && (
+																							{isEditable && kr?.metricId !== Enums.ONE && (
 																								<Typography variant='h6'>
 																									{getTargetValueFormated(
 																										item?.overallScore,
@@ -817,9 +818,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							)}
 																						</Box>
 																					)}
-																					{isEditable && !(!item?.ownTargetValue && !item?.ownStartValue) && kr?.metricId !== Enums.ONE && (
-																						<Box className='progress-link-icon'></Box>
-																					)}
+																					{isEditable &&
+																						!(!item?.ownTargetValue && !item?.ownStartValue) &&
+																						kr?.metricId !== Enums.ONE && <Box className='progress-link-icon'></Box>}
 																				</Box>
 																			</Box>
 																			<Box className='progress-kebab-icon'>
