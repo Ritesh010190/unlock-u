@@ -26,7 +26,7 @@ import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } fro
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
-import './style.scss';
+//import './style.scss';
 import { CommonMessages } from '../../Common/CommonMessages';
 import Feedback from '../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
@@ -53,6 +53,7 @@ import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
+import '../../../styles/pages/okr-listing/okr-listing.scss';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -93,10 +94,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		readOnlyView,
 		isFutureCycle = true,
 		isPastCycle,
+		setShowAddGoal,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
 	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
+	const { dragDisabled } = useSelector((state: any) => state.okrReducer);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
@@ -691,7 +694,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 		let data = `goalKeyId=${kr.goalKeyId}&employeeId=${contributor.employeeId}&sourceId=${kr.source}`;
 		dispatch(updateRecognition(data));
-		props.filterMyOkr(updatedKrList);
+		props.filterMyOkr(updatedKrList, true);
 	};
 
 	const updateProgress = async (
@@ -726,6 +729,12 @@ export const OkrListing: React.FC<any> = (props) => {
 				targetValue,
 				actualValue,
 				myScore,
+				ownTargetValue,
+				ownStartValue,
+				realScore,
+				actualContribution,
+				overallScore,
+				overallScorePercentage,
 			} = respData;
 			let newScore = 0;
 			if (respData?.score) {
@@ -748,6 +757,12 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
 						item.myScore = newScore;
+						item.ownTargetValue = ownTargetValue;
+						item.ownStartValue = ownStartValue;
+						item.realScore = realScore;
+						item.actualContribution = actualContribution;
+						item.overallScore = overallScore;
+						item.overallScorePercentage = overallScorePercentage;
 						// item.goalStatusId = respData.goalStatusId;
 						// item.okrProgress = 4;
 						item.contributors =
@@ -757,6 +772,12 @@ export const OkrListing: React.FC<any> = (props) => {
 											member.contributorsContribution = score;
 											member.updatedOn = updatedOn;
 											member.myScore = myScore;
+											member.ownTargetValue = ownTargetValue;
+											member.ownStartValue = ownStartValue;
+											member.realScore = realScore;
+											member.actualContribution = actualContribution;
+											member.overallScore = overallScore;
+											member.overallScorePercentage = overallScorePercentage;
 										}
 										return member;
 								  })
@@ -779,7 +800,14 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
+
 							keys.myScore = newScore;
+							keys.ownTargetValue = ownTargetValue;
+							keys.ownStartValue = ownStartValue;
+							keys.realScore = realScore;
+							keys.actualContribution = actualContribution;
+							item.overallScore = overallScore;
+							item.overallScorePercentage = overallScorePercentage;
 							// item.goalStatusId = respData.goalStatusId;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
@@ -792,6 +820,12 @@ export const OkrListing: React.FC<any> = (props) => {
 												member.metricId = metricId;
 												member.currencyId = currencyId;
 												member.myScore = myScore;
+												member.ownTargetValue = ownTargetValue;
+												member.ownStartValue = ownStartValue;
+												member.realScore = realScore;
+												member.actualContribution = actualContribution;
+												member.overallScore = overallScore;
+												member.overallScorePercentage = overallScorePercentage;
 											}
 											return member;
 									  })
@@ -1180,7 +1214,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 														draggableId={`draggable_${okr.goalObjectiveId}`}
 														index={index}
-														isDragDisabled={currentUser ? true : false}
+														isDragDisabled={currentUser || dragDisabled ? true : false}
 													>
 														{(provided: any, snapshot: any) => (
 															<Fragment>
@@ -1215,6 +1249,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+																	isScoreLocked={props.listOkrResult && props.listOkrResult.isScoreLocked}
 																	showArchiveList={showArchiveList}
 																	ObjectiveList={ObjectiveList}
 																	currentCycleEndDate={currentCycleEndDate}
@@ -1319,33 +1354,6 @@ export const OkrListing: React.FC<any> = (props) => {
 														<Typography variant='h2'>Welcome to Unlock:Talent</Typography>
 													</Box>
 													<Box className='okr-popup-link'>
-														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
-															<Box
-																className='create-align-card so-obj-crd'
-																onClick={(e) => {
-																	dispatch(currentDashboardTabForSO(true));
-																}}
-															>
-																<Box className='module-icon'>
-																	<StrategicObjColorIcon />
-																</Box>
-																<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
-															</Box>
-														) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
-															<Box
-																className='create-align-card so-obj-crd'
-																onClick={(e) => {
-																	dispatch(currentDashboardTabForSO(true));
-																}}
-															>
-																<Box className='module-icon'>
-																	<StrategicObjColorIcon />
-																</Box>
-																<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
-															</Box>
-														) : (
-															<></>
-														)}
 														<Box
 															className='create-align-card create-new-obj-card'
 															onClick={(e) => {
@@ -1383,6 +1391,33 @@ export const OkrListing: React.FC<any> = (props) => {
 															</Box>
 															<Typography variant='h5'>{t('contributeToColleague')}</Typography>
 														</Box>
+														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
+															</Box>
+														) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
+															<Box
+																className='create-align-card so-obj-crd'
+																onClick={(e) => {
+																	dispatch(currentDashboardTabForSO(true));
+																}}
+															>
+																<Box className='module-icon'>
+																	<StrategicObjColorIcon />
+																</Box>
+																<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
+															</Box>
+														) : (
+															<></>
+														)}
 													</Box>
 													<SearchUserPopover
 														{...props}
@@ -2443,6 +2478,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								setEditModee={setEditModee}
 								handleOpenGenerateKrDrawer={handleOpenGenerateKrDrawer}
 								handleOpenImportDrawer={handleOpenImportDrawer}
+								setShowAddGoal={setShowAddGoal}
 							/>
 						</>
 					)}

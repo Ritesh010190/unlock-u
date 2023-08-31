@@ -53,7 +53,7 @@ export const CreateReply = (props: any) => {
 		}
 	}, [props.replyData, replyUser]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
+		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
 	const saveReply = async () => {
 		if (postText) {
@@ -82,6 +82,7 @@ export const CreateReply = (props: any) => {
 					}
 					data.employeeTags.push({
 						employeeId: parseInt(employeeId),
+						id: parseInt(employeeId),
 						searchType: searchType,
 					});
 				}

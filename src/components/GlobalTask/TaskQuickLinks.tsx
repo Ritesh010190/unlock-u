@@ -23,6 +23,7 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getMonthDateYearTime } from '../../config/utils';
 import { globalTaskSourceLabels } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
+import { TaskLinkPopper } from './TaskLinkPopper';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -50,11 +51,19 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		setDueDateErrorMessage,
 		dueDateErrorId = '',
 		isDateError = false,
+		handleTaskLinkChange,
 	} = props;
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
 		const globalTaskSourceLabelsVal: any = { ...globalTaskSourceLabels };
 		return globalTaskSourceLabelsVal && globalTaskSourceLabelsVal[typeId];
+	};
+	const getTitleName = (sender: any, receiver: any) => {
+		if (sender && sender?.toLowerCase() === 'you') {
+			return `1-on-1 between ${sender} and ${receiver}`;
+		} else {
+			return `1-on-1 between ${sender} and ${receiver}`;
+		}
 	};
 
 	return (
@@ -158,7 +167,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			{/* // ) : (
 			// 	<></>
 			// )} */}
-			{!isCreateTask && formDetails?.completeDate && callingFrom === 'GlobalTask' && (
+			{!isCreateTask && formDetails?.completeDate && (callingFrom === 'GlobalTask' || callingFrom === 'CheckInTask') && (
 				<Box className='links-col created-on-links'>
 					<OKRButton
 						className='created-btn btn-link-type1'
@@ -168,7 +177,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' ? (
+			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? (
 				<Box className='links-col kr-linking'>
 					<TaskKrLinkPopper
 						{...props}
@@ -179,6 +188,11 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			) : (
 				<></>
 			)}
+			
+				<Box className='links-col text-linking' id='text-linking'>
+					<TaskLinkPopper {...props} handleTaskLinkChange={handleTaskLinkChange} formDetails={formDetails} setFormDetails={setFormDetails}/>
+				</Box>
+			
 			{!isCreateTask && callingFrom === 'GlobalTask' && (
 				<>
 					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
@@ -191,9 +205,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										<>
 											{formDetails?.requestLinkDetails?.toolTipText
 												? formDetails?.requestLinkDetails?.toolTipText
-												: `1-on-1 between ${formDetails?.requestLinkDetails?.reciverName} and ${
-														formDetails?.requestLinkDetails?.senderName || 'You'
-												  }`}
+												: getTitleName(
+														formDetails?.requestLinkDetails?.senderName || 'You',
+														formDetails?.requestLinkDetails?.reciverName
+												  )}
 											<br />
 											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
 										</>
@@ -201,9 +216,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										<>
 											{formDetails?.requestLinkDetails?.toolTipText
 												? formDetails?.requestLinkDetails?.toolTipText
-												: `${formDetails?.requestLinkDetails?.senderName || 'Your'} 1-on-1 with ${
+												: getTitleName(
+														formDetails?.requestLinkDetails?.senderName || 'You',
 														formDetails?.requestLinkDetails?.reciverName
-												  }`}
+												  )}
 											<br />
 											{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
 										</>
@@ -215,19 +231,15 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 										formDetails?.requestLinkDetails?.isLinkGreyedOut ? 'disable-chip' : ''
 									}`}
 								>
-									{/* <Tooltip arrow title={formDetails?.requestLinkDetails?.reciverName}> */}
-									<span className='requested-by'>{formDetails?.requestLinkDetails?.reciverName}</span>
-									{/* </Tooltip> */}
+									<span className='requested-by'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
 									<span className='request-arrow arrow-left'>
 										<BackArrow />
 									</span>
-									<span className='requested-to'>{formDetails?.requestLinkDetails?.senderName || 'You'}</span>
+									<span className='requested-to'>{formDetails?.requestLinkDetails?.reciverName}</span>
 
 									{formDetails?.requestLinkDetails?.oneToOneTitel ? (
-										// <Tooltip arrow title={formDetails?.requestLinkDetails?.oneToOneTitel}>
 										<span className='meeting-title'>{formDetails?.requestLinkDetails?.oneToOneTitel}</span>
 									) : (
-										// </Tooltip>
 										<></>
 									)}
 								</Box>
@@ -236,9 +248,13 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' ? (
+					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' && callingFrom !== 'CheckInTask' ? (
 						<Box className='links-col task-source'>
-							<Box className={`chip-tag source-tag ${formDetails?.taskTypeId === 1 ? 'no-uppercase' : ''}`}>
+							<Box
+								className={`chip-tag source-tag ${
+									formDetails?.taskTypeId === 1 || formDetails?.taskTypeId === 3 ? 'no-uppercase' : ''
+								}`}
+							>
 								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
 							</Box>
 						</Box>

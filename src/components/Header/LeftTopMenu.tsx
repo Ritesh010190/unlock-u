@@ -48,7 +48,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const { currentEngageTab, dashboardCurrentTabForSO, okrCreationInProgress } = useSelector((state: any) => state.commonReducer);
+	const { currentEngageTab, dashboardCurrentTabForSO, okrCreationInProgress } = useSelector(
+		(state: any) => state.commonReducer
+	);
 	const { soPermissionDetails } = useSelector((state: any) => state.strategicObjectiveReducer);
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
@@ -174,7 +176,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnIcon={<AlignIcon />}
 							btnText={
 								<Badge
-									invisible={!props.confidenceAlertData?.isNewOkrAlert && !props.confidenceAlertData?.isConfidenceAlert}
+									//invisible={!props.confidenceAlertData?.isNewOkrAlert && !props.confidenceAlertData?.isConfidenceAlert}
+									invisible={!props.confidenceAlertData?.isNewOkrAlert}
 									variant='dot'
 									className='dot-bubble'
 									overlap='circular'
@@ -192,22 +195,21 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									>
 										<CreateOKRIcon />
 										<Typography variant='h5'>
-											{props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? (
+											{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
+											{props.confidenceAlertData?.isNewOkrAlert ? (
 												<Tooltip
 													placement='top'
 													arrow
 													classes={{ popper: 'tooltip-alert' }}
 													title={
-														props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
-															<List>
-																<ListItem>{t('receivedNewRequest')}</ListItem>
-																<ListItem>{t('updateConfidence')}</ListItem>
-															</List>
-														) : props.confidenceAlertData?.isNewOkrAlert ? (
-															t('receivedNewRequest')
-														) : (
-															t('updateConfidence')
-														)
+														// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+														// 	props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+														// 	<List>
+														// 		<ListItem>{t('receivedNewRequest')}</ListItem>
+														// 		<ListItem>{t('updateConfidence')}</ListItem>
+														// 	</List>
+														// ) :
+														props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
 													}
 												>
 													<Badge
@@ -438,7 +440,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							icon={<LearnLinkIcon />}
 							title={t('learnLabel')}
 							tooltipPlacement={'right'}
-							handleClick={(e) => {props.handleNavigateToUnlockU(e)}}
+							handleClick={(e) => {
+								props.handleNavigateToUnlockU(e);
+							}}
 						/>
 					</ListItem>
 				) : (

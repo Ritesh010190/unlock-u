@@ -21,6 +21,7 @@ import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
+import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -47,6 +48,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setIsParentChecked,
 		updateGroupTargetValue,
 		defaultIsGroupTargetValue,
+		targetValue,
+		krStartValue = 0,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [intermediateList, setIntermediateList] = useState<any[]>([]);
@@ -323,6 +326,21 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		}
 		setSubModalProps(false);
 	};
+	const getCurrencyIconSpan = () => {
+		let icon: any = '';
+		if (props.selectedMetricDetail.selectedMetric.name === 'Percentage') {
+			icon = <PercentageIcon />;
+		} else if (props.selectedMetricDetail.selectedMetric.name === 'Numbers') {
+			icon = <NumbersIcon />;
+		} else {
+			icon = props.getCurrencyIcon(
+				props.selectedMetricDetail.selectedCurrencyDetail?.name
+					? props.selectedMetricDetail.selectedCurrencyDetail.name
+					: 'Dollar'
+			);
+		}
+		return <span className='currency-span'>{icon}</span>;
+	};
 
 	return (
 		<Fragment>
@@ -330,6 +348,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('letsAssignContributor')}
+				headerPostFix={
+					targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan(), krStartValue: krStartValue }
+				}
 				children={
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-subpanel assign-contributor-panel-wrap'>

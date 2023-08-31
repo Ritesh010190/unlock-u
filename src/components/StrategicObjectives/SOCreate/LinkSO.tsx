@@ -152,7 +152,7 @@ export const LinkSO: React.FC<any> = (props: any) => {
 								  })
 								: [];
 
-						data.isSelected = checked ? validateAllKRCheck(data) : false;
+						data.isSelected = false; // checked ? validateAllKRCheck(data) : false;
 					}
 
 					return { ...data };

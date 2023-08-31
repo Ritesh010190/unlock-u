@@ -669,6 +669,23 @@ export const getCurrencyIcon = (currencyName) => {
 	}
 };
 
+export const getCurrencyName = (metricId, currencyId, okrMasterData) => {
+	const defaultName = 'Dollar';
+	if (metricId === Enums.TWO && okrMasterData && okrMasterData?.metricMasters) {
+		const { metricMasters } = okrMasterData;
+		const currencyData =
+			metricMasters && metricMasters.length > 0 && metricMasters.find((item) => item.metricId === metricId);
+		if (currencyData) {
+			const { metricDataMaster } = currencyData;
+			const currencyDetail =
+				metricDataMaster && metricDataMaster.length > 0 && metricDataMaster.find((item) => item.dataId === currencyId);
+			return currencyDetail?.name || defaultName;
+		}
+		return defaultName;
+	}
+	return defaultName;
+};
+
 export const getKRStatus = (statusId) => {
 	switch (statusId) {
 		case 1:
@@ -710,9 +727,8 @@ export const minTwoDigits = (n) => {
 export const DrawerTransitionSetting = { enter: 300, exit: 300 };
 
 //to convert number into abbreviations
-export const abbreviateNumber = (num) => {
+export const abbreviateNumber = (num, fixed=1) => {
 	if (num) {
-		let fixed = 1;
 		if (num === null) {
 			return null;
 		} // terminate early
@@ -737,6 +753,22 @@ export const formatNumberWithCommas = (num) => {
 	return num;
 };
 
+export const getMetricFullValue = (value, metricId, full = false, currencyId = 0, okrMasterData) => {
+	if (metricId === 1) {
+		return abbreviateNumber(value) + '%';
+	} else if (metricId === 2) {
+		console.log(metricId, currencyId);
+		return (
+			<>
+				{getCurrencyIcon(getCurrencyName(metricId, currencyId, okrMasterData))}{' '}
+				{full ? formatNumberWithCommas(value) : abbreviateNumber(value)}
+			</>
+		);
+	} else {
+		return full ? '#' + formatNumberWithCommas(value) : '#' + abbreviateNumber(value);
+	}
+	return '';
+};
 export const getTeamFilterQueryString = (filterArray) => {
 	let filters = filterArray && filterArray.length ? filterArray.map((item) => `teamId=${item.teamId}`).join('&') : '';
 	return (filters = filters ? `&${filters}` : '');
@@ -753,6 +785,21 @@ export const dateDifferenceInDays = (startDate, endDate) => {
 	return diff;
 };
 
+export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMasterData) => {
+	if (!targetValue) {
+		targetValue = 0;
+	}
+	return (
+		<>
+			{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
+			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue,0)}
+			{metricId === Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
+		</>
+	);
+};
+export const getPercentageUpperValue = (actualContribution) => {
+	return actualContribution > 999 ? '999+' : actualContribution;
+};
 export const getSignByType = (metricId, currencyId, okrMasterData) => {
 	if (metricId === Enums.ONE) {
 		//metric Type Percentage
@@ -1073,7 +1120,7 @@ export const getValueFromPercentage = (targetVal, percentage, startValue, curren
 
 export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
-	return percentage > 100 ? 100 : percentage;
+	return percentage;
 	// if (startValue < targetValue) {
 	// 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
 	// 	return percentage > 100 ? 100 : percentage;
@@ -1420,6 +1467,19 @@ export const checkIsInitialListCall = (defaultTaskListRequest, globalTaskRequest
 	}
 };
 
+export const validateFilterSelection = (updatedFilter, staticFilterValue) => {
+	if (
+		updatedFilter?.finder?.length === staticFilterValue?.finder?.length ||
+		updatedFilter?.taskFilter?.dueDate?.length === staticFilterValue?.taskFilter?.dueDate?.length ||
+		updatedFilter?.taskFilter?.priority?.length === staticFilterValue?.taskFilter?.priority?.length ||
+		updatedFilter?.taskFilter?.taskType?.length === staticFilterValue?.taskFilter?.taskType?.length
+	) {
+		return false;
+	} else {
+		return true;
+	}
+};
+
 export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
 	const defaultFormDetails = {
 		taskName: task?.taskName || '',
@@ -1452,7 +1512,37 @@ export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
 		isOverDue: task?.isOverDue || false,
 		overDueText: task?.overDueText || '',
 		isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
+		link: task?.link || [],
 	};
 
 	return defaultFormDetails;
+};
+
+export const getOrdinalSuffix = (day) => {
+	if (day >= 11 && day <= 13) {
+		return 'th';
+	}
+
+	const lastDigit = day % 10;
+	switch (lastDigit) {
+		case 1:
+			return 'st';
+		case 2:
+			return 'nd';
+		case 3:
+			return 'rd';
+		default:
+			return 'th';
+	}
+};
+
+export const groupArrayByProperty = (arr, property) => {
+	return arr.reduce((acc, obj) => {
+		const key = obj[property];
+		if (!acc[key]) {
+			acc[key] = [];
+		}
+		acc[key].push(obj);
+		return acc;
+	}, {});
 };

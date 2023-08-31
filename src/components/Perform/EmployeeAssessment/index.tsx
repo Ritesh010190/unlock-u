@@ -295,6 +295,7 @@ export const EmployeeAssessment = (props: any) => {
 											employeeId={props.employeeId}
 											ref1={ref1}
 											ref2={ref2}
+											okrMasterData={okrMasterData}
 										/>
 										<AssessmentQuestion
 											employeeAssessmentResponse={employeeAssessmentResponse}

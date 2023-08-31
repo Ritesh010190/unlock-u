@@ -10,6 +10,10 @@ import { getDueDaysText, getMonthDate, getMonthDateYear } from '../../config/uti
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 import { Enums } from '../../config/enums';
 import { KrConfidencePopper } from './KrConfidencePopper';
+import { OKRListProgressBar } from './OKRListProgressBar';
+import { CancelIcon } from '../../config/svg/Action';
+import { CalendarIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
+import { useSelector } from 'react-redux';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -41,6 +45,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		setNewKeyList,
 		selectedCycleDetails,
 		handleOpenGenerateKrDrawer,
+		isValidOkrKr,
 	} = props;
 
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
@@ -63,16 +68,18 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		}, 2000);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [newKeyList]);
-
+	const { progressPopupOpenKrId } = useSelector((state: any) => state.okrReducer);
 	return (
 		<>
 			{newKeyList &&
 				newKeyList.length > 0 &&
 				newKeyList.map((item: any) => (
-					
 					<Box className=''>
 						<Box
-							className='my-obj-listing-content kr-listing-content orphen-kr-content'
+							className={`okr-listing-wrapper kr-listing-content new-kr ${
+								!checkMandatoryFieldforKR(item) && finalSubmitted ? 'kr-level-error' : ''
+							} ${progressPopupOpenKrId && progressPopupOpenKrId === item.id ? 'add-shadow' : ''}
+							 ${item.keyDescription && item.keyDescription.trim() !== '' ? 'new-kr-title-creation' : ''}`}
 							key={`newly_added_key_${item.id}`}
 							onClick={(e) => handleUserClickOnCard(e)}
 						>
@@ -82,7 +89,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 								className={'generate-okr-btn'}
 								handleClick={(e) => handleOpenGenerateKrDrawer(e, okr)}
 							/>
-							<Box className='my-obj-listing-inner'>
+							<Box className='okr-listing-wrapper-inner'>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
 										<Box
@@ -90,12 +97,12 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											key={`newly_added_key_${item.id}`}
 											onClick={handleUserClickOnCard}
 										>
-											<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+											<Box className='kr-field'>
 												<TextField
 													value={item.keyDescription}
 													className='add-kr'
 													multiline
-													rows={2}
+													maxRows={2}
 													placeholder={t('addKeyRes')}
 													InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 													onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', item)}
@@ -126,7 +133,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																<Box className='timeline-field'>
 																	<Box className='calendar-btn'>
 																		<OKRButton
-																			tooltipClassName='tooltip-layout3'
+																			//tooltipClassName='tooltip-layout3'
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
 																			handleClick={(e: any) => {
 																				props.updateCalloutPanel && props.updateCalloutPanel('');
@@ -139,14 +146,16 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																			}}
 																			title={
 																				<>
-																					<Typography variant='h6'>
+																					{t('blankSelection')}
+																					{/* <Typography variant='h6'>
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
 																						{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
-																					</Typography>
+																					</Typography> */}
 																				</>
 																			}
+																			icon={<CalendarIcon />}
 																		/>
 																	</Box>
 																</Box>
@@ -154,18 +163,20 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																<Box className='timeline-field'>
 																	<Box className='calendar-btn'>
 																		<OKRButton
-																			tooltipClassName='tooltip-layout3'
+																			//tooltipClassName='tooltip-layout3'
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
 																			title={
 																				<>
-																					<Typography variant='h6'>
+																					{t('blankSelection')}
+																					{/* <Typography variant='h6'>
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
 																						{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
-																					</Typography>
+																					</Typography> */}
 																				</>
 																			}
+																			icon={<CalendarIcon />}
 																		/>
 																	</Box>
 																</Box>
@@ -174,7 +185,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													</Box>
 													<Box className='okr-field-actions'>
 														<OKRButton
-															title={t('KrAttributeText')}
+															title={t('okrHoverText')}
+															openTooltip={isValidOkrKr(item, 'kr')}
 															className={
 																!checkMandatoryFieldforKR(item) && finalSubmitted
 																	? 'settings-btn settings-btn-error'
@@ -190,6 +202,11 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																removeLocalStorageItem('showCallouts');
 															}}
 															icon={<SettingsIcon />}
+															tooltipClassName={` ${
+																!checkMandatoryFieldforKR(item) && finalSubmitted
+																	? 'tooltip-layout3 tooltip-error-new'
+																	: 'tooltip-layout3'
+															}`}
 														/>
 
 														<OKRButton
@@ -203,75 +220,27 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									</ListItem>
-
 									{(item.keyDescription && item.keyDescription.trim() !== '') || krFocus ? (
-										<React.Fragment>
-											<ListItem className='okr-col2 contributors newKrList'>
-												<Box className='okr-col2'>
-													<Box className='contributors-avatar-group'>
-														<UserAvatarGroup
-															{...props}
-															contributorDetails={
-																item?.contributors && item?.contributors.length
-																	? item?.contributors
-																			.slice(1, item?.contributors.length)
-																			.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-																	: []
-															}
-															avatarClassName=''
-															isButtonVisible={false}
-															max={3}
-															handleAddUserClick={() => {}}
-															loginUserAvatar={loginUserAvatar}
-															currentUser={false}
-															contributorDetailsType={true}
-														/>
-														{item?.contributors.length <= 0 && <SkeletonAvatar />}
-													</Box>
-												</Box>
-											</ListItem>
-
-											<ListItem className='okr-col3 newKrList'>
-												{item.keyDescription && item.keyDescription.trim() !== '' && (
-													<Box className='confidence-btn-wrap'>
-														<KrConfidencePopper
-															kr={item}
-															type={2}
-															canUpdateConfidence={false}
-															currentUser={currentUser}
-															confidenceValue={item.confidenceId}
-															isNew={true}
-															showWeekelyTrend={false}
-															isTeamView={props.isTeamView}
-															updateKrData={(confidenceId: number) =>
-																handleNewKeyResultChange(confidenceId, 'confidenceId', item)
-															}
-															{...props}
-														/>
-													</Box>
-												)}
-											</ListItem>
-											<ListItem className='okr-col4 newKrList'>
-												<OkrProgressBar
-													{...props}
-													parentOkr={okr}
-													okr={item}
-													type={'kr'}
-													t={t}
-													updateProgress={updateProgress}
-													showEditLoader={showEditLoader}
-													currentUser={currentUser}
-													okrMasterData={okrMasterData}
-													teamsOkr={props.teamsOkr}
-													showArchiveList={showArchiveList}
-													newKr={true}
-													isScoreLocked={listOkrResult?.isScoreLocked}
-													enqueueSnackbar={enqueueSnackbar}
-													isAnyDrawerOpened={props.isAnyDrawerOpened}
-													appDrawerInfo={props.appDrawerInfo}
-												/>
-											</ListItem>
-										</React.Fragment>
+										<ListItem className='okr-col2 '>
+											<OKRListProgressBar
+												{...props}
+												parentOkr={okr}
+												kr={item}
+												krObj={item}
+												setOpenKrId={() => {}}
+												newKr={true}
+												loginUserAvatar={item.contributors && item.contributors.length ? item.contributors[0] : item}
+												contributorDetails={
+													item?.contributors && item?.contributors.length
+														? item?.contributors
+																.slice(1, item?.contributors.length)
+																.filter((items: any) => !items.isSource)
+														: []
+												}
+												isEditable={false}
+												classNames={'create-progress-bar'}
+											/>
+										</ListItem>
 									) : (
 										''
 									)}

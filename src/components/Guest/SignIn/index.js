@@ -73,17 +73,7 @@ export default function Login(props) {
 				setLocalStorageItem('impersonateUserDetail', '');
 			}
 		}
-
-		if (
-			(isImpersonateDetail.isResetPassword === 'true' || isImpersonateDetail.forgetPassword === 'true') &&
-			isImpersonateDetail.isSSO === 'false'
-		) {
-			setLocalStorageItem('isResetLink', isImpersonateDetail.emailId);
-			props.history.push('/reset-password');
-			removeLocalStorageItem('isStorageClear');
-		} else {
-			tenantActionOkrAPI();
-		}
+		tenantActionOkrAPI();
 	});
 
 	const tenantActionOkrAPI = () => {
@@ -109,20 +99,37 @@ export default function Login(props) {
 						setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
 						setLocalStorageItem('isAuthUserValidate', resp.data.entity.isAuthenticated);
 
-						if (impersonateUserDetail && impersonateUserDetail.emailId && !impersonateUserDetail.isImpersonate) {
-							//Instance creation db/SSO login
-							authenticatedTenantAPI(impersonateUserDetail.emailId);
-						}
-						if (impersonateUserDetail && impersonateUserDetail.emailId && impersonateUserDetail.isImpersonate) {
-							//Impersonate from support portal
-							authenticatedTenantAPI(impersonateUserDetail.emailId);
-						} else if (resp.data.entity.isSSO) {
-							auth.signinRedirect();
+						if (
+							(impersonateUserDetail.isResetPassword === 'true' || impersonateUserDetail.forgetPassword === 'true') &&
+							impersonateUserDetail.isSSO === 'false'
+						) {
+							if (resp.data.entity.isAuthenticated) {
+								props.history.push('/custom-login');
+								props.updateStatus();
+								removeLocalStorageItem('isStorageClear');
+							} else {
+								setLocalStorageItem('isResetLink', impersonateUserDetail.emailId);
+								props.history.push('/reset-password');
+								props.updateStatus();
+								removeLocalStorageItem('isStorageClear');
+							}
+							window.location.reload();
 						} else {
-							//normal db login
-							props.history.push('/custom-login');
-							props.updateStatus();
-							removeLocalStorageItem('isStorageClear');
+							if (impersonateUserDetail && impersonateUserDetail.emailId && !impersonateUserDetail.isImpersonate) {
+								//Instance creation db/SSO login
+								authenticatedTenantAPI(impersonateUserDetail.emailId);
+							}
+							if (impersonateUserDetail && impersonateUserDetail.emailId && impersonateUserDetail.isImpersonate) {
+								//Impersonate from support portal
+								authenticatedTenantAPI(impersonateUserDetail.emailId);
+							} else if (resp.data.entity.isSSO) {
+								auth.signinRedirect();
+							} else {
+								//normal db login
+								props.history.push('/custom-login');
+								props.updateStatus();
+								removeLocalStorageItem('isStorageClear');
+							}
 						}
 					}
 				});

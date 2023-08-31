@@ -131,7 +131,7 @@
 			}
 		}
 		&:hover {
-			box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+			@include default-shadow;
 			z-index: 1;
 		}
 	}
@@ -297,7 +297,7 @@
 	left: -3em;
 	top: 2em;
 	.MuiPaper-elevation1 {
-		@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+		@include default-shadow;
 		@include border-radius(6px);
 		&:before {
 			width: 0.75em;

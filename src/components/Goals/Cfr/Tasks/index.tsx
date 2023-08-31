@@ -1,18 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
-import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon } from '../../../../config/svg/CommonSvg';
-import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
-import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
-import { NoRecord } from '../NoRecord';
+import { Box, Typography } from '@material-ui/core';
+// import { OKRButton } from '../../../Common/OKRButton';
+// import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+// import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
+// import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
+// import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../Common/Dialog';
 import {
 	getCurrentUserDetails,
-	getTime,
-	GAevent,
-	isTrialVersion,
+	// getTime,
+	// GAevent,
+	// isTrialVersion,
 	getUserDetails,
 	formatOneOnOneRequestDate,
 	getPriorityName,
@@ -20,15 +20,17 @@ import {
 	getGlobalTaskListDueDate,
 	checkIsInitialListCall,
 } from '../../../../config/utils';
-import { AddText } from '../AddText';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+// import { AddText } from '../AddText';
+// import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { Enums } from '../../../../config/enums';
 import { CreateTask } from '../../../GlobalTask/CreateTask';
 import '../../../../styles/pages/drawer/krTaskDrawer.scss';
 import {
 	completedGlobalTask,
 	deleteGlobalTask,
+	fetchGlobalTaskPending,
 	getAllGlobalTask,
+	getAllGlobalTaskDirect,
 	getRecentAssignee,
 } from '../../../../action/globalTask';
 import { useDispatch, useSelector } from 'react-redux';
@@ -337,7 +339,7 @@ export const Tasks: React.FC<any> = (props) => {
 	minDateValue.setMonth(minDateValue.getMonth() - 60);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
-	const { globalTaskListResponse, globalTaskListStatus, isCreateLinkPopupEnable } = useSelector(
+	const { globalTaskListResponse, globalTaskListStatus, isCreateLinkPopupEnable, createLinkPopupDetail } = useSelector(
 		(state: any) => state.globalTaskReducer
 	);
 	const defaultFormDetails = {
@@ -349,6 +351,7 @@ export const Tasks: React.FC<any> = (props) => {
 		goalTypeId: Enums.ZERO,
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
+		taskLinks: [],
 	};
 	const defaultTaskListRequest = {
 		isMyTask: true,
@@ -370,7 +373,7 @@ export const Tasks: React.FC<any> = (props) => {
 		moduleId: Enums.ONE,
 		employeeId: Enums.ZERO,
 		moduleItemKeyId: Enums.ZERO,
-		krSourceId: Enums.ZERO,
+		krParentId: Enums.ZERO,
 	};
 	const staticFilterObj = {
 		isCompleted: false,
@@ -397,6 +400,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [tabSelectedVal, setTabSelectedVal] = useState(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
@@ -409,6 +413,7 @@ export const Tasks: React.FC<any> = (props) => {
 	}, [isLaunchFormEdited]);
 	useEffect(() => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
+			dispatch(fetchGlobalTaskPending());
 			getAllTask(defaultTaskListRequest);
 			resetTabDetails(false);
 		}
@@ -421,49 +426,7 @@ export const Tasks: React.FC<any> = (props) => {
 	}, []);
 	useEffect(() => {
 		if (globalTaskListStatus) {
-			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
-				const { pagingInfo, entity } = globalTaskListResponse || {};
-				const { totalPages, pageIndex } = pagingInfo || {};
-				const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
-				setCompletedTaskCount(completedCount || Enums.ZERO);
-				setToDoTaskCount(toDoCount || Enums.ZERO);
-				if (taskGroupByResponses && taskGroupByResponses.length) {
-					setTaskGroupByList(taskGroupByResponses);
-				} else {
-					setTaskGroupByList([]);
-				}
-				const updatedTaskListings =
-					taskListings && taskListings.length
-						? taskListings.map((rec: any) => ({
-								...rec,
-								momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
-								historyDate: rec?.dueDate,
-								history: rec.taskName,
-						  }))
-						: [];
-
-				if (totalPages > Enums.ONE && totalPages > pageIndex) {
-					setShowLoadMore(true);
-				} else {
-					setShowLoadMore(false);
-				}
-
-				if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-					setAllTaskList(updatedTaskListings || []);
-				} else {
-					if (allTaskList && allTaskList.length) {
-						setAllTaskList([...allTaskList, ...updatedTaskListings]);
-					} else {
-						setAllTaskList([...updatedTaskListings]);
-					}
-				}
-			} else {
-				setCompletedTaskCount(Enums.ZERO);
-				setToDoTaskCount(Enums.ZERO);
-				setShowLoadMore(false);
-				setTaskGroupByList(null);
-				setAllTaskList(null);
-			}
+			renderTaskListDetails(globalTaskListResponse, null);
 			setLoader(false);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -494,12 +457,17 @@ export const Tasks: React.FC<any> = (props) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
 		// } else {
+		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+		const id2 = document.getElementById('taskLinkTextPopup');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited &&
-			!isCreateLinkPopupEnable
+			!id?.contains(event.target) &&
+			!id2?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -547,7 +515,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: okr.goalObjectiveId,
-				krSourceId: okr?.source || Enums.ZERO,
+				krParentId: okr?.importedId || Enums.ZERO,
 				employeeId: props?.okr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -559,7 +527,7 @@ export const Tasks: React.FC<any> = (props) => {
 			requestPayload = {
 				...requestPayload,
 				moduleItemKeyId: kr.goalKeyId,
-				krSourceId: kr?.source || Enums.ZERO,
+				krParentId: kr?.importedId || Enums.ZERO,
 				employeeId: props?.kr?.teamId
 					? userDetail?.employeeId || Enums.ZERO
 					: isPeopleView()
@@ -590,11 +558,80 @@ export const Tasks: React.FC<any> = (props) => {
 		setFormDetails(defaultFormDetails);
 		setIsLaunchFormEdited(false);
 		if (resetType) {
-			setFilterDetails(staticFilterObj);
-			setPageIndex(1);
-			const data = { ...defaultTaskListRequest, isMyTask: tabSelected === Enums.ONE ? true : false };
-			setGlobalTaskRequest(data);
+			setFilterDetails({ staticFilterObj, taskGroupByType: Enums.ZERO });
+			// setPageIndex(1);
+			// const data = { ...defaultTaskListRequest, isMyTask: true, taskGroupByType: Enums.ZERO };
+			// setGlobalTaskRequest(data);
+			// getAllTask(data || null);
 		}
+	};
+	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
+		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
+			const { pagingInfo, entity } = taskListResp || {};
+			const { totalPages = 1, pageIndex = 0 } = pagingInfo || {};
+			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
+			setCompletedTaskCount(completedCount || Enums.ZERO);
+			setToDoTaskCount(toDoCount || Enums.ZERO);
+			if (taskGroupByResponses && taskGroupByResponses.length) {
+				setTaskGroupByList(taskGroupByResponses);
+			} else {
+				setTaskGroupByList([]);
+			}
+			const updatedTaskListingsData =
+				taskListings && taskListings.length
+					? taskListings?.filter((rec: any) => rec.taskId !== newTask?.taskId)
+					: taskListings;
+			const newTaskList = newTask ? [newTask, ...updatedTaskListingsData] : updatedTaskListingsData || [];
+
+			const updatedTaskListings =
+				newTaskList && newTaskList.length
+					? newTaskList.map((rec: any) => ({
+							...rec,
+							momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
+							historyDate: rec?.dueDate,
+							history: rec.taskName,
+					  }))
+					: [];
+
+			if (totalPages > Enums.ONE && totalPages > pageIndex) {
+				setShowLoadMore(true);
+			} else {
+				setShowLoadMore(false);
+			}
+
+			if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
+				setAllTaskList(updatedTaskListings || []);
+			} else {
+				if (allTaskList && allTaskList.length) {
+					setAllTaskList([...allTaskList, ...updatedTaskListings]);
+				} else {
+					setAllTaskList([...updatedTaskListings]);
+				}
+			}
+		} else {
+			setCompletedTaskCount(Enums.ZERO);
+			setToDoTaskCount(Enums.ZERO);
+			setShowLoadMore(false);
+			setTaskGroupByList(null);
+			setAllTaskList(null);
+		}
+	};
+	const getAllTaskCallBack = async (entity: any) => {
+		setPageIndex(1);
+		const data = { ...globalTaskRequest, taskGroupByType: Enums.ZERO };
+		setGlobalTaskRequest(data);
+		let taskListResp: any = await dispatch(getAllGlobalTaskDirect(data));
+		if (taskListResp && taskListResp?.data) {
+			renderTaskListDetails(taskListResp?.data, entity || null);
+		}
+		//  else {
+		// 	resetTabDetails(false);
+		// if (allTaskList && allTaskList.length) {
+		// 	entity ? setAllTaskList([entity, ...allTaskList]) : setAllTaskList([...allTaskList]);
+		// } else {
+		// 	entity ? setAllTaskList([entity]) : setAllTaskList([]);
+		// }
+		// }
 	};
 	const getRecentSearchesList = () => {
 		try {
@@ -611,7 +648,7 @@ export const Tasks: React.FC<any> = (props) => {
 	 */
 	const callUpdateTaskDetailsAPI = async (task: any) => {
 		// let tasksCopy = [...allTaskList];
-		let data = {
+		let data: any = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
 			taskType: Enums.ONE,
@@ -622,6 +659,14 @@ export const Tasks: React.FC<any> = (props) => {
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
 		};
+
+		if (task.link) {
+			let formTaskLink: any[] = [];
+			task.link.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			data.link = formTaskLink;
+		}
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
@@ -673,7 +718,13 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -689,7 +740,13 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -699,7 +756,14 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		setPageIndex(1);
 		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -730,6 +794,7 @@ export const Tasks: React.FC<any> = (props) => {
 					taskVal.openEditMode = true;
 					taskVal.isEditMode = true;
 				} else {
+					taskVal.taskName = taskVal?.history || '';
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
@@ -770,6 +835,7 @@ export const Tasks: React.FC<any> = (props) => {
 			task.disabled = false;
 		});
 		setAllTaskList([...tasksCopy]);
+		setIsTaskEdited(false);
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
@@ -785,6 +851,21 @@ export const Tasks: React.FC<any> = (props) => {
 			callUpdateTaskDetailsAPI(taskDetail);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
+		}
+	};
+	const handleTaskLinkChange = (links: any[], task: any) => {
+		try {
+			const requestPayload = {
+				...task,
+				link: links,
+			};
+			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy[index].link = links;
+			setAllTaskList([...tasksCopy]);
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
 		}
 	};
 	const resetCalendarDate = (isDirect: boolean) => {
@@ -890,9 +971,8 @@ export const Tasks: React.FC<any> = (props) => {
 			callUpdateTaskDetailsAPI(requestPayload);
 		}
 	};
-	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
-		const requestPayload = { ...task, assignedTo: null };
-		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
+	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false) => {
+		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
 		updatedSelectedTaskItem(requestPayload, 'assignedTo');
 		callUpdateTaskDetailsAPI(requestPayload);
 	};
@@ -1002,6 +1082,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -1057,7 +1138,7 @@ export const Tasks: React.FC<any> = (props) => {
 							goalId={type === 1 ? okr.goalObjectiveId : kr.goalKeyId}
 							dueDate={kr.dueDate}
 							goalTypeId={type}
-							getAllTaskCallBack={getAllTask}
+							getAllTaskCallBack={getAllTaskCallBack}
 							globalTaskRequest={globalTaskRequest}
 							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 							getRecentSearchesList={getRecentSearchesList}
@@ -1119,6 +1200,7 @@ export const Tasks: React.FC<any> = (props) => {
 						taskGroupByList={taskGroupByList}
 						handleCollapseTask={handleCollapseTask}
 						openGroupByTask={openGroupByTask}
+						setOpenGroupByTask={setOpenGroupByTask}
 						defaultRecentUserList={defaultRecentUserList}
 						searchTextArray={searchTextArray}
 						setSearchTextArray={setSearchTextArray}
@@ -1132,6 +1214,7 @@ export const Tasks: React.FC<any> = (props) => {
 						callingFrom={'KrTask'}
 						handleSearchText={handleSearchText}
 						searchedInEmpId={isPeopleView() ? 'Other' : 'Current'}
+						handleTaskLinkChange={handleTaskLinkChange}
 					/>
 				)}
 			</Box>

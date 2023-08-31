@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
-import { Avatar, Box, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Badge, Box, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import { AvatarGroup } from '@material-ui/lab';
@@ -30,6 +30,7 @@ export const TaskListItem: FC<any> = (props) => {
 		handleTaskUpdate,
 		handlePriorityChangeOnEdit,
 		handleAddTaskDueDateChangeOnEdit,
+		handleTaskLinkChange,
 		handleResetButtonClickOnEdit,
 		onSelectedUserOnEdit,
 		handleRemoveAssigneeOnEdit,
@@ -45,6 +46,7 @@ export const TaskListItem: FC<any> = (props) => {
 		searchedInEmpId,
 		index,
 		task,
+		checkInUserEmpId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -56,9 +58,16 @@ export const TaskListItem: FC<any> = (props) => {
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
+	const validateUserEmpId = () => {
+		const empId = callingFrom === 'CheckInTask' && checkInUserEmpId ? checkInUserEmpId : userDetail?.employeeId;
+		return empId;
+	};
+
 	return (
 		<Box
-			className={`task-list-panel ${highlightRedirectedTask === task?.taskId ? 'highlight-task' : ''}`}
+			className={`task-list-panel ${highlightRedirectedTask === task?.taskId ? 'highlight-task' : ''} ${
+				callingFrom === 'CheckInTask' && task?.isImported ? 'task-list-panel-grey-out' : ' '
+			} ${Boolean(task?.isRecentlyAdded) ? 'highlight-task' : ''}`}
 			key={`global_task_list_item_index_${index + 1}`}
 			id={`global_task_list_item_index_${task?.taskId}`}
 		>
@@ -69,7 +78,9 @@ export const TaskListItem: FC<any> = (props) => {
 						icon={<BorderCheckboxIcon />}
 						checkedIcon={<CheckedIcon />}
 						checked={task?.isCompleted || false}
-						disabled={callForOther ? true : !task?.isEditEnable}
+						disabled={
+							callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
+						}
 						aria-label='Task Checkbox'
 						onChange={(e: any) => {
 							handleEditTaskClose(e, index, task);
@@ -79,10 +90,20 @@ export const TaskListItem: FC<any> = (props) => {
 
 					<Box
 						className={`task-name ${
-							!task.isCompleted && task?.assignedBy?.employeeId === userDetail?.employeeId ? 'task-hover-active' : ''
+							callingFrom === 'CheckInTask' && task?.isImported
+								? ''
+								: !task.isCompleted && task?.assignedBy?.employeeId === validateUserEmpId()
+								? 'task-hover-active'
+								: ''
 						} ${task?.isEditEnable && task?.isEditMode ? 'edit-mode-on' : ''}`}
 						onClick={(event) => {
-							task?.assignedBy?.employeeId === userDetail?.employeeId && handleTaskNameClick(event, task, index);
+							if (task?.assignedBy?.employeeId === validateUserEmpId()) {
+								if (callingFrom === 'CheckInTask' && task?.isImported) {
+									// No Edit call
+								} else {
+									handleTaskNameClick(event, task, index);
+								}
+							}
 						}}
 					>
 						{task?.isEditEnable && task?.isEditMode ? (
@@ -92,15 +113,7 @@ export const TaskListItem: FC<any> = (props) => {
 									maxRows={3}
 									inputProps={{ maxLength: 150 }}
 									multiline
-									disabled={
-										callForOther
-											? true
-											: task?.assignedBy?.employeeId === userDetail?.employeeId
-											? task.isCompleted
-												? true
-												: false
-											: true
-									}
+									disabled={callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : false}
 									value={task.taskName}
 									autoFocus
 									fullWidth
@@ -130,6 +143,9 @@ export const TaskListItem: FC<any> = (props) => {
 								handleAddTaskDueDateChange={(value: any, range: any) =>
 									handleAddTaskDueDateChangeOnEdit(value, range, task)
 								}
+								handleTaskLinkChange={(links: any[]) =>
+									handleTaskLinkChange(links, task)
+								}
 								curCycleData={curCycleData}
 								startDateValue={startDateValue}
 								maxDateValue={maxDateValue}
@@ -142,26 +158,28 @@ export const TaskListItem: FC<any> = (props) => {
 								handleRemoveKR={(e: any) => handleRemoveKROnEdit(e, task)}
 								isCreateTask={false}
 								isActionable={
-									callForOther
+									callingFrom === 'CheckInTask' && task?.isImported
+										? false
+										: callForOther
 										? false
 										: task?.isCompleted
 										? false
-										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										: task?.assignedBy?.employeeId === validateUserEmpId()
 										? true
 										: false
 								} // task?.isEditEnable
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={callingFrom}
 								isKRandDueDateRemove={
-									callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'KrTask'
-										? task?.taskTypeId === Enums.ONE ||
-										  task?.taskTypeId === Enums.TWO ||
-										  task?.taskTypeId === Enums.THREE
+									callingFrom === 'CheckInTask'
+										? true
+										: callingFrom === 'GlobalTask'
+										? task?.taskTypeId === Enums.TWO
 											? true
-											: task?.assignedBy?.employeeId === userDetail?.employeeId
+											: task?.assignedBy?.employeeId === validateUserEmpId()
 											? false
 											: true
-										: task?.assignedBy?.employeeId === userDetail?.employeeId
+										: task?.assignedBy?.employeeId === validateUserEmpId()
 										? false
 										: true
 								}
@@ -205,6 +223,17 @@ export const TaskListItem: FC<any> = (props) => {
 						<Box className='task-aligned-users'>
 							{task?.assignedBy?.employeeId !== task?.assignedTo?.employeeId ? (
 								<Box className='task-assigned-by'>
+									{task?.assignedBy?.isActive ? (
+										<></>
+									) : (
+										<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={t('userDeleted')}>
+											<Badge
+												className={'badge-icon delegated-badge-icon'}
+												overlap='rectangular'
+												badgeContent={<AlertInfoIcon />}
+											></Badge>
+										</Tooltip>
+									)}
 									<Tooltip
 										arrow
 										title={`${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName} delegated the task to ${task?.assignedTo?.firstName} ${task?.assignedTo?.lastName}`}
@@ -229,14 +258,25 @@ export const TaskListItem: FC<any> = (props) => {
 								</Box>
 							) : (
 								<Box className='task-assigned-by'>
+									{task?.assignedBy?.isActive ? (
+										<></>
+									) : (
+										<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={t('userDeleted')}>
+											<Badge
+												className={'badge-icon delegated-badge-icon'}
+												overlap='rectangular'
+												badgeContent={<AlertInfoIcon />}
+											></Badge>
+										</Tooltip>
+									)}
 									<Tooltip
 										arrow
 										title={
 											searchedInEmpId === 'Current'
-												? task?.assignedBy?.employeeId === userDetail?.employeeId
+												? task?.assignedBy?.employeeId === validateUserEmpId()
 													? `Delegated to me`
 													: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
-												: task?.assignedBy?.employeeId === userDetail?.employeeId
+												: task?.assignedBy?.employeeId === validateUserEmpId()
 												? `Delegated to me`
 												: `Delegated to ${task?.assignedBy?.firstName} ${task?.assignedBy?.lastName}`
 										}
@@ -262,20 +302,34 @@ export const TaskListItem: FC<any> = (props) => {
 										<TaskDelegatePopper
 											formDetails={convertTaskDetailsForQuickLinks(task, true)}
 											onSelectedUser={(user: any) => onSelectedUserOnEdit(user, task)}
-											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task)}
+											handleRemoveAssignee={(e: any) => handleRemoveAssigneeOnEdit(e, task, true)}
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
 											isActionable={
-												callForOther
+												callingFrom === 'CheckInTask' && task?.isImported
+													? false
+													: callForOther
 													? false
 													: task?.isCompleted
 													? false
 													: task?.isEditEnable &&
-													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
+													  Boolean(task?.assignedBy?.employeeId === validateUserEmpId()) &&
 													  task?.assignedBy?.isActive
 											}
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+											isRemovable={
+												callingFrom === 'CheckInTask' && task?.isImported
+													? false
+													: callForOther
+													? false
+													: task?.isCompleted
+													? false
+													: task?.isEditEnable && task?.assignedTo?.isActive
+													? true
+													: false
+											}
+											isUserDeleted={task?.assignedTo?.isActive ? false : true}
 										/>
 									</Box>
 								</>
@@ -289,14 +343,17 @@ export const TaskListItem: FC<any> = (props) => {
 											defaultRecentUserList={defaultRecentUserList}
 											popperPosition={'bottom-end'}
 											isActionable={
-												task?.isCompleted
+												callingFrom === 'CheckInTask' && task?.isImported
+													? false
+													: task?.isCompleted
 													? false
 													: task?.isEditEnable &&
-													  Boolean(task?.assignedBy?.employeeId === userDetail?.employeeId) &&
+													  Boolean(task?.assignedBy?.employeeId === validateUserEmpId()) &&
 													  task?.assignedBy?.isActive
 											}
 											isCreateTask={false}
 											setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+											isUserDeleted={task?.assignedTo?.isActive ? false : true}
 										/>
 									</Box>
 								</>
@@ -308,17 +365,21 @@ export const TaskListItem: FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{!callForOther && task?.isEditEnable ? (
-					<Box className='task-list-actions'>
-						<OKRButton
-							handleClick={(e: any) => {
-								handleDeleteTaskOnEdit(e, task);
-							}}
-							className='delete-btn'
-							icon={<DeleteIcon />}
-							title={t('delete')}
-						/>
-					</Box>
+				{!callForOther && task?.isEditEnable && Boolean(task?.assignedBy?.employeeId === validateUserEmpId()) ? (
+					callingFrom === 'CheckInTask' && task?.isImported ? (
+						<></>
+					) : (
+						<Box className='task-list-actions'>
+							<OKRButton
+								handleClick={(e: any) => {
+									handleDeleteTaskOnEdit(e, task);
+								}}
+								className='delete-btn'
+								icon={<DeleteIcon />}
+								title={t('delete')}
+							/>
+						</Box>
+					)
 				) : (
 					<></>
 				)}

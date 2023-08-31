@@ -1038,7 +1038,7 @@
 	.MuiPaper-root {
 		width: 295px;
 		min-width: 295px;
-		@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+		@include default-shadow;
 		@include border-radius(6px);
 		position: relative;
 		&::after,

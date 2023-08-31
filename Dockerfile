@@ -1,7 +1,7 @@
 # build environment
 FROM node:12.2.0-alpine as build
 
-ENV NODE_OPTIONS=--max_old_space_size=4096
+ENV NODE_OPTIONS=--max_old_space_size=8000
 
 
 RUN set -x \

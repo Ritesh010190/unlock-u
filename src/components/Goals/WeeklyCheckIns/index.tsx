@@ -1,8 +1,7 @@
-import * as React from 'react';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Avatar, Box, ClickAwayListener, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, Link, Tooltip, Typography } from '@material-ui/core';
 import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
@@ -16,6 +15,9 @@ import {
 	isTrialVersion,
 	getCurrentUserDetails,
 	getUserDetails,
+	formatFeedbackDate,
+	formatOneOnOneRequestDate,
+	checkUnSavePopUpVisible,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
@@ -32,6 +34,7 @@ import { TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
+import { fetchGlobalTaskPending, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -56,6 +59,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
+	const [checkInFutureDates, setCheckInFutureDates] = React.useState<any>([]);
 	const [defaultCheckInData, setDefaultCheckInData] = React.useState<any>([]);
 	const [checkInData, setCheckInData] = useState<any>([]);
 	const [checkInDataCopy, setCheckInDataCopy] = useState<any>([]);
@@ -69,6 +73,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
 	const [openSettingDrawer, setOpenSettingDrawer] = useState<any>(false);
+	const [checkinNewChip, setCheckinNewChip] = React.useState<any>(null);
 
 	const showApiMsgs = (msg: any, variant: any) => {
 		// enqueueSnackbar(msg, {
@@ -113,6 +118,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
 	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
 	const [totalWeeksCount, setTotalWeeksCount] = useState<number>(0);
+	const [upcomingDateDetails, setUpcomingDateDetails] = useState<any>(null);
 	//const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const dispatch = useDispatch();
 	const { krList, krListDataStatus } = useSelector((state: any) => state.okrReducer);
@@ -257,6 +263,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
+
+			getAllTaskForSelectedCheckIn(selectedUser.employeeId, selectedDate.startDate, selectedDate.endDate);
 			showLoader(false);
 		}
 	};
@@ -301,11 +309,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		showLoader(true);
 		let response = await getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			if (response.data.entity.checkInWeeklyDatesResponse.length) {
-				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
+			const { entity } = response?.data || {};
+			const { checkInWeeklyDatesResponse, upcomingWeeklyDatesResponse } = entity || {};
+			if (checkInWeeklyDatesResponse && checkInWeeklyDatesResponse.length) {
+				let reverseDates: any = checkInWeeklyDatesResponse.reverse();
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
-				setTotalWeeksCount(response.data.entity.checkInWeeklyDatesResponse.length);
+				setTotalWeeksCount(checkInWeeklyDatesResponse.length);
 				if (isFirstLoad) {
 					getLastDate = canCheckInEdit() ? reverseDates.slice(-2)[0] : reverseDates.slice(-3)[0];
 					setTabSelected(canCheckInEdit() ? reverseDates.length - 2 : reverseDates.length - 3);
@@ -320,6 +330,11 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				showLoader(false);
 				setCheckInDates(reverseDates);
 			}
+			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
+				setCheckInFutureDates(upcomingWeeklyDatesResponse);
+			} else {
+				setCheckInFutureDates([]);
+			}
 		}
 	};
 
@@ -328,10 +343,18 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		showLoader(true);
 		let response = await getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			if (response.data.entity.checkInWeeklyDatesResponse.length) {
-				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
+			const { entity } = response?.data || {};
+			const { checkInWeeklyDatesResponse, upcomingWeeklyDatesResponse } = entity || {};
+			if (checkInWeeklyDatesResponse && checkInWeeklyDatesResponse.length) {
+				let reverseDates: any = checkInWeeklyDatesResponse.reverse();
 				showLoader(false);
 				setCheckInDates(reverseDates);
+			}
+
+			if (upcomingWeeklyDatesResponse && upcomingWeeklyDatesResponse?.length) {
+				setCheckInFutureDates(upcomingWeeklyDatesResponse);
+			} else {
+				setCheckInFutureDates([]);
 			}
 		}
 	};
@@ -339,6 +362,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleSelectDate = (e: React.ChangeEvent<HTMLInputElement>, checkInDate: any) => {
 		e.preventDefault();
 		setSelectedDate(checkInDate);
+		setCheckinNewChip(null);
 	};
 
 	const handleQuestionChange = (e: any, checkInQuestion: any, index: number) => {
@@ -418,6 +442,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
+		setCheckinNewChip(null);
 		if (isDirectReportee) {
 			setSelectedUser(user);
 			window.scroll({ top: 0, behavior: 'smooth' });
@@ -431,11 +456,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setActiveClass(true);
 	};
 
-	const handleGoBack = useCallback(() => {
+	const handleGoBack = () => {
 		setIsDataLoaded(false);
 		setSelectedUser(userDetail);
 		setIsFirstLoad(true);
-	}, [selectedUser]);
+
+		setUpcomingDateDetails(null);
+		setCheckinNewChip(null);
+	};
 
 	const canCheckInEdit = () => {
 		if (selectedUser.employeeId === userDetail.employeeId) {
@@ -511,14 +539,206 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleSettingDrawerAction = (event: any, type: string) => {
 		setOpenSettingDrawer(false);
 	};
+	const getCheckInWeekDate = async (dateRange: any, start: any) => {
+		setTabSelected(-1);
+		const upcomingDate = formatFeedbackDate(new Date(start));
+		let data = `empId=${selectedUser.employeeId}&upcomingDate=${upcomingDate}`;
+		let checkInDataResponse = await getCheckInData(data);
+		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
+			let upcomingDate: any = checkInDataResponse.data.entity.upcomingWeeklyDatesResponse;
+			upcomingDate.endDate = formatFeedbackDate(new Date(upcomingDate.endDate));
+			upcomingDate.startDate = formatFeedbackDate(new Date(upcomingDate.startDate));
+			const displayDateIndex =
+				checkInDates && checkInDates?.length
+					? checkInDates?.findIndex((rec: any) => rec?.displayDate === upcomingDate?.displayDate)
+					: -1;
+			if (upcomingDate?.checkInWeekType === Enums.ONE && displayDateIndex === -1) {
+				setCheckinNewChip({ ...upcomingDate });
+				setSelectedDate({ ...upcomingDate });
+				setUpcomingDateDetails(start);
+			} else {
+				setCheckinNewChip(null);
+				setSelectedDate({ ...upcomingDate });
+				setUpcomingDateDetails(start);
+				// const displayDateIndex =
+				// 	checkInDates && checkInDates?.length
+				// 		? checkInDates?.findIndex((rec: any) => rec?.displayDate === upcomingDate?.displayDate)
+				// 		: -1;
+				handleTabChange({}, displayDateIndex);
+			}
+		} else {
+		}
+	};
+	// ********************************************************************
+	// ********************************************************************
+	const defaultTaskListRequest = {
+		isMyTask: true,
+		isCompleted: false,
+		pageSize: Enums.MAX_USER_SIZE,
+		pageIndex: Enums.ONE,
+		order: '',
+		sortingText: '',
+		finder: [],
+		taskFilter: {
+			dueDate: [],
+			taskType: [],
+			priority: [],
+		},
+		startDate: null,
+		endDate: null,
+		taskGroupById: Enums.ZERO,
+		taskGroupByType: Enums.ZERO,
+		moduleId: Enums.TWO,
+		employeeId: Enums.ZERO,
+		moduleItemKeyId: Enums.ZERO,
+		krParentId: Enums.ZERO,
+	};
+	const myRef = useRef<any>(null);
+	const { isCreateLinkPopupEnable, createLinkPopupDetail } = useSelector((state: any) => state.globalTaskReducer);
+	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>(defaultTaskListRequest);
+	const [defaultRecentUserList, setDefaultRecentUserList] = useState<any>([]);
+	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
+	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [showFutureWeekMessage, setShowFutureWeekMessage] = useState<string>('');
 
+	// useEffect(() => {
+	// 	window.scrollTo(0, 0);
+	// 	// getAllTask(defaultTaskListRequest);
+	// 	// if (userDetail && userDetail?.employeeId) {
+	// 	// 	const data = `empId=${userDetail.employeeId}`;
+	// 	// 	dispatch(getKrListing(data));
+	// 	// }
+	// 	// getRecentSearchesList();
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
+
+	useEffect(() => {
+		document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited, isCreateLinkPopupOpen]);
+
+	const handleCheckUnSaveData = (event: any) => {
+		// if (ref3?.current?.contains(event?.target)) {
+		// 	//
+		// } else {
+		const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+		const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
+		if (
+			myRef.current &&
+			!myRef.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isLaunchFormEdited &&
+			!id?.contains(event.target) &&
+			!taskLinkTextPopup?.contains(event.target)
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+		// }
+	};
+	const handleTaskUnSaveCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				await setIsLaunchFormEdited(false);
+				const { target } = modalProps?.event || {};
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+				// resetTabDetails(false);
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
+
+	const getAllTaskForSelectedCheckIn = (empId: any, startDate: any, endDate: any) => {
+		try {
+			const data = {
+				...defaultTaskListRequest,
+				employeeId: empId || Enums.ZERO,
+				startDate: startDate ? formatOneOnOneRequestDate(startDate) : null,
+				endDate: endDate ? formatOneOnOneRequestDate(endDate) : null,
+			};
+			dispatch(fetchGlobalTaskPending());
+			setGlobalTaskRequest(data);
+			getAllTask(data);
+			getRecentSearchesList();
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const getAllTask = (data: any) => {
+		let requestPayload = { ...data };
+		// requestPayload = {
+		// 	...requestPayload,
+		// 	employeeId: userDetail?.employeeId || Enums.ZERO,
+		// 	startDate: null,
+		// 	endDate: null,
+		// };
+		setGlobalTaskRequest(requestPayload);
+		dispatch(getAllGlobalTask(requestPayload, false));
+	};
+
+	const getRecentSearchesList = () => {
+		try {
+			const data = `goalKeyId=${Enums.ZERO}`;
+			getRecentAssigneeList(data);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const getRecentAssigneeList = async (requestParam: any) => {
+		try {
+			const response: any = await dispatch(getRecentAssignee(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				setDefaultRecentUserList(entityList && entityList.length ? entityList : []);
+			} else {
+				setDefaultRecentUserList([]);
+			}
+		} catch (error) {
+			console.error(error);
+			setDefaultRecentUserList([]);
+		}
+	};
+	const handleSaveCallBack = (message: string) => {
+		getCheckInDatesFromTask();
+		isCheckinSubmitted();
+		message && setShowFutureWeekMessage(message);
+		upcomingDateDetails && getCheckInWeekDate({}, upcomingDateDetails);
+		setTimeout(() => {
+			setUpcomingDateDetails(null);
+		}, 2000);
+	};
+	// ********************************************************************
+	// ********************************************************************
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
 				<Box className='check-ins-head'>
 					<Box className='check-ins-head-left'>
 						<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-						<Typography variant='h5' className={checkInResult?.isAlert ? 'red' : ''}>
+						<Typography variant='h6' className={checkInResult?.isAlert ? 'red' : ''}>
 							{checkInResult.remainingDays}
 						</Typography>
 					</Box>
@@ -576,9 +796,18 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h5'>
-										{selectedUser.firstName} {selectedUser.lastName}
-									</Typography>
+									{(selectedUser?.firstName + selectedUser?.lastName).length > 20 ? (
+										<Tooltip title={selectedUser?.firstName + ' ' + selectedUser?.lastName} arrow>
+											<Typography variant='h5'>
+												{(selectedUser?.firstName + ' ' + selectedUser?.lastName).substring(0, 20) + '...'}
+												...
+											</Typography>
+										</Tooltip>
+									) : (
+										<Typography variant='h5'>
+											{selectedUser.firstName} {selectedUser.lastName}
+										</Typography>
+									)}
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
 								</Box>
 							</Box>
@@ -593,6 +822,11 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									showApiMsgs={showApiMsgs}
 									userDetail={userDetail}
 									totalWeeksCount={totalWeeksCount}
+									getCheckInWeekDate={getCheckInWeekDate}
+									checkinNewChip={checkinNewChip}
+									setCheckinNewChip={setCheckinNewChip}
+									showFutureWeekMessage={showFutureWeekMessage || ''}
+									checkInFutureDates={checkInFutureDates}
 								/>
 							)}
 						</Box>
@@ -626,6 +860,21 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									fetchCheckInTaskData={fetchCheckInTaskData}
 									getCheckInDatesFromTask={getCheckInDatesFromTask}
 									{...props}
+									defaultTaskListRequest={defaultTaskListRequest}
+									globalTaskRequest={globalTaskRequest}
+									setGlobalTaskRequest={setGlobalTaskRequest}
+									defaultRecentUserList={defaultRecentUserList}
+									setDefaultRecentUserList={setDefaultRecentUserList}
+									getAllTask={getAllTask}
+									getRecentSearchesList={getRecentSearchesList}
+									krList={krList}
+									setLoader={showLoader}
+									isLaunchFormEdited={isLaunchFormEdited}
+									setIsLaunchFormEdited={setIsLaunchFormEdited}
+									setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+									myRef={myRef}
+									handleSaveCallBack={handleSaveCallBack}
+									checkIfNotLoggedInUser={checkIfNotLoggedInUser}
 								/>
 							) : (
 								<Box className='loading-center'>
@@ -682,6 +931,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleTaskUnSaveCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 			{modalOpen && (
 				<AlertDialog
 					isCancel={true}

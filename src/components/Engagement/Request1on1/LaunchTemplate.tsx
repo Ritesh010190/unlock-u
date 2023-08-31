@@ -27,7 +27,13 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
 import { CreateTask } from '../../GlobalTask/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
-import { completedGlobalTask, deleteGlobalTask, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
+import {
+	completedGlobalTask,
+	deleteGlobalTask,
+	fetchGlobalTaskPending,
+	getAllGlobalTask,
+	getRecentAssignee,
+} from '../../../action/globalTask';
 import { getKrListing, updateTask } from '../../../action/myGoal';
 import { RightArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { TaskList } from '../../GlobalTask/TaskList';
@@ -59,6 +65,8 @@ export const LaunchTemplate = (props: any) => {
 		OtherAllTaskList,
 		setOtherAllTaskList,
 		setCopiedTaskList,
+		updateTaskList,
+		resetHighlightOneOnOneTask,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -115,6 +123,9 @@ export const LaunchTemplate = (props: any) => {
 			setTaskListHeight(details);
 			//}, 100);
 		}
+		if (formDetails?.oneToOnePrivateNotes) {
+			setCollapsePrivate(true);
+		}
 	}, [formDetails]);
 
 	useEffect(() => {
@@ -153,31 +164,6 @@ export const LaunchTemplate = (props: any) => {
 			let updatedRecord = { ...record };
 			const allFinalTask: any = [];
 			copiedTaskList?.forEach((copyTask: any) => {
-				// const requestPayload = {
-				// 	goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
-				// 	taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
-				// 	dueDate: null, // formatOneOnOneRequestDate(formDetails?.taskDueDate || new Date()),
-				// 	goalTypeId: Enums.THREE,
-				// 	taskType: Enums.THREE,
-				// 	isCompleted: false,
-				// 	assignedTo: userDetail?.employeeId || 0,
-				// 	assignedBy: userDetail?.employeeId || 0,
-				// 	assignedByEmailId: userDetail?.emailId || '',
-				// 	assignedByFirstName: userDetail?.firstName || '',
-				// 	assignedByLastName: userDetail?.lastName || '',
-				// 	assignedByImagePath: userDetail?.imagePath || '',
-				// 	isError: true,
-				// 	copiedTaskId: copyTask?.taskId || null,
-				// };
-				// const extraParams = {
-				// 	taskId: createUUID(),
-				// 	isTaskAddedNew: true,
-				// 	isEdited: false,
-				// 	disabled: false,
-				// 	dueDate: null,
-				// 	momentDueDate: null,
-				// };
-				// allFinalTask.push({ ...requestPayload, ...extraParams });
 				let requestPayload1: any = {
 					taskName: copyTask?.taskName ? copyTask?.taskName.trim() : '',
 					dueDate: null,
@@ -221,21 +207,15 @@ export const LaunchTemplate = (props: any) => {
 			setOpenLaunchForm(finalDetails);
 		} else {
 			const record = openLaunchForm?.details || formDetails;
-			// let updatedTasksDetails = null;
-			let updatedRecord = { ...record };
+			let updatedRecord = record ? { ...record } : {};
 			const allFinalTask: any = [];
-			// const { tasksDetails } = record || {};
 			const updatedAllTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			if (updatedAllTaskList?.length) {
-				// const { myTasks, otherTasks } = tasksDetails || {};
 				const myTasksData = updatedAllTaskList?.filter((it: any) => !it?.copiedTaskId);
-				// updatedTasksDetails = { myTasks: [...myTasksData, ...allFinalTask], otherTasks };
 				setAllTaskList([...myTasksData]);
 			} else {
-				// updatedTasksDetails = [...allFinalTask];
 				setAllTaskList([...allFinalTask]);
 			}
-			// updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
 			const finalDetails = {
 				...openLaunchForm,
 				details: { ...updatedRecord, isTaskAddUpdated: true },
@@ -616,6 +596,7 @@ export const LaunchTemplate = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		dispatch(fetchGlobalTaskPending());
 		fetchGlobalTask(Enums.ZERO);
 		if (userDetail && userDetail?.employeeId) {
 			let data = `empId=${userDetail.employeeId}`;
@@ -701,8 +682,8 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
-			const { pagingInfo, entity } = taskListResp || {};
-			const { totalPages, pageIndex } = pagingInfo || {};
+			const { entity } = taskListResp || {};
+			// const { totalPages, pageIndex = 0 } = pagingInfo || {};
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
@@ -711,7 +692,11 @@ export const LaunchTemplate = (props: any) => {
 			} else {
 				setTaskGroupByList([]);
 			}
-			const newTaskList = newTask ? [newTask, ...(taskListings || [])] : taskListings || [];
+			const updatedTaskListingsData =
+				taskListings && taskListings.length
+					? taskListings?.filter((rec: any) => rec.taskId !== newTask?.taskId)
+					: taskListings;
+			const newTaskList = newTask ? [newTask, ...updatedTaskListingsData] : updatedTaskListingsData || [];
 
 			const updatedTaskListings =
 				newTaskList && newTaskList.length
@@ -722,39 +707,7 @@ export const LaunchTemplate = (props: any) => {
 							history: rec.taskName,
 					  }))
 					: [];
-
-			// if (totalPages > Enums.ONE && totalPages > pageIndex) {
-			// 	setShowLoadMore(true);
-			// } else {
-			// 	setShowLoadMore(false);
-			// }
-
-			// if (pageIndex === Enums.ZERO || pageIndex === Enums.ONE) {
-			// 	if (select1on1Tab === Enums.ONE) {
-			// 		setAllTaskList(updatedTaskListings || []);
-			// 	}
-			// 	if (select1on1Tab === Enums.TWO) {
-			// 		setOtherAllTaskList(updatedTaskListings || []);
-			// 	}
-			// } else {
-			// 	if (allTaskList && allTaskList.length) {
-			// 		// setAllTaskList([...allTaskList, ...updatedTaskListings]);
-			// 	if (select1on1Tab === Enums.ONE) {
-			// 		setAllTaskList([...allTaskList, ...updatedTaskListings]);
-			// 	}
-			// 	if (select1on1Tab === Enums.TWO) {
-			// 		setOtherAllTaskList([...OtherAllTaskList, ...updatedTaskListings]);
-			// 	}
-			// } else {
-			// setAllTaskList([...updatedTaskListings]);
-			if (select1on1Tab === Enums.ONE) {
-				setAllTaskList([...updatedTaskListings]);
-			}
-			if (select1on1Tab === Enums.TWO) {
-				setOtherAllTaskList([...updatedTaskListings]);
-			}
-			// 	}
-			// }
+			updateTaskList(updatedTaskListings, select1on1Tab);
 		}
 	};
 	const getMyTaskDetails = () => {
@@ -821,7 +774,13 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, isCompleted: checked, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			isCompleted: checked,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		// dispatch(getAllGlobalTask(data, false));
@@ -837,7 +796,13 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, taskGroupByType, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			taskGroupByType,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, taskGroupByType });
@@ -846,13 +811,26 @@ export const LaunchTemplate = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		// setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
-		const data = { ...globalTaskRequest, pageIndex: 1, sortingText, order, isMyTask: getMyTaskDetails() };
+		const data = {
+			...globalTaskRequest,
+			taskGroupById: Enums.ZERO,
+			pageIndex: 1,
+			sortingText,
+			order,
+			isMyTask: getMyTaskDetails(),
+		};
 		setGlobalTaskRequest(data);
 		getAllTask(data);
 		setFilterDetails({ ...filterDetails, sortingText, order });
 	};
 	const handleTaskNameClick = (e: any, task: any, index: number) => {
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		let tasksCopy: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
 		if (!task.isCompleted) {
 			tasksCopy.forEach((taskVal: any) => {
 				if (taskVal.taskId === task.taskId) {
@@ -864,11 +842,17 @@ export const LaunchTemplate = (props: any) => {
 				}
 			});
 
-			setAllTaskList([...tasksCopy]);
+			updateTaskList(tasksCopy, select1on1Tab);
 		}
 	};
 	const handleTaskChange = (e: any, index: any, allTasks: any) => {
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		let tasksCopy: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
 
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
@@ -879,7 +863,7 @@ export const LaunchTemplate = (props: any) => {
 			}
 		});
 
-		setAllTaskList([...tasksCopy]);
+		updateTaskList(tasksCopy, select1on1Tab);
 	};
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any) => {
@@ -890,29 +874,54 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 	const handleEditTaskClose = (event: any, index: any, task: any) => {
-		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		// const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		let tasksCopy: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
 		tasksCopy[index].taskName = task?.history || '';
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
 		tasksCopy.forEach((task: any) => {
 			task.disabled = false;
 		});
-		setAllTaskList([...tasksCopy]);
-	};
 
+		updateTaskList(tasksCopy, select1on1Tab);
+	};
+	const callUpdateOthersTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
+		if (task?.taskId) {
+			let tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+			tasksCopy = tasksCopy.map((taskVal: any) => {
+				if (taskVal.taskId === task.taskId) {
+					// taskVal = data;
+					taskVal.isEditMode = false;
+					if (key1) {
+						if (key1 === 'assignedTo' && !task[key1]) {
+							taskVal[key1] = task?.assignedBy || null;
+						} else {
+							taskVal[key1] = task[key1];
+						}
+					}
+					if (key2) {
+						taskVal[key2] = task[key2];
+					}
+					if (key3) {
+						taskVal[key3] = task[key3];
+					}
+					if (key4) {
+						taskVal[key4] = task[key4];
+					}
+				}
+				return taskVal;
+			});
+
+			updateTaskList(tasksCopy, select1on1Tab);
+		}
+		getRecentSearchesList();
+	};
 	const callUpdateTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
-		// let tasksCopy = [...allTaskList];
-		// let data = {
-		// 	taskId: task?.taskId || Enums.ZERO,
-		// 	taskName: task?.taskName.trim(),
-		// 	taskType: Enums.ONE,
-		// 	goalId: task?.goalId || Enums.ZERO,
-		// 	goalTypeId: Enums.TWO,
-		// 	dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
-		// 	priority: task?.priorityId || Enums.ONE,
-		// 	isCompleted: task?.isCompleted || false,
-		// 	assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
-		// };
 		if (task?.taskId) {
 			let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			tasksCopy = tasksCopy.map((taskVal: any) => {
@@ -939,49 +948,46 @@ export const LaunchTemplate = (props: any) => {
 				return taskVal;
 			});
 
-			setAllTaskList([...tasksCopy]);
+			updateTaskList(tasksCopy, select1on1Tab);
 		}
 		getRecentSearchesList();
-		/* setLoader(true);
-		let updateTaskResponse: any = await dispatch(updateTask(data));
-		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
-			const { entity } = updateTaskResponse?.data || {};
-			if (entity) {
-				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-				tasksCopy = tasksCopy.map((taskVal: any) => {
-					if (taskVal.taskId === data.taskId) {
-						taskVal = data;
-						taskVal.isEditMode = false;
-					}
-					return taskVal;
-				});
-
-				setAllTaskList([...tasksCopy]);
-			}
-			getRecentSearchesList();
-			setLoader(false);
-		} else {
-			const responseAPI = updateTaskResponse.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			console.log(messages);
-			setLoader(false);
-		}*/
 	};
 	const handleTaskUpdate = async (taskDetail: any, isTaskDueDateChange: boolean, index: number) => {
 		if (taskDetail?.taskName && taskDetail?.taskName.trim() !== '') {
-			// setLoader(true);
-			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			let tasksCopy: any[] = [];
+			if (select1on1Tab === Enums.ONE) {
+				tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			} else if (select1on1Tab === Enums.TWO) {
+				tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+			}
 			tasksCopy[index].isEditMode = false;
 			tasksCopy[index].openEditMode = false;
 			tasksCopy.forEach((task: any) => {
 				task.disabled = false;
 			});
-			setAllTaskList([...tasksCopy]);
 
-			// callUpdateTaskDetailsAPI(taskDetail);
+			updateTaskList(tasksCopy, select1on1Tab);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
+		}
+	};
+	const handleTaskLinkChange = (links: any[], task: any) => {
+		try {
+			let formTaskLink: any[] = [];
+			links.forEach((linkArray: any) => {
+				formTaskLink.push(linkArray.link);
+			});
+			const requestPayload = {
+				...task,
+				link: formTaskLink,
+			};
+			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
+			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy[index].link = links;
+			setAllTaskList([...tasksCopy]);
+			callUpdateTaskDetailsAPI(requestPayload);
+		} catch (error) {
+			console.error(error);
 		}
 	};
 	const resetCalendarDate = (isDirect: boolean) => {
@@ -1005,25 +1011,7 @@ export const LaunchTemplate = (props: any) => {
 	/**
 	 * Task Name Change action end here
 	 */
-	// const updatedSelectedTaskItem = (task: any, keyName: string, keyName2?: string, keyName3?: string) => {
-	// 	const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-	// 	tasksCopy.forEach((taskVal: any) => {
-	// 		if (taskVal.taskId === task.taskId) {
-	// 			if (keyName) {
-	// 				taskVal[keyName] = task[keyName];
-	// 			}
-	// 			if (keyName2) {
-	// 				taskVal[keyName2] = task[keyName2];
-	// 			}
-	// 			if (keyName3) {
-	// 				taskVal[keyName3] = task[keyName3];
-	// 			}
-	// 		}
-	// 	});
-
-	// 	setAllTaskList([...tasksCopy]);
-	// };
-	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
+	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any, type: number) => {
 		try {
 			const requestPayload = {
 				...task,
@@ -1031,12 +1019,16 @@ export const LaunchTemplate = (props: any) => {
 				priorityId: taskType || Enums.ONE,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
-			callUpdateTaskDetailsAPI(requestPayload, 'priority', 'priorityId');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'priority', 'priorityId');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'priority', 'priorityId');
+			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
-	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any) => {
+	const handleAddTaskDueDateChangeOnEdit = (value: any, range: any, task: any, type: number) => {
 		try {
 			const requestPayload = {
 				...task,
@@ -1046,17 +1038,25 @@ export const LaunchTemplate = (props: any) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
-	const handleResetButtonClickOnEdit = (task: any) => {
+	const handleResetButtonClickOnEdit = (task: any, type: number) => {
 		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+		if (type === Enums.ONE) {
+			callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+		} else {
+			callUpdateOthersTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+		}
 	};
-	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
+	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any, type: number) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
 			const requestPayload = {
 				...task,
@@ -1065,10 +1065,14 @@ export const LaunchTemplate = (props: any) => {
 				goalLinkDetails: selectedKR,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
-			callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+			}
 		}
 	};
-	const handleRemoveKROnEdit = (e: any, task: any) => {
+	const handleRemoveKROnEdit = (e: any, task: any, type: number) => {
 		const requestPayload = {
 			...task,
 			goalTypeId: Enums.ZERO,
@@ -1076,32 +1080,49 @@ export const LaunchTemplate = (props: any) => {
 			goalLinkDetails: null,
 		};
 		// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
-		callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
-	};
-	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
-		if (selectedUser && selectedUser?.employeeId) {
-			const requestPayload = { ...task, assignedTo: selectedUser };
-			// console.log('onSelectedUserOnEdit ===> ', requestPayload);
-			// updatedSelectedTaskItem(requestPayload, 'assignedTo');
-			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+		if (type === Enums.ONE) {
+			callUpdateTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
+		} else {
+			callUpdateOthersTaskDetailsAPI(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
 		}
 	};
-	const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
-		const requestPayload = { ...task, assignedTo: null };
-		// console.log('handleRemoveAssigneeOnEdit ===> ', requestPayload);
-		// updatedSelectedTaskItem(requestPayload, 'assignedTo');
-		callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+	const onSelectedUserOnEdit = (selectedUser: any, task: any, type: number) => {
+		if (selectedUser && selectedUser?.employeeId) {
+			const requestPayload = { ...task, assignedTo: selectedUser };
+			// updatedSelectedTaskItem(requestPayload, 'assignedTo');
+			if (type === Enums.ONE) {
+				callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+			} else {
+				callUpdateOthersTaskDetailsAPI(requestPayload, 'assignedTo');
+			}
+		}
 	};
-	const handleCompleteTaskOnEdit = async (e: any, task: any) => {
+	// const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
+	// 	const requestPayload = { ...task, assignedTo: null };
+	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false, type: number) => {
+		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
+		// updatedSelectedTaskItem(requestPayload, 'assignedTo');
+		if (type === Enums.ONE) {
+			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
+		} else {
+			callUpdateOthersTaskDetailsAPI(requestPayload, 'assignedTo');
+		}
+	};
+	const handleCompleteTaskOnEdit = async (e: any, task: any, type: number) => {
 		try {
 			const { checked } = e.target;
 			const updatedTaskDetails = { ...task, isCompleted: checked };
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+
 			if (task?.taskId && task?.isTaskAddedNew) {
 				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
 			} else {
 				setLoader(true);
-				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				if (type === Enums.ONE) {
+					callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				} else {
+					callUpdateOthersTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				}
 				const requestPayload = { taskId: task.taskId, isCompleted: checked };
 				const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
 				if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
@@ -1112,42 +1133,16 @@ export const LaunchTemplate = (props: any) => {
 					const responseAPI = taskCompleteResponse?.data?.messageList || {};
 					const keys = Object.keys(responseAPI);
 					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-					console.log('handleCompleteTaskOnEdit ===> Error ', messages);
+					console.error('handleCompleteTaskOnEdit ===> Error ', messages);
 					// showApiMsgs(`${messages} `, 'error');
 					setLoader(false);
 				}
 			}
 		} catch (error) {
-			console.log('handleCompleteTaskOnEdit ===> Error ', error);
+			console.error('handleCompleteTaskOnEdit ===> Error ', error);
 			// showApiMsgs(t('someErrorOccurred'), 'error');
 		}
 	};
-	// const handleCompleteTask = async (e: any, task: any) => {
-	// 	const currentTasks = [...allTaskList];
-	// 	const { checked } = e.target;
-	// 	let updateTask = currentTasks.map((item: any) => {
-	// 		if (item.taskId === task.taskId) {
-	// 			return {
-	// 				...item,
-	// 				isCompleted: checked,
-	// 				isUpdatingMode: true,
-	// 			};
-	// 		} else {
-	// 			return {
-	// 				...item,
-	// 			};
-	// 		}
-	// 	});
-	// 	let postData = { taskId: task.taskId, isCompleted: checked };
-	// 	setLoader(true);
-	// 	setAllTaskList(updateTask);
-	// 	const taskCompleteResponse = await props.taskCompleted(postData);
-	// 	if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
-	// 		// showApiMsgs(t('taskUpdate'), 'success');
-	// 		// setIsCfrUpdated(true);
-	// 		getAllTask();
-	// 	}
-	// };
 	const handleDeleteTaskOnEdit = (e: any, task: any) => {
 		if (task?.taskId && task?.isTaskAddedNew) {
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
@@ -1215,6 +1210,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleSearchText = (searchText = '') => {
 		setLoader(true);
 		setPageIndex(1);
+		setOpenGroupByTask({ taskExpand: false, taskGroupById: 0 });
 		const data = {
 			...globalTaskRequest,
 			pageIndex: 1,
@@ -1286,8 +1282,9 @@ export const LaunchTemplate = (props: any) => {
 			requestLinkDetails: null,
 			isError: requestPayload?.isError || false,
 			copiedTaskId: requestPayload?.copiedTaskId || null,
+			link: requestPayload.link,
+			isRecentlyAdded: requestPayload?.isRecentlyAdded || false,
 		};
-		// console.log('handleSaveCallBack ===> newTask ===> ', newTask);
 		if (type === 'direct') {
 			return newTask;
 		} else {
@@ -1436,6 +1433,7 @@ export const LaunchTemplate = (props: any) => {
 									editorId={`requestOneOnOneAgendaOnLaunch`}
 									removedPlugins={roleRemovePlugin}
 									placeHolderText={t('writeAgendaLabel')}
+									showEmoticons={true}
 								/>
 							</Collapse>
 						</>
@@ -1531,9 +1529,12 @@ export const LaunchTemplate = (props: any) => {
 										renderTaskListDetails={renderTaskListDetails}
 										getRecentSearchesList={getRecentSearchesList}
 										handleSaveCallBack={handleSaveCallBack}
+										resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
 									/>
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
+									!completedTaskCount &&
+									!toDoTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										<Box className='welcome-content no-task-create'>
 											<Box textAlign='center'>
@@ -1574,18 +1575,29 @@ export const LaunchTemplate = (props: any) => {
 											handleEditTaskClose={handleEditTaskClose}
 											handleTaskUpdate={handleTaskUpdate}
 											setIsLaunchFormEdited={setIsLaunchFormEdited}
-											handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-											handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-											handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-											onSelectedUserOnEdit={onSelectedUserOnEdit}
-											handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-											handleKRLinkOnEdit={handleKRLinkOnEdit}
-											handleRemoveKROnEdit={handleRemoveKROnEdit}
-											handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+											handlePriorityChangeOnEdit={(e: any, taskType: number, task: any) =>
+												handlePriorityChangeOnEdit(e, taskType, task, 1)
+											}
+											handleAddTaskDueDateChangeOnEdit={(value: any, range: any, task: any) =>
+												handleAddTaskDueDateChangeOnEdit(value, range, task, 1)
+											}
+											handleResetButtonClickOnEdit={(task: any) => handleResetButtonClickOnEdit(task, 1)}
+											onSelectedUserOnEdit={(selectedUser: any, task: any) =>
+												onSelectedUserOnEdit(selectedUser, task, 1)
+											}
+											handleRemoveAssigneeOnEdit={(e: any, task: any, isAssigneeSelfRemoved = false) =>
+												handleRemoveAssigneeOnEdit(e, task, isAssigneeSelfRemoved, 1)
+											}
+											handleKRLinkOnEdit={(e: any, selectedKR: any, task: any) =>
+												handleKRLinkOnEdit(e, selectedKR, task, 1)
+											}
+											handleRemoveKROnEdit={(e: any, task: any) => handleRemoveKROnEdit(e, task, 1)}
+											handleCompleteTaskOnEdit={(e: any, task: any) => handleCompleteTaskOnEdit(e, task, 1)}
 											handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 											taskGroupByList={taskGroupByList}
 											handleCollapseTask={handleCollapseTask}
 											openGroupByTask={openGroupByTask}
+											setOpenGroupByTask={setOpenGroupByTask}
 											defaultRecentUserList={defaultRecentUserList}
 											searchTextArray={searchTextArray}
 											setSearchTextArray={setSearchTextArray}
@@ -1599,6 +1611,7 @@ export const LaunchTemplate = (props: any) => {
 											callingFrom={'OneOnOneTask'}
 											handleSearchText={handleSearchText}
 											searchedInEmpId={'Current'}
+											handleTaskLinkChange={handleTaskLinkChange}
 										/>
 									)}
 									{/* <OneOnOneTaskList
@@ -1643,6 +1656,7 @@ export const LaunchTemplate = (props: any) => {
 											editorId={`oneToOnePublicNotes`}
 											removedPlugins={roleRemovePlugin}
 											placeHolderText={t('writeNotes')}
+											showEmoticons={true}
 										/>
 									</Box>
 									<Box className={`collapsed-private-notes ${collapsePrivate ? 'open-private-notes' : ''}`}>
@@ -1664,6 +1678,7 @@ export const LaunchTemplate = (props: any) => {
 												editorId={`oneToOnePrivateNotes`}
 												removedPlugins={roleRemovePlugin}
 												placeHolderText={t('writeNotes')}
+												showEmoticons={true}
 											/>
 										</Collapse>
 									</Box>
@@ -1681,6 +1696,8 @@ export const LaunchTemplate = (props: any) => {
 									/> */}
 									{OtherAllTaskList &&
 									OtherAllTaskList.length === Enums.ZERO &&
+									!completedTaskCount &&
+									!toDoTaskCount &&
 									checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
 										// <Box className='welcome-content'>
 										// 	<Box textAlign='center'>
@@ -1734,18 +1751,29 @@ export const LaunchTemplate = (props: any) => {
 												handleEditTaskClose={handleEditTaskClose}
 												handleTaskUpdate={handleTaskUpdate}
 												setIsLaunchFormEdited={setIsLaunchFormEdited}
-												handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
-												handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-												handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
-												onSelectedUserOnEdit={onSelectedUserOnEdit}
-												handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
-												handleKRLinkOnEdit={handleKRLinkOnEdit}
-												handleRemoveKROnEdit={handleRemoveKROnEdit}
-												handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+												handlePriorityChangeOnEdit={(e: any, taskType: number, task: any) =>
+													handlePriorityChangeOnEdit(e, taskType, task, 2)
+												}
+												handleAddTaskDueDateChangeOnEdit={(value: any, range: any, task: any) =>
+													handleAddTaskDueDateChangeOnEdit(value, range, task, 2)
+												}
+												handleResetButtonClickOnEdit={(task: any) => handleResetButtonClickOnEdit(task, 2)}
+												onSelectedUserOnEdit={(selectedUser: any, task: any) =>
+													onSelectedUserOnEdit(selectedUser, task, 2)
+												}
+												handleRemoveAssigneeOnEdit={(e: any, task: any, isAssigneeSelfRemoved = false) =>
+													handleRemoveAssigneeOnEdit(e, task, isAssigneeSelfRemoved, 2)
+												}
+												handleKRLinkOnEdit={(e: any, selectedKR: any, task: any) =>
+													handleKRLinkOnEdit(e, selectedKR, task, 2)
+												}
+												handleRemoveKROnEdit={(e: any, task: any) => handleRemoveKROnEdit(e, task, 2)}
+												handleCompleteTaskOnEdit={(e: any, task: any) => handleCompleteTaskOnEdit(e, task, 2)}
 												handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
 												taskGroupByList={taskGroupByList}
 												handleCollapseTask={handleCollapseTask}
 												openGroupByTask={openGroupByTask}
+												setOpenGroupByTask={setOpenGroupByTask}
 												defaultRecentUserList={defaultRecentUserList}
 												searchTextArray={searchTextArray}
 												setSearchTextArray={setSearchTextArray}
@@ -1758,8 +1786,9 @@ export const LaunchTemplate = (props: any) => {
 												setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 												callingFrom={'OneOnOneTask'}
 												handleSearchText={handleSearchText}
-												callForOther={true}
+												callForOther={false}
 												searchedInEmpId={'Other'}
+												handleTaskLinkChange={handleTaskLinkChange}
 											/>
 										</>
 									)}

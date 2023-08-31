@@ -69,6 +69,7 @@ import { isOneOnOneRefresh } from '../../../action/signalR';
 import { MomDrawer } from './MomDrawer';
 import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../../config/utils';
+import { getAllGlobalTask } from '../../../action/globalTask';
 
 export const Request1on1 = (props: any) => {
 	const { tabSelected } = props;
@@ -78,7 +79,7 @@ export const Request1on1 = (props: any) => {
 	const { isOneOnOneRefreshValue, isDashboardRefreshValue, isRecognizeRefreshValue } = useSelector(
 		(state: any) => state.signalRReducer
 	);
-	const { isCreateLinkPopupEnable } = useSelector((state: any) => state.globalTaskReducer);
+	const { isCreateLinkPopupEnable, createLinkPopupDetail } = useSelector((state: any) => state.globalTaskReducer);
 
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
@@ -208,6 +209,8 @@ export const Request1on1 = (props: any) => {
 		if (ref3?.current?.contains(event?.target)) {
 			//
 		} else {
+			const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
+			const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
 			if (
 				ref.current &&
 				// (ref1.current?.contains(event.target) ||
@@ -215,7 +218,8 @@ export const Request1on1 = (props: any) => {
 				(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
 				checkUnSavePopUpVisible(event) &&
 				isLaunchFormEdited &&
-				!isCreateLinkPopupEnable
+				!id?.contains(event.target) &&
+				!taskLinkTextPopup?.contains(event.target)
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -486,7 +490,16 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
-	const handleAPIResponse = (response: any, requestType: string, type: string) => {
+	const getEmployeeId = (type: number) => {
+		return type === Enums.ONE
+			? userDetail?.employeeId || Enums.ZERO
+			: type === Enums.TWO
+			? openLaunchForm?.details?.requestedTo !== userDetail?.employeeId
+				? openLaunchForm?.details?.requestedTo
+				: openLaunchForm?.details?.requestedFrom || Enums.ZERO
+			: Enums.ZERO;
+	};
+	const handleAPIResponse = async (response: any, requestType: string, type: string) => {
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
 				// const { messageList } = response.data;
@@ -497,22 +510,64 @@ export const Request1on1 = (props: any) => {
 				// genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
 				// setRequestOneOnOneDrawer({ open: false, type: '' });
 				// setFormData(staticData);
-				setOpenLaunchForm({ open: false, type: '', details: null });
 				if (type === 'launch') {
+					setOpenLaunchForm({ open: false, type: '', details: null });
 					handleDirectLaunchClick(type, response?.data?.entity, requestType);
 				} else {
-					genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
-					setRequestOneOnOneDrawer({ open: false, type: '' });
-					setFormData(staticData);
-					setOpenLaunchForm({ open: false, type: '', details: null });
-					const message =
-						requestType === 'Add' || requestType === 'Direct'
-							? '1-on-1 request has been sent successfully'
-							: 'Updated 1-on-1 request has been sent successfully';
-					// enqueueSnackbar(message, {
-					// 	variant: 'success',
-					// 	autoHideDuration: 3000,
-					// });
+					//=================================================================
+					if (requestType === 'Add' || requestType === 'Direct') {
+						genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+						setRequestOneOnOneDrawer({ open: false, type: '' });
+						setFormData(staticData);
+						setOpenLaunchForm({ open: false, type: '', details: null });
+					} else {
+						const { entity } = response?.data || {};
+						const details = await getNotesAndTaskDetails(entity);
+						setOpenLaunchForm({
+							open: true,
+							type: 'LaunchEdit',
+							details: { ...details, isTaskAddUpdated: false },
+						});
+
+						const defaultTaskListRequest = {
+							isMyTask: true,
+							isCompleted: false,
+							pageSize: Enums.MAX_USER_SIZE,
+							pageIndex: Enums.ONE,
+							order: '',
+							sortingText: '',
+							finder: [],
+							taskFilter: {
+								dueDate: [],
+								taskType: [],
+								priority: [],
+							},
+							startDate: null,
+							endDate: null,
+							taskGroupById: Enums.ZERO,
+							taskGroupByType: Enums.ZERO,
+							moduleId: Enums.THREE,
+							employeeId: Enums.ZERO,
+							moduleItemKeyId: Enums.ZERO,
+						};
+						const data = {
+							...defaultTaskListRequest,
+							moduleItemKeyId: details?.oneToOneDetailId || Enums.ZERO,
+							employeeId: getEmployeeId(select1on1Tab),
+							isMyTask: true,
+						};
+						dispatch(getAllGlobalTask(data, false));
+
+						// const message =
+						// 	requestType === 'Add' || requestType === 'Direct'
+						// 		? '1-on-1 request has been sent successfully'
+						// 		: 'Updated 1-on-1 request has been sent successfully';
+						enqueueSnackbar(t('oneOnOneMeetingUpdate'), {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					}
+					//=================================================================
 					setLoader(false);
 				}
 				setCopiedTaskList([]);
@@ -607,10 +662,8 @@ export const Request1on1 = (props: any) => {
 	const getNotesAndTaskDetails = async (record: any) => {
 		let details = { ...record, notesDetails: null, tasksDetails: null };
 		const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
-		const [notesResp, tasksResp]: any = await Promise.all([
-			dispatch(getNotesList(reqParams)),
-			dispatch(getTasksList(reqParams)),
-		]);
+		const tasksResp: any = null;
+		const [notesResp]: any = await Promise.all([dispatch(getNotesList(reqParams))]);
 		if (notesResp && notesResp?.data && notesResp?.data?.status === 200) {
 			const notesEntityList = notesResp?.data?.entityList || [];
 			const requestedFromNotes =
@@ -621,7 +674,7 @@ export const Request1on1 = (props: any) => {
 				notesEntityList && notesEntityList.length > 0
 					? notesEntityList.filter((item: any) => item.createdBy === record?.requestedTo)
 					: [];
-
+			setLoader(false);
 			details = {
 				...details,
 				notesDetails: {
@@ -858,18 +911,37 @@ export const Request1on1 = (props: any) => {
 			element?.scrollIntoView({ behavior: 'smooth' });
 		}
 	};
+	const updateTaskList = (updatedTaskListings: any[], tabType: number) => {
+		if (tabType === Enums.ONE) {
+			setAllTaskList([...updatedTaskListings]);
+		}
+		if (tabType === Enums.TWO) {
+			setOtherAllTaskList([...updatedTaskListings]);
+		}
+	};
+	const resetHighlightOneOnOneTask = () => {
+		const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		tasksCopy?.forEach((taskVal: any) => {
+			taskVal.isRecentlyAdded = false;
+		});
+
+		setAllTaskList([...tasksCopy]);
+	};
 	const handleSaveLaunchEditRequestAPICall = async (e: any, requestPayload: any) => {
 		e.preventDefault();
 		setLoader(true);
 		setIsLaunchFormEdited(false);
 		const taskCreateRequests: any = [];
 		const noteCreateRequests: any = [];
-		const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-		if (requestPayload && myTasks?.length) {
-			// const { myTasks } = requestPayload?.tasksDetails;
-			// const myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-			if (myTasks && myTasks.length) {
-				const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
+		let myTasks: any[] = [];
+		if (select1on1Tab === Enums.ONE) {
+			myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+		} else if (select1on1Tab === Enums.TWO) {
+			myTasks = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
+		}
+		if (requestPayload && myTasks && myTasks.length) {
+			// Removed Due Date Validation for copy task
+			/*const isDueDateRec = myTasks.find((rec: any) => !rec?.dueDate);
 				const errorTaskIndex = myTasks.findIndex((rec: any) => !rec?.dueDate);
 				if (isDueDateRec && !isDueDateRec?.dueDate) {
 					const eleId = `due_date_Copy_Error_${isDueDateRec?.taskId}_${errorTaskIndex}`;
@@ -880,30 +952,34 @@ export const Request1on1 = (props: any) => {
 					setLoader(false);
 					moveScrollToBox('my_task_list');
 					return;
-				}
-				myTasks?.forEach((task: any) => {
-					const newTask = {
-						taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
-						taskName: task?.taskName ? task?.taskName.trim() : '',
-						dueDate: formatOneOnOneRequestDate(task?.dueDate || new Date()),
-						goalTypeId: task?.goalTypeId || Enums.THREE,
-						goalId: task?.goalId || Enums.ZERO,
-						taskType: task?.taskTypeId || Enums.THREE,
-						isCompleted: task?.isCompleted || false,
-						// assignedTo: task?.assignedTo || Enums.ZERO,
-						priority: task?.priorityId || Enums.ONE,
-						assignedTo:
-							task?.assignedBy?.employeeId === task?.assignedTo?.employeeId
-								? Enums.ZERO
-								: task?.assignedTo?.employeeId || Enums.ZERO,
-						sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
-					};
-					taskCreateRequests.push(newTask);
+				}*/
+			myTasks?.forEach((task: any) => {
+				let formTaskLink: any[] = [];
+				task?.link?.forEach((linkArray: any) => {
+					formTaskLink.push(linkArray.link);
 				});
-			}
+				const newTask = {
+					// taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
+					taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId,
+					taskName: task?.taskName ? task?.taskName.trim() : '',
+					dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
+					goalTypeId: task?.goalTypeId || Enums.THREE,
+					goalId: task?.goalId || Enums.ZERO,
+					taskType: task?.taskTypeId || Enums.THREE,
+					isCompleted: task?.isCompleted || false,
+					// assignedTo: task?.assignedTo || Enums.ZERO,
+					priority: task?.priorityId || Enums.ONE,
+					assignedTo:
+						task?.assignedBy?.employeeId === task?.assignedTo?.employeeId
+							? Enums.ZERO
+							: task?.assignedTo?.employeeId || Enums.ZERO,
+					sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
+					link: formTaskLink,
+				};
+				taskCreateRequests.push(newTask);
+			});
 		}
-
-		if (requestPayload && requestPayload?.oneToOnePublicNotes) {
+		if (requestPayload && (requestPayload?.oneToOnePublicNotes || requestPayload?.publicNoteId)) {
 			const publicNotesRequestPayload = {
 				noteId: requestPayload?.publicNoteId || 0,
 				description: requestPayload?.oneToOnePublicNotes || '',
@@ -913,7 +989,7 @@ export const Request1on1 = (props: any) => {
 			};
 			noteCreateRequests.push(publicNotesRequestPayload);
 		}
-		if (requestPayload && requestPayload?.oneToOnePrivateNotes) {
+		if (requestPayload && (requestPayload?.oneToOnePrivateNotes || requestPayload?.privateNoteId)) {
 			const privateNotesRequestPayload = {
 				noteId: requestPayload?.privateNoteId || 0,
 				description: requestPayload?.oneToOnePrivateNotes || '',
@@ -1426,6 +1502,8 @@ export const Request1on1 = (props: any) => {
 							setAllTaskList={setAllTaskList}
 							OtherAllTaskList={OtherAllTaskList}
 							setOtherAllTaskList={setOtherAllTaskList}
+							updateTaskList={updateTaskList}
+							resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
 						/>
 					</div>
 				) : (

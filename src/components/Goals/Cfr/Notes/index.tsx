@@ -175,8 +175,14 @@ export const Notes: React.FC<any> = (props) => {
 		for (let i = 0; i < tagged.length; i++) {
 			let employeeId: any = tagged[i].getAttribute('rel');
 			if (employeeId) {
+				let searchType = 1;
+				if (employeeId.includes('_teamId')) {
+					searchType = 2;
+					employeeId = employeeId.replace('_teamId', '');
+				}
 				payload.employeeTags.push({
-					employeeId: parseInt(employeeId),
+					id: parseInt(employeeId),
+					searchType: searchType,
 				});
 			}
 		}

@@ -207,6 +207,36 @@
 		// 	}
 		// }
 	}
+	&.calender-checkins-popover {
+		.DateRangePicker {
+			.DateRangePicker__MonthDates {
+				.DateRangePicker__Date.DateRangePicker__Date--today {
+					.DateRangePicker__FullDateStates {
+						@include border-radius(0px);
+						border: 0px;
+					}
+				}
+			}
+		}
+	}
+
+	.DateRangePicker__HalfDateStates {
+		transform: none;
+		right: 0;
+		top: 0;
+		bottom: 0;
+		left: 0;
+	}
+	.DateRangePicker__CalendarDatePeriod--am {
+		left: 0;
+		right: 0;
+		border-radius: 0px 50% 50% 0px;
+	}
+	.DateRangePicker__CalendarDatePeriod--pm {
+		left: 0;
+		right: 0;
+		border-radius: 50% 0px 0px 50%;
+	}
 }
 .set-timeline-area {
 	max-width: 120px;

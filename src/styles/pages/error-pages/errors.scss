@@ -32,7 +32,7 @@
 		}
 		.btn-group {
 			.btn-primary {
-				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+				@include button-shadow;
 				margin-right: 2em;
 				padding: 0 2em;
 			}

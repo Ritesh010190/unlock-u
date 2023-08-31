@@ -158,7 +158,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							popperAddClassName={'search-add-contributor-popup user-quick-search-popover check-ins-quick-search'}
 							addContributorAnchorEl={addUserAnchorEl}
 							addContributorOpen={addUserOpen}
-							setAddContributorOpen={(isopen:any) => {
+							setAddContributorOpen={(isopen: any) => {
 								setAddUserOpen(isopen);
 								setCustomStyle(false);
 							}}
@@ -216,9 +216,11 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 											</Box>
 											<Box className='user-info-details'>
 												<Box className='user-name'>
-													<Typography variant='h4'>
-														{item.firstName} {item.lastName}
-													</Typography>
+													<Tooltip arrow title={`${item.firstName} ${item.lastName}`}>
+														<Typography variant='h4'>
+															{item.firstName} {item.lastName}
+														</Typography>
+													</Tooltip>
 
 													{item.isReportingManger && (
 														<Box className='owner-tag'>
@@ -232,7 +234,10 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Typography variant='h4'>{item.emailId}</Typography>
+										<Tooltip arrow title={item.emailId}>
+											<Typography variant='h4'>{item.emailId}</Typography>
+										</Tooltip>
+
 										{index !== 0 && (
 											<OKRButton
 												handleClick={() => {

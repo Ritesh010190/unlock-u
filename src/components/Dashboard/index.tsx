@@ -120,21 +120,21 @@ export const Dashboard: React.FC<any> = (props) => {
 										{avgScore}%
 									</Typography>
 								</Box>
-								<Box className='p-card-title-right'>
+								{/* <Box className='p-card-title-right'>
 									{isDeltaVisible && (
 										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout9' }}>
 											<Typography
 												id='delta-progress-started'
 												variant='body2'
 												className='progress-started'
-												// onClick={handleProgressOpen}
+												 onClick={handleProgressOpen}
 											>
 												{deltaProgress < 0 ? <ProgressDownArrow /> : deltaProgress > 0 ? <ProgressUpArrow /> : ''}
 												{deltaProgress}%
 											</Typography>
 										</Tooltip>
 									)}
-								</Box>
+								</Box> */}
 							</Box>
 							<Box className='progress-bar'>
 								<Slider
