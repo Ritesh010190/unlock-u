@@ -130,7 +130,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				{linkList.length > 0 ? (
 					<Box className={`selected-item selected-chip `}>
 						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={t('addLink')}>
-							<Box className='chip-tag '>
+							<Box className={`chip-tag ${isDisable() ? 'disable-chip' : ''}`}>
 								<AddLinkIcon />
 								<Typography variant='h6'>{linkList.length}</Typography>
 							</Box>
@@ -141,6 +141,9 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 						className='blue-btn link-icon-btn'
 						icon={<AddLinkIcon />}
 						title={t('addLink')}
+						disabled={isDisable() ? true : false}
+						buttonType={'disableButtonTooltip'}
+						wrapClassName={'disable-button-wrap'}
 						// handleClick={(e: any) => {
 						// 	handleClick(e);
 						// 	handlePopperScroll(e, 'taskLinkTextPopup');
@@ -159,11 +162,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					}`}
 					open={open}
 					anchorEl={anchorEl}
-					placement={
-						callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask'
-							? 'bottom-start'
-							: 'bottom-end'
-					}
+					placement={'bottom-start'}
 					modifiers={{
 						flip: {
 							enabled: false,

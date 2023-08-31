@@ -1847,6 +1847,9 @@ body {
 			}
 		}
 		button {
+			&.disable-priority {
+				cursor: default !important;
+			}
 			&.Mui-disabled {
 				opacity: 1 !important;
 				color: rgba($color-primary2, 0.5) !important;
@@ -1980,6 +1983,9 @@ body {
 	}
 	.text-linking-wrap {
 		@include flex;
+		&.disabled {
+			cursor: default;
+		}
 	}
 	.kr-linking-name,
 	.chip-tag {
@@ -2444,12 +2450,13 @@ body {
 			}
 		}
 		&.kr-drawer-link-popup {
+			max-width: 400px;
+			min-width: 400px;
+			margin-left: -95px;
 			.MuiPaper-root {
-				margin-right: -30px;
 				&:before,
 				&:after {
-					right: 11px;
-					left: auto;
+					left: 112px;
 				}
 			}
 		}

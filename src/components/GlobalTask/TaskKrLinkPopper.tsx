@@ -174,6 +174,8 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 						handlePopperScroll(e, 'krLinkPopup');
 					}}
 					id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
+					buttonType={'disableButtonTooltip'}
+					wrapClassName={'disable-button-wrap'}
 				/>
 			)}
 

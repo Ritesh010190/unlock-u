@@ -242,6 +242,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 								className='blue-btn link-icon-btn'
 								icon={<CheckinLinkIcon />}
 								title={t('addCheckIn')}
+								buttonType={'disableButtonTooltip'}
+								wrapClassName={'disable-button-wrap'}
 							/>
 						)}
 					</Box>
