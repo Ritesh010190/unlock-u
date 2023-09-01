@@ -10,6 +10,7 @@ import { MainDrawer } from '../../../CommonComponent/MainDrawer';
 import { AssessmentFormsSettingDrawer } from './AssessmentFormsSettingDrawer';
 import { set } from 'lodash';
 import AlertDialog from '../../../../Common/Dialog';
+import { abbreviateNumber } from '../../../../../config/utils';
 
 export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -56,16 +57,18 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 
 	const handleDrawerAssessmentClose = (event: any, type: string) => {
 		if (type === 'save') {
-			setIsPerformanceFormEdited(true)
+			setIsPerformanceFormEdited(true);
 			let weightage = 0;
 			formObjectData.ratingFormSectionResponse.forEach((element: any) => {
-				weightage = weightage + element.weightagePercentage;
-
+				weightage = weightage +parseFloat(element.weightagePercentage);
 			});
-			if (weightage !== 100) {
+			weightage = parseInt(abbreviateNumber(weightage, 0));
+			if (toggleClick && weightage !== 100) {
 				setErrorMsg(true);
 				return false;
-			} let roleId = openAssessmentSettingForm.data.performanceRoleId;
+			}
+			let weightValue = abbreviateNumber(100 / (formObjectData.ratingFormSectionResponse.length || 1), 2);
+			let roleId = openAssessmentSettingForm.data.performanceRoleId;
 			let roleName = openAssessmentSettingForm.data.performanceRoleName;
 			let selectionType = openAssessmentSettingForm.type;
 			let dataToSet: any = {};
@@ -86,7 +89,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 					(item: any) => {
 						return {
 							ratingFormSectionId: item.ratingFormSectionId,
-							weightagePercentage: item.weightagePercentage,
+							weightagePercentage: !toggleClick ? weightValue : item.weightagePercentage,
 							name: item.name,
 						};
 					}
@@ -106,7 +109,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 			setOpenAssessmentSettingForm({ open: false });
 		}
 	};
-	
+
 	const handleCustomScaleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {

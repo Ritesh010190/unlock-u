@@ -70,6 +70,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		isTeamView,
 		isEditable = true,
 		classNames = '',
+		setErrorOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -134,6 +135,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			}
 			if (loginUserAvatar.employeeId === userDetail.employeeId) {
 				setProgressValuePercentage(loginUserAvatar.realScore);
+				setProgressValue(loginUserAvatar.realScore);
 			} else {
 				let curContributor =
 					contributorDetails && contributorDetails.length > 0
@@ -141,11 +143,12 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 						: [];
 				if (curContributor.length > 0) {
 					setProgressValuePercentage(curContributor[0].realScore);
+					setProgressValue(curContributor[0].realScore);
 				}
 			}
-			setProgressValue(loginUserAvatar.realScore);
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
 			setPopperError(false);
 		} else {
 			setOpenKrId(0);
@@ -170,6 +173,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
+		setErrorOpen(false);
 	};
 
 	const handleFieldChange = (newValue: any) => {
@@ -184,6 +188,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setProgressPercentageValue(newValue);
 			if (!isReset) {
 				setIsProgressUpdated(true);
+				setErrorOpen(true);
 			} else {
 				setIsReset(false);
 			}
@@ -218,6 +223,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setProgressPercentageValue(percentage);
 		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setIsProgressUpdated(true);
+		setErrorOpen(true);
 	};
 
 	const saveProgress = () => {
@@ -230,6 +236,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
 		}
 	};
 	const handleProgressCfr = async (e: any) => {
@@ -482,7 +489,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}
 																			>
 																				<TextField
-																					placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																					placeholder={kr.metricId === 2 ? '100' : '100'}
 																					className={`${popperError ? 'progress-input-unsaved' : ''}`}
 																					value={scoreInNumber}
 																					inputProps={{
@@ -534,7 +541,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					<Typography variant='h6'>
 																						{kr?.metricId !== Enums.ONE &&
 																							getTargetValueFormated(
-																								loginUserAvatar?.myScore,
+																								loginUserAvatar?.overallScore,
 																								kr?.metricId,
 																								kr?.currencyId,
 																								props.okrMasterData
@@ -624,7 +631,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 
 																					<Box className='kr-clap-icon'>
 																						{userDetail.employeeId !== item.employeeId &&
-																							userDetail.employeeId === loginUserAvatar.employeeId &&
 																							item?.praiseType !== Enums.PRAISE_HIDE && (
 																								<>
 																									{item?.praiseType === Enums.PRAISE_SEND ? (
@@ -748,7 +754,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							}`}
 																						>
 																							<TextField
-																								placeholder={kr.metricId === 2 ? '100.00' : '100.00'}
+																								placeholder={kr.metricId === 2 ? '100' : '100'}
 																								className={`${popperError ? 'progress-input-unsaved' : ''}`}
 																								value={scoreInNumber}
 																								inputProps={{
@@ -803,7 +809,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							{isEditable && kr?.metricId !== Enums.ONE && (
 																								<Typography variant='h6'>
 																									{getTargetValueFormated(
-																										item?.myScore,
+																										item?.overallScore,
 																										kr?.metricId,
 																										kr?.currencyId,
 																										props.okrMasterData

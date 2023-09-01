@@ -43,7 +43,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				(item: any) => item.ratingFormId === ratingForm.ratingFormId
 			);
 			if (ratingFormData.length > 0) {
-				ratingFormData[0].ratingFormSectionResponse.map((item: any) => {
+				ratingFormData[0].formQuestionListRequest.map((item: any) => {
 					const indexVal = ratingForm.ratingFormSectionResponse.findIndex(
 						(rec: any) => rec?.ratingFormSectionId === item.ratingFormSectionId
 					);
@@ -66,9 +66,15 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				ratingFormName: '',
 				ratingFormSectionResponse: [],
 			};
-			value.ratingFormSectionResponse.forEach((element: any) => {
-				formObjectDataCopy.ratingFormSectionResponse.push({ ...element, weightagePercentage: element.weightagePercentage || 0 });
-			});
+			if (value.ratingFormSectionResponse) {
+				value.ratingFormSectionResponse.forEach((element: any) => {
+					formObjectDataCopy.ratingFormSectionResponse.push({ ...element, weightagePercentage: element.weightagePercentage || 0 });
+				});
+			} else if (value.formQuestionListRequest) {
+				value.formQuestionListRequest.forEach((element: any) => {
+					formObjectDataCopy.ratingFormSectionResponse.push({ ...element, weightagePercentage: element.weightagePercentage || 0 });
+				});
+			}
 			formObjectDataCopy.ratingFormId = value.ratingFormId;
 			formObjectDataCopy.ratingFormName = value.name;
 			formObjectDataCopy.totalSectionsCount = value.totalSectionsCount;
