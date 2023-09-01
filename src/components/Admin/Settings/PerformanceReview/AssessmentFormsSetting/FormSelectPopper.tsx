@@ -37,13 +37,19 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 		//setLoader(false);
 	};
 	const setRatingFormData = async (ratingForm: any) => {
-		const response = await getParentTeamCall({ finder: '', pageIndex: 1, pageSize: 200 });
+		let selectedFormData = [{
+			...ratingForm,
+			id: ratingForm.ratingFormId,
+			name: ratingForm.ratingFormName
+		}];
+		setTeamFieldData('', selectedFormData, true);
+		/*const response = await getParentTeamCall({ finder: '', pageIndex: 1, pageSize: 200 });
 		if (response.data.status === 200) {
 			let ratingFormData = response.data.entity.records.filter(
 				(item: any) => item.ratingFormId === ratingForm.ratingFormId
 			);
 			if (ratingFormData.length > 0) {
-				ratingFormData[0].formQuestionListRequest.map((item: any) => {
+				ratingFormData[0].ratingFormSectionResponse.map((item: any) => {
 					const indexVal = ratingForm.ratingFormSectionResponse.findIndex(
 						(rec: any) => rec?.ratingFormSectionId === item.ratingFormSectionId
 					);
@@ -56,7 +62,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				ratingFormData[0].id = ratingFormData[0].ratingFormId;
 				setTeamFieldData('', ratingFormData, true);
 			}
-		}
+		}*/
 	};
 	const setTeamFieldData = (field: string, values: any, noToggle = false) => {
 		if (values && values.length > 0) {

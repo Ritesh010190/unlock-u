@@ -897,13 +897,15 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			const threeSixtyEndDate = threeSixtyRatingDuration?.end?._d || '';
 			const finalStartDate = finalRatingDuration?.start?._d || '';
 			const finalEndDate = finalRatingDuration?.end?._d || '';
+			const performancePeriodStartDate = selectedPerformacePeriodDateRange?.start?._d || '';
+			const performancePeriodEndDate = selectedPerformacePeriodDateRange?.end?._d || '';
 
 			const requestPayload: any = {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
 				startDate: startDate ? formatFeedbackDate(startDate) : '',
 				endDate: endDate ? formatFeedbackDate(endDate) : '',
-				performancePeriodStartDate: '2023-08-16T09:29:52.094Z',
-				performancePeriodEndDate: '2023-08-16T09:29:52.094Z',
+				performancePeriodStartDate:  performancePeriodStartDate ? formatFeedbackDate(performancePeriodStartDate) : null,
+				performancePeriodEndDate: performancePeriodEndDate ? formatFeedbackDate(performancePeriodEndDate) : null,
 				reviewDate: reviewDate ? formatFeedbackDate(reviewDate) : '',
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
 				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon,
