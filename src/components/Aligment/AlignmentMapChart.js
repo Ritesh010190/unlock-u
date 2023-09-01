@@ -237,16 +237,7 @@ const AlignmentMapChart = (props) => {
 				rootMargin: 10,
 				rootOtherMargin: 10,
 			});
-			console.log({
-				data: treeData1,
-				expand: false,
-				activeNodeId: treeData1.length > 0 ? treeData1[0].id : 0,
-				nodeId: 0,
-				screenLevel: 2,
-				treeType: 'top',
-				rootMargin: 10,
-				rootOtherMargin: 10,
-			})
+			
 		}
 	};
 
@@ -284,7 +275,6 @@ const AlignmentMapChart = (props) => {
 		setVirtualLink(false);
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
 		const data1 = dataKr.map((item) => ({ ...item }));
-		console.log(nodeData.type)
 		if (data1.length > 0 && nodeData.type === 2) {
 			let newChartData = [];
 			let treeD = { ...data1[0] };
@@ -332,7 +322,6 @@ const AlignmentMapChart = (props) => {
 					rootMargin: 10,
 					rootOtherMargin: 100,
 				});
-				console.log(kr.child)
 			} else {
 				treeD.type = 2;
 				treeD.parentId = '';
@@ -352,7 +341,6 @@ const AlignmentMapChart = (props) => {
 					}
 					newChartData.push(kr.child);
 				}
-				console.log(newChartData)
 				setTreeData({
 					data: newChartData,
 					expand: true,

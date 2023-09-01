@@ -233,7 +233,6 @@ const CustomNodeContent = (props: any) => {
 								)}
 							</Box>
 						</Box>
-						{console.log(krData)}
 						{props.data.type === 2 && krData && krData.child.parentChildContributors.length > 0 && <Box className='kr-col3'>
 							< UserAvatarGroup
 								{...props}
