@@ -73,10 +73,10 @@ export const AssessmentFormsList: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
-		if (reviewFormList && reviewFormList?.length && highlightRecordId) {
+		if (reviewFormList && reviewFormList?.records && reviewFormList?.records?.length && highlightRecordId) {
 			setTimeout(() => {
 				setHighlightRecordId(null);
-			}, 12000);
+			}, 10000);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reviewFormList, highlightRecordId]);
