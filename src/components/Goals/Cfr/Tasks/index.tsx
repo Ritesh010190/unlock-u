@@ -39,6 +39,7 @@ import { TaskList } from '../../../GlobalTask/TaskList';
 import LinearLoader from '../../../Common/Loader';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { updateTask } from '../../../../action/myGoal';
+import { useSnackbar } from 'notistack';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
@@ -334,6 +335,7 @@ export const Tasks: React.FC<any> = (props) => {
 	/**
 	 * New Implementation of Task start here
 	 */
+	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 60);
@@ -352,6 +354,7 @@ export const Tasks: React.FC<any> = (props) => {
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
 		taskLinks: [],
+		isCheckedInLinked: false,
 	};
 	const defaultTaskListRequest = {
 		isMyTask: true,
@@ -406,6 +409,7 @@ export const Tasks: React.FC<any> = (props) => {
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
+	const [dueDateError, setDueDateError] = useState<any>(null);
 
 	useEffect(() => {
 		setIsTaskEdited(isLaunchFormEdited);
@@ -646,18 +650,20 @@ export const Tasks: React.FC<any> = (props) => {
 	/**
 	 * Task List Related
 	 */
-	const callUpdateTaskDetailsAPI = async (task: any) => {
+	const callUpdateTaskDetailsAPI = async (task: any, updateType = '') => {
 		// let tasksCopy = [...allTaskList];
+		setDueDateError(null);
 		let data: any = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
 			taskType: Enums.ONE,
-			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
-			goalTypeId: type || Enums.ZERO,
+			goalId: updateType === 'RemoveKR' ? 0 : type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+			goalTypeId: updateType === 'RemoveKR' ? 0 : type || Enums.ZERO,
 			dueDate: task?.dueDate ? formatOneOnOneRequestDate(task?.dueDate) : null,
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
+			isCheckedInLinked: task?.isCheckedInLinked || false,
 		};
 
 		if (task.link) {
@@ -670,7 +676,17 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
-			// showApiMsgs(t('taskUpdate'), 'success');
+			const responseAPI = updateTaskResponse?.data?.messageList;
+			const keys = responseAPI ? Object.keys(responseAPI) : [];
+			const messages = keys && keys?.length ? keys.map((item) => responseAPI[item]) : '';
+			let msg = null;
+			if (updateType === 'RemoveKR' || updateType === 'DueDateChanged') {
+				msg = messages || t('taskToastMessage');
+				enqueueSnackbar(msg, {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+			}
 			// getAllTask(globalTaskRequest);
 			// let updateTask = tasksCopy.map((item: any) => {
 			// 	if (item.taskId === task.taskId) {
@@ -908,6 +924,35 @@ export const Tasks: React.FC<any> = (props) => {
 
 		setAllTaskList([...tasksCopy]);
 	};
+
+	const handleCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			if (task?.dueDate) {
+				const requestPayload = {
+					...task,
+					isCheckedInLinked: isSelected,
+				};
+				callUpdateTaskDetailsAPI(requestPayload);
+				setDueDateError(null);
+			} else {
+				setDueDateError({ isError: true, itemIndex: task?.taskId });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleRemoveCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			const requestPayload = {
+				...task,
+				isCheckedInLinked: isSelected,
+			};
+			callUpdateTaskDetailsAPI(requestPayload);
+			setDueDateError(null);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
 			const requestPayload = {
@@ -931,15 +976,22 @@ export const Tasks: React.FC<any> = (props) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
+		const requestPayload = {
+			...task,
+			dueDate: '',
+			dueDateText: '',
+			overDueText: '',
+			isOverDue: false,
+			isCheckedInLinked: false,
+		};
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
@@ -961,7 +1013,7 @@ export const Tasks: React.FC<any> = (props) => {
 			linkedKRDetails: null,
 		};
 		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'RemoveKR');
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
 		if (selectedUser && selectedUser?.employeeId) {
@@ -1142,6 +1194,8 @@ export const Tasks: React.FC<any> = (props) => {
 							globalTaskRequest={globalTaskRequest}
 							defaultTaskListRequest={{ ...defaultTaskListRequest, isMyTask: true }}
 							getRecentSearchesList={getRecentSearchesList}
+							dueDateError={dueDateError}
+							setDueDateError={setDueDateError}
 						/>
 					</div>
 				)}
@@ -1215,6 +1269,10 @@ export const Tasks: React.FC<any> = (props) => {
 						handleSearchText={handleSearchText}
 						searchedInEmpId={isPeopleView() ? 'Other' : 'Current'}
 						handleTaskLinkChange={handleTaskLinkChange}
+						dueDateError={dueDateError}
+						setDueDateError={setDueDateError}
+						handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+						handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 					/>
 				)}
 			</Box>

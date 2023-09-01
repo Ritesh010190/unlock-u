@@ -82,6 +82,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		goalTypeId: Enums.ZERO,
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
+		isCheckedInLinked: false,
 	};
 	const staticFilterObj = {
 		isCompleted: false,
@@ -112,6 +113,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const [isCreateLinkPopupOpen, setIsCreateLinkPopupOpen] = useState<boolean>(false);
 	const [highlightRedirectedTask, setHighlightRedirectedTask] = useState<any>(0);
+	const [dueDateError, setDueDateError] = useState<any>(null);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -522,10 +524,11 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	/**
 	 * Task Name Change action start here
 	 */
-	const callUpdateTaskDetailsAPI = async (taskDetail: any) => {
+	const callUpdateTaskDetailsAPI = async (taskDetail: any, updateType = '') => {
 		try {
 			if (taskDetail && taskDetail?.taskId) {
 				setLoader(true);
+				setDueDateError(null);
 				const requestPayload: any = {
 					goalId: taskDetail?.goalId || Enums.ZERO,
 					goalTypeId: taskDetail?.goalId ? Enums.TWO : Enums.ZERO,
@@ -536,6 +539,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					priority: taskDetail?.priorityId || Enums.ONE,
 					assignedTo: taskDetail?.assignedTo?.employeeId || Enums.ZERO,
 					isCompleted: taskDetail?.isCompleted || false,
+					isCheckedInLinked: taskDetail?.isCheckedInLinked || false,
 				};
 				if (taskDetail.link) {
 					let formTaskLink: any[] = [];
@@ -549,6 +553,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
 					if (entity) {
+						let msg = null;
+						if (updateType === 'DueDateChanged') {
+							msg = t('taskToastMessage');
+						}
+						if (msg) {
+							enqueueSnackbar(msg, {
+								variant: 'success',
+								autoHideDuration: 3000,
+							});
+						}
 						// const data = { ...globalTaskRequest };
 						//dispatch(getAllGlobalTask(data, false));
 						const updatedRecord = {
@@ -682,6 +696,34 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	/**
 	 * Task Name Change action end here
 	 */
+	const handleCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			if (task?.dueDate) {
+				const requestPayload = {
+					...task,
+					isCheckedInLinked: isSelected,
+				};
+				callUpdateTaskDetailsAPI(requestPayload);
+				setDueDateError(null);
+			} else {
+				setDueDateError({ isError: true, itemIndex: task?.taskId });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleRemoveCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			const requestPayload = {
+				...task,
+				isCheckedInLinked: isSelected,
+			};
+			callUpdateTaskDetailsAPI(requestPayload);
+			setDueDateError(null);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
 			const requestPayload = {
@@ -705,7 +747,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 		} catch (error) {
 			console.error(error);
 		}
@@ -722,9 +764,16 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any) => {
-		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
+		const requestPayload = {
+			...task,
+			dueDate: '',
+			dueDateText: '',
+			overDueText: '',
+			isOverDue: false,
+			isCheckedInLinked: false,
+		};
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
@@ -879,6 +928,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								getRecentSearchesList={getRecentSearchesList}
 								taskPagingInfo={taskPagingInfo}
 								setTaskPagingInfo={setTaskPagingInfo}
+								dueDateError={dueDateError}
+								setDueDateError={setDueDateError}
 							/>
 						</div>
 						{allTaskList &&
@@ -952,6 +1003,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={'GlobalTask'}
 								highlightRedirectedTask={highlightRedirectedTask}
+								dueDateError={dueDateError}
+								setDueDateError={setDueDateError}
+								handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+								handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 							/>
 						)}
 					</>
@@ -982,6 +1037,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								getRecentSearchesList={getRecentSearchesList}
 								taskPagingInfo={taskPagingInfo}
 								setTaskPagingInfo={setTaskPagingInfo}
+								dueDateError={dueDateError}
+								setDueDateError={setDueDateError}
 							/>
 						</div>
 						{allTaskList &&
@@ -1055,6 +1112,10 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 								callingFrom={'GlobalTask'}
 								highlightRedirectedTask={highlightRedirectedTask}
+								dueDateError={dueDateError}
+								setDueDateError={setDueDateError}
+								handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+								handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 							/>
 						)}
 					</>

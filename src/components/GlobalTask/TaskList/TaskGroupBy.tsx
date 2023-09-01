@@ -72,7 +72,7 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 										>
 											<ListItemText>{taskGroupByType[Enums.TWO]}</ListItemText>
 										</ListItem>
-										<ListItem
+										{/* <ListItem
 											className={filterDetails?.taskGroupByType === Enums.THREE ? 'active' : ''}
 											component='div'
 											onClick={(e) => {
@@ -81,7 +81,7 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 											}}
 										>
 											<ListItemText>{taskGroupByType[Enums.THREE]}</ListItemText>
-										</ListItem>
+										</ListItem> */}
 										<ListItem
 											className={filterDetails?.taskGroupByType === Enums.FOUR ? 'active' : ''}
 											component='div'
