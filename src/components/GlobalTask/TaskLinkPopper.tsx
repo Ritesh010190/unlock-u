@@ -10,17 +10,36 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	const { callingFrom, handleTaskLinkChange, formDetails, isCreateTask, isActionable } = props;
 	const { t } = useTranslation();
+	const inputRef: any = useRef(null);
+	const staticErrorObject = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = useState(false);
-	const inputRef: any = useRef(null);
-	//const [linkData, setLinkData] = React.useState(formDetails.link);
+	const [editTaskLinkId, setEditTaskLinkId] = useState<any>({});
+	const [linkAddedOrEdited, setLinkAddedOrEdited] = useState<boolean>(false);
+	const [linkList, setLinkList] = useState<any>([]);
+	const [errorMessage, setErrorMessage] = useState<any>(staticErrorObject);
+	const [linkText, setLinkText] = useState('');
+
+	useEffect(() => {
+		setLinkList(formDetails.link || []);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		setTimeout(() => {
+			if (inputRef.current) {
+				inputRef.current.focus();
+			}
+		}, 100);
+	}, [open]);
+
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen((prev) => !prev);
 	};
-	const [editTaskLinkId, setEditTaskLinkId] = useState<any>({});
-	const [linkAddedOrEdited, setLinkAddedOrEdited] = useState<boolean>(false);
-
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
@@ -32,14 +51,6 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		setErrorMessage(staticErrorObject);
 		setEditTaskLinkId({});
 	};
-	const [linkList, setLinkList] = useState<any>(formDetails.link || []);
-	const staticErrorObject = {
-		error: '',
-		helperText: '',
-		type: '',
-	};
-	const [errorMessage, setErrorMessage] = useState<any>(staticErrorObject);
-	const [linkText, setLinkText] = useState('');
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {
 			let element = document.getElementById(elementId);
@@ -52,12 +63,6 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 	const handleLinkChange = (e: any) => {
 		setLinkText(e.target.value);
 		setErrorMessage(staticErrorObject);
-	};
-	const checkDisable = () => {
-		if (formDetails && formDetails.taskLinks) {
-			return false;
-		}
-		return true;
 	};
 
 	const addLinkTask = (isEdit = false) => {
@@ -103,13 +108,6 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		setLinkList(linkListCopy);
 		setLinkAddedOrEdited(true);
 	};
-	useEffect(() => {
-		setTimeout(() => {
-			if (inputRef.current) {
-				inputRef.current.focus();
-			}
-		}, 100);
-	}, [open]);
 	const isDisable = () => {
 		const disabled = isCreateTask ? false : !isActionable;
 		return disabled;
@@ -118,7 +116,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 		<>
 			<Box
 				onClick={(e: any) => {
-					if (!isDisable() || linkList.length > 0) {
+					if (!isDisable() || formDetails.link.length > 0) {
 						handleClick(e);
 						handlePopperScroll(e, 'taskLinkTextPopup');
 						setLinkAddedOrEdited(false);
@@ -127,12 +125,12 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 				}}
 				className={`text-linking-wrap ${isDisable() ? 'disabled' : ''}`}
 			>
-				{linkList.length > 0 ? (
+				{formDetails && formDetails?.link && formDetails?.link?.length > 0 ? (
 					<Box className={`selected-item selected-chip `}>
 						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={'URLs'}>
 							<Box className={`chip-tag ${isDisable() ? 'disable-chip' : ''}`}>
 								<AddLinkIcon />
-								<Typography variant='h6'>{linkList.length}</Typography>
+								<Typography variant='h6'>{formDetails?.link?.length}</Typography>
 							</Box>
 						</Tooltip>
 					</Box>
