@@ -873,6 +873,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 												popperError={popperError}
 												setPopperError={setPopperError}
 												isEditable={isEditable}
+												setErrorOpen={setErrorOpen}
 											/>
 										)}
 									</Box>
