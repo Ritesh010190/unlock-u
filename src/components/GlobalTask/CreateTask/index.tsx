@@ -233,7 +233,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 									setAllTaskList([updatedRecord]);
 								}
 								if (!isEdit) {
-									setTaskPagingInfo({ ...taskPagingInfo, totalRecords: taskPagingInfo.totalRecords + 1 });
+									if (taskPagingInfo) {
+										const totalRecords = taskPagingInfo?.totalRecords ? taskPagingInfo.totalRecords + 1 : 1;
+										setTaskPagingInfo({ ...taskPagingInfo, totalRecords: totalRecords });
+									}
 								}
 							}
 						}
