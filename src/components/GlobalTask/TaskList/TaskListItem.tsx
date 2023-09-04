@@ -85,7 +85,7 @@ export const TaskListItem: FC<any> = (props) => {
 			<Box className='task-list-panel-left'>
 				<Box className='task-name-box textfield-wrap'>
 					<Box className='task-checkbox-animation'>
-						{task?.isCompleted ? (
+						{task?.isAnimated ? (
 							<AnimatedIcon
 								className=''
 								width='48'
