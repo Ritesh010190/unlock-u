@@ -183,12 +183,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								</Box>
 								<Box className='kr-progress-col'>
 									<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
-										{`${
-											props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
-										}`}
+										{`${props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
+											}`}
 										{(props.showTarget && kr.metricId === Enums.ONE) ||
-										(props.showTarget && kr.metricId === Enums.TWO) ||
-										(props.showTarget && kr.metricId === Enums.THREE)
+											(props.showTarget && kr.metricId === Enums.TWO) ||
+											(props.showTarget && kr.metricId === Enums.THREE)
 											? getKrContributionValueFormated(kr.myScore || 0, kr.metricId, kr.currencyId)
 											: ''}
 									</Typography>
@@ -198,13 +197,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						) : kr.contributorsContribution === 0 ? (
 							<Fragment>
 								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'not-achieved' : ''}>
-									{`${
-										props.showTarget && kr.metricId === Enums.FOUR
-											? t('notAchieved')
-											: props.showTarget && kr.metricId === Enums.FIVE
+									{`${props.showTarget && kr.metricId === Enums.FOUR
+										? t('notAchieved')
+										: props.showTarget && kr.metricId === Enums.FIVE
 											? t('noUnits')
 											: kr.contributorsContribution + '%'
-									}`}
+										}`}
 								</Typography>
 								<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
 							</Fragment>
@@ -259,10 +257,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				contributorClassName && alignmentMapPopover
 					? contributorClassName
 					: props.viewType && okr?.virtualAlignmentCount
-					? 'contributor-details-popover virtual-contributors-list'
-					: props.viewType === 'okrList'
-					? 'contributor-details-popover obj-contributors-list'
-					: 'contributor-details-popover'
+						? 'contributor-details-popover virtual-contributors-list'
+						: props.viewType === 'okrList'
+							? 'contributor-details-popover obj-contributors-list'
+							: 'contributor-details-popover'
 			}
 			open={open}
 			anchorEl={anchorEl}
@@ -271,8 +269,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				popoverNoModifiers && alignmentMapPopover && actionLevel < 0 && scaleValue > 1.08
 					? 'bottom-start'
 					: popoverNoModifiers && alignmentMapPopover
-					? 'bottom-end'
-					: 'bottom-start'
+						? 'bottom-end'
+						: 'bottom-start'
 			}
 			modifiers={{
 				preventOverflow: {
@@ -281,8 +279,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						popoverNoModifiers && alignmentMapPopover
 							? 'scrollParent'
 							: alignmentMapPopover
-							? 'window'
-							: 'scrollParent',
+								? 'window'
+								: 'scrollParent',
 				},
 			}}
 			container={poperContainer === true ? anchorEl : document.body}
@@ -339,9 +337,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							<Box className='group-target-info'>
 								<Typography variant='h6'>
 									<GroupTargetIcon />
-									{`${t('groupTargetLabel')} ${
-										krObj?.isGroupTarget ? `(KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
-									}`}
+									{`${t('groupTargetLabel')} ${krObj?.isGroupTarget ? `(KR Target: ${krObj?.startValue} - ${krObj?.targetValue})` : ''
+										}`}
 								</Typography>
 								{/* <FormControlLabel
 									control={<Switch checked={true} name='isGroupTarget' inputProps={{ 'aria-label': 'controlled' }} />}
@@ -358,10 +355,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										krObj?.progressColorCode === 'FF0000'
 											? 'at-risk'
 											: krObj?.progressColorCode === 'FF9401'
-											? 'lagging'
-											: krObj?.progressColorCode === '07A363'
-											? 'on-track'
-											: 'no-started'
+												? 'lagging'
+												: krObj?.progressColorCode === '07A363'
+													? 'on-track'
+													: 'no-started'
 									}
 								>
 									{t('progress')} {t('groupLabel')}
@@ -407,9 +404,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 
 					{popupView === 0 && (
 						<MenuList
-							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
-								props.showTarget && !krObj?.isGroupTarget ? 'show-target' : 'show-target obj-without-target'
-							} ${props.viewType !== 'okrList' && hideScore !== true ? 'two-col-popup' : ''}`}
+							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${props.showTarget && !krObj?.isGroupTarget ? 'show-target' : 'show-target obj-without-target'
+								} ${props.viewType !== 'okrList' && hideScore !== true ? 'two-col-popup' : ''}`}
 						>
 							{loginUserAvatar && (
 								<MenuItem
@@ -458,11 +454,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											</>
 										</ListItemAvatar>
 										<Box
-											className={`${
-												loginUserAvatar?.isActive === false
-													? 'contributor-info contributor-info-parent disabled-row'
-													: 'contributor-info contributor-info-parent'
-											}`}
+											className={`${loginUserAvatar?.isActive === false
+												? 'contributor-info contributor-info-parent disabled-row'
+												: 'contributor-info contributor-info-parent'
+												}`}
 										>
 											<ListItemText
 												className='contributor-name'
@@ -489,16 +484,16 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													// 		{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
 													// 	</Typography>
 													// )
-													<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
+													<Tooltip title={loginUserAvatar?.firstName ? loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName : loginUserAvatar.fullName} arrow>
 														<Typography variant='h4' className='contributor-name-truncate'>
-															{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
+															{loginUserAvatar?.firstName ? <>{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}</> : loginUserAvatar.fullName}
 														</Typography>
 													</Tooltip>
 												}
 												secondary={
 													Boolean(loginUserAvatar.userType) ||
-													loginUserAvatar?.userType === '' ||
-													loginUserAvatar?.userType === null ? (
+														loginUserAvatar?.userType === '' ||
+														loginUserAvatar?.userType === null ? (
 														loginUserAvatar.userType === null ? (
 															''
 														) : (
@@ -620,21 +615,23 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															<ListItemText
 																className='contributor-name'
 																primary={
-																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																	<Tooltip title={ item?.firstName ? item?.firstName + ' ' + item?.lastName :
+																		item.fullName + ''} arrow>
 																		<Typography variant='h4' className='contributor-name-truncate'>
-																			{item?.firstName} {item?.lastName}
+																			{
+																				item?.firstName ? <>{item?.firstName} {item?.lastName}</> :
+																					item.fullName}
 																		</Typography>
 																	</Tooltip>
 																}
-																secondary={`${
-																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																		? item.userType === null
-																			? ''
-																			: item.userType
-																		: item.employeeId === loggedInUserDetail.employeeId
+																secondary={`${Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																	? item.userType === null
+																		? ''
+																		: item.userType
+																	: item.employeeId === loggedInUserDetail.employeeId
 																		? ''
 																		: ''
-																}`}
+																	}`}
 															/>
 															{/* <Typography variant='subtitle2'>{item?.emailId}</Typography> */}
 															{showTeamDetails && item.teamName && (
@@ -693,15 +690,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																		</Typography>
 																	</Tooltip>
 																}
-																secondary={`${
-																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																		? item.userType === null
-																			? ''
-																			: item.userType
-																		: item.employeeId === loggedInUserDetail.employeeId
+																secondary={`${Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																	? item.userType === null
+																		? ''
+																		: item.userType
+																	: item.employeeId === loggedInUserDetail.employeeId
 																		? ''
 																		: ''
-																}`}
+																	}`}
 															/>
 															{/* {item?.emailId && item?.emailId.length > 25 ? (
 																<Tooltip title={item.emailId} arrow>
@@ -769,11 +765,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											item && (
 												<MenuItem id={`virtual-card-${index}`}>
 													<Box
-														className={`${
-															item.isActive === false
-																? ' contributordetails-left disabled-row'
-																: 'contributordetails-left'
-														}`}
+														className={`${item.isActive === false
+															? ' contributordetails-left disabled-row'
+															: 'contributordetails-left'
+															}`}
 														onClick={() => onSelectedUser(item)}
 													>
 														<Box className='user-info'>
@@ -823,13 +818,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																				</Typography>
 																			</Tooltip>
 																		}
-																		secondary={`${
-																			Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																				? item.userType === null
-																					? ''
-																					: item.userType
-																				: ''
-																		}`}
+																		secondary={`${Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																			? item.userType === null
+																				? ''
+																				: item.userType
+																			: ''
+																			}`}
 																	/>
 																	{/* <Typography variant='subtitle2'>{item?.emailId}</Typography> */}
 																	<Box className='teams-chips'>
@@ -856,13 +850,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																				</Typography>
 																			</Tooltip>
 																		}
-																		secondary={`${
-																			Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																				? item.userType === null
-																					? ''
-																					: item.userType
-																				: ''
-																		}`}
+																		secondary={`${Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																			? item.userType === null
+																				? ''
+																				: item.userType
+																			: ''
+																			}`}
 																	/>
 																	{/* {item?.emailId && item?.emailId.length > 25 ? (
 																		<Tooltip title={item.emailId} arrow>
