@@ -1396,6 +1396,8 @@
 	"byDueDate:":"By Due Date:",
 	"byDueDate":"By Due Date",
 	"bySource":"By Source",
+	"byCategory":"By Category",
+	"taskToastMessage": "Task modified, refresh to update",
 	"createTask":"Create task",
 	"groupBySources": "Group by",
 	"completedDate":"Completed on",
@@ -1625,5 +1627,11 @@
 	"requestedOn":"Requested on",
 	"oneOnOneWithHtml":"<span>1-on-1</span> with",
 	"expendLabel": "Expand",
-	"collapseLabel": "Collapse"
+	"collapseLabel": "Collapse",
+	"addLink":"Add link",
+	"addCheckIn" : "Add to Check-in",
+	"removeCheckIn":"Remove from Check-in",
+	"checkInValidation":"Due date required <br/> before check-in.",
+	"addedCheckIn" : "Added to Check-in",
+	"disableQuickLinkTitle": "You cannot edit the delegated tasks"
 }

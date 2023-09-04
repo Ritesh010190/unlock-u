@@ -84,6 +84,7 @@ export const LaunchTemplate = (props: any) => {
 		goalTypeId: Enums.ZERO,
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
+		isCheckedInLinked: false,
 	};
 
 	const [formDetails, setFormDetails] = useState<any>({
@@ -105,6 +106,7 @@ export const LaunchTemplate = (props: any) => {
 	const [otherTaskListHeight, setOtherTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
 	const [isUserAssigned, setIsUserAssigned] = useState<boolean>(false);
 	const [assignedEmployeeId, setAssignedEmployeeId] = useState<Number>(userDetail?.employeeId);
+	const [dueDateError, setDueDateError] = useState<any>(null);
 
 	useEffect(() => {
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
@@ -890,7 +892,7 @@ export const LaunchTemplate = (props: any) => {
 
 		updateTaskList(tasksCopy, select1on1Tab);
 	};
-	const callUpdateOthersTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
+	const callUpdateOthersTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '', key5 = '') => {
 		if (task?.taskId) {
 			let tasksCopy = OtherAllTaskList && OtherAllTaskList?.length ? [...OtherAllTaskList] : [];
 			tasksCopy = tasksCopy.map((taskVal: any) => {
@@ -913,6 +915,9 @@ export const LaunchTemplate = (props: any) => {
 					if (key4) {
 						taskVal[key4] = task[key4];
 					}
+					if (key5) {
+						taskVal[key5] = task[key5];
+					}
 				}
 				return taskVal;
 			});
@@ -921,7 +926,7 @@ export const LaunchTemplate = (props: any) => {
 		}
 		getRecentSearchesList();
 	};
-	const callUpdateTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '') => {
+	const callUpdateTaskDetailsAPI = async (task: any, key1 = '', key2 = '', key3 = '', key4 = '', key5 = '') => {
 		if (task?.taskId) {
 			let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			tasksCopy = tasksCopy.map((taskVal: any) => {
@@ -943,6 +948,9 @@ export const LaunchTemplate = (props: any) => {
 					}
 					if (key4) {
 						taskVal[key4] = task[key4];
+					}
+					if (key5) {
+						taskVal[key5] = task[key5];
 					}
 				}
 				return taskVal;
@@ -1011,6 +1019,34 @@ export const LaunchTemplate = (props: any) => {
 	/**
 	 * Task Name Change action end here
 	 */
+	const handleCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			if (task?.dueDate) {
+				const requestPayload = {
+					...task,
+					isCheckedInLinked: isSelected,
+				};
+				callUpdateTaskDetailsAPI(requestPayload, 'isCheckedInLinked');
+				setDueDateError(null);
+			} else {
+				setDueDateError({ isError: true, itemIndex: task?.taskId });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleRemoveCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			const requestPayload = {
+				...task,
+				isCheckedInLinked: isSelected,
+			};
+			callUpdateTaskDetailsAPI(requestPayload, 'isCheckedInLinked');
+			setDueDateError(null);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any, type: number) => {
 		try {
 			const requestPayload = {
@@ -1048,12 +1084,33 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 	const handleResetButtonClickOnEdit = (task: any, type: number) => {
-		const requestPayload = { ...task, dueDate: '', dueDateText: '', overDueText: '', isOverDue: false };
+		const requestPayload = {
+			...task,
+			dueDate: '',
+			dueDateText: '',
+			overDueText: '',
+			isOverDue: false,
+			isCheckedInLinked: false,
+		};
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 		if (type === Enums.ONE) {
-			callUpdateTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			callUpdateTaskDetailsAPI(
+				requestPayload,
+				'dueDate',
+				'dueDateText',
+				'overDueText',
+				'isOverDue',
+				'isCheckedInLinked'
+			);
 		} else {
-			callUpdateOthersTaskDetailsAPI(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
+			callUpdateOthersTaskDetailsAPI(
+				requestPayload,
+				'dueDate',
+				'dueDateText',
+				'overDueText',
+				'isOverDue',
+				'isCheckedInLinked'
+			);
 		}
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any, type: number) => {
@@ -1530,6 +1587,8 @@ export const LaunchTemplate = (props: any) => {
 										getRecentSearchesList={getRecentSearchesList}
 										handleSaveCallBack={handleSaveCallBack}
 										resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
+										dueDateError={dueDateError}
+										setDueDateError={setDueDateError}
 									/>
 									{allTaskList &&
 									allTaskList.length === Enums.ZERO &&
@@ -1612,6 +1671,10 @@ export const LaunchTemplate = (props: any) => {
 											handleSearchText={handleSearchText}
 											searchedInEmpId={'Current'}
 											handleTaskLinkChange={handleTaskLinkChange}
+											dueDateError={dueDateError}
+											setDueDateError={setDueDateError}
+											handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+											handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 										/>
 									)}
 									{/* <OneOnOneTaskList
@@ -1789,6 +1852,10 @@ export const LaunchTemplate = (props: any) => {
 												callForOther={false}
 												searchedInEmpId={'Other'}
 												handleTaskLinkChange={handleTaskLinkChange}
+												dueDateError={dueDateError}
+												setDueDateError={setDueDateError}
+												handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+												handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 											/>
 										</>
 									)}
