@@ -15,10 +15,35 @@ export const SoCreate: React.FC<any> = (props: any) => {
 		disableLinkOkr,
 		soPermissionDetails,
 		totalSelectedCount,
+		objectiveListPeopleTab,
+		setObjectiveListPeopleTab,
+		objectiveListMyTab,
+		setObjectiveListMyTab,
 	} = props;
 	const { t } = useTranslation();
-
+	const updateOKRList = (okrList: any) => {
+		const updatedList = [...okrList].map((item: any) => {
+			const krItems =
+				item?.linkedKrResponses && item?.linkedKrResponses.length
+					? item?.linkedKrResponses.map((record: any) => {
+							return { ...record, okrDetails: item, isLinkTab: false };
+					  })
+					: [];
+			return { ...item, isLinkTab: false, linkedKrResponses: krItems };
+		});
+		return updatedList;
+	};
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (soObjCreateTabSelected === 2 && newValue !== soObjCreateTabSelected) {
+			const updatedMyTabList =
+				objectiveListMyTab && objectiveListMyTab?.length ? updateOKRList([...objectiveListMyTab]) : objectiveListMyTab;
+			const updatedPeopleTabList =
+				objectiveListPeopleTab && objectiveListPeopleTab?.length
+					? updateOKRList([...objectiveListPeopleTab])
+					: objectiveListPeopleTab;
+			setObjectiveListMyTab(updatedMyTabList);
+			setObjectiveListPeopleTab(updatedPeopleTabList);
+		}
 		setSoObjCreateTabSelected(newValue);
 	};
 	const a11yProps = (index: number) => {

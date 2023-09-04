@@ -86,6 +86,7 @@ export const LaunchTemplate = (props: any) => {
 		linkedKRDetails: null,
 		isCheckedInLinked: false,
 	};
+	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
 
 	const [formDetails, setFormDetails] = useState<any>({
 		taskName: '',
@@ -684,11 +685,13 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const renderTaskListDetails = (taskListResp: any, newTask: any) => {
 		if (taskListResp?.status === Enums.STATUS_SUCCESS) {
-			const { entity } = taskListResp || {};
+			const { entity, pagingInfo } = taskListResp || {};
 			// const { totalPages, pageIndex = 0 } = pagingInfo || {};
 			const { completedCount, toDoCount, taskListings, taskGroupByResponses } = entity || {};
 			setCompletedTaskCount(completedCount || Enums.ZERO);
 			setToDoTaskCount(toDoCount || Enums.ZERO);
+			setTaskPagingInfo(pagingInfo);
+
 			if (taskGroupByResponses && taskGroupByResponses.length) {
 				setTaskGroupByList(taskGroupByResponses);
 			} else {
@@ -1209,6 +1212,7 @@ export const LaunchTemplate = (props: any) => {
 			let updatedCopiedTaskList = copiedTaskList && copiedTaskList?.length ? [...copiedTaskList] : [];
 			updatedCopiedTaskList = updatedCopiedTaskList?.filter((rec: any) => rec.taskId !== task?.copiedTaskId);
 			setCopiedTaskList([...updatedCopiedTaskList]);
+			setTaskPagingInfo({ ...taskPagingInfo, totalRecords: myTasksData.length });
 		} else {
 			// setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
 			setOpenDeleteDialog({ open: true, details: { task } });
@@ -1347,6 +1351,7 @@ export const LaunchTemplate = (props: any) => {
 		} else {
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			setAllTaskList([newTask, ...tasksCopy]);
+			setTaskPagingInfo({ ...taskPagingInfo, totalRecords: taskPagingInfo.totalRecords + 1 });
 		}
 	};
 
@@ -1587,6 +1592,8 @@ export const LaunchTemplate = (props: any) => {
 										getRecentSearchesList={getRecentSearchesList}
 										handleSaveCallBack={handleSaveCallBack}
 										resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
+										taskPagingInfo={taskPagingInfo}
+										setTaskPagingInfo={setTaskPagingInfo}
 										dueDateError={dueDateError}
 										setDueDateError={setDueDateError}
 									/>
@@ -1619,6 +1626,7 @@ export const LaunchTemplate = (props: any) => {
 											setPageIndex={setPageIndex}
 											setTabSelected={setSelect1on1Tab}
 											filterDetails={filterDetails}
+											taskPagingInfo={taskPagingInfo}
 											allTaskList={allTaskList}
 											completedTaskCount={completedTaskCount}
 											toDoTaskCount={toDoTaskCount}
@@ -1807,6 +1815,7 @@ export const LaunchTemplate = (props: any) => {
 												handleSortingFilterClick={handleSortingFilterClick}
 												showLoadMore={showLoadMore}
 												pageIndexVal={pageIndexVal}
+												taskPagingInfo={taskPagingInfo}
 												fetchGlobalTask={fetchGlobalTask}
 												handleTaskNameClick={handleTaskNameClick}
 												handleTaskChange={handleTaskChange}

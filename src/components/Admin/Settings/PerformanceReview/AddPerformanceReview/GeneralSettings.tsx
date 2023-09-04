@@ -40,8 +40,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		excludedUseList,
 		setExcludedUseList,
 		handleCompleteByDateChange,
+		performancePeriodByError,
+		selectedPerformacePeriodDateRange, setSelectedPerformacePeriodDateRange, setPerformancePeriodByError
 	} = props;
-
 	const { t } = useTranslation();
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
 
@@ -195,6 +196,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								<></>
 							)} */}
 						</Box>
+						<Typography variant='h6'>{t('assessmentPeriodLabel')}</Typography>
 					</Box>
 					<Box className='field-col-2 '>
 						{/* key={`complete_by_date_${new Date().getTime()}`} */}
@@ -248,6 +250,60 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							)} */}
 						</Box>
 						<Typography variant='h6'>{t('completeByNote')}</Typography>
+					</Box>
+				</Box>
+				<Box
+					className={`perform-txt-field drawer-date-field ${
+						type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? 'disabled-field' : ''
+					}`}
+				>
+					<Box className='full-width-field'>
+						<Box
+							className={`helperText-bottom ${
+								performancePeriodByError?.type === 'performancePeriod' && performancePeriodByError?.helperText === 'performancePeriod' ? 'custom-error-field' : ''
+							}`}
+						>
+							<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
+								<CalendarIcon />
+								{t('performancePeriod')}
+								<sup>*</sup>
+							</FormLabel>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={curCycleData || {}}
+								startDateValue={type !== 'Add' && editableDetails ? editableDetails?.startDate : null}
+								endDateValue={type !== 'Add' && editableDetails ? editableDetails?.endDate : null}
+								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									
+									if (range) {
+										setPerformancePeriodByError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
+										// setCompleteBy(range);
+										// setIsPerformanceFormEdited(true);
+										setSelectedPerformacePeriodDateRange(range);
+									}
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.TWO}
+								selectionType={'range'}
+								selectedDateRange={selectedPerformacePeriodDateRange}
+								setSelectedDateRange={setSelectedPerformacePeriodDateRange}
+								placeholderText={t('selectedDateRange')}
+								isDatePickerDisable={
+									type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+								}
+							/>
+						</Box>
+						<Typography variant='h6'>{t('performancePeriodLabel')}</Typography>
 					</Box>
 				</Box>
 			</Box>

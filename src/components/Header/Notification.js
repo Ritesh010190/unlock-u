@@ -1072,6 +1072,45 @@ export default function Notification(props) {
 					history.push(GLOBAL_Task);
 					props.updateRoute(GLOBAL_Task);
 				}
+			} else if (item.url && item.url.includes('recognize/')) {
+				const itemArray = item.url && item.url.split('/');
+				let recognitionId = 0;
+				if (itemArray.length > 0) {
+					recognitionId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+					setLocalStorageItem(
+						'recognitionHighlight',
+						JSON.stringify({
+							recognitionId: recognitionId,
+						})
+					);
+					if (itemArray.length > 2) {
+						let commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+						let replyDetailsId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+						setLocalStorageItem(
+							'recognitionCommentHighlight',
+							JSON.stringify({
+								recognitionId: recognitionId,
+								commentDetailsId: commentDetailsId,
+								replyDetailsId: replyDetailsId,
+							})
+						);
+					} else if (itemArray.length > 1) {
+						let commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+						setLocalStorageItem(
+							'recognitionCommentHighlight',
+							JSON.stringify({
+								recognitionId: recognitionId,
+								commentDetailsId: commentDetailsId,
+							})
+						);
+					}
+				}
+
+				if (history.location.pathname === RECOGNIZE) {
+					history.go();
+				} else {
+					history.push(RECOGNIZE);
+				}
 			}
 		} catch (err) {}
 	};

@@ -331,7 +331,7 @@
 							@include border-radius(6px 6px 0px 6px);
 							padding: 4px 7px;
 							.MuiInput-input {
-								height: 22px !important;
+								//height: 22px !important;
 								line-height: $line-height2;
 								font-size: $font-size-base;
 							}
@@ -632,7 +632,7 @@
 	margin-top: 0px;
 	.MuiPaper-elevation1 {
 		margin-top: 10px;
-		border-radius: 6px;
+		@include border-radius(6px);
 		@include default-shadow;
 		position: relative;
 		&::after,
