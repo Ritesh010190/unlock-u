@@ -390,7 +390,9 @@ export const TaskListItem: FC<any> = (props) => {
 									</Box>
 								</>
 							) : callingFrom === 'OneOnOneTask' ? (
-								<OKRButton className='blue-btn disabled' disabled icon={<NoUserIcon />} title={t('delegateTo')} />
+								<Box className='task-assigned-to'>
+									<OKRButton className='blue-btn disabled' disabled icon={<NoUserIcon />} title={t('delegateTo')} />
+								</Box>
 							) : (
 								<></>
 							)}
