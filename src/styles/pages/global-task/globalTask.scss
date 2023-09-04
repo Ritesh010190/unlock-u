@@ -305,6 +305,16 @@
 				left: 10px;
 				top: 9px;
 				padding: 0;
+				&:hover {
+					background-color: transparent !important;
+				}
+				&.Mui-checked {
+					svg {
+						path {
+							fill: $color-white;
+						}
+					}
+				}
 			}
 			.task-name {
 				width: 100%;
@@ -337,6 +347,13 @@
 							}
 						}
 					}
+				}
+			}
+			.task-checkbox-animation {
+				object {
+					position: absolute;
+					left: -6px;
+					top: -7px;
 				}
 			}
 		}

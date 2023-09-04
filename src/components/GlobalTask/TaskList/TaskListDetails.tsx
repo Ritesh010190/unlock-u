@@ -8,7 +8,16 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 
 export const TaskListDetails: React.FC<any> = (props: any) => {
-	const { allTaskList, showLoadMore, pageIndexVal, fetchGlobalTask, loader, globalTaskRequest, handleTaskLinkChange, taskPagingInfo } = props;
+	const {
+		allTaskList,
+		showLoadMore,
+		pageIndexVal,
+		fetchGlobalTask,
+		loader,
+		globalTaskRequest,
+		handleTaskLinkChange,
+		taskPagingInfo,
+	} = props;
 	const { t } = useTranslation();
 
 	return allTaskList && allTaskList.length === Enums.ZERO ? (
@@ -54,7 +63,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='task-list-panel-inner'>
 						{allTaskList?.map((task: any, index: number) => (
-							<TaskListItem {...props} task={task} index={index} handleTaskLinkChange={handleTaskLinkChange}/>
+							<TaskListItem {...props} task={task} index={index} handleTaskLinkChange={handleTaskLinkChange} />
 						))}
 					</Box>
 					{showLoadMore ? (

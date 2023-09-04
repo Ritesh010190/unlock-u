@@ -1399,6 +1399,8 @@
 	"byDueDate:":"By Due Date:",
 	"byDueDate":"By Due Date",
 	"bySource":"By Source",
+	"byCategory":"By Category",
+	"taskToastMessage": "Task modified, refresh to update",
 	"createTask":"Create task",
 	"groupBySources": "Group by",
 	"completedDate":"Completed on",
@@ -1692,5 +1694,11 @@
 	"assessment360Rating":"360&#176; Rating",
 	"addAssessmentForm":"Add an assessment form",
 	"createNewObjAssociateWith":"Create New Objective to associate with.",
-	"alignWithGoal":"Align with Goal or Create new"
+	"alignWithGoal":"Align with Goal or Create new",
+	"addLink":"Add link",
+	"addCheckIn" : "Add to Check-in",
+	"removeCheckIn":"Remove from Check-in",
+	"checkInValidation":"Due date required <br/> before check-in.",
+	"addedCheckIn" : "Added to Check-in",
+	"disableQuickLinkTitle": "You cannot edit the delegated tasks"
 }

@@ -425,9 +425,13 @@ export default function ReactDateRangePicker(props) {
 						</Box>
 					) : (
 						<OKRButton
-							className='blue-btn'
+							className='blue-btn' // error-btn
 							icon={<DueDateIcon />}
-							title={t('dueOnNew')}
+							title={
+								<>
+									<Typography dangerouslySetInnerHTML={{ __html: t('dueOnNew') }}></Typography>
+								</>
+							} //t('checkInValidation')
 							disabled={isDatePickerDisable || false}
 							handleClick={(e) => {
 								handleCalenderToggle(e);
@@ -436,6 +440,8 @@ export default function ReactDateRangePicker(props) {
 							id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
 							buttonType={'disableButtonTooltip'}
 							wrapClassName={'disable-button-wrap'}
+							//tooltipClassName={'tooltip-alert'} // tooltip-alert
+							//openTooltip={true}
 						/>
 					)}
 				</>
