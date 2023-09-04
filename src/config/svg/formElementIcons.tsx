@@ -465,3 +465,26 @@ export const TitleIcon = () => (
 		/>
 	</svg>
 );
+export const CircleCheckboxIcon = () => (
+	<svg width='16' height='17' viewBox='0 0 16 17' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect
+			x='0.7'
+			y='1.4002'
+			width='14.6'
+			height='14.6'
+			rx='7.3'
+			stroke='#292929'
+			stroke-opacity='0.5'
+			stroke-width='1.4'
+		/>
+	</svg>
+);
+export const FilledCircleCheckboxIcon = () => (
+	<svg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect x='0.5' y='0.700195' width='16' height='16' rx='8' fill='#0CBC74' />
+		<path
+			d='M7.26404 12.2787L4.01738 9.03207C3.82233 8.83702 3.82233 8.52076 4.01738 8.32569L4.72375 7.61931C4.9188 7.42423 5.23508 7.42423 5.43013 7.61931L7.61723 9.80639L12.3018 5.12188C12.4968 4.92682 12.8131 4.92682 13.0082 5.12188L13.7145 5.82826C13.9096 6.02331 13.9096 6.33957 13.7145 6.53464L7.97043 12.2787C7.77535 12.4738 7.4591 12.4738 7.26404 12.2787Z'
+			fill='white'
+		/>
+	</svg>
+);

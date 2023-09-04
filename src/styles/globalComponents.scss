@@ -1847,14 +1847,17 @@ body {
 			}
 		}
 		button {
+			&.disable-priority {
+				cursor: default !important;
+			}
 			&.Mui-disabled {
 				opacity: 1 !important;
-				color: $color-secondary1 !important;
+				color: rgba($color-primary2, 0.5) !important;
 				cursor: default;
 				svg {
 					opacity: 1 !important;
 					path {
-						fill: $color-secondary1 !important;
+						fill: rgba($color-primary2, 0.5) !important;
 					}
 				}
 				.alert-due-on {
@@ -1873,6 +1876,13 @@ body {
 					}
 				}
 			}
+			&.error-btn {
+				svg {
+					path {
+						fill: $color-text-info;
+					}
+				}
+			}
 		}
 		.due-timeline-area {
 			@include flex;
@@ -1884,14 +1894,28 @@ body {
 				margin-left: -86px;
 				z-index: 9;
 			}
+			&.duedate-error {
+				button {
+					svg {
+						path {
+							fill: $color-text-info;
+						}
+					}
+				}
+				.error-field {
+					min-width: 148px;
+					line-height: $line-height3;
+					margin-left: -74px;
+				}
+			}
 		}
 		&.created-on-links {
 			.created-btn {
-				color: $color-secondary1;
+				color: rgba($color-primary2, 0.5);
 				cursor: default;
 				svg {
 					path {
-						fill: $color-secondary1;
+						fill: rgba($color-primary2, 0.5);
 					}
 				}
 			}
@@ -1953,8 +1977,15 @@ body {
 			}
 		}
 	}
-	.kr-linking-name {
+	.kr-linking-name,
+	.text-linking {
 		cursor: pointer;
+	}
+	.text-linking-wrap {
+		@include flex;
+		&.disabled {
+			cursor: default;
+		}
 	}
 	.kr-linking-name,
 	.chip-tag {
@@ -1968,8 +1999,8 @@ body {
 		font-weight: $font-weight-bold;
 		@include border-radius(20px);
 		svg {
-			width: 14px;
-			height: 14px;
+			width: 10px;
+			height: 10px;
 			margin-right: 5px;
 			path {
 				fill: $color-secondary1;
@@ -1997,10 +2028,16 @@ body {
 		}
 	}
 	.source-tag {
+		svg {
+			path {
+				fill: rgba($color-primary2, 0.5);
+			}
+		}
 		.MuiTypography-h6 {
+			color: rgba($color-primary2, 0.5);
 			font-size: $font-size-subtitle2;
 			line-height: $line-height5;
-			text-transform: uppercase;
+			font-weight: $font-weight-bold;
 		}
 		&.no-uppercase {
 			.MuiTypography-h6 {
@@ -2329,7 +2366,7 @@ body {
 		min-width: 500px;
 		//z-index:99999;
 		.MuiPaper-root {
-			padding: 15px;
+			padding: 0;
 			.task-link-text-popper {
 				.ck.ck-editor__main > .ck-content {
 					@include border-radius(0px 0px 0px 6px !important);
@@ -2367,7 +2404,12 @@ body {
 				}
 			}
 			.task-popper-link {
+				padding: 20px 0;
+				max-height: 319px;
+				overflow: auto;
+				@include custom-scrollbar;
 				.link-textfield {
+					padding: 0 20px;
 					.action-btn-wrap {
 						@include flex;
 						@include justify-content(flex-end);
@@ -2381,26 +2423,40 @@ body {
 					.link-row {
 						@include flex;
 						@include justify-content(space-between);
-						padding: 5px 0;
-
+						padding: 10px 20px;
+						border-bottom: 1px solid $color-hover;
 						.link-text {
 							max-width: 80%;
 							a {
 								color: $color-primary1;
 								word-wrap: break-word;
 								max-width: 100%;
+								font-size: $font-size-h5;
+								line-height: $line-height3;
 							}
 						}
 						.btn-wrap {
-							opacity: 0;
+							opacity: 1;
 							@include transition-default;
 						}
 						&:hover {
-							.btn-wrap {
-								opacity: 1;
-							}
+							background: $color-hover;
+						}
+						&:last-child {
+							border-bottom: 0px;
 						}
 					}
+				}
+			}
+		}
+		&.kr-drawer-link-popup {
+			max-width: 400px;
+			min-width: 400px;
+			margin-left: -95px;
+			.MuiPaper-root {
+				&:before,
+				&:after {
+					left: 112px;
 				}
 			}
 		}

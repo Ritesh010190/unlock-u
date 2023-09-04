@@ -13,7 +13,7 @@ import {
 	Chip,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CancelIconSvg, LinkIcon, LinkKrIcon, SearchIcon, WebLinkIcon } from '../../config/svg/CommonSvg';
+import { CancelIconSvg, LinkIcon, LinkKrIcon, SearchIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
@@ -153,7 +153,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 							}}
 							id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
 						>
-							<WebLinkIcon />
+							<LinkKrIcon />
 							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription || ''}</Typography>
 						</Box>
 					</Tooltip>
@@ -166,14 +166,16 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 			) : (
 				<OKRButton
 					className='blue-btn link-icon-btn'
-					icon={<WebLinkIcon />}
-					title={t('linkKR')}
+					icon={<LinkKrIcon />}
+					title={isCreateTask ? t('linkKR') : !checkIsDisable() ? t('disableQuickLinkTitle') : t('linkKR')}
 					disabled={isCreateTask ? false : !checkIsDisable()}
 					handleClick={(e) => {
 						handleClick(e);
 						handlePopperScroll(e, 'krLinkPopup');
 					}}
 					id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
+					buttonType={'disableButtonTooltip'}
+					wrapClassName={'disable-button-wrap'}
 				/>
 			)}
 

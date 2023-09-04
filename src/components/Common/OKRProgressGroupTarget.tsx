@@ -111,9 +111,24 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			} else {
 				percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 			}
-			setProgressValuePercentage(loginUserAvatar.realScore);
+			//setProgressValuePercentage(loginUserAvatar.realScore);
+			
+			if (loginUserAvatar.employeeId === userDetail.employeeId) {
+				setProgressValuePercentage(loginUserAvatar.contributorsContribution);
+				setProgressValue(loginUserAvatar.contributorsContribution);
+			} else {
+				debugger;
+				let curContributor =
+					contributorDetails && contributorDetails.length > 0
+						? contributorDetails.filter((item: any) => item.employeeId === userDetail.employeeId)
+						: [];
+				if (curContributor.length > 0) {
+					setProgressValuePercentage(curContributor[0].contributorsContribution);
+					setProgressValue(curContributor[0].contributorsContribution);
+				}
+			}
 			//setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
-			setProgressValue(loginUserAvatar.contributorsContribution);
+			//setProgressValue(loginUserAvatar.contributorsContribution);
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
 		} else {

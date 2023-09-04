@@ -66,6 +66,8 @@
 				background: $color-border-tile;
 			}
 			.task-list-panel-left {
+				max-width: calc(100% - 130px);
+				min-width: calc(100% - 130px);
 				.task-name-box {
 					.task-checkbox {
 						&:hover {
@@ -74,9 +76,22 @@
 					}
 				}
 			}
+			.task-list-panel-right {
+				min-width: 130px;
+			}
 		}
 		.task-list-panel-head {
 			padding-left: 8px;
+		}
+	}
+	.quick-links-btn {
+		.links-col {
+			margin-right: 12px;
+		}
+		.kr-linking-name {
+			h6 {
+				max-width: calc(80px - 20px);
+			}
 		}
 	}
 }
