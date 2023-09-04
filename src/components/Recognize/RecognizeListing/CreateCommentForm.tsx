@@ -29,17 +29,19 @@ import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges'
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import AlertDialog from '../../Common/Dialog';
 
 export const CreateCommentForm = (props: any) => {
-	const { commentPageIndex } = props;
+	const { commentPageIndex, setEditEditId } = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [imageList, setImageList] = useState<any[]>([]);
 	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
-	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '', type: '' });
 	const [showEditor, setShowEditor] = React.useState<boolean>(false);
+	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
 
 	useEffect(() => {
 		if (props.commentsData && props.commentsData.commentDetailsId) {
@@ -49,6 +51,18 @@ export const CreateCommentForm = (props: any) => {
 	}, [props.commentsData]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
+	};
+	const handleCancel = () => {
+		setShowEditor(false);
+		setEditEditId(0);
+		setPostText('')
+	};
+	const cancelComment = () => {
+		if (isFormEdited) {
+			setModalOpen({ open: true, message: t('unSavedItemAlert'), type: 'unsaved' });
+		} else {
+			handleCancel()
+		}
 	};
 	const saveComment = async () => {
 		if (postText) {
@@ -114,7 +128,10 @@ export const CreateCommentForm = (props: any) => {
 	};
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
-
+		if (modalOpen.type === 'unsaved' && type === 1) {
+			handleCancel();
+			setIsFormEdited(false);
+		}
 		setModalOpen({ open: false, message: '' });
 	};
 	return (
@@ -156,8 +173,12 @@ export const CreateCommentForm = (props: any) => {
 											value &&
 											(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
 										) {
+											setIsFormEdited(true);
 											//setPostText('');
 										} else {
+											if (postText !== value) {
+												setIsFormEdited(true);
+											}
 											//setIsTaskEdited(true);
 											setPostText(value);
 										}
@@ -178,6 +199,12 @@ export const CreateCommentForm = (props: any) => {
 						<Box className='recog-add-post-action'>
 							<OKRButton
 								className='btn-primary'
+								text={'Cancel'}
+								handleClick={cancelComment}
+							//disabled={!postText || saveClicked ? true : false}
+							/>
+							<OKRButton
+								className='btn-primary'
 								text={'Post'}
 								handleClick={saveComment}
 								disabled={!postText || saveClicked ? true : false}
@@ -186,15 +213,18 @@ export const CreateCommentForm = (props: any) => {
 					</Box>
 				</>
 			)}
-			{modalOpen.open && (
-				<DialogComponent
-					module='information'
-					message={modalOpen.message}
+			{modalOpen.open ? (
+				<AlertDialog
+					module={modalOpen?.type === 'unsaved' ? 'user' : ''}
+					message={modalOpen?.message || ''}
 					handleCloseModal={handleCloseAlertModal}
-					modalOpen={modalOpen.open}
-					isCancel={true}
+					modalOpen={modalOpen?.open}
+					isCancel={modalOpen?.type !== 'unsaved'}
 				/>
+			) : (
+				<></>
 			)}
+
 		</>
 	);
 };
