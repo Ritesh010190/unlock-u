@@ -312,33 +312,41 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						autoHideDuration: 3000,
 					});
 				}
-				// if (isDateChanged) {
-				// 	if (
-				// 		task?.dueDate &&
-				// 		selectedDate.endDate &&
-				// 		moment(new Date(task?.dueDate)).isAfter(moment(new Date(selectedDate.endDate)))
-				// 	) {
-				// 		const messages = 'Good Job! Your task will be saved in the future week';
-				// 		showApiMsgs(`${messages} `, 'success');
-				// 	}
-				// }
-				// const data = { ...globalTaskRequest };
-				const updatedRecord = {
-					...entity,
-					momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
-					historyDate: entity?.dueDate || null,
-					history: entity.taskName || '',
-				};
-				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-				tasksCopy = tasksCopy.map((taskVal: any) => {
-					if (taskVal.taskId === updatedRecord.taskId) {
-						taskVal = updatedRecord;
-						taskVal.isEditMode = false;
-					}
-					return taskVal;
-				});
+				if (updateType === 'CheckInUnlink') {
+					const data = { ...globalTaskRequest };
+					getAllTask(data, true);
+					setTimeout(() => {
+						handleSaveCallBack('');
+					}, 1000);
+				} else {
+					// if (isDateChanged) {
+					// 	if (
+					// 		task?.dueDate &&
+					// 		selectedDate.endDate &&
+					// 		moment(new Date(task?.dueDate)).isAfter(moment(new Date(selectedDate.endDate)))
+					// 	) {
+					// 		const messages = 'Good Job! Your task will be saved in the future week';
+					// 		showApiMsgs(`${messages} `, 'success');
+					// 	}
+					// }
+					// const data = { ...globalTaskRequest };
+					const updatedRecord = {
+						...entity,
+						momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+						historyDate: entity?.dueDate || null,
+						history: entity.taskName || '',
+					};
+					let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+					tasksCopy = tasksCopy.map((taskVal: any) => {
+						if (taskVal.taskId === updatedRecord.taskId) {
+							taskVal = updatedRecord;
+							taskVal.isEditMode = false;
+						}
+						return taskVal;
+					});
 
-				setAllTaskList([...tasksCopy]);
+					setAllTaskList([...tasksCopy]);
+				}
 			}
 			getRecentSearchesList();
 			setLoader(false);

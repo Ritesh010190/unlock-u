@@ -10,7 +10,7 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 	const { filterDetails, handleGroupByFilterClick, callingFrom } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
-	const taskGroupByType: any = { 0: 'None', 1: 'Delegate', 2: 'Priority', 3: 'Source', 4: 'Week' };
+	const taskGroupByType: any = { 0: 'None', 1: 'Delegate', 2: 'Priority', 3: 'Category', 4: 'Week' };
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
 	};
@@ -72,7 +72,7 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 										>
 											<ListItemText>{taskGroupByType[Enums.TWO]}</ListItemText>
 										</ListItem>
-										{/* <ListItem
+										<ListItem
 											className={filterDetails?.taskGroupByType === Enums.THREE ? 'active' : ''}
 											component='div'
 											onClick={(e) => {
@@ -81,7 +81,7 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 											}}
 										>
 											<ListItemText>{taskGroupByType[Enums.THREE]}</ListItemText>
-										</ListItem> */}
+										</ListItem>
 										<ListItem
 											className={filterDetails?.taskGroupByType === Enums.FOUR ? 'active' : ''}
 											component='div'
