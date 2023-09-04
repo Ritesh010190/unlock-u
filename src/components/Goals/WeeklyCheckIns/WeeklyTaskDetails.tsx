@@ -534,7 +534,12 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 					taskVal[keyName] = task[keyName];
 				}
 				if (keyName2) {
-					taskVal[keyName2] = task[keyName2];
+					if (keyName2 === 'isAnimated') {
+						taskVal[keyName2] = true;
+					} else {
+						taskVal[keyName2] = task[keyName2];
+					}
+					// taskVal[keyName2] = task[keyName2];
 				}
 				if (keyName3) {
 					taskVal[keyName3] = task[keyName3];
@@ -652,7 +657,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			const { checked } = e.target;
 			setLoader(true);
 			const updatedTaskDetails = { ...task, isCompleted: checked };
-			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted', 'isAnimated');
 			const requestPayload = { taskId: task.taskId, isCompleted: checked };
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
