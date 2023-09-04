@@ -229,7 +229,7 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 				onInputChange={(value) => {
 					handleSearchThrottled(value);
 				}}
-				noOptionsMessage={() => (apiLoading === true ? t('loading') : <NoSearchRecord />)}
+				noOptionsMessage={() => (apiLoading === true ? t('loading') : <NoSearchRecord {...props} selectForm={true} />)}
 				className={`${selectClassName} ${optionsList.length > 0 ? 'menu-open' : ''}`}
 				classNamePrefix={selectClassNamePrefix}
 				isClearable={false}

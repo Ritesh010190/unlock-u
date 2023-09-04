@@ -1035,9 +1035,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		} else if (name === 'scoreCalculatedUponText') {
 			if (value === '' || (regexp.test(value) && value >= 5 && value <= 100)) {
 				setIsPerformanceFormEdited(true);
-				setPerformanceFormData({ ...performanceFormData, [name]: value, scoreCalculatedUponRadio: '' });
+				setPerformanceFormData({ ...performanceFormData, [name]: value,scoreCalculatedUpon:value, scoreCalculatedUponRadio: '' });
 			} else {
-				setPerformanceFormData({ ...performanceFormData, [name]: '', scoreCalculatedUponRadio: '' });
+				setPerformanceFormData({ ...performanceFormData, [name]: '', scoreCalculatedUponRadio: '', scoreCalculatedUpon:'' });
 			}
 		} else if (
 			name === 'isVisibleIfEachCompleted' ||

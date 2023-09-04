@@ -84,6 +84,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		popperError,
 		setPopperError,
 		isEditable,
+		setErrorOpen
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -111,11 +112,28 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			} else {
 				percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 			}
-			setProgressValuePercentage(loginUserAvatar.realScore);
+			//setProgressValuePercentage(loginUserAvatar.realScore);
+			
+			if (loginUserAvatar.employeeId === userDetail.employeeId) {
+				setProgressValuePercentage(loginUserAvatar.contributorsContribution);
+				setProgressValue(loginUserAvatar.contributorsContribution);
+			} else {
+				debugger;
+				let curContributor =
+					contributorDetails && contributorDetails.length > 0
+						? contributorDetails.filter((item: any) => item.employeeId === userDetail.employeeId)
+						: [];
+				if (curContributor.length > 0) {
+					setProgressValuePercentage(curContributor[0].contributorsContribution);
+					setProgressValue(curContributor[0].contributorsContribution);
+				}
+			}
 			//setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
-			setProgressValue(loginUserAvatar.contributorsContribution);
+			//setProgressValue(loginUserAvatar.contributorsContribution);
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
+
 		} else {
 			setOpenKrId(0);
 		}
@@ -138,6 +156,8 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
+		setErrorOpen(false);
+
 	};
 
 	const handleFieldChange = (newValue: any) => {
@@ -152,6 +172,8 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			setProgressPercentageValue(newValue);
 			if (!isReset) {
 				setIsProgressUpdated(true);
+				setErrorOpen(true);
+
 			} else {
 				setIsReset(false);
 			}
@@ -186,6 +208,8 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		setProgressPercentageValue(percentage);
 		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(true);
+		setErrorOpen(true);
+
 	};
 
 	const saveProgress = () => {
@@ -198,6 +222,8 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
+
 		}
 	};
 	const editAllowed = () => {

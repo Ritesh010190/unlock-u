@@ -268,6 +268,7 @@ export const ReplyList = (props: any) => {
 									updateCount={updateCount}
 									replyPageIndex={pagingInfo.pageIndex}
 									setShowReplyBox={setShowReplyBox}
+									setEditEditId={setEditEditId}
 								/>
 							</Box>
 						</Box>
@@ -514,6 +515,7 @@ export const ReplyList = (props: any) => {
 							updateCount={updateCount}
 							replyPageIndex={pagingInfo.pageIndex}
 							setShowReplyBox={setShowReplyBox}
+							setEditEditId={setEditEditId}
 						/>
 					</Box>
 				</Box>

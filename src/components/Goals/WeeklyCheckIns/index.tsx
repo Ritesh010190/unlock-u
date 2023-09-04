@@ -541,18 +541,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 	const getCheckInWeekDate = async (dateRange: any, start: any) => {
 		setTabSelected(-1);
-		const upcomingDate = formatFeedbackDate(new Date(start));
-		let data = `empId=${selectedUser.employeeId}&upcomingDate=${upcomingDate}`;
+		const upcomingDateValue = formatFeedbackDate(new Date(start));
+		let data = `empId=${selectedUser.employeeId}&upcomingDate=${upcomingDateValue}`;
 		let checkInDataResponse = await getCheckInData(data);
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
 			let upcomingDate: any = checkInDataResponse.data.entity.upcomingWeeklyDatesResponse;
 			upcomingDate.endDate = formatFeedbackDate(new Date(upcomingDate.endDate));
 			upcomingDate.startDate = formatFeedbackDate(new Date(upcomingDate.startDate));
-			const displayDateIndex =
-				checkInDates && checkInDates?.length
-					? checkInDates?.findIndex((rec: any) => rec?.displayDate === upcomingDate?.displayDate)
-					: -1;
-			if (upcomingDate?.checkInWeekType === Enums.ONE && displayDateIndex === -1) {
+			const displayDateIndex = -1;
+			// checkInDates && checkInDates?.length
+			// 	? checkInDates?.findIndex((rec: any) => rec?.displayDate === upcomingDate?.displayDate)
+			// 	: -1;
+			// if (upcomingDate?.checkInWeekType === Enums.ONE && displayDateIndex === -1) {
+			if (displayDateIndex === -1) {
 				setCheckinNewChip({ ...upcomingDate });
 				setSelectedDate({ ...upcomingDate });
 				setUpcomingDateDetails(start);
