@@ -91,18 +91,25 @@ const CustomNodeContent = (props: any) => {
 			props.data.okrViewKeyResults.map((krData: any) => {
 				return (
 					<Box
-						className={`kr-list-item ${(props.data.type === 2 || props.data.type === 4 || props.data.type === 3) &&
+						className={`kr-list-item ${
+							(props.data.type === 2 || props.data.type === 4 || props.data.type === 3) &&
 							props.activeKrId &&
 							props.activeKrId.includes(krData.id)
-							? 'active'
-							: ''
-							} ${!krData.teamId && (!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0) ?
-								'no-team-con' :
-								krData.teamId && (!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0) ?
-									'only-team' :
-									!krData.teamId && krData.child.parentChildContributors && krData.child.parentChildContributors.length > 0 ?
-										'only-contributor' : ''
-							}`} 
+								? 'active'
+								: ''
+						} ${
+							!krData.teamId &&
+							(!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0)
+								? 'no-team-con'
+								: krData.teamId &&
+								  (!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0)
+								? 'only-team'
+								: !krData.teamId &&
+								  krData.child.parentChildContributors &&
+								  krData.child.parentChildContributors.length > 0
+								? 'only-contributor'
+								: ''
+						}`}
 						style={{ display: 'flex' }}
 						onClick={(e) => {
 							e.preventDefault();
@@ -232,42 +239,38 @@ const CustomNodeContent = (props: any) => {
 									''
 								)}
 							</Box>
+							{props.data.type === 2 && krData && krData.child.parentChildContributors.length > 0 && (
+								<UserAvatarGroup
+									{...props}
+									contributorDetails={krData.child.parentChildContributors}
+									avatarView='badge'
+									showContributorGroup={false}
+									okr={krData}
+									addButtonClassName='add-btn grey-out-section'
+									avatarClassName=''
+									isButtonVisible={false}
+									max={3}
+									loginUserAvatar={krData}
+									currentUser={currentUser}
+									contributorDetailsType={true}
+									isOnHoverVisible={true}
+									viewType='okrList'
+									contributorClassName={'contributor-details-popover'}
+									//virtualAlignmentList={virtualAlignmentList}
+									//virtualAlignmentListPopUp={virtualAlignmentListPopUp}
+									//getVirtuals={getVirtuals}
+									fullEmailId={true}
+								/>
+							)}
 						</Box>
-						{props.data.type === 2 && krData && krData.child.parentChildContributors.length > 0 && <Box className='kr-col3'>
-							< UserAvatarGroup
-								{...props}
-								contributorDetails={
-									krData.child.parentChildContributors
-								}
-								avatarView='badge'
-								showContributorGroup={false}
-								okr={krData}
-								addButtonClassName='add-btn grey-out-section'
-								avatarClassName=''
-								isButtonVisible={false}
-								max={3}
-								loginUserAvatar={
-									krData
-								}
-								currentUser={currentUser}
-								contributorDetailsType={true}
-								isOnHoverVisible={true}
-								viewType='okrList'
-								contributorClassName={'contributor-details-popover'}
-								//virtualAlignmentList={virtualAlignmentList}
-								//virtualAlignmentListPopUp={virtualAlignmentListPopUp}
-								//getVirtuals={getVirtuals}
-								fullEmailId={true}
-							/>
-						</Box>}
-
-						<Box className='progress-value'>
-							<Typography variant='body2' style={{ color: getProgressColor(krData) }}>
-								{krData.krScore || 0}%
-							</Typography>
+						<Box className='kr-col3'>
+							<Box className='progress-value'>
+								<Typography variant='body2' style={{ color: getProgressColor(krData) }}>
+									{krData.krScore || 0}%
+								</Typography>
+							</Box>
 						</Box>
 					</Box>
-
 				);
 			})
 		) : (
@@ -292,7 +295,6 @@ const CustomNodeContent = (props: any) => {
 				{getKrInfoHeading()}
 				{((props.data.type === 2 && props.data.teams) || (props.data.type !== 3 && props.data.type !== 4)) && (
 					<Box className='card-top'>
-
 						{getTitleName()}
 						<Box className='card-middle'>
 							{props.data.type !== 1 && props.data.teamName && props.data.teamId ? (
@@ -326,9 +328,7 @@ const CustomNodeContent = (props: any) => {
 											}}
 										/>
 									</Tooltip>
-
 								</Box>
-
 							) : (
 								''
 							)}
@@ -412,9 +412,6 @@ const CustomNodeContent = (props: any) => {
 									</Box>
 								</Box>
 							)}
-
-
-
 						</Box>
 						{props.data.type !== 3 && props.data.type !== 4 && (
 							<Box className='alignment-card-progress'>

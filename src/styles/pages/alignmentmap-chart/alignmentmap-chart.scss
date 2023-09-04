@@ -476,6 +476,30 @@ foreignObject[class*='alignment-card-wrap_'] {
 			}
 		}
 	}
+	/** contributors css start here **/
+	.contributors {
+		.contributors-avatar-group {
+			.MuiBadge-badge {
+				min-width: 16px;
+				min-height: 16px;
+				background-color: $color-secondary1;
+				border: none;
+				top: 16px;
+				padding: 0 3px;
+				@include border-radius(20px);
+				height: auto;
+				.MuiTypography-root {
+					color: $color-white;
+					font-size: $font-size-subtitle2;
+					line-height: $line-height4;
+					font-weight: $font-weight-bold;
+				}
+				&::after {
+					display: none;
+				}
+			}
+		}
+	}
 
 	/**progress css start here**/
 	.alignment-card-progress {
@@ -556,7 +580,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 				@include align-items(center);
 			}
 			.kr-col1 {
-				width: calc(100% - 150px);
+				width: calc(100% - 160px);
 				position: relative;
 				.align-icon {
 					position: absolute;
@@ -582,13 +606,21 @@ foreignObject[class*='alignment-card-wrap_'] {
 						overflow: hidden;
 					}
 				}
+				.user-info-details {
+					overflow: hidden;
+					p {
+						text-overflow: ellipsis;
+						white-space: nowrap;
+						overflow: hidden;
+					}
+				}
 			}
 			.kr-col2 {
-				width: 55px;
-				margin: 0 10px;
+				width: 90px;
+				margin: 0 5px;
 			}
 			.kr-col3 {
-				width: 82px;
+				width: 70px;
 				@include justify-content(flex-end);
 				.alignment-card-confidence {
 					margin-right: 5px;
@@ -642,6 +674,15 @@ foreignObject[class*='alignment-card-wrap_'] {
 			.teams-chips {
 				margin-bottom: 0px;
 				@include align-items(center);
+			}
+			&.no-team-con {
+				.kr-col1 {
+					width: calc(100% - 70px);
+				}
+				.kr-col2 {
+					width: auto;
+					margin: 0;
+				}
 			}
 		}
 	}
