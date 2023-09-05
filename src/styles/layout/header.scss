@@ -681,11 +681,6 @@ body {
 				height: 35px;
 			}
 		}
-		.page-subheader-title {
-			.MuiTypography-h2 {
-				text-transform: capitalize;
-			}
-		}
 	}
 	.page-subheader-right {
 		@include flex;

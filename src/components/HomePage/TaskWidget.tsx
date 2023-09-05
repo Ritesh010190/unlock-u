@@ -56,7 +56,9 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 	return (
 		<Box className='dashboard-task-widget white-box'>
 			<Box className='dashboard-widget-head'>
-				<Typography variant='h6'>{t('toDoText')}</Typography>
+				<Typography variant='h6'>
+					{t('toDoText')} {t('tasksHeadLabel')}
+				</Typography>
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<OKRButton
 						className='btn-link-type1'
