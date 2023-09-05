@@ -270,7 +270,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 								{editAllowed() ? (
 									<Box className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}>
 										<TextField
-											placeholder={'100.00'}
+											placeholder={'100'}
 											inputProps={{
 												inputType: 'numberFieldProgress',
 											}}
