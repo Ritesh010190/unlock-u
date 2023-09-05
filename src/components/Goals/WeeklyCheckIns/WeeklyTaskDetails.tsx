@@ -305,7 +305,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : '';
 			if (entity) {
 				let msg = null;
-				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged') {
+				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged' || updateType === 'RemoveKR') {
 					msg = messages || t('taskToastMessage');
 					enqueueSnackbar(msg, {
 						variant: 'success',
@@ -642,7 +642,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			linkedKRDetails: null,
 		};
 		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'RemoveKR');
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
 		if (selectedUser && selectedUser?.employeeId) {
