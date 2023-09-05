@@ -280,14 +280,30 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '', type: '' });
 		}
 	};
-	const handleSectionClick = (e: any, sectionIndex: number) => {
+	const handleSectionClick = (e: any, sectionIndex: number, sectionId: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		let element = document.getElementById(sectionId);
+		let currentTop = 0;
+		if (element) {
+			currentTop = element.getBoundingClientRect().top;
+		}
 		const updatedAssessmentFormDetails = { ...assessmentFormDetails };
+		const expandDetails = updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isExpand;
 		updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isExpand =
 			!updatedAssessmentFormDetails.ratingFormSectionRequest[sectionIndex].isExpand;
 		setAssessmentFormDetails({ ...updatedAssessmentFormDetails });
-		// setOpen(!open);
+		if (!expandDetails) {
+			setTimeout(() => {
+				if (element) {
+					const newTop = element.getBoundingClientRect().top;
+					const scrollDifference = newTop - currentTop;
+
+					window.scrollBy(0, scrollDifference);
+				}
+			}, 400);
+		}
+		//setOpen(!open);
 	};
 
 	const handleEditFormName = (event: any) => {
@@ -1325,7 +1341,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																				</Tooltip>
 																				<Box
 																					className={`assessment-section-head`}
-																					onClick={(e: any) => handleSectionClick(e, indexVal)}
+																					onClick={(e: any) =>
+																						handleSectionClick(e, indexVal, `form_section_item_index_${indexVal}`)
+																					}
 																				>
 																					<Box className='assessment-section-inner'>
 																						<Tooltip
@@ -1335,7 +1353,9 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																						>
 																							<Box
 																								className={`rotating-arrow`}
-																								onClick={(e: any) => handleSectionClick(e, indexVal)}
+																								onClick={(e: any) =>
+																									handleSectionClick(e, indexVal, `form_section_item_index_${indexVal}`)
+																								}
 																							>
 																								<RightArrowIcon />
 																							</Box>

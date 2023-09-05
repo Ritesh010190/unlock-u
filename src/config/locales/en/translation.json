@@ -1702,5 +1702,6 @@
 	"addedCheckIn" : "Added to Check-in",
 	"disableQuickLinkTitle": "You cannot edit the delegated tasks",
 	"differentKeyword":"Try using a different keyword",
-	"noSearch":"No search results found."
+	"noSearch":"No search results found.",
+	"backContributor":"Add/edit contributor"
 }
