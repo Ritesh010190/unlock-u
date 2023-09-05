@@ -521,7 +521,7 @@
 			}
 			button {
 				@include transition-default;
-
+				margin-bottom: 20px;
 				&.draft-btn {
 					margin-right: 2em;
 				}
