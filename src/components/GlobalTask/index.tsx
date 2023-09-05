@@ -554,7 +554,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					const { entity } = response?.data || {};
 					if (entity) {
 						let msg = null;
-						if (updateType === 'DueDateChanged') {
+						if (updateType === 'DueDateChanged' || updateType === 'CheckInUnlink' || updateType === 'RemoveKR') {
 							msg = t('taskToastMessage');
 						}
 						if (msg) {
@@ -723,7 +723,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				...task,
 				isCheckedInLinked: isSelected,
 			};
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'CheckInUnlink');
 			setDueDateError(null);
 		} catch (error) {
 			console.error(error);
@@ -800,7 +800,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			linkedKRDetails: null,
 		};
 		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'RemoveKR');
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
 		if (selectedUser && selectedUser?.employeeId) {

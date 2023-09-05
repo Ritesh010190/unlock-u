@@ -680,7 +680,7 @@ export const Tasks: React.FC<any> = (props) => {
 			const keys = responseAPI ? Object.keys(responseAPI) : [];
 			const messages = keys && keys?.length ? keys.map((item) => responseAPI[item]) : '';
 			let msg = null;
-			if (updateType === 'RemoveKR' || updateType === 'DueDateChanged') {
+			if (updateType === 'RemoveKR' || updateType === 'DueDateChanged' || updateType === 'CheckInUnlink') {
 				msg = messages || t('taskToastMessage');
 				enqueueSnackbar(msg, {
 					variant: 'success',
@@ -952,7 +952,7 @@ export const Tasks: React.FC<any> = (props) => {
 				...task,
 				isCheckedInLinked: isSelected,
 			};
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'CheckInUnlink');
 			setDueDateError(null);
 		} catch (error) {
 			console.error(error);
