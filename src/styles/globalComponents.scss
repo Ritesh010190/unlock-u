@@ -1986,6 +1986,9 @@ body {
 		&.disabled {
 			cursor: default;
 		}
+		.disable-chip {
+			cursor: pointer !important;
+		}
 	}
 	.kr-linking-name,
 	.chip-tag {
