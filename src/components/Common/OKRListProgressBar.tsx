@@ -163,7 +163,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		}
 
 		let percentage: any;
-		if (0 && kr?.ownStartValue === 0 && kr?.ownTargetValue === 0) {
+		if (kr?.ownStartValue === 0 && kr?.ownTargetValue === 0) {
 			percentage = getPercentageOfKr(kr?.startValue, kr?.currentValue, kr?.targetValue);
 		} else {
 			percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
@@ -191,16 +191,18 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setScoreInNumber(newValue);
 			let score: any = 0;
 			let percentage: any = 0;
-			if (0 && kr?.ownStartValue === 0 && kr?.ownTargetValue === 0) {
-				score = getPercentageOfKr(kr?.startValue, newValue, kr?.targetValue);
-				percentage = getPercentageOfKr(kr?.startValue, newValue, kr?.targetValue);
-			} else {
-				score = getPercentageOfKr(kr.ownStartValue, newValue, kr.ownTargetValue);
-				percentage = getPercentageOfKr(kr.ownStartValue, newValue, kr.ownTargetValue);
+			if (kr.ownTargetValue || kr.ownStartValue) {
+				if (kr?.ownStartValue === 0 && kr?.ownTargetValue === 0) {
+					score = getPercentageOfKr(kr?.startValue, newValue, kr?.targetValue);
+					percentage = getPercentageOfKr(kr?.startValue, newValue, kr?.targetValue);
+				} else {
+					score = getPercentageOfKr(kr.ownStartValue, newValue, kr.ownTargetValue);
+					percentage = getPercentageOfKr(kr.ownStartValue, newValue, kr.ownTargetValue);
+				}
+				setProgressValuePercentage(Math.floor(Number(percentage)));
+				setProgressValue(score < 0 ? 0 : score);
+				setPopperError(false);
 			}
-			setProgressValuePercentage(Math.floor(Number(percentage)));
-			setProgressValue(score < 0 ? 0 : score);
-			setPopperError(false);
 		}
 	};
 
@@ -371,10 +373,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 														className={`progress-contributor-row ${!currentUser && !props.isTeamView && isEditable
 															? 'progress-parent-row'
 															: 'contributor-list-info contributor-list-info-first'
-															} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
-																? 'progress-not-set'
-																: ''
-															}`}
+															} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
 													>
 														<Box className='progress-contributor-left'>
 															{/* add deleted-user class for deleted user */}
@@ -455,14 +454,17 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				/>
 																			</Box>
 																		</Box>
-																		<Typography variant='h6'>
-																			{!isEditable
-																				? 0
-																				: editAllowed()
-																					? getPercentageUpperValue(progressValuePercentage)
-																					: getPercentageUpperValue(loginUserAvatar.realScore)}
-																			{'%'}
-																		</Typography>
+																		{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) ? (
+																			<Typography variant='h6'>
+																				{!isEditable
+																					? 0
+																					: editAllowed()
+																						? getPercentageUpperValue(progressValuePercentage)
+																						: getPercentageUpperValue(loginUserAvatar.realScore)}
+																				{'%'}
+																			</Typography>) : (
+																			<Typography variant='h6'>--</Typography>
+																		)}
 																	</Box>
 																	<Box className='progress-input-area'>
 																		{0 && !loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? (
@@ -565,8 +567,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																	className={`progress-contributor-row ${(currentUser || !props.isTeamView) && item.employeeId === userDetail.employeeId
 																		? 'progress-parent-row'
 																		: 'contributor-list-info'
-																		} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''} ${!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue ? 'progress-not-set' : ''
-																		}`}
+																		} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
 																>
 																	{' '}
 																	<Box className='progress-contributor-left'>
@@ -667,7 +668,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			<Box className='progress-contributor-progress-inner'>
 																				<Box className='popup-progress-box'>
 																					<Box className='popup-progress-track'>
-																						{!(!item?.ownTargetValue && !item?.ownStartValue) ? (
+																						{!(!item?.startValue && !item?.targetValue) ? (
 																							<Box className='popup-progress-value'>
 																								<Typography variant='h6'>
 																									{getTargetValueFormated(
@@ -698,6 +699,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																										? progressValue
 																										: item.realScore
 																								}
+																								disabled={item?.ownTargetValue === 0}
 																								min={0}
 																								max={100}
 																								className={'show-blue-slider'}
@@ -710,14 +712,17 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							/>
 																						</Box>
 																					</Box>
-																					<Typography variant='h6'>
-																						{!isEditable
-																							? 0
-																							: item.employeeId === userDetail.employeeId && editAllowed()
-																								? getPercentageUpperValue(progressValuePercentage)
-																								: getPercentageUpperValue(item.realScore)}
-																						{'%'}
-																					</Typography>
+																					{!(!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue) ? (
+																						<Typography variant='h6'>
+																							{!isEditable
+																								? 0
+																								: item.employeeId === userDetail.employeeId && editAllowed()
+																									? getPercentageUpperValue(progressValuePercentage)
+																									: getPercentageUpperValue(item.realScore)}
+																							{'%'}
+																						</Typography>) : (
+																						<Typography variant='h6'>--</Typography>
+																					)}
 																				</Box>
 																				<Box className='progress-input-area'>
 																					{0 && !item?.ownTargetValue &&
