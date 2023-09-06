@@ -145,9 +145,8 @@ export const CreateReply = (props: any) => {
 								handleEditorChange={(value: string) => {
 									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
 										//setPostText('');
-									} else {
 										setIsFormEdited(true);
-
+									} else {
 										//setIsTaskEdited(true);
 										if (postText !== value) {
 											setIsFormEdited(true);
