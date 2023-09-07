@@ -111,9 +111,24 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			} else {
 				percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 			}
-			setProgressValuePercentage(loginUserAvatar.realScore);
+			//setProgressValuePercentage(loginUserAvatar.realScore);
+			
+			if (loginUserAvatar.employeeId === userDetail.employeeId) {
+				setProgressValuePercentage(loginUserAvatar.contributorsContribution);
+				setProgressValue(loginUserAvatar.contributorsContribution);
+			} else {
+				debugger;
+				let curContributor =
+					contributorDetails && contributorDetails.length > 0
+						? contributorDetails.filter((item: any) => item.employeeId === userDetail.employeeId)
+						: [];
+				if (curContributor.length > 0) {
+					setProgressValuePercentage(curContributor[0].contributorsContribution);
+					setProgressValue(curContributor[0].contributorsContribution);
+				}
+			}
 			//setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
-			setProgressValue(loginUserAvatar.contributorsContribution);
+			//setProgressValue(loginUserAvatar.contributorsContribution);
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
 		} else {
@@ -255,7 +270,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 								{editAllowed() ? (
 									<Box className={`progress-input-box ${isProgressUpdated ? 'action-btn-show' : ''}`}>
 										<TextField
-											placeholder={'100.00'}
+											placeholder={'100'}
 											inputProps={{
 												inputType: 'numberFieldProgress',
 											}}
@@ -263,7 +278,22 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 											value={scoreInNumber}
 											name='percentage'
 											InputProps={{
-												startAdornment: <InputAdornment position='start'>%</InputAdornment>,
+												inputComponent: NumberFormatComponent,
+												startAdornment: (
+													<InputAdornment position='start'>
+														{kr.metricId === 1
+															? '%'
+															: kr.metricId === 2
+															? getCurrencyIcon(
+																	getCurrencyName(
+																		kr?.metricId,
+																		kr?.currencyId,
+																		props.okrMasterData
+																	)
+															  )
+															: '#'}
+													</InputAdornment>
+												),
 											}}
 											onChange={(e: any) => {
 												handleFieldChange(e.target.value);
