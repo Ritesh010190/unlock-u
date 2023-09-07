@@ -185,6 +185,7 @@ export const LaunchTemplate = (props: any) => {
 					delegateTo: null,
 					isError: true,
 					copiedTaskId: copyTask?.taskId || null,
+					isCheckedInLinked: copyTask?.isCheckedInLinked || false,
 				};
 				requestPayload1 = handleSaveCallBack(requestPayload1, 'direct');
 				allFinalTask.push({ ...requestPayload1 });
@@ -1341,6 +1342,7 @@ export const LaunchTemplate = (props: any) => {
 			copiedTaskId: requestPayload?.copiedTaskId || null,
 			link: requestPayload.link,
 			isRecentlyAdded: requestPayload?.isRecentlyAdded || false,
+			isCheckedInLinked: requestPayload?.isCheckedInLinked || false,
 		};
 		if (type === 'direct') {
 			return newTask;
