@@ -138,7 +138,8 @@ export const TaskFilter: React.FC<any> = (props) => {
 																<></>
 															) : ( */}
 															{(callingFrom === 'CheckInTask' && index === Enums.ZERO) ||
-															(globalTaskRequest?.isCompleted && index === Enums.ONE) ? (
+															(globalTaskRequest?.isCompleted && index === Enums.ONE) ||
+															(!globalTaskRequest?.isCompleted && index === Enums.FIVE) ? (
 																<></>
 															) : (
 																<ListItem key={`type-filter-date-list-${index}`}>

@@ -35,6 +35,7 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
 import { fetchGlobalTaskPending, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
+import { Visibility } from '../../../config/svg/ProfileSvg';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -745,10 +746,11 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility ? (
 						<Box className='check-ins-head-right'>
 							<OKRButton
-								icon={<SettingIcon />}
-								title={t('checkInsSettingLabel')}
-								className={'btn-circle-white'}
+								icon={<Visibility />}
+								title={t('checkInsVisibilitySettings')}
+								className={'btn-link-type3'}
 								handleClick={handleOpenSettingDrawer}
+								text={t('visibilitySettings')}
 							/>
 						</Box>
 					) : (

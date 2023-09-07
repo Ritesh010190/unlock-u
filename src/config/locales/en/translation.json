@@ -1492,8 +1492,8 @@
 	"createTimeframe":"Create Timeframe",
 	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
-	"switchToLink":"Link",
-	"switchToUnLink":"Unlink",
+	"switchToLink":"Switch to Link",
+	"switchToUnLink":"Switch to Unlink",
 	"linkSoHead":"Search and Link your or Colleagues OKRs",
 	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives",
 	"missionLabel":"Mission",
@@ -1625,5 +1625,11 @@
 	"requestedOn":"Requested on",
 	"oneOnOneWithHtml":"<span>1-on-1</span> with",
 	"expendLabel": "Expand",
-	"collapseLabel": "Collapse"
+	"collapseLabel": "Collapse",
+	"checkinTopMsg":"All members in the organization have access to search and view your check-in",
+	"checkinSrcBottomText":"Search and add people, to make your name appear on their easy/quick access list to view your check-in",
+	"visibilitySettings":"Visibility Settings",
+	"checkinNoDirectReports":"You have No Direct Reports",
+	"checkinNoDirectReportsDes":"Based on Organization and individual user settings, you can still search and view other's check-in",
+	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes"
 }

@@ -1546,3 +1546,31 @@ export const groupArrayByProperty = (arr, property) => {
 		return acc;
 	}, {});
 };
+
+export const sortArrayByOrder = (arrayOfObjects, keyName, order) => {
+	if (order === 'desc') {
+		return arrayOfObjects.sort((a, b) => {
+			const nameA = a[keyName].toLowerCase();
+			const nameB = b[keyName].toLowerCase();
+			if (nameA > nameB) {
+				return -1;
+			}
+			if (nameA < nameB) {
+				return 1;
+			}
+			return 0;
+		});
+	} else {
+		return arrayOfObjects.sort((a, b) => {
+			const nameA = a[keyName].toLowerCase();
+			const nameB = b[keyName].toLowerCase();
+			if (nameA < nameB) {
+				return -1;
+			}
+			if (nameA > nameB) {
+				return 1;
+			}
+			return 0;
+		});
+	}
+};
