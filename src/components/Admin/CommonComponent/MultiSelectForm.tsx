@@ -45,23 +45,29 @@ export const MultiSelectForm: React.FC<any> = (props) => {
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
-			let finalOptions = response.data.entity.records.map((fieldValue: any) => {
-				if (optionId === 0) {
-					optionId = fieldValue['ratingFormId'];
-				}
-				fieldValue.label = fieldValue['name'];
-				fieldValue.value = fieldValue['ratingFormId'];
-				return fieldValue;
-			});
+			const { records, pageIndex, pageSize, totalPages, totalRecords } = response.data.entity;
+			let finalOptions =
+				records && records?.length
+					? records
+							.filter((item: any) => item?.isPublish)
+							.map((fieldValue: any) => {
+								if (optionId === 0) {
+									optionId = fieldValue['ratingFormId'];
+								}
+								fieldValue.label = fieldValue['name'];
+								fieldValue.value = fieldValue['ratingFormId'];
+								return fieldValue;
+							})
+					: [];
 			if (append === true) {
 				finalOptions = options.concat(finalOptions);
 			}
 			setOptionsList(finalOptions);
 			setPaggingInfo({
-				pageIndex: response.data.entity.pageIndex,
-				pageSize: response.data.entity.pageSize,
-				totalPages: response.data.entity.totalPages,
-				totalRecords: response.data.entity.totalRecords,
+				pageIndex: pageIndex,
+				pageSize: pageSize,
+				totalPages: totalPages,
+				totalRecords: totalRecords,
 			});
 			setTimeout(() => {
 				const selectedEl = document.getElementById('option-' + optionId);
