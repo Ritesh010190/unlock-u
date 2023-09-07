@@ -34,7 +34,7 @@
 							top: 12px;
 						}
 						.draft-chip {
-							//margin-right: 7px;
+							margin-right: 3px;
 							height: auto;
 							padding: 0px;
 							background: $color-okr-highlighter;
@@ -50,7 +50,7 @@
 						.okr-nature-type-tag {
 							.MuiTypography-subtitle2 {
 								line-height: 16px;
-								padding: 0 4px 0 7px;
+								padding: 0 4px;
 								@include border-radius(16px);
 							}
 						}
