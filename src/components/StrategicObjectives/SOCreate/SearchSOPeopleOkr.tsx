@@ -125,12 +125,14 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 								? data.linkedKrResponses.map((krData: any) => {
 										const krObj = { ...krData };
 										krObj.isSelected = checked || false;
+										krObj.isLinked = checked || false;
 
 										return krObj;
 								  })
 								: [];
 
 						data.isSelected = checked || false;
+						data.isLinked = checked || false;
 					}
 
 					return { ...data };
@@ -145,6 +147,7 @@ export const SearchSOPeopleOkr: React.FC<any> = (props) => {
 										const krObj = { ...krData };
 										if (krObj?.goalkeyId === kr?.goalkeyId) {
 											krObj.isSelected = checked || false;
+											krObj.isLinked = checked || false;
 										}
 
 										return krObj;
