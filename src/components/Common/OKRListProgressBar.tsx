@@ -563,7 +563,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															<Typography variant='h5'>
 																{0 && !loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																	? '--'
-																	: loginUserAvatar.actualContribution
+																	: kr?.metricId === Enums.ONE ? '--' :loginUserAvatar.actualContribution
 																	? getPercentageUpperValue(loginUserAvatar.actualContribution) + '%'
 																	: 0 + '%'}
 															</Typography>
@@ -846,7 +846,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			!item?.ownStartValue &&
 																			item.employeeId === userDetail.employeeId
 																				? '--'
-																				: item.actualContribution
+																				:  kr?.metricId === Enums.ONE ? '--' : item.actualContribution
 																				? getPercentageUpperValue(item.actualContribution) + '%'
 																				: 0 + '%'}
 																		</Typography>
