@@ -1,26 +1,9 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Box,
-	FormControlLabel,
-	FormLabel,
-	InputAdornment,
-	Switch,
-	Tab,
-	Tabs,
-	TextField,
-	Typography,
-} from '@material-ui/core';
+import { Box, Tab, Tabs } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
-import { MultiSelect } from '../../CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { EmailTriggerIcon, ErrorIcon, TeamsIcon, TimerIcon } from '../../../../config/svg/formElementIcons';
-import { OKRButton } from '../../../Common/OKRButton';
 import moment from 'moment';
-import { DatePickerField } from '../../CommonComponent/DatePickerField';
-import { Enums } from '../../../../config/enums';
-import { AlignSettingIcon, MeetingDays } from '../../../../config/svg/CommonSvg';
+import { AlignSettingIcon } from '../../../../config/svg/CommonSvg';
 import LinearLoader from '../../../Common/Loader';
 import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
 import { SettingsTabPanel } from '..';
@@ -208,7 +191,28 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
 					<SettingsTabPanel value={tabSelected} index={0}>
-						<Align {...props} />
+						<Align
+							{...props}
+							setShowLoader={setShowLoader}
+							onCycleSelect={onCycleSelect}
+							selectedCycle={selectedCycle}
+							setSelectedCycle={setSelectedCycle}
+							cycleList={cycleList}
+							setDate={setDate}
+							selectedDate={selectedDate}
+							formEdited={formEdited}
+							setFormEdited={setFormEdited}
+							setOrgOriginalData={setOrgOriginalData}
+							zeroNotAllowed={zeroNotAllowed}
+							emailPlanningPeriodError={emailPlanningPeriodError}
+							emailExecutionPeriodError={emailExecutionPeriodError}
+							handleAlignSettingsSave={handleAlignSettingsSave}
+							handleAlignSettingReset={handleAlignSettingReset}
+							handleOrganisationIndustryChange={handleOrganisationIndustryChange}
+							handleOrganisationFieldsChange={handleOrganisationFieldsChange}
+							handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
+							handleOrganisationToggleChange={handleOrganisationToggleChange}
+						/>
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
 						Test

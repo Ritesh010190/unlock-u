@@ -1,40 +1,41 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, FormControlLabel, FormLabel, InputAdornment, Switch, TextField, Typography } from '@material-ui/core';
-import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
 import { CalendarIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { EmailTriggerIcon, ErrorIcon, TeamsIcon, TimerIcon } from '../../../../../config/svg/formElementIcons';
 import { OKRButton } from '../../../../Common/OKRButton';
-import moment from 'moment';
 import { DatePickerField } from '../../../CommonComponent/DatePickerField';
 import { Enums } from '../../../../../config/enums';
 import { MeetingDays } from '../../../../../config/svg/CommonSvg';
-import LinearLoader from '../../../../Common/Loader';
 
 export const Align: React.FC<any> = (props: any) => {
-	const { getCyclesData, cycleMasterData, parentOrganisation } = props;
+	const {
+		getCyclesData,
+		cycleMasterData,
+		setShowLoader,
+		setOrgOriginalData,
+		emailPlanningPeriodError,
+		emailExecutionPeriodError,
+		zeroNotAllowed,
+		parentOrganisation,
+		handleAlignSettingsSave,
+		handleAlignSettingReset,
+		onCycleSelect,
+		selectedCycle,
+		setSelectedCycle,
+		cycleList,
+		setCycleList,
+		selectedDate,
+		setDate,
+		handleOrganisationIndustryChange,
+		handleOrganisationFieldsChange,
+		handleOrganisationFieldsBlur,
+		handleOrganisationToggleChange,
+	} = props;
 	const { t } = useTranslation();
-	const { enqueueSnackbar } = useSnackbar();
-	const [showLoader, setShowLoader] = useState(false);
-	const [selectedCycle, setSelectedCycle] = useState({});
-	const [cycleList, setCycleList] = useState([]);
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
-	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
-	const [selectedDate, setDate] = useState(moment('2020-12-12'));
-	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
-	const [formEdited, setFormEdited] = useState<boolean>(false);
-	const [emailPlanningPeriodError, setEmailPlanningPeriodError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-	const [emailExecutionPeriodError, setEmailExecutionPeriodError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
 
 	useEffect(() => {
 		props.getParentOrganization();
@@ -72,104 +73,6 @@ export const Align: React.FC<any> = (props: any) => {
 			setSelectedCycle(currentCycle[0]);
 		}
 	}, [cycleMasterData, parentOrganisation]);
-
-	const showApiMsgs = (msg: string, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 5000,
-		});
-	};
-
-	const handleAlignSettingsSave = async () => {
-		setShowLoader(true);
-		if (organisationDetails?.emailExecutionPeriod === 0 && organisationDetails?.isEmailExecutionPeriod) {
-			setZeroNotAllowed(true);
-			setEmailExecutionPeriodError({
-				error: t('zeroNotAllowedText'),
-				helperText: t('zeroNotAllowedText'),
-				type: 'emailExecutionPeriod',
-			});
-
-			return false;
-		}
-		let orgData = {
-			teamId: organisationDetails.teamId,
-			cycleId: organisationDetails.cycleId,
-			gracePeriod: organisationDetails.gracePeriod,
-			cycleStartDate: organisationDetails.cycleStartDate,
-			emailPlanningPeriod: organisationDetails.emailPlanningPeriod,
-			emailExecutionPeriod: organisationDetails.emailExecutionPeriod,
-			isEmailPlanningPeriod: organisationDetails.isEmailPlanningPeriod,
-			isEmailExecutionPeriod: organisationDetails.isEmailExecutionPeriod,
-			industryType: organisationDetails.industryType,
-		};
-
-		const response = await props.updateAlignSettings(orgData);
-		if (response && response.data.status === 200) {
-			setShowLoader(false);
-			showApiMsgs(t('alignSettingsUpdatedSuccess'), 'success');
-		} else {
-			const responseAPI = response.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			showApiMsgs(`${messages}`, 'error');
-			setShowLoader(false);
-		}
-	};
-
-	const handleAlignSettingReset = async () => {
-		setOrganisationDetails(orgOriginalData);
-	};
-
-	const onCycleSelect = (value: any) => {
-		setSelectedCycle(value);
-	};
-
-	const handleOrganisationIndustryChange = (e: any) => {
-		const { name, value } = e.target;
-		let organisation = { ...organisationDetails };
-		organisation[name] = value;
-		setOrganisationDetails(organisation);
-		setFormEdited(true);
-	};
-
-	const handleOrganisationFieldsChange = (e: any) => {
-		const { name, value } = e.target;
-		if (e.target.value !== 0) {
-			setZeroNotAllowed(false);
-		}
-		let organisation = { ...organisationDetails };
-		organisation[name] = parseInt(value);
-		setOrganisationDetails(organisation);
-		setFormEdited(true);
-	};
-
-	const handleOrganisationFieldsBlur = (e: any) => {
-		const { name, value } = e.target;
-		let organisation = { ...organisationDetails };
-		if (!value) {
-			organisation[name] = 0;
-		}
-		setOrganisationDetails(organisation);
-		setFormEdited(true);
-	};
-
-	const handleOrganisationToggleChange = (e: any) => {
-		const { name, checked } = e.target;
-		let organisation = { ...organisationDetails };
-		organisation[name] = checked;
-
-		if (name === 'isEmailPlanningPeriod' && !checked) {
-			organisation['emailPlanningPeriod'] = 0;
-		}
-
-		if (name === 'isEmailExecutionPeriod' && !checked) {
-			organisation['emailExecutionPeriod'] = 0;
-		}
-
-		setOrganisationDetails(organisation);
-		setFormEdited(true);
-	};
 
 	return (
 		<>
