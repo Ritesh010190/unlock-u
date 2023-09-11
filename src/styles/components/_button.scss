@@ -113,6 +113,12 @@ body {
 			}
 		}
 	}
+	.btn-link-type3 {
+		@extend .btn-link-type1;
+		font-size: $font-size-base;
+		line-height: $line-height2;
+		font-weight: normal;
+	}
 	.btn-small-text {
 		padding: 0;
 		@include transition(0.25s);

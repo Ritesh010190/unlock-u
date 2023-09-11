@@ -25,7 +25,7 @@ export const MembersList: React.FC<any> = (props) => {
 									id={`member-list-${item.employeeId}`}
 									onClick={() => handleUserClick(item, true)}
 								>
-									<Box className='user-info user-info-ellipsis'>
+									<Box className='user-info user-info-ellipsis v-center'>
 										<Box className='user-img'>
 											{item.imagePath && item.imagePath.trim() !== '' ? (
 												<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
@@ -46,9 +46,9 @@ export const MembersList: React.FC<any> = (props) => {
 											>
 												<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
 											</Tooltip>
-											<Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
+											{/* <Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
 												<Typography variant='subtitle2'>{item.designation}</Typography>
-											</Tooltip>
+											</Tooltip> */}
 										</Box>
 									</Box>
 									<Box className='member-status'>
@@ -96,7 +96,7 @@ export const MembersList: React.FC<any> = (props) => {
 									id={`member-list-${item.employeeId}`}
 									onClick={() => handleUserClick(item, true)}
 								>
-									<Box className='user-info user-info-ellipsis'>
+									<Box className='user-info user-info-ellipsis v-center'>
 										<Box className='user-img'>
 											{item.imagePath && item.imagePath.trim() !== '' ? (
 												<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
@@ -117,9 +117,9 @@ export const MembersList: React.FC<any> = (props) => {
 											>
 												<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
 											</Tooltip>
-											<Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
+											{/* <Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
 												<Typography variant='subtitle2'>{item.designation}</Typography>
-											</Tooltip>
+											</Tooltip> */}
 										</Box>
 									</Box>
 									<Box className='member-status'>
@@ -152,21 +152,19 @@ export const MembersList: React.FC<any> = (props) => {
 					</>
 				)}
 
-				{directReporteesLoaded &&
-					!directReportees.directReports.length &&
-					!directReportees.otherReports.length && (
-						<Box className='no-record'>
-							<Typography variant='h2'>No Direct Reportees</Typography>
-							<Typography>However you can search for anyone and view their check-ins</Typography>
-							<AnimatedIcon
-								className='no-record-img'
-								width={'300'}
-								type='image/svg+xml'
-								alt={'No Conversation Available'}
-								imagePath={NotesImg}
-							/>
-						</Box>
-					)}
+				{directReporteesLoaded && !directReportees.directReports.length && !directReportees.otherReports.length && (
+					<Box className='no-record'>
+						<Typography variant='h2'>{t('checkinNoDirectReports')}</Typography>
+						<Typography>{t('checkinNoDirectReportsDes')}</Typography>
+						<AnimatedIcon
+							className='no-record-img'
+							width={'300'}
+							type='image/svg+xml'
+							alt={'No Conversation Available'}
+							imagePath={NotesImg}
+						/>
+					</Box>
+				)}
 			</Box>
 		</Box>
 	);

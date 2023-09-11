@@ -254,6 +254,20 @@
 			}
 		}
 	}
+
+	/**main drawer panel space css start here**/
+	&.main-drawer-panel-space {
+		.drawer-area {
+			.drawer-content {
+				.drawer-tabs-panel {
+					padding-top: 0;
+					.drawer-form-fields {
+						padding-top: 1.875em;
+					}
+				}
+			}
+		}
+	}
 }
 /**drawer field row**/
 .drawer-field-bottom {
