@@ -167,6 +167,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setFormEdited(true);
 	};
 
+	const resetTabDetailsAndChange = (event: any, newValue: Number) => {
+		handleTabChange(event, newValue);
+	};
+
 	return (
 		<>
 			{showLoader && (
@@ -181,7 +185,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 							<Tabs
 								className='okr-tab-button'
 								value={tabSelected}
-								//onChange={resetTabDetailsAndChange}
+								onChange={resetTabDetailsAndChange}
 								aria-label='Align Tabs'
 							>
 								<Tab icon={<AlignSettingIcon />} label={`${t('alignSettingsLabel')}`} value={0} {...a11yProps(0)} />
@@ -198,6 +202,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 							selectedCycle={selectedCycle}
 							setSelectedCycle={setSelectedCycle}
 							cycleList={cycleList}
+							setCycleList={setCycleList}
 							setDate={setDate}
 							selectedDate={selectedDate}
 							formEdited={formEdited}
