@@ -540,7 +540,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				}
 				if (keyName2) {
 					if (keyName2 === 'isAnimated') {
-						taskVal[keyName2] = true;
+						taskVal[keyName2] = task?.isCompleted;
 					} else {
 						taskVal[keyName2] = task[keyName2];
 					}
