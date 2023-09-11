@@ -96,20 +96,22 @@ export const TaskListItem: FC<any> = (props) => {
 						) : (
 							''
 						)}
-						<Checkbox
-							className='task-checkbox'
-							icon={<CircleCheckboxIcon />}
-							checkedIcon={<FilledCircleCheckboxIcon />}
-							checked={task?.isCompleted || false}
-							disabled={
-								callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
-							}
-							aria-label='Task Checkbox'
-							onChange={(e: any) => {
-								handleEditTaskClose(e, index, task);
-								handleCompleteTaskOnEdit(e, task);
-							}}
-						/>
+						<Tooltip arrow title={`${task?.isCompleted ? t('markIncomplete') : t('markComplete')}`}>
+							<Checkbox
+								className='task-checkbox'
+								icon={<CircleCheckboxIcon />}
+								checkedIcon={<FilledCircleCheckboxIcon />}
+								checked={task?.isCompleted || false}
+								disabled={
+									callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
+								}
+								aria-label='Task Checkbox'
+								onChange={(e: any) => {
+									handleEditTaskClose(e, index, task);
+									handleCompleteTaskOnEdit(e, task);
+								}}
+							/>
+						</Tooltip>
 					</Box>
 					<Box
 						className={`task-name ${
