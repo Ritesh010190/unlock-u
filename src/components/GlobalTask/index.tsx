@@ -616,7 +616,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				}
 				if (keyName2) {
 					if (keyName2 === 'isAnimated') {
-						taskVal[keyName2] = true;
+						taskVal[keyName2] = task?.isCompleted;
 					} else {
 						taskVal[keyName2] = task[keyName2];
 					}

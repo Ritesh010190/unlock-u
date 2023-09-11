@@ -1444,6 +1444,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				{soDetailsDrawer && soDetailsDrawer.open ? (
 					<MainDrawer
 						open={soDetailsDrawer?.open || false}
+						drawerClassName={'main-drawer-panel so-create-drawer'}
 						transitionDuration={{ enter: 500, exit: 1000 }}
 						headerTitle={t('strategicObjLabel')}
 						loader={showDrawerLoader}
