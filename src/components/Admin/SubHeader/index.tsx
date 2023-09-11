@@ -32,6 +32,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setOpenRecognizeDrawer,
 		handleTabMenuChange,
 		handleClickDefaultOkr,
+		setDefaultOkrOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -90,6 +91,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						handleClose={handleClose}
 						handleTabMenuChange={handleTabMenuChange}
 						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
+						setDefaultOkrOpen={setDefaultOkrOpen}
 						{...props}
 					/>
 				</Box>

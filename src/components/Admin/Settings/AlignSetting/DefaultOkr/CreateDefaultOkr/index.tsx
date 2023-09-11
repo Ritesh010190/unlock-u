@@ -1,8 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Link, Typography } from '@material-ui/core';
+import { Box, FormLabel, Link, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../../config/svg/GlobalSvg';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
+import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { Enums } from '../../../../../../config/enums';
+import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const { setDefaultOkrOpen } = props;
@@ -22,6 +25,37 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						</Typography>
 					</Box>
 					<Typography variant='h2'>{t('Default OKR')}</Typography>
+				</Box>
+			</Box>
+			<Box className='default-okr-card'>
+				<Box className={`helperText-bottom drawer-date-field`}>
+					<FormLabel id='set-a-duration' component='legend' className='form-label'>
+						<CalendarIcon />
+						{t('setATimeframe')}
+					</FormLabel>
+					<ReactDateRangePicker
+						type={'KRAttribute'}
+						selectedCycleDetails={{}}
+						startDateValue={null}
+						endDateValue={null}
+						minimumDate={new Date()}
+						maximumDate={new Date()}
+						handleDateSelection={() => {}}
+						isDateRangeTextFieldVisible={true}
+						isOnlyDueDateVisible={false}
+						allCycleDetails={[]}
+						isCycleVisible={false}
+						isEndOfMonthVisible={false}
+						numberOfCalendars={Enums.TWO}
+						selectionType={'range'}
+						selectedDateRange={() => {}}
+						setSelectedDateRange={() => {}}
+						placeholderText={t('selectedDateRange')}
+					/>
+
+					<Box className={`cycle-days`}>
+						<Typography variant='h6'>{t('Cycle Q3, 2023')}</Typography>
+					</Box>
 				</Box>
 			</Box>
 		</Box>
