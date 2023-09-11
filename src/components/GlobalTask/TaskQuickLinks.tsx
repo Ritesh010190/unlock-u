@@ -317,10 +317,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)} */}
-					{formDetails?.taskTypeId &&
-					formDetails?.taskTypeId === Enums.THREE &&
-					callingFrom !== 'OneOnOneTask' &&
-					callingFrom !== 'CheckInTask' ? (
+					{formDetails?.taskTypeId && formDetails?.taskTypeId === Enums.THREE && callingFrom !== 'OneOnOneTask' ? (
 						<Tooltip
 							arrow
 							classes={{ popper: 'tooltip-layout12' }}

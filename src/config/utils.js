@@ -728,7 +728,7 @@ export const minTwoDigits = (n) => {
 export const DrawerTransitionSetting = { enter: 300, exit: 300 };
 
 //to convert number into abbreviations
-export const abbreviateNumber = (num, fixed=1) => {
+export const abbreviateNumber = (num, fixed = 1) => {
 	if (num) {
 		if (num === null) {
 			return null;
@@ -793,7 +793,7 @@ export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMas
 	return (
 		<>
 			{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
-			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue,0)}
+			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue, 0)}
 			{metricId === Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
 		</>
 	);
@@ -1615,4 +1615,32 @@ export const getLabelDescNumber = (item) => {
 		labelDescDetails = `(1-${manageScaleDetailResponses.length})`;
 	}
 	return labelDescDetails;
+};
+
+export const sortArrayByOrder = (arrayOfObjects, keyName, order) => {
+	if (order === 'desc') {
+		return arrayOfObjects.sort((a, b) => {
+			const nameA = a[keyName].toLowerCase();
+			const nameB = b[keyName].toLowerCase();
+			if (nameA > nameB) {
+				return -1;
+			}
+			if (nameA < nameB) {
+				return 1;
+			}
+			return 0;
+		});
+	} else {
+		return arrayOfObjects.sort((a, b) => {
+			const nameA = a[keyName].toLowerCase();
+			const nameB = b[keyName].toLowerCase();
+			if (nameA < nameB) {
+				return -1;
+			}
+			if (nameA > nameB) {
+				return 1;
+			}
+			return 0;
+		});
+	}
 };
