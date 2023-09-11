@@ -1242,7 +1242,6 @@
 	"performanceSnapshot": "Snapshot",
 	"viewPerformanceSnapshot": "View Snapshot",
 	"teamAssessStatus": "One or more users manager assessment was previously submitted, the latest responses would be updated for them.",
-    "isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
 	"takeAssessment": "Take Assessment",
 	"validateAssessment": "All answers are mandatory before submitting",
 	"managerAssessmentSaved": "Manager assessment submitted successfully",
@@ -1494,8 +1493,8 @@
 	"createTimeframe":"Create Timeframe",
 	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
-	"switchToLink":"Link",
-	"switchToUnLink":"Unlink",
+	"switchToLink":"Switch to Link",
+	"switchToUnLink":"Switch to Unlink",
 	"linkSoHead":"Search and Link your or Colleagues OKRs",
 	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives",
 	"missionLabel":"Mission",
@@ -1636,5 +1635,11 @@
 	"disableQuickLinkTitle": "You cannot edit the delegated tasks",
 	"addLinkPlaceholder":"Add Link (e.g. https://example.com)",
 	"markComplete":"Mark complete",
-	"markIncomplete":"Mark incomplete"
+	"markIncomplete":"Mark incomplete",
+	"checkinTopMsg":"All members in the organization have access to search and view your check-in",
+	"checkinSrcBottomText":"Search and add people, to make your name appear on their easy/quick access list to view your check-in",
+	"visibilitySettings":"Visibility Settings",
+	"checkinNoDirectReports":"You have No Direct Reports",
+	"checkinNoDirectReportsDes":"Based on Organization and individual user settings, you can still search and view other's check-in",
+	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes"
 }

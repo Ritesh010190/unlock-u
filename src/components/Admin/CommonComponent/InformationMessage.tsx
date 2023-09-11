@@ -4,11 +4,11 @@ import { Box, Tooltip, Typography } from '@material-ui/core';
 import { InformationIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const InformationMessage: React.FC<any> = (props) => {
-	const { messageText, title, icon, toolTipClassName ,html } = props;
+	const { messageText, title, icon, toolTipClassName, html, className } = props;
 	const { t } = useTranslation();
 
 	return (
-		<Box className='information-message'>
+		<Box className={className || 'information-message'}>
 			<Tooltip
 				title={title || ''}
 				arrow
