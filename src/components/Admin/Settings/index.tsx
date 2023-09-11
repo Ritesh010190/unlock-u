@@ -91,6 +91,7 @@ export const Settings: React.FC<any> = (props: any) => {
 						defaultOkrOpen={defaultOkrOpen}
 						setDefaultOkrOpen={setDefaultOkrOpen}
 						a11yProps={a11yProps}
+						setTabSelected={setTabSelected}
 					/>
 				) : (
 					<></>
