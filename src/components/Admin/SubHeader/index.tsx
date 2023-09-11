@@ -31,6 +31,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setAssessmentTabSelected,
 		setOpenRecognizeDrawer,
 		handleTabMenuChange,
+		handleClickDefaultOkr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -72,6 +73,7 @@ export const SubHeader: React.FC<any> = (props) => {
 			objElement?.classList.remove('sticky-header');
 		}
 	};
+
 	return (
 		<Box className='page-subheader' id='page-admin-subheader'>
 			<Box className='page-subheader-inner'>
@@ -270,7 +272,7 @@ export const SubHeader: React.FC<any> = (props) => {
 								handleClose={handleClose}
 								children={
 									<>
-										<ListItem id='create-default-okr-tab'>
+										<ListItem id='create-default-okr-tab' onClick={handleClickDefaultOkr}>
 											<ListItemAvatar>
 												<ObjectiveIcon />
 											</ListItemAvatar>

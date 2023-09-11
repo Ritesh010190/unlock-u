@@ -1,0 +1,15 @@
+@import '../../../../sass-utils/variables';
+
+.create-default-okr {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			padding-bottom: 20px;
+			padding-top: 10px;
+			min-height: auto;
+			@include justify-content(flex-start);
+			.back-to-main {
+				padding-bottom: 0;
+			}
+		}
+	}
+}

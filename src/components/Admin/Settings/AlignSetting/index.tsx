@@ -9,9 +9,19 @@ import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
 import { SettingsTabPanel } from '..';
 import { Align } from './Align';
 import { DefaultOkr } from './DefaultOkr';
+import { CreateDefaultOkr } from './DefaultOkr/CreateDefaultOkr';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
-	const { getCyclesData, cycleMasterData, parentOrganisation, handleTabChange, a11yProps, tabSelected } = props;
+	const {
+		getCyclesData,
+		cycleMasterData,
+		parentOrganisation,
+		handleTabChange,
+		a11yProps,
+		tabSelected,
+		defaultOkrOpen,
+		setDefaultOkrOpen,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [showLoader, setShowLoader] = useState(false);
@@ -174,57 +184,68 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			{showLoader && (
-				<Box className='loader-wrap'>
-					<LinearLoader />
-				</Box>
-			)}
-			<Box className='align-settings'>
-				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head'>
-						<Box className='admin-tabpanel-head-left'>
-							<Tabs
-								className='okr-tab-button'
-								value={tabSelected}
-								onChange={resetTabDetailsAndChange}
-								aria-label='Align Tabs'
-							>
-								<Tab icon={<AlignSettingIcon />} label={`${t('alignSettingsLabel')}`} value={0} {...a11yProps(0)} />
-								<Tab icon={<CreateOKRIcon />} label={`${t('defaultOkrs')} (Q3, 2023)`} value={1} {...a11yProps(1)} />
-							</Tabs>
+			{defaultOkrOpen ? (
+				<CreateDefaultOkr {...props} setDefaultOkrOpen={setDefaultOkrOpen} />
+			) : (
+				<>
+					{showLoader && (
+						<Box className='loader-wrap'>
+							<LinearLoader />
 						</Box>
-						<Box className='admin-tabpanel-head-right'></Box>
+					)}
+					<Box className='align-settings'>
+						<Box className='admin-tabpanel-inner'>
+							<Box className='admin-tabpanel-head'>
+								<Box className='admin-tabpanel-head-left'>
+									<Tabs
+										className='okr-tab-button'
+										value={tabSelected}
+										onChange={resetTabDetailsAndChange}
+										aria-label='Align Tabs'
+									>
+										<Tab icon={<AlignSettingIcon />} label={`${t('alignSettingsLabel')}`} value={0} {...a11yProps(0)} />
+										<Tab
+											icon={<CreateOKRIcon />}
+											label={`${t('defaultOkrs')} (Q3, 2023)`}
+											value={1}
+											{...a11yProps(1)}
+										/>
+									</Tabs>
+								</Box>
+								<Box className='admin-tabpanel-head-right'></Box>
+							</Box>
+							<SettingsTabPanel value={tabSelected} index={0}>
+								<Align
+									{...props}
+									setShowLoader={setShowLoader}
+									onCycleSelect={onCycleSelect}
+									selectedCycle={selectedCycle}
+									setSelectedCycle={setSelectedCycle}
+									cycleList={cycleList}
+									setCycleList={setCycleList}
+									setDate={setDate}
+									selectedDate={selectedDate}
+									formEdited={formEdited}
+									setFormEdited={setFormEdited}
+									setOrgOriginalData={setOrgOriginalData}
+									zeroNotAllowed={zeroNotAllowed}
+									emailPlanningPeriodError={emailPlanningPeriodError}
+									emailExecutionPeriodError={emailExecutionPeriodError}
+									handleAlignSettingsSave={handleAlignSettingsSave}
+									handleAlignSettingReset={handleAlignSettingReset}
+									handleOrganisationIndustryChange={handleOrganisationIndustryChange}
+									handleOrganisationFieldsChange={handleOrganisationFieldsChange}
+									handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
+									handleOrganisationToggleChange={handleOrganisationToggleChange}
+								/>
+							</SettingsTabPanel>
+							<SettingsTabPanel value={tabSelected} index={1}>
+								<DefaultOkr {...props} />
+							</SettingsTabPanel>
+						</Box>
 					</Box>
-					<SettingsTabPanel value={tabSelected} index={0}>
-						<Align
-							{...props}
-							setShowLoader={setShowLoader}
-							onCycleSelect={onCycleSelect}
-							selectedCycle={selectedCycle}
-							setSelectedCycle={setSelectedCycle}
-							cycleList={cycleList}
-							setCycleList={setCycleList}
-							setDate={setDate}
-							selectedDate={selectedDate}
-							formEdited={formEdited}
-							setFormEdited={setFormEdited}
-							setOrgOriginalData={setOrgOriginalData}
-							zeroNotAllowed={zeroNotAllowed}
-							emailPlanningPeriodError={emailPlanningPeriodError}
-							emailExecutionPeriodError={emailExecutionPeriodError}
-							handleAlignSettingsSave={handleAlignSettingsSave}
-							handleAlignSettingReset={handleAlignSettingReset}
-							handleOrganisationIndustryChange={handleOrganisationIndustryChange}
-							handleOrganisationFieldsChange={handleOrganisationFieldsChange}
-							handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
-							handleOrganisationToggleChange={handleOrganisationToggleChange}
-						/>
-					</SettingsTabPanel>
-					<SettingsTabPanel value={tabSelected} index={1}>
-						<DefaultOkr {...props} />
-					</SettingsTabPanel>
-				</Box>
-			</Box>
+				</>
+			)}
 		</>
 	);
 };
