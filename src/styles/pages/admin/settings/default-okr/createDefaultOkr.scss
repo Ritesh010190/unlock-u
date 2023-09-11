@@ -12,4 +12,17 @@
 			}
 		}
 	}
+	/**default okr css start here**/
+	.default-okr-card {
+		background: $color-white;
+		border: 1.4px solid $color-border-tile;
+		border-radius: 6px;
+		padding: 20px;
+		margin-bottom: 10px;
+		.drawer-date-field {
+			.cycle-days {
+				margin-top: 0.5em;
+			}
+		}
+	}
 }

@@ -68,6 +68,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(updateCurrenTabSelection(newValue));
 		dispatch(currentOrgTabs(null));
 		dispatch(currentSettingTabs(null));
+		setDefaultOkrOpen(false);
 	};
 	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
