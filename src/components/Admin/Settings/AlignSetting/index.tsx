@@ -21,6 +21,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		tabSelected,
 		defaultOkrOpen,
 		setDefaultOkrOpen,
+		setTabSelected,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -185,7 +186,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{defaultOkrOpen ? (
-				<CreateDefaultOkr {...props} setDefaultOkrOpen={setDefaultOkrOpen} />
+				<CreateDefaultOkr {...props} setDefaultOkrOpen={setDefaultOkrOpen} setTabSelected={setTabSelected} />
 			) : (
 				<>
 					{showLoader && (

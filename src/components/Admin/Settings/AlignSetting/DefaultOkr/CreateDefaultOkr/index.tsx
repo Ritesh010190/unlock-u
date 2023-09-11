@@ -5,11 +5,13 @@ import { BackArrow } from '../../../../../../config/svg/GlobalSvg';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
-	const { setDefaultOkrOpen } = props;
+	const { setDefaultOkrOpen, setTabSelected } = props;
 	const { t } = useTranslation();
 	const handleBackButtonOnClick = () => {
 		setDefaultOkrOpen(false);
+		setTabSelected(1);
 	};
+
 	return (
 		<Box className='create-default-okr'>
 			<Box className='admin-tabpanel-inner'>
