@@ -8,6 +8,7 @@ import LinearLoader from '../../../Common/Loader';
 import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
 import { SettingsTabPanel } from '..';
 import { Align } from './Align';
+import { DefaultOkr } from './DefaultOkr';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const { getCyclesData, cycleMasterData, parentOrganisation, handleTabChange, a11yProps, tabSelected } = props;
@@ -220,17 +221,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 						/>
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
-						Test
+						<DefaultOkr {...props} />
 					</SettingsTabPanel>
 				</Box>
 			</Box>
-			{/* <Box className='so-setting-card-actions'>
-				<Box className='so-setting-card-actions-left'></Box>
-				<Box className='so-setting-card-actions-right'>
-					<OKRButton className='btn-link' handleClick={handleAlignSettingReset} text={t('cancelBtn')} />
-					<OKRButton className='btn-primary' handleClick={handleAlignSettingsSave} text={t('saveBtn')} />
-				</Box>
-			</Box> */}
 		</>
 	);
 };
