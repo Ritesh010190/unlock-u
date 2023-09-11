@@ -515,4 +515,5 @@ export const globalTaskDaysNewFilterLabels = {
 	3: 'Today',
 	4: 'Tomorrow',
 	5: 'This Week',
+	6: 'Delayed',
 };

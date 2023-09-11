@@ -15,8 +15,9 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails, sortArrayByOrder } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import AlertDialog from '../../Common/Dialog';
 
 export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	const { openSettingDrawer, setOpenSettingDrawer } = props;
@@ -26,9 +27,13 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const userDetail: any = getUserDetails();
 	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedTab, setSelectedTab] = React.useState<Number>(2);
-
+	const [isVisibilitySettingEdited, setIsVisibilitySettingEdited] = useState<boolean>(false);
+	const [unSaveChangeModalProps, setUnSaveChangeModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [pagingInfo, setPagingInfo] = useState<any>({
 		pageIndex: 1,
 		pageSize: 10,
@@ -111,7 +116,21 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		if (type === 'save') {
 			saveCheckin();
 		} else {
+			if (isVisibilitySettingEdited) {
+				setUnSaveChangeModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+			} else {
+				setOpenSettingDrawer(false);
+			}
+		}
+	};
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
 			setOpenSettingDrawer(false);
+
+			setUnSaveChangeModalProps({ open: false, message: '', details: '' });
+		} else {
+			setUnSaveChangeModalProps({ open: false, message: '', details: '' });
 		}
 	};
 
@@ -123,6 +142,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 				selectedIds.splice(index, 1);
 			}
 			setCheckinSettingList(selectedIds);
+			setIsVisibilitySettingEdited(true);
 			return;
 		}
 		const response: any = await props.deleteCheckInSettingList(`employeeId=${data.employeeId}`);
@@ -142,16 +162,30 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 			});
 		}
 	};
+	const sortUserList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		let copyCheckinSettingList = checkinSettingList && checkinSettingList?.length ? [...checkinSettingList] : [];
+		if (column === sortingColumn) {
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortOrder('desc');
+		}
+		copyCheckinSettingList = sortArrayByOrder(copyCheckinSettingList, column, newSortOrder);
+		setCheckinSettingList([...copyCheckinSettingList]);
+		setSortingColumn(column);
+	};
+
 	return (
-		<OKRDrawer
-			open={openSettingDrawer}
-			//loader={loader}
-			transitionDuration={{ enter: 500, exit: 1000 }}
-			drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
-			headerTitle={<>{t('checkInsVisibilitySettings')}</>}
-			children={
-				<Box className='drawer-inner-content'>
-					<Box className='drawer-content-panel'>
+		<>
+			<OKRDrawer
+				open={openSettingDrawer}
+				//loader={loader}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				drawerClassName={'main-drawer-panel main-drawer-panel-space'}
+				headerTitle={<>{t('checkInsVisibilitySettings')}</>}
+				children={
+					<Box className='drawer-inner-content'>
 						<CheckInVisibilitySettings
 							{...props}
 							checkinSettingList={checkinSettingList}
@@ -161,14 +195,27 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 							deleteCheckin={deleteCheckin}
 							selectedTab={selectedTab}
 							setSelectedTab={setSelectedTab}
+							setIsVisibilitySettingEdited={setIsVisibilitySettingEdited}
+							sortOrder={sortOrder}
+							sortingColumn={sortingColumn}
+							sortUserList={sortUserList}
 						/>
 					</Box>
-				</Box>
-			}
-			moreButton={false}
-			handleDrawerClose={(event: any) => handleSettingDrawerAction(event, 'cancel')}
-			handleSaveClick={(event: any) => handleSettingDrawerAction(event, 'save')}
-			handleCancelClick={(event: any) => handleSettingDrawerAction(event, 'cancel')}
-		/>
+				}
+				moreButton={false}
+				handleDrawerClose={(event: any) => handleSettingDrawerAction(event, 'cancel')}
+				handleSaveClick={(event: any) => handleSettingDrawerAction(event, 'save')}
+				handleCancelClick={(event: any) => handleSettingDrawerAction(event, 'cancel')}
+			/>
+			{unSaveChangeModalProps && unSaveChangeModalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={unSaveChangeModalProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={unSaveChangeModalProps.open}
+				/>
+			)}
+		</>
 	);
 };

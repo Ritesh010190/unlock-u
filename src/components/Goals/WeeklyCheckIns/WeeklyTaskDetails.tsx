@@ -308,40 +308,48 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : '';
 			if (entity) {
 				let msg = null;
-				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged') {
+				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged' || updateType === 'RemoveKR') {
 					msg = messages || t('taskToastMessage');
 					enqueueSnackbar(msg, {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
 				}
-				// if (isDateChanged) {
-				// 	if (
-				// 		task?.dueDate &&
-				// 		selectedDate.endDate &&
-				// 		moment(new Date(task?.dueDate)).isAfter(moment(new Date(selectedDate.endDate)))
-				// 	) {
-				// 		const messages = 'Good Job! Your task will be saved in the future week';
-				// 		showApiMsgs(`${messages} `, 'success');
-				// 	}
-				// }
-				// const data = { ...globalTaskRequest };
-				const updatedRecord = {
-					...entity,
-					momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
-					historyDate: entity?.dueDate || null,
-					history: entity.taskName || '',
-				};
-				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-				tasksCopy = tasksCopy.map((taskVal: any) => {
-					if (taskVal.taskId === updatedRecord.taskId) {
-						taskVal = updatedRecord;
-						taskVal.isEditMode = false;
-					}
-					return taskVal;
-				});
+				if (updateType === 'CheckInUnlink') {
+					const data = { ...globalTaskRequest };
+					getAllTask(data, true);
+					setTimeout(() => {
+						handleSaveCallBack('');
+					}, 1000);
+				} else {
+					// if (isDateChanged) {
+					// 	if (
+					// 		task?.dueDate &&
+					// 		selectedDate.endDate &&
+					// 		moment(new Date(task?.dueDate)).isAfter(moment(new Date(selectedDate.endDate)))
+					// 	) {
+					// 		const messages = 'Good Job! Your task will be saved in the future week';
+					// 		showApiMsgs(`${messages} `, 'success');
+					// 	}
+					// }
+					// const data = { ...globalTaskRequest };
+					const updatedRecord = {
+						...entity,
+						momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+						historyDate: entity?.dueDate || null,
+						history: entity.taskName || '',
+					};
+					let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+					tasksCopy = tasksCopy.map((taskVal: any) => {
+						if (taskVal.taskId === updatedRecord.taskId) {
+							taskVal = updatedRecord;
+							taskVal.isEditMode = false;
+						}
+						return taskVal;
+					});
 
-				setAllTaskList([...tasksCopy]);
+					setAllTaskList([...tasksCopy]);
+				}
 			}
 			getRecentSearchesList();
 			setLoader(false);
@@ -535,7 +543,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				}
 				if (keyName2) {
 					if (keyName2 === 'isAnimated') {
-						taskVal[keyName2] = true;
+						taskVal[keyName2] = task?.isCompleted;
 					} else {
 						taskVal[keyName2] = task[keyName2];
 					}
@@ -637,7 +645,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			linkedKRDetails: null,
 		};
 		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'RemoveKR');
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
 		if (selectedUser && selectedUser?.employeeId) {
