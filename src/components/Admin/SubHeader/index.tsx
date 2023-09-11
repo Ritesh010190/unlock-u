@@ -2,7 +2,7 @@ import { Box, Button, ListItem, ListItemAvatar, ListItemText, Tooltip, Typograph
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, CopyOkrsIcon, DashIcon } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams, supportModulePerform } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
@@ -12,11 +12,11 @@ import {
 	AddUserIcon,
 	PerformReviewIcon,
 	ResetTypeIcon,
-	ReviewTempIcon,
 } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
 import { useSelector } from 'react-redux';
+import { ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const SubHeader: React.FC<any> = (props) => {
 	const {
@@ -222,7 +222,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemAvatar>
-												<ReviewTempIcon />
+												<ObjectiveIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('addReviewTemplate')} />
 										</ListItem>
@@ -250,6 +250,49 @@ export const SubHeader: React.FC<any> = (props) => {
 								</button>
 							</Tooltip>
 						</Box>
+					) : (
+						<></>
+					)}
+					{props.tabSelected === 3 && currentSettingTab === 'align' ? (
+						<>
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								onClick={handleClick}
+								id={'quick-link-add'}
+							>
+								<AddIconSvg />
+							</Button>
+							<PopperMenu
+								{...props}
+								anchorEl={anchorEl}
+								open={open}
+								handleClose={handleClose}
+								children={
+									<>
+										<ListItem id='create-default-okr-tab'>
+											<ListItemAvatar>
+												<ObjectiveIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('createNewDefaultOKR')} />
+										</ListItem>
+										<ListItem id='import-okrs-tab'>
+											<ListItemAvatar>
+												<ImportOkrsIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('importOkrs')} />
+										</ListItem>
+										<ListItem id='copy-okrs-tab'>
+											<ListItemAvatar>
+												<CopyOkrsIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('copyOKRs')} />
+										</ListItem>
+									</>
+								}
+								connectorIcon={true}
+							></PopperMenu>
+						</>
 					) : (
 						<></>
 					)}

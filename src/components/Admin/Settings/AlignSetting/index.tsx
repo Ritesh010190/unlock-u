@@ -1,5 +1,15 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormControlLabel, FormLabel, InputAdornment, Switch, TextField, Typography } from '@material-ui/core';
+import {
+	Box,
+	FormControlLabel,
+	FormLabel,
+	InputAdornment,
+	Switch,
+	Tab,
+	Tabs,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
@@ -10,11 +20,14 @@ import { OKRButton } from '../../../Common/OKRButton';
 import moment from 'moment';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { Enums } from '../../../../config/enums';
-import { MeetingDays } from '../../../../config/svg/CommonSvg';
+import { AlignSettingIcon, MeetingDays } from '../../../../config/svg/CommonSvg';
 import LinearLoader from '../../../Common/Loader';
+import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
+import { SettingsTabPanel } from '..';
+import { Align } from './Align';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
-	const { getCyclesData, cycleMasterData, parentOrganisation } = props;
+	const { getCyclesData, cycleMasterData, parentOrganisation, handleTabChange, a11yProps, tabSelected } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [showLoader, setShowLoader] = useState(false);
@@ -182,314 +195,33 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				<Box className='admin-tabpanel-inner'>
 					<Box className='admin-tabpanel-head'>
 						<Box className='admin-tabpanel-head-left'>
-							<Typography variant='h2'>{t('alignSettingsLabel')}</Typography>
+							<Tabs
+								className='okr-tab-button'
+								value={tabSelected}
+								//onChange={resetTabDetailsAndChange}
+								aria-label='Align Tabs'
+							>
+								<Tab icon={<AlignSettingIcon />} label={`${t('alignSettingsLabel')}`} value={0} {...a11yProps(0)} />
+								<Tab icon={<CreateOKRIcon />} label={`${t('defaultOkrs')} (Q3, 2023)`} value={1} {...a11yProps(1)} />
+							</Tabs>
 						</Box>
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
-					<Box className='align-setting-card full-rectangular-card'>
-						<Box className='so-setting-head'>
-							<Box>
-								<Typography variant='h4' className='font-weight-normal'>
-									{t('generalSettings')}
-								</Typography>
-							</Box>
-						</Box>
-						<Box className='so-setting-card-row'>
-							<Box className='so-setting-card-col'>
-								<Box className='settings-fields'>
-									<Box className='settings-fields-col'>
-										<FormLabel id='set-a-duration' component='legend'>
-											<CalendarIcon />
-											{t('timeFrameLabel')}
-										</FormLabel>
-										<MultiSelect
-											key={'alignCycleDropdown'}
-											disabled={true}
-											id='align-cycle-dropdown'
-											selectedOptions={selectedCycle}
-											optionsList={cycleList}
-											onSelectOption={(value: any) => {
-												onCycleSelect(value);
-											}}
-											customFilter={(option: any, searchText: any) => {
-												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-													return true;
-												}
-											}}
-											placeHolder={t('timeFramePlaceholdar')}
-											noOptionsMessage={<NoSearchRecord />}
-											fetchAsyncData={false}
-											isSingleSelection={false}
-											performSearch={() => {}}
-											closeMenuOnSelect={true}
-											labelTemplate={'onlyLabel'}
-											isMulti={false}
-											selectClassName={`dropdown-default-wrapper`}
-											selectClassNamePrefix={'dropdown-default'}
-											disableSearch={true}
-										/>
-									</Box>
-									<Box className='settings-fields-col'>
-										{/* <FormLabel id='set-a-duration' component='legend'>
-											<CalendarIcon />
-											{t('okrStartFrom')}
-										</FormLabel>
-										<TextField /> */}
-										<DatePickerField {...props} selectedDate={selectedDate} label={t('okrStartFrom')} disabled={true} />
-									</Box>
-								</Box>
-								<Box className='settings-fields'>
-									<Box className='settings-fields-col'>
-										<TextField
-											id='gracePeriod'
-											className=''
-											fullWidth
-											label={
-												<Fragment>
-													<TimerIcon />
-													{t('gracePeriodLabel')}
-												</Fragment>
-											}
-											placeholder={t('gracePeriodPlaceholdar')}
-											value={organisationDetails.gracePeriod}
-											name='gracePeriod'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='number'
-											InputProps={{
-												endAdornment: (
-													<InputAdornment position='end'>
-														{
-															<>
-																{t('daysLabel')}
-																<span className='days-short-text'>{t('max90Days')}</span>
-															</>
-														}
-													</InputAdornment>
-												),
-											}}
-											onChange={(e) => {
-												let value = parseInt(e.target.value) || 0;
-												value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
-											}}
-											onBlur={(e) => {
-												handleOrganisationFieldsBlur(e);
-											}}
-										/>
-										<Typography variant='h6' className='grace-period-notes'>
-											{t('gracePeriodNotes')}
-										</Typography>
-									</Box>
-									<Box className='settings-fields-col'>
-										<TextField
-											id='industryType'
-											className=''
-											fullWidth
-											label={
-												<Fragment>
-													<TeamsIcon />
-													{t('industryLabel')}
-												</Fragment>
-											}
-											placeholder={t('industryLabelPlaceholdar')}
-											value={organisationDetails.industryType}
-											name='industryType'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='string'
-											onChange={(e) => {
-												handleOrganisationIndustryChange(e);
-											}}
-										/>
-									</Box>
-								</Box>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='align-setting-card full-rectangular-card'>
-						<Box className='so-setting-head'>
-							<Box>
-								<Typography variant='h4' className='font-weight-normal'>
-									{t('triggerForEmail')}
-								</Typography>
-							</Box>
-						</Box>
-						<Box className='trigger-for-email'>
-							<Box className='setting-blue-box committed-okr-box'>
-								<Box className='setting-blue-box-head'>
-									<Box className='head-left'>
-										<EmailTriggerIcon />
-										{t('planningPeriod')}
-									</Box>
-									<FormControlLabel
-										control={
-											<Switch
-												id='isEmailPlanningPeriod'
-												name='isEmailPlanningPeriod'
-												checked={Boolean(organisationDetails?.isEmailPlanningPeriod)}
-												inputProps={{ 'aria-label': 'controlled' }}
-												onChange={handleOrganisationToggleChange}
-											/>
-										}
-										label={''}
-									/>
-								</Box>
-
-								<Box className='setting-user-action'>
-									<Box className='setting-des perform-txt-field'>
-										<TextField
-											id='emailPlanningPeriod'
-											fullWidth
-											className='helperText-bottom'
-											label={
-												<>
-													<MeetingDays /> {t('setDaysLabel')}
-												</>
-											}
-											name='emailPlanningPeriod'
-											placeholder={t('planningPeriodLabel')}
-											value={organisationDetails?.emailPlanningPeriod || Enums.ZERO}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='number'
-											InputProps={{
-												disabled: !organisationDetails?.isEmailPlanningPeriod,
-												endAdornment: (
-													<InputAdornment position='end'>
-														<>
-															<span className='days-short-text'>{t('max30Days')}</span>
-														</>
-													</InputAdornment>
-												),
-											}}
-											onChange={(e) => {
-												let value = parseInt(e.target.value) || Enums.ZERO;
-												value >= Enums.ZERO &&
-													value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
-													handleOrganisationFieldsChange(e);
-											}}
-											onBlur={(e) => {
-												handleOrganisationFieldsBlur(e);
-											}}
-											error={
-												(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
-													zeroNotAllowed === true &&
-													emailPlanningPeriodError?.error) ||
-												''
-											}
-											helperText={
-												(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
-													zeroNotAllowed === true &&
-													emailPlanningPeriodError?.helperText && (
-														<>
-															<ErrorIcon />
-															{emailPlanningPeriodError?.helperText}
-														</>
-													)) ||
-												''
-											}
-										/>
-									</Box>
-								</Box>
-								<Box className='committed-okr-des-box'>
-									<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
-								</Box>
-							</Box>
-							<Box className='setting-blue-box committed-okr-box'>
-								<Box className='setting-blue-box-head'>
-									<Box className='head-left'>
-										<EmailTriggerIcon />
-										{t('executionPeriod')}
-									</Box>
-									<FormControlLabel
-										control={
-											<Switch
-												id='isEmailExecutionPeriod'
-												name='isEmailExecutionPeriod'
-												checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
-												onChange={handleOrganisationToggleChange}
-												inputProps={{ 'aria-label': 'controlled' }}
-											/>
-										}
-										label={''}
-									/>
-								</Box>
-
-								<Box className='setting-user-action'>
-									<Box className='setting-des perform-txt-field'>
-										<TextField
-											id='emailExecutionPeriod'
-											fullWidth
-											className='helperText-bottom'
-											label={
-												<>
-													<MeetingDays /> {t('setDaysLabel')}
-												</>
-											}
-											placeholder={t('ExecutionPeriodLabel')}
-											value={organisationDetails?.emailExecutionPeriod || Enums.ZERO}
-											name='emailExecutionPeriod'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='number'
-											InputProps={{
-												disabled: !organisationDetails?.isEmailExecutionPeriod,
-												endAdornment: (
-													<InputAdornment position='end'>
-														<>
-															<span className='days-short-text'>{t('max30Days')}</span>
-														</>
-													</InputAdornment>
-												),
-											}}
-											onChange={(e) => {
-												let value = parseInt(e.target.value) || Enums.ZERO;
-												value >= Enums.ZERO &&
-													value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
-													handleOrganisationFieldsChange(e);
-											}}
-											onBlur={(e) => {
-												handleOrganisationFieldsBlur(e);
-											}}
-											error={
-												(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-													zeroNotAllowed === true &&
-													emailExecutionPeriodError?.error) ||
-												''
-											}
-											helperText={
-												(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-													zeroNotAllowed === true &&
-													emailExecutionPeriodError?.helperText && (
-														<>
-															<ErrorIcon />
-															{emailExecutionPeriodError?.helperText}
-														</>
-													)) ||
-												''
-											}
-										/>
-									</Box>
-								</Box>
-								<Box className='committed-okr-des-box'>
-									<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
-								</Box>
-							</Box>
-						</Box>
-					</Box>
+					<SettingsTabPanel value={tabSelected} index={0}>
+						<Align {...props} />
+					</SettingsTabPanel>
+					<SettingsTabPanel value={tabSelected} index={1}>
+						Test
+					</SettingsTabPanel>
 				</Box>
 			</Box>
-			<Box className='so-setting-card-actions'>
+			{/* <Box className='so-setting-card-actions'>
 				<Box className='so-setting-card-actions-left'></Box>
 				<Box className='so-setting-card-actions-right'>
 					<OKRButton className='btn-link' handleClick={handleAlignSettingReset} text={t('cancelBtn')} />
 					<OKRButton className='btn-primary' handleClick={handleAlignSettingsSave} text={t('saveBtn')} />
 				</Box>
-			</Box>
+			</Box> */}
 		</>
 	);
 };

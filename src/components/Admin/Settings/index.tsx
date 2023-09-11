@@ -81,7 +81,11 @@ export const Settings: React.FC<any> = (props: any) => {
 			)} */}
 			<Box className='settings-tab-panel-wrap'>
 				{currentSettingTab === 'strategicObj' ? <StrategicObjectiveSetting {...props} /> : <></>}
-				{currentSettingTab === 'align' ? <AlignSetting {...props} /> : <></>}
+				{currentSettingTab === 'align' ? (
+					<AlignSetting {...props} tabSelected={tabSelected} handleTabChange={handleTabChange} a11yProps={a11yProps} />
+				) : (
+					<></>
+				)}
 				{currentSettingTab === 'engage' ? <EngageSetting {...props} /> : <></>}
 
 				{checkSupportPermissionType(supportModulePerform) ? (
