@@ -127,7 +127,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 			>
 				{formDetails && formDetails?.link && formDetails?.link?.length > 0 ? (
 					<Box className={`selected-item selected-chip `}>
-						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={'URLs'}>
+						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={'Links'}>
 							<Box className={`chip-tag ${isDisable() ? 'disable-chip' : ''}`}>
 								<AddLinkIcon />
 								<Typography variant='h6'>{formDetails?.link?.length}</Typography>
@@ -189,7 +189,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 												inputRef={inputRef}
 												className='user-search-field helperText-bottom'
 												id='add-link-field'
-												placeholder={t('Add  Link')}
+												placeholder={t('addLinkPlaceholder')}
 												fullWidth
 												onChange={(e) => handleLinkChange(e)}
 												value={linkText}
@@ -255,7 +255,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 														inputRef={inputRef}
 														className='user-search-field helperText-bottom'
 														id='add-link-field'
-														placeholder={t('Add  Link')}
+														placeholder={t('addLinkPlaceholder')}
 														fullWidth
 														onChange={(e) => handleLinkChange(e)}
 														//value={linkText}

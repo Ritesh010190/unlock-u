@@ -1633,5 +1633,6 @@
 	"removeCheckIn":"Remove from Check-in",
 	"checkInValidation":"Due date required <br/> before check-in.",
 	"addedCheckIn" : "Added to Check-in",
-	"disableQuickLinkTitle": "You cannot edit the delegated tasks"
+	"disableQuickLinkTitle": "You cannot edit the delegated tasks",
+	"addLinkPlaceholder":"Add Link (e.g. https://example.com)"
 }
