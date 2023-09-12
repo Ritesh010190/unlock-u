@@ -10,6 +10,8 @@ import { SettingsTabPanel } from '..';
 import { Align } from './Align';
 import { DefaultOkr } from './DefaultOkr';
 import { CreateDefaultOkr } from './DefaultOkr/CreateDefaultOkr';
+import { useDispatch } from 'react-redux';
+import { setDefaultOkrName } from '../../../../action/common';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -23,6 +25,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setDefaultOkrOpen,
 		setTabSelected,
 	} = props;
+	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [showLoader, setShowLoader] = useState(false);
@@ -40,6 +43,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	});
 	const [emailExecutionPeriodError, setEmailExecutionPeriodError] = useState<any>({
 		error: '',
+		helperText: '',
+		type: '',
+	});
+	const [defaultOkrTagNameError, setDefaultOkrTagNameError] = useState<any>({
+		error: false,
 		helperText: '',
 		type: '',
 	});
@@ -62,6 +70,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			setOrganisationDetails(parentOrganisation);
 			setOrgOriginalData(parentOrganisation);
 			setDate(parentOrganisation.cycleStartDate);
+			if (parentOrganisation?.defaultOkrTagName || '') {
+				dispatch(setDefaultOkrName(parentOrganisation?.defaultOkrTagName || ''));
+			}
 		}
 	}, [parentOrganisation]);
 
@@ -89,7 +100,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	};
 
 	const handleAlignSettingsSave = async () => {
-		setShowLoader(true);
 		if (organisationDetails?.emailExecutionPeriod === 0 && organisationDetails?.isEmailExecutionPeriod) {
 			setZeroNotAllowed(true);
 			setEmailExecutionPeriodError({
@@ -100,6 +110,18 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 			return false;
 		}
+		if (
+			!organisationDetails?.defaultOkrTagName ||
+			(organisationDetails?.defaultOkrTagName && organisationDetails?.defaultOkrTagName?.trim() === '')
+		) {
+			setDefaultOkrTagNameError({
+				error: true,
+				helperText: 'Please enter default okr name',
+				type: 'defaultOkrTagName',
+			});
+			return false;
+		}
+		setShowLoader(true);
 		let orgData = {
 			teamId: organisationDetails.teamId,
 			cycleId: organisationDetails.cycleId,
@@ -110,12 +132,21 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			isEmailPlanningPeriod: organisationDetails.isEmailPlanningPeriod,
 			isEmailExecutionPeriod: organisationDetails.isEmailExecutionPeriod,
 			industryType: organisationDetails.industryType,
+			defaultOkrTagName: organisationDetails?.defaultOkrTagName
+				? organisationDetails?.defaultOkrTagName?.trim()
+				: 'Default',
 		};
 
 		const response = await props.updateAlignSettings(orgData);
 		if (response && response.data.status === 200) {
 			setShowLoader(false);
 			showApiMsgs(t('alignSettingsUpdatedSuccess'), 'success');
+			setDefaultOkrTagNameError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			props.getParentOrganization();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -150,6 +181,18 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		organisation[name] = parseInt(value);
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
+	};
+	const handleDefaultOkrTagNameChange = (e: any) => {
+		const { name, value } = e.target;
+		let organisation = { ...organisationDetails };
+		organisation[name] = value;
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
+		setDefaultOkrTagNameError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
 	};
 
 	const handleOrganisationFieldsBlur = (e: any) => {
@@ -207,7 +250,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										<Tab icon={<AlignSettingIcon />} label={`${t('alignSettingsLabel')}`} value={0} {...a11yProps(0)} />
 										<Tab
 											icon={<CreateOKRIcon />}
-											label={`${t('defaultOkrs')} (Q3, 2023)`}
+											label={`${parentOrganisation?.defaultOkrTagName || ''} (Q3, 2023)`}
 											value={1}
 											{...a11yProps(1)}
 										/>
@@ -238,6 +281,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									handleOrganisationFieldsChange={handleOrganisationFieldsChange}
 									handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
 									handleOrganisationToggleChange={handleOrganisationToggleChange}
+									defaultOkrTagNameError={defaultOkrTagNameError}
+									setDefaultOkrTagNameError={setDefaultOkrTagNameError}
+									handleDefaultOkrTagNameChange={handleDefaultOkrTagNameChange}
+									organisationDetails={organisationDetails}
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>

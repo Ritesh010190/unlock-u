@@ -49,6 +49,7 @@ const INITIAL_STATE = {
 	removedKrInOkr: null,
 	okrCreationInProgress: false,
 	okrCreationPopup: { open: false, type: '', data: {}, event: null },
+	defaultOkrTagName: '',
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -219,6 +220,9 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, okrCreationInProgress: action.payload };
 		case actionTypes.OKR_CREATION_POPUP:
 			return { ...state, okrCreationPopup: action.payload };
+		case actionTypes.SET_DEFAULT_OKR_NAME:
+			return { ...state, defaultOkrTagName: action.payload };
+
 		default:
 			return { ...state };
 	}

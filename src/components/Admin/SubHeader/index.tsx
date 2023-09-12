@@ -39,7 +39,7 @@ export const SubHeader: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const { selectionValue } = useSelector((state: any) => state?.adminSettingReducer);
-	const { currentSettingTab } = useSelector((state: any) => state.commonReducer);
+	const { currentSettingTab, defaultOkrTagName } = useSelector((state: any) => state.commonReducer);
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -279,7 +279,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											<ListItemAvatar>
 												<ObjectiveIcon />
 											</ListItemAvatar>
-											<ListItemText primary={t('createNewDefaultOKR')} />
+											<ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} />
 										</ListItem>
 										<ListItem id='import-okrs-tab'>
 											<ListItemAvatar>
