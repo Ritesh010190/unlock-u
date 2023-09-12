@@ -1645,6 +1645,8 @@
 	"addLinkPlaceholder":"Add Link (e.g. https://example.com)",
 	"markComplete":"Mark complete",
 	"markIncomplete":"Mark incomplete",
-	"assignRole":"Assign to designation, job level, or users"
+	"assignRole":"Assign to designation, job level, or users",
+	"defaultObjective":"Default Objective"
+
 
 }

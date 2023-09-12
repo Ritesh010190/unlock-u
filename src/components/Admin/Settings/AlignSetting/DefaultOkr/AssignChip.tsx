@@ -16,6 +16,7 @@ import { AddIconSvg, TeamUserIcon } from '../../../../../config/svg/CommonSvgIco
 import { OKRButton } from '../../../../Common/OKRButton';
 
 export const AssignChip: React.FC<any> = (props: any) => {
+	const { handleDrawerOpen } = props;
 	const { t } = useTranslation();
 	const [anchorTeamEl, setAnchorTeamEl] = useState<HTMLElement | null>(null);
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
@@ -41,12 +42,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 				{/* no assign role start*/}
 				<Box className='no-assign-role'>
 					<Box className='chip-placeholder'></Box>
-					<OKRButton
-						id='add-member'
-						className='add-btn2'
-						icon={<AddIconSvg />}
-						//handleClick={handleAddUserClick}
-					/>
+					<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
 				</Box>
 				{/* no assign role end*/}
 
@@ -151,12 +147,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 						<OKRButton className='btn-count' text={'+5'} />
 					</Box>
 					{/*count end*/}
-					<OKRButton
-						id='add-member'
-						className='add-btn2'
-						icon={<AddIconSvg />}
-						//handleClick={handleAddUserClick}
-					/>
+					<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
 				</Box>
 				{/* assign role chip end*/}
 			</Box>

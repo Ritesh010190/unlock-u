@@ -11,6 +11,8 @@ import { getLocalStorageItem } from '../../../../../../services/StorageService';
 import { getCycleDefaultSelection } from '../../../../../../config/utils';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { MainDrawer } from '../../../../CommonComponent/MainDrawer';
+import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const { setDefaultOkrOpen, setTabSelected } = props;
@@ -25,6 +27,9 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	// const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+
+	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -46,6 +51,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	};
 	// console.log(selectedCycleDetails, selectedDateRange);
 
+	const handleDrawerOpen = () => {
+		setOpenDefaultObjDrawer(true);
+	};
+	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		setOpenDefaultObjDrawer(false);
+	};
+	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		event.preventDefault();
+		setSelectedAssignTab(newValue);
+	};
 	return (
 		<Box className='create-default-okr'>
 			<Box className='admin-tabpanel-inner'>
@@ -108,8 +123,27 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<AssignChip {...props} />
+				<AssignChip {...props} handleDrawerOpen={handleDrawerOpen} />
 			</Box>
+			<MainDrawer
+				open={openDefaultObjDrawer}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('defaultObjective')}
+				//loader={loader}
+				children={
+					<Box className='drawer-inner-content'>
+						<AssignDefaultObjDrawer
+							{...props}
+							selectedAssignTab={selectedAssignTab}
+							handleTabChange={handleTabChange}
+						/>
+					</Box>
+				}
+				saveButtonText={t('saveBtn')}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
 		</Box>
 	);
 };
