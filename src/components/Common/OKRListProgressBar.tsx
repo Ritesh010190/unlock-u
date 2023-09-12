@@ -460,7 +460,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) ? (
 																			<Typography variant='h6'>
 																				{!isEditable
-																					? 0
+																					? getPercentageUpperValue(loginUserAvatar.realScore)
 																					: editAllowed()
 																					? getPercentageUpperValue(progressValuePercentage)
 																					: getPercentageUpperValue(loginUserAvatar.realScore)}
@@ -727,7 +727,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					{!(!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue) ? (
 																						<Typography variant='h6'>
 																							{!isEditable
-																								? 0
+																								? getPercentageUpperValue(item.realScore)
 																								: item.employeeId === userDetail.employeeId && editAllowed()
 																								? getPercentageUpperValue(progressValuePercentage)
 																								: getPercentageUpperValue(item.realScore)}
