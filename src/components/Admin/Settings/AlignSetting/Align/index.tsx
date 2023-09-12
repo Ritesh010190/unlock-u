@@ -33,46 +33,50 @@ export const Align: React.FC<any> = (props: any) => {
 		handleOrganisationFieldsChange,
 		handleOrganisationFieldsBlur,
 		handleOrganisationToggleChange,
+		defaultOkrTagNameError,
+		setDefaultOkrTagNameError,
+		handleDefaultOkrTagNameChange,
+		organisationDetails,
 	} = props;
 	const { t } = useTranslation();
-	const [organisationDetails, setOrganisationDetails] = useState<any>({});
+	// const [organisationDetails, setOrganisationDetails] = useState<any>({});
 
-	useEffect(() => {
-		props.getParentOrganization();
-	}, []);
+	// useEffect(() => {
+	// 	props.getParentOrganization();
+	// }, []);
 
-	useEffect(() => {
-		if (!cycleMasterData.length) {
-			setShowLoader(false);
-			getCyclesData();
-		} else {
-			setShowLoader(false);
-		}
-	}, []);
+	// useEffect(() => {
+	// 	if (!cycleMasterData.length) {
+	// 		setShowLoader(false);
+	// 		getCyclesData();
+	// 	} else {
+	// 		setShowLoader(false);
+	// 	}
+	// }, []);
 
-	useEffect(() => {
-		if (parentOrganisation && parentOrganisation.teamId) {
-			setOrganisationDetails(parentOrganisation);
-			setOrgOriginalData(parentOrganisation);
-			setDate(parentOrganisation.cycleStartDate);
-		}
-	}, [parentOrganisation]);
+	// useEffect(() => {
+	// 	if (parentOrganisation && parentOrganisation.teamId) {
+	// 		setOrganisationDetails(parentOrganisation);
+	// 		setOrgOriginalData(parentOrganisation);
+	// 		setDate(parentOrganisation.cycleStartDate);
+	// 	}
+	// }, [parentOrganisation]);
 
-	useEffect(() => {
-		if (cycleMasterData.length && parentOrganisation.teamId) {
-			setShowLoader(false);
-			let cycles = cycleMasterData.map((cycle: any) => {
-				return {
-					...cycle,
-					label: cycle.cycleName,
-					value: cycle.cycleId,
-				};
-			});
-			let currentCycle = cycles.filter((item: any) => item.cycleId === parentOrganisation.cycleId);
-			setCycleList(cycles);
-			setSelectedCycle(currentCycle[0]);
-		}
-	}, [cycleMasterData, parentOrganisation]);
+	// useEffect(() => {
+	// 	if (cycleMasterData.length && parentOrganisation.teamId) {
+	// 		setShowLoader(false);
+	// 		let cycles = cycleMasterData.map((cycle: any) => {
+	// 			return {
+	// 				...cycle,
+	// 				label: cycle.cycleName,
+	// 				value: cycle.cycleId,
+	// 			};
+	// 		});
+	// 		let currentCycle = cycles.filter((item: any) => item.cycleId === parentOrganisation.cycleId);
+	// 		setCycleList(cycles);
+	// 		setSelectedCycle(currentCycle[0]);
+	// 	}
+	// }, [cycleMasterData, parentOrganisation]);
 
 	return (
 		<>
@@ -367,6 +371,65 @@ export const Align: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='committed-okr-des-box'>
 							<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+			{/*  */}
+
+			<Box className='align-setting-card full-rectangular-card'>
+				<Box className='so-setting-head'>
+					<Box>
+						<Typography variant='h4' className='font-weight-normal'>
+							{'Other Setting'}
+						</Typography>
+					</Box>
+				</Box>
+				<Box className='trigger-for-email'>
+					<Box className='setting-blue-box committed-okr-box'>
+						<Box className='setting-blue-box-head'>
+							<Box className='head-left'>
+								<EmailTriggerIcon />
+								{'OKRs by Admin'}
+							</Box>
+						</Box>
+
+						<Box className='setting-user-action'>
+							<Box className='setting-des perform-txt-field'>
+								<TextField
+									id='defaultOkrTagName'
+									fullWidth
+									className='helperText-bottom'
+									label={
+										<>
+											<MeetingDays /> {'Name'}
+										</>
+									}
+									name='defaultOkrTagName'
+									placeholder={t('planningPeriodLabel')}
+									value={organisationDetails?.defaultOkrTagName || ''}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									inputProps={{ maxLength: 15 }}
+									type='text'
+									onChange={handleDefaultOkrTagNameChange}
+									error={
+										(defaultOkrTagNameError?.type === 'defaultOkrTagName' && defaultOkrTagNameError?.error) || false
+									}
+									helperText={
+										(defaultOkrTagNameError?.type === 'defaultOkrTagName' &&
+											defaultOkrTagNameError?.error &&
+											defaultOkrTagNameError?.helperText && (
+												<>
+													<ErrorIcon />
+													{defaultOkrTagNameError?.helperText}
+												</>
+											)) ||
+										''
+									}
+								/>
+							</Box>
 						</Box>
 					</Box>
 				</Box>
