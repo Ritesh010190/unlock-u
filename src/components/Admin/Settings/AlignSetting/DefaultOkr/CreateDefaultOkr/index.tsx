@@ -75,7 +75,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					<Typography variant='h2'>{t('Default OKR')}</Typography>
 				</Box>
 			</Box>
-			<Box className='default-okr-card'>
+			<Box className='full-rectangular-card default-okr-card'>
 				<Box className={`helperText-bottom drawer-date-field`}>
 					<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
 						<CalendarIcon />
