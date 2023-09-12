@@ -489,9 +489,22 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													// 		{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
 													// 	</Typography>
 													// )
-													<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
+													<Tooltip
+														title={
+															loginUserAvatar?.firstName
+																? loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName
+																: loginUserAvatar.fullName
+														}
+														arrow
+													>
 														<Typography variant='h4' className='contributor-name-truncate'>
-															{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
+															{loginUserAvatar?.firstName ? (
+																<>
+																	{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
+																</>
+															) : (
+																loginUserAvatar.fullName
+															)}
 														</Typography>
 													</Tooltip>
 												}
@@ -620,9 +633,20 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															<ListItemText
 																className='contributor-name'
 																primary={
-																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																	<Tooltip
+																		title={
+																			item?.firstName ? item?.firstName + ' ' + item?.lastName : item.fullName + ''
+																		}
+																		arrow
+																	>
 																		<Typography variant='h4' className='contributor-name-truncate'>
-																			{item?.firstName} {item?.lastName}
+																			{item?.firstName ? (
+																				<>
+																					{item?.firstName} {item?.lastName}
+																				</>
+																			) : (
+																				item.fullName
+																			)}
 																		</Typography>
 																	</Tooltip>
 																}

@@ -1881,7 +1881,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 															isScoreLocked ||
-															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ||
+															props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
 														)
 													}
 												/>
@@ -1955,7 +1956,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					{okr.expand && !currentUser && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>
 							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
-								<Fragment>
+								<>
 									<OKRButton
 										className='btn-link draft-btn'
 										text={t('saveAsDraft')}
@@ -1964,12 +1965,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										disabled={isDataSaving}
 									/>
 									<Typography>{t('orLabel')}</Typography>
-								</Fragment>
+								</>
 							) : showArchiveList &&
 							  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
 							  okr?.isLastStatusDraft &&
 							  !isLocked ? (
-								<Fragment>
+								<>
 									<OKRButton
 										className='btn-link draft-btn'
 										icon={<SaveAsDraft />}
@@ -1978,7 +1979,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										id={`save-draft-btn-${okr.goalObjectiveId}`}
 									/>
 									<Typography>{t('orLabel')}</Typography>
-								</Fragment>
+								</>
 							) : (
 								<></>
 							)}

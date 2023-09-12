@@ -1059,7 +1059,7 @@ body {
 			background: $color-primary1;
 			height: calc(100% - 51px);
 			position: absolute;
-			left: 34px;
+			left: 32px;
 			top: 30px;
 		}
 		&.contributorsList {
@@ -1731,4 +1731,29 @@ body {
 	overflow: hidden;
 	white-space: nowrap;
 	max-width: 100%;
+}
+/**information message css start here**/
+.information-message-user {
+	position: -webkit-sticky;
+	position: sticky;
+	width: 100%;
+	left: 0;
+	top: 0px;
+	padding: 3px 3.75em;
+	background: $color-bg-info;
+	@include animation(slideUp 0.8s);
+	z-index: 9;
+	.MuiTypography-h6 {
+		@include inline-flex;
+		@include align-items(center);
+		color: $color-text-info;
+		text-transform: initial;
+		line-height: 14px;
+		svg {
+			margin-right: 0.25em;
+			path {
+				fill: $color-text-info;
+			}
+		}
+	}
 }
