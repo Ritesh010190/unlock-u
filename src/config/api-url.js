@@ -474,3 +474,13 @@ export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendati
  * New Global Task API Endpoint Start Here
  */
 export const GET_RECENT_ASSIGNEE = `${OkrTask}/task/GetRecentAssignee`;
+
+/**
+ * Default OKR API endpoints
+ */
+export const DEFAULT_OKR_CYCLE_DETAILS = `${OkrUserManagement}/cycles/DefaultOkrCycleDetails`;
+export const DEFAULT_OKR_DESIGNATION_DETAILS = `${OkrUserManagement}/users/Designation`;
+export const DEFAULT_OKR_PERFORMANCE_ROLE_DETAILS = `${OkrUserManagement}/users/PerformanceRole`;
+export const CREATE_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/Create`;
+export const EDIT_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/Edit`;
+export const LIST_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/List`;

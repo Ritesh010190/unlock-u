@@ -11,12 +11,18 @@ import { Align } from './Align';
 import { DefaultOkr } from './DefaultOkr';
 import { CreateDefaultOkr } from './DefaultOkr/CreateDefaultOkr';
 import { CycleDropdown } from '../../../Common/CycleDropdown';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setDefaultOkrName } from '../../../../action/common';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { getCycleDefaultSelection } from '../../../../config/utils';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { Enums } from '../../../../config/enums';
+import {
+	getDefaultOkrCycleDetails,
+	getDefaultOkrDesignation,
+	getDefaultOkrPerformanceRole,
+} from '../../../../action/adminDefaultOkr';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -33,7 +39,57 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
+	const { cycleDetailsForDefaultOkr, designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr } =
+		useSelector((state: any) => state.adminDefaultOkrReducer);
 	const moment = extendMoment(Moment);
+	const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const currentCycleYear = getLocalStorageItem('year') || null;
+	const defaultOkrDetailsObj = {
+		defaultGoalObjectiveId: Enums.ZERO,
+		teamCycleDetailId: Enums.ZERO,
+		name: '',
+		startDate: null,
+		endDate: null,
+		assignType: Enums.ZERO, // All = Enums.ZERO,  Designation = 1, JobLevel = 2, Users = 3, AllEmployees = 4
+		natureTypeId: Enums.ZERO, // Aspiration = 1, Committed = 2
+		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
+		assignIds: [
+			{
+				defaultGoalObjectiveAssignMappingId: Enums.ZERO,
+				assignId: Enums.ZERO,
+			},
+		],
+		defaultGoalKeys: [
+			{
+				defaultGoalKeyId: Enums.ZERO,
+				name: '',
+				startDate: null,
+				endDate: null,
+				metricType: Enums.ZERO,
+				currencyId: Enums.ZERO,
+				isAddContributorAllow: true,
+				weight: Enums.ZERO,
+				startValue: Enums.ZERO,
+				targetValue: Enums.ZERO,
+				isWeightSame: true,
+				isTargetSame: true,
+				status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
+				defaultGoalKeyAssignMappings: [
+					{
+						defaultGoalKeyAssignMappingId: Enums.ZERO,
+						assignId: Enums.ZERO,
+						defaultGoalKeyId: Enums.ZERO,
+						defaultGoalObjectiveAssignMappingId: Enums.ZERO,
+						weight: Enums.ZERO,
+						startValue: Enums.ZERO,
+						targetValue: Enums.ZERO,
+					},
+				],
+			},
+		],
+	};
 
 	const [showLoader, setShowLoader] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
@@ -58,17 +114,16 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
-	const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
-	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
-	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
-	const currentCycleYear = getLocalStorageItem('year') || null;
-
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
 	// const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
+	// ==========================================================================================
+	const [defaultOkrFormDetails, setDefaultOkrFormDetails] = useState(defaultOkrDetailsObj);
+	const [defaultOkrDesignationDetails, setDefaultOkrDesignationDetails] = useState([]);
+	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -89,17 +144,41 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	}, []);
 
 	useEffect(() => {
+		setShowLoader(true);
 		props.getParentOrganization();
-	}, []);
-
-	useEffect(() => {
 		if (!cycleMasterData.length) {
-			setShowLoader(false);
 			getCyclesData();
+		}
+		// dispatch(getDefaultOkrCycleDetails());
+		dispatch(getDefaultOkrDesignation());
+		dispatch(getDefaultOkrPerformanceRole());
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (cycleDetailsForDefaultOkr) {
+			// setShowLoader(false);
+			console.log('cycleDetailsForDefaultOkr ===> ', cycleDetailsForDefaultOkr);
 		} else {
+			// setShowLoader(false);
+		}
+	}, [cycleDetailsForDefaultOkr]);
+	useEffect(() => {
+		if (designationDetailsForDefaultOkr && performanceRoleDetailsForDefaultOkr) {
+			// console.log(designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr);
+			setDefaultOkrDesignationDetails(designationDetailsForDefaultOkr);
+			setDefaultOkrPerformanceDetails(performanceRoleDetailsForDefaultOkr);
 			setShowLoader(false);
 		}
-	}, []);
+	}, [designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr]);
+
+	// useEffect(() => {
+	// 	if (!cycleMasterData.length) {
+	// 		// setShowLoader(false);
+	// 		getCyclesData();
+	// 	} else {
+	// 		// setShowLoader(false);
+	// 	}
+	// }, []);
 
 	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
@@ -114,7 +193,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (cycleMasterData.length && parentOrganisation.teamId) {
-			setShowLoader(false);
+			// setShowLoader(false);
 			let cycles = cycleMasterData.map((cycle: any) => {
 				return {
 					...cycle,
@@ -270,7 +349,17 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{defaultOkrOpen ? (
-				<CreateDefaultOkr {...props} setDefaultOkrOpen={setDefaultOkrOpen} setTabSelected={setTabSelected} />
+				<CreateDefaultOkr
+					{...props}
+					setDefaultOkrOpen={setDefaultOkrOpen}
+					setTabSelected={setTabSelected}
+					allCycleDetails={allCycleDetails}
+					cycleId={cycleId}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+				/>
 			) : (
 				<>
 					{showLoader && (

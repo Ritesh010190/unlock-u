@@ -1,0 +1,42 @@
+import {
+	SET_CYCLE_DETAILS_DEFAULT_OKR,
+	FAIL_CYCLE_DETAILS_DEFAULT_OKR,
+	PENDING_CYCLE_DETAILS_DEFAULT_OKR,
+	SET_DESIGNATION_DETAILS_DEFAULT_OKR,
+	FAIL_DESIGNATION_DETAILS_DEFAULT_OKR,
+	PENDING_DESIGNATION_DETAILS_DEFAULT_OKR,
+	SET_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+} from '../action/actionTypes';
+
+const INITIAL_STATE = {
+	cycleDetailsForDefaultOkr: null,
+	designationDetailsForDefaultOkr: null,
+	performanceRoleDetailsForDefaultOkr: null,
+};
+
+export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {
+	switch (action.type) {
+		case SET_CYCLE_DETAILS_DEFAULT_OKR:
+			return { ...state, cycleDetailsForDefaultOkr: action.payload };
+		case FAIL_CYCLE_DETAILS_DEFAULT_OKR:
+			return { ...state, cycleDetailsForDefaultOkr: null };
+		case PENDING_CYCLE_DETAILS_DEFAULT_OKR:
+			return { ...state, cycleDetailsForDefaultOkr: null };
+		case SET_DESIGNATION_DETAILS_DEFAULT_OKR:
+			return { ...state, designationDetailsForDefaultOkr: action.payload };
+		case FAIL_DESIGNATION_DETAILS_DEFAULT_OKR:
+			return { ...state, designationDetailsForDefaultOkr: null };
+		case PENDING_DESIGNATION_DETAILS_DEFAULT_OKR:
+			return { ...state, designationDetailsForDefaultOkr: null };
+		case SET_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR:
+			return { ...state, performanceRoleDetailsForDefaultOkr: action.payload };
+		case FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR:
+			return { ...state, performanceRoleDetailsForDefaultOkr: null };
+		case PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR:
+			return { ...state, performanceRoleDetailsForDefaultOkr: null };
+		default:
+			return { ...state };
+	}
+}

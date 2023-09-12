@@ -20,19 +20,35 @@ import { JobLevelRole } from './JobLevelRole';
 import { UsersRole } from './UsersRole';
 
 export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
-	const { selectedAssignTab, handleTabChange } = props;
+	const {
+		selectedAssignTab,
+		handleTabChange,
+		defaultOkrDesignationDetails,
+		defaultOkPerformanceRoleDetails,
+		setDefaultOkrFormEdited,
+		selectedDesignationOptions,
+		setSelectedDesignationOptions,
+		selectedPerformanceRoleOptions,
+		setSelectedPerformanceRoleOptions,
+		selectedRoleTab,
+		setSelectedRoleTab,
+	} = props;
 	const { t } = useTranslation();
-	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
-	function a11yProps(index: number) {
+
+	const a11yProps = (index: number) => {
 		return {
 			id: `admin-tab-${index}`,
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
-	}
+	};
 	const handleRoleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setSelectedRoleTab(newValue);
+		setSelectedDesignationOptions([]);
+		setSelectedPerformanceRoleOptions([]);
 	};
+	// console.log('AssignDefaultObjDrawer ===> ', defaultOkrDesignationDetails, defaultOkPerformanceRoleDetails);
+
 	return (
 		<>
 			<Box className='drawer-input-field'>
@@ -53,10 +69,20 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<DefaultObjTabPanel value={selectedRoleTab} index={0}>
-							<DesignationRole {...props} />
+							<DesignationRole
+								defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+								setDefaultOkrFormEdited={setDefaultOkrFormEdited}
+								selectedDesignationOptions={selectedDesignationOptions}
+								setSelectedDesignationOptions={setSelectedDesignationOptions}
+							/>
 						</DefaultObjTabPanel>
 						<DefaultObjTabPanel value={selectedRoleTab} index={1}>
-							<JobLevelRole {...props} />
+							<JobLevelRole
+								defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+								setDefaultOkrFormEdited={setDefaultOkrFormEdited}
+								selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
+								setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+							/>
 						</DefaultObjTabPanel>
 						<DefaultObjTabPanel value={selectedRoleTab} index={2}>
 							<UsersRole {...props} />

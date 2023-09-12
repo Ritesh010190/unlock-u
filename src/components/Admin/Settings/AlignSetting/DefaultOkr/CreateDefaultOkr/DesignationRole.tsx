@@ -1,9 +1,78 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Typography, FormControl } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { MultiSelect } from '../../../../CommonComponent/MultiSelect';
+import { OKRButton } from '../../../../../Common/OKRButton';
 
 export const DesignationRole: React.FC<any> = (props: any) => {
+	const {
+		defaultOkrDesignationDetails,
+		setDefaultOkrFormEdited,
+		selectedDesignationOptions,
+		setSelectedDesignationOptions,
+	} = props;
 	const { t } = useTranslation();
 
-	return <>DesignationRole</>;
+	const updateValue = () => {
+		const updateDetails =
+			defaultOkrDesignationDetails && defaultOkrDesignationDetails?.length
+				? defaultOkrDesignationDetails.map((item: any) => {
+						return {
+							label: item?.designationName || '',
+							value: item?.designationId || 0,
+							userCount: item?.userCount || 0,
+							id: item?.designationId || 0,
+						};
+				  })
+				: [];
+		return updateDetails;
+	};
+	const onSelectEmployee = (selectedDesignationOptions: any, actionMeta: any) => {
+		setSelectedDesignationOptions(selectedDesignationOptions);
+		setDefaultOkrFormEdited(true);
+	};
+	const customFilter = (option: any, searchText: any) => {
+		if (
+			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
+			option.data.userCount.toLowerCase().includes(searchText.toLowerCase())
+		) {
+			return true;
+		}
+	};
+	// console.log('DesignationRole ===> ', defaultOkrDesignationDetails, selectedDesignationOptions);
+
+	return (
+		<>
+			<Box className='users-select-fields'>
+				<FormControl variant='outlined'>
+					<MultiSelect
+						key={'employeeSelect'}
+						{...props}
+						isMulti={true}
+						selectedOptions={selectedDesignationOptions}
+						optionsList={updateValue()}
+						onSelectOption={onSelectEmployee}
+						customFilter={customFilter}
+						placeHolder={t('selectFromList')}
+						noOptionsMessage={t('userNotFound')}
+						showNoOptions={true}
+						performSearch={() => {}}
+						id={'employee-select'}
+					/>
+				</FormControl>
+				{/* <Box className='action-btn'>
+					<Typography variant='subtitle2' className='action-btn-count'>
+						{!selectedUserList.length && employeeList.length > 0 && `(${employeeList.length} ${t('membersLabel')})`}
+					</Typography>
+					<OKRButton
+						disabled={!employeeList.length}
+						className='btn-secondary'
+						id='action-add-btn'
+						text={t('addBtn')}
+						handleClick={handleAddUserNextClick}
+					/>
+				</Box> */}
+			</Box>
+		</>
+	);
 };
