@@ -64,9 +64,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 							avatar={<Avatar className='avatar-default'>SG</Avatar>}
 							label={
 								<>
-									<Tooltip title={'Darrell Steward'} arrow>
-										<span>{'Darrell Steward'}</span>
-									</Tooltip>
+									<span>{'Darrell Steward'}</span>
 								</>
 							}
 							className='default-chip-avatar'
@@ -135,9 +133,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 							avatar={<Avatar className='avatar-default'>SG</Avatar>}
 							label={
 								<>
-									<Tooltip title={'Darrell Steward'} arrow>
-										<span>{'Darrell Steward'}</span>
-									</Tooltip>
+									<span>{'Darrell Steward'}</span>
 								</>
 							}
 							className='default-chip-avatar'
