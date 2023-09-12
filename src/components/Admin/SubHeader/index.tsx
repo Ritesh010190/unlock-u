@@ -33,6 +33,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		handleTabMenuChange,
 		handleClickDefaultOkr,
 		setDefaultOkrOpen,
+		defaultOkrOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -257,7 +258,7 @@ export const SubHeader: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					{props.tabSelected === 3 && currentSettingTab === 'align' ? (
+					{props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
 						<>
 							<Button
 								className={open ? 'add-btn active' : 'add-btn'}

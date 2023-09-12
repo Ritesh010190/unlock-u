@@ -135,6 +135,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				handleTabMenuChange={handleTabMenuChange}
 				handleClickDefaultOkr={handleClickDefaultOkr}
 				setDefaultOkrOpen={setDefaultOkrOpen}
+				defaultOkrOpen={defaultOkrOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
