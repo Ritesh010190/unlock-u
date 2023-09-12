@@ -19,10 +19,57 @@
 		border-radius: 6px;
 		padding: 20px;
 		margin-bottom: 10px;
+		@include flex;
+		@include justify-content(space-between);
 		.drawer-date-field {
+			width: 32%;
 			.cycle-days {
-				margin-top: 0.5em;
+				margin-top: 5px;
 			}
+			input.form-control {
+				width: 100%;
+			}
+		}
+	}
+}
+/**default okr assign role**/
+.default-assign {
+	width: 50%;
+	.default-assign-role {
+		@include flex;
+		@include align-items(center);
+		.no-assign-role {
+			@include flex;
+			@include align-items(center);
+		}
+		.chip-placeholder {
+			background: $color-hover;
+			width: 46px;
+			height: 16px;
+			border: 1.4px dashed rgba($color-primary2, 0.15);
+			@include border-radius(100px);
+			margin-right: 5px;
+		}
+	}
+	.list-assign-role {
+		@include flex;
+		@include align-items(center);
+		flex-wrap: wrap;
+		gap: 5px;
+
+		.default-chip-avatar {
+			max-width: 105px;
+			flex: 1;
+			min-width: 105px;
+		}
+	}
+}
+.default-okr-popper {
+	.user-info {
+		@include align-items(initial);
+		.user-info-details {
+			@include flex;
+			@include align-items(center);
 		}
 	}
 }

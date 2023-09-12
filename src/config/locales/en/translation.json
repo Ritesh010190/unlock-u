@@ -1634,7 +1634,7 @@
 	"addedCheckIn" : "Added to Check-in",
 	"disableQuickLinkTitle": "You cannot edit the delegated tasks",
 	"defaultOkrs": "Default OKRs",
-	"createNewDefaultOKR":"Create a new default OKR",
+	"createNewDefaultOKR":"Create a new",
 	"importOkrs":"Import OKRs",
 	"checkinTopMsg":"All members in the organization have access to search and view your check-in",
 	"checkinSrcBottomText":"Search and add people, to make your name appear on their easy/quick access list to view your check-in",
@@ -1644,5 +1644,9 @@
 	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes",
 	"addLinkPlaceholder":"Add Link (e.g. https://example.com)",
 	"markComplete":"Mark complete",
-	"markIncomplete":"Mark incomplete"	
+	"markIncomplete":"Mark incomplete",
+	"assignRole":"Assign to designation, job level, or users",
+	"defaultObjective":"Default Objective"
+
+
 }
