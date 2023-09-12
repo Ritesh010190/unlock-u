@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React from 'react';
 import { Box, FormLabel, Link, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../../config/svg/GlobalSvg';
@@ -6,6 +6,7 @@ import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultO
 import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../../../config/enums';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
+import { AssignChip } from '../AssignChip';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const { setDefaultOkrOpen, setTabSelected } = props;
@@ -31,7 +32,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='default-okr-card'>
 				<Box className={`helperText-bottom drawer-date-field`}>
-					<FormLabel id='set-a-duration' component='legend' className='form-label'>
+					<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
 						<CalendarIcon />
 						{t('setATimeframe')}
 					</FormLabel>
@@ -56,9 +57,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					/>
 
 					<Box className={`cycle-days`}>
-						<Typography variant='h6'>{t('Cycle Q3, 2023')}</Typography>
+						<Typography variant='h6'>{t('Cycle: Q4, 2023')}</Typography>
 					</Box>
 				</Box>
+				<AssignChip {...props} />
 			</Box>
 		</Box>
 	);
