@@ -10,6 +10,7 @@ import { SettingsTabPanel } from '..';
 import { Align } from './Align';
 import { DefaultOkr } from './DefaultOkr';
 import { CreateDefaultOkr } from './DefaultOkr/CreateDefaultOkr';
+import { CycleDropdown } from '../../../Common/CycleDropdown';
 import { useDispatch } from 'react-redux';
 import { setDefaultOkrName } from '../../../../action/common';
 
@@ -250,7 +251,12 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										<Tab icon={<AlignSettingIcon />} label={`${t('alignSettingsLabel')}`} value={0} {...a11yProps(0)} />
 										<Tab
 											icon={<CreateOKRIcon />}
-											label={`${parentOrganisation?.defaultOkrTagName || ''} (Q3, 2023)`}
+											label={
+												<Box>
+													{parentOrganisation?.defaultOkrTagName || ''}
+													<CycleDropdown />
+												</Box>
+											}
 											value={1}
 											{...a11yProps(1)}
 										/>
