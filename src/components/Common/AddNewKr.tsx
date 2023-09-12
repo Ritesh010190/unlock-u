@@ -208,7 +208,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	: 'tooltip-layout3'
 															}`}
 															//openTooltip={isValidOkrKr(item, 'kr')}
-															openTooltip={!checkMandatoryFieldforKR() && finalSubmitted ? true : false}
+															openTooltip={!checkMandatoryFieldforKR(item) && finalSubmitted ? true : false}
 														/>
 
 														<OKRButton
