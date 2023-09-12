@@ -13,6 +13,10 @@ import { CreateDefaultOkr } from './DefaultOkr/CreateDefaultOkr';
 import { CycleDropdown } from '../../../Common/CycleDropdown';
 import { useDispatch } from 'react-redux';
 import { setDefaultOkrName } from '../../../../action/common';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getCycleDefaultSelection } from '../../../../config/utils';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -29,6 +33,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
+	const moment = extendMoment(Moment);
+
 	const [showLoader, setShowLoader] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [cycleList, setCycleList] = useState([]);
@@ -52,6 +58,35 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
+	const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const currentCycleYear = getLocalStorageItem('year') || null;
+
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
+	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
+	// const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
+	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
+
+	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
+
+	useEffect(() => {
+		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
+			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
+			if (currentQuarterDetails) {
+				setSelectedCycleDetails({ ...currentQuarterDetails });
+				setIsCurrentCycle({ ...currentQuarterDetails });
+				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
+				setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
+				const { startDate, endDate } = currentQuarterDetails;
+				setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	useEffect(() => {
 		props.getParentOrganization();
@@ -224,7 +259,12 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	};
 
 	const resetTabDetailsAndChange = (event: any, newValue: Number) => {
+		event.preventDefault();
+		event.stopPropagation();
 		handleTabChange(event, newValue);
+	};
+	const handleCycleChange = (id: any, quarterData: any, year: any) => {
+		console.log(id, quarterData, year);
 	};
 
 	return (
@@ -254,7 +294,20 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 											label={
 												<Box>
 													{parentOrganisation?.defaultOkrTagName || ''}
-													<CycleDropdown />
+													<CycleDropdown
+														allCycleDetails={allCycleDetails}
+														currentCycleId={currentCycleId}
+														currentSelectedCycleYear={currentSelectedCycleYear}
+														cycleDuration={cycleDuration}
+														handleCycleChange={handleCycleChange}
+														selectedCycleDetails={selectedCycleDetails}
+														currentCycleYear={currentCycleYear}
+														isCurrentCycle={isCurrentCycle}
+														isCycleDisable={false}
+														editModee={true}
+														setEditModee={() => {}}
+														resToUseInCalendar={() => {}}
+													/>
 												</Box>
 											}
 											value={1}
