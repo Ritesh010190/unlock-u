@@ -1644,5 +1644,9 @@
 	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes",
 	"addLinkPlaceholder":"Add Link (e.g. https://example.com)",
 	"markComplete":"Mark complete",
-	"markIncomplete":"Mark incomplete"	
+	"markIncomplete":"Mark incomplete",
+	"assignRole":"Assign to designation, job level, or users",
+	"defaultObjective":"Default Objective"
+
+
 }

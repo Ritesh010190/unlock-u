@@ -58,7 +58,8 @@ body {
 			}
 		}
 	}
-	.MuiFormLabel-root {
+	.MuiFormLabel-root,
+	.MuiFormLabel-root.custom-form-label {
 		padding-bottom: 0.625em;
 		position: static;
 		transform: unset;
@@ -90,6 +91,14 @@ body {
 				path {
 					fill: rgba($color-primary2, 0.5);
 				}
+			}
+		}
+		&.custom-form-label {
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+				vertical-align: middle;
 			}
 		}
 	}
