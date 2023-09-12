@@ -2563,3 +2563,47 @@ body {
 .disable-button-wrap {
 	@include flex;
 }
+
+/**default chip css here**/
+body {
+	.MuiChip-root {
+		&.default-chip-avatar {
+			padding: 0px 7px 0 20px;
+			border-radius: 100px;
+			min-width: 60px;
+			background: $color-bg-info;
+			height: 20px;
+			min-height: 20px;
+			@include justify-content(flex-start);
+			position: relative;
+			.MuiChip-avatar,
+			.MuiAvatar-root {
+				margin: 0 7px 0 0;
+				border: 1.4px solid $color-white;
+				color: $color-tags;
+				background: $color-bg-info;
+				font-weight: $font-weight-bold;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height3;
+				width: 20px;
+				height: 20px;
+				position: absolute;
+				left: 0;
+				top: 0px;
+				.MuiAvatar-img {
+					@include border-radius(100%);
+				}
+			}
+			.MuiChip-label {
+				font-size: $font-size-h6;
+				line-height: $line-height5;
+				color: $color-tags;
+				margin: 0 0 0 7px;
+				display: block;
+				text-transform: initial;
+				padding: 0px;
+				text-transform: initial;
+			}
+		}
+	}
+}
