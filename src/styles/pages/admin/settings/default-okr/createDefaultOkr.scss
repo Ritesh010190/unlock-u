@@ -14,11 +14,6 @@
 	}
 	/**default okr css start here**/
 	.default-okr-card {
-		background: $color-white;
-		border: 1.4px solid $color-border-tile;
-		border-radius: 6px;
-		padding: 20px;
-		margin-bottom: 10px;
 		@include flex;
 		@include justify-content(space-between);
 		.drawer-date-field {
