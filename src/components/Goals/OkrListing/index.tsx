@@ -705,6 +705,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		okr?: any,
 		confidenceValue = 0
 	) => {
+		setLocalStorageItem('highlightGoalKey', goalKeyId);
 		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data: any = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
