@@ -32,6 +32,8 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		setSelectedPerformanceRoleOptions,
 		selectedRoleTab,
 		setSelectedRoleTab,
+		selectedUsersOptions,
+		setSelectedUsersOptions,
 	} = props;
 	const { t } = useTranslation();
 
@@ -85,7 +87,11 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 							/>
 						</DefaultObjTabPanel>
 						<DefaultObjTabPanel value={selectedRoleTab} index={2}>
-							<UsersRole {...props} />
+							<UsersRole
+								setDefaultOkrFormEdited={setDefaultOkrFormEdited}
+								selectedUsersOptions={selectedUsersOptions}
+								setSelectedUsersOptions={setSelectedUsersOptions}
+							/>
 						</DefaultObjTabPanel>
 					</Box>
 				</form>

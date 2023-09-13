@@ -21,6 +21,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setTabSelected,
 		allCycleDetails,
 		cycleId,
+		defaultGoalKeyObject,
 		defaultOkrFormDetails,
 		setDefaultOkrFormDetails,
 		defaultOkrDesignationDetails,
@@ -38,6 +39,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [selectedDesignationOptions, setSelectedDesignationOptions] = useState<any>([]);
 	const [selectedPerformanceRoleOptions, setSelectedPerformanceRoleOptions] = useState<any>([]);
+	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
 	const [defaultOkrFormEdited, setDefaultOkrFormEdited] = useState<any>(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 
@@ -87,6 +89,50 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		event.preventDefault();
 		setSelectedAssignTab(newValue);
 	};
+	/**
+	 *
+	 */
+	const handleObjectiveNameChange = (event: any) => {
+		try {
+			const { name, value } = event?.target || {};
+			if (name) {
+				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, [name]: value });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleKrNameChange = (event: any, krItem: any, krIndex: number) => {
+		try {
+			const { value } = event?.target || {};
+			// console.log(value, krItem, krIndex);
+			let krListDetails =
+				defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length
+					? defaultOkrFormDetails?.defaultGoalKeys
+					: [];
+			if (krListDetails && krListDetails.length) {
+				krListDetails[krIndex].name = value;
+				if (value && value?.trim() !== '' && noBlankKrAvailable(krListDetails)) {
+					insertNewKrRow(krListDetails);
+				} else {
+					setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...krListDetails] });
+				}
+			} else {
+				insertNewKrRow([]);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const noBlankKrAvailable = (krListDetails: any) => {
+		const krItem = krListDetails?.find((item: any) => item?.name === '' || (item.name && item.name.trim() === ''));
+
+		return krItem ? false : true;
+	};
+	const insertNewKrRow = (krListDetails: any) => {
+		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...krListDetails, defaultGoalKeyObject] });
+	};
+
 	console.log('defaultOkrFormDetails ===> ', defaultOkrFormDetails);
 
 	return (
@@ -153,7 +199,11 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					</Box>
 					<AssignChip handleDrawerOpen={handleDrawerOpen} defaultOkrFormDetails={defaultOkrFormDetails} />
 				</Box>
-				<CreateDefaultOkrDetails {...props} />
+				<CreateDefaultOkrDetails
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					handleObjectiveNameChange={handleObjectiveNameChange}
+					handleKrNameChange={handleKrNameChange}
+				/>
 				{openDefaultObjDrawer ? (
 					<MainDrawer
 						open={openDefaultObjDrawer}
@@ -174,6 +224,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									setSelectedDesignationOptions={setSelectedDesignationOptions}
 									selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
 									setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+									selectedUsersOptions={selectedUsersOptions}
+									setSelectedUsersOptions={setSelectedUsersOptions}
 								/>
 							</Box>
 						}
