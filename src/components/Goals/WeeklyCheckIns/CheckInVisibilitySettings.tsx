@@ -286,7 +286,9 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 													<Typography>{item.emailId}</Typography>
 												</Tooltip>
 
-												{index !== 0 && (
+												{userDetail?.reportingTo && index === 0 ? (
+													<></>
+												) : (
 													<OKRButton
 														handleClick={() => {
 															handleDeleteCheckin(item);
