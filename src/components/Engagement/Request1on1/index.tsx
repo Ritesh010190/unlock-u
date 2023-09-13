@@ -977,6 +977,7 @@ export const Request1on1 = (props: any) => {
 							: task?.assignedTo?.employeeId || Enums.ZERO,
 					sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
 					link: formTaskLink,
+					isCheckedInLinked: task?.isCheckedInLinked || false,
 				};
 				taskCreateRequests.push(newTask);
 			});

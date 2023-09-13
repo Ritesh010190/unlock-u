@@ -34,7 +34,7 @@
 							top: 12px;
 						}
 						.draft-chip {
-							//margin-right: 7px;
+							margin-right: 3px;
 							height: auto;
 							padding: 0px;
 							background: $color-okr-highlighter;
@@ -50,7 +50,7 @@
 						.okr-nature-type-tag {
 							.MuiTypography-subtitle2 {
 								line-height: 16px;
-								padding: 0 4px 0 7px;
+								padding: 0 4px;
 								@include border-radius(16px);
 							}
 						}
@@ -245,6 +245,11 @@
 						background: $color-border-tile;
 						@include border-radius(100px);
 					}
+					&.okr-actions-active {
+						.okr-field-actions {
+							opacity: 1;
+						}
+					}
 				}
 				&.okr-head-expand {
 					.card-toggle {
@@ -306,6 +311,11 @@
 						.card-toggle {
 							&.listing-add-kr {
 								padding: 0;
+							}
+							&.okr-actions-active {
+								.okr-field-actions {
+									opacity: 1;
+								}
 							}
 						}
 					}
@@ -458,12 +468,12 @@
 			}
 		}
 		.drafted-okr-actions {
-			margin-bottom: 20px;
 			@include flex;
 			@include justify-content(flex-end);
 			@include align-items(center);
 			padding: 0 40px;
 			p {
+				margin-bottom: 20px;
 				margin-right: 1em;
 				font-size: $font-size-h5;
 				font-style: italic;
@@ -477,7 +487,7 @@
 			}
 			button {
 				@include transition-default;
-
+				margin-bottom: 20px;
 				&.draft-btn {
 					margin-right: 2em;
 				}

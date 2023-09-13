@@ -10,7 +10,7 @@ export const TaskGroupBy: React.FC<any> = (props: any) => {
 	const { filterDetails, handleGroupByFilterClick, callingFrom } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
-	const taskGroupByType: any = { 0: 'None', 1: 'Delegate', 2: 'Priority', 3: 'Source', 4: 'Week' };
+	const taskGroupByType: any = { 0: 'None', 1: 'Delegate', 2: 'Priority', 3: 'Category', 4: 'Week' };
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
 	};
