@@ -1,0 +1,107 @@
+import {
+	getDefaultOkrCycleDetailsAPI,
+	getDefaultOkrDesignationDetailsAPI,
+	getDefaultOkrPerformanceRoleDetailsAPI,
+} from '../services/adminDefaultOkr';
+import {
+	SET_CYCLE_DETAILS_DEFAULT_OKR,
+	FAIL_CYCLE_DETAILS_DEFAULT_OKR,
+	PENDING_CYCLE_DETAILS_DEFAULT_OKR,
+	SET_DESIGNATION_DETAILS_DEFAULT_OKR,
+	FAIL_DESIGNATION_DETAILS_DEFAULT_OKR,
+	PENDING_DESIGNATION_DETAILS_DEFAULT_OKR,
+	SET_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+} from './actionTypes';
+
+export const setCycleDetailsForDefaultOkr = (payload) => ({
+	type: SET_CYCLE_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const failCycleDetailsForDefaultOkr = (payload) => ({
+	type: FAIL_CYCLE_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const pendingCycleDetailsForDefaultOkr = (payload) => ({
+	type: PENDING_CYCLE_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const getDefaultOkrCycleDetails = (data) => {
+	return (dispatch) => {
+		dispatch(pendingCycleDetailsForDefaultOkr(null));
+		return getDefaultOkrCycleDetailsAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(setCycleDetailsForDefaultOkr(response.data));
+				} else {
+					dispatch(failCycleDetailsForDefaultOkr(null));
+				}
+
+				// dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(failCycleDetailsForDefaultOkr(null));
+			});
+	};
+};
+
+export const setDesignationForDefaultOkr = (payload) => ({
+	type: SET_DESIGNATION_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const failDesignationForDefaultOkr = (payload) => ({
+	type: FAIL_DESIGNATION_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const pendingDesignationForDefaultOkr = (payload) => ({
+	type: PENDING_DESIGNATION_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const getDefaultOkrDesignation = (data) => {
+	return (dispatch) => {
+		dispatch(pendingDesignationForDefaultOkr(null));
+		return getDefaultOkrDesignationDetailsAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					const { entityList } = response?.data || {};
+					dispatch(setDesignationForDefaultOkr(entityList || []));
+				} else {
+					dispatch(failDesignationForDefaultOkr(null));
+				}
+			})
+			.catch((error) => {
+				dispatch(failDesignationForDefaultOkr(null));
+			});
+	};
+};
+
+export const setPerformanceRoleForDefaultOkr = (payload) => ({
+	type: SET_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const failPerformanceRoleForDefaultOkr = (payload) => ({
+	type: FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const pendingPerformanceRoleForDefaultOkr = (payload) => ({
+	type: PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	payload,
+});
+export const getDefaultOkrPerformanceRole = (data) => {
+	return (dispatch) => {
+		dispatch(pendingPerformanceRoleForDefaultOkr(null));
+		return getDefaultOkrPerformanceRoleDetailsAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					const { entityList } = response?.data || {};
+					dispatch(setPerformanceRoleForDefaultOkr(entityList || []));
+				} else {
+					dispatch(failPerformanceRoleForDefaultOkr(null));
+				}
+			})
+			.catch((error) => {
+				dispatch(failPerformanceRoleForDefaultOkr(null));
+			});
+	};
+};

@@ -1647,5 +1647,9 @@
 	"markIncomplete":"Mark incomplete",
 	"assignRole":"Assign to designation, job level, or users",
 	"defaultObjective":"Default Objective",
-	"savePublishLater":"Save and Publish Later"
+	"savePublishLater":"Save and Publish Later",
+	"JobLevels":"Job levels",
+	"Designations":"Designation"
+
+
 }

@@ -53,7 +53,9 @@ export const CycleDropdown: React.FC<any> = (props) => {
 	const handleChange = (panel: any) => (event: any, isExpanded: any) => {
 		setExpanded(isExpanded ? panel : false);
 	};
-	const handleClick = () => {
+	const handleClick = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
 		!notsource && setOpen((prev: Boolean) => !prev);
 	};
 	const handleClickAway = () => {

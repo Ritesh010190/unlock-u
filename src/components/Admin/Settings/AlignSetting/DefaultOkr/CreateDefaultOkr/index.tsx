@@ -16,18 +16,30 @@ import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
 import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
-	const { setDefaultOkrOpen, setTabSelected } = props;
+	const {
+		setDefaultOkrOpen,
+		setTabSelected,
+		allCycleDetails,
+		cycleId,
+		defaultOkrFormDetails,
+		setDefaultOkrFormDetails,
+		defaultOkrDesignationDetails,
+		defaultOkPerformanceRoleDetails,
+	} = props;
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
-	const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
-	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
+	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	// const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	// const currentCycleYear = getLocalStorageItem('year') || null;
 
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
-	// const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
-	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
+	// const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [selectedDesignationOptions, setSelectedDesignationOptions] = useState<any>([]);
+	const [selectedPerformanceRoleOptions, setSelectedPerformanceRoleOptions] = useState<any>([]);
+	const [defaultOkrFormEdited, setDefaultOkrFormEdited] = useState<any>(false);
+	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -39,7 +51,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				setSelectedCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
 				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
-				setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
+				// setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
 				const { startDate, endDate } = currentQuarterDetails;
 				setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
 			}
@@ -50,102 +62,130 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setDefaultOkrOpen(false);
 		setTabSelected(1);
 	};
-	// console.log(selectedCycleDetails, selectedDateRange);
 
 	const handleDrawerOpen = () => {
 		setOpenDefaultObjDrawer(true);
 	};
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		setOpenDefaultObjDrawer(false);
+		try {
+			if (type === 'save') {
+				console.log(selectedRoleTab); // 0 == Designation, 1 == Job Level, 2 == Users
+				setOpenDefaultObjDrawer(false);
+			} else if (type === 'close' || type === 'cancel') {
+				if (defaultOkrFormEdited) {
+					// Need to show unSave popup
+					setOpenDefaultObjDrawer(false);
+				} else {
+					setOpenDefaultObjDrawer(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
 	};
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setSelectedAssignTab(newValue);
 	};
-	return (
-		<Box className='create-default-okr'>
-			<Box className='admin-tabpanel-inner'>
-				<Box className='admin-tabpanel-head'>
-					<Box className='back-to-main' onClick={handleBackButtonOnClick}>
-						<Typography variant='body2'>
-							<Link id='back-btn'>
-								<BackArrow /> {t('back')}
-							</Link>
-						</Typography>
-					</Box>
-					<Typography variant='h2'>{t('Default OKR')}</Typography>
-				</Box>
-			</Box>
-			<Box className='default-okr-card'>
-				<Box className={`helperText-bottom drawer-date-field`}>
-					<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
-						<CalendarIcon />
-						{t('setATimeframe')}
-					</FormLabel>
-					<ReactDateRangePicker
-						type={'KRAttribute'}
-						selectedCycleDetails={selectedCycleDetails}
-						setSelectedCycleDetails={setSelectedCycleDetails}
-						startDateValue={selectedCycleDetails?.startDate ? selectedCycleDetails?.startDate : new Date()}
-						endDateValue={selectedCycleDetails?.endDate ? selectedCycleDetails?.endDate : new Date()}
-						minimumDate={selectedCycleDetails?.startDate ? new Date(selectedCycleDetails?.startDate) : new Date()}
-						maximumDate={selectedCycleDetails?.endDate ? new Date(selectedCycleDetails?.endDate) : new Date()}
-						handleDateSelection={(
-							range: any,
-							start: any,
-							end: any,
-							selectionType: any,
-							isCycleChanged: any,
-							selCycleData: any
-						) => {
-							// range && handleDateOverlapCheck(range, start, end);
-							// console.log(range, start, end, selectionType, isCycleChanged, selCycleData);
-							range && setSelectedDateRange(range);
-						}}
-						isDateRangeTextFieldVisible={true}
-						isOnlyDueDateVisible={false}
-						allCycleDetails={allCycleDetails}
-						isCurrentCycle={isCurrentCycle}
-						isCycleVisible={true}
-						isEndOfMonthVisible={false}
-						numberOfCalendars={Enums.TWO}
-						selectionType={'range'}
-						selectedDateRange={selectedDateRange}
-						setSelectedDateRange={setSelectedDateRange}
-						placeholderText={t('selectedDateRange')}
-						editModee={false}
-					/>
+	console.log('defaultOkrFormDetails ===> ', defaultOkrFormDetails);
 
-					{selectedCycleDetails ? (
-						<Box className={`cycle-days`}>
-							<Typography variant='h6'>{`Cycle ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
+	return (
+		<>
+			<Box className='create-default-okr'>
+				<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-head'>
+						<Box className='back-to-main' onClick={handleBackButtonOnClick}>
+							<Typography variant='body2'>
+								<Link id='back-btn'>
+									<BackArrow /> {t('back')}
+								</Link>
+							</Typography>
 						</Box>
-					) : (
-						<></>
-					)}
-				</Box>
-				<AssignChip {...props} handleDrawerOpen={handleDrawerOpen} />
-			</Box>
-			<CreateDefaultOkrDetails {...props} />
-			<MainDrawer
-				open={openDefaultObjDrawer}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('defaultObjective')}
-				//loader={loader}
-				children={
-					<Box className='drawer-inner-content'>
-						<AssignDefaultObjDrawer
-							{...props}
-							selectedAssignTab={selectedAssignTab}
-							handleTabChange={handleTabChange}
-						/>
+						<Typography variant='h2'>{t('Default OKR')}</Typography>
 					</Box>
-				}
-				saveButtonText={t('saveBtn')}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-			/>
-		</Box>
+				</Box>
+				<Box className='full-rectangular-card default-okr-card'>
+					<Box className={`helperText-bottom drawer-date-field`}>
+						<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
+							<CalendarIcon />
+							{t('setATimeframe')}
+						</FormLabel>
+						<ReactDateRangePicker
+							type={'KRAttribute'}
+							selectedCycleDetails={selectedCycleDetails}
+							setSelectedCycleDetails={setSelectedCycleDetails}
+							startDateValue={selectedCycleDetails?.startDate ? selectedCycleDetails?.startDate : new Date()}
+							endDateValue={selectedCycleDetails?.endDate ? selectedCycleDetails?.endDate : new Date()}
+							minimumDate={selectedCycleDetails?.startDate ? new Date(selectedCycleDetails?.startDate) : new Date()}
+							maximumDate={selectedCycleDetails?.endDate ? new Date(selectedCycleDetails?.endDate) : new Date()}
+							handleDateSelection={(
+								range: any,
+								start: any,
+								end: any,
+								selectionType: any,
+								isCycleChanged: any,
+								selCycleData: any
+							) => {
+								// range && handleDateOverlapCheck(range, start, end);
+								// console.log(range, start, end, selectionType, isCycleChanged, selCycleData);
+								range && setSelectedDateRange(range);
+							}}
+							isDateRangeTextFieldVisible={true}
+							isOnlyDueDateVisible={false}
+							allCycleDetails={allCycleDetails}
+							isCurrentCycle={isCurrentCycle}
+							isCycleVisible={true}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.TWO}
+							selectionType={'range'}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
+							placeholderText={t('selectedDateRange')}
+							editModee={false}
+						/>
+						{selectedCycleDetails ? (
+							<Box className={`cycle-days`}>
+								<Typography variant='h6'>{`Cycle ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+					<AssignChip handleDrawerOpen={handleDrawerOpen} />
+				</Box>
+				<CreateDefaultOkrDetails {...props} />
+				{openDefaultObjDrawer ? (
+					<MainDrawer
+						open={openDefaultObjDrawer}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={t('defaultObjective')}
+						//loader={loader}
+						children={
+							<Box className='drawer-inner-content'>
+								<AssignDefaultObjDrawer
+									selectedAssignTab={selectedAssignTab}
+									handleTabChange={handleTabChange}
+									selectedRoleTab={selectedRoleTab}
+									setSelectedRoleTab={setSelectedRoleTab}
+									defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+									defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+									setDefaultOkrFormEdited={setDefaultOkrFormEdited}
+									selectedDesignationOptions={selectedDesignationOptions}
+									setSelectedDesignationOptions={setSelectedDesignationOptions}
+									selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
+									setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+								/>
+							</Box>
+						}
+						saveButtonText={t('saveBtn')}
+						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					/>
+				) : (
+					<></>
+				)}
+			</Box>
+		</>
 	);
 };
