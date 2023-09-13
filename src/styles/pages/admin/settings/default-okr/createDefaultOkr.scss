@@ -68,3 +68,101 @@
 		}
 	}
 }
+
+/**default obj role drawer css start here**/
+.drawer-field-space {
+	position: relative;
+	padding: 0 3.75em 15px;
+}
+.default-obj-role-drawer {
+	.users-select-fields {
+		padding: 0 3.75em 20px;
+	}
+	.okr-tab-white-button {
+		min-height: auto !important;
+	}
+	.default-role-list {
+		padding: 30px 0;
+		.user-no-record {
+			padding-top: 0px;
+			.MuiTypography-body1 {
+				margin-top: 5px;
+			}
+		}
+		.title-head {
+			margin-bottom: 10px;
+			@include flex;
+			@include justify-content(space-between);
+			.user-search {
+				.MuiInputBase-root {
+					border-color: rgba($color-input-field, 0.5);
+					background: $color-white;
+					.MuiInputBase-input {
+						padding: 6px 0;
+					}
+					&.Mui-focused {
+						border-color: $color-primary1;
+					}
+				}
+			}
+		}
+		.users-listing {
+			margin: 0 -10px;
+			width: calc(100% + 10px);
+			.okr-list-panel-head {
+				padding: 0px 10px 5px;
+				ul {
+					li {
+						&:last-child {
+							&::before {
+								display: none;
+							}
+						}
+					}
+				}
+			}
+			.user-col1 {
+				width: 45%;
+				min-width: 45%;
+				.MuiFormControlLabel-root {
+					margin-right: 5px !important;
+				}
+			}
+			.user-col2 {
+				width: 45%;
+				min-width: 45%;
+			}
+			.user-col3 {
+				width: 10%;
+				min-width: 10%;
+			}
+			.users-list-row {
+				padding: 10px;
+				ul {
+					li {
+						&:last-child {
+							@include justify-content(flex-end);
+						}
+						.user-info {
+							@include align-items(initial);
+							.user-info-details {
+								@include flex;
+								@include align-items(center);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.default-okr-bulk {
+	position: fixed;
+	bottom: 0px;
+	right: 0px;
+	width: 862px;
+	z-index: 9999;
+	.bulk-user-edit-bar {
+		position: absolute;
+	}
+}

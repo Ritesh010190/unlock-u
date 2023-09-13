@@ -62,12 +62,12 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 				</Tabs>
 			</Box>
 
-			<Box className='drawer-tabs-panel'>
+			<Box className='drawer-tabs-panel default-obj-role-drawer'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-input-field'>
+					<Box className='drawer-field-space'>
 						<DefaultObjTab {...props} selectedRoleTab={selectedRoleTab} handleRoleTabChange={handleRoleTabChange} />
 					</Box>
-					<Box className='drawer-blue-bg-full'>
+					<Box className=''>
 						<DefaultObjTabPanel value={selectedRoleTab} index={0}>
 							<DesignationRole
 								defaultOkrDesignationDetails={defaultOkrDesignationDetails}

@@ -2,6 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography, FormControl } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../../../CommonComponent/MultiSelect';
+import { ListRole } from './ListRole';
 
 export const JobLevelRole: React.FC<any> = (props: any) => {
 	const {
@@ -71,6 +72,9 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 				handleClick={handleAddUserNextClick}
 			/>
 		</Box> */}
+			</Box>
+			<Box className='drawer-blue-bg-full'>
+				<ListRole {...props} titleHead={t('JobLevels')} listHeadCol2={t('numberUser')} />
 			</Box>
 		</>
 	);
