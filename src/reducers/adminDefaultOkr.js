@@ -8,12 +8,14 @@ import {
 	SET_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	OPEN_ADMIN_COPY_OKR,
 } from '../action/actionTypes';
 
 const INITIAL_STATE = {
 	cycleDetailsForDefaultOkr: null,
 	designationDetailsForDefaultOkr: null,
 	performanceRoleDetailsForDefaultOkr: null,
+	openCopyOkr: false
 };
 
 export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {
@@ -36,6 +38,8 @@ export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {
 			return { ...state, performanceRoleDetailsForDefaultOkr: null };
 		case PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR:
 			return { ...state, performanceRoleDetailsForDefaultOkr: null };
+		case OPEN_ADMIN_COPY_OKR:
+			return { ...state, openCopyOkr: action.payload };
 		default:
 			return { ...state };
 	}
