@@ -15,8 +15,9 @@ import {
 } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { openAdminCopyOkr } from '../../../action/adminDefaultOkr';
 
 export const SubHeader: React.FC<any> = (props) => {
 	const {
@@ -41,6 +42,7 @@ export const SubHeader: React.FC<any> = (props) => {
 	const { selectionValue } = useSelector((state: any) => state?.adminSettingReducer);
 	const { currentSettingTab, defaultOkrTagName } = useSelector((state: any) => state.commonReducer);
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 
 	useEffect(() => {
 		// if (tabSelected) {
@@ -101,8 +103,8 @@ export const SubHeader: React.FC<any> = (props) => {
 					{props.tabSelected !== 3 && (
 						<>
 							{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
-							checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
-							checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+								checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
+								checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 								<>
 									<Button
 										className={open ? 'add-btn active' : 'add-btn'}
@@ -287,7 +289,9 @@ export const SubHeader: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('importOkrs')} />
 										</ListItem>
-										<ListItem id='copy-okrs-tab'>
+										<ListItem id='copy-okrs-tab' onClick={() => {
+											dispatch(openAdminCopyOkr(true));
+										}}>
 											<ListItemAvatar>
 												<CopyOkrsIcon />
 											</ListItemAvatar>
