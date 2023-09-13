@@ -83,7 +83,7 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 				</Box> */}
 			</Box>
 			<Box className='drawer-blue-bg-full'>
-				<ListRole {...props} titleHead={t('Designations')} listHeadCol2={t('numberUser')} />
+				<ListRole titleHead={t('Designations')} listHeadCol2={t('numberUser')} selectedItemList={[]} />
 			</Box>
 		</>
 	);

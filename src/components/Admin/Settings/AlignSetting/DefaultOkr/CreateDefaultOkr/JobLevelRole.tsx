@@ -83,7 +83,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 		</Box> */}
 			</Box>
 			<Box className='drawer-blue-bg-full'>
-				<ListRole {...props} titleHead={t('JobLevels')} listHeadCol2={t('numberUser')} />
+				<ListRole titleHead={t('JobLevels')} listHeadCol2={t('numberUser')} selectedItemList={[]} />
 			</Box>
 		</>
 	);
