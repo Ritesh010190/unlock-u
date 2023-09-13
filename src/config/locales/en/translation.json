@@ -1631,5 +1631,6 @@
 	"visibilitySettings":"Visibility Settings",
 	"checkinNoDirectReports":"You have No Direct Reports",
 	"checkinNoDirectReportsDes":"Based on Organization and individual user settings, you can still search and view other's check-in",
-	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes"
+	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes",
+	"backContributor":"Add/edit contributor"
 }
