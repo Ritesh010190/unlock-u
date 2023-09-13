@@ -1,9 +1,36 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
 
 export const DefaultOkr: React.FC<any> = (props: any) => {
+	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
+	useEffect(() => {
+		getPerformanceReviewList({
+			cycleId: 831,
+			searchText: "",
+			status: [
+			],
+			defaultOkrAssignTypeFilter: [
+				{
+					assignType: 0,
+					assignId: [
+					]
+				}
+			]
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	const getPerformanceReviewList = async (requestPayload: any) => {
+
+		const response: any = await dispatch(getAdminDefaultOkrList(requestPayload));
+
+	};
 
 	return (
 		<>
