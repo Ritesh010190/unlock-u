@@ -7,6 +7,7 @@ import { NoSearchRecord } from '../../../../CommonComponent/NoSearchRecord';
 import { getUserListUsingSearchForDefaultOkr } from '../../../../../../action/adminDefaultOkr';
 import { Enums } from '../../../../../../config/enums';
 import { getUserDetails } from '../../../../../../config/utils';
+import { ListRole } from './ListRole';
 
 export const UsersRole: React.FC<any> = (props: any) => {
 	const { setDefaultOkrFormEdited, selectedUsersOptions, setSelectedUsersOptions } = props;
@@ -78,6 +79,9 @@ export const UsersRole: React.FC<any> = (props: any) => {
 				hideLoggedIn={true}
 				loggedInUserIds={[userDetail.employeeId]}
 			/>
+			<Box className='drawer-blue-bg-full'>
+				<ListRole {...props} />
+			</Box>
 		</>
 	);
 };

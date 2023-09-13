@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
 import { JobLevelIcon, NameIcon } from '../../../../../../config/svg/formElementIcons';
 import { DesignationIcon } from '../../../../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
@@ -38,15 +38,20 @@ export const DefaultObjTab: React.FC<any> = (props) => {
 	const { handleRoleTabChange = {}, selectedRoleTab = 0 } = props;
 	const { t } = useTranslation();
 	return (
-		<Tabs
-			className='okr-tab-button okr-tab-white-button'
-			value={selectedRoleTab}
-			onChange={handleRoleTabChange}
-			aria-label='Default OKR Tabs'
-		>
-			<Tab icon={<DesignationIcon />} label={t('designationText')} value={0} {...a11yProps(0)} />
-			<Tab icon={<JobLevelIcon />} label={t('JobLevels')} value={1} {...a11yProps(1)} />
-			<Tab icon={<NameIcon />} label={t('RoleListUsers')} value={2} {...a11yProps(2)} />
-		</Tabs>
+		<>
+			<Tabs
+				className='okr-tab-button okr-tab-white-button'
+				value={selectedRoleTab}
+				onChange={handleRoleTabChange}
+				aria-label='Default OKR Tabs'
+			>
+				<Tab icon={<DesignationIcon />} label={t('designationText')} value={0} {...a11yProps(0)} />
+				<Tab icon={<JobLevelIcon />} label={t('JobLevels')} value={1} {...a11yProps(1)} />
+				<Tab icon={<NameIcon />} label={t('RoleListUsers')} value={2} {...a11yProps(2)} />
+			</Tabs>
+			<Box className='so-setting-switch'>
+				<FormControlLabel control={<Switch name='isAllEmployees' checked={false} />} label={t('assignAllEmployees')} />
+			</Box>
+		</>
 	);
 };

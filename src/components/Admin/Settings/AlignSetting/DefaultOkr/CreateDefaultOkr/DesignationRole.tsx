@@ -3,6 +3,7 @@ import { Box, Typography, FormControl } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../../../CommonComponent/MultiSelect';
 import { OKRButton } from '../../../../../Common/OKRButton';
+import { ListRole } from './ListRole';
 
 export const DesignationRole: React.FC<any> = (props: any) => {
 	const {
@@ -72,6 +73,9 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 						handleClick={handleAddUserNextClick}
 					/>
 				</Box> */}
+			</Box>
+			<Box className='drawer-blue-bg-full'>
+				<ListRole {...props} titleHead={t('Designations')} listHeadCol2={t('numberUser')} />
 			</Box>
 		</>
 	);
