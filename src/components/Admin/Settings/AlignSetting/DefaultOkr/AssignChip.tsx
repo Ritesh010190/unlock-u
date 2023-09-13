@@ -14,9 +14,10 @@ import {
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, TeamUserIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
+import { Enums } from '../../../../../config/enums';
 
 export const AssignChip: React.FC<any> = (props: any) => {
-	const { handleDrawerOpen } = props;
+	const { handleDrawerOpen, defaultOkrFormDetails } = props;
 	const { t } = useTranslation();
 	const [anchorTeamEl, setAnchorTeamEl] = useState<HTMLElement | null>(null);
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
@@ -32,6 +33,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 		setAnchorTeamEl(null);
 		//setCurrentUser(0);
 	};
+	console.log('AssignChip ===> ', defaultOkrFormDetails?.assignIds);
 	return (
 		<Box className='default-assign'>
 			<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
@@ -39,117 +41,114 @@ export const AssignChip: React.FC<any> = (props: any) => {
 				{t('assignRole')}
 			</FormLabel>
 			<Box className='default-assign-role'>
-				{/* no assign role start*/}
-				<Box className='no-assign-role'>
-					<Box className='chip-placeholder'></Box>
-					<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
-				</Box>
-				{/* no assign role end*/}
-
-				{/* assign role chip start*/}
-				<Box className='list-assign-role'>
-					{/*chip start*/}
-					<Box
-						className='list-item'
-						aria-owns={openPopper ? 'mouse-over-popover' : undefined}
-						aria-haspopup='true'
-						onMouseOver={(e: any) => handleTeamOpen(e, '3')}
-						onMouseLeave={handleTeamClose}
-					>
-						<Chip
-							avatar={<Avatar className='avatar-default'>SG</Avatar>}
-							label={
-								<>
-									<span>{'Darrell Steward'}</span>
-								</>
-							}
-							className='default-chip-avatar'
-						/>
-						<Popper
-							//key={user?.employeeCode}
-							open={openPopper}
-							anchorEl={anchorTeamEl}
-							transition
-							className={`popper-wrap default-okr-popper`}
-							placement='bottom-start'
-							//container={anchorTeamEl}
+				{defaultOkrFormDetails?.assignType === Enums.ZERO ? (
+					<Box className='no-assign-role'>
+						<Box className='chip-placeholder'></Box>
+						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
+					</Box>
+				) : (
+					<Box className='list-assign-role'>
+						<Box
+							className='list-item'
+							aria-owns={openPopper ? 'mouse-over-popover' : undefined}
+							aria-haspopup='true'
+							onMouseOver={(e: any) => handleTeamOpen(e, '3')}
+							onMouseLeave={handleTeamClose}
 						>
-							<ClickAwayListener onClickAway={handleClose}>
-								<List className='team-chip-hover popper-inner' component='div' disablePadding>
-									<ListItem component='div'>
-										<Box className='user-info '>
-											<Box className='user-img'>
-												<Avatar className='avatar-default' key={`user-icon-`}>
-													SG
-												</Avatar>
+							<Chip
+								avatar={<Avatar className='avatar-default'>SG</Avatar>}
+								label={
+									<>
+										<span>{'Darrell Steward'}</span>
+									</>
+								}
+								className='default-chip-avatar'
+							/>
+							<Popper
+								//key={user?.employeeCode}
+								open={openPopper}
+								anchorEl={anchorTeamEl}
+								transition
+								className={`popper-wrap default-okr-popper`}
+								placement='bottom-start'
+								//container={anchorTeamEl}
+							>
+								<ClickAwayListener onClickAway={handleClose}>
+									<List className='team-chip-hover popper-inner' component='div' disablePadding>
+										<ListItem component='div'>
+											<Box className='user-info '>
+												<Box className='user-img'>
+													<Avatar className='avatar-default' key={`user-icon-`}>
+														SG
+													</Avatar>
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h4'>{'User Name'}</Typography>
+												</Box>
 											</Box>
-											<Box className='user-info-details'>
-												<Typography variant='h4'>{'User Name'}</Typography>
+										</ListItem>
+										<ListItem component='div'>
+											<Box className='user-info '>
+												<Box className='user-img'>
+													<Avatar className='avatar-default' key={`user-icon-`}>
+														SG
+													</Avatar>
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h4'>{'User Name'}</Typography>
+												</Box>
 											</Box>
-										</Box>
-									</ListItem>
-									<ListItem component='div'>
-										<Box className='user-info '>
-											<Box className='user-img'>
-												<Avatar className='avatar-default' key={`user-icon-`}>
-													SG
-												</Avatar>
+										</ListItem>
+										<ListItem component='div'>
+											<Box className='user-info '>
+												<Box className='user-img'>
+													<Avatar className='avatar-default' key={`user-icon-`}>
+														SG
+													</Avatar>
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h4'>{'User Name'}</Typography>
+												</Box>
 											</Box>
-											<Box className='user-info-details'>
-												<Typography variant='h4'>{'User Name'}</Typography>
-											</Box>
-										</Box>
-									</ListItem>
-									<ListItem component='div'>
-										<Box className='user-info '>
-											<Box className='user-img'>
-												<Avatar className='avatar-default' key={`user-icon-`}>
-													SG
-												</Avatar>
-											</Box>
-											<Box className='user-info-details'>
-												<Typography variant='h4'>{'User Name'}</Typography>
-											</Box>
-										</Box>
-									</ListItem>
-								</List>
-							</ClickAwayListener>
-						</Popper>
+										</ListItem>
+									</List>
+								</ClickAwayListener>
+							</Popper>
+						</Box>
+						{/*chip end*/}
+						{/*chip start*/}
+						<Box
+							className='list-item'
+							aria-owns={openPopper ? 'mouse-over-popover' : undefined}
+							aria-haspopup='true'
+							onMouseOver={(e: any) => handleTeamOpen(e, '3')}
+							onMouseLeave={handleTeamClose}
+						>
+							<Chip
+								avatar={<Avatar className='avatar-default'>SG</Avatar>}
+								label={
+									<>
+										<span>{'Darrell Steward'}</span>
+									</>
+								}
+								className='default-chip-avatar'
+							/>
+						</Box>
+						{/*chip end*/}
+						{/*count start*/}
+						<Box
+							className='list-item'
+							aria-owns={openPopper ? 'mouse-over-popover' : undefined}
+							aria-haspopup='true'
+							onMouseOver={(e: any) => handleTeamOpen(e, '3')}
+							onMouseLeave={handleTeamClose}
+						>
+							<OKRButton className='btn-count' text={'+5'} />
+						</Box>
+						{/*count end*/}
+						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
 					</Box>
-					{/*chip end*/}
-					{/*chip start*/}
-					<Box
-						className='list-item'
-						aria-owns={openPopper ? 'mouse-over-popover' : undefined}
-						aria-haspopup='true'
-						onMouseOver={(e: any) => handleTeamOpen(e, '3')}
-						onMouseLeave={handleTeamClose}
-					>
-						<Chip
-							avatar={<Avatar className='avatar-default'>SG</Avatar>}
-							label={
-								<>
-									<span>{'Darrell Steward'}</span>
-								</>
-							}
-							className='default-chip-avatar'
-						/>
-					</Box>
-					{/*chip end*/}
-					{/*count start*/}
-					<Box
-						className='list-item'
-						aria-owns={openPopper ? 'mouse-over-popover' : undefined}
-						aria-haspopup='true'
-						onMouseOver={(e: any) => handleTeamOpen(e, '3')}
-						onMouseLeave={handleTeamClose}
-					>
-						<OKRButton className='btn-count' text={'+5'} />
-					</Box>
-					{/*count end*/}
-					<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
-				</Box>
-				{/* assign role chip end*/}
+				)}
 			</Box>
 		</Box>
 	);

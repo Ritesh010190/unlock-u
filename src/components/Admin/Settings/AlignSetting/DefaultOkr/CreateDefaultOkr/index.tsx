@@ -150,7 +150,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Box>
-					<AssignChip handleDrawerOpen={handleDrawerOpen} />
+					<AssignChip handleDrawerOpen={handleDrawerOpen} defaultOkrFormDetails={defaultOkrFormDetails} />
 				</Box>
 				{openDefaultObjDrawer ? (
 					<MainDrawer
