@@ -13,6 +13,7 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { MainDrawer } from '../../../../CommonComponent/MainDrawer';
 import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
+import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const { setDefaultOkrOpen, setTabSelected } = props;
@@ -125,6 +126,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				</Box>
 				<AssignChip {...props} handleDrawerOpen={handleDrawerOpen} />
 			</Box>
+			<CreateDefaultOkrDetails {...props} />
 			<MainDrawer
 				open={openDefaultObjDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}

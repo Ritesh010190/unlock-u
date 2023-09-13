@@ -1,0 +1,126 @@
+@import '../../../../sass-utils/variables';
+
+//create new Default OKR form css
+.create-default-okr-card {
+	.create-default-okr-card-inner {
+		margin-bottom: 20px;
+		position: relative;
+		@include box-shadow(0px 10px 15px rgba($color-primary2, 0.3));
+		@include border-radius(6px);
+		background: $color-white;
+		border: 1.4px solid $color-border-tile;
+		.create-default-obj {
+			min-height: 80px;
+			padding: 10px 10px 10px 20px;
+			position: relative;
+		}
+		.create-default-kr {
+			padding: 0 10px 10px 20px;
+			@include transition-default;
+			@include animation(slide-down 1s);
+			position: relative;
+			.create-default-kr-inner {
+				min-height: 88px;
+				padding-top: 13px;
+				padding-bottom: 13px;
+				padding-left: 32px;
+				background: $color-bg-form;
+				@include border-radius(6px);
+			}
+		}
+		.add-objective,
+		.add-kr {
+			width: 100%;
+			padding-right: 20px;
+			.MuiInputBase-root {
+				margin-left: -10px;
+				padding: 5px 10px;
+				border: 1.4px solid transparent;
+				textarea {
+					padding: 0;
+					font-size: $font-size-base;
+					line-height: $line-height2;
+					font-weight: $font-weight-bold !important;
+				}
+				&:hover {
+					border: 1.4px solid rgba($color-input-field, 0.5);
+				}
+				&.Mui-focused {
+					border: 1.4px solid $color-primary1;
+					@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
+				}
+			}
+		}
+		.add-kr {
+			.MuiInputBase-root {
+				textarea {
+					font-weight: $font-weight-regular !important;
+				}
+			}
+		}
+		.default-okr-field-actions {
+			margin-top: 12px;
+			.MuiButton-text {
+				font-size: $font-size-h6;
+				color: $color-primary1;
+				font-weight: $font-weight-bold;
+				line-height: 15px;
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+				}
+			}
+			.MuiButton-text.settings-btn-disable {
+				color: $color-input-field;
+				cursor: default;
+				svg {
+					path {
+						fill: $color-input-field;
+					}
+				}
+			}
+			.MuiButton-text.settings-btn-error {
+				color: $color-text-info;
+				.icon {
+					@include animation(rotation 2s linear infinite);
+					//animation-iteration-count: infinite;
+					margin-right: 5px;
+					svg {
+						margin-right: 0px;
+						path {
+							fill: $color-text-info;
+						}
+					}
+				}
+			}
+			.set-timeline-area {
+				margin-left: 0;
+				margin-right: 15px;
+				.timeline-field {
+					.calendar-btn {
+						button {
+							margin-right: 0;
+							line-height: 1;
+						}
+					}
+				}
+			}
+		}
+	}
+	.create-deafult-okr-actions {
+		margin-bottom: 20px;
+		visibility: visible;
+		opacity: 1;
+		@include flex;
+		@include justify-content(flex-end);
+		@include align-items(center);
+		.btn-primary {
+			padding: 6px 23px;
+			margin-left: 0;
+		}
+		.btn-link {
+			margin-right: 30px;
+		}
+	}
+}
