@@ -80,7 +80,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 				loggedInUserIds={[userDetail.employeeId]}
 			/>
 			<Box className='drawer-blue-bg-full'>
-				<ListRole {...props} />
+				<ListRole selectedItemList={[]} />
 			</Box>
 		</>
 	);
