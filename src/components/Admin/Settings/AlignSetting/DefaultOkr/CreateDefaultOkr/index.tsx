@@ -39,6 +39,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [selectedDesignationOptions, setSelectedDesignationOptions] = useState<any>([]);
 	const [selectedPerformanceRoleOptions, setSelectedPerformanceRoleOptions] = useState<any>([]);
+	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
 	const [defaultOkrFormEdited, setDefaultOkrFormEdited] = useState<any>(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 
@@ -223,6 +224,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									setSelectedDesignationOptions={setSelectedDesignationOptions}
 									selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
 									setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+									selectedUsersOptions={selectedUsersOptions}
+									setSelectedUsersOptions={setSelectedUsersOptions}
 								/>
 							</Box>
 						}

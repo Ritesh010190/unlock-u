@@ -1,3 +1,4 @@
+import { globalSearchAPIWithTeamAPI } from '../services/GlobalSearchService';
 import {
 	getDefaultOkrCycleDetailsAPI,
 	getDefaultOkrDesignationDetailsAPI,
@@ -103,5 +104,11 @@ export const getDefaultOkrPerformanceRole = (data) => {
 			.catch((error) => {
 				dispatch(failPerformanceRoleForDefaultOkr(null));
 			});
+	};
+};
+
+export const getUserListUsingSearchForDefaultOkr = (data, page, pageSize, type) => {
+	return () => {
+		return globalSearchAPIWithTeamAPI(data, page, pageSize, type);
 	};
 };
