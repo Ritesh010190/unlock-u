@@ -209,7 +209,7 @@
 								white-space: nowrap;
 								display: block;
 								overflow: hidden;
-								text-transform: uppercase;
+								//text-transform: uppercase;
 								line-height: 24px;
 							}
 							ul {
@@ -217,16 +217,32 @@
 							}
 						}
 					}
+					.selected-chip {
+						padding-left: 9px;
+						.primary-text {
+							font-size: $font-size-h6;
+							font-weight: $font-weight-bold;
+							color: $color-tags;
+							max-width: 88px;
+							text-overflow: ellipsis;
+							white-space: nowrap;
+							display: block;
+							overflow: hidden;
+							//text-transform: uppercase;
+							line-height: 24px;
+						}
+					}
 				}
 			}
 			.react-select__multi-value__remove {
-				margin-left: 0.3125em;
+				//margin-left: 0.3125em;
 				width: 24px;
 				height: 24px;
 				text-align: center;
 				@include justify-content(center);
 				cursor: pointer;
 				//padding-right: 0.3125em;
+				padding: 0px;
 				&:hover {
 					background: none;
 					color: $color-text-info;
@@ -282,7 +298,7 @@
 							}
 							.search-user-info {
 								.MuiTypography-h4 {
-									text-transform: uppercase;
+									//text-transform: uppercase;
 									max-width: 200px;
 								}
 							}
