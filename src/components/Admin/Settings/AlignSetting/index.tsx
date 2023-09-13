@@ -46,6 +46,31 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
+	const defaultGoalKeyAssignMappingsObject = {
+		defaultGoalKeyAssignMappingId: Enums.ZERO,
+		assignId: Enums.ZERO,
+		defaultGoalKeyId: Enums.ZERO,
+		defaultGoalObjectiveAssignMappingId: Enums.ZERO,
+		weight: Enums.ZERO,
+		startValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+	};
+	const defaultGoalKeyObject = {
+		defaultGoalKeyId: Enums.ZERO,
+		name: '',
+		startDate: null,
+		endDate: null,
+		metricType: Enums.ZERO,
+		currencyId: Enums.ZERO,
+		isAddContributorAllow: true,
+		weight: Enums.ZERO,
+		startValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+		isWeightSame: true,
+		isTargetSame: true,
+		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
+		defaultGoalKeyAssignMappings: [defaultGoalKeyAssignMappingsObject],
+	};
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,
 		teamCycleDetailId: Enums.ZERO,
@@ -61,34 +86,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				assignId: Enums.ZERO,
 			},
 		],
-		defaultGoalKeys: [
-			{
-				defaultGoalKeyId: Enums.ZERO,
-				name: '',
-				startDate: null,
-				endDate: null,
-				metricType: Enums.ZERO,
-				currencyId: Enums.ZERO,
-				isAddContributorAllow: true,
-				weight: Enums.ZERO,
-				startValue: Enums.ZERO,
-				targetValue: Enums.ZERO,
-				isWeightSame: true,
-				isTargetSame: true,
-				status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
-				defaultGoalKeyAssignMappings: [
-					{
-						defaultGoalKeyAssignMappingId: Enums.ZERO,
-						assignId: Enums.ZERO,
-						defaultGoalKeyId: Enums.ZERO,
-						defaultGoalObjectiveAssignMappingId: Enums.ZERO,
-						weight: Enums.ZERO,
-						startValue: Enums.ZERO,
-						targetValue: Enums.ZERO,
-					},
-				],
-			},
-		],
+		defaultGoalKeys: [defaultGoalKeyObject],
 	};
 
 	const [showLoader, setShowLoader] = useState(false);
@@ -355,6 +353,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					setTabSelected={setTabSelected}
 					allCycleDetails={allCycleDetails}
 					cycleId={cycleId}
+					defaultGoalKeyObject={defaultGoalKeyObject}
 					defaultOkrFormDetails={defaultOkrFormDetails}
 					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
 					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
