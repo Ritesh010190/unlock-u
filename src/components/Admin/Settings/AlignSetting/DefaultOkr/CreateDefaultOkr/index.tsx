@@ -13,6 +13,7 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { MainDrawer } from '../../../../CommonComponent/MainDrawer';
 import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
+import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const {
@@ -152,6 +153,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					</Box>
 					<AssignChip handleDrawerOpen={handleDrawerOpen} defaultOkrFormDetails={defaultOkrFormDetails} />
 				</Box>
+				<CreateDefaultOkrDetails {...props} />
 				{openDefaultObjDrawer ? (
 					<MainDrawer
 						open={openDefaultObjDrawer}
