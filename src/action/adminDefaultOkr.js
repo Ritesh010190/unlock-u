@@ -35,7 +35,8 @@ export const getDefaultOkrCycleDetails = (data) => {
 		return getDefaultOkrCycleDetailsAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
-					dispatch(setCycleDetailsForDefaultOkr(response.data));
+					const { entity } = response?.data || {};
+					dispatch(setCycleDetailsForDefaultOkr(entity || null));
 				} else {
 					dispatch(failCycleDetailsForDefaultOkr(null));
 				}

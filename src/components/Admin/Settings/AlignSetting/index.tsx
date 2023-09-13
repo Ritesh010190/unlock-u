@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
-import moment from 'moment';
 import { AlignSettingIcon } from '../../../../config/svg/CommonSvg';
 import LinearLoader from '../../../Common/Loader';
 import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
@@ -25,7 +24,6 @@ import {
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 
-
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
 		getCyclesData,
@@ -41,10 +39,14 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const { cycleDetailsForDefaultOkr, designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr, openCopyOkr } =
-		useSelector((state: any) => state.adminDefaultOkrReducer);
+	const {
+		cycleDetailsForDefaultOkr,
+		designationDetailsForDefaultOkr,
+		performanceRoleDetailsForDefaultOkr,
+		openCopyOkr,
+	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const moment = extendMoment(Moment);
-	const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
@@ -129,8 +131,12 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
 
 	useEffect(() => {
-		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
-			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
+		if (
+			cycleDetailsForDefaultOkr &&
+			cycleDetailsForDefaultOkr.cycleDetails &&
+			cycleDetailsForDefaultOkr.cycleDetails.length
+		) {
+			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultOkr.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
 				setSelectedCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
@@ -141,7 +147,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [cycleDetailsForDefaultOkr]);
 
 	useEffect(() => {
 		setShowLoader(true);
@@ -149,36 +155,19 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		if (!cycleMasterData.length) {
 			getCyclesData();
 		}
-		// dispatch(getDefaultOkrCycleDetails());
+		dispatch(getDefaultOkrCycleDetails());
 		dispatch(getDefaultOkrDesignation());
 		dispatch(getDefaultOkrPerformanceRole());
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-	useEffect(() => {
-		if (cycleDetailsForDefaultOkr) {
-			// setShowLoader(false);
-			console.log('cycleDetailsForDefaultOkr ===> ', cycleDetailsForDefaultOkr);
-		} else {
-			// setShowLoader(false);
-		}
-	}, [cycleDetailsForDefaultOkr]);
+
 	useEffect(() => {
 		if (designationDetailsForDefaultOkr && performanceRoleDetailsForDefaultOkr) {
-			// console.log(designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr);
 			setDefaultOkrDesignationDetails(designationDetailsForDefaultOkr);
 			setDefaultOkrPerformanceDetails(performanceRoleDetailsForDefaultOkr);
 			setShowLoader(false);
 		}
 	}, [designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr]);
-
-	// useEffect(() => {
-	// 	if (!cycleMasterData.length) {
-	// 		// setShowLoader(false);
-	// 		getCyclesData();
-	// 	} else {
-	// 		// setShowLoader(false);
-	// 	}
-	// }, []);
 
 	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
@@ -189,6 +178,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				dispatch(setDefaultOkrName(parentOrganisation?.defaultOkrTagName || ''));
 			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [parentOrganisation]);
 
 	useEffect(() => {
@@ -353,7 +343,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					{...props}
 					setDefaultOkrOpen={setDefaultOkrOpen}
 					setTabSelected={setTabSelected}
-					allCycleDetails={allCycleDetails}
+					allCycleDetails={cycleDetailsForDefaultOkr}
 					cycleId={cycleId}
 					defaultGoalKeyObject={defaultGoalKeyObject}
 					defaultOkrFormDetails={defaultOkrFormDetails}
@@ -385,7 +375,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 												<Box>
 													{parentOrganisation?.defaultOkrTagName || ''}
 													<CycleDropdown
-														allCycleDetails={allCycleDetails}
+														allCycleDetails={cycleDetailsForDefaultOkr}
 														currentCycleId={currentCycleId}
 														currentSelectedCycleYear={currentSelectedCycleYear}
 														cycleDuration={cycleDuration}
@@ -395,8 +385,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 														isCurrentCycle={isCurrentCycle}
 														isCycleDisable={false}
 														editModee={false}
-														setEditModee={() => { }}
-														resToUseInCalendar={() => { }}
+														setEditModee={() => {}}
+														resToUseInCalendar={() => {}}
 													/>
 												</Box>
 											}
@@ -444,7 +434,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				</>
 			)}
 
-			{openCopyOkr && <CopyOkrMainDrawer open ={openCopyOkr}/>}
+			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
 		</>
 	);
 };
