@@ -170,10 +170,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setCheckInData([]);
 				setTimeout(() => {
 					if (krListDataStatus === 'success') {
-						setModalOpen(true);
+						if (!modalOpen) {
+							setModalOpen(true);
+						}
 					}
-				}, 10);
-				showLoader(false);
+					showLoader(false);
+				}, 1500);
+				// showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
 				setViewToShow('missed');
 				showLoader(false);
@@ -733,6 +736,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 	// ********************************************************************
 	// ********************************************************************
+
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
