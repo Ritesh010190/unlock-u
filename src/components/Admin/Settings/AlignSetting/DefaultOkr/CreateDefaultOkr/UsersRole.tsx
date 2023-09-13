@@ -8,6 +8,8 @@ import { getUserListUsingSearchForDefaultOkr } from '../../../../../../action/ad
 import { Enums } from '../../../../../../config/enums';
 import { getUserDetails } from '../../../../../../config/utils';
 import { ListRole } from './ListRole';
+import { OKRButton } from '../../../../../Common/OKRButton';
+import { CancelIcon, TickIcon } from '../../../../../../config/svg/Action';
 
 export const UsersRole: React.FC<any> = (props: any) => {
 	const { setDefaultOkrFormEdited, selectedUsersOptions, setSelectedUsersOptions } = props;
@@ -45,43 +47,49 @@ export const UsersRole: React.FC<any> = (props: any) => {
 	console.log('emptyRecords ==>', emptyRecords, selectedUser);
 
 	return (
-		<>
-			<MultiSelect
-				key={'default_okr_assign_users_search'}
-				id='default_okr_assign_users_search'
-				selectedOptions={selectedUser}
-				optionsList={reportingToOptions}
-				onSelectOption={(value: any) => {
-					onSelectedUser(value);
-				}}
-				blurCalled={(value: any) => {
-					setReportingToOptions([]);
-				}}
-				blurInputOnSelect={true}
-				isMulti={true}
-				customFilter={() => {}}
-				setOptionsList={setReportingToOptions}
-				isLoadMore={true}
-				placeHolder={t('recognizePostPlaceholder')}
-				noOptionsMessage={<NoSearchRecord />}
-				showNoOptions={emptyRecords.reportingTo === true}
-				fetchAsyncData={true}
-				isSingleSelection={false}
-				closeMenuOnSelect={true}
-				labelTemplate={'avatarLabel'}
-				selectClassName={`select-search-dropdown select-search-icon ${
-					selectedUser.length === 0 && focussed ? 'error' : ''
-				}`}
-				selectClassNamePrefix={'react-select'}
-				onInputFocus={() => {}}
-				disabled={false}
-				performSearch={getTeamData}
-				hideLoggedIn={true}
-				loggedInUserIds={[userDetail.employeeId]}
-			/>
+		<Box className='user-role-tab'>
+			<Box className='select-role-fields'>
+				<MultiSelect
+					key={'default_okr_assign_users_search'}
+					id='default_okr_assign_users_search'
+					selectedOptions={selectedUser}
+					optionsList={reportingToOptions}
+					onSelectOption={(value: any) => {
+						onSelectedUser(value);
+					}}
+					blurCalled={(value: any) => {
+						setReportingToOptions([]);
+					}}
+					blurInputOnSelect={true}
+					isMulti={true}
+					customFilter={() => {}}
+					setOptionsList={setReportingToOptions}
+					isLoadMore={true}
+					placeHolder={t('userPlaceholder')}
+					noOptionsMessage={<NoSearchRecord />}
+					showNoOptions={emptyRecords.reportingTo === true}
+					fetchAsyncData={true}
+					isSingleSelection={false}
+					closeMenuOnSelect={true}
+					labelTemplate={'avatarLabel'}
+					selectClassName={`select-search-dropdown select-search-icon ${
+						selectedUser.length === 0 && focussed ? 'error' : ''
+					}`}
+					selectClassNamePrefix={'react-select'}
+					onInputFocus={() => {}}
+					disabled={false}
+					performSearch={getTeamData}
+					hideLoggedIn={true}
+					loggedInUserIds={[userDetail.employeeId]}
+				/>
+				<Box className='textfield-action-btn'>
+					<OKRButton className='cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
+					<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} />
+				</Box>
+			</Box>
 			<Box className='drawer-blue-bg-full'>
 				<ListRole selectedItemList={[]} />
 			</Box>
-		</>
+		</Box>
 	);
 };

@@ -3,6 +3,8 @@ import { Box, Typography, FormControl } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../../../CommonComponent/MultiSelect';
 import { ListRole } from './ListRole';
+import { OKRButton } from '../../../../../Common/OKRButton';
+import { CancelIcon, TickIcon } from '../../../../../../config/svg/Action';
 
 export const JobLevelRole: React.FC<any> = (props: any) => {
 	const {
@@ -43,7 +45,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box className='users-select-fields'>
+			<Box className='select-role-fields'>
 				<FormControl variant='outlined'>
 					<MultiSelect
 						key={'employeeSelect'}
@@ -53,12 +55,19 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 						optionsList={updateValue()}
 						onSelectOption={onSelectEmployee}
 						customFilter={customFilter}
-						placeHolder={t('selectFromList')}
+						placeHolder={t('jobLevelPlaceholder')}
 						noOptionsMessage={t('userNotFound')}
 						showNoOptions={true}
 						performSearch={() => {}}
+						labelTemplate={'numberUserLabel'}
 						id={'employee-select'}
+						selectClassName={`select-search-dropdown select-search-icon`}
+						selectClassNamePrefix={'react-select'}
 					/>
+					<Box className='textfield-action-btn'>
+						<OKRButton className='cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
+						<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} />
+					</Box>
 				</FormControl>
 				{/* <Box className='action-btn'>
 			<Typography variant='subtitle2' className='action-btn-count'>

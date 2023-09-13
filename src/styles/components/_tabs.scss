@@ -236,6 +236,9 @@
 			.MuiTypography-h6 {
 				color: $color-primary2;
 			}
+			&.Mui-selected {
+				@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
+			}
 		}
 	}
 }

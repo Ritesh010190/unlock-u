@@ -49,7 +49,7 @@ export const DefaultObjTab: React.FC<any> = (props) => {
 				<Tab icon={<JobLevelIcon />} label={t('JobLevels')} value={1} {...a11yProps(1)} />
 				<Tab icon={<NameIcon />} label={t('RoleListUsers')} value={2} {...a11yProps(2)} />
 			</Tabs>
-			<Box className='so-setting-switch'>
+			<Box className='so-setting-switch switch-button'>
 				<FormControlLabel control={<Switch name='isAllEmployees' checked={false} />} label={t('assignAllEmployees')} />
 			</Box>
 		</>
