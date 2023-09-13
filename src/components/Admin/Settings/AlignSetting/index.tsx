@@ -24,7 +24,6 @@ import {
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 
-
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
 		getCyclesData,
@@ -40,8 +39,12 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const { cycleDetailsForDefaultOkr, designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr, openCopyOkr } =
-		useSelector((state: any) => state.adminDefaultOkrReducer);
+	const {
+		cycleDetailsForDefaultOkr,
+		designationDetailsForDefaultOkr,
+		performanceRoleDetailsForDefaultOkr,
+		openCopyOkr,
+	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const moment = extendMoment(Moment);
 	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
@@ -382,8 +385,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 														isCurrentCycle={isCurrentCycle}
 														isCycleDisable={false}
 														editModee={false}
-														setEditModee={() => { }}
-														resToUseInCalendar={() => { }}
+														setEditModee={() => {}}
+														resToUseInCalendar={() => {}}
 													/>
 												</Box>
 											}
@@ -431,7 +434,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				</>
 			)}
 
-			{openCopyOkr && <CopyOkrMainDrawer open ={openCopyOkr}/>}
+			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
 		</>
 	);
 };
