@@ -625,7 +625,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															}
 														}}
 														tooltipClassName={`${
-															!checkMandatoryFieldforKR() && finalSubmitted ? 'tooltip-layout3 tooltip-error-new' : ''
+															!checkMandatoryFieldforKR() && finalSubmitted
+																? 'tooltip-layout3 tooltip-error-new'
+																: 'tooltip-layout3'
 														}`}
 														openTooltip={!checkMandatoryFieldforKR() && finalSubmitted ? true : false}
 													/>

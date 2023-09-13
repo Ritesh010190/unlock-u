@@ -618,6 +618,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const saveChanges = async (event: any, okr: any, saveType: number) => {
 		const data = okr;
+		setErrorOpen(false);
 		const updatedOkr =
 			data && data?.contributors && data?.myGoalsDetails
 				? {
@@ -700,6 +701,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (!checkMandatoryFieldforObjective(okr) && saveType !== 3) {
 				isInvalid = true;
 				setShowTooltip(true);
+				setErrorOpen(true);
 			} else if (
 				saveType !== 3 &&
 				(newKeyList.find(
@@ -712,6 +714,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			) {
 				setShowTooltip(true);
 				isInvalid = true;
+				setErrorOpen(true);
 			}
 
 			if (isError === true) {
@@ -737,6 +740,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
 				}
 				saveChanges(event, updatedDetails, saveType);
+				setErrorOpen(false);
 			} else if (saveType !== 3) {
 				setShowTooltip(true);
 			}
@@ -751,6 +755,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (saveType !== 3 && !checkMandatoryFieldforObjective(okr)) {
 				isInvalid = true;
 				setShowTooltip(true);
+				setErrorOpen(true);
 			} else if (
 				saveType !== 3 &&
 				okr.myGoalsDetails.find(
@@ -759,6 +764,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			) {
 				isInvalid = true;
 				setShowTooltip(true);
+				setErrorOpen(true);
 			}
 			if (!isInvalid) {
 				saveChanges(event, okr, saveType);
@@ -774,7 +780,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-		if (!errorOpen) {
+				if (!errorOpen) {
 			if (e) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -1058,7 +1064,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [showTooltip, setShowTooltip] = useState(false);
 	useEffect(() => {
 		if (showTooltip) {
-			console.log('adssadaddas');
 			setTimeout(() => {
 				setShowTooltip(false);
 			}, 3000);
