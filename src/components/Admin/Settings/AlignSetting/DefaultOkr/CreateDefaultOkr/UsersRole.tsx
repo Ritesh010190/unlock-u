@@ -12,7 +12,14 @@ import { OKRButton } from '../../../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../../../config/svg/Action';
 
 export const UsersRole: React.FC<any> = (props: any) => {
-	const { setDefaultOkrFormEdited, selectedUsersOptions, setSelectedUsersOptions } = props;
+	const {
+		setDefaultOkrFormEdited,
+		selectedUsersOptions,
+		setSelectedUsersOptions,
+		// handleUpdateAssignIds,
+		defaultOkrFormDetails,
+		allEmployeeChecked,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -32,6 +39,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 	const onSelectedUser = (user: any) => {
 		setSelectedUser(user);
 		setReportingToOptions([]);
+		setDefaultOkrFormEdited(true);
 		// setFocussed(true);
 		// setEmptyRecords({ ...emptyRecords, reportingTo: false });
 	};
@@ -44,7 +52,14 @@ export const UsersRole: React.FC<any> = (props: any) => {
 
 		return dispatch(getUserListUsingSearchForDefaultOkr(searchText, page, pageSize, type));
 	};
-	console.log('emptyRecords ==>', emptyRecords, selectedUser);
+	const handleUsersSave = () => {
+		setSelectedUsersOptions(selectedUser);
+		setSelectedUser([]);
+	};
+	const handleUsersCancel = () => {
+		setSelectedUser([]);
+	};
+	// console.log('emptyRecords ==>', emptyRecords, selectedUser);
 
 	return (
 		<Box className='user-role-tab'>
@@ -77,18 +92,30 @@ export const UsersRole: React.FC<any> = (props: any) => {
 					}`}
 					selectClassNamePrefix={'react-select'}
 					onInputFocus={() => {}}
-					disabled={false}
 					performSearch={getTeamData}
 					hideLoggedIn={true}
 					loggedInUserIds={[userDetail.employeeId]}
+					disableSearch={allEmployeeChecked}
+					disabled={allEmployeeChecked}
 				/>
-				<Box className='textfield-action-btn'>
-					<OKRButton className='cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
-					<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} />
-				</Box>
+				{selectedUser && selectedUser?.length ? (
+					<Box className='textfield-action-btn'>
+						<OKRButton className='cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} handleClick={handleUsersCancel} />
+						<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} handleClick={handleUsersSave} />
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 			<Box className='drawer-blue-bg-full'>
-				<ListRole selectedItemList={[]} />
+				<ListRole
+					titleHead={'User'}
+					listHeadCol2={t('emailLabel')}
+					selectedItemList={selectedUsersOptions || []}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					assignType={Enums.THREE}
+					allEmployeeChecked={allEmployeeChecked}
+				/>
 			</Box>
 		</Box>
 	);

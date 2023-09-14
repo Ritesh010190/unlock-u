@@ -5,6 +5,7 @@ import { MultiSelect } from '../../../../CommonComponent/MultiSelect';
 import { ListRole } from './ListRole';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../../../config/svg/Action';
+import { Enums } from '../../../../../../config/enums';
 
 export const JobLevelRole: React.FC<any> = (props: any) => {
 	const {
@@ -12,8 +13,12 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 		setDefaultOkrFormEdited,
 		selectedPerformanceRoleOptions,
 		setSelectedPerformanceRoleOptions,
+		// handleUpdateAssignIds,
+		defaultOkrFormDetails,
+		allEmployeeChecked,
 	} = props;
 	const { t } = useTranslation();
+	const [selectedUser, setSelectedUser] = useState([]);
 
 	const updateValue = () => {
 		const updateDetails =
@@ -29,19 +34,23 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 				: [];
 		return updateDetails;
 	};
-	const onSelectEmployee = (selectedDesignationOptions: any, actionMeta: any) => {
-		setSelectedPerformanceRoleOptions(selectedDesignationOptions);
+	const onSelectEmployee = (selectedUserValue: any, actionMeta: any) => {
+		setSelectedUser(selectedUserValue);
 		setDefaultOkrFormEdited(true);
 	};
 	const customFilter = (option: any, searchText: any) => {
-		if (
-			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
-			option.data.userCount.toLowerCase().includes(searchText.toLowerCase())
-		) {
+		if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
 			return true;
 		}
 	};
-	// console.log('JobLevelRole ===> ', defaultOkPerformanceRoleDetails, selectedPerformanceRoleOptions);
+	const handlePerformanceRoleSave = () => {
+		setSelectedPerformanceRoleOptions(selectedUser);
+		setSelectedUser([]);
+	};
+	const handlePerformanceRoleCancel = () => {
+		setSelectedUser([]);
+	};
+	// console.log('JobLevelRole ===> ', defaultOkPerformanceRoleDetails, selectedUser);
 
 	return (
 		<>
@@ -51,7 +60,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 						key={'employeeSelect'}
 						{...props}
 						isMulti={true}
-						selectedOptions={selectedPerformanceRoleOptions}
+						selectedOptions={selectedUser}
 						optionsList={updateValue()}
 						onSelectOption={onSelectEmployee}
 						customFilter={customFilter}
@@ -63,11 +72,27 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 						id={'employee-select'}
 						selectClassName={`select-search-dropdown select-search-icon`}
 						selectClassNamePrefix={'react-select'}
+						disableSearch={allEmployeeChecked}
+						disabled={allEmployeeChecked}
 					/>
-					<Box className='textfield-action-btn'>
-						<OKRButton className='cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
-						<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} />
-					</Box>
+					{selectedUser && selectedUser?.length ? (
+						<Box className='textfield-action-btn'>
+							<OKRButton
+								className='cancel-btn'
+								id={'cancel-btn'}
+								icon={<CancelIcon />}
+								handleClick={handlePerformanceRoleCancel}
+							/>
+							<OKRButton
+								className='save-btn'
+								id={'save-btn'}
+								icon={<TickIcon />}
+								handleClick={handlePerformanceRoleSave}
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
 				</FormControl>
 				{/* <Box className='action-btn'>
 			<Typography variant='subtitle2' className='action-btn-count'>
@@ -83,7 +108,14 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 		</Box> */}
 			</Box>
 			<Box className='drawer-blue-bg-full'>
-				<ListRole titleHead={t('JobLevels')} listHeadCol2={t('numberUser')} selectedItemList={[]} />
+				<ListRole
+					titleHead={t('JobLevels')}
+					listHeadCol2={t('numberUser')}
+					selectedItemList={selectedPerformanceRoleOptions || []}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					assignType={Enums.TWO}
+					allEmployeeChecked={allEmployeeChecked}
+				/>
 			</Box>
 		</>
 	);

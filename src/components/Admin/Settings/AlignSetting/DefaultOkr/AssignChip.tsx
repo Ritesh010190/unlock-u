@@ -33,7 +33,8 @@ export const AssignChip: React.FC<any> = (props: any) => {
 		setAnchorTeamEl(null);
 		//setCurrentUser(0);
 	};
-	console.log('AssignChip ===> ', defaultOkrFormDetails?.assignIds);
+	console.log('AssignChip ===> ', defaultOkrFormDetails);
+
 	return (
 		<Box className='default-assign'>
 			<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>

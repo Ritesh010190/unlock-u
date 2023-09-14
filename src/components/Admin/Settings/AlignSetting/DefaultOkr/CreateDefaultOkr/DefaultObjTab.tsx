@@ -35,7 +35,7 @@ function a11yProps(index: number) {
 }
 
 export const DefaultObjTab: React.FC<any> = (props) => {
-	const { handleRoleTabChange = {}, selectedRoleTab = 0 } = props;
+	const { handleRoleTabChange = {}, selectedRoleTab = 0, allEmployeeChecked, handleAllEmployeeSelection } = props;
 	const { t } = useTranslation();
 	return (
 		<>
@@ -45,12 +45,21 @@ export const DefaultObjTab: React.FC<any> = (props) => {
 				onChange={handleRoleTabChange}
 				aria-label='Default OKR Tabs'
 			>
-				<Tab icon={<DesignationIcon />} label={t('designationText')} value={0} {...a11yProps(0)} />
-				<Tab icon={<JobLevelIcon />} label={t('JobLevels')} value={1} {...a11yProps(1)} />
-				<Tab icon={<NameIcon />} label={t('RoleListUsers')} value={2} {...a11yProps(2)} />
+				<Tab
+					icon={<DesignationIcon />}
+					label={t('designationText')}
+					value={0}
+					{...a11yProps(0)}
+					disabled={allEmployeeChecked}
+				/>
+				<Tab icon={<JobLevelIcon />} label={t('JobLevels')} value={1} {...a11yProps(1)} disabled={allEmployeeChecked} />
+				<Tab icon={<NameIcon />} label={t('RoleListUsers')} value={2} {...a11yProps(2)} disabled={allEmployeeChecked} />
 			</Tabs>
 			<Box className='so-setting-switch switch-button'>
-				<FormControlLabel control={<Switch name='isAllEmployees' checked={false} />} label={t('assignAllEmployees')} />
+				<FormControlLabel
+					control={<Switch name='isAllEmployees' checked={allEmployeeChecked} onClick={handleAllEmployeeSelection} />}
+					label={t('assignAllEmployees')}
+				/>
 			</Box>
 		</>
 	);

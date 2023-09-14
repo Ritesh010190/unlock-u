@@ -84,12 +84,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		assignType: Enums.ZERO, // All = Enums.ZERO,  Designation = 1, JobLevel = 2, Users = 3, AllEmployees = 4
 		natureTypeId: Enums.ZERO, // Aspiration = 1, Committed = 2
 		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
-		assignIds: [
-			{
-				defaultGoalObjectiveAssignMappingId: Enums.ZERO,
-				assignId: Enums.ZERO,
-			},
-		],
+		assignIds: [], // { defaultGoalObjectiveAssignMappingId: Enums.ZERO, assignId: Enums.ZERO },
+		selectedListDetails: [], // For UI Use
 		defaultGoalKeys: [defaultGoalKeyObject],
 	};
 
