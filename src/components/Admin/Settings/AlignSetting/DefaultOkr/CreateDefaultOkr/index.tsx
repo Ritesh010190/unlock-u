@@ -14,6 +14,7 @@ import { extendMoment } from 'moment-range';
 import { MainDrawer } from '../../../../CommonComponent/MainDrawer';
 import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
 import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
+import { DefaultKeyResultAttributes } from './DefaultKeyResultAttributes';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const {
@@ -43,7 +44,9 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<boolean>(false);
 	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
+	const [selectedDefaultKrTab, setSelectedDefaultKrTab] = useState<any>(0);
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -67,17 +70,23 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleDrawerOpen = () => {
 		setOpenDefaultObjDrawer(true);
 	};
+	const handleKrDrawerOpen = () => {
+		setOpenDefaultKrDrawer(true);
+	};
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
 				console.log(selectedRoleTab); // 0 == Designation, 1 == Job Level, 2 == Users
 				setOpenDefaultObjDrawer(false);
+				setOpenDefaultKrDrawer(false);
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
 					// Need to show unSave popup
 					setOpenDefaultObjDrawer(false);
+					setOpenDefaultKrDrawer(false);
 				} else {
 					setOpenDefaultObjDrawer(false);
+					setOpenDefaultKrDrawer(false);
 				}
 			}
 		} catch (error) {
@@ -87,6 +96,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setSelectedAssignTab(newValue);
+		setSelectedDefaultKrTab(newValue);
 	};
 	/**
 	 *
@@ -199,6 +209,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					<AssignChip handleDrawerOpen={handleDrawerOpen} defaultOkrFormDetails={defaultOkrFormDetails} />
 				</Box>
 				<CreateDefaultOkrDetails
+					handleKrDrawerOpen={handleKrDrawerOpen}
 					defaultOkrFormDetails={defaultOkrFormDetails}
 					handleObjectiveNameChange={handleObjectiveNameChange}
 					handleKrNameChange={handleKrNameChange}
@@ -223,6 +234,30 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									setSelectedDesignationOptions={setSelectedDesignationOptions}
 									selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
 									setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+								/>
+							</Box>
+						}
+						saveButtonText={t('saveBtn')}
+						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					/>
+				) : (
+					<></>
+				)}
+				{openDefaultKrDrawer ? (
+					<MainDrawer
+						open={openDefaultKrDrawer}
+						drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={t('keyResult')}
+						//loader={loader}
+						children={
+							<Box className='drawer-inner-content'>
+								<DefaultKeyResultAttributes
+									{...props}
+									selectedDefaultKrTab={selectedDefaultKrTab}
+									handleTabChange={handleTabChange}
 								/>
 							</Box>
 						}
