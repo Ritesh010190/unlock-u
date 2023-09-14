@@ -24,15 +24,17 @@ export const AssignChip: React.FC<any> = (props: any) => {
 
 	const [anchorTeamEl, setAnchorTeamEl] = useState<HTMLElement | null>(null);
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
+	const [hoverIndex, setHoverIndex] = useState<any>(null);
 
 	// useEffect(() => {
 	// 	const assignIds = defaultOkrFormDetails?.assignIds || [];
 	// 	console.log('AssignChip == useEffect ===> ', assignIds);
 	// }, []);
 
-	const handleTeamOpen = (event: any) => {
+	const handleTeamOpen = (event: any, indexVal: number) => {
 		setAnchorTeamEl(event.currentTarget);
 		setOpenPopper(true);
+		setHoverIndex(indexVal);
 	};
 	const handleClose = () => {
 		setAnchorTeamEl(null);
@@ -40,6 +42,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 	const handleTeamClose = () => {
 		setOpenPopper(false);
 		setAnchorTeamEl(null);
+		setHoverIndex(null);
 		//setCurrentUser(0);
 	};
 	const getChipItems = () => {
@@ -73,9 +76,9 @@ export const AssignChip: React.FC<any> = (props: any) => {
 								return (
 									<Box
 										className='list-item'
-										aria-owns={openPopper ? 'mouse-over-popover' : undefined}
+										aria-owns={openPopper && indexVal === hoverIndex ? 'mouse-over-popover' : undefined}
 										aria-haspopup='true'
-										onMouseOver={(e: any) => handleTeamOpen(e)}
+										onMouseOver={(e: any) => handleTeamOpen(e, indexVal)}
 										onMouseLeave={handleTeamClose}
 									>
 										<Chip
@@ -99,60 +102,65 @@ export const AssignChip: React.FC<any> = (props: any) => {
 											}
 											className='default-chip-avatar'
 										/>
+										{openPopper && indexVal === hoverIndex ? (
+											<Popper
+												//key={user?.employeeCode}
+												open={openPopper}
+												anchorEl={anchorTeamEl}
+												transition
+												className={`popper-wrap default-okr-popper`}
+												placement='bottom-start'
+												//container={anchorTeamEl}
+											>
+												<ClickAwayListener onClickAway={handleClose}>
+													<List className='team-chip-hover popper-inner' component='div' disablePadding>
+														{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length ? (
+															defaultOkrFormDetails?.assignIds.map((rec: any) => {
+																return (
+																	<ListItem component='div'>
+																		<Box className='user-info '>
+																			{defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																				<Box className='user-img'>
+																					<Avatar className='avatar-default' src={rec?.imagePath || ''}>
+																						{getUserName({
+																							firstName: rec?.firstName || '',
+																							lastName: rec?.lastName || '',
+																							fullName: rec?.name || '',
+																						})}
+																					</Avatar>
+																				</Box>
+																			) : (
+																				<></>
+																			)}
+																			<Box className='user-info-details'>
+																				<Typography variant='h4'>{rec?.name || ''}</Typography>
+																			</Box>
+																		</Box>
+																	</ListItem>
+																);
+															})
+														) : (
+															<></>
+														)}
+													</List>
+												</ClickAwayListener>
+											</Popper>
+										) : (
+											<></>
+										)}
 									</Box>
 								);
 							})
 						) : (
 							<></>
 						)}
-						<Popper
-							//key={user?.employeeCode}
-							open={openPopper}
-							anchorEl={anchorTeamEl}
-							transition
-							className={`popper-wrap default-okr-popper`}
-							placement='bottom-start'
-							//container={anchorTeamEl}
-						>
-							<ClickAwayListener onClickAway={handleClose}>
-								<List className='team-chip-hover popper-inner' component='div' disablePadding>
-									{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length ? (
-										defaultOkrFormDetails?.assignIds.map((rec: any) => {
-											return (
-												<ListItem component='div'>
-													<Box className='user-info '>
-														{defaultOkrFormDetails?.assignType === Enums.THREE ? (
-															<Box className='user-img'>
-																<Avatar className='avatar-default' src={rec?.imagePath || ''}>
-																	{getUserName({
-																		firstName: rec?.firstName || '',
-																		lastName: rec?.lastName || '',
-																		fullName: rec?.name || '',
-																	})}
-																</Avatar>
-															</Box>
-														) : (
-															<></>
-														)}
-														<Box className='user-info-details'>
-															<Typography variant='h4'>{rec?.name || ''}</Typography>
-														</Box>
-													</Box>
-												</ListItem>
-											);
-										})
-									) : (
-										<></>
-									)}
-								</List>
-							</ClickAwayListener>
-						</Popper>
+
 						{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length > maxChipCount ? (
 							<Box
 								className='list-item'
-								aria-owns={openPopper ? 'mouse-over-popover' : undefined}
+								aria-owns={openPopper && hoverIndex === 999999 ? 'mouse-over-popover' : undefined}
 								aria-haspopup='true'
-								onMouseOver={(e: any) => handleTeamOpen(e)}
+								onMouseOver={(e: any) => handleTeamOpen(e, 999999)}
 								onMouseLeave={handleTeamClose}
 							>
 								<OKRButton className='btn-count' text={`+${defaultOkrFormDetails?.assignIds?.length - maxChipCount}`} />
