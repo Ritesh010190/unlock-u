@@ -32,6 +32,12 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		setSelectedPerformanceRoleOptions,
 		selectedRoleTab,
 		setSelectedRoleTab,
+		selectedUsersOptions,
+		setSelectedUsersOptions,
+		handleUpdateAssignIds,
+		defaultOkrFormDetails,
+		allEmployeeChecked,
+		handleAllEmployeeSelection,
 	} = props;
 	const { t } = useTranslation();
 
@@ -62,18 +68,27 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 				</Tabs>
 			</Box>
 
-			<Box className='drawer-tabs-panel'>
+			<Box className='drawer-tabs-panel default-obj-role-drawer'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-input-field'>
-						<DefaultObjTab {...props} selectedRoleTab={selectedRoleTab} handleRoleTabChange={handleRoleTabChange} />
+					<Box className='drawer-field-space role-tab-selection'>
+						<DefaultObjTab
+							{...props}
+							selectedRoleTab={selectedRoleTab}
+							handleRoleTabChange={handleRoleTabChange}
+							allEmployeeChecked={allEmployeeChecked}
+							handleAllEmployeeSelection={handleAllEmployeeSelection}
+						/>
 					</Box>
-					<Box className='drawer-blue-bg-full'>
+					<Box className=''>
 						<DefaultObjTabPanel value={selectedRoleTab} index={0}>
 							<DesignationRole
 								defaultOkrDesignationDetails={defaultOkrDesignationDetails}
 								setDefaultOkrFormEdited={setDefaultOkrFormEdited}
 								selectedDesignationOptions={selectedDesignationOptions}
 								setSelectedDesignationOptions={setSelectedDesignationOptions}
+								handleUpdateAssignIds={handleUpdateAssignIds}
+								defaultOkrFormDetails={defaultOkrFormDetails}
+								allEmployeeChecked={allEmployeeChecked}
 							/>
 						</DefaultObjTabPanel>
 						<DefaultObjTabPanel value={selectedRoleTab} index={1}>
@@ -82,10 +97,20 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 								setDefaultOkrFormEdited={setDefaultOkrFormEdited}
 								selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
 								setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+								handleUpdateAssignIds={handleUpdateAssignIds}
+								defaultOkrFormDetails={defaultOkrFormDetails}
+								allEmployeeChecked={allEmployeeChecked}
 							/>
 						</DefaultObjTabPanel>
 						<DefaultObjTabPanel value={selectedRoleTab} index={2}>
-							<UsersRole {...props} />
+							<UsersRole
+								setDefaultOkrFormEdited={setDefaultOkrFormEdited}
+								selectedUsersOptions={selectedUsersOptions}
+								setSelectedUsersOptions={setSelectedUsersOptions}
+								handleUpdateAssignIds={handleUpdateAssignIds}
+								defaultOkrFormDetails={defaultOkrFormDetails}
+								allEmployeeChecked={allEmployeeChecked}
+							/>
 						</DefaultObjTabPanel>
 					</Box>
 				</form>

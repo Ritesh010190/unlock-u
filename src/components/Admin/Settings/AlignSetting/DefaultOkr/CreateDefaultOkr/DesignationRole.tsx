@@ -3,6 +3,9 @@ import { Box, Typography, FormControl } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../../../CommonComponent/MultiSelect';
 import { OKRButton } from '../../../../../Common/OKRButton';
+import { ListRole } from './ListRole';
+import { CancelIcon, TickIcon } from '../../../../../../config/svg/Action';
+import { Enums } from '../../../../../../config/enums';
 
 export const DesignationRole: React.FC<any> = (props: any) => {
 	const {
@@ -10,8 +13,12 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 		setDefaultOkrFormEdited,
 		selectedDesignationOptions,
 		setSelectedDesignationOptions,
+		// handleUpdateAssignIds,
+		defaultOkrFormDetails,
+		allEmployeeChecked,
 	} = props;
 	const { t } = useTranslation();
+	const [selectedUser, setSelectedUser] = useState([]);
 
 	const updateValue = () => {
 		const updateDetails =
@@ -27,38 +34,60 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 				: [];
 		return updateDetails;
 	};
-	const onSelectEmployee = (selectedDesignationOptions: any, actionMeta: any) => {
-		setSelectedDesignationOptions(selectedDesignationOptions);
+	const onSelectEmployee = (selectedUserValue: any, actionMeta: any) => {
+		setSelectedUser(selectedUserValue);
 		setDefaultOkrFormEdited(true);
 	};
 	const customFilter = (option: any, searchText: any) => {
-		if (
-			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
-			option.data.userCount.toLowerCase().includes(searchText.toLowerCase())
-		) {
+		if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
 			return true;
 		}
 	};
-	// console.log('DesignationRole ===> ', defaultOkrDesignationDetails, selectedDesignationOptions);
+	const handleDesignationSave = () => {
+		setSelectedDesignationOptions(selectedUser);
+		setSelectedUser([]);
+	};
+	const handleDesignationCancel = () => {
+		setSelectedUser([]);
+	};
+	// console.log('DesignationRole ===> ', defaultOkrDesignationDetails, selectedUser);
 
 	return (
 		<>
-			<Box className='users-select-fields'>
+			<Box className='select-role-fields'>
 				<FormControl variant='outlined'>
 					<MultiSelect
 						key={'employeeSelect'}
 						{...props}
 						isMulti={true}
-						selectedOptions={selectedDesignationOptions}
+						selectedOptions={selectedUser}
 						optionsList={updateValue()}
 						onSelectOption={onSelectEmployee}
 						customFilter={customFilter}
-						placeHolder={t('selectFromList')}
+						placeHolder={t('designationPlaceholder')}
 						noOptionsMessage={t('userNotFound')}
 						showNoOptions={true}
 						performSearch={() => {}}
+						labelTemplate={'numberUserLabel'}
 						id={'employee-select'}
+						selectClassName={`select-search-dropdown select-search-icon`}
+						selectClassNamePrefix={'react-select'}
+						disableSearch={allEmployeeChecked}
+						disabled={allEmployeeChecked}
 					/>
+					{selectedUser && selectedUser?.length ? (
+						<Box className='textfield-action-btn'>
+							<OKRButton
+								className='cancel-btn'
+								id={'cancel-btn'}
+								icon={<CancelIcon />}
+								handleClick={handleDesignationCancel}
+							/>
+							<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} handleClick={handleDesignationSave} />
+						</Box>
+					) : (
+						<></>
+					)}
 				</FormControl>
 				{/* <Box className='action-btn'>
 					<Typography variant='subtitle2' className='action-btn-count'>
@@ -72,6 +101,16 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 						handleClick={handleAddUserNextClick}
 					/>
 				</Box> */}
+			</Box>
+			<Box className='drawer-blue-bg-full'>
+				<ListRole
+					titleHead={t('Designations')}
+					listHeadCol2={t('numberUser')}
+					selectedItemList={selectedDesignationOptions || []}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					assignType={Enums.ONE}
+					allEmployeeChecked={allEmployeeChecked}
+				/>
 			</Box>
 		</>
 	);

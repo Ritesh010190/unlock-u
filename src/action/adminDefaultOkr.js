@@ -1,7 +1,9 @@
+import { globalSearchAPIWithTeamAPI } from '../services/GlobalSearchService';
 import {
 	getDefaultOkrCycleDetailsAPI,
 	getDefaultOkrDesignationDetailsAPI,
 	getDefaultOkrPerformanceRoleDetailsAPI,
+	ListDefaultOkrAPI,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -13,6 +15,7 @@ import {
 	SET_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
+	OPEN_ADMIN_COPY_OKR,
 } from './actionTypes';
 
 export const setCycleDetailsForDefaultOkr = (payload) => ({
@@ -33,7 +36,8 @@ export const getDefaultOkrCycleDetails = (data) => {
 		return getDefaultOkrCycleDetailsAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
-					dispatch(setCycleDetailsForDefaultOkr(response.data));
+					const { entity } = response?.data || {};
+					dispatch(setCycleDetailsForDefaultOkr(entity || null));
 				} else {
 					dispatch(failCycleDetailsForDefaultOkr(null));
 				}
@@ -103,5 +107,22 @@ export const getDefaultOkrPerformanceRole = (data) => {
 			.catch((error) => {
 				dispatch(failPerformanceRoleForDefaultOkr(null));
 			});
+	};
+};
+
+export const getUserListUsingSearchForDefaultOkr = (data, page, pageSize, type) => {
+	return () => {
+		return globalSearchAPIWithTeamAPI(data, page, pageSize, type);
+	};
+};
+
+export const openAdminCopyOkr = (payload) => ({
+	type: OPEN_ADMIN_COPY_OKR,
+	payload,
+});
+
+export const getAdminDefaultOkrList = (data) => {
+	return () => {
+		return ListDefaultOkrAPI(data);
 	};
 };

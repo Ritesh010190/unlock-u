@@ -1648,7 +1648,14 @@
 	"defaultObjective":"Default Objective",
 	"savePublishLater":"Save and Publish Later",
 	"JobLevels":"Job levels",
-	"Designations":"Designation"
+	"Designations":"Designations",
+	"mainNoRecord":"Assign this to either a designation, job level, or user",
+	"subNoRecord":"Search and select to start assigning ",
+	"numberUser":"# of Users",
+	"assignAllEmployees":"Assign to all employees",
+	"designationPlaceholder":"Search and select employee designation to assign",
+	"jobLevelPlaceholder":"Search and select employee level to assign",
+	"userPlaceholder":"Search and select users to assign"
 
 
 }

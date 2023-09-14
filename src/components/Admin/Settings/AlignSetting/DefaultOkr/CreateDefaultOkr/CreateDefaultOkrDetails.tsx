@@ -14,7 +14,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 
 	return (
 		<>
-			{defaultOkrFormDetails?.assignType !== Enums.ZERO ? (
+			{defaultOkrFormDetails?.assignType === Enums.ZERO ? (
 				<> Let's add an objective</>
 			) : (
 				<Box className='create-default-okr-card'>
