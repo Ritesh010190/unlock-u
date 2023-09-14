@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import { KeyResultIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
+import { Enums } from '../../../../../../config/enums';
 
 export const DefaultKrAttributesTabPanel: React.FC<any> = (props: any) => {
-	const { children, value, index, ...other } = props;
+	const { children, value, index } = props;
 
 	return (
 		<Box
@@ -14,7 +16,7 @@ export const DefaultKrAttributesTabPanel: React.FC<any> = (props: any) => {
 			hidden={value !== index}
 			id={`default-kr-attributes-${index}`}
 			aria-labelledby={`default-kr-attributes-${index}`}
-			{...other}
+			{...props}
 		>
 			{value === index && <Box>{children}</Box>}
 		</Box>
@@ -34,7 +36,16 @@ function a11yProps(index: number) {
 }
 
 export const DefaultKeyResultAttributes = (props: any) => {
-	const { selectedDefaultKrTab, handleTabChange } = props;
+	const {
+		selectedDefaultKrTab,
+		handleTabChange,
+		selectedKrCycleDetails,
+		setSelectedKrCycleDetails,
+		allCycleDetails,
+		selectedKrDateRange,
+		setSelectedKrDateRange,
+		isCurrentCycle,
+	} = props;
 	const { t } = useTranslation();
 
 	return (
@@ -75,42 +86,45 @@ export const DefaultKeyResultAttributes = (props: any) => {
 									<CalendarIcon />
 									{t('setATimeframe')}
 								</FormLabel>
-								{/* <ReactDateRangePicker
+								<ReactDateRangePicker
 									type={'KRAttribute'}
-									selectedCycleDetails={selectedCycleDetails}
-									setSelectedCycleDetails={setSelectedCycleDetails}
-									startDateValue={selectedCycleDetails?.startDate ? selectedCycleDetails?.startDate : new Date()}
-									endDateValue={selectedCycleDetails?.endDate ? selectedCycleDetails?.endDate : new Date()}
-									minimumDate={selectedCycleDetails?.startDate ? new Date(selectedCycleDetails?.startDate) : new Date()}
-									maximumDate={selectedCycleDetails?.endDate ? new Date(selectedCycleDetails?.endDate) : new Date()}
+									startDateValue={selectedKrCycleDetails?.startDate ? selectedKrCycleDetails?.startDate : new Date()}
+									endDateValue={selectedKrCycleDetails?.endDate ? selectedKrCycleDetails?.endDate : new Date()}
+									minimumDate={
+										selectedKrCycleDetails?.startDate ? new Date(selectedKrCycleDetails?.startDate) : new Date()
+									}
+									maximumDate={selectedKrCycleDetails?.endDate ? new Date(selectedKrCycleDetails?.endDate) : new Date()}
 									handleDateSelection={(
 										range: any,
 										start: any,
 										end: any,
-										selectionType: any,
-										isCycleChanged: any,
-										selCycleData: any
+										selectionType: String,
+										isCycleChanged: Boolean,
+										selectedQuarterData: any
 									) => {
-										// range && handleDateOverlapCheck(range, start, end);
-										// console.log(range, start, end, selectionType, isCycleChanged, selCycleData);
-										range && setSelectedDateRange(range);
+										console.log(range, start, end, selectionType, isCycleChanged, selectedQuarterData);
 									}}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
+									bottomChildComponent={<></>}
 									allCycleDetails={allCycleDetails}
+									selectedCycleDetails={selectedKrCycleDetails}
+									setSelectedCycleDetails={setSelectedKrCycleDetails}
 									isCurrentCycle={isCurrentCycle}
 									isCycleVisible={true}
-									isEndOfMonthVisible={false}
 									numberOfCalendars={Enums.TWO}
 									selectionType={'range'}
-									selectedDateRange={selectedDateRange}
-									setSelectedDateRange={setSelectedDateRange}
-									placeholderText={t('selectedDateRange')}
-									editModee={false}
-								/> */}
-								<Box className={`cycle-days`}>
+									selectedDateRange={selectedKrDateRange}
+									setSelectedDateRange={setSelectedKrDateRange}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									isCycleDisable={true}
+									resToUseInCalendar={() => {}}
+									editModee={true}
+									setEditModee={() => {}}
+									showBottomText={true}
+								/>
+								{/* <Box className={`cycle-days`}>
 									<Typography variant='h6'>{`Cycle Q3, 2023`}</Typography>
-								</Box>
+								</Box> */}
 							</Box>
 						</Box>
 					</form>
