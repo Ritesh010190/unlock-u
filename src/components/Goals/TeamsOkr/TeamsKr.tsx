@@ -133,7 +133,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		selectedTeamIds.forEach((existingTeam: any) => {
 			selectedT.push(existingTeam);
 		});
-		if (missingContributor.length > 0) {
+		if (0 && missingContributor.length > 0) {
 			setModalProps({
 				open: true,
 				message: t('deleteContributorFromTeam'),
