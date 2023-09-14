@@ -145,7 +145,7 @@ export const Cfr: React.FC<any> = (props) => {
 				<Box className='drawer-content-panel'>
 					<Box className='cfr-head'>
 						<Box className='okr-name'>
-							<Typography variant='h2'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
+							<Typography variant='h2'>{type === 2 ? t('keyResult') : t('objectiveName')}</Typography>
 							<Typography className='title-name'>
 								{type === 2 ? (
 									<>

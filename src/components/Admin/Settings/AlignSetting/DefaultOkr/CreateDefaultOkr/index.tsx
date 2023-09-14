@@ -14,6 +14,7 @@ import { extendMoment } from 'moment-range';
 import { MainDrawer } from '../../../../CommonComponent/MainDrawer';
 import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
 import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
+import { DefaultKeyResultAttributes } from './DefaultKeyResultAttributes';
 import AlertDialog from '../../../../../Common/Dialog';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
@@ -38,6 +39,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
 	// const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	// const [selectedKrCycleDetails, setSelectedKrCycleDetails] = useState<any>(null);
+	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [selectedDesignationOptions, setSelectedDesignationOptions] = useState<any>([]);
 	const [selectedPerformanceRoleOptions, setSelectedPerformanceRoleOptions] = useState<any>([]);
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
@@ -45,15 +48,18 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<boolean>(false);
 	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
+	const [selectedDefaultKrTab, setSelectedDefaultKrTab] = useState<any>(0);
 	const [allEmployeeChecked, setAllEmployeeChecked] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
-
+	const [showErrorMessageModal, setShowErrorMessageModal] = useState<any>({ open: false, message: '', details: '' });
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
 			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
 				setSelectedCycleDetails({ ...currentQuarterDetails });
+				// setSelectedKrCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
 				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
 				// setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
@@ -71,27 +77,80 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleDrawerOpen = () => {
 		setOpenDefaultObjDrawer(true);
 	};
+	const handleKrDrawerOpen = () => {
+		setOpenDefaultKrDrawer(true);
+	};
+	const handleKrDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		try {
+			if (type === 'save') {
+				setOpenDefaultKrDrawer(false);
+			} else if (type === 'close' || type === 'cancel') {
+				if (defaultOkrFormEdited) {
+					// Need to show unSave popup
+					setOpenDefaultKrDrawer(false);
+					// setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+				} else {
+					setOpenDefaultKrDrawer(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
+				// debugger;
 				// console.log(selectedRoleTab); // 0 == Designation, 1 == Job Level, 2 == Users
 				if (allEmployeeChecked) {
 					handleUpdateAssignIds([{ defaultGoalObjectiveAssignMappingId: Enums.ZERO, assignId: Enums.ZERO }], 4);
 				} else {
+					const message = 'Please select some designation/job levels/users or all employee';
 					if (selectedRoleTab === 0) {
-						handleUpdateAssignIds(selectedDesignationOptions, 1);
+						if (selectedDesignationOptions && selectedDesignationOptions?.length) {
+							handleUpdateAssignIds(selectedDesignationOptions, 1);
+							setDefaultOkrFormEdited(false);
+							setOpenDefaultObjDrawer(false);
+						} else {
+							setShowErrorMessageModal({
+								open: true,
+								message,
+								details: '',
+							});
+						}
 					} else if (selectedRoleTab === 1) {
-						handleUpdateAssignIds(selectedPerformanceRoleOptions, 2);
+						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.legth) {
+							handleUpdateAssignIds(selectedPerformanceRoleOptions, 2);
+							setDefaultOkrFormEdited(false);
+							setOpenDefaultObjDrawer(false);
+						} else {
+							setShowErrorMessageModal({
+								open: true,
+								message,
+								details: '',
+							});
+						}
 					} else if (selectedRoleTab === 2) {
-						handleUpdateAssignIds(selectedUsersOptions, 3);
+						if (selectedUsersOptions && selectedUsersOptions?.length) {
+							handleUpdateAssignIds(selectedUsersOptions, 3);
+							setDefaultOkrFormEdited(false);
+							setOpenDefaultObjDrawer(false);
+						} else {
+							setShowErrorMessageModal({
+								open: true,
+								message,
+								details: '',
+							});
+						}
 					}
 				}
-				setOpenDefaultObjDrawer(false);
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
+					// Need to show unSave popup
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
 				} else {
 					setOpenDefaultObjDrawer(false);
+					setDefaultOkrFormEdited(false);
 				}
 			}
 		} catch (error) {
@@ -106,6 +165,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			setSelectedPerformanceRoleOptions([]);
 			setSelectedUsersOptions([]);
 			setAllEmployeeChecked(false);
+			setDefaultOkrFormEdited(false);
 
 			setModalPerformanceProps({ open: false, message: '', details: '' });
 		} else {
@@ -114,7 +174,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	};
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
-		setSelectedAssignTab(newValue);
+		// setSelectedAssignTab(newValue);
+		setSelectedDefaultKrTab(newValue);
 	};
 	/**
 	 *
@@ -169,7 +230,17 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					: assignIdsDetails && assignIdsDetails?.length
 					? assignIdsDetails.map((item: any) => {
 							const rec = { ...item };
+							let extraParamForUser = {};
+							if (assignType === Enums.THREE) {
+								extraParamForUser = {
+									firstName: item?.firstName || '',
+									lastName: item?.lastName || '',
+									employeeId: item?.employeeId || '',
+									imagePath: item?.imagePath || '',
+								};
+							}
 							return {
+								...extraParamForUser,
 								defaultGoalObjectiveAssignMappingId: Enums.ZERO,
 								assignId: rec?.value || Enums.ZERO,
 								name: rec?.label || '',
@@ -242,7 +313,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							) => {
 								// range && handleDateOverlapCheck(range, start, end);
 								// console.log(range, start, end, selectionType, isCycleChanged, selCycleData);
-								range && setSelectedDateRange(range);
+								if (range) {
+									setSelectedDateRange(range);
+									setSelectedKrDateRange(range);
+								}
 							}}
 							isDateRangeTextFieldVisible={true}
 							isOnlyDueDateVisible={false}
@@ -268,6 +342,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					<AssignChip handleDrawerOpen={handleDrawerOpen} defaultOkrFormDetails={defaultOkrFormDetails} />
 				</Box>
 				<CreateDefaultOkrDetails
+					handleKrDrawerOpen={handleKrDrawerOpen}
 					defaultOkrFormDetails={defaultOkrFormDetails}
 					handleObjectiveNameChange={handleObjectiveNameChange}
 					handleKrNameChange={handleKrNameChange}
@@ -309,6 +384,36 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
+				{openDefaultKrDrawer ? (
+					<MainDrawer
+						open={openDefaultKrDrawer}
+						drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={t('keyResult')}
+						//loader={loader}
+						children={
+							<Box className='drawer-inner-content'>
+								<DefaultKeyResultAttributes
+									{...props}
+									selectedDefaultKrTab={selectedDefaultKrTab}
+									handleTabChange={handleTabChange}
+									allCycleDetails={allCycleDetails}
+									selectedKrDateRange={selectedKrDateRange}
+									setSelectedKrDateRange={setSelectedKrDateRange}
+									isCurrentCycle={isCurrentCycle}
+									selectedKrCycleDetails={selectedCycleDetails}
+									setSelectedKrCycleDetails={setSelectedCycleDetails}
+								/>
+							</Box>
+						}
+						saveButtonText={t('saveBtn')}
+						handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
+						handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
+					/>
+				) : (
+					<></>
+				)}
 			</Box>
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog
@@ -317,6 +422,17 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					message={modalPerformanceProps?.message || ''}
 					handleCloseModal={handlePerformanceCloseModal}
 					modalOpen={modalPerformanceProps.open}
+				/>
+			)}
+			{showErrorMessageModal && showErrorMessageModal.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={true}
+					message={showErrorMessageModal?.message || ''}
+					handleCloseModal={() => {
+						setShowErrorMessageModal(false);
+					}}
+					modalOpen={showErrorMessageModal.open}
 				/>
 			)}
 		</>

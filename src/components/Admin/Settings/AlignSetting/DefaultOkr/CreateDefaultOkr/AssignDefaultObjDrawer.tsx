@@ -53,6 +53,9 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		setSelectedDesignationOptions([]);
 		setSelectedPerformanceRoleOptions([]);
 	};
+	const getSelectedRecordCount = () => {
+		return 10;
+	};
 	// console.log('AssignDefaultObjDrawer ===> ', defaultOkrDesignationDetails, defaultOkPerformanceRoleDetails);
 
 	return (
@@ -64,7 +67,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 					onChange={handleTabChange}
 					aria-label='Admin Tabs'
 				>
-					<Tab label={t('Assign(0)')} value={0} {...a11yProps(0)} />
+					<Tab label={`Assign(${getSelectedRecordCount()})`} value={0} {...a11yProps(0)} />
 				</Tabs>
 			</Box>
 

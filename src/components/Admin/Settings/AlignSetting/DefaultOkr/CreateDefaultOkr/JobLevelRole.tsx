@@ -54,7 +54,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box className='select-role-fields'>
+			<Box className={`select-role-fields ${selectedUser && selectedUser?.length ? 'selected' : ''}`}>
 				<FormControl variant='outlined'>
 					<MultiSelect
 						key={'employeeSelect'}
