@@ -160,7 +160,46 @@ export const ListRole: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{allEmployeeChecked ? (
-				<>All Employee Toggle on </>
+				<Box className='default-role-list all-emp-list'>
+					<Box className='default-role-list-inner'>
+						<Box className='users-listing'>
+							<Box className='okr-list-panel-head'>
+								<List component='ul' disablePadding>
+									<ListItem className='user-col1'>
+										<Typography variant='body2' className={`sort-title desc `} id='sort-name'>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('nameLabel')}</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='user-col2'>
+										<Typography variant='body2' className={'sort-title'} id='sort-email'>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>{t('numberUser')}</span>
+											</span>
+										</Typography>
+									</ListItem>
+								</List>
+							</Box>
+							<Box className='users-list-content'>
+								<Box className='users-list-row' key={`selectedUser`} id={`selected-user-`}>
+									<List component='ul' disablePadding>
+										<ListItem className='user-col1'>
+											<Box className='user-info'>
+												<Box className='user-info-details'>
+													<Typography variant='body1'>All employees in the organization</Typography>
+												</Box>
+											</Box>
+										</ListItem>
+										<ListItem className='user-col2'>
+											<Typography variant='body1'>{'1500'}</Typography>
+										</ListItem>
+									</List>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
 			) : (
 				<Box className='default-role-list'>
 					<Box className='default-role-list-inner'>
