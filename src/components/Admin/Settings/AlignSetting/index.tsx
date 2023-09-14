@@ -370,7 +370,15 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 											label={
 												<Box>
 													{parentOrganisation?.defaultOkrTagName || ''}
-													<CycleDropdown
+												
+												</Box>
+											}
+											value={1}
+											{...a11yProps(1)}
+										/>
+											
+									</Tabs>
+									<CycleDropdown
 														allCycleDetails={cycleDetailsForDefaultOkr}
 														currentCycleId={currentCycleId}
 														currentSelectedCycleYear={currentSelectedCycleYear}
@@ -384,12 +392,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 														setEditModee={() => {}}
 														resToUseInCalendar={() => {}}
 													/>
-												</Box>
-											}
-											value={1}
-											{...a11yProps(1)}
-										/>
-									</Tabs>
 								</Box>
 								<Box className='admin-tabpanel-head-right'></Box>
 							</Box>

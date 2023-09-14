@@ -3,6 +3,7 @@ import {
 	getDefaultOkrCycleDetailsAPI,
 	getDefaultOkrDesignationDetailsAPI,
 	getDefaultOkrPerformanceRoleDetailsAPI,
+	ListDefaultOkrAPI,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -119,3 +120,9 @@ export const openAdminCopyOkr = (payload) => ({
 	type: OPEN_ADMIN_COPY_OKR,
 	payload,
 });
+
+export const getAdminDefaultOkrList = (data) => {
+	return () => {
+		return ListDefaultOkrAPI(data);
+	};
+};
