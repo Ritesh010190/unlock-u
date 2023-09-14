@@ -80,6 +80,23 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleKrDrawerOpen = () => {
 		setOpenDefaultKrDrawer(true);
 	};
+	const handleKrDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		try {
+			if (type === 'save') {
+				setOpenDefaultKrDrawer(false);
+			} else if (type === 'close' || type === 'cancel') {
+				if (defaultOkrFormEdited) {
+					// Need to show unSave popup
+					setOpenDefaultKrDrawer(false);
+					// setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+				} else {
+					setOpenDefaultKrDrawer(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
@@ -95,17 +112,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						handleUpdateAssignIds(selectedUsersOptions, 3);
 					}
 				}
+				setDefaultOkrFormEdited(false);
 				setOpenDefaultObjDrawer(false);
-				setOpenDefaultKrDrawer(false);
+				// setOpenDefaultKrDrawer(false);
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
 					// Need to show unSave popup
-					setOpenDefaultObjDrawer(false);
-					setOpenDefaultKrDrawer(false);
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
 				} else {
 					setOpenDefaultObjDrawer(false);
-					setOpenDefaultKrDrawer(false);
+					setDefaultOkrFormEdited(false);
 				}
 			}
 		} catch (error) {
@@ -120,6 +136,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			setSelectedPerformanceRoleOptions([]);
 			setSelectedUsersOptions([]);
 			setAllEmployeeChecked(false);
+			setDefaultOkrFormEdited(false);
 
 			setModalPerformanceProps({ open: false, message: '', details: '' });
 		} else {
@@ -351,9 +368,9 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							</Box>
 						}
 						saveButtonText={t('saveBtn')}
-						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+						handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
+						handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
 					/>
 				) : (
 					<></>
