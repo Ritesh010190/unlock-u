@@ -353,6 +353,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			...quarterData,
 			year: year || currentSelectedCycleYear
 		});
+		handleTabChange({}, 1);
+
 	};
 
 	return (
