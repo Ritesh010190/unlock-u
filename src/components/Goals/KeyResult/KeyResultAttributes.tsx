@@ -899,7 +899,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							</Box>
 							<Box className='drawer-input-field helperText-bottom'>
 								<TextField
-									label={t('keyResultName')}
+									label={t('keyResult')}
 									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);

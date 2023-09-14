@@ -108,16 +108,14 @@ export const ListRole: React.FC<any> = (props: any) => {
 	};
 	const onUserSelect = (e: any, rec: any, index: number) => {
 		const { checked } = e.target;
-		let updateCheck = [...localRoleList];
-		// updateCheck[index].isChecked = checked;
-		let findChecked = updateCheck.filter(
-			(item: any) => typeof checkedUser.find((chkUser: any) => item.value === chkUser.value) === 'undefined'
-		).length;
-		console.log(checked, findChecked);
-		// setCheckedUser(findChecked);
-		// setUserList(updateCheck);
 		if (checked) {
+			const isExist = checkedUser.find((chkUser: any) => rec?.value === chkUser?.value);
+			if (!isExist) {
+				setCheckedUser([...checkedUser, rec]);
+			}
 		} else {
+			const filteredList = checkedUser.filter((chkUser: any) => rec?.value !== chkUser?.value);
+			setCheckedUser([...filteredList]);
 		}
 	};
 

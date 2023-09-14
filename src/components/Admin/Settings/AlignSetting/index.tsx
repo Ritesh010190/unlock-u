@@ -367,31 +367,25 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										<Tab icon={<AlignSettingIcon />} label={`${t('alignSettingsLabel')}`} value={0} {...a11yProps(0)} />
 										<Tab
 											icon={<CreateOKRIcon />}
-											label={
-												<Box>
-													{parentOrganisation?.defaultOkrTagName || ''}
-												
-												</Box>
-											}
+											label={<Box>{parentOrganisation?.defaultOkrTagName || ''}</Box>}
 											value={1}
 											{...a11yProps(1)}
 										/>
-											
 									</Tabs>
 									<CycleDropdown
-														allCycleDetails={cycleDetailsForDefaultOkr}
-														currentCycleId={currentCycleId}
-														currentSelectedCycleYear={currentSelectedCycleYear}
-														cycleDuration={cycleDuration}
-														handleCycleChange={handleCycleChange}
-														selectedCycleDetails={selectedCycleDetails}
-														currentCycleYear={currentCycleYear}
-														isCurrentCycle={isCurrentCycle}
-														isCycleDisable={false}
-														editModee={false}
-														setEditModee={() => {}}
-														resToUseInCalendar={() => {}}
-													/>
+										allCycleDetails={cycleDetailsForDefaultOkr}
+										currentCycleId={currentCycleId}
+										currentSelectedCycleYear={currentSelectedCycleYear}
+										cycleDuration={cycleDuration}
+										handleCycleChange={handleCycleChange}
+										selectedCycleDetails={selectedCycleDetails}
+										currentCycleYear={currentCycleYear}
+										isCurrentCycle={isCurrentCycle}
+										isCycleDisable={false}
+										editModee={false}
+										setEditModee={() => {}}
+										resToUseInCalendar={() => {}}
+									/>
 								</Box>
 								<Box className='admin-tabpanel-head-right'></Box>
 							</Box>

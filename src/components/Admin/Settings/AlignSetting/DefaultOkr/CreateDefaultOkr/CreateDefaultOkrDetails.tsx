@@ -4,9 +4,12 @@ import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { Enums } from '../../../../../../config/enums';
+import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
+import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 
 export const CreateDefaultOkrDetails = (props: any) => {
-	const { defaultOkrFormDetails, handleObjectiveNameChange, handleKrNameChange } = props;
+	const { defaultOkrFormDetails, handleObjectiveNameChange, handleKrNameChange, handleKrDrawerOpen } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -29,6 +32,15 @@ export const CreateDefaultOkrDetails = (props: any) => {
 								value={defaultOkrFormDetails?.name || ''}
 								onChange={handleObjectiveNameChange}
 							/>
+							<Box className='default-okr-field-actions'>
+								<OKRButton
+									className='delete-btn'
+									id='objective-delete-btn'
+									icon={<DeleteIcon />}
+									text={t('delete')}
+									title={t('delete')}
+								/>
+							</Box>
 						</Box>
 						{defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length ? (
 							defaultOkrFormDetails?.defaultGoalKeys.map((krItem: any, krIndex: number) => {
@@ -45,6 +57,40 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												value={krItem?.name || ''}
 												onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
 											/>
+											<Box className='default-okr-field-actions'>
+												<Box className='set-timeline-area'>
+													<Box className='timeline-field'>
+														<Box className='calendar-btn'>
+															<OKRButton
+																title={t('blankSelection')}
+																text={'Sep 30 (Q3, 2023'}
+																icon={<CalendarIcon />}
+																handleClick={(e) => {
+																	handleKrDrawerOpen(e);
+																}}
+															/>
+														</Box>
+													</Box>
+												</Box>
+												<OKRButton
+													className={'settings-btn'}
+													id='default-obj-setting-btn'
+													icon={<SettingsIcon />}
+													handleClick={(e) => {
+														handleKrDrawerOpen(e);
+													}}
+													text={t('attributesLabel')}
+													title={t('okrHoverText')}
+													tooltipClassName={'tooltip-layout3'}
+												/>
+												<OKRButton
+													className='delete-btn'
+													id='objective-delete-btn'
+													icon={<DeleteIcon />}
+													text={t('delete')}
+													title={t('delete')}
+												/>
+											</Box>
 										</Box>
 									</Box>
 								);
