@@ -39,6 +39,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
 	// const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	// const [selectedKrCycleDetails, setSelectedKrCycleDetails] = useState<any>(null);
+	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [selectedDesignationOptions, setSelectedDesignationOptions] = useState<any>([]);
 	const [selectedPerformanceRoleOptions, setSelectedPerformanceRoleOptions] = useState<any>([]);
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
@@ -57,6 +59,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
 				setSelectedCycleDetails({ ...currentQuarterDetails });
+				// setSelectedKrCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
 				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
 				// setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
@@ -254,7 +257,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							) => {
 								// range && handleDateOverlapCheck(range, start, end);
 								// console.log(range, start, end, selectionType, isCycleChanged, selCycleData);
-								range && setSelectedDateRange(range);
+								if (range) {
+									setSelectedDateRange(range);
+									setSelectedKrDateRange(range);
+								}
 							}}
 							isDateRangeTextFieldVisible={true}
 							isOnlyDueDateVisible={false}
@@ -335,6 +341,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									{...props}
 									selectedDefaultKrTab={selectedDefaultKrTab}
 									handleTabChange={handleTabChange}
+									allCycleDetails={allCycleDetails}
+									selectedKrDateRange={selectedKrDateRange}
+									setSelectedKrDateRange={setSelectedKrDateRange}
+									isCurrentCycle={isCurrentCycle}
+									selectedKrCycleDetails={selectedCycleDetails}
+									setSelectedKrCycleDetails={setSelectedCycleDetails}
 								/>
 							</Box>
 						}
