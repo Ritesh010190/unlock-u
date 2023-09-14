@@ -20,6 +20,7 @@ import { TaskList } from '../../GlobalTask/TaskList';
 import { updateTask } from '../../../action/myGoal';
 import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
+import { useSnackbar } from 'notistack';
 
 export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	const {
@@ -64,6 +65,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	// console.log('WeeklyTaskDetails ===> ', props);
 
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
 	const dispatch = useDispatch();
 	const minDateValue = new Date();
@@ -82,6 +84,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		goalTypeId: Enums.ZERO,
 		goalId: Enums.ZERO,
 		linkedKRDetails: null,
+		isCheckedInLinked: false,
 	};
 	const staticFilterObj = {
 		isCompleted: false,
@@ -111,6 +114,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	const [openGroupByTask, setOpenGroupByTask] = useState<any>({ taskExpand: false, taskGroupById: 0 });
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 	const [taskGroupByList, setTaskGroupByList] = useState<any>(null);
+	const [dueDateError, setDueDateError] = useState<any>(null);
 
 	// useEffect(() => {
 	// 	window.scrollTo(0, 0);
@@ -272,7 +276,8 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 	/**
 	 * Task List Related
 	 */
-	const callUpdateTaskDetailsAPI = async (task: any, isDateChanged = false) => {
+	const callUpdateTaskDetailsAPI = async (task: any, updateType = '') => {
+		setDueDateError(null);
 		let data: any = {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
@@ -283,6 +288,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			priority: task?.priorityId || Enums.ONE,
 			isCompleted: task?.isCompleted || false,
 			assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
+			isCheckedInLinked: task?.isCheckedInLinked || false,
 		};
 		if (task.link) {
 			let formTaskLink: any[] = [];
@@ -294,35 +300,53 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		setLoader(true);
 		let updateTaskResponse: any = await dispatch(updateTask(data));
 		if (Boolean(updateTaskResponse) && updateTaskResponse?.data?.status === 200) {
-			const { entity } = updateTaskResponse?.data || {};
+			const { entity, messageList } = updateTaskResponse?.data || {};
+			const keys = messageList ? Object.keys(messageList) : [];
+			const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : '';
 			if (entity) {
-				// if (isDateChanged) {
-				// 	if (
-				// 		task?.dueDate &&
-				// 		selectedDate.endDate &&
-				// 		moment(new Date(task?.dueDate)).isAfter(moment(new Date(selectedDate.endDate)))
-				// 	) {
-				// 		const messages = 'Good Job! Your task will be saved in the future week';
-				// 		showApiMsgs(`${messages} `, 'success');
-				// 	}
-				// }
-				// const data = { ...globalTaskRequest };
-				const updatedRecord = {
-					...entity,
-					momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
-					historyDate: entity?.dueDate || null,
-					history: entity.taskName || '',
-				};
-				let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
-				tasksCopy = tasksCopy.map((taskVal: any) => {
-					if (taskVal.taskId === updatedRecord.taskId) {
-						taskVal = updatedRecord;
-						taskVal.isEditMode = false;
-					}
-					return taskVal;
-				});
+				let msg = null;
+				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged' || updateType === 'RemoveKR') {
+					msg = messages || t('taskToastMessage');
+					enqueueSnackbar(msg, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+				}
+				if (updateType === 'CheckInUnlink') {
+					const data = { ...globalTaskRequest };
+					getAllTask(data, true);
+					setTimeout(() => {
+						handleSaveCallBack('');
+					}, 1000);
+				} else {
+					// if (isDateChanged) {
+					// 	if (
+					// 		task?.dueDate &&
+					// 		selectedDate.endDate &&
+					// 		moment(new Date(task?.dueDate)).isAfter(moment(new Date(selectedDate.endDate)))
+					// 	) {
+					// 		const messages = 'Good Job! Your task will be saved in the future week';
+					// 		showApiMsgs(`${messages} `, 'success');
+					// 	}
+					// }
+					// const data = { ...globalTaskRequest };
+					const updatedRecord = {
+						...entity,
+						momentDueDate: entity?.dueDate ? moment(new Date(entity?.dueDate)) : null,
+						historyDate: entity?.dueDate || null,
+						history: entity.taskName || '',
+					};
+					let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+					tasksCopy = tasksCopy.map((taskVal: any) => {
+						if (taskVal.taskId === updatedRecord.taskId) {
+							taskVal = updatedRecord;
+							taskVal.isEditMode = false;
+						}
+						return taskVal;
+					});
 
-				setAllTaskList([...tasksCopy]);
+					setAllTaskList([...tasksCopy]);
+				}
 			}
 			getRecentSearchesList();
 			setLoader(false);
@@ -515,7 +539,12 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 					taskVal[keyName] = task[keyName];
 				}
 				if (keyName2) {
-					taskVal[keyName2] = task[keyName2];
+					if (keyName2 === 'isAnimated') {
+						taskVal[keyName2] = task?.isCompleted;
+					} else {
+						taskVal[keyName2] = task[keyName2];
+					}
+					// taskVal[keyName2] = task[keyName2];
 				}
 				if (keyName3) {
 					taskVal[keyName3] = task[keyName3];
@@ -524,6 +553,34 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 		});
 
 		setAllTaskList([...tasksCopy]);
+	};
+	const handleCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			if (task?.dueDate) {
+				const requestPayload = {
+					...task,
+					isCheckedInLinked: isSelected,
+				};
+				callUpdateTaskDetailsAPI(requestPayload);
+				setDueDateError(null);
+			} else {
+				setDueDateError({ isError: true, itemIndex: task?.taskId });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleRemoveCheckInSelectionOnEdit = (e: any, isSelected: any, task: any) => {
+		try {
+			const requestPayload = {
+				...task,
+				isCheckedInLinked: isSelected,
+			};
+			callUpdateTaskDetailsAPI(requestPayload, 'CheckInUnlink');
+			setDueDateError(null);
+		} catch (error) {
+			console.error(error);
+		}
 	};
 	const handlePriorityChangeOnEdit = (e: any, taskType: number, task: any) => {
 		try {
@@ -548,7 +605,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				isOverDue: false,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-			callUpdateTaskDetailsAPI(requestPayload, true);
+			callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 		} catch (error) {
 			console.error(error);
 		}
@@ -563,7 +620,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			isOverDue: false,
 		};
 		// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'DueDateChanged');
 	};
 	const handleKRLinkOnEdit = (e: any, selectedKR: any, task: any) => {
 		if (selectedKR && selectedKR?.goalKeyId) {
@@ -585,7 +642,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			linkedKRDetails: null,
 		};
 		updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'linkedKRDetails');
-		callUpdateTaskDetailsAPI(requestPayload);
+		callUpdateTaskDetailsAPI(requestPayload, 'RemoveKR');
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any) => {
 		if (selectedUser && selectedUser?.employeeId) {
@@ -605,7 +662,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			const { checked } = e.target;
 			setLoader(true);
 			const updatedTaskDetails = { ...task, isCompleted: checked };
-			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
+			updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted', 'isAnimated');
 			const requestPayload = { taskId: task.taskId, isCompleted: checked };
 			const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
@@ -724,6 +781,8 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 								setIsNewTaskEdited(false);
 								handleSaveCallBack(message);
 							}}
+							dueDateError={dueDateError}
+							setDueDateError={setDueDateError}
 						/>
 					</div>
 				) : (
@@ -800,6 +859,10 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						handleTaskLinkChange={handleTaskLinkChange}
 						checkInUserEmpId={0}
 						// searchedInEmpId={'Current'}
+						dueDateError={dueDateError}
+						setDueDateError={setDueDateError}
+						handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+						handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 					/>
 				)}
 			</Box>

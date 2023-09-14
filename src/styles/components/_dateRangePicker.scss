@@ -218,6 +218,13 @@
 				}
 			}
 		}
+		.date-range-header {
+			padding: 5px;
+			border-bottom: none;
+			.MuiTypography-body1 {
+				display: none;
+			}
+		}
 	}
 
 	.DateRangePicker__HalfDateStates {

@@ -206,7 +206,9 @@ const AlignmentMapChart = (props) => {
 							loadOkr={toggleDetailsCard}
 							loadKRList={toggleKrDetailsCard}
 							toggleVirtualLink={toggleVirtualLink}
+							
 						/>
+						
 					);
 				})
 				.render(treeData.expand, treeData.screenLevel === 1);
@@ -214,6 +216,7 @@ const AlignmentMapChart = (props) => {
 		}
 	};
 	const toggleDetailsCard = (nodeId) => {
+
 		if (treeData.screenLevel === 1) {
 			const data = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
 			const copy = data.map((item) => ({ ...item }));
@@ -234,6 +237,7 @@ const AlignmentMapChart = (props) => {
 				rootMargin: 10,
 				rootOtherMargin: 10,
 			});
+			
 		}
 	};
 

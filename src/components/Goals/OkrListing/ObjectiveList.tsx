@@ -108,7 +108,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
 	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
-	const [showConfetti, setShowConfetti] = useState<boolean>(false);
+	const [errorOpen, setErrorOpen] = useState<boolean>(false);
 	const [krModalProps, setKrModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -132,6 +132,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 	const [openKrId, setOpenKrId] = useState<any>(0);
+	const [isOpenedMoreActionObj, setIsOpenedMoreActionObj] = useState<any>([]);
+	const [isOpenedMoreActionKr, setIsOpenedMoreActionKr] = useState<any>([]);
 
 	const { newKrInOkr, removedKrInOkr } = useSelector((state: any) => state.commonReducer);
 	const dispatch = useDispatch();
@@ -616,6 +618,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const saveChanges = async (event: any, okr: any, saveType: number) => {
 		const data = okr;
+		setErrorOpen(false);
 		const updatedOkr =
 			data && data?.contributors && data?.myGoalsDetails
 				? {
@@ -698,6 +701,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (!checkMandatoryFieldforObjective(okr) && saveType !== 3) {
 				isInvalid = true;
 				setShowTooltip(true);
+				setErrorOpen(true);
 			} else if (
 				saveType !== 3 &&
 				(newKeyList.find(
@@ -710,6 +714,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			) {
 				setShowTooltip(true);
 				isInvalid = true;
+				setErrorOpen(true);
 			}
 
 			if (isError === true) {
@@ -735,6 +740,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
 				}
 				saveChanges(event, updatedDetails, saveType);
+				setErrorOpen(false);
 			} else if (saveType !== 3) {
 				setShowTooltip(true);
 			}
@@ -749,6 +755,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (saveType !== 3 && !checkMandatoryFieldforObjective(okr)) {
 				isInvalid = true;
 				setShowTooltip(true);
+				setErrorOpen(true);
 			} else if (
 				saveType !== 3 &&
 				okr.myGoalsDetails.find(
@@ -757,6 +764,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			) {
 				isInvalid = true;
 				setShowTooltip(true);
+				setErrorOpen(true);
 			}
 			if (!isInvalid) {
 				saveChanges(event, okr, saveType);
@@ -772,15 +780,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-		if (e) {
-			e.preventDefault();
-			e.stopPropagation();
+				if (!errorOpen) {
+			if (e) {
+				e.preventDefault();
+				e.stopPropagation();
+			}
+			if (newKeyList && newKeyList.length > 0) {
+				let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
+				setNewKeyList(newKeyListFiltered);
+			}
+			showActionButton(e, okr, expand);
 		}
-		if (newKeyList && newKeyList.length > 0) {
-			let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
-			setNewKeyList(newKeyListFiltered);
-		}
-		showActionButton(e, okr, expand);
 	};
 
 	const expendKeyResult = (goal: any) => {
@@ -1054,7 +1064,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [showTooltip, setShowTooltip] = useState(false);
 	useEffect(() => {
 		if (showTooltip) {
-			console.log('adssadaddas');
 			setTimeout(() => {
 				setShowTooltip(false);
 			}, 3000);
@@ -1168,7 +1177,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											)}
 										</Box>
 									</Box>
-									<Box className='okr-keys card-toggle' onClick={handleUserClickOnCard}>
+									<Box
+										className={`okr-keys card-toggle ${
+											isOpenedMoreActionObj.includes(okr?.goalObjectiveId) ? 'okr-actions-active' : ''
+										}`}
+										onClick={handleUserClickOnCard}
+									>
 										<OKRButton
 											className={okr.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
 											icon={<RightArrowIcon />}
@@ -1423,6 +1437,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														handleCfrOpen={handleCfrOpen}
 														isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+														isOpenedMoreActionObj={isOpenedMoreActionObj}
+														setIsOpenedMoreActionObj={setIsOpenedMoreActionObj}
+														OkrId={okr.goalObjectiveId}
 													/>
 												)
 											)}
@@ -1526,7 +1543,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
 									} ${kr.edit ? 'kr-title-edited' : ''} ${
 										currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''
-									}`}
+									} `}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
@@ -1583,7 +1600,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															)}
 														</Box>
 													</Box>
-													<Box className='okr-keys card-toggle'>
+													<Box
+														className={`okr-keys card-toggle ${
+															isOpenedMoreActionKr.includes(kr?.goalKeyId) ? 'okr-actions-active' : ''
+														}`}
+													>
 														<OKRButton
 															id={`kr-weight-${kr.goalKeyId}`}
 															title={t('weightHover')}
@@ -1820,6 +1841,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	props.teamsOkr && userDetail.employeeId === okr.owner ? false : true
 																}
 																handleCfrOpen={handleCfrOpen}
+																isOpenedMoreActionKr={isOpenedMoreActionKr}
+																setIsOpenedMoreActionKr={setIsOpenedMoreActionKr}
+																krId={kr.goalKeyId}
 															/>
 														</Box>
 													</Box>
@@ -1857,6 +1881,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													appDrawerInfo={props.appDrawerInfo}
 													setOpenKrId={setOpenKrId}
 													handleCfrOpen={handleCfrOpen}
+													setErrorOpen={setErrorOpen}
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
@@ -1936,7 +1961,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					{okr.expand && !currentUser && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>
 							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
-								<Fragment>
+								<>
 									<OKRButton
 										className='btn-link draft-btn'
 										text={t('saveAsDraft')}
@@ -1945,12 +1970,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										disabled={isDataSaving}
 									/>
 									<Typography>{t('orLabel')}</Typography>
-								</Fragment>
+								</>
 							) : showArchiveList &&
 							  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
 							  okr?.isLastStatusDraft &&
 							  !isLocked ? (
-								<Fragment>
+								<>
 									<OKRButton
 										className='btn-link draft-btn'
 										icon={<SaveAsDraft />}
@@ -1959,7 +1984,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										id={`save-draft-btn-${okr.goalObjectiveId}`}
 									/>
 									<Typography>{t('orLabel')}</Typography>
-								</Fragment>
+								</>
 							) : (
 								<></>
 							)}

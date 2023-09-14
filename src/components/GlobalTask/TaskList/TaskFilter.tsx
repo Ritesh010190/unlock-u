@@ -166,7 +166,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 										</Box>
 										{callingFrom === 'GlobalTask' ? (
 											<Box className='task-source-filter'>
-												<Typography variant='body2'>{t('bySource')}:</Typography>
+												<Typography variant='body2'>{t('byCategory')}:</Typography>
 												<List>
 													{Object.values(globalTaskSourceLabels).map((value, index) => {
 														return (

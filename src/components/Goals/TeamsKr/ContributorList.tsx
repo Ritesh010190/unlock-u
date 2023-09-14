@@ -817,7 +817,7 @@ export const ContributorList: React.FC<any> = (props) => {
 								}}
 							>
 								{<KeyboardBackspaceIcon />}
-								{t('back')}
+								{t('backContributor')}
 							</Button>
 						}
 						isAnyDrawerOpened={props.isAnyDrawerOpened}
