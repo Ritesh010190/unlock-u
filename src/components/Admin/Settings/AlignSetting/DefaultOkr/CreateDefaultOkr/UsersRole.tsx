@@ -63,7 +63,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='user-role-tab'>
-			<Box className='select-role-fields'>
+			<Box className={`select-role-fields ${selectedUser && selectedUser?.length ? 'selected' : ''}`}>
 				<MultiSelect
 					key={'default_okr_assign_users_search'}
 					id='default_okr_assign_users_search'

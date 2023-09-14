@@ -84,6 +84,13 @@
 		.textfield-action-btn {
 			@include justify-content(flex-end);
 		}
+		&.selected {
+			.select-search-dropdown {
+				.react-select__control {
+					@include border-radius(6px 6px 0 6px);
+				}
+			}
+		}
 	}
 	.user-role-tab {
 		.select-search-dropdown.select-search-icon {
@@ -125,6 +132,18 @@
 				}
 			}
 		}
+		&.react-select--is-disabled {
+			.react-select__control {
+				.react-select__value-container {
+					.react-select__placeholder {
+						background: url(/static/media/search-sprite.8e257541.svg) no-repeat 0 0;
+						background-position: 0px 2px;
+						padding-left: 26px;
+						margin-left: 0px;
+					}
+				}
+			}
+		}
 	}
 	.role-tab-selection {
 		@include flex;
@@ -152,6 +171,10 @@
 			margin-bottom: 10px;
 			@include flex;
 			@include justify-content(space-between);
+			@include align-items(center);
+			.MuiTypography-h6 {
+				text-transform: uppercase;
+			}
 			.user-search {
 				.MuiInputBase-root {
 					border-color: rgba($color-input-field, 0.5);
@@ -165,14 +188,23 @@
 				}
 			}
 		}
+		&.all-emp-list {
+			.users-listing {
+				.user-col2,
+				.user-col1 {
+					width: 50% !important;
+					min-width: 50% !important;
+				}
+			}
+		}
 		.users-listing {
 			margin: 0 -10px;
-			width: calc(100% + 10px);
+			width: calc(100% + 20px);
 			.okr-list-panel-head {
 				padding: 0px 10px 5px;
 				ul {
 					li {
-						&:last-child {
+						&.user-col3 {
 							&::before {
 								display: none;
 							}
@@ -181,25 +213,26 @@
 				}
 			}
 			.user-col1 {
-				width: 45%;
-				min-width: 45%;
+				width: 45% !important;
+				min-width: 45% !important;
 				.MuiFormControlLabel-root {
 					margin-right: 5px !important;
 				}
 			}
 			.user-col2 {
-				width: 45%;
-				min-width: 45%;
+				width: 45% !important;
+				min-width: 45% !important;
 			}
 			.user-col3 {
-				width: 10%;
-				min-width: 10%;
+				width: 10% !important;
+				min-width: 10% !important;
 			}
+
 			.users-list-row {
 				padding: 10px;
 				ul {
 					li {
-						&:last-child {
+						.user-col3 {
 							@include justify-content(flex-end);
 						}
 						.user-info {
