@@ -5,7 +5,15 @@ import { useTranslation } from 'react-i18next';
 import _ from 'lodash';
 
 export const SearchField: React.FC<any> = (props) => {
-	const { performSearch, currentCycleSelection, checkSelection, clearSelection, searchText, setSearchText } = props;
+	const {
+		performSearch,
+		currentCycleSelection,
+		checkSelection,
+		clearSelection,
+		searchText,
+		setSearchText,
+		placeholderText,
+	} = props;
 	const { t } = useTranslation();
 
 	const _handleSearch = async (query: any, currentCycleSelection: any) => {
@@ -27,7 +35,7 @@ export const SearchField: React.FC<any> = (props) => {
 			<TextField
 				className='src-field'
 				id='src-field-okr'
-				placeholder={t('searchOkrs')}
+				placeholder={placeholderText || t('searchOkrs')}
 				fullWidth
 				onChange={(e) => handleInputThrottled(e.target.value, currentCycleSelection)}
 				value={searchText}
