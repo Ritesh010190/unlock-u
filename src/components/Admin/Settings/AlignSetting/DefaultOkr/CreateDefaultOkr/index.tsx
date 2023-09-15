@@ -242,6 +242,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									lastName: item?.lastName || '',
 									employeeId: item?.employeeId || '',
 									imagePath: item?.imagePath || '',
+									isActive: item?.isActive,
 								};
 							}
 							return {
