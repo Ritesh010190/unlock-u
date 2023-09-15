@@ -1656,7 +1656,7 @@
 	"designationPlaceholder":"Search and select employee designation to assign",
 	"jobLevelPlaceholder":"Search and select employee level to assign",
 	"userPlaceholder":"Search and select users to assign",
+	"publishedUpdated":"Published and Updated",
+	"unpublished":"Unpublished",
 	"srcObj":"Search objective or key result"
-
-
 }

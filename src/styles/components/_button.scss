@@ -29,7 +29,7 @@ body {
 		&:hover {
 			background: $color-primary1;
 			color: $color-white;
-			box-shadow: button-shadow;
+			@include button-shadow;
 		}
 		&.Mui-disabled {
 			background-color: $color-hover;
