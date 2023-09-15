@@ -26,11 +26,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
 	const [hoverIndex, setHoverIndex] = useState<any>(null);
 
-	// useEffect(() => {
-	// 	const assignIds = defaultOkrFormDetails?.assignIds || [];
-	// 	console.log('AssignChip == useEffect ===> ', assignIds);
-	// }, []);
-
 	const handleTeamOpen = (event: any, indexVal: number) => {
 		setAnchorTeamEl(event.currentTarget);
 		setOpenPopper(true);
@@ -55,7 +50,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 			return [];
 		}
 	};
-	// console.log('AssignChip ===> ', defaultOkrFormDetails?.assignIds);
 
 	return (
 		<Box className='default-assign'>
@@ -120,7 +114,11 @@ export const AssignChip: React.FC<any> = (props: any) => {
 															defaultOkrFormDetails?.assignIds.map((rec: any) => {
 																return (
 																	<ListItem component='div'>
-																		<Box className='user-info '>
+																		<Box
+																			className={`user-info ${
+																				defaultOkrFormDetails?.assignType === Enums.THREE ? 'v-center' : ''
+																			}`}
+																		>
 																			{defaultOkrFormDetails?.assignType === Enums.THREE ? (
 																				<Box className='user-img'>
 																					<Avatar className='avatar-default' src={rec?.imagePath || ''}>

@@ -100,6 +100,21 @@
 				}
 			}
 		}
+		.default-role-list {
+			.users-listing {
+				.user-col1 {
+					width: 40% !important;
+					min-width: 40% !important;
+				}
+				.user-col2 {
+					width: 50% !important;
+					min-width: 50% !important;
+					.MuiTypography-body1 {
+						word-break: break-word;
+					}
+				}
+			}
+		}
 	}
 	.select-search-dropdown.select-search-icon {
 		.react-select__control {
@@ -213,30 +228,37 @@
 				}
 			}
 			.user-col1 {
-				width: 45% !important;
-				min-width: 45% !important;
+				width: 65% !important;
+				min-width: 65% !important;
+				padding-right: 10px !important;
 				.MuiFormControlLabel-root {
 					margin-right: 5px !important;
 				}
 			}
 			.user-col2 {
-				width: 45% !important;
-				min-width: 45% !important;
+				width: 25% !important;
+				min-width: 25% !important;
 			}
 			.user-col3 {
 				width: 10% !important;
 				min-width: 10% !important;
+				@include justify-content(flex-end);
 			}
 
 			.users-list-row {
 				padding: 10px;
 				ul {
 					li {
-						.user-col3 {
-							@include justify-content(flex-end);
+						.MuiFormControlLabel-root {
+							margin-top: -5px;
 						}
 						.user-info {
 							@include align-items(initial);
+							.user-img {
+								.MuiAvatar-root {
+									margin-top: 0;
+								}
+							}
 							.user-info-details {
 								@include flex;
 								@include align-items(center);

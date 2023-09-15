@@ -1658,5 +1658,6 @@
 	"userPlaceholder":"Search and select users to assign",
 	"publishedUpdated":"Published and Updated",
 	"unpublished":"Unpublished",
-	"srcObj":"Search objective or key result"
+	"srcObj":"Search objective or key result",
+	"backContributor":"Add/edit contributor"
 }
