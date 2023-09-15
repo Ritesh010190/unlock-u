@@ -156,6 +156,23 @@
 			.drawer-inner-content {
 				.drawer-tabs-panel {
 					padding: 0 !important;
+					.drawer-form-fields {
+						.drawer-input-field {
+							input {
+								&.form-control {
+									width: 305px;
+								}
+							}
+							.cycle-and-remaining-days {
+								max-width: 305px;
+							}
+							&.choose-metric-field {
+								padding-top: 30px;
+								padding-bottom: 30px;
+								background: $color-bg-form;
+							}
+						}
+					}
 				}
 			}
 		}
