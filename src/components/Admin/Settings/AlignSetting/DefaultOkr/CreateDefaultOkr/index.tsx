@@ -16,7 +16,6 @@ import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
 import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
 import { DefaultKeyResultAttributes } from './DefaultKeyResultAttributes';
 import AlertDialog from '../../../../../Common/Dialog';
-import { number } from 'prop-types';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
