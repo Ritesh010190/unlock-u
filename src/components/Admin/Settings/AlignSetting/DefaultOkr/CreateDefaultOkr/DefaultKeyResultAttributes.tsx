@@ -122,10 +122,10 @@ export const DefaultKeyResultAttributes = (props: any) => {
 									setEditModee={() => {}}
 									showBottomText={true}
 								/>
-								{/* <Box className={`cycle-days`}>
-									<Typography variant='h6'>{`Cycle Q3, 2023`}</Typography>
-								</Box> */}
 							</Box>
+						</Box>
+						<Box className='drawer-input-field choose-metric-field'>
+							<Box className='default-kr-measure-unit'></Box>
 						</Box>
 					</form>
 				</Box>

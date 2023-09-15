@@ -319,7 +319,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 									{localRoleList?.map((item: any, indexVal: number) => {
 										return (
 											<Box
-												className='users-list-row'
+												className='users-list-row deleted-user-row'
 												key={`selected_user_role_designation_index_${indexVal}`}
 												id={`selected_user_role_designation_index_${indexVal}`}
 											>
@@ -361,6 +361,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 																		? item?.label || getFullName(item)
 																		: ''}
 																</Typography>
+																<Chip className='delete-chip' label={t('delete')} />
 															</Box>
 														</Box>
 													</ListItem>

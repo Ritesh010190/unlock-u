@@ -244,6 +244,31 @@
 						}
 					}
 				}
+				&.deleted-user-row {
+					background: $color-bg-teamstag;
+					.user-info {
+						.user-img {
+							.MuiAvatar-root {
+								opacity: 0.5;
+							}
+						}
+						.user-info-details {
+							.MuiTypography-body1 {
+								opacity: 0.5;
+							}
+							.delete-chip {
+								height: auto;
+								padding: 0 7px;
+								background: $color-okr-highlighter;
+								border: 1px solid #f3c3c3;
+								.MuiChip-label {
+									color: $color-tags-new;
+									line-height: $line-height5;
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}
