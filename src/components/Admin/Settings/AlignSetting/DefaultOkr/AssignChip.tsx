@@ -26,11 +26,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
 	const [hoverIndex, setHoverIndex] = useState<any>(null);
 
-	// useEffect(() => {
-	// 	const assignIds = defaultOkrFormDetails?.assignIds || [];
-	// 	console.log('AssignChip == useEffect ===> ', assignIds);
-	// }, []);
-
 	const handleTeamOpen = (event: any, indexVal: number) => {
 		setAnchorTeamEl(event.currentTarget);
 		setOpenPopper(true);
@@ -55,7 +50,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 			return [];
 		}
 	};
-	// console.log('AssignChip ===> ', defaultOkrFormDetails?.assignIds);
 
 	return (
 		<Box className='default-assign'>

@@ -351,10 +351,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		});
 		setSelectedCycleDetails({
 			...quarterData,
-			year: year || currentSelectedCycleYear
+			year: year || currentSelectedCycleYear,
 		});
 		handleTabChange({}, 1);
-
 	};
 
 	return (
@@ -384,33 +383,32 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 							<Box className='admin-tabpanel-head'>
 								<Box className='admin-tabpanel-head-left'>
 									{console.log(selectedCycleDetails)}
-									<Tabs
-										className='okr-tab-button'
-										value={tabSelected}
-										aria-label='Align Tabs'
-									>
+									<Tabs className='okr-tab-button' value={tabSelected} aria-label='Align Tabs'>
 										<Tab
 											icon={<AlignSettingIcon />}
 											label={`${t('alignSettingsLabel')}`}
 											onClick={(e) => handleTabClick(e, 0)}
 											value={0}
-											{...a11yProps(0)} />
+											{...a11yProps(0)}
+										/>
 										<Tab
 											icon={<CreateOKRIcon />}
 											label={
 												<Box>
 													{parentOrganisation?.defaultOkrTagName || ''}
-													{`${t('cycle')} : ${selectedCycleDetails
-														? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
-														: ''
-														}`}
+													{`${t('cycle')} : ${
+														selectedCycleDetails
+															? `${selectedCycleDetails?.symbol}, ${
+																	selectedCycleDetails?.year || currentSelectedCycleYear
+															  }`
+															: ''
+													}`}
 												</Box>
 											}
 											onClick={(e) => handleClick(e, 1)}
 											value={1}
 											{...a11yProps(1)}
 										/>
-
 									</Tabs>
 									<CycleDropdown
 										allCycleDetails={cycleDetailsForDefaultOkr}
@@ -423,8 +421,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										isCurrentCycle={isCurrentCycle}
 										isCycleDisable={false}
 										editModee={false}
-										setEditModee={() => { }}
-										resToUseInCalendar={() => { }}
+										setEditModee={() => {}}
+										resToUseInCalendar={() => {}}
 									/>
 								</Box>
 
@@ -459,12 +457,13 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 																<CycleDropdownData
 																	allCycleDetails={cycleDetailsForDefaultOkr}
 																	currentCycleId={currentCycleId}
-																	handleChange={() => { }}
+																	handleChange={() => {}}
 																	redirectTo={(id: any, quarterData: any, year: any) => {
 																		handleCycleChange(id, quarterData, year);
 																	}}
 																	selectedCycle={selectedCycle}
-																/></Box>
+																/>
+															</Box>
 														</Box>
 													</ClickAwayListener>
 												</Paper>

@@ -18,6 +18,7 @@ import { DefaultObjTab, DefaultObjTabPanel } from './DefaultObjTab';
 import { DesignationRole } from './DesignationRole';
 import { JobLevelRole } from './JobLevelRole';
 import { UsersRole } from './UsersRole';
+import { Enums } from '../../../../../../config/enums';
 
 export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -40,6 +41,22 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		handleAllEmployeeSelection,
 	} = props;
 	const { t } = useTranslation();
+
+	useEffect(() => {
+		if (defaultOkrFormDetails && defaultOkrFormDetails?.assignType) {
+			console.log(defaultOkrFormDetails?.assignIds);
+			if (defaultOkrFormDetails?.assignType === Enums.ONE) {
+				setSelectedRoleTab(Enums.ZERO);
+			} else if (defaultOkrFormDetails?.assignType === Enums.TWO) {
+				setSelectedRoleTab(Enums.ONE);
+			} else if (defaultOkrFormDetails?.assignType === Enums.THREE) {
+				setSelectedRoleTab(Enums.TWO);
+			} else if (defaultOkrFormDetails?.assignType === Enums.FOUR) {
+				setSelectedRoleTab(Enums.ZERO);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	const a11yProps = (index: number) => {
 		return {
