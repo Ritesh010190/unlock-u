@@ -19,6 +19,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 		// handleUpdateAssignIds,
 		defaultOkrFormDetails,
 		allEmployeeChecked,
+		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -53,13 +54,27 @@ export const UsersRole: React.FC<any> = (props: any) => {
 		return dispatch(getUserListUsingSearchForDefaultOkr(searchText, page, pageSize, type));
 	};
 	const handleUsersSave = () => {
-		setSelectedUsersOptions(selectedUser);
+		if (selectedUsersOptions && selectedUsersOptions?.length) {
+			const uniqueItem: any = [...selectedUsersOptions];
+			selectedUser &&
+				selectedUser?.length &&
+				selectedUser.forEach((item: any) => {
+					const isExist = selectedUsersOptions?.find((rec: any) => rec?.value === item?.value);
+					if (!isExist) {
+						uniqueItem.push({ ...item });
+					}
+				});
+
+			setSelectedUsersOptions(uniqueItem);
+		} else {
+			setSelectedUsersOptions(selectedUser);
+		}
 		setSelectedUser([]);
 	};
 	const handleUsersCancel = () => {
 		setSelectedUser([]);
 	};
-	// console.log('emptyRecords ==>', emptyRecords, selectedUser);
+	// console.log('UsersRole ==>', selectedUsersOptions);
 
 	return (
 		<Box className='user-role-tab'>
@@ -115,6 +130,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 					defaultOkrFormDetails={defaultOkrFormDetails}
 					assignType={Enums.THREE}
 					allEmployeeChecked={allEmployeeChecked}
+					handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 				/>
 			</Box>
 		</Box>

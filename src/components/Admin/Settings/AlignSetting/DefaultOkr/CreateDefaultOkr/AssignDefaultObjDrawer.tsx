@@ -39,19 +39,70 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		defaultOkrFormDetails,
 		allEmployeeChecked,
 		handleAllEmployeeSelection,
+		setAllEmployeeChecked,
+		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
 
 	useEffect(() => {
 		if (defaultOkrFormDetails && defaultOkrFormDetails?.assignType) {
-			console.log(defaultOkrFormDetails?.assignIds);
 			if (defaultOkrFormDetails?.assignType === Enums.ONE) {
 				setSelectedRoleTab(Enums.ZERO);
+				const updateDetails: any = [];
+
+				defaultOkrDesignationDetails &&
+					defaultOkrDesignationDetails?.length &&
+					defaultOkrDesignationDetails.forEach((item: any) => {
+						const isExist = defaultOkrFormDetails?.assignIds?.find((rec: any) => rec?.assignId === item?.designationId);
+						if (isExist) {
+							updateDetails.push({
+								label: item?.designationName || '',
+								value: item?.designationId || 0,
+								userCount: item?.userCount || 0,
+								id: item?.designationId || 0,
+							});
+						}
+					});
+				setSelectedDesignationOptions(updateDetails);
 			} else if (defaultOkrFormDetails?.assignType === Enums.TWO) {
 				setSelectedRoleTab(Enums.ONE);
+				const updateDetails: any = [];
+
+				defaultOkPerformanceRoleDetails &&
+					defaultOkPerformanceRoleDetails?.length &&
+					defaultOkPerformanceRoleDetails.forEach((item: any) => {
+						const isExist = defaultOkrFormDetails?.assignIds?.find(
+							(rec: any) => rec?.assignId === item?.performanceRoleId
+						);
+						if (isExist) {
+							updateDetails.push({
+								label: item?.performanceRoleName || '',
+								value: item?.performanceRoleId || 0,
+								userCount: item?.userCount || 0,
+								id: item?.performanceRoleId || 0,
+							});
+						}
+					});
+				setSelectedPerformanceRoleOptions(updateDetails);
 			} else if (defaultOkrFormDetails?.assignType === Enums.THREE) {
 				setSelectedRoleTab(Enums.TWO);
+				const updateDetails = defaultOkrFormDetails?.assignIds?.map((item: any) => {
+					return {
+						label: item?.name || '',
+						value: item?.assignId || 0,
+						userCount: item?.userCount || 0,
+						id: item?.assignId || 0,
+						firstName: item?.firstName || '',
+						lastName: item?.lastName || '',
+						employeeId: item?.employeeId || '',
+						imagePath: item?.imagePath || '',
+					};
+				});
+				setSelectedUsersOptions(updateDetails);
 			} else if (defaultOkrFormDetails?.assignType === Enums.FOUR) {
+				setSelectedRoleTab(Enums.ZERO);
+				setAllEmployeeChecked(true);
+			} else {
 				setSelectedRoleTab(Enums.ZERO);
 			}
 		}
@@ -109,6 +160,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 								handleUpdateAssignIds={handleUpdateAssignIds}
 								defaultOkrFormDetails={defaultOkrFormDetails}
 								allEmployeeChecked={allEmployeeChecked}
+								handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 							/>
 						</DefaultObjTabPanel>
 						<DefaultObjTabPanel value={selectedRoleTab} index={1}>
@@ -120,6 +172,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 								handleUpdateAssignIds={handleUpdateAssignIds}
 								defaultOkrFormDetails={defaultOkrFormDetails}
 								allEmployeeChecked={allEmployeeChecked}
+								handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 							/>
 						</DefaultObjTabPanel>
 						<DefaultObjTabPanel value={selectedRoleTab} index={2}>
@@ -130,6 +183,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 								handleUpdateAssignIds={handleUpdateAssignIds}
 								defaultOkrFormDetails={defaultOkrFormDetails}
 								allEmployeeChecked={allEmployeeChecked}
+								handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 							/>
 						</DefaultObjTabPanel>
 					</Box>

@@ -16,6 +16,8 @@ import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
 import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
 import { DefaultKeyResultAttributes } from './DefaultKeyResultAttributes';
 import AlertDialog from '../../../../../Common/Dialog';
+import { number } from 'prop-types';
+import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const {
@@ -54,6 +56,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [allEmployeeChecked, setAllEmployeeChecked] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [showErrorMessageModal, setShowErrorMessageModal] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
 			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
@@ -104,6 +108,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				// console.log(selectedRoleTab); // 0 == Designation, 1 == Job Level, 2 == Users
 				if (allEmployeeChecked) {
 					handleUpdateAssignIds([{ defaultGoalObjectiveAssignMappingId: Enums.ZERO, assignId: Enums.ZERO }], 4);
+					setDefaultOkrFormEdited(false);
+					setOpenDefaultObjDrawer(false);
 				} else {
 					const message = 'Please select some designation/job levels/users or all employee';
 					if (selectedRoleTab === 0) {
@@ -119,7 +125,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							});
 						}
 					} else if (selectedRoleTab === 1) {
-						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.legth) {
+						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) {
 							handleUpdateAssignIds(selectedPerformanceRoleOptions, 2);
 							setDefaultOkrFormEdited(false);
 							setOpenDefaultObjDrawer(false);
@@ -271,6 +277,59 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			setSelectedUsersOptions([]);
 		} catch (error) {}
 	};
+	const handleSelectedRoleDeletion = (
+		event: any, // button event
+		item: any, // array for single or bulk
+		indexVal: number, // item index for single item
+		deleteType: string, // single bulk
+		assignType: number // 1 2 3
+	) => {
+		setModalProps({
+			open: true,
+			message: '',
+			details: {
+				headingText: t('deletePerformanceCycle'),
+				subHeading: t('deletePerformanceCycleSubHead'),
+				matchString: Enums.DELETE_TEXT,
+				item,
+				indexVal,
+				deleteType,
+				assignType,
+			},
+		});
+	};
+
+	const handleConfirmationCloseModal = async (e: any, type: any) => {
+		try {
+			// e.preventDefault();
+			if (type === 1) {
+				const { item, indexVal, deleteType, assignType } = modalProps?.details || {};
+				console.log(item, indexVal, deleteType, assignType);
+				if (assignType === Enums.ONE) {
+					// if (deleteType === 'single') {
+					// } else if (deleteType === 'bulk') {
+					// }
+					let updatedList = [...selectedDesignationOptions];
+					updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+					setSelectedDesignationOptions(updatedList);
+				} else if (assignType === Enums.TWO) {
+					let updatedList = [...selectedPerformanceRoleOptions];
+					updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+					setSelectedPerformanceRoleOptions(updatedList);
+				} else if (assignType === Enums.THREE) {
+					let updatedList = [...selectedUsersOptions];
+					updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+					setSelectedUsersOptions(updatedList);
+				} else {
+				}
+				setModalProps({ open: false, message: '', details: '' });
+			} else {
+				setModalProps({ open: false, message: '', details: '' });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	console.log('defaultOkrFormDetails ===> ', defaultOkrFormDetails);
 
@@ -373,6 +432,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									defaultOkrFormDetails={defaultOkrFormDetails}
 									allEmployeeChecked={allEmployeeChecked}
 									handleAllEmployeeSelection={handleAllEmployeeSelection}
+									setAllEmployeeChecked={setAllEmployeeChecked}
+									handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 								/>
 							</Box>
 						}
@@ -433,6 +494,17 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						setShowErrorMessageModal(false);
 					}}
 					modalOpen={showErrorMessageModal.open}
+				/>
+			)}
+			{modalProps && modalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={modalProps.open}
+					handleCloseModal={(e: any) => handleConfirmationCloseModal(e, 2)}
+					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
+					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
+					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
 				/>
 			)}
 		</>

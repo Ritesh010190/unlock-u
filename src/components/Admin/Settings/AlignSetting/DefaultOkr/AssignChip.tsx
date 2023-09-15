@@ -63,6 +63,13 @@ export const AssignChip: React.FC<any> = (props: any) => {
 						<Box className='chip-placeholder'></Box>
 						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
 					</Box>
+				) : defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+					<Box className='list-assign-role'>
+						<Box className='list-item'>
+							<Chip label={<span>{'All Employee'}</span>} className={`default-chip-avatar default-chip`} />
+						</Box>
+						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
+					</Box>
 				) : (
 					<Box className='list-assign-role'>
 						{getChipItems()?.length ? (
