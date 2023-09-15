@@ -364,7 +364,6 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					fullWidth
 					multiline={false}
 					maxRows={3}
-					inputProps={{ maxLength: 150 }}
 					placeholder={'Add task'}
 					InputProps={{
 						startAdornment: (
@@ -417,6 +416,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								className='save-btn'
 								id={'save-btn'}
 								icon={<TickIcon />}
+								disabled={loader}
 								handleClick={handleSaveCreateTaskClick}
 							/>
 						</Box>
