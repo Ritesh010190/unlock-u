@@ -100,7 +100,9 @@ export const AssignChip: React.FC<any> = (props: any) => {
 													<span>{rec?.name || ''}</span>
 												</>
 											}
-											className='default-chip-avatar'
+											className={`default-chip-avatar ${
+												defaultOkrFormDetails?.assignType === Enums.THREE ? '' : 'default-chip'
+											}`}
 										/>
 										{openPopper && indexVal === hoverIndex ? (
 											<Popper

@@ -2604,6 +2604,12 @@ body {
 				padding: 0px;
 				text-transform: initial;
 			}
+			&.default-chip {
+				padding-left: 7px;
+				.MuiChip-label {
+					margin: 0;
+				}
+			}
 		}
 	}
 }
