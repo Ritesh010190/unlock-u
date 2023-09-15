@@ -16,6 +16,7 @@ import {
 	FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	OPEN_ADMIN_COPY_OKR,
+	SET_TOTAL_EMPLOYEE_COUNT,
 } from './actionTypes';
 
 export const setCycleDetailsForDefaultOkr = (payload) => ({
@@ -126,3 +127,8 @@ export const getAdminDefaultOkrList = (data) => {
 		return ListDefaultOkrAPI(data);
 	};
 };
+
+export const setTotalEmployeeCount = (payload) => ({
+	type: SET_TOTAL_EMPLOYEE_COUNT,
+	payload,
+});

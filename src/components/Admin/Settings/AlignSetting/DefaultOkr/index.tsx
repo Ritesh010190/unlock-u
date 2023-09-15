@@ -3,7 +3,7 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useSnackbar } from 'notistack';
-import { getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
+import { getAdminDefaultOkrList, setTotalEmployeeCount } from '../../../../../action/adminDefaultOkr';
 import { DefaultOkrList } from './DefaultOkrList';
 
 export const DefaultOkr: React.FC<any> = (props: any) => {
@@ -24,8 +24,13 @@ export const DefaultOkr: React.FC<any> = (props: any) => {
 	}, []);
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		const response: any = await dispatch(getAdminDefaultOkrList(requestPayload));
-		if (response.data.status === 200) {
-			setListingData(response.data.entity.defaultGoalObjectiveResponse);
+		if (response && response?.data && response?.data?.status === 200) {
+			const { entity } = response?.data || {};
+			const { defaultGoalObjectiveResponse, totalEmployeeCount } = entity || {};
+			setListingData(
+				defaultGoalObjectiveResponse && defaultGoalObjectiveResponse?.length ? defaultGoalObjectiveResponse : []
+			);
+			dispatch(setTotalEmployeeCount(totalEmployeeCount || 0));
 		} else {
 		}
 	};

@@ -370,6 +370,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
 					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
 					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+					selectedCycleDetailsInTab={selectedCycleDetails}
 				/>
 			) : (
 				<>

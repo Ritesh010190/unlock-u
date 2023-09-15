@@ -9,13 +9,15 @@ import {
 	FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	OPEN_ADMIN_COPY_OKR,
+	SET_TOTAL_EMPLOYEE_COUNT,
 } from '../action/actionTypes';
 
 const INITIAL_STATE = {
 	cycleDetailsForDefaultOkr: null,
 	designationDetailsForDefaultOkr: null,
 	performanceRoleDetailsForDefaultOkr: null,
-	openCopyOkr: false
+	openCopyOkr: false,
+	totalUserCount: 0,
 };
 
 export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {
@@ -40,6 +42,8 @@ export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {
 			return { ...state, performanceRoleDetailsForDefaultOkr: null };
 		case OPEN_ADMIN_COPY_OKR:
 			return { ...state, openCopyOkr: action.payload };
+		case SET_TOTAL_EMPLOYEE_COUNT:
+			return { ...state, totalUserCount: action.payload };
 		default:
 			return { ...state };
 	}

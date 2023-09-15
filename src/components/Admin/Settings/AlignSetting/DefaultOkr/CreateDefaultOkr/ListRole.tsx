@@ -23,6 +23,7 @@ import { CrossIcon, SortingIcon, TickIcon } from '../../../../../../config/svg/C
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../../config/enums';
 import { getFullName, getUserName } from '../../../../../../config/utils';
+import { useSelector } from 'react-redux';
 
 export const ListRole: React.FC<any> = (props: any) => {
 	const {
@@ -35,6 +36,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
+	const { totalUserCount } = useSelector((state: any) => state.adminDefaultOkrReducer);
 
 	const [localRoleList, setLocalRoleList] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
@@ -208,7 +210,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 										<ListItem className='user-col2'>
-											<Typography variant='body1'>{'1500<Need to update>'}</Typography>
+											<Typography variant='body1'>{totalUserCount || Enums.ZERO}</Typography>
 										</ListItem>
 									</List>
 								</Box>

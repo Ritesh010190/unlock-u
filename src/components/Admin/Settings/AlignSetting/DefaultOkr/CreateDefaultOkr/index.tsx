@@ -29,6 +29,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setDefaultOkrFormDetails,
 		defaultOkrDesignationDetails,
 		defaultOkPerformanceRoleDetails,
+		selectedCycleDetailsInTab,
 	} = props;
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
@@ -61,7 +62,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
 			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
-				setSelectedCycleDetails({ ...currentQuarterDetails });
+				setSelectedCycleDetails(selectedCycleDetailsInTab ? selectedCycleDetailsInTab : { ...currentQuarterDetails });
 				// setSelectedKrCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
 				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
