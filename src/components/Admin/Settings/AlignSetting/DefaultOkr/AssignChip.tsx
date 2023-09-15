@@ -120,7 +120,11 @@ export const AssignChip: React.FC<any> = (props: any) => {
 															defaultOkrFormDetails?.assignIds.map((rec: any) => {
 																return (
 																	<ListItem component='div'>
-																		<Box className='user-info '>
+																		<Box
+																			className={`user-info ${
+																				defaultOkrFormDetails?.assignType === Enums.THREE ? 'v-center' : ''
+																			}`}
+																		>
 																			{defaultOkrFormDetails?.assignType === Enums.THREE ? (
 																				<Box className='user-img'>
 																					<Avatar className='avatar-default' src={rec?.imagePath || ''}>
