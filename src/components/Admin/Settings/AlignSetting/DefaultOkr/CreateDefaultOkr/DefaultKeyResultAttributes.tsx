@@ -37,6 +37,8 @@ function a11yProps(index: number) {
 
 export const DefaultKeyResultAttributes = (props: any) => {
 	const {
+		defaultOkrFormDetails,
+		krDetails,
 		selectedDefaultKrTab,
 		handleTabChange,
 		selectedKrCycleDetails,
@@ -47,6 +49,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		isCurrentCycle,
 	} = props;
 	const { t } = useTranslation();
+	console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
 
 	return (
 		<>
@@ -102,7 +105,10 @@ export const DefaultKeyResultAttributes = (props: any) => {
 										isCycleChanged: Boolean,
 										selectedQuarterData: any
 									) => {
-										console.log(range, start, end, selectionType, isCycleChanged, selectedQuarterData);
+										// console.log(range, start, end, selectionType, isCycleChanged, selectedQuarterData);
+										if (range) {
+											setSelectedKrDateRange(range);
+										}
 									}}
 									bottomChildComponent={<></>}
 									allCycleDetails={allCycleDetails}
