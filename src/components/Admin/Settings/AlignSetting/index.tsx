@@ -24,6 +24,7 @@ import {
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { CycleDropdownData } from '../../../Common/CycleDropdownData';
+import { getOkrMasterData } from '../../../../action/myGoal';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -46,6 +47,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		performanceRoleDetailsForDefaultOkr,
 		openCopyOkr,
 	} = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const moment = extendMoment(Moment);
 	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
@@ -155,6 +157,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		dispatch(getDefaultOkrCycleDetails());
 		dispatch(getDefaultOkrDesignation());
 		dispatch(getDefaultOkrPerformanceRole());
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 

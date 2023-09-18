@@ -1,11 +1,36 @@
-import React from 'react';
-import { Box, FormLabel, Tab, Tabs, TextField, Typography } from '@material-ui/core';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+	Box,
+	ClickAwayListener,
+	FormLabel,
+	Grow,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+	Tab,
+	Tabs,
+	TextField,
+	Typography,
+	FormControlLabel,
+	Switch,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
-import { KeyResultIcon } from '../../../../../../config/svg/MyGoalSvg';
-import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import {
+	DollarIcon,
+	EuroIcon,
+	KeyResultIcon,
+	PoundIcon,
+	RupeeIcon,
+	YenIcon,
+} from '../../../../../../config/svg/MyGoalSvg';
+import { CalendarIcon, KababIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../../config/enums';
+import { useSelector } from 'react-redux';
+import { OKRButton } from '../../../../../Common/OKRButton';
+import { getLocalStorageItem } from '../../../../../../services/StorageService';
 
 export const DefaultKrAttributesTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index } = props;
@@ -47,9 +72,150 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		selectedKrDateRange,
 		setSelectedKrDateRange,
 		isCurrentCycle,
+		keyData,
+		setKeyData,
 	} = props;
 	const { t } = useTranslation();
-	console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
+	const prgressMeasureRef: any = useRef();
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+
+	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
+	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
+	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
+	const [metricData, setMetricData] = useState<any>([]);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [openMenu, setOpenMenu] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (Boolean(okrMasterData)) {
+			setMasterData();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [okrMasterData]);
+	useEffect(() => {
+		if (krDetails?.krItem) {
+			setKeyData(krDetails?.krItem);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [krDetails]);
+
+	const setMasterData = async () => {
+		try {
+			const { metricMasters } = okrMasterData || {};
+			const updatedData =
+				Boolean(metricMasters) && metricMasters.length
+					? metricMasters.map(async (item: any, index: number) => {
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							// if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+							// 	//item.activeButton = Enums.ACTIVE;
+							// 	//item.isDisabled = true;
+							// 	//updateKeyAttrDetail('metricId', item.metricId);
+							// }
+							return item;
+					  })
+					: [];
+			setMetricData(await Promise.all(updatedData));
+		} catch (e) {}
+	};
+
+	const getCurrencyIcon = (currencyName: String) => {
+		switch (currencyName) {
+			case 'Dollar':
+				return <DollarIcon />;
+			case 'Euro':
+				return <EuroIcon />;
+			case 'Rupee':
+				return <RupeeIcon />;
+			case 'Yen':
+				return <YenIcon />;
+			case 'Pound':
+				return <PoundIcon />;
+			default:
+				break;
+		}
+	};
+
+	const setActiveMetric = (item: any) => {
+		let metricId = keyData.metricType;
+		if (metricId === item.metricId) {
+			return 'active';
+		} else if (metricId === Enums.ZERO && item.metricId === Enums.FIVE) {
+			//return 'active';
+		}
+
+		return item.activeButton;
+	};
+	const CurrencyList: React.FC<any> = ({ open }) => {
+		const { metricMasters } = okrMasterData;
+		const currencyMetric =
+			Boolean(metricMasters) && metricMasters.length && metricMasters.find((item: any) => item.metricId === 2);
+		const currencyList = Boolean(currencyMetric) && currencyMetric.metricDataMaster;
+
+		return (
+			<MenuList autoFocusItem={open}>
+				{Boolean(currencyList) && currencyList.length ? (
+					currencyList.map((item: any) => (
+						<MenuItem onClick={() => handleCurrencySelection(item)}>
+							{getCurrencyIcon(item.name)}
+							{item.name}
+						</MenuItem>
+					))
+				) : (
+					<></>
+				)}
+			</MenuList>
+		);
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+		setOpenMenu(false);
+	};
+	const handleMetric = (event: any, item: any) => {
+		try {
+			if (item?.metricId === Enums.TWO) {
+				setAnchorEl(event.currentTarget);
+				setOpenMenu(true);
+			} else {
+				setKeyData({ ...keyData, metricType: item.metricId || Enums.ZERO, currencyId: Enums.ZERO });
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+	const handleCurrencySelection = (selectedCurrency: any) => {
+		try {
+			if (selectedCurrency) {
+				setSelectedCurrency(selectedCurrency);
+				setIsNoUnitOrBoolean(selectedCurrency);
+				setKeyData({ ...keyData, currencyId: selectedCurrency.dataId || Enums.ZERO, metricType: Enums.TWO });
+				setAnchorEl(null);
+				setOpenMenu(false);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleIsAddContributorAllowClick = (event: any) => {
+		try {
+			const { checked } = event?.target || {};
+			setKeyData({ ...keyData, isAddContributorAllow: Boolean(checked) });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleKrNameChange = (event: any) => {
+		try {
+			const { value } = event?.target || {};
+			setKeyData({ ...keyData, name: value });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	// console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
+	console.log('DefaultKeyResultAttributes ===> ', keyData);
 
 	return (
 		<>
@@ -61,10 +227,11 @@ export const DefaultKeyResultAttributes = (props: any) => {
 						multiline
 						minRows={2}
 						maxRows={2}
-						value={krDetails?.name || ''}
+						value={keyData?.name || ''}
 						placeholder={t('KeyResultPlaceholderText')}
 						InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 						id='inputKrTitle'
+						onChange={handleKrNameChange}
 					/>
 				</Box>
 				<Box className='drawer-input-field'>
@@ -89,8 +256,8 @@ export const DefaultKeyResultAttributes = (props: any) => {
 								</FormLabel>
 								<ReactDateRangePicker
 									type={'KRAttribute'}
-									startDateValue={krDetails?.startDate ? krDetails?.startDate : new Date()}
-									endDateValue={krDetails?.endDate ? krDetails?.endDate : new Date()}
+									startDateValue={keyData?.startDate ? keyData?.startDate : new Date()}
+									endDateValue={keyData?.endDate ? keyData?.endDate : new Date()}
 									minimumDate={
 										selectedKrCycleDetails?.startDate ? new Date(selectedKrCycleDetails?.startDate) : new Date()
 									}
@@ -104,8 +271,9 @@ export const DefaultKeyResultAttributes = (props: any) => {
 										selectedQuarterData: any
 									) => {
 										// console.log(range, start, end, selectionType, isCycleChanged, selectedQuarterData);
-										if (range) {
+										if (range && start && end) {
 											setSelectedKrDateRange(range);
+											setKeyData({ ...keyData, startDate: start, endDate: end });
 										}
 									}}
 									bottomChildComponent={<></>}
@@ -129,7 +297,88 @@ export const DefaultKeyResultAttributes = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='drawer-input-field choose-metric-field'>
-							<Box className='default-kr-measure-unit'></Box>
+							<Box className='default-kr-measure-unit'>
+								<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
+									{t('Progress Measurement')}
+								</FormLabel>
+								<Box className='choose-metric-msg'>
+									<Typography id='metric-helptext' className='short-des-text'>
+										{t('Choose a metric type to measure the progress')}
+									</Typography>
+								</Box>
+								<Box className='display-flex'>
+									{metricData.map((item: any, index: number) => {
+										const { Component } = item;
+										return (
+											<OKRButton
+												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
+												handleClick={(event: any) => {
+													//setCallOut && setCallOut(initialCallout);
+													handleMetric(event, item);
+													//callOutMetricsField(item);
+												}}
+												key={index}
+												id={`measure-btn-${index}`}
+												icon={<Component />}
+												text={
+													item.name === 'Currency' ? (
+														<>
+															{item.description}
+															<KababIcon />
+														</>
+													) : (
+														item.description
+													)
+												}
+												title={
+													!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
+														item.name === 'Percentage' ? (
+															t('percentageMetricText')
+														) : item.name === 'Numbers' ? (
+															t('numberMetricText')
+														) : item.name === 'Currency' ? (
+															t('currencyMetricText')
+														) : item.name === 'Boolean' ? (
+															t('booleanMetricText')
+														) : item.name === 'NoUnits' ? (
+															t('noUnitsMetricText')
+														) : (
+															<></>
+														)
+													) : (
+														''
+													)
+												}
+												tooltipClassName='tooltip-layout4'
+											/>
+										);
+									})}
+									<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
+										{({ TransitionProps }) => (
+											<Grow {...TransitionProps}>
+												<Paper>
+													<ClickAwayListener onClickAway={handleClose}>
+														<CurrencyList open={openMenu} />
+													</ClickAwayListener>
+												</Paper>
+											</Grow>
+										)}
+									</Popper>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='drawer-input-field choose-metric-field'>
+							<FormControlLabel
+								control={
+									<Switch
+										id='isAddContributorAllow'
+										name='isAddContributorAllow'
+										checked={keyData?.isAddContributorAllow}
+										onClick={handleIsAddContributorAllowClick}
+									/>
+								}
+								label={t('Allow users to add contributors')}
+							/>
 						</Box>
 					</form>
 				</Box>

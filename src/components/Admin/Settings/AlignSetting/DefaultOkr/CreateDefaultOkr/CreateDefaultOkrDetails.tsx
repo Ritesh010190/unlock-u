@@ -32,6 +32,9 @@ export const CreateDefaultOkrDetails = (props: any) => {
 
 		return symbol && year ? `(${symbol}, ${year})` : '';
 	};
+	const checkKrDIsable = () => {
+		return !defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '' ? true : false;
+	};
 
 	return (
 		<>
@@ -91,6 +94,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												maxRows={2}
 												placeholder={t('addKeyRes')}
 												InputProps={{ 'aria-label': 'Add Default Key Result', disableUnderline: true }}
+												disabled={checkKrDIsable()}
 												value={krItem?.name || ''}
 												onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
 											/>
@@ -105,6 +109,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		krItem?.endDate ? `${getMonthDate(krItem?.endDate)} ${getQuarterDetails()}` : ''
 																	}
 																	icon={<CalendarIcon />}
+																	disabled={checkKrDIsable()}
 																	handleClick={(e) => {
 																		handleKrDrawerOpen(e, krItem, krIndex);
 																	}}
@@ -116,6 +121,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 														className={'settings-btn'}
 														id='default-obj-setting-btn'
 														icon={<SettingsIcon />}
+														disabled={checkKrDIsable()}
 														handleClick={(e) => {
 															handleKrDrawerOpen(e, krItem, krIndex);
 														}}
@@ -129,6 +135,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 														icon={<DeleteIcon />}
 														text={t('delete')}
 														title={t('delete')}
+														disabled={checkKrDIsable()}
 														handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
 													/>
 												</Box>

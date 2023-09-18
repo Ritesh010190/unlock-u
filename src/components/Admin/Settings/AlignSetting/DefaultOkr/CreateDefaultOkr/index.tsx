@@ -66,7 +66,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [showErrorMessageModal, setShowErrorMessageModal] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
-
+	const [keyData, setKeyData] = useState<any>(null);
 	const [okrNameError, setOkrNameError] = useState<any>({ error: false, errorText: '' });
 
 	useEffect(() => {
@@ -659,7 +659,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						open={openDefaultObjDrawer}
 						transitionDuration={{ enter: 500, exit: 1000 }}
 						headerTitle={t('defaultObjective')}
-						//loader={loader}
+						loader={showLoader}
 						children={
 							<Box className='drawer-inner-content'>
 								<AssignDefaultObjDrawer
@@ -699,7 +699,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
 						transitionDuration={{ enter: 500, exit: 1000 }}
 						headerTitle={t('keyResult')}
-						//loader={loader}
+						loader={showLoader}
 						children={
 							<Box className='drawer-inner-content'>
 								<DefaultKeyResultAttributes
@@ -714,6 +714,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									isCurrentCycle={isCurrentCycle}
 									selectedKrCycleDetails={selectedCycleDetails}
 									setSelectedKrCycleDetails={setSelectedCycleDetails}
+									keyData={keyData}
+									setKeyData={setKeyData}
 								/>
 							</Box>
 						}
