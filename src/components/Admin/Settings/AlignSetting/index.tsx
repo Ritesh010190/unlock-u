@@ -70,13 +70,14 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		metricType: Enums.ZERO,
 		currencyId: Enums.ZERO,
 		isAddContributorAllow: true,
-		weight: Enums.ZERO,
+		weight: Enums.ONE,
 		startValue: Enums.ZERO,
 		targetValue: Enums.ZERO,
 		isWeightSame: true,
 		isTargetSame: true,
 		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
 		defaultGoalKeyAssignMappings: [], // [defaultGoalKeyAssignMappingsObject],
+		isKrEdited: false,
 	};
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,

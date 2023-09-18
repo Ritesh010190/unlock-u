@@ -140,6 +140,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				...rec,
 				startDate: startDate || null,
 				endDate: endDate || null,
+				isKrEdited: true,
 			};
 		});
 
@@ -168,7 +169,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 				updatedDefaultGoalKeys = updatedDefaultGoalKeys.map((rec: any, indexVal: number) => {
 					if (krIndex === indexVal) {
-						return keyData;
+						return { keyData, isKrEdited: true };
 					} else {
 						return rec;
 					}
@@ -343,6 +344,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					: [];
 			if (krListDetails && krListDetails.length) {
 				krListDetails[krIndex].name = value;
+				krListDetails[krIndex].isKrEdited = true;
 				if (value && value?.trim() !== '' && noBlankKrAvailable(krListDetails)) {
 					insertNewKrRow(krListDetails);
 				} else {
@@ -405,9 +407,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									// assignId: item?.assignId || Enums.ZERO,
 									defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
 									// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
-									weight: Enums.ZERO,
+									weight: Enums.ONE,
 									startValue: Enums.ZERO,
 									targetValue: Enums.ZERO,
+									isKrEdited: true,
 								};
 						  })
 						: [];
@@ -511,11 +514,31 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const validateDraftForm = () => {
-		if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
-			setOkrNameError({ error: true, errorText: 'Objective name is required' });
-			return false;
-		} else {
+	const validateDraftForm = (type = 1) => {
+		if (type === Enums.ONE) {
+			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
+				setOkrNameError({ error: true, errorText: 'Objective name is required' });
+				return false;
+			} else {
+				return true;
+			}
+		} else if (type === Enums.TWO) {
+			debugger;
+			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
+				setOkrNameError({ error: true, errorText: 'Objective name is required' });
+				return false;
+			} else if (defaultOkrFormDetails?.defaultGoalKeys) {
+				const krData = defaultOkrFormDetails?.defaultGoalKeys?.length
+					? defaultOkrFormDetails?.defaultGoalKeys?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
+					: [];
+				if (krData?.length) {
+					// need to check further
+					return true;
+				} else {
+					return false;
+				}
+			}
+		} else if (type === Enums.THREE) {
 			return true;
 		}
 	};
@@ -523,18 +546,23 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			if (validateDraftForm()) {
+			if (validateDraftForm(Enums.ONE)) {
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
-				const requestPayload = {
+				let requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.ONE,
 					status: Enums.ONE,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
-							? defaultOkrFormDetails?.defaultGoalKeys?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
+							? defaultOkrFormDetails?.defaultGoalKeys
+									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
+									.map((rec: any) => {
+										return { ...rec, status: Enums.ONE };
+									})
 							: [],
 				};
+				// Need to check KR Status based on isKrEdited flag
 				delete requestPayload.selectedListDetails;
 				// console.log('handleDraftDefaultOkrClick ===>', requestPayload);
 				let response: any = null;
@@ -566,22 +594,93 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			setShowLoader(false);
 		}
 	};
-	const handleSaveAndPublishLaterDefaultOkrClick = (e: any) => {
+	const handleSaveAndPublishLaterDefaultOkrClick = async (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', defaultOkrFormDetails);
+			if (validateDraftForm(Enums.TWO)) {
+				console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', defaultOkrFormDetails);
+				setShowLoader(true);
+				setOkrNameError({ error: false, errorText: '' });
+				const requestPayload = {
+					...defaultOkrFormDetails,
+					natureTypeId: Enums.ONE,
+					status: Enums.THREE,
+					defaultGoalKeys:
+						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
+							? defaultOkrFormDetails?.defaultGoalKeys
+									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
+									.map((rec: any) => {
+										return { ...rec, status: Enums.THREE };
+									})
+							: [],
+				};
+				// Need to check KR Status based on isKrEdited flag
+				delete requestPayload.selectedListDetails;
+				console.log('handleDraftDefaultOkrClick ===>', requestPayload);
+				/*
+				let response: any = null;
+				if (mode === 'Add') {
+					response = await dispatch(createDefaultOkrCall(requestPayload));
+				} else if (mode === 'Edit') {
+					response = await dispatch(editDefaultOkrCall(requestPayload));
+				}
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					// NEED TO UPDATE
+					handleBackButtonOnClick();
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : null;
+					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+					enqueueSnackbar(messages || 'Error occurred while saving default okr', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				*/
+				setShowLoader(false);
+			}
 		} catch (error) {
 			console.error(error);
+			enqueueSnackbar('Error occurred while saving default okr', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setShowLoader(false);
 		}
 	};
 	const handlePublishDefaultOkrClick = (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
+			if (validateDraftForm(Enums.THREE)) {
+				console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
+				setShowLoader(true);
+				setOkrNameError({ error: false, errorText: '' });
+				const requestPayload = {
+					...defaultOkrFormDetails,
+					natureTypeId: Enums.ONE,
+					status: Enums.TWO,
+					defaultGoalKeys:
+						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
+							? defaultOkrFormDetails?.defaultGoalKeys
+									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
+									.map((rec: any) => {
+										return { ...rec, status: Enums.TWO };
+									})
+							: [],
+				};
+				// Need to check KR Status based on isKrEdited flag
+				delete requestPayload.selectedListDetails;
+				console.log('handleDraftDefaultOkrClick ===>', requestPayload);
+			}
 		} catch (error) {
 			console.error(error);
+			enqueueSnackbar('Error occurred while saving default okr', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setShowLoader(false);
 		}
 	};
 
