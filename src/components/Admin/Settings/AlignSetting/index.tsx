@@ -398,7 +398,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										<Tab
 											icon={<CreateOKRIcon />}
 											label={
-												<Box>
+												<Box className='cycle-dropdown'>
 													{parentOrganisation?.defaultOkrTagName || ''}
 													{`${t('cycle')} : ${
 														selectedCycleDetails

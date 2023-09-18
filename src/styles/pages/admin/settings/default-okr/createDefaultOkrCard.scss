@@ -166,10 +166,30 @@
 							.cycle-and-remaining-days {
 								max-width: 305px;
 							}
-							&.choose-metric-field {
+							&.default-kr-measure-unit {
 								padding-top: 30px;
 								padding-bottom: 30px;
 								background: $color-bg-form;
+							}
+							&.allow-users-switch {
+								@include flex;
+								@include align-items(center);
+								padding-top: 30px;
+								padding-bottom: 30px;
+								.allow-users-info-btn {
+									padding: 0;
+									margin-left: 10px;
+									svg {
+										width: 14px;
+										height: 14px;
+										path {
+											fill: $color-primary1;
+										}
+									}
+									.MuiTouchRipple-root {
+										display: none;
+									}
+								}
 							}
 						}
 					}
