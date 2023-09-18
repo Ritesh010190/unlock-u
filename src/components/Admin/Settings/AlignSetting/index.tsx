@@ -23,7 +23,7 @@ import {
 	getDefaultOkrPerformanceRole,
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
-import { CycleDropdownData } from '../../../Common/CycleDropdownData';
+import { AlignSettingsTab } from './AlignSettingsTab';
 import { getOkrMasterData } from '../../../../action/myGoal';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
@@ -330,38 +330,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setFormEdited(true);
 	};
 
-	const handleTabClick = (event: any, newValue: Number) => {
-		event.preventDefault();
-		event.stopPropagation();
-		handleTabChange(event, newValue);
-	};
-	const [anchorEl, setAnchorEl] = useState<any>(null);
-	const [open, setOpen] = useState<any>({ show: false, type: null });
-	const handleClick = (event: any, tabId: any) => {
-		event.stopPropagation();
-		setOpen({ show: true, type: tabId });
-		setAnchorEl(event.currentTarget);
-	};
-
-	const handleClose = (event: any) => {
-		setAnchorEl(null);
-		setOpen({ show: false, type: null });
-	};
-	const handleCycleChange = (id: any, quarterData: any, year: any) => {
-		// console.log(id, quarterData, year);
-		setOpen(false);
-		setSelectedCycle({
-			organisationCycleId: quarterData?.organisationCycleId || currentCycleId,
-			currentCycleYear: year || currentSelectedCycleYear,
-			cycleDuration: quarterData?.cycleDuration || cycleDuration,
-		});
-		setSelectedCycleDetails({
-			...quarterData,
-			year: year || currentSelectedCycleYear,
-		});
-		handleTabChange({}, 1);
-	};
-
 	return (
 		<>
 			{showLoader && (
@@ -393,94 +361,19 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-inner'>
 							<Box className='admin-tabpanel-head'>
 								<Box className='admin-tabpanel-head-left'>
-									<Tabs className='okr-tab-button' value={tabSelected} aria-label='Align Tabs'>
-										<Tab
-											icon={<AlignSettingIcon />}
-											label={`${t('alignSettingsLabel')}`}
-											onClick={(e) => handleTabClick(e, 0)}
-											value={0}
-											{...a11yProps(0)}
-										/>
-										<Tab
-											icon={<CreateOKRIcon />}
-											label={
-												<Box>
-													{parentOrganisation?.defaultOkrTagName || ''}
-													{`${t('cycle')} : ${
-														selectedCycleDetails
-															? `${selectedCycleDetails?.symbol}, ${
-																	selectedCycleDetails?.year || currentSelectedCycleYear
-															  }`
-															: ''
-													}`}
-												</Box>
-											}
-											onClick={(e) => handleClick(e, 1)}
-											value={1}
-											{...a11yProps(1)}
-										/>
-									</Tabs>
-									<CycleDropdown
-										allCycleDetails={cycleDetailsForDefaultOkr}
-										currentCycleId={currentCycleId}
-										currentSelectedCycleYear={currentSelectedCycleYear}
-										cycleDuration={cycleDuration}
-										handleCycleChange={handleCycleChange}
+									<AlignSettingsTab
+										a11yProps={a11yProps}
+										tabSelected={tabSelected}
+										handleTabChange={handleTabChange}
+										parentOrganisation={parentOrganisation}
 										selectedCycleDetails={selectedCycleDetails}
-										currentCycleYear={currentCycleYear}
+										cycleDetailsForDefaultOkr={cycleDetailsForDefaultOkr}
+										setSelectedCycle={setSelectedCycle}
+										setSelectedCycleDetails={setSelectedCycleDetails}
 										isCurrentCycle={isCurrentCycle}
-										isCycleDisable={false}
-										editModee={false}
-										setEditModee={() => {}}
-										resToUseInCalendar={() => {}}
+										selectedCycle={selectedCycle}
 									/>
 								</Box>
-
-								{open.show && open.type === 1 ? (
-									<Popper
-										className={'popper-menu tabs-dropdown-menu'}
-										open={open.show ? true : false}
-										anchorEl={anchorEl}
-										placement={'bottom-end'}
-										modifiers={{
-											preventOverflow: {
-												enabled: false,
-												boundariesElement: window,
-											},
-
-											flip: {
-												enabled: false, // true by default
-											},
-										}}
-										transition
-									>
-										{({ TransitionProps }) => (
-											<Grow {...TransitionProps}>
-												<Paper>
-													<ClickAwayListener
-														onClickAway={(e) => {
-															handleClose(e);
-														}}
-													>
-														<Box className='tenure-list' id='cycle-dropdown-wrapper'>
-															<Box className='cycle-dropdown'>
-																<CycleDropdownData
-																	allCycleDetails={cycleDetailsForDefaultOkr}
-																	currentCycleId={currentCycleId}
-																	handleChange={() => {}}
-																	redirectTo={(id: any, quarterData: any, year: any) => {
-																		handleCycleChange(id, quarterData, year);
-																	}}
-																	selectedCycle={selectedCycle}
-																/>
-															</Box>
-														</Box>
-													</ClickAwayListener>
-												</Paper>
-											</Grow>
-										)}
-									</Popper>
-								) : null}
 								<Box className='admin-tabpanel-head-right'></Box>
 							</Box>
 							<SettingsTabPanel value={tabSelected} index={0}>
@@ -513,7 +406,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>
-								<DefaultOkr {...props} />
+								<DefaultOkr {...props} selectedCycleDetails={selectedCycleDetails}/>
 							</SettingsTabPanel>
 						</Box>
 					</Box>

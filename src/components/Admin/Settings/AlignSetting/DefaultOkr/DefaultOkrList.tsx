@@ -19,25 +19,54 @@ import '../../../../../styles/pages/admin/settings/default-okr/default-okr-listi
 import { AssignChip } from './AssignChip';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { CalendarIcon, CloneIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { useDispatch } from 'react-redux';
+import { getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
 
 export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const [listingData, setListingData] = useState<any>([]);
+	const [alertMessage, setAlertMessage] = useState<any>('');
+
+	const { selectedCycleDetails } = props;
+	useEffect(() => {
+		if (selectedCycleDetails) {
+			getPerformanceReviewList({
+				cycleId: selectedCycleDetails?.organisationCycleId,
+				searchText: '',
+				status: [],
+				designationAssignId: [],
+				jobLevelAssignId: [],
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedCycleDetails]);
+	const getPerformanceReviewList = async (requestPayload: any) => {
+		const response: any = await dispatch(getAdminDefaultOkrList(requestPayload));
+		if (response.status === 200) {
+			console.log(response.data)
+			setListingData(response.data.entity.defaultGoalObjectiveResponse);
+			setAlertMessage(response.data.entity.unpublishedMessage)
+		} else {
+		}
+	};
+
 
 	return (
 		<>
 			<Box className='default-okr-list-head'>
 				<Box className='default-okr-list-head-left'>
-					<Typography variant='h6'>Objective(6)</Typography>
-					<Box className='default-okrs-info-mssg'>
+					<Typography variant='h6'>Objective({listingData.length})</Typography>
+				{alertMessage && 	<Box className='default-okrs-info-mssg'>
 						<AlertInfoIcon />
-						<Typography variant='body2'>You have some records</Typography>
-					</Box>
+						<Typography variant='body2'>{alertMessage}</Typography>
+					</Box>}
 				</Box>
 				<Box className='default-okr-list-head-right'>
 					<OKRButton className='btn-primary' title={t('publishLabel')} text={t('publishLabel')} />
 				</Box>
 			</Box>
-			<Box className='default-okr-listing'>
+			{listingData.map((objData:any) => (	<Box className='default-okr-listing'>
 				<Box className='default-okr-list-panel'>
 					<Box className='default-okr-list-panel-inner'>
 						<Box className='default-obj-list-panel'>
@@ -50,15 +79,14 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 									</Box>
 									<Box className='default-okr-name'>
 										<Typography>
-											Drive 20% Quarterly Revenue Growth through Strategic Client Acquisition and Upselling, Streamline
-											Processes for 15% Efficiency Boost, and Enhance Overall Cus...
+											{objData.name}
 										</Typography>
 									</Box>
 									<Box className='default-okr-actions'>
 										<OKRButton
 											className='btn-blue-chip'
 											icon={<RightArrowIcon />}
-											text={`3 ${t('keyResults')}`}
+											text={objData.defaultGoalKeyResponse.length + 'KeyResults'}
 											id={`kr-toggle-btn`}
 										/>
 										<Box className='set-timeline-area'>
@@ -178,7 +206,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-			</Box>
+			</Box>))}
 		</>
 	);
 };
