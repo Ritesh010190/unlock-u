@@ -31,6 +31,8 @@ import { Enums } from '../../../../../../config/enums';
 import { useSelector } from 'react-redux';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../../../../services/StorageService';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const DefaultKrAttributesTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index } = props;
@@ -62,7 +64,7 @@ function a11yProps(index: number) {
 
 export const DefaultKeyResultAttributes = (props: any) => {
 	const {
-		defaultOkrFormDetails,
+		// defaultOkrFormDetails,
 		krDetails,
 		selectedDefaultKrTab,
 		handleTabChange,
@@ -74,7 +76,10 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		isCurrentCycle,
 		keyData,
 		setKeyData,
+		// krAttributeEdited,
+		setKrAttributeEdited,
 	} = props;
+	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const prgressMeasureRef: any = useRef();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
@@ -95,6 +100,10 @@ export const DefaultKeyResultAttributes = (props: any) => {
 	useEffect(() => {
 		if (krDetails?.krItem) {
 			setKeyData(krDetails?.krItem);
+			const { startDate, endDate } = krDetails?.krItem || {};
+			if (startDate && endDate) {
+				setSelectedKrDateRange(moment().range(new Date(startDate), new Date(endDate)));
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [krDetails]);
@@ -180,6 +189,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 				setOpenMenu(true);
 			} else {
 				setKeyData({ ...keyData, metricType: item.metricId || Enums.ZERO, currencyId: Enums.ZERO });
+				setKrAttributeEdited(true);
 			}
 		} catch (e) {
 			console.error(e);
@@ -191,6 +201,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 				setSelectedCurrency(selectedCurrency);
 				setIsNoUnitOrBoolean(selectedCurrency);
 				setKeyData({ ...keyData, currencyId: selectedCurrency.dataId || Enums.ZERO, metricType: Enums.TWO });
+				setKrAttributeEdited(true);
 				setAnchorEl(null);
 				setOpenMenu(false);
 			}
@@ -202,6 +213,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		try {
 			const { checked } = event?.target || {};
 			setKeyData({ ...keyData, isAddContributorAllow: Boolean(checked) });
+			setKrAttributeEdited(true);
 		} catch (error) {
 			console.error(error);
 		}
@@ -210,6 +222,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		try {
 			const { value } = event?.target || {};
 			setKeyData({ ...keyData, name: value });
+			setKrAttributeEdited(true);
 		} catch (error) {
 			console.error(error);
 		}
@@ -256,8 +269,8 @@ export const DefaultKeyResultAttributes = (props: any) => {
 								</FormLabel>
 								<ReactDateRangePicker
 									type={'KRAttribute'}
-									startDateValue={keyData?.startDate ? keyData?.startDate : new Date()}
-									endDateValue={keyData?.endDate ? keyData?.endDate : new Date()}
+									startDateValue={keyData?.startDate ? new Date(keyData?.startDate) : new Date()}
+									endDateValue={keyData?.endDate ? new Date(keyData?.endDate) : new Date()}
 									minimumDate={
 										selectedKrCycleDetails?.startDate ? new Date(selectedKrCycleDetails?.startDate) : new Date()
 									}

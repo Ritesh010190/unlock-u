@@ -63,10 +63,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
 	const [selectedDefaultKrTab, setSelectedDefaultKrTab] = useState<any>(0);
 	const [allEmployeeChecked, setAllEmployeeChecked] = useState<boolean>(false);
-	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		type: '',
+	});
 	const [showErrorMessageModal, setShowErrorMessageModal] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [keyData, setKeyData] = useState<any>(null);
+	const [krAttributeEdited, setKrAttributeEdited] = useState<boolean>(false);
 	const [okrNameError, setOkrNameError] = useState<any>({ error: false, errorText: '' });
 
 	useEffect(() => {
@@ -155,12 +161,27 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleKrDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
+				const { krIndex } = openDefaultKrDrawer?.details;
+				console.log(krIndex);
+				console.log(keyData);
+				const { defaultGoalKeys } = defaultOkrFormDetails || {};
+				let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+				updatedDefaultGoalKeys = updatedDefaultGoalKeys.map((rec: any, indexVal: number) => {
+					if (krIndex === indexVal) {
+						return keyData;
+					} else {
+						return rec;
+					}
+				});
+				setDefaultOkrFormDetails({
+					...defaultOkrFormDetails,
+					defaultGoalKeys: [...updatedDefaultGoalKeys],
+				});
 				setOpenDefaultKrDrawer({ open: false, details: null });
 			} else if (type === 'close' || type === 'cancel') {
-				if (defaultOkrFormEdited) {
+				if (krAttributeEdited) {
 					// Need to show unSave popup
-					setOpenDefaultKrDrawer({ open: false, details: null });
-					// setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'KrAttribute' });
 				} else {
 					setOpenDefaultKrDrawer({ open: false, details: null });
 				}
@@ -229,7 +250,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
 					// Need to show unSave popup
-					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'OKR' });
 				} else {
 					setOpenDefaultObjDrawer(false);
 					setDefaultOkrFormEdited(false);
@@ -242,16 +263,21 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setOpenDefaultObjDrawer(false);
-			setSelectedDesignationOptions([]);
-			setSelectedPerformanceRoleOptions([]);
-			setSelectedUsersOptions([]);
-			setAllEmployeeChecked(false);
-			setDefaultOkrFormEdited(false);
+			if (modalPerformanceProps?.type === 'KrAttribute') {
+				setKeyData(null);
+				setOpenDefaultKrDrawer({ open: false, message: '', details: null });
+			} else if (modalPerformanceProps?.type === 'OKR') {
+				setOpenDefaultObjDrawer(false);
+				setSelectedDesignationOptions([]);
+				setSelectedPerformanceRoleOptions([]);
+				setSelectedUsersOptions([]);
+				setAllEmployeeChecked(false);
+				setDefaultOkrFormEdited(false);
+			}
 
-			setModalPerformanceProps({ open: false, message: '', details: '' });
+			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
 		} else {
-			setModalPerformanceProps({ open: false, message: '', details: '' });
+			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
 		}
 	};
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
@@ -716,6 +742,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									setSelectedKrCycleDetails={setSelectedCycleDetails}
 									keyData={keyData}
 									setKeyData={setKeyData}
+									krAttributeEdited={krAttributeEdited}
+									setKrAttributeEdited={setKrAttributeEdited}
 								/>
 							</Box>
 						}
