@@ -23,10 +23,20 @@ import { CrossIcon, SortingIcon, TickIcon } from '../../../../../../config/svg/C
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../../config/enums';
 import { getFullName, getUserName } from '../../../../../../config/utils';
+import { useSelector } from 'react-redux';
 
 export const ListRole: React.FC<any> = (props: any) => {
-	const { titleHead, listHeadCol2, selectedItemList, defaultOkrFormDetails, assignType, allEmployeeChecked } = props;
+	const {
+		titleHead,
+		listHeadCol2,
+		selectedItemList,
+		// defaultOkrFormDetails,
+		assignType,
+		allEmployeeChecked,
+		handleSelectedRoleDeletion,
+	} = props;
 	const { t } = useTranslation();
+	const { totalUserCount } = useSelector((state: any) => state.adminDefaultOkrReducer);
 
 	const [localRoleList, setLocalRoleList] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
@@ -38,12 +48,18 @@ export const ListRole: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		setLocalRoleList(selectedItemList && selectedItemList?.length ? selectedItemList : []);
+		resetCheckState();
 	}, [selectedItemList]);
 
 	// ===================================================
+	const resetCheckState = () => {
+		setCheckedAll(false);
+		setCheckedUser([]);
+	};
 	const clearSearch = () => {
 		setSearchTextArray('');
 		setLocalRoleList(selectedItemList && selectedItemList?.length ? selectedItemList : []);
+		resetCheckState();
 	};
 	const handleSearchClicked = (e: any) => {
 		setSearchValue(e.target.value);
@@ -58,6 +74,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 					(rec: any) => rec?.label && rec?.label?.toLowerCase().includes(value.toLowerCase())
 				);
 				setLocalRoleList(updatedRoleList);
+				resetCheckState();
 			}
 			setSearchValue('');
 		}
@@ -131,6 +148,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 		updatedEmpList = dataPerPage(updatedEmpList, 1, Enums.MAX_USER_SIZE);
 		setSortingColumn(column);
 		setLocalRoleList(updatedEmpList);
+		resetCheckState();
 	};
 	const sortArrayByKey = (arrayList: any, keyName: string, sortingType: string) => {
 		arrayList.sort(function (a: any, b: any) {
@@ -155,7 +173,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 		return updatedList;
 	};
 
-	console.log('ListRole == localRoleList ===>', localRoleList, checkedUser);
+	// console.log('ListRole == localRoleList ===>', localRoleList, checkedUser);
 
 	return (
 		<>
@@ -192,7 +210,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 										<ListItem className='user-col2'>
-											<Typography variant='body1'>{'1500'}</Typography>
+											<Typography variant='body1'>{totalUserCount || Enums.ZERO}</Typography>
 										</ListItem>
 									</List>
 								</Box>
@@ -319,7 +337,9 @@ export const ListRole: React.FC<any> = (props: any) => {
 									{localRoleList?.map((item: any, indexVal: number) => {
 										return (
 											<Box
-												className='users-list-row'
+												className={`users-list-row ${
+													item?.isActive ? '' : assignType === Enums.THREE ? 'deleted-user-row' : ''
+												}`}
 												key={`selected_user_role_designation_index_${indexVal}`}
 												id={`selected_user_role_designation_index_${indexVal}`}
 											>
@@ -361,6 +381,13 @@ export const ListRole: React.FC<any> = (props: any) => {
 																		? item?.label || getFullName(item)
 																		: ''}
 																</Typography>
+																{item?.isActive ? (
+																	<></>
+																) : assignType === Enums.THREE ? (
+																	<Chip className='delete-chip' label={t('delete')} />
+																) : (
+																	<></>
+																)}
 															</Box>
 														</Box>
 													</ListItem>
@@ -374,7 +401,13 @@ export const ListRole: React.FC<any> = (props: any) => {
 														</Typography>
 													</ListItem>
 													<ListItem className='user-col3'>
-														<OKRButton icon={<DeleteIcon />} className='editIcon' />
+														<OKRButton
+															icon={<DeleteIcon />}
+															className='editIcon'
+															handleClick={(event) =>
+																handleSelectedRoleDeletion(event, [{ ...item }], indexVal, 'single', assignType)
+															}
+														/>
 													</ListItem>
 												</List>
 											</Box>
@@ -411,7 +444,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 												icon={<DeleteIcon />}
 												title={t('delete')}
 												className='action-btn'
-												//handleClick={() => setOpenDialog({ type: 'delete', open: true, id: 0 })}
+												handleClick={(event) => handleSelectedRoleDeletion(event, checkedUser, 0, 'bulk', assignType)}
 											></OKRButton>
 										</ListItem>
 									</List>

@@ -16,6 +16,7 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 		// handleUpdateAssignIds,
 		defaultOkrFormDetails,
 		allEmployeeChecked,
+		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
 	const [selectedUser, setSelectedUser] = useState([]);
@@ -32,6 +33,7 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 						};
 				  })
 				: [];
+
 		return updateDetails;
 	};
 	const onSelectEmployee = (selectedUserValue: any, actionMeta: any) => {
@@ -44,13 +46,27 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleDesignationSave = () => {
-		setSelectedDesignationOptions(selectedUser);
+		if (selectedDesignationOptions && selectedDesignationOptions?.length) {
+			const uniqueItem: any = [...selectedDesignationOptions];
+			selectedUser &&
+				selectedUser?.length &&
+				selectedUser.forEach((item: any) => {
+					const isExist = selectedDesignationOptions?.find((rec: any) => rec?.value === item?.value);
+					if (!isExist) {
+						uniqueItem.push({ ...item });
+					}
+				});
+
+			setSelectedDesignationOptions(uniqueItem);
+		} else {
+			setSelectedDesignationOptions(selectedUser);
+		}
 		setSelectedUser([]);
 	};
 	const handleDesignationCancel = () => {
 		setSelectedUser([]);
 	};
-	// console.log('DesignationRole ===> ', defaultOkrDesignationDetails, selectedUser);
+	// console.log('DesignationRole ===> ', selectedDesignationOptions);
 
 	return (
 		<>
@@ -110,6 +126,7 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 					defaultOkrFormDetails={defaultOkrFormDetails}
 					assignType={Enums.ONE}
 					allEmployeeChecked={allEmployeeChecked}
+					handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 				/>
 			</Box>
 		</>

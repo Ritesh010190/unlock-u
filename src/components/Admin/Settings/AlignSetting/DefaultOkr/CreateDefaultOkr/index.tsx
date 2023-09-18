@@ -16,9 +16,14 @@ import { AssignDefaultObjDrawer } from './AssignDefaultObjDrawer';
 import { CreateDefaultOkrDetails } from './CreateDefaultOkrDetails';
 import { DefaultKeyResultAttributes } from './DefaultKeyResultAttributes';
 import AlertDialog from '../../../../../Common/Dialog';
+import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
+import { useDispatch, useSelector } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { createDefaultOkrCall, editDefaultOkrCall } from '../../../../../../action/adminDefaultOkr';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const {
+		defaultOkrDetailsObj,
 		setDefaultOkrOpen,
 		setTabSelected,
 		allCycleDetails,
@@ -28,9 +33,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setDefaultOkrFormDetails,
 		defaultOkrDesignationDetails,
 		defaultOkPerformanceRoleDetails,
+		selectedCycleDetailsInTab,
+		mode = 'Add',
+		showLoader,
+		setShowLoader,
 	} = props;
+	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	const { totalUserCount } = useSelector((state: any) => state.adminDefaultOkrReducer);
 	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	// const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	// const currentCycleYear = getLocalStorageItem('year') || null;
@@ -46,51 +58,132 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
 	const [defaultOkrFormEdited, setDefaultOkrFormEdited] = useState<any>(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
-
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
-	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<boolean>(false);
+	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
 	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
 	const [selectedDefaultKrTab, setSelectedDefaultKrTab] = useState<any>(0);
 	const [allEmployeeChecked, setAllEmployeeChecked] = useState<boolean>(false);
-	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		type: '',
+	});
 	const [showErrorMessageModal, setShowErrorMessageModal] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [keyData, setKeyData] = useState<any>(null);
+	const [krAttributeEdited, setKrAttributeEdited] = useState<boolean>(false);
+	const [okrNameError, setOkrNameError] = useState<any>({ error: false, errorText: '' });
+
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
 			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
-				setSelectedCycleDetails({ ...currentQuarterDetails });
+				const defaultCycleDetails = selectedCycleDetailsInTab
+					? selectedCycleDetailsInTab
+					: { ...currentQuarterDetails };
+				// console.log('selectedCycleDetailsInTab ===> ', selectedCycleDetailsInTab, defaultOkrFormDetails);
+				const updatedCycleDetails = {
+					teamCycleDetailId: defaultCycleDetails?.organisationCycleId || Enums.ZERO,
+					startDate: defaultCycleDetails?.startDate || null,
+					endDate: defaultCycleDetails?.endDate || null,
+				};
+				const { defaultGoalKeys } = defaultOkrFormDetails;
+				let updatedDefaultGoalKeys = updateKrDates(
+					defaultGoalKeys,
+					defaultCycleDetails?.startDate,
+					defaultCycleDetails?.endDate
+				);
+				setDefaultOkrFormDetails({
+					...defaultOkrFormDetails,
+					...updatedCycleDetails,
+					defaultGoalKeys: updatedDefaultGoalKeys,
+				});
+				setSelectedCycleDetails(defaultCycleDetails);
 				// setSelectedKrCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
 				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
 				// setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
-				const { startDate, endDate } = currentQuarterDetails;
+				const { startDate, endDate } = defaultCycleDetails;
 				setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	useEffect(() => {
+		// console.log('After Cycle Change ....', selectedCycleDetails);
+		if (selectedCycleDetails && selectedCycleDetails?.organisationCycleId) {
+			const updatedCycleDetails = {
+				teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
+				startDate: selectedCycleDetails?.startDate || null,
+				endDate: selectedCycleDetails?.endDate || null,
+			};
+			const { defaultGoalKeys } = defaultOkrFormDetails;
+			let updatedDefaultGoalKeys = updateKrDates(
+				defaultGoalKeys,
+				selectedCycleDetails?.startDate,
+				selectedCycleDetails?.endDate
+			);
+			setDefaultOkrFormDetails({
+				...defaultOkrFormDetails,
+				...updatedCycleDetails,
+				defaultGoalKeys: updatedDefaultGoalKeys,
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedCycleDetails]);
+
+	const updateKrDates = (defaultGoalKeys: any, startDate: any, endDate: any) => {
+		let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+		updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
+			return {
+				...rec,
+				startDate: startDate || null,
+				endDate: endDate || null,
+			};
+		});
+
+		return updatedDefaultGoalKeys;
+	};
+
 	const handleBackButtonOnClick = () => {
 		setDefaultOkrOpen(false);
 		setTabSelected(1);
+		setDefaultOkrFormDetails(defaultOkrDetailsObj);
 	};
 
 	const handleDrawerOpen = () => {
 		setOpenDefaultObjDrawer(true);
 	};
-	const handleKrDrawerOpen = () => {
-		setOpenDefaultKrDrawer(true);
+	const handleKrDrawerOpen = (e: any, krItem: any, krIndex: number) => {
+		setOpenDefaultKrDrawer({ open: true, details: { krItem, krIndex } });
 	};
 	const handleKrDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
-				setOpenDefaultKrDrawer(false);
+				const { krIndex } = openDefaultKrDrawer?.details;
+				console.log(krIndex);
+				console.log(keyData);
+				const { defaultGoalKeys } = defaultOkrFormDetails || {};
+				let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+				updatedDefaultGoalKeys = updatedDefaultGoalKeys.map((rec: any, indexVal: number) => {
+					if (krIndex === indexVal) {
+						return keyData;
+					} else {
+						return rec;
+					}
+				});
+				setDefaultOkrFormDetails({
+					...defaultOkrFormDetails,
+					defaultGoalKeys: [...updatedDefaultGoalKeys],
+				});
+				setOpenDefaultKrDrawer({ open: false, details: null });
 			} else if (type === 'close' || type === 'cancel') {
-				if (defaultOkrFormEdited) {
+				if (krAttributeEdited) {
 					// Need to show unSave popup
-					setOpenDefaultKrDrawer(false);
-					// setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'KrAttribute' });
 				} else {
-					setOpenDefaultKrDrawer(false);
+					setOpenDefaultKrDrawer({ open: false, details: null });
 				}
 			}
 		} catch (error) {
@@ -100,10 +193,20 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
-				// debugger;
 				// console.log(selectedRoleTab); // 0 == Designation, 1 == Job Level, 2 == Users
 				if (allEmployeeChecked) {
-					handleUpdateAssignIds([{ defaultGoalObjectiveAssignMappingId: Enums.ZERO, assignId: Enums.ZERO }], 4);
+					handleUpdateAssignIds(
+						[
+							{
+								defaultGoalObjectiveAssignMappingId: Enums.ZERO,
+								assignId: Enums.ZERO,
+								userCount: totalUserCount || Enums.ZERO,
+							},
+						],
+						4
+					);
+					setDefaultOkrFormEdited(false);
+					setOpenDefaultObjDrawer(false);
 				} else {
 					const message = 'Please select some designation/job levels/users or all employee';
 					if (selectedRoleTab === 0) {
@@ -119,7 +222,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							});
 						}
 					} else if (selectedRoleTab === 1) {
-						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.legth) {
+						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) {
 							handleUpdateAssignIds(selectedPerformanceRoleOptions, 2);
 							setDefaultOkrFormEdited(false);
 							setOpenDefaultObjDrawer(false);
@@ -147,7 +250,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
 					// Need to show unSave popup
-					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'OKR' });
 				} else {
 					setOpenDefaultObjDrawer(false);
 					setDefaultOkrFormEdited(false);
@@ -160,16 +263,21 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setOpenDefaultObjDrawer(false);
-			setSelectedDesignationOptions([]);
-			setSelectedPerformanceRoleOptions([]);
-			setSelectedUsersOptions([]);
-			setAllEmployeeChecked(false);
-			setDefaultOkrFormEdited(false);
+			if (modalPerformanceProps?.type === 'KrAttribute') {
+				setKeyData(null);
+				setOpenDefaultKrDrawer({ open: false, message: '', details: null });
+			} else if (modalPerformanceProps?.type === 'OKR') {
+				setOpenDefaultObjDrawer(false);
+				setSelectedDesignationOptions([]);
+				setSelectedPerformanceRoleOptions([]);
+				setSelectedUsersOptions([]);
+				setAllEmployeeChecked(false);
+				setDefaultOkrFormEdited(false);
+			}
 
-			setModalPerformanceProps({ open: false, message: '', details: '' });
+			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
 		} else {
-			setModalPerformanceProps({ open: false, message: '', details: '' });
+			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
 		}
 	};
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
@@ -180,11 +288,46 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	/**
 	 *
 	 */
+	const handleOkrDeletionClick = (event: any) => {
+		try {
+			setModalProps({
+				open: true,
+				message: '',
+				details: {
+					deleteType: 'OKR',
+					headingText: t('deletePerformanceCycle'),
+					subHeading: t('deletePerformanceCycleSubHead'),
+					matchString: Enums.DELETE_TEXT,
+				},
+			});
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleKRDeletionClick = (event: any, krItem: any, krIndex: number) => {
+		try {
+			setModalProps({
+				open: true,
+				message: '',
+				details: {
+					deleteType: 'KR',
+					headingText: t('deletePerformanceCycle'),
+					subHeading: t('deletePerformanceCycleSubHead'),
+					matchString: Enums.DELETE_TEXT,
+					item: krItem,
+					indexValue: krIndex,
+				},
+			});
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handleObjectiveNameChange = (event: any) => {
 		try {
 			const { name, value } = event?.target || {};
 			if (name) {
 				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, [name]: value });
+				setOkrNameError({ error: false, errorText: '' });
 			}
 		} catch (error) {
 			console.error(error);
@@ -223,7 +366,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number) => {
 		try {
 			// console.log('handleUpdateAssignIds ===>', assignIdsDetails, assignType);
-			// const { assignIds } = defaultOkrFormDetails || {};
+			const { defaultGoalKeys } = defaultOkrFormDetails || {};
 			const updatedAssignIds =
 				assignType === Enums.FOUR
 					? assignIdsDetails
@@ -237,6 +380,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									lastName: item?.lastName || '',
 									employeeId: item?.employeeId || '',
 									imagePath: item?.imagePath || '',
+									isActive: item?.isActive,
 								};
 							}
 							return {
@@ -248,11 +392,36 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							};
 					  })
 					: [];
+			let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+			updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
+				const updatedDefaultGoalKeyAssignMappings =
+					assignType === Enums.FOUR
+						? updatedAssignIds
+						: updatedAssignIds && updatedAssignIds?.length
+						? updatedAssignIds?.map((item: any) => {
+								return {
+									...item,
+									defaultGoalKeyAssignMappingId: Enums.ZERO,
+									// assignId: item?.assignId || Enums.ZERO,
+									defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
+									// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
+									weight: Enums.ZERO,
+									startValue: Enums.ZERO,
+									targetValue: Enums.ZERO,
+								};
+						  })
+						: [];
+				return {
+					...rec,
+					defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
+				};
+			});
 			setDefaultOkrFormDetails({
 				...defaultOkrFormDetails,
 				assignType,
 				assignIds: updatedAssignIds,
 				selectedListDetails: assignIdsDetails && assignIdsDetails?.length ? assignIdsDetails : [],
+				defaultGoalKeys: [...updatedDefaultGoalKeys],
 			});
 			setSelectedDesignationOptions([]);
 			setSelectedPerformanceRoleOptions([]);
@@ -271,8 +440,152 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			setSelectedUsersOptions([]);
 		} catch (error) {}
 	};
+	const handleSelectedRoleDeletion = (
+		event: any, // button event
+		item: any, // array for single or bulk
+		indexVal: number, // item index for single item
+		deleteType: string, // single bulk
+		assignType: number // 1 2 3
+	) => {
+		setModalProps({
+			open: true,
+			message: '',
+			details: {
+				headingText: t('deletePerformanceCycle'),
+				subHeading: t('deletePerformanceCycleSubHead'),
+				matchString: Enums.DELETE_TEXT,
+				item,
+				indexVal,
+				deleteType: 'ROLE',
+				assignType,
+			},
+		});
+	};
 
-	console.log('defaultOkrFormDetails ===> ', defaultOkrFormDetails);
+	const handleConfirmationCloseModal = async (e: any, type: any) => {
+		try {
+			// e.preventDefault();
+			if (type === 1) {
+				const { details } = modalProps || {};
+				if (details && details?.deleteType === 'ROLE') {
+					const { item, indexVal, deleteType, assignType } = details || {};
+					console.log(item, indexVal, deleteType, assignType);
+					if (assignType === Enums.ONE) {
+						let updatedList = [...selectedDesignationOptions];
+						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+						setSelectedDesignationOptions(updatedList);
+					} else if (assignType === Enums.TWO) {
+						let updatedList = [...selectedPerformanceRoleOptions];
+						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+						setSelectedPerformanceRoleOptions(updatedList);
+					} else if (assignType === Enums.THREE) {
+						let updatedList = [...selectedUsersOptions];
+						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+						setSelectedUsersOptions(updatedList);
+					} else {
+					}
+				} else if (details && details?.deleteType === 'OKR') {
+					if (mode === 'Add') {
+						handleBackButtonOnClick();
+					} else {
+					}
+				} else if (details && details?.deleteType === 'KR') {
+					const { item, indexValue } = details;
+					if (mode === 'Add') {
+						// console.log(item, indexValue);
+						// remove locally
+						const { defaultGoalKeys } = defaultOkrFormDetails;
+						if (defaultGoalKeys && defaultGoalKeys?.length) {
+							const updatedDefaultGoalKeys = defaultGoalKeys.filter(
+								(rec: any, itemIndex: number) => itemIndex !== indexValue
+							);
+							setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
+						}
+					}
+				}
+				setModalProps({ open: false, message: '', details: '' });
+			} else {
+				setModalProps({ open: false, message: '', details: '' });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const validateDraftForm = () => {
+		if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
+			setOkrNameError({ error: true, errorText: 'Objective name is required' });
+			return false;
+		} else {
+			return true;
+		}
+	};
+	const handleDraftDefaultOkrClick = async (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			if (validateDraftForm()) {
+				setShowLoader(true);
+				setOkrNameError({ error: false, errorText: '' });
+				const requestPayload = {
+					...defaultOkrFormDetails,
+					natureTypeId: Enums.ONE,
+					status: Enums.ONE,
+					defaultGoalKeys:
+						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
+							? defaultOkrFormDetails?.defaultGoalKeys?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
+							: [],
+				};
+				delete requestPayload.selectedListDetails;
+				// console.log('handleDraftDefaultOkrClick ===>', requestPayload);
+				let response: any = null;
+				if (mode === 'Add') {
+					response = await dispatch(createDefaultOkrCall(requestPayload));
+				} else if (mode === 'Edit') {
+					response = await dispatch(editDefaultOkrCall(requestPayload));
+				}
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					// NEED TO UPDATE
+					handleBackButtonOnClick();
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : null;
+					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+					enqueueSnackbar(messages || 'Error occurred while saving default okr', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				setShowLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			enqueueSnackbar('Error occurred while saving default okr', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setShowLoader(false);
+		}
+	};
+	const handleSaveAndPublishLaterDefaultOkrClick = (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', defaultOkrFormDetails);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handlePublishDefaultOkrClick = (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	// console.log('defaultOkrFormDetails ===> ', defaultOkrFormDetails);
 
 	return (
 		<>
@@ -299,8 +612,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							type={'KRAttribute'}
 							selectedCycleDetails={selectedCycleDetails}
 							setSelectedCycleDetails={setSelectedCycleDetails}
-							startDateValue={selectedCycleDetails?.startDate ? selectedCycleDetails?.startDate : new Date()}
-							endDateValue={selectedCycleDetails?.endDate ? selectedCycleDetails?.endDate : new Date()}
+							startDateValue={defaultOkrFormDetails?.startDate ? defaultOkrFormDetails?.startDate : new Date()}
+							endDateValue={defaultOkrFormDetails?.endDate ? defaultOkrFormDetails?.endDate : new Date()}
 							minimumDate={selectedCycleDetails?.startDate ? new Date(selectedCycleDetails?.startDate) : new Date()}
 							maximumDate={selectedCycleDetails?.endDate ? new Date(selectedCycleDetails?.endDate) : new Date()}
 							handleDateSelection={(
@@ -316,6 +629,18 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								if (range) {
 									setSelectedDateRange(range);
 									setSelectedKrDateRange(range);
+									const updatedCycleDetails = {
+										teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
+										startDate: start || null,
+										endDate: end || null,
+									};
+									const { defaultGoalKeys } = defaultOkrFormDetails;
+									let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end);
+									setDefaultOkrFormDetails({
+										...defaultOkrFormDetails,
+										...updatedCycleDetails,
+										defaultGoalKeys: [...updatedDefaultGoalKeys],
+									});
 								}
 							}}
 							isDateRangeTextFieldVisible={true}
@@ -346,13 +671,21 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					defaultOkrFormDetails={defaultOkrFormDetails}
 					handleObjectiveNameChange={handleObjectiveNameChange}
 					handleKrNameChange={handleKrNameChange}
+					handleOkrDeletionClick={handleOkrDeletionClick}
+					handleKRDeletionClick={handleKRDeletionClick}
+					selectedCycleDetails={selectedCycleDetails}
+					handleDraftDefaultOkrClick={handleDraftDefaultOkrClick}
+					handleSaveAndPublishLaterDefaultOkrClick={handleSaveAndPublishLaterDefaultOkrClick}
+					handlePublishDefaultOkrClick={handlePublishDefaultOkrClick}
+					okrNameError={okrNameError}
+					showLoader={showLoader}
 				/>
 				{openDefaultObjDrawer ? (
 					<MainDrawer
 						open={openDefaultObjDrawer}
 						transitionDuration={{ enter: 500, exit: 1000 }}
 						headerTitle={t('defaultObjective')}
-						//loader={loader}
+						loader={showLoader}
 						children={
 							<Box className='drawer-inner-content'>
 								<AssignDefaultObjDrawer
@@ -373,6 +706,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									defaultOkrFormDetails={defaultOkrFormDetails}
 									allEmployeeChecked={allEmployeeChecked}
 									handleAllEmployeeSelection={handleAllEmployeeSelection}
+									setAllEmployeeChecked={setAllEmployeeChecked}
+									handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 								/>
 							</Box>
 						}
@@ -384,17 +719,19 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{openDefaultKrDrawer ? (
+				{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
 					<MainDrawer
-						open={openDefaultKrDrawer}
+						open={openDefaultKrDrawer.open}
 						drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
 						transitionDuration={{ enter: 500, exit: 1000 }}
 						headerTitle={t('keyResult')}
-						//loader={loader}
+						loader={showLoader}
 						children={
 							<Box className='drawer-inner-content'>
 								<DefaultKeyResultAttributes
 									{...props}
+									defaultOkrFormDetails={defaultOkrFormDetails}
+									krDetails={openDefaultKrDrawer?.details ? openDefaultKrDrawer?.details : null}
 									selectedDefaultKrTab={selectedDefaultKrTab}
 									handleTabChange={handleTabChange}
 									allCycleDetails={allCycleDetails}
@@ -403,6 +740,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									isCurrentCycle={isCurrentCycle}
 									selectedKrCycleDetails={selectedCycleDetails}
 									setSelectedKrCycleDetails={setSelectedCycleDetails}
+									keyData={keyData}
+									setKeyData={setKeyData}
+									krAttributeEdited={krAttributeEdited}
+									setKrAttributeEdited={setKrAttributeEdited}
 								/>
 							</Box>
 						}
@@ -433,6 +774,17 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						setShowErrorMessageModal(false);
 					}}
 					modalOpen={showErrorMessageModal.open}
+				/>
+			)}
+			{modalProps && modalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={modalProps.open}
+					handleCloseModal={(e: any) => handleConfirmationCloseModal(e, 2)}
+					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
+					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
+					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
 				/>
 			)}
 		</>

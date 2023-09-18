@@ -4,6 +4,8 @@ import {
 	getDefaultOkrDesignationDetailsAPI,
 	getDefaultOkrPerformanceRoleDetailsAPI,
 	ListDefaultOkrAPI,
+	createDefaultOkrAPI,
+	editDefaultOkrAPI,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -16,6 +18,7 @@ import {
 	FAIL_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	OPEN_ADMIN_COPY_OKR,
+	SET_TOTAL_EMPLOYEE_COUNT,
 } from './actionTypes';
 
 export const setCycleDetailsForDefaultOkr = (payload) => ({
@@ -124,5 +127,22 @@ export const openAdminCopyOkr = (payload) => ({
 export const getAdminDefaultOkrList = (data) => {
 	return () => {
 		return ListDefaultOkrAPI(data);
+	};
+};
+
+export const setTotalEmployeeCount = (payload) => ({
+	type: SET_TOTAL_EMPLOYEE_COUNT,
+	payload,
+});
+
+export const createDefaultOkrCall = (payload) => {
+	return () => {
+		return createDefaultOkrAPI(payload);
+	};
+};
+
+export const editDefaultOkrCall = (payload) => {
+	return () => {
+		return editDefaultOkrAPI(payload);
 	};
 };

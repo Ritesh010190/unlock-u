@@ -7,10 +7,34 @@ import { Enums } from '../../../../../../config/enums';
 import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
 import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
+import { getMonthDate } from '../../../../../../config/utils';
+import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 
 export const CreateDefaultOkrDetails = (props: any) => {
-	const { defaultOkrFormDetails, handleObjectiveNameChange, handleKrNameChange, handleKrDrawerOpen } = props;
+	const {
+		defaultOkrFormDetails,
+		handleObjectiveNameChange,
+		handleKrNameChange,
+		handleKrDrawerOpen,
+		handleOkrDeletionClick,
+		handleKRDeletionClick,
+		selectedCycleDetails,
+		handleDraftDefaultOkrClick,
+		handleSaveAndPublishLaterDefaultOkrClick,
+		handlePublishDefaultOkrClick,
+		okrNameError,
+		showLoader,
+	} = props;
 	const { t } = useTranslation();
+
+	const getQuarterDetails = () => {
+		const { symbol, year } = selectedCycleDetails || {};
+
+		return symbol && year ? `(${symbol}, ${year})` : '';
+	};
+	const checkKrDIsable = () => {
+		return !defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '' ? true : false;
+	};
 
 	return (
 		<>
@@ -31,16 +55,32 @@ export const CreateDefaultOkrDetails = (props: any) => {
 								name={'name'}
 								value={defaultOkrFormDetails?.name || ''}
 								onChange={handleObjectiveNameChange}
+								error={okrNameError?.error}
+								helperText={
+									okrNameError?.error && okrNameError?.errorText ? (
+										<>
+											<ErrorIcon />
+											{okrNameError?.errorText}
+										</>
+									) : (
+										''
+									)
+								}
 							/>
-							<Box className='default-okr-field-actions'>
-								<OKRButton
-									className='delete-btn'
-									id='objective-delete-btn'
-									icon={<DeleteIcon />}
-									text={t('delete')}
-									title={t('delete')}
-								/>
-							</Box>
+							{defaultOkrFormDetails?.name && defaultOkrFormDetails?.name?.trim() !== '' ? (
+								<Box className='default-okr-field-actions'>
+									<OKRButton
+										className='delete-btn'
+										id='objective-delete-btn'
+										icon={<DeleteIcon />}
+										text={t('delete')}
+										title={t('delete')}
+										handleClick={handleOkrDeletionClick}
+									/>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
 						{defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length ? (
 							defaultOkrFormDetails?.defaultGoalKeys.map((krItem: any, krIndex: number) => {
@@ -54,43 +94,54 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												maxRows={2}
 												placeholder={t('addKeyRes')}
 												InputProps={{ 'aria-label': 'Add Default Key Result', disableUnderline: true }}
+												disabled={checkKrDIsable()}
 												value={krItem?.name || ''}
 												onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
 											/>
-											<Box className='default-okr-field-actions'>
-												<Box className='set-timeline-area'>
-													<Box className='timeline-field'>
-														<Box className='calendar-btn'>
-															<OKRButton
-																title={t('blankSelection')}
-																text={'Sep 30 (Q3, 2023'}
-																icon={<CalendarIcon />}
-																handleClick={(e) => {
-																	handleKrDrawerOpen(e);
-																}}
-															/>
+											{krItem?.name && krItem?.name?.trim() !== '' ? (
+												<Box className='default-okr-field-actions'>
+													<Box className='set-timeline-area'>
+														<Box className='timeline-field'>
+															<Box className='calendar-btn'>
+																<OKRButton
+																	title={t('blankSelection')}
+																	text={
+																		krItem?.endDate ? `${getMonthDate(krItem?.endDate)} ${getQuarterDetails()}` : ''
+																	}
+																	icon={<CalendarIcon />}
+																	disabled={checkKrDIsable()}
+																	handleClick={(e) => {
+																		handleKrDrawerOpen(e, krItem, krIndex);
+																	}}
+																/>
+															</Box>
 														</Box>
 													</Box>
+													<OKRButton
+														className={'settings-btn'}
+														id='default-obj-setting-btn'
+														icon={<SettingsIcon />}
+														disabled={checkKrDIsable()}
+														handleClick={(e) => {
+															handleKrDrawerOpen(e, krItem, krIndex);
+														}}
+														text={t('attributesLabel')}
+														title={t('okrHoverText')}
+														tooltipClassName={'tooltip-layout3'}
+													/>
+													<OKRButton
+														className='delete-btn'
+														id='objective-delete-btn'
+														icon={<DeleteIcon />}
+														text={t('delete')}
+														title={t('delete')}
+														disabled={checkKrDIsable()}
+														handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
+													/>
 												</Box>
-												<OKRButton
-													className={'settings-btn'}
-													id='default-obj-setting-btn'
-													icon={<SettingsIcon />}
-													handleClick={(e) => {
-														handleKrDrawerOpen(e);
-													}}
-													text={t('attributesLabel')}
-													title={t('okrHoverText')}
-													tooltipClassName={'tooltip-layout3'}
-												/>
-												<OKRButton
-													className='delete-btn'
-													id='objective-delete-btn'
-													icon={<DeleteIcon />}
-													text={t('delete')}
-													title={t('delete')}
-												/>
-											</Box>
+											) : (
+												<></>
+											)}
 										</Box>
 									</Box>
 								);
@@ -100,9 +151,27 @@ export const CreateDefaultOkrDetails = (props: any) => {
 						)}
 					</Box>
 					<Box className='create-deafult-okr-actions'>
-						<OKRButton className='btn-link' id='save-as-draft' text={t('saveAsDraft')} />
-						<OKRButton className='btn-link' id='save-publish-later' text={t('savePublishLater')} />
-						<OKRButton className='btn-primary' id='default-obj-save-btn' text={t('publishLabel')} />
+						<OKRButton
+							className='btn-link'
+							id='save-as-draft'
+							text={t('saveAsDraft')}
+							disabled={showLoader}
+							handleClick={handleDraftDefaultOkrClick}
+						/>
+						<OKRButton
+							className='btn-link'
+							id='save-publish-later'
+							text={t('savePublishLater')}
+							disabled={showLoader}
+							handleClick={handleSaveAndPublishLaterDefaultOkrClick}
+						/>
+						<OKRButton
+							className='btn-primary'
+							id='default-obj-save-btn'
+							text={t('publishLabel')}
+							disabled={showLoader}
+							handleClick={handlePublishDefaultOkrClick}
+						/>
 					</Box>
 				</Box>
 			)}

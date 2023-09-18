@@ -16,6 +16,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 		// handleUpdateAssignIds,
 		defaultOkrFormDetails,
 		allEmployeeChecked,
+		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
 	const [selectedUser, setSelectedUser] = useState([]);
@@ -44,13 +45,27 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 		}
 	};
 	const handlePerformanceRoleSave = () => {
-		setSelectedPerformanceRoleOptions(selectedUser);
+		if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) {
+			const uniqueItem: any = [...selectedPerformanceRoleOptions];
+			selectedUser &&
+				selectedUser?.length &&
+				selectedUser.forEach((item: any) => {
+					const isExist = selectedPerformanceRoleOptions?.find((rec: any) => rec?.value === item?.value);
+					if (!isExist) {
+						uniqueItem.push({ ...item });
+					}
+				});
+
+			setSelectedPerformanceRoleOptions(uniqueItem);
+		} else {
+			setSelectedPerformanceRoleOptions(selectedUser);
+		}
 		setSelectedUser([]);
 	};
 	const handlePerformanceRoleCancel = () => {
 		setSelectedUser([]);
 	};
-	// console.log('JobLevelRole ===> ', defaultOkPerformanceRoleDetails, selectedUser);
+	// console.log('JobLevelRole ===> ', selectedPerformanceRoleOptions, selectedUser);
 
 	return (
 		<>
@@ -115,6 +130,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 					defaultOkrFormDetails={defaultOkrFormDetails}
 					assignType={Enums.TWO}
 					allEmployeeChecked={allEmployeeChecked}
+					handleSelectedRoleDeletion={handleSelectedRoleDeletion}
 				/>
 			</Box>
 		</>

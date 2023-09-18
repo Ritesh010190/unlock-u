@@ -24,6 +24,7 @@ import {
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { AlignSettingsTab } from './AlignSettingsTab';
+import { getOkrMasterData } from '../../../../action/myGoal';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -46,20 +47,21 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		performanceRoleDetailsForDefaultOkr,
 		openCopyOkr,
 	} = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const moment = extendMoment(Moment);
 	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
-	const defaultGoalKeyAssignMappingsObject = {
-		defaultGoalKeyAssignMappingId: Enums.ZERO,
-		assignId: Enums.ZERO,
-		defaultGoalKeyId: Enums.ZERO,
-		defaultGoalObjectiveAssignMappingId: Enums.ZERO,
-		weight: Enums.ZERO,
-		startValue: Enums.ZERO,
-		targetValue: Enums.ZERO,
-	};
+	// const defaultGoalKeyAssignMappingsObject = {
+	// 	defaultGoalKeyAssignMappingId: Enums.ZERO,
+	// 	assignId: Enums.ZERO,
+	// 	defaultGoalKeyId: Enums.ZERO,
+	// 	defaultGoalObjectiveAssignMappingId: Enums.ZERO,
+	// 	weight: Enums.ZERO,
+	// 	startValue: Enums.ZERO,
+	// 	targetValue: Enums.ZERO,
+	// };
 	const defaultGoalKeyObject = {
 		defaultGoalKeyId: Enums.ZERO,
 		name: '',
@@ -74,7 +76,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		isWeightSame: true,
 		isTargetSame: true,
 		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
-		defaultGoalKeyAssignMappings: [defaultGoalKeyAssignMappingsObject],
+		defaultGoalKeyAssignMappings: [], // [defaultGoalKeyAssignMappingsObject],
 	};
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,
@@ -155,6 +157,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		dispatch(getDefaultOkrCycleDetails());
 		dispatch(getDefaultOkrDesignation());
 		dispatch(getDefaultOkrPerformanceRole());
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -326,9 +331,15 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 	return (
 		<>
+			{showLoader && (
+				<Box className='loader-wrap'>
+					<LinearLoader />
+				</Box>
+			)}
 			{defaultOkrOpen ? (
 				<CreateDefaultOkr
 					{...props}
+					defaultOkrDetailsObj={defaultOkrDetailsObj}
 					setDefaultOkrOpen={setDefaultOkrOpen}
 					setTabSelected={setTabSelected}
 					allCycleDetails={cycleDetailsForDefaultOkr}
@@ -338,14 +349,13 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
 					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
 					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+					selectedCycleDetailsInTab={selectedCycleDetails}
+					mode={'Add'}
+					showLoader={showLoader}
+					setShowLoader={setShowLoader}
 				/>
 			) : (
 				<>
-					{showLoader && (
-						<Box className='loader-wrap'>
-							<LinearLoader />
-						</Box>
-					)}
 					<Box className='align-settings'>
 						<Box className='admin-tabpanel-inner'>
 							<Box className='admin-tabpanel-head'>

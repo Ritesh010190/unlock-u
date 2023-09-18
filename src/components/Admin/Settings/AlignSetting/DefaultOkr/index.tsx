@@ -3,7 +3,7 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useSnackbar } from 'notistack';
-import { getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
+import { getAdminDefaultOkrList, setTotalEmployeeCount } from '../../../../../action/adminDefaultOkr';
 import { DefaultOkrList } from './DefaultOkrList';
 
 export const DefaultOkr: React.FC<any> = (props: any) => {

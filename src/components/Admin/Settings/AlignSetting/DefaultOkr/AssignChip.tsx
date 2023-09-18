@@ -26,11 +26,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
 	const [hoverIndex, setHoverIndex] = useState<any>(null);
 
-	// useEffect(() => {
-	// 	const assignIds = defaultOkrFormDetails?.assignIds || [];
-	// 	console.log('AssignChip == useEffect ===> ', assignIds);
-	// }, []);
-
 	const handleTeamOpen = (event: any, indexVal: number) => {
 		setAnchorTeamEl(event.currentTarget);
 		setOpenPopper(true);
@@ -55,7 +50,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 			return [];
 		}
 	};
-	// console.log('AssignChip ===> ', defaultOkrFormDetails?.assignIds);
 
 	return (
 		<Box className='default-assign'>
@@ -67,6 +61,13 @@ export const AssignChip: React.FC<any> = (props: any) => {
 				{defaultOkrFormDetails?.assignType === Enums.ZERO ? (
 					<Box className='no-assign-role'>
 						<Box className='chip-placeholder'></Box>
+						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
+					</Box>
+				) : defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+					<Box className='list-assign-role'>
+						<Box className='list-item'>
+							<Chip label={<span>{'All Employee'}</span>} className={`default-chip-avatar default-chip`} />
+						</Box>
 						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
 					</Box>
 				) : (
