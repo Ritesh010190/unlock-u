@@ -54,7 +54,6 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	};
 
 	const handleExpandKeyResult = (e: any, okr: any) => {
-		console.log(6)
 		let list = Object.assign([], expandedKrList);
 		const elementIndex = list.indexOf(okr.defaultGoalObjectiveId);
 		if (elementIndex !== -1) {
