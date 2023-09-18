@@ -406,7 +406,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>
-								<DefaultOkr {...props} selectedCycleDetails={selectedCycleDetails}/>
+								<DefaultOkr {...props} selectedCycleDetails={selectedCycleDetails} />
 							</SettingsTabPanel>
 						</Box>
 					</Box>

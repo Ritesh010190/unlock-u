@@ -159,6 +159,9 @@
 						@include box-shadow(6px 9px 26px $color-border-tile);
 					}
 				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
 			}
 			.default-okr-field-actions {
 				@include flex;

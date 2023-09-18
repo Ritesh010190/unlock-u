@@ -27,7 +27,7 @@ import { CycleDropdownData } from '../../../Common/CycleDropdownData';
 
 export const AlignSettingsTab: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { 
+	const {
 		a11yProps,
 		tabSelected,
 		handleTabChange,
@@ -45,7 +45,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
-	
+
 	const handleTabClick = (event: any, newValue: Number) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -60,7 +60,6 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 		setAnchorEl(event.currentTarget);
 	};
 
-	
 	const handleCycleChange = (id: any, quarterData: any, year: any) => {
 		setOpen(false);
 		setSelectedCycle({
@@ -70,10 +69,9 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 		});
 		setSelectedCycleDetails({
 			...quarterData,
-			year: year || currentSelectedCycleYear
+			year: year || currentSelectedCycleYear,
 		});
 		handleTabChange({}, 1);
-
 	};
 
 	const handleClose = (event: any) => {
@@ -82,35 +80,32 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Tabs
-				className='okr-tab-button'
-				value={tabSelected}
-				aria-label='Align Tabs'
-			>
+			<Tabs className='okr-tab-button' value={tabSelected} aria-label='Align Tabs'>
 				<Tab
 					icon={<AlignSettingIcon />}
 					label={`${t('alignSettingsLabel')}`}
 					onClick={(e) => handleTabClick(e, 0)}
 					value={0}
-					{...a11yProps(0)} />
+					{...a11yProps(0)}
+				/>
 				<Tab
 					icon={<CreateOKRIcon />}
 					label={
 						<Box>
 							{parentOrganisation?.defaultOkrTagName || ''}
-							{`${t('cycle')} : ${selectedCycleDetails
-								? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
-								: ''
-								}`}
+							{`${t('cycle')} : ${
+								selectedCycleDetails
+									? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
+									: ''
+							}`}
 						</Box>
 					}
 					onClick={(e) => handleClick(e, 1)}
 					value={1}
 					{...a11yProps(1)}
 				/>
-
 			</Tabs>
-			<CycleDropdown
+			{/* <CycleDropdown
 				allCycleDetails={cycleDetailsForDefaultOkr}
 				currentCycleId={currentCycleId}
 				currentSelectedCycleYear={currentSelectedCycleYear}
@@ -121,9 +116,9 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 				isCurrentCycle={isCurrentCycle}
 				isCycleDisable={false}
 				editModee={false}
-				setEditModee={() => { }}
-				resToUseInCalendar={() => { }}
-			/>
+				setEditModee={() => {}}
+				resToUseInCalendar={() => {}}
+			/> */}
 			{open.show && open.type === 1 ? (
 				<Popper
 					className={'popper-menu tabs-dropdown-menu'}
@@ -150,17 +145,18 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 										handleClose(e);
 									}}
 								>
-									<Box className='tenure-list' id='cycle-dropdown-wrapper'>
-										<Box className='cycle-dropdown'>
+									<Box className='cycle-dropdown'>
+										<Box className='tenure-list' id='cycle-dropdown-wrapper'>
 											<CycleDropdownData
 												allCycleDetails={cycleDetailsForDefaultOkr}
 												currentCycleId={currentCycleId}
-												handleChange={() => { }}
+												handleChange={() => {}}
 												redirectTo={(id: any, quarterData: any, year: any) => {
 													handleCycleChange(id, quarterData, year);
 												}}
 												selectedCycle={selectedCycle}
-											/></Box>
+											/>
+										</Box>
 									</Box>
 								</ClickAwayListener>
 							</Paper>

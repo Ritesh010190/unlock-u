@@ -25,7 +25,7 @@ import {
 	RupeeIcon,
 	YenIcon,
 } from '../../../../../../config/svg/MyGoalSvg';
-import { CalendarIcon, KababIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, KababIcon, MetricIcon, ReportsTooltipIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../../config/enums';
 import { useSelector } from 'react-redux';
@@ -90,6 +90,8 @@ export const DefaultKeyResultAttributes = (props: any) => {
 	const [metricData, setMetricData] = useState<any>([]);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
+	//const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (Boolean(okrMasterData)) {
@@ -178,9 +180,14 @@ export const DefaultKeyResultAttributes = (props: any) => {
 			</MenuList>
 		);
 	};
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpenMenu(false);
+		setOpen(false);
 	};
 	const handleMetric = (event: any, item: any) => {
 		try {
@@ -259,7 +266,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 				</Box>
 			</Box>
 			<DefaultKrAttributesTabPanel value={selectedDefaultKrTab} index={0}>
-				<Box className='drawer-tabs-panel'>
+				<Box className='drawer-tabs-panel default-kr-attributes-tabs-panel'>
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
 						<Box className='drawer-input-field'>
 							<Box className={`helperText-bottom drawer-date-field`}>
@@ -309,89 +316,104 @@ export const DefaultKeyResultAttributes = (props: any) => {
 								/>
 							</Box>
 						</Box>
-						<Box className='drawer-input-field choose-metric-field'>
-							<Box className='default-kr-measure-unit'>
-								<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
-									{t('Progress Measurement')}
-								</FormLabel>
-								<Box className='choose-metric-msg'>
-									<Typography id='metric-helptext' className='short-des-text'>
-										{t('Choose a metric type to measure the progress')}
-									</Typography>
-								</Box>
-								<Box className='display-flex'>
-									{metricData.map((item: any, index: number) => {
-										const { Component } = item;
-										return (
-											<OKRButton
-												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
-												handleClick={(event: any) => {
-													//setCallOut && setCallOut(initialCallout);
-													handleMetric(event, item);
-													//callOutMetricsField(item);
-												}}
-												key={index}
-												id={`measure-btn-${index}`}
-												icon={<Component />}
-												text={
-													item.name === 'Currency' ? (
-														<>
-															{item.description}
-															<KababIcon />
-														</>
+						<Box className='drawer-input-field default-kr-measure-unit'>
+							<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
+								<MetricIcon />
+								{t('Progress Measurement')}
+							</FormLabel>
+							<Box className='choose-metric-msg'>
+								<Typography id='metric-helptext' className='short-des-text'>
+									{t('Choose a metric type to measure the progress')}
+								</Typography>
+							</Box>
+							<Box className='default-kr-choose-metric-field'>
+								{metricData.map((item: any, index: number) => {
+									const { Component } = item;
+									return (
+										<OKRButton
+											className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
+											handleClick={(event: any) => {
+												//setCallOut && setCallOut(initialCallout);
+												handleMetric(event, item);
+												//callOutMetricsField(item);
+											}}
+											key={index}
+											id={`measure-btn-${index}`}
+											icon={<Component />}
+											text={
+												item.name === 'Currency' ? (
+													<>
+														{item.description}
+														<KababIcon />
+													</>
+												) : (
+													item.description
+												)
+											}
+											title={
+												!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
+													item.name === 'Percentage' ? (
+														t('percentageMetricText')
+													) : item.name === 'Numbers' ? (
+														t('numberMetricText')
+													) : item.name === 'Currency' ? (
+														t('currencyMetricText')
+													) : item.name === 'Boolean' ? (
+														t('booleanMetricText')
+													) : item.name === 'NoUnits' ? (
+														t('noUnitsMetricText')
 													) : (
-														item.description
+														<></>
 													)
-												}
-												title={
-													!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
-														item.name === 'Percentage' ? (
-															t('percentageMetricText')
-														) : item.name === 'Numbers' ? (
-															t('numberMetricText')
-														) : item.name === 'Currency' ? (
-															t('currencyMetricText')
-														) : item.name === 'Boolean' ? (
-															t('booleanMetricText')
-														) : item.name === 'NoUnits' ? (
-															t('noUnitsMetricText')
-														) : (
-															<></>
-														)
-													) : (
-														''
-													)
-												}
-												tooltipClassName='tooltip-layout4'
-											/>
-										);
-									})}
-									<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
-										{({ TransitionProps }) => (
-											<Grow {...TransitionProps}>
-												<Paper>
-													<ClickAwayListener onClickAway={handleClose}>
-														<CurrencyList open={openMenu} />
-													</ClickAwayListener>
-												</Paper>
-											</Grow>
-										)}
-									</Popper>
-								</Box>
+												) : (
+													''
+												)
+											}
+											tooltipClassName='tooltip-layout4'
+										/>
+									);
+								})}
+								<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<Paper>
+												<ClickAwayListener onClickAway={handleClose}>
+													<CurrencyList open={openMenu} />
+												</ClickAwayListener>
+											</Paper>
+										</Grow>
+									)}
+								</Popper>
 							</Box>
 						</Box>
-						<Box className='drawer-input-field choose-metric-field'>
-							<FormControlLabel
-								control={
-									<Switch
-										id='isAddContributorAllow'
-										name='isAddContributorAllow'
-										checked={keyData?.isAddContributorAllow}
-										onClick={handleIsAddContributorAllowClick}
-									/>
-								}
-								label={t('Allow users to add contributors')}
-							/>
+						<Box className='drawer-input-field allow-users-switch'>
+							<Box className='switch-button'>
+								<FormControlLabel
+									control={
+										<Switch
+											id='isAddContributorAllow'
+											name='isAddContributorAllow'
+											checked={keyData?.isAddContributorAllow}
+											onClick={handleIsAddContributorAllowClick}
+										/>
+									}
+									label={t('Allow users to add contributors')}
+								/>
+							</Box>
+							<OKRButton className='allow-users-info-btn' icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
+							<Popper
+								className={'role-description-popup report-header-tooltip'}
+								open={open}
+								anchorEl={anchorEl}
+								transition
+								placement={'bottom-start'}
+							>
+								<ClickAwayListener onClickAway={handleClose}>
+									<Box className='textarea-expand'>
+										<Typography>Test</Typography>
+									</Box>
+								</ClickAwayListener>
+							</Popper>
 						</Box>
 					</form>
 				</Box>
