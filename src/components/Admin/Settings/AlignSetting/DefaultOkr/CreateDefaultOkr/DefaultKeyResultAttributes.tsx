@@ -266,7 +266,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 				</Box>
 			</Box>
 			<DefaultKrAttributesTabPanel value={selectedDefaultKrTab} index={0}>
-				<Box className='drawer-tabs-panel'>
+				<Box className='drawer-tabs-panel default-kr-attributes-tabs-panel'>
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
 						<Box className='drawer-input-field'>
 							<Box className={`helperText-bottom drawer-date-field`}>

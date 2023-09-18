@@ -193,6 +193,10 @@
 							}
 						}
 					}
+					&.default-kr-attributes-tabs-panel {
+						max-height: calc(100vh - 300px);
+						min-height: calc(100vh - 300px);
+					}
 				}
 			}
 		}
