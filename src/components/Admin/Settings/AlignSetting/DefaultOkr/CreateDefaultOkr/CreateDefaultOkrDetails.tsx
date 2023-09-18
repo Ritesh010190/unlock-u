@@ -1,11 +1,11 @@
 import React from 'react';
-import { Box, TextField } from '@material-ui/core';
+import { Box, TextField, Typography, List, ListItem, FormControlLabel, Switch } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { Enums } from '../../../../../../config/enums';
 import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
-import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { getMonthDate } from '../../../../../../config/utils';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
@@ -87,61 +87,242 @@ export const CreateDefaultOkrDetails = (props: any) => {
 								return (
 									<Box className='create-default-kr'>
 										<Box className='create-default-kr-inner'>
-											<TextField
-												className='add-kr'
-												id={`create_default_kr_field_index_${krIndex}`}
-												multiline
-												maxRows={2}
-												placeholder={t('addKeyRes')}
-												InputProps={{ 'aria-label': 'Add Default Key Result', disableUnderline: true }}
-												disabled={checkKrDIsable()}
-												value={krItem?.name || ''}
-												onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
-											/>
-											{krItem?.name && krItem?.name?.trim() !== '' ? (
-												<Box className='default-okr-field-actions'>
-													<Box className='set-timeline-area'>
-														<Box className='timeline-field'>
-															<Box className='calendar-btn'>
-																<OKRButton
-																	title={t('blankSelection')}
-																	text={
-																		krItem?.endDate ? `${getMonthDate(krItem?.endDate)} ${getQuarterDetails()}` : ''
-																	}
-																	icon={<CalendarIcon />}
-																	disabled={checkKrDIsable()}
-																	handleClick={(e) => {
-																		handleKrDrawerOpen(e, krItem, krIndex);
-																	}}
-																/>
+											<Box className='create-default-kr-head'>
+												<TextField
+													className='add-kr'
+													id={`create_default_kr_field_index_${krIndex}`}
+													multiline
+													maxRows={2}
+													placeholder={t('addKeyRes')}
+													InputProps={{ 'aria-label': 'Add Default Key Result', disableUnderline: true }}
+													disabled={checkKrDIsable()}
+													value={krItem?.name || ''}
+													onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
+												/>
+												{krItem?.name && krItem?.name?.trim() !== '' ? (
+													<Box className='default-okr-field-actions'>
+														<Box className='set-timeline-area'>
+															<Box className='timeline-field'>
+																<Box className='calendar-btn'>
+																	<OKRButton
+																		title={t('blankSelection')}
+																		text={
+																			krItem?.endDate ? `${getMonthDate(krItem?.endDate)} ${getQuarterDetails()}` : ''
+																		}
+																		icon={<CalendarIcon />}
+																		disabled={checkKrDIsable()}
+																		handleClick={(e) => {
+																			handleKrDrawerOpen(e, krItem, krIndex);
+																		}}
+																	/>
+																</Box>
 															</Box>
 														</Box>
+														<OKRButton
+															className={'settings-btn'}
+															id='default-obj-setting-btn'
+															icon={<SettingsIcon />}
+															disabled={checkKrDIsable()}
+															handleClick={(e) => {
+																handleKrDrawerOpen(e, krItem, krIndex);
+															}}
+															text={t('attributesLabel')}
+															title={t('okrHoverText')}
+															tooltipClassName={'tooltip-layout3'}
+														/>
+														<OKRButton
+															className='delete-btn'
+															id='objective-delete-btn'
+															icon={<DeleteIcon />}
+															text={t('delete')}
+															title={t('delete')}
+															disabled={checkKrDIsable()}
+															handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
+														/>
 													</Box>
-													<OKRButton
-														className={'settings-btn'}
-														id='default-obj-setting-btn'
-														icon={<SettingsIcon />}
-														disabled={checkKrDIsable()}
-														handleClick={(e) => {
-															handleKrDrawerOpen(e, krItem, krIndex);
-														}}
-														text={t('attributesLabel')}
-														title={t('okrHoverText')}
-														tooltipClassName={'tooltip-layout3'}
-													/>
-													<OKRButton
-														className='delete-btn'
-														id='objective-delete-btn'
-														icon={<DeleteIcon />}
-														text={t('delete')}
-														title={t('delete')}
-														disabled={checkKrDIsable()}
-														handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
-													/>
+												) : (
+													<></>
+												)}
+											</Box>
+											<Box className='create-default-kr-content'>
+												<Box className='assign-role-settings'>
+													<Box className='assign-role-settings-head'>
+														<Typography variant='h6'>Designation(20)</Typography>
+													</Box>
+													<Box className='assign-role-settings-list'>
+														<Box className='okr-list-panel-head'>
+															<List component='ul' disablePadding>
+																<ListItem className='assign-role-col1'>
+																	<Typography variant='body2' className='sort-title asc' id={'name-sort'}>
+																		<span className='sortable-label'>
+																			<span className='txt-wrap'>
+																				{t('nameLabel')} <SortingIcon />
+																			</span>
+																		</span>
+																	</Typography>
+																</ListItem>
+																<ListItem className='assign-role-col2'>
+																	<Typography variant='body2' className='sort-title desc' id={'users-count-sort'}>
+																		<span className='sortable-label'>
+																			<span className='txt-wrap'>
+																				{t('# of Users')} <SortingIcon />
+																			</span>
+																		</span>
+																	</Typography>
+																</ListItem>
+																<ListItem className='assign-role-col3'>
+																	<Typography variant='body2' className='sort-title asc' id={'users-count-sort'}>
+																		<span className='sortable-label'>
+																			<span className='txt-wrap'>
+																				{t('Weight')} <SortingIcon />
+																			</span>
+																		</span>
+																	</Typography>
+																</ListItem>
+																<ListItem className='assign-role-col4'>
+																	<Typography variant='body2' className='sort-title desc' id={'users-count-sort'}>
+																		<span className='sortable-label'>
+																			<span className='txt-wrap'>
+																				{t('Start/Target')} <SortingIcon />
+																			</span>
+																		</span>
+																	</Typography>
+																</ListItem>
+															</List>
+														</Box>
+														<Box className='assign-role-panel-content'>
+															<List component='ul' disablePadding>
+																<ListItem className='assign-role-col1'>
+																	<Box></Box>
+																</ListItem>
+																<ListItem className='assign-role-col2'>
+																	<Box></Box>
+																</ListItem>
+																<ListItem className='assign-role-col3'>
+																	<Box className='weight-box'>
+																		<Box className='weight-field'>
+																			<OKRButton className='weight-chip' text='1x' />
+																		</Box>
+																		<Box className='switch-button'>
+																			<FormControlLabel
+																				control={<Switch id='isWeightAllow' name='isWeightAllow' />}
+																				label={t('Same for all')}
+																			/>
+																		</Box>
+																	</Box>
+																</ListItem>
+																<ListItem className='assign-role-col4'>
+																	<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																		<Box className='kr-metrics-fileds-inner'>
+																			<TextField
+																				className='current-value helperText-bottom'
+																				id='current-value'
+																				placeholder={'0'}
+																				fullWidth
+																			/>
+																			<Box className='matrics-field-seprator' component='span'>
+																				{'/'}
+																			</Box>
+																			<TextField
+																				className='target-value helperText-bottom'
+																				id='target-value'
+																				placeholder={'100'}
+																				fullWidth
+																			/>
+																		</Box>
+																		<Box className='switch-button'>
+																			<FormControlLabel
+																				control={<Switch id='isTargetAllow' name='isTargetAllow' />}
+																				label={t('Same for all')}
+																			/>
+																		</Box>
+																	</Box>
+																</ListItem>
+															</List>
+														</Box>
+														<Box className='assign-role-panel-content'>
+															<List component='ul' disablePadding>
+																<ListItem className='assign-role-col1'>
+																	<Typography>Risk Analyst</Typography>
+																</ListItem>
+																<ListItem className='assign-role-col2'>
+																	<Typography>15</Typography>
+																</ListItem>
+																<ListItem className='assign-role-col3'>
+																	<Box className='weight-box'>
+																		<Box className='weight-field'>
+																			<OKRButton className='weight-chip' text='1x' disabled />
+																		</Box>
+																	</Box>
+																</ListItem>
+																<ListItem className='assign-role-col4'>
+																	<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																		<Box className='kr-metrics-fileds-inner'>
+																			<TextField
+																				className='current-value helperText-bottom'
+																				id='current-value'
+																				placeholder={'0'}
+																				fullWidth
+																				disabled
+																			/>
+																			<Box className='matrics-field-seprator' component='span'>
+																				{'/'}
+																			</Box>
+																			<TextField
+																				className='target-value helperText-bottom'
+																				id='target-value'
+																				placeholder={'100'}
+																				fullWidth
+																				disabled
+																			/>
+																		</Box>
+																	</Box>
+																</ListItem>
+															</List>
+														</Box>
+														<Box className='assign-role-panel-content'>
+															<List component='ul' disablePadding>
+																<ListItem className='assign-role-col1'>
+																	<Typography>Security Consultant</Typography>
+																</ListItem>
+																<ListItem className='assign-role-col2'>
+																	<Typography>15</Typography>
+																</ListItem>
+																<ListItem className='assign-role-col3'>
+																	<Box className='weight-box'>
+																		<Box className='weight-field'>
+																			<OKRButton className='weight-chip' text='1x' disabled />
+																		</Box>
+																	</Box>
+																</ListItem>
+																<ListItem className='assign-role-col4'>
+																	<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																		<Box className='kr-metrics-fileds-inner'>
+																			<TextField
+																				className='current-value helperText-bottom'
+																				id='current-value'
+																				placeholder={'0'}
+																				fullWidth
+																				disabled
+																			/>
+																			<Box className='matrics-field-seprator' component='span'>
+																				{'/'}
+																			</Box>
+																			<TextField
+																				className='target-value helperText-bottom'
+																				id='target-value'
+																				placeholder={'100'}
+																				fullWidth
+																				disabled
+																			/>
+																		</Box>
+																	</Box>
+																</ListItem>
+															</List>
+														</Box>
+													</Box>
 												</Box>
-											) : (
-												<></>
-											)}
+											</Box>
 										</Box>
 									</Box>
 								);

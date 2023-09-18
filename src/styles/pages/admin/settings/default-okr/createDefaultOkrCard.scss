@@ -21,17 +21,19 @@
 			position: relative;
 			.create-default-kr-inner {
 				min-height: 88px;
-				padding-top: 13px;
-				padding-bottom: 13px;
-				padding-left: 32px;
+				padding: 13px 20px 13px 32px;
 				background: $color-bg-form;
 				@include border-radius(6px);
+				.create-default-kr-content {
+					margin-top: 20px;
+					padding-top: 20px;
+					border-top: 1.4px solid $color-border-tile;
+				}
 			}
 		}
 		.add-objective,
 		.add-kr {
 			width: 100%;
-			padding-right: 20px;
 			.MuiInputBase-root {
 				margin-left: -10px;
 				padding: 5px 10px;
@@ -50,6 +52,9 @@
 					@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
 				}
 			}
+		}
+		.add-objective {
+			padding-right: 20px;
 		}
 		.add-kr {
 			.MuiInputBase-root {
@@ -239,6 +244,86 @@
 			background: rgba($color-primary2, 0.2);
 			opacity: 0.5;
 			width: 100%;
+		}
+	}
+}
+.okr-list-panel-head,
+.assign-role-panel-content {
+	ul {
+		li {
+			&.assign-role-col1 {
+				width: 36%;
+				padding-left: 0;
+			}
+			&.assign-role-col2 {
+				width: 18%;
+			}
+			&.assign-role-col3 {
+				width: 16%;
+			}
+			&.assign-role-col4 {
+				width: 30%;
+			}
+		}
+	}
+}
+.assign-role-panel-content {
+	ul {
+		@include flex;
+		li {
+			&.assign-role-col3 {
+				.weight-field {
+					min-height: 45px;
+					@include flex;
+					@include align-items(center);
+					.weight-chip {
+						font-size: $font-size-h5;
+						line-height: $line-height3;
+						color: $color-primary1;
+						border: 1.4px solid $color-primary1;
+						@include border-radius(100px);
+						min-width: 38px;
+						padding: 2px 11px;
+						margin: 0;
+						text-align: center;
+						background-color: $color-secondary2;
+						&.Mui-disabled {
+							background: $color-bg-teamstag;
+							border-color: rgba($color-input-field, 0.5);
+							color: rgba($color-primary2, 0.5);
+							box-shadow: none;
+						}
+					}
+				}
+			}
+			&.assign-role-col4 {
+				.kr-metrics-fileds {
+					.kr-metrics-fileds-inner {
+						min-height: 45px;
+						@include align-items(center);
+					}
+					.MuiInputBase-root {
+						padding: 4px 10px;
+						background: $color-white;
+						.MuiInput-input {
+							color: $color-primary2;
+							line-height: $line-height2;
+							background: $color-white;
+							&.Mui-disabled {
+								background: $color-bg-teamstag;
+								border-color: rgba($color-input-field, 0.5);
+								color: rgba($color-primary2, 0.5);
+								box-shadow: none;
+							}
+						}
+						&.Mui-disabled {
+							background: $color-bg-teamstag;
+						}
+					}
+					.switch-button {
+					}
+				}
+			}
 		}
 	}
 }
