@@ -61,9 +61,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 						multiline
 						minRows={2}
 						maxRows={2}
-						value={
-							'Achieve Revenue Growth by Integrating Effective Strategies for Client Acquisition, Implementing Strategic Approaches to Upselling, and Enhancing Customer Retention Efforts'
-						}
+						value={krDetails?.name || ''}
 						placeholder={t('KeyResultPlaceholderText')}
 						InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 						id='inputKrTitle'
@@ -91,8 +89,8 @@ export const DefaultKeyResultAttributes = (props: any) => {
 								</FormLabel>
 								<ReactDateRangePicker
 									type={'KRAttribute'}
-									startDateValue={selectedKrCycleDetails?.startDate ? selectedKrCycleDetails?.startDate : new Date()}
-									endDateValue={selectedKrCycleDetails?.endDate ? selectedKrCycleDetails?.endDate : new Date()}
+									startDateValue={krDetails?.startDate ? krDetails?.startDate : new Date()}
+									endDateValue={krDetails?.endDate ? krDetails?.endDate : new Date()}
 									minimumDate={
 										selectedKrCycleDetails?.startDate ? new Date(selectedKrCycleDetails?.startDate) : new Date()
 									}

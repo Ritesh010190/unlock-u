@@ -468,12 +468,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					if (mode === 'Add') {
 						// console.log(item, indexValue);
 						// remove locally
-						const { defaultGoalKeys } = defaultOkrDetailsObj;
+						const { defaultGoalKeys } = defaultOkrFormDetails;
 						if (defaultGoalKeys && defaultGoalKeys?.length) {
 							const updatedDefaultGoalKeys = defaultGoalKeys.filter(
 								(rec: any, itemIndex: number) => itemIndex !== indexValue
 							);
-							setDefaultOkrFormDetails({ ...defaultOkrDetailsObj, defaultGoalKeys: updatedDefaultGoalKeys });
+							setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
 						}
 					}
 				}
