@@ -399,7 +399,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
 				updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
 					? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
-							role.weight = checked ? krItem.weight : '1x';
+							role.weight = checked ? krItem.weight : Enums.ONE;
 
 							return role;
 					  })
@@ -542,7 +542,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 										...item,
 										defaultGoalKeyAssignMappingId: Enums.ZERO,
 										defaultGoalKeyId: defaultGoalObjectiveId || Enums.ZERO,
-										weight: '1x',
+										weight: Enums.ONE,
 										startValue: Enums.ZERO,
 										targetValue: Enums.ZERO,
 									};
@@ -592,7 +592,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									// assignId: item?.assignId || Enums.ZERO,
 									defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
 									// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
-									weight: '1x',
+									weight: Enums.ONE,
 									startValue: Enums.ZERO,
 									targetValue: Enums.ZERO,
 								};
