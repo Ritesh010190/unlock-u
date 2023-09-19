@@ -18,7 +18,7 @@ import { Enums } from '../../../../../config/enums';
 import { getUserName } from '../../../../../config/utils';
 
 export const AssignChip: React.FC<any> = (props: any) => {
-	const { handleDrawerOpen, defaultOkrFormDetails } = props;
+	const { handleDrawerOpen, defaultOkrFormDetails, okrRoleError } = props;
 	const { t } = useTranslation();
 	const maxChipCount = 9;
 
@@ -178,6 +178,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
 					</Box>
 				)}
+				{okrRoleError?.error ? <Typography>{okrRoleError?.errorText || ''}</Typography> : <></>}
 			</Box>
 		</Box>
 	);

@@ -97,6 +97,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												disabled={checkKrDIsable()}
 												value={krItem?.name || ''}
 												onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
+												error={krItem?.isKrNameError}
+												helperText={
+													krItem?.isKrNameError && krItem?.krNameErrorMsg ? (
+														<>
+															<ErrorIcon />
+															{krItem?.krNameErrorMsg}
+														</>
+													) : (
+														''
+													)
+												}
 											/>
 											{krItem?.name && krItem?.name?.trim() !== '' ? (
 												<Box className='default-okr-field-actions'>
@@ -118,7 +129,9 @@ export const CreateDefaultOkrDetails = (props: any) => {
 														</Box>
 													</Box>
 													<OKRButton
-														className={'settings-btn'}
+														className={`settings-btn ${
+															krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
+														}`}
 														id='default-obj-setting-btn'
 														icon={<SettingsIcon />}
 														disabled={checkKrDIsable()}
@@ -127,7 +140,9 @@ export const CreateDefaultOkrDetails = (props: any) => {
 														}}
 														text={t('attributesLabel')}
 														title={t('okrHoverText')}
-														tooltipClassName={'tooltip-layout3'}
+														tooltipClassName={`tooltip-layout3 ${
+															krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'tooltip-error-new' : ''
+														}`}
 													/>
 													<OKRButton
 														className='delete-btn'

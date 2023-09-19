@@ -52,7 +52,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	// const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	// const [selectedKrCycleDetails, setSelectedKrCycleDetails] = useState<any>(null);
-	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
+	// const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [selectedDesignationOptions, setSelectedDesignationOptions] = useState<any>([]);
 	const [selectedPerformanceRoleOptions, setSelectedPerformanceRoleOptions] = useState<any>([]);
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
@@ -74,6 +74,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [keyData, setKeyData] = useState<any>(null);
 	const [krAttributeEdited, setKrAttributeEdited] = useState<boolean>(false);
 	const [okrNameError, setOkrNameError] = useState<any>({ error: false, errorText: '' });
+	const [okrRoleError, setOkrRoleError] = useState<any>({ error: false, errorText: '' });
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -159,26 +160,85 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleKrDrawerOpen = (e: any, krItem: any, krIndex: number) => {
 		setOpenDefaultKrDrawer({ open: true, details: { krItem, krIndex } });
 	};
+	const validateKrDrawerData = (krDetails: any) => {
+		if (!krDetails?.name || krDetails?.name?.trim() === '') {
+			const data = {
+				isKrNameError: true,
+				krNameErrorMsg: 'Key result name is required',
+			};
+			setKeyData({ ...keyData, ...data });
+
+			return false;
+		} else if (!krDetails.metricType) {
+			const data = {
+				isMetricTypeError: true,
+				krMetricTypeErrorMsg: 'Metric type is required',
+				isMetricCurrencyError: false,
+				krMetricCurrencyErrorMsg: '',
+				isKrNameError: false,
+				krNameErrorMsg: '',
+			};
+			setKeyData({ ...keyData, ...data });
+
+			return false;
+		} else if (krDetails.metricType === Enums.TWO && !krDetails?.currencyId) {
+			const data = {
+				isMetricTypeError: false,
+				krMetricTypeErrorMsg: '',
+				isMetricCurrencyError: true,
+				krMetricCurrencyErrorMsg: 'Currency is required',
+				isKrNameError: false,
+				krNameErrorMsg: '',
+			};
+			setKeyData({ ...keyData, ...data });
+
+			return false;
+		}
+		return true;
+	};
+	const deleteExtraRecord = (keyDetails: any) => {
+		delete keyDetails.isMetricTypeError;
+		delete keyDetails.krMetricTypeErrorMsg;
+		delete keyDetails.isMetricCurrencyError;
+		delete keyDetails.krMetricCurrencyErrorMsg;
+		delete keyDetails.isKrNameError;
+		delete keyDetails.krNameErrorMsg;
+	};
 	const handleKrDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
-				const { krIndex } = openDefaultKrDrawer?.details;
-				console.log(krIndex);
-				console.log(keyData);
-				const { defaultGoalKeys } = defaultOkrFormDetails || {};
-				let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
-				updatedDefaultGoalKeys = updatedDefaultGoalKeys.map((rec: any, indexVal: number) => {
-					if (krIndex === indexVal) {
-						return { keyData, isKrEdited: true };
-					} else {
-						return rec;
-					}
-				});
-				setDefaultOkrFormDetails({
-					...defaultOkrFormDetails,
-					defaultGoalKeys: [...updatedDefaultGoalKeys],
-				});
-				setOpenDefaultKrDrawer({ open: false, details: null });
+				if (validateKrDrawerData(keyData)) {
+					const { krIndex } = openDefaultKrDrawer?.details;
+					console.log('handleKrDrawerClose ===> ', krIndex, keyData);
+					const { defaultGoalKeys } = defaultOkrFormDetails || {};
+					let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+					updatedDefaultGoalKeys = updatedDefaultGoalKeys.map((rec: any, indexVal: number) => {
+						if (krIndex === indexVal) {
+							if (keyData) {
+								deleteExtraRecord(keyData);
+
+								return {
+									...keyData,
+									isKrEdited: true,
+								};
+							} else {
+								deleteExtraRecord(rec);
+
+								return { ...rec };
+							}
+						} else {
+							deleteExtraRecord(rec);
+
+							return { ...rec };
+						}
+					});
+					setDefaultOkrFormDetails({
+						...defaultOkrFormDetails,
+						defaultGoalKeys: [...updatedDefaultGoalKeys],
+					});
+					setKrAttributeEdited(false);
+					setOpenDefaultKrDrawer({ open: false, details: null });
+				}
 			} else if (type === 'close' || type === 'cancel') {
 				if (krAttributeEdited) {
 					// Need to show unSave popup
@@ -248,6 +308,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						}
 					}
 				}
+				setOkrRoleError({ error: false, errorText: '' });
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
 					// Need to show unSave popup
@@ -345,6 +406,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			if (krListDetails && krListDetails.length) {
 				krListDetails[krIndex].name = value;
 				krListDetails[krIndex].isKrEdited = true;
+				krListDetails[krIndex].isKrNameError = false;
+				krListDetails[krIndex].krNameErrorMsg = '';
 				if (value && value?.trim() !== '' && noBlankKrAvailable(krListDetails)) {
 					insertNewKrRow(krListDetails);
 				} else {
@@ -363,11 +426,37 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		return krItem ? false : true;
 	};
 	const insertNewKrRow = (krListDetails: any) => {
-		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...krListDetails, defaultGoalKeyObject] });
+		const { assignIds, defaultGoalObjectiveId, assignType } = defaultOkrFormDetails || {};
+
+		setDefaultOkrFormDetails({
+			...defaultOkrFormDetails,
+			defaultGoalKeys: [
+				...krListDetails,
+				{
+					...defaultGoalKeyObject,
+					startDate: selectedCycleDetails?.startDate,
+					endDate: selectedCycleDetails?.endDate,
+					defaultGoalKeyAssignMappings:
+						assignType === Enums.FOUR
+							? assignIds
+							: assignIds && assignIds?.length
+							? assignIds?.map((item: any) => {
+									return {
+										...item,
+										defaultGoalKeyAssignMappingId: Enums.ZERO,
+										defaultGoalKeyId: defaultGoalObjectiveId || Enums.ZERO,
+										weight: Enums.ONE,
+										startValue: Enums.ZERO,
+										targetValue: Enums.ZERO,
+									};
+							  })
+							: [],
+				},
+			],
+		});
 	};
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number) => {
 		try {
-			// console.log('handleUpdateAssignIds ===>', assignIdsDetails, assignType);
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
 			const updatedAssignIds =
 				assignType === Enums.FOUR
@@ -410,12 +499,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									weight: Enums.ONE,
 									startValue: Enums.ZERO,
 									targetValue: Enums.ZERO,
-									isKrEdited: true,
 								};
 						  })
 						: [];
 				return {
 					...rec,
+					isKrEdited: true,
 					defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
 				};
 			});
@@ -522,23 +611,112 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			} else {
 				return true;
 			}
-		} else if (type === Enums.TWO) {
-			debugger;
-			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
+		} else if (type === Enums.TWO || type === Enums.THREE) {
+			if (!defaultOkrFormDetails?.assignIds || defaultOkrFormDetails?.assignIds?.length === Enums.ZERO) {
+				setOkrRoleError({ error: true, errorText: 'Designation, Jove level or User selection is required.' });
+				return false;
+			} else if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
 				setOkrNameError({ error: true, errorText: 'Objective name is required' });
 				return false;
-			} else if (defaultOkrFormDetails?.defaultGoalKeys) {
-				const krData = defaultOkrFormDetails?.defaultGoalKeys?.length
-					? defaultOkrFormDetails?.defaultGoalKeys?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
-					: [];
-				if (krData?.length) {
-					// need to check further
-					return true;
-				} else {
+			} else if (defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length > 1) {
+				const { defaultGoalKeys } = defaultOkrFormDetails || {};
+				let updatedErrorMessage = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+				const lastUpdatedErrorMessage = updatedErrorMessage.splice(-1); // to remove last blank kr
+				const krDataWithNoNames = updatedErrorMessage?.length
+					? [...updatedErrorMessage]?.findIndex(
+							(rec: any) =>
+								!rec?.name ||
+								rec?.name?.trim() === '' ||
+								!rec.metricType ||
+								// !rec.targetValue ||
+								(rec.metricType === Enums.TWO && !rec?.currencyId)
+					  )
+					: -1;
+				if (krDataWithNoNames > -1) {
+					// updatedErrorMessage = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+					updatedErrorMessage = updatedErrorMessage.map((it: any) => {
+						let data = { ...it };
+						if (!data?.name || data?.name?.trim() === '') {
+							data = { ...data, isKrNameError: true, krNameErrorMsg: 'Key result name is required' };
+						} else {
+							data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
+						}
+						if (!data.metricType) {
+							data = {
+								...data,
+								isMetricTypeError: true,
+								krMetricTypeErrorMsg: 'Metric type is required',
+								isMetricCurrencyError: false,
+								krMetricCurrencyErrorMsg: '',
+							};
+						} else if (data.metricType === Enums.TWO && !data?.currencyId) {
+							data = {
+								...data,
+								isMetricTypeError: false,
+								krMetricTypeErrorMsg: '',
+								isMetricCurrencyError: true,
+								krMetricCurrencyErrorMsg: 'Currency is required',
+							};
+						}
+						// if (!data.targetValue) {
+						// 	data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target is required' };
+						// } else {
+						// 	data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
+						// }
+
+						return data;
+					});
+
+					setDefaultOkrFormDetails({
+						...defaultOkrFormDetails,
+						defaultGoalKeys: [...updatedErrorMessage, ...lastUpdatedErrorMessage],
+					});
+
 					return false;
+				} else {
+					return true;
 				}
+			} else if (defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length === 1) {
+				const { defaultGoalKeys } = defaultOkrFormDetails || {};
+				let updatedErrorMessage = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
+				updatedErrorMessage = updatedErrorMessage.map((it: any) => {
+					let data = { ...it };
+					if (!data?.name || data?.name?.trim() === '') {
+						data = { ...data, isKrNameError: true, krNameErrorMsg: 'Key result name is required' };
+					} else {
+						data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
+					}
+					if (!data.metricType) {
+						data = {
+							...data,
+							isMetricTypeError: true,
+							krMetricTypeErrorMsg: 'Metric type is required',
+							isMetricCurrencyError: false,
+							krMetricCurrencyErrorMsg: 'false',
+						};
+					} else if (data.metricType === Enums.TWO && !data?.currencyId) {
+						data = {
+							...data,
+							isMetricTypeError: false,
+							krMetricTypeErrorMsg: '',
+							isMetricCurrencyError: true,
+							krMetricCurrencyErrorMsg: 'Currency is required',
+						};
+					}
+					// if (!data.targetValue) {
+					// 	data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target is required' };
+					// } else {
+					// 	data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
+					// }
+
+					return data;
+				});
+
+				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedErrorMessage] });
+
+				return false;
 			}
-		} else if (type === Enums.THREE) {
+		} else {
 			return true;
 		}
 	};
@@ -549,6 +727,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			if (validateDraftForm(Enums.ONE)) {
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
+				setOkrRoleError({ error: false, errorText: '' });
 				let requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.ONE,
@@ -602,6 +781,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', defaultOkrFormDetails);
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
+				setOkrRoleError({ error: false, errorText: '' });
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.ONE,
@@ -617,8 +797,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				};
 				// Need to check KR Status based on isKrEdited flag
 				delete requestPayload.selectedListDetails;
-				console.log('handleDraftDefaultOkrClick ===>', requestPayload);
-				/*
+				console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', requestPayload);
+				// /*
 				let response: any = null;
 				if (mode === 'Add') {
 					response = await dispatch(createDefaultOkrCall(requestPayload));
@@ -637,7 +817,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
-				*/
+				// */
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -657,6 +837,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
+				setOkrRoleError({ error: false, errorText: '' });
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.ONE,
@@ -727,7 +908,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								// console.log(range, start, end, selectionType, isCycleChanged, selCycleData);
 								if (range) {
 									setSelectedDateRange(range);
-									setSelectedKrDateRange(range);
+									// setSelectedKrDateRange(range);
 									const updatedCycleDetails = {
 										teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
 										startDate: start || null,
@@ -763,7 +944,11 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Box>
-					<AssignChip handleDrawerOpen={handleDrawerOpen} defaultOkrFormDetails={defaultOkrFormDetails} />
+					<AssignChip
+						handleDrawerOpen={handleDrawerOpen}
+						defaultOkrFormDetails={defaultOkrFormDetails}
+						okrRoleError={okrRoleError}
+					/>
 				</Box>
 				<CreateDefaultOkrDetails
 					handleKrDrawerOpen={handleKrDrawerOpen}
@@ -777,6 +962,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					handleSaveAndPublishLaterDefaultOkrClick={handleSaveAndPublishLaterDefaultOkrClick}
 					handlePublishDefaultOkrClick={handlePublishDefaultOkrClick}
 					okrNameError={okrNameError}
+					okrRoleError={okrRoleError}
 					showLoader={showLoader}
 				/>
 				{openDefaultObjDrawer ? (
@@ -834,8 +1020,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									selectedDefaultKrTab={selectedDefaultKrTab}
 									handleTabChange={handleTabChange}
 									allCycleDetails={allCycleDetails}
-									selectedKrDateRange={selectedKrDateRange}
-									setSelectedKrDateRange={setSelectedKrDateRange}
+									// selectedKrDateRange={selectedKrDateRange}
+									// setSelectedKrDateRange={setSelectedKrDateRange}
 									isCurrentCycle={isCurrentCycle}
 									selectedKrCycleDetails={selectedCycleDetails}
 									setSelectedKrCycleDetails={setSelectedCycleDetails}
