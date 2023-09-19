@@ -33,6 +33,7 @@ import { OKRButton } from '../../../../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../../../../services/StorageService';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 
 export const DefaultKrAttributesTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index } = props;
@@ -71,8 +72,8 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		selectedKrCycleDetails,
 		setSelectedKrCycleDetails,
 		allCycleDetails,
-		selectedKrDateRange,
-		setSelectedKrDateRange,
+		// selectedKrDateRange,
+		// setSelectedKrDateRange,
 		isCurrentCycle,
 		keyData,
 		setKeyData,
@@ -84,6 +85,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 	const prgressMeasureRef: any = useRef();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 
+	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
 	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
@@ -235,7 +237,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		}
 	};
 	// console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
-	console.log('DefaultKeyResultAttributes ===> ', keyData);
+	console.log('DefaultKeyResultAttributes ===> ', keyData, selectedKrCycleDetails, selectedKrDateRange);
 
 	return (
 		<>
@@ -252,6 +254,17 @@ export const DefaultKeyResultAttributes = (props: any) => {
 						InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 						id='inputKrTitle'
 						onChange={handleKrNameChange}
+						error={keyData?.isKrNameError}
+						helperText={
+							keyData?.isKrNameError && keyData?.krNameErrorMsg ? (
+								<>
+									<ErrorIcon />
+									{keyData?.krNameErrorMsg}
+								</>
+							) : (
+								''
+							)
+						}
 					/>
 				</Box>
 				<Box className='drawer-input-field'>
@@ -384,6 +397,13 @@ export const DefaultKeyResultAttributes = (props: any) => {
 										</Grow>
 									)}
 								</Popper>
+								{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
+									<Typography style={{ color: 'red' }}>
+										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || 'Metric type is required'}
+									</Typography>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 						<Box className='drawer-input-field allow-users-switch'>
