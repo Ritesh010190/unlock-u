@@ -1715,6 +1715,14 @@ body {
 	border: 1.4px solid $color-border-tile;
 	@include border-radius(6px);
 }
+.half-rectangular-card {
+	width: calc(50% - 5px);
+	padding: 20px;
+	margin-bottom: 10px;
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+}
 .loading-center-global {
 	text-align: center;
 	padding-top: 80px;

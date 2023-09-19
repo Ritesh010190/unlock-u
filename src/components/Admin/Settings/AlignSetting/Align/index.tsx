@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, FormControlLabel, FormLabel, InputAdornment, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { EmailTriggerIcon, ErrorIcon, TeamsIcon, TimerIcon } from '../../../../../config/svg/formElementIcons';
@@ -202,233 +202,238 @@ export const Align: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='align-setting-card full-rectangular-card'>
-				<Box className='so-setting-head'>
-					<Box>
-						<Typography variant='h4' className='font-weight-normal'>
-							{t('triggerForEmail')}
-						</Typography>
+			<Box className='align-setting-card email-other-setting-card'>
+				<Box className='half-rectangular-card'>
+					<Box className='so-setting-head'>
+						<Box>
+							<Typography variant='h4' className='font-weight-normal'>
+								{t('triggerForEmail')}
+							</Typography>
+						</Box>
 					</Box>
-				</Box>
-				<Box className='trigger-for-email'>
-					<Box className='setting-blue-box committed-okr-box'>
-						<Box className='setting-blue-box-head'>
-							<Box className='head-left'>
-								<EmailTriggerIcon />
-								{t('planningPeriod')}
+					<Box className='trigger-for-email'>
+						<Box className='setting-blue-box committed-okr-box'>
+							<Box className='setting-blue-box-head'>
+								<Box className='head-left'>
+									<EmailTriggerIcon />
+									{t('planningPeriod')}
+								</Box>
+								<FormControlLabel
+									control={
+										<Switch
+											id='isEmailPlanningPeriod'
+											name='isEmailPlanningPeriod'
+											checked={Boolean(organisationDetails?.isEmailPlanningPeriod)}
+											inputProps={{ 'aria-label': 'controlled' }}
+											onChange={handleOrganisationToggleChange}
+										/>
+									}
+									label={''}
+								/>
 							</Box>
-							<FormControlLabel
-								control={
-									<Switch
-										id='isEmailPlanningPeriod'
-										name='isEmailPlanningPeriod'
-										checked={Boolean(organisationDetails?.isEmailPlanningPeriod)}
-										inputProps={{ 'aria-label': 'controlled' }}
-										onChange={handleOrganisationToggleChange}
+
+							<Box className='setting-user-action'>
+								<Box className='setting-des perform-txt-field'>
+									<TextField
+										id='emailPlanningPeriod'
+										fullWidth
+										className='helperText-bottom'
+										label={
+											<>
+												<MeetingDays /> {t('setDaysLabel')}
+											</>
+										}
+										name='emailPlanningPeriod'
+										placeholder={t('planningPeriodLabel')}
+										value={organisationDetails?.emailPlanningPeriod || Enums.ZERO}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										type='number'
+										InputProps={{
+											disabled: !organisationDetails?.isEmailPlanningPeriod,
+											endAdornment: (
+												<InputAdornment position='end'>
+													<>
+														<span className='days-short-text'>{t('max30Days')}</span>
+													</>
+												</InputAdornment>
+											),
+										}}
+										onChange={(e) => {
+											let value = parseInt(e.target.value) || Enums.ZERO;
+											value >= Enums.ZERO &&
+												value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+												handleOrganisationFieldsChange(e);
+										}}
+										onBlur={(e) => {
+											handleOrganisationFieldsBlur(e);
+										}}
+										error={
+											(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
+												zeroNotAllowed === true &&
+												emailPlanningPeriodError?.error) ||
+											''
+										}
+										helperText={
+											(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
+												zeroNotAllowed === true &&
+												emailPlanningPeriodError?.helperText && (
+													<>
+														<ErrorIcon />
+														{emailPlanningPeriodError?.helperText}
+													</>
+												)) ||
+											''
+										}
 									/>
-								}
-								label={''}
-							/>
+								</Box>
+							</Box>
+							<Box className='committed-okr-des-box'>
+								<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+							</Box>
 						</Box>
-
-						<Box className='setting-user-action'>
-							<Box className='setting-des perform-txt-field'>
-								<TextField
-									id='emailPlanningPeriod'
-									fullWidth
-									className='helperText-bottom'
-									label={
-										<>
-											<MeetingDays /> {t('setDaysLabel')}
-										</>
+						<Box className='setting-blue-box committed-okr-box'>
+							<Box className='setting-blue-box-head'>
+								<Box className='head-left'>
+									<EmailTriggerIcon />
+									{t('executionPeriod')}
+								</Box>
+								<FormControlLabel
+									control={
+										<Switch
+											id='isEmailExecutionPeriod'
+											name='isEmailExecutionPeriod'
+											checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
+											onChange={handleOrganisationToggleChange}
+											inputProps={{ 'aria-label': 'controlled' }}
+										/>
 									}
-									name='emailPlanningPeriod'
-									placeholder={t('planningPeriodLabel')}
-									value={organisationDetails?.emailPlanningPeriod || Enums.ZERO}
-									InputLabelProps={{
-										shrink: true,
-									}}
-									type='number'
-									InputProps={{
-										disabled: !organisationDetails?.isEmailPlanningPeriod,
-										endAdornment: (
-											<InputAdornment position='end'>
-												<>
-													<span className='days-short-text'>{t('max30Days')}</span>
-												</>
-											</InputAdornment>
-										),
-									}}
-									onChange={(e) => {
-										let value = parseInt(e.target.value) || Enums.ZERO;
-										value >= Enums.ZERO &&
-											value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
-											handleOrganisationFieldsChange(e);
-									}}
-									onBlur={(e) => {
-										handleOrganisationFieldsBlur(e);
-									}}
-									error={
-										(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
-											zeroNotAllowed === true &&
-											emailPlanningPeriodError?.error) ||
-										''
-									}
-									helperText={
-										(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
-											zeroNotAllowed === true &&
-											emailPlanningPeriodError?.helperText && (
-												<>
-													<ErrorIcon />
-													{emailPlanningPeriodError?.helperText}
-												</>
-											)) ||
-										''
-									}
+									label={''}
 								/>
 							</Box>
-						</Box>
-						<Box className='committed-okr-des-box'>
-							<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
-						</Box>
-					</Box>
-					<Box className='setting-blue-box committed-okr-box'>
-						<Box className='setting-blue-box-head'>
-							<Box className='head-left'>
-								<EmailTriggerIcon />
-								{t('executionPeriod')}
-							</Box>
-							<FormControlLabel
-								control={
-									<Switch
-										id='isEmailExecutionPeriod'
-										name='isEmailExecutionPeriod'
-										checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
-										onChange={handleOrganisationToggleChange}
-										inputProps={{ 'aria-label': 'controlled' }}
+
+							<Box className='setting-user-action'>
+								<Box className='setting-des perform-txt-field'>
+									<TextField
+										id='emailExecutionPeriod'
+										fullWidth
+										className='helperText-bottom'
+										label={
+											<>
+												<MeetingDays /> {t('setDaysLabel')}
+											</>
+										}
+										placeholder={t('ExecutionPeriodLabel')}
+										value={organisationDetails?.emailExecutionPeriod || Enums.ZERO}
+										name='emailExecutionPeriod'
+										InputLabelProps={{
+											shrink: true,
+										}}
+										type='number'
+										InputProps={{
+											disabled: !organisationDetails?.isEmailExecutionPeriod,
+											endAdornment: (
+												<InputAdornment position='end'>
+													<>
+														<span className='days-short-text'>{t('max30Days')}</span>
+													</>
+												</InputAdornment>
+											),
+										}}
+										onChange={(e) => {
+											let value = parseInt(e.target.value) || Enums.ZERO;
+											value >= Enums.ZERO &&
+												value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+												handleOrganisationFieldsChange(e);
+										}}
+										onBlur={(e) => {
+											handleOrganisationFieldsBlur(e);
+										}}
+										error={
+											(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
+												zeroNotAllowed === true &&
+												emailExecutionPeriodError?.error) ||
+											''
+										}
+										helperText={
+											(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
+												zeroNotAllowed === true &&
+												emailExecutionPeriodError?.helperText && (
+													<>
+														<ErrorIcon />
+														{emailExecutionPeriodError?.helperText}
+													</>
+												)) ||
+											''
+										}
 									/>
-								}
-								label={''}
-							/>
-						</Box>
-
-						<Box className='setting-user-action'>
-							<Box className='setting-des perform-txt-field'>
-								<TextField
-									id='emailExecutionPeriod'
-									fullWidth
-									className='helperText-bottom'
-									label={
-										<>
-											<MeetingDays /> {t('setDaysLabel')}
-										</>
-									}
-									placeholder={t('ExecutionPeriodLabel')}
-									value={organisationDetails?.emailExecutionPeriod || Enums.ZERO}
-									name='emailExecutionPeriod'
-									InputLabelProps={{
-										shrink: true,
-									}}
-									type='number'
-									InputProps={{
-										disabled: !organisationDetails?.isEmailExecutionPeriod,
-										endAdornment: (
-											<InputAdornment position='end'>
-												<>
-													<span className='days-short-text'>{t('max30Days')}</span>
-												</>
-											</InputAdornment>
-										),
-									}}
-									onChange={(e) => {
-										let value = parseInt(e.target.value) || Enums.ZERO;
-										value >= Enums.ZERO &&
-											value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
-											handleOrganisationFieldsChange(e);
-									}}
-									onBlur={(e) => {
-										handleOrganisationFieldsBlur(e);
-									}}
-									error={
-										(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-											zeroNotAllowed === true &&
-											emailExecutionPeriodError?.error) ||
-										''
-									}
-									helperText={
-										(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-											zeroNotAllowed === true &&
-											emailExecutionPeriodError?.helperText && (
-												<>
-													<ErrorIcon />
-													{emailExecutionPeriodError?.helperText}
-												</>
-											)) ||
-										''
-									}
-								/>
+								</Box>
 							</Box>
-						</Box>
-						<Box className='committed-okr-des-box'>
-							<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+							<Box className='committed-okr-des-box'>
+								<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+							</Box>
 						</Box>
 					</Box>
 				</Box>
-			</Box>
-			{/*  */}
+				{/*  */}
 
-			<Box className='align-setting-card full-rectangular-card'>
-				<Box className='so-setting-head'>
-					<Box>
-						<Typography variant='h4' className='font-weight-normal'>
-							{'Other Setting'}
-						</Typography>
-					</Box>
-				</Box>
-				<Box className='trigger-for-email'>
-					<Box className='setting-blue-box committed-okr-box'>
-						<Box className='setting-blue-box-head'>
-							<Box className='head-left'>
-								<EmailTriggerIcon />
-								{'OKRs by Admin'}
-							</Box>
+				<Box className='half-rectangular-card'>
+					<Box className='so-setting-head'>
+						<Box>
+							<Typography variant='h4' className='font-weight-normal'>
+								{'Other Setting'}
+							</Typography>
 						</Box>
+					</Box>
+					<Box className='trigger-for-email'>
+						<Box className='setting-blue-box committed-okr-box'>
+							<Box className='setting-blue-box-head'>
+								<Box className='head-left'>
+									<NameRenameIcon />
+									{'OKRs by Admin'}
+								</Box>
+							</Box>
 
-						<Box className='setting-user-action'>
-							<Box className='setting-des perform-txt-field'>
-								<TextField
-									id='defaultOkrTagName'
-									fullWidth
-									className='helperText-bottom'
-									label={
-										<>
-											<MeetingDays /> {'Name'}
-										</>
-									}
-									name='defaultOkrTagName'
-									placeholder={t('planningPeriodLabel')}
-									value={organisationDetails?.defaultOkrTagName || ''}
-									InputLabelProps={{
-										shrink: true,
-									}}
-									inputProps={{ maxLength: 15 }}
-									type='text'
-									onChange={handleDefaultOkrTagNameChange}
-									error={
-										(defaultOkrTagNameError?.type === 'defaultOkrTagName' && defaultOkrTagNameError?.error) || false
-									}
-									helperText={
-										(defaultOkrTagNameError?.type === 'defaultOkrTagName' &&
-											defaultOkrTagNameError?.error &&
-											defaultOkrTagNameError?.helperText && (
-												<>
-													<ErrorIcon />
-													{defaultOkrTagNameError?.helperText}
-												</>
-											)) ||
-										''
-									}
-								/>
+							<Box className='setting-user-action'>
+								<Box className='setting-des perform-txt-field'>
+									<TextField
+										id='defaultOkrTagName'
+										fullWidth
+										className='helperText-bottom'
+										label={
+											<>
+												<MeetingDays /> {'Name'}
+											</>
+										}
+										name='defaultOkrTagName'
+										placeholder={t('planningPeriodLabel')}
+										value={organisationDetails?.defaultOkrTagName || ''}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										inputProps={{ maxLength: 15 }}
+										type='text'
+										onChange={handleDefaultOkrTagNameChange}
+										error={
+											(defaultOkrTagNameError?.type === 'defaultOkrTagName' && defaultOkrTagNameError?.error) || false
+										}
+										helperText={
+											(defaultOkrTagNameError?.type === 'defaultOkrTagName' &&
+												defaultOkrTagNameError?.error &&
+												defaultOkrTagNameError?.helperText && (
+													<>
+														<ErrorIcon />
+														{defaultOkrTagNameError?.helperText}
+													</>
+												)) ||
+											''
+										}
+									/>
+								</Box>
+							</Box>
+							<Box className='committed-okr-des-box'>
+								<Typography variant='h6'>Remaining character: 3</Typography>
 							</Box>
 						</Box>
 					</Box>
