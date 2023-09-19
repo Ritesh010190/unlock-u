@@ -1662,5 +1662,6 @@
 	"backContributor":"Add/edit contributor",
 	"deletedLabel":"Deleted",
 	"krWeightage":"Key Result weightage",
-	"krTarget":"Key Resul target"
+	"krTarget":"Key Resul target",
+	"krDesignation":"Designation, Employee level, or user"
 }
