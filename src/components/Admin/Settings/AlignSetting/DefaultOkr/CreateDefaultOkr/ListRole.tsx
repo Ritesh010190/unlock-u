@@ -36,7 +36,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
-	const { totalUserCount } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 
 	const [localRoleList, setLocalRoleList] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
@@ -210,7 +210,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 										<ListItem className='user-col2'>
-											<Typography variant='body1'>{totalUserCount || Enums.ZERO}</Typography>
+											<Typography variant='body1'>{okrMasterData?.totalUserCount || Enums.ZERO}</Typography>
 										</ListItem>
 									</List>
 								</Box>
