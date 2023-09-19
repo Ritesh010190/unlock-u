@@ -29,9 +29,9 @@
 					padding-top: 20px;
 					border-top: 1.4px solid $color-border-tile;
 					.assign-role-settings {
-						@include flex;
-						@include justify-content(space-between);
 						.assign-role-settings-head {
+							@include flex;
+							@include justify-content(space-between);
 							.MuiTypography-h6 {
 								text-transform: uppercase;
 							}
