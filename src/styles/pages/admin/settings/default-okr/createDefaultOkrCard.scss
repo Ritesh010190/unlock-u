@@ -34,6 +34,9 @@
 						.user-search {
 							.MuiInputBase-root {
 								background-color: $color-white;
+								.MuiInputBase-input {
+									padding: 6px 0;
+								}
 							}
 						}
 					}
