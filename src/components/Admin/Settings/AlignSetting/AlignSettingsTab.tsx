@@ -46,18 +46,19 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<any>({ show: false, type: null });
+
 	const handleTabClick = (event: any, newValue: Number) => {
 		event.preventDefault();
 		event.stopPropagation();
 		handleTabChange(event, newValue);
 	};
 
-	const [anchorEl, setAnchorEl] = useState<any>(null);
-	const [open, setOpen] = useState<any>({ show: false, type: null });
 	const handleClick = (event: any, tabId: any) => {
 		event.stopPropagation();
-		setOpen({ show: true, type: tabId });
 		setAnchorEl(event.currentTarget);
+		setOpen({ show: true, type: tabId });
 	};
 
 	const handleCycleChange = (id: any, quarterData: any, year: any) => {

@@ -6,6 +6,8 @@ import {
 	ListDefaultOkrAPI,
 	createDefaultOkrAPI,
 	editDefaultOkrAPI,
+	copyDefaultOkrAPI,
+	copyOkrApi
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -129,6 +131,17 @@ export const getAdminDefaultOkrList = (data) => {
 		return ListDefaultOkrAPI(data);
 	};
 };
+export const getCopyDefaultOkrList = (data) => {
+	return () => {
+		return copyDefaultOkrAPI(data);
+	};
+};
+export const addCopyOkr = (data) => {
+	return () => {
+		return copyOkrApi(data);
+	};
+};
+
 
 export const setTotalEmployeeCount = (payload) => ({
 	type: SET_TOTAL_EMPLOYEE_COUNT,

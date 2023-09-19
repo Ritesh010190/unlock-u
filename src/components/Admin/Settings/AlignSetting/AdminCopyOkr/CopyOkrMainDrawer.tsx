@@ -22,7 +22,7 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 	const handleDrawerCloseClick = (event: any, type: any) => {
 		dispatch(openAdminCopyOkr(false));
 	};
-
+	
 	return (
 		<Fragment>
 			{/* <OKRDrawer

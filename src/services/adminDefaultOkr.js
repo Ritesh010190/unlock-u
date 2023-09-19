@@ -5,6 +5,8 @@ import {
 	DEFAULT_OKR_PERFORMANCE_ROLE_DETAILS,
 	// EDIT_DEFAULT_OKR,
 	LIST_DEFAULT_OKR,
+	COPY_DEFAULT_OKR,
+	COPY_OKR
 } from '../config/api-url';
 import { getRequest, postRequest, putRequest } from '../config/auth';
 
@@ -15,5 +17,8 @@ export const getDefaultOkrPerformanceRoleDetailsAPI = (data) =>
 export const createDefaultOkrAPI = (data) => postRequest(`${CREATE_DEFAULT_OKR}`, data);
 export const editDefaultOkrAPI = (data) => putRequest(`${CREATE_DEFAULT_OKR}`, data);
 export const ListDefaultOkrAPI = (data) => postRequest(`${LIST_DEFAULT_OKR}`, data);
+export const copyDefaultOkrAPI = (data) => postRequest(`${COPY_DEFAULT_OKR}`, data);
+export const copyOkrApi = (data) => postRequest(`${COPY_OKR}`, data);
+
 // export const ratingFormUpdateAPI = (data) => putRequest(`${RATING_FORM}`, data);
 // export const ratingFormDeleteAPI = (data) => deleteRequest(`${RATING_FORM}?${data}`, data);
