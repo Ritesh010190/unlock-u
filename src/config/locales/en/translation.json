@@ -1659,5 +1659,6 @@
 	"publishedUpdated":"Published and Updated",
 	"unpublished":"Unpublished",
 	"srcObj":"Search objective or key result",
-	"backContributor":"Add/edit contributor"
+	"backContributor":"Add/edit contributor",
+	"deletedLabel":"Deleted"
 }
