@@ -25,6 +25,7 @@ import { getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
 import { getMonthDate } from '../../../../../config/utils';
 
 export const DefaultOkrList: React.FC<any> = (props: any) => {
+	const { handleCloneOkr } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [listingData, setListingData] = useState<any>([]);
@@ -147,7 +148,13 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='default-okr-field-actions'>
-												<OKRButton className='clone-btn' id='obj-clone-btn' icon={<CloneIcon />} title={t('clone')} />
+												<OKRButton
+													className='clone-btn'
+													id='obj-clone-btn'
+													icon={<CloneIcon />}
+													title={t('clone')}
+													handleClick={handleCloneOkr}
+												/>
 												<OKRButton className='edit-btn' id='obj-edit-btn' icon={<EditIcon />} title={t('editLabel')} />
 												<OKRButton
 													className='delete-btn'

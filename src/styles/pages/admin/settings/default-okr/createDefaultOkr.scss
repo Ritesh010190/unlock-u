@@ -67,6 +67,45 @@
 			@include align-items(center);
 		}
 	}
+	.deleted-chip-wrap {
+		@include flex;
+		@include align-items(flex-start);
+		height: 100%;
+	}
+	.deleted-user-row {
+		background: $color-bg-teamstag;
+		.user-info {
+			.user-img {
+				.MuiAvatar-root {
+					background: $color-avatar-disable;
+					color: rgba($color-primary2, 0.5);
+					img {
+						filter: grayscale(100%);
+						-webkit-filter: grayscale(100%);
+						opacity: 0.7;
+					}
+				}
+			}
+			.user-info-details {
+				.MuiTypography-body1,
+				.MuiTypography-h4 {
+					opacity: 0.5;
+				}
+				.delete-chip {
+					height: auto;
+					padding: 0 7px;
+					background: $color-okr-highlighter;
+					border: 1px solid #f3c3c3;
+					margin-top: 10px;
+					min-width: 60px;
+					.MuiChip-label {
+						color: $color-tags-new;
+						line-height: $line-height5;
+					}
+				}
+			}
+		}
+	}
 }
 
 /**default obj role drawer css start here**/
@@ -177,7 +216,7 @@
 	.default-role-list {
 		padding: 30px 0;
 		.user-no-record {
-			padding-top: 0px;
+			//padding-top: 0px;
 			.MuiTypography-body1 {
 				margin-top: 5px;
 			}
@@ -250,7 +289,7 @@
 				ul {
 					li {
 						.MuiFormControlLabel-root {
-							margin-top: -5px;
+							margin-top: -6px;
 						}
 						.user-info {
 							@include align-items(initial);
@@ -261,7 +300,7 @@
 							}
 							.user-info-details {
 								@include flex;
-								@include align-items(center);
+								@include align-items(flex-start);
 							}
 						}
 					}
@@ -271,7 +310,13 @@
 					.user-info {
 						.user-img {
 							.MuiAvatar-root {
-								opacity: 0.5;
+								background: $color-avatar-disable;
+								color: rgba($color-primary2, 0.5);
+								img {
+									filter: grayscale(100%);
+									-webkit-filter: grayscale(100%);
+									opacity: 0.7;
+								}
 							}
 						}
 						.user-info-details {
@@ -283,6 +328,8 @@
 								padding: 0 7px;
 								background: $color-okr-highlighter;
 								border: 1px solid #f3c3c3;
+								margin-top: 4px;
+								min-width: 60px;
 								.MuiChip-label {
 									color: $color-tags-new;
 									line-height: $line-height5;
