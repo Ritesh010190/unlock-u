@@ -2611,6 +2611,21 @@ body {
 					margin: 0;
 				}
 			}
+			&.deleted-chip {
+				background: $color-avatar-disable;
+				.MuiAvatar-root {
+					background: $color-avatar-disable;
+					color: rgba($color-primary2, 0.5);
+					img {
+						filter: grayscale(100%);
+						-webkit-filter: grayscale(100%);
+						opacity: 0.7;
+					}
+				}
+				.MuiChip-label {
+					color: rgba($color-primary2, 0.5);
+				}
+			}
 		}
 		&.default-gray-chip {
 			background: $color-bg-tag;

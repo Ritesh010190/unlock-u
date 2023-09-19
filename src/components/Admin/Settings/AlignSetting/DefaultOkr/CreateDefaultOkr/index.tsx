@@ -388,7 +388,20 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleIsWeightSameToggleClick = (event: any, krItem: any, krIndex: number) => {
 		try {
 			const { checked } = event?.target;
-			console.log('handleIsWeightSameToggleClick ===> ', checked, krItem, krIndex);
+			const { defaultGoalKeys } = defaultOkrFormDetails;
+			// console.log('handleIsWeightSameToggleClick ===> ', checked, krItem, krIndex);
+			let updatedDefaultGoalKeys = [...defaultGoalKeys];
+			updatedDefaultGoalKeys[krIndex].isWeightSame = checked;
+			updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
+				updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
+				updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
+					? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
+							role.weight = checked ? krItem.weight : '1x';
+
+							return role;
+					  })
+					: [];
+			setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
 		} catch (error) {
 			console.error(error);
 		}
@@ -396,7 +409,70 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleIsTargetSameToggleClick = (event: any, krItem: any, krIndex: number) => {
 		try {
 			const { checked } = event?.target;
-			console.log('handleIsTargetSameToggleClick ===> ', checked, krItem, krIndex);
+			const { defaultGoalKeys } = defaultOkrFormDetails;
+			// console.log('handleIsTargetSameToggleClick ===> ', checked, krItem, krIndex);
+			let updatedDefaultGoalKeys = [...defaultGoalKeys];
+			updatedDefaultGoalKeys[krIndex].isTargetSame = checked;
+			updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
+				updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
+				updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
+					? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
+							role.startValue = checked ? krItem.startValue : Enums.ZERO;
+							role.targetValue = checked ? krItem.targetValue : Enums.ZERO;
+
+							return role;
+					  })
+					: [];
+			setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleKrStartTargetValueChange = (event: any, krItem: any, krIndex: number, keyName: string) => {
+		try {
+			const { value } = event?.target;
+			const regexp = /^[0-9\\.b]+$/;
+			if (value === '' || regexp.test(value)) {
+				let newValue = !Boolean(value) ? '0' : value;
+				// console.log('handleKrStartTargetValueChange ===> ', checked, krItem, krIndex);
+				const { defaultGoalKeys } = defaultOkrFormDetails;
+				let updatedDefaultGoalKeys = [...defaultGoalKeys];
+				updatedDefaultGoalKeys[krIndex][keyName] = parseInt(newValue);
+				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
+					updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
+					updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
+						? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
+								role[keyName] = krItem?.isTargetSame ? parseInt(newValue) : role[keyName];
+
+								return role;
+						  })
+						: [];
+				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleKrRoleStartTargetValueChange = (
+		event: any,
+		krItem: any,
+		krIndex: number,
+		role: any,
+		roleIndex: number,
+		keyName: string
+	) => {
+		try {
+			const { value } = event?.target;
+			debugger;
+			const regexp = /^[0-9\\.b]+$/;
+			if (value === '' || regexp.test(value)) {
+				let newValue = !Boolean(value) ? '0' : value;
+				console.log('handleKrRoleStartTargetValueChange ===> ', newValue, krItem, krIndex);
+				// const { defaultGoalKeys } = defaultOkrFormDetails;
+				// let updatedDefaultGoalKeys = [...defaultGoalKeys];
+				// updatedDefaultGoalKeys[krIndex][keyName] = parseInt(newValue);
+				// setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+			}
 		} catch (error) {
 			console.error(error);
 		}
@@ -984,6 +1060,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					showLoader={showLoader}
 					handleIsWeightSameToggleClick={handleIsWeightSameToggleClick}
 					handleIsTargetSameToggleClick={handleIsTargetSameToggleClick}
+					handleKrStartTargetValueChange={handleKrStartTargetValueChange}
+					handleKrRoleStartTargetValueChange={handleKrRoleStartTargetValueChange}
 				/>
 				{openDefaultObjDrawer ? (
 					<MainDrawer

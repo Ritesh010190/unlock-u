@@ -37,6 +37,8 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		showLoader,
 		handleIsWeightSameToggleClick,
 		handleIsTargetSameToggleClick,
+		handleKrStartTargetValueChange,
+		handleKrRoleStartTargetValueChange,
 	} = props;
 	const { t } = useTranslation();
 
@@ -252,7 +254,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																<Box className='user-search'>
 																	<TextField
 																		className='search-text-field'
-																		id='user-src-field'
+																		// id='user-src-field'
 																		placeholder={t('searchPeople')}
 																		fullWidth
 																		value={searchValue}
@@ -417,6 +419,9 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																						placeholder={'0'}
 																						value={krItem?.startValue}
 																						fullWidth
+																						onChange={(e: any) =>
+																							handleKrStartTargetValueChange(e, krItem, krIndex, 'startValue')
+																						}
 																					/>
 																					<Box className='matrics-field-seprator' component='span'>
 																						{'/'}
@@ -427,6 +432,9 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																						placeholder={'100'}
 																						value={krItem?.targetValue}
 																						fullWidth
+																						onChange={(e: any) =>
+																							handleKrStartTargetValueChange(e, krItem, krIndex, 'targetValue')
+																						}
 																					/>
 																				</Box>
 																				<Box className='switch-button'>
@@ -477,6 +485,16 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																								fullWidth
 																								value={`${role?.startValue || ''}`}
 																								disabled={krItem?.isTargetSame}
+																								onChange={(e: any) =>
+																									handleKrRoleStartTargetValueChange(
+																										e,
+																										krItem,
+																										krIndex,
+																										role,
+																										roleIndex,
+																										'startValue'
+																									)
+																								}
 																							/>
 																							<Box className='matrics-field-seprator' component='span'>
 																								{'/'}
@@ -488,6 +506,16 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																								fullWidth
 																								value={`${role?.targetValue || ''}`}
 																								disabled={krItem?.isTargetSame}
+																								onChange={(e: any) =>
+																									handleKrRoleStartTargetValueChange(
+																										e,
+																										krItem,
+																										krIndex,
+																										role,
+																										roleIndex,
+																										'targetValue'
+																									)
+																								}
 																							/>
 																						</Box>
 																					</Box>

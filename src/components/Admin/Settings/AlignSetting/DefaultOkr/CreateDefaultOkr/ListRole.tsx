@@ -36,7 +36,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
-	const { totalUserCount } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 
 	const [localRoleList, setLocalRoleList] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
@@ -210,7 +210,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 										<ListItem className='user-col2'>
-											<Typography variant='body1'>{totalUserCount || Enums.ZERO}</Typography>
+											<Typography variant='body1'>{okrMasterData?.totalUserCount || Enums.ZERO}</Typography>
 										</ListItem>
 									</List>
 								</Box>
@@ -224,8 +224,8 @@ export const ListRole: React.FC<any> = (props: any) => {
 						{searchTextArray || (localRoleList && localRoleList?.length) ? (
 							<Box className='title-head'>
 								<Typography variant='h6'>
-									{titleHead || t('RoleListUsers')}({localRoleList && localRoleList?.length ? localRoleList?.length : 0}
-									)
+									{titleHead || t('RoleListUsers')} (
+									{localRoleList && localRoleList?.length ? localRoleList?.length : 0})
 								</Typography>
 								<Box className='user-search'>
 									<TextField
@@ -384,7 +384,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 																{item?.isActive ? (
 																	<></>
 																) : assignType === Enums.THREE ? (
-																	<Chip className='delete-chip' label={t('delete')} />
+																	<Chip className='delete-chip' label={t('deletedLabel')} />
 																) : (
 																	<></>
 																)}
