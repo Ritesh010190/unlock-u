@@ -53,6 +53,19 @@ const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 									id={'is-kr-weightage'}
 								/>
 							}
+							label={t('krDesignation')}
+						/>
+						<FormControlLabel
+							control={
+								<Checkbox
+									name='iskrWeightage'
+									//checked={cloneObj.isRoleName}
+									//onChange={handleCloneForm}
+									icon={<BorderCheckboxIcon />}
+									checkedIcon={<CheckedIcon />}
+									id={'is-kr-weightage'}
+								/>
+							}
 							label={t('krWeightage')}
 						/>
 

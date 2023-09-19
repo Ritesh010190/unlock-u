@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { AlertInfoIcon } from '../../../../../config/svg/CommonSvg';
+import { AlertInfoIcon, CollapseAllIcon, ExpandAllIcon } from '../../../../../config/svg/CommonSvg';
 import { DeleteIcon, EditIcon } from '../../../../../config/svg/CommonSvgIcon';
 import '../../../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
 import { AssignChip } from './AssignChip';
@@ -68,6 +68,26 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		<>
 			<Box className='default-okr-list-head'>
 				<Box className='default-okr-list-head-left'>
+					<Box className='expand-collapse-all'>
+						<OKRButton
+							className='expand-collapse-btn'
+							title={
+								<Typography variant='body2' className='expand-txt'>
+									{t('expendAllLabel')}
+								</Typography>
+							}
+							text={<ExpandAllIcon />}
+						/>
+						<OKRButton
+							className='expand-collapse-btn'
+							title={
+								<Typography variant='body2' className='expand-txt'>
+									{t('collapseAllLabel')}
+								</Typography>
+							}
+							text={<CollapseAllIcon />}
+						/>
+					</Box>
 					<Typography variant='h6'>Objective({listingData.length})</Typography>
 					{alertMessage && (
 						<Box className='default-okrs-info-mssg'>
@@ -106,7 +126,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 													expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
 												}`}
 												icon={<RightArrowIcon />}
-												text={objData.defaultGoalKeyResponse.length + ' KeyResults'}
+												text={objData.defaultGoalKeyResponse.length + ' Key Results'}
 												id={`kr-toggle-btn`}
 												handleClick={(e) => handleExpandKeyResult(e, objData)}
 											/>

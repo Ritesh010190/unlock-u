@@ -68,6 +68,9 @@
 					border: 1.4px solid $color-primary1;
 					@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
 				}
+				&.Mui-error {
+					border: 1.4px solid $color-text-info;
+				}
 			}
 		}
 		.add-objective {
