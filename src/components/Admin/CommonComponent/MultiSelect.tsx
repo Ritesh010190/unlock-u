@@ -57,6 +57,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			backGroundColorCode,
 			colorCode,
 			classList,
+			userCount = 0,
 		} = props;
 		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
 			return (
@@ -174,7 +175,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				return (
 					<div className='selected-chip'>
 						<div className='primary-text'>{label}</div>
-						<div className='secondary-text'>{'21 Users'}</div>
+						<div className='secondary-text'>{userCount + ' Users'}</div>
 					</div>
 				);
 			default:

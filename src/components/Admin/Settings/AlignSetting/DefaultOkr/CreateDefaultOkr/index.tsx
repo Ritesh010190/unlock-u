@@ -42,7 +42,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const { totalUserCount } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	// const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	// const currentCycleYear = getLocalStorageItem('year') || null;
@@ -261,7 +261,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							{
 								defaultGoalObjectiveAssignMappingId: Enums.ZERO,
 								assignId: Enums.ZERO,
-								userCount: totalUserCount || Enums.ZERO,
+								userCount: okrMasterData?.totalUserCount || Enums.ZERO,
+								label: 'All Employee',
+								name: 'All Employee',
+								value: Enums.ZERO,
 							},
 						],
 						4
@@ -565,6 +568,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									lastName: item?.lastName || '',
 									employeeId: item?.employeeId || '',
 									imagePath: item?.imagePath || '',
+									emailId: item?.emailId || '',
 									isActive: item?.isActive,
 								};
 							}
@@ -580,9 +584,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 			updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
 				const updatedDefaultGoalKeyAssignMappings =
-					assignType === Enums.FOUR
-						? updatedAssignIds
-						: updatedAssignIds && updatedAssignIds?.length
+					updatedAssignIds && updatedAssignIds?.length
 						? updatedAssignIds?.map((item: any) => {
 								return {
 									...item,
