@@ -1,11 +1,20 @@
 import React from 'react';
-import { Box, TextField, Typography, List, ListItem, FormControlLabel, Switch } from '@material-ui/core';
+import {
+	Box,
+	TextField,
+	Typography,
+	List,
+	ListItem,
+	FormControlLabel,
+	Switch,
+	InputAdornment,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { Enums } from '../../../../../../config/enums';
-import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
-import { CalendarIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
+import { CalendarIcon, CrossIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { getMonthDate } from '../../../../../../config/utils';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
@@ -163,6 +172,56 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												<Box className='assign-role-settings'>
 													<Box className='assign-role-settings-head'>
 														<Typography variant='h6'>Designation(20)</Typography>
+														<Box className='user-search'>
+															<TextField
+																className='search-text-field'
+																id='user-src-field'
+																placeholder={t('searchPeople')}
+																fullWidth
+																//value={searchValue}
+																InputProps={{
+																	startAdornment: (
+																		<InputAdornment position='start'>
+																			<SearchIcon />
+																		</InputAdornment>
+																	),
+																}}
+																//onChange={(e) => handleSearchClicked(e)}
+																//onKeyDown={(e) => searchClicked(e)}
+															/>
+
+															{/* {searchTextArray && (
+																<Box className='user-search-chip'>
+																	<List>
+																		<ListItem>
+																			{searchTextArray.length > 20 ? (
+																				<Tooltip title={searchTextArray} arrow>
+																					<Chip
+																						label={searchTextArray.substring(0, 20) + '...'}
+																						onDelete={clearSearch}
+																						deleteIcon={
+																							<span>
+																								<CrossIcon />
+																							</span>
+																						}
+																					/>
+																				</Tooltip>
+																			) : (
+																				<Chip
+																					label={searchTextArray}
+																					onDelete={clearSearch}
+																					deleteIcon={
+																						<span>
+																							<CrossIcon />
+																						</span>
+																					}
+																				/>
+																			)}
+																		</ListItem>
+																	</List>
+																</Box>
+															)} */}
+														</Box>
 													</Box>
 													<Box className='assign-role-settings-list'>
 														<Box className='okr-list-panel-head'>
