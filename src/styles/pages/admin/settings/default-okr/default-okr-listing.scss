@@ -25,6 +25,18 @@
 				color: $color-text-info;
 			}
 		}
+		.expand-collapse-all {
+			margin-left: -24px;
+			.expand-collapse-btn {
+				padding: 5px;
+				color: $color-bg-filterbtn;
+				@include border-radius(24px);
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+			}
+		}
 	}
 }
 .default-okr-listing {
@@ -42,6 +54,15 @@
 			&.default-okr-col2 {
 				width: 45%;
 				min-width: 45%;
+				.default-assign {
+					width: 100%;
+					.list-assign-role {
+						.default-chip-avatar {
+							max-width: 95px;
+							min-width: 95px;
+						}
+					}
+				}
 			}
 		}
 	}
