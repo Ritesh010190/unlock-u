@@ -237,7 +237,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		}
 	};
 	// console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
-	console.log('DefaultKeyResultAttributes ===> ', keyData, selectedKrCycleDetails, selectedKrDateRange);
+	// console.log('DefaultKeyResultAttributes ===> ', keyData, selectedKrCycleDetails, selectedKrDateRange);
 
 	return (
 		<>

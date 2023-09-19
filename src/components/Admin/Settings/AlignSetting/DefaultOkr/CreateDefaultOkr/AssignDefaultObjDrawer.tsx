@@ -96,6 +96,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 						lastName: item?.lastName || '',
 						employeeId: item?.employeeId || '',
 						imagePath: item?.imagePath || '',
+						emailId: item?.emailId || '',
 						isActive: item?.isActive,
 					};
 				});

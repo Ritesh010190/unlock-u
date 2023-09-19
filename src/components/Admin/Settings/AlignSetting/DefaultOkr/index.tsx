@@ -8,9 +8,9 @@ import { DefaultOkrList } from './DefaultOkrList';
 import CloneDefaultOkrDialog from './CloneDefaultOkrDialog';
 
 export const DefaultOkr: React.FC<any> = (props: any) => {
-	const { selectedCycleDetails } = props;
-	const { enqueueSnackbar } = useSnackbar();
-	const { t } = useTranslation();
+	// const { selectedCycleDetails, setShowLoader } = props;
+	// const { enqueueSnackbar } = useSnackbar();
+	// const { t } = useTranslation();
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
 	});
@@ -23,7 +23,12 @@ export const DefaultOkr: React.FC<any> = (props: any) => {
 	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any) => {};
 	return (
 		<>
-			<DefaultOkrList selectedCycleDetails={selectedCycleDetails} handleCloneOkr={handleCloneOkr} />
+			<DefaultOkrList
+				{...props}
+				// selectedCycleDetails={selectedCycleDetails}
+				handleCloneOkr={handleCloneOkr}
+				// setShowLoader={setShowLoader}
+			/>
 			<CloneDefaultOkrDialog
 				modalOpen={openCloneDialog}
 				handleCloseModal={handleCloneOkr}
