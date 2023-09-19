@@ -124,7 +124,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	const checkKrDIsable = () => {
 		return !defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '' ? true : false;
 	};
-	console.log('CreateDefaultOkrDetails ==> ', defaultOkrFormDetails?.defaultGoalKeys);
+	// console.log('CreateDefaultOkrDetails ==> ', defaultOkrFormDetails);
 
 	return (
 		<>
@@ -468,7 +468,11 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																					<Typography>{role?.name || ''}</Typography>
 																				</ListItem>
 																				<ListItem className='assign-role-col2'>
-																					<Typography>{role?.userCount || Enums.ZERO}</Typography>
+																					<Typography>
+																						{defaultOkrFormDetails?.assignType === Enums.THREE
+																							? role?.emailId || ''
+																							: role?.userCount || Enums.ZERO}
+																					</Typography>
 																				</ListItem>
 																				<ListItem className='assign-role-col3'>
 																					<Box className='weight-box'>
@@ -548,20 +552,28 @@ export const CreateDefaultOkrDetails = (props: any) => {
 						)}
 					</Box>
 					<Box className='create-deafult-okr-actions'>
-						<OKRButton
-							className='btn-link'
-							id='save-as-draft'
-							text={t('saveAsDraft')}
-							disabled={showLoader}
-							handleClick={handleDraftDefaultOkrClick}
-						/>
-						<OKRButton
-							className='btn-link'
-							id='save-publish-later'
-							text={t('savePublishLater')}
-							disabled={showLoader}
-							handleClick={handleSaveAndPublishLaterDefaultOkrClick}
-						/>
+						{defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.THREE ? (
+							<></>
+						) : (
+							<OKRButton
+								className='btn-link'
+								id='save-as-draft'
+								text={t('saveAsDraft')}
+								disabled={showLoader}
+								handleClick={handleDraftDefaultOkrClick}
+							/>
+						)}
+						{defaultOkrFormDetails?.status !== Enums.TWO ? (
+							<OKRButton
+								className='btn-link'
+								id='save-publish-later'
+								text={t('savePublishLater')}
+								disabled={showLoader}
+								handleClick={handleSaveAndPublishLaterDefaultOkrClick}
+							/>
+						) : (
+							<></>
+						)}
 						<OKRButton
 							className='btn-primary'
 							id='default-obj-save-btn'

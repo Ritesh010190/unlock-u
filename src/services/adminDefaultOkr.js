@@ -6,7 +6,7 @@ import {
 	// EDIT_DEFAULT_OKR,
 	LIST_DEFAULT_OKR,
 } from '../config/api-url';
-import { getRequest, postRequest, putRequest } from '../config/auth';
+import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 
 export const getDefaultOkrCycleDetailsAPI = (data) => getRequest(`${DEFAULT_OKR_CYCLE_DETAILS}`, data);
 export const getDefaultOkrDesignationDetailsAPI = (data) => getRequest(`${DEFAULT_OKR_DESIGNATION_DETAILS}`, data);
@@ -15,5 +15,6 @@ export const getDefaultOkrPerformanceRoleDetailsAPI = (data) =>
 export const createDefaultOkrAPI = (data) => postRequest(`${CREATE_DEFAULT_OKR}`, data);
 export const editDefaultOkrAPI = (data) => putRequest(`${CREATE_DEFAULT_OKR}`, data);
 export const ListDefaultOkrAPI = (data) => postRequest(`${LIST_DEFAULT_OKR}`, data);
+export const getDefaultOkrDetailsForEditCallAPI = (data) => getRequest(`${LIST_DEFAULT_OKR}/${data}`, data);
 // export const ratingFormUpdateAPI = (data) => putRequest(`${RATING_FORM}`, data);
-// export const ratingFormDeleteAPI = (data) => deleteRequest(`${RATING_FORM}?${data}`, data);
+export const defaultOkrDeleteAPI = (data) => deleteRequest(`${CREATE_DEFAULT_OKR}?${data}`, data);

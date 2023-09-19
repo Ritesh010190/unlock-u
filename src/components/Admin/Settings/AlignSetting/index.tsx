@@ -20,6 +20,7 @@ import { Enums } from '../../../../config/enums';
 import {
 	getDefaultOkrCycleDetails,
 	getDefaultOkrDesignation,
+	getDefaultOkrDetailsForEditCall,
 	getDefaultOkrPerformanceRole,
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
@@ -51,7 +52,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const moment = extendMoment(Moment);
 	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
-	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	// const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
 	// const defaultGoalKeyAssignMappingsObject = {
 	// 	defaultGoalKeyAssignMappingId: Enums.ZERO,
@@ -126,6 +127,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [defaultOkrFormDetails, setDefaultOkrFormDetails] = useState(defaultOkrDetailsObj);
 	const [defaultOkrDesignationDetails, setDefaultOkrDesignationDetails] = useState([]);
 	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
+	const [editDetails, setEditDetails] = useState<any>(null);
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -329,6 +331,93 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
+	const handleEditDefaultOkrClick = (event: any, okrDetails: any) => {
+		try {
+			getEditDetailsForOkr(okrDetails);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const getEditDetailsForOkr = async (okrDetails: any) => {
+		try {
+			if (okrDetails && okrDetails?.defaultGoalObjectiveId) {
+				setShowLoader(true);
+				const response: any = await dispatch(getDefaultOkrDetailsForEditCall(okrDetails?.defaultGoalObjectiveId));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data || {};
+					const updatedDetails = { ...entity };
+					updatedDetails.assignIds =
+						updatedDetails?.assignIds && updatedDetails?.assignIds?.length
+							? updatedDetails?.assignIds.map((role: any) => {
+									if (role?.emailId) {
+										role.value = role.emailId;
+									} else {
+										role.value = role.userCount;
+									}
+									if (role?.image) {
+										role.imagePath = role.image;
+									}
+									return role;
+							  })
+							: [];
+					updatedDetails.defaultGoalKeys =
+						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
+							? updatedDetails?.defaultGoalKeys?.map((kr: any) => {
+									kr.defaultGoalKeyAssignMappings =
+										kr?.defaultGoalKeyAssignMappings && kr?.defaultGoalKeyAssignMappings?.length
+											? kr?.defaultGoalKeyAssignMappings?.map((role: any) => {
+													let extraParam = {};
+													if (role?.assignId) {
+														const recordData =
+															updatedDetails?.assignIds && updatedDetails?.assignIds?.length
+																? updatedDetails?.assignIds?.find((item: any) => item?.assignId === role?.assignId)
+																: null;
+														extraParam = {
+															...extraParam,
+															name: recordData?.name || '',
+															userCount: recordData?.userCount || Enums.ZERO,
+															value: recordData?.value || '',
+														};
+														if (updatedDetails?.assignType === Enums.THREE) {
+															extraParam = {
+																...extraParam,
+																emailId: recordData?.emailId || recordData?.value || '',
+																imagePath: recordData?.imagePath || null,
+															};
+														}
+													}
+													return { ...role, ...extraParam };
+											  })
+											: [];
+									return kr;
+							  })
+							: [];
+					// console.log(updatedDetails);
+					setEditDetails(entity);
+					setDefaultOkrFormDetails({ ...updatedDetails });
+					setDefaultOkrOpen(true);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : null;
+					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+					showApiMsg('error', messages || 'Error occurred while fetching default okr details');
+				}
+				setShowLoader(false);
+			} else {
+				showApiMsg('error', 'Error occurred while fetching default okr details');
+			}
+		} catch (error) {
+			console.error(error);
+			showApiMsg('error', 'Error occurred while fetching default okr details');
+			setShowLoader(false);
+		}
+	};
+	const showApiMsg = (variant: any, msg: any) => {
+		enqueueSnackbar(msg || 'Error occurred while fetching default okr details', {
+			variant: variant || 'error',
+			autoHideDuration: 3000,
+		});
+	};
 
 	return (
 		<>
@@ -351,9 +440,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
 					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
 					selectedCycleDetailsInTab={selectedCycleDetails}
-					mode={'Add'}
+					mode={editDetails ? 'Edit' : 'Add'}
 					showLoader={showLoader}
 					setShowLoader={setShowLoader}
+					editDetails={editDetails}
 				/>
 			) : (
 				<>
@@ -406,7 +496,12 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>
-								<DefaultOkr {...props} selectedCycleDetails={selectedCycleDetails} />
+								<DefaultOkr
+									setShowLoader={setShowLoader}
+									selectedCycleDetails={selectedCycleDetails}
+									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
+									showApiMsg={showApiMsg}
+								/>
 							</SettingsTabPanel>
 						</Box>
 					</Box>

@@ -6,6 +6,8 @@ import {
 	ListDefaultOkrAPI,
 	createDefaultOkrAPI,
 	editDefaultOkrAPI,
+	getDefaultOkrDetailsForEditCallAPI,
+	defaultOkrDeleteAPI,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -144,5 +146,17 @@ export const createDefaultOkrCall = (payload) => {
 export const editDefaultOkrCall = (payload) => {
 	return () => {
 		return editDefaultOkrAPI(payload);
+	};
+};
+
+export const getDefaultOkrDetailsForEditCall = (payload) => {
+	return () => {
+		return getDefaultOkrDetailsForEditCallAPI(payload);
+	};
+};
+
+export const defaultOkrDelete = (payload) => {
+	return () => {
+		return defaultOkrDeleteAPI(payload);
 	};
 };

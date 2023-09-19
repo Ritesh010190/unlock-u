@@ -21,20 +21,28 @@ import { AssignChip } from './AssignChip';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { CalendarIcon, CloneIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { useDispatch } from 'react-redux';
-import { getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
+import { defaultOkrDelete, getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
 import { getMonthDate } from '../../../../../config/utils';
+import { Enums } from '../../../../../config/enums';
+import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 
 export const DefaultOkrList: React.FC<any> = (props: any) => {
-	const { handleCloneOkr } = props;
+	const { handleCloneOkr, setShowLoader, handleEditDefaultOkrClick, showApiMsg } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [listingData, setListingData] = useState<any>([]);
 	const [alertMessage, setAlertMessage] = useState<any>('');
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	const { selectedCycleDetails } = props;
 	useEffect(() => {
+		defaultOkrAPICall();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedCycleDetails]);
+	const defaultOkrAPICall = () => {
 		if (selectedCycleDetails) {
+			setShowLoader(true);
 			getPerformanceReviewList({
 				cycleId: selectedCycleDetails?.organisationCycleId,
 				searchText: '',
@@ -43,8 +51,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				jobLevelAssignId: [],
 			});
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedCycleDetails]);
+	};
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		const response: any = await dispatch(getAdminDefaultOkrList(requestPayload));
 		if (response.status === 200) {
@@ -52,6 +59,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			setAlertMessage(response.data.entity.unpublishedMessage);
 		} else {
 		}
+		setShowLoader(false);
 	};
 
 	const handleExpandKeyResult = (e: any, okr: any) => {
@@ -64,6 +72,64 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		}
 		setExpandedKrList(list);
 	};
+	const deleteDefaultOkr = async (okrDetails: any) => {
+		try {
+			if (okrDetails?.defaultGoalObjectiveId) {
+				setShowLoader(true);
+				const isGoalObjective = true;
+				const requestParams = `id=${okrDetails?.defaultGoalObjectiveId}&isGoalObjective=${isGoalObjective}`;
+				const response: any = await dispatch(defaultOkrDelete(requestParams));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					defaultOkrAPICall();
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : null;
+					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+					showApiMsg('error', messages || 'Error occurred while fetching default okr details');
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleDeleteDefaultOkrClick = (event: any, okrDetails: any) => {
+		try {
+			// console.log('handleDeleteDefaultOkrClick ===> ', okrDetails);
+			setModalProps({
+				open: true,
+				message: '',
+				details: {
+					okrDetails: okrDetails,
+					deleteType: 'DefaultOKR',
+					headingText: t('deletePerformanceCycle'),
+					subHeading: t('deletePerformanceCycleSubHead'),
+					matchString: Enums.DELETE_TEXT,
+				},
+			});
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const handleConfirmationCloseModal = async (e: any, type: any) => {
+		try {
+			if (type === 1) {
+				const { details } = modalProps || {};
+				if (details && details?.deleteType === 'DefaultOKR') {
+					const okrDetails = details?.okrDetails || null;
+					if (okrDetails) {
+						deleteDefaultOkr(okrDetails);
+					}
+				}
+				setModalProps({ open: false, message: '', details: '' });
+			} else {
+				setModalProps({ open: false, message: '', details: '' });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<>
 			<Box className='default-okr-list-head'>
@@ -155,12 +221,19 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 													title={t('clone')}
 													handleClick={handleCloneOkr}
 												/>
-												<OKRButton className='edit-btn' id='obj-edit-btn' icon={<EditIcon />} title={t('editLabel')} />
+												<OKRButton
+													className='edit-btn'
+													id='obj-edit-btn'
+													icon={<EditIcon />}
+													title={t('editLabel')}
+													handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
+												/>
 												<OKRButton
 													className='delete-btn'
 													id='obj-delete-btn'
 													icon={<DeleteIcon />}
 													title={t('delete')}
+													handleClick={(e: any) => handleDeleteDefaultOkrClick(e, objData)}
 												/>
 											</Box>
 										</Box>
@@ -220,6 +293,18 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			))}
+
+			{modalProps && modalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={modalProps.open}
+					handleCloseModal={(e: any) => handleConfirmationCloseModal(e, 2)}
+					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
+					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
+					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
+				/>
+			)}
 		</>
 	);
 };

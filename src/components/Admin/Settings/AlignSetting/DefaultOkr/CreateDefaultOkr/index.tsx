@@ -7,7 +7,7 @@ import { CalendarIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../../../config/enums';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
 import { AssignChip } from '../AssignChip';
-import { getLocalStorageItem } from '../../../../../../services/StorageService';
+// import { getLocalStorageItem } from '../../../../../../services/StorageService';
 import { getCycleDefaultSelection } from '../../../../../../config/utils';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
@@ -35,6 +35,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		defaultOkPerformanceRoleDetails,
 		selectedCycleDetailsInTab,
 		mode = 'Add',
+		// editDetails,
 		showLoader,
 		setShowLoader,
 	} = props;
@@ -83,7 +84,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const defaultCycleDetails = selectedCycleDetailsInTab
 					? selectedCycleDetailsInTab
 					: { ...currentQuarterDetails };
-				// console.log('selectedCycleDetailsInTab ===> ', selectedCycleDetailsInTab, defaultOkrFormDetails);
 				const updatedCycleDetails = {
 					teamCycleDetailId: defaultCycleDetails?.organisationCycleId || Enums.ZERO,
 					startDate: defaultCycleDetails?.startDate || null,
@@ -112,7 +112,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
-		// console.log('After Cycle Change ....', selectedCycleDetails);
 		if (selectedCycleDetails && selectedCycleDetails?.organisationCycleId) {
 			const updatedCycleDetails = {
 				teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
@@ -209,7 +208,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			if (type === 'save') {
 				if (validateKrDrawerData(keyData)) {
 					const { krIndex } = openDefaultKrDrawer?.details;
-					console.log('handleKrDrawerClose ===> ', krIndex, keyData);
 					const { defaultGoalKeys } = defaultOkrFormDetails || {};
 					let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 					updatedDefaultGoalKeys = updatedDefaultGoalKeys.map((rec: any, indexVal: number) => {
@@ -254,7 +252,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
-				// console.log(selectedRoleTab); // 0 == Designation, 1 == Job Level, 2 == Users
 				if (allEmployeeChecked) {
 					handleUpdateAssignIds(
 						[
@@ -392,7 +389,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		try {
 			const { checked } = event?.target;
 			const { defaultGoalKeys } = defaultOkrFormDetails;
-			// console.log('handleIsWeightSameToggleClick ===> ', checked, krItem, krIndex);
 			let updatedDefaultGoalKeys = [...defaultGoalKeys];
 			updatedDefaultGoalKeys[krIndex].isWeightSame = checked;
 			updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
@@ -413,7 +409,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		try {
 			const { checked } = event?.target;
 			const { defaultGoalKeys } = defaultOkrFormDetails;
-			// console.log('handleIsTargetSameToggleClick ===> ', checked, krItem, krIndex);
 			let updatedDefaultGoalKeys = [...defaultGoalKeys];
 			updatedDefaultGoalKeys[krIndex].isTargetSame = checked;
 			updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
@@ -437,7 +432,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			const regexp = /^[0-9\\.b]+$/;
 			if (value === '' || regexp.test(value)) {
 				let newValue = !Boolean(value) ? '0' : value;
-				// console.log('handleKrStartTargetValueChange ===> ', checked, krItem, krIndex);
 				const { defaultGoalKeys } = defaultOkrFormDetails;
 				let updatedDefaultGoalKeys = [...defaultGoalKeys];
 				updatedDefaultGoalKeys[krIndex][keyName] = parseInt(newValue);
@@ -460,21 +454,30 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		event: any,
 		krItem: any,
 		krIndex: number,
-		role: any,
+		roleItem: any,
 		roleIndex: number,
 		keyName: string
 	) => {
 		try {
 			const { value } = event?.target;
-			debugger;
 			const regexp = /^[0-9\\.b]+$/;
 			if (value === '' || regexp.test(value)) {
 				let newValue = !Boolean(value) ? '0' : value;
-				console.log('handleKrRoleStartTargetValueChange ===> ', newValue, krItem, krIndex);
-				// const { defaultGoalKeys } = defaultOkrFormDetails;
-				// let updatedDefaultGoalKeys = [...defaultGoalKeys];
-				// updatedDefaultGoalKeys[krIndex][keyName] = parseInt(newValue);
-				// setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+				// console.log('handleKrRoleStartTargetValueChange ===> ', newValue, krItem, krIndex);
+				const { defaultGoalKeys } = defaultOkrFormDetails;
+				let updatedDefaultGoalKeys = [...defaultGoalKeys];
+				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
+					updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
+					updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
+						? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((roleVal: any, indexVal: number) => {
+								if (indexVal === roleIndex) {
+									roleVal[keyName] = parseInt(newValue);
+								}
+
+								return roleVal;
+						  })
+						: [];
+				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
 			}
 		} catch (error) {
 			console.error(error);
@@ -657,7 +660,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const { details } = modalProps || {};
 				if (details && details?.deleteType === 'ROLE') {
 					const { item, indexVal, deleteType, assignType } = details || {};
-					console.log(item, indexVal, deleteType, assignType);
+					// console.log(item, indexVal, deleteType, assignType);
 					if (assignType === Enums.ONE) {
 						let updatedList = [...selectedDesignationOptions];
 						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
@@ -826,7 +829,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				setOkrRoleError({ error: false, errorText: '' });
 				let requestPayload = {
 					...defaultOkrFormDetails,
-					natureTypeId: Enums.ONE,
+					natureTypeId: Enums.TWO,
 					status: Enums.ONE,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
@@ -874,13 +877,13 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			e.preventDefault();
 			e.stopPropagation();
 			if (validateDraftForm(Enums.TWO)) {
-				console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', defaultOkrFormDetails);
+				// console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', defaultOkrFormDetails);
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
 				setOkrRoleError({ error: false, errorText: '' });
 				const requestPayload = {
 					...defaultOkrFormDetails,
-					natureTypeId: Enums.ONE,
+					natureTypeId: Enums.TWO,
 					status: Enums.THREE,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
@@ -893,7 +896,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				};
 				// Need to check KR Status based on isKrEdited flag
 				delete requestPayload.selectedListDetails;
-				console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', requestPayload);
+				// console.log('handleSaveAndPublishLaterDefaultOkrClick ===>', requestPayload);
 				// /*
 				let response: any = null;
 				if (mode === 'Add') {
@@ -925,18 +928,18 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			setShowLoader(false);
 		}
 	};
-	const handlePublishDefaultOkrClick = (e: any) => {
+	const handlePublishDefaultOkrClick = async (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			if (validateDraftForm(Enums.THREE)) {
-				console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
+			if (validateDraftForm(Enums.TWO)) {
+				// console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
 				setOkrRoleError({ error: false, errorText: '' });
 				const requestPayload = {
 					...defaultOkrFormDetails,
-					natureTypeId: Enums.ONE,
+					natureTypeId: Enums.TWO,
 					status: Enums.TWO,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
@@ -949,7 +952,26 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				};
 				// Need to check KR Status based on isKrEdited flag
 				delete requestPayload.selectedListDetails;
-				console.log('handleDraftDefaultOkrClick ===>', requestPayload);
+				// console.log('handlePublishDefaultOkrClick ===>', requestPayload);
+				let response: any = null;
+				if (mode === 'Add') {
+					response = await dispatch(createDefaultOkrCall(requestPayload));
+				} else if (mode === 'Edit') {
+					response = await dispatch(editDefaultOkrCall(requestPayload));
+				}
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					// NEED TO UPDATE
+					handleBackButtonOnClick();
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : null;
+					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+					enqueueSnackbar(messages || 'Error occurred while saving default okr', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				setShowLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
