@@ -1,11 +1,22 @@
 import React, { useState } from 'react';
-import { Box, TextField, Typography, List, ListItem, FormControlLabel, Switch } from '@material-ui/core';
+import {
+	Box,
+	TextField,
+	Typography,
+	List,
+	ListItem,
+	FormControlLabel,
+	Switch,
+	InputAdornment,
+	Tooltip,
+	Chip,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { Enums } from '../../../../../../config/enums';
-import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
-import { CalendarIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
+import { CalendarIcon, CrossIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { getMonthDate } from '../../../../../../config/utils';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
@@ -31,6 +42,33 @@ export const CreateDefaultOkrDetails = (props: any) => {
 
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [searchValue, setSearchValue] = useState('');
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+
+	const handleSearchClicked = (e: any, roleList: any) => {
+		setSearchValue(e.target.value);
+	};
+	const searchClicked = (e: any, roleList: any) => {
+		if (e.key === 'Enter') {
+			const { value } = e?.target || {};
+			if (value && value.trim() !== '') {
+				setSearchTextArray(value);
+				let updatedRoleList = roleList && roleList?.length ? roleList : [];
+				updatedRoleList = updatedRoleList?.filter(
+					(rec: any) => rec?.label && rec?.label?.toLowerCase().includes(value.toLowerCase())
+				);
+				console.log('searchClicked ===> ', updatedRoleList);
+				// setLocalRoleList(updatedRoleList);
+				// resetCheckState();
+			}
+			setSearchValue('');
+		}
+	};
+	const clearSearch = (e: any, roleList: any) => {
+		setSearchTextArray('');
+		// setLocalRoleList(selectedItemList && selectedItemList?.length ? selectedItemList : []);
+		// resetCheckState();
+	};
 
 	const sortUserList = (e: any, column: any, roleList: any) => {
 		let newSortOrder = 'desc';
@@ -43,7 +81,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		let updatedRoleList = sortArrayByKey(roleList, column, newSortOrder);
 		updatedRoleList = dataPerPage(updatedRoleList, 1, Enums.MAX_USER_SIZE);
 		setSortingColumn(column);
-		console.log(updatedRoleList);
+		console.log('sortUserList ===> ', updatedRoleList);
 		// setLocalRoleList(updatedRoleList);
 		// resetCheckState();
 	};
@@ -211,6 +249,56 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																<Typography variant='h6'>
 																	Designation({krItem?.defaultGoalKeyAssignMappings?.length})
 																</Typography>
+																<Box className='user-search'>
+																	<TextField
+																		className='search-text-field'
+																		id='user-src-field'
+																		placeholder={t('searchPeople')}
+																		fullWidth
+																		value={searchValue}
+																		InputProps={{
+																			startAdornment: (
+																				<InputAdornment position='start'>
+																					<SearchIcon />
+																				</InputAdornment>
+																			),
+																		}}
+																		onChange={(e) => handleSearchClicked(e, krItem?.defaultGoalKeyAssignMappings)}
+																		onKeyDown={(e) => searchClicked(e, krItem?.defaultGoalKeyAssignMappings)}
+																	/>
+
+																	{searchTextArray && (
+																		<Box className='user-search-chip'>
+																			<List>
+																				<ListItem>
+																					{searchTextArray.length > 20 ? (
+																						<Tooltip title={searchTextArray} arrow>
+																							<Chip
+																								label={searchTextArray.substring(0, 20) + '...'}
+																								onDelete={(e) => clearSearch(e, krItem?.defaultGoalKeyAssignMappings)}
+																								deleteIcon={
+																									<span>
+																										<CrossIcon />
+																									</span>
+																								}
+																							/>
+																						</Tooltip>
+																					) : (
+																						<Chip
+																							label={searchTextArray}
+																							onDelete={(e) => clearSearch(e, krItem?.defaultGoalKeyAssignMappings)}
+																							deleteIcon={
+																								<span>
+																									<CrossIcon />
+																								</span>
+																							}
+																						/>
+																					)}
+																				</ListItem>
+																			</List>
+																		</Box>
+																	)}
+																</Box>
 															</Box>
 															<Box className='assign-role-settings-list'>
 																<Box className='okr-list-panel-head'>

@@ -2567,7 +2567,8 @@ body {
 /**default chip css here**/
 body {
 	.MuiChip-root {
-		&.default-chip-avatar {
+		&.default-chip-avatar,
+		&.default-gray-chip {
 			padding: 0px 7px 0 20px;
 			border-radius: 100px;
 			min-width: 60px;
@@ -2609,6 +2610,20 @@ body {
 				.MuiChip-label {
 					margin: 0;
 				}
+			}
+		}
+		&.default-gray-chip {
+			background: $color-bg-tag;
+			padding-left: 7px;
+			height: 16px;
+			min-height: 16px;
+			margin-right: 3px;
+			.MuiChip-label {
+				margin: 0;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+				color: $color-primary2;
+				text-transform: uppercase;
 			}
 		}
 	}
