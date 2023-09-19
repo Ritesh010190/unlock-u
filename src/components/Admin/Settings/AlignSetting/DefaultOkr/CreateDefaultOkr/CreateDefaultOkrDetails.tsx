@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, TextField, Typography, List, ListItem, FormControlLabel, Switch } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -24,8 +24,51 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		handlePublishDefaultOkrClick,
 		okrNameError,
 		showLoader,
+		handleIsWeightSameToggleClick,
+		handleIsTargetSameToggleClick,
 	} = props;
 	const { t } = useTranslation();
+
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+
+	const sortUserList = (e: any, column: any, roleList: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingColumn) {
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortOrder('desc');
+		}
+		let updatedRoleList = sortArrayByKey(roleList, column, newSortOrder);
+		updatedRoleList = dataPerPage(updatedRoleList, 1, Enums.MAX_USER_SIZE);
+		setSortingColumn(column);
+		console.log(updatedRoleList);
+		// setLocalRoleList(updatedRoleList);
+		// resetCheckState();
+	};
+	const sortArrayByKey = (arrayList: any, keyName: string, sortingType: string) => {
+		arrayList.sort(function (a: any, b: any) {
+			const keyA = a[keyName];
+			const keyB = b[keyName];
+			if (sortingType === 'asc') {
+				if (keyA < keyB) return -1;
+				if (keyA > keyB) return 1;
+			} else if (sortingType === 'desc') {
+				if (keyA > keyB) return -1;
+				if (keyA < keyB) return 1;
+			}
+			return 0;
+		});
+
+		return arrayList;
+	};
+	const dataPerPage = (arrayList: any, currPage: any, pageSizeValue: any) => {
+		const startIndex = currPage - 1;
+		const updatedList = arrayList.slice(startIndex * pageSizeValue, pageSizeValue * currPage);
+
+		return updatedList;
+	};
 
 	const getQuarterDetails = () => {
 		const { symbol, year } = selectedCycleDetails || {};
@@ -35,6 +78,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	const checkKrDIsable = () => {
 		return !defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '' ? true : false;
 	};
+	console.log('CreateDefaultOkrDetails ==> ', defaultOkrFormDetails?.defaultGoalKeys);
 
 	return (
 		<>
@@ -159,185 +203,220 @@ export const CreateDefaultOkrDetails = (props: any) => {
 													<></>
 												)}
 											</Box>
-											<Box className='create-default-kr-content'>
-												<Box className='assign-role-settings'>
-													<Box className='assign-role-settings-head'>
-														<Typography variant='h6'>Designation(20)</Typography>
-													</Box>
-													<Box className='assign-role-settings-list'>
-														<Box className='okr-list-panel-head'>
-															<List component='ul' disablePadding>
-																<ListItem className='assign-role-col1'>
-																	<Typography variant='body2' className='sort-title asc' id={'name-sort'}>
-																		<span className='sortable-label'>
-																			<span className='txt-wrap'>
-																				{t('nameLabel')} <SortingIcon />
-																			</span>
-																		</span>
-																	</Typography>
-																</ListItem>
-																<ListItem className='assign-role-col2'>
-																	<Typography variant='body2' className='sort-title desc' id={'users-count-sort'}>
-																		<span className='sortable-label'>
-																			<span className='txt-wrap'>
-																				{t('# of Users')} <SortingIcon />
-																			</span>
-																		</span>
-																	</Typography>
-																</ListItem>
-																<ListItem className='assign-role-col3'>
-																	<Typography variant='body2' className='sort-title asc' id={'users-count-sort'}>
-																		<span className='sortable-label'>
-																			<span className='txt-wrap'>
-																				{t('Weight')} <SortingIcon />
-																			</span>
-																		</span>
-																	</Typography>
-																</ListItem>
-																<ListItem className='assign-role-col4'>
-																	<Typography variant='body2' className='sort-title desc' id={'users-count-sort'}>
-																		<span className='sortable-label'>
-																			<span className='txt-wrap'>
-																				{t('Start/Target')} <SortingIcon />
-																			</span>
-																		</span>
-																	</Typography>
-																</ListItem>
-															</List>
-														</Box>
-														<Box className='assign-role-panel-content'>
-															<List component='ul' disablePadding>
-																<ListItem className='assign-role-col1'>
-																	<Box></Box>
-																</ListItem>
-																<ListItem className='assign-role-col2'>
-																	<Box></Box>
-																</ListItem>
-																<ListItem className='assign-role-col3'>
-																	<Box className='weight-box'>
-																		<Box className='weight-field'>
-																			<OKRButton className='weight-chip' text='1x' />
-																		</Box>
-																		<Box className='switch-button'>
-																			<FormControlLabel
-																				control={<Switch id='isWeightAllow' name='isWeightAllow' />}
-																				label={t('Same for all')}
-																			/>
-																		</Box>
-																	</Box>
-																</ListItem>
-																<ListItem className='assign-role-col4'>
-																	<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																		<Box className='kr-metrics-fileds-inner'>
-																			<TextField
-																				className='current-value helperText-bottom'
-																				id='current-value'
-																				placeholder={'0'}
-																				fullWidth
-																			/>
-																			<Box className='matrics-field-seprator' component='span'>
-																				{'/'}
+											{krItem?.name && krItem?.name?.trim() !== '' ? (
+												<Box className='create-default-kr-content'>
+													{krItem?.defaultGoalKeyAssignMappings && krItem?.defaultGoalKeyAssignMappings?.length ? (
+														<Box className='assign-role-settings'>
+															<Box className='assign-role-settings-head'>
+																<Typography variant='h6'>
+																	Designation({krItem?.defaultGoalKeyAssignMappings?.length})
+																</Typography>
+															</Box>
+															<Box className='assign-role-settings-list'>
+																<Box className='okr-list-panel-head'>
+																	<List component='ul' disablePadding>
+																		<ListItem className='assign-role-col1'>
+																			<Typography
+																				onClick={(e) => sortUserList(e, 'name', krItem?.defaultGoalKeyAssignMappings)}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_name_sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{t('nameLabel')} <SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																		<ListItem className='assign-role-col2'>
+																			<Typography
+																				onClick={(e) =>
+																					sortUserList(
+																						e,
+																						defaultOkrFormDetails?.assignType === Enums.THREE ? 'emailId' : 'userCount',
+																						krItem?.defaultGoalKeyAssignMappings
+																					)
+																				}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'userCount' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_users_count_-sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{defaultOkrFormDetails?.assignType === Enums.THREE
+																							? t('emailLabel')
+																							: t('# of Users')}{' '}
+																						<SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																		<ListItem className='assign-role-col3'>
+																			<Typography
+																				onClick={(e) => sortUserList(e, 'weight', krItem?.defaultGoalKeyAssignMappings)}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'weight' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_users_count_sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{t('Weight')} <SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																		<ListItem className='assign-role-col4'>
+																			<Typography
+																				onClick={(e) =>
+																					sortUserList(e, 'targetValue', krItem?.defaultGoalKeyAssignMappings)
+																				}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_users_count_sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{t('Start/Target')} <SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																	</List>
+																</Box>
+																<Box className='assign-role-panel-content'>
+																	<List component='ul' disablePadding>
+																		<ListItem className='assign-role-col1'>
+																			<Box></Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col2'>
+																			<Box></Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col3'>
+																			<Box className='weight-box'>
+																				<Box className='weight-field'>
+																					<OKRButton className='weight-chip' text={`${krItem?.weight || ''}`} />
+																				</Box>
+																				<Box className='switch-button'>
+																					<FormControlLabel
+																						control={
+																							<Switch
+																								// id='isWeightSameFOr'
+																								name='isWeightSame'
+																								checked={krItem?.isWeightSame || false}
+																								onChange={(e) => handleIsWeightSameToggleClick(e, krItem, krIndex)}
+																							/>
+																						}
+																						label={t('Same for all')}
+																					/>
+																				</Box>
 																			</Box>
-																			<TextField
-																				className='target-value helperText-bottom'
-																				id='target-value'
-																				placeholder={'100'}
-																				fullWidth
-																			/>
-																		</Box>
-																		<Box className='switch-button'>
-																			<FormControlLabel
-																				control={<Switch id='isTargetAllow' name='isTargetAllow' />}
-																				label={t('Same for all')}
-																			/>
-																		</Box>
-																	</Box>
-																</ListItem>
-															</List>
-														</Box>
-														<Box className='assign-role-panel-content'>
-															<List component='ul' disablePadding>
-																<ListItem className='assign-role-col1'>
-																	<Typography>Risk Analyst</Typography>
-																</ListItem>
-																<ListItem className='assign-role-col2'>
-																	<Typography>15</Typography>
-																</ListItem>
-																<ListItem className='assign-role-col3'>
-																	<Box className='weight-box'>
-																		<Box className='weight-field'>
-																			<OKRButton className='weight-chip' text='1x' disabled />
-																		</Box>
-																	</Box>
-																</ListItem>
-																<ListItem className='assign-role-col4'>
-																	<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																		<Box className='kr-metrics-fileds-inner'>
-																			<TextField
-																				className='current-value helperText-bottom'
-																				id='current-value'
-																				placeholder={'0'}
-																				fullWidth
-																				disabled
-																			/>
-																			<Box className='matrics-field-seprator' component='span'>
-																				{'/'}
+																		</ListItem>
+																		<ListItem className='assign-role-col4'>
+																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																				<Box className='kr-metrics-fileds-inner'>
+																					<TextField
+																						className='current-value helperText-bottom'
+																						// id='current-value'
+																						placeholder={'0'}
+																						value={krItem?.startValue}
+																						fullWidth
+																					/>
+																					<Box className='matrics-field-seprator' component='span'>
+																						{'/'}
+																					</Box>
+																					<TextField
+																						className='target-value helperText-bottom'
+																						// id='target-value'
+																						placeholder={'100'}
+																						value={krItem?.targetValue}
+																						fullWidth
+																					/>
+																				</Box>
+																				<Box className='switch-button'>
+																					<FormControlLabel
+																						control={
+																							<Switch
+																								// id='isTargetAllow'
+																								checked={krItem?.isTargetSame || false}
+																								name='isTargetAllow'
+																								onChange={(e) => handleIsTargetSameToggleClick(e, krItem, krIndex)}
+																							/>
+																						}
+																						label={t('Same for all')}
+																					/>
+																				</Box>
 																			</Box>
-																			<TextField
-																				className='target-value helperText-bottom'
-																				id='target-value'
-																				placeholder={'100'}
-																				fullWidth
-																				disabled
-																			/>
+																		</ListItem>
+																	</List>
+																</Box>
+																{krItem?.defaultGoalKeyAssignMappings?.map((role: any, roleIndex: number) => {
+																	return (
+																		<Box className='assign-role-panel-content'>
+																			<List component='ul' disablePadding>
+																				<ListItem className='assign-role-col1'>
+																					<Typography>{role?.name || ''}</Typography>
+																				</ListItem>
+																				<ListItem className='assign-role-col2'>
+																					<Typography>{role?.userCount || Enums.ZERO}</Typography>
+																				</ListItem>
+																				<ListItem className='assign-role-col3'>
+																					<Box className='weight-box'>
+																						<Box className='weight-field'>
+																							<OKRButton
+																								className='weight-chip'
+																								text={`${role?.weight || ''}`}
+																								disabled={krItem?.isWeightSame}
+																							/>
+																						</Box>
+																					</Box>
+																				</ListItem>
+																				<ListItem className='assign-role-col4'>
+																					<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																						<Box className='kr-metrics-fileds-inner'>
+																							<TextField
+																								className='current-value helperText-bottom'
+																								// id='current-value'
+																								placeholder={'0'}
+																								fullWidth
+																								value={`${role?.startValue || ''}`}
+																								disabled={krItem?.isTargetSame}
+																							/>
+																							<Box className='matrics-field-seprator' component='span'>
+																								{'/'}
+																							</Box>
+																							<TextField
+																								className='target-value helperText-bottom'
+																								// id='target-value'
+																								placeholder={'100'}
+																								fullWidth
+																								value={`${role?.targetValue || ''}`}
+																								disabled={krItem?.isTargetSame}
+																							/>
+																						</Box>
+																					</Box>
+																				</ListItem>
+																			</List>
 																		</Box>
-																	</Box>
-																</ListItem>
-															</List>
+																	);
+																})}
+															</Box>
 														</Box>
-														<Box className='assign-role-panel-content'>
-															<List component='ul' disablePadding>
-																<ListItem className='assign-role-col1'>
-																	<Typography>Security Consultant</Typography>
-																</ListItem>
-																<ListItem className='assign-role-col2'>
-																	<Typography>15</Typography>
-																</ListItem>
-																<ListItem className='assign-role-col3'>
-																	<Box className='weight-box'>
-																		<Box className='weight-field'>
-																			<OKRButton className='weight-chip' text='1x' disabled />
-																		</Box>
-																	</Box>
-																</ListItem>
-																<ListItem className='assign-role-col4'>
-																	<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																		<Box className='kr-metrics-fileds-inner'>
-																			<TextField
-																				className='current-value helperText-bottom'
-																				id='current-value'
-																				placeholder={'0'}
-																				fullWidth
-																				disabled
-																			/>
-																			<Box className='matrics-field-seprator' component='span'>
-																				{'/'}
-																			</Box>
-																			<TextField
-																				className='target-value helperText-bottom'
-																				id='target-value'
-																				placeholder={'100'}
-																				fullWidth
-																				disabled
-																			/>
-																		</Box>
-																	</Box>
-																</ListItem>
-															</List>
-														</Box>
-													</Box>
+													) : (
+														<></>
+													)}
 												</Box>
-											</Box>
+											) : (
+												<></>
+											)}
 										</Box>
 									</Box>
 								);
