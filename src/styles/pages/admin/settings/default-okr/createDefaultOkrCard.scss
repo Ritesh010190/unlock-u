@@ -28,6 +28,13 @@
 					margin-top: 20px;
 					padding-top: 20px;
 					border-top: 1.4px solid $color-border-tile;
+					.assign-role-settings {
+						.assign-role-settings-head {
+							.MuiTypography-h6 {
+								text-transform: uppercase;
+							}
+						}
+					}
 				}
 			}
 		}
@@ -303,6 +310,9 @@
 					.kr-metrics-fileds-inner {
 						min-height: 45px;
 						@include align-items(center);
+						.matrics-field-seprator {
+							margin: 0 7px;
+						}
 					}
 					.MuiInputBase-root {
 						padding: 4px 10px;
