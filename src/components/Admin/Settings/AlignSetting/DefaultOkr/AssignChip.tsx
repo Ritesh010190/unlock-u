@@ -18,7 +18,7 @@ import { Enums } from '../../../../../config/enums';
 import { getUserName } from '../../../../../config/utils';
 
 export const AssignChip: React.FC<any> = (props: any) => {
-	const { handleDrawerOpen, defaultOkrFormDetails } = props;
+	const { handleDrawerOpen, defaultOkrFormDetails, hideLabelButton = false } = props;
 	const { t } = useTranslation();
 	const maxChipCount = 9;
 
@@ -53,10 +53,10 @@ export const AssignChip: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='default-assign'>
-			<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
+			{!hideLabelButton && <FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
 				<TeamUserIcon />
 				{t('assignRole')}
-			</FormLabel>
+			</FormLabel>}
 			<Box className='default-assign-role'>
 				{defaultOkrFormDetails?.assignType === Enums.ZERO ? (
 					<Box className='no-assign-role'>
@@ -175,7 +175,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 						) : (
 							<></>
 						)}
-						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
+						{!hideLabelButton && <OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />}
 					</Box>
 				)}
 			</Box>
