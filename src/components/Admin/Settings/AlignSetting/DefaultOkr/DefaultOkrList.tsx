@@ -192,7 +192,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 											</ListItem>
 											<ListItem className='default-okr-col2'>
 												<AssignChip
-													defaultOkrFormDetails={{ assignIds: objData.defaultGoalObjectiveAssignDetails, assignType: Enums.THREE }}
+													defaultOkrFormDetails={{ assignIds: objData.defaultGoalObjectiveAssignDetails, assignType: objData.assignType }}
 													hideLabelButton={true}
 												/>
 											</ListItem>
