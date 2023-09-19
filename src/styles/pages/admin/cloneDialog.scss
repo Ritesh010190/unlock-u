@@ -24,7 +24,7 @@
 				@include flex-direction(column);
 				padding-top: 1em;
 				.MuiFormControlLabel-label {
-					font-weight: $font-weight-bold;
+					//font-weight: $font-weight-bold;
 					margin-left: 4px;
 				}
 				.MuiCheckbox-root {
@@ -57,6 +57,14 @@
 				@include flex;
 				@include align-items(center);
 			}
+		}
+	}
+	&.clone-okr-dialog {
+		.MuiDialogActions-root {
+			@include justify-content(flex-end);
+		}
+		.clone-image {
+			margin-top: -8px;
 		}
 	}
 }

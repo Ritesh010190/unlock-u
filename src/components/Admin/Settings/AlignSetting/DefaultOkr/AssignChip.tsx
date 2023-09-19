@@ -106,6 +106,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 											className={`default-chip-avatar ${
 												defaultOkrFormDetails?.assignType === Enums.THREE ? '' : 'default-chip'
 											}`}
+											// deleted-chip
 										/>
 										{openPopper && indexVal === hoverIndex ? (
 											<Popper
@@ -122,7 +123,8 @@ export const AssignChip: React.FC<any> = (props: any) => {
 														{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length ? (
 															defaultOkrFormDetails?.assignIds.map((rec: any) => {
 																return (
-																	<ListItem component='div'>
+																	<ListItem component='div' className=''>
+																		{/* //deleted-user-row */}
 																		<Box
 																			className={`user-info ${
 																				defaultOkrFormDetails?.assignType === Enums.THREE ? 'v-center' : ''
@@ -142,7 +144,12 @@ export const AssignChip: React.FC<any> = (props: any) => {
 																				<></>
 																			)}
 																			<Box className='user-info-details'>
-																				<Typography variant='h4'>{rec?.name || ''}</Typography>
+																				<Typography variant='h4'>
+																					<span>{rec?.name || ''}</span>
+																				</Typography>
+																				{/* <Box className='deleted-chip-wrap'>
+																					<Chip className='delete-chip' label={t('deletedLabel')} />
+																				</Box> */}
 																			</Box>
 																		</Box>
 																	</ListItem>

@@ -224,8 +224,8 @@ export const ListRole: React.FC<any> = (props: any) => {
 						{searchTextArray || (localRoleList && localRoleList?.length) ? (
 							<Box className='title-head'>
 								<Typography variant='h6'>
-									{titleHead || t('RoleListUsers')}({localRoleList && localRoleList?.length ? localRoleList?.length : 0}
-									)
+									{titleHead || t('RoleListUsers')} (
+									{localRoleList && localRoleList?.length ? localRoleList?.length : 0})
 								</Typography>
 								<Box className='user-search'>
 									<TextField
@@ -384,7 +384,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 																{item?.isActive ? (
 																	<></>
 																) : assignType === Enums.THREE ? (
-																	<Chip className='delete-chip' label={t('delete')} />
+																	<Chip className='delete-chip' label={t('deletedLabel')} />
 																) : (
 																	<></>
 																)}
