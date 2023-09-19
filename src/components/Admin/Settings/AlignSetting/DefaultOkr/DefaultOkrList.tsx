@@ -20,9 +20,10 @@ import '../../../../../styles/pages/admin/settings/default-okr/default-okr-listi
 import { AssignChip } from './AssignChip';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
 import { CalendarIcon, CloneIcon } from '../../../../../config/svg/CommonSvgIcon';
-import { useDispatch } from 'react-redux';
-import { getAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
+import { useDispatch, useSelector } from 'react-redux';
+import { getAdminDefaultOkrList, refreshAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
 import { getMonthDate } from '../../../../../config/utils';
+import { Enums } from '../../../../../config/enums';
 
 export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const { handleCloneOkr } = props;
@@ -31,8 +32,13 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const [listingData, setListingData] = useState<any>([]);
 	const [alertMessage, setAlertMessage] = useState<any>('');
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
+	const [listLoader, setListLoader] = useState<boolean>(false);
 
 	const { selectedCycleDetails } = props;
+
+	const {
+		refreshDefaultOkr,
+	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	useEffect(() => {
 		if (selectedCycleDetails) {
 			getPerformanceReviewList({
@@ -45,12 +51,29 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedCycleDetails]);
+
+	useEffect(() => {
+		if (refreshDefaultOkr) {
+			dispatch(refreshAdminDefaultOkrList(false));
+			getPerformanceReviewList({
+				cycleId: selectedCycleDetails?.organisationCycleId,
+				searchText: '',
+				status: [],
+				designationAssignId: [],
+				jobLevelAssignId: [],
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [refreshDefaultOkr]);
 	const getPerformanceReviewList = async (requestPayload: any) => {
+		setListLoader(true);
 		const response: any = await dispatch(getAdminDefaultOkrList(requestPayload));
 		if (response.status === 200) {
+			setListLoader(false);
 			setListingData(response.data.entity.defaultGoalObjectiveResponse);
 			setAlertMessage(response.data.entity.unpublishedMessage);
 		} else {
+			setListLoader(false);
 		}
 	};
 
@@ -66,7 +89,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='default-okr-list-head'>
+			{!listLoader && listingData.length > 0 && <Box className='default-okr-list-head'>
 				<Box className='default-okr-list-head-left'>
 					<Box className='expand-collapse-all'>
 						<OKRButton
@@ -99,127 +122,128 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				<Box className='default-okr-list-head-right'>
 					<OKRButton className='btn-primary' title={t('publishLabel')} text={t('publishLabel')} />
 				</Box>
-			</Box>
-			{listingData.map((objData: any) => (
-				<Box className='default-okr-listing'>
-					<Box className='default-okr-list-panel'>
-						<Box className='default-okr-list-panel-inner'>
-							<Box className='default-obj-list-panel'>
-								<List disablePadding>
-									<ListItem className='default-okr-col1'>
-										<Box className='default-okr-status-info'>
-											{objData.status === 2 && <Chip className='published-chip' label={t('publishedLevel')} />}
-											{objData.status === 1 && (
-												<Chip
-													className='published-updated-chip'
+			</Box>}
+			{listLoader ?
+				<Box> Loading...</Box>
+				: listingData.length === 0 ?
+					<Box> No Records</Box>
+					: listingData.map((objData: any) => (
+						<Box className='default-okr-listing'>
+							<Box className='default-okr-list-panel'>
+								<Box className='default-okr-list-panel-inner'>
+									<Box className='default-obj-list-panel'>
+										<List disablePadding>
+											<ListItem className='default-okr-col1'>
+												<Box className='default-okr-status-info'>
+													{objData.status === 2 && <Chip className='published-chip' label={t('publishedLevel')} />}
+													{objData.status === 1 && (
+														<Chip
+															className='published-updated-chip'
 													/* label={t('publishedUpdated')} */ label={objData.statusName}
-												/>
-											)}
-											{objData.status === 3 && <Chip className='unpublished-chip' label={t('unpublished')} />}
-										</Box>
-										<Box className='default-okr-name'>
-											<Typography>{objData.name}</Typography>
-										</Box>
-										<Box className='default-okr-actions'>
-											<OKRButton
-												className={`btn-blue-chip ${
-													expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
-												}`}
-												icon={<RightArrowIcon />}
-												text={objData.defaultGoalKeyResponse.length + ' Key Results'}
-												id={`kr-toggle-btn`}
-												handleClick={(e) => handleExpandKeyResult(e, objData)}
-											/>
-											<Box className='set-timeline-area'>
-												<Box className='calender-date'>
-													<Box className='timeline-field'>
-														<Box className='calendar-btn'>
-															<OKRButton
-																disabled
-																icon={<CalendarIcon />}
-																text={`${getMonthDate(objData.endDate)} (${
-																	selectedCycleDetails
-																		? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																		: ''
-																})`}
-															/>
-														</Box>
-													</Box>
+														/>
+													)}
+													{objData.status === 3 && <Chip className='unpublished-chip' label={t('unpublished')} />}
 												</Box>
-											</Box>
-											<Box className='default-okr-field-actions'>
-												<OKRButton
-													className='clone-btn'
-													id='obj-clone-btn'
-													icon={<CloneIcon />}
-													title={t('clone')}
-													handleClick={handleCloneOkr}
-												/>
-												<OKRButton className='edit-btn' id='obj-edit-btn' icon={<EditIcon />} title={t('editLabel')} />
-												<OKRButton
-													className='delete-btn'
-													id='obj-delete-btn'
-													icon={<DeleteIcon />}
-													title={t('delete')}
-												/>
-											</Box>
-										</Box>
-									</ListItem>
-									<ListItem className='default-okr-col2'>
-										<AssignChip
-											defaultOkrFormDetails={{ assignIds: objData.defaultGoalObjectiveAssignDetails }}
-											hideLabelButton={true}
-										/>
-									</ListItem>
-								</List>
-							</Box>
-							<Collapse
-								className='department-kr-collapsible-content'
-								in={expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1}
-								timeout='auto'
-								unmountOnExit
-							>
-								{objData.defaultGoalKeyResponse.map((keyData: any) => (
-									<Box className='default-kr-list-panel'>
-										<Box className='default-kr-list-inner'>
-											<Box className='default-okr-status-info'>
-												{keyData.status === 2 && <Chip className='published-chip' label={t('publishedLevel')} />}
-												{keyData.status === 1 && (
-													<Chip
-														className='published-updated-chip'
-														/* label={t('publishedUpdated')} */ label={keyData.statusName}
+												<Box className='default-okr-name'>
+													<Typography>{objData.name}</Typography>
+												</Box>
+												<Box className='default-okr-actions'>
+													<OKRButton
+														className={`btn-blue-chip ${expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
+															}`}
+														icon={<RightArrowIcon />}
+														text={objData.defaultGoalKeyResponse.length + ' Key Results'}
+														id={`kr-toggle-btn`}
+														handleClick={(e) => handleExpandKeyResult(e, objData)}
 													/>
-												)}
-												{keyData.status === 3 && <Chip className='unpublished-chip' label={t('unpublished')} />}
-											</Box>
-											<Box className='default-kr-name'>
-												<Typography>{keyData.name}</Typography>
-											</Box>
-											<Box className='default-okr-actions'>
-												<Box className='set-timeline-area'>
-													<Box className='timeline-field'>
-														<Box className='calendar-btn'>
-															<OKRButton
-																disabled
-																icon={<CalendarIcon />}
-																text={`${getMonthDate(keyData.endDate)} (${
-																	selectedCycleDetails
-																		? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																		: ''
-																})`}
+													<Box className='set-timeline-area'>
+														<Box className='calender-date'>
+															<Box className='timeline-field'>
+																<Box className='calendar-btn'>
+																	<OKRButton
+																		disabled
+																		icon={<CalendarIcon />}
+																		text={`${getMonthDate(objData.endDate)} (${selectedCycleDetails
+																			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
+																			: ''
+																			})`}
+																	/>
+																</Box>
+															</Box>
+														</Box>
+													</Box>
+													<Box className='default-okr-field-actions'>
+														<OKRButton
+															className='clone-btn'
+															id='obj-clone-btn'
+															icon={<CloneIcon />}
+															title={t('clone')}
+															handleClick={handleCloneOkr}
+														/>
+														<OKRButton className='edit-btn' id='obj-edit-btn' icon={<EditIcon />} title={t('editLabel')} />
+														<OKRButton
+															className='delete-btn'
+															id='obj-delete-btn'
+															icon={<DeleteIcon />}
+															title={t('delete')}
+														/>
+													</Box>
+												</Box>
+											</ListItem>
+											<ListItem className='default-okr-col2'>
+												<AssignChip
+													defaultOkrFormDetails={{ assignIds: objData.defaultGoalObjectiveAssignDetails, assignType: Enums.THREE }}
+													hideLabelButton={true}
+												/>
+											</ListItem>
+										</List>
+									</Box>
+									<Collapse
+										className='department-kr-collapsible-content'
+										in={expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1}
+										timeout='auto'
+										unmountOnExit
+									>
+										{objData.defaultGoalKeyResponse.map((keyData: any) => (
+											<Box className='default-kr-list-panel'>
+												<Box className='default-kr-list-inner'>
+													<Box className='default-okr-status-info'>
+														{keyData.status === 2 && <Chip className='published-chip' label={t('publishedLevel')} />}
+														{keyData.status === 1 && (
+															<Chip
+																className='published-updated-chip'
+														/* label={t('publishedUpdated')} */ label={keyData.statusName}
 															/>
+														)}
+														{keyData.status === 3 && <Chip className='unpublished-chip' label={t('unpublished')} />}
+													</Box>
+													<Box className='default-kr-name'>
+														<Typography>{keyData.name}</Typography>
+													</Box>
+													<Box className='default-okr-actions'>
+														<Box className='set-timeline-area'>
+															<Box className='timeline-field'>
+																<Box className='calendar-btn'>
+																	<OKRButton
+																		disabled
+																		icon={<CalendarIcon />}
+																		text={`${getMonthDate(keyData.endDate)} (${selectedCycleDetails
+																			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
+																			: ''
+																			})`}
+																	/>
+																</Box>
+															</Box>
 														</Box>
 													</Box>
 												</Box>
 											</Box>
-										</Box>
-									</Box>
-								))}{' '}
-							</Collapse>
+										))}{' '}
+									</Collapse>
+								</Box>
+							</Box>
 						</Box>
-					</Box>
-				</Box>
-			))}
+					))}
 		</>
 	);
 };

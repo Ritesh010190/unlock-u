@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRDrawer } from '../../../../Common/OKRDrawer';
-import { openAdminCopyOkr } from '../../../../../action/adminDefaultOkr';
+import { addCopyOkr, openAdminCopyOkr, refreshAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { CopyAdminOkr } from './CopyAdminOkr';
@@ -12,15 +12,46 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 	const { open } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	useEffect(() => {}, []);
+	useEffect(() => { }, []);
 
 	const [mainTabSelected, setMainTabSelected] = useState<any>(0);
+	const [saveInProgress, setSaveInProgress] = useState<boolean>(false);
+	const [krToggle, setKrToggle] = useState<any[]>([]);
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setMainTabSelected(newValue);
 	};
 	const handleDrawerCloseClick = (event: any, type: any) => {
-		dispatch(openAdminCopyOkr(false));
+		if (type === 'save') {
+			copyOkr();
+		} else {
+			dispatch(openAdminCopyOkr(false));
+		}
+	};
+	const copyOkr = async () => {
+		setSaveInProgress(true);
+		let requestPayload: any []= [];
+		Object.keys(krToggle).forEach((okrKey: any) => {
+			let importKrData: any = {
+				...krToggle[okrKey],
+				defaultCopyKeyResults:[]
+			};
+			Object.keys(krToggle[okrKey].krList).forEach((krKey: any) => {
+				importKrData.defaultCopyKeyResults.push({
+					name: krToggle[okrKey].krList[krKey].name,
+				});
+			});
+			delete importKrData.krList;
+			requestPayload.push(importKrData);
+		});
+		const response: any = await dispatch(addCopyOkr(requestPayload));
+		if (response.status === 200) {
+			setSaveInProgress(false);
+			dispatch(openAdminCopyOkr(false));
+			dispatch(refreshAdminDefaultOkrList(true));
+		} else {
+			setSaveInProgress(false);
+		}
 	};
 
 	return (
@@ -42,20 +73,26 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 			/> */}
 			<MainDrawer
 				open={open}
-				drawerClassName={'main-drawer-panel main-drawer-no-footer'}
+				drawerClassName={'main-drawer-panel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('Default OKRs')}
 				//loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
-						<CopyAdminOkr mainTabSelected={mainTabSelected} handleTabChange={handleTabChange} {...props} />
+						<CopyAdminOkr
+							mainTabSelected={mainTabSelected}
+							handleTabChange={handleTabChange} {...props}
+							krToggle={krToggle}
+							setKrToggle={setKrToggle} />
 					</Box>
 				}
 				saveButtonText={t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerCloseClick(event, 'close')}
-				isFooterVisible={false}
+				isFooterVisible={true}
+				isSaveButtonVisible={true}
+				isSaveButtonDisabled={Object.keys(krToggle).length === 0 || saveInProgress}
 			/>
 		</Fragment>
 	);

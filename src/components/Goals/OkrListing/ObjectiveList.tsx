@@ -1142,7 +1142,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// </Tooltip>
 											<></>
 										)}
-										<Chip className='default-gray-chip' label={t('Other Tag')} />
+										{okr.isDefaultGoalObjective && <Chip className='default-gray-chip' label={t('Other Tag')} />}
 										<OkrNature {...props} okr={okr} />
 									</Box>
 									<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>

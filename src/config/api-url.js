@@ -484,3 +484,7 @@ export const DEFAULT_OKR_PERFORMANCE_ROLE_DETAILS = `${OkrUserManagement}/users/
 export const CREATE_DEFAULT_OKR = `${OkrManagement}/DefaultOkr`;
 // export const EDIT_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/Edit`;
 export const LIST_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/List`;
+export const COPY_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/CopyDefaultOkr`;
+export const COPY_OKR = `${OkrManagement}/DefaultOkr/copyOkr`;
+
+
