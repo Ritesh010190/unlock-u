@@ -8,6 +8,8 @@ import {
 	editDefaultOkrAPI,
 	getDefaultOkrDetailsForEditCallAPI,
 	defaultOkrDeleteAPI,
+	copyDefaultOkrAPI,
+	copyOkrApi,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -21,6 +23,7 @@ import {
 	PENDING_PERFORMANCE_ROLE_DETAILS_DEFAULT_OKR,
 	OPEN_ADMIN_COPY_OKR,
 	SET_TOTAL_EMPLOYEE_COUNT,
+	REFRESH_ADMIN_DEFAULT_OKR,
 } from './actionTypes';
 
 export const setCycleDetailsForDefaultOkr = (payload) => ({
@@ -126,9 +129,23 @@ export const openAdminCopyOkr = (payload) => ({
 	payload,
 });
 
+export const refreshAdminDefaultOkrList = (payload) => ({
+	type: REFRESH_ADMIN_DEFAULT_OKR,
+	payload,
+});
 export const getAdminDefaultOkrList = (data) => {
 	return () => {
 		return ListDefaultOkrAPI(data);
+	};
+};
+export const getCopyDefaultOkrList = (data) => {
+	return () => {
+		return copyDefaultOkrAPI(data);
+	};
+};
+export const addCopyOkr = (data) => {
+	return () => {
+		return copyOkrApi(data);
 	};
 };
 

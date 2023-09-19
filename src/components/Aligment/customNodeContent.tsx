@@ -295,7 +295,7 @@ const CustomNodeContent = (props: any) => {
 				{getKrInfoHeading()}
 				{((props.data.type === 2 && props.data.teams) || (props.data.type !== 3 && props.data.type !== 4)) && (
 					<Box className='card-top'>
-						<Chip className='default-gray-chip' label={t('Other Tag')} />
+						{props.data.isDefaultGoalObjective && <Chip className='default-gray-chip' label={t('Other Tag')} />}
 						{getTitleName()}
 						<Box className='card-middle'>
 							{props.data.type !== 1 && props.data.teamName && props.data.teamId ? (
