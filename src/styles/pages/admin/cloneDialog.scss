@@ -60,6 +60,10 @@
 		}
 	}
 	&.clone-okr-dialog {
+		.MuiDialog-paper {
+			min-width: 612px;
+			max-width: 612px;
+		}
 		.MuiDialogActions-root {
 			@include justify-content(flex-end);
 		}
