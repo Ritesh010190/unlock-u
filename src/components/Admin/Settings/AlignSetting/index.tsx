@@ -70,7 +70,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		metricType: Enums.ZERO,
 		currencyId: Enums.ZERO,
 		isAddContributorAllow: true,
-		weight: Enums.ONE,
+		weight: '1x',
 		startValue: Enums.ZERO,
 		targetValue: Enums.ZERO,
 		isWeightSame: true,

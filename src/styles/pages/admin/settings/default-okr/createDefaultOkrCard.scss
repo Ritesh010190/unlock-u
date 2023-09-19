@@ -28,14 +28,19 @@
 					margin-top: 20px;
 					padding-top: 20px;
 					border-top: 1.4px solid $color-border-tile;
-					.assign-role-settings-head {
-						@include flex;
-						@include justify-content(space-between);
-						.user-search {
-							.MuiInputBase-root {
-								background-color: $color-white;
-								.MuiInputBase-input {
-									padding: 6px 0;
+					.assign-role-settings {
+						.assign-role-settings-head {
+							@include flex;
+							@include justify-content(space-between);
+							.MuiTypography-h6 {
+								text-transform: uppercase;
+							}
+							.user-search {
+								.MuiInputBase-root {
+									background-color: $color-white;
+									.MuiInputBase-input {
+										padding: 6px 0;
+									}
 								}
 							}
 						}
@@ -315,6 +320,9 @@
 					.kr-metrics-fileds-inner {
 						min-height: 45px;
 						@include align-items(center);
+						.matrics-field-seprator {
+							margin: 0 7px;
+						}
 					}
 					.MuiInputBase-root {
 						padding: 4px 10px;

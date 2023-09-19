@@ -414,7 +414,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 											id='isAddContributorAllow'
 											name='isAddContributorAllow'
 											checked={keyData?.isAddContributorAllow}
-											onClick={handleIsAddContributorAllowClick}
+											onChange={handleIsAddContributorAllowClick}
 										/>
 									}
 									label={t('Allow users to add contributors')}

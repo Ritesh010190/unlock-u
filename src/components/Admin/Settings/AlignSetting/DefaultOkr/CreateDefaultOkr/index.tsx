@@ -384,6 +384,24 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	/** */
+	const handleIsWeightSameToggleClick = (event: any, krItem: any, krIndex: number) => {
+		try {
+			const { checked } = event?.target;
+			console.log('handleIsWeightSameToggleClick ===> ', checked, krItem, krIndex);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleIsTargetSameToggleClick = (event: any, krItem: any, krIndex: number) => {
+		try {
+			const { checked } = event?.target;
+			console.log('handleIsTargetSameToggleClick ===> ', checked, krItem, krIndex);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	/** */
 	const handleObjectiveNameChange = (event: any) => {
 		try {
 			const { name, value } = event?.target || {};
@@ -445,7 +463,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 										...item,
 										defaultGoalKeyAssignMappingId: Enums.ZERO,
 										defaultGoalKeyId: defaultGoalObjectiveId || Enums.ZERO,
-										weight: Enums.ONE,
+										weight: '1x',
 										startValue: Enums.ZERO,
 										targetValue: Enums.ZERO,
 									};
@@ -496,7 +514,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									// assignId: item?.assignId || Enums.ZERO,
 									defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
 									// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
-									weight: Enums.ONE,
+									weight: '1x',
 									startValue: Enums.ZERO,
 									targetValue: Enums.ZERO,
 								};
@@ -964,6 +982,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					okrNameError={okrNameError}
 					okrRoleError={okrRoleError}
 					showLoader={showLoader}
+					handleIsWeightSameToggleClick={handleIsWeightSameToggleClick}
+					handleIsTargetSameToggleClick={handleIsTargetSameToggleClick}
 				/>
 				{openDefaultObjDrawer ? (
 					<MainDrawer
