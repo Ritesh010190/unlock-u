@@ -128,32 +128,32 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																	/>
 																</Box>
 															</Box>
-															<OKRButton
-																className={`settings-btn ${
-																	krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
-																}`}
-																id='default-obj-setting-btn'
-																icon={<SettingsIcon />}
-																disabled={checkKrDIsable()}
-																handleClick={(e) => {
-																	handleKrDrawerOpen(e, krItem, krIndex);
-																}}
-																text={t('attributesLabel')}
-																title={t('okrHoverText')}
-																tooltipClassName={`tooltip-layout3 ${
-																	krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'tooltip-error-new' : ''
-																}`}
-															/>
-															<OKRButton
-																className='delete-btn'
-																id='objective-delete-btn'
-																icon={<DeleteIcon />}
-																text={t('delete')}
-																title={t('delete')}
-																disabled={checkKrDIsable()}
-																handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
-															/>
 														</Box>
+														<OKRButton
+															className={`settings-btn ${
+																krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
+															}`}
+															id='default-obj-setting-btn'
+															icon={<SettingsIcon />}
+															disabled={checkKrDIsable()}
+															handleClick={(e) => {
+																handleKrDrawerOpen(e, krItem, krIndex);
+															}}
+															text={t('attributesLabel')}
+															title={t('okrHoverText')}
+															tooltipClassName={`tooltip-layout3 ${
+																krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'tooltip-error-new' : ''
+															}`}
+														/>
+														<OKRButton
+															className='delete-btn'
+															id='objective-delete-btn'
+															icon={<DeleteIcon />}
+															text={t('delete')}
+															title={t('delete')}
+															disabled={checkKrDIsable()}
+															handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
+														/>
 													</Box>
 												) : (
 													<></>
