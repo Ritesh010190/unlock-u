@@ -47,6 +47,12 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 
+	const getWeightName = (details: any) => {
+		const roleName = details?.weight ? details?.weight + 'x' : '1x';
+
+		return roleName || '';
+	};
+
 	const handleSearchClicked = (e: any, roleList: any) => {
 		setSearchValue(e.target.value);
 	};
@@ -393,7 +399,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		<ListItem className='assign-role-col3'>
 																			<Box className='weight-box'>
 																				<Box className='weight-field'>
-																					<OKRButton className='weight-chip' text={`${krItem?.weight || ''}`} />
+																					<OKRButton className='weight-chip' text={getWeightName(krItem)} />
 																				</Box>
 																				<Box className='switch-button'>
 																					<FormControlLabel
@@ -469,7 +475,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																						<Box className='weight-field'>
 																							<OKRButton
 																								className='weight-chip'
-																								text={`${role?.weight || ''}`}
+																								text={getWeightName(role)}
 																								disabled={krItem?.isWeightSame}
 																							/>
 																						</Box>
