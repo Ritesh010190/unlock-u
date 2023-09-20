@@ -12,7 +12,7 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 	const { open } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	useEffect(() => { }, []);
+	useEffect(() => {}, []);
 
 	const [mainTabSelected, setMainTabSelected] = useState<any>(0);
 	const [saveInProgress, setSaveInProgress] = useState<boolean>(false);
@@ -30,11 +30,11 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 	};
 	const copyOkr = async () => {
 		setSaveInProgress(true);
-		let requestPayload: any []= [];
+		let requestPayload: any[] = [];
 		Object.keys(krToggle).forEach((okrKey: any) => {
 			let importKrData: any = {
 				...krToggle[okrKey],
-				defaultCopyKeyResults:[]
+				defaultCopyKeyResults: [],
 			};
 			Object.keys(krToggle[okrKey].krList).forEach((krKey: any) => {
 				importKrData.defaultCopyKeyResults.push({
@@ -81,12 +81,14 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<CopyAdminOkr
 							mainTabSelected={mainTabSelected}
-							handleTabChange={handleTabChange} {...props}
+							handleTabChange={handleTabChange}
+							{...props}
 							krToggle={krToggle}
-							setKrToggle={setKrToggle} />
+							setKrToggle={setKrToggle}
+						/>
 					</Box>
 				}
-				saveButtonText={t('saveBtn')}
+				saveButtonText={t('importBtnLevel')}
 				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerCloseClick(event, 'close')}
