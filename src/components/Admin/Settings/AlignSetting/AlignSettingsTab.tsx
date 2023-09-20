@@ -24,6 +24,7 @@ import {
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { CycleDropdownData } from '../../../Common/CycleDropdownData';
+import { BottomArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const AlignSettingsTab: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -81,7 +82,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Tabs className='okr-tab-button' value={tabSelected} aria-label='Align Tabs'>
+			<Tabs className='okr-tab-button align-setting-tab-button ' value={tabSelected} aria-label='Align Tabs'>
 				<Tab
 					icon={<AlignSettingIcon />}
 					label={`${t('alignSettingsLabel')}`}
@@ -90,6 +91,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					{...a11yProps(0)}
 				/>
 				<Tab
+					className='arrow-tab'
 					icon={<CreateOKRIcon />}
 					label={
 						<Box>
@@ -99,6 +101,9 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 									? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
 									: ''
 							}`}
+							<span className='arrowIcon'>
+								<BottomArrowIcon />
+							</span>
 						</Box>
 					}
 					onClick={(e) => handleClick(e, 1)}
@@ -122,7 +127,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 			/> */}
 			{open.show && open.type === 1 ? (
 				<Popper
-					className={'popper-menu tabs-dropdown-menu'}
+					className={'popper-menu tabs-dropdown-menu default-okr-tabs-dropdown'}
 					open={open.show ? true : false}
 					anchorEl={anchorEl}
 					placement={'bottom-end'}

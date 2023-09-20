@@ -10,6 +10,8 @@ import {
 	InputAdornment,
 	Tooltip,
 	Chip,
+	ListItemText,
+	ClickAwayListener,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -46,7 +48,14 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [open, setOpen] = React.useState<Boolean>(false);
 
+	const handleWeightageClick = () => {
+		setOpen((prev: Boolean) => !prev);
+	};
+	const handleWeightageClose = () => {
+		setOpen(false);
+	};
 	const getWeightName = (details: any) => {
 		const roleName = details?.weight ? details?.weight + 'x' : '1x';
 
@@ -399,7 +408,56 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		<ListItem className='assign-role-col3'>
 																			<Box className='weight-box'>
 																				<Box className='weight-field'>
-																					<OKRButton className='weight-chip' text={getWeightName(krItem)} />
+																					<OKRButton
+																						className='weight-chip'
+																						handleClick={handleWeightageClick}
+																						text={getWeightName(krItem)}
+																					/>
+																					{open && (
+																						<ClickAwayListener onClickAway={handleWeightageClose}>
+																							<Box className='weightage-dropdown'>
+																								<List component='div' disablePadding>
+																									<ListItem
+																										className='active'
+																										component='div'
+																										key={`assign-weightage`}
+																										id={`assign-weightage-1`}
+																									>
+																										<ListItemText>1x</ListItemText>
+																									</ListItem>
+
+																									<ListItem
+																										component='div'
+																										key={`assign-weightage`}
+																										id={`assign-weightage-2`}
+																									>
+																										<ListItemText>2x</ListItemText>
+																									</ListItem>
+																									<ListItem
+																										component='div'
+																										key={`assign-weightage`}
+																										id={`assign-weightage-3`}
+																									>
+																										<ListItemText>3x</ListItemText>
+																									</ListItem>
+																									<ListItem
+																										component='div'
+																										key={`assign-weightage`}
+																										id={`assign-weightage-4`}
+																									>
+																										<ListItemText>4x</ListItemText>
+																									</ListItem>
+																									<ListItem
+																										component='div'
+																										key={`assign-weightage`}
+																										id={`assign-weightage-5`}
+																									>
+																										<ListItemText>5x</ListItemText>
+																									</ListItem>
+																								</List>
+																							</Box>
+																						</ClickAwayListener>
+																					)}
 																				</Box>
 																				<Box className='switch-button'>
 																					<FormControlLabel
