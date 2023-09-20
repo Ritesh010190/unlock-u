@@ -33,7 +33,7 @@ const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 		isAssigned: false,
 		isWeight: false,
 		isTarget: false,
-	}) }, []);
+	}) }, [modalOpen.open]);
 	const handleCloneForm = (e: any) => {
 		const { checked, name } = e.target;
 		setCloneObj({
