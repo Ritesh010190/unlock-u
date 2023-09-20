@@ -721,6 +721,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setModalProps({
 			open: true,
 			message: '',
+			module: 'confirmation',
 			details: {
 				headingText: t('deletePerformanceCycle'),
 				subHeading: t('deletePerformanceCycleSubHead'),
