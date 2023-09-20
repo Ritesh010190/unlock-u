@@ -135,7 +135,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 					<Box className='create-default-okr-card-inner'>
 						<Box className='create-default-obj'>
 							<TextField
-								className='add-objective'
+								className='add-objective helperText-bottom'
 								id='create-default-obj-field'
 								multiline
 								autoFocus={true}
@@ -179,7 +179,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 										<Box className='create-default-kr-inner'>
 											<Box className='create-default-kr-head'>
 												<TextField
-													className='add-kr'
+													className='add-kr helperText-bottom'
 													id={`create_default_kr_field_index_${krIndex}`}
 													multiline
 													maxRows={2}
