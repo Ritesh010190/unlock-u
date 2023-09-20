@@ -1663,5 +1663,6 @@
 	"deletedLabel":"Deleted",
 	"krWeightage":"Key Result weightage",
 	"krTarget":"Key Resul target",
-	"krDesignation":"Designation, Employee level, or user"
+	"krDesignation":"Designation, Employee level, or user",
+	"publishText":"Are you sure you wish to publish these objectives. The draft objectives will not be published (if any)."
 }
