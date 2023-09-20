@@ -352,3 +352,28 @@
 		}
 	}
 }
+.align-setting-tab-button {
+	.MuiTab-root {
+		max-width: 100%;
+	}
+}
+.default-okr-tabs-dropdown {
+	margin: 0px !important;
+	max-width: 283px !important;
+	.MuiPaper-root {
+		margin-top: 0px;
+		&::before,
+		&::after {
+			right: 1px !important;
+		}
+	}
+	.cycle-dropdown {
+		width: 100%;
+		.tenure-list {
+			position: static;
+			width: 100%;
+			box-shadow: none;
+			background: none;
+		}
+	}
+}
