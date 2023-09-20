@@ -47,6 +47,12 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 
+	const getWeightName = (details: any) => {
+		const roleName = details?.weight ? details?.weight + 'x' : '1x';
+
+		return roleName || '';
+	};
+
 	const handleSearchClicked = (e: any, roleList: any) => {
 		setSearchValue(e.target.value);
 	};
@@ -118,7 +124,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	const checkKrDIsable = () => {
 		return !defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '' ? true : false;
 	};
-	console.log('CreateDefaultOkrDetails ==> ', defaultOkrFormDetails?.defaultGoalKeys);
+	// console.log('CreateDefaultOkrDetails ==> ', defaultOkrFormDetails);
 
 	return (
 		<>
@@ -129,7 +135,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 					<Box className='create-default-okr-card-inner'>
 						<Box className='create-default-obj'>
 							<TextField
-								className='add-objective'
+								className='add-objective helperText-bottom'
 								id='create-default-obj-field'
 								multiline
 								autoFocus={true}
@@ -173,7 +179,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 										<Box className='create-default-kr-inner'>
 											<Box className='create-default-kr-head'>
 												<TextField
-													className='add-kr'
+													className='add-kr helperText-bottom'
 													id={`create_default_kr_field_index_${krIndex}`}
 													multiline
 													maxRows={2}
@@ -393,7 +399,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		<ListItem className='assign-role-col3'>
 																			<Box className='weight-box'>
 																				<Box className='weight-field'>
-																					<OKRButton className='weight-chip' text={`${krItem?.weight || ''}`} />
+																					<OKRButton className='weight-chip' text={getWeightName(krItem)} />
 																				</Box>
 																				<Box className='switch-button'>
 																					<FormControlLabel
@@ -462,14 +468,18 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																					<Typography>{role?.name || ''}</Typography>
 																				</ListItem>
 																				<ListItem className='assign-role-col2'>
-																					<Typography>{role?.userCount || Enums.ZERO}</Typography>
+																					<Typography>
+																						{defaultOkrFormDetails?.assignType === Enums.THREE
+																							? role?.emailId || ''
+																							: role?.userCount || Enums.ZERO}
+																					</Typography>
 																				</ListItem>
 																				<ListItem className='assign-role-col3'>
 																					<Box className='weight-box'>
 																						<Box className='weight-field'>
 																							<OKRButton
 																								className='weight-chip'
-																								text={`${role?.weight || ''}`}
+																								text={getWeightName(role)}
 																								disabled={krItem?.isWeightSame}
 																							/>
 																						</Box>
@@ -542,20 +552,28 @@ export const CreateDefaultOkrDetails = (props: any) => {
 						)}
 					</Box>
 					<Box className='create-deafult-okr-actions'>
-						<OKRButton
-							className='btn-link'
-							id='save-as-draft'
-							text={t('saveAsDraft')}
-							disabled={showLoader}
-							handleClick={handleDraftDefaultOkrClick}
-						/>
-						<OKRButton
-							className='btn-link'
-							id='save-publish-later'
-							text={t('savePublishLater')}
-							disabled={showLoader}
-							handleClick={handleSaveAndPublishLaterDefaultOkrClick}
-						/>
+						{defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.THREE ? (
+							<></>
+						) : (
+							<OKRButton
+								className='btn-link'
+								id='save-as-draft'
+								text={t('saveAsDraft')}
+								disabled={showLoader}
+								handleClick={handleDraftDefaultOkrClick}
+							/>
+						)}
+						{defaultOkrFormDetails?.status !== Enums.TWO ? (
+							<OKRButton
+								className='btn-link'
+								id='save-publish-later'
+								text={t('savePublishLater')}
+								disabled={showLoader}
+								handleClick={handleSaveAndPublishLaterDefaultOkrClick}
+							/>
+						) : (
+							<></>
+						)}
 						<OKRButton
 							className='btn-primary'
 							id='default-obj-save-btn'
