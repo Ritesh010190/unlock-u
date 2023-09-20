@@ -13,11 +13,13 @@ export const DefaultOkr: React.FC<any> = (props: any) => {
 	// const { t } = useTranslation();
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
+		openId: 0
 	});
-	const handleCloneOkr = () => {
+	const handleCloneOkr = (e: any, defaultGoalObjectiveId: number) => {
 		setOpenCloneDialog({
 			...openCloneDialog,
 			open: !openCloneDialog.open,
+			openId: defaultGoalObjectiveId
 		});
 	};
 	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any) => {};
