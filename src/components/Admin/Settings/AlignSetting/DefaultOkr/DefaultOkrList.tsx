@@ -244,7 +244,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 														id='obj-clone-btn'
 														icon={<CloneIcon />}
 														title={t('clone')}
-														handleClick={handleCloneOkr}
+														handleClick={(e: any) => handleCloneOkr(e, objData.defaultGoalObjectiveId)}
 													/>
 													<OKRButton
 														className='edit-btn'

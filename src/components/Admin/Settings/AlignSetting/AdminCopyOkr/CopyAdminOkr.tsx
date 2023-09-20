@@ -26,9 +26,7 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 
 	const [expandedKr, setExpandedKr] = useState<any[]>([]);
 
-	const {
-		cycleDetailsForDefaultOkr
-	} = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { cycleDetailsForDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
 	useEffect(() => {
 		if (
 			cycleDetailsForDefaultOkr &&
@@ -55,10 +53,9 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 		if (selectedCycleDetails) {
 			getPerformanceReviewList({
 				cycleId: [selectedCycleDetails?.organisationCycleId],
-				search: "",
+				search: '',
 				pageSize: 1,
-				pageIndex: 10
-
+				pageIndex: 10,
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -68,7 +65,9 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 		const response: any = await dispatch(getCopyDefaultOkrList(requestPayload));
 		if (response.status === 200) {
 			setListLoader(false);
-			setObjectiveData(response.data.entity.records.length > 0 ? response.data.entity.records[0].defaultCopyGoalObjectiveResponses : []);
+			setObjectiveData(
+				response.data.entity.records.length > 0 ? response.data.entity.records[0].defaultCopyGoalObjectiveResponses : []
+			);
 		} else {
 			setListLoader(false);
 		}
@@ -101,11 +100,11 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 				name: item.name,
 				krList: {},
 				goalNatureId: item.natureTypeId,
-				teamCycleDetailId: item.teamCycleDetailId
+				teamCycleDetailId: item.teamCycleDetailId,
 			};
 			item.defaultCopyGoalKeyResponses.forEach((child: any) => {
 				okrKrSelectionL[okrKey].krList[child.defaultGoalKeyId] = {
-					name: child.name
+					name: child.name,
 				};
 			});
 		} else {
@@ -126,11 +125,11 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 					name: okrData.name,
 					krList: {},
 					goalNatureId: okrData.natureTypeId,
-					teamCycleDetailId: okrData.teamCycleDetailId
+					teamCycleDetailId: okrData.teamCycleDetailId,
 				};
 			}
 			okrKrSelectionL[okrKey].krList[krKey] = {
-				name: krData.name
+				name: krData.name,
 			};
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
@@ -157,8 +156,7 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 			cycleId: [currentCycleS?.organisationCycleId],
 			search: searchString,
 			pageSize: 1,
-			pageIndex: 10
-
+			pageIndex: 10,
 		});
 	};
 	return (
@@ -180,8 +178,10 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 							<Box className='src-okr-head'>
 								<SearchField
 									{...props}
-									checkSelection={() => { }}
-									clearSelection={(e: any, currentCycleSelection: any) => { performSearch('', currentCycleSelection, true) }}
+									checkSelection={() => {}}
+									clearSelection={(e: any, currentCycleSelection: any) => {
+										performSearch('', currentCycleSelection, true);
+									}}
 									currentCycleSelection={selectedCycleDetails}
 									performSearch={performSearch}
 									searchText={searchText}
@@ -200,24 +200,27 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 									isCurrentCycle={isCurrentCycle}
 									isCycleDisable={false}
 									editModee={false}
-									setEditModee={() => { }}
-									resToUseInCalendar={() => { }}
+									setEditModee={() => {}}
+									resToUseInCalendar={() => {}}
 								/>
 							</Box>
 						</Box>
 						<Box className='drawer-blue-bg-full'>
-							{
-								listLoader ?
-									<Box>Loading...</Box>
-									:
-									objectiveData.length > 0 ? objectiveData?.map((item: any) => (
-										<Box
-											className={`import-okr-list import-myokr-list ${expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expanded-okr' : ''
-												}`}
-										>
-											<Box className='import-obj-row'>
-												<Box className='import-obj-col'>
-													<Box className='obj-title-section'>
+							{listLoader ? (
+								<Box className='loading-center'>
+									<Typography>{t('loading')}</Typography>
+								</Box>
+							) : objectiveData.length > 0 ? (
+								objectiveData?.map((item: any) => (
+									<Box
+										className={`import-okr-list import-myokr-list ${
+											expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expanded-okr' : ''
+										}`}
+									>
+										<Box className='import-obj-row'>
+											<Box className='import-obj-col'>
+												<Box className='obj-title-section'>
+													<Box className='import-obj-title'>
 														<Checkbox
 															checkedIcon={<CheckedIcon />}
 															aria-label='OKR Checkbox'
@@ -229,70 +232,69 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 															checked={krToggle[item.defaultGoalObjectiveId] !== undefined ? true : false}
 															indeterminate={
 																krToggle &&
-																	krToggle[item.defaultGoalObjectiveId] &&
-																	krToggle[item.defaultGoalObjectiveId].krList?.length !== 0 &&
-																	Object.keys(krToggle[item.defaultGoalObjectiveId].krList).length !==
+																krToggle[item.defaultGoalObjectiveId] &&
+																krToggle[item.defaultGoalObjectiveId].krList?.length !== 0 &&
+																Object.keys(krToggle[item.defaultGoalObjectiveId].krList).length !==
 																	item.defaultCopyGoalKeyResponses.length
 																	? true
 																	: false
 															}
 														/>
-														<Box className='import-obj-title'>
-															<Typography variant='h4'>{item.name}</Typography>
-														</Box>
-														<Box className='import-okr-actions'>
-															<OKRButton
-																className={`btn-blue-chip ${expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
-																	}`}
-																icon={<RightArrowIcon />}
-																text={`${item.defaultCopyGoalKeyResponses.length} ${t('keyResultTab')}`}
-																handleClick={(e) => handleExpandKr(e, item)}
-															/>
-														</Box>
+														<Typography variant='h4'>{item.name}</Typography>
 													</Box>
-												</Box>
-												<Box className='import-obj-progress-col'>
-													<Box className='user-count'>
-														<Typography variant='h6'># of Designations: {item.assignCount}</Typography>
-													</Box>
-													<Box className='link-toggle'>
+													<Box className='import-okr-actions'>
+														<OKRButton
+															className={`btn-blue-chip ${
+																expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
+															}`}
+															icon={<RightArrowIcon />}
+															text={`${item.defaultCopyGoalKeyResponses.length} ${t('keyResultTab')}`}
+															handleClick={(e) => handleExpandKr(e, item)}
+														/>
 													</Box>
 												</Box>
 											</Box>
+											<Box className='import-obj-progress-col'>
+												<Box className='user-count'>
+													<Typography variant='h6'># of Designations: {item.assignCount}</Typography>
+												</Box>
+												{/* <Box className='link-toggle'></Box> */}
+											</Box>
+										</Box>
 
-											<Collapse
-												className='department-kr-collapsible-content'
-												in={expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1}
-												timeout='auto'
-												unmountOnExit
-											>
-												{item.defaultCopyGoalKeyResponses.map((kr: any, index: any) => (
-													<Box className='import-kr-list'>
-														<Box className='import-kr-content'>
-															<Box className='import-kr-row'>
-																<Checkbox
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='KR Checkbox'
-																	icon={<BorderCheckboxIcon />}
-																	onChange={(e) => {
-																		handleKrToggle(kr, item, e)
-																	}}
-																	checked={
-																		krToggle[item.defaultGoalObjectiveId] &&
-																			krToggle[item.defaultGoalObjectiveId].krList &&
-																			krToggle[item.defaultGoalObjectiveId].krList[kr.defaultGoalKeyId] !== undefined
-																			? true
-																			: false
-																	}
-																/>
-																<Box className='import-kr-col'>
-																	<Box className='kr-title-section'>
-																		<Typography>{kr?.name}</Typography>
-																	</Box>
+										<Collapse
+											className='department-kr-collapsible-content'
+											in={expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1}
+											timeout='auto'
+											unmountOnExit
+										>
+											{item.defaultCopyGoalKeyResponses.map((kr: any, index: any) => (
+												<Box className='import-kr-list'>
+													<Checkbox
+														checkedIcon={<CheckedIcon />}
+														aria-label='KR Checkbox'
+														icon={<BorderCheckboxIcon />}
+														onChange={(e) => {
+															handleKrToggle(kr, item, e);
+														}}
+														checked={
+															krToggle[item.defaultGoalObjectiveId] &&
+															krToggle[item.defaultGoalObjectiveId].krList &&
+															krToggle[item.defaultGoalObjectiveId].krList[kr.defaultGoalKeyId] !== undefined
+																? true
+																: false
+														}
+													/>
+													<Box className='import-kr-content'>
+														<Box className='import-kr-row'>
+															<Box className='import-kr-col'>
+																<Box className='kr-title-section'>
+																	<Typography>{kr?.name}</Typography>
 																</Box>
-																<Box className='import-kr-progress-col'>
-																	<Box className='link-toggle'>
-																		{/* <Tooltip arrow title={krToggle.indexOf(kr.defaultGoalKeyId) !== -1 ? 'Remove' : 'Add'}>
+															</Box>
+															{/* <Box className='import-kr-progress-col'>
+																<Box className='link-toggle'>
+																	<Tooltip arrow title={krToggle.indexOf(kr.defaultGoalKeyId) !== -1 ? 'Remove' : 'Add'}>
 																			<FormControlLabel
 																				control={
 																					<Switch
@@ -303,18 +305,21 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 																				}
 																				label={''}
 																			/>
-																		</Tooltip> */}
-																	</Box>
+																		</Tooltip>
 																</Box>
-															</Box>
+															</Box> */}
 														</Box>
 													</Box>
-												))}
-											</Collapse>
-										</Box>
-									)) :
-										<Box>No Records</Box>
-							}
+												</Box>
+											))}
+										</Collapse>
+									</Box>
+								))
+							) : (
+								<Box>
+									<NoSearchRecord />
+								</Box>
+							)}
 						</Box>
 					</Box>
 				</form>

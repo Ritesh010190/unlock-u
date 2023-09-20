@@ -486,5 +486,6 @@ export const CREATE_DEFAULT_OKR = `${OkrManagement}/DefaultOkr`;
 export const LIST_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/List`;
 export const COPY_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/CopyDefaultOkr`;
 export const COPY_OKR = `${OkrManagement}/DefaultOkr/copyOkr`;
+export const CLONE_OKR = `${OkrManagement}/DefaultOkr/CloneOKR`;
 
 
