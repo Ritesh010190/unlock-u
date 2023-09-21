@@ -42,6 +42,9 @@
 										padding: 6px 0;
 									}
 								}
+								.user-search-chip {
+									z-index: 99;
+								}
 							}
 						}
 					}
@@ -359,7 +362,6 @@
 }
 .default-okr-tabs-dropdown {
 	margin: 0px !important;
-	max-width: 283px !important;
 	.MuiPaper-root {
 		margin-top: 0px;
 		&::before,
