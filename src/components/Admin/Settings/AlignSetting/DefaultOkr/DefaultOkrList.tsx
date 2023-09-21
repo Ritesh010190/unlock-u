@@ -308,47 +308,45 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 									</List>
 								</Box>
 								<Collapse
-									className='department-kr-collapsible-content'
+									className='default-kr-list-panel'
 									in={expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1}
 									timeout='auto'
 									unmountOnExit
 								>
 									{objData.defaultGoalKeyResponse.map((keyData: any) => (
-										<Box className='default-kr-list-panel'>
-											<Box className='default-kr-list-inner'>
-												<Box className='default-okr-status-info'>
-													{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
-													{keyData.status === 1 && (
-														<Chip
-															className='published-updated-chip'
-															/* label={t('publishedUpdated')} */ label={keyData.statusName}
-														/>
-													)}
-													{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
-													{keyData.status === 4 && (
-														<Chip
-															className='published-updated-chip'
-															/* label={t('publishedUpdated')} */ label={keyData.statusName}
-														/>
-													)}
-												</Box>
-												<Box className='default-kr-name'>
-													<Typography>{keyData.name}</Typography>
-												</Box>
-												<Box className='default-okr-actions'>
-													<Box className='set-timeline-area'>
-														<Box className='timeline-field'>
-															<Box className='calendar-btn'>
-																<OKRButton
-																	disabled
-																	icon={<CalendarIcon />}
-																	text={`${getMonthDate(keyData.endDate)} (${
-																		selectedCycleDetails
-																			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																			: ''
-																	})`}
-																/>
-															</Box>
+										<Box className='default-kr-list-inner'>
+											<Box className='default-okr-status-info'>
+												{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
+												{keyData.status === 1 && (
+													<Chip
+														className='published-updated-chip'
+														/* label={t('publishedUpdated')} */ label={keyData.statusName}
+													/>
+												)}
+												{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
+												{keyData.status === 4 && (
+													<Chip
+														className='published-updated-chip'
+														/* label={t('publishedUpdated')} */ label={keyData.statusName}
+													/>
+												)}
+											</Box>
+											<Box className='default-kr-name'>
+												<Typography>{keyData.name}</Typography>
+											</Box>
+											<Box className='default-okr-actions'>
+												<Box className='set-timeline-area'>
+													<Box className='timeline-field'>
+														<Box className='calendar-btn'>
+															<OKRButton
+																disabled
+																icon={<CalendarIcon />}
+																text={`${getMonthDate(keyData.endDate)} (${
+																	selectedCycleDetails
+																		? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
+																		: ''
+																})`}
+															/>
 														</Box>
 													</Box>
 												</Box>

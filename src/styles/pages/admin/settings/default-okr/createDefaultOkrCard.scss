@@ -24,6 +24,33 @@
 				padding: 13px 20px 13px 32px;
 				background: $color-bg-form;
 				@include border-radius(6px);
+				.create-default-kr-head {
+					position: relative;
+					.kr-expand-collapse-btn {
+						padding: 0;
+						position: absolute;
+						left: -24px;
+						top: 14px;
+						svg {
+							width: 10px;
+							height: 10px;
+							path {
+								stroke: $color-primary2;
+							}
+						}
+						&:hover {
+							background: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+						&.active {
+							svg {
+								@include transform(rotate(90deg));
+							}
+						}
+					}
+				}
 				.create-default-kr-content {
 					margin-top: 20px;
 					padding-top: 20px;
@@ -41,6 +68,9 @@
 									.MuiInputBase-input {
 										padding: 6px 0;
 									}
+								}
+								.user-search-chip {
+									z-index: 99;
 								}
 							}
 						}
@@ -324,12 +354,12 @@
 					.weightage-dropdown {
 						padding: 0px;
 						top: 42px;
-						min-width: 45px;
-						max-width: 45px;
+						min-width: 52px;
+						max-width: 52px;
 						border: 0px;
 						position: absolute;
-						left: auto;
-						right: auto;
+						left: 50%;
+						margin-left: -26px;
 						z-index: 99;
 						background: $color-white;
 						@include border-radius(6px);
@@ -342,7 +372,7 @@
 							height: 0;
 							bottom: 0;
 							top: 0px;
-							left: 30px;
+							left: 34px;
 							box-sizing: border-box;
 							transform-origin: 0 0;
 							@include transform(rotate(133deg));
@@ -361,7 +391,15 @@
 						}
 						.MuiList-root {
 							.MuiListItem-root {
+								padding-top: 7px;
+								padding-bottom: 7px;
+								border-bottom: 1.4px solid $color-hover;
 								cursor: pointer;
+								.MuiTypography-body1 {
+									font-size: $font-size-h5;
+									line-height: $line-height3;
+									text-align: center;
+								}
 								&:hover {
 									background-color: $color-hover;
 								}
@@ -371,6 +409,9 @@
 							}
 						}
 					}
+				}
+				.switch-button {
+					margin-bottom: 15px;
 				}
 			}
 			&.assign-role-col4 {
@@ -400,8 +441,9 @@
 							background: $color-bg-teamstag;
 						}
 					}
-					.switch-button {
-					}
+				}
+				.switch-button {
+					margin-bottom: 15px;
 				}
 			}
 		}
@@ -414,7 +456,6 @@
 }
 .default-okr-tabs-dropdown {
 	margin: 0px !important;
-	max-width: 283px !important;
 	.MuiPaper-root {
 		margin-top: 0px;
 		&::before,
