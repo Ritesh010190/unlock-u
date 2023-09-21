@@ -18,10 +18,11 @@ import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultO
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { Enums } from '../../../../../../config/enums';
 import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
-import { CalendarIcon, CrossIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, CrossIcon, PublishedOnIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { getMonthDate } from '../../../../../../config/utils';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
+import { RightArrow } from '../../../../../../config/svg/ArrowSvg';
 
 export const CreateDefaultOkrDetails = (props: any) => {
 	const {
@@ -163,6 +164,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		return !defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '' ? true : false;
 	};
 	// console.log('CreateDefaultOkrDetails ==> ', defaultOkrFormDetails);
+	console.log(defaultOkrFormDetails);
 
 	return (
 		<>
@@ -216,6 +218,11 @@ export const CreateDefaultOkrDetails = (props: any) => {
 								<Box className='create-default-kr'>
 									<Box className='create-default-kr-inner'>
 										<Box className='create-default-kr-head'>
+											<OKRButton
+												className='kr-expand-collapse-btn active'
+												title={t('expendLabel')}
+												icon={<RightArrow />}
+											/>
 											<TextField
 												className='add-kr helperText-bottom'
 												id={`create_default_kr_field_index_${krIndex}`}
@@ -240,6 +247,29 @@ export const CreateDefaultOkrDetails = (props: any) => {
 											/>
 											{krItem?.name && krItem?.name?.trim() !== '' ? (
 												<Box className='default-okr-field-actions'>
+													{krItem?.publishedOn !== null ? (
+														<Box className='set-timeline-area'>
+															<Box className='timeline-field'>
+																<Box className='calendar-btn'>
+																	<OKRButton
+																		title={t('blankSelection')}
+																		text={
+																			krItem?.publishedOn
+																				? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
+																				: ''
+																		}
+																		icon={<PublishedOnIcon />}
+																		disabled={true}
+																		handleClick={(e) => {
+																			handleKrDrawerOpen(e, krItem, krIndex);
+																		}}
+																	/>
+																</Box>
+															</Box>
+														</Box>
+													) : (
+														<></>
+													)}
 													<Box className='set-timeline-area'>
 														<Box className='timeline-field'>
 															<Box className='calendar-btn'>
