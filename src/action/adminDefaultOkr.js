@@ -10,6 +10,8 @@ import {
 	defaultOkrDeleteAPI,
 	copyDefaultOkrAPI,
 	copyOkrApi,
+	cloneOkrApi,
+	publishFromListingApi
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -146,6 +148,16 @@ export const getCopyDefaultOkrList = (data) => {
 export const addCopyOkr = (data) => {
 	return () => {
 		return copyOkrApi(data);
+	};
+};
+export const cloneObjective = (data) => {
+	return () => {
+		return cloneOkrApi(data);
+	};
+};
+export const publishObjective = (data) => {
+	return () => {
+		return publishFromListingApi(data);
 	};
 };
 

@@ -6,9 +6,13 @@ import { DrawerTransitionSetting } from '../../../../../config/utils';
 import CloneImg from '../../../../../images/clone-img-okr.svg';
 import '../../../../../styles/pages/admin/cloneDialog.scss';
 import { AddStatusIcon, BorderCheckboxIcon, CheckedIcon } from '../../../../../config/svg/formElementIcons';
+import { useDispatch } from 'react-redux';
+import { useState } from 'react';
+import { cloneObjective, refreshAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
+import { useSnackbar } from 'notistack';
 
 interface CloneRoleComponentProps {
-	handleCloseModal: (event: any) => void;
+	handleCloseModal: (event: any, openId: number) => void;
 	handleCloneSubmit: (event: any, cloneObj: any, modalOpen: any) => void;
 	modalOpen: any;
 }
@@ -16,27 +20,51 @@ interface CloneRoleComponentProps {
 const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 	const { modalOpen, handleCloseModal, handleCloneSubmit } = props;
 	const { t } = useTranslation();
-	// const [cloneObj, setCloneObj] = React.useState<any>({
-	// 	isRoleName: true,
-	// 	isRoleDescription: true,
-	// 	isPermission: true,
-	// 	isActive: true,
-	// });
+	const dispatch = useDispatch();
+	const [saveInProgress, setSaveInProgress] = useState<boolean>(false);
+	const [cloneObj, setCloneObj] = React.useState<any>({
+		isAssigned: false,
+		isWeight: false,
+		isTarget: false,
+	});
+	const { enqueueSnackbar } = useSnackbar();
 
-	// const handleCloneForm = (e: any) => {
-	// 	const { checked, name } = e.target;
-	// 	setCloneObj({
-	// 		...cloneObj,
-	// 		[name]: checked,
-	// 	});
-	// };
+	React.useEffect(() => {setCloneObj({
+		isAssigned: false,
+		isWeight: false,
+		isTarget: false,
+	}) }, [modalOpen.open]);
+	const handleCloneForm = (e: any) => {
+		const { checked, name } = e.target;
+		setCloneObj({
+			...cloneObj,
+			[name]: checked,
+		});
+	};
+	const clonedObjective = async () => {
+		setSaveInProgress(true);
+		let requestPayload: any= {...cloneObj, defaultGoalObjectiveId: modalOpen.openId};
+		const response: any = await dispatch(cloneObjective(requestPayload));
+		if (response.status === 200) {
+			setSaveInProgress(false);
+			handleCloseModal({}, 0);
+			dispatch(refreshAdminDefaultOkrList(true));
+			enqueueSnackbar(response?.data?.messageList.Result, {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+
+		} else {
+			setSaveInProgress(false);
+		}
+	};
 
 	return (
 		<Dialog
 			className='clone-role-dialog clone-okr-dialog'
 			open={modalOpen.open}
 			transitionDuration={DrawerTransitionSetting}
-			onClose={handleCloseModal}
+			onClose={(e: any) => { handleCloseModal(e, 0) }}
 		>
 			<DialogContent>
 				<Typography variant='h2'>{t('whatShouldBeCloned')}</Typography>
@@ -45,9 +73,9 @@ const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 						<FormControlLabel
 							control={
 								<Checkbox
-									name='iskrWeightage'
-									//checked={cloneObj.isRoleName}
-									//onChange={handleCloneForm}
+									name='isAssigned'
+									checked={cloneObj.isAssigned}
+									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
 									id={'is-kr-weightage'}
@@ -58,9 +86,9 @@ const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 						<FormControlLabel
 							control={
 								<Checkbox
-									name='iskrWeightage'
-									//checked={cloneObj.isRoleName}
-									//onChange={handleCloneForm}
+									name='isWeight'
+									checked={cloneObj.isWeight}
+									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
 									id={'is-kr-weightage'}
@@ -72,9 +100,9 @@ const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 						<FormControlLabel
 							control={
 								<Checkbox
-									name='iskrTarget'
-									//checked={cloneObj.isRoleDescription}
-									//onChange={handleCloneForm}
+									name='isTarget'
+									checked={cloneObj.isTarget}
+									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
 									id={'is-kr-target'}
@@ -91,10 +119,10 @@ const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 
 			<DialogActions>
 				<Box className='action-btn'>
-					<Button className='btn-link' onClick={handleCloseModal} id='cancel-btn'>
+					<Button className='btn-link' onClick={(e:any) => {handleCloseModal(e, 0)}} id='cancel-btn'>
 						{t('cancelBtn')}
 					</Button>
-					<Button id='clone-btn' className='btn-primary'>
+					<Button id='clone-btn' disabled={saveInProgress} className='btn-primary' onClick={clonedObjective}>
 						{t('clone')}
 					</Button>
 				</Box>
@@ -104,3 +132,5 @@ const CloneDefaultOkrDialog: React.FC<CloneRoleComponentProps> = (props) => {
 };
 
 export default CloneDefaultOkrDialog;
+
+

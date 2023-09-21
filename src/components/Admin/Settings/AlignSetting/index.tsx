@@ -360,6 +360,30 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									return role;
 							  })
 							: [];
+					const newRow = {
+						...defaultGoalKeyObject,
+						startDate: selectedCycleDetails?.startDate,
+						endDate: selectedCycleDetails?.endDate,
+						defaultGoalKeyAssignMappings:
+							updatedDetails?.assignType === Enums.FOUR
+								? updatedDetails?.assignIds
+								: updatedDetails?.assignIds && updatedDetails?.assignIds?.length
+								? updatedDetails?.assignIds?.map((item: any) => {
+										return {
+											...item,
+											defaultGoalKeyAssignMappingId: Enums.ZERO,
+											defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
+											weight: Enums.ONE,
+											startValue: Enums.ZERO,
+											targetValue: Enums.ZERO,
+										};
+								  })
+								: [],
+					};
+					updatedDetails.defaultGoalKeys =
+						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
+							? [...updatedDetails?.defaultGoalKeys, newRow]
+							: [newRow];
 					updatedDetails.defaultGoalKeys =
 						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
 							? updatedDetails?.defaultGoalKeys?.map((kr: any) => {

@@ -7,6 +7,8 @@ import {
 	LIST_DEFAULT_OKR,
 	COPY_DEFAULT_OKR,
 	COPY_OKR,
+	CLONE_OKR,
+	PUBLISH_LIST
 } from '../config/api-url';
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 
@@ -23,3 +25,6 @@ export const copyOkrApi = (data) => postRequest(`${COPY_OKR}`, data);
 
 // export const ratingFormUpdateAPI = (data) => putRequest(`${RATING_FORM}`, data);
 export const defaultOkrDeleteAPI = (data) => deleteRequest(`${CREATE_DEFAULT_OKR}?${data}`, data);
+export const cloneOkrApi = (data) => postRequest(`${CLONE_OKR}`, data);
+export const publishFromListingApi = (data) => postRequest(`${PUBLISH_LIST}`, data);
+

@@ -24,6 +24,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import {
 	defaultOkrDelete,
 	getAdminDefaultOkrList,
+	publishObjective,
 	refreshAdminDefaultOkrList,
 } from '../../../../../action/adminDefaultOkr';
 import { getMonthDate } from '../../../../../config/utils';
@@ -41,6 +42,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const [alertMessage, setAlertMessage] = useState<any>('');
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalOpen, setModalOpen] = useState(false);
+	const [publishDisabled, setPublishDisabled] = useState(false);
 
 	useEffect(() => {
 		defaultOkrAPICall();
@@ -64,6 +67,31 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				designationAssignId: [],
 				jobLevelAssignId: [],
 			});
+		}
+	};
+	const handlePublishOkr = async () => {
+		setPublishDisabled(true);
+		const response: any = await dispatch(
+			publishObjective({
+				teamCycleDetailId: selectedCycleDetails?.organisationCycleId,
+				objectiveId: [],
+				loginUserId: 0,
+			})
+		);
+		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+			dispatch(refreshAdminDefaultOkrList(true));
+			setPublishDisabled(false);
+		} else {
+		}
+	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+
+		if (type === 1) {
+			handlePublishOkr();
+			setModalOpen(false);
+		} else {
+			setModalOpen(false);
 		}
 	};
 	const getPerformanceReviewList = async (requestPayload: any) => {
@@ -128,6 +156,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handlePublishButton = () => {
+		setModalOpen(true);
+	};
 
 	const handleConfirmationCloseModal = async (e: any, type: any) => {
 		try {
@@ -182,7 +213,13 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					<Box className='default-okr-list-head-right'>
-						<OKRButton className='btn-primary' title={t('publishLabel')} text={t('publishLabel')} />
+						<OKRButton
+							className='btn-primary'
+							title={t('publishLabel')}
+							text={t('publishLabel')}
+							handleClick={(e) => handlePublishButton()}
+							disabled={publishDisabled}
+						/>
 					</Box>
 				</Box>
 			)}
@@ -199,14 +236,10 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 									<List disablePadding>
 										<ListItem className='default-okr-col1'>
 											<Box className='default-okr-status-info'>
-												{objData.status === 2 && <Chip className='published-chip' label={t('publishedLevel')} />}
-												{objData.status === 1 && (
-													<Chip
-														className='published-updated-chip'
-														/* label={t('publishedUpdated')} */ label={objData.statusName}
-													/>
-												)}
-												{objData.status === 3 && <Chip className='unpublished-chip' label={t('unpublished')} />}
+												{objData.status === 2 && <Chip className='published-chip' label={objData.statusName} />}
+												{objData.status === 1 && <Chip className='published-updated-chip' label={objData.statusName} />}
+												{objData.status === 3 && <Chip className='unpublished-chip' label={objData.statusName} />}
+												{objData.status === 4 && <Chip className='published-updated-chip' label={objData.statusName} />}
 											</Box>
 											<Box className='default-okr-name'>
 												<Typography>{objData.name}</Typography>
@@ -244,7 +277,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 														id='obj-clone-btn'
 														icon={<CloneIcon />}
 														title={t('clone')}
-														handleClick={handleCloneOkr}
+														handleClick={(e: any) => handleCloneOkr(e, objData.defaultGoalObjectiveId)}
 													/>
 													<OKRButton
 														className='edit-btn'
@@ -275,41 +308,45 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 									</List>
 								</Box>
 								<Collapse
-									className='department-kr-collapsible-content'
+									className='default-kr-list-panel'
 									in={expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1}
 									timeout='auto'
 									unmountOnExit
 								>
 									{objData.defaultGoalKeyResponse.map((keyData: any) => (
-										<Box className='default-kr-list-panel'>
-											<Box className='default-kr-list-inner'>
-												<Box className='default-okr-status-info'>
-													{keyData.status === 2 && <Chip className='published-chip' label={t('publishedLevel')} />}
-													{keyData.status === 1 && (
-														<Chip
-															className='published-updated-chip'
-															/* label={t('publishedUpdated')} */ label={keyData.statusName}
-														/>
-													)}
-													{keyData.status === 3 && <Chip className='unpublished-chip' label={t('unpublished')} />}
-												</Box>
-												<Box className='default-kr-name'>
-													<Typography>{keyData.name}</Typography>
-												</Box>
-												<Box className='default-okr-actions'>
-													<Box className='set-timeline-area'>
-														<Box className='timeline-field'>
-															<Box className='calendar-btn'>
-																<OKRButton
-																	disabled
-																	icon={<CalendarIcon />}
-																	text={`${getMonthDate(keyData.endDate)} (${
-																		selectedCycleDetails
-																			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																			: ''
-																	})`}
-																/>
-															</Box>
+										<Box className='default-kr-list-inner'>
+											<Box className='default-okr-status-info'>
+												{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
+												{keyData.status === 1 && (
+													<Chip
+														className='published-updated-chip'
+														/* label={t('publishedUpdated')} */ label={keyData.statusName}
+													/>
+												)}
+												{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
+												{keyData.status === 4 && (
+													<Chip
+														className='published-updated-chip'
+														/* label={t('publishedUpdated')} */ label={keyData.statusName}
+													/>
+												)}
+											</Box>
+											<Box className='default-kr-name'>
+												<Typography>{keyData.name}</Typography>
+											</Box>
+											<Box className='default-okr-actions'>
+												<Box className='set-timeline-area'>
+													<Box className='timeline-field'>
+														<Box className='calendar-btn'>
+															<OKRButton
+																disabled
+																icon={<CalendarIcon />}
+																text={`${getMonthDate(keyData.endDate)} (${
+																	selectedCycleDetails
+																		? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
+																		: ''
+																})`}
+															/>
 														</Box>
 													</Box>
 												</Box>
@@ -331,6 +368,14 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
 					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
 					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
+				/>
+			)}
+			{modalOpen && (
+				<DialogComponent
+					module='information'
+					message={t('publishText')}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen}
 				/>
 			)}
 		</>
