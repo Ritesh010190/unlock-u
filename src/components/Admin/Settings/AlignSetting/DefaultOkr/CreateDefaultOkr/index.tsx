@@ -38,6 +38,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		// editDetails,
 		showLoader,
 		setShowLoader,
+		setEditDetails,
 	} = props;
 	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
@@ -151,6 +152,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setDefaultOkrOpen(false);
 		setTabSelected(1);
 		setDefaultOkrFormDetails(defaultOkrDetailsObj);
+		setEditDetails(null);
 	};
 
 	const handleDrawerOpen = () => {

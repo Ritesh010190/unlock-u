@@ -247,22 +247,20 @@ export const CreateDefaultOkrDetails = (props: any) => {
 											/>
 											{krItem?.name && krItem?.name?.trim() !== '' ? (
 												<Box className='default-okr-field-actions'>
-													{krItem?.publishedOn !== null ? (
+													{krItem?.publishedOn ? (
 														<Box className='set-timeline-area'>
 															<Box className='timeline-field'>
 																<Box className='calendar-btn'>
 																	<OKRButton
-																		title={t('blankSelection')}
+																		title={'Published on'}
 																		text={
 																			krItem?.publishedOn
 																				? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
 																				: ''
 																		}
 																		icon={<PublishedOnIcon />}
+																		buttonType={'disableButtonTooltip'}
 																		disabled={true}
-																		handleClick={(e) => {
-																			handleKrDrawerOpen(e, krItem, krIndex);
-																		}}
 																	/>
 																</Box>
 															</Box>

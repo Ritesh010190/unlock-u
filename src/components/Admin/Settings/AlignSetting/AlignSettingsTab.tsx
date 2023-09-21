@@ -161,6 +161,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 													handleCycleChange(id, quarterData, year);
 												}}
 												selectedCycle={selectedCycle}
+												callingFrom={'DefaultOkr'}
 											/>
 										</Box>
 									</Box>
