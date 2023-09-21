@@ -787,7 +787,7 @@
 		text-align: right;
 		padding-top: 4px;
 		position: absolute;
-		right: 12px;
+		right: 18px;
 		bottom: 3px;
 		.accordion-icon {
 			width: 20px;
@@ -1271,6 +1271,14 @@
 									height: 3px;
 								}
 							}
+						}
+					}
+					&.parent-row-space:nth-child(2) {
+						.progress-contributor-left {
+							padding-top: 35px;
+						}
+						.progress-contributor-right {
+							padding-top: 35px;
 						}
 					}
 				}
