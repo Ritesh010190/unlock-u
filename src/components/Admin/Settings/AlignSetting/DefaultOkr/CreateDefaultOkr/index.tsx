@@ -835,7 +835,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								!rec?.name ||
 								rec?.name?.trim() === '' ||
 								!rec.metricType ||
-								// !rec.targetValue ||
+								!rec.targetValue ||
+								(rec.targetValue && rec.startValue && rec.targetValue === rec.startValue) ||
 								(rec.metricType === Enums.TWO && !rec?.currencyId)
 					  )
 					: -1;
@@ -865,11 +866,17 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								krMetricCurrencyErrorMsg: 'Currency is required',
 							};
 						}
-						// if (!data.targetValue) {
-						// 	data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target is required' };
-						// } else {
-						// 	data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
-						// }
+						if (!data.targetValue) {
+							data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target value is required' };
+						} else if (data.targetValue === data.startValue) {
+							data = {
+								...data,
+								isTargetValueError: true,
+								krTargetValueErrorMsg: 'Start and Target cannot be the same',
+							};
+						} else {
+							data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
+						}
 
 						return data;
 					});
@@ -910,11 +917,17 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							krMetricCurrencyErrorMsg: 'Currency is required',
 						};
 					}
-					// if (!data.targetValue) {
-					// 	data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target is required' };
-					// } else {
-					// 	data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
-					// }
+					if (!data.targetValue) {
+						data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target value is required' };
+					} else if (data.targetValue === data.startValue) {
+						data = {
+							...data,
+							isTargetValueError: true,
+							krTargetValueErrorMsg: 'Start and Target cannot be the same',
+						};
+					} else {
+						data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
+					}
 
 					return data;
 				});

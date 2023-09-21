@@ -504,6 +504,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																					onChange={(e: any) =>
 																						handleKrStartTargetValueChange(e, krItem, krIndex, 'startValue')
 																					}
+																					// error={krItem?.isTargetValueError}
+																					// helperText={
+																					// 	krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
+																					// 		<>
+																					// 			<ErrorIcon />
+																					// 			{krItem?.krTargetValueErrorMsg}
+																					// 		</>
+																					// 	) : (
+																					// 		''
+																					// 	)
+																					// }
 																				/>
 																				<Box className='matrics-field-seprator' component='span'>
 																					{'/'}
@@ -516,6 +527,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																					fullWidth
 																					onChange={(e: any) =>
 																						handleKrStartTargetValueChange(e, krItem, krIndex, 'targetValue')
+																					}
+																					error={krItem?.isTargetValueError}
+																					helperText={
+																						krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
+																							<>
+																								<ErrorIcon />
+																								{krItem?.krTargetValueErrorMsg}
+																							</>
+																						) : (
+																							''
+																						)
 																					}
 																				/>
 																			</Box>

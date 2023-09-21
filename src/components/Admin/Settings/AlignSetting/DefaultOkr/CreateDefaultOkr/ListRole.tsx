@@ -384,7 +384,9 @@ export const ListRole: React.FC<any> = (props: any) => {
 																{item?.isActive ? (
 																	<></>
 																) : assignType === Enums.THREE ? (
-																	<Chip className='delete-chip' label={t('deletedLabel')} />
+																	<Box className='deleted-chip-wrap'>
+																		<Chip className='delete-chip' label={t('deletedLabel')} />
+																	</Box>
 																) : (
 																	<></>
 																)}

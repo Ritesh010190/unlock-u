@@ -16,6 +16,7 @@ import { AddIconSvg, TeamUserIcon } from '../../../../../config/svg/CommonSvgIco
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Enums } from '../../../../../config/enums';
 import { getUserName } from '../../../../../config/utils';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const AssignChip: React.FC<any> = (props: any) => {
 	const { handleDrawerOpen, defaultOkrFormDetails, hideLabelButton = false, okrRoleError } = props;
@@ -63,7 +64,21 @@ export const AssignChip: React.FC<any> = (props: any) => {
 				{defaultOkrFormDetails?.assignType === Enums.ZERO ? (
 					<Box className='no-assign-role'>
 						<Box className='chip-placeholder'></Box>
-						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
+						<Box className='helperText-bottom'>
+							<OKRButton
+								id='add-member'
+								className={`add-btn2 ${okrRoleError?.error ? 'error-btn' : ''}`}
+								icon={<AddIconSvg />}
+								handleClick={handleDrawerOpen}
+							/>
+							{okrRoleError?.error ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {okrRoleError?.errorText || ''}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
 					</Box>
 				) : defaultOkrFormDetails?.assignType === Enums.FOUR ? (
 					<Box className='list-assign-role all-emp'>
@@ -105,7 +120,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 											}
 											className={`default-chip-avatar ${
 												defaultOkrFormDetails?.assignType === Enums.THREE ? '' : 'default-chip'
-											}`}
+											} ${defaultOkrFormDetails?.assignType === Enums.THREE && !rec?.isActive ? 'deleted-chip' : ''}`}
 											// deleted-chip
 										/>
 										{openPopper && indexVal === hoverIndex ? (
@@ -123,7 +138,14 @@ export const AssignChip: React.FC<any> = (props: any) => {
 														{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length ? (
 															defaultOkrFormDetails?.assignIds.map((rec: any) => {
 																return (
-																	<ListItem component='div' className=''>
+																	<ListItem
+																		component='div'
+																		className={
+																			defaultOkrFormDetails?.assignType === Enums.THREE && !rec?.isActive
+																				? 'deleted-user-row'
+																				: ''
+																		}
+																	>
 																		{/* //deleted-user-row */}
 																		<Box
 																			className={`user-info ${
@@ -147,9 +169,13 @@ export const AssignChip: React.FC<any> = (props: any) => {
 																				<Typography variant='h4'>
 																					<span>{rec?.name || ''}</span>
 																				</Typography>
-																				{/* <Box className='deleted-chip-wrap'>
-																					<Chip className='delete-chip' label={t('deletedLabel')} />
-																				</Box> */}
+																				{defaultOkrFormDetails?.assignType === Enums.THREE && !rec?.isActive ? (
+																					<Box className='deleted-chip-wrap'>
+																						<Chip className='delete-chip' label={t('deletedLabel')} />
+																					</Box>
+																				) : (
+																					<></>
+																				)}
 																			</Box>
 																		</Box>
 																	</ListItem>
@@ -189,7 +215,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 				)}
-				{okrRoleError?.error ? <Typography>{okrRoleError?.errorText || ''}</Typography> : <></>}
 			</Box>
 		</Box>
 	);
