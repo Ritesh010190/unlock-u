@@ -57,6 +57,11 @@
 			flex: 1;
 			min-width: 105px;
 		}
+		&.all-emp {
+			.default-chip {
+				min-width: auto;
+			}
+		}
 	}
 }
 .default-okr-popper {
