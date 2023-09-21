@@ -15,7 +15,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { AlertInfoIcon, CollapseAllIcon, ExpandAllIcon } from '../../../../../config/svg/CommonSvg';
-import { DeleteIcon, EditIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, PublishedOnIcon } from '../../../../../config/svg/CommonSvgIcon';
 import '../../../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
 import { AssignChip } from './AssignChip';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
@@ -337,6 +337,30 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 											<Box className='default-okr-actions'>
 												<Box className='set-timeline-area'>
 													<Box className='timeline-field'>
+														{/* {keyData?.publishedOn ? (
+															<Box className='set-timeline-area'>
+																<Box className='timeline-field'>
+																	<Box className='calendar-btn'>
+																		<OKRButton
+																			title={t('Published on')}
+																			text={
+																				keyData?.publishedOn
+																					? `${getMonthDate(keyData?.publishedOn)} (${
+																							selectedCycleDetails
+																								? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
+																								: ''
+																					  })}`
+																					: ''
+																			}
+																			icon={<PublishedOnIcon />}
+																			disabled={true}
+																		/>
+																	</Box>
+																</Box>
+															</Box>
+														) : (
+															<></>
+														)} */}
 														<Box className='calendar-btn'>
 															<OKRButton
 																disabled
