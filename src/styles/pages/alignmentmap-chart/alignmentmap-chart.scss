@@ -580,7 +580,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 				@include align-items(center);
 			}
 			.kr-col1 {
-				width: calc(100% - 160px);
+				max-width: calc(100% - 160px);
+				min-width: calc(100% - 160px);
 				position: relative;
 				.align-icon {
 					position: absolute;
@@ -616,11 +617,13 @@ foreignObject[class*='alignment-card-wrap_'] {
 				}
 			}
 			.kr-col2 {
-				width: 90px;
+				max-width: 90px;
+				min-width: 90px;
 				margin: 0 5px;
 			}
 			.kr-col3 {
-				width: 70px;
+				max-width: 70px;
+				min-width: 70px;
 				@include justify-content(flex-end);
 				.alignment-card-confidence {
 					margin-right: 5px;
@@ -677,7 +680,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 			}
 			&.no-team-con {
 				.kr-col1 {
-					width: calc(100% - 70px);
+					max-width: calc(100% - 70px);
+					min-width: calc(100% - 70px);
 				}
 				.kr-col2 {
 					width: auto;
