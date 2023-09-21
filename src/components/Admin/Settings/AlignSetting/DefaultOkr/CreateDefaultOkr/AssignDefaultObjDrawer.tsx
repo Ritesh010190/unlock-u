@@ -19,6 +19,8 @@ import { DesignationRole } from './DesignationRole';
 import { JobLevelRole } from './JobLevelRole';
 import { UsersRole } from './UsersRole';
 import { Enums } from '../../../../../../config/enums';
+import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
+import AlertDialog from '../../../../../Common/Dialog';
 
 export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -43,6 +45,14 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		handleSelectedRoleDeletion,
 	} = props;
 	const { t } = useTranslation();
+
+	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		type: '',
+	});
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
 		if (defaultOkrFormDetails && defaultOkrFormDetails?.assignType) {
@@ -117,14 +127,111 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	};
-	const handleRoleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
-		event.preventDefault();
+
+	const handleConfirmationCloseModal = async (e: any, type: any) => {
+		try {
+			// e.preventDefault();
+			if (type === 1) {
+				const { details } = modalProps || {};
+				if (details && details?.deleteType === 'OkrRoleTabChange') {
+					const { newValue } = details || {};
+					setTabValue(newValue);
+				}
+				setModalProps({ open: false, message: '', details: '' });
+			} else {
+				setModalProps({ open: false, message: '', details: '' });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalPerformanceProps?.type === 'OkrRoleTabChange') {
+				const { newValue } = modalPerformanceProps?.details || {};
+				setTabValue(newValue);
+			}
+
+			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
+		} else {
+			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
+		}
+	};
+	const showConfirmationAlert = (newValue: Number) => {
+		if (defaultOkrFormDetails?.status === Enums.TWO) {
+			setModalProps({
+				open: true,
+				message: '',
+				details: {
+					deleteType: 'OkrRoleTabChange',
+					headingText: t('changingTabOnRoleDrawerEdit'),
+					subHeading: t('Do you still want to change it?'),
+					confirmMsg: 'To confirm, please enter ',
+					matchString: Enums.CHANGE_TEXT,
+					newValue,
+				},
+			});
+		} else {
+			setModalPerformanceProps({
+				open: true,
+				message: t('changingTabOnRoleDrawer'),
+				details: { newValue },
+				type: 'OkrRoleTabChange',
+			});
+		}
+	};
+	const setTabValue = (newValue: Number) => {
+		console.log(newValue);
 		setSelectedRoleTab(newValue);
 		setSelectedDesignationOptions([]);
 		setSelectedPerformanceRoleOptions([]);
+		setSelectedUsersOptions([]);
+	};
+	const handleRoleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		event.preventDefault();
+		if (newValue === Enums.ZERO) {
+			if (
+				allEmployeeChecked ||
+				(selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) ||
+				(selectedUsersOptions && selectedUsersOptions?.length)
+			) {
+				showConfirmationAlert(newValue);
+			} else {
+				setTabValue(newValue);
+			}
+		} else if (newValue === Enums.ONE) {
+			if (
+				allEmployeeChecked ||
+				(selectedDesignationOptions && selectedDesignationOptions?.length) ||
+				(selectedUsersOptions && selectedUsersOptions?.length)
+			) {
+				showConfirmationAlert(newValue);
+			} else {
+				setTabValue(newValue);
+			}
+		} else if (newValue === Enums.TWO) {
+			if (
+				allEmployeeChecked ||
+				(selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) ||
+				(selectedDesignationOptions && selectedDesignationOptions?.length)
+			) {
+				showConfirmationAlert(newValue);
+			} else {
+				setTabValue(newValue);
+			}
+		}
 	};
 	const getSelectedRecordCount = () => {
-		return 10;
+		let selectedCount = 0;
+		if (selectedRoleTab === Enums.ZERO) {
+			selectedCount = selectedDesignationOptions ? selectedDesignationOptions?.length : 0;
+		} else if (selectedRoleTab === Enums.ZERO) {
+			selectedCount = selectedPerformanceRoleOptions ? selectedPerformanceRoleOptions?.length : 0;
+		} else if (selectedRoleTab === Enums.ZERO) {
+			selectedCount = selectedUsersOptions ? selectedUsersOptions?.length : 0;
+		}
+		return selectedCount ? `(${selectedCount})` : '';
 	};
 	// console.log('AssignDefaultObjDrawer ===> ', defaultOkrDesignationDetails, defaultOkPerformanceRoleDetails);
 
@@ -137,7 +244,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 					onChange={handleTabChange}
 					aria-label='Admin Tabs'
 				>
-					<Tab label={`Assign(${getSelectedRecordCount()})`} value={0} {...a11yProps(0)} />
+					<Tab label={`Assign${getSelectedRecordCount()}`} value={0} {...a11yProps(0)} />
 				</Tabs>
 			</Box>
 
@@ -191,6 +298,27 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 					</Box>
 				</form>
 			</Box>
+			{modalPerformanceProps && modalPerformanceProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalPerformanceProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalPerformanceProps.open}
+				/>
+			)}
+			{modalProps && modalProps.open && (
+				<DialogComponent
+					module={modalProps.module || 'defaultKR'}
+					modalOpen={modalProps.open}
+					handleCloseModal={(e: any) => handleConfirmationCloseModal(e, 2)}
+					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
+					confirmMsg={modalProps?.details?.confirmMsg || ''}
+					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
+					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
+				/>
+			)}
 		</>
 	);
 };
