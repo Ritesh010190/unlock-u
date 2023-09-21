@@ -78,6 +78,12 @@ export const Align: React.FC<any> = (props: any) => {
 	// 	}
 	// }, [cycleMasterData, parentOrganisation]);
 
+	const getRemainingCharacter = (currentValue = '', maxLimit = 0) => {
+		const remaining = Math.max(maxLimit - currentValue.length, 0);
+
+		return remaining;
+	};
+
 	return (
 		<>
 			<Box className='align-setting-card full-rectangular-card'>
@@ -433,7 +439,10 @@ export const Align: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='committed-okr-des-box'>
-								<Typography variant='h6'>Remaining character: 3</Typography>
+								<Typography variant='h6'>{`Remaining character: ${getRemainingCharacter(
+									organisationDetails?.defaultOkrTagName || '',
+									15
+								)}`}</Typography>
 							</Box>
 						</Box>
 					</Box>
