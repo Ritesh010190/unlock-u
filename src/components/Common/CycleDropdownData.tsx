@@ -13,7 +13,7 @@ import {
 import { OKRButton } from './OKRButton';
 import { useTranslation } from 'react-i18next';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
-import { CycleIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, CycleIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { Enums } from '../../config/enums';
 
@@ -49,7 +49,11 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 									<Typography>
 										Year {keys.year}
 										{keys.isOkrAvailable && <CycleIcon />}
-										{callingFrom === 'DefaultOkr' ? <>{keys?.isDefaultOkrAvailable ? <></> : <>Icon</>}</> : <></>}
+										{callingFrom === 'DefaultOkr' ? (
+											<>{keys?.isDefaultOkrAvailable ? <></> : <AlertInfoIcon />}</>
+										) : (
+											<></>
+										)}
 									</Typography>
 								</ExpansionPanelSummary>
 								<ExpansionPanelDetails>
@@ -80,7 +84,7 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 																		<>
 																			{quarter.isOkrAvailable ? <CycleIcon /> : <></>}{' '}
 																			{callingFrom === 'DefaultOkr' ? (
-																				<>{quarter?.isDefaultOkrAvailable ? <></> : <>Icon</>}</>
+																				<>{quarter?.isDefaultOkrAvailable ? <></> : <AlertInfoIcon />}</>
 																			) : (
 																				<></>
 																			)}

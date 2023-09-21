@@ -12,6 +12,9 @@ import {
 	Chip,
 	ListItemText,
 	ClickAwayListener,
+	Popper,
+	Grow,
+	Paper,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -50,13 +53,15 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
-	const [open, setOpen] = useState<Boolean>(false);
+	const [open, setOpen] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [selectedWeightDetails, setSelectedWeightDetails] = useState<any>({
 		details: null,
 		type: '',
 	});
 
 	const handleWeightClick = (e: any, krItem: any, krIndex: number) => {
+		setAnchorEl(e.currentTarget);
 		setOpen(true);
 		setSelectedWeightDetails({
 			details: {
@@ -68,6 +73,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	};
 	const handleWeightClose = () => {
 		setOpen(false);
+		setAnchorEl(null);
 	};
 	const handleRoleWeightClick = (e: any, krItem: any, krIndex: number, role: any, roleIndex: number) => {
 		setOpen(true);
@@ -181,7 +187,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 							autoFocus={true}
 							maxRows={2}
 							placeholder={t('AddAnobjective')}
-							InputProps={{ 'aria-label': 'Add Default Objective', disableUnderline: true }}
+							InputProps={{ 'aria-label': t('addDefaultObj'), disableUnderline: true }}
 							name={'name'}
 							value={defaultOkrFormDetails?.name || ''}
 							onChange={handleObjectiveNameChange}
@@ -229,7 +235,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												multiline
 												maxRows={2}
 												placeholder={t('addKeyRes')}
-												InputProps={{ 'aria-label': 'Add Default Key Result', disableUnderline: true }}
+												InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
 												disabled={checkKrDIsable()}
 												value={krItem?.name || ''}
 												onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
@@ -252,7 +258,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 															<Box className='timeline-field'>
 																<Box className='calendar-btn'>
 																	<OKRButton
-																		title={'Published on'}
+																		title={t('publishedOn')}
 																		text={
 																			krItem?.publishedOn
 																				? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
@@ -412,7 +418,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																				<span className='txt-wrap'>
 																					{defaultOkrFormDetails?.assignType === Enums.THREE
 																						? t('emailLabel')
-																						: t('# of Users')}{' '}
+																						: t('numberUser')}{' '}
 																					<SortingIcon />
 																				</span>
 																			</span>
@@ -429,7 +435,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		>
 																			<span className='sortable-label'>
 																				<span className='txt-wrap'>
-																					{t('Weight')} <SortingIcon />
+																					{t('weightLabel')} <SortingIcon />
 																				</span>
 																			</span>
 																		</Typography>
@@ -447,7 +453,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		>
 																			<span className='sortable-label'>
 																				<span className='txt-wrap'>
-																					{t('Start/Target')} <SortingIcon />
+																					{t('startTargetLabel')} <SortingIcon />
 																				</span>
 																			</span>
 																		</Typography>
@@ -481,7 +487,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																							onChange={(e) => handleIsWeightSameToggleClick(e, krItem, krIndex)}
 																						/>
 																					}
-																					label={t('Same for all')}
+																					label={t('sameForAllLabel')}
 																				/>
 																			</Box>
 																		</Box>
@@ -523,7 +529,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																							onChange={(e) => handleIsTargetSameToggleClick(e, krItem, krIndex)}
 																						/>
 																					}
-																					label={t('Same for all')}
+																					label={t('sameForAllLabel')}
 																				/>
 																			</Box>
 																		</Box>
@@ -659,32 +665,52 @@ export const CreateDefaultOkrDetails = (props: any) => {
 			{/* )} */}
 
 			{open && (
-				<ClickAwayListener onClickAway={handleWeightClose}>
-					<Box className='weightage-dropdown'>
-						<List component='div' disablePadding>
-							<ListItem
-								className='active'
-								component='div'
-								id={`assign-weightage-1`}
-								onClick={(e) => handleWeightSelection(e, 1)}
-							>
-								<ListItemText>1x</ListItemText>
-							</ListItem>
-							<ListItem component='div' id={`assign-weightage-2`} onClick={(e) => handleWeightSelection(e, 2)}>
-								<ListItemText>2x</ListItemText>
-							</ListItem>
-							<ListItem component='div' id={`assign-weightage-3`} onClick={(e) => handleWeightSelection(e, 3)}>
-								<ListItemText>3x</ListItemText>
-							</ListItem>
-							<ListItem component='div' id={`assign-weightage-4`} onClick={(e) => handleWeightSelection(e, 4)}>
-								<ListItemText>4x</ListItemText>
-							</ListItem>
-							<ListItem component='div' id={`assign-weightage-5`} onClick={(e) => handleWeightSelection(e, 5)}>
-								<ListItemText>5x</ListItemText>
-							</ListItem>
-						</List>
-					</Box>
-				</ClickAwayListener>
+				<Popper
+					className='popper-menu weightage-dropdown'
+					open={open}
+					anchorEl={anchorEl}
+					placement='bottom'
+					transition
+					modifiers={{
+						preventOverflow: {
+							enabled: false,
+							boundariesElement: window,
+						},
+
+						flip: {
+							enabled: false, // true by default
+						},
+					}}
+				>
+					{({ TransitionProps }) => (
+						<Paper>
+							<ClickAwayListener onClickAway={handleWeightClose}>
+								<List component='div' disablePadding>
+									<ListItem
+										className='active'
+										component='div'
+										id={`assign-weightage-1`}
+										onClick={(e) => handleWeightSelection(e, 1)}
+									>
+										<ListItemText>1x</ListItemText>
+									</ListItem>
+									<ListItem component='div' id={`assign-weightage-2`} onClick={(e) => handleWeightSelection(e, 2)}>
+										<ListItemText>2x</ListItemText>
+									</ListItem>
+									<ListItem component='div' id={`assign-weightage-3`} onClick={(e) => handleWeightSelection(e, 3)}>
+										<ListItemText>3x</ListItemText>
+									</ListItem>
+									<ListItem component='div' id={`assign-weightage-4`} onClick={(e) => handleWeightSelection(e, 4)}>
+										<ListItemText>4x</ListItemText>
+									</ListItem>
+									<ListItem component='div' id={`assign-weightage-5`} onClick={(e) => handleWeightSelection(e, 5)}>
+										<ListItemText>5x</ListItemText>
+									</ListItem>
+								</List>
+							</ClickAwayListener>
+						</Paper>
+					)}
+				</Popper>
 			)}
 		</>
 	);
