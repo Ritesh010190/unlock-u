@@ -469,6 +469,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					setShowLoader={setShowLoader}
 					editDetails={editDetails}
 					setEditDetails={setEditDetails}
+					setSelectedCycle={setSelectedCycle}
+					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
 				/>
 			) : (
 				<>

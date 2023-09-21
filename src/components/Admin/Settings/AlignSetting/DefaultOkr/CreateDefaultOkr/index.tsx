@@ -20,6 +20,7 @@ import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { createDefaultOkrCall, editDefaultOkrCall } from '../../../../../../action/adminDefaultOkr';
+import { getLocalStorageItem } from '../../../../../../services/StorageService';
 
 export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const {
@@ -39,12 +40,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		showLoader,
 		setShowLoader,
 		setEditDetails,
+		setSelectedCycle,
+		setSelectedOkrListCycleDetails,
 	} = props;
 	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	// const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	// const currentCycleYear = getLocalStorageItem('year') || null;
@@ -777,7 +781,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						}
 					}
 				} else if (details && details?.deleteType === 'OKRCycleChange') {
-					const { range, start, end, selCycleData, prevSelection } = details;
+					const { range, start, end, selCycleData } = details;
 					if (range) {
 						setSelectedDateRange(range);
 						// setSelectedKrDateRange(range);
@@ -792,6 +796,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							...defaultOkrFormDetails,
 							...updatedCycleDetails,
 							defaultGoalKeys: [...updatedDefaultGoalKeys],
+						});
+
+						setSelectedCycle({
+							organisationCycleId: selCycleData?.organisationCycleId || 0,
+							currentCycleYear: selCycleData?.year || '',
+							cycleDuration: cycleDuration || '',
+						});
+						setSelectedOkrListCycleDetails({
+							...selCycleData,
 						});
 					}
 				}
@@ -1181,6 +1194,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 											...defaultOkrFormDetails,
 											...updatedCycleDetails,
 											defaultGoalKeys: [...updatedDefaultGoalKeys],
+										});
+
+										setSelectedCycle({
+											organisationCycleId: selCycleData?.organisationCycleId || 0,
+											currentCycleYear: selCycleData?.year || '',
+											cycleDuration: cycleDuration || '',
+										});
+										setSelectedOkrListCycleDetails({
+											...selCycleData,
 										});
 									}
 								}
