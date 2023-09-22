@@ -45,11 +45,19 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
+	const inputRef: any = useRef(null);
 
-	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
+	// const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
 
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [dueDateErrorMessage, setDueDateErrorMessage] = useState<any>({ isError: false, errMsg: '' });
+	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
+
+	useEffect(() => {
+		if (globalTaskAutoFocus) {
+			inputRef.current.focus();
+		}
+	}, [globalTaskAutoFocus]);
 
 	useEffect(() => {
 		const updatedTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
@@ -61,7 +69,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			} else {
 				setTimeout(() => {
 					resetHighlightTask(updatedTaskList);
-				}, 10000);
+				}, 2000);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -339,14 +347,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
 	};
 	// console.log('CreateTask ===> formDetails ===>', formDetails);
-	const inputRef: any = useRef(null);
-	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
 
-	useEffect(() => {
-		if (globalTaskAutoFocus) {
-			inputRef.current.focus();
-		}
-	}, [globalTaskAutoFocus]);
 	return (
 		<Box className='create-task-block'>
 			<Box className={`textfield-wrap ${formDetails?.taskName ? 'textfield-edit-mode' : ''}`}>
