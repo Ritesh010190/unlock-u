@@ -564,6 +564,15 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		<List component='ul' disablePadding>
 																			<ListItem className='assign-role-col1'>
 																				<Typography>{role?.name || ''}</Typography>
+																				{/* {role?.isActive ? (
+																					<></>
+																				) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																					<Box className='deleted-chip-wrap'>
+																						<Chip className='delete-chip' label={t('deletedLabel')} />
+																					</Box>
+																				) : (
+																					<></>
+																				)} */}
 																			</ListItem>
 																			<ListItem className='assign-role-col2'>
 																				<Typography>

@@ -407,6 +407,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 																...extraParam,
 																emailId: recordData?.emailId || recordData?.value || '',
 																imagePath: recordData?.imagePath || null,
+																isActive: recordData?.isActive || false,
 															};
 														}
 													}

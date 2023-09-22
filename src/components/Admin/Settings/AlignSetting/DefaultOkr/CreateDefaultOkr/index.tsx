@@ -485,6 +485,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const { defaultGoalKeys } = defaultOkrFormDetails;
 				let updatedDefaultGoalKeys = [...defaultGoalKeys];
 				updatedDefaultGoalKeys[krIndex][keyName] = parseInt(newValue);
+				updatedDefaultGoalKeys[krIndex].isTargetValueError = false;
+				updatedDefaultGoalKeys[krIndex].krTargetValueErrorMsg = '';
 				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
 					updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
 					updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
