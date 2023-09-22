@@ -129,6 +129,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (!checkinMasterData.length) {
 			getCheckinMasterData();
 		}
+		isCheckinSubmitted();
 	}, []);
 
 	useEffect(() => {
