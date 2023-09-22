@@ -99,7 +99,9 @@ const CustomNodeContent = (props: any) => {
 								: ''
 						} ${
 							!krData.teamId &&
-							(!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0)
+							(!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0) &&
+							!krData.parentTeamDetails &&
+							!krData.parentTeamDetails.teamId
 								? 'no-team-con'
 								: krData.teamId &&
 								  (!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0)
@@ -110,7 +112,6 @@ const CustomNodeContent = (props: any) => {
 								? 'only-contributor'
 								: ''
 						}`}
-						style={{ display: 'flex' }}
 						onClick={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
@@ -277,7 +278,6 @@ const CustomNodeContent = (props: any) => {
 			<></>
 		);
 	};
-
 	return (
 		<foreignObject
 			id={`org-foreignObject-card_${props.data.id}`}
