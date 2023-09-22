@@ -586,8 +586,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 				@include align-items(center);
 			}
 			.kr-col1 {
-				max-width: calc(100% - 160px);
-				min-width: calc(100% - 160px);
+				max-width: calc(100% - 150px);
+				min-width: calc(100% - 150px);
 				position: relative;
 				.align-icon {
 					position: absolute;
@@ -628,9 +628,9 @@ foreignObject[class*='alignment-card-wrap_'] {
 				margin: 0 5px;
 			}
 			.kr-col3 {
-				max-width: 70px;
-				min-width: 70px;
-				@include justify-content(flex-end);
+				max-width: 60px;
+				min-width: 60px;
+				//@include justify-content(flex-end);
 				.alignment-card-confidence {
 					margin-right: 5px;
 					@include flex;
@@ -666,7 +666,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 				margin-left: 5px;
 			}
 			.progress-value {
-				min-width: 45px;
+				min-width: 50px;
 				height: 24px;
 				background: $color-bg-krscore;
 				border: 1px solid $color-border-krscore;
@@ -686,8 +686,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 			}
 			&.no-team-con {
 				.kr-col1 {
-					max-width: calc(100% - 70px);
-					min-width: calc(100% - 70px);
+					max-width: calc(100% - 60px);
+					min-width: calc(100% - 60px);
 				}
 				.kr-col2 {
 					width: auto;
