@@ -1672,5 +1672,7 @@
 	"addDefaultObj":"Add Default Objective",
 	"addDefaultKr":"Add Default Key Result",
 	"startTargetLabel":"Start/Target",
-	"sameForAllLabel":"Same for all"
+	"sameForAllLabel":"Same for all",
+	"noTaskFoundHeadMssg":"No Tasks found that match your searched/selected criteria",
+	"noTaskFoundSubHeadMssg":"Please consider refining your choices to find the information you are looking for!"
 }
