@@ -760,3 +760,12 @@ foreignObject[class*='alignment-card-wrap_'] {
 	}
 }
 // .main-drawer-panel.drawer-no-footer .drawer-area .drawer-head
+
+.alignment-contri-List {
+	.contributor-details-list {
+		li {
+			cursor: initial !important;
+			pointer-events: none !important;
+		}
+	}
+}
