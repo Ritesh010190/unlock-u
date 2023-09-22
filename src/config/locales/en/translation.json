@@ -1607,8 +1607,8 @@
 	"performanceRoleName":"Performance assessment role is required",
 	"addPerspective":"Add Dimension",
 	"priorityLabel":"Priority",
-	"noTaskFoundTitle":"No tasks found",
-	"noTaskFoundSubTitle":"Create or delegate tasks to peers and direct reports for improved productivity",
+	"noTaskFoundTitle":"No Tasks found that match your searched/selected criteria",
+	"noTaskFoundSubTitle":"Please consider refining your choices to find the information you are looking for!",
 	"contributorLabel":"Contributor",
 	"directReportLabel": "Direct Report",
 	"checkinsNotesText":"Note: Reflection will be shared with your reporting manager",
@@ -1642,7 +1642,5 @@
 	"checkinNoDirectReports":"You have No Direct Reports",
 	"checkinNoDirectReportsDes":"Based on Organization and individual user settings, you can still search and view other's check-in",
 	"soUnlinkedMessage": "OKR added to unlink, hit submit to update changes",
-	"backContributor":"Add/edit contributor",
-	"noTaskFoundHeadMssg":"No Tasks found that match your searched/selected criteria",
-	"noTaskFoundSubHeadMssg":"Please consider refining your choices to find the information you are looking for!"
+	"backContributor":"Add/edit contributor"
 }
