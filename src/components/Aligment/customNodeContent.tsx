@@ -255,7 +255,7 @@ const CustomNodeContent = (props: any) => {
 									currentUser={currentUser}
 									contributorDetailsType={true}
 									isOnHoverVisible={true}
-									viewType='okrList'
+									viewType='AlignmentOkrList'
 									contributorClassName={'contributor-details-popover'}
 									//virtualAlignmentList={virtualAlignmentList}
 									//virtualAlignmentListPopUp={virtualAlignmentListPopUp}
