@@ -340,7 +340,9 @@ foreignObject[class*='alignment-card-wrap_'] {
 	@include border-radius(6px);
 	overflow: initial;
 	&:hover {
-		@include box-shadow(0px 0px 10px rgba($color-primary2, 0.12));
+		.alignment-okr-card {
+			@include box-shadow(0px 0px 10px rgba($color-primary2, 0.12));
+		}
 	}
 }
 .alignment-okr-card {
@@ -516,24 +518,28 @@ foreignObject[class*='alignment-card-wrap_'] {
 				display: none;
 			}
 			.progress-timestamp-info {
-				width: 35px;
+				width: 45px;
 				@include flex;
 				@include justify-content(flex-start);
-				margin: 3px 5px 3px 0;
+				margin: 3px 5px 0px 0;
 				order: 1;
 				h5 {
 					color: $color-threshold;
+					font-weight: $font-weight-black;
 					sup {
-						font-size: $font-size-h6;
-						line-height: 12px;
-						vertical-align: super;
+						font-size: 10px;
+						line-height: 10px;
+						vertical-align: middle;
+						display: inline-block;
+						margin-top: -6px;
+						margin-left: 1px;
 					}
 				}
 			}
 
 			.MuiSlider-root {
 				padding: 0;
-				width: calc(100% - 35px);
+				width: calc(100% - 45px);
 				min-width: 152px;
 				height: 7px;
 				display: block;
