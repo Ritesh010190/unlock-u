@@ -780,7 +780,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-				if (!errorOpen) {
+		if (!errorOpen) {
 			if (e) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -1848,7 +1848,38 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 												</Box>
+												<Box className='confidence-btn-wrap'>
+													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) &&
+														!props.isTeamView && (
+															<KrConfidencePopper
+																kr={kr}
+																okr={okr}
+																krIndex={krIndex}
+																type={okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ? 3 : 2}
+																canUpdateConfidence={
+																	!currentUser &&
+																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
+																	!listOkrResult.isScoreLocked
+																}
+																currentUser={currentUser}
+																handleOpenWeeklyTrend={(event: any) =>
+																	handleOpenWeeklyTrend(event, kr, 2, kr.confidenceId, okr)
+																}
+																confidenceValue={kr.confidenceId}
+																isTeamView={props.isTeamView}
+																hidePopover={
+																	(currentUser && props.isFutureCycle) ||
+																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+																}
+																//showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
+																updateConfidence={updateConfidence}
+																showWeekelyTrend={false}
+																{...props}
+															/>
+														)}
+												</Box>
 											</ListItem>
+
 											<ListItem className='okr-col2'>
 												<OKRListProgressBar
 													{...props}
