@@ -323,6 +323,9 @@
 				stroke: $color-primary1;
 			}
 		}
+		&:hover {
+			text-decoration: none;
+		}
 	}
 	.courses-img {
 		width: calc(35% - 15px);
@@ -801,7 +804,7 @@
 	width: 100%;
 	z-index: 9;
 	&.white-box {
-		padding: 15px 8px 0!important;
+		padding: 15px 8px 0 !important;
 	}
 	.dashboard-widget-head {
 		padding-left: 7px;
