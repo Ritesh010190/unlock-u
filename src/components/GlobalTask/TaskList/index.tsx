@@ -443,7 +443,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 			)}
 			{allTaskList && allTaskList.length === Enums.ZERO && taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
 				<>
-					{(!globalTaskRequest?.startDate && !globalTaskRequest?.endDate) || callingFrom === 'CheckInTask' ? (
+					{/* {(!globalTaskRequest?.startDate && !globalTaskRequest?.endDate) || callingFrom === 'CheckInTask' ? (
 						<Box className='welcome-content'>
 							<Box textAlign='center'>
 								<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
@@ -457,20 +457,21 @@ export const TaskList: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 						</Box>
-					) : (
-						<Box className='welcome-content'>
-							<Box textAlign='center'>
-								<Typography variant='h2'>{'No records found in the selected date range'}</Typography>
-								<AnimatedIcon
-									className='no-task-image'
-									width='323px'
-									type='image/svg+xml'
-									alt={t('noTaskHead')}
-									imagePath={NotesImg}
-								/>
-							</Box>
+					) : ( */}
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noTaskFoundHeadMssg')}</Typography>
+							<Typography>{t('noTaskFoundSubHeadMssg')}</Typography>
+							<AnimatedIcon
+								className='no-task-image'
+								width='323px'
+								type='image/svg+xml'
+								alt={t('noTaskHead')}
+								imagePath={NotesImg}
+							/>
 						</Box>
-					)}
+					</Box>
+					{/* )} */}
 				</>
 			) : (
 				<>
