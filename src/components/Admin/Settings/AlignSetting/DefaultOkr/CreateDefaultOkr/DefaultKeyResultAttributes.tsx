@@ -335,9 +335,9 @@ export const DefaultKeyResultAttributes = (props: any) => {
 									startDateValue={keyData?.startDate ? new Date(keyData?.startDate) : new Date()}
 									endDateValue={keyData?.endDate ? new Date(keyData?.endDate) : new Date()}
 									minimumDate={
-										selectedKrCycleDetails?.startDate ? new Date(selectedKrCycleDetails?.startDate) : new Date()
+										defaultOkrFormDetails?.startDate ? new Date(defaultOkrFormDetails?.startDate) : new Date()
 									}
-									maximumDate={selectedKrCycleDetails?.endDate ? new Date(selectedKrCycleDetails?.endDate) : new Date()}
+									maximumDate={defaultOkrFormDetails?.endDate ? new Date(defaultOkrFormDetails?.endDate) : new Date()}
 									handleDateSelection={(
 										range: any,
 										start: any,

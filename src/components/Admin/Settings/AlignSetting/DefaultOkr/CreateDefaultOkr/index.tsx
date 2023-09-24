@@ -584,6 +584,28 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleKrRoleSearch = (value = '', searchType: string, krItem: any, krIndex: number) => {
+		try {
+			let krListDetails =
+				defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length
+					? defaultOkrFormDetails?.defaultGoalKeys
+					: [];
+			if (krListDetails && krListDetails.length) {
+				if (searchType === 'insert') {
+					krListDetails[krIndex].searchTextValueForKrRole = value;
+				} else if (searchType === 'search') {
+					krListDetails[krIndex].searchTextValueForKrRole = '';
+					krListDetails[krIndex].searchTextForKrRole = value;
+				} else if (searchType === 'clear') {
+					krListDetails[krIndex].searchTextValueForKrRole = '';
+					krListDetails[krIndex].searchTextForKrRole = '';
+				}
+				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...krListDetails] });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handleKrNameChange = (event: any, krItem: any, krIndex: number) => {
 		try {
 			const { value } = event?.target || {};
@@ -1255,6 +1277,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					handleKrStartTargetValueChange={handleKrStartTargetValueChange}
 					handleKrRoleStartTargetValueChange={handleKrRoleStartTargetValueChange}
 					handleWeightUpdate={handleWeightUpdate}
+					handleKrRoleSearch={handleKrRoleSearch}
 				/>
 				{openDefaultObjDrawer ? (
 					<MainDrawer

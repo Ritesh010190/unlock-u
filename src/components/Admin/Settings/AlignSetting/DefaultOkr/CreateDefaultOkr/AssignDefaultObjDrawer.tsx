@@ -182,7 +182,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	const setTabValue = (newValue: Number) => {
-		console.log(newValue);
+		// console.log(newValue);
 		setSelectedRoleTab(newValue);
 		setSelectedDesignationOptions([]);
 		setSelectedPerformanceRoleOptions([]);

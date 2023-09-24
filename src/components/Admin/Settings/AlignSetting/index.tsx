@@ -79,6 +79,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
 		defaultGoalKeyAssignMappings: [], // [defaultGoalKeyAssignMappingsObject],
 		isKrEdited: false,
+		searchTextValueForKrRole: '',
+		searchTextForKrRole: '',
 	};
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,
