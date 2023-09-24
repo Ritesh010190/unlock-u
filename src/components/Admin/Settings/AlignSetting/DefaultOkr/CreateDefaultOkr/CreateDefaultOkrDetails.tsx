@@ -673,17 +673,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 							handleClick={handleDraftDefaultOkrClick}
 						/>
 					)}
-					{defaultOkrFormDetails?.status !== Enums.TWO ? (
-						<OKRButton
-							className='btn-link'
-							id='save-publish-later'
-							text={t('savePublishLater')}
-							disabled={showLoader}
-							handleClick={handleSaveAndPublishLaterDefaultOkrClick}
-						/>
-					) : (
+					{/* {defaultOkrFormDetails?.status !== Enums.TWO ? ( */}
+					<OKRButton
+						className='btn-link'
+						id='save-publish-later'
+						text={t('savePublishLater')}
+						disabled={showLoader}
+						handleClick={handleSaveAndPublishLaterDefaultOkrClick}
+					/>
+					{/* ) : (
 						<></>
-					)}
+					)} */}
 					<OKRButton
 						className='btn-primary'
 						id='default-obj-save-btn'
