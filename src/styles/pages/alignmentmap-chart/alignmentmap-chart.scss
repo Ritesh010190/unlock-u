@@ -592,8 +592,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 				@include align-items(center);
 			}
 			.kr-col1 {
-				max-width: calc(100% - 150px);
-				min-width: calc(100% - 150px);
+				max-width: calc(100% - 170px);
+				min-width: calc(100% - 170px);
 				position: relative;
 				.align-icon {
 					position: absolute;
@@ -629,8 +629,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 				}
 			}
 			.kr-col2 {
-				max-width: 90px;
-				min-width: 90px;
+				max-width: 110px;
+				min-width: 110px;
 				margin: 0 5px;
 			}
 			.kr-col3 {
