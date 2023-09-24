@@ -39,8 +39,8 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 			) : ( */}
 			<Box className='welcome-content'>
 				<Box textAlign='center'>
-					<Typography variant='h2'>{t('noTaskFoundHeadMssg')}</Typography>
-					<Typography>{t('noTaskFoundSubHeadMssg')}</Typography>
+					<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+					<Typography>{t('noTaskFoundSubTitle')}</Typography>
 					<AnimatedIcon
 						className='no-task-image'
 						width='323px'
