@@ -118,6 +118,18 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		}
 		setExpandedKrList(list);
 	};
+	const handleExpandAll = () => {
+		let defaultListing: any[] = []
+		listingData.forEach((okrKey: any) => {
+			defaultListing.push(okrKey.defaultGoalObjectiveId);
+			
+
+		});
+		setExpandedKrList(defaultListing);
+	};
+	const handleCollapseAll = () => {
+		setExpandedKrList([]);
+	};
 	const deleteDefaultOkr = async (okrDetails: any) => {
 		try {
 			if (okrDetails?.defaultGoalObjectiveId) {
@@ -184,6 +196,31 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			{!showLoader && listingData.length > 0 && (
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
+						<Box className='expand-collapse-all'>
+							{expandedKrList.length === listingData.length ? 
+							<OKRButton
+							className='expand-collapse-btn'
+							title={
+								<Typography variant='body2' className='expand-txt'>
+									{t('collapseAllLabel')}
+								</Typography>
+							}
+							text={<CollapseAllIcon />}
+							handleClick={(e) => handleCollapseAll()}
+
+						/> :
+							<OKRButton
+								className='expand-collapse-btn'
+								title={
+									<Typography variant='body2' className='expand-txt'>
+										{t('expendAllLabel')}
+									</Typography>
+								}
+								text={<ExpandAllIcon />}
+								handleClick={(e) => handleExpandAll()}
+							/> 
+							}
+						</Box>
 						<Typography variant='h6'>Objective({listingData.length})</Typography>
 						{alertMessage && (
 							<Box className='default-okrs-info-mssg'>
