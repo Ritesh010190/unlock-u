@@ -74,7 +74,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		const response: any = await dispatch(
 			publishObjective({
 				teamCycleDetailId: selectedCycleDetails?.organisationCycleId,
-				objectiveId: [],
+				objectiveId: 0,
 				loginUserId: 0,
 			})
 		);
@@ -184,26 +184,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			{!showLoader && listingData.length > 0 && (
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
-						<Box className='expand-collapse-all'>
-							<OKRButton
-								className='expand-collapse-btn'
-								title={
-									<Typography variant='body2' className='expand-txt'>
-										{t('expendAllLabel')}
-									</Typography>
-								}
-								text={<ExpandAllIcon />}
-							/>
-							<OKRButton
-								className='expand-collapse-btn'
-								title={
-									<Typography variant='body2' className='expand-txt'>
-										{t('collapseAllLabel')}
-									</Typography>
-								}
-								text={<CollapseAllIcon />}
-							/>
-						</Box>
+						
 						<Typography variant='h6'>Objective({listingData.length})</Typography>
 						{alertMessage && (
 							<Box className='default-okrs-info-mssg'>
@@ -224,7 +205,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{showLoader ? (
-				<Box> Loading...</Box>
+				<Box className='loading-center'>
+					<Typography>{t('loading')}</Typography>
+				</Box>
 			) : listingData.length === 0 ? (
 				<Box> No Records</Box>
 			) : (
@@ -300,7 +283,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 											<AssignChip
 												defaultOkrFormDetails={{
 													assignIds: objData.defaultGoalObjectiveAssignDetails,
-													assignType: Enums.THREE,
+													assignType: objData.assignType
 												}}
 												hideLabelButton={true}
 											/>
