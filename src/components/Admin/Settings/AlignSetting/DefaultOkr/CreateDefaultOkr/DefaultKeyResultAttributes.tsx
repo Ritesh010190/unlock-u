@@ -406,25 +406,25 @@ export const DefaultKeyResultAttributes = (props: any) => {
 													item.description
 												)
 											}
-											title={
-												!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
-													item.name === 'Percentage' ? (
-														t('percentageMetricText')
-													) : item.name === 'Numbers' ? (
-														t('numberMetricText')
-													) : item.name === 'Currency' ? (
-														t('currencyMetricText')
-													) : item.name === 'Boolean' ? (
-														t('booleanMetricText')
-													) : item.name === 'NoUnits' ? (
-														t('noUnitsMetricText')
-													) : (
-														<></>
-													)
-												) : (
-													''
-												)
-											}
+											// title={
+											// 	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
+											// 		item.name === 'Percentage' ? (
+											// 			t('percentageMetricText')
+											// 		) : item.name === 'Numbers' ? (
+											// 			t('numberMetricText')
+											// 		) : item.name === 'Currency' ? (
+											// 			t('currencyMetricText')
+											// 		) : item.name === 'Boolean' ? (
+											// 			t('booleanMetricText')
+											// 		) : item.name === 'NoUnits' ? (
+											// 			t('noUnitsMetricText')
+											// 		) : (
+											// 			<></>
+											// 		)
+											// 	) : (
+											// 		''
+											// 	)
+											// }
 											tooltipClassName='tooltip-layout4'
 										/>
 									);

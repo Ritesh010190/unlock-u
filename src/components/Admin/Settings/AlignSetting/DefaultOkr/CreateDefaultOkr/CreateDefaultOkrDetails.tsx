@@ -15,6 +15,7 @@ import {
 	Popper,
 	Grow,
 	Paper,
+	Avatar,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -23,7 +24,7 @@ import { Enums } from '../../../../../../config/enums';
 import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
 import { CalendarIcon, CrossIcon, PublishedOnIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
-import { getMonthDate } from '../../../../../../config/utils';
+import { getMonthDate, getUserName } from '../../../../../../config/utils';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import { RightArrow } from '../../../../../../config/svg/ArrowSvg';
 
@@ -221,11 +222,15 @@ export const CreateDefaultOkrDetails = (props: any) => {
 								<Box className='create-default-kr'>
 									<Box className='create-default-kr-inner'>
 										<Box className='create-default-kr-head'>
-											<OKRButton
-												className='kr-expand-collapse-btn active'
-												title={t('expendLabel')}
-												icon={<RightArrow />}
-											/>
+											{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
+												<OKRButton
+													className='kr-expand-collapse-btn active'
+													title={t('expendLabel')}
+													icon={<RightArrow />}
+												/>
+											) : (
+												<></>
+											)}
 											<TextField
 												className='add-kr helperText-bottom'
 												id={`create_default_kr_field_index_${krIndex}`}
@@ -568,8 +573,22 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																(role: any, roleIndex: number) => {
 																	return (
 																		<Box className='assign-role-panel-content'>
+																			{console.log(role)}
 																			<List component='ul' disablePadding>
 																				<ListItem className='assign-role-col1'>
+																					{defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																						<Box className='user-img'>
+																							<Avatar className='avatar-default' src={role?.imagePath || ''}>
+																								{getUserName({
+																									firstName: role?.firstName || '',
+																									lastName: role?.lastName || '',
+																									fullName: role?.label || '',
+																								})}
+																							</Avatar>
+																						</Box>
+																					) : (
+																						<></>
+																					)}
 																					<Typography>{role?.name || ''}</Typography>
 																					{/* {role?.isActive ? (
 																					<></>
