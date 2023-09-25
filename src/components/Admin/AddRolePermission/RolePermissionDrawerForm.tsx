@@ -65,7 +65,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<TextField
 									id='roleName'
-									className='field-col1'
+									className='field-col1 add-role-field'
 									label={
 										<Fragment>
 											<RoleIcon />
@@ -107,7 +107,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								</Button>
 								<Collapse in={collape} className='desc-wrap-field'>
 									<Box className='drawer-desc-field editior-pane'>
-									<CkEditor 
+										<CkEditor
 											isDisabled={
 												roleData.roleId > 0
 													? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
