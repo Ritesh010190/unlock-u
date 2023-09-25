@@ -16,6 +16,7 @@ import {
 	Grow,
 	Paper,
 	Avatar,
+	Collapse,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -59,7 +60,11 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		details: null,
 		type: '',
 	});
+	const [collapse, setCollapse] = useState<boolean>(false);
 
+	const handleCollapse = () => {
+		setCollapse((prev) => !prev);
+	};
 	const handleWeightClick = (e: any, krItem: any, krIndex: number) => {
 		setAnchorEl(e.currentTarget);
 		setOpen(true);
@@ -227,6 +232,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 													className='kr-expand-collapse-btn active'
 													title={t('expendLabel')}
 													icon={<RightArrow />}
+													handleClick={handleCollapse}
 												/>
 											) : (
 												<></>
@@ -323,49 +329,61 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												<></>
 											)}
 										</Box>
-										{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
-											<Box className='create-default-kr-content'>
-												{krItem?.defaultGoalKeyAssignMappings && krItem?.defaultGoalKeyAssignMappings?.length ? (
-													<Box className='assign-role-settings'>
-														<Box className='assign-role-settings-head'>
-															<Typography variant='h6'>
-																{`${
-																	defaultOkrFormDetails?.assignType === Enums.ONE
-																		? 'Designation'
-																		: defaultOkrFormDetails?.assignType === Enums.TWO
-																		? 'Job Levels'
-																		: defaultOkrFormDetails?.assignType === Enums.THREE
-																		? 'Users'
-																		: ''
-																}`}
-																({krItem?.defaultGoalKeyAssignMappings?.length})
-															</Typography>
-															<Box className='user-search'>
-																<TextField
-																	className='search-text-field'
-																	// id='user-src-field'
-																	placeholder={t('searchPeople')}
-																	fullWidth
-																	value={krItem?.searchTextValueForKrRole}
-																	InputProps={{
-																		startAdornment: (
-																			<InputAdornment position='start'>
-																				<SearchIcon />
-																			</InputAdornment>
-																		),
-																	}}
-																	onChange={(e) => handleSearchClicked(e, krItem, krIndex)}
-																	onKeyDown={(e) => searchClicked(e, krItem, krIndex)}
-																/>
+										<Collapse in={collapse}>
+											{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
+												<Box className='create-default-kr-content'>
+													{krItem?.defaultGoalKeyAssignMappings && krItem?.defaultGoalKeyAssignMappings?.length ? (
+														<Box className='assign-role-settings'>
+															<Box className='assign-role-settings-head'>
+																<Typography variant='h6'>
+																	{`${
+																		defaultOkrFormDetails?.assignType === Enums.ONE
+																			? 'Designation'
+																			: defaultOkrFormDetails?.assignType === Enums.TWO
+																			? 'Job Levels'
+																			: defaultOkrFormDetails?.assignType === Enums.THREE
+																			? 'Users'
+																			: ''
+																	}`}
+																	({krItem?.defaultGoalKeyAssignMappings?.length})
+																</Typography>
+																<Box className='user-search'>
+																	<TextField
+																		className='search-text-field'
+																		// id='user-src-field'
+																		placeholder={t('searchPeople')}
+																		fullWidth
+																		value={krItem?.searchTextValueForKrRole}
+																		InputProps={{
+																			startAdornment: (
+																				<InputAdornment position='start'>
+																					<SearchIcon />
+																				</InputAdornment>
+																			),
+																		}}
+																		onChange={(e) => handleSearchClicked(e, krItem, krIndex)}
+																		onKeyDown={(e) => searchClicked(e, krItem, krIndex)}
+																	/>
 
-																{krItem?.searchTextForKrRole && (
-																	<Box className='user-search-chip'>
-																		<List>
-																			<ListItem>
-																				{krItem?.searchTextForKrRole.length > 20 ? (
-																					<Tooltip title={krItem?.searchTextForKrRole} arrow>
+																	{krItem?.searchTextForKrRole && (
+																		<Box className='user-search-chip'>
+																			<List>
+																				<ListItem>
+																					{krItem?.searchTextForKrRole.length > 20 ? (
+																						<Tooltip title={krItem?.searchTextForKrRole} arrow>
+																							<Chip
+																								label={krItem?.searchTextForKrRole.substring(0, 20) + '...'}
+																								onDelete={(e) => clearSearch(e, krItem, krIndex)}
+																								deleteIcon={
+																									<span>
+																										<CrossIcon />
+																									</span>
+																								}
+																							/>
+																						</Tooltip>
+																					) : (
 																						<Chip
-																							label={krItem?.searchTextForKrRole.substring(0, 20) + '...'}
+																							label={krItem?.searchTextForKrRole}
 																							onDelete={(e) => clearSearch(e, krItem, krIndex)}
 																							deleteIcon={
 																								<span>
@@ -373,207 +391,198 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																								</span>
 																							}
 																						/>
-																					</Tooltip>
-																				) : (
-																					<Chip
-																						label={krItem?.searchTextForKrRole}
-																						onDelete={(e) => clearSearch(e, krItem, krIndex)}
-																						deleteIcon={
-																							<span>
-																								<CrossIcon />
-																							</span>
+																					)}
+																				</ListItem>
+																			</List>
+																		</Box>
+																	)}
+																</Box>
+															</Box>
+
+															<Box className='assign-role-settings-list'>
+																<Box className='okr-list-panel-head'>
+																	<List component='ul' disablePadding>
+																		<ListItem className='assign-role-col1'>
+																			<Typography
+																				onClick={(e) => sortUserList(e, 'name', krItem?.defaultGoalKeyAssignMappings)}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_name_sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{t('nameLabel')} <SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																		<ListItem className='assign-role-col2'>
+																			<Typography
+																				onClick={(e) =>
+																					sortUserList(
+																						e,
+																						defaultOkrFormDetails?.assignType === Enums.THREE ? 'emailId' : 'userCount',
+																						krItem?.defaultGoalKeyAssignMappings
+																					)
+																				}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'userCount' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_users_count_-sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{defaultOkrFormDetails?.assignType === Enums.THREE
+																							? t('emailLabel')
+																							: t('numberUser')}{' '}
+																						<SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																		<ListItem className='assign-role-col3'>
+																			<Typography
+																				onClick={(e) => sortUserList(e, 'weight', krItem?.defaultGoalKeyAssignMappings)}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'weight' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_users_count_sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{t('weightLabel')} <SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																		<ListItem className='assign-role-col4'>
+																			<Typography
+																				onClick={(e) =>
+																					sortUserList(e, 'targetValue', krItem?.defaultGoalKeyAssignMappings)
+																				}
+																				variant='body2'
+																				className={
+																					sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																				}
+																				// id={'role_users_count_sort'}
+																			>
+																				<span className='sortable-label'>
+																					<span className='txt-wrap'>
+																						{t('startTargetLabel')} <SortingIcon />
+																					</span>
+																				</span>
+																			</Typography>
+																		</ListItem>
+																	</List>
+																</Box>
+																<Box className='assign-role-panel-content'>
+																	<List component='ul' disablePadding>
+																		<ListItem className='assign-role-col1'>
+																			<Box></Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col2'>
+																			<Box></Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col3'>
+																			<Box className='weight-box'>
+																				<Box className='weight-field'>
+																					<OKRButton
+																						className='weight-chip'
+																						handleClick={(e) => handleWeightClick(e, krItem, krIndex)}
+																						text={getWeightName(krItem)}
+																					/>
+																				</Box>
+																				<Box className='switch-button'>
+																					<FormControlLabel
+																						control={
+																							<Switch
+																								// id='isWeightSameFOr'
+																								name='isWeightSame'
+																								checked={krItem?.isWeightSame || false}
+																								onChange={(e) => handleIsWeightSameToggleClick(e, krItem, krIndex)}
+																							/>
+																						}
+																						label={t('sameForAllLabel')}
+																					/>
+																				</Box>
+																			</Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col4'>
+																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																				<Box className='kr-metrics-fileds-inner'>
+																					<TextField
+																						className='current-value helperText-bottom'
+																						// id='current-value'
+																						placeholder={'0'}
+																						value={krItem?.startValue}
+																						fullWidth
+																						onChange={(e: any) =>
+																							handleKrStartTargetValueChange(e, krItem, krIndex, 'startValue')
+																						}
+																						// error={krItem?.isTargetValueError}
+																						// helperText={
+																						// 	krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
+																						// 		<>
+																						// 			<ErrorIcon />
+																						// 			{krItem?.krTargetValueErrorMsg}
+																						// 		</>
+																						// 	) : (
+																						// 		''
+																						// 	)
+																						// }
+																					/>
+																					<Box className='matrics-field-seprator' component='span'>
+																						{'/'}
+																					</Box>
+																					<TextField
+																						className='target-value helperText-bottom'
+																						// id='target-value'
+																						placeholder={'100'}
+																						value={krItem?.targetValue}
+																						fullWidth
+																						onChange={(e: any) =>
+																							handleKrStartTargetValueChange(e, krItem, krIndex, 'targetValue')
+																						}
+																						error={krItem?.isTargetValueError}
+																						helperText={
+																							krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
+																								<>
+																									<ErrorIcon />
+																									{krItem?.krTargetValueErrorMsg}
+																								</>
+																							) : (
+																								''
+																							)
 																						}
 																					/>
-																				)}
-																			</ListItem>
-																		</List>
-																	</Box>
-																)}
-															</Box>
-														</Box>
-														<Box className='assign-role-settings-list'>
-															<Box className='okr-list-panel-head'>
-																<List component='ul' disablePadding>
-																	<ListItem className='assign-role-col1'>
-																		<Typography
-																			onClick={(e) => sortUserList(e, 'name', krItem?.defaultGoalKeyAssignMappings)}
-																			variant='body2'
-																			className={
-																				sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																			}
-																			// id={'role_name_sort'}
-																		>
-																			<span className='sortable-label'>
-																				<span className='txt-wrap'>
-																					{t('nameLabel')} <SortingIcon />
-																				</span>
-																			</span>
-																		</Typography>
-																	</ListItem>
-																	<ListItem className='assign-role-col2'>
-																		<Typography
-																			onClick={(e) =>
-																				sortUserList(
-																					e,
-																					defaultOkrFormDetails?.assignType === Enums.THREE ? 'emailId' : 'userCount',
-																					krItem?.defaultGoalKeyAssignMappings
-																				)
-																			}
-																			variant='body2'
-																			className={
-																				sortingColumn === 'userCount' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																			}
-																			// id={'role_users_count_-sort'}
-																		>
-																			<span className='sortable-label'>
-																				<span className='txt-wrap'>
-																					{defaultOkrFormDetails?.assignType === Enums.THREE
-																						? t('emailLabel')
-																						: t('numberUser')}{' '}
-																					<SortingIcon />
-																				</span>
-																			</span>
-																		</Typography>
-																	</ListItem>
-																	<ListItem className='assign-role-col3'>
-																		<Typography
-																			onClick={(e) => sortUserList(e, 'weight', krItem?.defaultGoalKeyAssignMappings)}
-																			variant='body2'
-																			className={
-																				sortingColumn === 'weight' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																			}
-																			// id={'role_users_count_sort'}
-																		>
-																			<span className='sortable-label'>
-																				<span className='txt-wrap'>
-																					{t('weightLabel')} <SortingIcon />
-																				</span>
-																			</span>
-																		</Typography>
-																	</ListItem>
-																	<ListItem className='assign-role-col4'>
-																		<Typography
-																			onClick={(e) =>
-																				sortUserList(e, 'targetValue', krItem?.defaultGoalKeyAssignMappings)
-																			}
-																			variant='body2'
-																			className={
-																				sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																			}
-																			// id={'role_users_count_sort'}
-																		>
-																			<span className='sortable-label'>
-																				<span className='txt-wrap'>
-																					{t('startTargetLabel')} <SortingIcon />
-																				</span>
-																			</span>
-																		</Typography>
-																	</ListItem>
-																</List>
-															</Box>
-															<Box className='assign-role-panel-content'>
-																<List component='ul' disablePadding>
-																	<ListItem className='assign-role-col1'>
-																		<Box></Box>
-																	</ListItem>
-																	<ListItem className='assign-role-col2'>
-																		<Box></Box>
-																	</ListItem>
-																	<ListItem className='assign-role-col3'>
-																		<Box className='weight-box'>
-																			<Box className='weight-field'>
-																				<OKRButton
-																					className='weight-chip'
-																					handleClick={(e) => handleWeightClick(e, krItem, krIndex)}
-																					text={getWeightName(krItem)}
-																				/>
-																			</Box>
-																			<Box className='switch-button'>
-																				<FormControlLabel
-																					control={
-																						<Switch
-																							// id='isWeightSameFOr'
-																							name='isWeightSame'
-																							checked={krItem?.isWeightSame || false}
-																							onChange={(e) => handleIsWeightSameToggleClick(e, krItem, krIndex)}
-																						/>
-																					}
-																					label={t('sameForAllLabel')}
-																				/>
-																			</Box>
-																		</Box>
-																	</ListItem>
-																	<ListItem className='assign-role-col4'>
-																		<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																			<Box className='kr-metrics-fileds-inner'>
-																				<TextField
-																					className='current-value helperText-bottom'
-																					// id='current-value'
-																					placeholder={'0'}
-																					value={krItem?.startValue}
-																					fullWidth
-																					onChange={(e: any) =>
-																						handleKrStartTargetValueChange(e, krItem, krIndex, 'startValue')
-																					}
-																					// error={krItem?.isTargetValueError}
-																					// helperText={
-																					// 	krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
-																					// 		<>
-																					// 			<ErrorIcon />
-																					// 			{krItem?.krTargetValueErrorMsg}
-																					// 		</>
-																					// 	) : (
-																					// 		''
-																					// 	)
-																					// }
-																				/>
-																				<Box className='matrics-field-seprator' component='span'>
-																					{'/'}
 																				</Box>
-																				<TextField
-																					className='target-value helperText-bottom'
-																					// id='target-value'
-																					placeholder={'100'}
-																					value={krItem?.targetValue}
-																					fullWidth
-																					onChange={(e: any) =>
-																						handleKrStartTargetValueChange(e, krItem, krIndex, 'targetValue')
-																					}
-																					error={krItem?.isTargetValueError}
-																					helperText={
-																						krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
-																							<>
-																								<ErrorIcon />
-																								{krItem?.krTargetValueErrorMsg}
-																							</>
-																						) : (
-																							''
-																						)
-																					}
-																				/>
+																				<Box className='switch-button'>
+																					<FormControlLabel
+																						control={
+																							<Switch
+																								// id='isTargetAllow'
+																								checked={krItem?.isTargetSame || false}
+																								name='isTargetAllow'
+																								onChange={(e) => handleIsTargetSameToggleClick(e, krItem, krIndex)}
+																							/>
+																						}
+																						label={t('sameForAllLabel')}
+																					/>
+																				</Box>
 																			</Box>
-																			<Box className='switch-button'>
-																				<FormControlLabel
-																					control={
-																						<Switch
-																							// id='isTargetAllow'
-																							checked={krItem?.isTargetSame || false}
-																							name='isTargetAllow'
-																							onChange={(e) => handleIsTargetSameToggleClick(e, krItem, krIndex)}
-																						/>
-																					}
-																					label={t('sameForAllLabel')}
-																				/>
-																			</Box>
-																		</Box>
-																	</ListItem>
-																</List>
-															</Box>
-															{getFilteredList(krItem?.defaultGoalKeyAssignMappings, krItem?.searchTextForKrRole)?.map(
-																(role: any, roleIndex: number) => {
+																		</ListItem>
+																	</List>
+																</Box>
+																{getFilteredList(
+																	krItem?.defaultGoalKeyAssignMappings,
+																	krItem?.searchTextForKrRole
+																)?.map((role: any, roleIndex: number) => {
 																	return (
 																		<Box className='assign-role-panel-content'>
-																			{console.log(role)}
 																			<List component='ul' disablePadding>
 																				<ListItem className='assign-role-col1'>
 																					{defaultOkrFormDetails?.assignType === Enums.THREE ? (
@@ -669,17 +678,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																			</List>
 																		</Box>
 																	);
-																}
-															)}
+																})}
+															</Box>
 														</Box>
-													</Box>
-												) : (
-													<></>
-												)}
-											</Box>
-										) : (
-											<></>
-										)}
+													) : (
+														<></>
+													)}
+												</Box>
+											) : (
+												<></>
+											)}
+										</Collapse>
 									</Box>
 								</Box>
 							);
@@ -700,17 +709,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 							handleClick={handleDraftDefaultOkrClick}
 						/>
 					)}
-					{/* {defaultOkrFormDetails?.status !== Enums.TWO ? ( */}
-					<OKRButton
-						className='btn-link'
-						id='save-publish-later'
-						text={t('savePublishLater')}
-						disabled={showLoader}
-						handleClick={handleSaveAndPublishLaterDefaultOkrClick}
-					/>
-					{/* ) : (
+					{defaultOkrFormDetails?.status !== Enums.TWO ? (
+						<OKRButton
+							className='btn-link'
+							id='save-publish-later'
+							text={t('savePublishLater')}
+							disabled={showLoader}
+							handleClick={handleSaveAndPublishLaterDefaultOkrClick}
+						/>
+					) : (
 						<></>
-					)} */}
+					)}
 					<OKRButton
 						className='btn-primary'
 						id='default-obj-save-btn'
