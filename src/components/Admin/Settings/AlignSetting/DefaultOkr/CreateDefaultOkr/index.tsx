@@ -1246,7 +1246,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						/>
 						{selectedCycleDetails ? (
 							<Box className={`cycle-days`}>
-								<Typography variant='h6'>{`Cycle ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
+								<Typography variant='h6'>{`Cycle: ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
 							</Box>
 						) : (
 							<></>
