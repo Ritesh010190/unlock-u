@@ -229,7 +229,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 										<Box className='create-default-kr-head'>
 											{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
 												<OKRButton
-													className='kr-expand-collapse-btn active'
+													className={`kr-expand-collapse-btn ${collapse ? 'active' : ''}`}
 													title={t('expendLabel')}
 													icon={<RightArrow />}
 													handleClick={handleCollapse}
