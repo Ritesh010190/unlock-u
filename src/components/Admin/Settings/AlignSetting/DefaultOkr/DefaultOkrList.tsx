@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { AlertInfoIcon, CollapseAllIcon, ExpandAllIcon } from '../../../../../config/svg/CommonSvg';
+import { AlertInfoIcon, CollapseAllIcon, DownloadIcon, ExpandAllIcon } from '../../../../../config/svg/CommonSvg';
 import { DeleteIcon, EditIcon, PublishedOnIcon } from '../../../../../config/svg/CommonSvgIcon';
 import '../../../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
 import { AssignChip } from './AssignChip';
@@ -118,6 +118,16 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		}
 		setExpandedKrList(list);
 	};
+	const handleExpandAll = () => {
+		let defaultListing: any[] = []
+		listingData.forEach((okrKey: any) => {
+			defaultListing.push(okrKey.defaultGoalObjectiveId);
+		});
+		setExpandedKrList(defaultListing);
+	};
+	const handleCollapseAll = () => {
+		setExpandedKrList([]);
+	};
 	const deleteDefaultOkr = async (okrDetails: any) => {
 		try {
 			if (okrDetails?.defaultGoalObjectiveId) {
@@ -184,7 +194,31 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			{!showLoader && listingData.length > 0 && (
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
-						
+						<Box className='expand-collapse-all'>
+							{expandedKrList.length === listingData.length ?
+								<OKRButton
+									className='expand-collapse-btn'
+									title={
+										<Typography variant='body2' className='expand-txt'>
+											{t('collapseAllLabel')}
+										</Typography>
+									}
+									text={<CollapseAllIcon />}
+									handleClick={(e) => handleCollapseAll()}
+
+								/> :
+								<OKRButton
+									className='expand-collapse-btn'
+									title={
+										<Typography variant='body2' className='expand-txt'>
+											{t('expendAllLabel')}
+										</Typography>
+									}
+									text={<ExpandAllIcon />}
+									handleClick={(e) => handleExpandAll()}
+								/>
+							}
+						</Box>
 						<Typography variant='h6'>Objective({listingData.length})</Typography>
 						{alertMessage && (
 							<Box className='default-okrs-info-mssg'>
@@ -194,6 +228,11 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					<Box className='default-okr-list-head-right'>
+						<OKRButton
+							className='btn-circle-white download-btn'
+							icon={<DownloadIcon />}
+							title={t('downloadDefaultOKRs')}
+						></OKRButton>
 						<OKRButton
 							className='btn-primary'
 							title={t('publishLabel')}
@@ -229,9 +268,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='default-okr-actions'>
 												<OKRButton
-													className={`btn-blue-chip ${
-														expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
-													}`}
+													className={`btn-blue-chip ${expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
+														}`}
 													icon={<RightArrowIcon />}
 													text={objData.defaultGoalKeyResponse.length + ' Key Results'}
 													id={`kr-toggle-btn`}
@@ -244,11 +282,10 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 																<OKRButton
 																	disabled
 																	icon={<CalendarIcon />}
-																	text={`${getMonthDate(objData.endDate)} (${
-																		selectedCycleDetails
+																	text={`${getMonthDate(objData.endDate)} (${selectedCycleDetails
 																			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
 																			: ''
-																	})`}
+																		})`}
 																/>
 															</Box>
 														</Box>
@@ -283,7 +320,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 											<AssignChip
 												defaultOkrFormDetails={{
 													assignIds: objData.defaultGoalObjectiveAssignDetails,
-													assignType: objData.assignType
+													assignType: objData.assignType,
 												}}
 												hideLabelButton={true}
 											/>
@@ -348,11 +385,10 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 															<OKRButton
 																disabled
 																icon={<CalendarIcon />}
-																text={`${getMonthDate(keyData.endDate)} (${
-																	selectedCycleDetails
+																text={`${getMonthDate(keyData.endDate)} (${selectedCycleDetails
 																		? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
 																		: ''
-																})`}
+																	})`}
 															/>
 														</Box>
 													</Box>

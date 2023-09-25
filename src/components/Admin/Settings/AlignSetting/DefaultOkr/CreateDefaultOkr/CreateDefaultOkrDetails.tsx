@@ -671,6 +671,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																										'targetValue'
 																									)
 																								}
+																								error={role?.isRoleTargetValueError}
+																								helperText={
+																									role?.isRoleTargetValueError && role?.roleTargetValueErrorMsg ? (
+																										<>
+																											<ErrorIcon />
+																											{role?.roleTargetValueErrorMsg}
+																										</>
+																									) : (
+																										''
+																									)
+																								}
 																							/>
 																						</Box>
 																					</Box>

@@ -1674,5 +1674,7 @@
 	"startTargetLabel":"Start/Target",
 	"sameForAllLabel":"Same for all",
 	"noTaskFoundHeadMssg":"No Tasks found that match your searched/selected criteria",
-	"noTaskFoundSubHeadMssg":"Please consider refining your choices to find the information you are looking for!"
+	"noTaskFoundSubHeadMssg":"Please consider refining your choices to find the information you are looking for!",
+	"downloadDefaultOKRs":"Download Default OKRs",
+	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard."
 }
