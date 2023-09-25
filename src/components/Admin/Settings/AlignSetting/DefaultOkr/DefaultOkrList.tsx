@@ -44,6 +44,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalOpen, setModalOpen] = useState(false);
 	const [publishDisabled, setPublishDisabled] = useState(false);
+	const [publishButton, setPublishButton] = useState<number>(0);
+	const [republishButton, setReublishButton] = useState<number>(0);
 
 	useEffect(() => {
 		defaultOkrAPICall();
@@ -98,6 +100,17 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		const response: any = await dispatch(getAdminDefaultOkrList(requestPayload));
 		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 			setListingData(response.data.entity.defaultGoalObjectiveResponse);
+			let hasRepublish = 0;
+			let hasPublish = 0;
+			response.data.entity.defaultGoalObjectiveResponse.forEach((okrAssignType: any) => {
+				if(okrAssignType.status === 4 ){
+					hasRepublish = 4;
+				}else if(okrAssignType.status === 3){
+					hasPublish = 3;
+				}
+			});			
+			setReublishButton(hasRepublish);
+			setPublishButton(hasPublish)
 			setAlertMessage(response.data.entity.unpublishedMessage);
 		} else {
 			const { messageList } = response?.data || {};
@@ -235,10 +248,10 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 						></OKRButton>
 						<OKRButton
 							className='btn-primary'
-							title={t('publishLabel')}
-							text={t('publishLabel')}
+							title={republishButton === 4 ? 'Republish' : t('publishLabel')}
+							text={republishButton === 4 ? 'Republish' : t('publishLabel')}
 							handleClick={(e) => handlePublishButton()}
-							disabled={publishDisabled}
+							disabled={publishDisabled || (publishButton === 0 && republishButton === 0)}
 						/>
 					</Box>
 				</Box>

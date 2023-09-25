@@ -1633,7 +1633,7 @@
 	"addedCheckIn" : "Added to Check-in",
 	"disableQuickLinkTitle": "You cannot edit the delegated tasks",
 	"defaultOkrs": "Default OKRs",
-	"createNewDefaultOKR":"Create a new",
+	"createNewDefaultOKR":"Create New",
 	"importOkrs":"Import OKRs",
 	"checkinTopMsg":"All members in the organization have access to search and view your check-in",
 	"checkinSrcBottomText":"Search and add people, to make your name appear on their easy/quick access list to view your check-in",
@@ -1676,5 +1676,6 @@
 	"noTaskFoundHeadMssg":"No Tasks found that match your searched/selected criteria",
 	"noTaskFoundSubHeadMssg":"Please consider refining your choices to find the information you are looking for!",
 	"downloadDefaultOKRs":"Download Default OKRs",
-	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard."
+	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard.",
+	"defaultAttributeText":"You do not have the permission to change these attributes, they are set by the administrator."
 }

@@ -696,7 +696,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 					min-width: calc(100% - 60px);
 				}
 				.kr-col2 {
-					width: auto;
+					display:none;
 					margin: 0;
 				}
 			}
@@ -765,4 +765,5 @@ foreignObject[class*='alignment-card-wrap_'] {
 		}
 	}
 }
+
 // .main-drawer-panel.drawer-no-footer .drawer-area .drawer-head
