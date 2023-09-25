@@ -822,7 +822,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								id='objective-field'
 								label={t('objectiveName')}
 								placeholder={t('giveNameGoalAttributeText')}
-								InputProps={{ 'aria-label': t('objective'), disableUnderline: true, autoFocus: true }}
+								InputProps={{
+									'aria-label': t('objective'),
+									disableUnderline: true,
+									autoFocus: true,
+									disabled: goalsAttribute.isDefaultGoalObjective,
+								}}
 								fullWidth
 								multiline
 								rows={2}
@@ -845,7 +850,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 								}}
 								inputRef={inputRefOkrTitle}
-								disabled={goalsAttribute.isDefaultGoalObjective}
 							/>
 						</Box>
 
@@ -970,7 +974,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								''
 							)}
 						</Box>
-						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<Box
+							className={`drawer-input-field drawer-date-field helperText-bottom ${
+								goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
+							}`}
+						>
 							<FormLabel id='obj-set-timeframe' component='legend'>
 								{t('setATimeframe')}
 							</FormLabel>
@@ -1013,18 +1021,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 						{!goalsAttribute.isPrivate && (
-							<Box className='drawer-input-field link-objective pos-rel'>
+							<Box
+								className={`drawer-input-field link-objective pos-rel ${
+									goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
+								}`}
+							>
 								<Box
 									component='div'
 									className='okr-assign-btn-grp linking-objective'
 									id='inputRefAVirtualLink'
 									{...({ ref: virtualLinkRef } as any)}
 								>
-									<Box
-										className={`kr-field-row assigned-btn ${
-											goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
-										}`}
-									>
+									<Box className={`kr-field-row assigned-btn`}>
 										{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
 											<ul className='objective-ul assigned-link'>
 												<li className={`objective-li `}>

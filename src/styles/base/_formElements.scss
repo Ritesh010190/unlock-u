@@ -573,6 +573,29 @@ body {
 				opacity: 1 !important;
 			}
 		}
+		&.disabled-virtual {
+			.okr-team-dropdown {
+				.dropdown-button {
+					opacity: 0.8;
+					color: rgba($color-primary2, 0.5);
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.linking-objective {
+				.left-content {
+					opacity: 0.5;
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.form-control {
+				opacity: 0.8;
+				color: rgba($color-primary2, 0.5);
+				cursor: default;
+				pointer-events: none;
+			}
+		}
 	}
 	.drawer-blue-bg-full {
 		background: $color-bg-form;
