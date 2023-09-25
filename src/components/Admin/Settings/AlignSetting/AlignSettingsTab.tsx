@@ -96,7 +96,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					label={
 						<Box>
 							{parentOrganisation?.defaultOkrTagName || ''}
-							{`${t('cycle')} : ${
+							{`${' '}${t('cycle')} : ${
 								selectedCycleDetails
 									? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
 									: ''
@@ -161,6 +161,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 													handleCycleChange(id, quarterData, year);
 												}}
 												selectedCycle={selectedCycle}
+												callingFrom={'DefaultOkr'}
 											/>
 										</Box>
 									</Box>

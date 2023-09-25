@@ -45,6 +45,20 @@
 			@include border-radius(100px);
 			margin-right: 5px;
 		}
+		.helperText-bottom {
+			.MuiTypography-body1 {
+				min-width: 188px;
+				line-height: 18px;
+				top: 40px;
+				bottom: auto;
+				margin-left: -94px;
+				left: 50%;
+			}
+			.error-btn {
+				background: $color-text-info !important;
+				border-color: $color-text-info !important;
+			}
+		}
 	}
 	.list-assign-role {
 		@include flex;
@@ -57,7 +71,17 @@
 			flex: 1;
 			min-width: 105px;
 		}
+		&.all-emp {
+			.default-chip {
+				min-width: auto;
+			}
+		}
 	}
+}
+.deleted-chip-wrap {
+	@include flex;
+	@include align-items(flex-start);
+	height: 100%;
 }
 .default-okr-popper {
 	.user-info {
@@ -150,6 +174,20 @@
 					min-width: 50% !important;
 					.MuiTypography-body1 {
 						word-break: break-word;
+					}
+				}
+				.users-list-row {
+					ul {
+						li {
+							.MuiFormControlLabel-root {
+								margin-top: -4px;
+							}
+							.user-info {
+								.user-info-details {
+									@include align-items(center);
+								}
+							}
+						}
 					}
 				}
 			}
@@ -286,6 +324,7 @@
 
 			.users-list-row {
 				padding: 10px;
+				cursor: default;
 				ul {
 					li {
 						.MuiFormControlLabel-root {
@@ -328,7 +367,7 @@
 								padding: 0 7px;
 								background: $color-okr-highlighter;
 								border: 1px solid #f3c3c3;
-								margin-top: 4px;
+								margin-top: 10px;
 								min-width: 60px;
 								.MuiChip-label {
 									color: $color-tags-new;

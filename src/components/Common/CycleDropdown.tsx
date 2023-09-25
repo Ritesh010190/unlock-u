@@ -80,18 +80,20 @@ export const CycleDropdown: React.FC<any> = (props) => {
 					notsource
 						? t('contributorCannot')
 						: parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
-							? `${t('futureCycle')}`
-							: `${t('currentCycle')}`
+						? `${t('futureCycle')}`
+						: `${t('currentCycle')}`
 				}
-				text={`${t('cycle')} : ${selectedCycleDetails
+				text={`${t('cycle')} : ${
+					selectedCycleDetails
 						? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
 						: ''
-					}`}
-				className={`cycle-dropdown-btn ${parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId) &&
-						!isCycleDisable
+				}`}
+				className={`cycle-dropdown-btn ${
+					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId) &&
+					!isCycleDisable
 						? 'not-current-cycle'
 						: ''
-					} ${open ? 'open' : ''}`}
+				} ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
 				icon={!isCycleDisable ? !notsource && <DownFilledArrow /> : <></>}
 				handleClick={handleClick}

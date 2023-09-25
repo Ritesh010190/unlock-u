@@ -1,9 +1,5 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
-import { useSnackbar } from 'notistack';
-import { getAdminDefaultOkrList, setTotalEmployeeCount } from '../../../../../action/adminDefaultOkr';
+import React, { Fragment, useState } from 'react';
+
 import { DefaultOkrList } from './DefaultOkrList';
 import CloneDefaultOkrDialog from './CloneDefaultOkrDialog';
 
@@ -13,13 +9,13 @@ export const DefaultOkr: React.FC<any> = (props: any) => {
 	// const { t } = useTranslation();
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
-		openId: 0
+		openId: 0,
 	});
 	const handleCloneOkr = (e: any, defaultGoalObjectiveId: number) => {
 		setOpenCloneDialog({
 			...openCloneDialog,
 			open: !openCloneDialog.open,
-			openId: defaultGoalObjectiveId
+			openId: defaultGoalObjectiveId,
 		});
 	};
 	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any) => {};

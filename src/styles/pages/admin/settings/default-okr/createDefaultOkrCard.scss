@@ -24,6 +24,33 @@
 				padding: 13px 20px 13px 32px;
 				background: $color-bg-form;
 				@include border-radius(6px);
+				.create-default-kr-head {
+					position: relative;
+					.kr-expand-collapse-btn {
+						padding: 0;
+						position: absolute;
+						left: -24px;
+						top: 14px;
+						svg {
+							width: 10px;
+							height: 10px;
+							path {
+								stroke: $color-primary2;
+							}
+						}
+						&:hover {
+							background: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+						&.active {
+							svg {
+								@include transform(rotate(90deg));
+							}
+						}
+					}
+				}
 				.create-default-kr-content {
 					margin-top: 20px;
 					padding-top: 20px;
@@ -41,6 +68,9 @@
 									.MuiInputBase-input {
 										padding: 6px 0;
 									}
+								}
+								.user-search-chip {
+									z-index: 99;
 								}
 							}
 						}
@@ -272,17 +302,17 @@
 	ul {
 		li {
 			&.assign-role-col1 {
-				width: 36%;
+				width: 30%;
 				padding-left: 0;
 			}
 			&.assign-role-col2 {
-				width: 18%;
+				width: 26%;
 			}
 			&.assign-role-col3 {
 				width: 16%;
 			}
 			&.assign-role-col4 {
-				width: 30%;
+				width: 28%;
 			}
 		}
 	}
@@ -321,56 +351,9 @@
 							box-shadow: none;
 						}
 					}
-					.weightage-dropdown {
-						padding: 0px;
-						top: 42px;
-						min-width: 45px;
-						max-width: 45px;
-						border: 0px;
-						position: absolute;
-						left: auto;
-						right: auto;
-						z-index: 99;
-						background: $color-white;
-						@include border-radius(6px);
-						@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
-						&::after,
-						&:before {
-							content: '';
-							position: absolute;
-							width: 0;
-							height: 0;
-							bottom: 0;
-							top: 0px;
-							left: 30px;
-							box-sizing: border-box;
-							transform-origin: 0 0;
-							@include transform(rotate(133deg));
-							@include border-radius(3px);
-						}
-						&::after {
-							z-index: -1;
-							border: 6px solid $color-white;
-							border-color: transparent transparent $color-white $color-white;
-							@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
-						}
-						&:before {
-							z-index: 10;
-							border: 6px solid rgba($color-primary2, 0.12);
-							border-color: transparent transparent $color-white $color-white;
-						}
-						.MuiList-root {
-							.MuiListItem-root {
-								cursor: pointer;
-								&:hover {
-									background-color: $color-hover;
-								}
-								&.active {
-									background-color: $color-secondary2;
-								}
-							}
-						}
-					}
+				}
+				.switch-button {
+					margin-bottom: 15px;
 				}
 			}
 			&.assign-role-col4 {
@@ -400,8 +383,9 @@
 							background: $color-bg-teamstag;
 						}
 					}
-					.switch-button {
-					}
+				}
+				.switch-button {
+					margin-bottom: 15px;
 				}
 			}
 		}
@@ -414,7 +398,6 @@
 }
 .default-okr-tabs-dropdown {
 	margin: 0px !important;
-	max-width: 283px !important;
 	.MuiPaper-root {
 		margin-top: 0px;
 		&::before,
@@ -429,6 +412,64 @@
 			width: 100%;
 			box-shadow: none;
 			background: none;
+		}
+	}
+}
+
+.weightage-dropdown {
+	position: relative;
+	margin-right: 0 !important;
+	padding: 0px;
+	min-width: 52px;
+	max-width: 52px;
+	@include border-radius(6px);
+	.MuiPaper-root {
+		margin-top: 12px;
+		&::after,
+		&:before {
+			content: '';
+			position: absolute;
+			width: 0;
+			height: 0;
+			margin-left: 0;
+			bottom: 0;
+			top: 0px;
+			left: 30px;
+			box-sizing: border-box;
+			transform-origin: 0 0;
+			@include transform(rotate(133deg));
+			@include border-radius(3px);
+		}
+		&::after {
+			z-index: -1;
+			border: 8px solid $color-white;
+			border-color: transparent transparent $color-white $color-white;
+			@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
+		}
+		&:before {
+			z-index: 10;
+			border: 8px solid rgba($color-primary2, 0.12);
+			border-color: transparent transparent $color-white $color-white;
+		}
+	}
+
+	.MuiList-root {
+		.MuiListItem-root {
+			padding-top: 7px;
+			padding-bottom: 7px;
+			border-bottom: 1.4px solid $color-hover;
+			cursor: pointer;
+			.MuiTypography-body1 {
+				font-size: $font-size-h5;
+				line-height: $line-height3;
+				text-align: center;
+			}
+			&:hover {
+				background-color: $color-hover;
+			}
+			&.active {
+				background-color: $color-secondary2;
+			}
 		}
 	}
 }

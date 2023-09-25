@@ -34,6 +34,7 @@ import { getLocalStorageItem } from '../../../../../../services/StorageService';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
+import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 
 export const DefaultKrAttributesTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index } = props;
@@ -65,7 +66,7 @@ function a11yProps(index: number) {
 
 export const DefaultKeyResultAttributes = (props: any) => {
 	const {
-		// defaultOkrFormDetails,
+		defaultOkrFormDetails,
 		krDetails,
 		selectedDefaultKrTab,
 		handleTabChange,
@@ -79,6 +80,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 		setKeyData,
 		// krAttributeEdited,
 		setKrAttributeEdited,
+		mode,
 	} = props;
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
@@ -94,6 +96,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	//const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
 		if (Boolean(okrMasterData)) {
@@ -193,12 +196,28 @@ export const DefaultKeyResultAttributes = (props: any) => {
 	};
 	const handleMetric = (event: any, item: any) => {
 		try {
-			if (item?.metricId === Enums.TWO) {
-				setAnchorEl(event.currentTarget);
-				setOpenMenu(true);
+			if (mode === 'Edit' && defaultOkrFormDetails?.status === Enums.TWO) {
+				setModalProps({
+					open: true,
+					message: '',
+					details: {
+						deleteType: 'KRMetricChange',
+						headingText: t('Changing the metric? You will not be recover the assigned target once change.'),
+						subHeading: t('Do you still want to change it?'),
+						confirmMsg: 'To confirm, please enter the ',
+						matchString: Enums.METRIC_TEXT,
+						item,
+						event,
+					},
+				});
 			} else {
-				setKeyData({ ...keyData, metricType: item.metricId || Enums.ZERO, currencyId: Enums.ZERO });
-				setKrAttributeEdited(true);
+				if (item?.metricId === Enums.TWO) {
+					setAnchorEl(event.currentTarget);
+					setOpenMenu(true);
+				} else {
+					setKeyData({ ...keyData, metricType: item.metricId || Enums.ZERO, currencyId: Enums.ZERO });
+					setKrAttributeEdited(true);
+				}
 			}
 		} catch (e) {
 			console.error(e);
@@ -232,6 +251,30 @@ export const DefaultKeyResultAttributes = (props: any) => {
 			const { value } = event?.target || {};
 			setKeyData({ ...keyData, name: value });
 			setKrAttributeEdited(true);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const handleConfirmationCloseModal = async (e: any, type: any) => {
+		try {
+			// e.preventDefault();
+			if (type === 1) {
+				const { details } = modalProps || {};
+				if (details && details?.deleteType === 'KRMetricChange') {
+					const { item, event } = details || {};
+					if (item?.metricId === Enums.TWO) {
+						setAnchorEl(event.currentTarget);
+						setOpenMenu(true);
+					} else {
+						setKeyData({ ...keyData, metricType: item.metricId || Enums.ZERO, currencyId: Enums.ZERO });
+						setKrAttributeEdited(true);
+					}
+				}
+				setModalProps({ open: false, message: '', details: '' });
+			} else {
+				setModalProps({ open: false, message: '', details: '' });
+			}
 		} catch (error) {
 			console.error(error);
 		}
@@ -292,9 +335,9 @@ export const DefaultKeyResultAttributes = (props: any) => {
 									startDateValue={keyData?.startDate ? new Date(keyData?.startDate) : new Date()}
 									endDateValue={keyData?.endDate ? new Date(keyData?.endDate) : new Date()}
 									minimumDate={
-										selectedKrCycleDetails?.startDate ? new Date(selectedKrCycleDetails?.startDate) : new Date()
+										defaultOkrFormDetails?.startDate ? new Date(defaultOkrFormDetails?.startDate) : new Date()
 									}
-									maximumDate={selectedKrCycleDetails?.endDate ? new Date(selectedKrCycleDetails?.endDate) : new Date()}
+									maximumDate={defaultOkrFormDetails?.endDate ? new Date(defaultOkrFormDetails?.endDate) : new Date()}
 									handleDateSelection={(
 										range: any,
 										start: any,
@@ -438,6 +481,19 @@ export const DefaultKeyResultAttributes = (props: any) => {
 					</form>
 				</Box>
 			</DefaultKrAttributesTabPanel>
+
+			{modalProps && modalProps.open && (
+				<DialogComponent
+					module={modalProps.module || 'defaultKR'}
+					modalOpen={modalProps.open}
+					handleCloseModal={(e: any) => handleConfirmationCloseModal(e, 2)}
+					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
+					confirmMsg={modalProps?.details?.confirmMsg || ''}
+					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
+					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
+				/>
+			)}
 		</>
 	);
 };

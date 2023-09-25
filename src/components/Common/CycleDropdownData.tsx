@@ -13,19 +13,12 @@ import {
 import { OKRButton } from './OKRButton';
 import { useTranslation } from 'react-i18next';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
-import { CycleIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, CycleIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { Enums } from '../../config/enums';
 
 export const CycleDropdownData: React.FC<any> = (props) => {
-	const {
-		allCycleDetails,
-		currentCycleId,
-		isSoObj,
-		handleChange,
-		redirectTo,
-		selectedCycle
-	} = props;
+	const { allCycleDetails, currentCycleId, isSoObj, handleChange, redirectTo, selectedCycle, callingFrom = '' } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -56,6 +49,11 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 									<Typography>
 										Year {keys.year}
 										{keys.isOkrAvailable && <CycleIcon />}
+										{callingFrom === 'DefaultOkr' ? (
+											<>{keys?.isDefaultOkrAvailable ? <></> : <AlertInfoIcon />}</>
+										) : (
+											<></>
+										)}
 									</Typography>
 								</ExpansionPanelSummary>
 								<ExpansionPanelDetails>
@@ -70,8 +68,8 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 															<ListItem
 																className={
 																	selectedCycle &&
-																		selectedCycle.organisationCycleId &&
-																		selectedCycle.organisationCycleId === quarter.organisationCycleId
+																	selectedCycle.organisationCycleId &&
+																	selectedCycle.organisationCycleId === quarter.organisationCycleId
 																		? 'active'
 																		: ''
 																}
@@ -82,7 +80,16 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 																<ListItemText
 																	// className={`${quarter.isCurrentQuarter && 'active'}`}
 																	primary={`${quarter.symbol}, ${keys.year}`}
-																	secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
+																	secondary={
+																		<>
+																			{quarter.isOkrAvailable ? <CycleIcon /> : <></>}{' '}
+																			{callingFrom === 'DefaultOkr' ? (
+																				<>{quarter?.isDefaultOkrAvailable ? <></> : <AlertInfoIcon />}</>
+																			) : (
+																				<></>
+																			)}
+																		</>
+																	}
 																	onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																/>
 																{quarter.isCurrentQuarter && (
