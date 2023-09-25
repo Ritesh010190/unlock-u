@@ -196,7 +196,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 	};
 	const handleMetric = (event: any, item: any) => {
 		try {
-			if (mode === 'Edit' && defaultOkrFormDetails?.status === Enums.TWO) {
+			if (mode === 'Edit' && defaultOkrFormDetails?.status === Enums.TWO && keyData?.status === Enums.TWO) {
 				setModalProps({
 					open: true,
 					message: '',
@@ -406,25 +406,25 @@ export const DefaultKeyResultAttributes = (props: any) => {
 													item.description
 												)
 											}
-											title={
-												!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
-													item.name === 'Percentage' ? (
-														t('percentageMetricText')
-													) : item.name === 'Numbers' ? (
-														t('numberMetricText')
-													) : item.name === 'Currency' ? (
-														t('currencyMetricText')
-													) : item.name === 'Boolean' ? (
-														t('booleanMetricText')
-													) : item.name === 'NoUnits' ? (
-														t('noUnitsMetricText')
-													) : (
-														<></>
-													)
-												) : (
-													''
-												)
-											}
+											// title={
+											// 	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
+											// 		item.name === 'Percentage' ? (
+											// 			t('percentageMetricText')
+											// 		) : item.name === 'Numbers' ? (
+											// 			t('numberMetricText')
+											// 		) : item.name === 'Currency' ? (
+											// 			t('currencyMetricText')
+											// 		) : item.name === 'Boolean' ? (
+											// 			t('booleanMetricText')
+											// 		) : item.name === 'NoUnits' ? (
+											// 			t('noUnitsMetricText')
+											// 		) : (
+											// 			<></>
+											// 		)
+											// 	) : (
+											// 		''
+											// 	)
+											// }
 											tooltipClassName='tooltip-layout4'
 										/>
 									);

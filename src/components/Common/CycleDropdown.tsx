@@ -83,7 +83,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						? `${t('futureCycle')}`
 						: `${t('currentCycle')}`
 				}
-				text={`${t('cycle')} : ${
+				text={`${t('cycle')}: ${
 					selectedCycleDetails
 						? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
 						: ''

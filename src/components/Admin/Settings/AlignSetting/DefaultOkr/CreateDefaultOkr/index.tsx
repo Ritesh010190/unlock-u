@@ -449,6 +449,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
 						role.startValue = checked ? krItem.startValue : Enums.ZERO;
 						role.targetValue = checked ? krItem.targetValue : Enums.ZERO;
+						role.isRoleTargetValueError = false;
+						role.roleTargetValueErrorMsg = '';
 
 						return role;
 				  })
@@ -492,6 +494,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
 						? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
 								role[keyName] = krItem?.isTargetSame ? parseInt(newValue) : role[keyName];
+								role.isRoleTargetValueError = false;
+								role.roleTargetValueErrorMsg = '';
 
 								return role;
 						  })
@@ -524,6 +528,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((roleVal: any, indexVal: number) => {
 								if (indexVal === roleIndex) {
 									roleVal[keyName] = parseInt(newValue);
+									roleVal.isRoleTargetValueError = false;
+									roleVal.roleTargetValueErrorMsg = '';
 								}
 
 								return roleVal;
@@ -925,6 +931,48 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 
 					return false;
 				} else {
+					const krDetailsCheckForIsTargetSame = updatedErrorMessage?.length
+						? [...updatedErrorMessage]?.findIndex((rec: any) => !rec?.isTargetSame)
+						: -1;
+					if (krDetailsCheckForIsTargetSame > -1) {
+						updatedErrorMessage = updatedErrorMessage.map((it: any) => {
+							let data = { ...it };
+							if (!data?.isTargetSame) {
+								data.defaultGoalKeyAssignMappings =
+									data?.defaultGoalKeyAssignMappings && data?.defaultGoalKeyAssignMappings?.length
+										? data?.defaultGoalKeyAssignMappings?.map((role: any) => {
+												let roleData = { ...role };
+												if (!roleData.targetValue) {
+													roleData = {
+														...roleData,
+														isRoleTargetValueError: true,
+														roleTargetValueErrorMsg: 'Target value is required',
+													};
+												} else if (roleData.targetValue === roleData.startValue) {
+													roleData = {
+														...roleData,
+														isRoleTargetValueError: true,
+														roleTargetValueErrorMsg: 'Start and Target cannot be the same',
+													};
+												} else {
+													roleData = { ...roleData, isRoleTargetValueError: false, roleTargetValueErrorMsg: '' };
+												}
+
+												return roleData;
+										  })
+										: [];
+							}
+
+							return data;
+						});
+
+						setDefaultOkrFormDetails({
+							...defaultOkrFormDetails,
+							defaultGoalKeys: [...updatedErrorMessage, ...lastUpdatedErrorMessage],
+						});
+
+						return false;
+					}
 					return true;
 				}
 			} else if (defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length === 1) {
@@ -1098,13 +1146,13 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status: Enums.TWO,
+					status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.TWO,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
 									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
 									.map((rec: any) => {
-										return { ...rec, status: Enums.TWO };
+										return { ...rec, status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.TWO };
 									})
 							: [],
 				};
@@ -1246,7 +1294,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						/>
 						{selectedCycleDetails ? (
 							<Box className={`cycle-days`}>
-								<Typography variant='h6'>{`Cycle ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
+								<Typography variant='h6'>{`Cycle: ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
 							</Box>
 						) : (
 							<></>

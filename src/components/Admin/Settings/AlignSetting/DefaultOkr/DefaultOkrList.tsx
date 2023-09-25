@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { AlertInfoIcon, CollapseAllIcon, ExpandAllIcon } from '../../../../../config/svg/CommonSvg';
+import { AlertInfoIcon, CollapseAllIcon, DownloadIcon, ExpandAllIcon } from '../../../../../config/svg/CommonSvg';
 import { DeleteIcon, EditIcon, PublishedOnIcon } from '../../../../../config/svg/CommonSvgIcon';
 import '../../../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
 import { AssignChip } from './AssignChip';
@@ -231,6 +231,11 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='default-okr-list-head-right'>
 						<OKRButton
+							className='btn-circle-white download-btn'
+							icon={<DownloadIcon />}
+							title={t('downloadDefaultOKRs')}
+						></OKRButton>
+						<OKRButton
 							className='btn-primary'
 							title={t('publishLabel')}
 							text={t('publishLabel')}
@@ -241,7 +246,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{showLoader ? (
-				<Box> Loading...</Box>
+				<Box className='loading-center'>
+					<Typography>{t('loading')}</Typography>
+				</Box>
 			) : listingData.length === 0 ? (
 				<Box> No Records</Box>
 			) : (
@@ -317,7 +324,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 											<AssignChip
 												defaultOkrFormDetails={{
 													assignIds: objData.defaultGoalObjectiveAssignDetails,
-													assignType: objData.assignType
+													assignType: objData.assignType,
 												}}
 												hideLabelButton={true}
 											/>

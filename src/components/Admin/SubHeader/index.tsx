@@ -103,8 +103,8 @@ export const SubHeader: React.FC<any> = (props) => {
 					{props.tabSelected !== 3 && (
 						<>
 							{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
-								checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
-								checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+							checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
+							checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 								<>
 									<Button
 										className={open ? 'add-btn active' : 'add-btn'}
@@ -283,15 +283,18 @@ export const SubHeader: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} />
 										</ListItem>
-										<ListItem id='import-okrs-tab'>
+										{/* <ListItem id='import-okrs-tab'>
 											<ListItemAvatar>
 												<ImportOkrsIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('importOkrs')} />
-										</ListItem>
-										<ListItem id='copy-okrs-tab' onClick={() => {
-											dispatch(openAdminCopyOkr(true));
-										}}>
+										</ListItem> */}
+										<ListItem
+											id='copy-okrs-tab'
+											onClick={() => {
+												dispatch(openAdminCopyOkr(true));
+											}}
+										>
 											<ListItemAvatar>
 												<CopyOkrsIcon />
 											</ListItemAvatar>
