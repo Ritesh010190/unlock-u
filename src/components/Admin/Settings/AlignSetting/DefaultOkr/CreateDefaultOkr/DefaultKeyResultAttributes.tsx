@@ -196,7 +196,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 	};
 	const handleMetric = (event: any, item: any) => {
 		try {
-			if (mode === 'Edit' && defaultOkrFormDetails?.status === Enums.TWO) {
+			if (mode === 'Edit' && defaultOkrFormDetails?.status === Enums.TWO && keyData?.status === Enums.TWO) {
 				setModalProps({
 					open: true,
 					message: '',

@@ -573,7 +573,6 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																(role: any, roleIndex: number) => {
 																	return (
 																		<Box className='assign-role-panel-content'>
-																			{console.log(role)}
 																			<List component='ul' disablePadding>
 																				<ListItem className='assign-role-col1'>
 																					{defaultOkrFormDetails?.assignType === Enums.THREE ? (
@@ -700,17 +699,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 							handleClick={handleDraftDefaultOkrClick}
 						/>
 					)}
-					{/* {defaultOkrFormDetails?.status !== Enums.TWO ? ( */}
-					<OKRButton
-						className='btn-link'
-						id='save-publish-later'
-						text={t('savePublishLater')}
-						disabled={showLoader}
-						handleClick={handleSaveAndPublishLaterDefaultOkrClick}
-					/>
-					{/* ) : (
+					{defaultOkrFormDetails?.status !== Enums.TWO ? (
+						<OKRButton
+							className='btn-link'
+							id='save-publish-later'
+							text={t('savePublishLater')}
+							disabled={showLoader}
+							handleClick={handleSaveAndPublishLaterDefaultOkrClick}
+						/>
+					) : (
 						<></>
-					)} */}
+					)}
 					<OKRButton
 						className='btn-primary'
 						id='default-obj-save-btn'
