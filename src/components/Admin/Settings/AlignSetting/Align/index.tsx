@@ -98,7 +98,7 @@ export const Align: React.FC<any> = (props: any) => {
 					<Box className='so-setting-card-col'>
 						<Box className='settings-fields'>
 							<Box className='settings-fields-col'>
-								<FormLabel id='set-a-duration' component='legend'>
+								<FormLabel id='set-a-duration' component='legend' className='disable-label'>
 									<CalendarIcon />
 									{t('timeFrameLabel')}
 								</FormLabel>
