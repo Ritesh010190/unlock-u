@@ -224,7 +224,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{showLoader ? (
-				<Box> Loading...</Box>
+				<Box className='loading-center'>
+					<Typography>{t('loading')}</Typography>
+				</Box>
 			) : listingData.length === 0 ? (
 				<Box> No Records</Box>
 			) : (
