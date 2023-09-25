@@ -36,10 +36,19 @@ body {
 			background-color: $color-white;
 		}
 	}
-	.MuiFormControlLabel-root {
+	.MuiFormControlLabel-root,
+	.MuiFormLabel-root {
 		&.Mui-disabled {
 			.MuiSwitch-root {
 				opacity: 0.6;
+			}
+		}
+		&.disable-label {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
 			}
 		}
 	}

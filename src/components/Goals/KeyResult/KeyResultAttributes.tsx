@@ -54,6 +54,7 @@ import { KrWeight } from '../../Common/KrWeight';
 import { KrConfidence } from '../../Common/KrConfidence';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import { KababIcon } from '../../../config/svg/CommonSvgIcon';
+import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -884,8 +885,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
 			>
-				<Box className='drawer-inner-content'>{keyAttribute.isDefaultGoalKey && <>{t('defaultAttributeText')}</>}
-				
+				<Box className='drawer-inner-content'>
+					{keyAttribute.isDefaultGoalKey && (
+						<>
+							<InformationMessage
+								messageText={t('defaultAttributeText')}
+								icon={true}
+								className={'information-message-user information-message-user-type1'}
+							/>
+						</>
+					)}
+
 					<Box className='drawer-content-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
 							<Box className='drawer-input-field key-result-head'>
@@ -927,7 +937,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Box>
 							{keyAttribute.weightId && (
-								<Box className={`drawer-input-field drawer-date-field helperText-bottom ${keyAttribute.isDefaultGoalKey ? 'disabled-weight' : ''}`}>
+								<Box
+									className={`drawer-input-field drawer-date-field helperText-bottom ${
+										keyAttribute.isDefaultGoalKey ? 'disabled-weight' : ''
+									}`}
+								>
 									<KrWeight
 										{...props}
 										handleWeightChange={handleWeightChange}
@@ -1115,8 +1129,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												}
 												disabled={
 													(keyAttribute?.importedId > Enums.ZERO &&
-													keyAttribute?.goalKeyId &&
-													keyAttribute?.isGroupTarget) || keyAttribute.isDefaultGoalKey
+														keyAttribute?.goalKeyId &&
+														keyAttribute?.isGroupTarget) ||
+													keyAttribute.isDefaultGoalKey
 														? true
 														: false
 												}
@@ -1201,8 +1216,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												}
 												disabled={
 													(keyAttribute?.importedId > Enums.ZERO &&
-													keyAttribute?.goalKeyId &&
-													keyAttribute?.isGroupTarget) || keyAttribute.isDefaultGoalKey
+														keyAttribute?.goalKeyId &&
+														keyAttribute?.isGroupTarget) ||
+													keyAttribute.isDefaultGoalKey
 														? true
 														: false
 												}
@@ -1298,7 +1314,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																color='primary'
 																disabled={keyAttribute.isDefaultGoalKey}
 																id={'add-contributor-btn'}
-																
 															/>
 															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
 														</Fragment>
