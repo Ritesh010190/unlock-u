@@ -323,6 +323,11 @@
 		li {
 			padding-top: 0;
 			padding-bottom: 0;
+			&.assign-role-col1 {
+				.user-img {
+					margin-right: 5px;
+				}
+			}
 			&.assign-role-col3 {
 				.weight-field {
 					position: relative;
@@ -363,6 +368,12 @@
 						@include align-items(center);
 						.matrics-field-seprator {
 							margin: 0 7px;
+						}
+						.MuiFormHelperText-root {
+							&.Mui-error {
+								min-width: 175px;
+								z-index: 9;
+							}
 						}
 					}
 					.MuiInputBase-root {
