@@ -534,8 +534,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								? ''
 								: 'hidden-actions'
 						}`}
-						display='flex'
-						justifyContent='flex-end'
 					>
 						{/* <OKRButton
 							className='button-blue-text create-add-another'

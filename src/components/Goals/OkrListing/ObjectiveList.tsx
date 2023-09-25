@@ -780,7 +780,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-				if (!errorOpen) {
+		if (!errorOpen) {
 			if (e) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -1142,6 +1142,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// </Tooltip>
 											<></>
 										)}
+										{okr.isDefaultGoalObjective && <Chip className='default-gray-chip' label={okrMasterData.defaultOkrTagName} />}
 										<OkrNature {...props} okr={okr} />
 									</Box>
 									<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
