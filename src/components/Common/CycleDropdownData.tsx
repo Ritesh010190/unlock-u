@@ -49,11 +49,8 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 									<Typography>
 										Year {keys.year}
 										{keys.isOkrAvailable && <CycleIcon />}
-										{callingFrom === 'DefaultOkr' ? (
-											<>{keys?.isDefaultOkrAvailable ? <></> : <AlertInfoIcon />}</>
-										) : (
-											<></>
-										)}
+										{callingFrom === 'DefaultOkr' ? <>{keys?.isDefaultOkrAvailable ? <CycleIcon /> : <></>}</> : <></>}
+										{callingFrom === 'DefaultOkr' ? <>{keys?.isUnpublished ? <AlertInfoIcon /> : <></>}</> : <></>}
 									</Typography>
 								</ExpansionPanelSummary>
 								<ExpansionPanelDetails>
@@ -84,7 +81,12 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 																		<>
 																			{quarter.isOkrAvailable ? <CycleIcon /> : <></>}{' '}
 																			{callingFrom === 'DefaultOkr' ? (
-																				<>{quarter?.isDefaultOkrAvailable ? <></> : <AlertInfoIcon />}</>
+																				<>{quarter?.isDefaultOkrAvailable ? <CycleIcon /> : <></>}</>
+																			) : (
+																				<></>
+																			)}
+																			{callingFrom === 'DefaultOkr' ? (
+																				<>{quarter?.isUnpublished ? <AlertInfoIcon /> : <></>}</>
 																			) : (
 																				<></>
 																			)}
