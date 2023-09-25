@@ -721,7 +721,7 @@ export default function ReactDateRangePicker(props) {
 			{showBottomText && (
 				<Box className='cycle-and-remaining-days'>
 					<Typography id='cycle-detail' variant='h6'>
-						{`${t('cycle')} ${
+						{`${t('cycle')}: ${
 							selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
 						}`}
 					</Typography>
