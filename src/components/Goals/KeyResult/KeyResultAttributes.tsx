@@ -884,7 +884,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
 			>
-				<Box className='drawer-inner-content'>
+				<Box className='drawer-inner-content'>{keyAttribute.isDefaultGoalKey && <>{t('defaultAttributeText')}</>}
+				
 					<Box className='drawer-content-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
 							<Box className='drawer-input-field key-result-head'>
@@ -922,14 +923,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									inputRef={inputRefKrTitle}
 									//onBlur={callOutOwnerType}
 									id='inputKrTitle'
+									disabled={keyAttribute.isDefaultGoalKey}
 								/>
 							</Box>
 							{keyAttribute.weightId && (
-								<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+								<Box className={`drawer-input-field drawer-date-field helperText-bottom ${keyAttribute.isDefaultGoalKey ? 'disabled-weight' : ''}`}>
 									<KrWeight
 										{...props}
 										handleWeightChange={handleWeightChange}
-										viewOnly={goalDetail?.kr?.importedId > 0}
+										viewOnly={goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey}
 									/>
 								</Box>
 							)}
@@ -981,6 +983,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									setSelectedDateRange={setSelectedDateRange}
 									selectedCycleDetails={okrCycleDetail}
 									showBottomText={true}
+									isDatePickerDisable={keyAttribute.isDefaultGoalKey}
 								/>
 							</Box>
 							{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
@@ -1037,7 +1040,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												disabled={
 													// goalDetail?.actionType === 'editKR' &&
 													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&
-													goalDetail?.kr?.importedId > 0
+													goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey
 												}
 												// disabled={
 												// 	goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
@@ -1111,9 +1114,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: keyAttribute.startValue || ''
 												}
 												disabled={
-													keyAttribute?.importedId > Enums.ZERO &&
+													(keyAttribute?.importedId > Enums.ZERO &&
 													keyAttribute?.goalKeyId &&
-													keyAttribute?.isGroupTarget
+													keyAttribute?.isGroupTarget) || keyAttribute.isDefaultGoalKey
 														? true
 														: false
 												}
@@ -1197,9 +1200,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: keyAttribute.targetValue || ''
 												}
 												disabled={
-													keyAttribute?.importedId > Enums.ZERO &&
+													(keyAttribute?.importedId > Enums.ZERO &&
 													keyAttribute?.goalKeyId &&
-													keyAttribute?.isGroupTarget
+													keyAttribute?.isGroupTarget) || keyAttribute.isDefaultGoalKey
 														? true
 														: false
 												}
@@ -1293,8 +1296,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																className={`add-btn2 no-pointer grey-out-section`}
 																icon={<AddIconSvg />}
 																color='primary'
-																disabled={false}
+																disabled={keyAttribute.isDefaultGoalKey}
 																id={'add-contributor-btn'}
+																
 															/>
 															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
 														</Fragment>

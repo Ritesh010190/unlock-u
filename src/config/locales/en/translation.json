@@ -1676,5 +1676,6 @@
 	"noTaskFoundHeadMssg":"No Tasks found that match your searched/selected criteria",
 	"noTaskFoundSubHeadMssg":"Please consider refining your choices to find the information you are looking for!",
 	"downloadDefaultOKRs":"Download Default OKRs",
-	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard."
+	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard.",
+	"defaultAttributeText":"You do not have the permission to change these attributes, they are set by the administrator."
 }
