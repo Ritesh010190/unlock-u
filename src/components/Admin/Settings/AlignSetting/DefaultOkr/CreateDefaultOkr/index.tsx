@@ -1098,13 +1098,13 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status: Enums.TWO,
+					status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.TWO,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
 									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
 									.map((rec: any) => {
-										return { ...rec, status: Enums.TWO };
+										return { ...rec, status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.TWO };
 									})
 							: [],
 				};
