@@ -753,8 +753,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			message: '',
 			module: 'confirmation',
 			details: {
-				headingText: t('deletePerformanceCycle'),
-				subHeading: t('deletePerformanceCycleSubHead'),
+				headingText: t('assignRoleDelete'),
+				subHeading: ' ',
 				matchString: Enums.DELETE_TEXT,
 				item,
 				indexVal,
