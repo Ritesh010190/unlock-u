@@ -216,7 +216,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 									icon={<DeleteIcon />}
 									text={t('delete')}
 									title={t('delete')}
-									handleClick={handleOkrDeletionClick}
+									handleClick={(e: any) => handleOkrDeletionClick(e, defaultOkrFormDetails)}
 								/>
 							</Box>
 						) : (

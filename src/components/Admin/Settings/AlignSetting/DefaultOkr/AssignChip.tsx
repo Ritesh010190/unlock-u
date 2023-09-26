@@ -198,15 +198,87 @@ export const AssignChip: React.FC<any> = (props: any) => {
 						)}
 
 						{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length > maxChipCount ? (
-							<Box
-								className='list-item'
-								aria-owns={openPopper && hoverIndex === 999999 ? 'mouse-over-popover' : undefined}
-								aria-haspopup='true'
-								onMouseOver={(e: any) => handleTeamOpen(e, 999999)}
-								onMouseLeave={handleTeamClose}
-							>
-								<OKRButton className='btn-count' text={`+${defaultOkrFormDetails?.assignIds?.length - maxChipCount}`} />
-							</Box>
+							<>
+								<Box
+									className='list-item'
+									aria-owns={openPopper && hoverIndex === 999999 ? 'mouse-over-popover' : undefined}
+									aria-haspopup='true'
+									onMouseOver={(e: any) => handleTeamOpen(e, 999999)}
+									onMouseLeave={handleTeamClose}
+								>
+									<OKRButton
+										className='btn-count'
+										text={`+${defaultOkrFormDetails?.assignIds?.length - maxChipCount}`}
+									/>
+									{openPopper && hoverIndex === 999999 ? (
+										<Popper
+											//key={user?.employeeCode}
+											open={openPopper}
+											anchorEl={anchorTeamEl}
+											transition
+											className={`popper-wrap default-okr-popper`}
+											placement='bottom-start'
+											//container={anchorTeamEl}
+										>
+											<ClickAwayListener onClickAway={handleClose}>
+												<List className='team-chip-hover popper-inner' component='div' disablePadding>
+													{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length ? (
+														defaultOkrFormDetails?.assignIds.map((rec: any) => {
+															return (
+																<ListItem
+																	component='div'
+																	className={
+																		defaultOkrFormDetails?.assignType === Enums.THREE && !rec?.isActive
+																			? 'deleted-user-row'
+																			: ''
+																	}
+																>
+																	{/* //deleted-user-row */}
+																	<Box
+																		className={`user-info ${
+																			defaultOkrFormDetails?.assignType === Enums.THREE ? 'v-center' : ''
+																		}`}
+																	>
+																		{defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																			<Box className='user-img'>
+																				<Avatar className='avatar-default' src={rec?.imagePath || ''}>
+																					{getUserName({
+																						firstName: rec?.firstName || '',
+																						lastName: rec?.lastName || '',
+																						fullName: rec?.name || '',
+																					})}
+																				</Avatar>
+																			</Box>
+																		) : (
+																			<></>
+																		)}
+																		<Box className='user-info-details'>
+																			<Typography variant='h4'>
+																				<span>{rec?.name || ''}</span>
+																			</Typography>
+																			{defaultOkrFormDetails?.assignType === Enums.THREE && !rec?.isActive ? (
+																				<Box className='deleted-chip-wrap'>
+																					<Chip className='delete-chip' label={t('deletedLabel')} />
+																				</Box>
+																			) : (
+																				<></>
+																			)}
+																		</Box>
+																	</Box>
+																</ListItem>
+															);
+														})
+													) : (
+														<></>
+													)}
+												</List>
+											</ClickAwayListener>
+										</Popper>
+									) : (
+										<></>
+									)}
+								</Box>
+							</>
 						) : (
 							<></>
 						)}

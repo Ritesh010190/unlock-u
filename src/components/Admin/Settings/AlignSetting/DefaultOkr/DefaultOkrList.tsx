@@ -172,8 +172,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				details: {
 					okrDetails: okrDetails,
 					deleteType: 'DefaultOKR',
-					headingText: t('deletePerformanceCycle'),
-					subHeading: t('deletePerformanceCycleSubHead'),
+					headingText: t('deleteOkrAlertMessageNew'),
+					subHeading: '',
 					matchString: Enums.DELETE_TEXT,
 				},
 			});
@@ -461,8 +461,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					handleCloseModal={(e: any) => handleConfirmationCloseModal(e, 2)}
 					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
 					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
-					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
-					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
+					headingText={modalProps?.details?.headingText || ''}
+					subHeading={modalProps?.details?.subHeading || ''}
 				/>
 			)}
 			{modalOpen && (
