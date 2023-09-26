@@ -22,17 +22,27 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 	const [selectedUser, setSelectedUser] = useState([]);
 
 	const updateValue = () => {
-		const updateDetails =
-			defaultOkrDesignationDetails && defaultOkrDesignationDetails?.length
-				? defaultOkrDesignationDetails.map((item: any) => {
-						return {
-							label: item?.designationName || '',
-							value: item?.designationId || 0,
-							userCount: item?.userCount || 0,
-							id: item?.designationId || 0,
-						};
-				  })
-				: [];
+		const defaultOkrDesignationData =
+			defaultOkrDesignationDetails && defaultOkrDesignationDetails?.length ? [...defaultOkrDesignationDetails] : [];
+		const uniqueItem: any = [];
+		defaultOkrDesignationData &&
+			defaultOkrDesignationData?.length &&
+			defaultOkrDesignationData.forEach((item: any) => {
+				const isExist = selectedDesignationOptions?.find(
+					(rec: any) => rec?.value === item?.value || rec?.value === item?.designationId
+				);
+				if (!isExist) {
+					uniqueItem.push({ ...item });
+				}
+			});
+		const updateDetails = [...uniqueItem].map((item: any) => {
+			return {
+				label: item?.designationName || '',
+				value: item?.designationId || 0,
+				userCount: item?.userCount || 0,
+				id: item?.designationId || 0,
+			};
+		});
 
 		return updateDetails;
 	};
@@ -66,7 +76,6 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 	const handleDesignationCancel = () => {
 		setSelectedUser([]);
 	};
-	// console.log('DesignationRole ===> ', selectedDesignationOptions);
 
 	return (
 		<>
