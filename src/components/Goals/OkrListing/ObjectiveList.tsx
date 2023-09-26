@@ -1529,7 +1529,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 						</List>
 					</Box>
-					<Collapse className='okr-keys-listing' in={okr.expand}>
+					<Collapse className='okr-keys-listing' in={okr.expand || expendKeyResult(okr)}>
 						{okr.myGoalsDetails &&
 							okr.myGoalsDetails.map((kr: any, krIndex: number) => (
 								<Box
