@@ -384,16 +384,20 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	 */
 	const handleOkrDeletionClick = (event: any) => {
 		try {
-			setModalProps({
-				open: true,
-				message: '',
-				details: {
-					deleteType: 'OKR',
-					headingText: t('deletePerformanceCycle'),
-					subHeading: t('deletePerformanceCycleSubHead'),
-					matchString: Enums.DELETE_TEXT,
-				},
-			});
+			if (mode !== 'Add') {
+				setModalProps({
+					open: true,
+					message: '',
+					details: {
+						deleteType: 'OKR',
+						headingText: t('deleteOkrAlertMessage'),
+						//subHeading: t('deletePerformanceCycleSubHead'),
+						//matchString: Enums.DELETE_TEXT,
+					},
+				});
+			} else {
+				handleBackButtonOnClick();
+			}
 		} catch (error) {
 			console.error(error);
 		}
@@ -405,9 +409,9 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				message: '',
 				details: {
 					deleteType: 'KR',
-					headingText: t('deletePerformanceCycle'),
-					subHeading: t('deletePerformanceCycleSubHead'),
-					matchString: Enums.DELETE_TEXT,
+					headingText: t('deleteKeyResultConfirmation'),
+					//subHeading: t('deletePerformanceCycleSubHead'),
+					//matchString: Enums.DELETE_TEXT,
 					item: krItem,
 					indexValue: krIndex,
 				},
@@ -1482,8 +1486,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
 					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
 					confirmMsg={modalProps?.details?.confirmMsg || ''}
-					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
-					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
+					headingText={modalProps?.details?.headingText || ''}
+					subHeading={modalProps?.details?.subHeading || ''}
 				/>
 			)}
 		</>
