@@ -128,7 +128,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						<CycleDropdownData
 							allCycleDetails={allCycleDetails}
 							currentCycleId={currentCycleId}
-							isSoObj={isSoObj}
+							isSoObj={true}
 							handleChange={handleChange}
 							redirectTo={redirectTo}
 							selectedCycle={selectedCycle}
