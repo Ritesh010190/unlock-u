@@ -11,7 +11,8 @@ import {
 	copyDefaultOkrAPI,
 	copyOkrApi,
 	cloneOkrApi,
-	publishFromListingApi
+	publishFromListingApi,
+	exportDefaultOkrReportAPI,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -187,5 +188,11 @@ export const getDefaultOkrDetailsForEditCall = (payload) => {
 export const defaultOkrDelete = (payload) => {
 	return () => {
 		return defaultOkrDeleteAPI(payload);
+	};
+};
+
+export const exportDefaultOkrReport = (data) => {
+	return () => {
+		return exportDefaultOkrReportAPI(data);
 	};
 };
