@@ -748,9 +748,9 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									// assignId: item?.assignId || Enums.ZERO,
 									defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
 									// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
-									weight: Enums.ONE,
-									startValue: Enums.ZERO,
-									targetValue: Enums.ZERO,
+									weight: rec?.isWeightSame ? rec?.weight : Enums.ONE,
+									startValue: rec?.isTargetSame ? rec?.startValue : Enums.ZERO,
+									targetValue: rec?.isTargetSame ? rec?.targetValue : Enums.ZERO,
 								};
 						  })
 						: [];
@@ -1236,7 +1236,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		}
 	};
 
-	// console.log('CreateDefaultOkr ===> ', mode);
+	// console.log('CreateDefaultOkr ===> ', mode, defaultOkrFormDetails);
 
 	return (
 		<>

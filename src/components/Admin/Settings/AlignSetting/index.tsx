@@ -393,26 +393,32 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										kr?.defaultGoalKeyAssignMappings && kr?.defaultGoalKeyAssignMappings?.length
 											? kr?.defaultGoalKeyAssignMappings?.map((role: any) => {
 													let extraParam = {};
-													if (role?.assignId) {
-														const recordData =
-															updatedDetails?.assignIds && updatedDetails?.assignIds?.length
-																? updatedDetails?.assignIds?.find((item: any) => item?.assignId === role?.assignId)
-																: null;
+													// if (role?.assignId) {
+													const recordData =
+														updatedDetails?.assignIds && updatedDetails?.assignIds?.length
+															? updatedDetails?.assignIds?.find((item: any) => item?.assignId === role?.assignId)
+															: null;
+													extraParam = {
+														...extraParam,
+														name:
+															updatedDetails?.assignType === Enums.FOUR
+																? 'All Employees in the organization'
+																: recordData?.name || '',
+														userCount:
+															updatedDetails?.assignType === Enums.FOUR
+																? okrMasterData?.totalUserCount
+																: recordData?.userCount || Enums.ZERO,
+														value: recordData?.value || '',
+													};
+													if (updatedDetails?.assignType === Enums.THREE) {
 														extraParam = {
 															...extraParam,
-															name: recordData?.name || '',
-															userCount: recordData?.userCount || Enums.ZERO,
-															value: recordData?.value || '',
+															emailId: recordData?.emailId || recordData?.value || '',
+															imagePath: recordData?.imagePath || null,
+															isActive: recordData?.isActive || false,
 														};
-														if (updatedDetails?.assignType === Enums.THREE) {
-															extraParam = {
-																...extraParam,
-																emailId: recordData?.emailId || recordData?.value || '',
-																imagePath: recordData?.imagePath || null,
-																isActive: recordData?.isActive || false,
-															};
-														}
 													}
+													// }
 													return { ...role, ...extraParam };
 											  })
 											: [];
