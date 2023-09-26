@@ -245,7 +245,13 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 								handleClick={(e: any) => handleCheckInSelection(e, true)}
 								className='blue-btn link-icon-btn'
 								icon={<CheckinLinkIcon />}
-								title={isDisable() ? t('disableQuickLinkTitle') : t('addCheckIn')}
+								title={
+									isDisable()
+										? formDetails?.isCompleted
+											? t('disableQuickLinkTitleForCompleted')
+											: t('disableQuickLinkTitle')
+										: t('addCheckIn')
+								}
 								buttonType={'disableButtonTooltip'}
 								wrapClassName={'disable-button-wrap'}
 							/>
