@@ -172,7 +172,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				details: {
 					okrDetails: okrDetails,
 					deleteType: 'DefaultOKR',
-					headingText: t('defaultOkrDeleteConfirm'),
+					headingText: t('deleteOkrAlertMessageNew'),
 					subHeading: '',
 					matchString: Enums.DELETE_TEXT,
 				},
