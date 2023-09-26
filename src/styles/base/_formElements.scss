@@ -36,10 +36,19 @@ body {
 			background-color: $color-white;
 		}
 	}
-	.MuiFormControlLabel-root {
+	.MuiFormControlLabel-root,
+	.MuiFormLabel-root {
 		&.Mui-disabled {
 			.MuiSwitch-root {
 				opacity: 0.6;
+			}
+		}
+		&.disable-label {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
 			}
 		}
 	}
@@ -521,6 +530,11 @@ body {
 		}
 		.field-col1 {
 			width: calc(50% - 15px);
+			&.add-role-field {
+				.MuiFormHelperText-root.Mui-error {
+					min-width: 208px;
+				}
+			}
 		}
 		.field-col2 {
 			width: calc(50% - 10px);
@@ -562,6 +576,29 @@ body {
 		.disableStatus {
 			.Mui-disabled {
 				opacity: 1 !important;
+			}
+		}
+		&.disabled-virtual {
+			.okr-team-dropdown {
+				.dropdown-button {
+					opacity: 0.8;
+					color: rgba($color-primary2, 0.5);
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.linking-objective {
+				.left-content {
+					opacity: 0.5;
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.form-control {
+				opacity: 0.8;
+				color: rgba($color-primary2, 0.5);
+				cursor: default;
+				pointer-events: none;
 			}
 		}
 	}
