@@ -36,10 +36,19 @@ body {
 			background-color: $color-white;
 		}
 	}
-	.MuiFormControlLabel-root {
+	.MuiFormControlLabel-root,
+	.MuiFormLabel-root {
 		&.Mui-disabled {
 			.MuiSwitch-root {
 				opacity: 0.6;
+			}
+		}
+		&.disable-label {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
 			}
 		}
 	}
@@ -58,7 +67,8 @@ body {
 			}
 		}
 	}
-	.MuiFormLabel-root {
+	.MuiFormLabel-root,
+	.MuiFormLabel-root.custom-form-label {
 		padding-bottom: 0.625em;
 		position: static;
 		transform: unset;
@@ -90,6 +100,14 @@ body {
 				path {
 					fill: rgba($color-primary2, 0.5);
 				}
+			}
+		}
+		&.custom-form-label {
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+				vertical-align: middle;
 			}
 		}
 	}
@@ -180,7 +198,7 @@ body {
 		padding: 0;
 		.MuiSwitch-track {
 			opacity: 1;
-			background: $color-primary2;
+			background: rgba($color-primary2, 0.5);
 		}
 		.MuiSwitch-switchBase {
 			padding: 2px;
@@ -555,6 +573,29 @@ body {
 				opacity: 1 !important;
 			}
 		}
+		&.disabled-virtual {
+			.okr-team-dropdown {
+				.dropdown-button {
+					opacity: 0.8;
+					color: rgba($color-primary2, 0.5);
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.linking-objective {
+				.left-content {
+					opacity: 0.5;
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.form-control {
+				opacity: 0.8;
+				color: rgba($color-primary2, 0.5);
+				cursor: default;
+				pointer-events: none;
+			}
+		}
 	}
 	.drawer-blue-bg-full {
 		background: $color-bg-form;
@@ -920,6 +961,19 @@ body {
 			color: $color-primary2;
 			font-weight: $font-weight-bold;
 			text-transform: uppercase;
+		}
+	}
+}
+.switch-button {
+	.MuiFormControlLabel-root {
+		margin: 0px;
+		.MuiFormControlLabel-label {
+			font-size: $font-size-h5;
+			line-height: $line-height2;
+			margin-right: 0px;
+		}
+		.MuiSwitch-root {
+			margin-right: 10px;
 		}
 	}
 }

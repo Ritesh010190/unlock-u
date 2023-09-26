@@ -459,3 +459,8 @@ export const showOnCreatePopup = (payload) => ({
 	type: actionTypes.OKR_CREATION_POPUP,
 	payload,
 });
+
+export const setDefaultOkrName = (payload) => ({
+	type: actionTypes.SET_DEFAULT_OKR_NAME,
+	payload,
+});

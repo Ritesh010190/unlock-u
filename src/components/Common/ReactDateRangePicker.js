@@ -275,10 +275,18 @@ export default function ReactDateRangePicker(props) {
 		year && setCurrentSelectedCycleYear(year);
 		setSelectedCycleDetails({ ...quarterData, year });
 
-		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType, true, {
-			...quarterData,
-			year,
-		});
+		handleDateSelection(
+			momentDate,
+			quarterData?.startDate,
+			quarterData?.endDate,
+			selectionType,
+			true,
+			{
+				...quarterData,
+				year,
+			},
+			selectedCycleDetails
+		);
 	};
 
 	const handleCloseModal = (e, action) => {
@@ -713,7 +721,7 @@ export default function ReactDateRangePicker(props) {
 			{showBottomText && (
 				<Box className='cycle-and-remaining-days'>
 					<Typography id='cycle-detail' variant='h6'>
-						{`${t('cycle')} ${
+						{`${t('cycle')}: ${
 							selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
 						}`}
 					</Typography>

@@ -1,6 +1,6 @@
 .admin-tabpanel-inner {
 	.admin-tabpanel-head {
-		padding: 0 0 2em;
+		padding: 0 0 20px;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
@@ -87,7 +87,7 @@
 	.MuiInputBase-root {
 		padding: 0 1em !important;
 		font-weight: $font-weight-regular !important;
-		font-size: $font-size-base;
+		font-size: $font-size-h5;
 		color: $color-primary2;
 		line-height: $line-height2;
 		height: auto;

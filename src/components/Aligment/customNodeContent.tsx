@@ -18,7 +18,7 @@ import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 const nodeWidth = 340;
 const nodeHeight = 150;
 const CustomNodeContent = (props: any) => {
-	const { virtualLink, toggleVirtualLink } = props;
+	const { virtualLink, toggleVirtualLink, okrMasterData } = props;
 	const { t } = useTranslation();
 
 	const getTitleName = () => {
@@ -91,27 +91,23 @@ const CustomNodeContent = (props: any) => {
 			props.data.okrViewKeyResults.map((krData: any) => {
 				return (
 					<Box
-						className={`kr-list-item ${
-							(props.data.type === 2 || props.data.type === 4 || props.data.type === 3) &&
-							props.activeKrId &&
-							props.activeKrId.includes(krData.id)
+						className={`kr-list-item ${(props.data.type === 2 || props.data.type === 4 || props.data.type === 3) &&
+								props.activeKrId &&
+								props.activeKrId.includes(krData.id)
 								? 'active'
 								: ''
-						} ${
-							!krData.teamId &&
-							(!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0) &&
-							!krData.parentTeamDetails &&
-							!krData.parentTeamDetails.teamId
+							} ${!krData.teamId &&
+								(!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0)
 								? 'no-team-con'
 								: krData.teamId &&
-								  (!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0)
-								? 'only-team'
-								: !krData.teamId &&
-								  krData.child.parentChildContributors &&
-								  krData.child.parentChildContributors.length > 0
-								? 'only-contributor'
-								: ''
-						}`}
+									(!krData.child.parentChildContributors || krData.child.parentChildContributors.length === 0)
+									? 'only-team'
+									: !krData.teamId &&
+										krData.child.parentChildContributors &&
+										krData.child.parentChildContributors.length > 0
+										? 'only-contributor'
+										: ''
+							}`}
 						onClick={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
@@ -256,7 +252,7 @@ const CustomNodeContent = (props: any) => {
 									contributorDetailsType={true}
 									isOnHoverVisible={true}
 									viewType='okrList'
-									contributorClassName={'contributor-details-popover'}
+									contributorClassName={'contributor-details-popover no-pointer'}
 									//virtualAlignmentList={virtualAlignmentList}
 									//virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 									//getVirtuals={getVirtuals}
@@ -295,6 +291,7 @@ const CustomNodeContent = (props: any) => {
 				{getKrInfoHeading()}
 				{((props.data.type === 2 && props.data.teams) || (props.data.type !== 3 && props.data.type !== 4)) && (
 					<Box className='card-top'>
+						{props.data.isDefaultGoalObjective && <Chip className='default-gray-chip' label={okrMasterData?.defaultOkrTagName} />}
 						{getTitleName()}
 						<Box className='card-middle'>
 							{props.data.type !== 1 && props.data.teamName && props.data.teamId ? (
