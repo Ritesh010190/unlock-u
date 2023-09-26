@@ -65,7 +65,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 
 	const handleCollapse = (e: any, krItem: any, krIndex: number) => {
 		// setCollapse((prev) => !prev);
-		handleKrExpandCollapse(true, krItem, krIndex);
+		handleKrExpandCollapse(krItem, krIndex);
 	};
 	const handleWeightClick = (e: any, krItem: any, krIndex: number) => {
 		setAnchorEl(e.currentTarget);
