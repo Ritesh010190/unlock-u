@@ -351,6 +351,22 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				if (krItem) {
 					updateIsTargetSameToggleDetails(checked, krItem, krIndex);
 				}
+			} else if (modalPerformanceProps?.type === 'ROLE') {
+				const { item, indexVal, deleteType, assignType } = modalPerformanceProps?.details || {};
+				if (assignType === Enums.ONE) {
+					let updatedList = [...selectedDesignationOptions];
+					updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+					setSelectedDesignationOptions(updatedList);
+				} else if (assignType === Enums.TWO) {
+					let updatedList = [...selectedPerformanceRoleOptions];
+					updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+					setSelectedPerformanceRoleOptions(updatedList);
+				} else if (assignType === Enums.THREE) {
+					let updatedList = [...selectedUsersOptions];
+					updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+					setSelectedUsersOptions(updatedList);
+				} else {
+				}
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
@@ -775,10 +791,9 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		deleteType: string, // single bulk
 		assignType: number // 1 2 3
 	) => {
-		setModalProps({
+		setModalPerformanceProps({
 			open: true,
-			message: '',
-			module: 'confirmation',
+			message: 'Are you sure you want to delete selected records?',
 			details: {
 				headingText: t('assignRoleDelete'),
 				subHeading: ' ',
@@ -788,7 +803,22 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				deleteType: 'ROLE',
 				assignType,
 			},
+			type: 'ROLE',
 		});
+		// setModalProps({
+		// 	open: true,
+		// 	message: '',
+		// 	module: 'confirmation',
+		// 	details: {
+		// 		headingText: t('assignRoleDelete'),
+		// 		subHeading: ' ',
+		// 		matchString: Enums.DELETE_TEXT,
+		// 		item,
+		// 		indexVal,
+		// 		deleteType: 'ROLE',
+		// 		assignType,
+		// 	},
+		// });
 	};
 
 	const handleConfirmationCloseModal = async (e: any, type: any) => {
@@ -796,24 +826,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			// e.preventDefault();
 			if (type === 1) {
 				const { details } = modalProps || {};
-				if (details && details?.deleteType === 'ROLE') {
-					const { item, indexVal, deleteType, assignType } = details || {};
-					// console.log(item, indexVal, deleteType, assignType);
-					if (assignType === Enums.ONE) {
-						let updatedList = [...selectedDesignationOptions];
-						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
-						setSelectedDesignationOptions(updatedList);
-					} else if (assignType === Enums.TWO) {
-						let updatedList = [...selectedPerformanceRoleOptions];
-						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
-						setSelectedPerformanceRoleOptions(updatedList);
-					} else if (assignType === Enums.THREE) {
-						let updatedList = [...selectedUsersOptions];
-						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
-						setSelectedUsersOptions(updatedList);
-					} else {
-					}
-				} else if (details && details?.deleteType === 'OKR') {
+				if (details && details?.deleteType === 'OKR') {
 					if (mode === 'Add') {
 						handleBackButtonOnClick();
 					} else {
