@@ -1353,7 +1353,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						open={openDefaultObjDrawer}
 						transitionDuration={{ enter: 500, exit: 1000 }}
 						headerTitle={`${
-							okrMasterData?.defaultOkrTagName ? 'Assign' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
+							okrMasterData?.defaultOkrTagName ? 'Assign ' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
 						}`}
 						loader={showLoader}
 						children={
