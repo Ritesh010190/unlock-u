@@ -929,11 +929,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}
 									rows={2}
 									placeholder={t('KeyResultPlaceholderText')}
-									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
+									InputProps={{
+										'aria-label': t('keyResult'),
+										disableUnderline: true,
+										disabled: keyAttribute.isDefaultGoalKey,
+									}}
 									inputRef={inputRefKrTitle}
 									//onBlur={callOutOwnerType}
 									id='inputKrTitle'
-									disabled={keyAttribute.isDefaultGoalKey}
 								/>
 							</Box>
 							{keyAttribute.weightId && (
@@ -949,7 +952,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									/>
 								</Box>
 							)}
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							<Box
+								className={`drawer-input-field drawer-date-field helperText-bottom ${
+									keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''
+								}`}
+							>
 								<FormLabel id='kr-set-timeframe' component='legend'>
 									{t('setATimeframe')}
 								</FormLabel>
@@ -1018,7 +1025,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}
 								/>
 							</Box> */}
-							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
+							<Box
+								className={`drawer-input-field  kr-measure-unit choose-metric-field ${
+									keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''
+								}`}
+							>
 								<FormLabel id='metric-label' className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
@@ -1303,7 +1314,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
 									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
-										<Box className='drawer-input-field'>
+										<Box className={`drawer-input-field ${keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''}`}>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
 													<Box display='flex' alignItems='center'>

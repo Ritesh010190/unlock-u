@@ -206,9 +206,9 @@ const AlignmentMapChart = (props) => {
 							loadOkr={toggleDetailsCard}
 							loadKRList={toggleKrDetailsCard}
 							toggleVirtualLink={toggleVirtualLink}
-							
+
 						/>
-						
+
 					);
 				})
 				.render(treeData.expand, treeData.screenLevel === 1);
@@ -237,7 +237,7 @@ const AlignmentMapChart = (props) => {
 				rootMargin: 10,
 				rootOtherMargin: 10,
 			});
-			
+
 		}
 	};
 
@@ -282,7 +282,7 @@ const AlignmentMapChart = (props) => {
 			if (kr.parent.parentChildContributors && kr.parent.parentChildContributors.length > 0) {
 				data.tileType = 3;
 				data.okrViewKeyResults = kr.parent.parentChildContributors.map((item) => {
-					return { ...item, id: 'parent_' + item.goalKeyId + '_cont' };
+					return { ...item, id: 'parent_' + item.goalKeyId + '_cont', teamId: kr.teamId  };
 				});
 				if (kr.parent.parentChildContributors.length === 0) {
 					data.isNoParent = true;
@@ -299,11 +299,12 @@ const AlignmentMapChart = (props) => {
 				if (kr.child.parentChildContributors && kr.child.parentChildContributors.length > 0) {
 					kr.child.parentId = treeD.id;
 					kr.child.okrViewKeyResults = kr.child.parentChildContributors.map((item) => {
-						return { ...item, id: 'child_' + item.goalKeyId };
+						return { ...item, id: 'child_' + item.goalKeyId, teamId: kr.teamId };
 					});
 					kr.child.type = 4;
 					kr.child.id = 'child_' + kr.goalKeyId;
 					kr.child.keyDescription = kr.keyDescription;
+					kr.child.teamId = kr.teamId;
 					kr.child.nameKey = 'ownerName';
 					if (kr.child.parentChildContributors.length === 0) {
 						kr.child.isNoParent = true;
@@ -329,7 +330,7 @@ const AlignmentMapChart = (props) => {
 				if (kr.child.parentChildContributors && kr.child.parentChildContributors.length > 0) {
 					kr.child.parentId = treeD.id;
 					kr.child.okrViewKeyResults = kr.child.parentChildContributors.map((item) => {
-						return { ...item, id: 'child_' + item.goalKeyId };
+						return { ...item, id: 'child_' + item.goalKeyId, teamId: kr.teamId };
 					});
 					kr.child.keyDescription = kr.keyDescription;
 					kr.child.type = 4;
@@ -378,7 +379,7 @@ const AlignmentMapChart = (props) => {
 					dataT.parentId = existingChartData[existingChartData.length - 1].id;
 					dataT.okrViewKeyResults =
 						dataT.child?.parentChildContributors.map((item) => {
-							return { ...item, id: 'child_' + item.goalKeyId };
+							return { ...item, id: 'child_' + item.goalKeyId, teamId: kr.teamId };
 						}) || [];
 					dataT.alignedCount = dataT.child?.alignedCount;
 					dataT.assignedCount = dataT.child?.assignedCount;
@@ -408,7 +409,7 @@ const AlignmentMapChart = (props) => {
 				if (dataT.parent?.parentChildContributors && dataT.parent.parentChildContributors.length > 0) {
 					dataT.okrViewKeyResults =
 						dataT.parent?.parentChildContributors.map((item) => {
-							return { ...item, id: 'child_' + item.goalKeyId };
+							return { ...item, id: 'child_' + item.goalKeyId, teamId: kr.teamId };
 						}) || [];
 					dataT.alignedCount = dataT.parent?.alignedCount;
 					dataT.assignedCount = dataT.parent?.assignedCount;
@@ -496,19 +497,19 @@ const AlignmentMapChart = (props) => {
 		let selectedData =
 			selectedTeamDetail && selectedTeamDetail.teamId
 				? {
-						...selectedTeamDetail,
-						imagePath: selectedTeamDetail.teamLogo,
-						fullName: selectedTeamDetail.teamName,
-				  }
+					...selectedTeamDetail,
+					imagePath: selectedTeamDetail.teamLogo,
+					fullName: selectedTeamDetail.teamName,
+				}
 				: searchSelectedUser && searchSelectedUser?.employeeId
-				? {
+					? {
 						...searchSelectedUser,
 						fullName: searchSelectedUser.firstName + ' ' + searchSelectedUser.lastName,
-				  }
-				: {
+					}
+					: {
 						...selectedUserDetails,
 						fullName: selectedUserDetails.firstName + ' ' + selectedUserDetails.lastName,
-				  };
+					};
 		let avatarClass = selectedTeamDetail && selectedTeamDetail.teamId ? 'team-avatar-small' : '';
 		return (
 			<>
@@ -692,7 +693,7 @@ const AlignmentMapChart = (props) => {
 								{...props}
 								goal={{ selectedUser: [], raisedForId: [] }}
 								onSelectedUser={onSelectedUser}
-								removeUser={() => {}}
+								removeUser={() => { }}
 								addKey={{ type: 'map' }}
 								fieldLabel={''}
 								fetchCycleUsers={true}
