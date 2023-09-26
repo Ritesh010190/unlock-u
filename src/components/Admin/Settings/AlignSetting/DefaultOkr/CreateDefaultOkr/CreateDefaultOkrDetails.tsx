@@ -49,6 +49,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		handleKrRoleStartTargetValueChange,
 		handleWeightUpdate,
 		handleKrRoleSearch,
+		handleKrExpandCollapse,
 	} = props;
 	const { t } = useTranslation();
 
@@ -62,8 +63,9 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	});
 	const [collapse, setCollapse] = useState<boolean>(false);
 
-	const handleCollapse = () => {
-		setCollapse((prev) => !prev);
+	const handleCollapse = (e: any, krItem: any, krIndex: number) => {
+		// setCollapse((prev) => !prev);
+		handleKrExpandCollapse(true, krItem, krIndex);
 	};
 	const handleWeightClick = (e: any, krItem: any, krIndex: number) => {
 		setAnchorEl(e.currentTarget);
@@ -229,10 +231,10 @@ export const CreateDefaultOkrDetails = (props: any) => {
 										<Box className='create-default-kr-head'>
 											{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
 												<OKRButton
-													className={`kr-expand-collapse-btn ${collapse ? 'active' : ''}`}
+													className={`kr-expand-collapse-btn ${krItem?.isExpand ? 'active' : ''}`}
 													title={t('expendLabel')}
 													icon={<RightArrow />}
-													handleClick={handleCollapse}
+													handleClick={(e) => handleCollapse(e, krItem, krIndex)}
 												/>
 											) : (
 												<></>
@@ -329,7 +331,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 												<></>
 											)}
 										</Box>
-										<Collapse in={collapse}>
+										<Collapse in={krItem?.isExpand || false}>
 											{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
 												<Box className='create-default-kr-content'>
 													{krItem?.defaultGoalKeyAssignMappings && krItem?.defaultGoalKeyAssignMappings?.length ? (

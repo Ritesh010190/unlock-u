@@ -590,6 +590,26 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleKrExpandCollapse = (value: boolean, krItem: any, krIndex: number) => {
+		try {
+			let krListDetails =
+				defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length
+					? defaultOkrFormDetails?.defaultGoalKeys
+					: [];
+			krListDetails = krListDetails.map((kr: any, index: number) => {
+				if (index === krIndex) {
+					kr.isExpand = value;
+				} else {
+					kr.isExpand = false;
+				}
+				return kr;
+			});
+
+			setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...krListDetails] });
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handleKrRoleSearch = (value = '', searchType: string, krItem: any, krIndex: number) => {
 		try {
 			let krListDetails =
@@ -1203,7 +1223,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								</Link>
 							</Typography>
 						</Box>
-						<Typography variant='h2'>{t('Default OKR')}</Typography>
+						<Typography variant='h2'>{okrMasterData?.defaultOkrTagName || t('Default OKR')}</Typography>
 					</Box>
 				</Box>
 				<Box className='full-rectangular-card default-okr-card'>
@@ -1326,12 +1346,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					handleKrRoleStartTargetValueChange={handleKrRoleStartTargetValueChange}
 					handleWeightUpdate={handleWeightUpdate}
 					handleKrRoleSearch={handleKrRoleSearch}
+					handleKrExpandCollapse={handleKrExpandCollapse}
 				/>
 				{openDefaultObjDrawer ? (
 					<MainDrawer
 						open={openDefaultObjDrawer}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('defaultObjective')}
+						headerTitle={`${
+							okrMasterData?.defaultOkrTagName ? 'Assign' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
+						}`}
 						loader={showLoader}
 						children={
 							<Box className='drawer-inner-content'>

@@ -81,6 +81,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		isKrEdited: false,
 		searchTextValueForKrRole: '',
 		searchTextForKrRole: '',
+		isExpand: true,
 	};
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,
@@ -95,7 +96,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		selectedListDetails: [], // For UI Use
 		defaultGoalKeys: [defaultGoalKeyObject],
 	};
-
 	const [showLoader, setShowLoader] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [cycleList, setCycleList] = useState([]);
