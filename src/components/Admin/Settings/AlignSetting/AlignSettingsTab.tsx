@@ -162,6 +162,8 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 												}}
 												selectedCycle={selectedCycle}
 												callingFrom={'DefaultOkr'}
+												isSoObj={true}
+
 											/>
 										</Box>
 									</Box>
