@@ -1883,6 +1883,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													setOpenKrId={setOpenKrId}
 													handleCfrOpen={handleCfrOpen}
 													setErrorOpen={setErrorOpen}
+													errorOpen={errorOpen}
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
