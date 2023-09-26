@@ -530,6 +530,11 @@ body {
 		}
 		.field-col1 {
 			width: calc(50% - 15px);
+			&.add-role-field {
+				.MuiFormHelperText-root.Mui-error {
+					min-width: 208px;
+				}
+			}
 		}
 		.field-col2 {
 			width: calc(50% - 10px);
