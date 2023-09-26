@@ -590,7 +590,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleKrExpandCollapse = (value: boolean, krItem: any, krIndex: number) => {
+	const handleKrExpandCollapse = (krItem: any, krIndex: number) => {
 		try {
 			let krListDetails =
 				defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length
@@ -598,10 +598,11 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					: [];
 			krListDetails = krListDetails.map((kr: any, index: number) => {
 				if (index === krIndex) {
-					kr.isExpand = value;
-				} else {
-					kr.isExpand = false;
+					kr.isExpand = !kr?.isExpand;
 				}
+				//  else {
+				// 	kr.isExpand = false;
+				// }
 				return kr;
 			});
 
@@ -908,13 +909,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					updatedErrorMessage = updatedErrorMessage.map((it: any) => {
 						let data = { ...it };
 						if (!data?.name || data?.name?.trim() === '') {
-							data = { ...data, isKrNameError: true, krNameErrorMsg: 'Key result name is required' };
+							data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: 'Key result name is required' };
 						} else {
 							data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
 						}
 						if (!data.metricType) {
 							data = {
 								...data,
+								isExpand: true,
 								isMetricTypeError: true,
 								krMetricTypeErrorMsg: 'Metric type is required',
 								isMetricCurrencyError: false,
@@ -923,6 +925,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						} else if (data.metricType === Enums.TWO && !data?.currencyId) {
 							data = {
 								...data,
+								isExpand: true,
 								isMetricTypeError: false,
 								krMetricTypeErrorMsg: '',
 								isMetricCurrencyError: true,
@@ -930,10 +933,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							};
 						}
 						if (!data.targetValue) {
-							data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target value is required' };
+							data = {
+								...data,
+								isExpand: true,
+								isTargetValueError: true,
+								krTargetValueErrorMsg: 'Target value is required',
+							};
 						} else if (data.targetValue === data.startValue) {
 							data = {
 								...data,
+								isExpand: true,
 								isTargetValueError: true,
 								krTargetValueErrorMsg: 'Start and Target cannot be the same',
 							};
@@ -955,6 +964,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						? [...updatedErrorMessage]?.findIndex((rec: any) => !rec?.isTargetSame)
 						: -1;
 					if (krDetailsCheckForIsTargetSame > -1) {
+						let returnVal = true;
 						updatedErrorMessage = updatedErrorMessage.map((it: any) => {
 							let data = { ...it };
 							if (!data?.isTargetSame) {
@@ -968,12 +978,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 														isRoleTargetValueError: true,
 														roleTargetValueErrorMsg: 'Target value is required',
 													};
+													data.isExpand = true;
+													returnVal = false;
 												} else if (roleData.targetValue === roleData.startValue) {
 													roleData = {
 														...roleData,
 														isRoleTargetValueError: true,
 														roleTargetValueErrorMsg: 'Start and Target cannot be the same',
 													};
+													data.isExpand = true;
+													returnVal = false;
 												} else {
 													roleData = { ...roleData, isRoleTargetValueError: false, roleTargetValueErrorMsg: '' };
 												}
@@ -991,7 +1005,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							defaultGoalKeys: [...updatedErrorMessage, ...lastUpdatedErrorMessage],
 						});
 
-						return false;
+						return returnVal;
 					}
 					return true;
 				}
