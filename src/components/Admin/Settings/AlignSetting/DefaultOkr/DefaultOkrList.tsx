@@ -302,6 +302,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					<Typography>{t('loading')}</Typography>
 				</Box>
 			) : listingData.length === 0 ? (
+				selectedCycleDetails.cycleStatus !== 1 ? 
 				<Box className='no-records-area'>
 					<Box className='no-record-message'>
 						<Typography variant='h2' component='h2'>
@@ -336,7 +337,15 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
-				</Box>
+				</Box> : <Box className='no-records-area'>
+					<Box className='no-record-message'>
+						<Typography variant='h2' component='h2'>
+							{t('defaultNoRecord')}
+						</Typography>
+						
+						
+					</Box>
+				</Box> 
 			) : (
 				listingData.map((objData: any) => (
 					<Box className='default-okr-listing'>

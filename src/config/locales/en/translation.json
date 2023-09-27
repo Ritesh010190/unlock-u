@@ -1683,5 +1683,6 @@
 	"createCopyDefaultOkrsTitle":"Create or Copy Default OKRs",
 	"createCopyDefaultOkrsSubTitle":"OKRs will be formulated using a foundation of KPIs and committed OKRs.",
 	"createCopyDefaultOkrsCard":"Let's start creating OKRs and assign specific users or roles to them.",
-	"letsCreatetxt":"Let's Create"
+	"letsCreatetxt":"Let's Create",
+	"defaultNoRecord": "Objectives and Key Results cannot be added in the past cycle. "
 }
