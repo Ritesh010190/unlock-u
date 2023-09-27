@@ -19,6 +19,7 @@ import {
 	defaultOkrDelete,
 	exportDefaultOkrReport,
 	getAdminDefaultOkrList,
+	openAdminCopyOkr,
 	publishObjective,
 	refreshAdminDefaultOkrList,
 } from '../../../../../action/adminDefaultOkr';
@@ -325,7 +326,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 										<AddIconBlue />
 										{t('letsCreatetxt')}
 									</Link>
-									<Link onClick={(e: any) => props.addUserClick(e, 'addNewUsers')}>
+									<Link onClick={() => {
+												dispatch(openAdminCopyOkr(true));
+											}}>
 										<CopyOkrsIcon />
 										{t('copyOKRs')}
 									</Link>
