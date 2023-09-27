@@ -27,6 +27,7 @@ import {
 	OPEN_ADMIN_COPY_OKR,
 	SET_TOTAL_EMPLOYEE_COUNT,
 	REFRESH_ADMIN_DEFAULT_OKR,
+	PAST_SELECTED_CYCLE,
 } from './actionTypes';
 
 export const setCycleDetailsForDefaultOkr = (payload) => ({
@@ -131,7 +132,10 @@ export const openAdminCopyOkr = (payload) => ({
 	type: OPEN_ADMIN_COPY_OKR,
 	payload,
 });
-
+export const pastCycleSelected = (payload) => ({
+	type: PAST_SELECTED_CYCLE,
+	payload,
+});
 export const refreshAdminDefaultOkrList = (payload) => ({
 	type: REFRESH_ADMIN_DEFAULT_OKR,
 	payload,
