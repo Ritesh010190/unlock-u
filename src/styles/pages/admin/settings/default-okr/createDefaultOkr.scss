@@ -278,6 +278,9 @@
 						border-color: $color-primary1;
 					}
 				}
+				.user-search-chip {
+					z-index: 9;
+				}
 			}
 		}
 		&.all-emp-list {
