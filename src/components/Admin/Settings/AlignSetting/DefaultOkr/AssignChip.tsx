@@ -96,42 +96,42 @@ export const AssignChip: React.FC<any> = (props: any) => {
 										className='list-item'
 										aria-owns={openPopper && indexVal === hoverIndex ? 'mouse-over-popover' : undefined}
 										aria-haspopup='true'
-										onMouseOver={(e: any) => handleTeamOpen(e, indexVal)}
-										onMouseLeave={handleTeamClose}
+										//onMouseOver={(e: any) => handleTeamOpen(e, indexVal)}
+										//onMouseLeave={handleTeamClose}
 									>
-										<Chip
-											avatar={
-												defaultOkrFormDetails?.assignType === Enums.THREE ? (
-													<Avatar className='avatar-default' src={rec?.imagePath || ''}>
-														{getUserName({
-															firstName: rec?.firstName || '',
-															lastName: rec?.lastName || '',
-															fullName: rec?.name || '',
-														})}
-													</Avatar>
-												) : (
-													<></>
-												)
-											}
-											label={
-												<>
-													<span>{rec?.name || ''}</span>
-												</>
-											}
-											className={`default-chip-avatar ${
-												defaultOkrFormDetails?.assignType === Enums.THREE ? '' : 'default-chip'
-											} ${defaultOkrFormDetails?.assignType === Enums.THREE && !rec?.isActive ? 'deleted-chip' : ''}`}
-											// deleted-chip
-										/>
-										{openPopper && indexVal === hoverIndex ? (
+										<Tooltip arrow title={rec?.name || ''}>
+											<Chip
+												avatar={
+													defaultOkrFormDetails?.assignType === Enums.THREE ? (
+														<Avatar className='avatar-default' src={rec?.imagePath || ''}>
+															{getUserName({
+																firstName: rec?.firstName || '',
+																lastName: rec?.lastName || '',
+																fullName: rec?.name || '',
+															})}
+														</Avatar>
+													) : (
+														<></>
+													)
+												}
+												label={
+													<>
+														<span>{rec?.name || ''}</span>
+													</>
+												}
+												className={`default-chip-avatar ${
+													defaultOkrFormDetails?.assignType === Enums.THREE ? '' : 'default-chip'
+												} ${defaultOkrFormDetails?.assignType === Enums.THREE && !rec?.isActive ? 'deleted-chip' : ''}`}
+												// deleted-chip
+											/>
+										</Tooltip>
+										{/* {openPopper && indexVal === hoverIndex ? (
 											<Popper
-												//key={user?.employeeCode}
 												open={openPopper}
 												anchorEl={anchorTeamEl}
 												transition
 												className={`popper-wrap default-okr-popper`}
 												placement='bottom-start'
-												//container={anchorTeamEl}
 											>
 												<ClickAwayListener onClickAway={handleClose}>
 													<List className='team-chip-hover popper-inner' component='div' disablePadding>
@@ -146,7 +146,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 																				: ''
 																		}
 																	>
-																		{/* //deleted-user-row */}
 																		<Box
 																			className={`user-info ${
 																				defaultOkrFormDetails?.assignType === Enums.THREE ? 'v-center' : ''
@@ -189,7 +188,7 @@ export const AssignChip: React.FC<any> = (props: any) => {
 											</Popper>
 										) : (
 											<></>
-										)}
+										)} */}
 									</Box>
 								);
 							})
@@ -212,18 +211,16 @@ export const AssignChip: React.FC<any> = (props: any) => {
 									/>
 									{openPopper && hoverIndex === 999999 ? (
 										<Popper
-											//key={user?.employeeCode}
 											open={openPopper}
 											anchorEl={anchorTeamEl}
 											transition
 											className={`popper-wrap default-okr-popper`}
 											placement='bottom-start'
-											//container={anchorTeamEl}
 										>
 											<ClickAwayListener onClickAway={handleClose}>
 												<List className='team-chip-hover popper-inner' component='div' disablePadding>
 													{defaultOkrFormDetails?.assignIds && defaultOkrFormDetails?.assignIds?.length ? (
-														defaultOkrFormDetails?.assignIds.map((rec: any) => {
+														defaultOkrFormDetails?.assignIds.slice(9).map((rec: any) => {
 															return (
 																<ListItem
 																	component='div'
@@ -233,7 +230,6 @@ export const AssignChip: React.FC<any> = (props: any) => {
 																			: ''
 																	}
 																>
-																	{/* //deleted-user-row */}
 																	<Box
 																		className={`user-info ${
 																			defaultOkrFormDetails?.assignType === Enums.THREE ? 'v-center' : ''
