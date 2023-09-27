@@ -1189,6 +1189,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
+				console.log('A 1');
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -1197,6 +1198,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
+			console.log('A 2');
 			setShowLoader(false);
 		}
 	};
@@ -1245,6 +1247,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					});
 				}
 				// */
+				console.log('A 3');
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -1253,6 +1256,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
+			console.log('A 4');
 			setShowLoader(false);
 		}
 	};
@@ -1288,9 +1292,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					response = await dispatch(editDefaultOkrCall(requestPayload));
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					// NEED TO UPDATE
+				setShowLoader(false);
+				// NEED TO UPDATE
 					handleBackButtonOnClick();
+
 				} else {
+				setShowLoader(false);
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
@@ -1299,7 +1306,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
-				setShowLoader(false);
+				
 			}
 		} catch (error) {
 			console.error(error);
@@ -1307,6 +1314,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
+			console.log('A 6');
 			setShowLoader(false);
 		}
 	};
