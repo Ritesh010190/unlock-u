@@ -727,7 +727,7 @@ export const minTwoDigits = (n) => {
 export const DrawerTransitionSetting = { enter: 300, exit: 300 };
 
 //to convert number into abbreviations
-export const abbreviateNumber = (num, fixed=1) => {
+export const abbreviateNumber = (num, fixed = 1) => {
 	if (num) {
 		if (num === null) {
 			return null;
@@ -792,7 +792,7 @@ export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMas
 	return (
 		<>
 			{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
-			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue,0)}
+			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue, 0)}
 			{metricId === Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
 		</>
 	);
@@ -1514,6 +1514,7 @@ export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
 		isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
 		link: task?.link || [],
 		isCheckedInLinked: task?.isCheckedInLinked || false,
+		isCompleted: task?.isCompleted,
 	};
 
 	return defaultFormDetails;
