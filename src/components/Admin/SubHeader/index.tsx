@@ -45,7 +45,7 @@ export const SubHeader: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const {
 		selectedPastCycle
-   } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	useEffect(() => {
 		// if (tabSelected) {
 		setAnchorEl(null);
@@ -100,13 +100,12 @@ export const SubHeader: React.FC<any> = (props) => {
 						{...props}
 					/>
 				</Box>
-{console.log(selectedPastCycle)}
 				{!selectedPastCycle && <Box className='page-subheader-right' id='admin-plus-icon'>
 					{props.tabSelected !== 3 && (
 						<>
 							{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
-							checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
-							checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+								checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
+								checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 								<>
 									<Button
 										className={open ? 'add-btn active' : 'add-btn'}
