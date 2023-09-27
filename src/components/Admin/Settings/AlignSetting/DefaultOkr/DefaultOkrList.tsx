@@ -23,11 +23,12 @@ import { CalendarIcon, CloneIcon } from '../../../../../config/svg/CommonSvgIcon
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	defaultOkrDelete,
+	exportDefaultOkrReport,
 	getAdminDefaultOkrList,
 	publishObjective,
 	refreshAdminDefaultOkrList,
 } from '../../../../../action/adminDefaultOkr';
-import { getMonthDate } from '../../../../../config/utils';
+import { getMonthDate, getUserDetails } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 
@@ -35,6 +36,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const { handleCloneOkr, showLoader, setShowLoader, handleEditDefaultOkrClick, showApiMsg, selectedCycleDetails } =
 		props;
 	const { t } = useTranslation();
+	const userDetail: any = getUserDetails();
 	const dispatch = useDispatch();
 	const { refreshDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
 
@@ -103,14 +105,14 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			let hasRepublish = 0;
 			let hasPublish = 0;
 			response.data.entity.defaultGoalObjectiveResponse.forEach((okrAssignType: any) => {
-				if(okrAssignType.status === 4 ){
+				if (okrAssignType.status === 4) {
 					hasRepublish = 4;
-				}else if(okrAssignType.status === 3){
+				} else if (okrAssignType.status === 3) {
 					hasPublish = 3;
 				}
-			});			
+			});
 			setReublishButton(hasRepublish);
-			setPublishButton(hasPublish)
+			setPublishButton(hasPublish);
 			setAlertMessage(response.data.entity.unpublishedMessage);
 		} else {
 			const { messageList } = response?.data || {};
@@ -132,7 +134,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		setExpandedKrList(list);
 	};
 	const handleExpandAll = () => {
-		let defaultListing: any[] = []
+		let defaultListing: any[] = [];
 		listingData.forEach((okrKey: any) => {
 			defaultListing.push(okrKey.defaultGoalObjectiveId);
 		});
@@ -170,8 +172,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				details: {
 					okrDetails: okrDetails,
 					deleteType: 'DefaultOKR',
-					headingText: t('deletePerformanceCycle'),
-					subHeading: t('deletePerformanceCycleSubHead'),
+					headingText: t('deleteOkrAlertMessageNew'),
+					subHeading: '',
 					matchString: Enums.DELETE_TEXT,
 				},
 			});
@@ -201,6 +203,39 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleExportMyOkrReport = async () => {
+		try {
+			const cycleId =
+				selectedCycleDetails && selectedCycleDetails?.organisationCycleId
+					? selectedCycleDetails?.organisationCycleId
+					: 0;
+			if (cycleId && userDetail?.employeeId) {
+				// setShowLoader(true);
+				const isDesignation = false;
+				const isJobLevel = false;
+				const isUser = false;
+				const employeeId = userDetail?.employeeId || 0;
+
+				const requestParam = `?employeeId=${employeeId}&cycleId=${cycleId}&isDesignation=${isDesignation}&isJobLevel=${isJobLevel}&isUser=${isUser}`;
+				const response: any = await dispatch(exportDefaultOkrReport(requestParam));
+				if (response) {
+					const defaultName = 'defaultOkrReport.xlsx';
+					const url = window.URL.createObjectURL(new Blob([response.data]));
+					const link = document.createElement('a');
+					link.href = url;
+					const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					const matches = filenameRegex.exec(response.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+				}
+				// setShowLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<>
@@ -208,7 +243,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
 						<Box className='expand-collapse-all'>
-							{expandedKrList.length === listingData.length ?
+							{expandedKrList.length === listingData.length ? (
 								<OKRButton
 									className='expand-collapse-btn'
 									title={
@@ -218,8 +253,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 									}
 									text={<CollapseAllIcon />}
 									handleClick={(e) => handleCollapseAll()}
-
-								/> :
+								/>
+							) : (
 								<OKRButton
 									className='expand-collapse-btn'
 									title={
@@ -230,7 +265,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 									text={<ExpandAllIcon />}
 									handleClick={(e) => handleExpandAll()}
 								/>
-							}
+							)}
 						</Box>
 						<Typography variant='h6'>Objective({listingData.length})</Typography>
 						{alertMessage && (
@@ -245,6 +280,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 							className='btn-circle-white download-btn'
 							icon={<DownloadIcon />}
 							title={t('downloadDefaultOKRs')}
+							handleClick={handleExportMyOkrReport}
 						></OKRButton>
 						<OKRButton
 							className='btn-primary'
@@ -281,8 +317,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='default-okr-actions'>
 												<OKRButton
-													className={`btn-blue-chip ${expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
-														}`}
+													className={`btn-blue-chip ${
+														expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
+													}`}
 													icon={<RightArrowIcon />}
 													text={objData.defaultGoalKeyResponse.length + ' Key Results'}
 													id={`kr-toggle-btn`}
@@ -295,10 +332,11 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 																<OKRButton
 																	disabled
 																	icon={<CalendarIcon />}
-																	text={`${getMonthDate(objData.endDate)} (${selectedCycleDetails
+																	text={`${getMonthDate(objData.endDate)} (${
+																		selectedCycleDetails
 																			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
 																			: ''
-																		})`}
+																	})`}
 																/>
 															</Box>
 														</Box>
@@ -398,10 +436,11 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 															<OKRButton
 																disabled
 																icon={<CalendarIcon />}
-																text={`${getMonthDate(keyData.endDate)} (${selectedCycleDetails
+																text={`${getMonthDate(keyData.endDate)} (${
+																	selectedCycleDetails
 																		? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
 																		: ''
-																	})`}
+																})`}
 															/>
 														</Box>
 													</Box>
@@ -422,8 +461,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					handleCloseModal={(e: any) => handleConfirmationCloseModal(e, 2)}
 					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
 					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
-					headingText={modalProps?.details?.headingText || t('deletePerformanceCycle')}
-					subHeading={modalProps?.details?.subHeading || t('deletePerformanceCycleSubHead')}
+					headingText={modalProps?.details?.headingText || ''}
+					subHeading={modalProps?.details?.subHeading || ''}
 				/>
 			)}
 			{modalOpen && (

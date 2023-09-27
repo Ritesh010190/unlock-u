@@ -22,17 +22,30 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 	const [selectedUser, setSelectedUser] = useState([]);
 
 	const updateValue = () => {
-		const updateDetails =
+		const defaultOkrDesignationData =
 			defaultOkPerformanceRoleDetails && defaultOkPerformanceRoleDetails?.length
-				? defaultOkPerformanceRoleDetails.map((item: any) => {
-						return {
-							label: item?.performanceRoleName || '',
-							value: item?.performanceRoleId || 0,
-							userCount: item?.userCount || 0,
-							id: item?.performanceRoleId || 0,
-						};
-				  })
+				? [...defaultOkPerformanceRoleDetails]
 				: [];
+		const uniqueItem: any = [];
+		defaultOkrDesignationData &&
+			defaultOkrDesignationData?.length &&
+			defaultOkrDesignationData.forEach((item: any) => {
+				const isExist = selectedPerformanceRoleOptions?.find(
+					(rec: any) => rec?.value === item?.value || rec?.value === item?.performanceRoleId
+				);
+				if (!isExist) {
+					uniqueItem.push({ ...item });
+				}
+			});
+		const updateDetails = [...uniqueItem].map((item: any) => {
+			return {
+				label: item?.performanceRoleName || '',
+				value: item?.performanceRoleId || 0,
+				userCount: item?.userCount || 0,
+				id: item?.performanceRoleId || 0,
+			};
+		});
+
 		return updateDetails;
 	};
 	const onSelectEmployee = (selectedUserValue: any, actionMeta: any) => {

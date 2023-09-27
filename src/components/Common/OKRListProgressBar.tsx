@@ -72,6 +72,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		isEditable = true,
 		classNames = '',
 		setErrorOpen,
+		errorOpen
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -89,8 +90,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openProgressDetail]);
 	const handleToggle = (e: any) => {
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		setOpenProgressDetail((previousOpen: any) => !previousOpen);
+		if (!errorOpen) {
+			setAnchorEl(anchorEl ? null : e.currentTarget);
+			setOpenProgressDetail((previousOpen: any) => !previousOpen);
+		}
 	};
 	const handleClose = (event: any) => {
 		event.preventDefault();
@@ -336,8 +339,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 					placement='bottom'
 					transition
 					className={`popper-okr-progress-bar ${parentOkr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr
-							? 'popper-progress-new-kr'
-							: ''
+						? 'popper-progress-new-kr'
+						: ''
 						}`}
 					//className={`popper-okr-progress-bar popper-progress-bar popper-progress-bar-bottom`}
 					modifiers={{
@@ -378,16 +381,16 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 												) : !currentUser || props.isTeamView || loginUserAvatar.employeeId === userDetail.employeeId ? (
 													<Box
 														className={`progress-contributor-row ${!currentUser && !props.isTeamView && isEditable
-																? 'progress-parent-row'
-																: 'contributor-list-info contributor-list-info-first'
+															? 'progress-parent-row'
+															: 'contributor-list-info contributor-list-info-first'
 															} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
 													>
 														<Box className='progress-contributor-left'>
 															{/* add deleted-user class for deleted user */}
 															<Box
 																className={`${loginUserAvatar.isActive === false
-																		? 'progress-contributor-info deleted-user'
-																		: 'progress-contributor-info'
+																	? 'progress-contributor-info deleted-user'
+																	: 'progress-contributor-info'
 																	}`}
 															>
 																<Box className='user-info'>
@@ -428,8 +431,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															{/* add deleted-user class for deleted user */}
 															<Box
 																className={`${loginUserAvatar.isActive === false
-																		? 'progress-contributor-progress deleted-user'
-																		: 'progress-contributor-progress'
+																	? 'progress-contributor-progress deleted-user'
+																	: 'progress-contributor-progress'
 																	}`}
 															>
 																<Box className='progress-contributor-progress-inner'>
@@ -578,10 +581,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																{0 && !loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																	? '--'
 																	: kr?.metricId === Enums.ONE
-																	? '--'
-																	: loginUserAvatar.actualContribution
-																	? getPercentageUpperValue(loginUserAvatar.actualContribution) + '%'
-																	: 0 + '%'}
+																		? '--'
+																		: loginUserAvatar.actualContribution
+																			? getPercentageUpperValue(loginUserAvatar.actualContribution) + '%'
+																			: 0 + '%'}
 															</Typography>
 														</Box>
 													</Box>
@@ -594,8 +597,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															item && (
 																<Box
 																	className={`progress-contributor-row ${(currentUser || !props.isTeamView) && item.employeeId === userDetail.employeeId
-																			? 'progress-parent-row'
-																			: 'contributor-list-info'
+																		? 'progress-parent-row'
+																		: 'contributor-list-info'
 																		} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
 																>
 																	{' '}
@@ -603,8 +606,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		{/* add deleted-user class for deleted user */}
 																		<Box
 																			className={`${item.isActive === false
-																					? 'progress-contributor-info deleted-user'
-																					: 'progress-contributor-info'
+																				? 'progress-contributor-info deleted-user'
+																				: 'progress-contributor-info'
 																				}`}
 																		>
 																			<Box className='user-info'>
@@ -707,8 +710,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		{/* add deleted-user class for deleted user */}
 																		<Box
 																			className={`${item.isActive === false
-																					? 'progress-contributor-progress deleted-user'
-																					: 'progress-contributor-progress'
+																				? 'progress-contributor-progress deleted-user'
+																				: 'progress-contributor-progress'
 																				}`}
 																		>
 																			<Box className='progress-contributor-progress-inner'>
@@ -876,10 +879,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				item.employeeId === userDetail.employeeId
 																				? '--'
 																				: kr?.metricId === Enums.ONE
-																				? '--'
-																				: item.actualContribution
-																				? getPercentageUpperValue(item.actualContribution) + '%'
-																				: 0 + '%'}
+																					? '--'
+																					: item.actualContribution
+																						? getPercentageUpperValue(item.actualContribution) + '%'
+																						: 0 + '%'}
 																		</Typography>
 																	</Box>
 																</Box>
