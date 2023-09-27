@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { Box, ClickAwayListener, Grow, List, ListItem, Paper, Popper, Tab, Tabs } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +13,7 @@ import { CycleDropdown } from '../../../Common/CycleDropdown';
 import { useDispatch, useSelector } from 'react-redux';
 import { setDefaultOkrName } from '../../../../action/common';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-import { getCycleDefaultSelection } from '../../../../config/utils';
+import { checkUnSavePopUpVisible, getCycleDefaultSelection } from '../../../../config/utils';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { Enums } from '../../../../config/enums';
@@ -26,6 +26,7 @@ import {
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { AlignSettingsTab } from './AlignSettingsTab';
 import { getOkrMasterData } from '../../../../action/myGoal';
+import AlertDialog from '../../../Common/Dialog';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -97,6 +98,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		selectedListDetails: [], // For UI Use
 		defaultGoalKeys: [defaultGoalKeyObject],
 	};
+	const refObject = useRef<any>(null);
+
 	const [showLoader, setShowLoader] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [cycleList, setCycleList] = useState([]);
@@ -131,6 +134,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [defaultOkrDesignationDetails, setDefaultOkrDesignationDetails] = useState([]);
 	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
 	const [editDetails, setEditDetails] = useState<any>(null);
+	const [isDefaultOkrFormEdited, setIsDefaultOkrFormEdited] = useState<boolean>(false);
+	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -204,6 +209,64 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			setSelectedCycle(currentCycle[0]);
 		}
 	}, [cycleMasterData, parentOrganisation]);
+
+	/** OUT SIDE CLICK */
+	// useEffect(() => {
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [isDefaultOkrFormEdited]);
+
+	const handleClickOutside = (event: any) => {
+		if (
+			refObject.current &&
+			!refObject.current?.contains(event.target) &&
+			(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
+			isDefaultOkrFormEdited
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+
+				// console.log('isDefaultOkrFormEdited === OPEN Model ===> ', isDefaultOkrFormEdited);
+				setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', event: event });
+			}
+		}
+	};
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalPerformanceProps?.event) {
+				// handleAddPerformanceReviewBtnClick({}, false, 'Add');
+				// setIsDefaultOkrFormEdited(false);
+				// handleBackButtonClick();
+				setDefaultOkrOpen(false);
+				setTabSelected(1);
+				setDefaultOkrFormDetails(defaultOkrDetailsObj);
+				setEditDetails(null);
+				setIsDefaultOkrFormEdited(false);
+				/** OUT SIDE CLICK */
+				await setIsDefaultOkrFormEdited(false);
+				const { target } = modalPerformanceProps?.event || {};
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+			} else {
+				// setPerformanceReviewFormType('Add');
+				// setEditableDetails(null);
+				// setSelectedTemplateDetails([]);
+				// setSelectedCoreValueTemplateDetails([]);
+				// setIsDefaultOkrFormEdited(false);
+			}
+
+			setModalPerformanceProps({ open: false, message: '', details: '' });
+		} else {
+			setModalPerformanceProps({ open: false, message: '', details: '' });
+		}
+	};
 
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -463,6 +526,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			{defaultOkrOpen ? (
 				<CreateDefaultOkr
 					{...props}
+					refObject={refObject}
 					defaultOkrDetailsObj={defaultOkrDetailsObj}
 					setDefaultOkrOpen={setDefaultOkrOpen}
 					setTabSelected={setTabSelected}
@@ -482,6 +546,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					setSelectedCycle={setSelectedCycle}
 					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
 					showApiMsg={showApiMsg}
+					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
+					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
 				/>
 			) : (
 				<>
@@ -549,6 +615,16 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
+
+			{modalPerformanceProps && modalPerformanceProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalPerformanceProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalPerformanceProps.open}
+				/>
+			)}
 		</>
 	);
 };
