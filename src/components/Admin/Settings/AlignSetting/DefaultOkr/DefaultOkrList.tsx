@@ -381,7 +381,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 														</Box>
 													</Box>
 												</Box>
-												<Box className='default-okr-field-actions'>
+												{selectedCycleDetails.cycleStatus !== 1 && <Box className='default-okr-field-actions'>
 													<OKRButton
 														className='clone-btn'
 														id='obj-clone-btn'
@@ -403,7 +403,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 														title={t('delete')}
 														handleClick={(e: any) => handleDeleteDefaultOkrClick(e, objData)}
 													/>
-												</Box>
+												</Box>}
 											</Box>
 										</ListItem>
 										<ListItem className='default-okr-col2'>

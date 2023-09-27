@@ -43,7 +43,9 @@ export const SubHeader: React.FC<any> = (props) => {
 	const { currentSettingTab, defaultOkrTagName } = useSelector((state: any) => state.commonReducer);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-
+	const {
+		selectedPastCycle
+   } = useSelector((state: any) => state.adminDefaultOkrReducer);
 	useEffect(() => {
 		// if (tabSelected) {
 		setAnchorEl(null);
@@ -98,8 +100,8 @@ export const SubHeader: React.FC<any> = (props) => {
 						{...props}
 					/>
 				</Box>
-
-				<Box className='page-subheader-right' id='admin-plus-icon'>
+{console.log(selectedPastCycle)}
+				{!selectedPastCycle && <Box className='page-subheader-right' id='admin-plus-icon'>
 					{props.tabSelected !== 3 && (
 						<>
 							{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
@@ -308,7 +310,7 @@ export const SubHeader: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-				</Box>
+				</Box>}
 			</Box>
 
 			{modalOpen && (
