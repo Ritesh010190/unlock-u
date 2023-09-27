@@ -1664,7 +1664,7 @@
 	"krWeightage":"Key Result weightage",
 	"krTarget":"Key Resul target",
 	"krDesignation":"Designation, Employee level, or user",
-	"publishText":"Are you sure you wish to publish these objectives. The draft objectives will not be published (if any).",
+	"publishText":"Are you sure you wish to publish these objectives? The draft objectives will not be published (if any).",
 	"changeWeightOrTargetToggle": "Changing the selection here will have a major impact on your assigned user's dashboard. Do you still want to proceed?",
 	"changingTabOnRoleDrawer": "Merging employee designations, employee levels, and user data is not recommended, as switching tabs may result in potential data loss. Are you sure you want to proceed?",
 	"changingTabOnRoleDrawerEdit": "Merging employee designations, employee levels, and user data is not recommended, as switching tabs results in potential data loss. You will not be able to recover the already assigned list once changed.",
