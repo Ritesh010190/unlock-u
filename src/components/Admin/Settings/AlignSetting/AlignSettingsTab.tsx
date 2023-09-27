@@ -21,6 +21,7 @@ import {
 	getDefaultOkrCycleDetails,
 	getDefaultOkrDesignation,
 	getDefaultOkrPerformanceRole,
+	pastCycleSelected,
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { CycleDropdownData } from '../../../Common/CycleDropdownData';
@@ -40,7 +41,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 		isCurrentCycle,
 		selectedCycle,
 	} = props;
-
+	const dispatch = useDispatch();
 	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
 	const currentCycleYear = getLocalStorageItem('year') || null;
 	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
@@ -74,6 +75,14 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 			year: year || currentSelectedCycleYear,
 		});
 		handleTabChange({}, 1);
+		if (quarterData.cycleStatus === 1) {
+
+			dispatch(pastCycleSelected(true));
+		} else {
+			dispatch(pastCycleSelected(false));
+		}
+
+
 	};
 
 	const handleClose = (event: any) => {
@@ -96,11 +105,10 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					label={
 						<Box>
 							{parentOrganisation?.defaultOkrTagName || ''}
-							{`${' '}${t('cycle')} : ${
-								selectedCycleDetails
+							{`${' '}${t('cycle')} : ${selectedCycleDetails
 									? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
 									: ''
-							}`}
+								}`}
 							<span className='arrowIcon'>
 								<BottomArrowIcon />
 							</span>
@@ -156,7 +164,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 											<CycleDropdownData
 												allCycleDetails={cycleDetailsForDefaultOkr}
 												currentCycleId={currentCycleId}
-												handleChange={() => {}}
+												handleChange={() => { }}
 												redirectTo={(id: any, quarterData: any, year: any) => {
 													handleCycleChange(id, quarterData, year);
 												}}
