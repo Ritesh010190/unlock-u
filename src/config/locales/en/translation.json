@@ -1678,5 +1678,6 @@
 	"downloadDefaultOKRs":"Download Default OKRs",
 	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard.",
 	"defaultAttributeText":"You do not have the permission to change these attributes, they are set by the administrator.",
-	"defaultOkrDeleteConfirm":"Deleting this Objective will delete the objective from the end user's dashboard as well."
+	"defaultOkrDeleteConfirm":"Deleting this Objective will delete the objective from the end user's dashboard as well.",
+	"defaultKrAttributeText":"You do not have permission to change these attributes, they are set by the administrator. However, you still can set the sentiments."
 }
