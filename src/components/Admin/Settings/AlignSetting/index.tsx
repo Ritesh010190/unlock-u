@@ -22,6 +22,7 @@ import {
 	getDefaultOkrDesignation,
 	getDefaultOkrDetailsForEditCall,
 	getDefaultOkrPerformanceRole,
+	pastCycleSelected,
 } from '../../../../action/adminDefaultOkr';
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { AlignSettingsTab } from './AlignSettingsTab';
@@ -47,7 +48,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		cycleDetailsForDefaultOkr,
 		designationDetailsForDefaultOkr,
 		performanceRoleDetailsForDefaultOkr,
-		openCopyOkr,
+		openCopyOkr, 
 	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const moment = extendMoment(Moment);
@@ -134,7 +135,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
-
+	useEffect(() => {
+		dispatch(pastCycleSelected(false));
+	}, []);
 	useEffect(() => {
 		if (
 			cycleDetailsForDefaultOkr &&
