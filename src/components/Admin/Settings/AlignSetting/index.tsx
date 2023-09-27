@@ -38,6 +38,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		defaultOkrOpen,
 		setDefaultOkrOpen,
 		setTabSelected,
+		handleClickDefaultOkr,
 	} = props;
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
@@ -539,6 +540,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									selectedCycleDetails={selectedCycleDetails}
 									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
 									showApiMsg={showApiMsg}
+									handleClickDefaultOkr={handleClickDefaultOkr}
 								/>
 							</SettingsTabPanel>
 						</Box>

@@ -4,7 +4,7 @@ import { DefaultOkrList } from './DefaultOkrList';
 import CloneDefaultOkrDialog from './CloneDefaultOkrDialog';
 
 export const DefaultOkr: React.FC<any> = (props: any) => {
-	// const { selectedCycleDetails, setShowLoader } = props;
+	const { handleClickDefaultOkr } = props;
 	// const { enqueueSnackbar } = useSnackbar();
 	// const { t } = useTranslation();
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
@@ -26,6 +26,7 @@ export const DefaultOkr: React.FC<any> = (props: any) => {
 				// selectedCycleDetails={selectedCycleDetails}
 				handleCloneOkr={handleCloneOkr}
 				// setShowLoader={setShowLoader}
+				handleClickDefaultOkr={handleClickDefaultOkr}
 			/>
 			<CloneDefaultOkrDialog
 				modalOpen={openCloneDialog}

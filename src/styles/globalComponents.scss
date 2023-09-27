@@ -661,8 +661,8 @@
 			margin-bottom: 0;
 		}
 		.get-started-card {
-			padding: 1em 1em 0.875em;
-			margin-top: 2.25em;
+			padding: 20px 13px 13px;
+			margin-top: 38px;
 			max-width: 450px;
 			@include flex;
 			@include align-items(center);
@@ -677,6 +677,7 @@
 				color: rgba($color-primary2, 0.7);
 			}
 			.MuiLink-root {
+				margin-right: 30px;
 				@include flex;
 				@include align-items(center);
 				text-transform: uppercase;
@@ -685,8 +686,23 @@
 				font-weight: $font-weight-bold;
 				text-decoration: none;
 				svg {
-					margin-right: 0.25em;
+					margin-right: 5px;
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
 				}
+				&:last-child {
+					margin-right: 0;
+				}
+			}
+			.get-started-card-content {
+				padding-bottom: 10px;
+			}
+			.get-started-card-link {
+				@include flex;
+				@include align-items(center);
 			}
 		}
 		.or-separator {
