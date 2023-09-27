@@ -1189,7 +1189,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
-				console.log('A 1');
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -1198,7 +1197,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
-			console.log('A 2');
 			setShowLoader(false);
 		}
 	};
@@ -1247,7 +1245,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					});
 				}
 				// */
-				console.log('A 3');
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -1256,7 +1253,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
-			console.log('A 4');
 			setShowLoader(false);
 		}
 	};
@@ -1314,7 +1310,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
-			console.log('A 6');
 			setShowLoader(false);
 		}
 	};
