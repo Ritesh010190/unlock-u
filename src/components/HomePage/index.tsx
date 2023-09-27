@@ -122,11 +122,11 @@ const Home: React.FC<any> = (props: any) => {
 					const month = startDate.toLocaleString('default', { month: 'long' });
 					const year = startDate.getFullYear();
 
-					const formattedDate = `${day}/${month}/${year}`;
+					const formattedDate = `${day} ${month} ${year}`;
 					const startTime = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 					const endTime = endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-					const downTimeData = `<strong>[date ${formattedDate}] from [start time ${startTime}] to [end time ${endTime}]</strong>`;
+					const downTimeData = `${formattedDate} from ${startTime} to ${endTime}`;
 					setDownTimeData(entity.downTimeMessage.replace('{0}', downTimeData));
 				}
 			}
