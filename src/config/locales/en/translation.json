@@ -1058,6 +1058,7 @@
 	"allokrs": "All OKRs",
 	"searchOkrs": "Search OKRs",
 	"lastTwoCycles": "Last 2 Cycles",
+	"copyBtnLevel": "Copy",
 	"importBtnLevel": "Copy",
 	"inviteUser": "Send Unlock:Talent invitation to user?",
 	"disableInviteLabel": "This user will not receive an email invitation upon saving.",

@@ -27,6 +27,7 @@ import {
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { AlignSettingsTab } from './AlignSettingsTab';
 import { getOkrMasterData } from '../../../../action/myGoal';
+import { ImportOkrMainDrawer } from './AdminImportOkr/ImportOkrMainDrawer';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -48,7 +49,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		cycleDetailsForDefaultOkr,
 		designationDetailsForDefaultOkr,
 		performanceRoleDetailsForDefaultOkr,
-		openCopyOkr, 
+		openCopyOkr,
 	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const moment = extendMoment(Moment);
@@ -132,6 +133,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [defaultOkrDesignationDetails, setDefaultOkrDesignationDetails] = useState([]);
 	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
 	const [editDetails, setEditDetails] = useState<any>(null);
+	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -455,7 +457,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
-
+	const handleImportDrawerOpen = () => {
+		setOpenImportOkr(true);
+	};
 	return (
 		<>
 			{showLoader && (
@@ -552,6 +556,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
+			{openImportOkr && <ImportOkrMainDrawer open={openImportOkr} handleImportDrawerOpen={handleImportDrawerOpen} />}
 		</>
 	);
 };
