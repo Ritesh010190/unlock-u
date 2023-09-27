@@ -198,6 +198,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						setPerformanceReviewFormType={setPerformanceReviewFormType}
 						setDefaultOkrOpen={setDefaultOkrOpen}
 						defaultOkrOpen={defaultOkrOpen}
+						handleClickDefaultOkr={handleClickDefaultOkr}
 					/>
 				</AdminTabPanel>
 
