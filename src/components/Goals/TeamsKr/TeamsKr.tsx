@@ -265,6 +265,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 
 	const handleBack = (screenNum: number) => {
 		setCurrentScreen(screenNum);
+		screenNum === 0 && setOpenScreen(0);
 	};
 
 	const handleNext = async (screenNumber: number) => {

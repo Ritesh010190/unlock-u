@@ -827,34 +827,37 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		deleteType: string, // single bulk
 		assignType: number // 1 2 3
 	) => {
-		setModalPerformanceProps({
-			open: true,
-			message: 'Are you sure you want to delete selected records?',
-			details: {
-				headingText: t('assignRoleDelete'),
-				subHeading: ' ',
-				matchString: Enums.DELETE_TEXT,
-				item,
-				indexVal,
-				deleteType: 'ROLE',
-				assignType,
-			},
-			type: 'ROLE',
-		});
-		// setModalProps({
-		// 	open: true,
-		// 	message: '',
-		// 	module: 'confirmation',
-		// 	details: {
-		// 		headingText: t('assignRoleDelete'),
-		// 		subHeading: ' ',
-		// 		matchString: Enums.DELETE_TEXT,
-		// 		item,
-		// 		indexVal,
-		// 		deleteType: 'ROLE',
-		// 		assignType,
-		// 	},
-		// });
+		if (defaultOkrFormDetails?.status !== Enums.TWO) {
+			setModalPerformanceProps({
+				open: true,
+				message: 'Are you sure you want to delete selected records?',
+				details: {
+					headingText: t('assignRoleDelete'),
+					subHeading: ' ',
+					matchString: Enums.DELETE_TEXT,
+					item,
+					indexVal,
+					deleteType: 'ROLE',
+					assignType,
+				},
+				type: 'ROLE',
+			});
+		} else {
+			setModalProps({
+				open: true,
+				message: '',
+				module: 'confirmation',
+				details: {
+					headingText: t('assignRoleDelete'),
+					subHeading: ' ',
+					matchString: Enums.DELETE_TEXT,
+					item,
+					indexVal,
+					deleteType: 'ROLE',
+					assignType,
+				},
+			});
+		}
 	};
 	const deleteDefaultOkr = async (okrDetails: any) => {
 		try {
@@ -927,6 +930,21 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						setSelectedOkrListCycleDetails({
 							...selCycleData,
 						});
+					}
+				} else if (details && details?.deleteType === 'ROLE') {
+					const { item, indexVal, deleteType, assignType } = details || {};
+					if (assignType === Enums.ONE) {
+						let updatedList = [...selectedDesignationOptions];
+						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+						setSelectedDesignationOptions(updatedList);
+					} else if (assignType === Enums.TWO) {
+						let updatedList = [...selectedPerformanceRoleOptions];
+						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+						setSelectedPerformanceRoleOptions(updatedList);
+					} else if (assignType === Enums.THREE) {
+						let updatedList = [...selectedUsersOptions];
+						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
+						setSelectedUsersOptions(updatedList);
 					}
 				}
 				setModalProps({ open: false, message: '', details: '' });
