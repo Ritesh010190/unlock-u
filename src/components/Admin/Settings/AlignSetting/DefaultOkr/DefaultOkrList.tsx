@@ -1,21 +1,15 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Avatar,
-	Box,
-	Chip,
-	ClickAwayListener,
-	Collapse,
-	FormLabel,
-	List,
-	ListItem,
-	Popper,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, Typography, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { AlertInfoIcon, CollapseAllIcon, DownloadIcon, ExpandAllIcon } from '../../../../../config/svg/CommonSvg';
-import { DeleteIcon, EditIcon, PublishedOnIcon } from '../../../../../config/svg/CommonSvgIcon';
+import {
+	AlertInfoIcon,
+	CollapseAllIcon,
+	CopyOkrsIcon,
+	DownloadIcon,
+	ExpandAllIcon,
+} from '../../../../../config/svg/CommonSvg';
+import { AddIconBlue, DeleteIcon, EditIcon, PublishedOnIcon } from '../../../../../config/svg/CommonSvgIcon';
 import '../../../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
 import { AssignChip } from './AssignChip';
 import { RightArrowIcon } from '../../../../../config/svg/ArrowSvg';
@@ -31,10 +25,19 @@ import {
 import { getMonthDate, getUserDetails } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
+import { AnimatedIcon } from '../../../../Common/AnimatedIcon';
+import AddUserImg from '../../../../../images/copy-import-previous-goal.svg';
 
 export const DefaultOkrList: React.FC<any> = (props: any) => {
-	const { handleCloneOkr, showLoader, setShowLoader, handleEditDefaultOkrClick, showApiMsg, selectedCycleDetails } =
-		props;
+	const {
+		handleCloneOkr,
+		showLoader,
+		setShowLoader,
+		handleEditDefaultOkrClick,
+		showApiMsg,
+		selectedCycleDetails,
+		handleClickDefaultOkr,
+	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
 	const dispatch = useDispatch();
@@ -292,12 +295,45 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			)}
+
 			{showLoader ? (
 				<Box className='loading-center'>
 					<Typography>{t('loading')}</Typography>
 				</Box>
 			) : listingData.length === 0 ? (
-				<Box> No Records</Box>
+				<Box className='no-records-area'>
+					<Box className='no-record-message'>
+						<Typography variant='h2' component='h2'>
+							{t('createCopyDefaultOkrsTitle')}
+						</Typography>
+						<Typography>{t('createCopyDefaultOkrsSubTitle')}</Typography>
+						<Box className='get-started-card'>
+							<AnimatedIcon
+								className='add-user-img'
+								width='157'
+								type='image/svg+xml'
+								alt='No user'
+								imagePath={AddUserImg}
+							/>
+
+							<Box>
+								<Box className='get-started-card-content'>
+									<Typography>{t('createCopyDefaultOkrsCard')}</Typography>
+								</Box>
+								<Box className='get-started-card-link'>
+									<Link onClick={handleClickDefaultOkr}>
+										<AddIconBlue />
+										{t('letsCreatetxt')}
+									</Link>
+									<Link onClick={(e: any) => props.addUserClick(e, 'addNewUsers')}>
+										<CopyOkrsIcon />
+										{t('copyOKRs')}
+									</Link>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
 			) : (
 				listingData.map((objData: any) => (
 					<Box className='default-okr-listing'>

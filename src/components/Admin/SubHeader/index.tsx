@@ -2,7 +2,7 @@ import { Box, Button, ListItem, ListItemAvatar, ListItemText, Tooltip, Typograph
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { AddIconSvg, CopyOkrsIcon, DashIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, CopyOkrsIconColored, DashIcon } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams, supportModulePerform } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
@@ -296,7 +296,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemAvatar>
-												<CopyOkrsIcon />
+												<CopyOkrsIconColored />
 											</ListItemAvatar>
 											<ListItemText primary={t('copyOKRs')} />
 										</ListItem>

@@ -1678,5 +1678,9 @@
 	"downloadDefaultOKRs":"Download Default OKRs",
 	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard.",
 	"defaultAttributeText":"You do not have the permission to change these attributes, they are set by the administrator.",
-	"defaultOkrDeleteConfirm":"Deleting this Objective will delete the objective from the end user's dashboard as well."
+	"defaultOkrDeleteConfirm":"Deleting this Objective will delete the objective from the end user's dashboard as well.",
+	"createCopyDefaultOkrsTitle":"Create or Copy Default OKRs",
+	"createCopyDefaultOkrsSubTitle":"OKRs will be formulated using a foundation of KPIs and committed OKRs.",
+	"createCopyDefaultOkrsCard":"Let's start creating OKRs and assign specific users or roles to them.",
+	"letsCreatetxt":"Let's Create"
 }
