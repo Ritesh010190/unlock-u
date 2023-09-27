@@ -489,3 +489,5 @@ export const COPY_OKR = `${OkrManagement}/DefaultOkr/copyOkr`;
 export const CLONE_OKR = `${OkrManagement}/DefaultOkr/CloneOKR`;
 export const PUBLISH_LIST = `${OkrManagement}/DefaultOkr/PublishOkr`;
 export const DOWNLOAD_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrReport`;
+export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
+
