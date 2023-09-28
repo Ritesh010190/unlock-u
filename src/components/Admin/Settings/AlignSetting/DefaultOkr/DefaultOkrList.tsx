@@ -222,11 +222,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		}
 	};
 	const handlePublishButton = () => {
-		
-		if( republishButton === 4){
+		if (republishButton === 4) {
 			handleRePublishOkr();
-
-		}else{
+		} else {
 			setModalOpen(true);
 		}
 	};

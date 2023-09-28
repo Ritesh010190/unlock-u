@@ -405,79 +405,115 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																<Box className='okr-list-panel-head'>
 																	<List component='ul' disablePadding>
 																		<ListItem className='assign-role-col1'>
-																			<Typography
-																				onClick={(e) => sortUserList(e, 'name', krItem?.defaultGoalKeyAssignMappings)}
-																				variant='body2'
-																				className={
-																					sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																				}
-																				// id={'role_name_sort'}
-																			>
-																				<span className='sortable-label'>
-																					<span className='txt-wrap'>
-																						{t('nameLabel')} <SortingIcon />
+																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+																				<Typography variant='body2'>
+																					<span className='sortable-label'>
+																						<span className='txt-wrap'>{t('nameLabel')}</span>
 																					</span>
-																				</span>
-																			</Typography>
+																				</Typography>
+																			) : (
+																				<Typography
+																					onClick={(e) => sortUserList(e, 'name', krItem?.defaultGoalKeyAssignMappings)}
+																					variant='body2'
+																					className={
+																						sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																					}
+																					// id={'role_name_sort'}
+																				>
+																					<span className='sortable-label'>
+																						<span className='txt-wrap'>
+																							{t('nameLabel')} <SortingIcon />
+																						</span>
+																					</span>
+																				</Typography>
+																			)}
 																		</ListItem>
 																		<ListItem className='assign-role-col2'>
-																			<Typography
-																				onClick={(e) =>
-																					sortUserList(
-																						e,
-																						defaultOkrFormDetails?.assignType === Enums.THREE ? 'emailId' : 'userCount',
-																						krItem?.defaultGoalKeyAssignMappings
-																					)
-																				}
-																				variant='body2'
-																				className={
-																					sortingColumn === 'userCount' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																				}
-																				// id={'role_users_count_-sort'}
-																			>
-																				<span className='sortable-label'>
+																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+																				<Typography variant='body2'>
 																					<span className='txt-wrap'>
 																						{defaultOkrFormDetails?.assignType === Enums.THREE
 																							? t('emailLabel')
-																							: t('numberUser')}{' '}
-																						<SortingIcon />
+																							: t('numberUser')}
 																					</span>
-																				</span>
-																			</Typography>
+																				</Typography>
+																			) : (
+																				<Typography
+																					onClick={(e) =>
+																						sortUserList(
+																							e,
+																							defaultOkrFormDetails?.assignType === Enums.THREE
+																								? 'emailId'
+																								: 'userCount',
+																							krItem?.defaultGoalKeyAssignMappings
+																						)
+																					}
+																					variant='body2'
+																					className={
+																						sortingColumn === 'userCount' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																					}
+																					// id={'role_users_count_-sort'}
+																				>
+																					<span className='sortable-label'>
+																						<span className='txt-wrap'>
+																							{defaultOkrFormDetails?.assignType === Enums.THREE
+																								? t('emailLabel')
+																								: t('numberUser')}{' '}
+																							<SortingIcon />
+																						</span>
+																					</span>
+																				</Typography>
+																			)}
 																		</ListItem>
 																		<ListItem className='assign-role-col3'>
-																			<Typography
-																				onClick={(e) => sortUserList(e, 'weight', krItem?.defaultGoalKeyAssignMappings)}
-																				variant='body2'
-																				className={
-																					sortingColumn === 'weight' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																				}
-																				// id={'role_users_count_sort'}
-																			>
-																				<span className='sortable-label'>
-																					<span className='txt-wrap'>
-																						{t('weightLabel')} <SortingIcon />
+																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+																				<Typography variant='body2'>
+																					<span className='txt-wrap'>{t('weightLabel')}</span>
+																				</Typography>
+																			) : (
+																				<Typography
+																					onClick={(e) =>
+																						sortUserList(e, 'weight', krItem?.defaultGoalKeyAssignMappings)
+																					}
+																					variant='body2'
+																					className={
+																						sortingColumn === 'weight' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																					}
+																					// id={'role_users_count_sort'}
+																				>
+																					<span className='sortable-label'>
+																						<span className='txt-wrap'>
+																							{t('weightLabel')} <SortingIcon />
+																						</span>
 																					</span>
-																				</span>
-																			</Typography>
+																				</Typography>
+																			)}
 																		</ListItem>
 																		<ListItem className='assign-role-col4'>
-																			<Typography
-																				onClick={(e) =>
-																					sortUserList(e, 'targetValue', krItem?.defaultGoalKeyAssignMappings)
-																				}
-																				variant='body2'
-																				className={
-																					sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'
-																				}
-																				// id={'role_users_count_sort'}
-																			>
-																				<span className='sortable-label'>
-																					<span className='txt-wrap'>
-																						{t('startTargetLabel')} <SortingIcon />
+																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+																				<Typography variant='body2'>
+																					<span className='txt-wrap'>{t('startTargetLabel')}</span>
+																				</Typography>
+																			) : (
+																				<Typography
+																					onClick={(e) =>
+																						sortUserList(e, 'targetValue', krItem?.defaultGoalKeyAssignMappings)
+																					}
+																					variant='body2'
+																					className={
+																						sortingColumn === 'targetValue'
+																							? `sort-title ${sortOrder}`
+																							: 'sort-title asc'
+																					}
+																					// id={'role_users_count_sort'}
+																				>
+																					<span className='sortable-label'>
+																						<span className='txt-wrap'>
+																							{t('startTargetLabel')} <SortingIcon />
+																						</span>
 																					</span>
-																				</span>
-																			</Typography>
+																				</Typography>
+																			)}
 																		</ListItem>
 																	</List>
 																</Box>
