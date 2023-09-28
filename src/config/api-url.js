@@ -339,6 +339,7 @@ export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycl
 export const IS_NEW_PERFORMANCE_ROLE = `${UserManagement}/PerformanceAlert/IsNewPerformanceRole`;
 // Performance Role API url list
 export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
+export const ANY_DEFAULT_OKR = `${UserManagement}/AnyDefaultOkrs`;
 export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;
 export const PERFORMANCE_CYCLE_EMPLOYEE = `${UserManagement}/PerformanceCycleEmployee/List`;
 export const PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE = `${UserManagement}/PerformanceCycleEmployee/Include`;
