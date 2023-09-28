@@ -391,6 +391,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
 					setIsDefaultOkrFormEdited(true);
 				}
+			} else if (modalPerformanceProps?.type === 'DefaultOKR') {
+				deleteDefaultOkr(modalPerformanceProps?.details?.okrDetails);
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
@@ -409,18 +411,38 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleOkrDeletionClick = (event: any, okrDetails: any) => {
 		try {
 			if (mode !== 'Add') {
-				setModalProps({
-					open: true,
-					message: '',
-					module: 'confirmation',
-					details: {
-						deleteType: 'OKR',
-						headingText: t('deleteOkrAlertMessage'),
-						okrDetails,
-						//subHeading: t('deletePerformanceCycleSubHead'),
-						//matchString: Enums.DELETE_TEXT,
-					},
-				});
+				if (okrDetails?.status === Enums.ONE) {
+					let msg = '';
+					const goalKeys =
+						okrDetails?.defaultGoalKeys && okrDetails?.defaultGoalKeys?.length
+							? okrDetails?.defaultGoalKeys?.filter((item: any) => item.name)
+							: [];
+					if (goalKeys?.length === Enums.ZERO) {
+						msg = t('deleteOkrAlertMessage');
+					} else if (goalKeys?.length) {
+						msg = t('deleteOkrAlertMessageNew');
+					}
+					setModalPerformanceProps({
+						open: true,
+						message: msg,
+						type: 'DefaultOKR',
+						details: { okrDetails: okrDetails, deleteType: 'DefaultOKR' },
+						event: event,
+					});
+				} else {
+					setModalProps({
+						open: true,
+						message: '',
+						module: 'confirmation',
+						details: {
+							deleteType: 'OKR',
+							headingText: t('deleteOkrAlertMessage'),
+							okrDetails,
+							//subHeading: t('deletePerformanceCycleSubHead'),
+							//matchString: Enums.DELETE_TEXT,
+						},
+					});
+				}
 			} else {
 				setModalPerformanceProps({
 					open: true,
