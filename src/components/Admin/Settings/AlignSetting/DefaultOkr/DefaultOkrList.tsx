@@ -29,6 +29,7 @@ import { Enums } from '../../../../../config/enums';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { AnimatedIcon } from '../../../../Common/AnimatedIcon';
 import AddUserImg from '../../../../../images/copy-import-previous-goal.svg';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const {
@@ -55,6 +56,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const [publishDisabled, setPublishDisabled] = useState(false);
 	const [publishButton, setPublishButton] = useState<number>(0);
 	const [republishButton, setReublishButton] = useState<number>(0);
+	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
 		defaultOkrAPICall();
@@ -189,31 +191,60 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const handleDeleteDefaultOkrClick = (event: any, okrDetails: any) => {
 		try {
 			// console.log('handleDeleteDefaultOkrClick ===> ', okrDetails);
-			setModalProps({
-				open: true,
-				message: '',
-				details: {
-					okrDetails: okrDetails,
-					deleteType: 'DefaultOKR',
-					headingText: t('deleteOkrAlertMessageNew'),
-					subHeading: '',
-					matchString: Enums.DELETE_TEXT,
-				},
-			});
+			if (okrDetails?.status === Enums.ONE) {
+				let msg = '';
+				if (okrDetails?.defaultGoalKeyResponse?.length === Enums.ZERO) {
+					msg = t('deleteOkrAlertMessage');
+				} else if (okrDetails?.defaultGoalKeyResponse?.length) {
+					msg = t('deleteOkrAlertMessageNew');
+				}
+				setModalPerformanceProps({
+					open: true,
+					message: msg,
+					details: { okrDetails: okrDetails, deleteType: 'DefaultOKR' },
+					event: event,
+				});
+			} else {
+				setModalProps({
+					open: true,
+					message: '',
+					details: {
+						okrDetails: okrDetails,
+						deleteType: 'DefaultOKR',
+						headingText: t('deleteOkrAlertMessageNew'),
+						subHeading: '',
+						matchString: Enums.DELETE_TEXT,
+					},
+				});
+			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handlePublishButton = () => {
-		
-		if( republishButton === 4){
+		if (republishButton === 4) {
 			handleRePublishOkr();
-
-		}else{
+		} else {
 			setModalOpen(true);
 		}
 	};
 
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			const { details } = modalPerformanceProps || {};
+			if (details && details?.deleteType === 'DefaultOKR') {
+				const okrDetails = details?.okrDetails || null;
+				if (okrDetails) {
+					deleteDefaultOkr(okrDetails);
+				}
+			}
+
+			setModalPerformanceProps({ open: false, message: '', details: '' });
+		} else {
+			setModalPerformanceProps({ open: false, message: '', details: '' });
+		}
+	};
 	const handleConfirmationCloseModal = async (e: any, type: any) => {
 		try {
 			if (type === 1) {
@@ -378,7 +409,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				listingData.map((objData: any) => (
 					<Box
 						className={`default-okr-listing ${
-							highlightDefaultOkr === objData?.defaultGoalObjectiveId ? 'highlight-row' : ''
+							highlightDefaultOkr === objData?.defaultGoalObjectiveId ? 'highlight-default-row' : ''
 						}`}
 					>
 						<Box className='default-okr-list-panel'>
@@ -553,6 +584,15 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					message={t('publishText')}
 					handleCloseModal={handleCloseAlertModal}
 					modalOpen={modalOpen}
+				/>
+			)}
+			{modalPerformanceProps && modalPerformanceProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalPerformanceProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalPerformanceProps.open}
 				/>
 			)}
 		</>

@@ -205,4 +205,10 @@
 	.no-record-message {
 		padding-top: 2em;
 	}
+	&.highlight-default-row {
+		.default-okr-list-panel-inner {
+			background-color: $color-okr-highlighter !important;
+			border: 2px solid $color-border-info;
+		}
+	}
 }
