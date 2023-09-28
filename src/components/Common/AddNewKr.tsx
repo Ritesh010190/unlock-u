@@ -47,6 +47,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		handleOpenGenerateKrDrawer,
 		isValidOkrKr,
 	} = props;
+	const [errorOpen, setErrorOpen] = useState<boolean>(false);
 
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
 
@@ -186,7 +187,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													<Box className='okr-field-actions'>
 														<OKRButton
 															title={t('okrHoverText')}
-															openTooltip={isValidOkrKr(item, 'kr')}
 															className={
 																!checkMandatoryFieldforKR(item) && finalSubmitted
 																	? 'settings-btn settings-btn-error'
@@ -207,6 +207,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	? 'tooltip-layout3 tooltip-error-new'
 																	: 'tooltip-layout3'
 															}`}
+															//openTooltip={isValidOkrKr(item, 'kr')}
+															openTooltip={!checkMandatoryFieldforKR(item) && finalSubmitted ? true : false}
 														/>
 
 														<OKRButton
@@ -239,6 +241,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												}
 												isEditable={false}
 												classNames={'create-progress-bar'}
+												setErrorOpen={setErrorOpen}
 											/>
 										</ListItem>
 									) : (

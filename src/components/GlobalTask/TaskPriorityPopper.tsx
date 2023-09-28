@@ -60,7 +60,7 @@ export const TaskPriorityPopper: React.FC<any> = (props: any) => {
 		<>
 			{formDetails?.priority === Enums.ONE ? (
 				<OKRButton
-					className={`blue-btn ${getPriorityClass(formDetails?.priority)}`}
+					className={`blue-btn ${getPriorityClass(formDetails?.priority)} ${isActionable ? '' : 'disable-priority'}`}
 					icon={getPriorityIcon(formDetails?.priority)}
 					title={`${getPriorityName(t, formDetails?.priority)}`}
 					id={uniqueId ? `${uniqueId}_priority_btn` : 'priority_btn'}

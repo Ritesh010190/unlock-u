@@ -70,6 +70,7 @@ import { MomDrawer } from './MomDrawer';
 import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../../config/utils';
 import { getAllGlobalTask } from '../../../action/globalTask';
+import MeetingNotesDownload from './MeetingNotesDownload';
 
 export const Request1on1 = (props: any) => {
 	const { tabSelected } = props;
@@ -145,6 +146,7 @@ export const Request1on1 = (props: any) => {
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
 	const ref3 = useRef<any>(null);
+	const ref4 = useRef<any>(null);
 
 	const [momDrawer, setMomDrawer] = useState<boolean>(false);
 
@@ -206,7 +208,7 @@ export const Request1on1 = (props: any) => {
 	};
 
 	const handleClickOutside = (event: any) => {
-		if (ref3?.current?.contains(event?.target)) {
+		if (ref3?.current?.contains(event?.target) || ref4?.current?.contains(event?.target)) {
 			//
 		} else {
 			const id = createLinkPopupDetail ? document.getElementById(createLinkPopupDetail) : null;
@@ -975,6 +977,7 @@ export const Request1on1 = (props: any) => {
 							: task?.assignedTo?.employeeId || Enums.ZERO,
 					sourceMappingId: requestPayload?.oneToOneDetailId || task?.sourceMappingId,
 					link: formTaskLink,
+					isCheckedInLinked: task?.isCheckedInLinked || false,
 				};
 				taskCreateRequests.push(newTask);
 			});
@@ -1455,6 +1458,15 @@ export const Request1on1 = (props: any) => {
 											<MOMIcon />
 										</Typography>
 									</Tooltip>
+								</>
+							) : (
+								<></>
+							)}
+						</div>
+						<div ref={ref4}>
+							{openLaunchForm && openLaunchForm?.open ? (
+								<>
+									<MeetingNotesDownload setLoader={setLoader} itemDetail={openLaunchForm?.details} {...props} />
 								</>
 							) : (
 								<></>

@@ -23,6 +23,7 @@ import { ResetIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
+import AlertDialog from '../../Common/Dialog';
 
 export const TaskList: React.FC<any> = (props: any) => {
 	const {
@@ -79,6 +80,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 		searchedInEmpId = '',
 		checkInUserEmpId = 0,
 		taskPagingInfo = {},
+		dueDateError = null,
+		setDueDateError = () => {},
+		handleCheckInSelectionOnEdit = () => {},
+		handleRemoveCheckInSelectionOnEdit = () => {},
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -100,6 +105,11 @@ export const TaskList: React.FC<any> = (props: any) => {
 		priority: [],
 	});
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
+	const [dueDateRemovalModalProps, setDueDateRemovalModalProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+	});
 
 	/** Task  filter start */
 	const handleApplyFilterClick = (e: any) => {
@@ -311,8 +321,29 @@ export const TaskList: React.FC<any> = (props: any) => {
 		dispatch(getAllGlobalTask(data, false));
 	};
 
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (dueDateRemovalModalProps?.details) {
+				handleResetButtonClickOnEdit(dueDateRemovalModalProps?.details);
+			}
+			setDueDateRemovalModalProps({ open: false, message: '', details: '' });
+		} else {
+			setDueDateRemovalModalProps({ open: false, message: '', details: '' });
+		}
+	};
+
 	return (
 		<Box className='task-list-area'>
+			{dueDateRemovalModalProps && dueDateRemovalModalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={dueDateRemovalModalProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={dueDateRemovalModalProps.open}
+				/>
+			)}
 			{callingFrom === 'OneOnOneTask' ? (
 				<></>
 			) : (
@@ -412,7 +443,7 @@ export const TaskList: React.FC<any> = (props: any) => {
 			)}
 			{allTaskList && allTaskList.length === Enums.ZERO && taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
 				<>
-					{(!globalTaskRequest?.startDate && !globalTaskRequest?.endDate) || callingFrom === 'CheckInTask' ? (
+					{/* {(!globalTaskRequest?.startDate && !globalTaskRequest?.endDate) || callingFrom === 'CheckInTask' ? (
 						<Box className='welcome-content'>
 							<Box textAlign='center'>
 								<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
@@ -426,20 +457,21 @@ export const TaskList: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 						</Box>
-					) : (
-						<Box className='welcome-content'>
-							<Box textAlign='center'>
-								<Typography variant='h2'>{'No records found in the selected date range'}</Typography>
-								<AnimatedIcon
-									className='no-task-image'
-									width='323px'
-									type='image/svg+xml'
-									alt={t('noTaskHead')}
-									imagePath={NotesImg}
-								/>
-							</Box>
+					) : ( */}
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+							<Typography>{t('noTaskFoundSubTitle')}</Typography>
+							<AnimatedIcon
+								className='no-task-image'
+								width='323px'
+								type='image/svg+xml'
+								alt={t('noTaskHead')}
+								imagePath={NotesImg}
+							/>
 						</Box>
-					)}
+					</Box>
+					{/* )} */}
 				</>
 			) : (
 				<>
@@ -461,7 +493,18 @@ export const TaskList: React.FC<any> = (props: any) => {
 							handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
 							handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
 							handleTaskLinkChange={handleTaskLinkChange}
-							handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+							handleResetButtonClickOnEdit={(task: any) => {
+								if (callingFrom === 'CheckInTask' || !task?.isCheckedInLinked) {
+									handleResetButtonClickOnEdit(task);
+								} else {
+									setDueDateRemovalModalProps({
+										open: true,
+										message:
+											'As the task is added to your check-in, removing the due date will also remove it from check-in. Do you wish to proceed?',
+										details: task,
+									});
+								}
+							}}
 							onSelectedUserOnEdit={onSelectedUserOnEdit}
 							handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 							handleKRLinkOnEdit={handleKRLinkOnEdit}
@@ -477,6 +520,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 							searchedInEmpId={searchedInEmpId}
 							completedTaskCount={completedTaskCount}
 							checkInUserEmpId={checkInUserEmpId}
+							dueDateError={dueDateError}
+							setDueDateError={setDueDateError}
+							handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+							handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 						/>
 					) : (
 						<>
@@ -495,7 +542,18 @@ export const TaskList: React.FC<any> = (props: any) => {
 								setIsLaunchFormEdited={setIsLaunchFormEdited}
 								handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
 								handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
-								handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+								handleResetButtonClickOnEdit={(task: any) => {
+									if (callingFrom === 'CheckInTask' || !task?.isCheckedInLinked) {
+										handleResetButtonClickOnEdit(task);
+									} else {
+										setDueDateRemovalModalProps({
+											open: true,
+											message:
+												'As the task is added to your check-in, removing the due date will also remove it from check-in. Do you wish to proceed?',
+											details: task,
+										});
+									}
+								}}
 								onSelectedUserOnEdit={onSelectedUserOnEdit}
 								handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
 								handleKRLinkOnEdit={handleKRLinkOnEdit}
@@ -515,6 +573,10 @@ export const TaskList: React.FC<any> = (props: any) => {
 								completedTaskCount={completedTaskCount}
 								handleTaskLinkChange={handleTaskLinkChange}
 								checkInUserEmpId={checkInUserEmpId}
+								dueDateError={dueDateError}
+								setDueDateError={setDueDateError}
+								handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+								handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 							/>
 						</>
 					)}

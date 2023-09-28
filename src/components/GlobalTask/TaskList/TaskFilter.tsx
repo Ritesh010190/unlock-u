@@ -138,7 +138,8 @@ export const TaskFilter: React.FC<any> = (props) => {
 																<></>
 															) : ( */}
 															{(callingFrom === 'CheckInTask' && index === Enums.ZERO) ||
-															(globalTaskRequest?.isCompleted && index === Enums.ONE) ? (
+															(globalTaskRequest?.isCompleted && index === Enums.ONE) ||
+															(!globalTaskRequest?.isCompleted && index === Enums.FIVE) ? (
 																<></>
 															) : (
 																<ListItem key={`type-filter-date-list-${index}`}>
@@ -165,7 +166,7 @@ export const TaskFilter: React.FC<any> = (props) => {
 										</Box>
 										{callingFrom === 'GlobalTask' ? (
 											<Box className='task-source-filter'>
-												<Typography variant='body2'>{t('bySource')}:</Typography>
+												<Typography variant='body2'>{t('byCategory')}:</Typography>
 												<List>
 													{Object.values(globalTaskSourceLabels).map((value, index) => {
 														return (

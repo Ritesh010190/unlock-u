@@ -153,7 +153,7 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 							}}
 							id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
 						>
-							<LinkIcon />
+							<LinkKrIcon />
 							<Typography variant='h6'>{formDetails?.linkedKRDetails?.keyDescription || ''}</Typography>
 						</Box>
 					</Tooltip>
@@ -167,13 +167,23 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 				<OKRButton
 					className='blue-btn link-icon-btn'
 					icon={<LinkKrIcon />}
-					title={t('linkKR')}
+					title={
+						isCreateTask
+							? t('linkKR')
+							: !checkIsDisable()
+							? formDetails?.isCompleted
+								? t('disableQuickLinkTitleForCompleted')
+								: t('disableQuickLinkTitle')
+							: t('linkKR')
+					}
 					disabled={isCreateTask ? false : !checkIsDisable()}
 					handleClick={(e) => {
 						handleClick(e);
 						handlePopperScroll(e, 'krLinkPopup');
 					}}
 					id={uniqueId ? `${uniqueId}_link_btn` : 'kr_link_btn'}
+					buttonType={'disableButtonTooltip'}
+					wrapClassName={'disable-button-wrap'}
 				/>
 			)}
 

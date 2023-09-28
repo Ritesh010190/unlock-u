@@ -70,6 +70,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		isTeamView,
 		isEditable = true,
 		classNames = '',
+		setErrorOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -147,6 +148,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			}
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
 			setPopperError(false);
 		} else {
 			setOpenKrId(0);
@@ -171,6 +173,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
+		setErrorOpen(false);
 	};
 
 	const handleFieldChange = (newValue: any) => {
@@ -185,6 +188,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			setProgressPercentageValue(newValue);
 			if (!isReset) {
 				setIsProgressUpdated(true);
+				setErrorOpen(true);
 			} else {
 				setIsReset(false);
 			}
@@ -221,6 +225,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		setProgressPercentageValue(percentage);
 		setProgressValuePercentage(Math.floor(Number(percentage)));
 		setIsProgressUpdated(true);
+		setErrorOpen(true);
 	};
 
 	const saveProgress = () => {
@@ -229,10 +234,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		if (parseFloat(kr.currentValue) !== parseFloat(scoreInNumber) || !kr?.isScored) {
-			updateProgress(kr.goalKeyId || kr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setIsProgressUpdated(false);
+			setErrorOpen(false);
+			updateProgress(kr.goalKeyId || kr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 		}
 	};
 	const handleProgressCfr = async (e: any) => {
@@ -471,9 +477,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		)}
 																	</Box>
 																	<Box className='progress-input-area'>
-																		{0 && !loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? (
+																		{!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? (
 																			<Box className='popup-progress-value-bottom'>
-																				<Typography variant='h6'>Target not set</Typography>
+																				<Typography variant='h6'></Typography>
 																			</Box>
 																		) : editAllowed() ? (
 																			<Box
@@ -557,7 +563,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															<Typography variant='h5'>
 																{0 && !loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue
 																	? '--'
-																	: kr?.metricId === Enums.ONE ? '--' : loginUserAvatar.actualContribution
+																	: kr?.metricId === Enums.ONE
+																	? '--'
+																	: loginUserAvatar.actualContribution
 																	? getPercentageUpperValue(loginUserAvatar.actualContribution) + '%'
 																	: 0 + '%'}
 															</Typography>
@@ -620,7 +628,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 
 																					<Box className='kr-clap-icon'>
 																						{userDetail.employeeId !== item.employeeId &&
-																							userDetail.employeeId === loginUserAvatar.employeeId &&
 																							item?.praiseType !== Enums.PRAISE_HIDE && (
 																								<>
 																									{item?.praiseType === Enums.PRAISE_SEND ? (
@@ -738,12 +745,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					)}
 																				</Box>
 																				<Box className='progress-input-area'>
-																					{0 &&
-																					!item?.ownTargetValue &&
+																					{!item?.ownTargetValue &&
 																					!item?.ownStartValue &&
 																					item.employeeId === userDetail.employeeId ? (
 																						<Box className='popup-progress-value-bottom'>
-																							<Typography variant='h6'>Target not set</Typography>
+																							<Typography variant='h6'></Typography>
 																						</Box>
 																					) : item.employeeId === userDetail.employeeId && editAllowed() ? (
 																						<Box
@@ -841,7 +847,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			!item?.ownStartValue &&
 																			item.employeeId === userDetail.employeeId
 																				? '--'
-																				:  kr?.metricId === Enums.ONE ? '--' : item.actualContribution
+																				: kr?.metricId === Enums.ONE
+																				? '--'
+																				: kr?.metricId === Enums.ONE
+																				? '--'
+																				: item.actualContribution
 																				? getPercentageUpperValue(item.actualContribution) + '%'
 																				: 0 + '%'}
 																		</Typography>

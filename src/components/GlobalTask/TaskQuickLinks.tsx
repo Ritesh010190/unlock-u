@@ -3,6 +3,7 @@ import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import {
+	CheckinLinkIcon,
 	CompletedDateIcon,
 	CreatedDateIcon,
 	DueDateIcon,
@@ -24,6 +25,7 @@ import { getMonthDateYearTime } from '../../config/utils';
 import { globalTaskSourceLabels } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { TaskLinkPopper } from './TaskLinkPopper';
+import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -52,18 +54,26 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		dueDateErrorId = '',
 		isDateError = false,
 		handleTaskLinkChange,
+		handleCheckInSelection = () => {},
+		handleRemoveCheckInSelection = () => {},
+		dueDateError = null,
 	} = props;
+
 	const { t } = useTranslation();
 	const getTaskName = (typeId: number) => {
 		const globalTaskSourceLabelsVal: any = { ...globalTaskSourceLabels };
 		return globalTaskSourceLabelsVal && globalTaskSourceLabelsVal[typeId];
 	};
 	const getTitleName = (sender: any, receiver: any) => {
-		if (sender && sender?.toLowerCase() === 'you') {
+		if (sender && sender?.toLowerCase() === 'you' && receiver) {
 			return `1-on-1 between ${sender} and ${receiver}`;
 		} else {
-			return `1-on-1 between ${sender} and ${receiver}`;
+			return sender && receiver ? `1-on-1 between ${sender} and ${receiver}` : null;
 		}
+	};
+	const isDisable = () => {
+		const disabled = isCreateTask ? false : !isActionable;
+		return disabled;
 	};
 
 	return (
@@ -110,6 +120,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 							? 'custom-error-field helperText-bottom'
 							: dueDateErrorId && isDateError
 							? 'custom-error-field helperText-bottom'
+							: !formDetails?.taskDueDate && dueDateError && dueDateError?.isError
+							? 'custom-error-field helperText-bottom duedate-error'
 							: ''
 					}`}
 				>
@@ -162,6 +174,13 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
+					{!formDetails?.taskDueDate && dueDateError && dueDateError?.isError ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> <span dangerouslySetInnerHTML={{ __html: t('checkInValidation') }}></span>
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			{/* // ) : (
@@ -177,7 +196,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			)}
-			{callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? (
+			{/* {callingFrom === 'GlobalTask' || callingFrom === 'OneOnOneTask' || callingFrom === 'CheckInTask' ? ( */}
+			{isCreateTask && callingFrom === 'KrTask' ? (
+				<></>
+			) : (
 				<Box className='links-col kr-linking'>
 					<TaskKrLinkPopper
 						{...props}
@@ -185,17 +207,70 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 					/>
 				</Box>
-			) : (
-				<></>
 			)}
-			
-				<Box className='links-col text-linking' id='text-linking'>
-					<TaskLinkPopper {...props} handleTaskLinkChange={handleTaskLinkChange} formDetails={formDetails} setFormDetails={setFormDetails}/>
+			{/* ) : (
+				<></>
+			)} */}
+			{isCreateTask && callingFrom === 'CheckInTask' ? (
+				<></>
+			) : (
+				<Box className='links-col checkin-tag-link '>
+					<Box className={`selected-item selected-chip `}>
+						{formDetails?.isCheckedInLinked ? (
+							<>
+								<Tooltip
+									arrow
+									classes={{ popper: 'tooltip-layout12' }}
+									title={<Box className='tooltip-text'>{t('addedCheckIn')}</Box>}
+								>
+									<Box className={`chip-tag ${isCreateTask || isActionable ? '' : 'disable-chip'}`}>
+										<CheckinLinkIcon />
+										<Typography variant='h6'>{t('checkInsLabel')}</Typography>
+									</Box>
+								</Tooltip>
+								{isCreateTask || isActionable ? (
+									<OKRButton
+										handleClick={(e: any) => handleRemoveCheckInSelection(e, false)}
+										className='cancel-btn'
+										icon={<CancelIcon />}
+										title={t('removeCheckIn')}
+									/>
+								) : (
+									<></>
+								)}
+							</>
+						) : (
+							<OKRButton
+								disabled={isCreateTask ? false : !isActionable}
+								handleClick={(e: any) => handleCheckInSelection(e, true)}
+								className='blue-btn link-icon-btn'
+								icon={<CheckinLinkIcon />}
+								title={
+									isDisable()
+										? formDetails?.isCompleted
+											? t('disableQuickLinkTitleForCompleted')
+											: t('disableQuickLinkTitle')
+										: t('addCheckIn')
+								}
+								buttonType={'disableButtonTooltip'}
+								wrapClassName={'disable-button-wrap'}
+							/>
+						)}
+					</Box>
 				</Box>
-			
-			{!isCreateTask && callingFrom === 'GlobalTask' && (
+			)}
+			<Box className='links-col text-linking' id='text-linking'>
+				<TaskLinkPopper
+					{...props}
+					handleTaskLinkChange={handleTaskLinkChange}
+					formDetails={formDetails}
+					setFormDetails={setFormDetails}
+				/>
+			</Box>
+
+			{!isCreateTask && (
 				<>
-					{formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
+					{/* {formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
 						<Box className='links-col one-on-one-link'>
 							<Tooltip
 								arrow
@@ -247,17 +322,54 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 						</Box>
 					) : (
 						<></>
-					)}
-					{formDetails?.taskTypeId && callingFrom !== 'OneOnOneTask' && callingFrom !== 'CheckInTask' ? (
-						<Box className='links-col task-source'>
-							<Box
-								className={`chip-tag source-tag ${
-									formDetails?.taskTypeId === 1 || formDetails?.taskTypeId === 3 ? 'no-uppercase' : ''
-								}`}
-							>
-								<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
+					)} */}
+					{formDetails?.taskTypeId && formDetails?.taskTypeId === Enums.THREE ? (
+						<Tooltip
+							arrow
+							classes={{ popper: 'tooltip-layout12' }}
+							title={
+								formDetails?.requestLinkDetails?.isLinkGreyedOut ? (
+									<>
+										{formDetails?.requestLinkDetails?.toolTipText
+											? formDetails?.requestLinkDetails?.toolTipText
+											: getTitleName(
+													formDetails?.requestLinkDetails?.senderName || 'You',
+													formDetails?.requestLinkDetails?.reciverName
+											  )}
+										<br />
+										{formDetails?.requestLinkDetails?.oneToOneTitel
+											? `"${formDetails?.requestLinkDetails?.oneToOneTitel}"`
+											: null}
+									</>
+								) : (
+									<>
+										{formDetails?.requestLinkDetails?.toolTipText
+											? formDetails?.requestLinkDetails?.toolTipText
+											: getTitleName(
+													formDetails?.requestLinkDetails?.senderName || 'You',
+													formDetails?.requestLinkDetails?.reciverName
+											  )}
+										<br />
+										{formDetails?.requestLinkDetails?.oneToOneTitel
+											? `"${formDetails?.requestLinkDetails?.oneToOneTitel}"`
+											: null}
+									</>
+								)
+							}
+						>
+							<Box className='links-col task-source'>
+								<Box
+									className={`chip-tag source-tag ${
+										formDetails?.taskTypeId === Enums.ONE || formDetails?.taskTypeId === Enums.THREE
+											? 'no-uppercase'
+											: ''
+									}`}
+								>
+									<RequestOneOnOneIcon2 />
+									<Typography variant='h6'>{getTaskName(formDetails?.taskTypeId) || ''}</Typography>
+								</Box>
 							</Box>
-						</Box>
+						</Tooltip>
 					) : (
 						<></>
 					)}

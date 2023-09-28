@@ -37,17 +37,27 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		resetHighlightOneOnOneTask = null,
 		taskPagingInfo,
 		setTaskPagingInfo,
+		dueDateError,
+		setDueDateError,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
+	const inputRef: any = useRef(null);
 
-	const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
+	// const globalTaskReducer = useSelector((state: any) => state.globalTaskReducer);
 
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [dueDateErrorMessage, setDueDateErrorMessage] = useState<any>({ isError: false, errMsg: '' });
+	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
+
+	useEffect(() => {
+		if (globalTaskAutoFocus) {
+			inputRef.current.focus();
+		}
+	}, [globalTaskAutoFocus]);
 
 	useEffect(() => {
 		const updatedTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
@@ -59,7 +69,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			} else {
 				setTimeout(() => {
 					resetHighlightTask(updatedTaskList);
-				}, 10000);
+				}, 2000);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,7 +87,14 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			setIsLaunchFormEdited(false);
 		}
 	};
-	
+	const handleTaskOnEnterEdit = (e: any) => {
+		if (e.keyCode === 13) {
+			handleSaveCreateTaskClick(e);
+		} else if (e.keyCode === 27) {
+			handleCancelCreateTaskClick(e);
+		}
+	};
+
 	const handleTaskLinkChange = (links: any[]) => {
 		try {
 			let formTaskLink: any[] = [];
@@ -104,6 +121,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 			// 	// });
 			// 	setDueDateErrorMessage({ isError: true, errMsg: 'Please select a due date' });
 			// } else {
+			setDueDateError(null);
 			setLoader(true);
 			const isEdit = false;
 			setDueDateErrorMessage({ isError: false, errMsg: '' });
@@ -126,10 +144,11 @@ export const CreateTask: React.FC<any> = (props: any) => {
 				goalId: callingFrom === 'KrTask' ? props?.goalId || 0 : formDetails?.goalId || Enums.ZERO,
 				taskType: callingFrom === 'CheckInTask' ? Enums.TWO : callingFrom === 'KrTask' ? Enums.ONE : Enums.FOUR,
 				isCompleted: false,
-				link:formTaskLink
+				link: formTaskLink,
+				isCheckedInLinked:
+					callingFrom === 'CheckInTask' && props?.dueDate ? true : formDetails?.isCheckedInLinked || false,
 			};
 
-			
 			if (callingFrom === 'CheckInTask') {
 				requestPayload.startDate = props?.startDate || null;
 			}
@@ -153,7 +172,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 								emailId: formDetails?.userDetails?.emailId || '',
 						  }
 						: null,
-					link:formDetails?.link,
+					link: formDetails?.link,
 				};
 
 				handleSaveCallBack && handleSaveCallBack(requestPayload);
@@ -222,7 +241,10 @@ export const CreateTask: React.FC<any> = (props: any) => {
 									setAllTaskList([updatedRecord]);
 								}
 								if (!isEdit) {
-									setTaskPagingInfo({ ...taskPagingInfo, totalRecords: taskPagingInfo.totalRecords + 1 });
+									if (taskPagingInfo) {
+										const totalRecords = taskPagingInfo?.totalRecords ? taskPagingInfo.totalRecords + 1 : 1;
+										setTaskPagingInfo({ ...taskPagingInfo, totalRecords: totalRecords });
+									}
 								}
 							}
 						}
@@ -260,6 +282,25 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		setAllTaskList([...tasksCopy]);
 	};
 
+	const handleRemoveCheckInSelection = (e: any, isSelected: boolean) => {
+		try {
+			setFormDetails({ ...formDetails, isCheckedInLinked: isSelected });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCheckInSelection = (e: any, isSelected: boolean) => {
+		try {
+			if (formDetails?.taskDueDate) {
+				setFormDetails({ ...formDetails, isCheckedInLinked: isSelected });
+				setDueDateError(null);
+			} else {
+				setDueDateError({ isError: true, itemIndex: Enums.ZERO });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handlePriorityChange = (e: any, taskType: number) => {
 		try {
 			setFormDetails({ ...formDetails, priority: taskType || Enums.ONE });
@@ -306,14 +347,7 @@ export const CreateTask: React.FC<any> = (props: any) => {
 		setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
 	};
 	// console.log('CreateTask ===> formDetails ===>', formDetails);
-	const inputRef: any = useRef(null);
-	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
 
-	useEffect(() => {
-		if (globalTaskAutoFocus) {
-			inputRef.current.focus();
-		}
-	}, [globalTaskAutoFocus]);
 	return (
 		<Box className='create-task-block'>
 			<Box className={`textfield-wrap ${formDetails?.taskName ? 'textfield-edit-mode' : ''}`}>
@@ -323,10 +357,14 @@ export const CreateTask: React.FC<any> = (props: any) => {
 					name={'taskName'}
 					value={formDetails?.taskName || ''}
 					onChange={handleTaskNameChange}
+					onKeyDown={handleTaskOnEnterEdit}
+					onFocus={(e) => {
+						e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
+						e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
+					}}
 					fullWidth
-					multiline
+					multiline={false}
 					maxRows={3}
-					inputProps={{ maxLength: 150 }}
 					placeholder={'Add task'}
 					InputProps={{
 						startAdornment: (
@@ -362,6 +400,9 @@ export const CreateTask: React.FC<any> = (props: any) => {
 							dueDateErrorMessage={dueDateErrorMessage}
 							setDueDateErrorMessage={setDueDateErrorMessage}
 							handleTaskLinkChange={handleTaskLinkChange}
+							handleCheckInSelection={handleCheckInSelection}
+							handleRemoveCheckInSelection={handleRemoveCheckInSelection}
+							dueDateError={dueDateError && dueDateError?.itemIndex === 0 ? { isError: true } : { isError: false }}
 						/>
 					) : null}
 					{formDetails?.taskName ? (

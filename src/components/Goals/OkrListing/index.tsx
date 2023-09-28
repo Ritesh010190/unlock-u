@@ -705,6 +705,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		okr?: any,
 		confidenceValue = 0
 	) => {
+		setLocalStorageItem('highlightGoalKey', 0);
 		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data: any = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
@@ -806,8 +807,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							keys.ownStartValue = ownStartValue;
 							keys.realScore = realScore;
 							keys.actualContribution = actualContribution;
-							item.overallScore = overallScore;
-							item.overallScorePercentage = overallScorePercentage;
+							keys.overallScore = overallScore;
+							keys.overallScorePercentage = overallScorePercentage;
 							// item.goalStatusId = respData.goalStatusId;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
@@ -851,6 +852,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							value: item.score,
 							dueDate: item.dueDate,
 						});
+						item.okrScore = okrScore;
 						item.okrProgress = okrProgress;
 						item.goalProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.goalProgressTime;
 					}

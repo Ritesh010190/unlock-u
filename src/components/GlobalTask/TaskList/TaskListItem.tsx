@@ -1,9 +1,14 @@
 import React, { FC } from 'react';
 import { Avatar, Badge, Box, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { AlertInfoIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DeleteIcon, NoUserIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import {
+	BorderCheckboxIcon,
+	CheckedIcon,
+	CircleCheckboxIcon,
+	FilledCircleCheckboxIcon,
+} from '../../../config/svg/formElementIcons';
 import { AvatarGroup } from '@material-ui/lab';
 import { TickIcon, UserAvtarIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
@@ -20,6 +25,8 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useSelector } from 'react-redux';
 import { TaskDelegatePopper } from '../TaskDelegatePopper';
+import animatedCircleCheckboxIcon from '../../../images/animated-circle-checkbox-icon.svg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const TaskListItem: FC<any> = (props) => {
 	const {
@@ -47,6 +54,10 @@ export const TaskListItem: FC<any> = (props) => {
 		index,
 		task,
 		checkInUserEmpId,
+		dueDateError = null,
+		setDueDateError = () => {},
+		handleCheckInSelectionOnEdit = () => {},
+		handleRemoveCheckInSelectionOnEdit = () => {},
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -73,21 +84,35 @@ export const TaskListItem: FC<any> = (props) => {
 		>
 			<Box className='task-list-panel-left'>
 				<Box className='task-name-box textfield-wrap'>
-					<Checkbox
-						className='task-checkbox'
-						icon={<BorderCheckboxIcon />}
-						checkedIcon={<CheckedIcon />}
-						checked={task?.isCompleted || false}
-						disabled={
-							callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
-						}
-						aria-label='Task Checkbox'
-						onChange={(e: any) => {
-							handleEditTaskClose(e, index, task);
-							handleCompleteTaskOnEdit(e, task);
-						}}
-					/>
-
+					<Box className='task-checkbox-animation'>
+						{task?.isAnimated ? (
+							<AnimatedIcon
+								className=''
+								width='48'
+								type='image/svg+xml'
+								alt={t('globalSearchNoRecord')}
+								imagePath={animatedCircleCheckboxIcon}
+							/>
+						) : (
+							''
+						)}
+						<Tooltip arrow title={`${task?.isCompleted ? t('markIncomplete') : t('markComplete')}`}>
+							<Checkbox
+								className='task-checkbox'
+								icon={<CircleCheckboxIcon />}
+								checkedIcon={<FilledCircleCheckboxIcon />}
+								checked={task?.isCompleted || false}
+								disabled={
+									callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : !task?.isEditEnable
+								}
+								aria-label='Task Checkbox'
+								onChange={(e: any) => {
+									handleEditTaskClose(e, index, task);
+									handleCompleteTaskOnEdit(e, task);
+								}}
+							/>
+						</Tooltip>
+					</Box>
 					<Box
 						className={`task-name ${
 							callingFrom === 'CheckInTask' && task?.isImported
@@ -111,7 +136,6 @@ export const TaskListItem: FC<any> = (props) => {
 								<TextField
 									ref={(ref) => ref && ref.focus()}
 									maxRows={3}
-									inputProps={{ maxLength: 150 }}
 									multiline
 									disabled={callingFrom === 'CheckInTask' && task?.isImported ? true : callForOther ? true : false}
 									value={task.taskName}
@@ -143,9 +167,7 @@ export const TaskListItem: FC<any> = (props) => {
 								handleAddTaskDueDateChange={(value: any, range: any) =>
 									handleAddTaskDueDateChangeOnEdit(value, range, task)
 								}
-								handleTaskLinkChange={(links: any[]) =>
-									handleTaskLinkChange(links, task)
-								}
+								handleTaskLinkChange={(links: any[]) => handleTaskLinkChange(links, task)}
 								curCycleData={curCycleData}
 								startDateValue={startDateValue}
 								maxDateValue={maxDateValue}
@@ -185,6 +207,17 @@ export const TaskListItem: FC<any> = (props) => {
 								}
 								dueDateErrorId={`due_date_Copy_Error_${task?.taskId}_${index}`}
 								isDateError={task?.isError || false}
+								handleCheckInSelection={(e: any, isSelected: boolean) =>
+									handleCheckInSelectionOnEdit(e, isSelected, task)
+								}
+								handleRemoveCheckInSelection={(e: any, isSelected: boolean) =>
+									handleRemoveCheckInSelectionOnEdit(e, isSelected, task)
+								}
+								dueDateError={
+									dueDateError && dueDateError?.isError && dueDateError?.itemIndex === task?.taskId
+										? { isError: true }
+										: { isError: false }
+								}
 							/>
 							{!callForOther && task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>
@@ -357,6 +390,10 @@ export const TaskListItem: FC<any> = (props) => {
 										/>
 									</Box>
 								</>
+							) : callingFrom === 'OneOnOneTask' ? (
+								<Box className='task-assigned-to'>
+									<OKRButton className='blue-btn disabled' disabled icon={<NoUserIcon />} title={t('delegateTo')} />
+								</Box>
 							) : (
 								<></>
 							)}

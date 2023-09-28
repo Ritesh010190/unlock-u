@@ -8,12 +8,21 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 
 export const TaskListDetails: React.FC<any> = (props: any) => {
-	const { allTaskList, showLoadMore, pageIndexVal, fetchGlobalTask, loader, globalTaskRequest, handleTaskLinkChange, taskPagingInfo } = props;
+	const {
+		allTaskList,
+		showLoadMore,
+		pageIndexVal,
+		fetchGlobalTask,
+		loader,
+		globalTaskRequest,
+		handleTaskLinkChange,
+		taskPagingInfo,
+	} = props;
 	const { t } = useTranslation();
 
 	return allTaskList && allTaskList.length === Enums.ZERO ? (
 		<>
-			{!globalTaskRequest?.startDate && !globalTaskRequest?.endDate ? (
+			{/* {!globalTaskRequest?.startDate && !globalTaskRequest?.endDate ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
@@ -27,21 +36,21 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				</Box>
-			) : (
-				<Box className='welcome-content'>
-					<Box textAlign='center'>
-						<Typography variant='h2'>{'No records found in the selected date range'}</Typography>
-						{/* <Typography>{t('noTaskFoundSubTitle')}</Typography> */}
-						<AnimatedIcon
-							className='no-task-image'
-							width='323px'
-							type='image/svg+xml'
-							alt={t('noTaskHead')}
-							imagePath={NotesImg}
-						/>
-					</Box>
+			) : ( */}
+			<Box className='welcome-content'>
+				<Box textAlign='center'>
+					<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+					<Typography>{t('noTaskFoundSubTitle')}</Typography>
+					<AnimatedIcon
+						className='no-task-image'
+						width='323px'
+						type='image/svg+xml'
+						alt={t('noTaskHead')}
+						imagePath={NotesImg}
+					/>
 				</Box>
-			)}
+			</Box>
+			{/* )} */}
 		</>
 	) : (
 		<Box className='task-list-panel-area full-rectangular-card'>
@@ -54,7 +63,7 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='task-list-panel-inner'>
 						{allTaskList?.map((task: any, index: number) => (
-							<TaskListItem {...props} task={task} index={index} handleTaskLinkChange={handleTaskLinkChange}/>
+							<TaskListItem {...props} task={task} index={index} handleTaskLinkChange={handleTaskLinkChange} />
 						))}
 					</Box>
 					{showLoadMore ? (
