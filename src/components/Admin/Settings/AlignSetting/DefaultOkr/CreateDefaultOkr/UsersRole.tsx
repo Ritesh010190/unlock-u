@@ -109,7 +109,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 					onInputFocus={() => {}}
 					performSearch={getTeamData}
 					hideLoggedIn={true}
-					loggedInUserIds={[userDetail.employeeId]}
+					loggedInUserIds={[]}
 					disableSearch={allEmployeeChecked}
 					disabled={allEmployeeChecked}
 				/>

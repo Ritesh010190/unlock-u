@@ -1315,7 +1315,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.TWO,
+					status:
+						defaultOkrFormDetails?.status === Enums.TWO
+							? Enums.FOUR
+							: defaultOkrFormDetails?.status === Enums.FOUR
+							? Enums.FOUR
+							: Enums.TWO,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
