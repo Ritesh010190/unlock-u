@@ -1142,6 +1142,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// </Tooltip>
 											<></>
 										)}
+										{okr.isDefaultGoalObjective && (
+											<Chip className='default-gray-chip' label={okrMasterData.defaultOkrTagName} />
+										)}
 										<OkrNature {...props} okr={okr} />
 									</Box>
 									<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
@@ -1725,7 +1728,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
 														  (currentUser || kr.isCollaborator) &&
 														  !kr.isContributor &&
-														  !isLocked ? (
+														  !isLocked &&
+														  !okr.isDefaultGoalObjective ? (
 															<Box className='okr-field-actions'>
 																<OKRButton
 																	className='alignment-btn'

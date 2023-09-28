@@ -22,6 +22,7 @@ import {
 	openAdminCopyOkr,
 	publishObjective,
 	refreshAdminDefaultOkrList,
+	RePublishObjective,
 } from '../../../../../action/adminDefaultOkr';
 import { getMonthDate, getUserDetails } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
@@ -88,6 +89,19 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				teamCycleDetailId: selectedCycleDetails?.organisationCycleId,
 				objectiveId: 0,
 				loginUserId: 0,
+			})
+		);
+		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+			dispatch(refreshAdminDefaultOkrList(true));
+			setPublishDisabled(false);
+		} else {
+		}
+	};
+	const handleRePublishOkr = async () => {
+		setPublishDisabled(true);
+		const response: any = await dispatch(
+			RePublishObjective({
+				teamCycleDetailId: selectedCycleDetails?.organisationCycleId,
 			})
 		);
 		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -208,7 +222,13 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		}
 	};
 	const handlePublishButton = () => {
-		setModalOpen(true);
+		
+		if( republishButton === 4){
+			handleRePublishOkr();
+
+		}else{
+			setModalOpen(true);
+		}
 	};
 
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
