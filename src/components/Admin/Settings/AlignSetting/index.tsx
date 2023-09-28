@@ -137,6 +137,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [editDetails, setEditDetails] = useState<any>(null);
 	const [isDefaultOkrFormEdited, setIsDefaultOkrFormEdited] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
+	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
+	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -229,13 +232,17 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
 			isDefaultOkrFormEdited
 		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
-				event.preventDefault();
-				event.stopPropagation();
+			if (openDefaultObjDrawer || openDefaultKrDrawer) {
+				//
+			} else {
+				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+					event.preventDefault();
+					event.stopPropagation();
 
-				// console.log('isDefaultOkrFormEdited === OPEN Model ===> ', isDefaultOkrFormEdited);
-				setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', event: event });
+					// console.log('isDefaultOkrFormEdited === OPEN Model ===> ', isDefaultOkrFormEdited);
+					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', event: event });
+				}
 			}
 		}
 	};
@@ -551,6 +558,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					showApiMsg={showApiMsg}
 					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
 					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+					setHighlightDefaultOkr={setHighlightDefaultOkr}
+					openDefaultObjDrawer={openDefaultObjDrawer}
+					setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
+					openDefaultKrDrawer={openDefaultKrDrawer}
+					setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
 				/>
 			) : (
 				<>
@@ -610,6 +622,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
 									showApiMsg={showApiMsg}
 									handleClickDefaultOkr={handleClickDefaultOkr}
+									setHighlightDefaultOkr={setHighlightDefaultOkr}
+									highlightDefaultOkr={highlightDefaultOkr}
 								/>
 							</SettingsTabPanel>
 						</Box>
