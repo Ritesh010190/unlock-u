@@ -656,7 +656,7 @@
 			@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
 		}
 		&:before {
-			z-index: 10;
+			z-index: 9;
 			border: 8px solid rgba($color-primary2, 0.12);
 			border-color: transparent transparent $color-white $color-white;
 		}

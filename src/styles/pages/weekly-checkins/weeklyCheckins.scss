@@ -24,6 +24,20 @@
 			.MuiTypography-h2 {
 				margin-right: 20px;
 			}
+			.check-ins-info {
+				@include flex;
+				@include align-items(baseline);
+				position: relative;
+				&.alert-active {
+					padding-left: 22px;
+				}
+				svg {
+					margin-right: 5px;
+					position: absolute;
+					left: 0;
+					bottom: 0;
+				}
+			}
 		}
 		.check-ins-head-right {
 			@include flex;
