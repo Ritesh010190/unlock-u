@@ -50,6 +50,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		handleKrRoleStartTargetValueChange,
 		handleWeightUpdate,
 		handleKrRoleSearch,
+		handleKrRoleSort,
 		handleKrExpandCollapse,
 	} = props;
 	const { t } = useTranslation();
@@ -126,7 +127,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		handleKrRoleSearch('', 'clear', krItem, krIndex);
 	};
 
-	const sortUserList = (e: any, column: any, roleList: any) => {
+	const sortUserList = (e: any, column: any, roleList: any, krItem: any, krIndex: any) => {
 		let newSortOrder = 'desc';
 		if (column === sortingColumn) {
 			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -134,10 +135,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		} else {
 			setSortOrder('desc');
 		}
-		let updatedRoleList = sortArrayByKey(roleList, column, newSortOrder);
+		if (column === 'targetValue') {
+			roleList = roleList?.map((role: any) => {
+				role.startTargetDiff = role.targetValue - role.startValue;
+				return role;
+			});
+		}
+		let updatedRoleList = sortArrayByKey(roleList, column === 'targetValue' ? 'startTargetDiff' : column, newSortOrder);
+		if (column === 'targetValue') {
+			updatedRoleList = updatedRoleList?.map((role: any) => {
+				delete role.startTargetDiff;
+				return role;
+			});
+		}
 		updatedRoleList = dataPerPage(updatedRoleList, 1, Enums.MAX_USER_SIZE);
 		setSortingColumn(column);
-		console.log(updatedRoleList);
+		// console.log(updatedRoleList);
+		handleKrRoleSort(column, updatedRoleList, krItem, krIndex);
 		// setLocalRoleList(updatedRoleList);
 		// resetCheckState();
 	};
@@ -416,10 +430,20 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																				</Typography>
 																			) : (
 																				<Typography
-																					onClick={(e) => sortUserList(e, 'name', krItem?.defaultGoalKeyAssignMappings)}
+																					onClick={(e) =>
+																						sortUserList(
+																							e,
+																							'name',
+																							krItem?.defaultGoalKeyAssignMappings,
+																							krItem,
+																							krIndex
+																						)
+																					}
 																					variant='body2'
 																					className={
-																						sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																						krItem.krSortColumn === 'name'
+																							? `sort-title ${sortOrder}`
+																							: 'sort-title asc'
 																					}
 																					// id={'role_name_sort'}
 																				>
@@ -448,12 +472,16 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																							defaultOkrFormDetails?.assignType === Enums.THREE
 																								? 'emailId'
 																								: 'userCount',
-																							krItem?.defaultGoalKeyAssignMappings
+																							krItem?.defaultGoalKeyAssignMappings,
+																							krItem,
+																							krIndex
 																						)
 																					}
 																					variant='body2'
 																					className={
-																						sortingColumn === 'userCount' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																						krItem.krSortColumn === 'userCount'
+																							? `sort-title ${sortOrder}`
+																							: 'sort-title asc'
 																					}
 																					// id={'role_users_count_-sort'}
 																				>
@@ -476,11 +504,19 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																			) : (
 																				<Typography
 																					onClick={(e) =>
-																						sortUserList(e, 'weight', krItem?.defaultGoalKeyAssignMappings)
+																						sortUserList(
+																							e,
+																							'weight',
+																							krItem?.defaultGoalKeyAssignMappings,
+																							krItem,
+																							krIndex
+																						)
 																					}
 																					variant='body2'
 																					className={
-																						sortingColumn === 'weight' ? `sort-title ${sortOrder}` : 'sort-title asc'
+																						krItem.krSortColumn === 'weight'
+																							? `sort-title ${sortOrder}`
+																							: 'sort-title asc'
 																					}
 																					// id={'role_users_count_sort'}
 																				>
@@ -500,11 +536,17 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																			) : (
 																				<Typography
 																					onClick={(e) =>
-																						sortUserList(e, 'targetValue', krItem?.defaultGoalKeyAssignMappings)
+																						sortUserList(
+																							e,
+																							'targetValue',
+																							krItem?.defaultGoalKeyAssignMappings,
+																							krItem,
+																							krIndex
+																						)
 																					}
 																					variant='body2'
 																					className={
-																						sortingColumn === 'targetValue'
+																						krItem.krSortColumn === 'targetValue'
 																							? `sort-title ${sortOrder}`
 																							: 'sort-title asc'
 																					}
