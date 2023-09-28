@@ -83,6 +83,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		setAnchorEl(null);
 	};
 	const handleRoleWeightClick = (e: any, krItem: any, krIndex: number, role: any, roleIndex: number) => {
+		setAnchorEl(e.currentTarget);
 		setOpen(true);
 		setSelectedWeightDetails({
 			details: {
