@@ -680,13 +680,18 @@ export const Tasks: React.FC<any> = (props) => {
 			const keys = responseAPI ? Object.keys(responseAPI) : [];
 			const messages = keys && keys?.length ? keys.map((item) => responseAPI[item]) : '';
 			let msg = null;
-			if (updateType === 'RemoveKR' || updateType === 'DueDateChanged' || updateType === 'CheckInUnlink') {
-				msg = messages || t('taskToastMessage');
+			if (updateType === 'RemoveKR') {
+				msg = t('taskToastMessage');
+			} else if (updateType === 'DueDateChanged' || updateType === 'CheckInUnlink') {
+				msg = t('taskUpdatedToastMessage');
+			}
+			if (msg) {
 				enqueueSnackbar(msg, {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
 			}
+
 			// getAllTask(globalTaskRequest);
 			// let updateTask = tasksCopy.map((item: any) => {
 			// 	if (item.taskId === task.taskId) {

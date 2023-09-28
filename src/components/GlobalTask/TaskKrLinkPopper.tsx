@@ -167,7 +167,15 @@ export const TaskKrLinkPopper: React.FC<any> = (props: any) => {
 				<OKRButton
 					className='blue-btn link-icon-btn'
 					icon={<LinkKrIcon />}
-					title={isCreateTask ? t('linkKR') : !checkIsDisable() ? t('disableQuickLinkTitle') : t('linkKR')}
+					title={
+						isCreateTask
+							? t('linkKR')
+							: !checkIsDisable()
+							? formDetails?.isCompleted
+								? t('disableQuickLinkTitleForCompleted')
+								: t('disableQuickLinkTitle')
+							: t('linkKR')
+					}
 					disabled={isCreateTask ? false : !checkIsDisable()}
 					handleClick={(e) => {
 						handleClick(e);

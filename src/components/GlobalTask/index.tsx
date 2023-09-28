@@ -555,7 +555,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					if (entity) {
 						let msg = null;
 						if (updateType === 'DueDateChanged' || updateType === 'CheckInUnlink' || updateType === 'RemoveKR') {
-							msg = t('taskToastMessage');
+							msg = t('taskUpdatedToastMessage');
 						}
 						if (msg) {
 							enqueueSnackbar(msg, {
