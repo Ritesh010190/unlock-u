@@ -1313,10 +1313,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					response = await dispatch(editDefaultOkrCall(requestPayload));
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setShowLoader(false);
+				// NEED TO UPDATE
 					// NEED TO UPDATE
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					handleBackButtonOnClick();
+
 				} else {
+				setShowLoader(false);
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
@@ -1325,6 +1329,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
+				
 				setIsDefaultOkrFormEdited(false);
 				setShowLoader(false);
 			}
