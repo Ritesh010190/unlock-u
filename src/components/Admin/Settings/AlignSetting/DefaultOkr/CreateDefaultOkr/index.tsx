@@ -46,6 +46,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setIsDefaultOkrFormEdited,
 		refObject,
 		setHighlightDefaultOkr,
+		openDefaultObjDrawer,
+		setOpenDefaultObjDrawer,
+		openDefaultKrDrawer,
+		setOpenDefaultKrDrawer,
 	} = props;
 	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
@@ -68,8 +72,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
 	const [defaultOkrFormEdited, setDefaultOkrFormEdited] = useState<any>(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
-	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
-	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
+	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	// const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
 	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
 	const [selectedDefaultKrTab, setSelectedDefaultKrTab] = useState<any>(0);
 	const [allEmployeeChecked, setAllEmployeeChecked] = useState<boolean>(false);
@@ -1333,6 +1337,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			setShowLoader(false);
 		}
 	};
+	const checkDisableButton = () => {
+		const isDisable = !keyData?.metricType
+			? true
+			: keyData?.metricType === Enums.TWO && !keyData?.currencyId
+			? true
+			: false;
+
+		return isDisable;
+	};
 
 	// console.log('CreateDefaultOkr ===> ', mode, defaultOkrFormDetails);
 
@@ -1475,87 +1488,87 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						handleKrRoleSearch={handleKrRoleSearch}
 						handleKrExpandCollapse={handleKrExpandCollapse}
 					/>
+					{openDefaultObjDrawer ? (
+						<MainDrawer
+							open={openDefaultObjDrawer}
+							transitionDuration={{ enter: 500, exit: 1000 }}
+							headerTitle={`${
+								okrMasterData?.defaultOkrTagName ? 'Assign ' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
+							}`}
+							loader={showLoader}
+							children={
+								<Box className='drawer-inner-content'>
+									<AssignDefaultObjDrawer
+										selectedAssignTab={selectedAssignTab}
+										handleTabChange={handleTabChange}
+										selectedRoleTab={selectedRoleTab}
+										setSelectedRoleTab={setSelectedRoleTab}
+										defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+										defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+										setDefaultOkrFormEdited={setDefaultOkrFormEdited}
+										selectedDesignationOptions={selectedDesignationOptions}
+										setSelectedDesignationOptions={setSelectedDesignationOptions}
+										selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
+										setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+										selectedUsersOptions={selectedUsersOptions}
+										setSelectedUsersOptions={setSelectedUsersOptions}
+										handleUpdateAssignIds={handleUpdateAssignIds}
+										defaultOkrFormDetails={defaultOkrFormDetails}
+										allEmployeeChecked={allEmployeeChecked}
+										handleAllEmployeeSelection={handleAllEmployeeSelection}
+										setAllEmployeeChecked={setAllEmployeeChecked}
+										handleSelectedRoleDeletion={handleSelectedRoleDeletion}
+									/>
+								</Box>
+							}
+							saveButtonText={t('saveBtn')}
+							handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+							handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+							handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+						/>
+					) : (
+						<></>
+					)}
+					{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
+						<MainDrawer
+							open={openDefaultKrDrawer.open}
+							drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
+							transitionDuration={{ enter: 500, exit: 1000 }}
+							headerTitle={t('keyResult')}
+							loader={showLoader}
+							children={
+								<Box className='drawer-inner-content'>
+									<DefaultKeyResultAttributes
+										{...props}
+										mode={mode}
+										defaultOkrFormDetails={defaultOkrFormDetails}
+										krDetails={openDefaultKrDrawer?.details ? openDefaultKrDrawer?.details : null}
+										selectedDefaultKrTab={selectedDefaultKrTab}
+										handleTabChange={handleTabChange}
+										allCycleDetails={allCycleDetails}
+										// selectedKrDateRange={selectedKrDateRange}
+										// setSelectedKrDateRange={setSelectedKrDateRange}
+										isCurrentCycle={isCurrentCycle}
+										selectedKrCycleDetails={selectedCycleDetails}
+										setSelectedKrCycleDetails={setSelectedCycleDetails}
+										keyData={keyData}
+										setKeyData={setKeyData}
+										krAttributeEdited={krAttributeEdited}
+										setKrAttributeEdited={setKrAttributeEdited}
+									/>
+								</Box>
+							}
+							isSaveButtonDisabled={checkDisableButton()}
+							saveButtonText={t('saveBtn')}
+							handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
+							handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
+							handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
+						/>
+					) : (
+						<></>
+					)}
 				</div>
 			</Box>
-
-			{openDefaultObjDrawer ? (
-				<MainDrawer
-					open={openDefaultObjDrawer}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={`${
-						okrMasterData?.defaultOkrTagName ? 'Assign ' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
-					}`}
-					loader={showLoader}
-					children={
-						<Box className='drawer-inner-content'>
-							<AssignDefaultObjDrawer
-								selectedAssignTab={selectedAssignTab}
-								handleTabChange={handleTabChange}
-								selectedRoleTab={selectedRoleTab}
-								setSelectedRoleTab={setSelectedRoleTab}
-								defaultOkrDesignationDetails={defaultOkrDesignationDetails}
-								defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
-								setDefaultOkrFormEdited={setDefaultOkrFormEdited}
-								selectedDesignationOptions={selectedDesignationOptions}
-								setSelectedDesignationOptions={setSelectedDesignationOptions}
-								selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
-								setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
-								selectedUsersOptions={selectedUsersOptions}
-								setSelectedUsersOptions={setSelectedUsersOptions}
-								handleUpdateAssignIds={handleUpdateAssignIds}
-								defaultOkrFormDetails={defaultOkrFormDetails}
-								allEmployeeChecked={allEmployeeChecked}
-								handleAllEmployeeSelection={handleAllEmployeeSelection}
-								setAllEmployeeChecked={setAllEmployeeChecked}
-								handleSelectedRoleDeletion={handleSelectedRoleDeletion}
-							/>
-						</Box>
-					}
-					saveButtonText={t('saveBtn')}
-					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				/>
-			) : (
-				<></>
-			)}
-			{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
-				<MainDrawer
-					open={openDefaultKrDrawer.open}
-					drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('keyResult')}
-					loader={showLoader}
-					children={
-						<Box className='drawer-inner-content'>
-							<DefaultKeyResultAttributes
-								{...props}
-								mode={mode}
-								defaultOkrFormDetails={defaultOkrFormDetails}
-								krDetails={openDefaultKrDrawer?.details ? openDefaultKrDrawer?.details : null}
-								selectedDefaultKrTab={selectedDefaultKrTab}
-								handleTabChange={handleTabChange}
-								allCycleDetails={allCycleDetails}
-								// selectedKrDateRange={selectedKrDateRange}
-								// setSelectedKrDateRange={setSelectedKrDateRange}
-								isCurrentCycle={isCurrentCycle}
-								selectedKrCycleDetails={selectedCycleDetails}
-								setSelectedKrCycleDetails={setSelectedCycleDetails}
-								keyData={keyData}
-								setKeyData={setKeyData}
-								krAttributeEdited={krAttributeEdited}
-								setKrAttributeEdited={setKrAttributeEdited}
-							/>
-						</Box>
-					}
-					saveButtonText={t('saveBtn')}
-					handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
-					handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
-					handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
-				/>
-			) : (
-				<></>
-			)}
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog
 					module='PerformanceReviewList'
