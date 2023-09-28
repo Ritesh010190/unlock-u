@@ -49,7 +49,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		cycleDetailsForDefaultOkr,
 		designationDetailsForDefaultOkr,
 		performanceRoleDetailsForDefaultOkr,
-		openCopyOkr, 
+		openCopyOkr,
 	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const moment = extendMoment(Moment);
@@ -214,13 +214,13 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	}, [cycleMasterData, parentOrganisation]);
 
 	/** OUT SIDE CLICK */
-	// useEffect(() => {
-	// 	document.addEventListener('click', handleClickOutside, true);
-	// 	return () => {
-	// 		document.removeEventListener('click', handleClickOutside, true);
-	// 	};
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isDefaultOkrFormEdited]);
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isDefaultOkrFormEdited]);
 
 	const handleClickOutside = (event: any) => {
 		if (
