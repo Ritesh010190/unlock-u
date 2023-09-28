@@ -22,6 +22,7 @@ import {
 	openAdminCopyOkr,
 	publishObjective,
 	refreshAdminDefaultOkrList,
+	RePublishObjective,
 } from '../../../../../action/adminDefaultOkr';
 import { getMonthDate, getUserDetails } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
@@ -38,6 +39,8 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		showApiMsg,
 		selectedCycleDetails,
 		handleClickDefaultOkr,
+		setHighlightDefaultOkr,
+		highlightDefaultOkr,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -92,6 +95,19 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		} else {
 		}
 	};
+	const handleRePublishOkr = async () => {
+		setPublishDisabled(true);
+		const response: any = await dispatch(
+			RePublishObjective({
+				teamCycleDetailId: selectedCycleDetails?.organisationCycleId,
+			})
+		);
+		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+			dispatch(refreshAdminDefaultOkrList(true));
+			setPublishDisabled(false);
+		} else {
+		}
+	};
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 
@@ -118,6 +134,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			setReublishButton(hasRepublish);
 			setPublishButton(hasPublish);
 			setAlertMessage(response.data.entity.unpublishedMessage);
+			setTimeout(() => {
+				setHighlightDefaultOkr(0);
+			}, 5000);
 		} else {
 			const { messageList } = response?.data || {};
 			const keys = messageList ? Object.keys(messageList) : null;
@@ -186,7 +205,13 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		}
 	};
 	const handlePublishButton = () => {
-		setModalOpen(true);
+		
+		if( republishButton === 4){
+			handleRePublishOkr();
+
+		}else{
+			setModalOpen(true);
+		}
 	};
 
 	const handleConfirmationCloseModal = async (e: any, type: any) => {
@@ -302,53 +327,60 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					<Typography>{t('loading')}</Typography>
 				</Box>
 			) : listingData.length === 0 ? (
-				selectedCycleDetails.cycleStatus !== 1 ? 
-				<Box className='no-records-area'>
-					<Box className='no-record-message'>
-						<Typography variant='h2' component='h2'>
-							{t('createCopyDefaultOkrsTitle')}
-						</Typography>
-						<Typography>{t('createCopyDefaultOkrsSubTitle')}</Typography>
-						<Box className='get-started-card'>
-							<AnimatedIcon
-								className='add-user-img'
-								width='157'
-								type='image/svg+xml'
-								alt='No user'
-								imagePath={AddUserImg}
-							/>
+				selectedCycleDetails.cycleStatus !== 1 ? (
+					<Box className='no-records-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('createCopyDefaultOkrsTitle')}
+							</Typography>
+							<Typography>{t('createCopyDefaultOkrsSubTitle')}</Typography>
+							<Box className='get-started-card'>
+								<AnimatedIcon
+									className='add-user-img'
+									width='157'
+									type='image/svg+xml'
+									alt='No user'
+									imagePath={AddUserImg}
+								/>
 
-							<Box>
-								<Box className='get-started-card-content'>
-									<Typography>{t('createCopyDefaultOkrsCard')}</Typography>
-								</Box>
-								<Box className='get-started-card-link'>
-									<Link onClick={handleClickDefaultOkr}>
-										<AddIconBlue />
-										{t('letsCreatetxt')}
-									</Link>
-									<Link onClick={() => {
+								<Box>
+									<Box className='get-started-card-content'>
+										<Typography>{t('createCopyDefaultOkrsCard')}</Typography>
+									</Box>
+									<Box className='get-started-card-link'>
+										<Link onClick={handleClickDefaultOkr}>
+											<AddIconBlue />
+											{t('letsCreatetxt')}
+										</Link>
+										<Link
+											onClick={() => {
 												dispatch(openAdminCopyOkr(true));
-											}}>
-										<CopyOkrsIcon />
-										{t('copyOKRs')}
-									</Link>
+											}}
+										>
+											<CopyOkrsIcon />
+											{t('copyOKRs')}
+										</Link>
+									</Box>
 								</Box>
 							</Box>
 						</Box>
 					</Box>
-				</Box> : <Box className='no-records-area'>
-					<Box className='no-record-message'>
-						<Typography variant='h2' component='h2'>
-							{t('defaultNoRecord')}
-						</Typography>
-						
-						
+				) : (
+					<Box className='no-records-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('defaultNoRecord')}
+							</Typography>
+						</Box>
 					</Box>
-				</Box> 
+				)
 			) : (
 				listingData.map((objData: any) => (
-					<Box className='default-okr-listing'>
+					<Box
+						className={`default-okr-listing ${
+							highlightDefaultOkr === objData?.defaultGoalObjectiveId ? 'highlight-row' : ''
+						}`}
+					>
 						<Box className='default-okr-list-panel'>
 							<Box className='default-okr-list-panel-inner'>
 								<Box className='default-obj-list-panel'>
@@ -390,29 +422,31 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 														</Box>
 													</Box>
 												</Box>
-												{selectedCycleDetails.cycleStatus !== 1 && <Box className='default-okr-field-actions'>
-													<OKRButton
-														className='clone-btn'
-														id='obj-clone-btn'
-														icon={<CloneIcon />}
-														title={t('clone')}
-														handleClick={(e: any) => handleCloneOkr(e, objData.defaultGoalObjectiveId)}
-													/>
-													<OKRButton
-														className='edit-btn'
-														id='obj-edit-btn'
-														icon={<EditIcon />}
-														title={t('editLabel')}
-														handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
-													/>
-													<OKRButton
-														className='delete-btn'
-														id='obj-delete-btn'
-														icon={<DeleteIcon />}
-														title={t('delete')}
-														handleClick={(e: any) => handleDeleteDefaultOkrClick(e, objData)}
-													/>
-												</Box>}
+												{selectedCycleDetails.cycleStatus !== 1 && (
+													<Box className='default-okr-field-actions'>
+														<OKRButton
+															className='clone-btn'
+															id='obj-clone-btn'
+															icon={<CloneIcon />}
+															title={t('clone')}
+															handleClick={(e: any) => handleCloneOkr(e, objData.defaultGoalObjectiveId)}
+														/>
+														<OKRButton
+															className='edit-btn'
+															id='obj-edit-btn'
+															icon={<EditIcon />}
+															title={t('editLabel')}
+															handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
+														/>
+														<OKRButton
+															className='delete-btn'
+															id='obj-delete-btn'
+															icon={<DeleteIcon />}
+															title={t('delete')}
+															handleClick={(e: any) => handleDeleteDefaultOkrClick(e, objData)}
+														/>
+													</Box>
+												)}
 											</Box>
 										</ListItem>
 										<ListItem className='default-okr-col2'>

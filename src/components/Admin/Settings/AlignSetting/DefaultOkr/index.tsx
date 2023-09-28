@@ -1,5 +1,4 @@
 import React, { Fragment, useState } from 'react';
-
 import { DefaultOkrList } from './DefaultOkrList';
 import CloneDefaultOkrDialog from './CloneDefaultOkrDialog';
 

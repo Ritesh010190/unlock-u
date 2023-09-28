@@ -13,6 +13,7 @@ import {
 	cloneOkrApi,
 	publishFromListingApi,
 	exportDefaultOkrReportAPI,
+	RePublishFromListingApi
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -163,6 +164,11 @@ export const cloneObjective = (data) => {
 export const publishObjective = (data) => {
 	return () => {
 		return publishFromListingApi(data);
+	};
+};
+export const RePublishObjective = (data) => {
+	return () => {
+		return RePublishFromListingApi(data);
 	};
 };
 
