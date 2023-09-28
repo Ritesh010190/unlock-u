@@ -1397,6 +1397,7 @@
 	"bySource":"By Source",
 	"byCategory":"By Category",
 	"taskToastMessage": "Task modified, refresh to update",
+	"taskUpdatedToastMessage": "Task has been updated",
 	"createTask":"Create task",
 	"groupBySources": "Group by",
 	"completedDate":"Completed on",
@@ -1636,6 +1637,7 @@
 	"defaultOkrs": "Default OKRs",
 	"createNewDefaultOKR":"Create New",
 	"importOkrs":"Import OKRs",
+	"disableQuickLinkTitleForCompleted": "You can not edit the completed task",
 	"checkinTopMsg":"All members in the organization have access to search and view your check-in",
 	"checkinSrcBottomText":"Search and add people, to make your name appear on their easy/quick access list to view your check-in",
 	"visibilitySettings":"Visibility Settings",
@@ -1663,7 +1665,7 @@
 	"backContributor":"Add/edit contributor",
 	"deletedLabel":"Deleted",
 	"krWeightage":"Key Result weightage",
-	"krTarget":"Key Resul target",
+	"krTarget":"Key Result target",
 	"krDesignation":"Designation, Employee level, or user",
 	"publishText":"Are you sure you wish to publish these objectives? The draft objectives will not be published (if any).",
 	"changeWeightOrTargetToggle": "Changing the selection here will have a major impact on your assigned user's dashboard. Do you still want to proceed?",
@@ -1684,5 +1686,7 @@
 	"createCopyDefaultOkrsSubTitle":"OKRs will be formulated using a foundation of KPIs and committed OKRs.",
 	"createCopyDefaultOkrsCard":"Let's start creating OKRs and assign specific users or roles to them.",
 	"letsCreatetxt":"Let's Create",
-	"defaultNoRecord": "Objectives and Key Results cannot be added in the past cycle. "
+	"defaultNoRecord": "Objectives and Key Results cannot be added in the past cycle.",
+	"progressMeasurement":"Progress Measurement",
+	"chooseMetricTypeMessage":"Choose a metric type to measure the progress"
 }

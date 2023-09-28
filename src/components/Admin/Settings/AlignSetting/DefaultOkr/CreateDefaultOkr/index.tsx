@@ -43,6 +43,13 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setSelectedCycle,
 		setSelectedOkrListCycleDetails,
 		showApiMsg,
+		setIsDefaultOkrFormEdited,
+		refObject,
+		setHighlightDefaultOkr,
+		openDefaultObjDrawer,
+		setOpenDefaultObjDrawer,
+		openDefaultKrDrawer,
+		setOpenDefaultKrDrawer,
 	} = props;
 	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
@@ -65,8 +72,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
 	const [defaultOkrFormEdited, setDefaultOkrFormEdited] = useState<any>(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
-	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
-	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
+	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	// const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
 	const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
 	const [selectedDefaultKrTab, setSelectedDefaultKrTab] = useState<any>(0);
 	const [allEmployeeChecked, setAllEmployeeChecked] = useState<boolean>(false);
@@ -158,6 +165,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setTabSelected(1);
 		setDefaultOkrFormDetails(defaultOkrDetailsObj);
 		setEditDetails(null);
+		setIsDefaultOkrFormEdited(false);
 	};
 
 	const handleDrawerOpen = () => {
@@ -242,6 +250,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						defaultGoalKeys: [...updatedDefaultGoalKeys],
 					});
 					setKrAttributeEdited(false);
+					setIsDefaultOkrFormEdited(true);
 					setOpenDefaultKrDrawer({ open: false, details: null });
 				}
 			} else if (type === 'close' || type === 'cancel') {
@@ -315,6 +324,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						}
 					}
 				}
+				setIsDefaultOkrFormEdited(true);
 				setOkrRoleError({ error: false, errorText: '' });
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
@@ -366,8 +376,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					let updatedList = [...selectedUsersOptions];
 					updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
 					setSelectedUsersOptions(updatedList);
-				} else {
 				}
+				setIsDefaultOkrFormEdited(true);
 			} else if (modalPerformanceProps?.type === 'OKRDelete') {
 				handleBackButtonOnClick();
 			} else if (modalPerformanceProps?.type === 'KRDelete') {
@@ -379,7 +389,10 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						(rec: any, itemIndex: number) => itemIndex !== indexValue
 					);
 					setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
+					setIsDefaultOkrFormEdited(true);
 				}
+			} else if (modalPerformanceProps?.type === 'DefaultOKR') {
+				deleteDefaultOkr(modalPerformanceProps?.details?.okrDetails);
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
@@ -398,18 +411,38 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const handleOkrDeletionClick = (event: any, okrDetails: any) => {
 		try {
 			if (mode !== 'Add') {
-				setModalProps({
-					open: true,
-					message: '',
-					module: 'confirmation',
-					details: {
-						deleteType: 'OKR',
-						headingText: t('deleteOkrAlertMessage'),
-						okrDetails,
-						//subHeading: t('deletePerformanceCycleSubHead'),
-						//matchString: Enums.DELETE_TEXT,
-					},
-				});
+				if (okrDetails?.status === Enums.ONE) {
+					let msg = '';
+					const goalKeys =
+						okrDetails?.defaultGoalKeys && okrDetails?.defaultGoalKeys?.length
+							? okrDetails?.defaultGoalKeys?.filter((item: any) => item.name)
+							: [];
+					if (goalKeys?.length === Enums.ZERO) {
+						msg = t('deleteOkrAlertMessage');
+					} else if (goalKeys?.length) {
+						msg = t('deleteOkrAlertMessageNew');
+					}
+					setModalPerformanceProps({
+						open: true,
+						message: msg,
+						type: 'DefaultOKR',
+						details: { okrDetails: okrDetails, deleteType: 'DefaultOKR' },
+						event: event,
+					});
+				} else {
+					setModalProps({
+						open: true,
+						message: '',
+						module: 'confirmation',
+						details: {
+							deleteType: 'OKR',
+							headingText: t('deleteOkrAlertMessage'),
+							okrDetails,
+							//subHeading: t('deletePerformanceCycleSubHead'),
+							//matchString: Enums.DELETE_TEXT,
+						},
+					});
+				}
 			} else {
 				setModalPerformanceProps({
 					open: true,
@@ -467,6 +500,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				  })
 				: [];
 		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+		setIsDefaultOkrFormEdited(true);
 	};
 	const handleIsWeightSameToggleClick = (event: any, krItem: any, krIndex: number) => {
 		try {
@@ -508,6 +542,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				  })
 				: [];
 		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+		setIsDefaultOkrFormEdited(true);
 	};
 	const handleIsTargetSameToggleClick = (event: any, krItem: any, krIndex: number) => {
 		try {
@@ -553,6 +588,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						  })
 						: [];
 				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+				setIsDefaultOkrFormEdited(true);
 			}
 		} catch (error) {
 			console.error(error);
@@ -588,6 +624,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						  })
 						: [];
 				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+				setIsDefaultOkrFormEdited(true);
 			}
 		} catch (error) {
 			console.error(error);
@@ -628,6 +665,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						: [];
 				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
 			}
+			setIsDefaultOkrFormEdited(true);
 		} catch (error) {}
 	};
 	/** */
@@ -637,6 +675,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			if (name) {
 				setDefaultOkrFormDetails({ ...defaultOkrFormDetails, [name]: value });
 				setOkrNameError({ error: false, errorText: '' });
+				setIsDefaultOkrFormEdited(true);
 			}
 		} catch (error) {
 			console.error(error);
@@ -705,6 +744,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			} else {
 				insertNewKrRow([]);
 			}
+			setIsDefaultOkrFormEdited(true);
 		} catch (error) {
 			console.error(error);
 		}
@@ -902,6 +942,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							(rec: any, itemIndex: number) => itemIndex !== indexValue
 						);
 						setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
+						setIsDefaultOkrFormEdited(true);
 					}
 					// }
 				} else if (details && details?.deleteType === 'OKRCycleChange') {
@@ -930,6 +971,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						setSelectedOkrListCycleDetails({
 							...selCycleData,
 						});
+						setIsDefaultOkrFormEdited(true);
 					}
 				} else if (details && details?.deleteType === 'ROLE') {
 					const { item, indexVal, deleteType, assignType } = details || {};
@@ -946,6 +988,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.value === rec.value));
 						setSelectedUsersOptions(updatedList);
 					}
+					setIsDefaultOkrFormEdited(true);
 				}
 				setModalProps({ open: false, message: '', details: '' });
 			} else {
@@ -1179,6 +1222,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
+					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1189,6 +1233,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
+				setIsDefaultOkrFormEdited(false);
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -1234,6 +1279,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
+					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1245,6 +1291,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					});
 				}
 				// */
+				setIsDefaultOkrFormEdited(false);
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -1288,9 +1335,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					response = await dispatch(editDefaultOkrCall(requestPayload));
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					setShowLoader(false);
 					// NEED TO UPDATE
+					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					handleBackButtonOnClick();
 				} else {
+					setShowLoader(false);
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
@@ -1299,6 +1349,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
+
+				setIsDefaultOkrFormEdited(false);
 				setShowLoader(false);
 			}
 		} catch (error) {
@@ -1309,6 +1361,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			});
 			setShowLoader(false);
 		}
+	};
+	const checkDisableButton = () => {
+		const isDisable = !keyData?.metricType
+			? true
+			: keyData?.metricType === Enums.TWO && !keyData?.currencyId
+			? true
+			: false;
+
+		return isDisable;
 	};
 
 	// console.log('CreateDefaultOkr ===> ', mode, defaultOkrFormDetails);
@@ -1328,206 +1389,210 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						<Typography variant='h2'>{okrMasterData?.defaultOkrTagName || t('Default OKR')}</Typography>
 					</Box>
 				</Box>
-				<Box className='full-rectangular-card default-okr-card'>
-					<Box className={`helperText-bottom drawer-date-field`}>
-						<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
-							<CalendarIcon />
-							{t('setATimeframe')}
-						</FormLabel>
-						<ReactDateRangePicker
-							type={'KRAttribute'}
-							selectedCycleDetails={selectedCycleDetails}
-							setSelectedCycleDetails={setSelectedCycleDetails}
-							startDateValue={defaultOkrFormDetails?.startDate ? defaultOkrFormDetails?.startDate : new Date()}
-							endDateValue={defaultOkrFormDetails?.endDate ? defaultOkrFormDetails?.endDate : new Date()}
-							minimumDate={selectedCycleDetails?.startDate ? new Date(selectedCycleDetails?.startDate) : new Date()}
-							maximumDate={selectedCycleDetails?.endDate ? new Date(selectedCycleDetails?.endDate) : new Date()}
-							handleDateSelection={(
-								range: any,
-								start: any,
-								end: any,
-								selectionType: any,
-								isCycleChanged: any,
-								selCycleData: any,
-								prevSelection: any
-							) => {
-								// range && handleDateOverlapCheck(range, start, end);
-								// console.log(range, start, end, selectionType, isCycleChanged, selCycleData, prevSelection);
-								if (mode === 'Edit' && isCycleChanged && defaultOkrFormDetails?.status === Enums.TWO) {
-									setModalProps({
-										open: true,
-										message: '',
-										details: {
-											deleteType: 'OKRCycleChange',
-											headingText: t(
-												'Changing the cycle of the OKR will eliminate any progress made by the users and then move the OKR to the selected cycle.'
-											),
-											subHeading: t('deletePerformanceCycleSubHead'),
-											confirmMsg: 'If you still want to proceed, type ',
-											matchString: Enums.CHANGE_TEXT,
-											module: 'defaultKR',
-											range,
-											start,
-											end,
-											selCycleData,
-											prevSelection,
-										},
-									});
-								} else {
-									if (range) {
-										setSelectedDateRange(range);
-										// setSelectedKrDateRange(range);
-										const updatedCycleDetails = {
-											teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
-											startDate: start || null,
-											endDate: end || null,
-										};
-										const { defaultGoalKeys } = defaultOkrFormDetails;
-										let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end);
-										setDefaultOkrFormDetails({
-											...defaultOkrFormDetails,
-											...updatedCycleDetails,
-											defaultGoalKeys: [...updatedDefaultGoalKeys],
+				<div ref={refObject}>
+					<Box className='full-rectangular-card default-okr-card'>
+						<Box className={`helperText-bottom drawer-date-field`}>
+							<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
+								<CalendarIcon />
+								{t('setATimeframe')}
+							</FormLabel>
+							<ReactDateRangePicker
+								type={'KRAttribute'}
+								selectedCycleDetails={selectedCycleDetails}
+								setSelectedCycleDetails={setSelectedCycleDetails}
+								startDateValue={defaultOkrFormDetails?.startDate ? defaultOkrFormDetails?.startDate : new Date()}
+								endDateValue={defaultOkrFormDetails?.endDate ? defaultOkrFormDetails?.endDate : new Date()}
+								minimumDate={selectedCycleDetails?.startDate ? new Date(selectedCycleDetails?.startDate) : new Date()}
+								maximumDate={selectedCycleDetails?.endDate ? new Date(selectedCycleDetails?.endDate) : new Date()}
+								handleDateSelection={(
+									range: any,
+									start: any,
+									end: any,
+									selectionType: any,
+									isCycleChanged: any,
+									selCycleData: any,
+									prevSelection: any
+								) => {
+									// range && handleDateOverlapCheck(range, start, end);
+									// console.log(range, start, end, selectionType, isCycleChanged, selCycleData, prevSelection);
+									if (mode === 'Edit' && isCycleChanged && defaultOkrFormDetails?.status === Enums.TWO) {
+										setModalProps({
+											open: true,
+											message: '',
+											details: {
+												deleteType: 'OKRCycleChange',
+												headingText: t(
+													'Changing the cycle of the OKR will eliminate any progress made by the users and then move the OKR to the selected cycle.'
+												),
+												subHeading: t('deletePerformanceCycleSubHead'),
+												confirmMsg: 'If you still want to proceed, type ',
+												matchString: Enums.CHANGE_TEXT,
+												module: 'defaultKR',
+												range,
+												start,
+												end,
+												selCycleData,
+												prevSelection,
+											},
 										});
+									} else {
+										if (range) {
+											setSelectedDateRange(range);
+											// setSelectedKrDateRange(range);
+											const updatedCycleDetails = {
+												teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
+												startDate: start || null,
+												endDate: end || null,
+											};
+											const { defaultGoalKeys } = defaultOkrFormDetails;
+											let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end);
+											setDefaultOkrFormDetails({
+												...defaultOkrFormDetails,
+												...updatedCycleDetails,
+												defaultGoalKeys: [...updatedDefaultGoalKeys],
+											});
 
-										setSelectedCycle({
-											organisationCycleId: selCycleData?.organisationCycleId || 0,
-											currentCycleYear: selCycleData?.year || '',
-											cycleDuration: cycleDuration || '',
-										});
-										setSelectedOkrListCycleDetails({
-											...selCycleData,
-										});
+											setSelectedCycle({
+												organisationCycleId: selCycleData?.organisationCycleId || 0,
+												currentCycleYear: selCycleData?.year || '',
+												cycleDuration: cycleDuration || '',
+											});
+											setSelectedOkrListCycleDetails({
+												...selCycleData,
+											});
+											setIsDefaultOkrFormEdited(true);
+										}
 									}
-								}
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={allCycleDetails}
-							isCurrentCycle={isCurrentCycle}
-							isCycleVisible={true}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.TWO}
-							selectionType={'range'}
-							selectedDateRange={selectedDateRange}
-							setSelectedDateRange={setSelectedDateRange}
-							placeholderText={t('selectedDateRange')}
-							editModee={false}
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={allCycleDetails}
+								isCurrentCycle={isCurrentCycle}
+								isCycleVisible={true}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.TWO}
+								selectionType={'range'}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								placeholderText={t('selectedDateRange')}
+								editModee={false}
+							/>
+							{selectedCycleDetails ? (
+								<Box className={`cycle-days`}>
+									<Typography variant='h6'>{`Cycle: ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
+								</Box>
+							) : (
+								<></>
+							)}
+						</Box>
+						<AssignChip
+							handleDrawerOpen={handleDrawerOpen}
+							defaultOkrFormDetails={defaultOkrFormDetails}
+							okrRoleError={okrRoleError}
 						/>
-						{selectedCycleDetails ? (
-							<Box className={`cycle-days`}>
-								<Typography variant='h6'>{`Cycle: ${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`}</Typography>
-							</Box>
-						) : (
-							<></>
-						)}
 					</Box>
-					<AssignChip
-						handleDrawerOpen={handleDrawerOpen}
+					<CreateDefaultOkrDetails
+						handleKrDrawerOpen={handleKrDrawerOpen}
 						defaultOkrFormDetails={defaultOkrFormDetails}
+						handleObjectiveNameChange={handleObjectiveNameChange}
+						handleKrNameChange={handleKrNameChange}
+						handleOkrDeletionClick={handleOkrDeletionClick}
+						handleKRDeletionClick={handleKRDeletionClick}
+						selectedCycleDetails={selectedCycleDetails}
+						handleDraftDefaultOkrClick={handleDraftDefaultOkrClick}
+						handleSaveAndPublishLaterDefaultOkrClick={handleSaveAndPublishLaterDefaultOkrClick}
+						handlePublishDefaultOkrClick={handlePublishDefaultOkrClick}
+						okrNameError={okrNameError}
 						okrRoleError={okrRoleError}
+						showLoader={showLoader}
+						handleIsWeightSameToggleClick={handleIsWeightSameToggleClick}
+						handleIsTargetSameToggleClick={handleIsTargetSameToggleClick}
+						handleKrStartTargetValueChange={handleKrStartTargetValueChange}
+						handleKrRoleStartTargetValueChange={handleKrRoleStartTargetValueChange}
+						handleWeightUpdate={handleWeightUpdate}
+						handleKrRoleSearch={handleKrRoleSearch}
+						handleKrExpandCollapse={handleKrExpandCollapse}
 					/>
-				</Box>
-				<CreateDefaultOkrDetails
-					handleKrDrawerOpen={handleKrDrawerOpen}
-					defaultOkrFormDetails={defaultOkrFormDetails}
-					handleObjectiveNameChange={handleObjectiveNameChange}
-					handleKrNameChange={handleKrNameChange}
-					handleOkrDeletionClick={handleOkrDeletionClick}
-					handleKRDeletionClick={handleKRDeletionClick}
-					selectedCycleDetails={selectedCycleDetails}
-					handleDraftDefaultOkrClick={handleDraftDefaultOkrClick}
-					handleSaveAndPublishLaterDefaultOkrClick={handleSaveAndPublishLaterDefaultOkrClick}
-					handlePublishDefaultOkrClick={handlePublishDefaultOkrClick}
-					okrNameError={okrNameError}
-					okrRoleError={okrRoleError}
-					showLoader={showLoader}
-					handleIsWeightSameToggleClick={handleIsWeightSameToggleClick}
-					handleIsTargetSameToggleClick={handleIsTargetSameToggleClick}
-					handleKrStartTargetValueChange={handleKrStartTargetValueChange}
-					handleKrRoleStartTargetValueChange={handleKrRoleStartTargetValueChange}
-					handleWeightUpdate={handleWeightUpdate}
-					handleKrRoleSearch={handleKrRoleSearch}
-					handleKrExpandCollapse={handleKrExpandCollapse}
-				/>
-				{openDefaultObjDrawer ? (
-					<MainDrawer
-						open={openDefaultObjDrawer}
-						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={`${
-							okrMasterData?.defaultOkrTagName ? 'Assign ' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
-						}`}
-						loader={showLoader}
-						children={
-							<Box className='drawer-inner-content'>
-								<AssignDefaultObjDrawer
-									selectedAssignTab={selectedAssignTab}
-									handleTabChange={handleTabChange}
-									selectedRoleTab={selectedRoleTab}
-									setSelectedRoleTab={setSelectedRoleTab}
-									defaultOkrDesignationDetails={defaultOkrDesignationDetails}
-									defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
-									setDefaultOkrFormEdited={setDefaultOkrFormEdited}
-									selectedDesignationOptions={selectedDesignationOptions}
-									setSelectedDesignationOptions={setSelectedDesignationOptions}
-									selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
-									setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
-									selectedUsersOptions={selectedUsersOptions}
-									setSelectedUsersOptions={setSelectedUsersOptions}
-									handleUpdateAssignIds={handleUpdateAssignIds}
-									defaultOkrFormDetails={defaultOkrFormDetails}
-									allEmployeeChecked={allEmployeeChecked}
-									handleAllEmployeeSelection={handleAllEmployeeSelection}
-									setAllEmployeeChecked={setAllEmployeeChecked}
-									handleSelectedRoleDeletion={handleSelectedRoleDeletion}
-								/>
-							</Box>
-						}
-						saveButtonText={t('saveBtn')}
-						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-					/>
-				) : (
-					<></>
-				)}
-				{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
-					<MainDrawer
-						open={openDefaultKrDrawer.open}
-						drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
-						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('keyResult')}
-						loader={showLoader}
-						children={
-							<Box className='drawer-inner-content'>
-								<DefaultKeyResultAttributes
-									{...props}
-									mode={mode}
-									defaultOkrFormDetails={defaultOkrFormDetails}
-									krDetails={openDefaultKrDrawer?.details ? openDefaultKrDrawer?.details : null}
-									selectedDefaultKrTab={selectedDefaultKrTab}
-									handleTabChange={handleTabChange}
-									allCycleDetails={allCycleDetails}
-									// selectedKrDateRange={selectedKrDateRange}
-									// setSelectedKrDateRange={setSelectedKrDateRange}
-									isCurrentCycle={isCurrentCycle}
-									selectedKrCycleDetails={selectedCycleDetails}
-									setSelectedKrCycleDetails={setSelectedCycleDetails}
-									keyData={keyData}
-									setKeyData={setKeyData}
-									krAttributeEdited={krAttributeEdited}
-									setKrAttributeEdited={setKrAttributeEdited}
-								/>
-							</Box>
-						}
-						saveButtonText={t('saveBtn')}
-						handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
-						handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
-						handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
-					/>
-				) : (
-					<></>
-				)}
+					{openDefaultObjDrawer ? (
+						<MainDrawer
+							open={openDefaultObjDrawer}
+							transitionDuration={{ enter: 500, exit: 1000 }}
+							headerTitle={`${
+								okrMasterData?.defaultOkrTagName ? 'Assign ' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
+							}`}
+							loader={showLoader}
+							children={
+								<Box className='drawer-inner-content'>
+									<AssignDefaultObjDrawer
+										selectedAssignTab={selectedAssignTab}
+										handleTabChange={handleTabChange}
+										selectedRoleTab={selectedRoleTab}
+										setSelectedRoleTab={setSelectedRoleTab}
+										defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+										defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+										setDefaultOkrFormEdited={setDefaultOkrFormEdited}
+										selectedDesignationOptions={selectedDesignationOptions}
+										setSelectedDesignationOptions={setSelectedDesignationOptions}
+										selectedPerformanceRoleOptions={selectedPerformanceRoleOptions}
+										setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
+										selectedUsersOptions={selectedUsersOptions}
+										setSelectedUsersOptions={setSelectedUsersOptions}
+										handleUpdateAssignIds={handleUpdateAssignIds}
+										defaultOkrFormDetails={defaultOkrFormDetails}
+										allEmployeeChecked={allEmployeeChecked}
+										handleAllEmployeeSelection={handleAllEmployeeSelection}
+										setAllEmployeeChecked={setAllEmployeeChecked}
+										handleSelectedRoleDeletion={handleSelectedRoleDeletion}
+									/>
+								</Box>
+							}
+							saveButtonText={t('saveBtn')}
+							handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+							handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+							handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+						/>
+					) : (
+						<></>
+					)}
+					{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
+						<MainDrawer
+							open={openDefaultKrDrawer.open}
+							drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
+							transitionDuration={{ enter: 500, exit: 1000 }}
+							headerTitle={t('keyResult')}
+							loader={showLoader}
+							children={
+								<Box className='drawer-inner-content'>
+									<DefaultKeyResultAttributes
+										{...props}
+										mode={mode}
+										defaultOkrFormDetails={defaultOkrFormDetails}
+										krDetails={openDefaultKrDrawer?.details ? openDefaultKrDrawer?.details : null}
+										selectedDefaultKrTab={selectedDefaultKrTab}
+										handleTabChange={handleTabChange}
+										allCycleDetails={allCycleDetails}
+										// selectedKrDateRange={selectedKrDateRange}
+										// setSelectedKrDateRange={setSelectedKrDateRange}
+										isCurrentCycle={isCurrentCycle}
+										selectedKrCycleDetails={selectedCycleDetails}
+										setSelectedKrCycleDetails={setSelectedCycleDetails}
+										keyData={keyData}
+										setKeyData={setKeyData}
+										krAttributeEdited={krAttributeEdited}
+										setKrAttributeEdited={setKrAttributeEdited}
+									/>
+								</Box>
+							}
+							isSaveButtonDisabled={checkDisableButton()}
+							saveButtonText={t('saveBtn')}
+							handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
+							handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
+							handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
+						/>
+					) : (
+						<></>
+					)}
+				</div>
 			</Box>
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog

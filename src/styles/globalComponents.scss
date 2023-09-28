@@ -590,6 +590,8 @@
 
 .okr-nature-type-tag {
 	@include flex;
+	background: rgba($color-secondary2, 0.7);
+	@include border-radius(20px);
 	.MuiTypography-body1 {
 		text-transform: uppercase;
 		//color: rgba($color-primary2, 0.7);

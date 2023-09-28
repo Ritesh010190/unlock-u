@@ -10,6 +10,7 @@ import {
 	CLONE_OKR,
 	PUBLISH_LIST,
 	DOWNLOAD_DEFAULT_OKR,
+	REPUBLISH_LIST
 } from '../config/api-url';
 import { deleteRequest, downloadXLSFile, getRequest, postRequest, putRequest } from '../config/auth';
 
@@ -28,5 +29,5 @@ export const copyOkrApi = (data) => postRequest(`${COPY_OKR}`, data);
 export const defaultOkrDeleteAPI = (data) => deleteRequest(`${CREATE_DEFAULT_OKR}?${data}`, data);
 export const cloneOkrApi = (data) => postRequest(`${CLONE_OKR}`, data);
 export const publishFromListingApi = (data) => postRequest(`${PUBLISH_LIST}`, data);
-
+export const RePublishFromListingApi = (data) => postRequest(`${REPUBLISH_LIST}`, data);
 export const exportDefaultOkrReportAPI = (data) => downloadXLSFile(`${DOWNLOAD_DEFAULT_OKR}?${data}`, data);
