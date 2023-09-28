@@ -409,7 +409,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				listingData.map((objData: any) => (
 					<Box
 						className={`default-okr-listing ${
-							highlightDefaultOkr === objData?.defaultGoalObjectiveId ? 'highlight-row' : ''
+							highlightDefaultOkr === objData?.defaultGoalObjectiveId ? 'highlight-default-row' : ''
 						}`}
 					>
 						<Box className='default-okr-list-panel'>
