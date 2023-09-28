@@ -45,6 +45,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		showApiMsg,
 		setIsDefaultOkrFormEdited,
 		refObject,
+		setHighlightDefaultOkr,
 	} = props;
 	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
@@ -1195,6 +1196,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
+					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1251,6 +1253,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
+					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1307,6 +1310,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				}
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
+					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};

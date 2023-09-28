@@ -137,6 +137,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [editDetails, setEditDetails] = useState<any>(null);
 	const [isDefaultOkrFormEdited, setIsDefaultOkrFormEdited] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
+	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -551,6 +552,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					showApiMsg={showApiMsg}
 					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
 					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+					setHighlightDefaultOkr={setHighlightDefaultOkr}
 				/>
 			) : (
 				<>
@@ -610,6 +612,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
 									showApiMsg={showApiMsg}
 									handleClickDefaultOkr={handleClickDefaultOkr}
+									setHighlightDefaultOkr={setHighlightDefaultOkr}
+									highlightDefaultOkr={highlightDefaultOkr}
 								/>
 							</SettingsTabPanel>
 						</Box>
