@@ -138,7 +138,13 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					<OKRButton
 						className='blue-btn link-icon-btn'
 						icon={<AddLinkIcon />}
-						title={isDisable() ? t('disableQuickLinkTitle') : t('addLink')}
+						title={
+							isDisable()
+								? formDetails?.isCompleted
+									? t('disableQuickLinkTitleForCompleted')
+									: t('disableQuickLinkTitle')
+								: t('addLink')
+						}
 						disabled={isDisable() ? true : false}
 						buttonType={'disableButtonTooltip'}
 						wrapClassName={'disable-button-wrap'}

@@ -151,8 +151,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				dis = true;
 			}
 			if (
-				(isPositiveFlow && item.startValue > item.targetValue) ||
-				(!isPositiveFlow && item.startValue < item.targetValue)
+				(isPositiveFlow && start > target) ||
+				(!isPositiveFlow && start < target)
 			) {
 				if (isPositiveFlow) {
 					item.targetErrorText = t('startValueCannotBeGreater');
