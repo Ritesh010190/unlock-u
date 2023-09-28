@@ -29,6 +29,7 @@ import { Enums } from '../../../../../config/enums';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { AnimatedIcon } from '../../../../Common/AnimatedIcon';
 import AddUserImg from '../../../../../images/copy-import-previous-goal.svg';
+import DefaultOkrImg from '../../../../../images/my-goal-bg.svg';
 import AlertDialog from '../../../../Common/Dialog';
 
 export const DefaultOkrList: React.FC<any> = (props: any) => {
@@ -402,6 +403,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 							<Typography variant='h2' component='h2'>
 								{t('defaultNoRecord')}
 							</Typography>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='No user' imagePath={DefaultOkrImg} />
 						</Box>
 					</Box>
 				)
