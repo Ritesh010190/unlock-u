@@ -661,8 +661,8 @@
 			margin-bottom: 0;
 		}
 		.get-started-card {
-			padding: 1em 1em 0.875em;
-			margin-top: 2.25em;
+			padding: 20px 13px 13px;
+			margin-top: 38px;
 			max-width: 450px;
 			@include flex;
 			@include align-items(center);
@@ -677,6 +677,7 @@
 				color: rgba($color-primary2, 0.7);
 			}
 			.MuiLink-root {
+				margin-right: 30px;
 				@include flex;
 				@include align-items(center);
 				text-transform: uppercase;
@@ -685,8 +686,23 @@
 				font-weight: $font-weight-bold;
 				text-decoration: none;
 				svg {
-					margin-right: 0.25em;
+					margin-right: 5px;
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
 				}
+				&:last-child {
+					margin-right: 0;
+				}
+			}
+			.get-started-card-content {
+				padding-bottom: 10px;
+			}
+			.get-started-card-link {
+				@include flex;
+				@include align-items(center);
 			}
 		}
 		.or-separator {
@@ -2562,4 +2578,84 @@ body {
 }
 .disable-button-wrap {
 	@include flex;
+}
+
+/**default chip css here**/
+body {
+	.MuiChip-root {
+		&.default-chip-avatar,
+		&.default-gray-chip {
+			padding: 0px 7px 0 20px;
+			border-radius: 100px;
+			min-width: 60px;
+			background: $color-bg-info;
+			height: 20px;
+			min-height: 20px;
+			@include justify-content(flex-start);
+			position: relative;
+			.MuiChip-avatar,
+			.MuiAvatar-root {
+				margin: 0 7px 0 0;
+				border: 1.4px solid $color-white;
+				color: $color-tags;
+				background: $color-bg-info;
+				font-weight: $font-weight-bold;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height3;
+				width: 20px;
+				height: 20px;
+				position: absolute;
+				left: 0;
+				top: 0px;
+				.MuiAvatar-img {
+					@include border-radius(100%);
+				}
+			}
+			.MuiChip-label {
+				font-size: $font-size-h6;
+				line-height: $line-height5;
+				color: $color-tags;
+				margin: 0 0 0 7px;
+				display: block;
+				text-transform: initial;
+				padding: 0px;
+				text-transform: initial;
+			}
+			&.default-chip {
+				padding-left: 7px;
+				.MuiChip-label {
+					margin: 0;
+				}
+			}
+			&.deleted-chip {
+				background: $color-avatar-disable;
+				.MuiAvatar-root {
+					background: $color-avatar-disable;
+					color: rgba($color-primary2, 0.5);
+					img {
+						filter: grayscale(100%);
+						-webkit-filter: grayscale(100%);
+						opacity: 0.7;
+					}
+				}
+				.MuiChip-label {
+					color: rgba($color-primary2, 0.5);
+				}
+			}
+		}
+		&.default-gray-chip {
+			background: $color-bg-tag;
+			padding-left: 7px;
+			height: 16px;
+			min-height: 16px;
+			margin-right: 3px;
+			.MuiChip-label {
+				margin: 0;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+				color: $color-primary2;
+				text-transform: uppercase;
+			}
+		}
+	}
 }

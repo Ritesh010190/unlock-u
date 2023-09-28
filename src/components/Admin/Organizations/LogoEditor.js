@@ -5,7 +5,7 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { DeleteIcon } from '../../../config/svg/CommonSvgIcon';
 
 const LogoEditor = (props) => {
 	const { handleFileChange, orgData, showImageEditor, removeLogo, updateOrgDataImagePath } = props;

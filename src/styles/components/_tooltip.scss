@@ -177,10 +177,10 @@ body {
 		}
 		&.tooltip-alert {
 			.MuiTooltip-tooltip {
-				background: $color-tags;
+				background: $color-alert-tooltip;
 			}
 			.MuiTooltip-arrow {
-				color: $color-tags;
+				color: $color-alert-tooltip;
 			}
 			ul {
 				padding: 0;

@@ -342,6 +342,16 @@
 			}
 		}
 	}
+	.half-rectangular-card {
+		.setting-blue-box {
+			width: 50%;
+			min-height: 200px;
+		}
+	}
+	&.email-other-setting-card {
+		@include flex;
+		@include justify-content(space-between);
+	}
 }
 .engage-setting-card {
 	.so-setting-head {
@@ -387,6 +397,14 @@
 							width: 14px;
 							height: 14px;
 							margin-right: 5px;
+						}
+						&.disable-label {
+							color: rgba($color-primary2, 0.5);
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
 						}
 					}
 				}

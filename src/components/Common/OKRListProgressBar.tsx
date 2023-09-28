@@ -71,6 +71,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		isEditable = true,
 		classNames = '',
 		setErrorOpen,
+		errorOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -88,8 +89,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openProgressDetail]);
 	const handleToggle = (e: any) => {
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		setOpenProgressDetail((previousOpen: any) => !previousOpen);
+		if (!errorOpen) {
+			setAnchorEl(anchorEl ? null : e.currentTarget);
+			setOpenProgressDetail((previousOpen: any) => !previousOpen);
+		}
 	};
 	const handleClose = (event: any) => {
 		event.preventDefault();
@@ -234,11 +237,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		if (parseFloat(kr.currentValue) !== parseFloat(scoreInNumber) || !kr?.isScored) {
-			updateProgress(kr.goalKeyId || kr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setIsProgressUpdated(false);
 			setErrorOpen(false);
+			updateProgress(kr.goalKeyId || kr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 		}
 	};
 	const handleProgressCfr = async (e: any) => {
@@ -466,7 +469,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		{!(!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue) ? (
 																			<Typography variant='h6'>
 																				{!isEditable
-																					? 0
+																					? getPercentageUpperValue(loginUserAvatar.realScore)
 																					: editAllowed()
 																					? getPercentageUpperValue(progressValuePercentage)
 																					: getPercentageUpperValue(loginUserAvatar.realScore)}
@@ -477,9 +480,9 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		)}
 																	</Box>
 																	<Box className='progress-input-area'>
-																		{0 && !loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? (
+																		{!loginUserAvatar?.ownTargetValue && !loginUserAvatar?.ownStartValue ? (
 																			<Box className='popup-progress-value-bottom'>
-																				<Typography variant='h6'>Target not set</Typography>
+																				<Typography variant='h6'></Typography>
 																			</Box>
 																		) : editAllowed() ? (
 																			<Box
@@ -734,7 +737,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					{!(!item?.ownTargetValue && !item?.ownStartValue && !item?.targetValue) ? (
 																						<Typography variant='h6'>
 																							{!isEditable
-																								? 0
+																								? getPercentageUpperValue(item.realScore)
 																								: item.employeeId === userDetail.employeeId && editAllowed()
 																								? getPercentageUpperValue(progressValuePercentage)
 																								: getPercentageUpperValue(item.realScore)}
@@ -745,12 +748,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					)}
 																				</Box>
 																				<Box className='progress-input-area'>
-																					{0 &&
-																					!item?.ownTargetValue &&
+																					{!item?.ownTargetValue &&
 																					!item?.ownStartValue &&
 																					item.employeeId === userDetail.employeeId ? (
 																						<Box className='popup-progress-value-bottom'>
-																							<Typography variant='h6'>Target not set</Typography>
+																							<Typography variant='h6'></Typography>
 																						</Box>
 																					) : item.employeeId === userDetail.employeeId && editAllowed() ? (
 																						<Box
@@ -847,6 +849,8 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			!item?.ownTargetValue &&
 																			!item?.ownStartValue &&
 																			item.employeeId === userDetail.employeeId
+																				? '--'
+																				: kr?.metricId === Enums.ONE
 																				? '--'
 																				: kr?.metricId === Enums.ONE
 																				? '--'

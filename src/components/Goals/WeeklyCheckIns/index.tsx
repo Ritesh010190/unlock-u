@@ -129,6 +129,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (!checkinMasterData.length) {
 			getCheckinMasterData();
 		}
+		isCheckinSubmitted();
 	}, []);
 
 	useEffect(() => {
@@ -680,8 +681,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			const data = {
 				...defaultTaskListRequest,
 				employeeId: empId || Enums.ZERO,
-				startDate: startDate ? formatOneOnOneRequestDate(startDate) : null,
-				endDate: endDate ? formatOneOnOneRequestDate(endDate) : null,
+				startDate: startDate ? startDate : null,
+				endDate: endDate ? endDate : null,
 			};
 			dispatch(fetchGlobalTaskPending());
 			setGlobalTaskRequest(data);

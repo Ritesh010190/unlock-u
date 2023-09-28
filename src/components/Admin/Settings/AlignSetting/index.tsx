@@ -1,22 +1,106 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormControlLabel, FormLabel, InputAdornment, Switch, TextField, Typography } from '@material-ui/core';
+import React, { Fragment, useEffect, useState, useRef } from 'react';
+import { Box, ClickAwayListener, Grow, List, ListItem, Paper, Popper, Tab, Tabs } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
-import { MultiSelect } from '../../CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { EmailTriggerIcon, ErrorIcon, TeamsIcon, TimerIcon } from '../../../../config/svg/formElementIcons';
-import { OKRButton } from '../../../Common/OKRButton';
-import moment from 'moment';
-import { DatePickerField } from '../../CommonComponent/DatePickerField';
-import { Enums } from '../../../../config/enums';
-import { MeetingDays } from '../../../../config/svg/CommonSvg';
+import { AlignSettingIcon } from '../../../../config/svg/CommonSvg';
 import LinearLoader from '../../../Common/Loader';
+import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
+import { SettingsTabPanel } from '..';
+import { Align } from './Align';
+import { DefaultOkr } from './DefaultOkr';
+import { CreateDefaultOkr } from './DefaultOkr/CreateDefaultOkr';
+import { CycleDropdown } from '../../../Common/CycleDropdown';
+import { useDispatch, useSelector } from 'react-redux';
+import { setDefaultOkrName } from '../../../../action/common';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import { checkUnSavePopUpVisible, getCycleDefaultSelection } from '../../../../config/utils';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
+import { Enums } from '../../../../config/enums';
+import {
+	getDefaultOkrCycleDetails,
+	getDefaultOkrDesignation,
+	getDefaultOkrDetailsForEditCall,
+	getDefaultOkrPerformanceRole,
+	pastCycleSelected,
+} from '../../../../action/adminDefaultOkr';
+import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
+import { AlignSettingsTab } from './AlignSettingsTab';
+import { getOkrMasterData } from '../../../../action/myGoal';
+import AlertDialog from '../../../Common/Dialog';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
-	const { getCyclesData, cycleMasterData, parentOrganisation } = props;
+	const {
+		getCyclesData,
+		cycleMasterData,
+		parentOrganisation,
+		handleTabChange,
+		a11yProps,
+		tabSelected,
+		defaultOkrOpen,
+		setDefaultOkrOpen,
+		setTabSelected,
+		handleClickDefaultOkr,
+	} = props;
+	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
+	const {
+		cycleDetailsForDefaultOkr,
+		designationDetailsForDefaultOkr,
+		performanceRoleDetailsForDefaultOkr,
+		openCopyOkr,
+	} = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+	const moment = extendMoment(Moment);
+	// const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
+	// const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const currentCycleYear = getLocalStorageItem('year') || null;
+	// const defaultGoalKeyAssignMappingsObject = {
+	// 	defaultGoalKeyAssignMappingId: Enums.ZERO,
+	// 	assignId: Enums.ZERO,
+	// 	defaultGoalKeyId: Enums.ZERO,
+	// 	defaultGoalObjectiveAssignMappingId: Enums.ZERO,
+	// 	weight: Enums.ZERO,
+	// 	startValue: Enums.ZERO,
+	// 	targetValue: Enums.ZERO,
+	// };
+	const defaultGoalKeyObject = {
+		defaultGoalKeyId: Enums.ZERO,
+		name: '',
+		startDate: null,
+		endDate: null,
+		metricType: Enums.ZERO,
+		currencyId: Enums.ZERO,
+		isAddContributorAllow: true,
+		weight: Enums.ONE,
+		startValue: Enums.ZERO,
+		targetValue: Enums.ZERO,
+		isWeightSame: true,
+		isTargetSame: true,
+		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
+		defaultGoalKeyAssignMappings: [], // [defaultGoalKeyAssignMappingsObject],
+		isKrEdited: false,
+		searchTextValueForKrRole: '',
+		searchTextForKrRole: '',
+		isExpand: true,
+	};
+	const defaultOkrDetailsObj = {
+		defaultGoalObjectiveId: Enums.ZERO,
+		teamCycleDetailId: Enums.ZERO,
+		name: '',
+		startDate: null,
+		endDate: null,
+		assignType: Enums.ZERO, // All = Enums.ZERO,  Designation = 1, JobLevel = 2, Users = 3, AllEmployees = 4
+		natureTypeId: Enums.ZERO, // Aspiration = 1, Committed = 2
+		status: Enums.ZERO, // Draft = 1, Publish = 2, Unpublish = 3, UpdateNotPublish = 4
+		assignIds: [], // { defaultGoalObjectiveAssignMappingId: Enums.ZERO, assignId: Enums.ZERO },
+		selectedListDetails: [], // For UI Use
+		defaultGoalKeys: [defaultGoalKeyObject],
+	};
+	const refObject = useRef<any>(null);
+
 	const [showLoader, setShowLoader] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [cycleList, setCycleList] = useState([]);
@@ -35,31 +119,90 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
+	const [defaultOkrTagNameError, setDefaultOkrTagNameError] = useState<any>({
+		error: false,
+		helperText: '',
+		type: '',
+	});
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
+	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
+	// const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
+	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
+	// ==========================================================================================
+	const [defaultOkrFormDetails, setDefaultOkrFormDetails] = useState(defaultOkrDetailsObj);
+	const [defaultOkrDesignationDetails, setDefaultOkrDesignationDetails] = useState([]);
+	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
+	const [editDetails, setEditDetails] = useState<any>(null);
+	const [isDefaultOkrFormEdited, setIsDefaultOkrFormEdited] = useState<boolean>(false);
+	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
+	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
+	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
+
+	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
+	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
+	useEffect(() => {
+		dispatch(pastCycleSelected(false));
+	}, []);
+	useEffect(() => {
+		if (
+			cycleDetailsForDefaultOkr &&
+			cycleDetailsForDefaultOkr.cycleDetails &&
+			cycleDetailsForDefaultOkr.cycleDetails.length
+		) {
+			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultOkr.cycleDetails, cycleId);
+			if (currentQuarterDetails) {
+				setSelectedCycleDetails({ ...currentQuarterDetails });
+				setIsCurrentCycle({ ...currentQuarterDetails });
+				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
+				setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
+				const { startDate, endDate } = currentQuarterDetails;
+				setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [cycleDetailsForDefaultOkr]);
 
 	useEffect(() => {
+		setShowLoader(true);
 		props.getParentOrganization();
+		if (!cycleMasterData.length) {
+			getCyclesData();
+		}
+		dispatch(getDefaultOkrCycleDetails());
+		dispatch(getDefaultOkrDesignation());
+		dispatch(getDefaultOkrPerformanceRole());
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEffect(() => {
-		if (!cycleMasterData.length) {
-			setShowLoader(false);
-			getCyclesData();
-		} else {
+		if (designationDetailsForDefaultOkr && performanceRoleDetailsForDefaultOkr) {
+			setDefaultOkrDesignationDetails(designationDetailsForDefaultOkr);
+			setDefaultOkrPerformanceDetails(performanceRoleDetailsForDefaultOkr);
 			setShowLoader(false);
 		}
-	}, []);
+	}, [designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr]);
 
 	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
 			setOrganisationDetails(parentOrganisation);
 			setOrgOriginalData(parentOrganisation);
 			setDate(parentOrganisation.cycleStartDate);
+			if (parentOrganisation?.defaultOkrTagName || '') {
+				dispatch(setDefaultOkrName(parentOrganisation?.defaultOkrTagName || ''));
+			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [parentOrganisation]);
 
 	useEffect(() => {
 		if (cycleMasterData.length && parentOrganisation.teamId) {
-			setShowLoader(false);
+			// setShowLoader(false);
 			let cycles = cycleMasterData.map((cycle: any) => {
 				return {
 					...cycle,
@@ -73,6 +216,68 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		}
 	}, [cycleMasterData, parentOrganisation]);
 
+	/** OUT SIDE CLICK */
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isDefaultOkrFormEdited]);
+
+	const handleClickOutside = (event: any) => {
+		if (
+			refObject.current &&
+			!refObject.current?.contains(event.target) &&
+			(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
+			isDefaultOkrFormEdited
+		) {
+			if (openDefaultObjDrawer || openDefaultKrDrawer) {
+				//
+			} else {
+				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+				if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+					event.preventDefault();
+					event.stopPropagation();
+
+					// console.log('isDefaultOkrFormEdited === OPEN Model ===> ', isDefaultOkrFormEdited);
+					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', event: event });
+				}
+			}
+		}
+	};
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalPerformanceProps?.event) {
+				// handleAddPerformanceReviewBtnClick({}, false, 'Add');
+				// setIsDefaultOkrFormEdited(false);
+				// handleBackButtonClick();
+				setDefaultOkrOpen(false);
+				setTabSelected(1);
+				setDefaultOkrFormDetails(defaultOkrDetailsObj);
+				setEditDetails(null);
+				setIsDefaultOkrFormEdited(false);
+				/** OUT SIDE CLICK */
+				await setIsDefaultOkrFormEdited(false);
+				const { target } = modalPerformanceProps?.event || {};
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+			} else {
+				// setPerformanceReviewFormType('Add');
+				// setEditableDetails(null);
+				// setSelectedTemplateDetails([]);
+				// setSelectedCoreValueTemplateDetails([]);
+				// setIsDefaultOkrFormEdited(false);
+			}
+
+			setModalPerformanceProps({ open: false, message: '', details: '' });
+		} else {
+			setModalPerformanceProps({ open: false, message: '', details: '' });
+		}
+	};
+
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
@@ -81,7 +286,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	};
 
 	const handleAlignSettingsSave = async () => {
-		setShowLoader(true);
 		if (organisationDetails?.emailExecutionPeriod === 0 && organisationDetails?.isEmailExecutionPeriod) {
 			setZeroNotAllowed(true);
 			setEmailExecutionPeriodError({
@@ -92,6 +296,18 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 			return false;
 		}
+		if (
+			!organisationDetails?.defaultOkrTagName ||
+			(organisationDetails?.defaultOkrTagName && organisationDetails?.defaultOkrTagName?.trim() === '')
+		) {
+			setDefaultOkrTagNameError({
+				error: true,
+				helperText: 'Please enter default okr name',
+				type: 'defaultOkrTagName',
+			});
+			return false;
+		}
+		setShowLoader(true);
 		let orgData = {
 			teamId: organisationDetails.teamId,
 			cycleId: organisationDetails.cycleId,
@@ -102,12 +318,21 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			isEmailPlanningPeriod: organisationDetails.isEmailPlanningPeriod,
 			isEmailExecutionPeriod: organisationDetails.isEmailExecutionPeriod,
 			industryType: organisationDetails.industryType,
+			defaultOkrTagName: organisationDetails?.defaultOkrTagName
+				? organisationDetails?.defaultOkrTagName?.trim()
+				: 'Default',
 		};
 
 		const response = await props.updateAlignSettings(orgData);
 		if (response && response.data.status === 200) {
 			setShowLoader(false);
 			showApiMsgs(t('alignSettingsUpdatedSuccess'), 'success');
+			setDefaultOkrTagNameError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			props.getParentOrganization();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -143,6 +368,18 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
+	const handleDefaultOkrTagNameChange = (e: any) => {
+		const { name, value } = e.target;
+		let organisation = { ...organisationDetails };
+		organisation[name] = value;
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
+		setDefaultOkrTagNameError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
+	};
 
 	const handleOrganisationFieldsBlur = (e: any) => {
 		const { name, value } = e.target;
@@ -170,6 +407,124 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
+	const handleEditDefaultOkrClick = (event: any, okrDetails: any) => {
+		try {
+			getEditDetailsForOkr(okrDetails);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const getEditDetailsForOkr = async (okrDetails: any) => {
+		try {
+			if (okrDetails && okrDetails?.defaultGoalObjectiveId) {
+				setShowLoader(true);
+				const response: any = await dispatch(getDefaultOkrDetailsForEditCall(okrDetails?.defaultGoalObjectiveId));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data || {};
+					const updatedDetails = { ...entity };
+					updatedDetails.assignIds =
+						updatedDetails?.assignIds && updatedDetails?.assignIds?.length
+							? updatedDetails?.assignIds.map((role: any) => {
+									if (role?.emailId) {
+										role.value = role.emailId;
+									} else {
+										role.value = role.userCount;
+									}
+									if (role?.image) {
+										role.imagePath = role.image;
+									}
+									return role;
+							  })
+							: [];
+					const newRow = {
+						...defaultGoalKeyObject,
+						startDate: selectedCycleDetails?.startDate,
+						endDate: selectedCycleDetails?.endDate,
+						defaultGoalKeyAssignMappings:
+							updatedDetails?.assignType === Enums.FOUR
+								? updatedDetails?.assignIds
+								: updatedDetails?.assignIds && updatedDetails?.assignIds?.length
+								? updatedDetails?.assignIds?.map((item: any) => {
+										return {
+											...item,
+											defaultGoalKeyAssignMappingId: Enums.ZERO,
+											defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
+											weight: Enums.ONE,
+											startValue: Enums.ZERO,
+											targetValue: Enums.ZERO,
+										};
+								  })
+								: [],
+					};
+					updatedDetails.defaultGoalKeys =
+						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
+							? [...updatedDetails?.defaultGoalKeys, newRow]
+							: [newRow];
+					updatedDetails.defaultGoalKeys =
+						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
+							? updatedDetails?.defaultGoalKeys?.map((kr: any) => {
+									kr.defaultGoalKeyAssignMappings =
+										kr?.defaultGoalKeyAssignMappings && kr?.defaultGoalKeyAssignMappings?.length
+											? kr?.defaultGoalKeyAssignMappings?.map((role: any) => {
+													let extraParam = {};
+													// if (role?.assignId) {
+													const recordData =
+														updatedDetails?.assignIds && updatedDetails?.assignIds?.length
+															? updatedDetails?.assignIds?.find((item: any) => item?.assignId === role?.assignId)
+															: null;
+													extraParam = {
+														...extraParam,
+														name:
+															updatedDetails?.assignType === Enums.FOUR
+																? 'All Employees in the organization'
+																: recordData?.name || '',
+														userCount:
+															updatedDetails?.assignType === Enums.FOUR
+																? okrMasterData?.totalUserCount
+																: recordData?.userCount || Enums.ZERO,
+														value: recordData?.value || '',
+													};
+													if (updatedDetails?.assignType === Enums.THREE) {
+														extraParam = {
+															...extraParam,
+															emailId: recordData?.emailId || recordData?.value || '',
+															imagePath: recordData?.imagePath || null,
+															isActive: recordData?.isActive || false,
+														};
+													}
+													// }
+													return { ...role, ...extraParam };
+											  })
+											: [];
+									return kr;
+							  })
+							: [];
+					// console.log(updatedDetails);
+					setEditDetails(entity);
+					setDefaultOkrFormDetails({ ...updatedDetails });
+					setDefaultOkrOpen(true);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : null;
+					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+					showApiMsg('error', messages || 'Error occurred while fetching default okr details');
+				}
+				setShowLoader(false);
+			} else {
+				showApiMsg('error', 'Error occurred while fetching default okr details');
+			}
+		} catch (error) {
+			console.error(error);
+			showApiMsg('error', 'Error occurred while fetching default okr details');
+			setShowLoader(false);
+		}
+	};
+	const showApiMsg = (variant: any, msg: any) => {
+		enqueueSnackbar(msg || 'Error occurred while fetching default okr details', {
+			variant: variant || 'error',
+			autoHideDuration: 3000,
+		});
+	};
 
 	return (
 		<>
@@ -178,318 +533,115 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					<LinearLoader />
 				</Box>
 			)}
-			<Box className='align-settings'>
-				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head'>
-						<Box className='admin-tabpanel-head-left'>
-							<Typography variant='h2'>{t('alignSettingsLabel')}</Typography>
-						</Box>
-						<Box className='admin-tabpanel-head-right'></Box>
-					</Box>
-					<Box className='align-setting-card full-rectangular-card'>
-						<Box className='so-setting-head'>
-							<Box>
-								<Typography variant='h4' className='font-weight-normal'>
-									{t('generalSettings')}
-								</Typography>
-							</Box>
-						</Box>
-						<Box className='so-setting-card-row'>
-							<Box className='so-setting-card-col'>
-								<Box className='settings-fields'>
-									<Box className='settings-fields-col'>
-										<FormLabel id='set-a-duration' component='legend'>
-											<CalendarIcon />
-											{t('timeFrameLabel')}
-										</FormLabel>
-										<MultiSelect
-											key={'alignCycleDropdown'}
-											disabled={true}
-											id='align-cycle-dropdown'
-											selectedOptions={selectedCycle}
-											optionsList={cycleList}
-											onSelectOption={(value: any) => {
-												onCycleSelect(value);
-											}}
-											customFilter={(option: any, searchText: any) => {
-												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-													return true;
-												}
-											}}
-											placeHolder={t('timeFramePlaceholdar')}
-											noOptionsMessage={<NoSearchRecord />}
-											fetchAsyncData={false}
-											isSingleSelection={false}
-											performSearch={() => {}}
-											closeMenuOnSelect={true}
-											labelTemplate={'onlyLabel'}
-											isMulti={false}
-											selectClassName={`dropdown-default-wrapper`}
-											selectClassNamePrefix={'dropdown-default'}
-											disableSearch={true}
-										/>
-									</Box>
-									<Box className='settings-fields-col'>
-										{/* <FormLabel id='set-a-duration' component='legend'>
-											<CalendarIcon />
-											{t('okrStartFrom')}
-										</FormLabel>
-										<TextField /> */}
-										<DatePickerField {...props} selectedDate={selectedDate} label={t('okrStartFrom')} disabled={true} />
-									</Box>
-								</Box>
-								<Box className='settings-fields'>
-									<Box className='settings-fields-col'>
-										<TextField
-											id='gracePeriod'
-											className=''
-											fullWidth
-											label={
-												<Fragment>
-													<TimerIcon />
-													{t('gracePeriodLabel')}
-												</Fragment>
-											}
-											placeholder={t('gracePeriodPlaceholdar')}
-											value={organisationDetails.gracePeriod}
-											name='gracePeriod'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='number'
-											InputProps={{
-												endAdornment: (
-													<InputAdornment position='end'>
-														{
-															<>
-																{t('daysLabel')}
-																<span className='days-short-text'>{t('max90Days')}</span>
-															</>
-														}
-													</InputAdornment>
-												),
-											}}
-											onChange={(e) => {
-												let value = parseInt(e.target.value) || 0;
-												value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
-											}}
-											onBlur={(e) => {
-												handleOrganisationFieldsBlur(e);
-											}}
-										/>
-										<Typography variant='h6' className='grace-period-notes'>
-											{t('gracePeriodNotes')}
-										</Typography>
-									</Box>
-									<Box className='settings-fields-col'>
-										<TextField
-											id='industryType'
-											className=''
-											fullWidth
-											label={
-												<Fragment>
-													<TeamsIcon />
-													{t('industryLabel')}
-												</Fragment>
-											}
-											placeholder={t('industryLabelPlaceholdar')}
-											value={organisationDetails.industryType}
-											name='industryType'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='string'
-											onChange={(e) => {
-												handleOrganisationIndustryChange(e);
-											}}
-										/>
-									</Box>
-								</Box>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='align-setting-card full-rectangular-card'>
-						<Box className='so-setting-head'>
-							<Box>
-								<Typography variant='h4' className='font-weight-normal'>
-									{t('triggerForEmail')}
-								</Typography>
-							</Box>
-						</Box>
-						<Box className='trigger-for-email'>
-							<Box className='setting-blue-box committed-okr-box'>
-								<Box className='setting-blue-box-head'>
-									<Box className='head-left'>
-										<EmailTriggerIcon />
-										{t('planningPeriod')}
-									</Box>
-									<FormControlLabel
-										control={
-											<Switch
-												id='isEmailPlanningPeriod'
-												name='isEmailPlanningPeriod'
-												checked={Boolean(organisationDetails?.isEmailPlanningPeriod)}
-												inputProps={{ 'aria-label': 'controlled' }}
-												onChange={handleOrganisationToggleChange}
-											/>
-										}
-										label={''}
+			{defaultOkrOpen ? (
+				<CreateDefaultOkr
+					{...props}
+					refObject={refObject}
+					defaultOkrDetailsObj={defaultOkrDetailsObj}
+					setDefaultOkrOpen={setDefaultOkrOpen}
+					setTabSelected={setTabSelected}
+					allCycleDetails={cycleDetailsForDefaultOkr}
+					cycleId={cycleId}
+					defaultGoalKeyObject={defaultGoalKeyObject}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+					selectedCycleDetailsInTab={selectedCycleDetails}
+					mode={editDetails ? 'Edit' : 'Add'}
+					showLoader={showLoader}
+					setShowLoader={setShowLoader}
+					editDetails={editDetails}
+					setEditDetails={setEditDetails}
+					setSelectedCycle={setSelectedCycle}
+					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
+					showApiMsg={showApiMsg}
+					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
+					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+					setHighlightDefaultOkr={setHighlightDefaultOkr}
+					openDefaultObjDrawer={openDefaultObjDrawer}
+					setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
+					openDefaultKrDrawer={openDefaultKrDrawer}
+					setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
+				/>
+			) : (
+				<>
+					<Box className='align-settings'>
+						<Box className='admin-tabpanel-inner'>
+							<Box className='admin-tabpanel-head'>
+								<Box className='admin-tabpanel-head-left'>
+									<AlignSettingsTab
+										a11yProps={a11yProps}
+										tabSelected={tabSelected}
+										handleTabChange={handleTabChange}
+										parentOrganisation={parentOrganisation}
+										selectedCycleDetails={selectedCycleDetails}
+										cycleDetailsForDefaultOkr={cycleDetailsForDefaultOkr}
+										setSelectedCycle={setSelectedCycle}
+										setSelectedCycleDetails={setSelectedCycleDetails}
+										isCurrentCycle={isCurrentCycle}
+										selectedCycle={selectedCycle}
 									/>
 								</Box>
-
-								<Box className='setting-user-action'>
-									<Box className='setting-des perform-txt-field'>
-										<TextField
-											id='emailPlanningPeriod'
-											fullWidth
-											className='helperText-bottom'
-											label={
-												<>
-													<MeetingDays /> {t('setDaysLabel')}
-												</>
-											}
-											name='emailPlanningPeriod'
-											placeholder={t('planningPeriodLabel')}
-											value={organisationDetails?.emailPlanningPeriod || Enums.ZERO}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='number'
-											InputProps={{
-												disabled: !organisationDetails?.isEmailPlanningPeriod,
-												endAdornment: (
-													<InputAdornment position='end'>
-														<>
-															<span className='days-short-text'>{t('max30Days')}</span>
-														</>
-													</InputAdornment>
-												),
-											}}
-											onChange={(e) => {
-												let value = parseInt(e.target.value) || Enums.ZERO;
-												value >= Enums.ZERO &&
-													value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
-													handleOrganisationFieldsChange(e);
-											}}
-											onBlur={(e) => {
-												handleOrganisationFieldsBlur(e);
-											}}
-											error={
-												(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
-													zeroNotAllowed === true &&
-													emailPlanningPeriodError?.error) ||
-												''
-											}
-											helperText={
-												(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
-													zeroNotAllowed === true &&
-													emailPlanningPeriodError?.helperText && (
-														<>
-															<ErrorIcon />
-															{emailPlanningPeriodError?.helperText}
-														</>
-													)) ||
-												''
-											}
-										/>
-									</Box>
-								</Box>
-								<Box className='committed-okr-des-box'>
-									<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
-								</Box>
+								<Box className='admin-tabpanel-head-right'></Box>
 							</Box>
-							<Box className='setting-blue-box committed-okr-box'>
-								<Box className='setting-blue-box-head'>
-									<Box className='head-left'>
-										<EmailTriggerIcon />
-										{t('executionPeriod')}
-									</Box>
-									<FormControlLabel
-										control={
-											<Switch
-												id='isEmailExecutionPeriod'
-												name='isEmailExecutionPeriod'
-												checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
-												onChange={handleOrganisationToggleChange}
-												inputProps={{ 'aria-label': 'controlled' }}
-											/>
-										}
-										label={''}
-									/>
-								</Box>
-
-								<Box className='setting-user-action'>
-									<Box className='setting-des perform-txt-field'>
-										<TextField
-											id='emailExecutionPeriod'
-											fullWidth
-											className='helperText-bottom'
-											label={
-												<>
-													<MeetingDays /> {t('setDaysLabel')}
-												</>
-											}
-											placeholder={t('ExecutionPeriodLabel')}
-											value={organisationDetails?.emailExecutionPeriod || Enums.ZERO}
-											name='emailExecutionPeriod'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											type='number'
-											InputProps={{
-												disabled: !organisationDetails?.isEmailExecutionPeriod,
-												endAdornment: (
-													<InputAdornment position='end'>
-														<>
-															<span className='days-short-text'>{t('max30Days')}</span>
-														</>
-													</InputAdornment>
-												),
-											}}
-											onChange={(e) => {
-												let value = parseInt(e.target.value) || Enums.ZERO;
-												value >= Enums.ZERO &&
-													value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
-													handleOrganisationFieldsChange(e);
-											}}
-											onBlur={(e) => {
-												handleOrganisationFieldsBlur(e);
-											}}
-											error={
-												(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-													zeroNotAllowed === true &&
-													emailExecutionPeriodError?.error) ||
-												''
-											}
-											helperText={
-												(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-													zeroNotAllowed === true &&
-													emailExecutionPeriodError?.helperText && (
-														<>
-															<ErrorIcon />
-															{emailExecutionPeriodError?.helperText}
-														</>
-													)) ||
-												''
-											}
-										/>
-									</Box>
-								</Box>
-								<Box className='committed-okr-des-box'>
-									<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
-								</Box>
-							</Box>
+							<SettingsTabPanel value={tabSelected} index={0}>
+								<Align
+									{...props}
+									setShowLoader={setShowLoader}
+									onCycleSelect={onCycleSelect}
+									selectedCycle={selectedCycle}
+									setSelectedCycle={setSelectedCycle}
+									cycleList={cycleList}
+									setCycleList={setCycleList}
+									setDate={setDate}
+									selectedDate={selectedDate}
+									formEdited={formEdited}
+									setFormEdited={setFormEdited}
+									setOrgOriginalData={setOrgOriginalData}
+									zeroNotAllowed={zeroNotAllowed}
+									emailPlanningPeriodError={emailPlanningPeriodError}
+									emailExecutionPeriodError={emailExecutionPeriodError}
+									handleAlignSettingsSave={handleAlignSettingsSave}
+									handleAlignSettingReset={handleAlignSettingReset}
+									handleOrganisationIndustryChange={handleOrganisationIndustryChange}
+									handleOrganisationFieldsChange={handleOrganisationFieldsChange}
+									handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
+									handleOrganisationToggleChange={handleOrganisationToggleChange}
+									defaultOkrTagNameError={defaultOkrTagNameError}
+									setDefaultOkrTagNameError={setDefaultOkrTagNameError}
+									handleDefaultOkrTagNameChange={handleDefaultOkrTagNameChange}
+									organisationDetails={organisationDetails}
+								/>
+							</SettingsTabPanel>
+							<SettingsTabPanel value={tabSelected} index={1}>
+								<DefaultOkr
+									showLoader={showLoader}
+									setShowLoader={setShowLoader}
+									selectedCycleDetails={selectedCycleDetails}
+									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
+									showApiMsg={showApiMsg}
+									handleClickDefaultOkr={handleClickDefaultOkr}
+									setHighlightDefaultOkr={setHighlightDefaultOkr}
+									highlightDefaultOkr={highlightDefaultOkr}
+								/>
+							</SettingsTabPanel>
 						</Box>
 					</Box>
-				</Box>
-			</Box>
-			<Box className='so-setting-card-actions'>
-				<Box className='so-setting-card-actions-left'></Box>
-				<Box className='so-setting-card-actions-right'>
-					<OKRButton className='btn-link' handleClick={handleAlignSettingReset} text={t('cancelBtn')} />
-					<OKRButton className='btn-primary' handleClick={handleAlignSettingsSave} text={t('saveBtn')} />
-				</Box>
-			</Box>
+				</>
+			)}
+
+			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
+
+			{modalPerformanceProps && modalPerformanceProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalPerformanceProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalPerformanceProps.open}
+				/>
+			)}
 		</>
 	);
 };

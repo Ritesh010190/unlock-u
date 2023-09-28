@@ -65,7 +65,8 @@
 	}
 }
 
-.kr-measure-unit {
+.kr-measure-unit,
+.default-kr-measure-unit {
 	padding-bottom: 1.875em;
 	.measure-btn {
 		margin-right: 1.625em;
@@ -127,17 +128,22 @@
 		}
 	}
 	&.choose-metric-field {
-		.MuiFormLabel-root {
-			//padding-bottom: 0.15em;
-		}
 		.choose-metric-msg {
-			//max-width: 400px;
 			margin-bottom: 0.3125em;
 		}
 	}
 	&.become-measure-unit {
 		.MuiFormLabel-root {
 			display: block;
+		}
+	}
+}
+.default-kr-measure-unit {
+	.choose-metric-msg {
+		margin-bottom: 20px;
+		.short-des-text {
+			font-size: $font-size-h6;
+			font-style: normal;
 		}
 	}
 }

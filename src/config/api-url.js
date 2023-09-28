@@ -339,6 +339,7 @@ export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycl
 export const IS_NEW_PERFORMANCE_ROLE = `${UserManagement}/PerformanceAlert/IsNewPerformanceRole`;
 // Performance Role API url list
 export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
+export const ANY_DEFAULT_OKR = `${UserManagement}/AnyDefaultOkrs`;
 export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;
 export const PERFORMANCE_CYCLE_EMPLOYEE = `${UserManagement}/PerformanceCycleEmployee/List`;
 export const PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE = `${UserManagement}/PerformanceCycleEmployee/Include`;
@@ -474,3 +475,20 @@ export const AI_KR_LIST = `${OkrManagement}/Recommendation/keyresultrecommendati
  * New Global Task API Endpoint Start Here
  */
 export const GET_RECENT_ASSIGNEE = `${OkrTask}/task/GetRecentAssignee`;
+
+/**
+ * Default OKR API endpoints
+ */
+export const DEFAULT_OKR_CYCLE_DETAILS = `${OkrUserManagement}/cycles/DefaultOkrCycleDetails`;
+export const DEFAULT_OKR_DESIGNATION_DETAILS = `${OkrUserManagement}/users/Designation`;
+export const DEFAULT_OKR_PERFORMANCE_ROLE_DETAILS = `${OkrUserManagement}/users/PerformanceRole`;
+export const CREATE_DEFAULT_OKR = `${OkrManagement}/DefaultOkr`;
+// export const EDIT_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/Edit`;
+export const LIST_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/List`;
+export const COPY_DEFAULT_OKR = `${OkrManagement}/DefaultOkr/CopyDefaultOkr`;
+export const COPY_OKR = `${OkrManagement}/DefaultOkr/copyOkr`;
+export const CLONE_OKR = `${OkrManagement}/DefaultOkr/CloneOKR`;
+export const PUBLISH_LIST = `${OkrManagement}/DefaultOkr/PublishOkr`;
+export const DOWNLOAD_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrReport`;
+export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
+

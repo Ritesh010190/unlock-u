@@ -1428,6 +1428,14 @@ body {
 			}
 		}
 	}
+	&.alignment-contributors-popover {
+		.contributor-details-list {
+			li {
+				cursor: default;
+				pointer-events: none;
+			}
+		}
+	}
 }
 .users-wrapper {
 	.user-head-action {
@@ -1709,7 +1717,15 @@ body {
 	}
 }
 .full-rectangular-card {
-	padding: 30px;
+	padding: 20px;
+	margin-bottom: 10px;
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+}
+.half-rectangular-card {
+	width: calc(50% - 5px);
+	padding: 20px;
 	margin-bottom: 10px;
 	background: $color-white;
 	border: 1.4px solid $color-border-tile;
@@ -1755,5 +1771,8 @@ body {
 				fill: $color-text-info;
 			}
 		}
+	}
+	&.information-message-user-type1 {
+		z-index: initial;
 	}
 }

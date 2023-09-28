@@ -27,8 +27,8 @@
 						position: absolute;
 						bottom: calc(100% - 7px);
 						z-index: 1;
-						background: $color-white;
-						@include border-radius(16px);
+						// background: $color-white;
+						// @include border-radius(16px);
 						.generate-okr-btn {
 							left: -56px;
 							top: 12px;

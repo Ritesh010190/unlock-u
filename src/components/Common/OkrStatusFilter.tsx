@@ -196,7 +196,16 @@ export const OkrStatusFilter: React.FC<any> = (props) => {
 		if (okrMasterData && okrMasterData.okrTypes) {
 			let items = JSON.parse(JSON.stringify(okrMasterData));
 			if (items && items.okrTypes && items.okrTypes.length) {
-				setByTypes(items.okrTypes);
+				let typeFilters: any[] = [...items.okrTypes];
+				typeFilters.push({
+					"id": 'default',
+					"statusName": items.defaultOkrTagName,
+					"description": items.defaultOkrTagName,
+					"code": 'default',
+					"color": "",
+					"isActive": true
+				});
+				setByTypes(typeFilters);
 			}
 		}
 	}, [okrMasterData]);

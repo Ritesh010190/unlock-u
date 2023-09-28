@@ -2,7 +2,7 @@ import { Box, Button, ListItem, ListItemAvatar, ListItemText, Tooltip, Typograph
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, CopyOkrsIconColored, DashIcon } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams, supportModulePerform } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
@@ -12,11 +12,12 @@ import {
 	AddUserIcon,
 	PerformReviewIcon,
 	ResetTypeIcon,
-	ReviewTempIcon,
 } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { openAdminCopyOkr } from '../../../action/adminDefaultOkr';
 
 export const SubHeader: React.FC<any> = (props) => {
 	const {
@@ -31,14 +32,20 @@ export const SubHeader: React.FC<any> = (props) => {
 		setAssessmentTabSelected,
 		setOpenRecognizeDrawer,
 		handleTabMenuChange,
+		handleClickDefaultOkr,
+		setDefaultOkrOpen,
+		defaultOkrOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const { selectionValue } = useSelector((state: any) => state?.adminSettingReducer);
-	const { currentSettingTab } = useSelector((state: any) => state.commonReducer);
+	const { currentSettingTab, defaultOkrTagName } = useSelector((state: any) => state.commonReducer);
 	const { t } = useTranslation();
-
+	const dispatch = useDispatch();
+	const {
+		selectedPastCycle
+	} = useSelector((state: any) => state.adminDefaultOkrReducer);
 	useEffect(() => {
 		// if (tabSelected) {
 		setAnchorEl(null);
@@ -72,6 +79,7 @@ export const SubHeader: React.FC<any> = (props) => {
 			objElement?.classList.remove('sticky-header');
 		}
 	};
+
 	return (
 		<Box className='page-subheader' id='page-admin-subheader'>
 			<Box className='page-subheader-inner'>
@@ -88,16 +96,16 @@ export const SubHeader: React.FC<any> = (props) => {
 						handleClose={handleClose}
 						handleTabMenuChange={handleTabMenuChange}
 						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
+						setDefaultOkrOpen={setDefaultOkrOpen}
 						{...props}
 					/>
 				</Box>
-
-				<Box className='page-subheader-right' id='admin-plus-icon'>
+				{!selectedPastCycle && <Box className='page-subheader-right' id='admin-plus-icon'>
 					{props.tabSelected !== 3 && (
 						<>
 							{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
-							checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
-							checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+								checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
+								checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 								<>
 									<Button
 										className={open ? 'add-btn active' : 'add-btn'}
@@ -222,7 +230,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											}}
 										>
 											<ListItemAvatar>
-												<ReviewTempIcon />
+												<ObjectiveIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('addReviewTemplate')} />
 										</ListItem>
@@ -253,7 +261,55 @@ export const SubHeader: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-				</Box>
+					{props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
+						<>
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								onClick={handleClick}
+								id={'quick-link-add'}
+							>
+								<AddIconSvg />
+							</Button>
+							<PopperMenu
+								{...props}
+								anchorEl={anchorEl}
+								open={open}
+								handleClose={handleClose}
+								children={
+									<>
+										<ListItem id='create-default-okr-tab' onClick={handleClickDefaultOkr}>
+											<ListItemAvatar>
+												<ObjectiveIcon />
+											</ListItemAvatar>
+											<ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} />
+										</ListItem>
+										{/* <ListItem id='import-okrs-tab'>
+											<ListItemAvatar>
+												<ImportOkrsIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('importOkrs')} />
+										</ListItem> */}
+										<ListItem
+											id='copy-okrs-tab'
+											onClick={() => {
+												dispatch(openAdminCopyOkr(true));
+											}}
+										>
+											<ListItemAvatar>
+												<CopyOkrsIconColored />
+											</ListItemAvatar>
+											<ListItemText primary={t('copyOKRs')} />
+										</ListItem>
+									</>
+								}
+								connectorIcon={true}
+							></PopperMenu>
+						</>
+					) : (
+						<></>
+					)}
+				</Box>}
 			</Box>
 
 			{modalOpen && (

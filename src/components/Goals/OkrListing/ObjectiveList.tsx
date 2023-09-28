@@ -780,7 +780,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-				if (!errorOpen) {
+		if (!errorOpen) {
 			if (e) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -1141,6 +1141,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										) : (
 											// </Tooltip>
 											<></>
+										)}
+										{okr.isDefaultGoalObjective && (
+											<Chip className='default-gray-chip' label={okrMasterData.defaultOkrTagName} />
 										)}
 										<OkrNature {...props} okr={okr} />
 									</Box>
@@ -1725,7 +1728,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
 														  (currentUser || kr.isCollaborator) &&
 														  !kr.isContributor &&
-														  !isLocked ? (
+														  !isLocked &&
+														  !okr.isDefaultGoalObjective ? (
 															<Box className='okr-field-actions'>
 																<OKRButton
 																	className='alignment-btn'
@@ -1882,6 +1886,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													setOpenKrId={setOpenKrId}
 													handleCfrOpen={handleCfrOpen}
 													setErrorOpen={setErrorOpen}
+													errorOpen={errorOpen}
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
