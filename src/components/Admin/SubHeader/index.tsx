@@ -35,6 +35,8 @@ export const SubHeader: React.FC<any> = (props) => {
 		handleClickDefaultOkr,
 		setDefaultOkrOpen,
 		defaultOkrOpen,
+		handleImportDrawerOpen,
+		openImportOkr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -283,7 +285,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} />
 											</ListItem>
-											<ListItem id='import-okrs-tab'>
+											<ListItem id='import-okrs-tab' onClick={handleImportDrawerOpen}>
 												<ListItemAvatar>
 													<ImportOkrsIcon />
 												</ListItemAvatar>

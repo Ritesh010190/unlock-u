@@ -42,6 +42,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setDefaultOkrOpen,
 		setTabSelected,
 		handleClickDefaultOkr,
+		openImportOkr,
+		setOpenImportOkr,
 	} = props;
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
@@ -141,7 +143,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
-	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -527,9 +528,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
-	const handleImportDrawerOpen = () => {
-		setOpenImportOkr(true);
-	};
+
 	return (
 		<>
 			{showLoader && (
@@ -636,7 +635,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
-			{openImportOkr && <ImportOkrMainDrawer open={openImportOkr} handleImportDrawerOpen={handleImportDrawerOpen} />}
+			{openImportOkr && <ImportOkrMainDrawer open={openImportOkr} setOpenImportOkr={setOpenImportOkr} />}
 
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog
