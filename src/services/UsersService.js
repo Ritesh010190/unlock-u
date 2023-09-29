@@ -24,6 +24,7 @@ import {
 	UPLOAD_BULK_EMAILS,
 	GET_USER_DETAILS,
 	INVITE_USER,
+	ANY_DEFAULT_OKR,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
@@ -52,3 +53,4 @@ export const userLogin = (data, queryString) => postRequest(`${LIST_USER}?${quer
 export const validateBulkFileUploadAPI = (data) => postRequest(`${VALIDATE_BULK_USER}`, data);
 export const validateBulkEmailsUploadAPI = (data) => postRequest(`${VALIDATE_BULK_EMAILS}`, data);
 export const getUserDetailsApi = (data) => getRequest(`${GET_USER_DETAILS}?${data}`, data);
+export const resetAnyDefaultOkr = (data) => getRequest(`${ANY_DEFAULT_OKR}?${data}`, data);
