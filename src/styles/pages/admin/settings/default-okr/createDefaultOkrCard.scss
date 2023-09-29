@@ -394,6 +394,11 @@
 						}
 						&.Mui-disabled {
 							background: $color-bg-teamstag;
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
 						}
 					}
 				}

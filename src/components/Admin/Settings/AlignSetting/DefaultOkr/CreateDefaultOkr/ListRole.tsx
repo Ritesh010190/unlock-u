@@ -205,7 +205,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 										<ListItem className='user-col1'>
 											<Box className='user-info'>
 												<Box className='user-info-details'>
-													<Typography variant='body1'>All employees in the organization</Typography>
+													<Typography variant='body1'>{t('allEmpInOrgLevel')}</Typography>
 												</Box>
 											</Box>
 										</ListItem>
