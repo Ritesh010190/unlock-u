@@ -1701,6 +1701,9 @@
 	"FetchingDefaultOkrError":"Error occurred while fetching default okr details",
 	"roleRequiredAlertMssg":"Designation, Job level or User selection is required.",
 	"changingCycleAlert":"Changing the cycle of the OKR will eliminate any progress made by the users and then move the OKR to the selected cycle.",
-	"stillWantToProceed":"If you still want to proceed, type",
-	"savingDraftError":"Error occurred while saving default okr"
+	"stillWantToProceed":"If you still want to proceed, type ",
+	"savingDraftError":"Error occurred while saving default okr",
+	"changingMetricAlert":"Changing the metric? You will not be able to recover the assigned target once change.",
+	"stillWantToChange":"Do you still want to change it?",
+	"toConfirmEnterText":"To confirm, please enter the "
 }
