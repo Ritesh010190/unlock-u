@@ -22,6 +22,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import { useDispatch } from 'react-redux';
 import { isNewPerformanceRole, performanceCycleActiveCycle } from '../../../../action/adminSettings';
 import AlertDialog from '../../../Common/Dialog';
+import { userResetDefaultOkr } from '../../../../action/users';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
@@ -43,6 +44,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileUploaded: false,
 	});
 	const [roleChangeModalProps, setRoleChangeModalProps] = useState<any>({ open: false, type: '', message: '' });
+	const [resetModal, setResetModal] = useState<any>({ open: false, type: '', message: '', event: {} });
 
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
@@ -83,6 +85,22 @@ export const CreateUser: React.FC<any> = (props) => {
 			setRoleChangeModalProps({ open: false, type: '', message: '' });
 		}
 	};
+	const handleResetCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			let editUserDetailsDataRoleId: any = resetModal.data.editUserDetailsData.performanceRoleId;
+			let designationName: any = resetModal.data.payload.designation;
+			const resp: any = await dispatch(userResetDefaultOkr(`designationName=${designationName}&roleId=${editUserDetailsDataRoleId}`));
+			if (resp && resp?.data && resp?.data?.status === 200) {
+				createUser(resetModal.event);
+			}
+			setResetModal({ open: false, type: '', message: '', event: {} });
+		} else {
+			setUserFormData({ ...userFormData, designation: editUserDetails.designation })
+			createUser(resetModal.event);
+			setResetModal({ open: false, type: '', message: '', event: {} });
+		}
+	};
 	const checkChangedRoleIsNewRole = async (performanceRoleName: string) => {
 		if (performanceRoleName) {
 			const requestParams = `performanceRole=${performanceRoleName}`;
@@ -99,14 +117,29 @@ export const CreateUser: React.FC<any> = (props) => {
 	/**
 	 * Handle drawer actions
 	 */
-	const handleDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+	const handleDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string, noCheck = false) => {
 		event.preventDefault();
+		let createUserPayload: any = prepareApiPayload(userFormData);
+
 		if (type === 'save') {
+			if (isEditForm && (createUserPayload?.designation !== editUserDetails.designation || createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName)) {
+				setResetModal({
+					open: true,
+					type: 'resetDefault',
+					message: t('resetDefaultOkr'),
+					data: {
+						payload: createUserPayload,
+						editUserDetailsData: editUserDetails
+					},
+					event
+				});
+				return false;
+			}
+
 			if (selectedAddNewUserTab === 0) {
 				// process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 				isTrialVersion() && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 
-				const createUserPayload: any = prepareApiPayload(userFormData);
 				const isNewPerformanceRole = await checkChangedRoleIsNewRole(createUserPayload?.performanceRoleName);
 				if (
 					isEditForm &&
@@ -191,6 +224,16 @@ export const CreateUser: React.FC<any> = (props) => {
 				createUserPayload.roleId = USER_ROLE_ID;
 				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
 				createUserPayload.teamId = [loggedInUserDetail.organisationId];
+			}
+			if (isEditForm === true) {
+				createUserPayload.isDesignationChanged = false;
+				createUserPayload.isPerformanceRoleChanged = false;
+				if (createUserPayload.designation !== editUserDetails.designation) {
+					createUserPayload.isDesignationChanged = true;
+				}
+				if (createUserPayload.roleId !== editUserDetails.roleId) {
+					createUserPayload.isPerformanceRoleChanged = true;
+				}
 			}
 			let response: any = {};
 			setLoader(true);
@@ -432,6 +475,16 @@ export const CreateUser: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseAlertModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+
+			{resetModal && resetModal.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={resetModal?.message || ''}
+					handleCloseModal={handleResetCloseModal}
+					modalOpen={resetModal.open}
 				/>
 			)}
 		</Fragment>

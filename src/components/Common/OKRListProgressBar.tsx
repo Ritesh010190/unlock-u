@@ -852,8 +852,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																				? '--'
 																				: kr?.metricId === Enums.ONE
 																				? '--'
-																				: kr?.metricId === Enums.ONE
-																				? '--'
 																				: item.actualContribution
 																				? getPercentageUpperValue(item.actualContribution) + '%'
 																				: 0 + '%'}
