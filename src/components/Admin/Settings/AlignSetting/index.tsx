@@ -88,6 +88,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		searchTextValueForKrRole: '',
 		searchTextForKrRole: '',
 		isExpand: true,
+		krSortColumn: '',
 	};
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,

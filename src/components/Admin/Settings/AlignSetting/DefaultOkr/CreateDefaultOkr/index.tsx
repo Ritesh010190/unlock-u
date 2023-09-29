@@ -702,6 +702,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleKrRoleSort = (column: string, updatedRoleList: any, krItem: any, krIndex: number) => {
+		// sortColumn
+		let krListDetails =
+			defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length
+				? defaultOkrFormDetails?.defaultGoalKeys
+				: [];
+		krListDetails[krIndex].defaultGoalKeyAssignMappings = updatedRoleList;
+		krListDetails[krIndex].krSortColumn = column;
+		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...krListDetails] });
+	};
 	const handleKrRoleSearch = (value = '', searchType: string, krItem: any, krIndex: number) => {
 		try {
 			let krListDetails =
@@ -1326,7 +1336,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							? defaultOkrFormDetails?.defaultGoalKeys
 									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
 									.map((rec: any) => {
-										return { ...rec, status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.TWO };
+										return {
+											...rec,
+											status:
+												defaultOkrFormDetails?.status === Enums.TWO
+													? Enums.FOUR
+													: defaultOkrFormDetails?.status === Enums.FOUR
+													? Enums.FOUR
+													: Enums.TWO,
+										};
 									})
 							: [],
 				};
@@ -1516,6 +1534,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						handleKrRoleStartTargetValueChange={handleKrRoleStartTargetValueChange}
 						handleWeightUpdate={handleWeightUpdate}
 						handleKrRoleSearch={handleKrRoleSearch}
+						handleKrRoleSort={handleKrRoleSort}
 						handleKrExpandCollapse={handleKrExpandCollapse}
 					/>
 					{openDefaultObjDrawer ? (
