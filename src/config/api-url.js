@@ -339,6 +339,7 @@ export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycl
 export const IS_NEW_PERFORMANCE_ROLE = `${UserManagement}/PerformanceAlert/IsNewPerformanceRole`;
 // Performance Role API url list
 export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
+export const ANY_DEFAULT_OKR = `${OkrUserManagement}/users/AnyDefaultOkrs`;
 export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;
 export const PERFORMANCE_CYCLE_EMPLOYEE = `${UserManagement}/PerformanceCycleEmployee/List`;
 export const PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE = `${UserManagement}/PerformanceCycleEmployee/Include`;
@@ -489,3 +490,5 @@ export const COPY_OKR = `${OkrManagement}/DefaultOkr/copyOkr`;
 export const CLONE_OKR = `${OkrManagement}/DefaultOkr/CloneOKR`;
 export const PUBLISH_LIST = `${OkrManagement}/DefaultOkr/PublishOkr`;
 export const DOWNLOAD_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrReport`;
+export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
+

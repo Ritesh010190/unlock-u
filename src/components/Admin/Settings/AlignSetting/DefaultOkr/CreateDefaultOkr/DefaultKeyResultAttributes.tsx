@@ -375,11 +375,11 @@ export const DefaultKeyResultAttributes = (props: any) => {
 						<Box className='drawer-input-field default-kr-measure-unit'>
 							<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
 								<MetricIcon />
-								{t('Progress Measurement')}
+								{t('progressMeasurement')}
 							</FormLabel>
 							<Box className='choose-metric-msg'>
 								<Typography id='metric-helptext' className='short-des-text'>
-									{t('Choose a metric type to measure the progress')}
+									{t('chooseMetricTypeMessage')}
 								</Typography>
 							</Box>
 							<Box className='default-kr-choose-metric-field'>
@@ -449,7 +449,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 								)}
 							</Box>
 						</Box>
-						<Box className='drawer-input-field allow-users-switch'>
+						{/* <Box className='drawer-input-field allow-users-switch'>
 							<Box className='switch-button'>
 								<FormControlLabel
 									control={
@@ -477,7 +477,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 									</Box>
 								</ClickAwayListener>
 							</Popper>
-						</Box>
+						</Box> */}
 					</form>
 				</Box>
 			</DefaultKrAttributesTabPanel>

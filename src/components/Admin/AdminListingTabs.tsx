@@ -93,7 +93,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
 		setOpen({ show: false, type: null });
-		setDefaultOkrOpen(false);
+		// setDefaultOkrOpen(false);
 	};
 	const { currentOrgTab, currentSettingTab } = useSelector((state: any) => state.commonReducer);
 	return (
@@ -260,6 +260,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												className={currentSettingTab === 'align' ? 'active' : ''}
 												id='strategic-obj-link'
 												onClick={(e) => {
+													setDefaultOkrOpen(false);
 													dispatch(currentSettingTabs('align'));
 													handleClose(e);
 													handleTabMenuChange(e, 3);
