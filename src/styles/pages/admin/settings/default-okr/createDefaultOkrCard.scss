@@ -373,6 +373,8 @@
 							&.Mui-error {
 								min-width: 175px;
 								z-index: 9;
+								bottom: auto;
+								top: 100%;
 							}
 						}
 					}
