@@ -426,6 +426,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					updatedDetails.assignIds =
 						updatedDetails?.assignIds && updatedDetails?.assignIds?.length
 							? updatedDetails?.assignIds.map((role: any) => {
+									if (role?.name) {
+										role.label = role.name;
+									}
 									if (role?.emailId) {
 										role.value = role.emailId;
 									} else {
@@ -488,6 +491,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 													if (updatedDetails?.assignType === Enums.THREE) {
 														extraParam = {
 															...extraParam,
+															label: recordData?.label || '',
 															emailId: recordData?.emailId || recordData?.value || '',
 															imagePath: recordData?.imagePath || null,
 															isActive: recordData?.isActive || false,
@@ -500,7 +504,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									return kr;
 							  })
 							: [];
-					// console.log(updatedDetails);
+					//console.log(updatedDetails);
 					setEditDetails(entity);
 					setDefaultOkrFormDetails({ ...updatedDetails });
 					setDefaultOkrOpen(true);
