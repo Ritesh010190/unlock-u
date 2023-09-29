@@ -25,7 +25,7 @@ import { Enums } from '../../../../../../config/enums';
 import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
 import { CalendarIcon, CrossIcon, PublishedOnIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
-import { getMonthDate, getUserName } from '../../../../../../config/utils';
+import { getCurrencyIcon, getCurrencyName, getMonthDate, getUserName } from '../../../../../../config/utils';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import { RightArrow } from '../../../../../../config/svg/ArrowSvg';
 import { useSelector } from 'react-redux';
@@ -566,9 +566,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																	<List component='ul' disablePadding>
 																		<ListItem className='assign-role-col1'>
 																			<Box>
-																				{defaultOkrFormDetails?.assignType === Enums.FOUR
-																					? 'All Employees in the organization'
-																					: ''}
+																				{defaultOkrFormDetails?.assignType === Enums.FOUR ? t('allEmpInOrgLevel') : ''}
 																			</Box>
 																		</ListItem>
 																		<ListItem className='assign-role-col2'>
@@ -629,6 +627,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																						// 		''
 																						// 	)
 																						// }
+																						InputProps={{
+																							startAdornment: (
+																								<InputAdornment position='start'>
+																									{krItem?.metricType === 1
+																										? '%'
+																										: krItem?.metricType === 2
+																										? getCurrencyIcon(
+																												getCurrencyName(
+																													krItem?.metricType,
+																													krItem?.currencyId,
+																													okrMasterData
+																												)
+																										  )
+																										: '#'}
+																								</InputAdornment>
+																							),
+																						}}
 																					/>
 																					<Box className='matrics-field-seprator' component='span'>
 																						{'/'}
@@ -653,6 +668,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																								''
 																							)
 																						}
+																						InputProps={{
+																							startAdornment: (
+																								<InputAdornment position='start'>
+																									{krItem?.metricType === 1
+																										? '%'
+																										: krItem?.metricType === 2
+																										? getCurrencyIcon(
+																												getCurrencyName(
+																													krItem?.metricType,
+																													krItem?.currencyId,
+																													okrMasterData
+																												)
+																										  )
+																										: '#'}
+																								</InputAdornment>
+																							),
+																						}}
 																					/>
 																				</Box>
 																				<Box className='switch-button'>
@@ -752,6 +784,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																											'startValue'
 																										)
 																									}
+																									InputProps={{
+																										startAdornment: (
+																											<InputAdornment position='start'>
+																												{krItem?.metricType === 1
+																													? '%'
+																													: krItem?.metricType === 2
+																													? getCurrencyIcon(
+																															getCurrencyName(
+																																krItem?.metricType,
+																																krItem?.currencyId,
+																																okrMasterData
+																															)
+																													  )
+																													: '#'}
+																											</InputAdornment>
+																										),
+																									}}
 																								/>
 																								<Box className='matrics-field-seprator' component='span'>
 																									{'/'}
@@ -784,6 +833,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																											''
 																										)
 																									}
+																									InputProps={{
+																										startAdornment: (
+																											<InputAdornment position='start'>
+																												{krItem?.metricType === 1
+																													? '%'
+																													: krItem?.metricType === 2
+																													? getCurrencyIcon(
+																															getCurrencyName(
+																																krItem?.metricType,
+																																krItem?.currencyId,
+																																okrMasterData
+																															)
+																													  )
+																													: '#'}
+																											</InputAdornment>
+																										),
+																									}}
 																								/>
 																							</Box>
 																						</Box>
