@@ -38,7 +38,8 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 
-	const [defaultOkrOpen, setDefaultOkrOpen] = useState(false);
+	const [defaultOkrOpen, setDefaultOkrOpen] = useState<boolean>(false);
+	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
@@ -116,7 +117,9 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleClickDefaultOkr = (event: any) => {
 		setDefaultOkrOpen(true);
 	};
-
+	const handleImportDrawerOpen = () => {
+		setOpenImportOkr(true);
+	};
 	return (
 		<Fragment>
 			<SubHeader
@@ -136,6 +139,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				handleClickDefaultOkr={handleClickDefaultOkr}
 				setDefaultOkrOpen={setDefaultOkrOpen}
 				defaultOkrOpen={defaultOkrOpen}
+				handleImportDrawerOpen={handleImportDrawerOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -199,6 +203,8 @@ export const Admin: React.FC<any> = (props: any) => {
 						setDefaultOkrOpen={setDefaultOkrOpen}
 						defaultOkrOpen={defaultOkrOpen}
 						handleClickDefaultOkr={handleClickDefaultOkr}
+						openImportOkr={openImportOkr}
+						setOpenImportOkr={setOpenImportOkr}
 					/>
 				</AdminTabPanel>
 

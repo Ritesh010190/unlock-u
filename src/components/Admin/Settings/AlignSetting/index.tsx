@@ -27,8 +27,8 @@ import {
 import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { AlignSettingsTab } from './AlignSettingsTab';
 import { getOkrMasterData } from '../../../../action/myGoal';
-import { ImportOkrMainDrawer } from './AdminImportOkr/ImportOkrMainDrawer';
 import AlertDialog from '../../../Common/Dialog';
+import { ImportOkrMainDrawer } from './AdminImportOkr/ImportOkrMainDrawer';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -42,6 +42,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setDefaultOkrOpen,
 		setTabSelected,
 		handleClickDefaultOkr,
+		openImportOkr,
+		setOpenImportOkr,
 	} = props;
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
@@ -137,7 +139,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [defaultOkrDesignationDetails, setDefaultOkrDesignationDetails] = useState([]);
 	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
 	const [editDetails, setEditDetails] = useState<any>(null);
-	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 	const [isDefaultOkrFormEdited, setIsDefaultOkrFormEdited] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
@@ -528,9 +529,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
-	const handleImportDrawerOpen = () => {
-		setOpenImportOkr(true);
-	};
+
 	return (
 		<>
 			{showLoader && (
@@ -637,7 +636,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
-			{openImportOkr && <ImportOkrMainDrawer open={openImportOkr} handleImportDrawerOpen={handleImportDrawerOpen} />}
+			{openImportOkr && <ImportOkrMainDrawer open={openImportOkr} setOpenImportOkr={setOpenImportOkr} />}
 
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog
