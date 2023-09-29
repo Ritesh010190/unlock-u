@@ -1688,5 +1688,19 @@
 	"defaultNoRecord": "Objectives and Key Results cannot be added in the past cycle.",
 	"progressMeasurement":"Progress Measurement",
 	"chooseMetricTypeMessage":"Choose a metric type to measure the progress",
-	"resetDefaultOkr":"If the user currently has #Default OKRs# associated with their previous designation/job level, those will be discarded & replaced with the OKRs relevant to the newly assigned designation/job role. Do you want to proceed with the role change?"
+	"resetDefaultOkr":"If the user currently has #Default OKRs# associated with their previous designation/job level, those will be discarded & replaced with the OKRs relevant to the newly assigned designation/job role. Do you want to proceed with the role change?",
+	"addObjTitle":"Add Objective title",
+	"addKrTitle":"Add Key Result title",
+	"metricTypeRequired":"Metric type is required",
+	"currencyRequired":"Currency is required",
+	"targetValueRequired":"Target value is required",
+	"startTargetNotSame":"Start and Target cannot be the same",
+	"allEmpInOrgLevel":"All Employees in the organization",
+	"selectRoleMessage":"Please select some designation/job levels/users or all employee",
+	"selectedRecordsDelete":"Are you sure you want to delete selected records?",
+	"FetchingDefaultOkrError":"Error occurred while fetching default okr details",
+	"roleRequiredAlertMssg":"Designation, Job level or User selection is required.",
+	"changingCycleAlert":"Changing the cycle of the OKR will eliminate any progress made by the users and then move the OKR to the selected cycle.",
+	"stillWantToProceed":"If you still want to proceed, type",
+	"savingDraftError":"Error occurred while saving default okr"
 }

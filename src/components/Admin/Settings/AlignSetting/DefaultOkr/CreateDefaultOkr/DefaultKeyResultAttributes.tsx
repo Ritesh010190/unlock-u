@@ -442,7 +442,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 								</Popper>
 								{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
 									<Typography style={{ color: 'red' }}>
-										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || 'Metric type is required'}
+										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
 									</Typography>
 								) : (
 									<></>
