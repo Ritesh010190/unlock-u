@@ -50,6 +50,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setOpenDefaultObjDrawer,
 		openDefaultKrDrawer,
 		setOpenDefaultKrDrawer,
+		weightSelectionOpen,
+		setWeightSelectionOpen,
 	} = props;
 	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
@@ -146,6 +148,30 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedCycleDetails]);
 
+	const getCycleDetailsForCreateEditOkr = () => {
+		const { status, teamCycleDetailId } = defaultOkrFormDetails || {};
+		let updatedAllCycleDetails = allCycleDetails || {};
+		if (status === Enums.TWO) {
+			let currentQuarterDetails: any = getCycleDefaultSelection(updatedAllCycleDetails.cycleDetails, teamCycleDetailId);
+			if (currentQuarterDetails?.year) {
+				const cycleDetails =
+					updatedAllCycleDetails?.cycleDetails && updatedAllCycleDetails?.cycleDetails?.length
+						? [...updatedAllCycleDetails?.cycleDetails]
+						: [];
+				const selectedCycleIndex = cycleDetails.findIndex(
+					(cycleRec: any) => cycleRec.year === currentQuarterDetails?.year
+				);
+				let remainingCycles = cycleDetails.filter((rec: any, index: number) => index >= selectedCycleIndex);
+				remainingCycles = remainingCycles?.map((rec) => {
+					rec.quarterDetails = rec?.quarterDetails.filter((q: any) => q?.organisationCycleId >= teamCycleDetailId);
+					return rec;
+				});
+				updatedAllCycleDetails.cycleDetails = remainingCycles;
+			}
+		}
+
+		return updatedAllCycleDetails;
+	};
 	const updateKrDates = (defaultGoalKeys: any, startDate: any, endDate: any) => {
 		let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 		updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
@@ -169,10 +195,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	};
 
 	const handleDrawerOpen = () => {
+		setIsDefaultOkrFormEdited(false);
 		setOpenDefaultObjDrawer(true);
 	};
 	const handleKrDrawerOpen = (e: any, krItem: any, krIndex: number) => {
 		setOpenDefaultKrDrawer({ open: true, details: { krItem, krIndex } });
+		setIsDefaultOkrFormEdited(false);
 	};
 	const validateKrDrawerData = (krDetails: any) => {
 		if (!krDetails?.name || krDetails?.name?.trim() === '') {
@@ -258,6 +286,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					// Need to show unSave popup
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'KrAttribute' });
 				} else {
+					setIsDefaultOkrFormEdited(true);
 					setOpenDefaultKrDrawer({ open: false, details: null });
 				}
 			}
@@ -283,6 +312,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						4
 					);
 					setDefaultOkrFormEdited(false);
+					setIsDefaultOkrFormEdited(true);
 					setOpenDefaultObjDrawer(false);
 				} else {
 					const message = t('selectRoleMessage');
@@ -290,6 +320,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						if (selectedDesignationOptions && selectedDesignationOptions?.length) {
 							handleUpdateAssignIds(selectedDesignationOptions, 1);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
 							setShowErrorMessageModal({
@@ -302,6 +333,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) {
 							handleUpdateAssignIds(selectedPerformanceRoleOptions, 2);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
 							setShowErrorMessageModal({
@@ -314,6 +346,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						if (selectedUsersOptions && selectedUsersOptions?.length) {
 							handleUpdateAssignIds(selectedUsersOptions, 3);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
 							setShowErrorMessageModal({
@@ -332,6 +365,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'OKR' });
 				} else {
 					setOpenDefaultObjDrawer(false);
+					setIsDefaultOkrFormEdited(true);
 					setDefaultOkrFormEdited(false);
 				}
 			}
@@ -344,9 +378,11 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			if (modalPerformanceProps?.type === 'KrAttribute') {
 				setKeyData(null);
+				setIsDefaultOkrFormEdited(true);
 				setOpenDefaultKrDrawer({ open: false, message: '', details: null });
 			} else if (modalPerformanceProps?.type === 'OKR') {
 				setOpenDefaultObjDrawer(false);
+				setIsDefaultOkrFormEdited(true);
 				setSelectedDesignationOptions([]);
 				setSelectedPerformanceRoleOptions([]);
 				setSelectedUsersOptions([]);
@@ -1487,7 +1523,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
-								allCycleDetails={allCycleDetails}
+								allCycleDetails={getCycleDetailsForCreateEditOkr()}
 								isCurrentCycle={isCurrentCycle}
 								isCycleVisible={true}
 								isEndOfMonthVisible={false}
@@ -1534,6 +1570,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						handleKrRoleSearch={handleKrRoleSearch}
 						handleKrRoleSort={handleKrRoleSort}
 						handleKrExpandCollapse={handleKrExpandCollapse}
+						weightSelectionOpen={weightSelectionOpen}
+						setWeightSelectionOpen={setWeightSelectionOpen}
 					/>
 					{openDefaultObjDrawer ? (
 						<MainDrawer
