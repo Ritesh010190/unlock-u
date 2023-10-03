@@ -1773,6 +1773,7 @@ body {
 		}
 	}
 	&.information-message-user-type1 {
-		z-index: initial;
+		z-index: 1;
+		position: absolute;
 	}
 }

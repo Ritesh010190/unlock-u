@@ -879,25 +879,24 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				hideDefaultButton={false}
-				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
-				isSaveButtonDisabled={apiCallComplete}
+				//isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
+				isSaveButtonDisabled={apiCallComplete || keyAttribute.isDefaultGoalKey ? true : false}
 				loader={loader}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
 			>
 				<Box className='drawer-inner-content'>
-					{keyAttribute.isDefaultGoalKey && (
-						<>
-							<InformationMessage
-								messageText={t('defaultAttributeText')}
-								icon={true}
-								className={'information-message-user information-message-user-type1'}
-							/>
-						</>
-					)}
-
 					<Box className='drawer-content-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
+							{keyAttribute.isDefaultGoalKey && (
+								<>
+									<InformationMessage
+										messageText={t('defaultAttributeText')}
+										icon={true}
+										className={'information-message-user information-message-user-type1'}
+									/>
+								</>
+							)}
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
 									<Box className='okr-nature-type-tag'>
