@@ -712,30 +712,46 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		return (
 																			<Box className='assign-role-panel-content'>
 																				<List component='ul' disablePadding>
-																					<ListItem className='assign-role-col1'>
-																						{defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																							<Box className='user-img'>
-																								<Avatar className='avatar-default' src={role?.imagePath || ''}>
-																									{getUserName({
-																										firstName: role?.firstName || '',
-																										lastName: role?.lastName || '',
-																										fullName: role?.label || '',
-																									})}
-																								</Avatar>
+																					<ListItem
+																						className={`assign-role-col1 ${
+																							role?.isActive
+																								? ''
+																								: defaultOkrFormDetails?.assignType === Enums.THREE
+																								? 'deleted-user-row'
+																								: ''
+																						}`}
+																					>
+																						<Box
+																							className={`user-info ${
+																								defaultOkrFormDetails?.assignType === Enums.THREE ? 'user-info-tab' : ''
+																							}`}
+																						>
+																							{defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																								<Box className='user-img'>
+																									<Avatar className='avatar-default' src={role?.imagePath || ''}>
+																										{getUserName({
+																											firstName: role?.firstName || '',
+																											lastName: role?.lastName || '',
+																											fullName: role?.label || '',
+																										})}
+																									</Avatar>
+																								</Box>
+																							) : (
+																								<></>
+																							)}
+																							<Box className='user-info-details'>
+																								<Typography>{role?.name || ''}</Typography>
+																								{role?.isActive ? (
+																									<></>
+																								) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																									<Box className='deleted-chip-wrap'>
+																										<Chip className='delete-chip' label={t('deletedLabel')} />
+																									</Box>
+																								) : (
+																									<></>
+																								)}
 																							</Box>
-																						) : (
-																							<></>
-																						)}
-																						<Typography>{role?.name || ''}</Typography>
-																						{role?.isActive ? (
-																							<></>
-																						) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																							<Box className='deleted-chip-wrap'>
-																								<Chip className='delete-chip' label={t('deletedLabel')} />
-																							</Box>
-																						) : (
-																							<></>
-																						)}
+																						</Box>
 																					</ListItem>
 																					<ListItem className='assign-role-col2'>
 																						<Typography>
