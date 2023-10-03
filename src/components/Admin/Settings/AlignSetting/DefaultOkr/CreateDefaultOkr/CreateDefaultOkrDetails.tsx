@@ -732,7 +732,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																										{getUserName({
 																											firstName: role?.firstName || '',
 																											lastName: role?.lastName || '',
-																											fullName: role?.label || '',
+																											fullName: role?.name || '',
 																										})}
 																									</Avatar>
 																								</Box>

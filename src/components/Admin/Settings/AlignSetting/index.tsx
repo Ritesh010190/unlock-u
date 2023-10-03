@@ -28,6 +28,7 @@ import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { AlignSettingsTab } from './AlignSettingsTab';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import AlertDialog from '../../../Common/Dialog';
+import { ImportOkrMainDrawer } from './AdminImportOkr/ImportOkrMainDrawer';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -41,6 +42,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setDefaultOkrOpen,
 		setTabSelected,
 		handleClickDefaultOkr,
+		openImportOkr,
+		setOpenImportOkr,
 	} = props;
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
@@ -585,7 +588,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										setSelectedCycle={setSelectedCycle}
 										setSelectedCycleDetails={setSelectedCycleDetails}
 										isCurrentCycle={isCurrentCycle}
-										selectedCycle={selectedCycle}
+										selectedCycle={selectedCycleDetails || selectedCycle}
 									/>
 								</Box>
 								<Box className='admin-tabpanel-head-right'></Box>
@@ -637,6 +640,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
+			{openImportOkr && <ImportOkrMainDrawer {...props} open={openImportOkr} setOpenImportOkr={setOpenImportOkr} />}
 
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog
