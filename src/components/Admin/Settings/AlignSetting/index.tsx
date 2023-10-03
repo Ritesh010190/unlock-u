@@ -636,7 +636,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
-			{openImportOkr && <ImportOkrMainDrawer open={openImportOkr} setOpenImportOkr={setOpenImportOkr} />}
+			{openImportOkr && <ImportOkrMainDrawer {...props} open={openImportOkr} setOpenImportOkr={setOpenImportOkr} />}
 
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog
