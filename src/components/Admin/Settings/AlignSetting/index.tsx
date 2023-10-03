@@ -585,7 +585,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										setSelectedCycle={setSelectedCycle}
 										setSelectedCycleDetails={setSelectedCycleDetails}
 										isCurrentCycle={isCurrentCycle}
-										selectedCycle={selectedCycle}
+										selectedCycle={selectedCycleDetails || selectedCycle}
 									/>
 								</Box>
 								<Box className='admin-tabpanel-head-right'></Box>

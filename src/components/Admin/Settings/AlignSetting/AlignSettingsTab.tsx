@@ -76,13 +76,10 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 		});
 		handleTabChange({}, 1);
 		if (quarterData.cycleStatus === 1) {
-
 			dispatch(pastCycleSelected(true));
 		} else {
 			dispatch(pastCycleSelected(false));
 		}
-
-
 	};
 
 	const handleClose = (event: any) => {
@@ -105,10 +102,11 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					label={
 						<Box>
 							{parentOrganisation?.defaultOkrTagName || ''}
-							{`${' '}${t('cycle')} : ${selectedCycleDetails
+							{`${' '}${t('cycle')} : ${
+								selectedCycleDetails
 									? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
 									: ''
-								}`}
+							}`}
 							<span className='arrowIcon'>
 								<BottomArrowIcon />
 							</span>
@@ -164,14 +162,13 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 											<CycleDropdownData
 												allCycleDetails={cycleDetailsForDefaultOkr}
 												currentCycleId={currentCycleId}
-												handleChange={() => { }}
+												handleChange={() => {}}
 												redirectTo={(id: any, quarterData: any, year: any) => {
 													handleCycleChange(id, quarterData, year);
 												}}
 												selectedCycle={selectedCycle}
 												callingFrom={'DefaultOkr'}
 												isSoObj={true}
-
 											/>
 										</Box>
 									</Box>
