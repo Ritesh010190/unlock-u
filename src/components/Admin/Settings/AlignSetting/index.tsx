@@ -255,12 +255,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalPerformanceProps?.event) {
-				// handleAddPerformanceReviewBtnClick({}, false, 'Add');
-				// handleBackButtonClick();
-				setDefaultOkrOpen(false);
-				setTabSelected(1);
-				setDefaultOkrFormDetails(defaultOkrDetailsObj);
-				setEditDetails(null);
+				// setDefaultOkrOpen(false);
+				// setTabSelected(1);
+				// setDefaultOkrFormDetails(defaultOkrDetailsObj);
+				// setEditDetails(null);
 				/** OUT SIDE CLICK */
 				await setIsDefaultOkrFormEdited(false);
 				const { target } = modalPerformanceProps?.event || {};
