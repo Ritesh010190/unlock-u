@@ -1757,3 +1757,14 @@ body {
 		}
 	}
 }
+.chat-bot-modal {
+	.MuiPaper-root {
+		width: calc(100vw - 200px);
+		height: calc(100vh - 200px);
+		max-width: 1260px;
+		background: url(../images/chatBot-bg.jpg) no-repeat;
+		.user-chat-field {
+			background: $color-white;
+		}
+	}
+}

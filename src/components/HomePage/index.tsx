@@ -44,6 +44,7 @@ import { isDashboardRefresh } from '../../action/signalR';
 import { PraiseWallWidget } from './PraiseWallWidget';
 import { praiseRecognizeId } from '../../action/recognize';
 import { ReportsTooltipIcon } from '../../config/svg/CommonSvgIcon';
+import { ChatBot } from '../ChatBot';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -317,6 +318,7 @@ const Home: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box key={userDetail?.employeeId}>
+			<ChatBot />
 			{downTimeData && (
 				<Box className='dashboard-ticker'>
 					<ReportsTooltipIcon />
