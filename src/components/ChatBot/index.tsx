@@ -103,7 +103,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 					<DialogActions>
 						<OKRButton handleClick={handleCloseChatBot} text='close' />
 					</DialogActions>
-					{
+					{chatData.length === 0 ? <>welcome</> :
 						chatData.map((chat: any) => {
 							return <Box className='chat-box-container'>
 								<Box className='rightAlign'>{chat.query} {userDetails &&
