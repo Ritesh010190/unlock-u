@@ -11,16 +11,31 @@ import {
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
+import { getChatBot } from '../../action/common';
+import { Enums } from '../../config/enums';
+import { useDispatch } from 'react-redux';
 
 export const ChatBot: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [openChatBot, setOpenChatBot] = useState<boolean>(false);
+	const [chatBot, setChatBot] = useState<any>({});
+	const dispatch = useDispatch();
 
 	const handleOpenChatBot = () => {
 		setOpenChatBot(true);
 	};
 	const handleCloseChatBot = () => {
 		setOpenChatBot(false);
+	};
+	const chatBotResponse = async () => {
+		console.log('effdfd');
+		let data = {
+			input: chatBot,
+            client_id: '4DHtfy5kE69gyB3cfMr5Q'
+		};
+		const resp: any = await dispatch(getChatBot(data));
+		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+		}
 	};
 	return (
 		<>
@@ -50,7 +65,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 								'aria-label': 'Chat',
 							}}
 						/>
-						<OKRButton className='submit-btn' text='Submit' />
+						<OKRButton className='submit-btn' text='Submit' handleClick={chatBotResponse}/>
 					</DialogContentText>
 					<DialogActions>
 						<OKRButton handleClick={handleCloseChatBot} text='close' />
