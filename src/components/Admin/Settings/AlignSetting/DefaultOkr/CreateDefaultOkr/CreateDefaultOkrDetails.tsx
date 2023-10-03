@@ -25,7 +25,7 @@ import { Enums } from '../../../../../../config/enums';
 import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
 import { CalendarIcon, CrossIcon, PublishedOnIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
-import { getMonthDate, getUserName } from '../../../../../../config/utils';
+import { getCurrencyIcon, getCurrencyName, getMonthDate, getUserName } from '../../../../../../config/utils';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import { RightArrow } from '../../../../../../config/svg/ArrowSvg';
 import { useSelector } from 'react-redux';
@@ -52,19 +52,21 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		handleKrRoleSearch,
 		handleKrRoleSort,
 		handleKrExpandCollapse,
+		weightSelectionOpen,
+		setWeightSelectionOpen,
 	} = props;
 	const { t } = useTranslation();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
-	const [open, setOpen] = useState<boolean>(false);
+	// const [weightSelectionOpen, setWeightSelectionOpen] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [selectedWeightDetails, setSelectedWeightDetails] = useState<any>({
 		details: null,
 		type: '',
 	});
-	const [collapse, setCollapse] = useState<boolean>(false);
+	// const [collapse, setCollapse] = useState<boolean>(false);
 
 	const handleCollapse = (e: any, krItem: any, krIndex: number) => {
 		// setCollapse((prev) => !prev);
@@ -72,7 +74,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 	};
 	const handleWeightClick = (e: any, krItem: any, krIndex: number) => {
 		setAnchorEl(e.currentTarget);
-		setOpen(true);
+		setWeightSelectionOpen(true);
 		setSelectedWeightDetails({
 			details: {
 				krItem,
@@ -82,12 +84,12 @@ export const CreateDefaultOkrDetails = (props: any) => {
 		});
 	};
 	const handleWeightClose = () => {
-		setOpen(false);
+		setWeightSelectionOpen(false);
 		setAnchorEl(null);
 	};
 	const handleRoleWeightClick = (e: any, krItem: any, krIndex: number, role: any, roleIndex: number) => {
 		setAnchorEl(e.currentTarget);
-		setOpen(true);
+		setWeightSelectionOpen(true);
 		setSelectedWeightDetails({
 			details: {
 				krItem,
@@ -566,9 +568,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																	<List component='ul' disablePadding>
 																		<ListItem className='assign-role-col1'>
 																			<Box>
-																				{defaultOkrFormDetails?.assignType === Enums.FOUR
-																					? 'All Employees in the organization'
-																					: ''}
+																				{defaultOkrFormDetails?.assignType === Enums.FOUR ? t('allEmpInOrgLevel') : ''}
 																			</Box>
 																		</ListItem>
 																		<ListItem className='assign-role-col2'>
@@ -584,7 +584,8 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																					<OKRButton
 																						className='weight-chip'
 																						handleClick={(e) => handleWeightClick(e, krItem, krIndex)}
-																						text={getWeightName(krItem)}
+																						text={krItem?.isWeightSame ? getWeightName(krItem) : '--'}
+																						disabled={!krItem?.isWeightSame ? true : false}
 																					/>
 																				</Box>
 																				<Box className='switch-button'>
@@ -613,22 +614,29 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																						className='current-value helperText-bottom'
 																						// id='current-value'
 																						placeholder={'0'}
-																						value={krItem?.startValue}
+																						value={krItem?.isTargetSame ? krItem?.startValue : '--'}
 																						fullWidth
 																						onChange={(e: any) =>
 																							handleKrStartTargetValueChange(e, krItem, krIndex, 'startValue')
 																						}
-																						// error={krItem?.isTargetValueError}
-																						// helperText={
-																						// 	krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
-																						// 		<>
-																						// 			<ErrorIcon />
-																						// 			{krItem?.krTargetValueErrorMsg}
-																						// 		</>
-																						// 	) : (
-																						// 		''
-																						// 	)
-																						// }
+																						disabled={!krItem?.isTargetSame ? true : false}
+																						InputProps={{
+																							startAdornment: (
+																								<InputAdornment position='start'>
+																									{krItem?.metricType === 1
+																										? '%'
+																										: krItem?.metricType === 2
+																										? getCurrencyIcon(
+																												getCurrencyName(
+																													krItem?.metricType,
+																													krItem?.currencyId,
+																													okrMasterData
+																												)
+																										  )
+																										: '#'}
+																								</InputAdornment>
+																							),
+																						}}
 																					/>
 																					<Box className='matrics-field-seprator' component='span'>
 																						{'/'}
@@ -637,11 +645,12 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																						className='target-value helperText-bottom'
 																						// id='target-value'
 																						placeholder={'100'}
-																						value={krItem?.targetValue}
+																						value={krItem?.isTargetSame ? krItem?.targetValue : '--'}
 																						fullWidth
 																						onChange={(e: any) =>
 																							handleKrStartTargetValueChange(e, krItem, krIndex, 'targetValue')
 																						}
+																						disabled={!krItem?.isTargetSame ? true : false}
 																						error={krItem?.isTargetValueError}
 																						helperText={
 																							krItem?.isTargetValueError && krItem?.krTargetValueErrorMsg ? (
@@ -653,6 +662,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																								''
 																							)
 																						}
+																						InputProps={{
+																							startAdornment: (
+																								<InputAdornment position='start'>
+																									{krItem?.metricType === 1
+																										? '%'
+																										: krItem?.metricType === 2
+																										? getCurrencyIcon(
+																												getCurrencyName(
+																													krItem?.metricType,
+																													krItem?.currencyId,
+																													okrMasterData
+																												)
+																										  )
+																										: '#'}
+																								</InputAdornment>
+																							),
+																						}}
 																					/>
 																				</Box>
 																				<Box className='switch-button'>
@@ -686,30 +712,46 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																		return (
 																			<Box className='assign-role-panel-content'>
 																				<List component='ul' disablePadding>
-																					<ListItem className='assign-role-col1'>
-																						{defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																							<Box className='user-img'>
-																								<Avatar className='avatar-default' src={role?.imagePath || ''}>
-																									{getUserName({
-																										firstName: role?.firstName || '',
-																										lastName: role?.lastName || '',
-																										fullName: role?.label || '',
-																									})}
-																								</Avatar>
+																					<ListItem
+																						className={`assign-role-col1 ${
+																							role?.isActive
+																								? ''
+																								: defaultOkrFormDetails?.assignType === Enums.THREE
+																								? 'deleted-user-row'
+																								: ''
+																						}`}
+																					>
+																						<Box
+																							className={`user-info ${
+																								defaultOkrFormDetails?.assignType === Enums.THREE ? 'user-info-tab' : ''
+																							}`}
+																						>
+																							{defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																								<Box className='user-img'>
+																									<Avatar className='avatar-default' src={role?.imagePath || ''}>
+																										{getUserName({
+																											firstName: role?.firstName || '',
+																											lastName: role?.lastName || '',
+																											fullName: role?.name || '',
+																										})}
+																									</Avatar>
+																								</Box>
+																							) : (
+																								<></>
+																							)}
+																							<Box className='user-info-details'>
+																								<Typography>{role?.name || ''}</Typography>
+																								{role?.isActive ? (
+																									<></>
+																								) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																									<Box className='deleted-chip-wrap'>
+																										<Chip className='delete-chip' label={t('deletedLabel')} />
+																									</Box>
+																								) : (
+																									<></>
+																								)}
 																							</Box>
-																						) : (
-																							<></>
-																						)}
-																						<Typography>{role?.name || ''}</Typography>
-																						{/* {role?.isActive ? (
-																					<></>
-																				) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																					<Box className='deleted-chip-wrap'>
-																						<Chip className='delete-chip' label={t('deletedLabel')} />
-																					</Box>
-																				) : (
-																					<></>
-																				)} */}
+																						</Box>
 																					</ListItem>
 																					<ListItem className='assign-role-col2'>
 																						<Typography>
@@ -752,6 +794,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																											'startValue'
 																										)
 																									}
+																									InputProps={{
+																										startAdornment: (
+																											<InputAdornment position='start'>
+																												{krItem?.metricType === 1
+																													? '%'
+																													: krItem?.metricType === 2
+																													? getCurrencyIcon(
+																															getCurrencyName(
+																																krItem?.metricType,
+																																krItem?.currencyId,
+																																okrMasterData
+																															)
+																													  )
+																													: '#'}
+																											</InputAdornment>
+																										),
+																									}}
 																								/>
 																								<Box className='matrics-field-seprator' component='span'>
 																									{'/'}
@@ -784,6 +843,23 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																											''
 																										)
 																									}
+																									InputProps={{
+																										startAdornment: (
+																											<InputAdornment position='start'>
+																												{krItem?.metricType === 1
+																													? '%'
+																													: krItem?.metricType === 2
+																													? getCurrencyIcon(
+																															getCurrencyName(
+																																krItem?.metricType,
+																																krItem?.currencyId,
+																																okrMasterData
+																															)
+																													  )
+																													: '#'}
+																											</InputAdornment>
+																										),
+																									}}
 																								/>
 																							</Box>
 																						</Box>
@@ -845,10 +921,10 @@ export const CreateDefaultOkrDetails = (props: any) => {
 			</Box>
 			{/* )} */}
 
-			{open && (
+			{weightSelectionOpen && (
 				<Popper
 					className='popper-menu weightage-dropdown'
-					open={open}
+					open={weightSelectionOpen}
 					anchorEl={anchorEl}
 					placement='bottom'
 					transition

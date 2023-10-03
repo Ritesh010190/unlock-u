@@ -491,4 +491,7 @@ export const CLONE_OKR = `${OkrManagement}/DefaultOkr/CloneOKR`;
 export const PUBLISH_LIST = `${OkrManagement}/DefaultOkr/PublishOkr`;
 export const DOWNLOAD_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrReport`;
 export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
+export const VALIDATE_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkValidate`;
+export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkUpload`;
+
 
