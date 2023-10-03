@@ -28,6 +28,7 @@ import { CopyOkrMainDrawer } from './AdminCopyOkr/CopyOkrMainDrawer';
 import { AlignSettingsTab } from './AlignSettingsTab';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import AlertDialog from '../../../Common/Dialog';
+import { ImportOkrMainDrawer } from './AdminImportOkr/ImportOkrMainDrawer';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -41,6 +42,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setDefaultOkrOpen,
 		setTabSelected,
 		handleClickDefaultOkr,
+		openImportOkr,
+		setOpenImportOkr,
 	} = props;
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
@@ -141,6 +144,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	const [openDefaultKrDrawer, setOpenDefaultKrDrawer] = useState<any>({ open: false, details: null });
+	const [weightSelectionOpen, setWeightSelectionOpen] = useState<boolean>(false);
 
 	// const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
 	// const [selectedAssignTab, setSelectedAssignTab] = useState<any>(0);
@@ -233,7 +237,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
 			isDefaultOkrFormEdited
 		) {
-			if (openDefaultObjDrawer || openDefaultKrDrawer) {
+			if (openDefaultObjDrawer || openDefaultKrDrawer?.open || weightSelectionOpen) {
 				//
 			} else {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
@@ -251,14 +255,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalPerformanceProps?.event) {
-				// handleAddPerformanceReviewBtnClick({}, false, 'Add');
-				// setIsDefaultOkrFormEdited(false);
-				// handleBackButtonClick();
-				setDefaultOkrOpen(false);
-				setTabSelected(1);
-				setDefaultOkrFormDetails(defaultOkrDetailsObj);
-				setEditDetails(null);
-				setIsDefaultOkrFormEdited(false);
+				// setDefaultOkrOpen(false);
+				// setTabSelected(1);
+				// setDefaultOkrFormDetails(defaultOkrDetailsObj);
+				// setEditDetails(null);
 				/** OUT SIDE CLICK */
 				await setIsDefaultOkrFormEdited(false);
 				const { target } = modalPerformanceProps?.event || {};
@@ -270,7 +270,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				// setEditableDetails(null);
 				// setSelectedTemplateDetails([]);
 				// setSelectedCoreValueTemplateDetails([]);
-				// setIsDefaultOkrFormEdited(false);
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '' });
@@ -426,6 +425,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					updatedDetails.assignIds =
 						updatedDetails?.assignIds && updatedDetails?.assignIds?.length
 							? updatedDetails?.assignIds.map((role: any) => {
+									if (role?.name) {
+										role.label = role.name;
+									}
 									if (role?.emailId) {
 										role.value = role.emailId;
 									} else {
@@ -488,6 +490,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 													if (updatedDetails?.assignType === Enums.THREE) {
 														extraParam = {
 															...extraParam,
+															label: recordData?.label || '',
 															emailId: recordData?.emailId || recordData?.value || '',
 															imagePath: recordData?.imagePath || null,
 															isActive: recordData?.isActive || false,
@@ -500,7 +503,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									return kr;
 							  })
 							: [];
-					// console.log(updatedDetails);
+					//console.log(updatedDetails);
 					setEditDetails(entity);
 					setDefaultOkrFormDetails({ ...updatedDetails });
 					setDefaultOkrOpen(true);
@@ -564,6 +567,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
 					openDefaultKrDrawer={openDefaultKrDrawer}
 					setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
+					weightSelectionOpen={weightSelectionOpen}
+					setWeightSelectionOpen={setWeightSelectionOpen}
 				/>
 			) : (
 				<>
@@ -581,7 +586,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 										setSelectedCycle={setSelectedCycle}
 										setSelectedCycleDetails={setSelectedCycleDetails}
 										isCurrentCycle={isCurrentCycle}
-										selectedCycle={selectedCycle}
+										selectedCycle={selectedCycleDetails || selectedCycle}
 									/>
 								</Box>
 								<Box className='admin-tabpanel-head-right'></Box>
@@ -633,6 +638,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{openCopyOkr && <CopyOkrMainDrawer open={openCopyOkr} />}
+			{openImportOkr && <ImportOkrMainDrawer {...props} open={openImportOkr} setOpenImportOkr={setOpenImportOkr} />}
 
 			{modalPerformanceProps && modalPerformanceProps.open && (
 				<AlertDialog

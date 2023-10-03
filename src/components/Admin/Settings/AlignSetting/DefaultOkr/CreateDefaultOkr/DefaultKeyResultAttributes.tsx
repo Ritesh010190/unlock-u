@@ -202,9 +202,9 @@ export const DefaultKeyResultAttributes = (props: any) => {
 					message: '',
 					details: {
 						deleteType: 'KRMetricChange',
-						headingText: t('Changing the metric? You will not be recover the assigned target once change.'),
-						subHeading: t('Do you still want to change it?'),
-						confirmMsg: 'To confirm, please enter the ',
+						headingText: t('changingMetricAlert'),
+						subHeading: t('stillWantToChange'),
+						confirmMsg: t('toConfirmEnterText'),
 						matchString: Enums.METRIC_TEXT,
 						item,
 						event,
@@ -442,7 +442,7 @@ export const DefaultKeyResultAttributes = (props: any) => {
 								</Popper>
 								{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
 									<Typography style={{ color: 'red' }}>
-										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || 'Metric type is required'}
+										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
 									</Typography>
 								) : (
 									<></>

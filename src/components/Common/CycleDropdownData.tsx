@@ -85,7 +85,8 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 																			) : (
 																				<></>
 																			)}
-																			{callingFrom === 'DefaultOkr' ? (
+																			{callingFrom === 'DefaultOkr' &&
+																			selectedCycle?.organisationCycleId !== quarter.organisationCycleId ? (
 																				<>{quarter?.isUnpublished ? <AlertInfoIcon /> : <></>}</>
 																			) : (
 																				<></>

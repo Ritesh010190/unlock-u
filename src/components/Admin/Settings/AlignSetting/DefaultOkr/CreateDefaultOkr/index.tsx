@@ -50,6 +50,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		setOpenDefaultObjDrawer,
 		openDefaultKrDrawer,
 		setOpenDefaultKrDrawer,
+		weightSelectionOpen,
+		setWeightSelectionOpen,
 	} = props;
 	const dispatch = useDispatch();
 	const moment = extendMoment(Moment);
@@ -146,6 +148,30 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedCycleDetails]);
 
+	const getCycleDetailsForCreateEditOkr = () => {
+		const { status, teamCycleDetailId } = defaultOkrFormDetails || {};
+		let updatedAllCycleDetails = allCycleDetails || {};
+		if (status === Enums.TWO) {
+			let currentQuarterDetails: any = getCycleDefaultSelection(updatedAllCycleDetails.cycleDetails, teamCycleDetailId);
+			if (currentQuarterDetails?.year) {
+				const cycleDetails =
+					updatedAllCycleDetails?.cycleDetails && updatedAllCycleDetails?.cycleDetails?.length
+						? [...updatedAllCycleDetails?.cycleDetails]
+						: [];
+				const selectedCycleIndex = cycleDetails.findIndex(
+					(cycleRec: any) => cycleRec.year === currentQuarterDetails?.year
+				);
+				let remainingCycles = cycleDetails.filter((rec: any, index: number) => index >= selectedCycleIndex);
+				remainingCycles = remainingCycles?.map((rec) => {
+					rec.quarterDetails = rec?.quarterDetails.filter((q: any) => q?.organisationCycleId >= teamCycleDetailId);
+					return rec;
+				});
+				updatedAllCycleDetails.cycleDetails = remainingCycles;
+			}
+		}
+
+		return updatedAllCycleDetails;
+	};
 	const updateKrDates = (defaultGoalKeys: any, startDate: any, endDate: any) => {
 		let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 		updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
@@ -169,16 +195,18 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	};
 
 	const handleDrawerOpen = () => {
+		setIsDefaultOkrFormEdited(false);
 		setOpenDefaultObjDrawer(true);
 	};
 	const handleKrDrawerOpen = (e: any, krItem: any, krIndex: number) => {
 		setOpenDefaultKrDrawer({ open: true, details: { krItem, krIndex } });
+		setIsDefaultOkrFormEdited(false);
 	};
 	const validateKrDrawerData = (krDetails: any) => {
 		if (!krDetails?.name || krDetails?.name?.trim() === '') {
 			const data = {
 				isKrNameError: true,
-				krNameErrorMsg: 'Key result name is required',
+				krNameErrorMsg: t('addKrTitle'),
 			};
 			setKeyData({ ...keyData, ...data });
 
@@ -186,7 +214,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		} else if (!krDetails.metricType) {
 			const data = {
 				isMetricTypeError: true,
-				krMetricTypeErrorMsg: 'Metric type is required',
+				krMetricTypeErrorMsg: t('metricTypeRequired'),
 				isMetricCurrencyError: false,
 				krMetricCurrencyErrorMsg: '',
 				isKrNameError: false,
@@ -200,7 +228,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				isMetricTypeError: false,
 				krMetricTypeErrorMsg: '',
 				isMetricCurrencyError: true,
-				krMetricCurrencyErrorMsg: 'Currency is required',
+				krMetricCurrencyErrorMsg: t('currencyRequired'),
 				isKrNameError: false,
 				krNameErrorMsg: '',
 			};
@@ -258,6 +286,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					// Need to show unSave popup
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'KrAttribute' });
 				} else {
+					setIsDefaultOkrFormEdited(true);
 					setOpenDefaultKrDrawer({ open: false, details: null });
 				}
 			}
@@ -275,21 +304,23 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								defaultGoalObjectiveAssignMappingId: Enums.ZERO,
 								assignId: Enums.ZERO,
 								userCount: okrMasterData?.totalUserCount || Enums.ZERO,
-								label: 'All Employees in the organization',
-								name: 'All Employees in the organization',
+								label: t('allEmpInOrgLevel'),
+								name: t('allEmpInOrgLevel'),
 								value: Enums.ZERO,
 							},
 						],
 						4
 					);
 					setDefaultOkrFormEdited(false);
+					setIsDefaultOkrFormEdited(true);
 					setOpenDefaultObjDrawer(false);
 				} else {
-					const message = 'Please select some designation/job levels/users or all employee';
+					const message = t('selectRoleMessage');
 					if (selectedRoleTab === 0) {
 						if (selectedDesignationOptions && selectedDesignationOptions?.length) {
 							handleUpdateAssignIds(selectedDesignationOptions, 1);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
 							setShowErrorMessageModal({
@@ -302,6 +333,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) {
 							handleUpdateAssignIds(selectedPerformanceRoleOptions, 2);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
 							setShowErrorMessageModal({
@@ -314,6 +346,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						if (selectedUsersOptions && selectedUsersOptions?.length) {
 							handleUpdateAssignIds(selectedUsersOptions, 3);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
 							setShowErrorMessageModal({
@@ -332,6 +365,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'OKR' });
 				} else {
 					setOpenDefaultObjDrawer(false);
+					setIsDefaultOkrFormEdited(true);
 					setDefaultOkrFormEdited(false);
 				}
 			}
@@ -344,9 +378,11 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			if (modalPerformanceProps?.type === 'KrAttribute') {
 				setKeyData(null);
+				setIsDefaultOkrFormEdited(true);
 				setOpenDefaultKrDrawer({ open: false, message: '', details: null });
 			} else if (modalPerformanceProps?.type === 'OKR') {
 				setOpenDefaultObjDrawer(false);
+				setIsDefaultOkrFormEdited(true);
 				setSelectedDesignationOptions([]);
 				setSelectedPerformanceRoleOptions([]);
 				setSelectedUsersOptions([]);
@@ -880,7 +916,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		if (defaultOkrFormDetails?.status !== Enums.TWO) {
 			setModalPerformanceProps({
 				open: true,
-				message: 'Are you sure you want to delete selected records?',
+				message: t('selectedRecordsDelete'),
 				details: {
 					headingText: t('assignRoleDelete'),
 					subHeading: ' ',
@@ -923,7 +959,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
-					showApiMsg('error', messages || 'Error occurred while fetching default okr details');
+					showApiMsg('error', messages || t('FetchingDefaultOkrError'));
 				}
 			}
 		} catch (error) {
@@ -1018,17 +1054,17 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const validateDraftForm = (type = 1) => {
 		if (type === Enums.ONE) {
 			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
-				setOkrNameError({ error: true, errorText: 'Objective name is required' });
+				setOkrNameError({ error: true, errorText: t('addObjTitle') });
 				return false;
 			} else {
 				return true;
 			}
 		} else if (type === Enums.TWO || type === Enums.THREE) {
 			if (!defaultOkrFormDetails?.assignIds || defaultOkrFormDetails?.assignIds?.length === Enums.ZERO) {
-				setOkrRoleError({ error: true, errorText: 'Designation, Job level or User selection is required.' });
+				setOkrRoleError({ error: true, errorText: t('roleRequiredAlertMssg') });
 				return false;
 			} else if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
-				setOkrNameError({ error: true, errorText: 'Objective name is required' });
+				setOkrNameError({ error: true, errorText: t('addObjTitle') });
 				return false;
 			} else if (defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length > 1) {
 				const { defaultGoalKeys } = defaultOkrFormDetails || {};
@@ -1050,7 +1086,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					updatedErrorMessage = updatedErrorMessage.map((it: any) => {
 						let data = { ...it };
 						if (!data?.name || data?.name?.trim() === '') {
-							data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: 'Key result name is required' };
+							data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
 						} else {
 							data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
 						}
@@ -1059,7 +1095,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								...data,
 								isExpand: true,
 								isMetricTypeError: true,
-								krMetricTypeErrorMsg: 'Metric type is required',
+								krMetricTypeErrorMsg: t('metricTypeRequired'),
 								isMetricCurrencyError: false,
 								krMetricCurrencyErrorMsg: '',
 							};
@@ -1070,7 +1106,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								isMetricTypeError: false,
 								krMetricTypeErrorMsg: '',
 								isMetricCurrencyError: true,
-								krMetricCurrencyErrorMsg: 'Currency is required',
+								krMetricCurrencyErrorMsg: t('currencyRequired'),
 							};
 						}
 						if (!data.targetValue) {
@@ -1078,14 +1114,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								...data,
 								isExpand: true,
 								isTargetValueError: true,
-								krTargetValueErrorMsg: 'Target value is required',
+								krTargetValueErrorMsg: t('targetValueRequired'),
 							};
 						} else if (data.targetValue === data.startValue) {
 							data = {
 								...data,
 								isExpand: true,
 								isTargetValueError: true,
-								krTargetValueErrorMsg: 'Start and Target cannot be the same',
+								krTargetValueErrorMsg: t('startTargetNotSame'),
 							};
 						} else {
 							data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
@@ -1117,7 +1153,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 													roleData = {
 														...roleData,
 														isRoleTargetValueError: true,
-														roleTargetValueErrorMsg: 'Target value is required',
+														roleTargetValueErrorMsg: t('targetValueRequired'),
 													};
 													data.isExpand = true;
 													returnVal = false;
@@ -1125,7 +1161,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 													roleData = {
 														...roleData,
 														isRoleTargetValueError: true,
-														roleTargetValueErrorMsg: 'Start and Target cannot be the same',
+														roleTargetValueErrorMsg: t('startTargetNotSame'),
 													};
 													data.isExpand = true;
 													returnVal = false;
@@ -1156,7 +1192,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				updatedErrorMessage = updatedErrorMessage.map((it: any) => {
 					let data = { ...it };
 					if (!data?.name || data?.name?.trim() === '') {
-						data = { ...data, isKrNameError: true, krNameErrorMsg: 'Key result name is required' };
+						data = { ...data, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
 					} else {
 						data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
 					}
@@ -1164,7 +1200,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						data = {
 							...data,
 							isMetricTypeError: true,
-							krMetricTypeErrorMsg: 'Metric type is required',
+							krMetricTypeErrorMsg: t('metricTypeRequired'),
 							isMetricCurrencyError: false,
 							krMetricCurrencyErrorMsg: 'false',
 						};
@@ -1174,16 +1210,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							isMetricTypeError: false,
 							krMetricTypeErrorMsg: '',
 							isMetricCurrencyError: true,
-							krMetricCurrencyErrorMsg: 'Currency is required',
+							krMetricCurrencyErrorMsg: t('currencyRequired'),
 						};
 					}
 					if (!data.targetValue) {
-						data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: 'Target value is required' };
+						data = { ...data, isTargetValueError: true, krTargetValueErrorMsg: t('targetValueRequired') };
 					} else if (data.targetValue === data.startValue) {
 						data = {
 							...data,
 							isTargetValueError: true,
-							krTargetValueErrorMsg: 'Start and Target cannot be the same',
+							krTargetValueErrorMsg: t('startTargetNotSame'),
 						};
 					} else {
 						data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
@@ -1238,7 +1274,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
-					enqueueSnackbar(messages || 'Error occurred while saving default okr', {
+					enqueueSnackbar(messages || t('savingDraftError'), {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -1248,7 +1284,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar('Error occurred while saving default okr', {
+			enqueueSnackbar(t('savingDraftError'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -1295,7 +1331,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
-					enqueueSnackbar(messages || 'Error occurred while saving default okr', {
+					enqueueSnackbar(messages || t('savingDraftError'), {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -1306,7 +1342,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar('Error occurred while saving default okr', {
+			enqueueSnackbar(t('savingDraftError'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -1367,7 +1403,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
-					enqueueSnackbar(messages || 'Error occurred while saving default okr', {
+					enqueueSnackbar(messages || t('savingDraftError'), {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -1378,7 +1414,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar('Error occurred while saving default okr', {
+			enqueueSnackbar(t('savingDraftError'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -1444,11 +1480,9 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 											message: '',
 											details: {
 												deleteType: 'OKRCycleChange',
-												headingText: t(
-													'Changing the cycle of the OKR will eliminate any progress made by the users and then move the OKR to the selected cycle.'
-												),
+												headingText: t('changingCycleAlert'),
 												subHeading: t('deletePerformanceCycleSubHead'),
-												confirmMsg: 'If you still want to proceed, type ',
+												confirmMsg: t('stillWantToProceed'),
 												matchString: Enums.CHANGE_TEXT,
 												module: 'defaultKR',
 												range,
@@ -1489,7 +1523,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
-								allCycleDetails={allCycleDetails}
+								allCycleDetails={getCycleDetailsForCreateEditOkr()}
 								isCurrentCycle={isCurrentCycle}
 								isCycleVisible={true}
 								isEndOfMonthVisible={false}
@@ -1536,6 +1570,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						handleKrRoleSearch={handleKrRoleSearch}
 						handleKrRoleSort={handleKrRoleSort}
 						handleKrExpandCollapse={handleKrExpandCollapse}
+						weightSelectionOpen={weightSelectionOpen}
+						setWeightSelectionOpen={setWeightSelectionOpen}
 					/>
 					{openDefaultObjDrawer ? (
 						<MainDrawer
