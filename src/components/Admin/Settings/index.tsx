@@ -55,6 +55,8 @@ export const Settings: React.FC<any> = (props: any) => {
 		defaultOkrOpen,
 		setDefaultOkrOpen,
 		handleClickDefaultOkr,
+		openImportOkr,
+		setOpenImportOkr,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
@@ -94,6 +96,8 @@ export const Settings: React.FC<any> = (props: any) => {
 						a11yProps={a11yProps}
 						setTabSelected={setTabSelected}
 						handleClickDefaultOkr={handleClickDefaultOkr}
+						openImportOkr={openImportOkr}
+						setOpenImportOkr={setOpenImportOkr}
 					/>
 				) : (
 					<></>
