@@ -102,7 +102,7 @@ export const GenerateKrList: React.FC<any> = (props) => {
 												)}
 											</>
 										)}
-										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest}/>
+										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest} />
 									</Typography>
 								</Box>
 							</Box>
@@ -159,6 +159,7 @@ export const GenerateKrList: React.FC<any> = (props) => {
 																			/>
 																		}
 																		label={''}
+																		className='toggle-label'
 																	/>
 																</Tooltip>
 															</Box>

@@ -263,23 +263,6 @@
 					position: relative;
 					z-index: 1;
 					background: $color-secondary2;
-					.MuiFormControlLabel-root {
-						margin: 0;
-						.MuiSwitch-root {
-							margin-left: 5px;
-							.MuiSwitch-track {
-								background: rgba($color-primary2, 0.5);
-							}
-							.Mui-checked + .MuiSwitch-track {
-								background: $color-primary1;
-							}
-						}
-						.MuiTypography-body1 {
-							font-size: $font-size-h6;
-							font-weight: $font-weight-bold;
-							color: $color-secondary1;
-						}
-					}
 				}
 			}
 			.recog-posts-list-area {
@@ -762,23 +745,6 @@
 					}
 					.memberwise-by-switch {
 						position: relative;
-						.MuiFormControlLabel-root {
-							margin: 0;
-							.MuiSwitch-root {
-								margin-right: 5px;
-								.MuiSwitch-track {
-									background: rgba($color-primary2, 0.5);
-								}
-								.Mui-checked + .MuiSwitch-track {
-									background: $color-primary1;
-								}
-							}
-							.MuiTypography-body1 {
-								font-size: $font-size-h6;
-								font-weight: $font-weight-bold;
-								color: $color-secondary1;
-							}
-						}
 					}
 				}
 				.no-record {
@@ -899,23 +865,6 @@
 		}
 		.given-by-switch {
 			position: relative;
-			.MuiFormControlLabel-root {
-				margin: 0;
-				.MuiSwitch-root {
-					margin-right: 5px;
-					.MuiSwitch-track {
-						background: rgba($color-primary2, 0.5);
-					}
-					.Mui-checked + .MuiSwitch-track {
-						background: $color-primary1;
-					}
-				}
-				.MuiTypography-body1 {
-					font-size: $font-size-h6;
-					font-weight: $font-weight-bold;
-					color: $color-secondary1;
-				}
-			}
 		}
 	}
 	.recognize-badge-wrapper-inner {

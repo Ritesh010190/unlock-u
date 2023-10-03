@@ -15,26 +15,6 @@
 				.MuiTypography-body1 {
 					font-size: $font-size-h5;
 				}
-				.MuiFormControlLabel-root {
-					margin: 0;
-				}
-				.MuiSwitch-root {
-					margin-left: 5px;
-					.MuiSwitch-track {
-						opacity: 1;
-						background: rgba($color-primary2, 0.5);
-					}
-					.MuiSwitch-switchBase {
-						padding: 3px;
-						&.Mui-checked + .MuiSwitch-track {
-							background: $color-completed;
-						}
-						.MuiSwitch-thumb {
-							width: 8px;
-							height: 8px;
-						}
-					}
-				}
 			}
 		}
 		.group-by-dropdown,

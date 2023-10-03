@@ -118,9 +118,7 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 								</Box>
 								<Box className='recognize-badge-box'>
 									<AvatarEditor
-										image={
-											props.image ? props.image : 'https://dummyimage.com/600x400/000/fff'
-										}
+										image={props.image ? props.image : 'https://dummyimage.com/600x400/000/fff'}
 										width={150}
 										height={150}
 										border={0}
@@ -132,7 +130,6 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 										id='team-logo'
 										className={'upload-canvas'}
 									/>
-									
 								</Box>
 
 								<Typography variant='h4'>
@@ -185,23 +182,19 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='drawer-input-field'>
 					<Box className='role-status-field'>
-						<Grid component='label' container alignItems='center' spacing={1}>
-							<Grid item>
-								<AddStatusIcon />
-								{t('statusLabel')}
-							</Grid>
-							<Grid item>
-								<Box>
-									<Switch
-										id='roleStatus'
-										name='isActive'
-										//checked={cloneObj.isActive}
-										//onChange={handleCloneForm}
-										inputProps={{ 'aria-label': 'controlled' }}
-									/>
-								</Box>
-							</Grid>
-						</Grid>
+						<FormControlLabel
+							control={
+								<Switch
+									id='roleStatus'
+									name='isActive'
+									//checked={cloneObj.isActive}
+									//onChange={handleCloneForm}
+									inputProps={{ 'aria-label': 'controlled' }}
+								/>
+							}
+							label={t('statusLabel')}
+							className='toggle-label '
+						/>
 					</Box>
 				</Box>
 			</form>
