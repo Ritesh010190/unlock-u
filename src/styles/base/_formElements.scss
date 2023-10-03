@@ -196,6 +196,14 @@ body {
 		&.disableStatus {
 			cursor: default;
 		}
+		&.toggle-no-label,
+		.role-status-tooltip {
+			.MuiSwitch-root {
+				+ .MuiFormControlLabel-label {
+					margin-left: 0;
+				}
+			}
+		}
 	}
 	.MuiSwitch-root,
 	.role-status-tooltip {

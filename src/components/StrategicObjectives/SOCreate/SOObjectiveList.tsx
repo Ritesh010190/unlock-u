@@ -345,7 +345,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																				/>
 																			}
 																			label={''}
-																			className='toggle-label'
+																			className='toggle-label toggle-no-label'
 																		/>
 																	</Tooltip>
 																</Box>
@@ -470,7 +470,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																									/>
 																								}
 																								label={''}
-																								className='toggle-label'
+																								className='toggle-label toggle-no-label'
 																							/>
 																						</Tooltip>
 																					</Box>
@@ -603,7 +603,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 																								/>
 																							}
 																							label={''}
-																							className='toggle-label'
+																							className='toggle-label toggle-no-label'
 																						/>
 																					</Tooltip>
 																				</Box>

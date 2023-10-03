@@ -193,7 +193,7 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 								/>
 							}
 							label={t('statusLabel')}
-							className='toggle-label '
+							className='toggle-label'
 						/>
 					</Box>
 				</Box>

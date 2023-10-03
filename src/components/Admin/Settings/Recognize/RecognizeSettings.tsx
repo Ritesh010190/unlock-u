@@ -554,7 +554,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 														/>
 													}
 													label={''}
-													className='toggle-label'
+													className='toggle-label toggle-no-label'
 												/>
 											</Box>
 										</ListItem>

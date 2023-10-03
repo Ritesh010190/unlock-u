@@ -235,7 +235,7 @@ export const Align: React.FC<any> = (props: any) => {
 										/>
 									}
 									label={''}
-									className='toggle-label'
+									className='toggle-label toggle-no-label'
 								/>
 							</Box>
 
@@ -317,7 +317,7 @@ export const Align: React.FC<any> = (props: any) => {
 										/>
 									}
 									label={''}
-									className='toggle-label'
+									className='toggle-label toggle-no-label'
 								/>
 							</Box>
 
