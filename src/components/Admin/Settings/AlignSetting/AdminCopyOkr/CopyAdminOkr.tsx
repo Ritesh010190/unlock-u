@@ -101,7 +101,7 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 				name: item.name,
 				krList: {},
 				goalNatureId: item.natureTypeId,
-				teamCycleDetailId: item.teamCycleDetailId,
+				teamCycleDetailId: currentCycleId,
 			};
 			item.defaultCopyGoalKeyResponses.forEach((child: any) => {
 				okrKrSelectionL[okrKey].krList[child.defaultGoalKeyId] = {
