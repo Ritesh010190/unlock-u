@@ -806,17 +806,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='drawer-inner-content'>
-				{goalsAttribute.isDefaultGoalObjective && (
-					<>
-						<InformationMessage
-							messageText={t('defaultAttributeText')}
-							icon={true}
-							className={'information-message-user information-message-user-type1'}
-						/>
-					</>
-				)}
 				<Box className='drawer-content-panel'>
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
+						{goalsAttribute.isDefaultGoalObjective && (
+							<>
+								<InformationMessage
+									messageText={t('defaultAttributeText')}
+									icon={true}
+									className={'information-message-user information-message-user-type1'}
+								/>
+							</>
+						)}
 						<Box className='drawer-input-field helperText-bottom' id='obj-name'>
 							<TextField
 								id='objective-field'

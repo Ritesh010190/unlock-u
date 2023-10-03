@@ -13,7 +13,9 @@ import {
 	cloneOkrApi,
 	publishFromListingApi,
 	exportDefaultOkrReportAPI,
-	RePublishFromListingApi
+	RePublishFromListingApi,
+	validateDefaultOkrReportAPI,
+	uploadDefaultOkrReportAPI,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -204,5 +206,17 @@ export const defaultOkrDelete = (payload) => {
 export const exportDefaultOkrReport = (data) => {
 	return () => {
 		return exportDefaultOkrReportAPI(data);
+	};
+};
+
+export const validateDefaultOkrReport = (data) => {
+	return () => {
+		return validateDefaultOkrReportAPI(data);
+	};
+};
+
+export const uploadDefaultOkrReport = (data) => {
+	return () => {
+		return uploadDefaultOkrReportAPI(data);
 	};
 };

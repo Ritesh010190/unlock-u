@@ -75,7 +75,7 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 				open={open}
 				drawerClassName={'main-drawer-panel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('Default OKRs')}
+				headerTitle={t('defaultOkrs')}
 				//loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
@@ -88,7 +88,7 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 						/>
 					</Box>
 				}
-				saveButtonText={t('importBtnLevel')}
+				saveButtonText={t('copyBtnLevel')}
 				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerCloseClick(event, 'close')}
