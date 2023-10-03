@@ -64,6 +64,8 @@ export const ChatBot: React.FC<any> = (props: any) => {
 							inputProps={{
 								'aria-label': 'Chat',
 							}}
+							onChange={(e)=> {
+								setChatBot(e.target.value); }}
 						/>
 						<OKRButton className='submit-btn' text='Submit' handleClick={chatBotResponse}/>
 					</DialogContentText>

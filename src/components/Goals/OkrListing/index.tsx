@@ -114,7 +114,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
 	const [aiObjective, setAiObjective] = useState<any>({});
-	const [chatBot, setChatBot] = useState<any>({});
 
 	const { okrCreationInProgress, okrCreationPopup } = useSelector((state: any) => state.commonReducer);
 
@@ -281,16 +280,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setPrevCycleMsg(true);
 		}
 	}, [currentCycleId, cycleId, props.userSelectedCycle]);
-	const chatBotResponse = async () => {
-		console.log('effdfd');
-		let data = {
-			input: chatBot,
-            client_id: '4DHtfy5kE69gyB3cfMr5Q'
-		};
-		const resp: any = await dispatch(getChatBot(data));
-		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-		}
-	};
+	
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -2341,16 +2331,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				// }}
 				>
 					<Box className='page-subheader-inner'>
-						<input type="text" id="hvhg" onChange={(e)=> {
-							setChatBot(e.target.value);
-						}}></input>
-						<Button
-							disabled={currentUser ? true : false}
-							className='btn-circle-white lockPurple'
-							onClick={() => chatBotResponse()}
-						>
-							<LockIcon />
-						</Button>
+					
 						<Box className='page-subheader-left'>
 							<Box className='page-subheader-title'>
 								<Typography variant='h2'>{t('alignLabel')}</Typography>
