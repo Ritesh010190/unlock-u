@@ -4,8 +4,8 @@
 	z-index: 9999 !important;
 	.MuiPaper-root {
 		max-width: 1260px;
-		width: calc(100vw - 200px);
-		height: calc(100vh - 100px);
+		width: calc(100vw - 150px);
+		height: calc(100vh - 50px);
 		background: url(../../images/chatBot-bg.jpg) 0 0 / cover no-repeat;
 		@include border-radius(8px);
 		.btn-link {
@@ -26,23 +26,41 @@
 		.MuiDialogContent-root {
 			padding: 60px 70px;
 			.chat-bot-modal-content {
-				padding: 20px;
+				@include flex;
+				@include flex-direction(column);
+				@include justify-content(space-between);
+				padding: 20px 10px;
 				border: 1.4px solid rgba($color-white, 0.5);
 				background: rgba($color-avatar-disable, 0.6);
 				backdrop-filter: blur(4px);
 				@include border-radius(6px);
-				.response-loader-box {
+				.chat-bot-response-area {
 					margin-bottom: 15px;
-					@include flex;
-					@include align-items(center);
-					.chat-bot-img {
-						margin-right: 10px;
+					padding: 0 10px;
+					min-height: 320px;
+					max-height: 320px;
+					overflow: auto;
+					@include custom-scrollbar;
+					.welcome-content {
+						height: 200px;
+						@include flex;
+						@include flex-direction(column);
+						@include align-items(center);
+						@include justify-content(center);
+						object {
+							margin-bottom: 20px;
+						}
+						.MuiTypography-h2 {
+							padding-bottom: 5px;
+						}
 					}
 				}
+
 				.asked-query-info {
 					margin-bottom: 15px;
 					@include flex;
 					@include align-items(center);
+					@include justify-content(space-between);
 					.asked-query-content {
 						width: calc(100% - 40px);
 						padding: 10px;
@@ -50,32 +68,54 @@
 						@include border-radius(6px);
 					}
 					.asked-user-avatar {
-						margin-left: 10px;
 					}
 				}
 				.generated-response-box {
 					margin-bottom: 15px;
 					@include flex;
+					@include justify-content(space-between);
+					@include align-items(flex-start);
 					.chat-bot-img {
-						margin-right: 10px;
+						margin-top: 10px;
 					}
 					.generated-response-content {
 						width: calc(100% - 40px);
 						padding: 10px;
-						background: rgba($color-okr-highlighter, 0.5);
+						background: #fbedef;
 						@include border-radius(6px);
 						border: 1.4px solid rgba($color-white, 0.5);
 					}
+					.response-loader-img {
+						width: calc(100% - 40px);
+						object {
+							margin-top: 10px;
+						}
+					}
 				}
 				.chat-bot-query-sec {
+					padding: 0 10px;
 					@include flex;
+					@include justify-content(space-between);
 					.user-chat-field {
 						width: calc(100% - 40px);
 						.MuiInputBase-root {
+							padding: 6px 10px;
 							background: $color-white;
 						}
 					}
 					.submit-btn {
+						width: 32px;
+						height: 32px;
+						@include border-radius(6px);
+						background: $color-primary1;
+						@include box-shadow(5px 8px 24px 0px rgba(6, 100, 177, 0.5));
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-white;
+							}
+						}
 					}
 				}
 			}
@@ -83,8 +123,8 @@
 		.MuiDialogActions-root {
 			padding: 0;
 			position: absolute;
-			right: 20px;
-			top: 20px;
+			right: 15px;
+			top: 15px;
 			button {
 				padding: 0;
 				svg {
