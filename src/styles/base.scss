@@ -1758,17 +1758,30 @@ body {
 	}
 }
 .main-wrapper {
-	.chat-bot-btn {
-		padding: 5px;
-		position: fixed;
+	.chat-bot-btn-box {
 		width: 35px;
 		height: 35px;
+		position: fixed;
 		right: 5px;
 		bottom: 10px;
 		z-index: 9999;
+		.chat-bot-btn-layer {
+			cursor: pointer;
+			position: absolute;
+			width: 35px;
+			height: 35px;
+			@include border-radius(35px);
+			z-index: 1;
+		}
+	}
+	.chat-bot-btn {
+		padding: 5px;
+		width: 35px;
+		height: 35px;
 		border: 1.4px solid $color-white;
 		@include border-radius(35px);
 		background: $color-text-selection;
+
 		.chat-bot-img {
 			cursor: pointer;
 		}
