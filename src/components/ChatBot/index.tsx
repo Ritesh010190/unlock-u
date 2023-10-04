@@ -63,11 +63,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			};
 			const resp: any = await dispatch(getChatBot(data));
 			if (chatDataCopy[chatDataCopy.length - 1]) {
-				let responseText = resp.data.response
+				let responseText = resp.data.response;
 				if (responseText.startsWith('\n')) {
-					responseText = responseText.replace(/\n/, "");
+					responseText = responseText.replace(/\n/, '');
 				}
-				chatDataCopy[chatDataCopy.length - 1].response = responseText.replace(/\n/g, "<br />");
+				chatDataCopy[chatDataCopy.length - 1].response = responseText.replace(/\n/g, '<br />');
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
@@ -86,142 +86,144 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			{tenantData?.isChatBotAllowed && <>
-				{!openChatBot && <Box className='chat-bot-btn-box'>
-					<Tooltip title='Hello, How can I help you?' placement='left' arrow>
-						<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
-					</Tooltip>
-					<OKRButton
-						className='chat-bot-btn'
-						title='Open ChatBot'
-						icon={
-							<AnimatedIcon
-								className='chat-bot-img'
-								width='24'
-								type='image/svg+xml'
-								alt='No user'
-								imagePath={ChatBotIcon}
+			{tenantData?.isChatBotAllowed && (
+				<>
+					{!openChatBot && (
+						<Box className='chat-bot-btn-box'>
+							<Tooltip title='Hello, how can I help you?' placement='left' arrow>
+								<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
+							</Tooltip>
+							<OKRButton
+								className='chat-bot-btn'
+								title='Open ChatBot'
+								icon={
+									<AnimatedIcon
+										className='chat-bot-img'
+										width='24'
+										type='image/svg+xml'
+										alt='No user'
+										imagePath={ChatBotIcon}
+									/>
+								}
 							/>
-						}
-					/>
-				</Box>}
-				<Dialog
-					className='chat-bot-modal'
-					open={openChatBot}
-					onClose={handleCloseChatBot}
-					aria-labelledby='chatbot-dialog'
-					TransitionComponent={Slide}
-					transitionDuration={{ enter: 500, exit: 800 }}
-				// PaperProps={{
-				// 	style: {
-				// 		transform: openChatBot ? 'translateX(0)' : 'translateX(100%)',
-				// 	},
-				// }}
-				>
-					<DialogContent>
-						{/* <OKRButton className='btn-link' text='New Chat' icon={<AddIconBlue />} /> */}
-						<Box className='chat-bot-modal-content'>
-							<Box className='chat-bot-response-area'>
-								{chatData.length === 0 ? (
-									<Box className='welcome-content'>
-										<AnimatedIcon
-											className='chat-bot-img'
-											width='60'
-											type='image/svg+xml'
-											alt='No user'
-											imagePath={ChatBotIcon}
-										/>
-										<Typography variant='h2' component='h2'>
-											{t("Hello, I'm your assistant!")}
-										</Typography>
-										<Typography>
-											{t("Start typing your questions, and I'll find the best-suited response for you.")}
-										</Typography>
-									</Box>
-								) : (
-									chatData.map((chat: any) => {
-										return (
-											<>
-												<Box className='asked-query-info'>
-													<Box className='asked-query-content'>{chat.query}</Box>
-													<Box className='asked-user-avatar'>
-														{userDetails &&
-															(userDetails.imagePath || userDetails.image ? (
-																<Avatar
-																	className='contributor-owner'
-																	key={`user-icon-${userDetails.employeeId}`}
-																	alt={`${userDetails.firstName} ${userDetails.lastName}`}
-																	src={userDetails.imagePath || userDetails.image || ''}
-																/>
-															) : (
-																<Avatar className='contributor-owner' key={`user-icon-${userDetails.employeeId}`}>
-																	{getUserName({
-																		firstName: userDetails.firstName || '',
-																		lastName: userDetails.lastName || '',
-																		fullName: userDetails.fullName || '',
-																	})}
-																</Avatar>
-															))}
-													</Box>
-												</Box>
-												<Box className='generated-response-box'>
-													<AnimatedIcon
-														className='chat-bot-img'
-														width='24'
-														type='image/svg+xml'
-														alt='No user'
-														imagePath={ChatBotIcon}
-													/>
-													{chat.response ? (
-														<Box className='generated-response-content' dangerouslySetInnerHTML={{ __html: chat.response }}></Box>
-													) : loading ? (
-														<Box className='response-loader-img'>
-															<AnimatedIcon
-																className='chat-bot-response-loader'
-																width='50'
-																type='image/svg+xml'
-																alt='Loading Response'
-																imagePath={ChatBotResponseLoader}
-															/>
-														</Box>
-													) : (
-														''
-													)}
-												</Box>
-											</>
-										);
-									})
-								)}
-								<div id="chatbot-scroll"></div>
-							</Box>
-
-							<Box className='chat-bot-query-sec'>
-								<TextField
-									className='user-chat-field'
-									id='user-chat-field'
-									placeholder={t('Tell me what you want?')}
-									value={chatBot}
-									fullWidth
-									inputProps={{
-										'aria-label': 'Chat',
-									}}
-									onChange={(e) => {
-										setChatBot(e.target.value);
-									}}
-									onKeyDown={(e: any) => {
-										if (e.key === 'Enter') {
-											chatBotResponse();
-										}
-									}}
-								/>
-								<OKRButton className='submit-btn' title='Submit' handleClick={chatBotResponse} icon={<SendIcon />} />
-							</Box>
 						</Box>
-					</DialogContent>
-					<DialogActions>
-						<OKRButton handleClick={handleCloseChatBot} title='Close' icon={<CancelIcon />} />
-					</DialogActions>
-				</Dialog> </>}
+					)}
+					<Dialog
+						className='chat-bot-modal'
+						open={openChatBot}
+						onClose={handleCloseChatBot}
+						aria-labelledby='chatbot-dialog'
+						TransitionComponent={Slide}
+						transitionDuration={{ enter: 500, exit: 800 }}
+					>
+						<DialogContent>
+							<Box className='chat-bot-modal-content'>
+								<Box className='chat-bot-response-area'>
+									{chatData.length === 0 ? (
+										<Box className='welcome-content'>
+											<AnimatedIcon
+												className='chat-bot-img'
+												width='60'
+												type='image/svg+xml'
+												alt='No user'
+												imagePath={ChatBotIcon}
+											/>
+											<Typography variant='h2' component='h2'>
+												{t("Hello, I'm your assistant!")}
+											</Typography>
+											<Typography>
+												{t("Start typing your questions, and I'll find the best-suited response for you.")}
+											</Typography>
+										</Box>
+									) : (
+										chatData.map((chat: any) => {
+											return (
+												<>
+													<Box className='asked-query-info'>
+														<Box className='asked-query-content'>{chat.query}</Box>
+														<Box className='asked-user-avatar'>
+															{userDetails &&
+																(userDetails.imagePath || userDetails.image ? (
+																	<Avatar
+																		className='contributor-owner'
+																		key={`user-icon-${userDetails.employeeId}`}
+																		alt={`${userDetails.firstName} ${userDetails.lastName}`}
+																		src={userDetails.imagePath || userDetails.image || ''}
+																	/>
+																) : (
+																	<Avatar className='contributor-owner' key={`user-icon-${userDetails.employeeId}`}>
+																		{getUserName({
+																			firstName: userDetails.firstName || '',
+																			lastName: userDetails.lastName || '',
+																			fullName: userDetails.fullName || '',
+																		})}
+																	</Avatar>
+																))}
+														</Box>
+													</Box>
+													<Box className='generated-response-box'>
+														<AnimatedIcon
+															className='chat-bot-img'
+															width='24'
+															type='image/svg+xml'
+															alt='No user'
+															imagePath={ChatBotIcon}
+														/>
+														{chat.response ? (
+															<Box
+																className='generated-response-content'
+																dangerouslySetInnerHTML={{ __html: chat.response }}
+															></Box>
+														) : loading ? (
+															<Box className='response-loader-img'>
+																<AnimatedIcon
+																	className='chat-bot-response-loader'
+																	width='50'
+																	type='image/svg+xml'
+																	alt='Loading Response'
+																	imagePath={ChatBotResponseLoader}
+																/>
+															</Box>
+														) : (
+															''
+														)}
+													</Box>
+												</>
+											);
+										})
+									)}
+									<div id='chatbot-scroll'></div>
+								</Box>
+
+								<Box className='chat-bot-query-sec'>
+									<TextField
+										className='user-chat-field'
+										id='user-chat-field'
+										placeholder={t('Tell me what you want?')}
+										value={chatBot}
+										fullWidth
+										inputProps={{
+											'aria-label': 'Chat',
+										}}
+										onChange={(e) => {
+											setChatBot(e.target.value);
+										}}
+										onKeyDown={(e: any) => {
+											if (e.key === 'Enter') {
+												chatBotResponse();
+											}
+										}}
+									/>
+									<OKRButton className='submit-btn' title='Submit' handleClick={chatBotResponse} icon={<SendIcon />} />
+								</Box>
+							</Box>
+						</DialogContent>
+						<DialogActions>
+							<OKRButton handleClick={handleCloseChatBot} title='Close' icon={<CancelIcon />} />
+						</DialogActions>
+					</Dialog>{' '}
+				</>
+			)}
 		</>
 	);
 };
