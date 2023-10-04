@@ -31,6 +31,14 @@
 				background: rgba($color-avatar-disable, 0.6);
 				backdrop-filter: blur(4px);
 				@include border-radius(6px);
+				.response-loader-box {
+					margin-bottom: 15px;
+					@include flex;
+					@include align-items(center);
+					.chat-bot-img {
+						margin-right: 10px;
+					}
+				}
 				.asked-query-info {
 					margin-bottom: 15px;
 					@include flex;

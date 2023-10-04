@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AddIconBlue } from '../../config/svg/CommonSvgIcon';
 import ChatBotIcon from '../../images/chatbot_blink.svg';
+import ChatBotResponseLoader from '../../images/chatbot-response-loader.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { CancelIcon } from '../../config/svg/Action';
 import '../../styles/components/_chatBot.scss';
@@ -85,90 +86,127 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				// }}
 			>
 				<DialogContent>
-					<DialogContent>
-						<OKRButton className='btn-link' text='New Chat' icon={<AddIconBlue />} />
-						<Box className='chat-bot-modal-content'>
-							<Box className='asked-query-info'>
-								<Box className='asked-query-content'>
-									Please come up with the example of questions while first interaction with the client before the
-									project start.
-								</Box>
-								<Box className='asked-user-avatar'>
-									<Avatar />
-								</Box>
-							</Box>
-							<Box className='generated-response-box'>
-								<AnimatedIcon
-									className='chat-bot-img'
-									width='24'
-									type='image/svg+xml'
-									alt='No user'
-									imagePath={ChatBotIcon}
-								/>
-								<Box className='generated-response-content'>
-									Certainly! When interacting with a client for the first time before starting a project, it's essential
-									to gather as much information as possible to understand their needs, goals, and expectations. Here are
-									some example questions you can ask:
-								</Box>
-							</Box>
-							<Box className='chat-bot-query-sec'>
-								<TextField
-									className='user-chat-field'
-									id='user-chat-field'
-									placeholder={t('Tell me what you want')}
-									fullWidth
-									inputProps={{
-										'aria-label': 'Chat',
-									}}
-									onChange={(e) => {
-										setChatBot(e.target.value);
-									}}
-									onKeyDown={(e: any) => {
-										if (e.key === 'Enter') {
-											chatBotResponse();
-										}
-									}}
-								/>
-								<OKRButton className='submit-btn' text='Submit' handleClick={chatBotResponse} />
-							</Box>
-						</Box>
-					</DialogContent>
-					<DialogActions>
-						<OKRButton handleClick={handleCloseChatBot} title='Close' icon={<CancelIcon />} />
-					</DialogActions>
-					{chatData.length === 0 ? (
-						<>welcome</>
-					) : (
-						chatData.map((chat: any) => {
-							return (
-								<Box className='chat-box-container'>
-									<Box className='rightAlign'>
-										{chat.query}{' '}
-										{userDetails &&
-											(userDetails.imagePath || userDetails.image ? (
-												<Avatar
-													className='contributor-owner'
-													key={`user-icon-${userDetails.employeeId}`}
-													alt={`${userDetails.firstName} ${userDetails.lastName}`}
-													src={userDetails.imagePath || userDetails.image || ''}
+					{/* <OKRButton className='btn-link' text='New Chat' icon={<AddIconBlue />} /> */}
+					<Box className='chat-bot-modal-content'>
+						{chatData.length === 0 ? (
+							<>Welcome</>
+						) : (
+							chatData.map((chat: any) => {
+								return (
+									<Box>
+										<Box className='asked-query-info'>
+											<Box className='asked-query-content'>{chat.query}</Box>
+											<Box className='asked-user-avatar'>
+												{userDetails &&
+													(userDetails.imagePath || userDetails.image ? (
+														<Avatar
+															className='contributor-owner'
+															key={`user-icon-${userDetails.employeeId}`}
+															alt={`${userDetails.firstName} ${userDetails.lastName}`}
+															src={userDetails.imagePath || userDetails.image || ''}
+														/>
+													) : (
+														<Avatar className='contributor-owner' key={`user-icon-${userDetails.employeeId}`}>
+															{getUserName({
+																firstName: userDetails.firstName || '',
+																lastName: userDetails.lastName || '',
+																fullName: userDetails.fullName || '',
+															})}
+														</Avatar>
+													))}
+											</Box>
+										</Box>
+										{loading ? (
+											<Box className='response-loader-box'>
+												<AnimatedIcon
+													className='chat-bot-img'
+													width='24'
+													type='image/svg+xml'
+													alt='No user'
+													imagePath={ChatBotIcon}
 												/>
-											) : (
-												<Avatar className='contributor-owner' key={`user-icon-${userDetails.employeeId}`}>
-													{getUserName({
-														firstName: userDetails.firstName || '',
-														lastName: userDetails.lastName || '',
-														fullName: userDetails.fullName || '',
-													})}
-												</Avatar>
-											))}
+												<Box className='response-loader-img'>
+													<AnimatedIcon
+														className='chat-bot-response-loader'
+														width='50'
+														type='image/svg+xml'
+														alt='Loading Response'
+														imagePath={ChatBotResponseLoader}
+													/>
+												</Box>
+											</Box>
+										) : (
+											<Box className='generated-response-box'>
+												<AnimatedIcon
+													className='chat-bot-img'
+													width='24'
+													type='image/svg+xml'
+													alt='No user'
+													imagePath={ChatBotIcon}
+												/>
+												{chat.response && <Box className='generated-response-content'>{chat.response}</Box>}
+											</Box>
+										)}
 									</Box>
-									{chat.response && <Box className='leftAlign'>{chat.response}</Box>}
-								</Box>
-							);
-						})
-					)}
-					{loading && '...Loading'}
+								);
+							})
+						)}
+						<Box className='chat-bot-query-sec'>
+							<TextField
+								className='user-chat-field'
+								id='user-chat-field'
+								placeholder={t('Tell me what you want')}
+								fullWidth
+								inputProps={{
+									'aria-label': 'Chat',
+								}}
+								onChange={(e) => {
+									setChatBot(e.target.value);
+								}}
+								onKeyDown={(e: any) => {
+									if (e.key === 'Enter') {
+										chatBotResponse();
+									}
+								}}
+							/>
+							<OKRButton className='submit-btn' text='Submit' handleClick={chatBotResponse} />
+						</Box>
+					</Box>
 				</DialogContent>
+				<DialogActions>
+					<OKRButton handleClick={handleCloseChatBot} title='Close' icon={<CancelIcon />} />
+				</DialogActions>
+				{/* {chatData.length === 0 ? (
+					<>welcome</>
+				) : (
+					chatData.map((chat: any) => {
+						return (
+							<Box className='chat-box-container'>
+								<Box className='rightAlign'>
+									{chat.query}{' '}
+									{userDetails &&
+										(userDetails.imagePath || userDetails.image ? (
+											<Avatar
+												className='contributor-owner'
+												key={`user-icon-${userDetails.employeeId}`}
+												alt={`${userDetails.firstName} ${userDetails.lastName}`}
+												src={userDetails.imagePath || userDetails.image || ''}
+											/>
+										) : (
+											<Avatar className='contributor-owner' key={`user-icon-${userDetails.employeeId}`}>
+												{getUserName({
+													firstName: userDetails.firstName || '',
+													lastName: userDetails.lastName || '',
+													fullName: userDetails.fullName || '',
+												})}
+											</Avatar>
+										))}
+								</Box>
+								{chat.response && <Box className='leftAlign'>{chat.response}</Box>}
+							</Box>
+						);
+					})
+				)} */}
 			</Dialog>
 		</>
 	);
