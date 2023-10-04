@@ -87,48 +87,50 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				<DialogContent>
 					<DialogContent>
 						<OKRButton className='btn-link' text='New Chat' icon={<AddIconBlue />} />
-						<Box className='asked-query-info'>
-							<Box className='asked-query-content'>
-								Please come up with the example of questions while first interaction with the client before the project
-								start.
+						<Box className='chat-bot-modal-content'>
+							<Box className='asked-query-info'>
+								<Box className='asked-query-content'>
+									Please come up with the example of questions while first interaction with the client before the
+									project start.
+								</Box>
+								<Box className='asked-user-avatar'>
+									<Avatar />
+								</Box>
 							</Box>
-							<Box className='asked-user-avatar'>
-								<Avatar />
+							<Box className='generated-response-box'>
+								<AnimatedIcon
+									className='chat-bot-img'
+									width='24'
+									type='image/svg+xml'
+									alt='No user'
+									imagePath={ChatBotIcon}
+								/>
+								<Box className='generated-response-content'>
+									Certainly! When interacting with a client for the first time before starting a project, it's essential
+									to gather as much information as possible to understand their needs, goals, and expectations. Here are
+									some example questions you can ask:
+								</Box>
 							</Box>
-						</Box>
-						<Box className='generated-response-box'>
-							<AnimatedIcon
-								className='chat-bot-img'
-								width='24'
-								type='image/svg+xml'
-								alt='No user'
-								imagePath={ChatBotIcon}
-							/>
-							<Box className='generated-response-content'>
-								Certainly! When interacting with a client for the first time before starting a project, it's essential
-								to gather as much information as possible to understand their needs, goals, and expectations. Here are
-								some example questions you can ask:
+							<Box className='chat-bot-query-sec'>
+								<TextField
+									className='user-chat-field'
+									id='user-chat-field'
+									placeholder={t('Tell me what you want')}
+									fullWidth
+									inputProps={{
+										'aria-label': 'Chat',
+									}}
+									onChange={(e) => {
+										setChatBot(e.target.value);
+									}}
+									onKeyDown={(e: any) => {
+										if (e.key === 'Enter') {
+											chatBotResponse();
+										}
+									}}
+								/>
+								<OKRButton className='submit-btn' text='Submit' handleClick={chatBotResponse} />
 							</Box>
-						</Box>
-						<Box className='chat-bot-query-sec'>
-							<TextField
-								className='user-chat-field'
-								id='user-chat-field'
-								placeholder={t('Tell me what you want')}
-								fullWidth
-								inputProps={{
-									'aria-label': 'Chat',
-								}}
-								onChange={(e) => {
-									setChatBot(e.target.value);
-								}}
-								onKeyDown={(e: any) => {
-									if (e.key === 'Enter') {
-										chatBotResponse();
-									}
-								}}
-							/>
-							<OKRButton className='submit-btn' text='Submit' handleClick={chatBotResponse} />
 						</Box>
 					</DialogContent>
 					<DialogActions>
