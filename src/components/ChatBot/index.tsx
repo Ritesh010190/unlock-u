@@ -86,7 +86,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			{tenantData?.isChatBotAllowed && <>
+			{tenantData?.isChatBotAllowed && !openChatBot && <>
 				<Box className='chat-bot-btn-box'>
 					<Tooltip title='Hello, How can I help you?' placement='left' arrow>
 						<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
@@ -132,10 +132,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 											imagePath={ChatBotIcon}
 										/>
 										<Typography variant='h2' component='h2'>
-											{t('Welcome to our Chatbot!')}
+										{t("Hello, I'm your assistant!")}
 										</Typography>
 										<Typography>
-											{t("Start typing your questions, and I'll find the best-suited response for you")}
+										{t("Start typing your questions, and I'll find the best-suited response for you.")}
 										</Typography>
 									</Box>
 								) : (
