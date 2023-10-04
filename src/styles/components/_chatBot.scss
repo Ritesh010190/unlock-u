@@ -1,0 +1,92 @@
+@import '../sass-utils/variables';
+
+.chat-bot-modal {
+	z-index: 9999 !important;
+	.MuiPaper-root {
+		max-width: 1260px;
+		width: calc(100vw - 200px);
+		height: calc(100vh - 100px);
+		background: url(../../images/chatBot-bg.jpg) 0 0 / cover no-repeat;
+		@include border-radius(8px);
+		.btn-link {
+			margin-bottom: 8px;
+			height: auto;
+			line-height: $line-height5;
+			font-size: $font-size-h6;
+			font-weight: $font-weight-bold;
+			svg {
+				width: 14px;
+				height: auto;
+				margin-right: 3px;
+			}
+			&:hover {
+				text-decoration: none;
+			}
+		}
+		.MuiDialogContent-root {
+			padding: 60px 70px;
+			.chat-bot-modal-content {
+				padding: 20px;
+				border: 1.4px solid rgba($color-white, 0.5);
+				background: rgba($color-avatar-disable, 0.6);
+				backdrop-filter: blur(4px);
+				@include border-radius(6px);
+				.asked-query-info {
+					margin-bottom: 15px;
+					@include flex;
+					@include align-items(center);
+					.asked-query-content {
+						width: calc(100% - 40px);
+						padding: 10px;
+						background: $color-white;
+						@include border-radius(6px);
+					}
+					.asked-user-avatar {
+						margin-left: 10px;
+					}
+				}
+				.generated-response-box {
+					margin-bottom: 15px;
+					@include flex;
+					.chat-bot-img {
+						margin-right: 10px;
+					}
+					.generated-response-content {
+						width: calc(100% - 40px);
+						padding: 10px;
+						background: rgba($color-okr-highlighter, 0.5);
+						@include border-radius(6px);
+						border: 1.4px solid rgba($color-white, 0.5);
+					}
+				}
+				.chat-bot-query-sec {
+					@include flex;
+					.user-chat-field {
+						width: calc(100% - 40px);
+						.MuiInputBase-root {
+							background: $color-white;
+						}
+					}
+					.submit-btn {
+					}
+				}
+			}
+		}
+		.MuiDialogActions-root {
+			padding: 0;
+			position: absolute;
+			right: 20px;
+			top: 20px;
+			button {
+				padding: 0;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+				&:hover {
+					background: transparent;
+				}
+			}
+		}
+	}
+}

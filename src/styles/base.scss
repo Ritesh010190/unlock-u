@@ -1757,14 +1757,24 @@ body {
 		}
 	}
 }
-.chat-bot-modal {
-	.MuiPaper-root {
-		width: calc(100vw - 200px);
-		height: calc(100vh - 200px);
-		max-width: 1260px;
-		background: url(../images/chatBot-bg.jpg) no-repeat;
-		.user-chat-field {
-			background: $color-white;
+.main-wrapper {
+	.chat-bot-btn {
+		padding: 5px;
+		position: fixed;
+		width: 35px;
+		height: 35px;
+		right: 5px;
+		bottom: 10px;
+		z-index: 9999;
+		border: 1.4px solid $color-white;
+		@include border-radius(35px);
+		background: $color-text-selection;
+		.chat-bot-img {
+			cursor: pointer;
+		}
+		img {
+			width: 24px;
+			height: 24px;
 		}
 	}
 }
