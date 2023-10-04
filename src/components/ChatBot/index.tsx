@@ -47,6 +47,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	};
 	const chatBotResponse = async () => {
 		setChatBot('');
+		scrollTo('chatbot-scroll');
 		if (chatBot !== '') {
 			let chatDataCopy = chatData.map((element: any) => element);
 			chatDataCopy.push({
@@ -188,6 +189,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									);
 								})
 							)}
+							<div id="chatbot-scroll"></div>
 						</Box>
 
 						<Box className='chat-bot-query-sec'>
