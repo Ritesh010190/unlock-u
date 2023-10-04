@@ -21,6 +21,7 @@ import {
 	checkInReportAPI,
 	exportMyOkrReportAPI,
 	getTenantDowntimeApi,
+	getChatBotAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -459,3 +460,9 @@ export const showOnCreatePopup = (payload) => ({
 	type: actionTypes.OKR_CREATION_POPUP,
 	payload,
 });
+
+export const getChatBot = (data) => {
+	return () => {
+		return getChatBotAPI(data);
+	};
+};
