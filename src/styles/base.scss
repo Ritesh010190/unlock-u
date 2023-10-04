@@ -1757,3 +1757,38 @@ body {
 		}
 	}
 }
+.main-wrapper {
+	.chat-bot-btn-box {
+		width: 35px;
+		height: 35px;
+		position: fixed;
+		right: 5px;
+		bottom: 20px;
+		z-index: 9999;
+		.chat-bot-btn-layer {
+			cursor: pointer;
+			position: absolute;
+			width: 35px;
+			height: 35px;
+			@include border-radius(35px);
+			z-index: 1;
+		}
+	}
+	.chat-bot-btn {
+		padding: 5px;
+		width: 35px;
+		height: 35px;
+		border: 1.4px solid $color-white;
+		@include border-radius(35px);
+		background: $color-text-selection;
+		@include transition(all ease-in-out 0.25s);
+		@include animation(bounce 2s infinite);
+		.chat-bot-img {
+			cursor: pointer;
+		}
+		img {
+			width: 24px;
+			height: 24px;
+		}
+	}
+}

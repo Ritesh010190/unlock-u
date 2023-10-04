@@ -60,3 +60,5 @@ export const recognitionReportAPI = (data) => downloadXLSFile(`${RECOGNITION_REP
 export const checkInReportAPI = (data) => downloadXLSFile(`${CHECK_IN_REPORT}?${data}`, data);
 export const exportMyOkrReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_OKR_REPORT}?${data}`, data);
 export const getTenantDowntimeApi = (data) => postRequest(`${TENANT_DOWNTIME}`, data);
+
+export const getChatBotAPI = (data) => postRequest(`${"https://aiauthor-api.unlocku.com/chatbot"}`, data);

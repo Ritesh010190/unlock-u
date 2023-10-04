@@ -9,6 +9,7 @@ import Header from '../containers/Header';
 import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import Admin from '../containers/Admin';
+import ChatBot from '../components/ChatBot';
 import {
 	getLocalStorageItem,
 	setLocalStorageItem,
@@ -75,6 +76,8 @@ export default function AppRoutes(props) {
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+
 	// useEffect(() => {
 	// 	process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
@@ -97,7 +100,7 @@ export default function AppRoutes(props) {
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
-			 if (url === REPORTS) {
+			if (url === REPORTS) {
 				isTrialVersion() && GAevent('Reports', 'Clicked Reports Section', 'Reports');
 			}
 			store.dispatch(updateRoute(url));
@@ -449,6 +452,7 @@ export default function AppRoutes(props) {
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
+							
 						</main>
 					</div>
 				) : (
@@ -459,6 +463,7 @@ export default function AppRoutes(props) {
 							className={`page-container ${url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}`}
 						>
 							{props.children}
+							{tenantData?.isChatBotAllowed && <ChatBot />}
 						</main>
 					</div>
 				)}
