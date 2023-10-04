@@ -319,7 +319,7 @@ const Home: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box key={userDetail?.employeeId}>
-			{tenantData?.isChatBotAllowed && <ChatBot />}
+			
 			{downTimeData && (
 				<Box className='dashboard-ticker'>
 					<ReportsTooltipIcon />
