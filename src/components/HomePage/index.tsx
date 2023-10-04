@@ -32,7 +32,7 @@ import {
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
-import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
 import { BadgesSkeleton } from '../Common/BadgesSkeleton';
 import { RewardsIcon } from '../../config/svg/CommonSvg';
@@ -68,6 +68,8 @@ const Home: React.FC<any> = (props: any) => {
 	endDateValue.setMonth(endDateValue.getMonth() + 1);
 	const startDateValue = new Date(endDateValue);
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+
 
 	//Global Task Reducer
 	const { globalDashboardTaskListResponse, globalTaskListStatus } = useSelector(
@@ -318,7 +320,7 @@ const Home: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box key={userDetail?.employeeId}>
-			<ChatBot />
+			{tenantData?.isChatBotAllowed && <ChatBot />}
 			{downTimeData && (
 				<Box className='dashboard-ticker'>
 					<ReportsTooltipIcon />
