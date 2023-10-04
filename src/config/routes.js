@@ -9,7 +9,7 @@ import Header from '../containers/Header';
 import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import Admin from '../containers/Admin';
-import ChatBot from '../components/ChatBot';
+import ChatBot from '../containers/ChatBot';
 import {
 	getLocalStorageItem,
 	setLocalStorageItem,
@@ -76,7 +76,6 @@ export default function AppRoutes(props) {
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
-	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	// useEffect(() => {
 	// 	process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
