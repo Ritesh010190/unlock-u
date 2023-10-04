@@ -41,6 +41,7 @@
 					overflow: auto;
 					@include custom-scrollbar-small-width;
 					.welcome-content {
+						margin-top: 20px !important;
 						height: 160px;
 						@include flex;
 						@include flex-direction(column);
@@ -80,7 +81,7 @@
 					.generated-response-content {
 						width: calc(100% - 40px);
 						padding: 10px;
-						background: #fffbf1;
+						background: rgba(246, 237, 239, 0.6);
 						@include border-radius(6px);
 						border: 1.4px solid rgba($color-white, 0.5);
 					}
