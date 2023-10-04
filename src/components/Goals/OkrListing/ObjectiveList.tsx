@@ -1100,7 +1100,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				<Box
 					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''} ${
 						okr.edit ? 'obj-title-edited' : ''
-					} ${currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''}`}
+					} ${currentUser || props.isTeamView || isPastCycle || okr.isDefaultGoalObjective ? 'non-editable-case' : ''}`}
 					onClick={(e) => expandKeyResult(e, okr, 'expand')}
 				>
 					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''} `}>
@@ -1158,7 +1158,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													id={`obj-name-${okr?.goalObjectiveId}`}
 													className='okr-after-edit'
 													onClick={(e: any) => {
-														if (!currentUser && !props.isPastCycle && !props.isTeamView) {
+														if (!currentUser && !props.isPastCycle && !props.isTeamView && !okr.isDefaultGoalObjective) {
 															handleListAction(e, okr, kr, 1);
 														}
 													}}
@@ -1545,7 +1545,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
 									} ${kr.edit ? 'kr-title-edited' : ''} ${
-										currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''
+										currentUser || props.isTeamView || isPastCycle || okr.isDefaultGoalObjective ? 'non-editable-case' : ''
 									} `}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
@@ -1581,7 +1581,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	id={`kr-name-${kr?.goalKeyId}`}
 																	className='okr-after-edit'
 																	onClick={(e: any) => {
-																		if (!currentUser && !props.isPastCycle && !props.isTeamView) {
+																		if (!currentUser && !props.isPastCycle && !props.isTeamView && !okr.isDefaultGoalObjective) {
 																			handleListAction(e, okr, kr, 2);
 																		}
 																	}}
