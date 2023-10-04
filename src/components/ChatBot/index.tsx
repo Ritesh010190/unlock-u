@@ -64,7 +64,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			const resp: any = await dispatch(getChatBot(data));
 			if (chatDataCopy[chatDataCopy.length - 1]) {
 				let responseText = resp.data.response
-				if(responseText.startsWith('\n')){
+				if (responseText.startsWith('\n')) {
 					responseText = responseText.replace(/\n/, "");
 				}
 				chatDataCopy[chatDataCopy.length - 1].response = responseText.replace(/\n/g, "<br />");
@@ -86,8 +86,8 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			{tenantData?.isChatBotAllowed && !openChatBot && <>
-				<Box className='chat-bot-btn-box'>
+			{tenantData?.isChatBotAllowed && <>
+				{!openChatBot && <Box className='chat-bot-btn-box'>
 					<Tooltip title='Hello, How can I help you?' placement='left' arrow>
 						<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
 					</Tooltip>
@@ -104,7 +104,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 							/>
 						}
 					/>
-				</Box>
+				</Box>}
 				<Dialog
 					className='chat-bot-modal'
 					open={openChatBot}
@@ -132,10 +132,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 											imagePath={ChatBotIcon}
 										/>
 										<Typography variant='h2' component='h2'>
-										{t("Hello, I'm your assistant!")}
+											{t("Hello, I'm your assistant!")}
 										</Typography>
 										<Typography>
-										{t("Start typing your questions, and I'll find the best-suited response for you.")}
+											{t("Start typing your questions, and I'll find the best-suited response for you.")}
 										</Typography>
 									</Box>
 								) : (
