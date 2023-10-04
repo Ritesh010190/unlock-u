@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Dialog, DialogActions, DialogContent, Avatar, Slide, TextField, Typography } from '@material-ui/core';
+import {
+	Box,
+	Dialog,
+	DialogActions,
+	DialogContent,
+	Avatar,
+	Slide,
+	TextField,
+	Typography,
+	Tooltip,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { SendIcon } from '../../config/svg/CommonSvgIcon';
@@ -60,7 +70,9 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='chat-bot-btn-box'>
-				<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
+				<Tooltip title='Hello, How can I help you?' placement='left' arrow>
+					<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
+				</Tooltip>
 				<OKRButton
 					className='chat-bot-btn'
 					title='Open ChatBot'
@@ -93,7 +105,21 @@ export const ChatBot: React.FC<any> = (props: any) => {
 					<Box className='chat-bot-modal-content'>
 						<Box className='chat-bot-response-area'>
 							{chatData.length === 0 ? (
-								<>Welcome</>
+								<Box className='welcome-content'>
+									<AnimatedIcon
+										className='chat-bot-img'
+										width='60'
+										type='image/svg+xml'
+										alt='No user'
+										imagePath={ChatBotIcon}
+									/>
+									<Typography variant='h2' component='h2'>
+										{t('Welcome to our Chatbot!')}
+									</Typography>
+									<Typography>
+										{t("Start typing your questions, and I'll find the best-suited response for you")}
+									</Typography>
+								</Box>
 							) : (
 								chatData.map((chat: any) => {
 									return (

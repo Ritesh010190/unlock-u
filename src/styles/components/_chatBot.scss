@@ -40,7 +40,7 @@
 					min-height: 320px;
 					max-height: 320px;
 					overflow: auto;
-					@include custom-scrollbar;
+					@include custom-scrollbar-small-width;
 					.welcome-content {
 						height: 200px;
 						@include flex;
@@ -96,11 +96,15 @@
 					padding: 0 10px;
 					@include flex;
 					@include justify-content(space-between);
+					@include align-items(center);
 					.user-chat-field {
 						width: calc(100% - 40px);
 						.MuiInputBase-root {
 							padding: 6px 10px;
 							background: $color-white;
+							.MuiInputBase-input {
+								line-height: $line-height3;
+							}
 						}
 					}
 					.submit-btn {
