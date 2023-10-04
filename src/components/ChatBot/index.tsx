@@ -65,7 +65,19 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
+			scrollTo("chatbot-scroll")
 		}
+	};
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 50 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				//window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 300);
 	};
 	return (
 		<>
@@ -94,11 +106,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				aria-labelledby='chatbot-dialog'
 				TransitionComponent={Slide}
 				transitionDuration={{ enter: 500, exit: 800 }}
-				// PaperProps={{
-				// 	style: {
-				// 		transform: openChatBot ? 'translateX(0)' : 'translateX(100%)',
-				// 	},
-				// }}
+			// PaperProps={{
+			// 	style: {
+			// 		transform: openChatBot ? 'translateX(0)' : 'translateX(100%)',
+			// 	},
+			// }}
 			>
 				<DialogContent>
 					{/* <OKRButton className='btn-link' text='New Chat' icon={<AddIconBlue />} /> */}
@@ -153,26 +165,24 @@ export const ChatBot: React.FC<any> = (props: any) => {
 													type='image/svg+xml'
 													alt='No user'
 													imagePath={ChatBotIcon}
-												/>
-												{loading ? (
-													<Box className='response-loader-img'>
-														<AnimatedIcon
-															className='chat-bot-response-loader'
-															width='50'
-															type='image/svg+xml'
-															alt='Loading Response'
-															imagePath={ChatBotResponseLoader}
-														/>
-													</Box>
-												) : (
-													chat.response && <Box className='generated-response-content'>{chat.response}</Box>
-												)}
+												/>{chat.response ? <Box className='generated-response-content'>{chat.response}</Box> : loading ? <Box className='response-loader-img'>
+													<AnimatedIcon
+														className='chat-bot-response-loader'
+														width='50'
+														type='image/svg+xml'
+														alt='Loading Response'
+														imagePath={ChatBotResponseLoader}
+													/>
+												</Box>
+
+													: ''}
 											</Box>
 										</>
 									);
 								})
 							)}
 						</Box>
+						
 						<Box className='chat-bot-query-sec'>
 							<TextField
 								className='user-chat-field'
@@ -199,37 +209,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				<DialogActions>
 					<OKRButton handleClick={handleCloseChatBot} title='Close' icon={<CancelIcon />} />
 				</DialogActions>
-				{/* {chatData.length === 0 ? (
-					<>welcome</>
-				) : (
-					chatData.map((chat: any) => {
-						return (
-							<Box className='chat-box-container'>
-								<Box className='rightAlign'>
-									{chat.query}{' '}
-									{userDetails &&
-										(userDetails.imagePath || userDetails.image ? (
-											<Avatar
-												className='contributor-owner'
-												key={`user-icon-${userDetails.employeeId}`}
-												alt={`${userDetails.firstName} ${userDetails.lastName}`}
-												src={userDetails.imagePath || userDetails.image || ''}
-											/>
-										) : (
-											<Avatar className='contributor-owner' key={`user-icon-${userDetails.employeeId}`}>
-												{getUserName({
-													firstName: userDetails.firstName || '',
-													lastName: userDetails.lastName || '',
-													fullName: userDetails.fullName || '',
-												})}
-											</Avatar>
-										))}
-								</Box>
-								{chat.response && <Box className='leftAlign'>{chat.response}</Box>}
-							</Box>
-						);
-					})
-				)} */}
+				
 			</Dialog>
 		</>
 	);
