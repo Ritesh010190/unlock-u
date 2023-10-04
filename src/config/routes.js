@@ -463,7 +463,7 @@ export default function AppRoutes(props) {
 							className={`page-container ${url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}`}
 						>
 							{props.children}
-							{tenantData?.isChatBotAllowed && <ChatBot />}
+							<ChatBot />
 						</main>
 					</div>
 				)}
