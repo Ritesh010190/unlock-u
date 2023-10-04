@@ -5,7 +5,6 @@
 	.MuiPaper-root {
 		max-width: 1260px;
 		width: calc(100vw - 150px);
-		height: calc(100vh - 50px);
 		background: url(../../images/chatBot-bg.jpg) 0 0 / cover no-repeat;
 		@include border-radius(8px);
 		.btn-link {

@@ -1782,7 +1782,7 @@ body {
 		@include border-radius(35px);
 		background: $color-text-selection;
 		@include transition(all ease-in-out 0.25s);
-		@include animation(bounce 2s infinite);
+		@include animation(bounce 2s 2);
 		.chat-bot-img {
 			cursor: pointer;
 		}
