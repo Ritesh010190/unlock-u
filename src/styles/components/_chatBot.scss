@@ -24,14 +24,14 @@
 			}
 		}
 		.MuiDialogContent-root {
-			padding: 60px 70px;
+			padding: 40px 50px;
 			.chat-bot-modal-content {
 				@include flex;
 				@include flex-direction(column);
 				@include justify-content(space-between);
 				padding: 20px 10px;
 				border: 1.4px solid rgba($color-white, 0.5);
-				background: rgba($color-avatar-disable, 0.6);
+				background: rgba(246, 237, 239, 0.6);
 				backdrop-filter: blur(4px);
 				@include border-radius(6px);
 				.chat-bot-response-area {
@@ -42,7 +42,7 @@
 					overflow: auto;
 					@include custom-scrollbar-small-width;
 					.welcome-content {
-						height: 200px;
+						height: 160px;
 						@include flex;
 						@include flex-direction(column);
 						@include align-items(center);
@@ -81,7 +81,7 @@
 					.generated-response-content {
 						width: calc(100% - 40px);
 						padding: 10px;
-						background: #fbedef;
+						background: #fffbf1;
 						@include border-radius(6px);
 						border: 1.4px solid rgba($color-white, 0.5);
 					}

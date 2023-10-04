@@ -81,24 +81,26 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='chat-bot-btn-box'>
-				<Tooltip title='Hello, How can I help you?' placement='left' arrow>
-					<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
-				</Tooltip>
-				<OKRButton
-					className='chat-bot-btn'
-					title='Open ChatBot'
-					icon={
-						<AnimatedIcon
-							className='chat-bot-img'
-							width='24'
-							type='image/svg+xml'
-							alt='No user'
-							imagePath={ChatBotIcon}
-						/>
-					}
-				/>
-			</Box>
+			{!openChatBot && (
+				<Box className='chat-bot-btn-box'>
+					<Tooltip title='Hello, How can I help you?' placement='left' arrow>
+						<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
+					</Tooltip>
+					<OKRButton
+						className='chat-bot-btn'
+						icon={
+							<AnimatedIcon
+								className='chat-bot-img'
+								width='24'
+								type='image/svg+xml'
+								alt='No user'
+								imagePath={ChatBotIcon}
+							/>
+						}
+					/>
+				</Box>
+			)}
+
 			<Dialog
 				className='chat-bot-modal'
 				open={openChatBot}
@@ -126,10 +128,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 										imagePath={ChatBotIcon}
 									/>
 									<Typography variant='h2' component='h2'>
-										{t('Welcome to our Chatbot!')}
+										{t("Hello, I'm your assistant!")}
 									</Typography>
 									<Typography>
-										{t("Start typing your questions, and I'll find the best-suited response for you")}
+										{t("Start typing your questions, and I'll find the best-suited response for you.")}
 									</Typography>
 								</Box>
 							) : (

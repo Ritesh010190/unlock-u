@@ -1781,7 +1781,8 @@ body {
 		border: 1.4px solid $color-white;
 		@include border-radius(35px);
 		background: $color-text-selection;
-
+		@include transition(all ease-in-out 0.25s);
+		@include animation(bounce 2s infinite);
 		.chat-bot-img {
 			cursor: pointer;
 		}
