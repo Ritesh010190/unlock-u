@@ -65,7 +65,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
-			scrollTo("chatbot-scroll")
+			scrollTo('chatbot-scroll');
 		}
 	};
 	const scrollTo = (elementId: string) => {
@@ -106,11 +106,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				aria-labelledby='chatbot-dialog'
 				TransitionComponent={Slide}
 				transitionDuration={{ enter: 500, exit: 800 }}
-			// PaperProps={{
-			// 	style: {
-			// 		transform: openChatBot ? 'translateX(0)' : 'translateX(100%)',
-			// 	},
-			// }}
+				// PaperProps={{
+				// 	style: {
+				// 		transform: openChatBot ? 'translateX(0)' : 'translateX(100%)',
+				// 	},
+				// }}
 			>
 				<DialogContent>
 					{/* <OKRButton className='btn-link' text='New Chat' icon={<AddIconBlue />} /> */}
@@ -165,29 +165,34 @@ export const ChatBot: React.FC<any> = (props: any) => {
 													type='image/svg+xml'
 													alt='No user'
 													imagePath={ChatBotIcon}
-												/>{chat.response ? <Box className='generated-response-content'>{chat.response}</Box> : loading ? <Box className='response-loader-img'>
-													<AnimatedIcon
-														className='chat-bot-response-loader'
-														width='50'
-														type='image/svg+xml'
-														alt='Loading Response'
-														imagePath={ChatBotResponseLoader}
-													/>
-												</Box>
-
-													: ''}
+												/>
+												{chat.response ? (
+													<Box className='generated-response-content'>{chat.response}</Box>
+												) : loading ? (
+													<Box className='response-loader-img'>
+														<AnimatedIcon
+															className='chat-bot-response-loader'
+															width='50'
+															type='image/svg+xml'
+															alt='Loading Response'
+															imagePath={ChatBotResponseLoader}
+														/>
+													</Box>
+												) : (
+													''
+												)}
 											</Box>
 										</>
 									);
 								})
 							)}
 						</Box>
-						
+
 						<Box className='chat-bot-query-sec'>
 							<TextField
 								className='user-chat-field'
 								id='user-chat-field'
-								placeholder={t('Tell me what you want')}
+								placeholder={t('Tell me what you want?')}
 								value={chatBot}
 								fullWidth
 								inputProps={{
@@ -209,7 +214,6 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				<DialogActions>
 					<OKRButton handleClick={handleCloseChatBot} title='Close' icon={<CancelIcon />} />
 				</DialogActions>
-				
 			</Dialog>
 		</>
 	);

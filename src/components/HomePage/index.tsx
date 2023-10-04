@@ -70,7 +70,6 @@ const Home: React.FC<any> = (props: any) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
-
 	//Global Task Reducer
 	const { globalDashboardTaskListResponse, globalTaskListStatus } = useSelector(
 		(state: any) => state.globalTaskReducer
