@@ -57,7 +57,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 						)
 					)}
 				</List>
-				{showWeekelyTrend && (
+				{/* {showWeekelyTrend && (
 					<OKRButton
 						className='btn-link-type1'
 						id='weekly-trend'
@@ -66,7 +66,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 						handleClick={handleOpenWeeklyTrend}
 						//disabled={props.isPastCycle || props.isFutureCycle}
 					/>
-				)}
+				)} */}
 			</Box>
 		</Box>
 	);

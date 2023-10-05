@@ -26,6 +26,7 @@ import { CreateOKRIcon } from '../../config/svg/MyGoalSvg';
 import clapAnim from '../../images/clapAnim.svg';
 import { AnimatedIcon } from './AnimatedIcon';
 import {
+	confidenceIcon,
 	getCurrencyIcon,
 	getCurrencyName,
 	getFullName,
@@ -399,6 +400,24 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																<Box className='user-info'>
 																	<Box className='user-img'>
 																		<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
+																		<Tooltip
+																			classes={{ popper: 'tooltip-layout3' }}
+																			title={
+																				<>
+																					<Typography>{'Low'}</Typography>
+																					{
+																						<em>
+																							{
+																								'We do not think we will reach our goal, unless we adopt a new strategy.'
+																							}
+																						</em>
+																					}
+																				</>
+																			}
+																			arrow
+																		>
+																			<Box className='confidence-icon'>{confidenceIcon(1)}</Box>
+																		</Tooltip>
 																	</Box>
 																	<Box className='user-info-details'>
 																		<Tooltip title={getFullName(loginUserAvatar)} arrow>
@@ -615,6 +634,24 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						</Tooltip>
 																					)}
 																					<AvatarUser userDetail={item} className='' />
+																					<Tooltip
+																						classes={{ popper: 'tooltip-layout3' }}
+																						title={
+																							<>
+																								<Typography>{'Low'}</Typography>
+																								{
+																									<em>
+																										{
+																											'We do not think we will reach our goal, unless we adopt a new strategy.'
+																										}
+																									</em>
+																								}
+																							</>
+																						}
+																						arrow
+																					>
+																						<Box className='confidence-icon'>{confidenceIcon(1)}</Box>
+																					</Tooltip>
 																				</Box>
 																				<Box className='user-info-details'>
 																					<Tooltip title={getFullName(item)} arrow>
