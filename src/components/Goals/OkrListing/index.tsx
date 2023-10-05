@@ -2230,6 +2230,12 @@ export const OkrListing: React.FC<any> = (props) => {
 						okrConfidence = true;
 					}
 				});
+				item.myGoalsDetails[index].contributors.map((krItem: any, krIndex: number) => {
+					if (krItem.employeeId === userDetail.employeeId) {
+						krItem.confidenceId = value;
+					}
+					return krItem
+				});
 				item.isConfidenceAlert = okrConfidence;
 			}
 			return item;
