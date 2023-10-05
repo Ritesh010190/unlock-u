@@ -72,10 +72,15 @@ export const Dashboard: React.FC<any> = (props) => {
 					<Box className='user-progress-text'>
 						{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
 							<>
-								<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
+								<Typography variant='h2' id={`score-${cardId}`}>
+									{`${cardData[0].score}`}
+									<sup>%</sup>
+								</Typography>
 							</>
 						) : (
-							<Typography variant='h2'>0%</Typography>
+							<Typography variant='h2'>
+								0<sup>%</sup>
+							</Typography>
 						)}
 					</Box>
 					<Box className={`progress-card-name ${cardClassName}`}>
@@ -117,7 +122,8 @@ export const Dashboard: React.FC<any> = (props) => {
 								<Box className='p-card-title-left'>
 									<Typography variant='h6'>{t('myProgressLabel')}</Typography>
 									<Typography variant='h2' id='my-avg-progress'>
-										{avgScore}%
+										{avgScore}
+										<sup>%</sup>
 									</Typography>
 								</Box>
 								{/* <Box className='p-card-title-right'>
