@@ -38,9 +38,10 @@ export const KrConfidence: React.FC<any> = (props) => {
 								<OKRButton
 									className={`${item.confidenceValue === confidenceValue ? 'active ' : ''}`}
 									id={confidenceIconId(item.confidenceValue)}
-									tooltipClassName={`${
-										item.confidenceValue !== 0 && 'tooltip-layout3 ' + confidenceIconId(item.confidenceValue)
-									}`}
+									// tooltipClassName={`${
+									// 	item.confidenceValue !== 0 && 'tooltip-layout3 ' + confidenceIconId(item.confidenceValue)
+									// }`}
+									tooltipClassName={`${item.confidenceId === 3 && 'tooltip-layout4'}`}
 									text={confidenceLabel || showConfidenceLevelLabel ? item.confidenceName : ''}
 									icon={confidenceIcon(item.confidenceValue)}
 									title={
