@@ -899,11 +899,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							)}
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
-									<Box className='okr-nature-type-tag'>
-										<Box id={`kr-nature`} className='kr-nature-type'>
-											{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
-											<Typography>{krNatureData.name}</Typography>
-										</Box>
+									<Box id={`kr-nature`} className='okr-nature-type-tag kr-nature-type'>
+										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
+										<Typography variant='subtitle2'>{krNatureData.name}</Typography>
 									</Box>
 								)}
 							</Box>

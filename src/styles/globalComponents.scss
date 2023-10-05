@@ -601,18 +601,18 @@
 		border-radius: 1em;
 		letter-spacing: 0.1px;
 	}
-	.kr-nature-type {
-		padding: 0 0.375em;
-		margin-bottom: 0.375em;
+	&.kr-nature-type {
+		padding: 0 6px;
+		margin-bottom: 6px;
 		@include flex;
 		@include align-items(center);
-		background-color: $color-hover;
-		@include border-radius(3px);
-
 		svg {
-			width: 12px;
-			height: 12px;
-			margin-right: 5px;
+			width: 10px;
+			height: 10px;
+			margin-right: 3px;
+			path {
+				fill: $color-primary1;
+			}
 		}
 	}
 }
