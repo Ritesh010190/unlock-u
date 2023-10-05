@@ -647,7 +647,12 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					)}
 																					<AvatarUser userDetail={item} className='' />
 																					<Tooltip
-																						classes={{ popper: 'tooltip-layout3' }}
+																						classes={{
+																							popper: `${
+																								props.okrMasterData.confidenceMapping[item.confidenceId].name ===
+																									'Low' && 'tooltip-layout4'
+																							}`,
+																						}}
 																						title={
 																							<>
 																								<Typography>
