@@ -880,7 +880,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}}
 				hideDefaultButton={false}
 				//isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
-				isSaveButtonDisabled={apiCallComplete || keyAttribute.isDefaultGoalKey ? true : false}
+				isSaveButtonDisabled={apiCallComplete}
 				loader={loader}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
@@ -891,7 +891,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{keyAttribute.isDefaultGoalKey && (
 								<>
 									<InformationMessage
-										messageText={t('defaultAttributeText')}
+										messageText={t('defaultKrAttributeText')}
 										icon={true}
 										className={'information-message-user information-message-user-type1'}
 									/>
