@@ -601,18 +601,18 @@
 		border-radius: 1em;
 		letter-spacing: 0.1px;
 	}
-	.kr-nature-type {
-		padding: 0 0.375em;
-		margin-bottom: 0.375em;
+	&.kr-nature-type {
+		padding: 0 6px;
+		margin-bottom: 6px;
 		@include flex;
 		@include align-items(center);
-		background-color: $color-hover;
-		@include border-radius(3px);
-
 		svg {
-			width: 12px;
-			height: 12px;
-			margin-right: 5px;
+			width: 10px;
+			height: 10px;
+			margin-right: 3px;
+			path {
+				fill: $color-primary1;
+			}
 		}
 	}
 }
@@ -831,6 +831,9 @@
 			path {
 				fill: $color-primary1;
 			}
+		}
+		&:hover {
+			text-decoration: none;
 		}
 	}
 	button {
@@ -1889,7 +1892,7 @@ body {
 				&.link-icon-btn {
 					svg {
 						path {
-							stroke: $color-secondary1 !important;
+							//stroke: $color-secondary1 !important;
 						}
 					}
 				}
@@ -2025,7 +2028,7 @@ body {
 			margin-right: 5px;
 			path {
 				fill: $color-secondary1;
-				stroke: $color-secondary1;
+				//stroke: $color-secondary1;
 			}
 		}
 		h6 {
@@ -2043,7 +2046,7 @@ body {
 			svg {
 				path {
 					fill: rgba($color-primary2, 0.5);
-					stroke: rgba($color-primary2, 0.5);
+					//stroke: rgba($color-primary2, 0.5);
 				}
 			}
 		}
@@ -2056,9 +2059,9 @@ body {
 		}
 		.MuiTypography-h6 {
 			color: rgba($color-primary2, 0.5);
-			font-size: $font-size-subtitle2;
-			line-height: $line-height5;
-			font-weight: $font-weight-bold;
+			//font-size: $font-size-subtitle2;
+			//line-height: $line-height5;
+			//font-weight: $font-weight-bold;
 		}
 		&.no-uppercase {
 			.MuiTypography-h6 {
@@ -2135,7 +2138,7 @@ body {
 				svg {
 					path {
 						fill: rgba($color-primary2, 0.5);
-						stroke: rgba($color-primary2, 0.5);
+						//stroke: rgba($color-primary2, 0.5);
 					}
 				}
 			}

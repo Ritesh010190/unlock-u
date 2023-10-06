@@ -1,4 +1,15 @@
-import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip } from '@material-ui/core';
+import {
+	Box,
+	Collapse,
+	Switch,
+	TextField,
+	Typography,
+	Tabs,
+	Tab,
+	Grid,
+	Tooltip,
+	FormControlLabel,
+} from '@material-ui/core';
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
@@ -128,12 +139,8 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							</Box>
 							<Box className='drawer-input-field'>
 								<Box className='role-status-field'>
-									<Grid component='label' container alignItems='center' spacing={1}>
-										<Grid item>
-											<AddStatusIcon />
-											{t('statusLabel')}
-										</Grid>
-										<Grid item>
+									<FormControlLabel
+										control={
 											<Tooltip
 												title={`${
 													roleData.isDefault
@@ -164,8 +171,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 													/>
 												</Box>
 											</Tooltip>
-										</Grid>
-									</Grid>
+										}
+										label={t('statusLabel')}
+										labelPlacement='end'
+										className={`toggle-label ${assignedUser.length > 0 ? 'disableStatus' : ''}`}
+									/>
 								</Box>
 							</Box>
 							<Box className='drawer-input-field drawer-input-blug-bg'>

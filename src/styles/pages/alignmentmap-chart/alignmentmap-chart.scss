@@ -521,8 +521,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 				width: 45px;
 				@include flex;
 				@include justify-content(flex-start);
-				margin: 3px 5px 0px 0;
-				order: 1;
+				margin: 3px 0px 0 10px;
+				order: 2;
 				h5 {
 					color: $color-threshold;
 					font-weight: $font-weight-black;
@@ -696,7 +696,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 					min-width: calc(100% - 60px);
 				}
 				.kr-col2 {
-					display:none;
+					display: none;
 					margin: 0;
 				}
 			}

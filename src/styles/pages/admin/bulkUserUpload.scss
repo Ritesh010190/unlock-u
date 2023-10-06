@@ -124,17 +124,6 @@
 		}
 		&.invite-user-text {
 			.invite-user-action {
-				.MuiFormControlLabel-label {
-					font-weight: $font-weight-bold;
-					font-style: normal;
-				}
-				.MuiFormControlLabel-root {
-					margin-left: 0;
-					margin-bottom: 3px;
-					.MuiSwitch-root {
-						margin-right: 8px;
-					}
-				}
 				.short-des-text {
 					margin-left: 32px;
 				}

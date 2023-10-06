@@ -71,6 +71,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								/>
 							}
 							label={''}
+							className='toggle-label toggle-no-label'
 						/>
 					</Box>
 
@@ -139,6 +140,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							/>
 						}
 						label={''}
+						className='toggle-label toggle-no-label'
 					/>
 				</Box>
 				<Box className='setting-user-action'>
@@ -252,6 +254,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							/>
 						}
 						label={''}
+						className='toggle-label toggle-no-label'
 					/>
 				</Box>
 				<Box className='setting-user-action'>
@@ -366,6 +369,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							/>
 						}
 						label={''}
+						className='toggle-label toggle-no-label'
 					/>
 				</Box>
 				<Box className='setting-user-action'>

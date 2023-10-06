@@ -42,7 +42,7 @@ export const TeamView: React.FC<any> = (props) => {
 			getTeamView();
 			setTeamDetails({
 				backGroundColorCode: currentOrgData.backGroundColorCode,
-				colorCode: currentOrgData.colorCode,
+				colorCode: currentOrgData.colorcode,
 				fullName: currentOrgData.teamName,
 				firstName: currentOrgData.teamName,
 				imagePath: currentOrgData.logoImagePath,

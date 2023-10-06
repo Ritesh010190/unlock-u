@@ -296,10 +296,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					item['invalid']['targetValue'] = t('startTargetSame');
 					isError = true;
 				}
-				if (
-					(isPositiveFlow && start > target) ||
-					(!isPositiveFlow && start < target)
-				) {
+				if ((isPositiveFlow && start > target) || (!isPositiveFlow && start < target)) {
 					item['invalid'] = {};
 					if (isPositiveFlow) {
 						item['invalid']['targetValue'] = t('startValueCannotBeGreater');
@@ -492,6 +489,7 @@ export const ContributorList: React.FC<any> = (props) => {
 													}
 													label={t('groupTargetLabel')}
 													labelPlacement='end'
+													className='toggle-label'
 												/>
 											</Box>
 										) : (

@@ -83,22 +83,7 @@
 				margin-bottom: 0px;
 			}
 		}
-		.MuiFormControlLabel-root {
-			margin: 0px;
-			@include inline-flex;
-			@include align-items(flex-start);
-			.MuiSwitch-root {
-				margin-top: 3px;
-			}
-			.MuiFormControlLabel-label {
-				font-size: $font-size-h5;
-				line-height: $line-height4;
-				margin-left: 9px;
-			}
-			&:last-child {
-				margin-bottom: 0px;
-			}
-		}
+
 		.visibility-settings-blue-box {
 			background: $color-bg-form;
 			padding: 15px;
@@ -201,19 +186,6 @@
 		margin-right: 0px;
 	}
 	.setting-user-action {
-		.MuiFormControlLabel-root {
-			margin: 0px 0 6px;
-			@include flex;
-			@include align-items(flex-start);
-			.MuiFormControlLabel-label {
-				font-size: $font-size-h5;
-				line-height: $line-height4;
-				margin-left: 9px;
-			}
-			.MuiSwitch-root {
-				margin-top: 3px;
-			}
-		}
 		h6 {
 			padding-left: 33px;
 		}

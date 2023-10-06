@@ -59,6 +59,8 @@ export const DefaultObjTab: React.FC<any> = (props) => {
 				<FormControlLabel
 					control={<Switch name='isAllEmployees' checked={allEmployeeChecked} onChange={handleAllEmployeeSelection} />}
 					label={t('assignAllEmployees')}
+					labelPlacement='end'
+					className='toggle-label'
 				/>
 			</Box>
 		</>
