@@ -54,7 +54,10 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-top'>
 					{cardData && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
-							<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}<sup>%</sup>`}</Typography>
+							<Typography variant='h2' id={`score-${cardId}`}>
+								{`${cardData[0].score}`}
+								<sup>%</sup>
+							</Typography>
 							{/* {cardData[0]?.isDeltaVisible &&
 								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started' id={`delta-score-${cardId}`}>
