@@ -396,7 +396,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 													<ListItem className='user-col2'>
 														<Typography variant='body1'>
 															{assignType === Enums.ONE || assignType === Enums.TWO
-																? item?.userCount || ''
+																? item?.userCount || Enums.ZERO
 																: assignType === Enums.THREE
 																? item?.emailId || ''
 																: ''}
