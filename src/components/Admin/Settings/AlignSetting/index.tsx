@@ -237,7 +237,13 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
 			isDefaultOkrFormEdited
 		) {
-			if (openDefaultObjDrawer || openDefaultKrDrawer?.open || weightSelectionOpen) {
+			const calendarBox = document.getElementsByClassName('calender-control-inner');
+			const weightageBox = document.getElementsByClassName('weightage-dropdown');
+			if (
+				openDefaultObjDrawer || openDefaultKrDrawer?.open || weightSelectionOpen || 
+				(calendarBox && calendarBox.length> 0 && calendarBox[0].contains(event.target))|| 
+				(weightageBox && weightageBox.length> 0 && weightageBox[0].contains(event.target))
+			) {
 				//
 			} else {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
@@ -544,7 +550,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					defaultOkrDetailsObj={defaultOkrDetailsObj}
 					setDefaultOkrOpen={setDefaultOkrOpen}
 					setTabSelected={setTabSelected}
-					allCycleDetails={cycleDetailsForDefaultOkr}
+					allCycleDetails={Object.assign({}, {...cycleDetailsForDefaultOkr})}
 					cycleId={cycleId}
 					defaultGoalKeyObject={defaultGoalKeyObject}
 					defaultOkrFormDetails={defaultOkrFormDetails}
@@ -558,7 +564,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					editDetails={editDetails}
 					setEditDetails={setEditDetails}
 					setSelectedCycle={setSelectedCycle}
-					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
+					setSelectedOkrListCycleDetails={() => {}}
 					showApiMsg={showApiMsg}
 					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
 					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}

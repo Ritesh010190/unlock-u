@@ -639,7 +639,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						title={
 																							<>
 																								<Typography>
-																								{props.okrMasterData.confidenceMapping && props.okrMasterData.confidenceMapping[item.confidenceId].name}
+																								{props.okrMasterData.confidenceMapping && props.okrMasterData.confidenceMapping[item.confidenceId]?.name}
 																								</Typography>
 																								{
 																									<em>

@@ -231,7 +231,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				if (createUserPayload.designation !== editUserDetails.designation) {
 					createUserPayload.isDesignationChanged = true;
 				}
-				if (createUserPayload.roleId !== editUserDetails.roleId) {
+				if (createUserPayload.performanceRoleId !== editUserDetails.performanceRoleId) {
 					createUserPayload.isPerformanceRoleChanged = true;
 				}
 			}
