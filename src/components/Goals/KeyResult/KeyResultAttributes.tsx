@@ -880,7 +880,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}}
 				hideDefaultButton={false}
 				//isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
-				isSaveButtonDisabled={apiCallComplete || keyAttribute.isDefaultGoalKey ? true : false}
+				isSaveButtonDisabled={apiCallComplete}
 				loader={loader}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
@@ -891,7 +891,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{keyAttribute.isDefaultGoalKey && (
 								<>
 									<InformationMessage
-										messageText={t('defaultAttributeText')}
+										messageText={t('defaultKrAttributeText')}
 										icon={true}
 										className={'information-message-user information-message-user-type1'}
 									/>
@@ -899,11 +899,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							)}
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
-									<Box className='okr-nature-type-tag'>
-										<Box id={`kr-nature`} className='kr-nature-type'>
-											{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
-											<Typography>{krNatureData.name}</Typography>
-										</Box>
+									<Box id={`kr-nature`} className='okr-nature-type-tag kr-nature-type'>
+										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
+										<Typography variant='subtitle2'>{krNatureData.name}</Typography>
 									</Box>
 								)}
 							</Box>
