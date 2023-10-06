@@ -602,6 +602,8 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																								/>
 																							}
 																							label={t('sameForAllLabel')}
+																							labelPlacement='end'
+																							className='toggle-label'
 																						/>
 																					)}
 																				</Box>
@@ -695,6 +697,8 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																								/>
 																							}
 																							label={t('sameForAllLabel')}
+																							labelPlacement='end'
+																							className='toggle-label'
 																						/>
 																					)}
 																				</Box>

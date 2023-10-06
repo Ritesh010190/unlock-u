@@ -248,12 +248,11 @@
 			display: inline-block;
 			margin-left: 2px;
 			svg {
-				width: 10px;
-				height: 8px;
+				width: 12x;
+				height: 12px;
 				margin: 3px 0 0 0px;
 				path {
 					stroke: $color-primary2;
-					stroke-width: 2px;
 				}
 			}
 		}
@@ -262,7 +261,6 @@
 				svg {
 					path {
 						stroke: $color-primary1;
-						stroke-width: 3px;
 					}
 				}
 			}

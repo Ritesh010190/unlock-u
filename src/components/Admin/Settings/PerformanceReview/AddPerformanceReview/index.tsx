@@ -1071,6 +1071,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 												/>
 											}
 											label={t('isVisibleIfEachCompleted')}
+											className='toggle-label'
 										/>
 									</Box>
 									<Box className='setting-row'>
@@ -1084,6 +1085,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 												/>
 											}
 											label={t('isVisibleIfFinalCompleted')}
+											className='toggle-label'
 										/>
 									</Box>
 									<Box className='setting-row'>
@@ -1097,6 +1099,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 												/>
 											}
 											label={t('isVisibleOnlyFinalIfFinalCompleted')}
+											className='toggle-label'
 										/>
 									</Box>
 								</Box>
@@ -1112,6 +1115,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 												/>
 											}
 											label={t('isVisibleThreeSixtyCompleted')}
+											className='toggle-label'
 										/>
 									</Box>
 								</Box>

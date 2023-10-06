@@ -30,7 +30,7 @@ import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CrossIcon, SettingIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { TeamIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
@@ -745,9 +745,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				<Box className='check-ins-head'>
 					<Box className='check-ins-head-left'>
 						<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-						<Typography variant='h6' className={checkInResult?.isAlert ? 'red' : ''}>
-							{checkInResult.remainingDays}
-						</Typography>
+						<Box className={`check-ins-info ${checkInResult?.isAlert ? 'alert-active' : ''}`}>
+							{checkInResult?.isAlert ? <AlertInfoIcon /> : ''}
+							<Typography variant='h6' className={checkInResult?.isAlert ? 'red' : ''}>
+								{checkInResult.remainingDays}
+							</Typography>
+						</Box>
 					</Box>
 					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility ? (
 						<Box className='check-ins-head-right'>

@@ -14,7 +14,7 @@ import { OKRButton } from './OKRButton';
 import { useTranslation } from 'react-i18next';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import { AlertInfoIcon, CycleIcon } from '../../config/svg/CommonSvg';
-import { RightArrowIcon } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { Enums } from '../../config/enums';
 
 export const CycleDropdownData: React.FC<any> = (props) => {
