@@ -108,6 +108,9 @@ export const TeamView: React.FC<any> = (props) => {
 	useEffect(() => {
 		dispatch(currentDashboardTabForSO(false));
 		props.currentDashboardTab(0);
+		if (!Boolean(props?.okrMasterData)) {
+			props.getOkrMasterData();
+		}
 	}, []);
 
 	useEffect(() => {
@@ -176,7 +179,7 @@ export const TeamView: React.FC<any> = (props) => {
 			{!listLoading && (
 				<Box className={`wrapper-container`} id='wrap-container'>
 					{
-						<Box className='my-goals-area' id='myObjective'>
+						<Box className='my-goals-area' id='myObjective'>{console.log(props.okrMasterData)}
 							<OkrListing
 								{...props}
 								showAddGoal={false}

@@ -1865,8 +1865,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='confidence-btn-wrap'>
-													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) &&
-														!props.isTeamView && (
+													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) && (
 															<KrConfidencePopper
 																kr={kr}
 																okr={okr}
