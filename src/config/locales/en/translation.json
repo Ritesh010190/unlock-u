@@ -1651,6 +1651,7 @@
 	"assignRole":"Assign to designation, job level, or users",
 	"defaultObjective":"Assign Default Objective",
 	"savePublishLater":"Save and Publish Later",
+	"saveRePublishLater":"Save and Republish Later",
 	"JobLevels":"Job Levels",
 	"Designations":"Designations",
 	"mainNoRecord":"Assign this to either a designation, job level, or user",
