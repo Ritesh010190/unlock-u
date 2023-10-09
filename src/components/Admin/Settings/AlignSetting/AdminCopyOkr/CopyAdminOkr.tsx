@@ -189,9 +189,8 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 									setSearchText={setSearchText}
 									placeholderText={t('srcObj')}
 								/>
-
 								<CycleDropdown
-									allCycleDetails={allCycleDetails}
+									allCycleDetails={cycleDetailsForDefaultOkr}
 									currentCycleId={currentCycleId}
 									currentSelectedCycleYear={currentSelectedCycleYear}
 									cycleDuration={cycleDuration}
@@ -201,6 +200,7 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 									isCurrentCycle={isCurrentCycle}
 									isCycleDisable={false}
 									editModee={false}
+									callingFrom={"DefaultOkr"}
 									setEditModee={() => { }}
 									resToUseInCalendar={() => { }}
 								/>
