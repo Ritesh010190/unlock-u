@@ -96,7 +96,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					value={0}
 					{...a11yProps(0)}
 				/>
-				<Tab
+				{parentOrganisation?.defaultOkrTagName && <Tab
 					className='arrow-tab'
 					icon={<CreateOKRIcon />}
 					label={
@@ -115,7 +115,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					onClick={(e) => handleClick(e, 1)}
 					value={1}
 					{...a11yProps(1)}
-				/>
+				/>}
 			</Tabs>
 			{/* <CycleDropdown
 				allCycleDetails={cycleDetailsForDefaultOkr}

@@ -35,14 +35,15 @@ import AlertDialog from '../../../../Common/Dialog';
 export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const {
 		handleCloneOkr,
-		showLoader,
-		setShowLoader,
+		setListLoading,
+		listLoading,
 		handleEditDefaultOkrClick,
 		showApiMsg,
 		selectedCycleDetails,
 		handleClickDefaultOkr,
 		setHighlightDefaultOkr,
 		highlightDefaultOkr,
+		setShowLoader,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -71,9 +72,10 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [refreshDefaultOkr]);
 
-	const defaultOkrAPICall = () => {
+	const defaultOkrAPICall = (showLoading = true) => {
 		if (selectedCycleDetails) {
-			setShowLoader(true);
+			console.log(showLoading)
+			showLoading && setListLoading(true);
 			getPerformanceReviewList({
 				cycleId: selectedCycleDetails?.organisationCycleId,
 				searchText: '',
@@ -149,6 +151,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
 			showApiMsg('error', messages || 'Error occurred while fetching default okr details');
 		}
+		setListLoading(false);
 		setShowLoader(false);
 	};
 	const scrollTo = (elementId: string) => {
@@ -191,12 +194,13 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				const requestParams = `id=${okrDetails?.defaultGoalObjectiveId}&isGoalObjective=${isGoalObjective}`;
 				const response: any = await dispatch(defaultOkrDelete(requestParams));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					defaultOkrAPICall();
+					defaultOkrAPICall(false);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
 					showApiMsg('error', messages || 'Error occurred while fetching default okr details');
+					setShowLoader(false);
 				}
 			}
 		} catch (error) {
@@ -285,7 +289,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					? selectedCycleDetails?.organisationCycleId
 					: 0;
 			if (cycleId && userDetail?.employeeId) {
-				// setShowLoader(true);
+				// setListLoading(true);
 				const isDesignation = false;
 				const isJobLevel = false;
 				const isUser = false;
@@ -305,7 +309,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					link.click();
 					document.body.removeChild(link);
 				}
-				// setShowLoader(false);
+				// setListLoading(false);
 			}
 		} catch (error) {
 			console.error(error);
@@ -314,7 +318,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			{!showLoader && listingData.length > 0 && (
+			{!listLoading && listingData.length > 0 && (
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
 						<Box className='expand-collapse-all'>
@@ -368,7 +372,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 
-			{showLoader ? (
+			{listLoading ? (
 				<Box className='loading-center'>
 					<Typography>{t('loading')}</Typography>
 				</Box>

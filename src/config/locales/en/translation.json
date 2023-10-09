@@ -1691,7 +1691,7 @@
 	"defaultNoRecord": "Objectives and Key Results cannot be added in the past cycle.",
 	"progressMeasurement":"Progress Measurement",
 	"chooseMetricTypeMessage":"Choose a metric type to measure the progress",
-	"resetDefaultOkr":"If the user currently has #Default OKRs# associated with their previous designation/job level, those will be discarded & replaced with the OKRs relevant to the newly assigned designation/job role. Do you want to proceed with the role change?",
+	"resetDefaultOkr":"If the user currently has {{defaultOKRs}} associated with their previous designation/job level, those will be discarded & replaced with the OKRs relevant to the newly assigned designation/job role. Do you want to proceed with the role change?",
 	"addObjTitle":"Add Objective title",
 	"addKrTitle":"Add Key Result title",
 	"metricTypeRequired":"Metric type is required",
