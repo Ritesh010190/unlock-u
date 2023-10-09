@@ -240,9 +240,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			const calendarBox = document.getElementsByClassName('calender-control-inner');
 			const weightageBox = document.getElementsByClassName('weightage-dropdown');
 			if (
-				openDefaultObjDrawer || openDefaultKrDrawer?.open || weightSelectionOpen || 
-				(calendarBox && calendarBox.length> 0 && calendarBox[0].contains(event.target))|| 
-				(weightageBox && weightageBox.length> 0 && weightageBox[0].contains(event.target))
+				openDefaultObjDrawer ||
+				openDefaultKrDrawer?.open ||
+				weightSelectionOpen ||
+				(calendarBox && calendarBox.length > 0 && calendarBox[0].contains(event.target)) ||
+				(weightageBox && weightageBox.length > 0 && weightageBox[0].contains(event.target))
 			) {
 				//
 			} else {
@@ -535,7 +537,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
-
+	// console.log(selectedCycleDetails);
 	return (
 		<>
 			{showLoader && (
@@ -550,7 +552,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					defaultOkrDetailsObj={defaultOkrDetailsObj}
 					setDefaultOkrOpen={setDefaultOkrOpen}
 					setTabSelected={setTabSelected}
-					allCycleDetails={Object.assign({}, {...cycleDetailsForDefaultOkr})}
+					allCycleDetails={cycleDetailsForDefaultOkr}
 					cycleId={cycleId}
 					defaultGoalKeyObject={defaultGoalKeyObject}
 					defaultOkrFormDetails={defaultOkrFormDetails}
@@ -564,7 +566,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					editDetails={editDetails}
 					setEditDetails={setEditDetails}
 					setSelectedCycle={setSelectedCycle}
-					setSelectedOkrListCycleDetails={() => {}}
+					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
 					showApiMsg={showApiMsg}
 					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
 					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
