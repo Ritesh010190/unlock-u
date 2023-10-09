@@ -892,7 +892,9 @@ export const CreateDefaultOkrDetails = (props: any) => {
 					)}
 				</Box>
 				<Box className='create-deafult-okr-actions'>
-					{defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.THREE ? (
+					{defaultOkrFormDetails?.status === Enums.TWO ||
+					defaultOkrFormDetails?.status === Enums.THREE ||
+					defaultOkrFormDetails?.status === Enums.FOUR ? (
 						<></>
 					) : (
 						<OKRButton
@@ -907,7 +909,11 @@ export const CreateDefaultOkrDetails = (props: any) => {
 					<OKRButton
 						className='btn-link'
 						id='save-publish-later'
-						text={t('savePublishLater')}
+						text={
+							defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+								? t('saveRePublishLater')
+								: t('savePublishLater')
+						}
 						disabled={showLoader}
 						handleClick={handleSaveAndPublishLaterDefaultOkrClick}
 					/>
@@ -917,7 +923,11 @@ export const CreateDefaultOkrDetails = (props: any) => {
 					<OKRButton
 						className='btn-primary'
 						id='default-obj-save-btn'
-						text={defaultOkrFormDetails?.status === Enums.TWO ? t('rePublishLabel') : t('publishLabel')}
+						text={
+							defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+								? t('rePublishLabel')
+								: t('publishLabel')
+						}
 						disabled={showLoader}
 						handleClick={handlePublishDefaultOkrClick}
 					/>
