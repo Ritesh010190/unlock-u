@@ -65,12 +65,16 @@ export const AssignChip: React.FC<any> = (props: any) => {
 					<Box className='no-assign-role'>
 						<Box className='chip-placeholder'></Box>
 						<Box className='helperText-bottom'>
-							<OKRButton
-								id='add-member'
-								className={`add-btn2 ${okrRoleError?.error ? 'error-btn' : ''}`}
-								icon={<AddIconSvg />}
-								handleClick={handleDrawerOpen}
-							/>
+							{!hideLabelButton ? (
+								<OKRButton
+									id='add-member'
+									className={`add-btn2 ${okrRoleError?.error ? 'error-btn' : ''}`}
+									icon={<AddIconSvg />}
+									handleClick={handleDrawerOpen}
+								/>
+							) : (
+								<></>
+							)}
 							{okrRoleError?.error ? (
 								<Typography className='error-field'>
 									<ErrorIcon /> {okrRoleError?.errorText || ''}
@@ -85,7 +89,11 @@ export const AssignChip: React.FC<any> = (props: any) => {
 						<Box className='list-item'>
 							<Chip label={<span>{'All Employee'}</span>} className={`default-chip-avatar default-chip`} />
 						</Box>
-						<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
+						{!hideLabelButton ? (
+							<OKRButton id='add-member' className='add-btn2' icon={<AddIconSvg />} handleClick={handleDrawerOpen} />
+						) : (
+							<></>
+						)}
 					</Box>
 				) : (
 					<Box className='list-assign-role'>
