@@ -1262,12 +1262,13 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
 					status: Enums.ONE,
+					isUpdatedNotPublished: false,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
 									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
 									.map((rec: any) => {
-										return { ...rec, status: Enums.ONE };
+										return { ...rec, status: Enums.ONE, isUpdatedNotPublished: false };
 									})
 							: [],
 				};
@@ -1317,13 +1318,18 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status: Enums.THREE,
+					status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.THREE,
+					isUpdatedNotPublished: defaultOkrFormDetails?.status === Enums.TWO ? true : false,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
 									?.filter((rec: any) => rec?.name || rec?.name?.trim() !== '')
 									.map((rec: any) => {
-										return { ...rec, status: Enums.THREE };
+										return {
+											...rec,
+											status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.THREE,
+											isUpdatedNotPublished: defaultOkrFormDetails?.status === Enums.TWO ? true : false,
+										};
 									})
 							: [],
 				};
@@ -1381,6 +1387,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							: defaultOkrFormDetails?.status === Enums.FOUR
 							? Enums.FOUR
 							: Enums.TWO,
+					isUpdatedNotPublished: false,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
@@ -1394,6 +1401,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 													: defaultOkrFormDetails?.status === Enums.FOUR
 													? Enums.FOUR
 													: Enums.TWO,
+											isUpdatedNotPublished: false,
 										};
 									})
 							: [],

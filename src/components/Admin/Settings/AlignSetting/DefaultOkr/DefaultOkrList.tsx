@@ -140,6 +140,9 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			setTimeout(() => {
 				setHighlightDefaultOkr(0);
 			}, 5000);
+			if (highlightDefaultOkr) {
+				scrollTo(`default_okr_list_item_index_${highlightDefaultOkr}`);
+			}
 		} else {
 			const { messageList } = response?.data || {};
 			const keys = messageList ? Object.keys(messageList) : null;
@@ -147,6 +150,17 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			showApiMsg('error', messages || 'Error occurred while fetching default okr details');
 		}
 		setShowLoader(false);
+	};
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 100 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 800);
 	};
 
 	const handleExpandKeyResult = (e: any, okr: any) => {
@@ -413,6 +427,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 						className={`default-okr-listing ${
 							highlightDefaultOkr === objData?.defaultGoalObjectiveId ? 'highlight-default-row' : ''
 						}`}
+						id={`default_okr_list_item_index_${objData?.defaultGoalObjectiveId}`}
 					>
 						<Box className='default-okr-list-panel'>
 							<Box className='default-okr-list-panel-inner'>
