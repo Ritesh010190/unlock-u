@@ -1188,6 +1188,7 @@
 	"allEmployees": "All Employees",
 	"allEmployeesDes": "All Employees included in performance cycle",
 	"publishLabel": "Publish",
+	"rePublishLabel": "Republish",
 	"requestDes": "Users will be able to schedule 1-on-1 meeting during performance cycle",
 	"totalPerformance": "The weightage of all parameters should sum to 100 %.",
 	"noExcludeMainHead": "You can include multiple members to this list",
