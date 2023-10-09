@@ -35,8 +35,8 @@ import AlertDialog from '../../../../Common/Dialog';
 export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const {
 		handleCloneOkr,
-		showLoader,
-		setShowLoader,
+		setListLoading,
+		listLoading,
 		handleEditDefaultOkrClick,
 		showApiMsg,
 		selectedCycleDetails,
@@ -73,7 +73,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 
 	const defaultOkrAPICall = () => {
 		if (selectedCycleDetails) {
-			setShowLoader(true);
+			setListLoading(true);
 			getPerformanceReviewList({
 				cycleId: selectedCycleDetails?.organisationCycleId,
 				searchText: '',
@@ -146,7 +146,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
 			showApiMsg('error', messages || 'Error occurred while fetching default okr details');
 		}
-		setShowLoader(false);
+		setListLoading(false);
 	};
 
 	const handleExpandKeyResult = (e: any, okr: any) => {
@@ -172,7 +172,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const deleteDefaultOkr = async (okrDetails: any) => {
 		try {
 			if (okrDetails?.defaultGoalObjectiveId) {
-				setShowLoader(true);
+				setListLoading(true);
 				const isGoalObjective = true;
 				const requestParams = `id=${okrDetails?.defaultGoalObjectiveId}&isGoalObjective=${isGoalObjective}`;
 				const response: any = await dispatch(defaultOkrDelete(requestParams));
@@ -271,7 +271,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					? selectedCycleDetails?.organisationCycleId
 					: 0;
 			if (cycleId && userDetail?.employeeId) {
-				// setShowLoader(true);
+				// setListLoading(true);
 				const isDesignation = false;
 				const isJobLevel = false;
 				const isUser = false;
@@ -291,7 +291,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					link.click();
 					document.body.removeChild(link);
 				}
-				// setShowLoader(false);
+				// setListLoading(false);
 			}
 		} catch (error) {
 			console.error(error);
@@ -300,7 +300,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			{!showLoader && listingData.length > 0 && (
+			{!listLoading && listingData.length > 0 && (
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
 						<Box className='expand-collapse-all'>
@@ -354,7 +354,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 
-			{showLoader ? (
+			{listLoading ? (
 				<Box className='loading-center'>
 					<Typography>{t('loading')}</Typography>
 				</Box>

@@ -19,7 +19,7 @@ import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { getUserDetails, GAevent, isTrialVersion } from '../../../../config/utils';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { isNewPerformanceRole, performanceCycleActiveCycle } from '../../../../action/adminSettings';
 import AlertDialog from '../../../Common/Dialog';
 import { userResetDefaultOkr } from '../../../../action/users';
@@ -28,6 +28,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
 		props;
 	const { t } = useTranslation();
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
@@ -79,7 +80,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const handleRoleChangeCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			createUser(roleChangeModalProps?.event || e);
+			createUser(roleChangeModalProps?.event || e, userFormData);
 			setRoleChangeModalProps({ open: false, type: '', message: '' });
 		} else {
 			setRoleChangeModalProps({ open: false, type: '', message: '' });
@@ -92,12 +93,11 @@ export const CreateUser: React.FC<any> = (props) => {
 			let designationName: any = resetModal.data.payload.designation;
 			const resp: any = await dispatch(userResetDefaultOkr(`designationName=${designationName}&roleId=${editUserDetailsDataRoleId}`));
 			if (resp && resp?.data && resp?.data?.status === 200) {
-				createUser(resetModal.event);
+				createUser(resetModal.event, userFormData);
 			}
 			setResetModal({ open: false, type: '', message: '', event: {} });
 		} else {
-			setUserFormData({ ...userFormData, designation: editUserDetails.designation })
-			createUser(resetModal.event);
+			createUser(resetModal.event, { ...userFormData, designation: editUserDetails.designation, performanceRoleName: editUserDetails.performanceRoleName });
 			setResetModal({ open: false, type: '', message: '', event: {} });
 		}
 	};
@@ -126,7 +126,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				setResetModal({
 					open: true,
 					type: 'resetDefault',
-					message: t('resetDefaultOkr'),
+					message: t('resetDefaultOkr', { defaultOKRs: okrMasterData.defaultOkrTagName }),
 					data: {
 						payload: createUserPayload,
 						editUserDetailsData: editUserDetails
@@ -153,7 +153,7 @@ export const CreateUser: React.FC<any> = (props) => {
 						message: t('editUserPMSRoleChangeConfirmation'),
 					});
 				} else {
-					createUser(event);
+					createUser(event, userFormData);
 				}
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
@@ -217,9 +217,9 @@ export const CreateUser: React.FC<any> = (props) => {
 	 * perform create user api call and show message on error / success
 	 * @param event
 	 */
-	const createUser = async (event: any) => {
+	const createUser = async (event: any, userData: any) => {
 		if (validateUserForm() === true) {
-			let createUserPayload: any = prepareApiPayload(userFormData);
+			let createUserPayload: any = prepareApiPayload(userData);
 			if (isTrialVersion() && isEditForm !== true) {
 				createUserPayload.roleId = USER_ROLE_ID;
 				createUserPayload.reportingTo = loggedInUserDetail.employeeId;

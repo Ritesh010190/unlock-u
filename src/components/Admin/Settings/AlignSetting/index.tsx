@@ -106,6 +106,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const refObject = useRef<any>(null);
 
 	const [showLoader, setShowLoader] = useState(false);
+	const [listLoading, setListLoading] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [cycleList, setCycleList] = useState([]);
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
@@ -630,6 +631,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 								<DefaultOkr
 									showLoader={showLoader}
 									setShowLoader={setShowLoader}
+									setListLoading={setListLoading}
+									listLoading={listLoading}
 									selectedCycleDetails={selectedCycleDetails}
 									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
 									showApiMsg={showApiMsg}
