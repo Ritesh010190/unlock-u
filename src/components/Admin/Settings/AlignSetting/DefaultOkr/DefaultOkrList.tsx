@@ -43,6 +43,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		handleClickDefaultOkr,
 		setHighlightDefaultOkr,
 		highlightDefaultOkr,
+		setShowLoader,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -71,9 +72,10 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [refreshDefaultOkr]);
 
-	const defaultOkrAPICall = () => {
+	const defaultOkrAPICall = (showLoading = true) => {
 		if (selectedCycleDetails) {
-			setListLoading(true);
+			console.log(showLoading)
+			showLoading && setListLoading(true);
 			getPerformanceReviewList({
 				cycleId: selectedCycleDetails?.organisationCycleId,
 				searchText: '',
@@ -147,6 +149,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 			showApiMsg('error', messages || 'Error occurred while fetching default okr details');
 		}
 		setListLoading(false);
+		setShowLoader(false);
 	};
 
 	const handleExpandKeyResult = (e: any, okr: any) => {
@@ -172,17 +175,18 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 	const deleteDefaultOkr = async (okrDetails: any) => {
 		try {
 			if (okrDetails?.defaultGoalObjectiveId) {
-				setListLoading(true);
+				setShowLoader(true);
 				const isGoalObjective = true;
 				const requestParams = `id=${okrDetails?.defaultGoalObjectiveId}&isGoalObjective=${isGoalObjective}`;
 				const response: any = await dispatch(defaultOkrDelete(requestParams));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-					defaultOkrAPICall();
+					defaultOkrAPICall(false);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
 					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
 					showApiMsg('error', messages || 'Error occurred while fetching default okr details');
+					setShowLoader(false);
 				}
 			}
 		} catch (error) {
