@@ -74,7 +74,6 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 
 	const defaultOkrAPICall = (showLoading = true) => {
 		if (selectedCycleDetails) {
-			console.log(showLoading)
 			showLoading && setListLoading(true);
 			getPerformanceReviewList({
 				cycleId: selectedCycleDetails?.organisationCycleId,
