@@ -32,6 +32,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		resToUseInCalendar,
 		editModee,
 		isSoObj,
+		callingFrom = ''
 	} = props;
 	const { t } = useTranslation();
 
@@ -132,6 +133,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 							handleChange={handleChange}
 							redirectTo={redirectTo}
 							selectedCycle={selectedCycle}
+							callingFrom={callingFrom}
 						/>
 					</Box>
 				</ClickAwayListener>
