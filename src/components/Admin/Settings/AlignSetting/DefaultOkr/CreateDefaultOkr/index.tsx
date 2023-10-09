@@ -150,7 +150,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 
 	const getCycleDetailsForCreateEditOkr = () => {
 		const { status, teamCycleDetailId } = defaultOkrFormDetails || {};
-		let updatedAllCycleDetails = allCycleDetails || {};
+		let updatedAllCycleDetails = { ...allCycleDetails } || {};
 		if (status === Enums.TWO) {
 			let currentQuarterDetails: any = getCycleDefaultSelection(updatedAllCycleDetails.cycleDetails, teamCycleDetailId);
 			if (currentQuarterDetails?.year) {
@@ -162,11 +162,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					(cycleRec: any) => cycleRec.year === currentQuarterDetails?.year
 				);
 				let remainingCycles = cycleDetails.filter((rec: any, index: number) => index >= selectedCycleIndex);
-				remainingCycles = remainingCycles?.map((rec) => {
+				remainingCycles = remainingCycles?.map((data: any) => {
+					const rec = { ...data };
 					rec.quarterDetails = rec?.quarterDetails.filter((q: any) => q?.organisationCycleId >= teamCycleDetailId);
 					return rec;
 				});
-				updatedAllCycleDetails.cycleDetails = remainingCycles;
+				updatedAllCycleDetails.cycleDetails = [...remainingCycles];
 			}
 		}
 
@@ -367,6 +368,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					setOpenDefaultObjDrawer(false);
 					setIsDefaultOkrFormEdited(true);
 					setDefaultOkrFormEdited(false);
+					setSelectedRoleTab(0);
 				}
 			}
 		} catch (error) {
@@ -388,6 +390,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				setSelectedUsersOptions([]);
 				setAllEmployeeChecked(false);
 				setDefaultOkrFormEdited(false);
+				setSelectedRoleTab(0);
 			} else if (modalPerformanceProps?.type === 'KrWeightToggleChange') {
 				const { checked, krItem, krIndex } = modalPerformanceProps?.details || {};
 				if (krItem) {
@@ -418,7 +421,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				handleBackButtonOnClick();
 			} else if (modalPerformanceProps?.type === 'KRDelete') {
 				const { item, indexValue } = modalPerformanceProps?.details;
-				// remove locally
+
+				if (mode === 'Add' || !item?.defaultGoalKeyId) {
+					// remove locally
+				} else {
+					deleteDefaultOkr(item?.defaultGoalKeyId, 'KR');
+				}
 				const { defaultGoalKeys } = defaultOkrFormDetails;
 				if (defaultGoalKeys && defaultGoalKeys?.length) {
 					const updatedDefaultGoalKeys = defaultGoalKeys.filter(
@@ -428,7 +436,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					setIsDefaultOkrFormEdited(true);
 				}
 			} else if (modalPerformanceProps?.type === 'DefaultOKR') {
-				deleteDefaultOkr(modalPerformanceProps?.details?.okrDetails);
+				deleteDefaultOkr(modalPerformanceProps?.details?.okrDetails?.defaultGoalObjectiveId, 'OKR');
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
@@ -897,13 +905,13 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleAllEmployeeSelection = (event: any) => {
+	const handleAllEmployeeSelection = (allEmpChecked: boolean) => {
 		try {
-			const { checked } = event?.target || {};
-			setAllEmployeeChecked(checked);
+			setAllEmployeeChecked(allEmpChecked || false);
 			setSelectedDesignationOptions([]);
 			setSelectedPerformanceRoleOptions([]);
 			setSelectedUsersOptions([]);
+			setDefaultOkrFormEdited(true);
 		} catch (error) {}
 	};
 	const handleSelectedRoleDeletion = (
@@ -945,16 +953,20 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			});
 		}
 	};
-	const deleteDefaultOkr = async (okrDetails: any) => {
+	const deleteDefaultOkr = async (deletionId: any, deleteType: string) => {
 		try {
-			if (okrDetails?.defaultGoalObjectiveId) {
+			if (deletionId) {
 				setShowLoader(true);
-				const isGoalObjective = true;
-				const requestParams = `id=${okrDetails?.defaultGoalObjectiveId}&isGoalObjective=${isGoalObjective}`;
+				const isGoalObjective = deleteType === 'OKR' ? true : false;
+				const requestParams = `id=${deletionId}&isGoalObjective=${isGoalObjective}`;
 				const response: any = await dispatch(defaultOkrDelete(requestParams));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// defaultOkrAPICall();
-					handleBackButtonOnClick();
+					if (deleteType === 'OKR') {
+						handleBackButtonOnClick();
+					} else {
+						setShowLoader(true);
+					}
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
@@ -975,13 +987,16 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					if (mode === 'Add') {
 						handleBackButtonOnClick();
 					} else {
-						deleteDefaultOkr(details?.okrDetails);
+						deleteDefaultOkr(details?.okrDetails?.defaultGoalObjectiveId, details?.deleteType);
 					}
 				} else if (details && details?.deleteType === 'KR') {
 					const { item, indexValue } = details;
-					// if (mode === 'Add') {
-					// console.log(item, indexValue);
-					// remove locally
+					if (mode === 'Add' || !item?.defaultGoalKeyId) {
+						// console.log(item, indexValue);
+						// remove locally
+					} else {
+						deleteDefaultOkr(item?.defaultGoalKeyId, details?.deleteType);
+					}
 					const { defaultGoalKeys } = defaultOkrFormDetails;
 					if (defaultGoalKeys && defaultGoalKeys?.length) {
 						const updatedDefaultGoalKeys = defaultGoalKeys.filter(
@@ -990,7 +1005,6 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 						setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
 						setIsDefaultOkrFormEdited(true);
 					}
-					// }
 				} else if (details && details?.deleteType === 'OKRCycleChange') {
 					const { range, start, end, selCycleData } = details;
 					if (range) {

@@ -134,8 +134,12 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 			if (type === 1) {
 				const { details } = modalProps || {};
 				if (details && details?.deleteType === 'OkrRoleTabChange') {
-					const { newValue } = details || {};
-					setTabValue(newValue);
+					const { newValue, callType } = details || {};
+					if (callType) {
+						handleAllEmployeeSelection(newValue); // newValue is event for this
+					} else {
+						setTabValue(newValue);
+					}
 				}
 				setModalProps({ open: false, message: '', details: '' });
 			} else {
@@ -149,8 +153,12 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalPerformanceProps?.type === 'OkrRoleTabChange') {
-				const { newValue } = modalPerformanceProps?.details || {};
-				setTabValue(newValue);
+				const { newValue, callType } = modalPerformanceProps?.details || {};
+				if (callType) {
+					handleAllEmployeeSelection(newValue); // newValue is event for this
+				} else {
+					setTabValue(newValue);
+				}
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
@@ -158,27 +166,52 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
 		}
 	};
-	const showConfirmationAlert = (newValue: Number) => {
-		if (defaultOkrFormDetails?.status === Enums.TWO) {
-			setModalProps({
-				open: true,
-				message: '',
-				details: {
-					deleteType: 'OkrRoleTabChange',
-					headingText: t('changingTabOnRoleDrawerEdit'),
-					subHeading: t('Do you still want to change it?'),
-					confirmMsg: 'To confirm, please enter ',
-					matchString: Enums.CHANGE_TEXT,
-					newValue,
-				},
-			});
+	const showConfirmationAlert = (newValue: Number, callType: boolean) => {
+		if (callType) {
+			if (defaultOkrFormDetails?.status === Enums.TWO) {
+				setModalProps({
+					open: true,
+					message: '',
+					details: {
+						deleteType: 'OkrRoleTabChange',
+						headingText: t('changingTabOnRoleDrawerEdit'),
+						subHeading: t('Do you still want to change it?'),
+						confirmMsg: 'To confirm, please enter ',
+						matchString: Enums.CHANGE_TEXT,
+						newValue,
+						callType,
+					},
+				});
+			} else {
+				setModalPerformanceProps({
+					open: true,
+					message: t('changingTabOnRoleDrawer'),
+					details: { newValue, callType },
+					type: 'OkrRoleTabChange',
+				});
+			}
 		} else {
-			setModalPerformanceProps({
-				open: true,
-				message: t('changingTabOnRoleDrawer'),
-				details: { newValue },
-				type: 'OkrRoleTabChange',
-			});
+			if (defaultOkrFormDetails?.status === Enums.TWO) {
+				setModalProps({
+					open: true,
+					message: '',
+					details: {
+						deleteType: 'OkrRoleTabChange',
+						headingText: t('changingTabOnRoleDrawerEdit'),
+						subHeading: t('Do you still want to change it?'),
+						confirmMsg: 'To confirm, please enter ',
+						matchString: Enums.CHANGE_TEXT,
+						newValue,
+					},
+				});
+			} else {
+				setModalPerformanceProps({
+					open: true,
+					message: t('changingTabOnRoleDrawer'),
+					details: { newValue },
+					type: 'OkrRoleTabChange',
+				});
+			}
 		}
 	};
 	const setTabValue = (newValue: Number) => {
@@ -188,6 +221,22 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		setSelectedPerformanceRoleOptions([]);
 		setSelectedUsersOptions([]);
 	};
+	const handleAllEmployeeSelectionDetails = (e: any) => {
+		try {
+			const { checked } = e?.target || {};
+			if (
+				(selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) ||
+				(selectedDesignationOptions && selectedDesignationOptions?.length) ||
+				(selectedUsersOptions && selectedUsersOptions?.length)
+			) {
+				showConfirmationAlert(checked, true);
+			} else {
+				handleAllEmployeeSelection(checked);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handleRoleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		if (newValue === Enums.ZERO) {
@@ -196,7 +245,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 				(selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) ||
 				(selectedUsersOptions && selectedUsersOptions?.length)
 			) {
-				showConfirmationAlert(newValue);
+				showConfirmationAlert(newValue, false);
 			} else {
 				setTabValue(newValue);
 			}
@@ -206,7 +255,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 				(selectedDesignationOptions && selectedDesignationOptions?.length) ||
 				(selectedUsersOptions && selectedUsersOptions?.length)
 			) {
-				showConfirmationAlert(newValue);
+				showConfirmationAlert(newValue, false);
 			} else {
 				setTabValue(newValue);
 			}
@@ -216,7 +265,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 				(selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) ||
 				(selectedDesignationOptions && selectedDesignationOptions?.length)
 			) {
-				showConfirmationAlert(newValue);
+				showConfirmationAlert(newValue, false);
 			} else {
 				setTabValue(newValue);
 			}
@@ -256,7 +305,7 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 							selectedRoleTab={selectedRoleTab}
 							handleRoleTabChange={handleRoleTabChange}
 							allEmployeeChecked={allEmployeeChecked}
-							handleAllEmployeeSelection={handleAllEmployeeSelection}
+							handleAllEmployeeSelection={handleAllEmployeeSelectionDetails}
 						/>
 					</Box>
 					<Box className=''>

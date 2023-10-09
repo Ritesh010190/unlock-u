@@ -786,7 +786,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																									// id='current-value'
 																									placeholder={'0'}
 																									fullWidth
-																									value={`${role?.startValue || ''}`}
+																									value={role?.startValue}
 																									disabled={krItem?.isTargetSame}
 																									onChange={(e: any) =>
 																										handleKrRoleStartTargetValueChange(
@@ -824,7 +824,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 																									// id='target-value'
 																									placeholder={'100'}
 																									fullWidth
-																									value={`${role?.targetValue || ''}`}
+																									value={role?.targetValue}
 																									disabled={krItem?.isTargetSame}
 																									onChange={(e: any) =>
 																										handleKrRoleStartTargetValueChange(
