@@ -464,3 +464,12 @@ export const setDefaultOkrName = (payload) => ({
 	type: actionTypes.SET_DEFAULT_OKR_NAME,
 	payload,
 });
+
+
+/**current dashboard tab  */
+export const notificationOkrCycle = (cycleId) => {
+	return {
+		type: actionTypes.NOTIFICATION_OKR_CYCLE,
+		cycleId,
+	};
+};

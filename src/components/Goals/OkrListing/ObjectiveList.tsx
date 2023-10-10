@@ -1874,7 +1874,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																canUpdateConfidence={
 																	!currentUser &&
 																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
-																	!listOkrResult.isScoreLocked
+																	!listOkrResult.isScoreLocked && !isPastCycle && !props.isTeamView
 																}
 																currentUser={currentUser}
 																handleOpenWeeklyTrend={(event: any) =>
@@ -1884,7 +1884,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																isTeamView={props.isTeamView}
 																hidePopover={
 																	(currentUser && props.isFutureCycle) ||
-																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE || (isPastCycle && props.isTeamView)
 																}
 																//showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
 																updateConfidence={updateConfidence}
