@@ -29,8 +29,6 @@ export const CycleDropdownData: React.FC<any> = (props) => {
 		setPastCycles(!pastCycles);
 	};
 
-	console.log('CycleDropdownData ===> ', pastCycles, callingFrom, allCycleDetails.cycleDetails);
-
 	return (
 		<>
 			{pastCycles ? (
