@@ -437,6 +437,15 @@
 			@include border-radius(9px);
 		}
 	}
+	.user-no-record {
+		padding: 19px 0;
+		.MuiTypography-h4 {
+			margin-bottom: 5px;
+		}
+		object {
+			margin-top: 15px;
+		}
+	}
 }
 .recommended-courses {
 	margin-right: 10px;
@@ -618,6 +627,15 @@
 			}
 		}
 	}
+	.user-no-record {
+		padding: 19px 0;
+		.MuiTypography-h4 {
+			margin-bottom: 5px;
+		}
+		object {
+			margin-top: 15px;
+		}
+	}
 }
 .not-started-text {
 	color: $color-not-started !important;
@@ -768,6 +786,9 @@
 		.no-task-img {
 			margin-top: 15px;
 		}
+		.MuiTypography-h4 {
+			margin-bottom: 5px;
+		}
 	}
 	.dashboard-task-action {
 		margin-top: 10px;
@@ -801,7 +822,7 @@
 	width: 100%;
 	z-index: 9;
 	&.white-box {
-		padding: 15px 8px 0!important;
+		padding: 15px 8px 0 !important;
 	}
 	.dashboard-widget-head {
 		padding-left: 7px;
