@@ -96,26 +96,28 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					value={0}
 					{...a11yProps(0)}
 				/>
-				{parentOrganisation?.defaultOkrTagName && <Tab
-					className='arrow-tab'
-					icon={<CreateOKRIcon />}
-					label={
-						<Box>
-							{parentOrganisation?.defaultOkrTagName || ''}
-							{`${' '}${t('cycle')} : ${
-								selectedCycleDetails
-									? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
-									: ''
-							}`}
-							<span className='arrowIcon'>
-								<BottomArrowIcon />
-							</span>
-						</Box>
-					}
-					onClick={(e) => handleClick(e, 1)}
-					value={1}
-					{...a11yProps(1)}
-				/>}
+				{parentOrganisation?.defaultOkrTagName && (
+					<Tab
+						className='arrow-tab'
+						icon={<CreateOKRIcon />}
+						label={
+							<Box>
+								{parentOrganisation?.defaultOkrTagName || ''}
+								{`${' '}${t('cycle')} : ${
+									selectedCycleDetails
+										? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year || currentSelectedCycleYear}`
+										: ''
+								}`}
+								<span className='arrowIcon'>
+									<BottomArrowIcon />
+								</span>
+							</Box>
+						}
+						onClick={(e) => handleClick(e, 1)}
+						value={1}
+						{...a11yProps(1)}
+					/>
+				)}
 			</Tabs>
 			{/* <CycleDropdown
 				allCycleDetails={cycleDetailsForDefaultOkr}
@@ -168,7 +170,7 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 												}}
 												selectedCycle={selectedCycle}
 												callingFrom={'DefaultOkr'}
-												isSoObj={true}
+												isSoObj={false}
 											/>
 										</Box>
 									</Box>
