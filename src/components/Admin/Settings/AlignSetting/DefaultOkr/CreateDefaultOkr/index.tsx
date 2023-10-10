@@ -91,6 +91,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [krAttributeEdited, setKrAttributeEdited] = useState<boolean>(false);
 	const [okrNameError, setOkrNameError] = useState<any>({ error: false, errorText: '' });
 	const [okrRoleError, setOkrRoleError] = useState<any>({ error: false, errorText: '' });
+	const [selectedOkrListCycleValue, setSelectedOkrListCycleValue] = useState<any>(null);
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -167,25 +168,25 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const getCycleDetailsForCreateEditOkr = () => {
 		const { status, teamCycleDetailId } = defaultOkrFormDetails || {};
 		let updatedAllCycleDetails = { ...allCycleDetails } || {};
-		if (status === Enums.TWO) {
-			let currentQuarterDetails: any = getCycleDefaultSelection(updatedAllCycleDetails.cycleDetails, teamCycleDetailId);
-			if (currentQuarterDetails?.year) {
-				const cycleDetails =
-					updatedAllCycleDetails?.cycleDetails && updatedAllCycleDetails?.cycleDetails?.length
-						? [...updatedAllCycleDetails?.cycleDetails]
-						: [];
-				const selectedCycleIndex = cycleDetails.findIndex(
-					(cycleRec: any) => cycleRec.year === currentQuarterDetails?.year
-				);
-				let remainingCycles = cycleDetails.filter((rec: any, index: number) => index >= selectedCycleIndex);
-				remainingCycles = remainingCycles?.map((data: any) => {
-					const rec = { ...data };
-					rec.quarterDetails = rec?.quarterDetails.filter((q: any) => q?.organisationCycleId >= teamCycleDetailId);
-					return rec;
-				});
-				updatedAllCycleDetails.cycleDetails = [...remainingCycles];
-			}
+		// if (status === Enums.TWO) {
+		let currentQuarterDetails: any = getCycleDefaultSelection(updatedAllCycleDetails.cycleDetails, teamCycleDetailId);
+		if (currentQuarterDetails?.year) {
+			const cycleDetails =
+				updatedAllCycleDetails?.cycleDetails && updatedAllCycleDetails?.cycleDetails?.length
+					? [...updatedAllCycleDetails?.cycleDetails]
+					: [];
+			const selectedCycleIndex = cycleDetails.findIndex(
+				(cycleRec: any) => cycleRec.year === currentQuarterDetails?.year
+			);
+			let remainingCycles = cycleDetails.filter((rec: any, index: number) => index >= selectedCycleIndex);
+			remainingCycles = remainingCycles?.map((data: any) => {
+				const rec = { ...data };
+				rec.quarterDetails = rec?.quarterDetails.filter((q: any) => q?.organisationCycleId >= teamCycleDetailId);
+				return rec;
+			});
+			updatedAllCycleDetails.cycleDetails = [...remainingCycles];
 		}
+		// }
 
 		return updatedAllCycleDetails;
 	};
@@ -1046,7 +1047,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							currentCycleYear: selCycleData?.year || '',
 							cycleDuration: cycleDuration || '',
 						});
-						setSelectedOkrListCycleDetails({
+						setSelectedOkrListCycleValue({
 							...selCycleData,
 						});
 						setIsDefaultOkrFormEdited(true);
@@ -1302,6 +1303,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
+
+					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1364,6 +1367,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
+					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1437,6 +1441,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					setShowLoader(false);
 					// NEED TO UPDATE
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
+					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
 				} else {
 					setShowLoader(false);
@@ -1554,7 +1559,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 												currentCycleYear: selCycleData?.year || '',
 												cycleDuration: cycleDuration || '',
 											});
-											setSelectedOkrListCycleDetails({
+											setSelectedOkrListCycleValue({
 												...selCycleData,
 											});
 											setIsDefaultOkrFormEdited(true);
