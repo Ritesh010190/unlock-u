@@ -1276,8 +1276,8 @@
 	"statusCheckins": "Status of Check-in",
 	"keyResultsConfidence": "Key Result Confidence",
 	"weeksObjLabel": "OKR Progress of Last 4 Weeks",
-	"recommendedCourses": "Academy Courses Catalog",
-	"toDoCourses": "Free OKR Courses",
+	"recommendedCourses": "Academies",
+	"toDoCourses": "Courses Catalog",
 	"finalAssessmentHead": "Hang on! Your performance assessment is yet to begin.",
 	"finalAssessmentDes": "You will see your performance scores here once completed by your manager",
 	"performHead": "Final Assessment pending",
@@ -1647,6 +1647,6 @@
 	"backContributor":"Add/edit contributor",
 	"noAcademiesMainHead":"Currently, No Academies have been set up",
 	"noAcademiesSubHead":"Academies are groups of specialized courses",
-	"noCoursesMainHead":"Currently, No Free Courses have been set up",
+	"noCoursesMainHead":"Currently, No Courses have been set up",
 	"noCoursesSubHead":"All courses enable self paced skills improvement"
 }
