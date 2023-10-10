@@ -18,6 +18,7 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { Enums } from '../../../../config/enums';
 import {
+	alignSelectedCycle,
 	getDefaultOkrCycleDetails,
 	getDefaultOkrDesignation,
 	getDefaultOkrDetailsForEditCall,
@@ -152,6 +153,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		dispatch(pastCycleSelected(false));
 	}, []);
+	useEffect(() => {
+		dispatch(alignSelectedCycle(selectedCycleDetails));
+	}, [selectedCycleDetails]);
 	useEffect(() => {
 		if (
 			cycleDetailsForDefaultOkr &&

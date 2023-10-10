@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRDrawer } from '../../../../Common/OKRDrawer';
 import { addCopyOkr, openAdminCopyOkr, refreshAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { CopyAdminOkr } from './CopyAdminOkr';
 import { Box } from '@material-ui/core';
@@ -17,6 +17,8 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 	const [mainTabSelected, setMainTabSelected] = useState<any>(0);
 	const [saveInProgress, setSaveInProgress] = useState<boolean>(false);
 	const [krToggle, setKrToggle] = useState<any[]>([]);
+	const { alignSelectedCycle } = useSelector((state: any) => state.adminDefaultOkrReducer);
+
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setMainTabSelected(newValue);
@@ -34,6 +36,7 @@ export const CopyOkrMainDrawer: React.FC<any> = (props) => {
 		Object.keys(krToggle).forEach((okrKey: any) => {
 			let importKrData: any = {
 				...krToggle[okrKey],
+				teamCycleDetailId: alignSelectedCycle.organisationCycleId,
 				defaultCopyKeyResults: [],
 			};
 			Object.keys(krToggle[okrKey].krList).forEach((krKey: any) => {

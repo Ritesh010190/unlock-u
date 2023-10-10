@@ -31,6 +31,7 @@ import {
 	SET_TOTAL_EMPLOYEE_COUNT,
 	REFRESH_ADMIN_DEFAULT_OKR,
 	PAST_SELECTED_CYCLE,
+	ALIGN_SELECTED_CYCLE,
 } from './actionTypes';
 
 export const setCycleDetailsForDefaultOkr = (payload) => ({
@@ -220,3 +221,8 @@ export const uploadDefaultOkrReport = (data) => {
 		return uploadDefaultOkrReportAPI(data);
 	};
 };
+
+export const alignSelectedCycle = (payload) => ({
+	type: ALIGN_SELECTED_CYCLE,
+	payload,
+});
