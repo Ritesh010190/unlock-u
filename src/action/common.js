@@ -21,6 +21,7 @@ import {
 	checkInReportAPI,
 	exportMyOkrReportAPI,
 	getTenantDowntimeApi,
+	getChatBotAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -471,5 +472,10 @@ export const notificationOkrCycle = (cycleId) => {
 	return {
 		type: actionTypes.NOTIFICATION_OKR_CYCLE,
 		cycleId,
+	};
+};
+export const getChatBot = (data) => {
+	return () => {
+		return getChatBotAPI(data);
 	};
 };

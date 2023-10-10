@@ -91,24 +91,32 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const [krAttributeEdited, setKrAttributeEdited] = useState<boolean>(false);
 	const [okrNameError, setOkrNameError] = useState<any>({ error: false, errorText: '' });
 	const [okrRoleError, setOkrRoleError] = useState<any>({ error: false, errorText: '' });
+	const [selectedOkrListCycleValue, setSelectedOkrListCycleValue] = useState<any>(null);
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
 			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
-				const defaultCycleDetails = selectedCycleDetailsInTab
-					? selectedCycleDetailsInTab
-					: { ...currentQuarterDetails };
+				let defaultCycleDetails = selectedCycleDetailsInTab ? selectedCycleDetailsInTab : { ...currentQuarterDetails };
+				if (mode !== 'Add') {
+					const { startDate, endDate } = defaultOkrFormDetails || {};
+					defaultCycleDetails.defaultStartDate = startDate;
+					defaultCycleDetails.defaultEndDate = endDate;
+				} else {
+					defaultCycleDetails.defaultStartDate = null;
+					defaultCycleDetails.defaultEndDate = null;
+				}
 				const updatedCycleDetails = {
 					teamCycleDetailId: defaultCycleDetails?.organisationCycleId || Enums.ZERO,
-					startDate: defaultCycleDetails?.startDate || null,
-					endDate: defaultCycleDetails?.endDate || null,
+					startDate: defaultCycleDetails.defaultStartDate || defaultCycleDetails?.startDate || null,
+					endDate: defaultCycleDetails.defaultEndDate || defaultCycleDetails?.endDate || null,
 				};
 				const { defaultGoalKeys } = defaultOkrFormDetails;
 				let updatedDefaultGoalKeys = updateKrDates(
 					defaultGoalKeys,
-					defaultCycleDetails?.startDate,
-					defaultCycleDetails?.endDate
+					defaultCycleDetails.defaultStartDate || defaultCycleDetails?.startDate || null,
+					defaultCycleDetails.defaultEndDate || defaultCycleDetails?.endDate || null,
+					defaultCycleDetails.defaultStartDate && defaultCycleDetails.defaultEndDate ? true : false
 				);
 				setDefaultOkrFormDetails({
 					...defaultOkrFormDetails,
@@ -120,8 +128,18 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				setIsCurrentCycle({ ...currentQuarterDetails });
 				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
 				// setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
-				const { startDate, endDate } = defaultCycleDetails;
-				setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+
+				// const { startDate, endDate } = defaultCycleDetails;
+				// setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+				if (mode === 'Add') {
+					const { startDate, endDate } = defaultCycleDetails;
+					setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+				} else {
+					const { startDate, endDate } = defaultOkrFormDetails || {};
+					if (startDate && endDate) {
+						setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+					}
+				}
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -130,14 +148,15 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		if (selectedCycleDetails && selectedCycleDetails?.organisationCycleId) {
 			const updatedCycleDetails = {
 				teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
-				startDate: selectedCycleDetails?.startDate || null,
-				endDate: selectedCycleDetails?.endDate || null,
+				startDate: selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate || null,
+				endDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate || null,
 			};
 			const { defaultGoalKeys } = defaultOkrFormDetails;
 			let updatedDefaultGoalKeys = updateKrDates(
 				defaultGoalKeys,
-				selectedCycleDetails?.startDate,
-				selectedCycleDetails?.endDate
+				selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate || null,
+				selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate || null,
+				selectedCycleDetails.defaultStartDate && selectedCycleDetails?.defaultEndDate ? true : false
 			);
 			setDefaultOkrFormDetails({
 				...defaultOkrFormDetails,
@@ -151,35 +170,35 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 	const getCycleDetailsForCreateEditOkr = () => {
 		const { status, teamCycleDetailId } = defaultOkrFormDetails || {};
 		let updatedAllCycleDetails = { ...allCycleDetails } || {};
-		if (status === Enums.TWO) {
-			let currentQuarterDetails: any = getCycleDefaultSelection(updatedAllCycleDetails.cycleDetails, teamCycleDetailId);
-			if (currentQuarterDetails?.year) {
-				const cycleDetails =
-					updatedAllCycleDetails?.cycleDetails && updatedAllCycleDetails?.cycleDetails?.length
-						? [...updatedAllCycleDetails?.cycleDetails]
-						: [];
-				const selectedCycleIndex = cycleDetails.findIndex(
-					(cycleRec: any) => cycleRec.year === currentQuarterDetails?.year
-				);
-				let remainingCycles = cycleDetails.filter((rec: any, index: number) => index >= selectedCycleIndex);
-				remainingCycles = remainingCycles?.map((data: any) => {
-					const rec = { ...data };
-					rec.quarterDetails = rec?.quarterDetails.filter((q: any) => q?.organisationCycleId >= teamCycleDetailId);
-					return rec;
-				});
-				updatedAllCycleDetails.cycleDetails = [...remainingCycles];
-			}
+		// if (status === Enums.TWO) {
+		let currentQuarterDetails: any = getCycleDefaultSelection(updatedAllCycleDetails.cycleDetails, teamCycleDetailId);
+		if (currentQuarterDetails?.year) {
+			const cycleDetails =
+				updatedAllCycleDetails?.cycleDetails && updatedAllCycleDetails?.cycleDetails?.length
+					? [...updatedAllCycleDetails?.cycleDetails]
+					: [];
+			const selectedCycleIndex = cycleDetails.findIndex(
+				(cycleRec: any) => cycleRec.year === currentQuarterDetails?.year
+			);
+			let remainingCycles = cycleDetails.filter((rec: any, index: number) => index >= selectedCycleIndex);
+			remainingCycles = remainingCycles?.map((data: any) => {
+				const rec = { ...data };
+				rec.quarterDetails = rec?.quarterDetails.filter((q: any) => q?.organisationCycleId >= teamCycleDetailId);
+				return rec;
+			});
+			updatedAllCycleDetails.cycleDetails = [...remainingCycles];
 		}
+		// }
 
 		return updatedAllCycleDetails;
 	};
-	const updateKrDates = (defaultGoalKeys: any, startDate: any, endDate: any) => {
+	const updateKrDates = (defaultGoalKeys: any, startDate: any, endDate: any, isDefaultDate: boolean) => {
 		let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 		updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
 			return {
 				...rec,
-				startDate: startDate || null,
-				endDate: endDate || null,
+				startDate: isDefaultDate ? rec?.startDate || startDate || null : startDate || null,
+				endDate: isDefaultDate ? rec?.endDate || endDate || null : endDate || null,
 				isKrEdited: true,
 			};
 		});
@@ -573,6 +592,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		const { defaultGoalKeys } = defaultOkrFormDetails;
 		let updatedDefaultGoalKeys = [...defaultGoalKeys];
 		updatedDefaultGoalKeys[krIndex].isTargetSame = checked;
+		updatedDefaultGoalKeys[krIndex].isTargetValueError = false;
+		updatedDefaultGoalKeys[krIndex].krTargetValueErrorMsg = false;
 		updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
 			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
 			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
@@ -965,7 +986,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					if (deleteType === 'OKR') {
 						handleBackButtonOnClick();
 					} else {
-						setShowLoader(true);
+						setShowLoader(false);
 					}
 				} else {
 					const { messageList } = response?.data || {};
@@ -1016,7 +1037,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							endDate: end || null,
 						};
 						const { defaultGoalKeys } = defaultOkrFormDetails;
-						let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end);
+						let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end, false);
 						setDefaultOkrFormDetails({
 							...defaultOkrFormDetails,
 							...updatedCycleDetails,
@@ -1028,7 +1049,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							currentCycleYear: selCycleData?.year || '',
 							cycleDuration: cycleDuration || '',
 						});
-						setSelectedOkrListCycleDetails({
+						setSelectedOkrListCycleValue({
 							...selCycleData,
 						});
 						setIsDefaultOkrFormEdited(true);
@@ -1090,8 +1111,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								!rec?.name ||
 								rec?.name?.trim() === '' ||
 								!rec.metricType ||
-								!rec.targetValue ||
-								(rec.targetValue && rec.startValue && rec.targetValue === rec.startValue) ||
+								(rec?.isTargetSame && !rec.targetValue && !rec.startValue) ||
+								(rec?.isTargetSame && rec.targetValue && rec.startValue && rec.targetValue === rec.startValue) ||
 								(rec.metricType === Enums.TWO && !rec?.currencyId)
 					  )
 					: -1;
@@ -1123,14 +1144,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								krMetricCurrencyErrorMsg: t('currencyRequired'),
 							};
 						}
-						if (!data.targetValue) {
+						if (data?.isTargetSame && !data.targetValue && !data.startValue) {
 							data = {
 								...data,
 								isExpand: true,
 								isTargetValueError: true,
 								krTargetValueErrorMsg: t('targetValueRequired'),
 							};
-						} else if (data.targetValue === data.startValue) {
+						} else if (data?.isTargetSame && data.targetValue === data.startValue) {
 							data = {
 								...data,
 								isExpand: true,
@@ -1163,7 +1184,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									data?.defaultGoalKeyAssignMappings && data?.defaultGoalKeyAssignMappings?.length
 										? data?.defaultGoalKeyAssignMappings?.map((role: any) => {
 												let roleData = { ...role };
-												if (!roleData.targetValue) {
+												if (!roleData.targetValue && !roleData.startValue) {
 													roleData = {
 														...roleData,
 														isRoleTargetValueError: true,
@@ -1284,6 +1305,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
+
+					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1318,8 +1341,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.THREE,
-					isUpdatedNotPublished: defaultOkrFormDetails?.status === Enums.TWO ? true : false,
+					status:
+						defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+							? Enums.FOUR
+							: Enums.THREE,
+					isUpdatedNotPublished:
+						defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR ? true : false,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
@@ -1327,8 +1354,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									.map((rec: any) => {
 										return {
 											...rec,
-											status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.THREE,
-											isUpdatedNotPublished: defaultOkrFormDetails?.status === Enums.TWO ? true : false,
+											status:
+												defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+													? Enums.FOUR
+													: Enums.THREE,
+											isUpdatedNotPublished:
+												defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+													? true
+													: false,
 										};
 									})
 							: [],
@@ -1346,6 +1379,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					// NEED TO UPDATE
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
+					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
 				} else {
 					const { messageList } = response?.data || {};
@@ -1419,6 +1453,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					setShowLoader(false);
 					// NEED TO UPDATE
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
+					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
 				} else {
 					setShowLoader(false);
@@ -1524,7 +1559,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 												endDate: end || null,
 											};
 											const { defaultGoalKeys } = defaultOkrFormDetails;
-											let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end);
+											let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end, false);
 											setDefaultOkrFormDetails({
 												...defaultOkrFormDetails,
 												...updatedCycleDetails,
@@ -1536,7 +1571,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 												currentCycleYear: selCycleData?.year || '',
 												cycleDuration: cycleDuration || '',
 											});
-											setSelectedOkrListCycleDetails({
+											setSelectedOkrListCycleValue({
 												...selCycleData,
 											});
 											setIsDefaultOkrFormEdited(true);
