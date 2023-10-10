@@ -96,19 +96,25 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
 			let currentQuarterDetails: any = getCycleDefaultSelection(allCycleDetails.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
-				const defaultCycleDetails = selectedCycleDetailsInTab
-					? selectedCycleDetailsInTab
-					: { ...currentQuarterDetails };
+				let defaultCycleDetails = selectedCycleDetailsInTab ? selectedCycleDetailsInTab : { ...currentQuarterDetails };
+				if (mode !== 'Add') {
+					const { startDate, endDate } = defaultOkrFormDetails || {};
+					defaultCycleDetails.defaultStartDate = startDate;
+					defaultCycleDetails.defaultEndDate = endDate;
+				} else {
+					defaultCycleDetails.defaultStartDate = null;
+					defaultCycleDetails.defaultEndDate = null;
+				}
 				const updatedCycleDetails = {
 					teamCycleDetailId: defaultCycleDetails?.organisationCycleId || Enums.ZERO,
-					startDate: defaultCycleDetails?.startDate || null,
-					endDate: defaultCycleDetails?.endDate || null,
+					startDate: defaultCycleDetails.defaultStartDate || defaultCycleDetails?.startDate || null,
+					endDate: defaultCycleDetails.defaultEndDate || defaultCycleDetails?.endDate || null,
 				};
 				const { defaultGoalKeys } = defaultOkrFormDetails;
 				let updatedDefaultGoalKeys = updateKrDates(
 					defaultGoalKeys,
-					defaultCycleDetails?.startDate,
-					defaultCycleDetails?.endDate
+					defaultCycleDetails.defaultStartDate || defaultCycleDetails?.startDate || null,
+					defaultCycleDetails.defaultEndDate || defaultCycleDetails?.endDate || null
 				);
 				setDefaultOkrFormDetails({
 					...defaultOkrFormDetails,
@@ -120,8 +126,18 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				setIsCurrentCycle({ ...currentQuarterDetails });
 				// setCurrentSelectedCycleYear(currentQuarterDetails?.year || currentCycleYear);
 				// setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
-				const { startDate, endDate } = defaultCycleDetails;
-				setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+
+				// const { startDate, endDate } = defaultCycleDetails;
+				// setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+				if (mode === 'Add') {
+					const { startDate, endDate } = defaultCycleDetails;
+					setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+				} else {
+					const { startDate, endDate } = defaultOkrFormDetails || {};
+					if (startDate && endDate) {
+						setSelectedDateRange(moment().range(new Date(startDate), new Date(endDate)));
+					}
+				}
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -130,14 +146,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		if (selectedCycleDetails && selectedCycleDetails?.organisationCycleId) {
 			const updatedCycleDetails = {
 				teamCycleDetailId: selectedCycleDetails?.organisationCycleId || Enums.ZERO,
-				startDate: selectedCycleDetails?.startDate || null,
-				endDate: selectedCycleDetails?.endDate || null,
+				startDate: selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate || null,
+				endDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate || null,
 			};
 			const { defaultGoalKeys } = defaultOkrFormDetails;
 			let updatedDefaultGoalKeys = updateKrDates(
 				defaultGoalKeys,
-				selectedCycleDetails?.startDate,
-				selectedCycleDetails?.endDate
+				selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate || null,
+				selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate || null
 			);
 			setDefaultOkrFormDetails({
 				...defaultOkrFormDetails,
