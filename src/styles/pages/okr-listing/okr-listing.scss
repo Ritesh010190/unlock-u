@@ -103,7 +103,7 @@
 						@include border-radius(6px 6px 0);
 						textarea {
 							padding: 0;
-							font-size: $font-size-base;
+							font-size: $font-size-h4;
 							line-height: $line-height2;
 							font-weight: $font-weight-bold !important;
 						}
@@ -1652,7 +1652,7 @@
 				@include border-radius(6px);
 				textarea {
 					padding: 0;
-					font-size: $font-size-base;
+					font-size: $font-size-h4;
 					line-height: $line-height2;
 					font-weight: $font-weight-regular;
 				}

@@ -31,7 +31,7 @@
 		.MuiSelect-select {
 			padding: 0.5em 1em 0.5em 0;
 			width: auto;
-			font-size: $font-size-base;
+			font-size: $font-size-h4;
 			background: none;
 		}
 		.MuiSelect-icon {
@@ -61,7 +61,7 @@
 		background: $color-white;
 		z-index: 2;
 		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));
-		font-size: $font-size-base;
+		font-size: $font-size-h4;
 		padding: 8px;
 		@include border-radius(50%);
 		svg {

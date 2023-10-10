@@ -87,7 +87,7 @@
 	.MuiInputBase-root {
 		padding: 0 1em !important;
 		font-weight: $font-weight-regular !important;
-		font-size: $font-size-base;
+		font-size: $font-size-h4;
 		color: $color-primary2;
 		line-height: $line-height2;
 		height: auto;
@@ -113,7 +113,7 @@
 		.MuiInputBase-input {
 			padding: 4px 0;
 			font-weight: $font-weight-regular;
-			font-size: $font-size-base;
+			font-size: $font-size-h4;
 		}
 		&:before,
 		&:after {
