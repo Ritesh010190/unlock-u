@@ -466,6 +466,14 @@ export const setDefaultOkrName = (payload) => ({
 	payload,
 });
 
+
+/**current dashboard tab  */
+export const notificationOkrCycle = (cycleId) => {
+	return {
+		type: actionTypes.NOTIFICATION_OKR_CYCLE,
+		cycleId,
+	};
+};
 export const getChatBot = (data) => {
 	return () => {
 		return getChatBotAPI(data);

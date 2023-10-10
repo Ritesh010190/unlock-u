@@ -84,6 +84,7 @@ import { searchEmployee } from '../../action/search';
 import { updatePage, updateRoute, getUserById, showLoader, currentDashboardTab } from '../../action/common';
 import { Admin } from '../../components/Admin';
 import { globalSearchAPIWithTeam, searchTeamEmpAPI, searchEmployeeInRole } from '../../action/search';
+import { getOkrMasterData } from '../../action/myGoal';
 const mapStateToProps = (state) => {
 	return {
 		listOrgPending: state.organizationReducer.listOrgPending,
@@ -164,6 +165,7 @@ const mapStateToProps = (state) => {
 		manageOrgPending: state.organizationReducer.manageOrgPending,
 		manageTeamBox: state.organizationReducer.manageTeamBox,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+		okrMasterData: state.okrReducer.okrMasterData,
 	};
 };
 
@@ -255,6 +257,7 @@ const mapDispatchToProps = (dispatch) =>
 			getCheckinMasterData,
 			getManageOrgList,
 			currentDashboardTab,
+			getOkrMasterData,
 		},
 		dispatch
 	);
