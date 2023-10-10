@@ -589,6 +589,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 		const { defaultGoalKeys } = defaultOkrFormDetails;
 		let updatedDefaultGoalKeys = [...defaultGoalKeys];
 		updatedDefaultGoalKeys[krIndex].isTargetSame = checked;
+		updatedDefaultGoalKeys[krIndex].isTargetValueError = false;
+		updatedDefaultGoalKeys[krIndex].krTargetValueErrorMsg = false;
 		updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
 			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
 			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
@@ -1106,8 +1108,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								!rec?.name ||
 								rec?.name?.trim() === '' ||
 								!rec.metricType ||
-								!rec.targetValue ||
-								(rec.targetValue && rec.startValue && rec.targetValue === rec.startValue) ||
+								(rec?.isTargetSame && !rec.targetValue && !rec.startValue) ||
+								(rec?.isTargetSame && rec.targetValue && rec.startValue && rec.targetValue === rec.startValue) ||
 								(rec.metricType === Enums.TWO && !rec?.currencyId)
 					  )
 					: -1;
@@ -1139,14 +1141,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 								krMetricCurrencyErrorMsg: t('currencyRequired'),
 							};
 						}
-						if (!data.targetValue) {
+						if (data?.isTargetSame && !data.targetValue && !data.startValue) {
 							data = {
 								...data,
 								isExpand: true,
 								isTargetValueError: true,
 								krTargetValueErrorMsg: t('targetValueRequired'),
 							};
-						} else if (data.targetValue === data.startValue) {
+						} else if (data?.isTargetSame && data.targetValue === data.startValue) {
 							data = {
 								...data,
 								isExpand: true,
@@ -1179,7 +1181,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									data?.defaultGoalKeyAssignMappings && data?.defaultGoalKeyAssignMappings?.length
 										? data?.defaultGoalKeyAssignMappings?.map((role: any) => {
 												let roleData = { ...role };
-												if (!roleData.targetValue) {
+												if (!roleData.targetValue && !roleData.startValue) {
 													roleData = {
 														...roleData,
 														isRoleTargetValueError: true,
