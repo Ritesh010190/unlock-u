@@ -97,7 +97,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			}
 			setResetModal({ open: false, type: '', message: '', event: {} });
 		} else {
-			createUser(resetModal.event, { ...userFormData, designation: editUserDetails.designation, performanceRoleName: editUserDetails.performanceRoleName });
+			//createUser(resetModal.event, { ...userFormData, designation: editUserDetails.designation, performanceRoleName: editUserDetails.performanceRoleName });
 			setResetModal({ open: false, type: '', message: '', event: {} });
 		}
 	};
@@ -232,7 +232,7 @@ export const CreateUser: React.FC<any> = (props) => {
 					createUserPayload.isDesignationChanged = true;
 				}
 				if (createUserPayload.performanceRoleId !== editUserDetails.performanceRoleId) {
-					createUserPayload.isPerformanceRoleChanged = true;
+					//createUserPayload.isPerformanceRoleChanged = true;
 				}
 			}
 			let response: any = {};

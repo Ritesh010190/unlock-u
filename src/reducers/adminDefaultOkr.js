@@ -11,7 +11,8 @@ import {
 	OPEN_ADMIN_COPY_OKR,
 	SET_TOTAL_EMPLOYEE_COUNT,
 	REFRESH_ADMIN_DEFAULT_OKR,
-	PAST_SELECTED_CYCLE
+	PAST_SELECTED_CYCLE,
+	ALIGN_SELECTED_CYCLE,
 } from '../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -22,6 +23,7 @@ const INITIAL_STATE = {
 	refreshDefaultOkr: false,
 	totalUserCount: 0,
 	selectedPastCycle:false,
+	alignSelectedCycle:{}
 };
 
 export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {
@@ -52,6 +54,8 @@ export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {
 			return { ...state, totalUserCount: action.payload };
 		case PAST_SELECTED_CYCLE:
 			return { ...state, selectedPastCycle: action.payload };
+		case ALIGN_SELECTED_CYCLE:
+			return { ...state, alignSelectedCycle: action.payload };
 		default:
 			return { ...state };
 	}
