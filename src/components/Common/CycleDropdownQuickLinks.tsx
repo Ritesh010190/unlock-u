@@ -132,7 +132,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 											id='cycle-panel-header'
 										>
 											<Typography>
-												Year {cycleYears.year} {cycleYears.isDefaultOkrAvailable && <CycleIcon />}
+												Year {cycleYears.year} {cycleYears.isAnyNonDefaultOkr && <CycleIcon />}
 											</Typography>
 										</ExpansionPanelSummary>
 										<ExpansionPanelDetails>
@@ -165,7 +165,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 																	: ''
 															}`}
 															primary={`${QuaterDetails.symbol}, ${cycleYears.year}`}
-															secondary={QuaterDetails.isDefaultOkrAvailable && <CycleIcon />}
+															secondary={QuaterDetails.isAnyNonDefaultOkr && <CycleIcon />}
 														/>
 													</ListItem>
 												))}
