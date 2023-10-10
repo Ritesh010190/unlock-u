@@ -984,7 +984,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					if (deleteType === 'OKR') {
 						handleBackButtonOnClick();
 					} else {
-						setShowLoader(true);
+						setShowLoader(false);
 					}
 				} else {
 					const { messageList } = response?.data || {};
