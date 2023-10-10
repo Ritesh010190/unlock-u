@@ -477,6 +477,30 @@
 			background: none;
 		}
 	}
+	.past-cycle-link {
+		padding: 0 14px;
+		@include flex;
+		align-items: center;
+		min-height: 48px;
+		cursor: pointer;
+		font-size: $font-size-h5;
+		line-height: $line-height4;
+
+		svg {
+			max-width: 16px;
+			margin-right: 9px;
+		}
+		&:hover {
+			background: $color-hover;
+			@include transition(all ease-in-out 0.25s);
+		}
+	}
+	.tenure-list {
+		.back-to-main {
+			padding-left: 14px;
+			padding-right: 14px;
+		}
+	}
 }
 
 .weightage-dropdown {

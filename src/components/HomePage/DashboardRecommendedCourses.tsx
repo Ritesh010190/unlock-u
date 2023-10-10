@@ -19,6 +19,8 @@ import {
 } from '../../config/constant';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Skeleton } from '@material-ui/lab';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import noAcademiesImg from '../../images/no-academies.svg';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const { setCoursesDataLoaded } = props;
@@ -119,11 +121,15 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 				<Typography variant='h6'>{t('recommendedCourses')}</Typography>
 				<Box className='recommended-head-right'>
 					{recommendedCourses && recommendedCourses.length > 1 ? <span className='dot-sep'></span> : <></>}
-					<OKRButton
-						className='btn-link-type1 '
-						text={`${t('allAcademiesLabel')} `}
-						handleClick={handleNavigateToUnlockU}
-					/>
+					{recommendedCourses && recommendedCourses.length ? (
+						<OKRButton
+							className='btn-link-type1 '
+							text={`${t('allAcademiesLabel')} `}
+							handleClick={handleNavigateToUnlockU}
+						/>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			{recommendedCourses && recommendedCourses.length > 0 && (
@@ -207,7 +213,20 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 					) : (
 						<Box className='slider-row coming-soon-row'>
 							<Box className='slider-row-inner'>
-								<Box className='courses-img no-course-img'>
+								<Box className='user-no-record' textAlign='center'>
+									<Typography variant='h4'>{t('noAcademiesMainHead')}</Typography>
+									<Typography variant='h5' className='font-weight-normal'>
+										{t('noAcademiesSubHead')}
+									</Typography>
+									<AnimatedIcon
+										className=''
+										width='200'
+										type='image/svg+xml'
+										alt='No Academies '
+										imagePath={noAcademiesImg}
+									/>
+								</Box>
+								{/* <Box className='courses-img no-course-img'>
 									<Box className='no-img-content'>
 										<GreyLogo />
 										<Typography variant='h6'>{t('moreAacademiesText')}</Typography>
@@ -232,7 +251,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 											</Skeleton>
 										</Box>
 									</Box>
-								</Box>
+								</Box> */}
 							</Box>
 						</Box>
 					)}

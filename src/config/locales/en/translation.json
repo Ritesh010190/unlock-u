@@ -1277,8 +1277,8 @@
 	"statusCheckins": "Status of Check-in",
 	"keyResultsConfidence": "Key Result Confidence",
 	"weeksObjLabel": "OKR Progress of Last 4 Weeks",
-	"recommendedCourses": "Academy Courses Catalog",
-	"toDoCourses": "Free OKR Courses",
+	"recommendedCourses": "Academies",
+	"toDoCourses": "Courses Catalog",
 	"finalAssessmentHead": "Hang on! Your performance assessment is yet to begin.",
 	"finalAssessmentDes": "You will see your performance scores here once completed by your manager",
 	"performHead": "Final Assessment pending",
@@ -1664,7 +1664,6 @@
 	"publishedUpdated":"Published and Updated",
 	"unpublished":"Unpublished",
 	"srcObj":"Search objective or key result",
-	"backContributor":"Add/edit contributor",
 	"deletedLabel":"Deleted",
 	"krWeightage":"Key Result weightage",
 	"krTarget":"Key Result target",
@@ -1709,5 +1708,10 @@
 	"changingMetricAlert":"Changing the metric? You will not be able to recover the assigned target once change.",
 	"stillWantToChange":"Do you still want to change it?",
 	"toConfirmEnterText":"To confirm, please enter the ",
-	"defaultKrAttributeText":"You do not have permission to change these attributes, they are set by the administrator. However, you still can set the sentiments."
+	"defaultKrAttributeText":"You do not have permission to change these attributes, they are set by the administrator. However, you still can set the sentiments.",
+	"backContributor":"Add/edit contributor",
+	"noAcademiesMainHead":"Currently, No Academies have been set up",
+	"noAcademiesSubHead":"Academies are groups of specialized courses",
+	"noCoursesMainHead":"Currently, No Courses have been set up",
+	"noCoursesSubHead":"All courses enable self paced skills improvement"
 }
