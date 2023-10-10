@@ -35,6 +35,12 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
 		open: false,
 	});
+	
+	useEffect(() => {
+		if (!Boolean(props?.okrMasterData)) {
+			props.getOkrMasterData();
+		}
+	}, []);
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 
