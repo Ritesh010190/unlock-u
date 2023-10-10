@@ -21,6 +21,7 @@ import {
 	checkInReportAPI,
 	exportMyOkrReportAPI,
 	getTenantDowntimeApi,
+	getChatBotAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -464,3 +465,9 @@ export const setDefaultOkrName = (payload) => ({
 	type: actionTypes.SET_DEFAULT_OKR_NAME,
 	payload,
 });
+
+export const getChatBot = (data) => {
+	return () => {
+		return getChatBotAPI(data);
+	};
+};

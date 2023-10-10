@@ -105,7 +105,7 @@
 					display: none;
 				}
 				.MuiInputBase-input {
-					font-size: $font-size-base;
+					font-size: $font-size-h4;
 					color: $color-primary2;
 				}
 			}
@@ -161,7 +161,7 @@
 }
 .feedback-msg {
 	textarea {
-		font-size: $font-size-base;
+		font-size: $font-size-h4;
 		padding-left: 0 !important;
 	}
 }
