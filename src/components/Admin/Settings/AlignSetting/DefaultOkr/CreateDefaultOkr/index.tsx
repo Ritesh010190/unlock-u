@@ -115,7 +115,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				let updatedDefaultGoalKeys = updateKrDates(
 					defaultGoalKeys,
 					defaultCycleDetails.defaultStartDate || defaultCycleDetails?.startDate || null,
-					defaultCycleDetails.defaultEndDate || defaultCycleDetails?.endDate || null
+					defaultCycleDetails.defaultEndDate || defaultCycleDetails?.endDate || null,
+					defaultCycleDetails.defaultStartDate && defaultCycleDetails.defaultEndDate ? true : false
 				);
 				setDefaultOkrFormDetails({
 					...defaultOkrFormDetails,
@@ -154,7 +155,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			let updatedDefaultGoalKeys = updateKrDates(
 				defaultGoalKeys,
 				selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate || null,
-				selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate || null
+				selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate || null,
+				selectedCycleDetails.defaultStartDate && selectedCycleDetails?.defaultEndDate ? true : false
 			);
 			setDefaultOkrFormDetails({
 				...defaultOkrFormDetails,
@@ -190,13 +192,13 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 
 		return updatedAllCycleDetails;
 	};
-	const updateKrDates = (defaultGoalKeys: any, startDate: any, endDate: any) => {
+	const updateKrDates = (defaultGoalKeys: any, startDate: any, endDate: any, isDefaultDate: boolean) => {
 		let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 		updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
 			return {
 				...rec,
-				startDate: startDate || null,
-				endDate: endDate || null,
+				startDate: isDefaultDate ? rec?.startDate || startDate || null : startDate || null,
+				endDate: isDefaultDate ? rec?.endDate || endDate || null : endDate || null,
 				isKrEdited: true,
 			};
 		});
@@ -1035,7 +1037,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 							endDate: end || null,
 						};
 						const { defaultGoalKeys } = defaultOkrFormDetails;
-						let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end);
+						let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end, false);
 						setDefaultOkrFormDetails({
 							...defaultOkrFormDetails,
 							...updatedCycleDetails,
@@ -1339,8 +1341,12 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.THREE,
-					isUpdatedNotPublished: defaultOkrFormDetails?.status === Enums.TWO ? true : false,
+					status:
+						defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+							? Enums.FOUR
+							: Enums.THREE,
+					isUpdatedNotPublished:
+						defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR ? true : false,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
@@ -1348,8 +1354,14 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 									.map((rec: any) => {
 										return {
 											...rec,
-											status: defaultOkrFormDetails?.status === Enums.TWO ? Enums.FOUR : Enums.THREE,
-											isUpdatedNotPublished: defaultOkrFormDetails?.status === Enums.TWO ? true : false,
+											status:
+												defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+													? Enums.FOUR
+													: Enums.THREE,
+											isUpdatedNotPublished:
+												defaultOkrFormDetails?.status === Enums.TWO || defaultOkrFormDetails?.status === Enums.FOUR
+													? true
+													: false,
 										};
 									})
 							: [],
@@ -1547,7 +1559,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 												endDate: end || null,
 											};
 											const { defaultGoalKeys } = defaultOkrFormDetails;
-											let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end);
+											let updatedDefaultGoalKeys = updateKrDates(defaultGoalKeys, start, end, false);
 											setDefaultOkrFormDetails({
 												...defaultOkrFormDetails,
 												...updatedCycleDetails,
