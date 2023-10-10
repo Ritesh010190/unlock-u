@@ -186,7 +186,7 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			startDT = formatDate(range?._d);
 		}
-		handleDateSelection(range, startDT, endDT, selectionType, false);
+		handleDateSelection(range, startDT, endDT, selectionType, false, selectedCycleDetails, selectedCycleDetails);
 		setOpenCalender(false);
 	};
 	// below commented method is used for End Of month buttons click
