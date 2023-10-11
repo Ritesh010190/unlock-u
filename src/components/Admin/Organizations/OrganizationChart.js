@@ -10,12 +10,13 @@ import {
 	Box,
 	Tooltip,
 } from '@material-ui/core';
-import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
+import { KebabIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteTeams, teamsPermissionModule } from '../AdminConstant';
 import { createTeams, editMainOrganization } from '../AdminConstant';
+import { DeleteIcon } from '../../../config/svg/CommonSvgIcon';
 
 const OrganizationChart = (props) => {
 	const { nodeData, handleToggle, handleDeleteOrganization, getPermissionResult } = props;

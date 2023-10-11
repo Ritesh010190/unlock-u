@@ -2,7 +2,7 @@ body {
 	//button default css
 	.MuiButton-root {
 		letter-spacing: unset;
-		font-size: $font-size-base;
+		font-size: $font-size-h4;
 		text-transform: unset;
 		min-width: auto;
 		line-height: 1.35;
@@ -29,7 +29,7 @@ body {
 		&:hover {
 			background: $color-primary1;
 			color: $color-white;
-			box-shadow: button-shadow;
+			@include button-shadow;
 		}
 		&.Mui-disabled {
 			background-color: $color-hover;
@@ -112,6 +112,12 @@ body {
 				fill: $color-secondary1;
 			}
 		}
+	}
+	.btn-link-type3 {
+		@extend .btn-link-type1;
+		font-size: $font-size-h4;
+		line-height: $line-height2;
+		font-weight: normal;
 	}
 	.btn-small-text {
 		padding: 0;
@@ -283,7 +289,7 @@ body {
 		background: $color-white;
 		z-index: 1;
 		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));
-		font-size: $font-size-base;
+		font-size: $font-size-h4;
 		padding: 0.5em;
 		@include border-radius(50%);
 		svg {
@@ -324,7 +330,7 @@ body {
 			@include justify-content(center);
 			cursor: pointer;
 			svg {
-				width: $font-size-base;
+				width: $font-size-h4;
 			}
 		}
 	}
@@ -648,7 +654,7 @@ body {
 		min-width: 18px;
 		min-height: 18px;
 		height: 18px;
-		padding: 0 2px;
+		padding: 0 3px;
 		font-size: $font-size-subtitle2;
 		font-weight: $font-weight-bold;
 		line-height: $line-height5;
@@ -788,8 +794,8 @@ body {
 		&.link-icon-btn {
 			svg {
 				path {
-					stroke: $color-primary1;
-					stroke-width: 0.3;
+					//stroke: $color-primary1;
+					//stroke-width: 0.3;
 				}
 			}
 		}

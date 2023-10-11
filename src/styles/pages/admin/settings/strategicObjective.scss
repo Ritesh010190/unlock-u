@@ -42,18 +42,6 @@
 	}
 	.so-setting-switch {
 		padding: 15px 15px 30px;
-		.MuiFormControlLabel-label {
-			margin-left: 10px;
-		}
-		.MuiSwitch-root {
-			.MuiSwitch-track {
-				opacity: 1;
-				background: rgba($color-primary2, 0.5);
-			}
-			.Mui-checked + .MuiSwitch-track {
-				background: $color-completed;
-			}
-		}
 	}
 	.so-setting-card-row {
 		.so-setting-card-col {
@@ -285,27 +273,6 @@
 					}
 				}
 			}
-			&.perspective-col3 {
-				.status-switch {
-					.MuiFormControlLabel-root {
-						margin: 0;
-						.MuiSwitch-root {
-							margin-left: 5px;
-							.MuiSwitch-track {
-								background: rgba($color-primary2, 0.5);
-							}
-							.Mui-checked + .MuiSwitch-track {
-								background: $color-completed;
-							}
-						}
-						.MuiTypography-body1 {
-							font-size: $font-size-h6;
-							font-weight: $font-weight-bold;
-							color: $color-secondary1;
-						}
-					}
-				}
-			}
 		}
 	}
 	&:hover {
@@ -341,6 +308,16 @@
 				}
 			}
 		}
+	}
+	.half-rectangular-card {
+		.setting-blue-box {
+			width: 50%;
+			min-height: 200px;
+		}
+	}
+	&.email-other-setting-card {
+		@include flex;
+		@include justify-content(space-between);
 	}
 }
 .engage-setting-card {
@@ -387,6 +364,14 @@
 							width: 14px;
 							height: 14px;
 							margin-right: 5px;
+						}
+						&.disable-label {
+							color: rgba($color-primary2, 0.5);
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
 						}
 					}
 				}

@@ -1059,7 +1059,7 @@ body {
 			background: $color-primary1;
 			height: calc(100% - 51px);
 			position: absolute;
-			left: 34px;
+			left: 32px;
 			top: 30px;
 		}
 		&.contributorsList {
@@ -1428,6 +1428,14 @@ body {
 			}
 		}
 	}
+	&.alignment-contributors-popover {
+		.contributor-details-list {
+			li {
+				cursor: default;
+				pointer-events: none;
+			}
+		}
+	}
 }
 .users-wrapper {
 	.user-head-action {
@@ -1709,7 +1717,15 @@ body {
 	}
 }
 .full-rectangular-card {
-	padding: 30px;
+	padding: 20px;
+	margin-bottom: 10px;
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+}
+.half-rectangular-card {
+	width: calc(50% - 5px);
+	padding: 20px;
 	margin-bottom: 10px;
 	background: $color-white;
 	border: 1.4px solid $color-border-tile;
@@ -1731,4 +1747,68 @@ body {
 	overflow: hidden;
 	white-space: nowrap;
 	max-width: 100%;
+}
+/**information message css start here**/
+.information-message-user {
+	position: -webkit-sticky;
+	position: sticky;
+	width: 100%;
+	left: 0;
+	top: 0px;
+	padding: 3px 3.75em;
+	background: $color-bg-info;
+	@include animation(slideUp 0.8s);
+	z-index: 9;
+	.MuiTypography-h6 {
+		@include inline-flex;
+		@include align-items(center);
+		color: $color-text-info;
+		text-transform: initial;
+		line-height: 14px;
+		svg {
+			margin-right: 0.25em;
+			path {
+				fill: $color-text-info;
+			}
+		}
+	}
+	&.information-message-user-type1 {
+		z-index: 1;
+		position: absolute;
+	}
+}
+.main-wrapper {
+	.chat-bot-btn-box {
+		width: 35px;
+		height: 35px;
+		position: fixed;
+		right: 5px;
+		bottom: 20px;
+		z-index: 9999;
+		.chat-bot-btn-layer {
+			cursor: pointer;
+			position: absolute;
+			width: 35px;
+			height: 35px;
+			@include border-radius(35px);
+			z-index: 1;
+		}
+	}
+	.chat-bot-btn {
+		padding: 5px;
+		width: 35px;
+		height: 35px;
+		border: 1.4px solid $color-white;
+		@include border-radius(35px);
+		background: $color-text-selection;
+		@include transition(all ease-in-out 0.25s);
+		@include animation(bounce 2s 2);
+		.chat-bot-img {
+			cursor: pointer;
+		}
+		img {
+			width: 24px;
+			height: 24px;
+		}
+	}
 }

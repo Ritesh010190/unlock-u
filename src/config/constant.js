@@ -68,7 +68,7 @@ export const marks = [
 	},
 ];
 export const labels = {
-	1: 'Needs improvement',
+	1: 'Needs Improvement',
 	2: 'Average',
 	3: 'Good',
 	4: 'Exceptional',
@@ -515,4 +515,5 @@ export const globalTaskDaysNewFilterLabels = {
 	3: 'Today',
 	4: 'Tomorrow',
 	5: 'This Week',
+	6: 'Delayed',
 };

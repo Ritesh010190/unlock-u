@@ -280,6 +280,9 @@ export const Goals: React.FC<any> = (props) => {
 							if (scoreItem.code === 'Aligned') {
 								return item.isAligned;
 							}
+							if (scoreItem.code === 'default') {
+								return item.isDefaultGoalObjective;
+							}
 							if (scoreItem.code === 'Standalone') {
 								return item.assignmentTypeId === 1;
 							}

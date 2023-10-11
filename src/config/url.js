@@ -2,7 +2,8 @@ export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
 export const BaseUnlockU = process.env.REACT_APP_UNLOCK_U_SERVER;
 export const BaseUnlockUToken = process.env.REACT_APP_UNLOCK_U_TOKEN;
-export const apiEndpointSuffix = process.env.REACT_APP_API_END_POINT_SUFFIX === '-' ? '' : process.env.REACT_APP_API_END_POINT_SUFFIX || '';
+export const apiEndpointSuffix =
+	process.env.REACT_APP_API_END_POINT_SUFFIX === '-' ? '' : process.env.REACT_APP_API_END_POINT_SUFFIX || '';
 
 export const TrialEnvApiUrl = 'https://unlockokr-apim-trial.azure-api.net';
 /** notification */
@@ -72,3 +73,6 @@ export const OkrTrialEnv = `${BaseUrl}/okrtrial${apiEndpointSuffix}`;
 
 // Get about us details
 export const versionDetails = `${UserManagement}/Master`;
+//bulk user default okr
+export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefultOKRTemplate.xlsx`;
+

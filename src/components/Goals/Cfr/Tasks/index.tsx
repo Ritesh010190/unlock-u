@@ -415,13 +415,18 @@ export const Tasks: React.FC<any> = (props) => {
 			const keys = responseAPI ? Object.keys(responseAPI) : [];
 			const messages = keys && keys?.length ? keys.map((item) => responseAPI[item]) : '';
 			let msg = null;
-			if (updateType === 'RemoveKR' || updateType === 'DueDateChanged') {
-				msg = messages || t('taskToastMessage');
+			if (updateType === 'RemoveKR') {
+				msg = t('taskToastMessage');
+			} else if (updateType === 'DueDateChanged' || updateType === 'CheckInUnlink') {
+				msg = t('taskUpdatedToastMessage');
+			}
+			if (msg) {
 				enqueueSnackbar(msg, {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
 			}
+
 			// getAllTask(globalTaskRequest);
 			// let updateTask = tasksCopy.map((item: any) => {
 			// 	if (item.taskId === task.taskId) {
@@ -648,7 +653,7 @@ export const Tasks: React.FC<any> = (props) => {
 				}
 				if (keyName2) {
 					if (keyName2 === 'isAnimated') {
-						taskVal[keyName2] = true;
+						taskVal[keyName2] = task?.isCompleted;
 					} else {
 						taskVal[keyName2] = task[keyName2];
 					}
@@ -685,7 +690,7 @@ export const Tasks: React.FC<any> = (props) => {
 				...task,
 				isCheckedInLinked: isSelected,
 			};
-			callUpdateTaskDetailsAPI(requestPayload);
+			callUpdateTaskDetailsAPI(requestPayload, 'CheckInUnlink');
 			setDueDateError(null);
 		} catch (error) {
 			console.error(error);

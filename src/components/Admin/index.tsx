@@ -35,6 +35,12 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
 		open: false,
 	});
+
+	useEffect(() => {
+		if (!Boolean(props?.okrMasterData)) {
+			props.getOkrMasterData();
+		}
+	}, []);
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
 	const [assessmentSettingTabSelected, setAssessmentSettingTabSelected] = useState<any>({ activeTab: 0 });
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
@@ -43,6 +49,10 @@ export const Admin: React.FC<any> = (props: any) => {
 		open: false,
 		formType: '',
 	});
+
+	const [defaultOkrOpen, setDefaultOkrOpen] = useState<boolean>(false);
+	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
+
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -71,6 +81,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(updateCurrenTabSelection(newValue));
 		dispatch(currentOrgTabs(null));
 		dispatch(currentSettingTabs(null));
+		setDefaultOkrOpen(false);
 	};
 	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -127,7 +138,12 @@ export const Admin: React.FC<any> = (props: any) => {
 			setSettingDropdownSelected({ open: false, formType: 'Add' });
 		}
 	};
-
+	const handleClickDefaultOkr = (event: any) => {
+		setDefaultOkrOpen(true);
+	};
+	const handleImportDrawerOpen = () => {
+		setOpenImportOkr(true);
+	};
 	return (
 		<Fragment>
 			<SubHeader
@@ -145,6 +161,10 @@ export const Admin: React.FC<any> = (props: any) => {
 				openRecognizeDrawer={openRecognizeDrawer}
 				handleTabMenuChange={handleTabMenuChange}
 				handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
+				handleClickDefaultOkr={handleClickDefaultOkr}
+				setDefaultOkrOpen={setDefaultOkrOpen}
+				defaultOkrOpen={defaultOkrOpen}
+				handleImportDrawerOpen={handleImportDrawerOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -211,6 +231,11 @@ export const Admin: React.FC<any> = (props: any) => {
 						handleAddAssessmentFormBtnClick={handleAddAssessmentFormBtnClick}
 						assessmentFormType={assessmentFormType}
 						setAssessmentFormType={setAssessmentFormType}
+						setDefaultOkrOpen={setDefaultOkrOpen}
+						defaultOkrOpen={defaultOkrOpen}
+						handleClickDefaultOkr={handleClickDefaultOkr}
+						openImportOkr={openImportOkr}
+						setOpenImportOkr={setOpenImportOkr}
 					/>
 				</AdminTabPanel>
 

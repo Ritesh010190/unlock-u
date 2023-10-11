@@ -3,13 +3,13 @@ body {
 	font-family: $font-family-lato;
 	font-weight: $font-weight-regular;
 	font-size: $font-size-base;
-	line-height: $line-height2;
+	line-height: $line-height3;
 	color: $color-primary2;
 	.MuiButton-root,
 	.MuiIconButton-root {
 		font-weight: $font-weight-regular;
 		letter-spacing: unset;
-		font-size: $font-size-base;
+		font-size: $font-size-h4;
 		color: $color-primary2;
 	}
 	.MuiTypography-h1,
@@ -65,7 +65,7 @@ body {
 	.MuiTypography-button,
 	.MuiMenuItem-root,
 	p {
-		font-size: $font-size-p-body1;
+		font-size: $font-size-base;
 		line-height: $line-height2;
 		color: $color-primary2;
 		font-weight: $font-weight-regular;

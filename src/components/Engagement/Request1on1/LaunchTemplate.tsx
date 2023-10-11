@@ -186,6 +186,7 @@ export const LaunchTemplate = (props: any) => {
 					delegateTo: null,
 					isError: true,
 					copiedTaskId: copyTask?.taskId || null,
+					isCheckedInLinked: copyTask?.isCheckedInLinked || false,
 				};
 				requestPayload1 = handleSaveCallBack(requestPayload1, 'direct');
 				allFinalTask.push({ ...requestPayload1 });
@@ -910,7 +911,11 @@ export const LaunchTemplate = (props: any) => {
 						}
 					}
 					if (key2) {
-						taskVal[key2] = task[key2];
+						if (key2 === 'isAnimated') {
+							taskVal[key2] = task?.isCompleted;
+						} else {
+							taskVal[key2] = task[key2];
+						}
 					}
 					if (key3) {
 						taskVal[key3] = task[key3];
@@ -944,7 +949,11 @@ export const LaunchTemplate = (props: any) => {
 						}
 					}
 					if (key2) {
-						taskVal[key2] = task[key2];
+						if (key2 === 'isAnimated') {
+							taskVal[key2] = task?.isCompleted;
+						} else {
+							taskVal[key2] = task[key2];
+						}
 					}
 					if (key3) {
 						taskVal[key3] = task[key3];
@@ -1175,13 +1184,13 @@ export const LaunchTemplate = (props: any) => {
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
 
 			if (task?.taskId && task?.isTaskAddedNew) {
-				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted', 'isAnimated');
 			} else {
 				setLoader(true);
 				if (type === Enums.ONE) {
-					callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+					callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted', 'isAnimated');
 				} else {
-					callUpdateOthersTaskDetailsAPI(updatedTaskDetails, 'isCompleted');
+					callUpdateOthersTaskDetailsAPI(updatedTaskDetails, 'isCompleted', 'isAnimated');
 				}
 				const requestPayload = { taskId: task.taskId, isCompleted: checked };
 				const taskCompleteResponse: any = await dispatch(completedGlobalTask(requestPayload));
@@ -1190,16 +1199,16 @@ export const LaunchTemplate = (props: any) => {
 					// getAllTask(data);
 					setLoader(false);
 				} else {
-					const responseAPI = taskCompleteResponse?.data?.messageList || {};
-					const keys = Object.keys(responseAPI);
-					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-					console.error('handleCompleteTaskOnEdit ===> Error ', messages);
+					// const responseAPI = taskCompleteResponse?.data?.messageList || {};
+					// const keys = Object.keys(responseAPI);
+					// const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					// console.error('handleCompleteTaskOnEdit ===> Error ', messages);
 					// showApiMsgs(`${messages} `, 'error');
 					setLoader(false);
 				}
 			}
 		} catch (error) {
-			console.error('handleCompleteTaskOnEdit ===> Error ', error);
+			// console.error('handleCompleteTaskOnEdit ===> Error ', error);
 			// showApiMsgs(t('someErrorOccurred'), 'error');
 		}
 	};
@@ -1340,11 +1349,18 @@ export const LaunchTemplate = (props: any) => {
 			},
 			goalLinkDetails: requestPayload?.linkedKRDetails,
 			checkInLinkDetails: null,
-			requestLinkDetails: null,
+			requestLinkDetails: {
+				senderName: formDetails?.isReciver ? formDetails?.firstName || '' : 'You', // userDetail?.firstName || ''
+				reciverName: formDetails?.isReciver ? 'You' : formDetails?.firstName || '',
+				oneToOneTitel: formDetails?.title || '',
+				isLinkGreyedOut: false,
+				toolTipText: '',
+			},
 			isError: requestPayload?.isError || false,
 			copiedTaskId: requestPayload?.copiedTaskId || null,
 			link: requestPayload.link,
 			isRecentlyAdded: requestPayload?.isRecentlyAdded || false,
+			isCheckedInLinked: requestPayload?.isCheckedInLinked || false,
 		};
 		if (type === 'direct') {
 			return newTask;

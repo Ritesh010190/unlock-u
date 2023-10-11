@@ -65,10 +65,10 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		return globalTaskSourceLabelsVal && globalTaskSourceLabelsVal[typeId];
 	};
 	const getTitleName = (sender: any, receiver: any) => {
-		if (sender && sender?.toLowerCase() === 'you') {
+		if (sender && sender?.toLowerCase() === 'you' && receiver) {
 			return `1-on-1 between ${sender} and ${receiver}`;
 		} else {
-			return `1-on-1 between ${sender} and ${receiver}`;
+			return sender && receiver ? `1-on-1 between ${sender} and ${receiver}` : null;
 		}
 	};
 	const isDisable = () => {
@@ -245,7 +245,13 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 								handleClick={(e: any) => handleCheckInSelection(e, true)}
 								className='blue-btn link-icon-btn'
 								icon={<CheckinLinkIcon />}
-								title={isDisable() ? t('disableQuickLinkTitle') : t('addCheckIn')}
+								title={
+									isDisable()
+										? formDetails?.isCompleted
+											? t('disableQuickLinkTitleForCompleted')
+											: t('disableQuickLinkTitle')
+										: t('addCheckIn')
+								}
 								buttonType={'disableButtonTooltip'}
 								wrapClassName={'disable-button-wrap'}
 							/>
@@ -317,10 +323,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)} */}
-					{formDetails?.taskTypeId &&
-					formDetails?.taskTypeId === Enums.THREE &&
-					callingFrom !== 'OneOnOneTask' &&
-					callingFrom !== 'CheckInTask' ? (
+					{formDetails?.taskTypeId && formDetails?.taskTypeId === Enums.THREE ? (
 						<Tooltip
 							arrow
 							classes={{ popper: 'tooltip-layout12' }}
@@ -334,7 +337,9 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 													formDetails?.requestLinkDetails?.reciverName
 											  )}
 										<br />
-										{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										{formDetails?.requestLinkDetails?.oneToOneTitel
+											? `"${formDetails?.requestLinkDetails?.oneToOneTitel}"`
+											: null}
 									</>
 								) : (
 									<>
@@ -345,7 +350,9 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 													formDetails?.requestLinkDetails?.reciverName
 											  )}
 										<br />
-										{`"${formDetails?.requestLinkDetails?.oneToOneTitel}"`}
+										{formDetails?.requestLinkDetails?.oneToOneTitel
+											? `"${formDetails?.requestLinkDetails?.oneToOneTitel}"`
+											: null}
 									</>
 								)
 							}

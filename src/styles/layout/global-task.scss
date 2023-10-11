@@ -231,26 +231,6 @@
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);
-	.status-switch {
-		.MuiFormControlLabel-root {
-			margin-left: 0px;
-
-			.MuiFormControlLabel-label {
-				font-size: $font-size-h5;
-				line-height: $line-height2;
-				margin-right: 5px;
-			}
-		}
-		.MuiSwitch-root {
-			order: 2;
-			.MuiSwitch-track {
-				background: rgba($color-primary2, 0.5);
-			}
-			.Mui-checked + .MuiSwitch-track {
-				background: $color-primary1;
-			}
-		}
-	}
 
 	.global-task-head-right {
 		@include flex;

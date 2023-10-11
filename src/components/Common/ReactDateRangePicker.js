@@ -186,7 +186,7 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			startDT = formatDate(range?._d);
 		}
-		handleDateSelection(range, startDT, endDT, selectionType, false);
+		handleDateSelection(range, startDT, endDT, selectionType, false, selectedCycleDetails, selectedCycleDetails);
 		setOpenCalender(false);
 	};
 	// below commented method is used for End Of month buttons click
@@ -275,10 +275,18 @@ export default function ReactDateRangePicker(props) {
 		year && setCurrentSelectedCycleYear(year);
 		setSelectedCycleDetails({ ...quarterData, year });
 
-		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType, true, {
-			...quarterData,
-			year,
-		});
+		handleDateSelection(
+			momentDate,
+			quarterData?.startDate,
+			quarterData?.endDate,
+			selectionType,
+			true,
+			{
+				...quarterData,
+				year,
+			},
+			selectedCycleDetails
+		);
 	};
 
 	const handleCloseModal = (e, action) => {
@@ -713,7 +721,7 @@ export default function ReactDateRangePicker(props) {
 			{showBottomText && (
 				<Box className='cycle-and-remaining-days'>
 					<Typography id='cycle-detail' variant='h6'>
-						{`${t('cycle')} ${
+						{`${t('cycle')}: ${
 							selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
 						}`}
 					</Typography>

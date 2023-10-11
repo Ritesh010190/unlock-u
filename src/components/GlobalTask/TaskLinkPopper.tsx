@@ -127,7 +127,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 			>
 				{formDetails && formDetails?.link && formDetails?.link?.length > 0 ? (
 					<Box className={`selected-item selected-chip `}>
-						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={'URLs'}>
+						<Tooltip arrow classes={{ popper: 'tooltip-layout12' }} title={'Links'}>
 							<Box className={`chip-tag ${isDisable() ? 'disable-chip' : ''}`}>
 								<AddLinkIcon />
 								<Typography variant='h6'>{formDetails?.link?.length}</Typography>
@@ -138,7 +138,13 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 					<OKRButton
 						className='blue-btn link-icon-btn'
 						icon={<AddLinkIcon />}
-						title={isDisable() ? t('disableQuickLinkTitle') : t('addLink')}
+						title={
+							isDisable()
+								? formDetails?.isCompleted
+									? t('disableQuickLinkTitleForCompleted')
+									: t('disableQuickLinkTitle')
+								: t('addLink')
+						}
 						disabled={isDisable() ? true : false}
 						buttonType={'disableButtonTooltip'}
 						wrapClassName={'disable-button-wrap'}
@@ -189,7 +195,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 												inputRef={inputRef}
 												className='user-search-field helperText-bottom'
 												id='add-link-field'
-												placeholder={t('Add  Link')}
+												placeholder={t('addLinkPlaceholder')}
 												fullWidth
 												onChange={(e) => handleLinkChange(e)}
 												value={linkText}
@@ -255,7 +261,7 @@ export const TaskLinkPopper: React.FC<any> = (props: any) => {
 														inputRef={inputRef}
 														className='user-search-field helperText-bottom'
 														id='add-link-field'
-														placeholder={t('Add  Link')}
+														placeholder={t('addLinkPlaceholder')}
 														fullWidth
 														onChange={(e) => handleLinkChange(e)}
 														//value={linkText}

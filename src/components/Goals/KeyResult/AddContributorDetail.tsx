@@ -487,7 +487,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							selectedCycleDetails={props.userSelectedCycle}
 						/>
 					</Box>
-					{/* {!hideKrConfidence && (
+					{!hideKrConfidence && (
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<KrConfidence
 								{...props}
@@ -507,7 +507,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								showWeekelyTrend={false}
 							/>
 						</Box>
-					)} */}
+					)}
 					<Box className='drawer-input-field kr-measure-unit become-measure-unit'>
 						<FormLabel component='legend'>
 							{t('manageProgress')}

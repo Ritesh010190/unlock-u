@@ -153,6 +153,15 @@
 		.MuiTypography-h2 {
 			padding-bottom: 5px;
 			color: $color-threshold;
+			font-weight: $font-weight-black;
+			@include flex;
+			sup {
+				font-size: $font-size-h6;
+				line-height: 12px;
+				vertical-align: middle;
+				margin-top: 3px;
+				margin-left: 1px;
+			}
 		}
 	}
 	.progress-card-bottom {
@@ -293,6 +302,17 @@
 				padding-bottom: 0.5em;
 				padding-top: 15px;
 				.user-team-info {
+					.MuiTypography-h2 {
+						font-weight: $font-weight-black;
+						@include flex;
+						sup {
+							font-size: $font-size-h6;
+							line-height: 12px;
+							vertical-align: middle;
+							margin-top: 3px;
+							margin-left: 1px;
+						}
+					}
 					.MuiTypography-h2,
 					.MuiTypography-subtitle2 {
 						color: $color-white;

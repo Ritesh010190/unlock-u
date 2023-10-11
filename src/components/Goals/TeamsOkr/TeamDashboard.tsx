@@ -17,16 +17,8 @@ import { ProgressDownArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg
 import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const TeamsDashboard: React.FC<any> = (props) => {
-	const {
-		handleMenuAction,
-		teamsOKRDetails,
-		t,
-		setAnchorEl,
-		setOpen,
-		teamsOKR,
-		handleCardClick,
-		cardDashboard,
-	} = props;
+	const { handleMenuAction, teamsOKRDetails, t, setAnchorEl, setOpen, teamsOKR, handleCardClick, cardDashboard } =
+		props;
 
 	const userDetail = getUserDetails();
 	const currentUser = getCurrentUserDetails();
@@ -62,7 +54,10 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-top'>
 					{cardData && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
-							<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
+							<Typography variant='h2' id={`score-${cardId}`}>
+								{`${cardData[0].score}`}
+								<sup>%</sup>
+							</Typography>
 							{/* {cardData[0]?.isDeltaVisible &&
 								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started' id={`delta-score-${cardId}`}>
@@ -74,7 +69,9 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 								))} */}
 						</Box>
 					) : (
-						<Typography variant='h2'>0%</Typography>
+						<Typography variant='h2'>
+							0<sup>%</sup>
+						</Typography>
 					)}
 					<Box className={`progress-card-name ${cardClassName}`}>
 						<span>{cardName}</span>
@@ -155,7 +152,8 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 											teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0
 												? teamsOKRDetails?.teamAvgScore || 0
 												: 0
-										}%`}
+										}`}
+										<sup>%</sup>
 									</Typography>
 								</Box>
 

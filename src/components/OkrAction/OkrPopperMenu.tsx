@@ -538,6 +538,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						id={`kebab-btn-${goalId}`}
 					/>
 				)
+			) : props.readOnlyView === true ? (
+				<></>
 			) : (
 				<OKRButton
 					title={t('moreOptions')}
@@ -1048,26 +1050,29 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('Notes')} />
 												</MenuItem>,
-												!isLocked && okr.teamId < 1 && !props.readOnlyView && (
-													<MenuItem
-														key={'delete-okr'}
-														id={'delete-okr'}
-														onClick={(e: any) => {
-															setAnchorEl(null);
-															setOpenMenu(false);
-															handleDeleteOkr(e, okr, kr, type);
-														}}
-													>
-														<ListItemIcon>
-															<DeleteIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('delete')} />
-													</MenuItem>
-												),
+												!isLocked &&
+													okr.teamId < 1 &&
+													((goalType === 'okr' && !okr.isDefaultGoalObjective) ||
+														(goalType === 'kr' && kr && !kr.isDefaultGoalKey)) && (
+														<MenuItem
+															key={'delete-okr'}
+															id={'delete-okr'}
+															onClick={(e: any) => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																handleDeleteOkr(e, okr, kr, type);
+															}}
+														>
+															<ListItemIcon>
+																<DeleteIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('delete')} />
+														</MenuItem>
+													),
 
 												!isLocked &&
 													okr.teamId > 0 &&
-													(props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && !props.readOnlyView  && (
+													(props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && (
 														<MenuItem
 															key={'delete-okr'}
 															id={'delete-okr'}

@@ -383,7 +383,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										text={t('attributesLabel')}
 										title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
 										tooltipClassName={`${
-											!checkMandatoryFieldforObjective() && finalSubmitted ? 'tooltip-layout3 tooltip-error-new' : ''
+											!checkMandatoryFieldforObjective() && finalSubmitted
+												? 'tooltip-layout3 tooltip-error-new'
+												: 'tooltip-layout3'
 										}`}
 										openTooltip={!checkMandatoryFieldforObjective() && finalSubmitted ? true : false}
 									/>
@@ -532,8 +534,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								? ''
 								: 'hidden-actions'
 						}`}
-						display='flex'
-						justifyContent='flex-end'
 					>
 						{/* <OKRButton
 							className='button-blue-text create-add-another'

@@ -19,7 +19,7 @@ import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 const nodeWidth = 340;
 const nodeHeight = 150;
 const CustomNodeContent = (props: any) => {
-	const { virtualLink, toggleVirtualLink } = props;
+	const { virtualLink, toggleVirtualLink, okrMasterData } = props;
 	const { t } = useTranslation();
 
 	const getTitleName = () => {
@@ -111,7 +111,6 @@ const CustomNodeContent = (props: any) => {
 								? 'only-contributor'
 								: ''
 						}`}
-						style={{ display: 'flex' }}
 						onClick={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
@@ -256,7 +255,8 @@ const CustomNodeContent = (props: any) => {
 									contributorDetailsType={true}
 									isOnHoverVisible={true}
 									viewType='okrList'
-									contributorClassName={'contributor-details-popover'}
+									alignmentMapTab={true}
+									contributorClassName={'contributor-details-popover alignment-contributors-popover'}
 									//virtualAlignmentList={virtualAlignmentList}
 									//virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 									//getVirtuals={getVirtuals}
@@ -278,7 +278,6 @@ const CustomNodeContent = (props: any) => {
 			<></>
 		);
 	};
-
 	return (
 		<foreignObject
 			id={`org-foreignObject-card_${props.data.id}`}
@@ -296,6 +295,9 @@ const CustomNodeContent = (props: any) => {
 				{getKrInfoHeading()}
 				{((props.data.type === 2 && props.data.teams) || (props.data.type !== 3 && props.data.type !== 4)) && (
 					<Box className='card-top'>
+						{props.data.isDefaultGoalObjective && (
+							<Chip className='default-gray-chip' label={okrMasterData?.defaultOkrTagName} />
+						)}
 						{getTitleName()}
 						<Box className='card-middle'>
 							{props.data.type !== 1 && props.data.teamName && props.data.teamId ? (

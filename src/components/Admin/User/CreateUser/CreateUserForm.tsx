@@ -751,6 +751,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										/>
 									}
 									label={t('inviteUser')}
+									className='toggle-label'
 								/>
 								<Typography className='short-des-text'>
 									{getUserFieldData(userDataFields.isEmailSend) ? t('enableInviteLabel') : t('disableInviteLabel')}
