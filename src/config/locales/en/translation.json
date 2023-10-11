@@ -1708,7 +1708,7 @@
 	"changingMetricAlert":"Changing the metric? You will not be able to recover the assigned target once change.",
 	"stillWantToChange":"Do you still want to change it?",
 	"toConfirmEnterText":"To confirm, please enter the ",
-	"defaultKrAttributeText":"You do not have permission to change these attributes, they are set by the administrator. However, you still can set the sentiments.",
+	"defaultKrAttributeText":"You do not have permission to change these attributes, they are set by the administrator. However, you still can set the confidence.",
 	"backContributor":"Add/edit contributor",
 	"noAcademiesMainHead":"Currently, No Academies have been set up",
 	"noAcademiesSubHead":"Academies are groups of specialized courses",
