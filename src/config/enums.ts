@@ -29,6 +29,8 @@ export enum Enums {
 	DELETE_TEXT = 'Delete',
 	UNLOCK_TEXT = 'Unlock',
 	CONFIRM_TEXT = 'CONFIRM',
+	CHANGE_TEXT = 'Change',
+	METRIC_TEXT = 'Metric',
 
 	/**  */
 	ACTIVE = 'active',

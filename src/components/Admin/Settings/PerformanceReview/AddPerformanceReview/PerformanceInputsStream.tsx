@@ -42,8 +42,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		finalRatingTotalError,
 	} = props;
 	const { t } = useTranslation();
-	const [modalDateChanged, setModalDateChanged] = useState<any>({ open: false, message: '', range: '', key: '', isShown: false });
-console.log('finalRatingTotalError', finalRatingTotalError);
+	const [modalDateChanged, setModalDateChanged] = useState<any>({
+		open: false,
+		message: '',
+		range: '',
+		key: '',
+		isShown: false,
+	});
+	console.log('finalRatingTotalError', finalRatingTotalError);
 	const staticErrorObj = {
 		error: '',
 		helperText: '',
@@ -58,7 +64,12 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 
 	const handleDateChange = (range: any, key: string, skip = false) => {
 		if (type === 'Edit' && !skip && !modalDateChanged.isShown) {
-			setModalDateChanged({ open: true, message: 'Please note that adjusting the dates will automatically update the grace period as well.', key, range });
+			setModalDateChanged({
+				open: true,
+				message: 'Please note that adjusting the dates will automatically update the grace period as well.',
+				key,
+				range,
+			});
 		} else if (key === 'SelfRatingDuration') {
 			setSelfRatingDurationError(staticErrorObj);
 			setSelfRatingDuration(range);
@@ -76,7 +87,7 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 			setFinalRatingDuration(range);
 			setIsPerformanceFormEdited(true);
 		}
-	}
+	};
 
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
@@ -106,6 +117,7 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 								/>
 							}
 							label={''}
+							className='toggle-label toggle-no-label'
 						/>
 					</Box>
 
@@ -123,8 +135,8 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 								}
 								disabled={
 									!performanceFormData?.isOkrProgressPercentage ||
-										type === 'View' ||
-										(type === 'Edit' && editableDetails.status === Enums.TWO)
+									type === 'View' ||
+									(type === 'Edit' && editableDetails.status === Enums.TWO)
 										? true
 										: false
 								}
@@ -174,6 +186,7 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 							/>
 						}
 						label={''}
+						className='toggle-label toggle-no-label'
 					/>
 				</Box>
 				<Box className='setting-user-action'>
@@ -190,8 +203,8 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 							}
 							disabled={
 								!performanceFormData?.isSelfRatingPercentage ||
-									type === 'View' ||
-									(type === 'Edit' && editableDetails.status === Enums.TWO)
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
 									? true
 									: false
 							}
@@ -219,10 +232,11 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText
-						? 'custom-error-field'
-						: ''
-						}`}
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -285,6 +299,7 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 							/>
 						}
 						label={''}
+						className='toggle-label toggle-no-label'
 					/>
 				</Box>
 				<Box className='setting-user-action'>
@@ -301,8 +316,8 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 							}
 							disabled={
 								!performanceFormData?.isThreeSixtyEnabled ||
-									type === 'View' ||
-									(type === 'Edit' && editableDetails.status === Enums.TWO)
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
 									? true
 									: false
 							}
@@ -330,11 +345,12 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
 						threeSixtyRatingDurationError?.helperText
-						? 'custom-error-field'
-						: ''
-						}`}
+							? 'custom-error-field'
+							: ''
+					}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -413,8 +429,8 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 							}
 							disabled={
 								!performanceFormData?.isManagerRatingPercentage ||
-									type === 'View' ||
-									(type === 'Edit' && editableDetails.status === Enums.TWO)
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
 									? true
 									: false
 							}
@@ -442,10 +458,11 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
-						? 'custom-error-field'
-						: ''
-						}`}
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -523,7 +540,12 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 								</>
 							}
 							disabled={true}
-							value={parseInt(performanceFormData?.okrProgressPercentage) + parseInt(performanceFormData?.selfRatingPercentage) + parseInt(performanceFormData?.threeSixtyPercentage) + parseInt(performanceFormData?.managerRatingPercentage) || '100'}
+							value={
+								parseInt(performanceFormData?.okrProgressPercentage) +
+									parseInt(performanceFormData?.selfRatingPercentage) +
+									parseInt(performanceFormData?.threeSixtyPercentage) +
+									parseInt(performanceFormData?.managerRatingPercentage) || '100'
+							}
 							name={'finalRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
@@ -543,18 +565,17 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 								),
 							}}
 							error={
-								finalRatingTotalError?.type === 'finalRatingTotal' && finalRatingTotalError?.helperText
-									? true
-									: false
+								finalRatingTotalError?.type === 'finalRatingTotal' && finalRatingTotalError?.helperText ? true : false
 							}
 						/>
 					</Box>
 				</Box>
 				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText
-						? 'custom-error-field'
-						: ''
-						}`}
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
 				>
 					<FormLabel
 						id='set-a-duration'
@@ -589,13 +610,13 @@ console.log('finalRatingTotalError', finalRatingTotalError);
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.finalRatingPercentage)}
 						isTooltip={true}
-					// isDatePickerDisable={
-					// 	(!selectedDateRange && !completeByDate) ||
-					// 	type === 'View' ||
-					// 	(type === 'Edit' && editableDetails.status === Enums.TWO)
-					// 		? true
-					// 		: false
-					// }
+						// isDatePickerDisable={
+						// 	(!selectedDateRange && !completeByDate) ||
+						// 	type === 'View' ||
+						// 	(type === 'Edit' && editableDetails.status === Enums.TWO)
+						// 		? true
+						// 		: false
+						// }
 					/>
 
 					{/* {finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText ? (

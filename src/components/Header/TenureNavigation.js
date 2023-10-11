@@ -16,8 +16,8 @@ import {
 	ListItemText,
 	Link,
 } from '@material-ui/core';
-import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
-import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
+import { BackArrow } from '../../config/svg/GlobalSvg';
+import { DownArrowIcon, LeftArrow, RightArrow, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { HOME, USER_VIEW, ORGANIZATIONS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
@@ -41,7 +41,7 @@ const TenureStepper = (props) => {
 		if (okrCreationInProgress) {
 			event.preventDefault();
 			event.stopPropagation();
-			dispatch(showOnCreatePopup({ open: true, type: 'tab', data:{}, event: { ...event } }));
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
 			return false;
 		}
 		props.resetOkr();
@@ -56,7 +56,7 @@ const TenureStepper = (props) => {
 		if (okrCreationInProgress) {
 			event.preventDefault();
 			event.stopPropagation();
-			dispatch(showOnCreatePopup({ open: true, type: 'tab', data:{}, event: { ...event } }));
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
 			return false;
 		}
 		props.resetOkr();
@@ -114,7 +114,9 @@ const TenureStepper = (props) => {
 						title={`${t('nextCycle')}`}
 						className='tenure-next'
 						id='tenure-btn-next'
-						handleClick={(e) => {handleNext(e)}}
+						handleClick={(e) => {
+							handleNext(e);
+						}}
 						disabled={activeStep === maxSteps - 1}
 						icon={theme.direction === 'rtl' ? <LeftArrow /> : <RightArrow />}
 					/>
@@ -124,7 +126,9 @@ const TenureStepper = (props) => {
 						title={`${t('previousCycle')}`}
 						className='tenure-previous'
 						id='tenure-btn-previous'
-						handleClick={(e) => {handleBack(e)}}
+						handleClick={(e) => {
+							handleBack(e);
+						}}
 						disabled={activeStep === 0}
 						icon={theme.direction === 'rtl' ? <RightArrow /> : <LeftArrow />}
 					/>
@@ -447,7 +451,7 @@ export default function TenureNavigation(props) {
 		if (okrCreationInProgress) {
 			event.preventDefault();
 			event.stopPropagation();
-			dispatch(showOnCreatePopup({ open: true, type: 'tab', data:{}, event: { ...event } }));
+			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
 			return false;
 		}
 		setOpenTenureList(true);

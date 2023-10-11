@@ -57,6 +57,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			backGroundColorCode,
 			colorCode,
 			classList,
+			userCount = 0,
 		} = props;
 		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
 			return (
@@ -170,9 +171,16 @@ export const MultiSelect: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				);
+			case 'numberUserLabel':
+				return (
+					<div className='selected-chip'>
+						<div className='primary-text'>{label}</div>
+						<div className='secondary-text'>{userCount + ' Users'}</div>
+					</div>
+				);
 			default:
 				return (
-					<div>
+					<div className='selected-chip'>
 						<div className='primary-text'>{label}</div>
 						<div className='secondary-text'>{emailId}</div>
 					</div>
@@ -361,6 +369,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				components={{
 					MenuList,
 				}}
+				//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>

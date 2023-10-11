@@ -55,36 +55,69 @@
 		.back-to-main {
 			padding-bottom: 0px;
 			margin-right: 10px;
-			button {
-				@include flex;
-				@include align-items(center);
-				padding: 0;
-				font-size: $font-size-h6;
-				color: $color-primary1;
-				font-weight: $font-weight-bold;
-				svg {
-					width: 16px;
-					height: 16px;
-					margin-right: 3px;
-					path {
-						fill: $color-primary1;
-					}
-				}
-				&:hover {
-					background-color: transparent;
-				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
-			}
+			// button {
+			// 	@include flex;
+			// 	@include align-items(center);
+			// 	padding: 0;
+			// 	font-size: $font-size-h6;
+			// 	color: $color-primary1;
+			// 	font-weight: $font-weight-bold;
+			// 	svg {
+			// 		width: 16px;
+			// 		height: 16px;
+			// 		margin-right: 3px;
+			// 		path {
+			// 			fill: $color-primary1;
+			// 		}
+			// 	}
+			// 	&:hover {
+			// 		background-color: transparent;
+			// 	}
+			// 	.MuiTouchRipple-root {
+			// 		display: none;
+			// 	}
+			// }
 		}
 	}
 	.request-sub-head-right {
 		@include flex;
-		.btn-circle-white {
+		.btn-circle-white,
+		.download-btn {
 			margin-right: 10px;
 			margin-top: 5px;
 			cursor: pointer;
+		}
+		.download-btn {
+			@include flex;
+			@include justify-content(center);
+			@include align-items(center);
+			padding: 0;
+			width: 40px;
+			height: 40px;
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(100%);
+			svg {
+				width: 16px;
+				height: 16px;
+				margin: 0px;
+				path {
+					fill: $color-primary2;
+				}
+			}
+			&:hover,
+			&.Mui-selected {
+				background-color: $color-expanded-tiles;
+				border-color: $color-primary1;
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+					circle {
+						stroke: $color-primary1;
+					}
+				}
+			}
 		}
 	}
 }

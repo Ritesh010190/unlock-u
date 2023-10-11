@@ -95,8 +95,15 @@ export const QuesAns: React.FC<any> = (props) => {
 			((isFormEdited && isDataChanged()) || isNewTaskEdited || isTaskEdited) &&
 			checkUnSavePopUpVisible(event)
 		) {
+			const popupEditorElement = document.getElementsByClassName('ck-body-wrapper');
+			let editorPopup = true;
+			if (popupEditorElement.length > 0) {
+				if (popupEditorElement[0]?.contains(event.target)) {
+					editorPopup = false;
+				}
+			}
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+			if (editorPopup && (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target))) {
 				event.preventDefault();
 				event.stopPropagation();
 				setModalProps({ open: true, event: event });

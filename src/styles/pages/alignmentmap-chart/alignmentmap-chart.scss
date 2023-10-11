@@ -340,7 +340,9 @@ foreignObject[class*='alignment-card-wrap_'] {
 	@include border-radius(6px);
 	overflow: initial;
 	&:hover {
-		@include box-shadow(0px 0px 10px rgba($color-primary2, 0.12));
+		.alignment-okr-card {
+			@include box-shadow(0px 0px 10px rgba($color-primary2, 0.12));
+		}
 	}
 }
 .alignment-okr-card {
@@ -371,7 +373,13 @@ foreignObject[class*='alignment-card-wrap_'] {
 		}
 	}
 	.card-top {
-		padding: 15px 20px;
+		padding: 18px 20px;
+		position: relative;
+		.default-gray-chip {
+			position: absolute;
+			top: 2px;
+			left: 20px;
+		}
 	}
 	.card-middle {
 		@include flex;
@@ -510,24 +518,28 @@ foreignObject[class*='alignment-card-wrap_'] {
 				display: none;
 			}
 			.progress-timestamp-info {
-				width: 35px;
+				width: 45px;
 				@include flex;
 				@include justify-content(flex-start);
-				margin: 3px 5px 3px 0;
-				order: 1;
+				margin: 3px 0px 0 10px;
+				order: 2;
 				h5 {
 					color: $color-threshold;
+					font-weight: $font-weight-black;
 					sup {
-						font-size: $font-size-h6;
-						line-height: 12px;
-						vertical-align: super;
+						font-size: 10px;
+						line-height: 10px;
+						vertical-align: middle;
+						display: inline-block;
+						margin-top: -6px;
+						margin-left: 1px;
 					}
 				}
 			}
 
 			.MuiSlider-root {
 				padding: 0;
-				width: calc(100% - 35px);
+				width: calc(100% - 45px);
 				min-width: 152px;
 				height: 7px;
 				display: block;
@@ -580,7 +592,8 @@ foreignObject[class*='alignment-card-wrap_'] {
 				@include align-items(center);
 			}
 			.kr-col1 {
-				width: calc(100% - 160px);
+				max-width: calc(100% - 170px);
+				min-width: calc(100% - 170px);
 				position: relative;
 				.align-icon {
 					position: absolute;
@@ -616,12 +629,14 @@ foreignObject[class*='alignment-card-wrap_'] {
 				}
 			}
 			.kr-col2 {
-				width: 90px;
+				max-width: 110px;
+				min-width: 110px;
 				margin: 0 5px;
 			}
 			.kr-col3 {
-				width: 70px;
-				@include justify-content(flex-end);
+				max-width: 60px;
+				min-width: 60px;
+				//@include justify-content(flex-end);
 				.alignment-card-confidence {
 					margin-right: 5px;
 					@include flex;
@@ -657,7 +672,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 				margin-left: 5px;
 			}
 			.progress-value {
-				min-width: 45px;
+				min-width: 50px;
 				height: 24px;
 				background: $color-bg-krscore;
 				border: 1px solid $color-border-krscore;
@@ -677,10 +692,11 @@ foreignObject[class*='alignment-card-wrap_'] {
 			}
 			&.no-team-con {
 				.kr-col1 {
-					width: calc(100% - 70px);
+					max-width: calc(100% - 60px);
+					min-width: calc(100% - 60px);
 				}
 				.kr-col2 {
-					width: auto;
+					display: none;
 					margin: 0;
 				}
 			}
@@ -705,7 +721,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 			min-height: 52px;
 			.drawer-title {
 				.MuiTypography-root {
-					font-size: $font-size-base;
+					font-size: $font-size-h4;
 					line-height: $line-height2;
 				}
 			}
@@ -749,4 +765,5 @@ foreignObject[class*='alignment-card-wrap_'] {
 		}
 	}
 }
+
 // .main-drawer-panel.drawer-no-footer .drawer-area .drawer-head

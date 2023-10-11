@@ -26,6 +26,7 @@ import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/c
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { OkrTeamDropdown } from '../../Common/OkrTeamDropdown';
+import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -582,10 +583,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const onHandleLinkObjectiveClick = async (event: any) => {
 		if (
-			goalsAttribute.goalObjectiveId &&
-			goalsAttribute?.goalObjectiveId !== 0 &&
-			goalsAttribute.createdBy !== loggedInUserDetail.employeeId &&
-			goalsAttribute.owner !== loggedInUserDetail.employeeId
+			goalsAttribute.isDefaultGoalObjective ||
+			(goalsAttribute.goalObjectiveId &&
+				goalsAttribute?.goalObjectiveId !== 0 &&
+				goalsAttribute.createdBy !== loggedInUserDetail.employeeId &&
+				goalsAttribute.owner !== loggedInUserDetail.employeeId)
 		) {
 		} else {
 			setLinkObjectiveUserAnchorEl(linkObjectiveUserAnchorEl ? null : event.currentTarget);
@@ -806,12 +808,26 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			<Box className='drawer-inner-content'>
 				<Box className='drawer-content-panel'>
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
+						{goalsAttribute.isDefaultGoalObjective && (
+							<>
+								<InformationMessage
+									messageText={t('defaultAttributeText')}
+									icon={true}
+									className={'information-message-user information-message-user-type1'}
+								/>
+							</>
+						)}
 						<Box className='drawer-input-field helperText-bottom' id='obj-name'>
 							<TextField
 								id='objective-field'
 								label={t('objectiveName')}
 								placeholder={t('giveNameGoalAttributeText')}
-								InputProps={{ 'aria-label': t('objective'), disableUnderline: true, autoFocus: true }}
+								InputProps={{
+									'aria-label': t('objective'),
+									disableUnderline: true,
+									autoFocus: true,
+									disabled: goalsAttribute.isDefaultGoalObjective,
+								}}
 								fullWidth
 								multiline
 								rows={2}
@@ -855,6 +871,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												className={`${item.okrNatureId === nature ? 'active' : ''}`}
 												id={item.okrNatureId === 1 ? 'aspirational-btn' : 'committed-btn'}
 												tooltipClassName='tooltip-layout4'
+												disabled={goalsAttribute.isDefaultGoalObjective}
 											/>
 										))}
 									</ButtonGroup>
@@ -868,7 +885,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)}
 						{loggedInUserDetail.isTeamLeader ? (
-							<Box className='drawer-input-field'>
+							<Box className={`drawer-input-field ${goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''}`}>
 								<Box>
 									<FormLabel component='legend' id='team-selection'>
 										{t('okrTeamLabel')}
@@ -879,7 +896,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										goalsAttribute={goalsAttribute}
 										handleSelectionChange={handleSelectionChange}
 										disabledBtn={
-											false /*!(
+											goalsAttribute.isDefaultGoalObjective /*!(
 											!goalsAttribute?.goalObjectiveId ||
 											(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
 												!goalsAttribute.importedId)
@@ -957,7 +974,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								''
 							)}
 						</Box>
-						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<Box
+							className={`drawer-input-field drawer-date-field helperText-bottom ${
+								goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
+							}`}
+						>
 							<FormLabel id='obj-set-timeframe' component='legend'>
 								{t('setATimeframe')}
 							</FormLabel>
@@ -991,7 +1012,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setSelectedDateRange={setSelectedDateRange}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
-								// isCycleDisable={false}
+								isDatePickerDisable={goalsAttribute.isDefaultGoalObjective}
 								isCycleDisable={goalsAttribute?.importedId > 0 ? true : false}
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}
@@ -1000,14 +1021,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 						{!goalsAttribute.isPrivate && (
-							<Box className='drawer-input-field link-objective pos-rel'>
+							<Box
+								className={`drawer-input-field link-objective pos-rel ${
+									goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
+								}`}
+							>
 								<Box
 									component='div'
 									className='okr-assign-btn-grp linking-objective'
 									id='inputRefAVirtualLink'
 									{...({ ref: virtualLinkRef } as any)}
 								>
-									<Box className='kr-field-row assigned-btn'>
+									<Box className={`kr-field-row assigned-btn`}>
 										{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
 											<ul className='objective-ul assigned-link'>
 												<li className={`objective-li `}>

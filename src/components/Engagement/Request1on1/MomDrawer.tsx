@@ -576,6 +576,7 @@ export const MomDrawer = (props: any) => {
 															/>
 														}
 														label={''}
+														className='toggle-label toggle-no-label'
 													/>
 												</Tooltip>
 											</Box>
@@ -808,6 +809,7 @@ export const MomDrawer = (props: any) => {
 													/>
 												}
 												label={''}
+												className='toggle-label toggle-no-label'
 											/>
 										</Tooltip>
 									</Box>
