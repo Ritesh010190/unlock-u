@@ -115,6 +115,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
+
 	return (
 		<>
 			<Box className='recommended-head'>
@@ -132,7 +133,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 			</Box>
-			{recommendedCourses && recommendedCourses.length > 0 && (
+			{recommendedCourses && (
 				<Box className='course-list'>
 					{recommendedCourses && recommendedCourses.length ? (
 						<Slider {...settings}>
