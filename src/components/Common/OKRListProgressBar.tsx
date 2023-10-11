@@ -415,11 +415,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																							props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId].name}
 																					</Typography>
 																					{
-																						<em>
+																						(loginUserAvatar.confidenceId !== 0 && loginUserAvatar.confidenceId !== 4) && <em>
 																							{props.okrMasterData.confidenceMapping &&
 																								props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId]
 																									.descrip}
-																							{console.log(props.okrMasterData.confidenceMapping)}
 																						</em>
 																					}
 																				</>
@@ -660,7 +659,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																										props.okrMasterData.confidenceMapping[item.confidenceId]?.name}
 																								</Typography>
 																								{
-																									<em>
+																									(item.confidenceId !== 0 && item.confidenceId !== 4) && <em>
 																										{props.okrMasterData.confidenceMapping &&
 																											props.okrMasterData.confidenceMapping[item.confidenceId].descrip}
 																									</em>
