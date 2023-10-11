@@ -239,6 +239,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 					<FormControlLabel
 						control={<Switch name='isMyPostFilter' onChange={(e) => toggleGroupBySources(e)} />}
 						label={t('groupBySources')}
+						className='toggle-label'
 					/>
 				</Box>
 				<Box className='global-task-head-right'>

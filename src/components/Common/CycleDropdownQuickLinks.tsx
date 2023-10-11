@@ -13,8 +13,8 @@ import {
 } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { useTranslation } from 'react-i18next';
-import { DownFilledArrow } from '../../config/svg/ArrowSvg';
-import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
+import { DownFilledArrow, RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 
 export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
@@ -132,7 +132,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 											id='cycle-panel-header'
 										>
 											<Typography>
-												Year {cycleYears.year} {cycleYears.isOkrAvailable && <CycleIcon />}
+												Year {cycleYears.year} {cycleYears.isAnyNonDefaultOkr && <CycleIcon />}
 											</Typography>
 										</ExpansionPanelSummary>
 										<ExpansionPanelDetails>
@@ -165,7 +165,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 																	: ''
 															}`}
 															primary={`${QuaterDetails.symbol}, ${cycleYears.year}`}
-															secondary={QuaterDetails.isOkrAvailable && <CycleIcon />}
+															secondary={QuaterDetails.isAnyNonDefaultOkr && <CycleIcon />}
 														/>
 													</ListItem>
 												))}

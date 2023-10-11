@@ -780,7 +780,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
-				if (!errorOpen) {
+		if (!errorOpen) {
 			if (e) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -1100,7 +1100,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				<Box
 					className={`okr-listing-wrapper-inner ${okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? 'draft-okr' : ''} ${
 						okr.edit ? 'obj-title-edited' : ''
-					} ${currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''}`}
+					} ${currentUser || props.isTeamView || isPastCycle || okr.isDefaultGoalObjective ? 'non-editable-case' : ''}`}
 					onClick={(e) => expandKeyResult(e, okr, 'expand')}
 				>
 					<Box className={`okr-head ${okr.expand ? 'okr-head-expand' : ''} `}>
@@ -1142,6 +1142,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// </Tooltip>
 											<></>
 										)}
+										{okr.isDefaultGoalObjective && (
+											<Chip className='default-gray-chip' label={okrMasterData.defaultOkrTagName} />
+										)}
 										<OkrNature {...props} okr={okr} />
 									</Box>
 									<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
@@ -1155,7 +1158,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													id={`obj-name-${okr?.goalObjectiveId}`}
 													className='okr-after-edit'
 													onClick={(e: any) => {
-														if (!currentUser && !props.isPastCycle && !props.isTeamView) {
+														if (
+															!currentUser &&
+															!props.isPastCycle &&
+															!props.isTeamView &&
+															!okr.isDefaultGoalObjective
+														) {
 															handleListAction(e, okr, kr, 1);
 														}
 													}}
@@ -1538,7 +1546,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									}${openKrId === kr.goalKeyId ? ' kr-panel-expanded' : ''} ${
 										!checkMandatoryFieldforKR(kr) && finalSubmitted ? 'kr-level-error' : ''
 									} ${kr.edit ? 'kr-title-edited' : ''} ${
-										currentUser || props.isTeamView || isPastCycle ? 'non-editable-case' : ''
+										currentUser || props.isTeamView || isPastCycle || okr.isDefaultGoalObjective
+											? 'non-editable-case'
+											: ''
 									} `}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
@@ -1574,7 +1584,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	id={`kr-name-${kr?.goalKeyId}`}
 																	className='okr-after-edit'
 																	onClick={(e: any) => {
-																		if (!currentUser && !props.isPastCycle && !props.isTeamView) {
+																		if (
+																			!currentUser &&
+																			!props.isPastCycle &&
+																			!props.isTeamView &&
+																			!okr.isDefaultGoalObjective
+																		) {
 																			handleListAction(e, okr, kr, 2);
 																		}
 																	}}
@@ -1721,7 +1736,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
 														  (currentUser || props.isTeamView || kr.isCollaborator) &&
 														  !kr.isContributor &&
-														  !isLocked ? (
+														  !isLocked &&
+														  !okr.isDefaultGoalObjective ? (
 															<Box className='okr-field-actions'>
 																<OKRButton
 																	className='alignment-btn'
@@ -1842,7 +1858,40 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 												</Box>
+												<Box className='confidence-btn-wrap'>
+													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) && (
+														<KrConfidencePopper
+															kr={kr}
+															okr={okr}
+															krIndex={krIndex}
+															type={okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ? 3 : 2}
+															canUpdateConfidence={
+																!currentUser &&
+																okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
+																!listOkrResult.isScoreLocked &&
+																!isPastCycle &&
+																!props.isTeamView
+															}
+															currentUser={currentUser}
+															handleOpenWeeklyTrend={(event: any) =>
+																handleOpenWeeklyTrend(event, kr, 2, kr.confidenceId, okr)
+															}
+															confidenceValue={kr.confidenceId}
+															isTeamView={props.isTeamView}
+															hidePopover={
+																(currentUser && props.isFutureCycle) ||
+																okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ||
+																(isPastCycle && props.isTeamView)
+															}
+															//showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
+															updateConfidence={updateConfidence}
+															showWeekelyTrend={false}
+															{...props}
+														/>
+													)}
+												</Box>
 											</ListItem>
+
 											<ListItem className='okr-col2'>
 												<OKRListProgressBar
 													{...props}
@@ -1876,6 +1925,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													setOpenKrId={setOpenKrId}
 													handleCfrOpen={handleCfrOpen}
 													setErrorOpen={setErrorOpen}
+													errorOpen={errorOpen}
 													isEditable={
 														!(
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
@@ -1926,28 +1976,32 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						/>
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
-							<Box className='key-result-action'>
-								{checkIfOkrList() &&
-									!isCollaboratorOkr(okr) &&
-									(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) &&
-									!props.readOnlyView && (
-										<Fragment>
-											<OKRButton
-												className='btn-add-key'
-												handleClick={(e: any) => {
-													addNewKeyResult(e, okr);
-													props.isAnyDrawerOpened({
-														...props.appDrawerInfo,
-														isDrawerOpened: true,
-													});
-												}}
-												icon={<AddIconSvg />}
-												text={t('addKeyResult')}
-												id={`add-key-btn-${okr.goalObjectiveId}`}
-											/>
-										</Fragment>
-									)}
-							</Box>
+							!okr.isDefaultGoalObjective ? (
+								<Box className='key-result-action'>
+									{checkIfOkrList() &&
+										!isCollaboratorOkr(okr) &&
+										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) &&
+										!props.readOnlyView && (
+											<Fragment>
+												<OKRButton
+													className='btn-add-key'
+													handleClick={(e: any) => {
+														addNewKeyResult(e, okr);
+														props.isAnyDrawerOpened({
+															...props.appDrawerInfo,
+															isDrawerOpened: true,
+														});
+													}}
+													icon={<AddIconSvg />}
+													text={'Add Key Result'}
+													id={`add-key-btn-${okr.goalObjectiveId}`}
+												/>
+											</Fragment>
+										)}
+								</Box>
+							) : (
+								<></>
+							)
 						) : (
 							<></>
 						)}

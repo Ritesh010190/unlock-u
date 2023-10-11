@@ -1054,31 +1054,6 @@
 			padding: 0 16px 0 4px;
 			color: $color-primary2;
 		}
-		.MuiSwitch-root {
-			width: 24px;
-			height: 14px;
-			@include flex;
-			padding: 0;
-			margin-right: 0px;
-			.MuiSwitch-track {
-				opacity: 1;
-				background: $color-primary2;
-			}
-			.MuiSwitch-switchBase {
-				padding: 2px;
-				&.Mui-checked {
-					transform: translateX(10px);
-				}
-				&.Mui-checked + .MuiSwitch-track {
-					background: $color-primary1;
-				}
-				.MuiSwitch-thumb {
-					width: 10px;
-					height: 10px;
-					background: $color-white;
-				}
-			}
-		}
 	}
 	.percentage-progress-bar {
 		button {
@@ -1178,7 +1153,7 @@
 		}
 		.addOn {
 			margin-bottom: 10px;
-			font-size: $font-size-base;
+			font-size: $font-size-h4;
 		}
 		.non-action-matric {
 			@include flex;

@@ -1375,7 +1375,7 @@ export const getCycleDefaultSelection = (cycleInfo, cycleId) => {
 		let currentQuarterDetails = null;
 		cycleInfo &&
 			cycleInfo.length &&
-			cycleInfo.forEach((cycleDetails) => {
+			[...cycleInfo].forEach((cycleDetails) => {
 				const currentQuarterDetailsValue = cycleDetails.quarterDetails.find(
 					(item) => item.organisationCycleId === cycleId
 				);
@@ -1515,6 +1515,7 @@ export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
 		isEditEnable: task?.isCompleted ? false : task?.isEditEnable || false,
 		link: task?.link || [],
 		isCheckedInLinked: task?.isCheckedInLinked || false,
+		isCompleted: task?.isCompleted,
 	};
 
 	return defaultFormDetails;

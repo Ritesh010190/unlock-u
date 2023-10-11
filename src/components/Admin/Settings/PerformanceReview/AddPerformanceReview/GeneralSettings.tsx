@@ -356,6 +356,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							/>
 						}
 						label={t('settingRequest1on1')}
+						labelPlacement='end'
+						className='toggle-label'
 					/>
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>

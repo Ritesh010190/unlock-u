@@ -22,6 +22,7 @@ import recognizeReducer from '../reducers/recognize';
 import oneOnOneRequestReducer from './oneOnOneRequest';
 import globalTaskReducer from '../reducers/globalTask';
 import strategicObjectiveReducer from './strategicObjective';
+import adminDefaultOkrReducer from './adminDefaultOkr';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -47,6 +48,7 @@ const mainReducer = combineReducers({
 	oneOnOneRequestReducer,
 	globalTaskReducer,
 	strategicObjectiveReducer,
+	adminDefaultOkrReducer,
 });
 
 const rootReducer = (state, action) => {

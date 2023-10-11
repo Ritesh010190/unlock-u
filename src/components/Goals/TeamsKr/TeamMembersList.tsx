@@ -63,7 +63,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			completeOrgData.length > 0 &&
 			completeOrgData[0].children.length > 0
 		) {
-			setSelectedTeamIds(selectedTeamIds);
+			//setSelectedTeamIds(selectedTeamIds);
 			setParentSelection(selectedTeamIds);
 			if (defaultSelectedTeamsData === null && selectedTeamIds.length > 0) {
 				setDefaultSelectedTeamsData(selectedTeamIds);

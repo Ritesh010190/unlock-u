@@ -309,7 +309,9 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 			if (entity) {
 				let msg = null;
 				if (updateType === 'CheckInUnlink' || updateType === 'DueDateChanged' || updateType === 'RemoveKR') {
-					msg = messages || t('taskToastMessage');
+					msg = t('taskUpdatedToastMessage');
+				}
+				if (msg) {
 					enqueueSnackbar(msg, {
 						variant: 'success',
 						autoHideDuration: 3000,

@@ -112,7 +112,7 @@
 		// }
 		.recentContrib {
 			line-height: 1.375em;
-			font-size: $font-size-base;
+			font-size: $font-size-h4;
 			padding: 1.25em 5em 0 1.25em;
 		}
 		.MuiPaper-elevation1 {
@@ -227,31 +227,6 @@
 				padding: 0.6875em 1.125em !important;
 				.MuiTypography-body2 {
 					padding: 0;
-				}
-				.MuiSwitch-root {
-					width: 24px;
-					height: 14px;
-					@include flex;
-					padding: 0;
-					margin-right: 4px;
-					.MuiSwitch-track {
-						opacity: 1;
-						background: $color-primary2;
-					}
-					.MuiSwitch-switchBase {
-						padding: 2px;
-						&.Mui-checked {
-							transform: translateX(10px);
-						}
-						&.Mui-checked + .MuiSwitch-track {
-							background: $color-primary1;
-						}
-						.MuiSwitch-thumb {
-							width: 10px;
-							height: 10px;
-							background: $color-white;
-						}
-					}
 				}
 			}
 		}
