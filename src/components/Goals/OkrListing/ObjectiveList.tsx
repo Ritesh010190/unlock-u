@@ -1883,7 +1883,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																confidenceValue={kr.confidenceId}
 																isTeamView={props.isTeamView}
 																hidePopover={
-																	(currentUser && props.isFutureCycle) ||
+																	currentUser ||
 																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE || (isPastCycle && props.isTeamView)
 																}
 																//showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
