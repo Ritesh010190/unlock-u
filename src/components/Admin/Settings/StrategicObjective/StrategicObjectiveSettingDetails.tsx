@@ -424,6 +424,8 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 							/>
 						}
 						label={t('setStrategicObjectiveLabel')}
+						labelPlacement='end'
+						className='toggle-label'
 					/>
 				</Box>
 				<Box className='so-setting-card-row'>
@@ -584,6 +586,8 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 								/>
 							}
 							label={t('setProgressLabel')}
+							labelPlacement='end'
+							className='toggle-label'
 						/>
 					</Box>
 					<Box className='so-setting-card-row'>

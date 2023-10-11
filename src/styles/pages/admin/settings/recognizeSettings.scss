@@ -100,27 +100,6 @@
 					font-size: $font-size-h5;
 				}
 			}
-			&.recognize-col4 {
-				.status-switch {
-					.MuiFormControlLabel-root {
-						margin: 0;
-						.MuiSwitch-root {
-							margin-left: 5px;
-							.MuiSwitch-track {
-								background: rgba($color-primary2, 0.5);
-							}
-							.Mui-checked + .MuiSwitch-track {
-								background: $color-primary1;
-							}
-						}
-						.MuiTypography-body1 {
-							font-size: $font-size-h6;
-							font-weight: $font-weight-bold;
-							color: $color-secondary1;
-						}
-					}
-				}
-			}
 		}
 	}
 	&:hover {

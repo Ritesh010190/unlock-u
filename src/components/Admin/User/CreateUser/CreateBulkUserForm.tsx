@@ -194,6 +194,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 								<Switch name='inviteUser' checked={isInviteUser} onChange={(e) => setIsInviteUser(e.target.checked)} />
 							}
 							label={t('inviteUser')}
+							className='toggle-label'
 						/>
 						<Typography className='short-des-text'>
 							{isInviteUser ? t('enableInviteLabel') : t('disableInviteLabel')}

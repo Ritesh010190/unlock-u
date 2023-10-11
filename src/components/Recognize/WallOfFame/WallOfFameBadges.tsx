@@ -278,6 +278,8 @@ export const FameBadgesWall = (props: any) => {
 						<FormControlLabel
 							control={<Switch checked={isToggle} name='isMyPostFilter' onChange={toggleMyPost} />}
 							label={t('onlyTeamBadges')}
+							labelPlacement='end'
+							className='toggle-label'
 						/>
 					</Box>
 				)}

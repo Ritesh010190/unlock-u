@@ -30,7 +30,7 @@ import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CrossIcon, SettingIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { TeamIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
@@ -129,6 +129,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (!checkinMasterData.length) {
 			getCheckinMasterData();
 		}
+		isCheckinSubmitted();
 	}, []);
 
 	useEffect(() => {
@@ -170,10 +171,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setCheckInData([]);
 				setTimeout(() => {
 					if (krListDataStatus === 'success') {
-						setModalOpen(true);
+						if (!modalOpen) {
+							setModalOpen(true);
+						}
 					}
-				}, 10);
-				showLoader(false);
+					showLoader(false);
+				}, 1500);
+				// showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
 				setViewToShow('missed');
 				showLoader(false);
@@ -677,8 +681,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			const data = {
 				...defaultTaskListRequest,
 				employeeId: empId || Enums.ZERO,
-				startDate: startDate ? formatOneOnOneRequestDate(startDate) : null,
-				endDate: endDate ? formatOneOnOneRequestDate(endDate) : null,
+				startDate: startDate ? startDate : null,
+				endDate: endDate ? endDate : null,
 			};
 			dispatch(fetchGlobalTaskPending());
 			setGlobalTaskRequest(data);
@@ -734,15 +738,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 	// ********************************************************************
 	// ********************************************************************
+
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
 				<Box className='check-ins-head'>
 					<Box className='check-ins-head-left'>
 						<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-						<Typography variant='h6' className={checkInResult?.isAlert ? 'red' : ''}>
-							{checkInResult.remainingDays}
-						</Typography>
+						<Box className={`check-ins-info ${checkInResult?.isAlert ? 'alert-active' : ''}`}>
+							{checkInResult?.isAlert ? <AlertInfoIcon /> : ''}
+							<Typography variant='h6' className={checkInResult?.isAlert ? 'red' : ''}>
+								{checkInResult.remainingDays}
+							</Typography>
+						</Box>
 					</Box>
 					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility ? (
 						<Box className='check-ins-head-right'>

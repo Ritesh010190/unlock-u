@@ -24,6 +24,20 @@
 			.MuiTypography-h2 {
 				margin-right: 20px;
 			}
+			.check-ins-info {
+				@include flex;
+				@include align-items(baseline);
+				position: relative;
+				&.alert-active {
+					padding-left: 22px;
+				}
+				svg {
+					margin-right: 5px;
+					position: absolute;
+					left: 0;
+					bottom: 0;
+				}
+			}
 		}
 		.check-ins-head-right {
 			@include flex;
@@ -86,26 +100,6 @@
 			position: absolute;
 			left: 0;
 			top: 10px;
-			a {
-				color: $color-primary1;
-				font-style: normal;
-				margin-right: 0.625em;
-				svg {
-					display: inline-block;
-					vertical-align: middle;
-					margin-top: -2px;
-					path {
-						fill: $color-primary1;
-					}
-				}
-			}
-			p {
-				font-size: $font-size-h6;
-				line-height: $line-height5;
-				color: rgba($color-primary2, 0.5);
-				font-style: italic;
-				font-weight: $font-weight-bold;
-			}
 		}
 
 		.user-quick-search-type2 {

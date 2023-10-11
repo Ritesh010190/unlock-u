@@ -123,6 +123,8 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 						<FormControlLabel
 							control={<Switch checked={isToggle} name='memberViewFilter' onChange={toggleMyPost} />}
 							label={t('memberWiseView')}
+							labelPlacement='end'
+							className='toggle-label'
 						/>
 					</Box>
 				)}

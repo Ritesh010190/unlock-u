@@ -26,7 +26,7 @@ export const GenerateKrDrawer: React.FC<any> = (props) => {
 				}
 				//isSaveButtonDisabled={Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled}
 				moreButton={false}
-				saveButtonText={t('importBtnLevel')}
+				saveButtonText={t('copyBtnLevel')}
 				isFooterVisible={false}
 				handleDrawerClose={(event) => handleGenerateDrawerAction(event, 'cancel')}
 				handleSaveClick={(event) => handleGenerateDrawerAction(event, 'save')}

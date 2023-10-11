@@ -111,7 +111,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					const clonedNativeEvent = document.createEvent('HTMLEvents');
 					clonedNativeEvent.initEvent('click', true, false);
 					target.dispatchEvent(clonedNativeEvent);
-					setMainTabSelected(modalProps.data)
+					setMainTabSelected(modalProps.data);
 				}
 			} else {
 				if (modalProps.openType !== 'tab') {
@@ -180,7 +180,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				}
 				isSaveButtonDisabled={Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled}
 				moreButton={false}
-				saveButtonText={t('importBtnLevel')}
+				saveButtonText={t('copyBtnLevel')}
 				isFooterVisible={mainTabSelected === 0 ? false : true}
 				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}
 				handleSaveClick={(event) => handleImportDrawerAction(event, 'save')}

@@ -49,7 +49,10 @@
 
 /**okr listing css start here**/
 .confidence-btn-wrap {
-	min-width: 80px;
+	//min-width: 80px;
+	@include flex;
+	@include align-items(center);
+	height: 100%;
 	h6 {
 		@include flex;
 		align-items: center;
@@ -76,7 +79,7 @@
 		// }
 	}
 	.confi-action-btn {
-		//padding-left: 20px;
+		padding-right: 15px;
 		position: relative;
 		.confi-label {
 			width: 30px;

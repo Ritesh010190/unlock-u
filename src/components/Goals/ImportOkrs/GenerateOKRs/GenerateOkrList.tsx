@@ -30,13 +30,12 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 		removeObjective,
 		addKeyResult,
 		removeKeyResult,
-		toggleDisabled
+		toggleDisabled,
 	} = props;
 	const { t } = useTranslation();
 	const [expandedKr, setExpandedKr] = useState<any[]>([]);
 	const [okrToggle, setOkrToggle] = useState<any[]>([]);
 	const [krToggle, setKrToggle] = useState<any[]>([]);
-
 
 	const handleExpandKr = (e: any, item: any) => {
 		let list = Object.assign([], expandedKr);
@@ -49,28 +48,27 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 		setExpandedKr(list);
 	};
 
-	const handleOkrToggle = (e: any, item: any, noApi=false) => {
+	const handleOkrToggle = (e: any, item: any, noApi = false) => {
 		let list = Object.assign([], okrToggle);
 		const elementIndex = list.indexOf(item.objectiveId);
 		if (elementIndex !== -1) {
-			if(!noApi){
+			if (!noApi) {
 				removeObjective(item);
-			list.splice(elementIndex, 1);
-		}
+				list.splice(elementIndex, 1);
+			}
 		} else {
-			if(!noApi){
+			if (!noApi) {
 				addObjective(item);
 			}
 			list.push(item.objectiveId);
-		    if( expandedKr.indexOf(item.objectiveId) === -1){
-		  
-			handleExpandKr(e,item);
-		}
+			if (expandedKr.indexOf(item.objectiveId) === -1) {
+				handleExpandKr(e, item);
+			}
 		}
 		setOkrToggle(list);
 	};
 
-	const handleKrToggle = (e: any, item: any,objective: any ) => {
+	const handleKrToggle = (e: any, item: any, objective: any) => {
 		let list = Object.assign([], krToggle);
 		const elementIndex = list.indexOf(item.krId);
 		if (elementIndex !== -1) {
@@ -78,7 +76,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 			list.splice(elementIndex, 1);
 		} else {
 			addKeyResult(item, objective);
-			handleOkrToggle(e,objective,true)
+			handleOkrToggle(e, objective, true);
 			list.push(item.krId);
 		}
 		setKrToggle(list);
@@ -139,7 +137,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 												)}
 											</>
 										)}
-										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest}/>
+										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest} />
 									</Typography>
 								</Box>
 							</Box>
@@ -208,10 +206,10 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 																		checked={okrToggle.indexOf(item.objectiveId) !== -1}
 																		onChange={(e) => handleOkrToggle(e, item)}
 																		disabled={toggleDisabled}
-
 																	/>
 																}
 																label={''}
+																className='toggle-label toggle-no-label'
 															/>
 														</Tooltip>
 													</Box>
@@ -245,6 +243,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 																					/>
 																				}
 																				label={''}
+																				className='toggle-label toggle-no-label'
 																			/>
 																		</Tooltip>
 																	</Box>

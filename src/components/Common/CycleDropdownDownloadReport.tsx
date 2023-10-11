@@ -14,8 +14,8 @@ import {
 } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { useTranslation } from 'react-i18next';
-import { DownFilledArrow } from '../../config/svg/ArrowSvg';
-import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
+import { DownFilledArrow, RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 
 export const CycleDropdownDownloadReport: React.FC<any> = (props) => {

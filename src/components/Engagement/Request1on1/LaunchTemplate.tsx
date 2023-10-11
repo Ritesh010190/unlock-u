@@ -1349,7 +1349,13 @@ export const LaunchTemplate = (props: any) => {
 			},
 			goalLinkDetails: requestPayload?.linkedKRDetails,
 			checkInLinkDetails: null,
-			requestLinkDetails: null,
+			requestLinkDetails: {
+				senderName: formDetails?.isReciver ? formDetails?.firstName || '' : 'You', // userDetail?.firstName || ''
+				reciverName: formDetails?.isReciver ? 'You' : formDetails?.firstName || '',
+				oneToOneTitel: formDetails?.title || '',
+				isLinkGreyedOut: false,
+				toolTipText: '',
+			},
 			isError: requestPayload?.isError || false,
 			copiedTaskId: requestPayload?.copiedTaskId || null,
 			link: requestPayload.link,

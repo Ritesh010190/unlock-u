@@ -26,6 +26,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		headingText,
 		subHeading,
 		dialogFor = '',
+		confirmMsg = '',
 	} = props;
 	const [userInputValue, setInputValue] = React.useState<string>('');
 	const { t } = useTranslation();
@@ -53,13 +54,15 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'confirmation') {
 			return type === 1 ? t('delete') : t('cancelBtn');
+		} else if (module === 'defaultKR') {
+			return type === 1 ? 'Change' : t('cancelBtn');
 		}
 	};
 
 	return (
 		<React.Fragment>
 			<Dialog
-				className={`default-dialog ${module === 'confirmation' ? 'delete-dialog-box' : ''}`}
+				className={`default-dialog ${module === 'confirmation' || module === 'defaultKR' ? 'delete-dialog-box' : ''}`}
 				open={modalOpen}
 				transitionDuration={DrawerTransitionSetting}
 				onClose={handleCloseModal}
@@ -80,7 +83,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 								</Box>
 								<Box className='delete-confirm-text-field'>
 									<Typography>
-										{t('toConfirmEnter')}
+										{confirmMsg || t('toConfirmEnter')}
 										<strong> {matchString}!</strong>
 									</Typography>
 
@@ -110,7 +113,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 				<DialogActions>
 					{!isCancel ? (
 						<React.Fragment>
-							{module === 'confirmation' ? (
+							{module === 'confirmation' || module === 'defaultKR' ? (
 								<React.Fragment>
 									<Button className='btn-link' onClick={handleUserConfirmation}>
 										{getButtonText(1)}

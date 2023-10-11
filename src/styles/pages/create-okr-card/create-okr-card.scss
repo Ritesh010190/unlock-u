@@ -116,7 +116,7 @@
 			border: 1.4px solid transparent;
 			textarea {
 				padding: 0;
-				font-size: $font-size-base;
+				font-size: $font-size-h4;
 				line-height: $line-height2;
 				font-weight: $font-weight-bold !important;
 			}
@@ -189,6 +189,8 @@
 		margin: 15px 10px 30px 0;
 		visibility: visible;
 		opacity: 1;
+		@include flex;
+		@include justify-content(flex-end);
 		@include align-items(center);
 		p {
 			font-style: italic;
