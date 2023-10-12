@@ -1,8 +1,8 @@
 @import '../../../styles/sass-utils/variables';
-.assessment-area-top {
+.user-assessment-box-area {
 	@include flex;
 	padding: 20px 0;
-	.assessment-area-top-left {
+	.user-assessment-box-area-left {
 		margin-right: 6px;
 		@include flex;
 		.assessment-box {
@@ -148,7 +148,7 @@
 			}
 		}
 	}
-	.assessment-area-top-right {
+	.user-assessment-box-area-right {
 		@include flex;
 		flex-flow: row wrap;
 		.assessment-right-box {
