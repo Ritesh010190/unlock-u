@@ -6,6 +6,8 @@ import { Box, Typography } from '@material-ui/core';
 import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
 import { UserPerformTabPanel, UserPerformTabs } from './UserPerformTabs';
+import { UserSelfAssessment } from './UserSelfAssessment';
+import '../../styles/pages/user-performance/userAssessmentHeaderBox.scss';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();
@@ -39,7 +41,7 @@ export const UserPerformance = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<UserPerformTabPanel value={tabSelected} index={0}>
-					emp
+					<UserSelfAssessment {...props} />
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={1}>
 					TeamsAssessment
