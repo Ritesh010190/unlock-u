@@ -461,8 +461,13 @@ export const FreeTrialCredentials = {
 };
 export const LEARNING = 'https://academy.unlockokr.com/login/login.php';
 
+export const unlockLearnChangeUrlForDomains = {
+	1: 'compunnel',
+};
 // Constant for UnlockU redirection ************
-export const LEARNINGU = process.env.REACT_APP_LEARNINGU; //'https://unlock-u.unlocklearn.com/sso/login.php';
+export const LEARNINGU = Object.values(unlockLearnChangeUrlForDomains).includes(window.location.host.split('.')[0])
+	? process.env.REACT_APP_LEARNINGU_INFO
+	: process.env.REACT_APP_LEARNINGU; //'https://unlock-u.unlocklearn.com/sso/login.php';
 export const UNLOCKKEY = 'UnlockWork';
 export const UNLOCKAPPNAME = 'Unlock:Work';
 export const UNLOCKACADEMYACTION = 'academy';

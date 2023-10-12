@@ -24,6 +24,7 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const ratingScaleNameMaxLength = 30;
+	const startRatingScaleNameMaxLength = 25;
 
 	// =========================================================== \\
 	// ======== Question Draggable Method Start here ============= \\
@@ -167,7 +168,12 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																					) : null
 																				}
 																				onChange={(e: any) => handleRatingScaleNameChange(e, scale)}
-																				inputProps={{ maxLength: ratingScaleNameMaxLength }}
+																				inputProps={{
+																					maxLength:
+																						customScaleDetails?.scaleTypeId === Enums.ONE
+																							? startRatingScaleNameMaxLength
+																							: ratingScaleNameMaxLength,
+																				}}
 																				InputLabelProps={{
 																					shrink: true,
 																				}}
@@ -185,7 +191,13 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																				<></>
 																			) : (
 																				<Typography variant='h6'>
-																					{t('charactersRemaining')}: {getRemainingCharacter(ratingScale, 30)}
+																					{t('charactersRemaining')}:{' '}
+																					{getRemainingCharacter(
+																						ratingScale,
+																						customScaleDetails?.scaleTypeId === Enums.ONE
+																							? startRatingScaleNameMaxLength
+																							: ratingScaleNameMaxLength
+																					)}
 																				</Typography>
 																			)}
 																		</Box>
@@ -211,7 +223,12 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																						</>
 																					) : null
 																				}
-																				inputProps={{ maxLength: ratingScaleNameMaxLength }}
+																				inputProps={{
+																					maxLength:
+																						customScaleDetails?.scaleTypeId === Enums.ONE
+																							? startRatingScaleNameMaxLength
+																							: ratingScaleNameMaxLength,
+																				}}
 																				InputLabelProps={{
 																					shrink: true,
 																				}}
