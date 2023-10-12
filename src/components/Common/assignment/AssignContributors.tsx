@@ -1076,7 +1076,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					{contributorDetails && contributorDetails.length > 0 ? (
 						<OKRButton
 							className={`btn-link-type1 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
-							disabled={hideDefaultButton || !Boolean(checkTargetValue())}
+							disabled={hideDefaultButton || keyAttribute.isDefaultGoalKey || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							handleClick={onHandleShowAllContributors}
@@ -1087,7 +1087,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 							className={`btn-link-type1 disabled ${
 								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 							}`}
-							disabled={hideDefaultButton || !Boolean(checkTargetValue())}
+							disabled={hideDefaultButton || keyAttribute.isDefaultGoalKey || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							id={'mng-contributor-btn'}
@@ -1109,10 +1109,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
-								isButtonDisable={hideDefaultButton || isButtonDisable}
+								isButtonDisable={hideDefaultButton || isButtonDisable || keyAttribute.isDefaultGoalKey}
 								isOnHoverVisible={true}
 								contributorDetailsType={true}
-								showEditHeader={true}
+								showEditHeader={!keyAttribute.isDefaultGoalKey}
 								hideScore={true}
 								hideLinks={true}
 								doNotAllowUserSelection={true}
@@ -1132,7 +1132,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 									!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''
 								}
 								handleClick={onHandleAddUserClick}
-								disabled={!Boolean(checkTargetValue()) || false}
+								disabled={!Boolean(checkTargetValue()) || keyAttribute.isDefaultGoalKey || false}
 								id={'add-contributor-btn'}
 							/>
 						) : (

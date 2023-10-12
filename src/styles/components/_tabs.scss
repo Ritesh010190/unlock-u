@@ -176,8 +176,8 @@
 		display: none;
 	}
 	.MuiTab-root {
-		background-color: transparent;
-		border: 1px solid rgba($color-input-field, 0.5) !important;
+		background-color: $color-white;
+		border: 1.4px solid rgba($color-input-field, 0.5) !important;
 		color: $color-primary2;
 		@include border-radius(6px);
 		@include transition-default;
@@ -200,7 +200,7 @@
 			padding: 7px 19px;
 		}
 		&.Mui-selected {
-			background-color: $color-secondary2;
+			//background-color: $color-secondary2;
 			border-color: $color-primary1 !important;
 			@include default-shadow;
 			color: $color-primary1;
@@ -235,6 +235,43 @@
 			}
 			.MuiTypography-h6 {
 				color: $color-primary2;
+			}
+			&.Mui-selected {
+				@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
+			}
+		}
+	}
+
+	.arrow-tab {
+		.arrowIcon {
+			padding: 0 5px;
+			display: inline-block;
+			margin-left: 2px;
+			svg {
+				width: 12x;
+				height: 12px;
+				margin: 3px 0 0 0px;
+				path {
+					stroke: $color-primary2;
+				}
+			}
+		}
+		&.Mui-selected {
+			.arrowIcon {
+				svg {
+					path {
+						stroke: $color-primary1;
+					}
+				}
+			}
+		}
+	}
+	.arrow-tab {
+		&.Mui-selected {
+			svg {
+				circle {
+					stroke: $color-primary1;
+				}
 			}
 		}
 	}

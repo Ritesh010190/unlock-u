@@ -105,23 +105,20 @@ const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 
 			<DialogActions>
 				<Box className='role-status-field'>
-					<Grid component='label' container alignItems='center' spacing={1}>
-						<Grid item>
-							<AddStatusIcon />
-							{t('statusLabel')}
-						</Grid>
-						<Grid item>
-							<Box>
-								<Switch
-									id='roleStatus'
-									name='isActive'
-									checked={cloneObj.isActive}
-									onChange={handleCloneForm}
-									inputProps={{ 'aria-label': 'controlled' }}
-								/>
-							</Box>
-						</Grid>
-					</Grid>
+					<FormControlLabel
+						control={
+							<Switch
+								id='roleStatus'
+								name='isActive'
+								checked={cloneObj.isActive}
+								onChange={handleCloneForm}
+								inputProps={{ 'aria-label': 'controlled' }}
+							/>
+						}
+						label={t('statusLabel')}
+						labelPlacement='end'
+						className={`toggle-label`}
+					/>
 				</Box>
 				<Box className='action-btn'>
 					<Button className='btn-link' onClick={handleCloseModal} id='cancel-btn'>

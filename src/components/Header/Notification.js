@@ -54,6 +54,7 @@ import {
 	setNomineeDetailsForRedirection,
 	updateRoute,
 	showOnCreatePopup,
+	notificationOkrCycle,
 } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
@@ -824,6 +825,7 @@ export default function Notification(props) {
 				const itemArray = item.url && item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id
 				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0; // this is kr id
+				const okrCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0; // this is kr id
 				props.resetOkr();
 				// setLocalStorageItem('highlightGoal', krId);
 				setLocalStorageItem('highlightGoal', objId);
@@ -832,8 +834,9 @@ export default function Notification(props) {
 				handleNotificationClose();
 				dispatch(currentDashboardTabForSO(false));
 				dispatch(currentDashboardTab(0));
-				dispatch(updateRoute(HOME));
-				history.push(HOME);
+				redirectToCycle(okrCycleId, 'home');
+				//dispatch(updateRoute(HOME));
+				//history.push(HOME);
 			} else if (item.url && item.url.includes('WeightChange')) {
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url && item.url.split('/');

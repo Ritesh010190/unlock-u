@@ -54,6 +54,7 @@ import { KrWeight } from '../../Common/KrWeight';
 import { KrConfidence } from '../../Common/KrConfidence';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import { KababIcon } from '../../../config/svg/CommonSvgIcon';
+import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -878,7 +879,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				hideDefaultButton={false}
-				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
+				//isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				isSaveButtonDisabled={apiCallComplete}
 				loader={loader}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
@@ -887,19 +888,26 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='drawer-inner-content'>
 					<Box className='drawer-content-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
+							{keyAttribute.isDefaultGoalKey && (
+								<>
+									<InformationMessage
+										messageText={t('defaultKrAttributeText')}
+										icon={true}
+										className={'information-message-user information-message-user-type1'}
+									/>
+								</>
+							)}
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
-									<Box className='okr-nature-type-tag'>
-										<Box id={`kr-nature`} className='kr-nature-type'>
-											{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
-											<Typography>{krNatureData.name}</Typography>
-										</Box>
+									<Box id={`kr-nature`} className='okr-nature-type-tag kr-nature-type'>
+										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
+										<Typography variant='subtitle2'>{krNatureData.name}</Typography>
 									</Box>
 								)}
 							</Box>
 							<Box className='drawer-input-field helperText-bottom'>
 								<TextField
-									label={t('keyResultName')}
+									label={t('keyResult')}
 									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
@@ -918,22 +926,34 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}
 									rows={2}
 									placeholder={t('KeyResultPlaceholderText')}
-									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
+									InputProps={{
+										'aria-label': t('keyResult'),
+										disableUnderline: true,
+										disabled: keyAttribute.isDefaultGoalKey,
+									}}
 									inputRef={inputRefKrTitle}
 									//onBlur={callOutOwnerType}
 									id='inputKrTitle'
 								/>
 							</Box>
 							{keyAttribute.weightId && (
-								<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+								<Box
+									className={`drawer-input-field drawer-date-field helperText-bottom ${
+										keyAttribute.isDefaultGoalKey ? 'disabled-weight' : ''
+									}`}
+								>
 									<KrWeight
 										{...props}
 										handleWeightChange={handleWeightChange}
-										viewOnly={goalDetail?.kr?.importedId > 0}
+										viewOnly={goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey}
 									/>
 								</Box>
 							)}
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							<Box
+								className={`drawer-input-field drawer-date-field helperText-bottom ${
+									keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''
+								}`}
+							>
 								<FormLabel id='kr-set-timeframe' component='legend'>
 									{t('setATimeframe')}
 								</FormLabel>
@@ -981,9 +1001,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									setSelectedDateRange={setSelectedDateRange}
 									selectedCycleDetails={okrCycleDetail}
 									showBottomText={true}
+									isDatePickerDisable={keyAttribute.isDefaultGoalKey}
 								/>
 							</Box>
-							{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<KrConfidence
 									{...props}
 									confidenceLabel={true}
@@ -1000,8 +1021,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										!props.isFutureCycle
 									}
 								/>
-							</Box> */}
-							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
+							</Box>
+							<Box
+								className={`drawer-input-field  kr-measure-unit choose-metric-field ${
+									keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''
+								}`}
+							>
 								<FormLabel id='metric-label' className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
@@ -1037,7 +1062,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												disabled={
 													// goalDetail?.actionType === 'editKR' &&
 													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&
-													goalDetail?.kr?.importedId > 0
+													goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey
 												}
 												// disabled={
 												// 	goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
@@ -1111,9 +1136,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: keyAttribute.startValue || ''
 												}
 												disabled={
-													keyAttribute?.importedId > Enums.ZERO &&
-													keyAttribute?.goalKeyId &&
-													keyAttribute?.isGroupTarget
+													(keyAttribute?.importedId > Enums.ZERO &&
+														keyAttribute?.goalKeyId &&
+														keyAttribute?.isGroupTarget) ||
+													keyAttribute.isDefaultGoalKey
 														? true
 														: false
 												}
@@ -1197,9 +1223,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: keyAttribute.targetValue || ''
 												}
 												disabled={
-													keyAttribute?.importedId > Enums.ZERO &&
-													keyAttribute?.goalKeyId &&
-													keyAttribute?.isGroupTarget
+													(keyAttribute?.importedId > Enums.ZERO &&
+														keyAttribute?.goalKeyId &&
+														keyAttribute?.isGroupTarget) ||
+													keyAttribute.isDefaultGoalKey
 														? true
 														: false
 												}
@@ -1284,7 +1311,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
 									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
-										<Box className='drawer-input-field'>
+										<Box className={`drawer-input-field ${keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''}`}>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
 													<Box display='flex' alignItems='center'>
@@ -1293,7 +1320,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																className={`add-btn2 no-pointer grey-out-section`}
 																icon={<AddIconSvg />}
 																color='primary'
-																disabled={false}
+																disabled={keyAttribute.isDefaultGoalKey}
 																id={'add-contributor-btn'}
 															/>
 															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>

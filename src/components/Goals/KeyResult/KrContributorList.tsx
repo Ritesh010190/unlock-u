@@ -258,6 +258,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									}
 									label={t('groupTargetLabel')}
 									labelPlacement='end'
+									className='toggle-label'
 								/>
 							</Box>
 						) : (

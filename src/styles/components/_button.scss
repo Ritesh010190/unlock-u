@@ -29,7 +29,7 @@ body {
 		&:hover {
 			background: $color-primary1;
 			color: $color-white;
-			box-shadow: button-shadow;
+			@include button-shadow;
 		}
 		&.Mui-disabled {
 			background-color: $color-hover;
@@ -654,7 +654,7 @@ body {
 		min-width: 18px;
 		min-height: 18px;
 		height: 18px;
-		padding: 0 2px;
+		padding: 0 3px;
 		font-size: $font-size-subtitle2;
 		font-weight: $font-weight-bold;
 		line-height: $line-height5;
@@ -794,8 +794,8 @@ body {
 		&.link-icon-btn {
 			svg {
 				path {
-					stroke: $color-primary1;
-					stroke-width: 0.3;
+					//stroke: $color-primary1;
+					//stroke-width: 0.3;
 				}
 			}
 		}

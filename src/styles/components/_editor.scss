@@ -359,7 +359,7 @@
 /**editor design css start here**/
 .ck {
 	&.ck-editor {
-		@include default-shadow;
+		//@include default-shadow;
 		@include border-radius(6px);
 	}
 	&.ck-toolbar {

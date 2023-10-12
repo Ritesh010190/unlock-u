@@ -26,6 +26,7 @@ import { CreateOKRIcon } from '../../config/svg/MyGoalSvg';
 import clapAnim from '../../images/clapAnim.svg';
 import { AnimatedIcon } from './AnimatedIcon';
 import {
+	confidenceIcon,
 	getCurrencyIcon,
 	getCurrencyName,
 	getFullName,
@@ -45,6 +46,7 @@ import { useHistory } from 'react-router-dom';
 import { dragDisabled } from '../../action/myGoal';
 import { useDispatch } from 'react-redux';
 import { OKRProgressGroupTarget } from './OKRProgressGroupTarget';
+import { KrConfidencePopper } from './KrConfidencePopper';
 
 export const OKRListProgressBar: React.FC<any> = (props) => {
 	const {
@@ -71,6 +73,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		isEditable = true,
 		classNames = '',
 		setErrorOpen,
+		errorOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -88,8 +91,10 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openProgressDetail]);
 	const handleToggle = (e: any) => {
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		setOpenProgressDetail((previousOpen: any) => !previousOpen);
+		if (!errorOpen) {
+			setAnchorEl(anchorEl ? null : e.currentTarget);
+			setOpenProgressDetail((previousOpen: any) => !previousOpen);
+		}
 	};
 	const handleClose = (event: any) => {
 		event.preventDefault();
@@ -396,6 +401,34 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																<Box className='user-info'>
 																	<Box className='user-img'>
 																		<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
+																		<Tooltip
+																			classes={{
+																				popper: `${
+																					props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId].name ===
+																						'Low' && 'tooltip-layout4'
+																				}`,
+																			}}
+																			title={
+																				<>
+																					<Typography>
+																						{props.okrMasterData.confidenceMapping &&
+																							props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId].name}
+																					</Typography>
+																					{
+																						(loginUserAvatar.confidenceId !== 0 && loginUserAvatar.confidenceId !== 4) && <em>
+																							{props.okrMasterData.confidenceMapping &&
+																								props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId]
+																									.descrip}
+																						</em>
+																					}
+																				</>
+																			}
+																			arrow
+																		>
+																			<Box className='confidence-icon'>
+																				{confidenceIcon(loginUserAvatar.confidenceId)}
+																			</Box>
+																		</Tooltip>
 																	</Box>
 																	<Box className='user-info-details'>
 																		<Tooltip title={getFullName(loginUserAvatar)} arrow>
@@ -612,6 +645,31 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						</Tooltip>
 																					)}
 																					<AvatarUser userDetail={item} className='' />
+																					<Tooltip
+																						classes={{
+																							popper: `${
+																								props.okrMasterData.confidenceMapping[item.confidenceId].name ===
+																									'Low' && 'tooltip-layout4'
+																							}`,
+																						}}
+																						title={
+																							<>
+																								<Typography>
+																									{props.okrMasterData.confidenceMapping &&
+																										props.okrMasterData.confidenceMapping[item.confidenceId]?.name}
+																								</Typography>
+																								{
+																									(item.confidenceId !== 0 && item.confidenceId !== 4) && <em>
+																										{props.okrMasterData.confidenceMapping &&
+																											props.okrMasterData.confidenceMapping[item.confidenceId].descrip}
+																									</em>
+																								}
+																							</>
+																						}
+																						arrow
+																					>
+																						<Box className='confidence-icon'>{confidenceIcon(item.confidenceId)}</Box>
+																					</Tooltip>
 																				</Box>
 																				<Box className='user-info-details'>
 																					<Tooltip title={getFullName(item)} arrow>
@@ -846,8 +904,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			!item?.ownTargetValue &&
 																			!item?.ownStartValue &&
 																			item.employeeId === userDetail.employeeId
-																				? '--'
-																				: kr?.metricId === Enums.ONE
 																				? '--'
 																				: kr?.metricId === Enums.ONE
 																				? '--'

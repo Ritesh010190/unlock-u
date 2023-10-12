@@ -743,7 +743,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
 			}
-			//==== update Progress
+					//==== update Progress
 			let goalData = { goalObjectiveId: 0, myGoalsDetails: [] };
 			let updatedList = [];
 			if (assignmentTypeId === 1) {
@@ -2229,6 +2229,12 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (krIndex !== index && krItem.isConfidenceAlert) {
 						okrConfidence = true;
 					}
+				});
+				item.myGoalsDetails[index].contributors.map((krItem: any, krIndex: number) => {
+					if (krItem.employeeId === userDetail.employeeId) {
+						krItem.confidenceId = value;
+					}
+					return krItem
 				});
 				item.isConfidenceAlert = okrConfidence;
 			}

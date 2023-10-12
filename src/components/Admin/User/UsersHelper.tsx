@@ -16,6 +16,7 @@ export const userDataFields = {
 	performanceRoleName: 'performanceRoleName',
 	isExcludeFromCurrentPerformanceCycle: 'isExcludeFromCurrentPerformanceCycle',
 	department: 'department',
+	performanceRoleId: 'performanceRoleId',
 };
 
 export interface UserDataProps {
@@ -32,6 +33,7 @@ export interface UserDataProps {
 	performanceRoleName?: '';
 	isExcludeFromCurrentPerformanceCycle?: false;
 	department: string;
+	performanceRoleId: number;
 }
 
 /** users section default values */
@@ -48,6 +50,7 @@ export const defaultUserData: UserDataProps = {
 	performanceRoleName: '',
 	isExcludeFromCurrentPerformanceCycle: false,
 	department:'',
+	performanceRoleId:0,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId', 'performanceRoleName'];
@@ -110,6 +113,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.roleId = payload.roleId;
 	createUserPayload.isEmailSend = payload.isEmailSend;
 	createUserPayload.performanceRoleName = payload.performanceRoleName || '';
+	createUserPayload.performanceRoleId = payload.performanceRoleId || '';
 	createUserPayload.isExcludeFromCurrentPerformanceCycle = payload.isExcludeFromCurrentPerformanceCycle || false;
 	createUserPayload.department = payload.department;
 	if (payload.roleId && payload.roleId.length > 0) {
@@ -141,6 +145,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.emailId = userData.emailId;
 	formDefaultData.employeeCode = userData.employeeCode;
 	formDefaultData.designation = userData.designation;
+	formDefaultData.performanceRoleId = userData.performanceRoleId || '';
 	formDefaultData.performanceRoleName = userData.performanceRoleName || '';
 	formDefaultData.isExcludeFromCurrentPerformanceCycle = userData.isExcludeFromCurrentPerformanceCycle || false;
 	formDefaultData.department = userData.department;

@@ -277,6 +277,7 @@
 	padding: 0 3.75em 1.875em;
 }
 .key-result-head {
+	@include flex;
 	padding-bottom: 0px !important;
 }
 .user-team-wrap {
@@ -306,6 +307,22 @@
 	.MuiFormControl-root {
 		&:first-child {
 			margin-right: 30px;
+		}
+	}
+	.form-label {
+		padding-bottom: 0.625em;
+		position: static;
+		transform: unset;
+		font-size: $font-size-h5;
+		line-height: $line-height4;
+		color: $color-primary2;
+		@include flex;
+		@include align-items(center);
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			vertical-align: middle;
 		}
 	}
 	input {

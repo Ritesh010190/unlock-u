@@ -323,7 +323,8 @@ export const RecognizeList = (props: any) => {
 						<FormControlLabel
 							control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
 							label={t('myPostsLevel')}
-							labelPlacement='start'
+							labelPlacement='end'
+							className='toggle-label'
 						/>
 					</Box>
 				</Box>

@@ -298,29 +298,25 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 									</Box>
 									<Box className='drawer-input-field'>
 										<Box className='role-status-field'>
-											<Grid component='label' container alignItems='center' spacing={1}>
-												<Grid item>
-													<AddStatusIcon />
-													{t('statusLabel')}
-												</Grid>
-												<Grid item>
-													<Box>
-														<Switch
-															id='roleStatus'
-															name='isActive'
-															checked={badgeFormData.IsActive}
-															onChange={(e: any) => {
-																setBadgeFormData({
-																	...badgeFormData,
-																	IsActive: e.target.checked,
-																});
-																setFormEdited(true);
-															}}
-															inputProps={{ 'aria-label': 'controlled' }}
-														/>
-													</Box>
-												</Grid>
-											</Grid>
+											<FormControlLabel
+												control={
+													<Switch
+														id='roleStatus'
+														name='isActive'
+														checked={badgeFormData.IsActive}
+														onChange={(e: any) => {
+															setBadgeFormData({
+																...badgeFormData,
+																IsActive: e.target.checked,
+															});
+															setFormEdited(true);
+														}}
+														inputProps={{ 'aria-label': 'controlled' }}
+													/>
+												}
+												label={t('statusLabel')}
+												className='toggle-label '
+											/>
 										</Box>
 									</Box>
 								</form>

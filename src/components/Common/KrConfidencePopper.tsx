@@ -67,7 +67,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 				props.currentUser || props.isTeamView || !canUpdateConfidence ? 'people-confi-btn' : ''
 			}`}
 		>
-			{keyData?.isConfidenceAlert && (
+			{/* {keyData?.isConfidenceAlert && (
 				<Tooltip
 					arrow={true}
 					title={`${type === 1 ? t('updateConfidence') : t('confidenceAlert')}`}
@@ -77,7 +77,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						<AlertInfoIcon />
 					</Typography>
 				</Tooltip>
-			)}
+			)} */}
 			{type === 2 && (
 				<Box
 					aria-owns={open ? 'mouse-over-popover' : undefined}
@@ -110,12 +110,8 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						transition
 						container={anchorEl}
 						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${
-							!showWeekelyTrend
-								? 'confidence-no-trend'
-								: props.currentUser || props.isTeamView || !canUpdateConfidence
-								? 'confidence-people-popper'
-								: ''
-						}`}
+							!showWeekelyTrend ? 'confidence-no-trend' : ''
+						} ${props.currentUser || props.isTeamView || !canUpdateConfidence ? 'confidence-people-popper' : ''}`}
 						placement='top-start'
 					>
 						<ClickAwayListener onClickAway={handleClose}>

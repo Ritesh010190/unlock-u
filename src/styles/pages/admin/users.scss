@@ -103,6 +103,22 @@
 						}
 					}
 				}
+				&.user-col2 {
+					.MuiChip-root {
+						margin-right: 3px;
+						height: auto;
+						padding: 0 7px;
+						.MuiChip-label {
+							font-size: $font-size-subtitle2 !important;
+							font-weight: $font-weight-bold;
+							color: rgba($color-primary2, 0.7);
+							line-height: $line-height5;
+							text-transform: uppercase;
+							background: $color-bg-tag;
+							border: 1px solid $color-bg-tag;
+						}
+					}
+				}
 				&.user-col5 {
 					.user-team-chip {
 						position: relative;
