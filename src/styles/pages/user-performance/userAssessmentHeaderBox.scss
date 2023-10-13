@@ -9,13 +9,13 @@
 			flex: 1;
 			margin-right: 2px;
 			padding: 20px 15px;
-			cursor: pointer;
 			border: 1.4px solid $color-border-tile;
 			@include border-radius(6px);
 			max-width: 311px;
-			&.assessment-box-type-1 {
-				background-color: $color-white;
-			}
+			background-color: rgba($color-white, 0.5) !important;
+			cursor: default;
+			min-width: 194px;
+
 			&.assessment-box-type-2 {
 				background-color: rgba($color-white, 0.5);
 				position: relative;
@@ -82,9 +82,12 @@
 				@include flex;
 				@include align-items(baseline);
 				.MuiTypography-h2 {
-					font-size: 32px;
+					font-size: $font-size-tile-head;
 					line-height: 32px;
-					font-weight: $font-weight-black;
+					font-weight: $font-weight-bold;
+					&.blank-text {
+						opacity: 0.3;
+					}
 				}
 				svg {
 					margin-right: 10px;
@@ -105,13 +108,17 @@
 					color: $color-secondary1;
 					margin-left: 7px;
 				}
-			}
-			.box-setting-des {
-				min-height: 40px;
 				.btn-link {
 					height: auto;
 					line-height: 1;
+					font-size: $font-size-h6;
+					font-weight: $font-weight-bold;
+					margin: 0px;
+					display: block;
 				}
+			}
+			.box-setting-des {
+				min-height: 40px;
 			}
 			.box-content {
 				margin-top: 10px;
@@ -123,29 +130,29 @@
 					padding-bottom: 5px;
 				}
 			}
-			&.active,
-			&:hover {
-				border: 1.4px solid $color-primary1;
-				@include default-shadow;
-			}
-			&.active {
-				background-color: $color-white !important;
-			}
-			&.enable-box {
-				background-color: $color-white !important;
-				&:hover {
-					border: 1.4px solid $color-primary1;
-					@include default-shadow;
-				}
-			}
-			&.disable-box {
-				background-color: rgba($color-white, 0.5) !important;
-				cursor: default;
-				&:hover {
-					border: 1.4px solid $color-border-tile;
-					box-shadow: none;
-				}
-			}
+			// &.active,
+			// &:hover {
+			// 	border: 1.4px solid $color-primary1;
+			// 	@include default-shadow;
+			// }
+			// &.active {
+			// 	background-color: $color-white !important;
+			// }
+			// &.enable-box {
+			// 	background-color: $color-white !important;
+			// 	&:hover {
+			// 		border: 1.4px solid $color-primary1;
+			// 		@include default-shadow;
+			// 	}
+			// }
+			// &.disable-box {
+			// 	background-color: rgba($color-white, 0.5) !important;
+			// 	cursor: default;
+			// 	&:hover {
+			// 		border: 1.4px solid $color-border-tile;
+			// 		box-shadow: none;
+			// 	}
+			// }
 		}
 	}
 	.user-assessment-box-area-right {
@@ -161,6 +168,7 @@
 			background-color: $color-white;
 			border: 1.4px solid $color-border-tile;
 			@include border-radius(6px);
+			max-width: 162px;
 			.box-content {
 				@include flex;
 				@include align-items(center);
