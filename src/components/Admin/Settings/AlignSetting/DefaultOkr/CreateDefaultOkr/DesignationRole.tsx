@@ -90,7 +90,7 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 						onSelectOption={onSelectEmployee}
 						customFilter={customFilter}
 						placeHolder={t('designationPlaceholder')}
-						noOptionsMessage={t('userNotFound')}
+						noOptionsMessage={t('designationNotFound')}
 						showNoOptions={true}
 						performSearch={() => {}}
 						labelTemplate={'numberUserLabel'}

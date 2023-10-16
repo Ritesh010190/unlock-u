@@ -1713,5 +1713,7 @@
 	"noAcademiesMainHead":"Currently, No Academies have been set up",
 	"noAcademiesSubHead":"Academies are groups of specialized courses",
 	"noCoursesMainHead":"Currently, No Courses have been set up",
-	"noCoursesSubHead":"Courses enable skills improvement"
+	"noCoursesSubHead":"Courses enable skills improvement",
+	"designationNotFound": "Designation Not Found",
+	"jobLevelNotFound": "Job Level Not Found"
 }
