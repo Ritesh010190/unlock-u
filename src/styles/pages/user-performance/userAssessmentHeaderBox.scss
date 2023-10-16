@@ -1,9 +1,20 @@
 @import '../../../styles/sass-utils/variables';
 .user-assessment-box-area {
 	@include flex;
-	padding: 20px 0;
+	padding: 20px 0 20px;
+
+	.user-assessment-box-area-inner {
+		@include flex;
+		position: relative;
+	}
+	.score-info {
+		position: absolute;
+		right: 0px;
+		bottom: -22px;
+		@include flex;
+		@include justify-content(flex-end);
+	}
 	.user-assessment-box-area-left {
-		margin-right: 6px;
 		@include flex;
 		.assessment-box {
 			flex: 1;
@@ -45,8 +56,7 @@
 					}
 					.final-assessment-selection-box {
 						.custom-type-dropdown-top {
-							margin-bottom: 16px;
-
+							margin-bottom: 10px;
 							.ques-type-dropdown {
 								.MuiList-root {
 									max-height: 156px;
@@ -61,7 +71,7 @@
 							}
 						}
 						.final-rating-action {
-							margin-top: 30px;
+							margin-top: 20px;
 							@include flex;
 							@include align-items(center);
 							@include justify-content(flex-end);
@@ -130,6 +140,17 @@
 				.MuiTypography-h5 {
 					padding-bottom: 5px;
 				}
+				&.alert-box-content {
+					.MuiTypography-h5,
+					.MuiTypography-h6 {
+						color: $color-text-info;
+						@include flex;
+						@include align-items(center);
+						svg {
+							margin-right: 5px;
+						}
+					}
+				}
 			}
 
 			&.active {
@@ -159,6 +180,8 @@
 	.user-assessment-box-area-right {
 		@include flex;
 		flex-flow: row wrap;
+		max-width: 162px;
+		margin-left: 6px;
 		.assessment-right-box {
 			@include flex;
 			@include align-items(center);
