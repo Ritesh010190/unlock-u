@@ -38,7 +38,7 @@ export const UserAssessmentHeader = (props: any) => {
 	return (
 		<Box className='user-assessment-box-area'>
 			<Box className='user-assessment-box-area-left'>
-				<Box className={`assessment-box`}>
+				<Box className={`assessment-box active`}>
 					<Box className='box-head'>
 						<SelfAssessmentIcon />
 						<Box>
@@ -60,7 +60,7 @@ export const UserAssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 
-				<Box className={`assessment-box`}>
+				<Box className={`assessment-box enable-box`}>
 					<Box className='box-head'>
 						<ManagerAssessmentIcon />
 						<Box>
@@ -89,7 +89,7 @@ export const UserAssessmentHeader = (props: any) => {
 							<Typography variant='h2' className='blank-text'>
 								- -
 							</Typography>
-							<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+							<OKRButton className={`btn-link`} text={'15/20 Assessed'} icon={''} />
 						</Box>
 					</Box>
 					<Box className='box-setting-des'>
@@ -136,13 +136,12 @@ export const UserAssessmentHeader = (props: any) => {
 										- -
 									</Typography>
 									<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+									<Typography variant='h6' className='overall-txt'>
+										{t('overallLabel')}
+									</Typography>
 								</Box>
 							</Box>
-							<Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									finalRating
-								</Typography>
-							</Box>
+							<Box className='box-setting-des'></Box>
 
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('finalRating')}</Typography>

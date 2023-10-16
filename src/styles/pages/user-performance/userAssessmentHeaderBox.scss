@@ -21,7 +21,7 @@
 				position: relative;
 				&.open-final-rating {
 					.box-head {
-						padding-bottom: 16px;
+						//padding-bottom: 16px;
 					}
 					&.default-final-rating {
 						opacity: 0;
@@ -115,6 +115,7 @@
 					font-weight: $font-weight-bold;
 					margin: 0px;
 					display: block;
+					text-decoration: none;
 				}
 			}
 			.box-setting-des {
@@ -130,21 +131,21 @@
 					padding-bottom: 5px;
 				}
 			}
-			// &.active,
-			// &:hover {
-			// 	border: 1.4px solid $color-primary1;
-			// 	@include default-shadow;
-			// }
-			// &.active {
-			// 	background-color: $color-white !important;
-			// }
-			// &.enable-box {
-			// 	background-color: $color-white !important;
-			// 	&:hover {
-			// 		border: 1.4px solid $color-primary1;
-			// 		@include default-shadow;
-			// 	}
-			// }
+
+			&.active {
+				background-color: $color-white !important;
+				border: 1.4px solid $color-primary1;
+				@include default-shadow;
+				cursor: pointer;
+			}
+			&.enable-box {
+				background-color: $color-white !important;
+				cursor: pointer;
+				&:hover {
+					border: 1.4px solid $color-primary1;
+					@include default-shadow;
+				}
+			}
 			// &.disable-box {
 			// 	background-color: rgba($color-white, 0.5) !important;
 			// 	cursor: default;
