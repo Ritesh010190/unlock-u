@@ -42,7 +42,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 		setReportingToOptions([]);
 		setDefaultOkrFormEdited(true);
 		// setFocussed(true);
-		// setEmptyRecords({ ...emptyRecords, reportingTo: false });
+		setEmptyRecords({ ...emptyRecords, reportingTo: false });
 	};
 	const getTeamData = (data: any) => {
 		const page = Enums.ONE;
@@ -96,7 +96,7 @@ export const UsersRole: React.FC<any> = (props: any) => {
 					setOptionsList={setReportingToOptions}
 					isLoadMore={true}
 					placeHolder={t('userPlaceholder')}
-					noOptionsMessage={<NoSearchRecord />}
+					noOptionsMessage={t('userNotFound')}
 					showNoOptions={emptyRecords.reportingTo === true}
 					fetchAsyncData={true}
 					isSingleSelection={false}
@@ -112,6 +112,8 @@ export const UsersRole: React.FC<any> = (props: any) => {
 					loggedInUserIds={[]}
 					disableSearch={allEmployeeChecked}
 					disabled={allEmployeeChecked}
+					emptyRecords={emptyRecords}
+					setEmptyRecords={setEmptyRecords}
 				/>
 				{selectedUser && selectedUser?.length ? (
 					<Box className='textfield-action-btn'>
