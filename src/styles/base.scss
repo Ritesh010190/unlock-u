@@ -1731,6 +1731,13 @@ body {
 	border: 1.4px solid $color-border-tile;
 	@include border-radius(6px);
 }
+.light-blue-panel {
+	padding: 20px;
+	margin-bottom: 10px;
+	background: $color-bg-form;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+}
 .loading-center-global {
 	text-align: center;
 	padding-top: 80px;
