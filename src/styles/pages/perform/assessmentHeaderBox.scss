@@ -2,6 +2,8 @@
 .assessment-area-top {
 	@include flex;
 	padding: 20px 0;
+	.user-assessment-box-inner {
+	}
 	.assessment-area-top-left {
 		margin-right: 6px;
 		@include flex;
