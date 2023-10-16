@@ -22,8 +22,16 @@
 	@include border-radius(6px);
 	padding: 30px;
 	margin-bottom: 10px;
+	&.general-settings {
+		.col-full {
+			@include align-items(flex-start);
+		}
+		.setting-blue-box {
+			min-height: 191px;
+		}
+	}
 	.perform-card-head {
-		margin-bottom: 30px;
+		margin-bottom: 20px;
 		@include flex;
 		@include align-items(flex-start);
 		@include justify-content(space-between);
@@ -74,6 +82,76 @@
 				margin-bottom: 60px;
 			}
 		}
+		.perform-score-switch {
+			margin-bottom: 10px;
+			.MuiFormControlLabel-root {
+				margin-left: 0;
+				.MuiFormControlLabel-label {
+					font-size: $font-size-h5;
+					margin-left: 10px;
+				}
+			}
+		}
+		.perform-score-radio {
+			margin-bottom: 20px;
+			.MuiFormControl-root {
+				@include flex;
+				@include flex-direction(row);
+				@include align-items(center);
+				.MuiFormLabel-root {
+					padding: 0;
+				}
+				.MuiFormGroup-root {
+					@include flex-direction(row);
+				}
+			}
+			label {
+				margin: 0 10px 0 0;
+				.MuiButtonBase-root {
+					display: none;
+					&.Mui-checked {
+						& + .MuiFormControlLabel-label {
+							background: $color-secondary2;
+							border-color: $color-primary1;
+							color: $color-primary1;
+						}
+					}
+				}
+				.MuiFormControlLabel-label {
+					font-size: $font-size-h6;
+					line-height: $line-height5;
+					color: $color-primary2;
+					font-weight: $font-weight-bold;
+					border: 1.4px solid rgba($color-input-field, 0.5);
+					@include border-radius(100px);
+					min-width: 38px;
+					padding: 3px 16px;
+					margin: 0;
+					text-align: center;
+					background-color: $color-white;
+					&.Mui-disabled {
+						border-color: rgba($color-input-field, 0.5);
+						color: rgba($color-primary2, 0.5);
+						box-shadow: none;
+					}
+				}
+				&.Mui-disabled {
+					opacity: 1 !important;
+				}
+			}
+			.other-score {
+				.MuiFormControl-root {
+					.MuiInputBase-root {
+						max-width: 73px;
+						padding: 6px 10px;
+					}
+				}
+				.MuiFormHelperText-root {
+					top: 0px !important;
+					min-width: 274px;
+				}
+			}
+		}
 	}
 	.perform-visibility-settings {
 		.setting-row {
@@ -112,6 +190,9 @@
 	@include flex;
 	@include justify-content(space-between);
 	margin-bottom: 25px;
+	.full-width-field {
+		width: 100%;
+	}
 	input[disabled] {
 		background: $color-white;
 		opacity: 0.7;
@@ -452,5 +533,149 @@
 	.MuiTypography-root {
 		color: $color-text-info;
 		margin-top: 10px;
+	}
+}
+.assessment-form-role-settings {
+	.okr-list-panel-head,
+	.assessment-form-role-listing {
+		ul {
+			li {
+				&.assessment-form-role-col1,
+				&.assessment-form-role-col2,
+				&.assessment-form-role-col3,
+				&.assessment-form-role-col4 {
+					width: 25%;
+				}
+			}
+		}
+	}
+	.assessment-form-role-listing {
+		.assessment-form-role-item {
+			min-height: 78px;
+			position: relative;
+			padding: 1em 0;
+			margin-bottom: -1px;
+			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			background-color: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			&.error-row {
+				border-color: $color-text-info;
+				z-index: 1;
+				.error-btn {
+					.MuiButtonBase-root {
+						color: $color-text-info;
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+					}
+					sup {
+						color: $color-text-info;
+					}
+					.error-field {
+						bottom: auto;
+						top: -37px;
+						min-width: 176px;
+						left: -20px;
+						font-size: $font-size-h6;
+
+						&::before,
+						&::after {
+							top: 97%;
+							left: 43px;
+							@include transform(rotate(270deg));
+						}
+					}
+				}
+			}
+			ul {
+				@include flex;
+				@include align-items(flex-start);
+				padding: 0;
+				li {
+					padding: 0 20px;
+					flex: auto;
+					@include align-items(flex-start);
+					p {
+						font-size: $font-size-h5;
+						line-height: $line-height2;
+					}
+					h6 {
+						font-weight: normal;
+					}
+					.rating-form-name {
+						width: 65%;
+						margin-right: 10px;
+					}
+					.btn-link {
+						margin-right: 0px;
+						height: auto;
+						font-size: $font-size-h6;
+						line-height: $line-height2;
+						sup {
+							margin-left: 2px;
+							color: $color-primary2;
+						}
+					}
+					.action-btn-wrap {
+						opacity: 0;
+						@include transition(0.3s);
+						button {
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							padding: 0px;
+							margin-right: 5px;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								//background: $color-secondary2;
+							}
+							&:last-child {
+								margin-right: 0px;
+							}
+							&.Mui-disabled {
+								svg {
+									path {
+										fill: rgba($color-primary2, 0.5);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				@include default-shadow;
+				z-index: 1;
+				background: rgba($color-hover, 0.5);
+				.action-btn-wrap {
+					opacity: 1;
+				}
+			}
+			.drawer-date-field {
+				width: 100%;
+				input.form-control {
+					width: 100%;
+				}
+			}
+		}
+	}
+}
+.disable-label-txt {
+	color: rgba($color-primary2, 0.5) !important;
+	svg {
+		path {
+			fill: rgba($color-primary2, 0.5) !important;
+		}
 	}
 }

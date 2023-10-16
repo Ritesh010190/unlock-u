@@ -758,6 +758,9 @@
 						}
 					}
 				}
+				.welcome-content {
+					margin-top: 30px;
+				}
 			}
 			/* Planned and Accomplished New design*/
 			// &.planned-accomplished {
@@ -1394,6 +1397,13 @@
 
 		&:hover {
 			box-shadow: 4px 5px 9px 0px rgba($color-primary1, 0.3);
+		}
+	}
+}
+.calender-control-popover {
+	&.future-checkins-calender {
+		.date-range-header {
+			display: none;
 		}
 	}
 }

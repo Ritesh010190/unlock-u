@@ -1,3 +1,4 @@
+import { Enums } from '../config/enums';
 import {
 	addPerformanceCycleAPI,
 	cycleDateOverlapAPI,
@@ -19,6 +20,13 @@ import {
 	ratingFormListAPI,
 	ratingFormUpdateAPI,
 	updatePerformanceCycleAPI,
+	getQuestionTypeMasterDataAPI,
+	getManageScaleListAPI,
+	addScaleDetailsAPI,
+	updateScaleDetailsAPI,
+	getPerformanceTabCountAPI,
+	updateManageScaleStatusAPI,
+	deleteManageScaleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -27,6 +35,10 @@ import {
 	PERFORMANCE_REVIEW_CORE_VALUE_LIST_FAILED,
 	UPDATE_COMPETENCY_RATING_TAB_VALUE,
 	CURRENT_TAB_SELECTION,
+	QUESTION_TYPE_MASTER_SUCCESS,
+	QUESTION_TYPE_MASTER_FAILED,
+	MANAGE_SCALE_LIST_SUCCESS,
+	MANAGE_SCALE_LIST_FAILED,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -77,7 +89,7 @@ export const performanceCycleActiveCycle = (data) => {
 	};
 };
 
-const userVersionUpdateCompleted = (payload) => ({
+export const userVersionUpdateCompleted = (payload) => ({
 	type: PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS,
 	payload,
 });
@@ -90,7 +102,7 @@ export const performanceRoleAssigned = (data) => {
 	return (dispatch) => {
 		return performanceRoleAssignedAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.status === Enums.STATUS_SUCCESS) {
 					dispatch(userVersionUpdateCompleted(response?.data));
 				} else {
 					dispatch(userVersionUpdateFailed('error'));
@@ -116,7 +128,7 @@ export const performanceRoleAssignedForCodeValue = (data) => {
 	return (dispatch) => {
 		return performanceRoleAssignedAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.status === Enums.STATUS_SUCCESS) {
 					dispatch(performanceRoleAssignedForCodeValueCompleted(response?.data));
 				} else {
 					dispatch(performanceRoleAssignedForCodeValueFailed('error'));
@@ -204,3 +216,85 @@ export const updateCurrenTabSelection = (payload) => ({
 	type: CURRENT_TAB_SELECTION,
 	payload,
 });
+/**
+ * Manage Scale Action
+ */
+const questionTypeMasterDataCompleted = (payload) => ({
+	type: QUESTION_TYPE_MASTER_SUCCESS,
+	payload,
+});
+const questionTypeMasterDataFailed = (error) => ({
+	type: QUESTION_TYPE_MASTER_FAILED,
+	payload: error,
+});
+export const getQuestionTypeMasterData = (payload) => {
+	return (dispatch) => {
+		return getQuestionTypeMasterDataAPI(payload)
+			.then((response) => {
+				if (response.status === Enums.STATUS_SUCCESS) {
+					dispatch(questionTypeMasterDataCompleted(response?.data?.entityList));
+				} else {
+					dispatch(questionTypeMasterDataFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(questionTypeMasterDataFailed(error));
+			});
+	};
+};
+const getManageScaleListWIthReduxStateCompleted = (payload) => ({
+	type: MANAGE_SCALE_LIST_SUCCESS,
+	payload,
+});
+const getManageScaleListWIthReduxStateFailed = (error) => ({
+	type: MANAGE_SCALE_LIST_FAILED,
+	payload: error,
+});
+export const getManageScaleListWIthReduxState = (payload) => {
+	return (dispatch) => {
+		return getManageScaleListAPI(payload)
+			.then((response) => {
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data;
+					const { records } = entity || {};
+					dispatch(getManageScaleListWIthReduxStateCompleted(records && records?.length ? records : []));
+				} else {
+					dispatch(getManageScaleListWIthReduxStateFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getManageScaleListWIthReduxStateFailed(error));
+			});
+	};
+};
+
+export const getManageScaleList = (payload) => {
+	return () => {
+		return getManageScaleListAPI(payload);
+	};
+};
+export const addScaleDetails = (payload) => {
+	return () => {
+		return addScaleDetailsAPI(payload);
+	};
+};
+export const updateScaleDetails = (payload) => {
+	return () => {
+		return updateScaleDetailsAPI(payload);
+	};
+};
+export const getPerformanceTabCount = (payload) => {
+	return () => {
+		return getPerformanceTabCountAPI(payload);
+	};
+};
+export const updateManageScaleStatus = (payload, queryParams) => {
+	return () => {
+		return updateManageScaleStatusAPI(payload, queryParams);
+	};
+};
+export const deleteManageScale = (payload) => {
+	return () => {
+		return deleteManageScaleAPI(payload);
+	};
+};

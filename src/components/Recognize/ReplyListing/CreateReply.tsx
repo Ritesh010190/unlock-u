@@ -11,16 +11,19 @@ import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
 import { recognitionSearch } from '../../../action/search';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import AlertDialog from '../../Common/Dialog';
 
 export const CreateReply = (props: any) => {
-	const { replyUser, updateCount, replyPageIndex, setShowReplyBox } = props;
+	const { replyUser, updateCount, replyPageIndex, setShowReplyBox , setEditEditId} = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [imageList, setImageList] = useState<any[]>([]);
 	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
-	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '', type: '' });
+	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
+
 	useEffect(() => {
 		if (props.replyData && props.replyData.commentDetailsId) {
 			setPostText(props.replyData.comments);
@@ -45,6 +48,19 @@ export const CreateReply = (props: any) => {
 	}, [props.replyData, replyUser]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
+	};
+	const handleCancel = () => {
+		setEditEditId(0);
+		setPostText('');
+		setIsFormEdited(false);
+		setShowReplyBox(false)
+	};
+	const cancelReply = () => {
+		if (isFormEdited) {
+			setModalOpen({ open: true, message: t('unSavedItemAlert'), type: 'unsaved' });
+		} else {
+			handleCancel()
+		}
 	};
 	const saveReply = async () => {
 		if (postText) {
@@ -108,7 +124,10 @@ export const CreateReply = (props: any) => {
 	};
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
-
+		if (modalOpen.type === 'unsaved' && type === 1) {
+			handleCancel();
+			setIsFormEdited(false);
+		}
 		setModalOpen({ open: false, message: '' });
 	};
 	return (
@@ -126,10 +145,15 @@ export const CreateReply = (props: any) => {
 								handleEditorChange={(value: string) => {
 									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
 										//setPostText('');
+										setIsFormEdited(true);
 									} else {
 										//setIsTaskEdited(true);
+										if (postText !== value) {
+											setIsFormEdited(true);
+										}
 										setPostText(value);
 									}
+
 									//setEditorText(value);
 								}}
 								value={postText}
@@ -145,6 +169,12 @@ export const CreateReply = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='recog-add-post-action'>
+					<OKRButton
+								className='btn-primary'
+								text={'Cancel'}
+								handleClick={cancelReply}
+							//disabled={!postText || saveClicked ? true : false}
+							/>
 						<OKRButton
 							className='btn-primary'
 							text={t('reply')}
@@ -154,14 +184,16 @@ export const CreateReply = (props: any) => {
 					</Box>
 				</Box>
 			</>
-			{modalOpen.open && (
-				<DialogComponent
-					module='information'
-					message={modalOpen.message}
+			{modalOpen.open ? (
+				<AlertDialog
+					module={modalOpen?.type === 'unsaved' ? 'user' : ''}
+					message={modalOpen?.message || ''}
 					handleCloseModal={handleCloseAlertModal}
-					modalOpen={modalOpen.open}
-					isCancel={true}
+					modalOpen={modalOpen?.open}
+					isCancel={modalOpen?.type !== 'unsaved'}
 				/>
+			) : (
+				<></>
 			)}
 		</>
 	);

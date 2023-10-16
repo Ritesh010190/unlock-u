@@ -1660,7 +1660,7 @@ body.admin-body-class .assign-align-user-info {
 	padding-left: 30px;
 	padding-top: 12px;
 	padding-bottom: 12px;
-	border-radius: 6px;
+	@include border-radius(6px);
 	@include transition-default;
 	@include animation(slide-down 1s);
 

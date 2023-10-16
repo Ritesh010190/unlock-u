@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
@@ -10,6 +10,7 @@ import { checkSupportPermissionType } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { SelfReviewIcon, TeamReviewIcon, WeightIcon } from '../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const {
@@ -38,8 +39,17 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		setManagerRatingDurationError,
 		setThreeSixtyRatingDurationError,
 		setFinalRatingDurationError,
+		finalRatingTotalError,
 	} = props;
 	const { t } = useTranslation();
+	const [modalDateChanged, setModalDateChanged] = useState<any>({
+		open: false,
+		message: '',
+		range: '',
+		key: '',
+		isShown: false,
+	});
+	console.log('finalRatingTotalError', finalRatingTotalError);
 	const staticErrorObj = {
 		error: '',
 		helperText: '',
@@ -52,6 +62,42 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		return isDateSelected ? isDisable : true; // && !selectedDateRange && !completeByDate ? true : false;
 	};
 
+	const handleDateChange = (range: any, key: string, skip = false) => {
+		if (type === 'Edit' && !skip && !modalDateChanged.isShown) {
+			setModalDateChanged({
+				open: true,
+				message: 'Please note that adjusting the dates will automatically update the grace period as well.',
+				key,
+				range,
+			});
+		} else if (key === 'SelfRatingDuration') {
+			setSelfRatingDurationError(staticErrorObj);
+			setSelfRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		} else if (key === 'ThreeSixtyRatingDuration') {
+			setThreeSixtyRatingDurationError(staticErrorObj);
+			setThreeSixtyRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		} else if (key === 'ManagerRatingDuration') {
+			setManagerRatingDurationError(staticErrorObj);
+			setManagerRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		} else if (key === 'FinalRatingDuration') {
+			setFinalRatingDurationError(staticErrorObj);
+			setFinalRatingDuration(range);
+			setIsPerformanceFormEdited(true);
+		}
+	};
+
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleDateChange(modalDateChanged.range, modalDateChanged.key, true);
+			setModalDateChanged({ open: false, message: '', key: '', range: '', isShown: true });
+		} else {
+			setModalDateChanged({ open: false, message: '', key: '', range: '', isShown: false });
+		}
+	};
 	return (
 		<Box className='col-full '>
 			{checkSupportPermissionType(supportModuleAlign) ? (
@@ -210,9 +256,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
-								setSelfRatingDurationError(staticErrorObj);
-								setSelfRatingDuration(range);
-								setIsPerformanceFormEdited(true);
+								handleDateChange(range, 'SelfRatingDuration', false);
 							}
 						}}
 						isDateRangeTextFieldVisible={true}
@@ -241,122 +285,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
 					<Box className='head-left'>
-						<TeamReviewIcon />
-						<Typography>{t('managerRating')}</Typography>
-					</Box>
-					<FormControlLabel
-						control={
-							<Switch
-								disabled={true}
-								name='isManagerRatingPercentage'
-								onChange={handlePerformanceReviewValueChange}
-								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
-							/>
-						}
-						label={''}
-						className='toggle-label toggle-no-label'
-					/>
-				</Box>
-				<Box className='setting-user-action'>
-					<Box className='setting-des perform-txt-field'>
-						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
-						<TextField
-							fullWidth
-							className='helperText-bottom'
-							placeholder={t('percentScore')}
-							label={
-								<>
-									<WeightIcon /> {t('Weightage')}
-								</>
-							}
-							disabled={
-								!performanceFormData?.isManagerRatingPercentage ||
-								type === 'View' ||
-								(type === 'Edit' && editableDetails.status === Enums.TWO)
-									? true
-									: false
-							}
-							value={performanceFormData?.managerRatingPercentage || '0'}
-							onChange={handlePerformanceReviewValueChange}
-							name={'managerRatingPercentage'}
-							InputLabelProps={{
-								shrink: true,
-							}}
-							inputProps={{
-								maxLength: Enums.FIVE,
-								inputType: 'numberFieldProgress',
-							}}
-							InputProps={{
-								inputComponent: NumberFormatComponent,
-								'aria-label': t('percentScore'),
-								disableUnderline: true,
-								endAdornment: (
-									<InputAdornment position='end'>
-										<>%</>
-									</InputAdornment>
-								),
-							}}
-						/>
-					</Box>
-				</Box>
-				<Box
-					className={`helperText-bottom perform-txt-field drawer-date-field ${
-						managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
-							? 'custom-error-field'
-							: ''
-					}`}
-				>
-					<FormLabel
-						id='set-a-duration'
-						component='legend'
-						className={`${isDateRangeDisable(performanceFormData?.isManagerRatingPercentage) ? 'disable-label' : ''}`}
-					>
-						<CalendarIcon />
-						{t('durationLevel')}
-						<sup>*</sup>
-					</FormLabel>
-					<ReactDateRangePicker
-						type={'ContributorList'}
-						selectedCycleDetails={{}}
-						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingStartDate : null}
-						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingEndDate : null}
-						minimumDate={minDateValueForAssessmentInputs || new Date()}
-						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
-						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-							if (range) {
-								setManagerRatingDurationError(staticErrorObj);
-								setManagerRatingDuration(range);
-								setIsPerformanceFormEdited(true);
-							}
-						}}
-						isDateRangeTextFieldVisible={true}
-						isOnlyDueDateVisible={false}
-						allCycleDetails={[]}
-						isCycleVisible={false}
-						isEndOfMonthVisible={false}
-						numberOfCalendars={2}
-						selectionType={'range'}
-						selectedDateRange={managerRatingDuration}
-						setSelectedDateRange={setManagerRatingDuration}
-						placeholderText={t('selectedDateRange')}
-						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isManagerRatingPercentage)}
-						isTooltip={true}
-					/>
-
-					{/* {managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
-						<Typography className='error-field'>
-							<ErrorIcon /> {managerRatingDurationError?.helperText}
-						</Typography>
-					) : (
-						<></>
-					)} */}
-				</Box>
-			</Box>
-			<Box className='setting-blue-box'>
-				<Box className='setting-blue-box-head'>
-					<Box className='head-left'>
 						<Perform360Icon />
-						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360Rating') }}></Typography>
 					</Box>
 					<FormControlLabel
 						control={
@@ -440,9 +370,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
-								setThreeSixtyRatingDurationError(staticErrorObj);
-								setThreeSixtyRatingDuration(range);
-								setIsPerformanceFormEdited(true);
+								handleDateChange(range, 'ThreeSixtyRatingDuration', false);
 							}
 						}}
 						isDateRangeTextFieldVisible={true}
@@ -469,6 +397,118 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					)} */}
 				</Box>
 			</Box>
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<Box className='head-left'>
+						<TeamReviewIcon />
+						<Typography>{t('managerRating')}</Typography>
+					</Box>
+					{/* <FormControlLabel
+						control={
+							<Switch
+								disabled={true}
+								name='isManagerRatingPercentage'
+								onChange={handlePerformanceReviewValueChange}
+								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
+							/>
+						}
+						label={''}
+					/> */}
+				</Box>
+				<Box className='setting-user-action'>
+					<Box className='setting-des perform-txt-field'>
+						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
+						<TextField
+							fullWidth
+							className='helperText-bottom'
+							placeholder={t('percentScore')}
+							label={
+								<>
+									<WeightIcon /> {t('Weightage')}
+								</>
+							}
+							disabled={
+								!performanceFormData?.isManagerRatingPercentage ||
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									? true
+									: false
+							}
+							value={performanceFormData?.managerRatingPercentage || '0'}
+							onChange={handlePerformanceReviewValueChange}
+							name={'managerRatingPercentage'}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
+							}}
+						/>
+					</Box>
+				</Box>
+				<Box
+					className={`helperText-bottom perform-txt-field drawer-date-field ${
+						managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText
+							? 'custom-error-field'
+							: ''
+					}`}
+				>
+					<FormLabel
+						id='set-a-duration'
+						component='legend'
+						className={`${isDateRangeDisable(performanceFormData?.isManagerRatingPercentage) ? 'disable-label' : ''}`}
+					>
+						<CalendarIcon />
+						{t('durationLevel')}
+						<sup>*</sup>
+					</FormLabel>
+					<ReactDateRangePicker
+						type={'ContributorList'}
+						selectedCycleDetails={{}}
+						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingStartDate : null}
+						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingEndDate : null}
+						minimumDate={minDateValueForAssessmentInputs || new Date()}
+						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (range) {
+								handleDateChange(range, 'ManagerRatingDuration', false);
+							}
+						}}
+						isDateRangeTextFieldVisible={true}
+						isOnlyDueDateVisible={false}
+						allCycleDetails={[]}
+						isCycleVisible={false}
+						isEndOfMonthVisible={false}
+						numberOfCalendars={2}
+						selectionType={'range'}
+						selectedDateRange={managerRatingDuration}
+						setSelectedDateRange={setManagerRatingDuration}
+						placeholderText={t('selectedDateRange')}
+						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isManagerRatingPercentage)}
+						isTooltip={true}
+					/>
+
+					{/* {managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {managerRatingDurationError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)} */}
+				</Box>
+			</Box>
+
 			<Box className='setting-blue-box final-rating-box'>
 				<Box className='setting-blue-box-head'>
 					<Box className='head-left'>
@@ -500,7 +540,12 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								</>
 							}
 							disabled={true}
-							value={performanceFormData?.finalRatingPercentage || '100'}
+							value={
+								parseInt(performanceFormData?.okrProgressPercentage) +
+									parseInt(performanceFormData?.selfRatingPercentage) +
+									parseInt(performanceFormData?.threeSixtyPercentage) +
+									parseInt(performanceFormData?.managerRatingPercentage) || '100'
+							}
 							name={'finalRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
@@ -519,6 +564,9 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 									</InputAdornment>
 								),
 							}}
+							error={
+								finalRatingTotalError?.type === 'finalRatingTotal' && finalRatingTotalError?.helperText ? true : false
+							}
 						/>
 					</Box>
 				</Box>
@@ -547,9 +595,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
-								setFinalRatingDurationError(staticErrorObj);
-								setFinalRatingDuration(range);
-								setIsPerformanceFormEdited(true);
+								handleDateChange(range, 'FinalRatingDuration', false);
 							}
 						}}
 						isDateRangeTextFieldVisible={true}
@@ -582,6 +628,15 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					)} */}
 				</Box>
 			</Box>
+			{modalDateChanged && modalDateChanged.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalDateChanged?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalDateChanged.open}
+				/>
+			)}
 		</Box>
 	);
 };

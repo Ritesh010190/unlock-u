@@ -19,7 +19,7 @@
 }
 .okr-tabpanel-card {
 	margin-top: 1.375em;
-	border-radius: 6px;
+	@include border-radius(6px);
 	min-height: 157px;
 	background: $color-white;
 	@include flex;

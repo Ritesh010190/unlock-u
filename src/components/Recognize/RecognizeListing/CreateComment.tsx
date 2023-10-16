@@ -293,6 +293,7 @@ export const CreateComment = (props: any) => {
 							isMyPost={props.isMyPost}
 							updateCommentCount={updateCommentCount}
 							commentPageIndex={pagingInfo?.pageIndex}
+							setEditEditId={setEditEditId}
 						/>
 					</Box>
 				</Box>
@@ -329,6 +330,7 @@ export const CreateComment = (props: any) => {
 									isMyPost={props.isMyPost}
 									updateCommentCount={updateCommentCount}
 									commentPageIndex={pagingInfo?.pageIndex}
+									setEditEditId={setEditEditId}
 								/>
 							</Box>
 						</Box>

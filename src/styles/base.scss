@@ -204,7 +204,7 @@ body {
 	}
 	.connections-btn {
 		background: $color-primary1;
-		border-radius: 6px;
+		@include border-radius(6px);
 		color: $color-white;
 		border-color: $color-primary1;
 		margin-top: 1em;
@@ -470,7 +470,7 @@ body {
 	}
 	.MuiPaper-elevation1 {
 		@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
-		border-radius: 6px;
+		@include border-radius(6px);
 		ul {
 			padding: 0;
 			li {
@@ -484,10 +484,10 @@ body {
 					background: $color-hover;
 				}
 				&:first-child {
-					border-radius: 6px 6px 0 0;
+					@include border-radius(6px 6px 0 0);
 				}
 				&:last-child {
-					border-radius: 0px 0px 6px 6px;
+					@include border-radius(0px 0px 6px 6px);
 				}
 			}
 		}

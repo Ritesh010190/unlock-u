@@ -29,6 +29,7 @@ import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges'
 import { useSnackbar } from 'notistack';
 import { removeLocalStorageItem } from '../../../services/StorageService';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import AlertDialog from '../../Common/Dialog';
 
 export const CreatePost = (props: any) => {
 	const { recognizeData } = props;
@@ -44,7 +45,8 @@ export const CreatePost = (props: any) => {
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const { t } = useTranslation();
-	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '', type: '' });
+	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
 
 	useEffect(() => {
 		if (recognizeData && recognizeData.recognitionId) {
@@ -129,6 +131,7 @@ export const CreatePost = (props: any) => {
 		} else {
 			setSelectedUser(data);
 		}
+		setIsFormEdited(true);
 		setFocussed(true);
 	};
 	const savePost = async () => {
@@ -193,6 +196,7 @@ export const CreatePost = (props: any) => {
 				response = await dispatch(saveRecognizePost(data));
 			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setIsFormEdited(false);
 				// enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				// 	variant: 'success',
 				// 	autoHideDuration: 5000,
@@ -250,7 +254,7 @@ export const CreatePost = (props: any) => {
 			resetForm(editorPrefilledData);
 		}
 	};
-	const onCancel = (focus = true) => {
+	const handleCancel = (focus = true) => {
 		setFocussed(focus);
 		if (props.selectedUser && props.selectedUser.employeeId) {
 			let editorPrefilledData: any = {};
@@ -268,8 +272,19 @@ export const CreatePost = (props: any) => {
 		}
 		props.setEditRecognizationId && props.setEditRecognizationId(0);
 	};
+	const onCancel = (focus = true) => {
+		if (isFormEdited) {
+			setModalOpen({ open: true, message: t('unSavedItemAlert'), type: 'unsaved', focus: focus });
+		} else {
+			handleCancel(focus)
+		}
+	};
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
+		if (modalOpen.type === 'unsaved' && type === 1) {
+			handleCancel(modalOpen.focus);
+			setIsFormEdited(false);
+		}
 		setModalOpen({ open: false, message: '' });
 	};
 	return (
@@ -303,9 +318,9 @@ export const CreatePost = (props: any) => {
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
 						//onInputFocus={onInputFocus}
-						onInputFocus={() => {}}
+						onInputFocus={() => { }}
 						focussed={focussed}
-						//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
+					//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
 					/>
 				</Box>
 			</Box>
@@ -315,7 +330,10 @@ export const CreatePost = (props: any) => {
 						{/* <Box className='recog-create-post'> */}
 						<RecognizePostBadges
 							activeBadgeData={activeBadgeData}
-							setActiveBadgeData={setActiveBadgeData}
+							setActiveBadgeData={(item: any) => {
+								setActiveBadgeData(item);
+								setIsFormEdited(true);
+							}}
 							formErrors={formErrors}
 							setFormErrors={setFormErrors}
 						/>
@@ -331,9 +349,13 @@ export const CreatePost = (props: any) => {
 											value &&
 											(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
 										) {
+											setIsFormEdited(true);
 											//setIsTaskEdited(false);
 										} else {
 											//setIsTaskEdited(true);
+											if (postText !== value) {
+												setIsFormEdited(true);
+											}
 											setPostText(value);
 											setFormErrors({
 												...formErrors,
@@ -372,14 +394,16 @@ export const CreatePost = (props: any) => {
 					</>
 				)}
 			</Box>
-			{modalOpen.open && (
-				<DialogComponent
-					module='information'
-					message={modalOpen.message}
+			{modalOpen.open ? (
+				<AlertDialog
+					module={modalOpen?.type === 'unsaved' ? 'user' : ''}
+					message={modalOpen?.message || ''}
 					handleCloseModal={handleCloseAlertModal}
-					modalOpen={modalOpen.open}
-					isCancel={true}
+					modalOpen={modalOpen?.open}
+					isCancel={modalOpen?.type !== 'unsaved'}
 				/>
+			) : (
+				<></>
 			)}
 		</Box>
 	);
