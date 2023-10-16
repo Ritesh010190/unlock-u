@@ -403,7 +403,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																		<AvatarUser userDetail={loginUserAvatar} className='contributor-owner' />
 																		<Tooltip
 																			classes={{
-																				popper: `${
+																				popper: `${loginUserAvatar.confidenceId &&
 																					props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId].name ===
 																						'Low' && 'tooltip-layout4'
 																				}`,
@@ -411,15 +411,14 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																			title={
 																				<>
 																					<Typography>
-																						{props.okrMasterData.confidenceMapping &&
-																							props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId].name}
+																						{props.okrMasterData.confidenceMapping && loginUserAvatar.confidenceId ?
+																							props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId].name : 'Not Set'}
 																					</Typography>
 																					{
-																						<em>
+																						(loginUserAvatar.confidenceId !== 0 && loginUserAvatar.confidenceId !== 4) && loginUserAvatar.confidenceId && <em>
 																							{props.okrMasterData.confidenceMapping &&
 																								props.okrMasterData.confidenceMapping[loginUserAvatar.confidenceId]
 																									.descrip}
-																							{console.log(props.okrMasterData.confidenceMapping)}
 																						</em>
 																					}
 																				</>
@@ -648,7 +647,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																					<AvatarUser userDetail={item} className='' />
 																					<Tooltip
 																						classes={{
-																							popper: `${
+																							popper: `${item.confidenceId &&
 																								props.okrMasterData.confidenceMapping[item.confidenceId].name ===
 																									'Low' && 'tooltip-layout4'
 																							}`,
@@ -656,11 +655,11 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 																						title={
 																							<>
 																								<Typography>
-																									{props.okrMasterData.confidenceMapping &&
-																										props.okrMasterData.confidenceMapping[item.confidenceId]?.name}
+																									{props.okrMasterData.confidenceMapping && item.confidenceId ?
+																										props.okrMasterData.confidenceMapping[item.confidenceId]?.name : 'Not Set'}
 																								</Typography>
 																								{
-																									<em>
+																									(item.confidenceId !== 0 && item.confidenceId !== 4) && item.confidenceId && <em>
 																										{props.okrMasterData.confidenceMapping &&
 																											props.okrMasterData.confidenceMapping[item.confidenceId].descrip}
 																									</em>

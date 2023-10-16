@@ -93,7 +93,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 						onSelectOption={onSelectEmployee}
 						customFilter={customFilter}
 						placeHolder={t('jobLevelPlaceholder')}
-						noOptionsMessage={t('userNotFound')}
+						noOptionsMessage={t('jobLevelNotFound')}
 						showNoOptions={true}
 						performSearch={() => {}}
 						labelTemplate={'numberUserLabel'}

@@ -1859,7 +1859,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='confidence-btn-wrap'>
-													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) && (
+													{
 														<KrConfidencePopper
 															kr={kr}
 															okr={okr}
@@ -1870,7 +1870,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
 																!listOkrResult.isScoreLocked &&
 																!isPastCycle &&
-																!props.isTeamView
+																!props.isTeamView &&
+																!props.teamsOkr
 															}
 															currentUser={currentUser}
 															handleOpenWeeklyTrend={(event: any) =>
@@ -1879,16 +1880,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															confidenceValue={kr.confidenceId}
 															isTeamView={props.isTeamView}
 															hidePopover={
-																(currentUser && props.isFutureCycle) ||
+																currentUser ||
 																okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ||
-																(isPastCycle && props.isTeamView)
+																isPastCycle ||
+																props.isTeamView ||
+																props.teamsOkr
 															}
 															//showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
 															updateConfidence={updateConfidence}
 															showWeekelyTrend={false}
 															{...props}
 														/>
-													)}
+													}
 												</Box>
 											</ListItem>
 
