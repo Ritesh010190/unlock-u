@@ -1374,7 +1374,7 @@ export const getCycleDefaultSelection = (cycleInfo, cycleId) => {
 		let currentQuarterDetails = null;
 		cycleInfo &&
 			cycleInfo.length &&
-			cycleInfo.forEach((cycleDetails) => {
+			[...cycleInfo].forEach((cycleDetails) => {
 				const currentQuarterDetailsValue = cycleDetails.quarterDetails.find(
 					(item) => item.organisationCycleId === cycleId
 				);

@@ -21,6 +21,7 @@ import {
 	checkInReportAPI,
 	exportMyOkrReportAPI,
 	getTenantDowntimeApi,
+	getChatBotAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -459,3 +460,22 @@ export const showOnCreatePopup = (payload) => ({
 	type: actionTypes.OKR_CREATION_POPUP,
 	payload,
 });
+
+export const setDefaultOkrName = (payload) => ({
+	type: actionTypes.SET_DEFAULT_OKR_NAME,
+	payload,
+});
+
+
+/**current dashboard tab  */
+export const notificationOkrCycle = (cycleId) => {
+	return {
+		type: actionTypes.NOTIFICATION_OKR_CYCLE,
+		cycleId,
+	};
+};
+export const getChatBot = (data) => {
+	return () => {
+		return getChatBotAPI(data);
+	};
+};

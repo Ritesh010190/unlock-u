@@ -534,6 +534,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 															onChange={(event: any) => handleStatusChangeClick(event, record)}
 														/>
 													}
+													className='toggle-label toggle-no-label'
 												/>
 											</Box>
 										</ListItem>

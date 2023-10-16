@@ -19,10 +19,15 @@
 			}
 			.MuiTypography-h2 {
 				color: $color-threshold;
+				font-weight: $font-weight-black;
+				@include flex;
 				sup {
 					font-size: $font-size-h6;
 					line-height: $font-size-h6;
-					vertical-align: super;
+					vertical-align: middle;
+					//display: inline-block;
+					margin-top: 3px;
+					margin-left: 1px;
 				}
 			}
 		}
@@ -82,10 +87,15 @@
 			}
 			.MuiTypography-h2 {
 				color: $color-threshold;
+				font-weight: $font-weight-black;
+				@include flex;
 				sup {
 					font-size: $font-size-h6;
 					line-height: $font-size-h6;
-					vertical-align: super;
+					vertical-align: middle;
+					//display: inline-block;
+					margin-top: 3px;
+					margin-left: 1px;
 				}
 			}
 		}
@@ -153,7 +163,7 @@
 						span[class^='PrivateValueLabel-label'],
 						> span {
 							transform: rotate(0);
-							font-size: $font-size-base;
+							font-size: $font-size-h4;
 							font-weight: $font-weight-bold;
 							line-height: $line-height2;
 							color: $color-primary2;

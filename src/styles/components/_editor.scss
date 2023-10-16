@@ -209,7 +209,7 @@
 		li {
 			padding: 0.625em 0.8125em;
 			cursor: pointer;
-			font-size: $font-size-base;
+			font-size: $font-size-h4;
 			font-weight: $font-weight-regular;
 			line-height: $line-height2;
 			@include flex;
@@ -280,7 +280,7 @@
 	li .ck-button {
 		padding: 0.625em 0.8125em;
 		cursor: pointer;
-		font-size: $font-size-base;
+		font-size: $font-size-h4;
 		font-weight: $font-weight-regular;
 		line-height: $line-height2;
 		@include flex;
@@ -320,7 +320,7 @@
 			width: calc(100% - 50px);
 			cursor: pointer;
 			p {
-				font-size: $font-size-base;
+				font-size: $font-size-h4;
 				//font-weight: $font-weight-bold;
 				line-height: $line-height2;
 				color: $color-primary2;
@@ -359,7 +359,7 @@
 /**editor design css start here**/
 .ck {
 	&.ck-editor {
-		@include default-shadow;
+		//@include default-shadow;
 		@include border-radius(6px);
 	}
 	&.ck-toolbar {

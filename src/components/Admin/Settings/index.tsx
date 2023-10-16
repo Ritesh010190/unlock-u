@@ -52,6 +52,11 @@ export const Settings: React.FC<any> = (props: any) => {
 		assessmentTabSelected,
 		setOpenRecognizeDrawer,
 		openRecognizeDrawer,
+		defaultOkrOpen,
+		setDefaultOkrOpen,
+		handleClickDefaultOkr,
+		openImportOkr,
+		setOpenImportOkr,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
@@ -81,7 +86,22 @@ export const Settings: React.FC<any> = (props: any) => {
 			)} */}
 			<Box className='settings-tab-panel-wrap'>
 				{currentSettingTab === 'strategicObj' ? <StrategicObjectiveSetting {...props} /> : <></>}
-				{currentSettingTab === 'align' ? <AlignSetting {...props} /> : <></>}
+				{currentSettingTab === 'align' ? (
+					<AlignSetting
+						{...props}
+						tabSelected={tabSelected}
+						handleTabChange={handleTabChange}
+						defaultOkrOpen={defaultOkrOpen}
+						setDefaultOkrOpen={setDefaultOkrOpen}
+						a11yProps={a11yProps}
+						setTabSelected={setTabSelected}
+						handleClickDefaultOkr={handleClickDefaultOkr}
+						openImportOkr={openImportOkr}
+						setOpenImportOkr={setOpenImportOkr}
+					/>
+				) : (
+					<></>
+				)}
 				{currentSettingTab === 'engage' ? <EngageSetting {...props} /> : <></>}
 
 				{checkSupportPermissionType(supportModulePerform) ? (

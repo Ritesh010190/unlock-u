@@ -24,6 +24,7 @@ import {
 	uploadEmailsAPI,
 	getUserDetailsApi,
 	inviteUsersAPI,
+	resetAnyDefaultOkr,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -96,6 +97,11 @@ export const getSearchUsersList = (data) => {
 export const addUsers = (data) => {
 	return () => {
 		return addUsersAPI(data);
+	};
+};
+export const userResetDefaultOkr = (data) => {
+	return () => {
+		return resetAnyDefaultOkr(data);
 	};
 };
 

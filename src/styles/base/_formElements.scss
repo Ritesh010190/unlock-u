@@ -36,10 +36,19 @@ body {
 			background-color: $color-white;
 		}
 	}
-	.MuiFormControlLabel-root {
+	.MuiFormControlLabel-root,
+	.MuiFormLabel-root {
 		&.Mui-disabled {
 			.MuiSwitch-root {
 				opacity: 0.6;
+			}
+		}
+		&.disable-label {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
 			}
 		}
 	}
@@ -58,7 +67,8 @@ body {
 			}
 		}
 	}
-	.MuiFormLabel-root {
+	.MuiFormLabel-root,
+	.MuiFormLabel-root.custom-form-label {
 		padding-bottom: 0.625em;
 		position: static;
 		transform: unset;
@@ -90,6 +100,14 @@ body {
 				path {
 					fill: rgba($color-primary2, 0.5);
 				}
+			}
+		}
+		&.custom-form-label {
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+				vertical-align: middle;
 			}
 		}
 	}
@@ -173,14 +191,36 @@ body {
 			}
 		}
 	}
-	.MuiSwitch-root {
+	.toggle-label {
+		margin: 0px;
+		&.disableStatus {
+			cursor: default;
+		}
+		&.toggle-no-label,
+		.role-status-tooltip {
+			.MuiSwitch-root {
+				+ .MuiFormControlLabel-label {
+					margin-left: 0;
+				}
+			}
+		}
+	}
+	.MuiSwitch-root,
+	.role-status-tooltip {
 		width: 24px;
 		height: 14px;
 		@include flex;
 		padding: 0;
+
+		+ .MuiFormControlLabel-label {
+			font-size: $font-size-h5;
+			line-height: $line-height4;
+			color: $color-primary2;
+			margin-left: 5px;
+		}
 		.MuiSwitch-track {
 			opacity: 1;
-			background: $color-primary2;
+			background: rgba($color-primary2, 0.5);
 		}
 		.MuiSwitch-switchBase {
 			padding: 2px;
@@ -497,21 +537,15 @@ body {
 			@include justify-content(space-between);
 			.allow-user-action {
 				min-height: 40px;
-				.MuiFormControlLabel-root {
-					margin-left: 0;
-					margin-right: 0;
-					height: 40px;
-					.MuiSwitch-root {
-						margin-left: 8px;
-					}
-				}
-				.MuiFormControlLabel-label {
-					font-size: $font-size-h5;
-				}
 			}
 		}
 		.field-col1 {
 			width: calc(50% - 15px);
+			&.add-role-field {
+				.MuiFormHelperText-root.Mui-error {
+					min-width: 208px;
+				}
+			}
 		}
 		.field-col2 {
 			width: calc(50% - 10px);
@@ -555,6 +589,32 @@ body {
 				opacity: 1 !important;
 			}
 		}
+		&.disabled-virtual {
+			.okr-team-dropdown {
+				.dropdown-button {
+					opacity: 0.8;
+					color: rgba($color-primary2, 0.5);
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.linking-objective {
+				.assigned-btn {
+					cursor: default;
+				}
+				.left-content {
+					opacity: 0.5;
+					cursor: default;
+					pointer-events: none;
+				}
+			}
+			.form-control {
+				opacity: 0.8;
+				color: rgba($color-primary2, 0.5);
+				cursor: default;
+				pointer-events: none;
+			}
+		}
 	}
 	.drawer-blue-bg-full {
 		background: $color-bg-form;
@@ -593,17 +653,6 @@ body {
 		}
 		&.invite-user-text {
 			.invite-user-action {
-				.MuiFormControlLabel-label {
-					font-weight: $font-weight-bold;
-					font-style: normal;
-				}
-				.MuiFormControlLabel-root {
-					margin-left: 0;
-					margin-bottom: 3px;
-					.MuiSwitch-root {
-						margin-right: 8px;
-					}
-				}
 				.short-des-text {
 					margin-left: 32px;
 				}
@@ -636,7 +685,7 @@ body {
 			@include custom-scrollbar;
 			li {
 				padding: 0.875em 1.25em;
-				font-size: $font-size-base;
+				font-size: $font-size-h4;
 				line-height: $line-height2;
 				color: $color-primary2;
 				border-bottom: 1.4px solid $color-hover;

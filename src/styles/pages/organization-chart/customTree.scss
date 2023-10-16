@@ -151,7 +151,7 @@
 					}
 					.MuiTypography-body1 {
 						color: $color-tags;
-						font-size: $font-size-p-body1;
+						font-size: $font-size-base;
 					}
 				}
 				.org-people-count {
@@ -192,6 +192,10 @@
 						&:hover {
 							background-color: rgba(0, 0, 0, 0.04);
 						}
+					}
+					svg {
+						width: 16px;
+						height: 16px;
 					}
 				}
 			}

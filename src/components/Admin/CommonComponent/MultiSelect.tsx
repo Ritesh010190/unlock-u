@@ -38,6 +38,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 		setOptionsList,
 		hideLoggedIn,
 		loggedInUserIds,
+		setEmptyRecords = () => {},
+		emptyRecords = {},
 	} = props;
 	const { t } = useTranslation();
 
@@ -57,6 +59,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			backGroundColorCode,
 			colorCode,
 			classList,
+			userCount = 0,
 		} = props;
 		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
 			return (
@@ -170,9 +173,16 @@ export const MultiSelect: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				);
+			case 'numberUserLabel':
+				return (
+					<div className='selected-chip'>
+						<div className='primary-text'>{label}</div>
+						<div className='secondary-text'>{userCount + ' Users'}</div>
+					</div>
+				);
 			default:
 				return (
-					<div>
+					<div className='selected-chip'>
 						<div className='primary-text'>{label}</div>
 						<div className='secondary-text'>{emailId}</div>
 					</div>
@@ -221,6 +231,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			}
 			setOptionsList(finalOptions);
 			setPaggingInfo(response.data.paggingInfo);
+
 			setTimeout(() => {
 				const selectedEl = document.getElementById('option-' + optionId);
 				if (selectedEl) {
@@ -230,7 +241,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 			setApiLoading(false);
 		} else if (response.data.status === 204) {
 			setApiLoading(false);
+			setOptionsList([]);
 			setPaggingInfo({ pageIndex: 1, pageSize: 6, totalRecords: 0, totalPages: 1 });
+			setEmptyRecords({ ...emptyRecords, reportingTo: true });
 		}
 	};
 
@@ -335,6 +348,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				placeholder={placeHolder}
 				onChange={updateSelection}
 				onInputChange={(value) => {
+					setEmptyRecords({ ...emptyRecords, reportingTo: false });
 					handleSearchThrottled(value);
 				}}
 				filterOption={(option: any, searchText: any) => {
@@ -361,6 +375,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				components={{
 					MenuList,
 				}}
+				//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>

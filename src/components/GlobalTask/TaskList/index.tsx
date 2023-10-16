@@ -368,7 +368,8 @@ export const TaskList: React.FC<any> = (props: any) => {
 									/>
 								}
 								label={`${t('completedLevel')} (${completedTaskCount})`}
-								labelPlacement='start'
+								//labelPlacement='start'
+								className='toggle-label'
 							/>
 						</Box>
 					</Box>
