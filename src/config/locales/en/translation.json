@@ -1783,5 +1783,7 @@
 	"noCoursesMainHead":"Currently, No Courses have been set up",
 	"noCoursesSubHead":"Courses enable skills improvement",
 	"designationNotFound": "Designation Not Found",
-	"jobLevelNotFound": "Job Level Not Found"
+	"jobLevelNotFound": "Job Level Not Found",
+	"fileTypeDefaultBulkUpload": "File type should be .xlsx"
+
 }
