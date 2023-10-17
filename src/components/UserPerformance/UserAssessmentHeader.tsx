@@ -57,8 +57,10 @@ export const UserAssessmentHeader = (props: any) => {
 									{t('performsubText', { performsubText: '25' })}
 								</Typography>
 							</Box>
-							<Box className='box-content '>
-								<Typography variant='h5'>{t('selfAssessment')}</Typography>
+							<Box className='box-content alert-box-content'>
+								<Typography variant='h5'>
+									<AlertInfoIcon /> {t('selfAssessment')}
+								</Typography>
 								<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
 							</Box>
 						</Box>
@@ -151,6 +153,59 @@ export const UserAssessmentHeader = (props: any) => {
 										<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
 									</Box>
 								</Box>
+								{open && (
+									<Box className='expand-final-rating'>
+										<Box className='box-head'>
+											<FinalAssessmentIcon />
+											<Box>
+												<Typography variant='h2' className='blank-text'>
+													- -
+												</Typography>
+												<Typography variant='h2'>
+													{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+												</Typography>
+											</Box>
+										</Box>
+										<Box className='box-content'>
+											<Typography variant='h5'>{t('finalRating')}</Typography>
+											<Box className='final-assessment-selection-box'>
+												<Box
+													className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}
+												>
+													<OKRButton
+														className={'dropdown-button button-placeholder'}
+														text={'- Select -'}
+														icon={<BottomArrowIcon />}
+														handleClick={() => handleRatingDropdown()}
+													></OKRButton>
+													{openFinalRating && (
+														<ClickAwayListener onClickAway={handleRatingClickAway}>
+															<Box className='ques-type-dropdown'>
+																<List component='div' disablePadding>
+																	<ListItem component='div' className={'active'}>
+																		<Typography>{'rating.name'}</Typography>
+																	</ListItem>
+																</List>
+															</Box>
+														</ClickAwayListener>
+													)}
+												</Box>
+												<Typography variant='h6'>{t('finalRatingDes')}</Typography>
+												<Box className='final-rating-action'>
+													<OKRButton
+														className={'btn-link'}
+														text={t('cancelBtn')}
+														handleClick={(e: any) => {
+															e.preventDefault();
+															handleClickAway();
+														}}
+													/>
+													<OKRButton className='btn-secondary' text={t('submit')} />
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+								)}
 							</Box>
 						</ClickAwayListener>
 					</Box>
