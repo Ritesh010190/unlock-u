@@ -838,8 +838,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				...krListDetails,
 				{
 					...defaultGoalKeyObject,
-					startDate: selectedCycleDetails?.startDate,
-					endDate: selectedCycleDetails?.endDate,
+					startDate: selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate,
+					endDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate,
 					defaultGoalKeyAssignMappings:
 						assignType === Enums.FOUR
 							? assignIds
@@ -893,15 +893,20 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				const updatedDefaultGoalKeyAssignMappings =
 					updatedAssignIds && updatedAssignIds?.length
 						? updatedAssignIds?.map((item: any) => {
+								let findData = null;
+								if (defaultOkrFormDetails?.assignType === assignType) {
+									findData = rec?.defaultGoalKeyAssignMappings.find((re: any) => re?.assignId === item?.assignId);
+								}
+
 								return {
 									...item,
 									defaultGoalKeyAssignMappingId: Enums.ZERO,
 									// assignId: item?.assignId || Enums.ZERO,
 									defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
 									// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
-									weight: rec?.isWeightSame ? rec?.weight : Enums.ONE,
-									startValue: rec?.isTargetSame ? rec?.startValue : Enums.ZERO,
-									targetValue: rec?.isTargetSame ? rec?.targetValue : Enums.ZERO,
+									weight: rec?.isWeightSame ? rec?.weight : findData?.weight || Enums.ONE,
+									startValue: rec?.isTargetSame ? rec?.startValue : findData?.startValue || Enums.ZERO,
+									targetValue: rec?.isTargetSame ? rec?.targetValue : findData?.targetValue || Enums.ZERO,
 								};
 						  })
 						: [];
@@ -911,6 +916,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 					defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
 				};
 			});
+
 			setDefaultOkrFormDetails({
 				...defaultOkrFormDetails,
 				assignType,

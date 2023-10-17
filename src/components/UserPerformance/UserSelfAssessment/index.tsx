@@ -1,13 +1,12 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import React from 'react';
 import { UserAssessmentHeader } from '../UserAssessmentHeader';
+import { UserAssessmentForm } from './UserAssessmentForm';
 
 export const UserSelfAssessment = (props: any) => {
-	const { t } = useTranslation();
-
 	return (
 		<>
 			<UserAssessmentHeader {...props} />
+			<UserAssessmentForm {...props} />
 		</>
 	);
 };

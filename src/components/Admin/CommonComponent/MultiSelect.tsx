@@ -38,6 +38,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 		setOptionsList,
 		hideLoggedIn,
 		loggedInUserIds,
+		setEmptyRecords = () => {},
+		emptyRecords = {},
 	} = props;
 	const { t } = useTranslation();
 
@@ -229,6 +231,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			}
 			setOptionsList(finalOptions);
 			setPaggingInfo(response.data.paggingInfo);
+
 			setTimeout(() => {
 				const selectedEl = document.getElementById('option-' + optionId);
 				if (selectedEl) {
@@ -238,7 +241,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 			setApiLoading(false);
 		} else if (response.data.status === 204) {
 			setApiLoading(false);
+			setOptionsList([]);
 			setPaggingInfo({ pageIndex: 1, pageSize: 6, totalRecords: 0, totalPages: 1 });
+			setEmptyRecords({ ...emptyRecords, reportingTo: true });
 		}
 	};
 
@@ -343,6 +348,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				placeholder={placeHolder}
 				onChange={updateSelection}
 				onInputChange={(value) => {
+					setEmptyRecords({ ...emptyRecords, reportingTo: false });
 					handleSearchThrottled(value);
 				}}
 				filterOption={(option: any, searchText: any) => {

@@ -8,6 +8,7 @@ import Header from '../../containers/Header';
 import { UserPerformTabPanel, UserPerformTabs } from './UserPerformTabs';
 import { UserSelfAssessment } from './UserSelfAssessment';
 import '../../styles/pages/user-performance/userAssessmentHeaderBox.scss';
+import '../../styles/pages/user-performance/userAssessmentQuesList.scss';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();

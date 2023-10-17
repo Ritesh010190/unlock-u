@@ -1,0 +1,29 @@
+@import '../../../styles/sass-utils/variables';
+.user-assessment-ques-area {
+	margin-top: 30px;
+	.user-assessment-ques-head {
+		padding-bottom: 10px;
+		.MuiTypography-body1 {
+			color: $color-hint-help-text;
+		}
+	}
+	.user-assess-ques-panel {
+		.user-assess-ques-title {
+			margin-bottom: 15px;
+		}
+		.assess-comment-box {
+			margin-top: 15px;
+			.assess-comments-btn {
+				text-transform: unset !important;
+				svg {
+					margin-right: 5px;
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+		}
+	}
+}

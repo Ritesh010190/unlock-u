@@ -319,7 +319,6 @@ const Home: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box key={userDetail?.employeeId}>
-			
 			{downTimeData && (
 				<Box className='dashboard-ticker'>
 					<ReportsTooltipIcon />
@@ -528,7 +527,7 @@ const Home: React.FC<any> = (props: any) => {
 
 								<Box
 									className='landing-col-row landing-page-row-3'
-									style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
+									//style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
 								>
 									<Box className='col-left recommended-courses white-box'>
 										<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
@@ -538,9 +537,9 @@ const Home: React.FC<any> = (props: any) => {
 										<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
 									</Box>
 								</Box>
-								{(!coursesDataLoaded || !trendingCoursesLoaded) && (
+								{/* {(!coursesDataLoaded || !trendingCoursesLoaded) && (
 									<Box className='loading-center-type1'>{t('loading')}</Box>
-								)}
+								)} */}
 							</Box>
 						</Box>
 					</Box>
