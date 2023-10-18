@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import moment from 'moment';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 
@@ -10,16 +9,17 @@ import { UserSelfAssessment } from './UserSelfAssessment';
 import '../../styles/pages/user-performance/userAssessmentHeaderBox.scss';
 import '../../styles/pages/user-performance/userAssessmentQuesList.scss';
 import { TeamsAssessment } from './TeamAssessment';
+import { CycleTab } from '../Perform/CycleTab';
 import { useSelector } from 'react-redux';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();
+	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
-
-	const { performanceCycle } = useSelector((state: any) => state.performReducer);
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 	};
@@ -28,6 +28,9 @@ export const UserPerformance = (props: any) => {
 		setOpenNominateDrawer(true);
 	};
 	const showThreeSixtyForUser = (user: any) => {};
+
+	// console.log('performanceCycle ==>', performanceCycle);
+
 	return (
 		<>
 			{loader && (
@@ -45,14 +48,14 @@ export const UserPerformance = (props: any) => {
 						<UserPerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
 					</Box>
 					<Box className='page-subheader-right'>
-						{/* <CycleTab {...props} /> */}
+						<CycleTab {...props} />
 						<Header {...props} fromTab={true} isPerform={true} />
 					</Box>
 				</Box>
 			</Box>
 			<Box className='pad-container'>
 				<UserPerformTabPanel value={tabSelected} index={0}>
-					<UserSelfAssessment {...props} />
+					<UserSelfAssessment performanceCycle={performanceCycle} />
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment
