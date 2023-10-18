@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography, FormControlLabel, Radio, RadioGroup, Collapse } from '@material-ui/core';
+import { Box, Typography, FormControlLabel, Radio, RadioGroup, Collapse, Slider } from '@material-ui/core';
 import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 // import { getPerformanceRatings } from '../../../config/utils';
@@ -31,6 +31,15 @@ export const UserAssessmentForm = (props: any) => {
 	};
 	const getLabelText = (value: number, labels: any) => {
 		return `${value} Star${value !== 1 ? 's' : ''}, ${labels[value - 1]?.name || ''}`;
+	};
+	const getDynamicMarks = (marksLength: any) => {
+		const marks = marksLength?.map((item: any, index: number) => ({
+			...item,
+			value: index,
+			label: item?.name || index.toString(),
+		}));
+
+		return marks;
 	};
 
 	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
@@ -193,7 +202,82 @@ export const UserAssessmentForm = (props: any) => {
 													</Box>
 												</Box>
 											) : questionsType === Enums.THREE ? (
-												<>Slider</>
+												<Box className='user-assess-ques-panel light-blue-panel'>
+													<Box className='user-assess-ques-type user-assess-ques-rating'>
+														<Box className='user-assess-ques-title'>
+															<Typography>
+																{question?.questionsName || ''}{' '}
+																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+															</Typography>{' '}
+														</Box>
+														{question?.performanceRoleLinkedFormScales &&
+														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
+														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
+															<Box className='assessment-rating-box'>
+																<Slider
+																	defaultValue={0}
+																	// name={`${name}`}
+																	// aria-labelledby={`${name}-slider-small-steps`}
+																	step={1}
+																	value={0}
+																	min={0}
+																	max={
+																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+																			?.length - 1 || 0
+																	}
+																	valueLabelDisplay='off'
+																	marks={getDynamicMarks(
+																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+																	)}
+																	onChangeCommitted={(event, value) => {
+																		// onChangeGrowthOpportunityRating(event, value, name)
+																	}}
+																	onChange={(e, value) => {
+																		// setSliderValue(value);
+																	}}
+																	disabled={false}
+																/>
+																{/* {Boolean(formData) && formData.submit && !selectedValue ? (
+																	<Typography variant='caption' color='error' className='error-field'>
+																		{t('giveForPleaseSelect')}
+																	</Typography>
+																) : (
+																	''
+																)} */}
+															</Box>
+														) : (
+															<></>
+														)}
+														{question?.isCommentBoxAvailable ? (
+															<Box className='assess-comment-box'>
+																<OKRButton
+																	id='comment-btn'
+																	className='btn-small-text assess-comments-btn'
+																	icon={<CommentIcon />}
+																	text={
+																		<>
+																			{t('Comments')}{' '}
+																			{question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+																		</>
+																	}
+																	handleClick={(e: any) =>
+																		handleCommentsToggle(e, question?.performanceRoleLinkedFormDetailsId)
+																	}
+																/>
+																<Collapse
+																	in={commentsCollapse.includes(question?.performanceRoleLinkedFormDetailsId)}
+																	className='desc-wrap-field'
+																>
+																	<Box className='assess-comment-field editior-pane'>
+																		<CkEditor placeholder={t('Write your comments')} showEmoticons={true} />
+																	</Box>
+																</Collapse>
+															</Box>
+														) : (
+															<></>
+														)}
+													</Box>
+												</Box>
 											) : questionsType === Enums.FOUR ? (
 												<Box className='user-assess-ques-panel light-blue-panel'>
 													<Box className='user-assess-ques-type user-assess-ques-descriptive'>
