@@ -141,6 +141,59 @@ export const UserSelfAssessment = (props: any) => {
 		return true;
 	};
 	// ==========================================================
+	const handleChangeStarQuestionValue = (
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number
+	) => {
+		try {
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeStarQuestionHoverValue = (
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number
+	) => {
+		try {
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'starRatingHoverValue', value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeScaleQuestionValue = (
+		valueIndex: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number
+	) => {
+		try {
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeMultiChoiceQuestionValue = (
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number
+	) => {
+		try {
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const handleChangeQuestionComment = (
 		value: any,
 		question: any,
@@ -149,7 +202,7 @@ export const UserSelfAssessment = (props: any) => {
 		sectionIndex: number
 	) => {
 		try {
-			updateAssessmentFormDetails('questionCommentBox', value, sectionIndex, questionIndex);
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'questionCommentBox', value);
 		} catch (error) {
 			console.error(error);
 		}
@@ -162,12 +215,19 @@ export const UserSelfAssessment = (props: any) => {
 		sectionIndex: number
 	) => {
 		try {
-			updateAssessmentFormDetails('ratingValue', value, sectionIndex, questionIndex);
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
 		} catch (error) {
 			console.error(error);
 		}
 	};
-	const updateAssessmentFormDetails = (keyName: string, value: any, sectionIndex: number, questionIndex: number) => {
+	const updateAssessmentFormDetails = (
+		sectionIndex: number,
+		questionIndex: number,
+		keyName: string,
+		value: any,
+		keyName1?: string,
+		value1?: any
+	) => {
 		try {
 			if (assessmentFormDetails && assessmentFormDetails?.length) {
 				const updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
@@ -182,6 +242,9 @@ export const UserSelfAssessment = (props: any) => {
 								const quesData = { ...ques };
 								if (quesIndex === questionIndex && keyName) {
 									quesData[keyName] = value;
+									if (keyName1) {
+										quesData[keyName1] = value1;
+									}
 								}
 								return quesData;
 							}
@@ -211,6 +274,10 @@ export const UserSelfAssessment = (props: any) => {
 				handleSubmitAssessmentForm={handleSubmitAssessmentForm}
 				handleChangeQuestionComment={handleChangeQuestionComment}
 				handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+				handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+				handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+				handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+				handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
 			/>
 			{modalProps.open && (
 				<AlertDialog

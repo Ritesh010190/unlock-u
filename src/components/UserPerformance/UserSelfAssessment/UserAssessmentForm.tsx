@@ -21,12 +21,15 @@ export const UserAssessmentForm = (props: any) => {
 		handleSubmitAssessmentForm,
 		handleChangeQuestionComment,
 		handleChangeShortQuestionValue,
+		handleChangeStarQuestionValue,
+		handleChangeStarQuestionHoverValue,
+		handleChangeScaleQuestionValue,
+		handleChangeMultiChoiceQuestionValue,
 	} = props;
 	const { t } = useTranslation();
 
-	const [value, setValue] = useState<any>(0);
 	const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
-	const [hover, setHover] = React.useState(-1);
+	// const [sliderValue, setSliderValue] = useState<any>(0);
 
 	const handleCommentsToggle = (e: any, performanceRoleLinkedFormDetailsId: any) => {
 		e.preventDefault();
@@ -51,6 +54,12 @@ export const UserAssessmentForm = (props: any) => {
 		}));
 
 		return marks;
+	};
+	const getSelectedScaleValueIndex = (selectedScaleId: any, scaleItems: any) => {
+		const marks = scaleItems?.findIndex(
+			(item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedScaleId
+		);
+		return marks > -1 ? marks : 0;
 	};
 
 	// const labels = {
@@ -109,7 +118,7 @@ export const UserAssessmentForm = (props: any) => {
 																	size='large'
 																	icon={<StarFilledIcon />}
 																	emptyIcon={<StarBorderIcon />}
-																	value={value}
+																	value={question?.ratingValue || Enums.ZERO}
 																	max={
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 																			?.length
@@ -121,16 +130,29 @@ export const UserAssessmentForm = (props: any) => {
 																		)
 																	}
 																	onChange={(event, newValue) => {
-																		setValue(newValue);
+																		//  NEED TO UPDATE newValue to performanceRoleLinkedFormScaleDetailId
+																		handleChangeStarQuestionValue(
+																			newValue,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		);
 																	}}
 																	onChangeActive={(_event, newHover) => {
-																		setHover(newHover);
+																		handleChangeStarQuestionHoverValue(
+																			newHover,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		);
 																	}}
 																/>
-																{hover !== -1 ? (
+																{question?.starRatingHoverValue !== -1 ? (
 																	<Typography variant='body2'>
 																		{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
-																			hover - 1
+																			question?.starRatingHoverValue - 1
 																		]?.name || ''}
 																	</Typography>
 																) : (
@@ -197,14 +219,31 @@ export const UserAssessmentForm = (props: any) => {
 															question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 															question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 																?.length ? (
-																<RadioGroup aria-labelledby='perform-score-buttons-label'>
+																<RadioGroup
+																	aria-labelledby='perform-score-buttons-label'
+																	onChange={(event: any) => {
+																		const { value } = event.target;
+																		handleChangeMultiChoiceQuestionValue(
+																			value ? parseInt(value) : value,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		);
+																	}}
+																>
 																	{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.map(
 																		(scale: any, scaleIndex: number) => {
 																			return (
 																				<FormControlLabel
 																					control={<Radio />}
+																					value={scale?.performanceRoleLinkedFormScaleDetailId}
 																					label={scale?.name || ''}
-																					checked={false}
+																					checked={
+																						Boolean(
+																							question?.ratingValue === scale?.performanceRoleLinkedFormScaleDetailId
+																						) || false
+																					}
 																				/>
 																			);
 																		}
@@ -275,7 +314,10 @@ export const UserAssessmentForm = (props: any) => {
 																	// name={`${name}`}
 																	// aria-labelledby={`${name}-slider-small-steps`}
 																	step={1}
-																	value={0}
+																	value={getSelectedScaleValueIndex(
+																		question?.ratingValue,
+																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+																	)}
 																	min={0}
 																	max={
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
@@ -285,11 +327,33 @@ export const UserAssessmentForm = (props: any) => {
 																	marks={getDynamicMarks(
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 																	)}
-																	onChangeCommitted={(event, value) => {
+																	onChangeCommitted={(event: any, value: any) => {
+																		// console.log('onChangeCommitted ===>', value);
 																		// onChangeGrowthOpportunityRating(event, value, name)
+																		handleChangeScaleQuestionValue(
+																			value,
+																			question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+																				value
+																			]?.performanceRoleLinkedFormScaleDetailId,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		);
 																	}}
-																	onChange={(e, value) => {
+																	onChange={(e: any, value: any) => {
+																		// console.log('onChange ===>', value);
 																		// setSliderValue(value);
+																		handleChangeScaleQuestionValue(
+																			value,
+																			question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+																				value
+																			]?.performanceRoleLinkedFormScaleDetailId,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		);
 																	}}
 																	disabled={false}
 																/>
