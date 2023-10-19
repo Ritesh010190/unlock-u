@@ -1,37 +1,76 @@
-import * as actionTypes from './actionTypes';
-import { showLoader } from './common';
+import { getEmployeeAssessmentDetailsAPI, getSelfAssessmentAPI } from '../services/UserPerformance';
+import {
+	GET_EMPLOYEE_ASSESSMENT_FAILED,
+	GET_EMPLOYEE_ASSESSMENT_PENDING,
+	GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+	GET_SELF_ASSESSMENT_FAILED,
+	GET_SELF_ASSESSMENT_PENDING,
+	GET_SELF_ASSESSMENT_SUCCESS,
+} from './actionTypes';
 
-// const fetchPeoplePending = () => ({
-// 	type: actionTypes.FETCH_PEOPLE_PENDING,
-// });
+export const getSelfAssessment = (data) => {
+	return () => {
+		return getSelfAssessmentAPI(data);
+	};
+};
+const getSelfAssessmentFailed = (error) => ({
+	type: GET_SELF_ASSESSMENT_FAILED,
+	payload: error,
+});
+export const getSelfAssessmentPending = () => ({
+	type: GET_SELF_ASSESSMENT_PENDING,
+});
+const getSelfAssessmentCompleted = (payload) => ({
+	type: GET_SELF_ASSESSMENT_SUCCESS,
+	payload,
+});
+export const getSelfAssessmentList = (data) => {
+	return (dispatch) => {
+		dispatch(getSelfAssessmentPending());
+		return getSelfAssessmentAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(getSelfAssessmentCompleted(response.data));
+				} else {
+					dispatch(getSelfAssessmentFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getSelfAssessmentFailed(error));
+			});
+	};
+};
 
-// const fetchPeopleCompleted = (payload) => ({
-// 	type: actionTypes.FETCH_PEOPLE_SUCCESS,
-// 	payload,
-// });
-
-// const fetchPeopleFailed = (error) => ({
-// 	type: actionTypes.FETCH_PEOPLE_FAILED,
-// 	error,
-// });
-
-// export const getPeopleViewList = (data) => {
-// 	return (dispatch) => {
-// 		dispatch(showLoader(true));
-// 		dispatch(fetchPeoplePending());
-// 		return getPeoplesApi(data)
-// 			.then((response) => {
-// 				if (response.status === 200) {
-// 					dispatch(fetchPeopleCompleted(response.data));
-// 				} else {
-// 					dispatch(fetchPeopleFailed('error'));
-// 				}
-
-// 				dispatch(showLoader(false));
-// 			})
-// 			.catch((error) => {
-// 				dispatch(fetchPeopleFailed(error));
-// 				dispatch(showLoader(false));
-// 			});
-// 	};
-// };
+// ============================================================================
+export const getEmployeeAssessment = (data) => {
+	return () => {
+		return getEmployeeAssessmentDetailsAPI(data);
+	};
+};
+const getEmployeeAssessmentFailed = (error) => ({
+	type: GET_EMPLOYEE_ASSESSMENT_FAILED,
+	payload: error,
+});
+export const getEmployeeAssessmentPending = () => ({
+	type: GET_EMPLOYEE_ASSESSMENT_PENDING,
+});
+const getEmployeeAssessmentCompleted = (payload) => ({
+	type: GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+	payload,
+});
+export const getEmployeeAssessmentList = (data) => {
+	return (dispatch) => {
+		dispatch(getEmployeeAssessmentPending());
+		return getEmployeeAssessmentDetailsAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(getEmployeeAssessmentCompleted(response.data));
+				} else {
+					dispatch(getEmployeeAssessmentFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getEmployeeAssessmentFailed(error));
+			});
+	};
+};

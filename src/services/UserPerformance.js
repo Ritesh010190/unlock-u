@@ -1,5 +1,6 @@
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
-import { GET_RECOMMENDATION_FILTER } from '../config/api-url';
+import { GET_EMPLOYEE_ASSESSMENT, GET_SELF_ASSESSMENT } from '../config/api-url';
 
-// export const getRecommendationFilterAPI = (data) => getRequest(`${GET_RECOMMENDATION_FILTER}`, data);
+export const getSelfAssessmentAPI = (data) => getRequest(`${GET_SELF_ASSESSMENT}?${data}`, data);
+export const getEmployeeAssessmentDetailsAPI = (data) => getRequest(`${GET_EMPLOYEE_ASSESSMENT}?${data}`, data);
 // export const aiOkrListingApi = (data) => postRequest(`${AI_OKR_LIST}`, data);

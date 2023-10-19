@@ -19,6 +19,8 @@ export const UserAssessmentForm = (props: any) => {
 		handleClearAssessmentForm,
 		handleSaveAsDraftAssessmentForm,
 		handleSubmitAssessmentForm,
+		handleChangeQuestionComment,
+		handleChangeShortQuestionValue,
 	} = props;
 	const { t } = useTranslation();
 
@@ -157,7 +159,20 @@ export const UserAssessmentForm = (props: any) => {
 																	className='desc-wrap-field'
 																>
 																	<Box className='assess-comment-field editior-pane'>
-																		<CkEditor placeholder={t('Write your comments')} showEmoticons={true} />
+																		<CkEditor
+																			placeholder={t('Write your comments')}
+																			showEmoticons={true}
+																			value={question?.questionCommentBox || ''}
+																			handleEditorChange={(value: string) => {
+																				handleChangeQuestionComment(
+																					value,
+																					question,
+																					questionIndex,
+																					section,
+																					sectionIndex
+																				);
+																			}}
+																		/>
 																	</Box>
 																</Collapse>
 															</Box>
@@ -211,7 +226,20 @@ export const UserAssessmentForm = (props: any) => {
 																	className='desc-wrap-field'
 																>
 																	<Box className='drawer-desc-field editior-pane'>
-																		<CkEditor placeholder={t('Write your comments')} showEmoticons={true} />
+																		<CkEditor
+																			placeholder={t('Write your comments')}
+																			showEmoticons={true}
+																			value={question?.questionCommentBox || ''}
+																			handleEditorChange={(value: string) => {
+																				handleChangeQuestionComment(
+																					value,
+																					question,
+																					questionIndex,
+																					section,
+																					sectionIndex
+																				);
+																			}}
+																		/>
 																	</Box>
 																</Collapse>
 															</Box>
@@ -288,7 +316,20 @@ export const UserAssessmentForm = (props: any) => {
 																	className='desc-wrap-field'
 																>
 																	<Box className='assess-comment-field editior-pane'>
-																		<CkEditor placeholder={t('Write your comments')} showEmoticons={true} />
+																		<CkEditor
+																			placeholder={t('Write your comments')}
+																			showEmoticons={true}
+																			value={question?.questionCommentBox || ''}
+																			handleEditorChange={(value: string) => {
+																				handleChangeQuestionComment(
+																					value,
+																					question,
+																					questionIndex,
+																					section,
+																					sectionIndex
+																				);
+																			}}
+																		/>
 																	</Box>
 																</Collapse>
 															</Box>
@@ -306,7 +347,14 @@ export const UserAssessmentForm = (props: any) => {
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
 														</Box>
-														<CkEditor placeholder={t('Write your answer')} showEmoticons={true} />
+														<CkEditor
+															placeholder={t('Write your answer')}
+															showEmoticons={true}
+															value={question?.ratingValue || ''}
+															handleEditorChange={(value: string) => {
+																handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
+															}}
+														/>
 													</Box>
 												</Box>
 											) : (

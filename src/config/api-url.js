@@ -364,7 +364,6 @@ export const MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetMul
 export const SAVE_RATING_FEEDBACK = `${UserManagement}/Assessment/Multiple`;
 
 // My Assessment API Url list
-export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
 export const GET_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
 export const GET_PERFORMANCE_ALERT = `${UserManagement}/PerformanceAlert`;
 export const GET_FINAL_RATING = `${UserManagement}/FinalRating`;
@@ -501,4 +500,8 @@ export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
 export const VALIDATE_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkValidate`;
 export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkUpload`;
 
-
+/**
+ * User Assessment Form API endpoints
+ */
+export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/SelfAssessment`;
+export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
