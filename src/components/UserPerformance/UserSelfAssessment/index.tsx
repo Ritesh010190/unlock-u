@@ -91,7 +91,6 @@ export const UserSelfAssessment = (props: any) => {
 	const handleCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setIsFormEdited(false);
 			if (modalProps?.event) {
 				const { target } = modalProps.event;
 				const clonedNativeEvent = document.createEvent('HTMLEvents');
@@ -100,6 +99,7 @@ export const UserSelfAssessment = (props: any) => {
 			}
 			if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 				setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+				setIsFormEdited(false);
 			}
 		}
 		setModalProps({ open: false, event: {}, message: '' });
