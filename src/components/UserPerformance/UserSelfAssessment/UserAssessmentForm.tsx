@@ -10,7 +10,16 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 
 export const UserAssessmentForm = (props: any) => {
-	const { performanceCycle, assessmentFormDetails, questionTypeMasterData, callingFrom } = props;
+	const {
+		performanceCycle,
+		defaultAssessmentFormDetails,
+		assessmentFormDetails,
+		questionTypeMasterData,
+		callingFrom,
+		handleClearAssessmentForm,
+		handleSaveAsDraftAssessmentForm,
+		handleSubmitAssessmentForm,
+	} = props;
 	const { t } = useTranslation();
 
 	const [value, setValue] = useState<any>(0);
@@ -41,21 +50,20 @@ export const UserAssessmentForm = (props: any) => {
 
 		return marks;
 	};
-
-	const labels = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
+	// const labels = {
+	// 	1: 'Poor',
+	// 	2: 'Unsatisfied',
+	// 	3: 'Satisfied',
+	// 	4: 'Very Satisfied',
+	// 	5: 'Outstanding',
+	// };
 	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
 	console.log('UserAssessmentForm ===> ', callingFrom, assessmentFormDetails);
 
-	function IconContainer(props: IconContainerProps) {
-		const { value, ...other } = props;
-		return <span {...other} />;
-	}
+	// function IconContainer(props: IconContainerProps) {
+	// 	const { value, ...other } = props;
+	// 	return <span {...other} />;
+	// }
 	return (
 		<Box className='user-assessment-section-area'>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
@@ -355,10 +363,25 @@ export const UserAssessmentForm = (props: any) => {
 				</Typography>
 			</Box>
 			<Box className='user-assessment-action'>
-				<OKRButton className={'btn-link'} id={'btn-delete'} text={t('Clear Form')} />
+				<OKRButton
+					className={'btn-link'}
+					id={'btn-delete'}
+					text={t('Clear Form')}
+					handleClick={handleClearAssessmentForm}
+				/>
 				<Box>
-					<OKRButton className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
-					<OKRButton className={'btn-primary'} id={'btn-submit'} text={t('Submit')} />
+					<OKRButton
+						className={'btn-link'}
+						id={'btn-save-draft'}
+						text={t('saveDraft')}
+						handleClick={handleSaveAsDraftAssessmentForm}
+					/>
+					<OKRButton
+						className={'btn-primary'}
+						id={'btn-submit'}
+						text={t('Submit')}
+						handleClick={handleSubmitAssessmentForm}
+					/>
 				</Box>
 			</Box>
 		</Box>

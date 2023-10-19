@@ -1784,6 +1784,7 @@
 	"noCoursesSubHead":"Courses enable skills improvement",
 	"designationNotFound": "Designation Not Found",
 	"jobLevelNotFound": "Job Level Not Found",
-	"fileTypeDefaultBulkUpload": "File type should be .xlsx"
+	"fileTypeDefaultBulkUpload": "File type should be .xlsx",
+	"clearAssessmentForm": "Clear Form? This will remove your answers from all questions and cannot be undone."
 
 }
