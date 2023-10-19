@@ -10,16 +10,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 
 export const UserAssessmentForm = (props: any) => {
-	const {
-		performanceCycle,
-		defaultAssessmentFormDetails,
-		assessmentFormDetails,
-		questionTypeMasterData,
-		callingFrom,
-		handleClearAssessmentForm,
-		handleSaveAsDraftAssessmentForm,
-		handleSubmitAssessmentForm,
-	} = props;
+	const { performanceCycle, assessmentFormDetails, questionTypeMasterData } = props;
 	const { t } = useTranslation();
 
 	const [value, setValue] = useState<any>(0);
@@ -50,20 +41,21 @@ export const UserAssessmentForm = (props: any) => {
 
 		return marks;
 	};
-	// const labels = {
-	// 	1: 'Poor',
-	// 	2: 'Unsatisfied',
-	// 	3: 'Satisfied',
-	// 	4: 'Very Satisfied',
-	// 	5: 'Outstanding',
-	// };
-	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
-	console.log('UserAssessmentForm ===> ', callingFrom, assessmentFormDetails);
 
-	// function IconContainer(props: IconContainerProps) {
-	// 	const { value, ...other } = props;
-	// 	return <span {...other} />;
-	// }
+	const labels = {
+		1: 'Poor',
+		2: 'Unsatisfied',
+		3: 'Satisfied',
+		4: 'Very Satisfied',
+		5: 'Outstanding',
+	};
+	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
+	console.log('UserAssessmentForm ===> ', assessmentFormDetails);
+
+	function IconContainer(props: IconContainerProps) {
+		const { value, ...other } = props;
+		return <span {...other} />;
+	}
 	return (
 		<Box className='user-assessment-section-area'>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
@@ -175,21 +167,28 @@ export const UserAssessmentForm = (props: any) => {
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
 														</Box>
-														{question?.performanceRoleLinkedFormScales &&
-														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
-														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-															<RadioGroup aria-labelledby='perform-score-buttons-label'>
-																{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.map(
-																	(scale: any, scaleIndex: number) => {
-																		return (
-																			<FormControlLabel control={<Radio />} label={scale?.name || ''} checked={false} />
-																		);
-																	}
-																)}
-															</RadioGroup>
-														) : (
-															<></>
-														)}
+														<Box className='assessment-radio-box'>
+															{question?.performanceRoleLinkedFormScales &&
+															question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
+															question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+																?.length ? (
+																<RadioGroup aria-labelledby='perform-score-buttons-label'>
+																	{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.map(
+																		(scale: any, scaleIndex: number) => {
+																			return (
+																				<FormControlLabel
+																					control={<Radio />}
+																					label={scale?.name || ''}
+																					checked={false}
+																				/>
+																			);
+																		}
+																	)}
+																</RadioGroup>
+															) : (
+																<></>
+															)}
+														</Box>
 														{question?.isCommentBoxAvailable ? (
 															<Box className='assess-comment-box'>
 																<OKRButton
@@ -222,7 +221,7 @@ export const UserAssessmentForm = (props: any) => {
 												</Box>
 											) : questionsType === Enums.THREE ? (
 												<Box className='user-assess-ques-panel light-blue-panel'>
-													<Box className='user-assess-ques-type user-assess-ques-rating'>
+													<Box className='user-assess-ques-type user-assess-ques-slider'>
 														<Box className='user-assess-ques-title'>
 															<Typography>
 																{question?.questionsName || ''}{' '}
@@ -232,7 +231,7 @@ export const UserAssessmentForm = (props: any) => {
 														{question?.performanceRoleLinkedFormScales &&
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-															<Box className='assessment-rating-box'>
+															<Box className='assessment-slider-box'>
 																<Slider
 																	defaultValue={0}
 																	// name={`${name}`}
@@ -363,25 +362,10 @@ export const UserAssessmentForm = (props: any) => {
 				</Typography>
 			</Box>
 			<Box className='user-assessment-action'>
-				<OKRButton
-					className={'btn-link'}
-					id={'btn-delete'}
-					text={t('Clear Form')}
-					handleClick={handleClearAssessmentForm}
-				/>
+				<OKRButton className={'btn-link'} id={'btn-delete'} text={t('Clear Form')} />
 				<Box>
-					<OKRButton
-						className={'btn-link'}
-						id={'btn-save-draft'}
-						text={t('saveDraft')}
-						handleClick={handleSaveAsDraftAssessmentForm}
-					/>
-					<OKRButton
-						className={'btn-primary'}
-						id={'btn-submit'}
-						text={t('Submit')}
-						handleClick={handleSubmitAssessmentForm}
-					/>
+					<OKRButton className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
+					<OKRButton className={'btn-primary'} id={'btn-submit'} text={t('Submit')} />
 				</Box>
 			</Box>
 		</Box>
