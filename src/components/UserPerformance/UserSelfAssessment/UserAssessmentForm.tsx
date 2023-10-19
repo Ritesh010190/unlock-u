@@ -10,7 +10,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 
 export const UserAssessmentForm = (props: any) => {
-	const { performanceCycle, assessmentFormDetails, questionTypeMasterData } = props;
+	const { performanceCycle, assessmentFormDetails, questionTypeMasterData, callingFrom } = props;
 	const { t } = useTranslation();
 
 	const [value, setValue] = useState<any>(0);
@@ -43,7 +43,7 @@ export const UserAssessmentForm = (props: any) => {
 	};
 
 	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
-	console.log('UserAssessmentForm ===> ', assessmentFormDetails);
+	console.log('UserAssessmentForm ===> ', callingFrom, assessmentFormDetails);
 
 	return (
 		<>

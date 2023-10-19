@@ -281,6 +281,7 @@ export const UserSelfAssessment = (props: any) => {
 		<>
 			<UserAssessmentHeader {...props} />
 			<UserAssessmentForm
+				callingFrom={'MyAssessment'}
 				performanceCycle={performanceCycle}
 				questionTypeMasterData={questionTypeMasterData}
 				assessmentFormDetails={assessmentFormDetails}
