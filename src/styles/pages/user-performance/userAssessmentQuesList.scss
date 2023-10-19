@@ -1,29 +1,60 @@
 @import '../../../styles/sass-utils/variables';
-.user-assessment-ques-area {
-	margin-top: 30px;
-	.user-assessment-ques-head {
-		padding-bottom: 10px;
-		.MuiTypography-body1 {
-			color: $color-hint-help-text;
+.user-assessment-section-area {
+	.user-assessment-ques-area {
+		margin-top: 30px;
+		.user-assessment-ques-head {
+			padding-bottom: 10px;
+			.MuiTypography-body1 {
+				color: $color-hint-help-text;
+			}
 		}
-	}
-	.user-assess-ques-panel {
-		.user-assess-ques-title {
-			margin-bottom: 15px;
-		}
-		.assess-comment-box {
-			margin-top: 15px;
-			.assess-comments-btn {
-				text-transform: unset !important;
-				svg {
-					margin-right: 5px;
-					width: 14px;
-					height: 14px;
-					path {
-						fill: $color-primary1;
+		.user-assess-ques-panel {
+			.user-assess-ques-title {
+				margin-bottom: 15px;
+			}
+			.assessment-rating-box {
+				.MuiRating-root {
+					.MuiRating-label {
+						width: 140px;
+						@include flex;
+						@include flex-direction(column);
+						@include align-items(center);
+						.MuiRating-icon {
+							@include transition(transform 0.2s);
+							&.MuiRating-iconHover,
+							&.MuiRating-iconActive {
+								transform: scale(1);
+							}
+						}
+					}
+				}
+			}
+			.assess-comment-box {
+				margin-top: 15px;
+				.assess-comments-btn {
+					text-transform: unset !important;
+					svg {
+						margin-right: 5px;
+						width: 14px;
+						height: 14px;
+						path {
+							fill: $color-primary1;
+						}
 					}
 				}
 			}
 		}
+	}
+	.user-assessment-notes-txt {
+		margin-bottom: 10px;
+		.MuiTypography-subtitle2 {
+			text-transform: unset;
+			font-weight: $font-weight-regular;
+			color: $color-hint-help-text;
+		}
+	}
+	.user-assessment-action {
+		@include flex;
+		@include justify-content(space-between);
 	}
 }

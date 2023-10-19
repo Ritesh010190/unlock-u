@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography, FormControlLabel, Radio, RadioGroup, Collapse, Slider } from '@material-ui/core';
-import { Rating } from '@material-ui/lab';
+import { Rating, IconContainerProps } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 // import { getPerformanceRatings } from '../../../config/utils';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -42,11 +42,22 @@ export const UserAssessmentForm = (props: any) => {
 		return marks;
 	};
 
+	const labels = {
+		1: 'Poor',
+		2: 'Unsatisfied',
+		3: 'Satisfied',
+		4: 'Very Satisfied',
+		5: 'Outstanding',
+	};
 	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
 	console.log('UserAssessmentForm ===> ', callingFrom, assessmentFormDetails);
 
+	function IconContainer(props: IconContainerProps) {
+		const { value, ...other } = props;
+		return <span {...other} />;
+	}
 	return (
-		<>
+		<Box className='user-assessment-section-area'>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
 				assessmentFormDetails?.map((section: any, sectionIndex: number) => {
 					const { performanceRoleLinkedFormSectionId = 0, performanceRoleLinkedFormDetails } = section;
@@ -338,6 +349,18 @@ export const UserAssessmentForm = (props: any) => {
 			) : (
 				<></>
 			)}
-		</>
+			<Box className='user-assessment-notes-txt'>
+				<Typography variant='subtitle2'>
+					Note: You can modify your responses multiple times before submitting.
+				</Typography>
+			</Box>
+			<Box className='user-assessment-action'>
+				<OKRButton className={'btn-link'} id={'btn-delete'} text={t('Clear Form')} />
+				<Box>
+					<OKRButton className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
+					<OKRButton className={'btn-primary'} id={'btn-submit'} text={t('Submit')} />
+				</Box>
+			</Box>
+		</Box>
 	);
 };
