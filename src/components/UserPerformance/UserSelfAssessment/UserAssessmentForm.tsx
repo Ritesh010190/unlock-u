@@ -57,7 +57,7 @@ export const UserAssessmentForm = (props: any) => {
 		return <span {...other} />;
 	}
 	return (
-		<>
+		<Box className='user-assessment-section-area'>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
 				assessmentFormDetails?.map((section: any, sectionIndex: number) => {
 					const { performanceRoleLinkedFormSectionId = 0, performanceRoleLinkedFormDetails } = section;
@@ -349,6 +349,18 @@ export const UserAssessmentForm = (props: any) => {
 			) : (
 				<></>
 			)}
-		</>
+			<Box className='user-assessment-notes-txt'>
+				<Typography variant='subtitle2'>
+					Note: You can modify your responses multiple times before submitting.
+				</Typography>
+			</Box>
+			<Box className='user-assessment-action'>
+				<OKRButton className={'btn-link'} id={'btn-delete'} text={t('Clear Form')} />
+				<Box>
+					<OKRButton className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
+					<OKRButton className={'btn-primary'} id={'btn-submit'} text={t('Submit')} />
+				</Box>
+			</Box>
+		</Box>
 	);
 };
