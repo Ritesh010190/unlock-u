@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography, FormControlLabel, Radio, RadioGroup, Collapse } from '@material-ui/core';
-import { Rating } from '@material-ui/lab';
+import { Rating, IconContainerProps } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 // import { getPerformanceRatings } from '../../../config/utils';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -19,8 +19,19 @@ export const UserAssessmentForm = (props: any) => {
 		setCommentsCollapse(!commentsCollapse);
 	};
 
-	console.log('UserAssessmentForm ===> ', assessmentFormDetails);
+	const labels = {
+		1: 'Poor',
+		2: 'Unsatisfied',
+		3: 'Satisfied',
+		4: 'Very Satisfied',
+		5: 'Outstanding',
+	};
 
+	console.log('UserAssessmentForm ===> ', assessmentFormDetails);
+	function IconContainer(props: IconContainerProps) {
+		const { value, ...other } = props;
+		return <span {...other} />;
+	}
 	return (
 		<>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
@@ -50,7 +61,16 @@ export const UserAssessmentForm = (props: any) => {
 												onChange={(event, newValue) => {
 													setValue(newValue);
 												}}
+												//IconContainerComponent={IconContainer}
 											/>
+											{/* <Box display='flex' justifyContent='center'>
+												{Array.from({ length: 5 }).map((_, index) => (
+													<Box key={index} sx={{ cursor: 'pointer' }}>
+														{customIcons[index + 1]}
+														<p>{labels[index + 1]}</p>
+													</Box>
+												))}
+											</Box> */}
 										</Box>
 										<Box className='assess-comment-box'>
 											<OKRButton

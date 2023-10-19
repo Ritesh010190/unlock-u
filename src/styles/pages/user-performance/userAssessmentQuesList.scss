@@ -11,6 +11,20 @@
 		.user-assess-ques-title {
 			margin-bottom: 15px;
 		}
+		.assessment-rating-box {
+			.MuiRating-root {
+				.MuiRating-label {
+					width: 140px;
+					.MuiRating-icon {
+						@include transition(transform 0.2s);
+						&.MuiRating-iconHover,
+						&.MuiRating-iconActive {
+							transform: scale(1);
+						}
+					}
+				}
+			}
+		}
 		.assess-comment-box {
 			margin-top: 15px;
 			.assess-comments-btn {
