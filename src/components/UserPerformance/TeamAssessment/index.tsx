@@ -25,7 +25,7 @@ import {
 } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { AssessedIcon, DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
@@ -34,8 +34,7 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';
-import '../../../styles/pages/perform/my-teams-assessment.scss';
-import '../../../styles/pages/perform/performanceAssessment.scss';
+import '../../../styles/pages/user-performance/userTeamsAssessment.scss';
 import {
 	AlertInfoIcon,
 	DirectReportReviewIcon,
@@ -56,6 +55,7 @@ import { getOkrMasterData } from '../../../action/myGoal';
 import { TeamNomineeeAssessment } from '../../Perform/ThreeSixtyAssessment/TeamNomineeeAssessment';
 import { NominateMainDrawer } from '../../Perform/NominateMainDrawer';
 import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
+import { Assessment360DegreeIcon } from '../../../config/svg/AssessmentSvg';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -757,30 +757,19 @@ export const TeamsAssessment = (props: any) => {
 																					)}
 																				</Box>
 																				<Box className='user-info-details'>
-																					{(
-																						user.employeeDetailsResponse.firstName +
-																						user.employeeDetailsResponse.lastName
-																					).length > 10 ? (
-																						<Tooltip
-																							title={
-																								user.employeeDetailsResponse.firstName +
-																								' ' +
-																								user.employeeDetailsResponse.lastName
-																							}
-																							arrow
-																						>
-																							<Typography variant='h4'>
-																								{(
-																									user.employeeDetailsResponse.firstName +
-																									' ' +
-																									user.employeeDetailsResponse.lastName
-																								).substring(0, 10)}
-																								...
-																							</Typography>
-																						</Tooltip>
-																					) : (
-																						<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
-																					)}
+																					<Tooltip
+																						title={
+																							user.employeeDetailsResponse.firstName +
+																							' ' +
+																							user.employeeDetailsResponse.lastName
+																						}
+																						arrow
+																					>
+																						<Typography
+																							variant='h4'
+																							className='font-weight-normal'
+																						>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
+																					</Tooltip>
 																				</Box>
 																			</Box>
 																		</Box>
@@ -788,13 +777,13 @@ export const TeamsAssessment = (props: any) => {
 																	{teamAssessmentResponse?.isSelfRatingPercentage && (
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
-																				<Typography>
-																					{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
-																						? user.selfAssessmentScore
-																						: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
-																						? 'Done'
-																						: '--'}
-																				</Typography>
+																				{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
+																					<Typography>user.selfAssessmentScore</Typography>
+																				) : user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted ? (
+																					<Typography>Done</Typography>
+																				) : (
+																					<Typography className='blank-dash'>--</Typography>
+																				)}
 																			</Box>
 																		</TableCell>
 																	)}
@@ -883,9 +872,15 @@ export const TeamsAssessment = (props: any) => {
 																				<Box className='inner-wrap'>
 																					<Box className='btn-wrap-box'>
 																						{user?.threeSixtyScore > 0 ? (
-																							<Typography>{user?.threeSixtyScore}</Typography>
+																							<Typography
+																								onClick={(e: any) => {
+																									showThreeSixtyForUser(user.employeeDetailsResponse);
+																								}}
+																							>
+																								{user?.threeSixtyScore}
+																							</Typography>
 																						) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
-																							'--'
+																							<Typography className='blank-dash'>--</Typography>
 																						) : (
 																							<OKRButton
 																								className={'btn-link'}
@@ -923,12 +918,13 @@ export const TeamsAssessment = (props: any) => {
 																									</>
 																								}
 																								handleClick={(e: any) => {
-																									showThreeSixtyForUser(user.employeeDetailsResponse);
+																									handleClickNominate(e, user, true);
+																									//showThreeSixtyForUser(user.employeeDetailsResponse);
 																								}}
-																								icon={<AssessedIcon />}
+																								icon={<Perform360Icon />}
 																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
 																							/>
-																							{teamAssessmentResponse?.isThreeSixtyVisible &&
+																							{/* {teamAssessmentResponse?.isThreeSixtyVisible &&
 																							!performanceCycle?.isCycleCompleted ? (
 																								<OKRButton
 																									className={'btn-link edit-button'}
@@ -937,7 +933,7 @@ export const TeamsAssessment = (props: any) => {
 																								/>
 																							) : (
 																								''
-																							)}
+																							)} */}
 																						</Box>
 																					) : (
 																						<></>
@@ -959,27 +955,36 @@ export const TeamsAssessment = (props: any) => {
 																			{teamAssessmentResponse.isFinalRatingEnabled ? (
 																				user.isManagerAssessmentCompleted ? (
 																					user.finalRatingId <= 0 ? (
-																						<OKRButton
-																							handleClick={(e: any) => {
-																								teamTakeAssessment(e, user, true);
-																							}}
-																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
-																							text={t('takeFinalAssessment')}
-																							buttonType={
-																								performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
-																							}
-																							icon={''}
-																							title={
-																								performanceCycle?.isCycleCompleted ||
-																								!teamAssessmentResponse?.isFinalRatingEnabled
-																									? 'Cannot take assessment as the performance cycle is over'
-																									: null
-																							}
-																							disabled={
-																								performanceCycle?.isCycleCompleted ||
-																								!teamAssessmentResponse?.isFinalRatingEnabled
-																							}
-																						/>
+																						<Box className='text-wrap-box'>
+																							{/* <Box className='btn-wrap-box '>
+																								<Typography>{user.finalScore} </Typography>
+																							</Box> */}
+																							<Box className='btn-wrap-box '>
+																								<OKRButton
+																									handleClick={(e: any) => {
+																										teamTakeAssessment(e, user, true);
+																									}}
+																									className={`${
+																										performanceCycle?.isCycleCompleted && 'grey-btn'
+																									} btn-link`}
+																									text={t('takeFinalAssessment')}
+																									buttonType={
+																										performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																									}
+																									icon={''}
+																									title={
+																										performanceCycle?.isCycleCompleted ||
+																										!teamAssessmentResponse?.isFinalRatingEnabled
+																											? 'Cannot take assessment as the performance cycle is over'
+																											: null
+																									}
+																									disabled={
+																										performanceCycle?.isCycleCompleted ||
+																										!teamAssessmentResponse?.isFinalRatingEnabled
+																									}
+																								/>
+																							</Box>
+																						</Box>
 																					) : (
 																						<Box className='text-wrap-box'>
 																							<Box className='btn-wrap-box '>
@@ -1042,6 +1047,18 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</TableContainer>
+									<Box className='team-assessment-note'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('Assessment score to be calculated upon #value')}
+										</Typography>
+									</Box>
+									<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
+										<Box className='note-box'>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('teamAssessmentNote')}
+											</Typography>
+										</Box>
+									</Box>
 									{showNote && !performanceCycle?.isCycleCompleted && (
 										<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 											<Box className='note-box'>
