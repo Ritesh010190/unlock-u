@@ -52,6 +52,7 @@ export const UserAssessmentForm = (props: any) => {
 
 		return marks;
 	};
+
 	// const labels = {
 	// 	1: 'Poor',
 	// 	2: 'Unsatisfied',
@@ -60,12 +61,13 @@ export const UserAssessmentForm = (props: any) => {
 	// 	5: 'Outstanding',
 	// };
 	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
-	console.log('UserAssessmentForm ===> ', callingFrom, assessmentFormDetails);
+	// console.log('UserAssessmentForm ===> ', assessmentFormDetails);
 
 	// function IconContainer(props: IconContainerProps) {
 	// 	const { value, ...other } = props;
 	// 	return <span {...other} />;
 	// }
+
 	return (
 		<Box className='user-assessment-section-area'>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
@@ -190,21 +192,28 @@ export const UserAssessmentForm = (props: any) => {
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
 														</Box>
-														{question?.performanceRoleLinkedFormScales &&
-														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
-														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-															<RadioGroup aria-labelledby='perform-score-buttons-label'>
-																{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.map(
-																	(scale: any, scaleIndex: number) => {
-																		return (
-																			<FormControlLabel control={<Radio />} label={scale?.name || ''} checked={false} />
-																		);
-																	}
-																)}
-															</RadioGroup>
-														) : (
-															<></>
-														)}
+														<Box className='assessment-radio-box'>
+															{question?.performanceRoleLinkedFormScales &&
+															question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
+															question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+																?.length ? (
+																<RadioGroup aria-labelledby='perform-score-buttons-label'>
+																	{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.map(
+																		(scale: any, scaleIndex: number) => {
+																			return (
+																				<FormControlLabel
+																					control={<Radio />}
+																					label={scale?.name || ''}
+																					checked={false}
+																				/>
+																			);
+																		}
+																	)}
+																</RadioGroup>
+															) : (
+																<></>
+															)}
+														</Box>
 														{question?.isCommentBoxAvailable ? (
 															<Box className='assess-comment-box'>
 																<OKRButton
@@ -250,7 +259,7 @@ export const UserAssessmentForm = (props: any) => {
 												</Box>
 											) : questionsType === Enums.THREE ? (
 												<Box className='user-assess-ques-panel light-blue-panel'>
-													<Box className='user-assess-ques-type user-assess-ques-rating'>
+													<Box className='user-assess-ques-type user-assess-ques-slider'>
 														<Box className='user-assess-ques-title'>
 															<Typography>
 																{question?.questionsName || ''}{' '}
@@ -260,7 +269,7 @@ export const UserAssessmentForm = (props: any) => {
 														{question?.performanceRoleLinkedFormScales &&
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-															<Box className='assessment-rating-box'>
+															<Box className='assessment-slider-box'>
 																<Slider
 																	defaultValue={0}
 																	// name={`${name}`}
