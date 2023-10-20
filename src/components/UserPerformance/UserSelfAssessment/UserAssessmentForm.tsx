@@ -27,6 +27,7 @@ export const UserAssessmentForm = (props: any) => {
 		handleChangeMultiChoiceQuestionValue,
 		handleCommentsToggle,
 		loader,
+		isFormEdited,
 	} = props;
 	const { t } = useTranslation();
 
@@ -574,7 +575,7 @@ export const UserAssessmentForm = (props: any) => {
 							className={'btn-link'}
 							id={'btn-delete'}
 							text={t('Clear Form')}
-							disabled={loader}
+							disabled={loader || !isFormEdited}
 							handleClick={handleClearAssessmentForm}
 						/>
 						<Box>

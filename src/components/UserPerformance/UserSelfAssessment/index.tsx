@@ -369,7 +369,9 @@ export const UserSelfAssessment = (props: any) => {
 					  )
 					: [];
 				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
-				setIsFormEdited(true);
+				if (keyName !== 'starRatingHoverValue') {
+					setIsFormEdited(true);
+				}
 			}
 		} catch (error) {
 			console.error(error);
@@ -398,6 +400,7 @@ export const UserSelfAssessment = (props: any) => {
 				handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
 				handleCommentsToggle={handleCommentsToggle}
 				loader={loader}
+				isFormEdited={isFormEdited}
 			/>
 			{modalProps.open && (
 				<AlertDialog
