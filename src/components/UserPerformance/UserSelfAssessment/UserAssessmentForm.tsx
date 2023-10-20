@@ -219,7 +219,7 @@ export const UserAssessmentForm = (props: any) => {
 																		)
 																	}
 																/>
-																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
+																<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
 																	<Box className='assess-comment-field editior-pane'>
 																		<CkEditor
 																			placeholder={t('Write your comments')}

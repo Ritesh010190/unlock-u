@@ -16,7 +16,7 @@
 				.MuiRating-root {
 					.MuiRating-label {
 						padding-bottom: 10px;
-						width: 140px;
+						width: 130px;
 						@include flex;
 						@include flex-direction(column);
 						@include align-items(center);
@@ -94,6 +94,13 @@
 							fill: $color-primary1;
 						}
 					}
+					i {
+						margin-left: 5px;
+						font-weight: $font-weight-bold;
+					}
+				}
+				.assessment-comments-field {
+					margin-top: 10px;
 				}
 			}
 		}
