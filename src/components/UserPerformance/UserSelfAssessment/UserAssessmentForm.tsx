@@ -43,8 +43,12 @@ export const UserAssessmentForm = (props: any) => {
 			setCommentsCollapse([...commentsCollapse, performanceRoleLinkedFormDetailsId]);
 		}
 	};
+	// const getLabelText = (value: number, labels: any) => {
+	// 	return `${value} Star${value !== 1 ? 's' : ''}, ${labels[value - 1]?.name || ''}`;
+	// };
+
 	const getLabelText = (value: number, labels: any) => {
-		return `${value} Star${value !== 1 ? 's' : ''}, ${labels[value - 1]?.name || ''}`;
+		return `${labels[value - 1]?.name || ''}`;
 	};
 	const getDynamicMarks = (marksLength: any) => {
 		const marks = marksLength?.map((item: any, index: number) => ({
@@ -149,7 +153,7 @@ export const UserAssessmentForm = (props: any) => {
 																		);
 																	}}
 																/>
-																{question?.starRatingHoverValue !== -1 ? (
+																{/* {question?.starRatingHoverValue !== -1 ? (
 																	<Typography variant='body2'>
 																		{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
 																			question?.starRatingHoverValue - 1
@@ -157,7 +161,7 @@ export const UserAssessmentForm = (props: any) => {
 																	</Typography>
 																) : (
 																	<></>
-																)}
+																)} */}
 															</Box>
 														) : (
 															<></>

@@ -15,6 +15,7 @@
 			.assessment-rating-box {
 				.MuiRating-root {
 					.MuiRating-label {
+						padding-bottom: 10px;
 						width: 140px;
 						@include flex;
 						@include flex-direction(column);
@@ -24,6 +25,22 @@
 							&.MuiRating-iconHover,
 							&.MuiRating-iconActive {
 								transform: scale(1);
+							}
+						}
+						span {
+							&.MuiRating-visuallyhidden {
+								top: 32px;
+								width: auto;
+								height: auto;
+								clip: unset;
+								font-size: $font-size-h6;
+								line-height: $line-height5;
+								color: $color-secondary1;
+								opacity: 0;
+								@include transition(0.25s);
+							}
+							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
+								opacity: 1;
 							}
 						}
 					}
