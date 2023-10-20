@@ -25,38 +25,40 @@ export const UserAssessmentForm = (props: any) => {
 		handleChangeStarQuestionHoverValue,
 		handleChangeScaleQuestionValue,
 		handleChangeMultiChoiceQuestionValue,
+		handleCommentsToggle,
+		loader,
+		isFormEdited,
 	} = props;
 	const { t } = useTranslation();
 
 	const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
 	// const [sliderValue, setSliderValue] = useState<any>(0);
 
-	const handleCommentsToggle = (e: any, performanceRoleLinkedFormDetailsId: any) => {
-		e.preventDefault();
-		e.stopPropagation();
-		if (commentsCollapse.findIndex((val: any) => val === performanceRoleLinkedFormDetailsId) > -1) {
-			const updatedCommentsCollapse = commentsCollapse.filter(
-				(item: any) => item !== performanceRoleLinkedFormDetailsId
-			);
-			setCommentsCollapse([...updatedCommentsCollapse]);
-		} else {
-			setCommentsCollapse([...commentsCollapse, performanceRoleLinkedFormDetailsId]);
-		}
-	};
-	// const getLabelText = (value: number, labels: any) => {
-	// 	return `${value} Star${value !== 1 ? 's' : ''}, ${labels[value - 1]?.name || ''}`;
+	// const handleCommentsToggle = (e: any, performanceRoleLinkedFormDetailsId: any) => {
+	// 	e.preventDefault();
+	// 	e.stopPropagation();
+	// 	if (commentsCollapse.findIndex((val: any) => val === performanceRoleLinkedFormDetailsId) > -1) {
+	// 		const updatedCommentsCollapse = commentsCollapse.filter(
+	// 			(item: any) => item !== performanceRoleLinkedFormDetailsId
+	// 		);
+	// 		setCommentsCollapse([...updatedCommentsCollapse]);
+	// 	} else {
+	// 		setCommentsCollapse([...commentsCollapse, performanceRoleLinkedFormDetailsId]);
+	// 	}
 	// };
-
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
 	};
 	const getDynamicMarks = (marksLength: any) => {
 		const marks = marksLength?.map((item: any, index: number) => ({
 			...item,
-			value: index,
+			value: index + 1,
 			label: item?.name || index.toString(),
 		}));
-
+		marks.unshift({
+			value: 0,
+			label: '',
+		});
 		return marks;
 	};
 	const getSelectedScaleValueIndex = (selectedScaleId: any, scaleItems: any) => {
@@ -64,6 +66,11 @@ export const UserAssessmentForm = (props: any) => {
 			(item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedScaleId
 		);
 		return marks > -1 ? marks : 0;
+	};
+	const getSelectedStartValueIndex = (selectedStartId: any, starItem: any) => {
+		const marks = starItem?.findIndex((item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedStartId);
+		// console.log(selectedStartId, starItem, marks);
+		return marks > -1 ? marks + 1 : 0;
 	};
 
 	// const labels = {
@@ -102,15 +109,21 @@ export const UserAssessmentForm = (props: any) => {
 										<Box
 											className='user-assess-ques-list'
 											key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}`}
+											id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}`}
 										>
 											{questionsType === Enums.ONE ? (
 												<Box className='user-assess-ques-panel light-blue-panel'>
 													<Box className='user-assess-ques-type user-assess-ques-rating'>
 														<Box className='user-assess-ques-title'>
+															{question?.isQuestionError ? (
+																<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+															) : (
+																<></>
+															)}
 															<Typography>
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-															</Typography>{' '}
+															</Typography>
 														</Box>
 														{question?.performanceRoleLinkedFormScales &&
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
@@ -122,7 +135,10 @@ export const UserAssessmentForm = (props: any) => {
 																	size='large'
 																	icon={<StarFilledIcon />}
 																	emptyIcon={<StarBorderIcon />}
-																	value={question?.ratingValue || Enums.ZERO}
+																	value={getSelectedStartValueIndex(
+																		question?.ratingValue,
+																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+																	)}
 																	max={
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 																			?.length
@@ -134,17 +150,24 @@ export const UserAssessmentForm = (props: any) => {
 																		)
 																	}
 																	onChange={(event, newValue) => {
-																		//  NEED TO UPDATE newValue to performanceRoleLinkedFormScaleDetailId
+																		const selectedStarId = newValue
+																			? question?.performanceRoleLinkedFormScales
+																					?.performanceRoleLinkedFormScaleDetails[newValue - 1]
+																					?.performanceRoleLinkedFormScaleDetailId
+																			: 0;
+																		// console.log('selectedStarId ===>', selectedStarId);
 																		handleChangeStarQuestionValue(
-																			newValue,
+																			event,
+																			selectedStarId || newValue,
 																			question,
 																			questionIndex,
 																			section,
 																			sectionIndex
 																		);
 																	}}
-																	onChangeActive={(_event, newHover) => {
+																	onChangeActive={(event, newHover) => {
 																		handleChangeStarQuestionHoverValue(
+																			event,
 																			newHover,
 																			question,
 																			questionIndex,
@@ -168,6 +191,13 @@ export const UserAssessmentForm = (props: any) => {
 														)}
 														{question?.isCommentBoxAvailable ? (
 															<Box className='assess-comment-box'>
+																{question?.isQuestionCommentError ? (
+																	<Typography style={{ color: 'red' }}>
+																		{question?.isQuestionCommentErrorMsg}
+																	</Typography>
+																) : (
+																	<></>
+																)}
 																<OKRButton
 																	id='comment-btn'
 																	className='btn-small-text assess-comments-btn'
@@ -179,26 +209,32 @@ export const UserAssessmentForm = (props: any) => {
 																		</>
 																	}
 																	handleClick={(e: any) =>
-																		handleCommentsToggle(e, question?.performanceRoleLinkedFormDetailsId)
+																		handleCommentsToggle(
+																			e,
+																			question?.performanceRoleLinkedFormDetailsId,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		)
 																	}
 																/>
-																<Collapse
-																	in={commentsCollapse.includes(question?.performanceRoleLinkedFormDetailsId)}
-																	className='desc-wrap-field'
-																>
+																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
 																	<Box className='assess-comment-field editior-pane'>
 																		<CkEditor
 																			placeholder={t('Write your comments')}
 																			showEmoticons={true}
 																			value={question?.questionCommentBox || ''}
 																			handleEditorChange={(value: string) => {
-																				handleChangeQuestionComment(
-																					value,
-																					question,
-																					questionIndex,
-																					section,
-																					sectionIndex
-																				);
+																				if (question?.questionCommentBox !== value) {
+																					handleChangeQuestionComment(
+																						value,
+																						question,
+																						questionIndex,
+																						section,
+																						sectionIndex
+																					);
+																				}
 																			}}
 																		/>
 																	</Box>
@@ -213,6 +249,11 @@ export const UserAssessmentForm = (props: any) => {
 												<Box className='user-assess-ques-panel light-blue-panel'>
 													<Box className='user-assess-ques-type user-assess-ques-radio'>
 														<Box className='user-assess-ques-title'>
+															{question?.isQuestionError ? (
+																<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+															) : (
+																<></>
+															)}
 															<Typography>
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
@@ -228,6 +269,7 @@ export const UserAssessmentForm = (props: any) => {
 																	onChange={(event: any) => {
 																		const { value } = event.target;
 																		handleChangeMultiChoiceQuestionValue(
+																			event,
 																			value ? parseInt(value) : value,
 																			question,
 																			questionIndex,
@@ -259,6 +301,13 @@ export const UserAssessmentForm = (props: any) => {
 														</Box>
 														{question?.isCommentBoxAvailable ? (
 															<Box className='assess-comment-box'>
+																{question?.isQuestionCommentError ? (
+																	<Typography style={{ color: 'red' }}>
+																		{question?.isQuestionCommentErrorMsg}
+																	</Typography>
+																) : (
+																	<></>
+																)}
 																<OKRButton
 																	id='comment-btn'
 																	className='btn-small-text assess-comments-btn'
@@ -270,26 +319,32 @@ export const UserAssessmentForm = (props: any) => {
 																		</>
 																	}
 																	handleClick={(e: any) =>
-																		handleCommentsToggle(e, question?.performanceRoleLinkedFormDetailsId)
+																		handleCommentsToggle(
+																			e,
+																			question?.performanceRoleLinkedFormDetailsId,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		)
 																	}
 																/>
-																<Collapse
-																	in={commentsCollapse.includes(question?.performanceRoleLinkedFormDetailsId)}
-																	className='desc-wrap-field'
-																>
+																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
 																	<Box className='drawer-desc-field editior-pane'>
 																		<CkEditor
 																			placeholder={t('Write your comments')}
 																			showEmoticons={true}
 																			value={question?.questionCommentBox || ''}
 																			handleEditorChange={(value: string) => {
-																				handleChangeQuestionComment(
-																					value,
-																					question,
-																					questionIndex,
-																					section,
-																					sectionIndex
-																				);
+																				if (question?.questionCommentBox !== value) {
+																					handleChangeQuestionComment(
+																						value,
+																						question,
+																						questionIndex,
+																						section,
+																						sectionIndex
+																					);
+																				}
 																			}}
 																		/>
 																	</Box>
@@ -304,6 +359,11 @@ export const UserAssessmentForm = (props: any) => {
 												<Box className='user-assess-ques-panel light-blue-panel'>
 													<Box className='user-assess-ques-type user-assess-ques-slider'>
 														<Box className='user-assess-ques-title'>
+															{question?.isQuestionError ? (
+																<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+															) : (
+																<></>
+															)}
 															<Typography>
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
@@ -325,7 +385,7 @@ export const UserAssessmentForm = (props: any) => {
 																	min={0}
 																	max={
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
-																			?.length - 1 || 0
+																			?.length || 0
 																	}
 																	valueLabelDisplay='off'
 																	marks={getDynamicMarks(
@@ -335,6 +395,7 @@ export const UserAssessmentForm = (props: any) => {
 																		// console.log('onChangeCommitted ===>', value);
 																		// onChangeGrowthOpportunityRating(event, value, name)
 																		handleChangeScaleQuestionValue(
+																			event,
 																			value,
 																			question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
 																				value
@@ -342,13 +403,15 @@ export const UserAssessmentForm = (props: any) => {
 																			question,
 																			questionIndex,
 																			section,
-																			sectionIndex
+																			sectionIndex,
+																			true
 																		);
 																	}}
 																	onChange={(e: any, value: any) => {
 																		// console.log('onChange ===>', value);
 																		// setSliderValue(value);
 																		handleChangeScaleQuestionValue(
+																			e,
 																			value,
 																			question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
 																				value
@@ -356,7 +419,8 @@ export const UserAssessmentForm = (props: any) => {
 																			question,
 																			questionIndex,
 																			section,
-																			sectionIndex
+																			sectionIndex,
+																			false
 																		);
 																	}}
 																	disabled={false}
@@ -374,6 +438,13 @@ export const UserAssessmentForm = (props: any) => {
 														)}
 														{question?.isCommentBoxAvailable ? (
 															<Box className='assess-comment-box'>
+																{question?.isQuestionCommentError ? (
+																	<Typography style={{ color: 'red' }}>
+																		{question?.isQuestionCommentErrorMsg}
+																	</Typography>
+																) : (
+																	<></>
+																)}
 																<OKRButton
 																	id='comment-btn'
 																	className='btn-small-text assess-comments-btn'
@@ -385,26 +456,32 @@ export const UserAssessmentForm = (props: any) => {
 																		</>
 																	}
 																	handleClick={(e: any) =>
-																		handleCommentsToggle(e, question?.performanceRoleLinkedFormDetailsId)
+																		handleCommentsToggle(
+																			e,
+																			question?.performanceRoleLinkedFormDetailsId,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		)
 																	}
 																/>
-																<Collapse
-																	in={commentsCollapse.includes(question?.performanceRoleLinkedFormDetailsId)}
-																	className='desc-wrap-field'
-																>
+																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
 																	<Box className='assess-comment-field editior-pane'>
 																		<CkEditor
 																			placeholder={t('Write your comments')}
 																			showEmoticons={true}
 																			value={question?.questionCommentBox || ''}
 																			handleEditorChange={(value: string) => {
-																				handleChangeQuestionComment(
-																					value,
-																					question,
-																					questionIndex,
-																					section,
-																					sectionIndex
-																				);
+																				if (question?.questionCommentBox !== value) {
+																					handleChangeQuestionComment(
+																						value,
+																						question,
+																						questionIndex,
+																						section,
+																						sectionIndex
+																					);
+																				}
 																			}}
 																		/>
 																	</Box>
@@ -419,6 +496,11 @@ export const UserAssessmentForm = (props: any) => {
 												<Box className='user-assess-ques-panel light-blue-panel'>
 													<Box className='user-assess-ques-type user-assess-ques-descriptive'>
 														<Box className='user-assess-ques-title'>
+															{question?.isQuestionError ? (
+																<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+															) : (
+																<></>
+															)}
 															<Typography>
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
@@ -429,7 +511,9 @@ export const UserAssessmentForm = (props: any) => {
 															showEmoticons={true}
 															value={question?.ratingValue || ''}
 															handleEditorChange={(value: string) => {
-																handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
+																if (question?.ratingValue !== value) {
+																	handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
+																}
 															}}
 														/>
 													</Box>
@@ -482,33 +566,42 @@ export const UserAssessmentForm = (props: any) => {
 			) : (
 				<></>
 			)}
-			<Box className='user-assessment-notes-txt'>
-				<Typography variant='subtitle2'>
-					Note: You can modify your responses multiple times before submitting.
-				</Typography>
-			</Box>
-			<Box className='user-assessment-action'>
-				<OKRButton
-					className={'btn-link'}
-					id={'btn-delete'}
-					text={t('Clear Form')}
-					handleClick={handleClearAssessmentForm}
-				/>
-				<Box>
-					<OKRButton
-						className={'btn-link'}
-						id={'btn-save-draft'}
-						text={t('saveDraft')}
-						handleClick={handleSaveAsDraftAssessmentForm}
-					/>
-					<OKRButton
-						className={'btn-primary'}
-						id={'btn-submit'}
-						text={t('Submit')}
-						handleClick={handleSubmitAssessmentForm}
-					/>
-				</Box>
-			</Box>
+			{assessmentFormDetails && assessmentFormDetails?.length ? (
+				<>
+					<Box className='user-assessment-notes-txt'>
+						<Typography variant='subtitle2'>
+							Note: You can modify your responses multiple times before submitting.
+						</Typography>
+					</Box>
+					<Box className='user-assessment-action'>
+						<OKRButton
+							className={'btn-link'}
+							id={'btn-delete'}
+							text={t('Clear Form')}
+							disabled={loader || !isFormEdited}
+							handleClick={handleClearAssessmentForm}
+						/>
+						<Box>
+							<OKRButton
+								className={'btn-link'}
+								id={'btn-save-draft'}
+								text={t('saveDraft')}
+								disabled={loader}
+								handleClick={handleSaveAsDraftAssessmentForm}
+							/>
+							<OKRButton
+								className={'btn-primary'}
+								id={'btn-submit'}
+								text={t('Submit')}
+								disabled={loader}
+								handleClick={handleSubmitAssessmentForm}
+							/>
+						</Box>
+					</Box>
+				</>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };

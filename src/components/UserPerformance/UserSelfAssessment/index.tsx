@@ -10,7 +10,7 @@ import { Enums } from '../../../config/enums';
 // import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../../action/UserPerformance';
 
 export const UserSelfAssessment = (props: any) => {
-	const { performanceCycle, getSelfAssessmentDetails, getEmployeeAssessmentDetails } = props;
+	const { performanceCycle, getSelfAssessmentDetails, getEmployeeAssessmentDetails, loader, setLoader } = props;
 	const { t } = useTranslation();
 	const userDetails = getUserDetails();
 	const dispatch = useDispatch();
@@ -123,25 +123,104 @@ export const UserSelfAssessment = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
+			// setLoader(true);
+			console.log('handleSaveAsDraftAssessmentForm ===> ', assessmentFormDetails);
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 		}
 	};
 	const handleSubmitAssessmentForm = (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
+			// setLoader(true);
 			if (checkAssessmentFormValidation()) {
+				console.log('handleSubmitAssessmentForm ===> ', assessmentFormDetails);
+			} else {
+				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 		}
 	};
 	const checkAssessmentFormValidation = () => {
-		return true;
+		let isFormValidated = true;
+		let firstErrorQuestion = 0;
+		let firstErrorQuestionComment = 0;
+		if (assessmentFormDetails && assessmentFormDetails?.length) {
+			let updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
+				const data = { ...item };
+				return data;
+			});
+			updatedAssessmentFormDetails = [...updatedAssessmentFormDetails].map((section: any) => {
+				const sectionData = { ...section };
+				if (sectionData?.performanceRoleLinkedFormDetails && sectionData?.performanceRoleLinkedFormDetails?.length) {
+					sectionData.performanceRoleLinkedFormDetails = sectionData.performanceRoleLinkedFormDetails.map(
+						(ques: any) => {
+							const quesData = { ...ques };
+							if (
+								!quesData?.ratingValue ||
+								(quesData?.ratingValue &&
+									typeof quesData.ratingValue === 'string' &&
+									quesData.ratingValue.trim() === '')
+							) {
+								quesData.isQuestionError = true;
+								quesData.isQuestionErrorMsg = 'This question is mandatory to answer';
+								firstErrorQuestion = ++firstErrorQuestion;
+								isFormValidated = false;
+							}
+							if (quesData?.isCommentBoxAvailable && quesData?.isCommentBoxMandatory) {
+								if (
+									!quesData?.questionCommentBox ||
+									(quesData?.questionCommentBox && quesData.questionCommentBox.trim() === '')
+								) {
+									quesData.isCommentExpand = true;
+									quesData.isQuestionCommentError = true;
+									quesData.isQuestionCommentErrorMsg = 'This question comment is mandatory to answer';
+									firstErrorQuestionComment = ++firstErrorQuestionComment;
+									isFormValidated = false;
+								}
+							}
+							// console.log(firstErrorQuestion, firstErrorQuestionComment);
+							if (firstErrorQuestion === 1) {
+								scrollTo(
+									`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
+								);
+							} else {
+								// if (firstErrorQuestionComment === 1) {
+								// 	scrollTo(
+								// 		`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
+								// 	);
+								// }
+							}
+							return quesData;
+						}
+					);
+				}
+
+				return sectionData;
+			});
+
+			setAssessmentFormDetails([...updatedAssessmentFormDetails]);
+		}
+		return isFormValidated;
+	};
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			const element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 150 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 100);
 	};
 	// ==========================================================
 	const handleChangeStarQuestionValue = (
+		event: any,
 		value: any,
 		question: any,
 		questionIndex: number,
@@ -155,6 +234,7 @@ export const UserSelfAssessment = (props: any) => {
 		}
 	};
 	const handleChangeStarQuestionHoverValue = (
+		event: any,
 		value: any,
 		question: any,
 		questionIndex: number,
@@ -162,26 +242,33 @@ export const UserSelfAssessment = (props: any) => {
 		sectionIndex: number
 	) => {
 		try {
+			event.preventDefault();
+			event.stopPropagation();
 			updateAssessmentFormDetails(sectionIndex, questionIndex, 'starRatingHoverValue', value);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handleChangeScaleQuestionValue = (
+		event: any,
 		valueIndex: any,
 		value: any,
 		question: any,
 		questionIndex: number,
 		section: any,
-		sectionIndex: number
+		sectionIndex: number,
+		isCommitted: boolean
 	) => {
 		try {
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
+			event.preventDefault();
+			event.stopPropagation();
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value, isCommitted);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const handleChangeMultiChoiceQuestionValue = (
+		event: any,
 		value: any,
 		question: any,
 		questionIndex: number,
@@ -189,6 +276,8 @@ export const UserSelfAssessment = (props: any) => {
 		sectionIndex: number
 	) => {
 		try {
+			event.preventDefault();
+			event.stopPropagation();
 			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
 		} catch (error) {
 			console.error(error);
@@ -220,13 +309,30 @@ export const UserSelfAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleCommentsToggle = (
+		e: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number
+	) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			updateAssessmentFormDetails(sectionIndex, questionIndex, 'isCommentExpand', value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const updateAssessmentFormDetails = (
 		sectionIndex: number,
 		questionIndex: number,
 		keyName: string,
 		value: any,
-		keyName1?: string,
-		value1?: any
+		scaleCommittedFlag = false
+		// keyName1?: string,
+		// value1?: any
 	) => {
 		try {
 			if (assessmentFormDetails && assessmentFormDetails?.length) {
@@ -241,24 +347,38 @@ export const UserSelfAssessment = (props: any) => {
 							(ques: any, quesIndex: number) => {
 								const quesData = { ...ques };
 								if (quesIndex === questionIndex && keyName) {
-									quesData[keyName] = value;
-									if (keyName1) {
-										quesData[keyName1] = value1;
+									if (keyName === 'isCommentExpand') {
+										quesData[keyName] = !quesData?.isCommentExpand;
+									} else {
+										if (keyName !== 'starRatingHoverValue' || scaleCommittedFlag) {
+											quesData.isQuestionError = false;
+											quesData.isQuestionErrorMsg = '';
+										}
+										if (keyName === 'questionCommentBox') {
+											quesData.isQuestionCommentError = false;
+											quesData.isQuestionCommentErrorMsg = '';
+										}
+										quesData[keyName] = value;
 									}
+									// if (keyName1) {
+									// 	quesData[keyName1] = value1;
+									// }
 								}
 								return quesData;
 							}
 					  )
 					: [];
 				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
-				setIsFormEdited(true);
+				if (keyName !== 'starRatingHoverValue') {
+					setIsFormEdited(true);
+				}
 			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
 
-	// console.log('UserSelfAssessment ==>', props, performanceCycle, testData);
+	// console.log('UserSelfAssessment ==>', performanceCycle);
 
 	return (
 		<>
@@ -278,6 +398,9 @@ export const UserSelfAssessment = (props: any) => {
 				handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
 				handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
 				handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+				handleCommentsToggle={handleCommentsToggle}
+				loader={loader}
+				isFormEdited={isFormEdited}
 			/>
 			{modalProps.open && (
 				<AlertDialog

@@ -81,6 +81,8 @@ export const UserPerformance = (props: any) => {
 						performanceCycle={performanceCycle}
 						getSelfAssessmentDetails={getSelfAssessmentDetails}
 						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+						loader={loader}
+						setLoader={setLoader}
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={1}>
