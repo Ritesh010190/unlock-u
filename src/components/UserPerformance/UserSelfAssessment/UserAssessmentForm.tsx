@@ -52,10 +52,13 @@ export const UserAssessmentForm = (props: any) => {
 	const getDynamicMarks = (marksLength: any) => {
 		const marks = marksLength?.map((item: any, index: number) => ({
 			...item,
-			value: index,
+			value: index + 1,
 			label: item?.name || index.toString(),
 		}));
-
+		marks.unshift({
+			value: 0,
+			label: '',
+		});
 		return marks;
 	};
 	const getSelectedScaleValueIndex = (selectedScaleId: any, scaleItems: any) => {
@@ -382,7 +385,7 @@ export const UserAssessmentForm = (props: any) => {
 																	min={0}
 																	max={
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
-																			?.length - 1 || 0
+																			?.length || 0
 																	}
 																	valueLabelDisplay='off'
 																	marks={getDynamicMarks(
