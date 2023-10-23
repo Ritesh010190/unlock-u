@@ -505,3 +505,4 @@ export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBu
  */
 export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/SelfAssessment`;
 export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
+export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssessment`;

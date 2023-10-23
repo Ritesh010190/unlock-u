@@ -7,11 +7,16 @@ import AlertDialog from '../../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { saveAssessmentForm } from '../../../action/UserPerformance';
+import { useSnackbar } from 'notistack';
+import { globalSearchAPIWithTeam } from '../../../action/search';
+import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 // import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../../action/UserPerformance';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, getEmployeeAssessmentDetails, loader, setLoader } = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const userDetails = getUserDetails();
 	const dispatch = useDispatch();
 	const ref = useRef<any>(null);
@@ -31,6 +36,7 @@ export const UserSelfAssessment = (props: any) => {
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
 	useEffect(() => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
@@ -73,8 +79,7 @@ export const UserSelfAssessment = (props: any) => {
 			ref.current &&
 			(ref1.current?.contains(event.target) ||
 				ref2.current?.contains(event.target) ||
-				!ref.current?.contains(event.target) ||
-				event.target.id === 'back-btn') &&
+				!ref.current?.contains(event.target)) &&
 			checkUnSavePopUpVisible(event) &&
 			isFormEdited
 		) {
@@ -82,7 +87,7 @@ export const UserSelfAssessment = (props: any) => {
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
-				setModalProps({ open: true, event: event, message: t('checkinUnsavedMessage') });
+				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
 			}
 		} else {
 			//
@@ -91,25 +96,81 @@ export const UserSelfAssessment = (props: any) => {
 	const handleCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			if (modalProps?.event) {
-				const { target } = modalProps.event;
-				const clonedNativeEvent = document.createEvent('HTMLEvents');
-				clonedNativeEvent.initEvent('click', true, false);
-				target.dispatchEvent(clonedNativeEvent);
-			}
-			if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
-				setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
-				setIsFormEdited(false);
+			if (modalProps?.type === 'ClearForm') {
+				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
+					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setIsFormEdited(false);
+				}
+			} else if (modalProps?.type === 'UnSaveChanges') {
+				if (modalProps?.event) {
+					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setIsFormEdited(false);
+					const { target } = modalProps.event;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
 			}
 		}
-		setModalProps({ open: false, event: {}, message: '' });
+		// setIsFormEdited(false);
+		setModalProps({ open: false, event: null, message: '' });
+	};
+	const handleSaveAssessmentAPICall = async (status: any) => {
+		try {
+			const requestPayload = {
+				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
+				ratingAssessmentId: selfAssessmentResponse?.ratingAssessmentId || Enums.ZERO,
+				employeeId: userDetails?.employeeId || Enums.ZERO,
+				reportingTo: userDetails?.reportingTo || Enums.ZERO,
+				ratingAssessmentType: selfAssessmentResponse?.ratingAssessmentType || Enums.ZERO,
+				status: status || Enums.ZERO,
+				performanceRoleLinkedFormSection: [...assessmentFormDetails],
+				// [
+				// 	{
+				// 		performanceRoleLinkedFormSectionId: Enums.ZERO,
+				// 		performanceRoleLinkedFormId: Enums.ZERO,
+				// 		performanceRoleLinkedFormDetails: [
+				// 			{
+				// 				performanceRoleLinkedFormDetailsId: Enums.ZERO,
+				// 				ratingValue: '',
+				// 				questionCommentBox: '',
+				// 			},
+				// 		],
+				// 	},
+				// ],
+			};
+			const response: any = await dispatch(saveAssessmentForm(requestPayload));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				console.log('handleSaveAssessmentAPICall ===> ', response);
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Assessment form submitted successfully.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while updating dimension.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
 	};
 	const handleClearAssessmentForm = (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
 			if (isFormEdited) {
-				setModalProps({ open: true, event: null, message: t('clearAssessmentForm') });
+				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
 			} else {
 				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
@@ -119,24 +180,34 @@ export const UserSelfAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleSaveAsDraftAssessmentForm = (e: any) => {
+	const handleSaveAsDraftAssessmentForm = async (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			// setLoader(true);
+			setLoader(true);
 			console.log('handleSaveAsDraftAssessmentForm ===> ', assessmentFormDetails);
+			if (assessmentFormDetails && assessmentFormDetails?.length) {
+				handleSaveAssessmentAPICall(Enums.ONE);
+			} else {
+				setLoader(false);
+			}
 		} catch (error) {
 			console.error(error);
 			setLoader(false);
 		}
 	};
-	const handleSubmitAssessmentForm = (e: any) => {
+	const handleSubmitAssessmentForm = async (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			// setLoader(true);
+			setLoader(true);
 			if (checkAssessmentFormValidation()) {
 				console.log('handleSubmitAssessmentForm ===> ', assessmentFormDetails);
+				if (assessmentFormDetails && assessmentFormDetails?.length) {
+					handleSaveAssessmentAPICall(Enums.TWO);
+				} else {
+					setLoader(false);
+				}
 			} else {
 				setLoader(false);
 			}
@@ -369,6 +440,7 @@ export const UserSelfAssessment = (props: any) => {
 					  )
 					: [];
 				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
+				// console.log(keyName);
 				if (keyName !== 'starRatingHoverValue') {
 					setIsFormEdited(true);
 				}
@@ -378,36 +450,100 @@ export const UserSelfAssessment = (props: any) => {
 		}
 	};
 
+	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
+		// clickType ===  MyAssessmentList || MyAssessMentTab
+		const { reportingTo } = userDetails || {};
+		let employeeId = reportingTo || 0;
+		if (clickType === 'MyAssessmentList') {
+			employeeId = empId || 0;
+		}
+		if (clickType && employeeId) {
+			const redirectInfo = { employeeId: employeeId, employeeInfo: null, redirectFrom: 'Assessment' };
+
+			getRedirectedEmployeeData(redirectInfo);
+
+			// setLocalStorageItem('requestOneOnOneRedirect', JSON.stringify(redirectInfo));
+			// dispatch(currentEngageTabs(3));
+			// dispatch(updateRoute(ENGAGE));
+			// props.switchUser(e, 'user', ENGAGE);
+		}
+	};
+
+	const getRedirectedEmployeeData = async (details: any) => {
+		setLoader(true);
+		const { employeeId } = details || {};
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 999999, 1));
+		setLoader(false);
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			let list = resp?.data?.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetails.employeeId);
+			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
+			if (employeeInfo) {
+				handleRequestOneOnOneCall({}, employeeInfo);
+			} else {
+				handleClickRequestOneOnOneCreate({});
+			}
+		} else {
+			handleClickRequestOneOnOneCreate({});
+		}
+	};
+
+	const handleRequestOneOnOneCall = (event: any, empRecord: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Direct', details: '', empInfo: empRecord });
+	};
+	const handleClickRequestOneOnOneCreate = (event: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
+	};
+
 	// console.log('UserSelfAssessment ==>', performanceCycle);
 
 	return (
 		<>
-			<UserAssessmentHeader {...props} />
-			<UserAssessmentForm
-				callingFrom={'MyAssessment'}
+			<UserAssessmentHeader
+				ref1={ref1}
+				ref2={ref2}
+				handleOneOnOneClick={handleOneOnOneClick}
+				userDetails={userDetails}
 				performanceCycle={performanceCycle}
-				questionTypeMasterData={questionTypeMasterData}
-				assessmentFormDetails={assessmentFormDetails}
-				defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
-				handleClearAssessmentForm={handleClearAssessmentForm}
-				handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
-				handleSubmitAssessmentForm={handleSubmitAssessmentForm}
-				handleChangeQuestionComment={handleChangeQuestionComment}
-				handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-				handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-				handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-				handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
-				handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-				handleCommentsToggle={handleCommentsToggle}
-				loader={loader}
-				isFormEdited={isFormEdited}
+				fromTeamAssessment={false}
+				employeeId={Enums.ZERO}
 			/>
+			<div ref={ref}>
+				<UserAssessmentForm
+					callingFrom={'MyAssessment'}
+					performanceCycle={performanceCycle}
+					questionTypeMasterData={questionTypeMasterData}
+					assessmentFormDetails={assessmentFormDetails}
+					defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
+					handleClearAssessmentForm={handleClearAssessmentForm}
+					handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
+					handleSubmitAssessmentForm={handleSubmitAssessmentForm}
+					handleChangeQuestionComment={handleChangeQuestionComment}
+					handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+					handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+					handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+					handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+					handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+					handleCommentsToggle={handleCommentsToggle}
+					loader={loader}
+					isFormEdited={isFormEdited}
+				/>
+			</div>
 			{modalProps.open && (
 				<AlertDialog
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
 				/>
+			)}
+
+			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
+				<CreateOneOnOne
+					requestOneOnOneDrawer={requestOneOnOneDrawer}
+					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+				/>
+			) : (
+				<></>
 			)}
 		</>
 	);

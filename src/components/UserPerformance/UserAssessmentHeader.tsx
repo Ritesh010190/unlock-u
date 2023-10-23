@@ -15,11 +15,15 @@ import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
 
 export const UserAssessmentHeader = (props: any) => {
+	const { ref1, ref2, handleOneOnOneClick, userDetails, performanceCycle, fromTeamAssessment, employeeId } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState<any>(userDetails);
 
 	const handleClick = (e: any) => {
 		if (!e.target.classList.contains('MuiButton-label')) {
@@ -36,6 +40,25 @@ export const UserAssessmentHeader = (props: any) => {
 	const handleRatingClickAway = () => {
 		setOpenFinalRating(false);
 	};
+	const handleOneOnOneRedirection = (e: any) => {
+		let clickType = 'MyAssessMentTab';
+		let empId = 0;
+		if (fromTeamAssessment) {
+			empId = employeeId || 0;
+			clickType = 'MyAssessmentList';
+		}
+		handleOneOnOneClick(e, clickType, empId);
+	};
+	const handleSnapshot = (e: any) => {
+		if (fromTeamAssessment) {
+			setSelectedUser(userDetails);
+		}
+		setOpenSnapshot(true);
+	};
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+	};
+
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
@@ -210,7 +233,7 @@ export const UserAssessmentHeader = (props: any) => {
 						</ClickAwayListener>
 					</Box>
 					<Box className='user-assessment-box-area-right'>
-						<div className='assessment-right-box'>
+						<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 							<Box className='box-content'>
 								<Box className='icon performance-icon'>
 									<PerformanceIcon />
@@ -218,7 +241,7 @@ export const UserAssessmentHeader = (props: any) => {
 								<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 							</Box>
 						</div>
-						<div className='assessment-right-box'>
+						<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
 							<Box className='box-content'>
 								<Box className='icon request-1on1-icon'>
 									<RequestOneOnOneIcon2 />
@@ -234,6 +257,13 @@ export const UserAssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
+			<UserSnapshotDrawer
+				openSnapshot={openSnapshot}
+				selectedUser={selectedUser}
+				performanceCycle={performanceCycle}
+				handleDrawerClose={handleDrawerClose}
+				isTeamAssessment={props.fromTeamAssessment ? true : false}
+			/>
 		</>
 	);
 };
