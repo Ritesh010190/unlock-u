@@ -34,6 +34,7 @@ export const UserSelfAssessment = (props: any) => {
 	// console.log('EMPLOYEE ===> ', employeeAssessmentResponse, employeeAssessmentResponseStatus);
 
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
+	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
@@ -42,6 +43,9 @@ export const UserSelfAssessment = (props: any) => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 			setLoader(false);
 			setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+		}
+		if (selfAssessmentResponse) {
+			setFullAssessmentFormDetails(selfAssessmentResponse);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selfAssessmentResponse]);
@@ -117,7 +121,7 @@ export const UserSelfAssessment = (props: any) => {
 		// setIsFormEdited(false);
 		setModalProps({ open: false, event: null, message: '' });
 	};
-	const handleSaveAssessmentAPICall = async (status: any) => {
+	const handleSaveAssessmentAPICall = async (status: any, performanceType = Enums.ONE) => {
 		try {
 			const requestPayload = {
 				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
@@ -127,30 +131,27 @@ export const UserSelfAssessment = (props: any) => {
 				ratingAssessmentType: selfAssessmentResponse?.ratingAssessmentType || Enums.ZERO,
 				status: status || Enums.ZERO,
 				performanceRoleLinkedFormSection: [...assessmentFormDetails],
-				// [
-				// 	{
-				// 		performanceRoleLinkedFormSectionId: Enums.ZERO,
-				// 		performanceRoleLinkedFormId: Enums.ZERO,
-				// 		performanceRoleLinkedFormDetails: [
-				// 			{
-				// 				performanceRoleLinkedFormDetailsId: Enums.ZERO,
-				// 				ratingValue: '',
-				// 				questionCommentBox: '',
-				// 			},
-				// 		],
-				// 	},
-				// ],
 			};
 			const response: any = await dispatch(saveAssessmentForm(requestPayload));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-				console.log('handleSaveAssessmentAPICall ===> ', response);
+				// console.log('handleSaveAssessmentAPICall ===> ', response);
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Assessment form submitted successfully.`, {
-					variant: 'error',
+				enqueueSnackbar(messages || `Self rating assessment form submitted successfully.`, {
+					variant: 'success',
 					autoHideDuration: 3000,
 				});
+
+				if (performanceCycle?.performanceCycleId) {
+					setLoader(true);
+					getSelfAssessmentDetails(
+						userDetails?.employeeId || Enums.ZERO,
+						performanceCycle?.performanceCycleId || Enums.ZERO,
+						performanceType || Enums.ONE
+					);
+				}
+
 				setLoader(false);
 			} else {
 				const { messageList } = response?.data || {};
@@ -187,9 +188,9 @@ export const UserSelfAssessment = (props: any) => {
 			e.preventDefault();
 			e.stopPropagation();
 			setLoader(true);
-			console.log('handleSaveAsDraftAssessmentForm ===> ', assessmentFormDetails);
+			// console.log('handleSaveAsDraftAssessmentForm ===> ', assessmentFormDetails);
 			if (assessmentFormDetails && assessmentFormDetails?.length) {
-				handleSaveAssessmentAPICall(Enums.ONE);
+				handleSaveAssessmentAPICall(Enums.ONE, Enums.ONE);
 			} else {
 				setLoader(false);
 			}
@@ -204,9 +205,9 @@ export const UserSelfAssessment = (props: any) => {
 			e.stopPropagation();
 			setLoader(true);
 			if (checkAssessmentFormValidation()) {
-				console.log('handleSubmitAssessmentForm ===> ', assessmentFormDetails);
+				// console.log('handleSubmitAssessmentForm ===> ', assessmentFormDetails);
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
-					handleSaveAssessmentAPICall(Enums.TWO);
+					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
 				} else {
 					setLoader(false);
 				}
@@ -431,7 +432,11 @@ export const UserSelfAssessment = (props: any) => {
 											quesData.isQuestionCommentError = false;
 											quesData.isQuestionCommentErrorMsg = '';
 										}
-										quesData[keyName] = value;
+										if (keyName === 'ratingValue') {
+											quesData[keyName] = value ? String(value) : '';
+										} else {
+											quesData[keyName] = value;
+										}
 									}
 									// if (keyName1) {
 									// 	quesData[keyName1] = value1;
@@ -513,6 +518,7 @@ export const UserSelfAssessment = (props: any) => {
 			<div ref={ref}>
 				<UserAssessmentForm
 					callingFrom={'MyAssessment'}
+					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO}
 					performanceCycle={performanceCycle}
 					questionTypeMasterData={questionTypeMasterData}
 					assessmentFormDetails={assessmentFormDetails}
