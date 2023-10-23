@@ -40,6 +40,7 @@ export const UserSelfAssessment = (props: any) => {
 
 	useEffect(() => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
+			setLoader(false);
 			setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -59,6 +60,7 @@ export const UserSelfAssessment = (props: any) => {
 	}, [isFormEdited]);
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
+			setLoader(true);
 			// { SelfAssessment = 1, ManagerAssessment = 2, ThreeSixtyAssessment = 3 }
 			getSelfAssessmentDetails(
 				userDetails?.employeeId || Enums.ZERO,
