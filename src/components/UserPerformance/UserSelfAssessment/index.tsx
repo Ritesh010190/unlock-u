@@ -51,13 +51,13 @@ export const UserSelfAssessment = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-	useEffect(() => {
-		document.addEventListener('click', handleClickOutside, true);
-		return () => {
-			document.removeEventListener('click', handleClickOutside, true);
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isFormEdited]);
+	// useEffect(() => {
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [isFormEdited]);
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
 			setLoader(true);
@@ -156,7 +156,7 @@ export const UserSelfAssessment = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Error occurred while updating dimension.`, {
+				enqueueSnackbar(messages || `Error occurred while updating assessment form.`, {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
