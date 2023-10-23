@@ -26,6 +26,9 @@
 			background-color: rgba($color-white, 0.5) !important;
 			cursor: default;
 			min-width: 194px;
+			@include flex;
+			@include justify-content(space-between);
+			@include flex-direction(column);
 
 			&.assessment-box-type-2 {
 				background-color: rgba($color-white, 0.5);
@@ -132,7 +135,7 @@
 				min-height: 40px;
 			}
 			.box-content {
-				margin-top: 10px;
+				//margin-top: 10px;
 				//.MuiTypography-h5,
 				.MuiTypography-h6 {
 					font-weight: $font-weight-regular;
