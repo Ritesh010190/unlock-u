@@ -15,7 +15,8 @@
 			.assessment-rating-box {
 				.MuiRating-root {
 					.MuiRating-label {
-						width: 140px;
+						padding-bottom: 10px;
+						width: 130px;
 						@include flex;
 						@include flex-direction(column);
 						@include align-items(center);
@@ -24,6 +25,22 @@
 							&.MuiRating-iconHover,
 							&.MuiRating-iconActive {
 								transform: scale(1);
+							}
+						}
+						span {
+							&.MuiRating-visuallyhidden {
+								top: 32px;
+								width: auto;
+								height: auto;
+								clip: unset;
+								font-size: $font-size-h6;
+								line-height: $line-height5;
+								color: $color-secondary1;
+								opacity: 0;
+								@include transition(0.25s);
+							}
+							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
+								opacity: 1;
 							}
 						}
 					}
@@ -77,6 +94,13 @@
 							fill: $color-primary1;
 						}
 					}
+					i {
+						margin-left: 5px;
+						font-weight: $font-weight-bold;
+					}
+				}
+				.assessment-comments-field {
+					margin-top: 10px;
 				}
 			}
 		}
