@@ -15,7 +15,8 @@
 			.assessment-rating-box {
 				.MuiRating-root {
 					.MuiRating-label {
-						width: 140px;
+						padding-bottom: 10px;
+						width: 130px;
 						@include flex;
 						@include flex-direction(column);
 						@include align-items(center);
@@ -24,6 +25,58 @@
 							&.MuiRating-iconHover,
 							&.MuiRating-iconActive {
 								transform: scale(1);
+							}
+						}
+						span {
+							&.MuiRating-visuallyhidden {
+								top: 32px;
+								width: auto;
+								height: auto;
+								clip: unset;
+								font-size: $font-size-h6;
+								line-height: $line-height5;
+								color: $color-secondary1;
+								opacity: 0;
+								@include transition(0.25s);
+							}
+							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+			.assessment-radio-box {
+				.MuiFormControlLabel-root {
+					margin-left: -8px;
+					.MuiFormControlLabel-label {
+						font-size: $font-size-h6;
+						line-height: $line-height5;
+						color: $color-secondary1;
+					}
+				}
+				.MuiRadio-root {
+					padding: 6px;
+					color: $color-radio-selected;
+					svg {
+						width: 16px;
+						height: 16px;
+						path {
+							fill: rgba($color-radio-blank, 0.5);
+						}
+					}
+					&:hover {
+						background: transparent;
+						svg {
+							path {
+								fill: $color-radio-selected;
+							}
+						}
+					}
+					&.Mui-checked {
+						svg {
+							path {
+								fill: $color-radio-selected;
 							}
 						}
 					}
@@ -41,6 +94,13 @@
 							fill: $color-primary1;
 						}
 					}
+					i {
+						margin-left: 5px;
+						font-weight: $font-weight-bold;
+					}
+				}
+				.assessment-comments-field {
+					margin-top: 10px;
 				}
 			}
 		}
@@ -55,6 +115,54 @@
 	}
 	.user-assessment-action {
 		@include flex;
+		@include align-items(center);
 		@include justify-content(space-between);
+	}
+}
+.assessment-slider-box {
+	.MuiSlider-root {
+		padding: 0;
+		height: 6px;
+		display: block;
+		margin: 0.25em 0;
+		.MuiSlider-rail {
+			height: 6px;
+			opacity: 1;
+			background: $color-not-started;
+			@include border-radius(6px);
+		}
+		.MuiSlider-track {
+			height: 6px;
+			@include border-radius(6px);
+			//background: $color-text-info; // commented for color coding slider
+		}
+		.Mui-disabled {
+			display: none;
+		}
+		.MuiSlider-thumb {
+			width: 30px;
+			height: 30px;
+			margin-left: -15px;
+			margin-top: -15px;
+			top: 50%;
+			background-image: url(../../../images/drag-bubble-2.svg);
+			background-repeat: no-repeat;
+			background-position: center;
+		}
+		&.show-blue-slider {
+			.MuiSlider-track {
+				background-color: $color-primary1;
+			}
+		}
+	}
+	.MuiSlider-mark {
+		height: 6px;
+		top: 4px;
+		width: 1px;
+		background-color: rgba($color-input-field, 0.5);
+		&.MuiSlider-markActive {
+			background-color: rgba($color-input-field, 0.5);
+			opacity: 1;
+		}
 	}
 }
