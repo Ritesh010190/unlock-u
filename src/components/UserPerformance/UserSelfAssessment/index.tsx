@@ -6,6 +6,7 @@ import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import AlertDialog from '../../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
+import { getAssessmentVisibilityApi } from '../../../action/perform';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle } = props;
@@ -271,7 +272,11 @@ export const UserSelfAssessment = (props: any) => {
 	);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
-
+	useEffect(() => {
+		if (performanceCycle?.performanceCycleId) {
+			dispatch(getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`));
+		}		
+	}, [performanceCycle]);
 	useEffect(() => {
 		if (testData?.entity?.performanceRoleLinkedFormSection) {
 			setAssessmentFormDetails(testData?.entity?.performanceRoleLinkedFormSection);
