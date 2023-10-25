@@ -76,6 +76,17 @@ export const UserAssessmentForm = (props: any) => {
 	const getSelectedMultiChoiceValue = (selectedScaleId: any, performanceRoleLinkedFormScaleDetailId: any) => {
 		return Boolean(selectedScaleId === performanceRoleLinkedFormScaleDetailId) || false;
 	};
+	const getQuestionNumber = (question: any, section: any, sectionIndex: number, questionIndex: number) => {
+		let quesNum = 0;
+		if (sectionIndex === 0) {
+			quesNum = quesNum + questionIndex + 1;
+		} else {
+			const data = assessmentFormDetails[sectionIndex - 1]?.performanceRoleLinkedFormDetails?.length;
+			quesNum = quesNum + data + questionIndex + 1;
+		}
+
+		return `${quesNum}. `;
+	};
 
 	// const labels = {
 	// 	1: 'Poor',
@@ -84,9 +95,6 @@ export const UserAssessmentForm = (props: any) => {
 	// 	4: 'Very Satisfied',
 	// 	5: 'Outstanding',
 	// };
-	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
-	// console.log('UserAssessmentForm ===> ', assessmentFormDetails);
-	// console.log('UserAssessmentForm ===> ', isViewMode);
 
 	// function IconContainer(props: IconContainerProps) {
 	// 	const { value, ...other } = props;
@@ -126,6 +134,7 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
@@ -267,6 +276,7 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
@@ -383,6 +393,7 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>{' '}
@@ -524,6 +535,7 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
