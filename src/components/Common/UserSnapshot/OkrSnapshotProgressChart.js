@@ -8,6 +8,7 @@ export const OkrSnapshotProgressChart = () => {
 		credits: {
 			enabled: false,
 		},
+		colors: ['#07a363', '#ff9401', '#ff0000'],
 		title: {
 			text: 'OKRs Progress',
 			align: 'left',
