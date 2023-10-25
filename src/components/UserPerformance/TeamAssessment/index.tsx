@@ -53,9 +53,10 @@ import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { TeamNomineeeAssessment } from '../../Perform/ThreeSixtyAssessment/TeamNomineeeAssessment';
-import { NominateMainDrawer } from '../../Perform/NominateMainDrawer';
+
 import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
 import { Assessment360DegreeIcon } from '../../../config/svg/AssessmentSvg';
+import { NominateMainDrawer } from '../NominateMainDrawer';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
