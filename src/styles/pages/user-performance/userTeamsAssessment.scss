@@ -447,6 +447,7 @@
 	.users-listing {
 		&.users-listing-three-col {
 			margin: 0 -10px;
+			padding: 30px 0;
 			.userCount {
 				padding-top: 0px;
 			}
@@ -524,6 +525,7 @@
 		}
 	}
 	.nominate-search-active {
+		margin-bottom: 30px;
 		.select-search-icon {
 			.react-select__control {
 				@include border-radius(6px 6px 0 6px);
