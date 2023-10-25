@@ -14,6 +14,7 @@ import { globalSearchAPIWithTeam } from '../../action/search';
 import { NoRecord } from '../Admin/CommonComponent/NoRecord';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../Common/Dialog';
+import { DeleteIcon } from '../../config/svg/CommonSvg';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -200,11 +201,11 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										</Avatar>
 									</Box>
 									<Box className='user-info-details'>
-										<Typography>
+										<Typography variant='h4' className='font-weight-normal'>
 											{nominatedUser?.employeeDetailsResponse?.firstName}{' '}
 											{nominatedUser?.employeeDetailsResponse?.lastName}
 										</Typography>
-										<Typography variant='h6'>{nominatedUser?.employeeDetailsResponse?.emailId}</Typography>
+										{/* <Typography variant='h6'>{nominatedUser?.employeeDetailsResponse?.emailId}</Typography> */}
 									</Box>
 								</Box>
 							</Box>
@@ -248,10 +249,10 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										performSearch={globalSearchWithTeam}
 									/>
 									{selectedUser && selectedUser.length > 0 && (
-										<Box className='nominate-actions'>
+										<Box className='textfield-action-btn nominate-actions'>
 											{/* <OKRButton className='btn-secondary' text={'Add'} /> */}
 											<OKRButton
-												className='nominate-cancel-btn'
+												className='cancel-btn'
 												id={'cancel-btn'}
 												handleClick={() => {
 													setSelectedUser([]);
@@ -259,7 +260,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 												icon={<CancelIcon />}
 											/>
 											<OKRButton
-												className={`nominate-save-btn `}
+												className={`save-btn`}
 												handleClick={() => {
 													saveSelectedUser();
 												}}
@@ -320,7 +321,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 																<Box className='users-list-row' key={`selectedUser`} id={`selected-user-`}>
 																	<List component='ul' disablePadding>
 																		<ListItem className='user-col1'>
-																			<Box className='user-info'>
+																			<Box className='user-info v-center'>
 																				<Box className='user-img'>
 																					<Avatar
 																						className='avatar-default'
@@ -337,14 +338,17 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 																				<Box className='user-info-details'>
 																					{(item.firstName + item.lastName).length > 26 ? (
 																						<Tooltip title={item.firstName + ' ' + item.lastName} arrow>
-																							<Typography variant='h4'>
+																							<Typography variant='h4' className='font-weight-normal'>
 																								{(item.firstName + ' ' + item.lastName).substring(0, 26)}...
 																							</Typography>
 																						</Tooltip>
 																					) : (
-																						<Typography variant='h4'>{`${item.firstName} ${item.lastName}`}</Typography>
+																						<Typography
+																							variant='h4'
+																							className='font-weight-normal'
+																						>{`${item.firstName} ${item.lastName}`}</Typography>
 																					)}
-																					{item?.designation && item?.designation.length > 35 ? (
+																					{/* {item?.designation && item?.designation.length > 35 ? (
 																						<Tooltip arrow title={item?.designation} aria-label='designation'>
 																							<Typography variant='subtitle2'>
 																								{item?.designation.substring(0, 35)}...
@@ -352,14 +356,16 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 																						</Tooltip>
 																					) : (
 																						<Typography variant='subtitle2'>{item?.designation}</Typography>
-																					)}
+																					)} */}
 																				</Box>
 																			</Box>
 																		</ListItem>
 																		<ListItem className='user-col2'>
 																			<Box className='chip-group'>
 																				{item.isNew ? (
-																					'- -'
+																					<Typography variant='h4' className='font-weight-normal blank-dash'>
+																						- -
+																					</Typography>
 																				) : (
 																					<Chip
 																						className={'chip'}
@@ -372,16 +378,21 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 																		<ListItem className='user-col3'>
 																			{item?.emailId && item?.emailId.length > 32 ? (
 																				<Tooltip arrow title={item?.emailId} aria-label='Email'>
-																					<Typography variant='h4'>{item?.emailId.substring(0, 32)}...</Typography>
+																					<Typography variant='h4' className='font-weight-normal'>
+																						{item?.emailId.substring(0, 32)}...
+																					</Typography>
 																				</Tooltip>
 																			) : (
-																				<Typography variant='h4'>{item?.emailId}</Typography>
+																				<Typography variant='h4' className='font-weight-normal'>
+																					{item?.emailId}
+																				</Typography>
 																			)}
 																		</ListItem>
 																		<ListItem className='user-col4'>
 																			<Tooltip arrow title={''}>
 																				<OKRButton
-																					icon={<CrossIcon />}
+																					title={t('delete')}
+																					icon={<DeleteIcon />}
 																					className={'btn-cross'}
 																					handleClick={() => {
 																						handleDelete(item);
