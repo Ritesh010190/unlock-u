@@ -40,6 +40,7 @@ import { useSnackbar } from 'notistack';
 import { MultipleThreeSixtyAssessment } from './MultipleThreeSixtyAssessment';
 import { setNomineeDetailsForRedirection } from '../../../action/common';
 import AlertDialog from '../../Common/Dialog';
+import { UserSnapshot } from '../../Common/UserSnapshot';
 
 export const ThreeSixtyList = (props: any) => {
 	const { cycleData, tabSelected, setLoader, loader, handleOneOnOneClick } = props;
@@ -804,13 +805,24 @@ export const ThreeSixtyList = (props: any) => {
 				</Box>
 			)}
 
-			{openSnapshot ? (
+			{/* {openSnapshot ? (
 				<UserSnapshotDrawer
 					openSnapshot={openSnapshot}
 					selectedUser={selectedUser}
 					performanceCycle={performanceCycle}
 					handleDrawerClose={handleDrawerClose}
 					isTeamAssessment={true}
+				/>
+			) : (
+				<></>
+			)} */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					isTeamAssessment={props.fromTeamAssessment ? true : false}
 				/>
 			) : (
 				<></>

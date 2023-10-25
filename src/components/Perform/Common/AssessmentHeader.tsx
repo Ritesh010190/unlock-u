@@ -18,6 +18,7 @@ import { getUserDetails } from '../../../config/utils';
 import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
+import { UserSnapshot } from '../../Common/UserSnapshot';
 
 export const AssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse, handleOneOnOneClick, ref1, ref2, okrMasterData } = props;
@@ -522,13 +523,24 @@ export const AssessmentHeader = (props: any) => {
 				)}
 			</Box>
 
-			<UserSnapshotDrawer
+			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={props.fromTeamAssessment ? true : false}
-			/>
+			/> */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					isTeamAssessment={props.fromTeamAssessment ? true : false}
+				/>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };
