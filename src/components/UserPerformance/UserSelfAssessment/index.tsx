@@ -14,7 +14,7 @@ import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 // import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../../action/UserPerformance';
 
 export const UserSelfAssessment = (props: any) => {
-	const { performanceCycle, getSelfAssessmentDetails, getEmployeeAssessmentDetails, loader, setLoader } = props;
+	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetails = getUserDetails();
@@ -55,13 +55,6 @@ export const UserSelfAssessment = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-	// useEffect(() => {
-	// 	document.addEventListener('click', handleClickOutside, true);
-	// 	return () => {
-	// 		document.removeEventListener('click', handleClickOutside, true);
-	// 	};
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isFormEdited]);
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
 			setLoader(true);
@@ -79,6 +72,15 @@ export const UserSelfAssessment = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);
+
+	// ======= NEED TO HANDLE UN_SAVE CHANGES WITH BELOW CODE =========== //
+	// useEffect(() => {
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [isFormEdited]);
 
 	const handleClickOutside = (event: any) => {
 		if (
@@ -118,7 +120,6 @@ export const UserSelfAssessment = (props: any) => {
 				}
 			}
 		}
-		// setIsFormEdited(false);
 		setModalProps({ open: false, event: null, message: '' });
 	};
 	const handleSaveAssessmentAPICall = async (status: any, performanceType = Enums.ONE) => {
@@ -134,7 +135,6 @@ export const UserSelfAssessment = (props: any) => {
 			};
 			const response: any = await dispatch(saveAssessmentForm(requestPayload));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-				// console.log('handleSaveAssessmentAPICall ===> ', response);
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
@@ -188,7 +188,6 @@ export const UserSelfAssessment = (props: any) => {
 			e.preventDefault();
 			e.stopPropagation();
 			setLoader(true);
-			// console.log('handleSaveAsDraftAssessmentForm ===> ', assessmentFormDetails);
 			if (assessmentFormDetails && assessmentFormDetails?.length) {
 				handleSaveAssessmentAPICall(Enums.ONE, Enums.ONE);
 			} else {
@@ -205,7 +204,6 @@ export const UserSelfAssessment = (props: any) => {
 			e.stopPropagation();
 			setLoader(true);
 			if (checkAssessmentFormValidation()) {
-				// console.log('handleSubmitAssessmentForm ===> ', assessmentFormDetails);
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
 					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
 				} else {
