@@ -252,7 +252,7 @@ export const UserAssessmentHeader = (props: any) => {
 					</Box>
 					<Box className='score-info'>
 						<Typography variant='h6' className='font-weight-normal'>
-							Score is calculated upon 100
+							The Assessment score calculated upon 100
 						</Typography>
 					</Box>
 				</Box>
