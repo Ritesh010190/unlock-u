@@ -258,7 +258,7 @@ export const UserSelfAssessment = (props: any) => {
 							// console.log(firstErrorQuestion, firstErrorQuestionComment);
 							if (firstErrorQuestion === 1) {
 								scrollTo(
-									`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
+									`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
 								);
 							} else {
 								// if (firstErrorQuestionComment === 1) {

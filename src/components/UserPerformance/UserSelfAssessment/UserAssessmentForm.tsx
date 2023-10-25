@@ -113,8 +113,8 @@ export const UserAssessmentForm = (props: any) => {
 									return (
 										<Box
 											className='user-assess-ques-list'
-											key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}`}
-											id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}`}
+											key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
+											id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
 										>
 											{questionsType === Enums.ONE ? (
 												<Box className='user-assess-ques-panel light-blue-panel'>
@@ -135,7 +135,9 @@ export const UserAssessmentForm = (props: any) => {
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
 															<Box className='assessment-rating-box'>
 																<Rating
-																	name={question?.performanceRoleLinkedFormScales?.name || ''}
+																	name={`${question?.performanceRoleLinkedFormScales?.name || ''}_${
+																		question?.ratingAssessmentId
+																	}`}
 																	precision={1}
 																	size='large'
 																	icon={<StarFilledIcon />}
