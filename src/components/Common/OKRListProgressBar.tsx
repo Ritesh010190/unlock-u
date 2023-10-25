@@ -613,7 +613,7 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 															item && (
 																<Box
 																	className={`progress-contributor-row ${
-																		(currentUser || !props.isTeamView) && item.employeeId === userDetail.employeeId
+																		isEditable && (currentUser || !props.isTeamView) && item.employeeId === userDetail.employeeId
 																			? 'progress-parent-row'
 																			: 'contributor-list-info'
 																	} ${loginUserAvatar.employeeId !== userDetail.employeeId ? 'parent-row-space' : ''}`}
