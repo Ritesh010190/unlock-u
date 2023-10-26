@@ -39,8 +39,27 @@
 								opacity: 0;
 								@include transition(0.25s);
 							}
+							&.MuiRating-iconHover + .MuiRating-visuallyhidden {
+								opacity: 1;
+							}
 							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
 								opacity: 1;
+							}
+						}
+					}
+					.MuiRating-label + input.MuiRating-visuallyhidden {
+						&:last-child {
+							span {
+								&.MuiRating-visuallyhidden {
+									opacity: 1;
+								}
+							}
+						}
+						&:first-child {
+							span {
+								&.MuiRating-visuallyhidden {
+									opacity: 1;
+								}
 							}
 						}
 					}
