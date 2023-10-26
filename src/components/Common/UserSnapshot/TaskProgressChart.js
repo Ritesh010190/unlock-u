@@ -29,14 +29,14 @@ export const TaskProgressChart = () => {
 		},
 		plotOptions: {
 			pie: {
-				dataLabels: {
-					enabled: true,
-					distance: -50,
-					style: {
-						fontWeight: 'bold',
-						color: 'white',
-					},
-				},
+				// dataLabels: {
+				// 	enabled: true,
+				// 	distance: -50,
+				// 	style: {
+				// 		fontWeight: 'bold',
+				// 		color: 'white',
+				// 	},
+				// },
 				startAngle: -90,
 				endAngle: 90,
 				center: ['50%', '75%'],
@@ -48,11 +48,19 @@ export const TaskProgressChart = () => {
 				type: 'pie',
 				name: 'Task Progress',
 				innerSize: '80%',
+				enableMouseTracking: false,
 				data: [
-					['', 250],
+					{
+						name: '',
+						y: 250,
+						dataLabels: {
+							enabled: false,
+						},
+					},
 					{
 						name: 'Other',
 						y: 100,
+						color: 'lightgrey',
 						dataLabels: {
 							enabled: false,
 						},

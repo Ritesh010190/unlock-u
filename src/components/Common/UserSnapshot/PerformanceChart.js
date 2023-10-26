@@ -29,14 +29,14 @@ export const PerformanceChart = () => {
 		},
 		plotOptions: {
 			pie: {
-				dataLabels: {
-					enabled: true,
-					distance: -50,
-					style: {
-						fontWeight: 'bold',
-						color: 'white',
-					},
-				},
+				// dataLabels: {
+				// 	enabled: false,
+				// 	distance: -50,
+				// 	style: {
+				// 		fontWeight: 'bold',
+				// 		color: 'white',
+				// 	},
+				// },
 				startAngle: -90,
 				endAngle: 90,
 				center: ['50%', '75%'],
@@ -48,11 +48,19 @@ export const PerformanceChart = () => {
 				type: 'pie',
 				name: 'Performance Score',
 				innerSize: '80%',
+				enableMouseTracking: false,
 				data: [
-					['', 85.5],
 					{
-						name: 'Other',
+						name: '',
+						y: 85.5,
+						dataLabels: {
+							enabled: false,
+						},
+					},
+					{
+						name: '',
 						y: 14.5,
+						color: 'lightgrey',
 						dataLabels: {
 							enabled: false,
 						},

@@ -36,8 +36,8 @@ export const OkrSnapshotProgressChart = () => {
 				data: [47, 83.33, 70.66, 99],
 				marker: {
 					lineWidth: 2,
-					lineColor: Highcharts.getOptions().colors[3],
-					fillColor: 'white',
+					lineColor: '#07a363', //Highcharts.getOptions().colors[3],
+					fillColor: '#07a363',
 				},
 			},
 			{
