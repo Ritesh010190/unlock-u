@@ -30,6 +30,7 @@ export const UserSelfAssessment = (props: any) => {
 		selfAssessmentResponse,
 		// selfAssessmentResponseStatus,
 	} = useSelector((state: any) => state?.userPerformanceReducer);
+	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState({});
 
 	// console.log('SELF ===>', selfAssessmentResponse, selfAssessmentResponseStatus);
 	// console.log('EMPLOYEE ===> ', employeeAssessmentResponse, employeeAssessmentResponseStatus);
@@ -40,8 +41,8 @@ export const UserSelfAssessment = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
-			dispatch(getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`));
-		}		
+			getAssessmentVisibilitySetting();
+		}
 	}, [performanceCycle]);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
@@ -86,6 +87,17 @@ export const UserSelfAssessment = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);
 
+	const getAssessmentVisibilitySetting = async () => {
+		const response: any = await dispatch(
+			getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`)
+		);
+		console.log(response);
+		if (response.status === 200) {
+			setSelfAssessmentVisibilityData(response.data.entity);
+		} else {
+			//	setListLoader(false);
+		}
+	};
 	const handleClickOutside = (event: any) => {
 		if (
 			ref.current &&
@@ -520,6 +532,8 @@ export const UserSelfAssessment = (props: any) => {
 				performanceCycle={performanceCycle}
 				fromTeamAssessment={false}
 				employeeId={Enums.ZERO}
+				selfAssessmentVisibilityData={selfAssessmentVisibilityData}
+				setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
 			/>
 			<div ref={ref}>
 				<UserAssessmentForm
