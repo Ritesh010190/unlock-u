@@ -20,8 +20,16 @@ import { AnimatedIcon } from '../AnimatedIcon';
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
-	const [tabSelected, setTabSelected] = React.useState<Number>(0);
+	const [tabSelected, setTabSelected] = useState<number>(0);
+	const [showReflections, setShowReflections] = useState<boolean>(false);
 	console.log(selectedUser, performanceCycle, isTeamAssessment);
+
+	const handleShowReflectionsClick = (e: any) => {
+		setShowReflections(true);
+	};
+	const handleHideReflectionsClick = (e: any) => {
+		setShowReflections(false);
+	};
 
 	return (
 		<>
@@ -50,6 +58,7 @@ export const UserSnapshotDetails = (props: any) => {
 							<StatusChart />
 						</Box>
 						<Box className='progress-chart-section '>
+							{/* Progress Chart Box */}
 							<Box className='progress-chart-tile'>
 								<Typography variant='h5'>{t('performanceScoreText')}</Typography>
 								<Box className='progress-chart-content'>
@@ -63,6 +72,7 @@ export const UserSnapshotDetails = (props: any) => {
 									</Box>
 								</Box>
 							</Box>
+							{/* Check-in Chart Box */}
 							<Box className='progress-chart-tile'>
 								<Typography variant='h5'>{t('checkinCoverage')}</Typography>
 								<Box className='progress-chart-content'>
@@ -73,10 +83,15 @@ export const UserSnapshotDetails = (props: any) => {
 									<Typography variant='h6'>{t('reflectionsText')}</Typography>
 									<Box className='duration-text'>
 										<Typography variant='body2'>Last 3 weeks</Typography>
-										<OKRButton text={t('viewCourse')} className='btn-small-text' />
+										<OKRButton
+											text={t('viewCourse')}
+											className='btn-small-text'
+											handleClick={handleShowReflectionsClick}
+										/>
 									</Box>
 								</Box>
 							</Box>
+							{/* Task Progress Box */}
 							<Box className='progress-chart-tile'>
 								<Typography variant='h5'>{t('tasksProgress')}</Typography>
 								<Box className='progress-chart-content'>
@@ -107,12 +122,12 @@ export const UserSnapshotDetails = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
-						<Collapse in={true}>
+						<Collapse in={showReflections}>
 							<Box className='progress-reflection-popup'>
 								<Box className='popup-head'>
 									<Box className='popup-title'>
 										<Typography variant='h6'>Reflections</Typography>
-										<OKRButton icon={<CrossIcon />} className='cross-btn' />
+										<OKRButton icon={<CrossIcon />} className='cross-btn' handleClick={handleHideReflectionsClick} />
 									</Box>
 									<ReflectionsTabs {...props} tabSelected={tabSelected} setTabSelected={setTabSelected} />
 								</Box>

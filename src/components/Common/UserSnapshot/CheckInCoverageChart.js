@@ -19,7 +19,7 @@ export const CheckInCoverageChart = () => {
 			text: '24',
 			align: 'center',
 			verticalAlign: 'middle',
-			y: 90,
+			y: 30,
 		},
 		tooltip: {
 			pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>',
