@@ -1,4 +1,8 @@
-import { getEmployeeAssessmentDetailsAPI, getSelfAssessmentAPI } from '../services/UserPerformance';
+import {
+	getEmployeeAssessmentDetailsAPI,
+	getSelfAssessmentAPI,
+	saveAssessmentFormAPI,
+} from '../services/UserPerformance';
 import {
 	GET_EMPLOYEE_ASSESSMENT_FAILED,
 	GET_EMPLOYEE_ASSESSMENT_PENDING,
@@ -8,6 +12,11 @@ import {
 	GET_SELF_ASSESSMENT_SUCCESS,
 } from './actionTypes';
 
+export const saveAssessmentForm = (data) => {
+	return () => {
+		return saveAssessmentFormAPI(data);
+	};
+};
 export const getSelfAssessment = (data) => {
 	return () => {
 		return getSelfAssessmentAPI(data);

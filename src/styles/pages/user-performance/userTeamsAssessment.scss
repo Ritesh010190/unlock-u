@@ -444,9 +444,14 @@
 			}
 		}
 	}
+	.blank-dash {
+		opacity: 0.3;
+		font-weight: bold;
+	}
 	.users-listing {
 		&.users-listing-three-col {
 			margin: 0 -10px;
+			padding: 25px 0;
 			.userCount {
 				padding-top: 0px;
 			}
@@ -500,6 +505,20 @@
 							}
 							.btn-cross {
 								right: 0px;
+								margin-top: 5px;
+								.MuiTouchRipple-root {
+									display: none;
+								}
+								&:hover {
+									background: none;
+								}
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										stroke: none;
+									}
+								}
 							}
 						}
 					}
@@ -517,13 +536,14 @@
 		.user-img {
 			.MuiAvatar-root {
 				margin-top: 0px;
-				width: 40px;
-				height: 40px;
-				font-size: 14px;
+				width: 60px;
+				height: 60px;
+				font-size: $font-size-h4;
 			}
 		}
 	}
 	.nominate-search-active {
+		margin-bottom: 30px;
 		.select-search-icon {
 			.react-select__control {
 				@include border-radius(6px 6px 0 6px);
@@ -547,10 +567,13 @@
 		@include flex;
 		@include align-items(flex-start);
 		button {
-			padding: 5px 6px;
-			&:hover {
-				background-color: transparent;
+			padding: 0;
+			&.save-btn {
+				&:hover {
+					background-color: $color-primary1;
+				}
 			}
+
 			&.nominate-save-btn {
 				@include border-radius(0 0 6px 6px);
 				background-color: $color-primary1;

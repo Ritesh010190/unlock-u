@@ -28,6 +28,7 @@ export const UserAssessmentForm = (props: any) => {
 		handleCommentsToggle,
 		loader,
 		isFormEdited,
+		isViewMode = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -72,6 +73,20 @@ export const UserAssessmentForm = (props: any) => {
 		// console.log(selectedStartId, starItem, marks);
 		return marks > -1 ? marks + 1 : 0;
 	};
+	const getSelectedMultiChoiceValue = (selectedScaleId: any, performanceRoleLinkedFormScaleDetailId: any) => {
+		return Boolean(selectedScaleId === performanceRoleLinkedFormScaleDetailId) || false;
+	};
+	const getQuestionNumber = (question: any, section: any, sectionIndex: number, questionIndex: number) => {
+		let quesNum = 0;
+		if (sectionIndex === 0) {
+			quesNum = quesNum + questionIndex + 1;
+		} else {
+			const data = assessmentFormDetails[sectionIndex - 1]?.performanceRoleLinkedFormDetails?.length;
+			quesNum = quesNum + data + questionIndex + 1;
+		}
+
+		return `${quesNum}. `;
+	};
 
 	// const labels = {
 	// 	1: 'Poor',
@@ -80,8 +95,6 @@ export const UserAssessmentForm = (props: any) => {
 	// 	4: 'Very Satisfied',
 	// 	5: 'Outstanding',
 	// };
-	// console.log('UserAssessmentForm ===> ', performanceCycle, questionTypeMasterData);
-	// console.log('UserAssessmentForm ===> ', assessmentFormDetails);
 
 	// function IconContainer(props: IconContainerProps) {
 	// 	const { value, ...other } = props;
@@ -108,8 +121,8 @@ export const UserAssessmentForm = (props: any) => {
 									return (
 										<Box
 											className='user-assess-ques-list'
-											key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}`}
-											id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}`}
+											key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
+											id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
 										>
 											{questionsType === Enums.ONE ? (
 												<Box className='user-assess-ques-panel light-blue-panel'>
@@ -121,6 +134,7 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
@@ -130,13 +144,16 @@ export const UserAssessmentForm = (props: any) => {
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
 															<Box className='assessment-rating-box'>
 																<Rating
-																	name={question?.performanceRoleLinkedFormScales?.name || ''}
+																	name={`${question?.performanceRoleLinkedFormScales?.name || ''}_${
+																		question?.ratingAssessmentId
+																	}`}
 																	precision={1}
 																	size='large'
 																	icon={<StarFilledIcon />}
 																	emptyIcon={<StarBorderIcon />}
+																	disabled={isViewMode}
 																	value={getSelectedStartValueIndex(
-																		question?.ratingValue,
+																		question?.ratingValue ? parseInt(question?.ratingValue) : question?.ratingValue,
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 																	)}
 																	max={
@@ -221,22 +238,26 @@ export const UserAssessmentForm = (props: any) => {
 																/>
 																<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
 																	<Box className='assess-comment-field editior-pane'>
-																		<CkEditor
-																			placeholder={t('Write your comments')}
-																			showEmoticons={true}
-																			value={question?.questionCommentBox || ''}
-																			handleEditorChange={(value: string) => {
-																				if (question?.questionCommentBox !== value) {
-																					handleChangeQuestionComment(
-																						value,
-																						question,
-																						questionIndex,
-																						section,
-																						sectionIndex
-																					);
-																				}
-																			}}
-																		/>
+																		{isViewMode ? (
+																			<Typography>{question?.questionCommentBox || ''}</Typography>
+																		) : (
+																			<CkEditor
+																				placeholder={t('Write your comments')}
+																				showEmoticons={true}
+																				value={question?.questionCommentBox || ''}
+																				handleEditorChange={(value: string) => {
+																					if (question?.questionCommentBox !== value) {
+																						handleChangeQuestionComment(
+																							value,
+																							question,
+																							questionIndex,
+																							section,
+																							sectionIndex
+																						);
+																					}
+																				}}
+																			/>
+																		)}
 																	</Box>
 																</Collapse>
 															</Box>
@@ -255,6 +276,7 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
@@ -283,13 +305,15 @@ export const UserAssessmentForm = (props: any) => {
 																			return (
 																				<FormControlLabel
 																					control={<Radio />}
+																					disabled={isViewMode}
 																					value={scale?.performanceRoleLinkedFormScaleDetailId}
 																					label={scale?.name || ''}
-																					checked={
-																						Boolean(
-																							question?.ratingValue === scale?.performanceRoleLinkedFormScaleDetailId
-																						) || false
-																					}
+																					checked={getSelectedMultiChoiceValue(
+																						question?.ratingValue
+																							? parseInt(question?.ratingValue)
+																							: question?.ratingValue,
+																						scale?.performanceRoleLinkedFormScaleDetailId
+																					)}
 																				/>
 																			);
 																		}
@@ -331,22 +355,26 @@ export const UserAssessmentForm = (props: any) => {
 																/>
 																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
 																	<Box className='drawer-desc-field editior-pane'>
-																		<CkEditor
-																			placeholder={t('Write your comments')}
-																			showEmoticons={true}
-																			value={question?.questionCommentBox || ''}
-																			handleEditorChange={(value: string) => {
-																				if (question?.questionCommentBox !== value) {
-																					handleChangeQuestionComment(
-																						value,
-																						question,
-																						questionIndex,
-																						section,
-																						sectionIndex
-																					);
-																				}
-																			}}
-																		/>
+																		{isViewMode ? (
+																			<Typography>{question?.questionCommentBox || ''}</Typography>
+																		) : (
+																			<CkEditor
+																				placeholder={t('Write your comments')}
+																				showEmoticons={true}
+																				value={question?.questionCommentBox || ''}
+																				handleEditorChange={(value: string) => {
+																					if (question?.questionCommentBox !== value) {
+																						handleChangeQuestionComment(
+																							value,
+																							question,
+																							questionIndex,
+																							section,
+																							sectionIndex
+																						);
+																					}
+																				}}
+																			/>
+																		)}
 																	</Box>
 																</Collapse>
 															</Box>
@@ -365,6 +393,7 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>{' '}
@@ -379,7 +408,7 @@ export const UserAssessmentForm = (props: any) => {
 																	// aria-labelledby={`${name}-slider-small-steps`}
 																	step={1}
 																	value={getSelectedScaleValueIndex(
-																		question?.ratingValue,
+																		question?.ratingValue ? parseInt(question?.ratingValue) : question?.ratingValue,
 																		question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 																	)}
 																	min={0}
@@ -423,7 +452,7 @@ export const UserAssessmentForm = (props: any) => {
 																			false
 																		);
 																	}}
-																	disabled={false}
+																	disabled={isViewMode}
 																/>
 																{/* {Boolean(formData) && formData.submit && !selectedValue ? (
 																	<Typography variant='caption' color='error' className='error-field'>
@@ -468,22 +497,26 @@ export const UserAssessmentForm = (props: any) => {
 																/>
 																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
 																	<Box className='assess-comment-field editior-pane'>
-																		<CkEditor
-																			placeholder={t('Write your comments')}
-																			showEmoticons={true}
-																			value={question?.questionCommentBox || ''}
-																			handleEditorChange={(value: string) => {
-																				if (question?.questionCommentBox !== value) {
-																					handleChangeQuestionComment(
-																						value,
-																						question,
-																						questionIndex,
-																						section,
-																						sectionIndex
-																					);
-																				}
-																			}}
-																		/>
+																		{isViewMode ? (
+																			<Typography>{question?.questionCommentBox || ''}</Typography>
+																		) : (
+																			<CkEditor
+																				placeholder={t('Write your comments')}
+																				showEmoticons={true}
+																				value={question?.questionCommentBox || ''}
+																				handleEditorChange={(value: string) => {
+																					if (question?.questionCommentBox !== value) {
+																						handleChangeQuestionComment(
+																							value,
+																							question,
+																							questionIndex,
+																							section,
+																							sectionIndex
+																						);
+																					}
+																				}}
+																			/>
+																		)}
 																	</Box>
 																</Collapse>
 															</Box>
@@ -502,54 +535,36 @@ export const UserAssessmentForm = (props: any) => {
 																<></>
 															)}
 															<Typography>
+																{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																{question?.questionsName || ''}{' '}
 																{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 															</Typography>
 														</Box>
-														<CkEditor
-															placeholder={t('Write your answer')}
-															showEmoticons={true}
-															value={question?.ratingValue || ''}
-															handleEditorChange={(value: string) => {
-																if (question?.ratingValue !== value) {
-																	handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
-																}
-															}}
-														/>
+														{isViewMode ? (
+															<Typography>{question?.ratingValue || ''}</Typography>
+														) : (
+															<CkEditor
+																placeholder={t('Write your answer')}
+																showEmoticons={true}
+																value={question?.ratingValue || ''}
+																handleEditorChange={(value: string) => {
+																	if (question?.ratingValue !== value) {
+																		handleChangeShortQuestionValue(
+																			value,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		);
+																	}
+																}}
+															/>
+														)}
 													</Box>
 												</Box>
 											) : (
 												<></>
 											)}
-											{/* 
-											<Box className='user-assess-ques-panel light-blue-panel'>
-												<Box className='user-assess-ques-type user-assess-ques-descriptive'>
-													<Box className='user-assess-ques-title'>
-														<Typography>
-															2. Describe a recent challenge or obstacle you faced and how it contributed to your
-															personal development. What did you learn from this experience?
-														</Typography>
-													</Box>
-													<CkEditor placeholder={t('Write your answer')} showEmoticons={true} />
-													<Box className='assess-comment-box'>
-														<OKRButton
-															id='comment-btn'
-															className='btn-small-text assess-comments-btn'
-															icon={<CommentIcon />}
-															text={t('Comments')}
-                                                            handleClick={(e: any) =>
-                                                                handleCommentsToggle(e, question?.performanceRoleLinkedFormDetailsId)
-                                                            }
-														/>
-														<Collapse in={commentsCollapse.includes(question?.performanceRoleLinkedFormDetailsId)} className='desc-wrap-field'>
-															<Box className='drawer-desc-field editior-pane'>
-																<CkEditor placeholder={t('Write your comments')} showEmoticons={true} />
-															</Box>
-														</Collapse>
-													</Box>
-												</Box>
-											</Box>
-											 */}
 										</Box>
 									);
 								})
@@ -566,7 +581,7 @@ export const UserAssessmentForm = (props: any) => {
 			) : (
 				<></>
 			)}
-			{assessmentFormDetails && assessmentFormDetails?.length ? (
+			{assessmentFormDetails && assessmentFormDetails?.length && !isViewMode ? (
 				<>
 					<Box className='user-assessment-notes-txt'>
 						<Typography variant='subtitle2'>
