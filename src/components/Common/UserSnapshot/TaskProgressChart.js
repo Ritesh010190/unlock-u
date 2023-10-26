@@ -47,7 +47,7 @@ export const TaskProgressChart = () => {
 			{
 				type: 'pie',
 				name: 'Task Progress',
-				innerSize: '50%',
+				innerSize: '80%',
 				data: [
 					['', 250],
 					{

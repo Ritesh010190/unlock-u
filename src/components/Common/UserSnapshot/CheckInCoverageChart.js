@@ -47,7 +47,7 @@ export const CheckInCoverageChart = () => {
 			{
 				type: 'pie',
 				name: 'Check-in Coverage',
-				innerSize: '50%',
+				innerSize: '80%',
 				data: [
 					['', 24],
 					{

@@ -9,10 +9,12 @@ import { PerformanceChart } from './PerformanceChart';
 import { TaskProgressChart } from './TaskProgressChart';
 import { CheckInCoverageChart } from './CheckInCoverageChart';
 import '../../../styles/pages/userPerformanceSnapshot.scss';
+import { getUserName } from '../../../config/utils';
 
 export const UserSnapshotDetails = (props: any) => {
-	const { openSnapshot, selectedUser, performanceCycle, handleDrawerClose, isTeamAssessment, setLoader } = props;
+	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
+	console.log(selectedUser, performanceCycle, isTeamAssessment);
 
 	return (
 		<>
@@ -24,9 +26,15 @@ export const UserSnapshotDetails = (props: any) => {
 					<Box className='snapshot-user-info drawer-horizontal-space'>
 						<Box className='snapshot-user-details'>
 							<Box className='user-img'>
-								<Avatar>SD</Avatar>
+								{Boolean(selectedUser?.imagePath) ? (
+									<Avatar alt={`${selectedUser?.firstName} ${selectedUser?.lastName}`} src={selectedUser?.imagePath} />
+								) : (
+									<Avatar>{getUserName(selectedUser)}</Avatar>
+								)}
 							</Box>
-							<Typography>Test User</Typography>
+							<Typography variant='h4'>
+								{selectedUser?.firstName || ''} {selectedUser?.lastName || ''}
+							</Typography>
 						</Box>
 					</Box>
 					<Box>

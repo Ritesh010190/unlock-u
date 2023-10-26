@@ -47,7 +47,7 @@ export const PerformanceChart = () => {
 			{
 				type: 'pie',
 				name: 'Performance Score',
-				innerSize: '50%',
+				innerSize: '80%',
 				data: [
 					['', 85.5],
 					{
