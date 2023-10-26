@@ -1,7 +1,7 @@
 // UserSnapshotDetails.tsx
-import { Avatar, Box, Tab, Tabs, Typography } from '@material-ui/core';
+import { Avatar, Box, Collapse, Tab, Tabs, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
-// import { useDispatch, useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { OkrSnapshotProgressChart } from './OkrSnapshotProgressChart';
 import { StatusChart } from './StatusChart';
@@ -10,10 +10,17 @@ import { TaskProgressChart } from './TaskProgressChart';
 import { CheckInCoverageChart } from './CheckInCoverageChart';
 import '../../../styles/pages/userPerformanceSnapshot.scss';
 import { getUserName } from '../../../config/utils';
+import { OKRButton } from '../OKRButton';
+import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../../config/svg/CommonSvg';
+import { CrossIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
+import NotesImg from '../../../images/no-found-notes.svg';
+import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
+import { AnimatedIcon } from '../AnimatedIcon';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
+	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	console.log(selectedUser, performanceCycle, isTeamAssessment);
 
 	return (
@@ -22,7 +29,7 @@ export const UserSnapshotDetails = (props: any) => {
 				<Tab label={t('performanceTextLabel')} value={0} />
 			</Tabs>
 			<Box className='drawer-tabs-panel user-snapshot-content-panel'>
-				<Box className='user-snapshot-drawer-content'>
+				<Box className='user-snapshot-drawer-content drawer-form-fields'>
 					<Box className='snapshot-user-info drawer-horizontal-space'>
 						<Box className='snapshot-user-details'>
 							<Box className='user-img'>
@@ -37,14 +44,121 @@ export const UserSnapshotDetails = (props: any) => {
 							</Typography>
 						</Box>
 					</Box>
-					<Box>
-						<OkrSnapshotProgressChart />
-						<StatusChart />
-					</Box>
-					<Box>
-						<PerformanceChart />
-						<CheckInCoverageChart />
-						<TaskProgressChart />
+					<Box className='drawer-blue-bg-full'>
+						<Box>
+							<OkrSnapshotProgressChart />
+							<StatusChart />
+						</Box>
+						<Box className='progress-chart-section '>
+							<Box className='progress-chart-tile'>
+								<Typography variant='h5'>{t('performanceScoreText')}</Typography>
+								<Box className='progress-chart-content'>
+									<PerformanceChart />
+									<Typography variant='h6'>Excellent</Typography>
+								</Box>
+								<Box className='progress-bottom'>
+									<Typography variant='h6'>{t('assessmentPeriodText')}</Typography>
+									<Box className='duration-text'>
+										<Typography variant='body2'>July 1, 2023 - Sept 30, 2023</Typography>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='progress-chart-tile'>
+								<Typography variant='h5'>{t('checkinCoverage')}</Typography>
+								<Box className='progress-chart-content'>
+									<CheckInCoverageChart />
+									<Typography variant='h6'>100% of last 24 weeks done</Typography>
+								</Box>
+								<Box className='progress-bottom'>
+									<Typography variant='h6'>{t('reflectionsText')}</Typography>
+									<Box className='duration-text'>
+										<Typography variant='body2'>Last 3 weeks</Typography>
+										<OKRButton text={t('viewCourse')} className='btn-small-text' />
+									</Box>
+								</Box>
+							</Box>
+							<Box className='progress-chart-tile'>
+								<Typography variant='h5'>{t('tasksProgress')}</Typography>
+								<Box className='progress-chart-content'>
+									<TaskProgressChart />
+									<Typography variant='h6'>
+										75% of 334 tasks completed{' '}
+										<span className='info-link'>
+											<ReportsTooltipIcon />
+										</span>
+									</Typography>
+								</Box>
+								<Box className='progress-bottom'>
+									<Typography variant='h6'>{t('completedBeforeText')}</Typography>
+									<Box className='priority-text'>
+										<Typography className='low-priority'>
+											<LowPriorityIcon />
+											100
+										</Typography>
+										<Typography className='medium-priority'>
+											<MediumPriorityIcon />
+											75
+										</Typography>
+										<Typography className='high-priority'>
+											<HighPriorityIcon />
+											75
+										</Typography>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Collapse in={true}>
+							<Box className='progress-reflection-popup'>
+								<Box className='popup-head'>
+									<Box className='popup-title'>
+										<Typography variant='h6'>Reflections</Typography>
+										<OKRButton icon={<CrossIcon />} className='cross-btn' />
+									</Box>
+									<ReflectionsTabs {...props} tabSelected={tabSelected} setTabSelected={setTabSelected} />
+								</Box>
+								<Box className='popup-content'>
+									<ProgressTabPanel value={tabSelected} index={0}>
+										<Typography>
+											This week, I focused on aligning the OKR with user-centered design principles, ensuring a seamless
+											user experience. I also delved into interactive learning modules for product designs, emphasizing
+											intuitive interfaces. Going forward, I plan to integrate user feedback more effectively for
+											enhanced product development.
+										</Typography>
+										<Box className='not-found'>
+											<AnimatedIcon
+												className='no-task-image'
+												width='100x'
+												type='image/svg+xml'
+												alt={t('noContent')}
+												imagePath={NotesImg}
+											/>
+											<Box className='right-not-found'>
+												<Typography variant='body2'>No Reflection this week</Typography>
+												<Typography variant='body2' className='font-weight-normal'>
+													No achievements or roadblocks added by user for this week.
+												</Typography>
+											</Box>
+										</Box>
+									</ProgressTabPanel>
+									<ProgressTabPanel value={tabSelected} index={1}>
+										<Typography>
+											This week, I focused on aligning the OKR with user-centered design principles, ensuring a seamless
+											user experience. I also delved into interactive learning modules for product designs, emphasizing
+											intuitive interfaces. Going forward, I plan to integrate user feedback more effectively for
+											enhanced product development.
+										</Typography>
+									</ProgressTabPanel>
+									<ProgressTabPanel value={tabSelected} index={2}>
+										<Typography>
+											This week, I focused on aligning the OKR with user-centered design principles, ensuring a seamless
+											user experience. I also delved into interactive learning modules for product designs, emphasizing
+											intuitive interfaces. Going forward, I plan to integrate user feedback more effectively for
+											enhanced product development.
+										</Typography>
+									</ProgressTabPanel>
+								</Box>
+							</Box>
+						</Collapse>
 					</Box>
 				</Box>
 			</Box>

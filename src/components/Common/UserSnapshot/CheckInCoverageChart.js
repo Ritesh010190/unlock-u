@@ -12,6 +12,8 @@ export const CheckInCoverageChart = () => {
 			plotBackgroundColor: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
+			height: '90',
+			width: '132',
 		},
 		title: {
 			text: '24',
@@ -62,11 +64,5 @@ export const CheckInCoverageChart = () => {
 		],
 	};
 
-	return (
-		<Box className='weekly-trends-chart-bottom'>
-			<Box>
-				<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
-			</Box>
-		</Box>
-	);
+	return <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />;
 };

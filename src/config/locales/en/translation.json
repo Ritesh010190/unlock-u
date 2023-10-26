@@ -1717,6 +1717,12 @@
 	"designationNotFound": "Designation Not Found",
 	"jobLevelNotFound": "Job Level Not Found",
 	"fileTypeDefaultBulkUpload": "File type should be .xlsx",
-	"performanceTextLabel":"Performance"
+	"performanceTextLabel":"Performance",
+	"performanceScoreText" :"Performance Score",
+	"checkinCoverage":"Check-in Coverage",
+	"tasksProgress":"Tasks Progress",
+	"reflectionsText":"Reflections",
+	"assessmentPeriodText":"Assessment period",
+	"completedBeforeText":"Completed before due date"
 
 }

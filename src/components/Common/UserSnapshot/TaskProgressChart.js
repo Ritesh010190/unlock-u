@@ -12,6 +12,8 @@ export const TaskProgressChart = () => {
 			plotBackgroundColor: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
+			height: '90',
+			width: '132',
 		},
 		title: {
 			text: '250',
@@ -62,11 +64,5 @@ export const TaskProgressChart = () => {
 		],
 	};
 
-	return (
-		<Box className='weekly-trends-chart-bottom'>
-			<Box>
-				<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
-			</Box>
-		</Box>
-	);
+	return <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />;
 };

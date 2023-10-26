@@ -29,4 +29,120 @@
 			}
 		}
 	}
+	.progress-chart-section {
+		@include flex;
+		margin: 20px 0;
+		.progress-chart-tile {
+			flex: 1 1;
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			padding: 20px;
+			margin-right: 20px;
+			cursor: default;
+			&:last-child {
+				margin-right: 0px;
+			}
+			.progress-chart-content {
+				text-align: center;
+				.MuiTypography-h6 {
+					@include flex;
+					@include align-items(center);
+				}
+				.info-link {
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-left: 5px;
+						display: block;
+						path {
+							fill: $color-primary1;
+						}
+					}
+				}
+			}
+			.progress-bottom {
+				border-top: 1.4px solid $color-hover;
+				padding-top: 10px;
+				margin-top: 10px;
+				.duration-text {
+					margin-top: 10px;
+					@include flex;
+					@include justify-content(space-between);
+					.btn-small-text {
+						text-transform: initial !important;
+					}
+				}
+				.priority-text {
+					@include flex;
+					margin-top: 10px;
+					.MuiTypography-body1 {
+						flex: 1 1;
+						font-weight: $font-weight-bold;
+						margin-right: 5px;
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 5px;
+						}
+						&:last-child {
+							margin-right: 0px;
+						}
+					}
+				}
+			}
+		}
+	}
+	.drawer-blue-bg-full {
+		padding-top: 30px !important;
+		padding-bottom: 30px !important;
+	}
+}
+
+/**progress-reflection-popup css start here**/
+.progress-reflection-popup {
+	width: 100%;
+	background: $color-white;
+	border: 1.4px solid $color-primary1;
+	@include border-radius(6px);
+	@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
+	.popup-head {
+		background: $color-okr-highlighter;
+		padding: 20px;
+		@include border-radius(6px 6px 0 0);
+		.popup-title {
+			@include flex;
+			@include justify-content(space-between);
+			.cross-btn {
+				padding: 0px;
+				svg {
+					width: 12px;
+					height: 12px;
+				}
+			}
+		}
+		.tab-scroller {
+			display: block;
+			background: none;
+			width: 100%;
+			max-width: 100%;
+			margin-top: 10px;
+			.MuiTabs-root {
+				margin: 0 -5px;
+				padding: 0px;
+				width: calc(100% + 10px);
+			}
+		}
+	}
+	.popup-content {
+		padding: 20px;
+		.not-found {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			object {
+				margin-right: 20px;
+			}
+		}
+	}
 }
