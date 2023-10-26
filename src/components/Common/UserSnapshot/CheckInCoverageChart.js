@@ -31,14 +31,14 @@ export const CheckInCoverageChart = () => {
 		},
 		plotOptions: {
 			pie: {
-				dataLabels: {
-					enabled: true,
-					distance: -50,
-					style: {
-						fontWeight: 'bold',
-						color: 'white',
-					},
-				},
+				// dataLabels: {
+				// 	enabled: true,
+				// 	distance: -50,
+				// 	style: {
+				// 		fontWeight: 'bold',
+				// 		color: 'white',
+				// 	},
+				// },
 				startAngle: -90,
 				endAngle: 90,
 				center: ['50%', '75%'],
@@ -50,11 +50,19 @@ export const CheckInCoverageChart = () => {
 				type: 'pie',
 				name: 'Check-in Coverage',
 				innerSize: '80%',
+				enableMouseTracking: false,
 				data: [
-					['', 24],
+					{
+						name: '',
+						y: 24,
+						dataLabels: {
+							enabled: false,
+						},
+					},
 					{
 						name: 'Other',
 						y: 0,
+						color: 'lightgrey',
 						dataLabels: {
 							enabled: false,
 						},
