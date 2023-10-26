@@ -4,7 +4,8 @@
 	z-index: 9999 !important;
 	.MuiPaper-root {
 		max-width: 1260px;
-		width: calc(100vw - 150px);
+		width: calc(100vw - 100px);
+		min-height: calc(100% - 64px);
 		background: url(../../images/chatBot-bg.jpg) 0 0 / cover no-repeat;
 		@include border-radius(8px);
 		.btn-link {
@@ -26,32 +27,53 @@
 			padding: 40px 50px;
 			.chat-bot-modal-content {
 				@include flex;
-				@include flex-direction(column);
 				@include justify-content(space-between);
-				padding: 20px 10px;
 				border: 1.4px solid rgba($color-white, 0.5);
 				background: rgba(246, 237, 239, 0.6);
 				backdrop-filter: blur(4px);
 				@include border-radius(6px);
+				.chat-bot-modal-content-left {
+					padding: 20px;
+					width: 80%;
+				}
+				.chat-bot-modal-content-right {
+					padding: 20px;
+					width: 20%;
+				}
 				.chat-bot-response-area {
 					margin-bottom: 15px;
 					padding: 0 10px;
-					min-height: 320px;
-					max-height: 320px;
+					min-height: 335px;
+					max-height: 335px;
 					overflow: auto;
 					@include custom-scrollbar-small-width;
 					.welcome-content {
 						margin-top: 20px !important;
 						height: 160px;
-						@include flex;
-						@include flex-direction(column);
-						@include align-items(center);
-						@include justify-content(center);
-						object {
-							margin-bottom: 20px;
+
+						.welcome-content-top {
+							@include flex;
+							@include flex-direction(column);
+							@include align-items(center);
+							object {
+								margin-bottom: 20px;
+							}
+							.MuiTypography-h2 {
+								padding-bottom: 25px;
+							}
 						}
-						.MuiTypography-h2 {
-							padding-bottom: 5px;
+						.welcome-content-bottom {
+							@include flex;
+							@include justify-content(center);
+							.hint-box {
+								cursor: pointer;
+								margin-right: 15px;
+								padding: 15px;
+								max-width: 225px;
+								border: 1.4px solid rgba($color-white, 0.2);
+								@include border-radius(6px);
+								background: rgba($color-white, 0.1);
+							}
 						}
 					}
 				}
