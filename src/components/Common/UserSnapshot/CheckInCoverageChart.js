@@ -12,14 +12,20 @@ export const CheckInCoverageChart = () => {
 			plotBackgroundColor: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
+			margin: [0, 0, 0, 0], // top, right, bottom, left
 			height: '90',
-			width: '132',
 		},
 		title: {
 			text: '24',
 			align: 'center',
 			verticalAlign: 'middle',
-			y: 90,
+			y: 35,
+			style: {
+				fontWeight: 'bold',
+				fontSize: '28px',
+				fontFamily: 'Lato',
+				color: '#292929',
+			},
 		},
 		tooltip: {
 			pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>',
@@ -41,8 +47,8 @@ export const CheckInCoverageChart = () => {
 				// },
 				startAngle: -90,
 				endAngle: 90,
-				center: ['50%', '75%'],
-				size: '40%',
+				center: ['50%', '100%'],
+				size: '230%',
 			},
 		},
 		series: [
@@ -55,6 +61,7 @@ export const CheckInCoverageChart = () => {
 					{
 						name: '',
 						y: 24,
+						color: '#0CBC74',
 						dataLabels: {
 							enabled: false,
 						},
@@ -72,5 +79,9 @@ export const CheckInCoverageChart = () => {
 		],
 	};
 
-	return <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />;
+	return (
+		<Box className='pie-chart'>
+			<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+		</Box>
+	);
 };

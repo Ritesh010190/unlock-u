@@ -12,14 +12,20 @@ export const TaskProgressChart = () => {
 			plotBackgroundColor: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
+			margin: [0, 0, 0, 0], // top, right, bottom, left
 			height: '90',
-			width: '132',
 		},
 		title: {
 			text: '250',
 			align: 'center',
 			verticalAlign: 'middle',
-			y: 90,
+			y: 35,
+			style: {
+				fontWeight: 'bold',
+				fontSize: '28px',
+				fontFamily: 'Lato',
+				color: '#292929',
+			},
 		},
 		tooltip: {
 			pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>',
@@ -41,8 +47,8 @@ export const TaskProgressChart = () => {
 				// },
 				startAngle: -90,
 				endAngle: 90,
-				center: ['50%', '75%'],
-				size: '40%',
+				center: ['50%', '100%'],
+				size: '230%',
 			},
 		},
 		series: [
@@ -55,6 +61,7 @@ export const TaskProgressChart = () => {
 					{
 						name: '',
 						y: 250,
+						color: '#39A3FA',
 						dataLabels: {
 							enabled: false,
 						},
@@ -62,7 +69,7 @@ export const TaskProgressChart = () => {
 					{
 						name: 'Other',
 						y: 100,
-						color: 'lightgrey',
+						color: '#D5DAE1',
 						dataLabels: {
 							enabled: false,
 						},
@@ -72,5 +79,9 @@ export const TaskProgressChart = () => {
 		],
 	};
 
-	return <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />;
+	return (
+		<Box className='pie-chart'>
+			<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+		</Box>
+	);
 };
