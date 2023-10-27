@@ -161,6 +161,12 @@
 						stroke: $color-primary1;
 					}
 				}
+				&:hover {
+					background: transparent;
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
 			}
 		}
 		.tab-scroller {
@@ -173,6 +179,7 @@
 				margin: 0 -5px;
 				padding: 0px;
 				width: calc(100% + 10px);
+				min-height: 48px;
 			}
 		}
 	}
@@ -221,6 +228,50 @@
 		.MuiTypography-body1 {
 			font-size: $font-size-h6;
 			line-height: $line-height5;
+		}
+	}
+}
+/**feedback state css here**/
+.feedback-snapshot-area {
+	@include flex;
+	@include align-items(center);
+	margin: 25px 0;
+	flex-wrap: wrap;
+	gap: 20px;
+	.feedback-states-area {
+		margin: 0;
+		flex: 1 1 175px;
+		max-width: 175px;
+	}
+	.feedback-state-box {
+		width: 100%;
+
+		background: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		padding: 24px 24px 12px 24px;
+		margin-right: 0px;
+		cursor: default;
+		.feedback-state-title {
+			@include flex;
+			@include align-items(center);
+			margin-bottom: 45px;
+			font-size: $font-size-h1;
+			line-height: $line-height1;
+			font-weight: $font-weight-black;
+			svg {
+				margin-right: 10px;
+				width: 24px;
+				height: 24px;
+			}
+		}
+		&:hover {
+			border: 1.4px solid $color-secondary2;
+			box-shadow: none;
+		}
+		&.active {
+			border: 1.4px solid rgba($color-primary1, 0.5);
+			@include default-shadow;
 		}
 	}
 }

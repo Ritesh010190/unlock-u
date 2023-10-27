@@ -17,6 +17,13 @@ import NotesImg from '../../../images/no-found-notes.svg';
 import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
 import { AnimatedIcon } from '../AnimatedIcon';
 import { HeaderTooltip } from '../../Reports/HeaderTooltip';
+import { FeedbackTile } from './FeedbackTile';
+import {
+	DirectReportsIcon,
+	GiveFeedbackIcon,
+	RequestOneOnOneIcon2,
+	ViewFeedback,
+} from '../../../config/svg/PersonalFeedbackSvg';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
@@ -333,6 +340,52 @@ export const UserSnapshotDetails = (props: any) => {
 								</Box>
 							</Box>
 						</Collapse>
+					</Box>
+					<Box className='drawer-input-field'>
+						<Box className='feedback-snapshot-area'>
+							<FeedbackTile
+								{...props}
+								tileIcon={<DirectReportsIcon />}
+								tileScore={'33'}
+								tileTitle={t('DirectReportsLable')}
+								tileSubHead={t('feedbackReceivedNumbers')}
+							/>
+							<FeedbackTile
+								{...props}
+								tileIcon={<ViewFeedback />}
+								tileScore={'33'}
+								tileTitle={t('Feedback Received')}
+								tileSubHead={t('1/2 feedbacks received from me')}
+							/>
+							<FeedbackTile
+								{...props}
+								tileIcon={<GiveFeedbackIcon />}
+								tileScore={'33'}
+								tileTitle={t('Feedback  Given')}
+								tileSubHead={t('1/20 feedbacks given to me')}
+							/>
+							<FeedbackTile
+								{...props}
+								tileIcon={<GiveFeedbackIcon />}
+								tileScore={'33'}
+								tileTitle={t('Feedback Addressed')}
+								tileSubHead={t('1/20 addressed was requested by me')}
+							/>
+							<FeedbackTile
+								{...props}
+								tileIcon={<RequestOneOnOneIcon2 />}
+								tileScore={'33'}
+								tileTitle={t('1-on-1 Conducted')}
+								tileSubHead={t('5/10 meetings conducted with me')}
+							/>
+							<FeedbackTile
+								{...props}
+								tileIcon={<RequestOneOnOneIcon2 />}
+								tileScore={'33'}
+								tileTitle={t('Praise Received')}
+								tileSubHead={t('3 feedback/s and 1 badge/s received from me')}
+							/>
+						</Box>
 					</Box>
 				</Box>
 			</Box>
