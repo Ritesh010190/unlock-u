@@ -9,6 +9,8 @@ import {
 	TextField,
 	Typography,
 	Tooltip,
+	List,
+	ListItem,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
@@ -26,6 +28,7 @@ import { useDispatch } from 'react-redux';
 import { getUserDetails, getUserName } from '../../config/utils';
 import AddUserImg from '../../images/add-user-img.svg';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { CommentIcon } from '../../config/svg/CommonSvg';
 
 export const ChatBot: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -234,7 +237,49 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='chat-bot-modal-content-right'>
-									<Box className='chat-bot-history-sec'></Box>
+									<Box className='chat-bot-history-sec'>
+										<Typography variant='h2'>History</Typography>
+										<Box className='chat-bot-history-block'>
+											<Typography variant='h5'>Today</Typography>
+											<List component='ul' disablePadding>
+												<ListItem>
+													<CommentIcon /> Test 1
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 2
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 3
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 4
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 5
+												</ListItem>
+											</List>
+										</Box>
+										<Box className='chat-bot-history-block'>
+											<Typography variant='h5'>Past 7 days</Typography>
+											<List component='ul' disablePadding>
+												<ListItem>
+													<CommentIcon /> Test 1
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 2
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 3
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 4
+												</ListItem>
+												<ListItem>
+													<CommentIcon /> Test 5
+												</ListItem>
+											</List>
+										</Box>
+									</Box>
 								</Box>
 							</Box>
 						</DialogContent>

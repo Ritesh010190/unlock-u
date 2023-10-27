@@ -39,6 +39,31 @@
 				.chat-bot-modal-content-right {
 					padding: 20px;
 					width: 20%;
+					background: rgba($color-secondary1, 0.7);
+					@include border-radius(0 6px 6px 0);
+					.chat-bot-history-sec {
+						.MuiTypography-h2,
+						.MuiTypography-h5 {
+							color: $color-white;
+						}
+						.chat-bot-history-block {
+							margin-top: 20px;
+							ul {
+								li {
+									padding: 10px;
+									color: $color-white;
+									svg {
+										margin-right: 9px;
+										width: 14px;
+										height: 14px;
+										path {
+											fill: $color-white;
+										}
+									}
+								}
+							}
+						}
+					}
 				}
 				.chat-bot-response-area {
 					margin-bottom: 15px;
