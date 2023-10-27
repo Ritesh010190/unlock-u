@@ -240,8 +240,8 @@
 	gap: 20px;
 	.feedback-states-area {
 		margin: 0;
-		flex: 1 1 175px;
-		max-width: 175px;
+		flex: 1 1 171px;
+		max-width: 172px;
 	}
 	.feedback-state-box {
 		width: 100%;
@@ -249,13 +249,13 @@
 		background: $color-white;
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
-		padding: 24px 24px 12px 24px;
+		padding: 20px;
 		margin-right: 0px;
 		cursor: default;
 		.feedback-state-title {
 			@include flex;
 			@include align-items(center);
-			margin-bottom: 45px;
+			margin-bottom: 30px;
 			font-size: $font-size-h1;
 			line-height: $line-height1;
 			font-weight: $font-weight-black;
