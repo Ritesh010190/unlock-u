@@ -498,3 +498,4 @@ export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBu
  * User Snapshot API Endpoints
  */
 export const PERFORMANCE_SNAPSHOT_ENGAGEMENT = `${UserManagement}/PerformanceSnapshot/Engagement`;
+export const PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS = `${UserManagement}/PerformanceSnapshot/PerformanceSnapshotDetails`;

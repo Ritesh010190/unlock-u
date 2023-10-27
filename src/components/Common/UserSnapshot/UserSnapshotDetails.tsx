@@ -25,123 +25,141 @@ export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const testData = {
-		entity: {
-			userDirectReportees: [
+	const Local_Feedback_Entity = {
+		userDirectReportees: [
+			{
+				firstName: 'Dasharath',
+				lastName: 'Yadav',
+				emailId: 'dasharath.yadav@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Dasharath Yadav',
+			},
+			{
+				firstName: 'Farhan',
+				lastName: 'Patel',
+				emailId: 'farhan.patel@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Farhan Patel',
+			},
+			{
+				firstName: 'Hadi',
+				lastName: 'Curtay',
+				emailId: 'hadi.curtay@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Hadi Curtay',
+			},
+			{
+				firstName: 'Juilee',
+				lastName: 'Kadam',
+				emailId: 'juilee.kadam@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Juilee Kadam',
+			},
+			{
+				firstName: 'Nikita',
+				lastName: 'Pawar',
+				emailId: 'nikita.pawar@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Nikita Pawar',
+			},
+			{
+				firstName: 'Priya',
+				lastName: 'Dsilva',
+				emailId: 'priya.dsilva@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Priya Dsilva',
+			},
+			{
+				firstName: 'Ramesh',
+				lastName: 'Dabhi',
+				emailId: 'ramesh.dabhi@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Ramesh Dabhi',
+			},
+			{
+				firstName: 'shiv.kumar',
+				lastName: '.',
+				emailId: 'shiv.kumar@unlockokr.com',
+				imagePath: null,
+				fullName: 'shiv.kumar .',
+			},
+			{
+				firstName: 'Sunil',
+				lastName: 'Raulo',
+				emailId: 'sunil.raulo@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Sunil Raulo',
+			},
+			{
+				firstName: 'Sunny',
+				lastName: 'Sharma',
+				emailId: 'sunny.sharma@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Sunny Sharma',
+			},
+			{
+				firstName: 'Vikas',
+				lastName: 'Srivastava',
+				emailId: 'vikas.srivastava@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Vikas Srivastava',
+			},
+			{
+				firstName: 'Wilma',
+				lastName: 'Lasrado',
+				emailId: 'wilma.lasrado@msdnincsysinc.onmicrosoft.com',
+				imagePath: null,
+				fullName: 'Wilma Lasrado',
+			},
+		],
+		feedbackReceived: {
+			totalFeedbackReceivedCount: 1,
+			feedbackReceivedFromDirectReportees: 1,
+		},
+		feedbackGiven: {
+			totalFeedbackGivenCount: 2,
+			feedbackGivenFromDirectReportees: 1,
+		},
+		feedbackAddressed: {
+			totalFeedbackAddressedPendingCount: 0,
+			totalFeedbackAddressedCount: 1,
+			feedbackAddressedFromDirectReportees: 1,
+		},
+		oneToOneConducted: {
+			totalOneToOneConductedCount: 2,
+			oneToOneConductedFromDirectReportees: 2,
+		},
+		praiseReceived: {
+			totalPraisedReceivedCount: 1,
+			totalPraisedReceivedWithBadgesCount: 0,
+			praisedReceivedFromDirectReportees: 0,
+			praisedReceivedWithBadgesFromDirectReportees: 0,
+		},
+	};
+	const Local_Engage_Entity = {
+		performanceSnapshotCheckInResponse: {
+			totalWeekCount: 24,
+			checkInCompletionCount: 12,
+			checkInCompletionPercentage: 50,
+			checkInWeeklyDatesResponse: [
 				{
-					firstName: 'Dasharath',
-					lastName: 'Yadav',
-					emailId: 'dasharath.yadav@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Dasharath Yadav',
-				},
-				{
-					firstName: 'Farhan',
-					lastName: 'Patel',
-					emailId: 'farhan.patel@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Farhan Patel',
-				},
-				{
-					firstName: 'Hadi',
-					lastName: 'Curtay',
-					emailId: 'hadi.curtay@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Hadi Curtay',
-				},
-				{
-					firstName: 'Juilee',
-					lastName: 'Kadam',
-					emailId: 'juilee.kadam@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Juilee Kadam',
-				},
-				{
-					firstName: 'Nikita',
-					lastName: 'Pawar',
-					emailId: 'nikita.pawar@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Nikita Pawar',
-				},
-				{
-					firstName: 'Priya',
-					lastName: 'Dsilva',
-					emailId: 'priya.dsilva@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Priya Dsilva',
-				},
-				{
-					firstName: 'Ramesh',
-					lastName: 'Dabhi',
-					emailId: 'ramesh.dabhi@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Ramesh Dabhi',
-				},
-				{
-					firstName: 'shiv.kumar',
-					lastName: '.',
-					emailId: 'shiv.kumar@unlockokr.com',
-					imagePath: null,
-					fullName: 'shiv.kumar .',
-				},
-				{
-					firstName: 'Sunil',
-					lastName: 'Raulo',
-					emailId: 'sunil.raulo@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Sunil Raulo',
-				},
-				{
-					firstName: 'Sunny',
-					lastName: 'Sharma',
-					emailId: 'sunny.sharma@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Sunny Sharma',
-				},
-				{
-					firstName: 'Vikas',
-					lastName: 'Srivastava',
-					emailId: 'vikas.srivastava@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Vikas Srivastava',
-				},
-				{
-					firstName: 'Wilma',
-					lastName: 'Lasrado',
-					emailId: 'wilma.lasrado@msdnincsysinc.onmicrosoft.com',
-					imagePath: null,
-					fullName: 'Wilma Lasrado',
+					startDate: '2023-10-27T07:26:05.87',
+					endDate: '2023-10-27T07:26:05.87',
+					displayDate: '',
+					checkInStatus: 1,
+					checkInStatusDetails: '',
+					reflections: '',
 				},
 			],
-			feedbackReceived: {
-				totalFeedbackReceivedCount: 1,
-				feedbackReceivedFromDirectReportees: 1,
-			},
-			feedbackGiven: {
-				totalFeedbackGivenCount: 2,
-				feedbackGivenFromDirectReportees: 1,
-			},
-			feedbackAddressed: {
-				totalFeedbackAddressedPendingCount: 0,
-				totalFeedbackAddressedCount: 1,
-				feedbackAddressedFromDirectReportees: 1,
-			},
-			oneToOneConducted: {
-				totalOneToOneConductedCount: 2,
-				oneToOneConductedFromDirectReportees: 2,
-			},
-			praiseReceived: {
-				totalPraisedReceivedCount: 1,
-				totalPraisedReceivedWithBadgesCount: 0,
-				praisedReceivedFromDirectReportees: 0,
-				praisedReceivedWithBadgesFromDirectReportees: 0,
-			},
 		},
-		entityList: null,
-		messageList: {},
-		messageType: null,
-		isSuccess: true,
-		status: 200,
+		performanceSnapshotTaskResponse: {
+			totalTaskCount: 218,
+			taskCompletionCount: 39,
+			taskCompletionPercentage: 17.89,
+			lowPriorityTaskCompletionCount: 27,
+			mediumPriorityTaskCompletionCount: 5,
+			highPriorityTaskCompletionCount: 7,
+		},
 	};
 	const [startComponentDetails, setStartComponentDetails] = useState<any>(null);
 	const [middleComponentDetails, setMiddleComponentDetails] = useState<any>(null);
@@ -152,16 +170,16 @@ export const UserSnapshotDetails = (props: any) => {
 	const [open, setOpen] = useState<boolean>(false);
 
 	useEffect(() => {
-		// setLoader(true);
+		setLoader(true);
 		setStartComponentDetails(null);
 		setMiddleComponentDetails(null);
 		setLastComponentDetails(null);
-		// getSnapshotOkrProgressStatusAndPerformanceData();
+		getSnapshotOkrProgressStatusAndPerformanceData();
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	console.log(selectedUser, performanceCycle, isTeamAssessment, testData.entity);
+	console.log(selectedUser, performanceCycle, isTeamAssessment);
 	console.log('startComponentDetails ===>', startComponentDetails);
 	console.log('middleComponentDetails ===>', middleComponentDetails);
 	console.log('lastComponentDetails ===>', lastComponentDetails);
@@ -200,12 +218,12 @@ export const UserSnapshotDetails = (props: any) => {
 					setMiddleComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
-					setMiddleComponentDetails(null);
+					setMiddleComponentDetails(Local_Engage_Entity);
 				}
 			}
 			getSnapshotFeedbackData();
 		} catch (error) {
-			setMiddleComponentDetails(null);
+			setMiddleComponentDetails(Local_Engage_Entity);
 			getSnapshotFeedbackData();
 			console.error(error);
 		}
@@ -222,12 +240,12 @@ export const UserSnapshotDetails = (props: any) => {
 					setLastComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
-					setLastComponentDetails(null);
+					setLastComponentDetails(Local_Feedback_Entity);
 				}
 			}
 			setLoader(false);
 		} catch (error) {
-			setLastComponentDetails(null);
+			setLastComponentDetails(Local_Feedback_Entity);
 			setLoader(false);
 			console.error(error);
 		}
@@ -297,8 +315,15 @@ export const UserSnapshotDetails = (props: any) => {
 							<Box className='progress-chart-tile'>
 								<Typography variant='h5'>{t('checkinCoverage')}</Typography>
 								<Box className='progress-chart-content'>
-									<CheckInCoverageChart />
-									<Typography variant='h6'>100% of last 24 weeks done</Typography>
+									<CheckInCoverageChart
+										chartData={middleComponentDetails?.performanceSnapshotCheckInResponse || null}
+									/>
+									<Typography variant='h6'>{`${
+										middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInCompletionPercentage ||
+										Enums.ZERO
+									}% of last ${
+										middleComponentDetails?.performanceSnapshotCheckInResponse?.totalWeekCount || Enums.ZERO
+									} weeks done`}</Typography>
 								</Box>
 								<Box className='progress-bottom'>
 									<Typography variant='h6'>{t('reflectionsText')}</Typography>
@@ -318,9 +343,13 @@ export const UserSnapshotDetails = (props: any) => {
 							<Box className='progress-chart-tile'>
 								<Typography variant='h5'>{t('tasksProgress')}</Typography>
 								<Box className='progress-chart-content'>
-									<TaskProgressChart />
+									<TaskProgressChart chartData={middleComponentDetails?.performanceSnapshotTaskResponse || null} />
 									<Typography variant='h6'>
-										75% of 334 tasks completed{' '}
+										{`${
+											middleComponentDetails?.performanceSnapshotTaskResponse?.taskCompletionPercentage || Enums.ZERO
+										}% of ${
+											middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+										}	 tasks completed`}
 										<Box className='info-link'>
 											<OKRButton icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
 											<Popper
@@ -352,15 +381,18 @@ export const UserSnapshotDetails = (props: any) => {
 									<Box className='priority-text'>
 										<Typography className='low-priority'>
 											<LowPriorityIcon />
-											100
+											{middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
+												Enums.ZERO}
 										</Typography>
 										<Typography className='medium-priority'>
 											<MediumPriorityIcon />
-											75
+											{middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
+												Enums.ZERO}
 										</Typography>
 										<Typography className='high-priority'>
 											<HighPriorityIcon />
-											75
+											{middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
+												Enums.ZERO}
 										</Typography>
 									</Box>
 								</Box>
@@ -368,54 +400,104 @@ export const UserSnapshotDetails = (props: any) => {
 						</Box>
 						<Collapse in={showReflections}>
 							<Box className='progress-reflection-popup'>
-								<Box className='popup-head'>
-									<Box className='popup-title'>
-										<Typography variant='body2'>Reflections</Typography>
-										<OKRButton icon={<CrossIcon />} className='cross-btn' handleClick={handleHideReflectionsClick} />
-									</Box>
-									<ReflectionsTabs {...props} tabSelected={tabSelected} setTabSelected={setTabSelected} />
-								</Box>
-								<Box className='popup-content'>
-									<ProgressTabPanel value={tabSelected} index={0}>
-										<Typography>
-											This week, I focused on aligning the OKR with user-centered design principles, ensuring a seamless
-											user experience. I also delved into interactive learning modules for product designs, emphasizing
-											intuitive interfaces. Going forward, I plan to integrate user feedback more effectively for
-											enhanced product development.
-										</Typography>
-										<Box className='not-found'>
-											<AnimatedIcon
-												className='no-task-image'
-												width='100x'
-												type='image/svg+xml'
-												alt={t('noContent')}
-												imagePath={NotesImg}
-											/>
-											<Box className='right-not-found'>
-												<Typography variant='body2'>No Reflection this week</Typography>
-												<Typography variant='body2' className='font-weight-normal'>
-													No achievements or roadblocks added by user for this week.
-												</Typography>
+								{middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInWeeklyDatesResponse &&
+								middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInWeeklyDatesResponse?.length ? (
+									<>
+										<Box className='popup-head'>
+											<Box className='popup-title'>
+												<Typography variant='body2'>Reflections</Typography>
+												<OKRButton
+													icon={<CrossIcon />}
+													className='cross-btn'
+													handleClick={handleHideReflectionsClick}
+												/>
 											</Box>
+											<ReflectionsTabs
+												{...props}
+												tabSelected={tabSelected}
+												setTabSelected={setTabSelected}
+												tabDetails={
+													middleComponentDetails.performanceSnapshotCheckInResponse.checkInWeeklyDatesResponse
+												}
+											/>
 										</Box>
-									</ProgressTabPanel>
-									<ProgressTabPanel value={tabSelected} index={1}>
-										<Typography>
-											This week, I focused on aligning the OKR with user-centered design principles, ensuring a seamless
-											user experience. I also delved into interactive learning modules for product designs, emphasizing
-											intuitive interfaces. Going forward, I plan to integrate user feedback more effectively for
-											enhanced product development.
-										</Typography>
-									</ProgressTabPanel>
-									<ProgressTabPanel value={tabSelected} index={2}>
-										<Typography>
-											This week, I focused on aligning the OKR with user-centered design principles, ensuring a seamless
-											user experience. I also delved into interactive learning modules for product designs, emphasizing
-											intuitive interfaces. Going forward, I plan to integrate user feedback more effectively for
-											enhanced product development.
-										</Typography>
-									</ProgressTabPanel>
-								</Box>
+										<Box className='popup-content'>
+											{middleComponentDetails.performanceSnapshotCheckInResponse.checkInWeeklyDatesResponse?.map(
+												(tabData: any, indexVal: number) => {
+													return (
+														<ProgressTabPanel value={tabSelected} index={indexVal}>
+															{tabData?.reflections ? (
+																<Typography>
+																	This week, I focused on aligning the OKR with user-centered design principles,
+																	ensuring a seamless user experience. I also delved into interactive learning modules
+																	for product designs, emphasizing intuitive interfaces. Going forward, I plan to
+																	integrate user feedback more effectively for enhanced product development.
+																</Typography>
+															) : (
+																<Box className='not-found'>
+																	<AnimatedIcon
+																		className='no-task-image'
+																		width='100x'
+																		type='image/svg+xml'
+																		alt={t('noContent')}
+																		imagePath={NotesImg}
+																	/>
+																	<Box className='right-not-found'>
+																		<Typography variant='body2'>No Reflection this week</Typography>
+																		<Typography variant='body2' className='font-weight-normal'>
+																			No achievements or roadblocks added by user for this week.
+																		</Typography>
+																	</Box>
+																</Box>
+															)}
+														</ProgressTabPanel>
+													);
+												}
+											)}
+											{/* <ProgressTabPanel value={tabSelected} index={0}>
+												<Typography>
+													This week, I focused on aligning the OKR with user-centered design principles, ensuring a
+													seamless user experience. I also delved into interactive learning modules for product designs,
+													emphasizing intuitive interfaces. Going forward, I plan to integrate user feedback more
+													effectively for enhanced product development.
+												</Typography>
+												<Box className='not-found'>
+													<AnimatedIcon
+														className='no-task-image'
+														width='100x'
+														type='image/svg+xml'
+														alt={t('noContent')}
+														imagePath={NotesImg}
+													/>
+													<Box className='right-not-found'>
+														<Typography variant='body2'>No Reflection this week</Typography>
+														<Typography variant='body2' className='font-weight-normal'>
+															No achievements or roadblocks added by user for this week.
+														</Typography>
+													</Box>
+												</Box>
+											</ProgressTabPanel>
+											<ProgressTabPanel value={tabSelected} index={1}>
+												<Typography>
+													This week, I focused on aligning the OKR with user-centered design principles, ensuring a
+													seamless user experience. I also delved into interactive learning modules for product designs,
+													emphasizing intuitive interfaces. Going forward, I plan to integrate user feedback more
+													effectively for enhanced product development.
+												</Typography>
+											</ProgressTabPanel>
+											<ProgressTabPanel value={tabSelected} index={2}>
+												<Typography>
+													This week, I focused on aligning the OKR with user-centered design principles, ensuring a
+													seamless user experience. I also delved into interactive learning modules for product designs,
+													emphasizing intuitive interfaces. Going forward, I plan to integrate user feedback more
+													effectively for enhanced product development.
+												</Typography>
+											</ProgressTabPanel> */}
+										</Box>
+									</>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Collapse>
 					</Box>

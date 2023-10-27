@@ -32,7 +32,7 @@ function a11yProps(index: number) {
 }
 
 export const ReflectionsTabs: React.FC<any> = (props) => {
-	const { tabSelected, setTabSelected } = props;
+	const { tabSelected, setTabSelected, tabDetails } = props;
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
@@ -47,7 +47,23 @@ export const ReflectionsTabs: React.FC<any> = (props) => {
 					textColor='primary'
 					aria-label='Reflections tabs '
 				>
-					<Tab
+					{tabDetails && tabDetails?.length ? (
+						tabDetails.map((tab: any, indexVal: number) => (
+							<Tab
+								label={
+									<>
+										<span className={`week-status checked-in-missed`}></span>
+										<span>{tab?.displayDate}</span>
+									</>
+								}
+								className={'accomplished-tab'}
+								{...a11yProps(indexVal)}
+							/>
+						))
+					) : (
+						<></>
+					)}
+					{/* <Tab
 						label={
 							<>
 								<span className={`week-status checked-in-missed`}></span>
@@ -76,7 +92,7 @@ export const ReflectionsTabs: React.FC<any> = (props) => {
 						}
 						className={'accomplished-tab'}
 						{...a11yProps(2)}
-					/>
+					/> */}
 				</Tabs>
 			</Box>
 		</>
