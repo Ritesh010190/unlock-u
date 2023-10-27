@@ -11,10 +11,12 @@ import {
 	Tooltip,
 	List,
 	ListItem,
+	ListItemText,
+	ListItemIcon,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
-import { SendIcon } from '../../config/svg/CommonSvgIcon';
+import { DownloadIcon, SendIcon } from '../../config/svg/CommonSvgIcon';
 import ChatBotIcon from '../../images/chatbot_blink.svg';
 import ChatBotResponseLoader from '../../images/chatbot-response-loader.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -39,7 +41,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const [loading, setLoading] = useState<boolean>(false);
 	const userDetails = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	const boxArray: string[] = ['Improve sale revenue give me 5 case studies', 'Find the case study of Rolls Royce export control process','Examples of most important KPIs for product team'];
+	const boxArray: string[] = [
+		'Improve sale revenue give me 5 case studies',
+		'Find the case study of Rolls Royce export control process',
+		'Examples of most important KPIs for product team',
+	];
 	useEffect(() => {
 		setChatBot('');
 		setChatData([]);
@@ -57,7 +63,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const chatBotResponse = async (queryString = '') => {
 		setChatBot('');
 		scrollTo('chatbot-scroll');
-		let chatString = queryString ? queryString : chatBot
+		let chatString = queryString ? queryString : chatBot;
 		if (chatString !== '') {
 			let chatDataCopy = chatData.map((element: any) => element);
 			chatDataCopy.push({
@@ -147,17 +153,17 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												</Box>
 												<Box className='welcome-content-bottom'>
 													{boxArray.map((data) => {
-													return	<Box
-															className='hint-box'
-															onClick={(e) => {
-																defaultQuery(data);
-															}}
-														>
-															<Typography>{data}</Typography>
-														</Box>;
+														return (
+															<Box
+																className='hint-box'
+																onClick={(e) => {
+																	defaultQuery(data);
+																}}
+															>
+																<Typography>{data}</Typography>
+															</Box>
+														);
 													})}
-													
-													
 												</Box>
 											</Box>
 										) : (
@@ -195,10 +201,33 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																imagePath={ChatBotIcon}
 															/>
 															{chat.response ? (
-																<Box
-																	className='generated-response-content'
-																	dangerouslySetInnerHTML={{ __html: chat.response }}
-																></Box>
+																<Box>
+																	<Box
+																		className='generated-response-content'
+																		dangerouslySetInnerHTML={{ __html: chat.response }}
+																	></Box>
+																	<Box className='generated-response-reference'>
+																		<Typography variant='h6'>References (2)</Typography>
+																		<List component='ul' className='reference-list' disablePadding>
+																			<ListItem>
+																				<ListItemText>
+																					<span className='ref-num'>1</span> Infopro_learning_sales.pptx
+																				</ListItemText>
+																				<ListItemIcon>
+																					<DownloadIcon />
+																				</ListItemIcon>
+																			</ListItem>
+																			<ListItem>
+																				<ListItemText>
+																					<span className='ref-num'>2</span> J&J_Case_Study_Sales_Team_2023
+																				</ListItemText>
+																				<ListItemIcon>
+																					<DownloadIcon />
+																				</ListItemIcon>
+																			</ListItem>
+																		</List>
+																	</Box>
+																</Box>
 															) : loading ? (
 																<Box className='response-loader-img'>
 																	<AnimatedIcon
@@ -241,7 +270,9 @@ export const ChatBot: React.FC<any> = (props: any) => {
 										<OKRButton
 											className='submit-btn'
 											title='Submit'
-											handleClick={() => {chatBotResponse()}}
+											handleClick={() => {
+												chatBotResponse();
+											}}
 											icon={<SendIcon />}
 										/>
 									</Box>
@@ -264,9 +295,6 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												<ListItem>
 													<CommentIcon /> Test 4
 												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 5
-												</ListItem>
 											</List>
 										</Box>
 										<Box className='chat-bot-history-block'>
@@ -283,9 +311,6 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												</ListItem>
 												<ListItem>
 													<CommentIcon /> Test 4
-												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 5
 												</ListItem>
 											</List>
 										</Box>

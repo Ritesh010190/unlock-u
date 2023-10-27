@@ -132,6 +132,43 @@
 						@include border-radius(6px);
 						border: 1.4px solid rgba($color-white, 0.5);
 					}
+					.generated-response-reference {
+						.MuiTypography-h6 {
+							margin-top: 10px;
+							padding-bottom: 10px;
+						}
+						ul {
+							li {
+								max-width: 65%;
+								padding: 10px;
+								border: 1.4px solid rgba($color-white, 0.2);
+								@include border-radius(6px);
+								span {
+									@include flex;
+									color: $color-primary1;
+									&.ref-num {
+										margin-right: 8px;
+										@include flex;
+										@include align-items(center);
+										@include justify-content(center);
+										width: 18px;
+										height: 18px;
+										font-size: $font-size-h6;
+										font-weight: $font-weight-bold;
+										border: 1.4px solid $color-primary1;
+										@include border-radius(30px);
+									}
+								}
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+						}
+					}
 					.response-loader-img {
 						width: calc(100% - 40px);
 						object {
