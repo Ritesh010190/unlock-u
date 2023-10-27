@@ -39,6 +39,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const [loading, setLoading] = useState<boolean>(false);
 	const userDetails = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const boxArray: string[] = ['Improve sale revenue give me 5 case studies', 'Find the case study of Rolls Royce export control process','Examples of most important KPIs for product team'];
 	useEffect(() => {
 		setChatBot('');
 		setChatData([]);
@@ -50,24 +51,28 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const handleCloseChatBot = () => {
 		setOpenChatBot(false);
 	};
-	const chatBotResponse = async () => {
+	const defaultQuery = (queryString: string) => {
+		chatBotResponse(queryString);
+	};
+	const chatBotResponse = async (queryString = '') => {
 		setChatBot('');
 		scrollTo('chatbot-scroll');
-		if (chatBot !== '') {
+		let chatString = queryString ? queryString : chatBot
+		if (chatString !== '') {
 			let chatDataCopy = chatData.map((element: any) => element);
 			chatDataCopy.push({
-				query: chatBot,
+				query: chatString,
 				response: '',
 			});
 			setChatData(chatDataCopy);
 			setLoading(true);
 			let data = {
-				input: chatBot,
-				client_id: '4DHtfy5kE69gyB3cfMr5Q',
+				input: chatString,
+				client_id: 'UzKobEkelgKT6PuWqGg',
 			};
 			const resp: any = await dispatch(getChatBot(data));
 			if (chatDataCopy[chatDataCopy.length - 1]) {
-				let responseText = resp.data.response;
+				let responseText = resp.data.data.response;
 				if (responseText.startsWith('\n')) {
 					responseText = responseText.replace(/\n/, '');
 				}
@@ -135,19 +140,24 @@ export const ChatBot: React.FC<any> = (props: any) => {
 														imagePath={unlockAiChatbotLogo}
 													/>
 													<Typography variant='h2' component='h2'>
-														{t('Hello Puneet, I am Ubot, the assistant. How can I help you today?')}
+														{t(
+															'Hello ' + userDetails.firstName + ' I am Ubot, the assistant. How can I help you today?'
+														)}
 													</Typography>
 												</Box>
 												<Box className='welcome-content-bottom'>
-													<Box className='hint-box'>
-														<Typography>Improve sale revenue give me 5 case studies</Typography>
-													</Box>
-													<Box className='hint-box'>
-														<Typography>Find the case study of Rolls Royce export control process</Typography>
-													</Box>
-													<Box className='hint-box'>
-														<Typography>Examples of most important KPIs for product team</Typography>
-													</Box>
+													{boxArray.map((data) => {
+													return	<Box
+															className='hint-box'
+															onClick={(e) => {
+																defaultQuery(data);
+															}}
+														>
+															<Typography>{data}</Typography>
+														</Box>;
+													})}
+													
+													
 												</Box>
 											</Box>
 										) : (
@@ -231,7 +241,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 										<OKRButton
 											className='submit-btn'
 											title='Submit'
-											handleClick={chatBotResponse}
+											handleClick={() => {chatBotResponse()}}
 											icon={<SendIcon />}
 										/>
 									</Box>
