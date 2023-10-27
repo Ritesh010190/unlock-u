@@ -31,6 +31,7 @@ interface UserAvatarGroupProps {
 	isUserAvatarClick?: Boolean;
 	handleUserAvatarClick?: (event: any) => void;
 	isUserPlaceholder?: Boolean;
+	isAddUserButtonHide?: Boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -46,6 +47,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		isUserAvatarClick = false,
 		handleUserAvatarClick,
 		isUserPlaceholder = false,
+		isAddUserButtonHide = false,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -125,13 +127,17 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						/>
 					)}
 				</Box>
-				<OKRButton
-					id='add-member'
-					className='add-btn2'
-					icon={<AddIconSvg />}
-					handleClick={handleAddUserClick}
-					disabled={isDisabled}
-				/>
+				{!isAddUserButtonHide ? (
+					<OKRButton
+						id='add-member'
+						className='add-btn2'
+						icon={<AddIconSvg />}
+						handleClick={handleAddUserClick}
+						disabled={isDisabled}
+					/>
+				) : (
+					<></>
+				)}
 				<Typography variant='subtitle1'>
 					<em>{subTitle || t('addMembersLabel')}</em>
 				</Typography>

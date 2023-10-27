@@ -2,6 +2,7 @@ import { Box, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
+import { UserAvatarGroup } from '../../Admin/CommonComponent/UserAvatarGroup';
 
 export const FeedbackTile = (props: any) => {
 	const { tileIcon, tileScore, tileTitle, tileSubHead, tileScoreLeft, directReporteeList = null } = props;
@@ -31,7 +32,26 @@ export const FeedbackTile = (props: any) => {
 				) : (
 					<></>
 				)}
-				{/* directReporteeList */}
+				{directReporteeList && directReporteeList?.length ? (
+					<>
+						<UserAvatarGroup
+							{...props}
+							assignedUserDetails={directReporteeList}
+							isUserPlaceholder={true}
+							subTitle={' '}
+							helpText={' '}
+							max={5}
+							handleAddUserClick={() => {}}
+							isOnHoverVisible={true}
+							isUserAvatarClick={false}
+							handleUserAvatarClick={() => {}}
+							isDisabled={true}
+							isAddUserButtonHide={true}
+						/>
+					</>
+				) : (
+					<></>
+				)}
 			</Box>
 		</Box>
 	);
