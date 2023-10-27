@@ -22,6 +22,9 @@ import {
 	exportMyOkrReportAPI,
 	getTenantDowntimeApi,
 	getChatBotAPI,
+	getEngagementAPI,
+	getFeedbackDetailsAPI,
+	getOkrProgressStatusAndPerformanceAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -466,7 +469,6 @@ export const setDefaultOkrName = (payload) => ({
 	payload,
 });
 
-
 /**current dashboard tab  */
 export const notificationOkrCycle = (cycleId) => {
 	return {
@@ -477,5 +479,27 @@ export const notificationOkrCycle = (cycleId) => {
 export const getChatBot = (data) => {
 	return () => {
 		return getChatBotAPI(data);
+	};
+};
+
+/**
+ * User Performance Snapshot Actions
+ */
+
+export const getOkrProgressStatusAndPerformance = (data) => {
+	return () => {
+		return getOkrProgressStatusAndPerformanceAPI(data);
+	};
+};
+
+export const getFeedbackDetails = (data) => {
+	return () => {
+		return getFeedbackDetailsAPI(data);
+	};
+};
+
+export const getEngagement = (data) => {
+	return () => {
+		return getEngagementAPI(data);
 	};
 };

@@ -1,6 +1,6 @@
 // UserSnapshotDetails.tsx
 import { Avatar, Box, Chip, ClickAwayListener, Collapse, Popper, Tab, Tabs, Typography } from '@material-ui/core';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { OkrSnapshotProgressChart } from './OkrSnapshotProgressChart';
@@ -17,10 +17,14 @@ import NotesImg from '../../../images/no-found-notes.svg';
 import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
 import { AnimatedIcon } from '../AnimatedIcon';
 import { HeaderTooltip } from '../../Reports/HeaderTooltip';
+import { useDispatch } from 'react-redux';
+import { getEngagement, getFeedbackDetails, getOkrProgressStatusAndPerformance } from '../../../action/common';
+import { Enums } from '../../../config/enums';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const testData = {
 		entity: {
 			userDirectReportees: [
@@ -139,14 +143,95 @@ export const UserSnapshotDetails = (props: any) => {
 		isSuccess: true,
 		status: 200,
 	};
-	const [lastComponentDetails, setLastComponentDetails] = useState<any>(testData?.entity || null);
+	const [startComponentDetails, setStartComponentDetails] = useState<any>(null);
+	const [middleComponentDetails, setMiddleComponentDetails] = useState<any>(null);
+	const [lastComponentDetails, setLastComponentDetails] = useState<any>(null);
 	const [tabSelected, setTabSelected] = useState<number>(0);
 	const [showReflections, setShowReflections] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 
-	console.log(selectedUser, performanceCycle, isTeamAssessment);
+	useEffect(() => {
+		setLoader(true);
+		setStartComponentDetails(null);
+		setMiddleComponentDetails(null);
+		setLastComponentDetails(null);
+		// getSnapshotOkrProgressStatusAndPerformanceData();
+
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	console.log(selectedUser, performanceCycle, isTeamAssessment, testData.entity);
+	console.log('startComponentDetails ===>', startComponentDetails);
+	console.log('middleComponentDetails ===>', middleComponentDetails);
 	console.log('lastComponentDetails ===>', lastComponentDetails);
+
+	// Get First Section Data
+	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {
+		try {
+			if (selectedUser && selectedUser?.employeeId) {
+				const requestParam = `employeeId=${selectedUser.employeeId}`;
+				const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response.data;
+					console.log('getSnapshotOkrProgressStatusAndPerformanceData ===> ', entity);
+					setStartComponentDetails(entity);
+				} else {
+					console.error('Something went wrong!');
+					setStartComponentDetails(null);
+				}
+				getSnapshotEngagementData();
+			}
+		} catch (error) {
+			setStartComponentDetails(null);
+			getSnapshotEngagementData();
+			console.error(error);
+		}
+	};
+	// Get Middle Section Data
+	const getSnapshotEngagementData = async () => {
+		try {
+			if (selectedUser && selectedUser?.employeeId) {
+				const requestParam = `employeeId=${selectedUser.employeeId}`;
+				const response: any = await dispatch(getEngagement(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response.data;
+					console.log('getSnapshotEngagementData ===> ', entity);
+					setMiddleComponentDetails(entity);
+				} else {
+					console.error('Something went wrong!');
+					setMiddleComponentDetails(null);
+				}
+			}
+			getSnapshotFeedbackData();
+		} catch (error) {
+			setMiddleComponentDetails(null);
+			getSnapshotFeedbackData();
+			console.error(error);
+		}
+	};
+	// Get Last Section Data
+	const getSnapshotFeedbackData = async () => {
+		try {
+			if (selectedUser && selectedUser?.employeeId) {
+				const requestParam = `employeeId=${selectedUser.employeeId}`;
+				const response: any = await dispatch(getFeedbackDetails(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response.data;
+					console.log('getSnapshotFeedbackData ===> ', entity);
+					setLastComponentDetails(entity);
+				} else {
+					console.error('Something went wrong!');
+					setLastComponentDetails(null);
+				}
+			}
+			setLoader(false);
+		} catch (error) {
+			setLastComponentDetails(null);
+			setLoader(false);
+			console.error(error);
+		}
+	};
 
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
