@@ -249,7 +249,7 @@
 		background: $color-white;
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
-		padding: 20px;
+		padding: 20px 16px;
 		margin-right: 0px;
 		cursor: default;
 		.feedback-state-title {
@@ -260,9 +260,15 @@
 			line-height: $line-height1;
 			font-weight: $font-weight-black;
 			svg {
-				margin-right: 10px;
-				width: 24px;
-				height: 24px;
+				margin-right: 5px;
+				width: 16px;
+				height: 16px;
+			}
+			sup {
+				font-size: $font-size-base;
+				line-height: $line-height5;
+				margin-top: -12px;
+				margin-left: 5px;
 			}
 		}
 		&:hover {
