@@ -20,6 +20,7 @@ import {
 	CHECK_IN_REPORT,
 	EXPORT_MY_OKR_REPORT,
 	TENANT_DOWNTIME,
+	PERFORMANCE_SNAPSHOT_ENGAGEMENT,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -61,4 +62,12 @@ export const checkInReportAPI = (data) => downloadXLSFile(`${CHECK_IN_REPORT}?${
 export const exportMyOkrReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_OKR_REPORT}?${data}`, data);
 export const getTenantDowntimeApi = (data) => postRequest(`${TENANT_DOWNTIME}`, data);
 
-export const getChatBotAPI = (data) => postRequest(`${"https://aiauthor-api.unlocku.com/chatbot"}`, data);
+export const getChatBotAPI = (data) => postRequest(`${'https://aiauthor-api.unlocku.com/chatbot'}`, data);
+
+/**
+ * User Performance Snapshot API call
+ */
+export const getEngagementAPI = (data) => getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
+export const getFeedbackDetailsAPI = (data) => getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
+export const getOkrProgressStatusAndPerformanceAPI = (data) =>
+	getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
