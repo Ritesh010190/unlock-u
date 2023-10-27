@@ -1723,6 +1723,7 @@
 	"tasksProgress":"Tasks Progress",
 	"reflectionsText":"Reflections",
 	"assessmentPeriodText":"Assessment period",
-	"completedBeforeText":"Completed before due date"
+	"completedBeforeText":"Completed before due date",
+	"feedbackAddressed":"Feedback Addressed"
 
 }
