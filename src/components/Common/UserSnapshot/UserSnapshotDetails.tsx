@@ -12,7 +12,7 @@ import '../../../styles/pages/userPerformanceSnapshot.scss';
 import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../OKRButton';
 import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../../config/svg/CommonSvg';
-import { CrossIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
+import { CalanderColorIcon, CrossIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
 import { AnimatedIcon } from '../AnimatedIcon';
@@ -202,7 +202,9 @@ export const UserSnapshotDetails = (props: any) => {
 								<Box className='progress-bottom'>
 									<Typography variant='h6'>{t('assessmentPeriodText')}</Typography>
 									<Box className='duration-text'>
-										<Typography variant='body2'>July 1, 2023 - Sept 30, 2023</Typography>
+										<Typography variant='body2'>
+											<CalanderColorIcon /> July 1, 2023 - Sept 30, 2023
+										</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -216,7 +218,9 @@ export const UserSnapshotDetails = (props: any) => {
 								<Box className='progress-bottom'>
 									<Typography variant='h6'>{t('reflectionsText')}</Typography>
 									<Box className='duration-text'>
-										<Typography variant='body2'>Last 3 weeks</Typography>
+										<Typography variant='body2'>
+											<CalanderColorIcon /> Last 3 weeks
+										</Typography>
 										<OKRButton
 											text={t('viewCourse')}
 											className='btn-small-text'
@@ -281,7 +285,7 @@ export const UserSnapshotDetails = (props: any) => {
 							<Box className='progress-reflection-popup'>
 								<Box className='popup-head'>
 									<Box className='popup-title'>
-										<Typography variant='h6'>Reflections</Typography>
+										<Typography variant='body2'>Reflections</Typography>
 										<OKRButton icon={<CrossIcon />} className='cross-btn' handleClick={handleHideReflectionsClick} />
 									</Box>
 									<ReflectionsTabs {...props} tabSelected={tabSelected} setTabSelected={setTabSelected} />
