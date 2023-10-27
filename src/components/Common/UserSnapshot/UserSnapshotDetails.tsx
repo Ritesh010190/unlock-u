@@ -1,5 +1,5 @@
 // UserSnapshotDetails.tsx
-import { Avatar, Box, Collapse, Tab, Tabs, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, ClickAwayListener, Collapse, Popper, Tab, Tabs, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +16,7 @@ import { CrossIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon
 import NotesImg from '../../../images/no-found-notes.svg';
 import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
 import { AnimatedIcon } from '../AnimatedIcon';
+import { HeaderTooltip } from '../../Reports/HeaderTooltip';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
@@ -63,9 +64,20 @@ export const UserSnapshotDetails = (props: any) => {
 	const [lastComponentDetails, setLastComponentDetails] = useState<any>(testData);
 	const [tabSelected, setTabSelected] = useState<number>(0);
 	const [showReflections, setShowReflections] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+
 	console.log(selectedUser, performanceCycle, isTeamAssessment);
 	console.log('lastComponentDetails ===>', lastComponentDetails);
 
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	const handleShowReflectionsClick = (e: any) => {
 		setShowReflections(true);
 	};
@@ -105,7 +117,9 @@ export const UserSnapshotDetails = (props: any) => {
 								<Typography variant='h5'>{t('performanceScoreText')}</Typography>
 								<Box className='progress-chart-content'>
 									<PerformanceChart />
-									<Typography variant='h6'>Excellent</Typography>
+									<Typography variant='h6'>
+										<Chip className='default-gray-chip' label={'Excellent'} />
+									</Typography>
 								</Box>
 								<Box className='progress-bottom'>
 									<Typography variant='h6'>{t('assessmentPeriodText')}</Typography>
@@ -140,9 +154,30 @@ export const UserSnapshotDetails = (props: any) => {
 									<TaskProgressChart />
 									<Typography variant='h6'>
 										75% of 334 tasks completed{' '}
-										<span className='info-link'>
-											<ReportsTooltipIcon />
-										</span>
+										<Box className='info-link'>
+											<OKRButton icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
+											<Popper
+												className={'role-description-popup white-tooltip'}
+												open={open}
+												anchorEl={anchorEl}
+												transition
+												placement={'bottom-start'}
+												modifiers={{
+													flip: {
+														enabled: false, // true by default
+													},
+												}}
+											>
+												<ClickAwayListener onClickAway={handleClose}>
+													<Box className='textarea-expand'>
+														<Typography>
+															Task without due date
+															<br /> are not considered
+														</Typography>
+													</Box>
+												</ClickAwayListener>
+											</Popper>
+										</Box>
 									</Typography>
 								</Box>
 								<Box className='progress-bottom'>

@@ -12,14 +12,20 @@ export const PerformanceChart = () => {
 			plotBackgroundColor: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
+			margin: [0, 0, 0, 0], // top, right, bottom, left
 			height: '90',
-			width: '132',
 		},
 		title: {
-			text: '85.5',
+			text: '85.50',
 			align: 'center',
 			verticalAlign: 'middle',
-			y: 30,
+			y: 35,
+			style: {
+				fontWeight: 'bold',
+				fontSize: '28px',
+				fontFamily: 'Lato',
+				color: '#292929',
+			},
 		},
 		tooltip: {
 			pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>',
@@ -41,8 +47,8 @@ export const PerformanceChart = () => {
 				// },
 				startAngle: -90,
 				endAngle: 90,
-				center: ['50%', '75%'],
-				size: '40%',
+				center: ['50%', '100%'],
+				size: '230%',
 			},
 		},
 		series: [
@@ -51,10 +57,12 @@ export const PerformanceChart = () => {
 				name: 'Performance Score',
 				innerSize: '80%',
 				enableMouseTracking: false,
+				borderRadius: 5,
 				data: [
 					{
 						name: '',
 						y: 85.5,
+						color: '#39A3FA',
 						dataLabels: {
 							enabled: false,
 						},
@@ -62,7 +70,7 @@ export const PerformanceChart = () => {
 					{
 						name: '',
 						y: 14.5,
-						color: 'lightgrey',
+						color: '#D5DAE1',
 						dataLabels: {
 							enabled: false,
 						},
@@ -72,5 +80,9 @@ export const PerformanceChart = () => {
 		],
 	};
 
-	return <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />;
+	return (
+		<Box className='pie-chart'>
+			<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+		</Box>
+	);
 };
