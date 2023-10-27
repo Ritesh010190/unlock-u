@@ -370,18 +370,18 @@ export const UserSnapshotDetails = (props: any) => {
 					</Box>
 					<Box className='drawer-input-field'>
 						<Box className='feedback-snapshot-area'>
-							{/* {lastComponentDetails?.userDirectReportees?.length ? ( */}
-							<FeedbackTile
-								{...props}
-								tileIcon={<DirectReportsIcon />}
-								tileScore={lastComponentDetails?.userDirectReportees?.length || Enums.ZERO}
-								tileTitle={t('DirectReportsLable')}
-								tileSubHead={''}
-								directReporteeList={lastComponentDetails?.userDirectReportees || []}
-							/>
-							{/* ) : (
+							{lastComponentDetails?.userDirectReportees?.length ? (
+								<FeedbackTile
+									{...props}
+									tileIcon={<DirectReportsIcon />}
+									tileScore={lastComponentDetails?.userDirectReportees?.length || Enums.ZERO}
+									tileTitle={t('DirectReportsLable')}
+									tileSubHead={''}
+									directReporteeList={lastComponentDetails?.userDirectReportees || []}
+								/>
+							) : (
 								<></>
-							)} */}
+							)}
 							<FeedbackTile
 								{...props}
 								tileIcon={<ViewFeedback />}
