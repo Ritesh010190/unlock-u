@@ -3,7 +3,9 @@ import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@material-ui/core';
 
-export const TaskProgressChart = () => {
+export const TaskProgressChart = (props) => {
+	const { chartData } = props;
+
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,

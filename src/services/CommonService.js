@@ -21,6 +21,7 @@ import {
 	EXPORT_MY_OKR_REPORT,
 	TENANT_DOWNTIME,
 	PERFORMANCE_SNAPSHOT_ENGAGEMENT,
+	PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -68,6 +69,6 @@ export const getChatBotAPI = (data) => postRequest(`${'https://aiauthor-api.unlo
  * User Performance Snapshot API call
  */
 export const getEngagementAPI = (data) => getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
-export const getFeedbackDetailsAPI = (data) => getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
+export const getFeedbackDetailsAPI = (data) => getRequest(`${PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS}?${data}`, data);
 export const getOkrProgressStatusAndPerformanceAPI = (data) =>
 	getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
