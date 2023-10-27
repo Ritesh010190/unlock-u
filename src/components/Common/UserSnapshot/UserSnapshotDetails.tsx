@@ -21,11 +21,54 @@ import { HeaderTooltip } from '../../Reports/HeaderTooltip';
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
+	const testData = {
+		userDirectReporteesResponse: [
+			{
+				firstName: 'Navin',
+				fastName: 'Pratap',
+				emailId: 'Navin.Sengar@infoprolarning.com',
+				imagePath: '',
+				fullName: 'Navin Pratap',
+			},
+			{
+				firstName: 'Aashish',
+				lastName: 'Juyal',
+				emailId: 'Aashish.Juyal@infoprolarning.com',
+				imagePath: '',
+				fullName: 'Aashish Juyal',
+			},
+		],
+		userFeedbackReceived: {
+			totalFeedbackReceivedCount: 0,
+			feedbackReceivedFromDirectReportees: 0,
+		},
+		userFeedbackGiven: {
+			totalFeedbackGivenCount: 0,
+			feedbackGivenFromDirectReportees: 0,
+		},
+		userFeedbackAddressed: {
+			totalFeedbackAddressedCount: 0,
+			feedbackAddressedFromDirectReportees: 0,
+		},
+		userOneToOneConducted: {
+			totalOneToOneConductedCount: 0,
+			oneToOneConductedFromDirectReportees: 0,
+		},
+		userPraiseReceived: {
+			totalPraisedReceivedCount: 0,
+			totalPraisedReceivedWithBadgesCount: 0,
+			praisedReceivedFromDirectReportees: 0,
+			praisedReceivedWithBadgesFromDirectReportees: 0,
+		},
+	};
+	const [lastComponentDetails, setLastComponentDetails] = useState<any>(testData);
 	const [tabSelected, setTabSelected] = useState<number>(0);
 	const [showReflections, setShowReflections] = useState<boolean>(false);
-	console.log(selectedUser, performanceCycle, isTeamAssessment);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+
+	console.log(selectedUser, performanceCycle, isTeamAssessment);
+	console.log('lastComponentDetails ===>', lastComponentDetails);
 
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
