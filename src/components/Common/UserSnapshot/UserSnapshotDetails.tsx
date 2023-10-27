@@ -22,46 +22,124 @@ export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
 	const testData = {
-		userDirectReporteesResponse: [
-			{
-				firstName: 'Navin',
-				fastName: 'Pratap',
-				emailId: 'Navin.Sengar@infoprolarning.com',
-				imagePath: '',
-				fullName: 'Navin Pratap',
+		entity: {
+			userDirectReportees: [
+				{
+					firstName: 'Dasharath',
+					lastName: 'Yadav',
+					emailId: 'dasharath.yadav@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Dasharath Yadav',
+				},
+				{
+					firstName: 'Farhan',
+					lastName: 'Patel',
+					emailId: 'farhan.patel@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Farhan Patel',
+				},
+				{
+					firstName: 'Hadi',
+					lastName: 'Curtay',
+					emailId: 'hadi.curtay@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Hadi Curtay',
+				},
+				{
+					firstName: 'Juilee',
+					lastName: 'Kadam',
+					emailId: 'juilee.kadam@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Juilee Kadam',
+				},
+				{
+					firstName: 'Nikita',
+					lastName: 'Pawar',
+					emailId: 'nikita.pawar@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Nikita Pawar',
+				},
+				{
+					firstName: 'Priya',
+					lastName: 'Dsilva',
+					emailId: 'priya.dsilva@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Priya Dsilva',
+				},
+				{
+					firstName: 'Ramesh',
+					lastName: 'Dabhi',
+					emailId: 'ramesh.dabhi@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Ramesh Dabhi',
+				},
+				{
+					firstName: 'shiv.kumar',
+					lastName: '.',
+					emailId: 'shiv.kumar@unlockokr.com',
+					imagePath: null,
+					fullName: 'shiv.kumar .',
+				},
+				{
+					firstName: 'Sunil',
+					lastName: 'Raulo',
+					emailId: 'sunil.raulo@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Sunil Raulo',
+				},
+				{
+					firstName: 'Sunny',
+					lastName: 'Sharma',
+					emailId: 'sunny.sharma@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Sunny Sharma',
+				},
+				{
+					firstName: 'Vikas',
+					lastName: 'Srivastava',
+					emailId: 'vikas.srivastava@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Vikas Srivastava',
+				},
+				{
+					firstName: 'Wilma',
+					lastName: 'Lasrado',
+					emailId: 'wilma.lasrado@msdnincsysinc.onmicrosoft.com',
+					imagePath: null,
+					fullName: 'Wilma Lasrado',
+				},
+			],
+			feedbackReceived: {
+				totalFeedbackReceivedCount: 1,
+				feedbackReceivedFromDirectReportees: 1,
 			},
-			{
-				firstName: 'Aashish',
-				lastName: 'Juyal',
-				emailId: 'Aashish.Juyal@infoprolarning.com',
-				imagePath: '',
-				fullName: 'Aashish Juyal',
+			feedbackGiven: {
+				totalFeedbackGivenCount: 2,
+				feedbackGivenFromDirectReportees: 1,
 			},
-		],
-		userFeedbackReceived: {
-			totalFeedbackReceivedCount: 0,
-			feedbackReceivedFromDirectReportees: 0,
+			feedbackAddressed: {
+				totalFeedbackAddressedPendingCount: 0,
+				totalFeedbackAddressedCount: 1,
+				feedbackAddressedFromDirectReportees: 1,
+			},
+			oneToOneConducted: {
+				totalOneToOneConductedCount: 2,
+				oneToOneConductedFromDirectReportees: 2,
+			},
+			praiseReceived: {
+				totalPraisedReceivedCount: 1,
+				totalPraisedReceivedWithBadgesCount: 0,
+				praisedReceivedFromDirectReportees: 0,
+				praisedReceivedWithBadgesFromDirectReportees: 0,
+			},
 		},
-		userFeedbackGiven: {
-			totalFeedbackGivenCount: 0,
-			feedbackGivenFromDirectReportees: 0,
-		},
-		userFeedbackAddressed: {
-			totalFeedbackAddressedCount: 0,
-			feedbackAddressedFromDirectReportees: 0,
-		},
-		userOneToOneConducted: {
-			totalOneToOneConductedCount: 0,
-			oneToOneConductedFromDirectReportees: 0,
-		},
-		userPraiseReceived: {
-			totalPraisedReceivedCount: 0,
-			totalPraisedReceivedWithBadgesCount: 0,
-			praisedReceivedFromDirectReportees: 0,
-			praisedReceivedWithBadgesFromDirectReportees: 0,
-		},
+		entityList: null,
+		messageList: {},
+		messageType: null,
+		isSuccess: true,
+		status: 200,
 	};
-	const [lastComponentDetails, setLastComponentDetails] = useState<any>(testData);
+	const [lastComponentDetails, setLastComponentDetails] = useState<any>(testData?.entity || null);
 	const [tabSelected, setTabSelected] = useState<number>(0);
 	const [showReflections, setShowReflections] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
