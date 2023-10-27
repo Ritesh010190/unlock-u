@@ -5,7 +5,7 @@ import { Box } from '@material-ui/core';
 
 export const CheckInCoverageChart = (props) => {
 	const { chartData } = props;
-
+	// console.log('CheckInCoverageChart ===> ', chartData);
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -18,7 +18,7 @@ export const CheckInCoverageChart = (props) => {
 			height: '90',
 		},
 		title: {
-			text: '24',
+			text: `${chartData?.checkInCompletionCount}`,
 			align: 'center',
 			verticalAlign: 'middle',
 			y: 35,
@@ -62,7 +62,7 @@ export const CheckInCoverageChart = (props) => {
 				data: [
 					{
 						name: '',
-						y: 24,
+						y: chartData?.checkInCompletionCount,
 						color: '#0CBC74',
 						dataLabels: {
 							enabled: false,
@@ -70,7 +70,7 @@ export const CheckInCoverageChart = (props) => {
 					},
 					{
 						name: 'Other',
-						y: 0,
+						y: chartData?.totalWeekCount - chartData?.checkInCompletionCount,
 						color: 'lightgrey',
 						dataLabels: {
 							enabled: false,

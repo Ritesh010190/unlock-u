@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import Box from '@material-ui/core/Box';
+import { getMonthDate } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
 
 export const ProgressTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -52,8 +54,27 @@ export const ReflectionsTabs: React.FC<any> = (props) => {
 							<Tab
 								label={
 									<>
-										<span className={`week-status checked-in-missed`}></span>
-										<span>{tab?.displayDate}</span>
+										<span
+											className={`week-status ${
+												tab.checkInStatus === Enums.CHECKED_IN_MISSED
+													? 'checked-in-missed'
+													: tab.checkInStatus === Enums.NOT_YET_CHECKED_IN
+													? 'not-yet-checked'
+													: tab.checkInStatus === Enums.STATUS_CHECKED_ID
+													? 'checked-in'
+													: tab.checkInStatus === Enums.CHECKED_IN_NO_DATA
+													? 'checked-no-data'
+													: ''
+											}`}
+										></span>
+										<span>{tab.displayDate}</span>
+										{/* <span>
+											{tab?.displayDate
+												? tab?.displayDate
+												: tab?.startDate && tab?.endDate
+												? `${getMonthDate(tab?.startDate)} - ${getMonthDate(tab?.endDate)}`
+												: ''}
+										</span> */}
 									</>
 								}
 								className={'accomplished-tab'}

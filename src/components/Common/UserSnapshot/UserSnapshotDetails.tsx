@@ -32,142 +32,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const Local_Feedback_Entity = {
-		userDirectReportees: [
-			{
-				firstName: 'Dasharath',
-				lastName: 'Yadav',
-				emailId: 'dasharath.yadav@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Dasharath Yadav',
-			},
-			{
-				firstName: 'Farhan',
-				lastName: 'Patel',
-				emailId: 'farhan.patel@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Farhan Patel',
-			},
-			{
-				firstName: 'Hadi',
-				lastName: 'Curtay',
-				emailId: 'hadi.curtay@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Hadi Curtay',
-			},
-			{
-				firstName: 'Juilee',
-				lastName: 'Kadam',
-				emailId: 'juilee.kadam@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Juilee Kadam',
-			},
-			{
-				firstName: 'Nikita',
-				lastName: 'Pawar',
-				emailId: 'nikita.pawar@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Nikita Pawar',
-			},
-			{
-				firstName: 'Priya',
-				lastName: 'Dsilva',
-				emailId: 'priya.dsilva@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Priya Dsilva',
-			},
-			{
-				firstName: 'Ramesh',
-				lastName: 'Dabhi',
-				emailId: 'ramesh.dabhi@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Ramesh Dabhi',
-			},
-			{
-				firstName: 'shiv.kumar',
-				lastName: '.',
-				emailId: 'shiv.kumar@unlockokr.com',
-				imagePath: null,
-				fullName: 'shiv.kumar .',
-			},
-			{
-				firstName: 'Sunil',
-				lastName: 'Raulo',
-				emailId: 'sunil.raulo@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Sunil Raulo',
-			},
-			{
-				firstName: 'Sunny',
-				lastName: 'Sharma',
-				emailId: 'sunny.sharma@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Sunny Sharma',
-			},
-			{
-				firstName: 'Vikas',
-				lastName: 'Srivastava',
-				emailId: 'vikas.srivastava@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Vikas Srivastava',
-			},
-			{
-				firstName: 'Wilma',
-				lastName: 'Lasrado',
-				emailId: 'wilma.lasrado@msdnincsysinc.onmicrosoft.com',
-				imagePath: null,
-				fullName: 'Wilma Lasrado',
-			},
-		],
-		feedbackReceived: {
-			totalFeedbackReceivedCount: 1,
-			feedbackReceivedFromDirectReportees: 1,
-		},
-		feedbackGiven: {
-			totalFeedbackGivenCount: 2,
-			feedbackGivenFromDirectReportees: 1,
-		},
-		feedbackAddressed: {
-			totalFeedbackAddressedPendingCount: 0,
-			totalFeedbackAddressedCount: 1,
-			feedbackAddressedFromDirectReportees: 1,
-		},
-		oneToOneConducted: {
-			totalOneToOneConductedCount: 2,
-			oneToOneConductedFromDirectReportees: 2,
-		},
-		praiseReceived: {
-			totalPraisedReceivedCount: 1,
-			totalPraisedReceivedWithBadgesCount: 0,
-			praisedReceivedFromDirectReportees: 0,
-			praisedReceivedWithBadgesFromDirectReportees: 0,
-		},
-	};
-	const Local_Engage_Entity = {
-		performanceSnapshotCheckInResponse: {
-			totalWeekCount: 24,
-			checkInCompletionCount: 12,
-			checkInCompletionPercentage: 50,
-			checkInWeeklyDatesResponse: [
-				{
-					startDate: '2023-10-27T07:26:05.87',
-					endDate: '2023-10-27T07:26:05.87',
-					displayDate: '',
-					checkInStatus: 1,
-					checkInStatusDetails: '',
-					reflections: '',
-				},
-			],
-		},
-		performanceSnapshotTaskResponse: {
-			totalTaskCount: 218,
-			taskCompletionCount: 39,
-			taskCompletionPercentage: 17.89,
-			lowPriorityTaskCompletionCount: 27,
-			mediumPriorityTaskCompletionCount: 5,
-			highPriorityTaskCompletionCount: 7,
-		},
-	};
+
 	const [startComponentDetails, setStartComponentDetails] = useState<any>(null);
 	const [middleComponentDetails, setMiddleComponentDetails] = useState<any>(null);
 	const [lastComponentDetails, setLastComponentDetails] = useState<any>(null);
@@ -187,19 +52,19 @@ export const UserSnapshotDetails = (props: any) => {
 	}, []);
 
 	console.log(selectedUser, performanceCycle, isTeamAssessment);
-	console.log('startComponentDetails ===>', startComponentDetails);
-	console.log('middleComponentDetails ===>', middleComponentDetails);
-	console.log('lastComponentDetails ===>', lastComponentDetails);
+	// console.log('startComponentDetails ===>', startComponentDetails);
+	// console.log('middleComponentDetails ===>', middleComponentDetails);
+	// console.log('lastComponentDetails ===>', lastComponentDetails);
 
 	// Get First Section Data
 	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {
 		try {
 			if (selectedUser && selectedUser?.employeeId) {
-				const requestParam = `employeeId=${selectedUser.employeeId}`;
-				const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
+				// const requestParam = `employeeId=${selectedUser.employeeId}`;
+				const response: any = null; //await dispatch(getOkrProgressStatusAndPerformance(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					console.log('getSnapshotOkrProgressStatusAndPerformanceData ===> ', entity);
+					// console.log('getSnapshotOkrProgressStatusAndPerformanceData ===> ', entity);
 					setStartComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
@@ -221,16 +86,16 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getEngagement(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					console.log('getSnapshotEngagementData ===> ', entity);
+					// console.log('getSnapshotEngagementData ===> ', entity);
 					setMiddleComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
-					setMiddleComponentDetails(Local_Engage_Entity);
+					setMiddleComponentDetails(null);
 				}
 			}
 			getSnapshotFeedbackData();
 		} catch (error) {
-			setMiddleComponentDetails(Local_Engage_Entity);
+			setMiddleComponentDetails(null);
 			getSnapshotFeedbackData();
 			console.error(error);
 		}
@@ -243,16 +108,16 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getFeedbackDetails(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					console.log('getSnapshotFeedbackData ===> ', entity);
+					// console.log('getSnapshotFeedbackData ===> ', entity);
 					setLastComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
-					setLastComponentDetails(Local_Feedback_Entity);
+					setLastComponentDetails(null);
 				}
 			}
 			setLoader(false);
 		} catch (error) {
-			setLastComponentDetails(Local_Feedback_Entity);
+			setLastComponentDetails(null);
 			setLoader(false);
 			console.error(error);
 		}
@@ -434,12 +299,7 @@ export const UserSnapshotDetails = (props: any) => {
 													return (
 														<ProgressTabPanel value={tabSelected} index={indexVal}>
 															{tabData?.reflections ? (
-																<Typography>
-																	This week, I focused on aligning the OKR with user-centered design principles,
-																	ensuring a seamless user experience. I also delved into interactive learning modules
-																	for product designs, emphasizing intuitive interfaces. Going forward, I plan to
-																	integrate user feedback more effectively for enhanced product development.
-																</Typography>
+																<Typography dangerouslySetInnerHTML={{ __html: tabData?.reflections }}></Typography>
 															) : (
 																<Box className='not-found'>
 																	<AnimatedIcon
@@ -510,47 +370,73 @@ export const UserSnapshotDetails = (props: any) => {
 					</Box>
 					<Box className='drawer-input-field'>
 						<Box className='feedback-snapshot-area'>
-							<FeedbackTile
-								{...props}
-								tileIcon={<DirectReportsIcon />}
-								tileScore={'33'}
-								tileTitle={t('DirectReportsLable')}
-								tileSubHead={t('feedbackReceivedNumbers')}
-							/>
+							{lastComponentDetails?.userDirectReportees?.length ? (
+								<FeedbackTile
+									{...props}
+									tileIcon={<DirectReportsIcon />}
+									tileScore={lastComponentDetails?.userDirectReportees?.length || Enums.ZERO}
+									tileTitle={t('DirectReportsLable')}
+									tileSubHead={''}
+									directReporteeList={lastComponentDetails?.userDirectReportees || []}
+								/>
+							) : (
+								<></>
+							)}
 							<FeedbackTile
 								{...props}
 								tileIcon={<ViewFeedback />}
-								tileScore={'33'}
+								tileScore={lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO}
 								tileTitle={t('Feedback Received')}
-								tileSubHead={t('1/2 feedbacks received from me')}
+								tileSubHead={`${
+									lastComponentDetails?.feedbackReceived?.feedbackReceivedFromDirectReportees || Enums.ZERO
+								}/${
+									lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO
+								} feedbacks received from me`}
 							/>
 							<FeedbackTile
 								{...props}
 								tileIcon={<GiveFeedbackIcon />}
-								tileScore={'33'}
+								tileScore={lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO}
 								tileTitle={t('Feedback  Given')}
-								tileSubHead={t('1/20 feedbacks given to me')}
+								tileSubHead={`${lastComponentDetails?.feedbackGiven?.feedbackGivenFromDirectReportees || Enums.ZERO}/${
+									lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO
+								} feedbacks received from me`}
 							/>
 							<FeedbackTile
 								{...props}
 								tileIcon={<GiveFeedbackIcon />}
-								tileScore={'33'}
+								tileScore={`${lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedCount || Enums.ZERO} / ${
+									lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
+								}`}
 								tileTitle={t('Feedback Addressed')}
-								tileSubHead={t('1/20 addressed was requested by me')}
+								tileSubHead={`${
+									lastComponentDetails?.feedbackAddressed?.feedbackAddressedFromDirectReportees || Enums.ZERO
+								}/${
+									lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
+								} feedbacks received from me`}
 							/>
 							<FeedbackTile
 								{...props}
 								tileIcon={<RequestOneOnOneIcon2 />}
-								tileScore={'33'}
+								tileScore={lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO}
 								tileTitle={t('1-on-1 Conducted')}
-								tileSubHead={t('5/10 meetings conducted with me')}
+								tileSubHead={`${
+									lastComponentDetails?.oneToOneConducted?.oneToOneConductedFromDirectReportees || Enums.ZERO
+								}/${
+									lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO
+								} feedbacks received from me`}
 							/>
 							<FeedbackTile
 								{...props}
 								tileIcon={<RequestOneOnOneIcon2 />}
-								tileScore={'33'}
+								tileScore={lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}
+								tileScoreLeft={lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}
 								tileTitle={t('Praise Received')}
-								tileSubHead={t('3 feedback/s and 1 badge/s received from me')}
+								tileSubHead={`${
+									lastComponentDetails?.praiseReceived?.praisedReceivedFromDirectReportees || Enums.ZERO
+								} praise/s and ${
+									lastComponentDetails?.praiseReceived?.praisedReceivedWithBadgesFromDirectReportees || Enums.ZERO
+								} badge/s received from me`}
 							/>
 						</Box>
 					</Box>

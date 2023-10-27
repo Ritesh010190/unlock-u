@@ -5,6 +5,7 @@ import { Box } from '@material-ui/core';
 
 export const TaskProgressChart = (props) => {
 	const { chartData } = props;
+	// console.log('TaskProgressChart ===> ', chartData);
 
 	const columnWithGroupedChartData = {
 		credits: {
@@ -18,7 +19,7 @@ export const TaskProgressChart = (props) => {
 			height: '90',
 		},
 		title: {
-			text: '250',
+			text: `${chartData?.taskCompletionCount}`,
 			align: 'center',
 			verticalAlign: 'middle',
 			y: 35,
@@ -62,7 +63,7 @@ export const TaskProgressChart = (props) => {
 				data: [
 					{
 						name: '',
-						y: 250,
+						y: chartData?.taskCompletionCount,
 						color: '#39A3FA',
 						dataLabels: {
 							enabled: false,
@@ -70,7 +71,7 @@ export const TaskProgressChart = (props) => {
 					},
 					{
 						name: 'Other',
-						y: 100,
+						y: chartData?.totalTaskCount - chartData?.taskCompletionCount,
 						color: '#D5DAE1',
 						dataLabels: {
 							enabled: false,
