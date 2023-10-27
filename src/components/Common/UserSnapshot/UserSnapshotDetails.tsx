@@ -152,7 +152,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const [open, setOpen] = useState<boolean>(false);
 
 	useEffect(() => {
-		setLoader(true);
+		// setLoader(true);
 		setStartComponentDetails(null);
 		setMiddleComponentDetails(null);
 		setLastComponentDetails(null);
