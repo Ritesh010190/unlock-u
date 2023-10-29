@@ -78,35 +78,12 @@
 						}
 					}
 				}
-				.default-gray-chip {
-					background: $color-secondary2;
-					.MuiChip-label {
-						color: $color-secondary1;
-					}
-				}
 			}
 			.progress-bottom {
 				border-top: 1.4px solid $color-hover;
 				padding-top: 10px;
 				margin-top: 10px;
-				.duration-text {
-					margin-top: 15px;
-					@include flex;
-					@include justify-content(space-between);
-					.MuiTypography-body2 {
-						@include flex;
-						@include align-items(center);
-						svg {
-							width: 14px;
-							height: 14px;
-							margin-right: 5px;
-						}
-					}
-					.btn-small-text {
-						text-transform: initial !important;
-						line-height: $line-height5;
-					}
-				}
+
 				.priority-text {
 					@include flex;
 					margin-top: 15px;
@@ -127,6 +104,44 @@
 							margin-right: 0px;
 						}
 					}
+				}
+			}
+			.default-gray-chip {
+				background: $color-secondary2;
+				.MuiChip-label {
+					color: $color-secondary1;
+				}
+			}
+			.duration-text {
+				margin-top: 15px;
+				@include flex;
+				@include justify-content(space-between);
+				.MuiTypography-body2 {
+					@include flex;
+					@include align-items(center);
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-right: 5px;
+					}
+				}
+				.btn-small-text {
+					text-transform: initial !important;
+					line-height: $line-height5;
+				}
+			}
+			.progress-chart-top {
+				padding-top: 10px;
+				padding-bottom: 10px;
+				margin-bottom: 10px;
+				border-bottom: 1.4px solid $color-hover;
+				.duration-text {
+					margin-top: 10px;
+				}
+			}
+			.progress-chart-bottom {
+				.duration-text {
+					margin-top: 10px;
 				}
 			}
 		}
@@ -245,20 +260,27 @@
 	}
 	.feedback-state-box {
 		width: 100%;
-
 		background: $color-white;
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		padding: 20px 16px;
 		margin-right: 0px;
 		cursor: default;
+		.MuiTypography-h5 {
+			margin-bottom: 10px;
+		}
+		.title-box {
+			margin-bottom: 30px;
+			@include flex;
+			@include justify-content(space-between);
+		}
 		.feedback-state-title {
 			@include flex;
 			@include align-items(center);
-			margin-bottom: 30px;
 			font-size: $font-size-h1;
 			line-height: $line-height1;
 			font-weight: $font-weight-black;
+			margin: 0px;
 			svg {
 				margin-right: 5px;
 				width: 16px;

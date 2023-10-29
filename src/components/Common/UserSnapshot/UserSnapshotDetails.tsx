@@ -1,5 +1,16 @@
 // UserSnapshotDetails.tsx
-import { Avatar, Box, Chip, ClickAwayListener, Collapse, Popper, Tab, Tabs, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Chip,
+	ClickAwayListener,
+	Collapse,
+	Popper,
+	Tab,
+	Tabs,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +22,7 @@ import { CheckInCoverageChart } from './CheckInCoverageChart';
 import '../../../styles/pages/userPerformanceSnapshot.scss';
 import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../OKRButton';
-import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../../config/svg/CommonSvg';
+import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon, RewardsIcon } from '../../../config/svg/CommonSvg';
 import { CalanderColorIcon, CrossIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
@@ -20,7 +31,9 @@ import { HeaderTooltip } from '../../Reports/HeaderTooltip';
 import { FeedbackTile } from './FeedbackTile';
 import {
 	DirectReportsIcon,
+	FeedbackAddressedIcon,
 	GiveFeedbackIcon,
+	RecognizedIcon,
 	RequestOneOnOneIcon2,
 	ViewFeedback,
 } from '../../../config/svg/PersonalFeedbackSvg';
@@ -165,6 +178,28 @@ export const UserSnapshotDetails = (props: any) => {
 							<StatusChart />
 						</Box>
 						<Box className='progress-chart-section '>
+							{/* Progress Chart Box for 2 cycle*/}
+							<Box className='progress-chart-tile'>
+								<Typography variant='h5'>{t('performanceScoreText')}</Typography>
+								<Box className='progress-chart-top'>
+									<Typography variant='h1'>87.50 / 100</Typography>
+									<Chip className='default-gray-chip' label={'Excellent'} />
+									<Box className='duration-text'>
+										<Typography variant='body2'>
+											<CalanderColorIcon /> July 1, 2023 - Sept 30, 2023
+										</Typography>
+									</Box>
+								</Box>
+								<Box className='progress-chart-bottom'>
+									<Typography variant='h1'>87.50 / 100</Typography>
+									<Chip className='default-gray-chip' label={'Excellent'} />
+									<Box className='duration-text'>
+										<Typography variant='body2'>
+											<CalanderColorIcon /> July 1, 2023 - Sept 30, 2023
+										</Typography>
+									</Box>
+								</Box>
+							</Box>
 							{/* Progress Chart Box */}
 							<Box className='progress-chart-tile'>
 								<Typography variant='h5'>{t('performanceScoreText')}</Typography>
@@ -251,21 +286,27 @@ export const UserSnapshotDetails = (props: any) => {
 								<Box className='progress-bottom'>
 									<Typography variant='h6'>{t('completedBeforeText')}</Typography>
 									<Box className='priority-text'>
-										<Typography className='low-priority'>
-											<LowPriorityIcon />
-											{middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
-												Enums.ZERO}
-										</Typography>
-										<Typography className='medium-priority'>
-											<MediumPriorityIcon />
-											{middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
-												Enums.ZERO}
-										</Typography>
-										<Typography className='high-priority'>
-											<HighPriorityIcon />
-											{middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
-												Enums.ZERO}
-										</Typography>
+										<Tooltip arrow title={'100 of 125 low priority'}>
+											<Typography className='low-priority'>
+												<LowPriorityIcon />
+												{middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
+													Enums.ZERO}
+											</Typography>
+										</Tooltip>
+										<Tooltip arrow title={'100 of 125 medium priority'}>
+											<Typography className='medium-priority'>
+												<MediumPriorityIcon />
+												{middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
+													Enums.ZERO}
+											</Typography>
+										</Tooltip>
+										<Tooltip arrow title={'100 of 125 high priority'}>
+											<Typography className='high-priority'>
+												<HighPriorityIcon />
+												{middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
+													Enums.ZERO}
+											</Typography>
+										</Tooltip>
 									</Box>
 								</Box>
 							</Box>
@@ -389,52 +430,60 @@ export const UserSnapshotDetails = (props: any) => {
 								tileTitle={t('Feedback Received')}
 								tileSubHead={`${
 									lastComponentDetails?.feedbackReceived?.feedbackReceivedFromDirectReportees || Enums.ZERO
-								}/${
+								} of ${
 									lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO
-								} feedbacks received from me`}
+								} feedback/s received from me`}
 							/>
 							<FeedbackTile
 								{...props}
 								tileIcon={<GiveFeedbackIcon />}
 								tileScore={lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO}
 								tileTitle={t('Feedback  Given')}
-								tileSubHead={`${lastComponentDetails?.feedbackGiven?.feedbackGivenFromDirectReportees || Enums.ZERO}/${
+								tileSubHead={`${
+									lastComponentDetails?.feedbackGiven?.feedbackGivenFromDirectReportees || Enums.ZERO
+								} of ${
 									lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO
-								} feedbacks received from me`}
+								} feedback/s given to me`}
 							/>
 							<FeedbackTile
 								{...props}
-								tileIcon={<GiveFeedbackIcon />}
-								tileScore={`${lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedCount || Enums.ZERO} / ${
-									lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
-								}`}
+								tileIcon={<FeedbackAddressedIcon />}
+								tileScore={
+									<>
+										{lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedCount || Enums.ZERO}
+										<sup>
+											{'/'} {lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO}
+										</sup>
+									</>
+								}
 								tileTitle={t('Feedback Addressed')}
 								tileSubHead={`${
 									lastComponentDetails?.feedbackAddressed?.feedbackAddressedFromDirectReportees || Enums.ZERO
-								}/${
+								} of ${
 									lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
-								} feedbacks received from me`}
+								} feedback/s addressed was requested by me`}
 							/>
 							<FeedbackTile
 								{...props}
 								tileIcon={<RequestOneOnOneIcon2 />}
 								tileScore={lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO}
-								tileTitle={t('1-on-1 Conducted')}
+								tileTitle={t('1-on-1 Attended')}
 								tileSubHead={`${
 									lastComponentDetails?.oneToOneConducted?.oneToOneConductedFromDirectReportees || Enums.ZERO
-								}/${
+								} of ${
 									lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO
-								} feedbacks received from me`}
+								}  meeting/s attended with me`}
 							/>
 							<FeedbackTile
 								{...props}
-								tileIcon={<RequestOneOnOneIcon2 />}
+								tileIcon={<RecognizedIcon />}
+								tileSecondIcon={<RewardsIcon />}
 								tileScore={lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}
 								tileScoreLeft={lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}
 								tileTitle={t('Praise Received')}
 								tileSubHead={`${
 									lastComponentDetails?.praiseReceived?.praisedReceivedFromDirectReportees || Enums.ZERO
-								} praise/s and ${
+								}  recognition/s and ${
 									lastComponentDetails?.praiseReceived?.praisedReceivedWithBadgesFromDirectReportees || Enums.ZERO
 								} badge/s received from me`}
 							/>
