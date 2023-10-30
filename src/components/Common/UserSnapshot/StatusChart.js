@@ -36,8 +36,8 @@ export const StatusChart = (props) => {
 			outside: true,
 		},
 		pane: {
-			size: '77%',
-			innerSize: '30%',
+			size: '71%',
+			innerSize: '20%',
 			endAngle: 270,
 		},
 		xAxis: {
@@ -47,7 +47,7 @@ export const StatusChart = (props) => {
 				useHTML: true,
 				allowOverlap: true,
 				step: 1,
-				y: 3,
+				y: 4,
 				style: {
 					color: '#416390',
 					fontSize: '12px',
@@ -68,18 +68,26 @@ export const StatusChart = (props) => {
 			reversedStacks: false,
 			endOnTick: true,
 			showLastLabel: true,
+			labels: {
+				style: {
+					color: '#416390',
+					fontSize: '12px',
+					fontWeight: '700',
+					fontFamily: 'Lato',
+				},
+			},
 		},
 		plotOptions: {
 			column: {
 				stacking: 'normal',
 				borderWidth: 0,
 				pointPadding: 0,
-				groupPadding: 0.1,
+				groupPadding: 0.2,
 			},
 		},
 		legend: {
 			align: 'left',
-			itemWidth: 90,
+			itemWidth: 100,
 			padding: 0,
 			margin: 0,
 			itemMarginTop: 0,
@@ -87,10 +95,12 @@ export const StatusChart = (props) => {
 			symbolHeight: 8,
 			symbolWidth: 8,
 			symbolRadius: 6,
-			layout: 'horizontal',
+			//layout: 'horizontal',
 			floating: true,
-			width: 192,
+			width: 200,
+			itemDistance: 0,
 			verticalAlign: 'bottom',
+			x: -10,
 			itemStyle: {
 				color: '#292929',
 				fontWeight: 'bold',

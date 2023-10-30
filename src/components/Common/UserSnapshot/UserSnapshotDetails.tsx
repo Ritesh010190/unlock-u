@@ -585,7 +585,7 @@ export const UserSnapshotDetails = (props: any) => {
 										lastComponentDetails?.feedbackAddressed?.feedbackAddressedFromDirectReportees || Enums.ZERO
 									} of ${
 										lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
-									} feedback/s addressed was requested by me`}
+									} feedback/s requested by me`}
 								/>
 								<FeedbackTile
 									{...props}

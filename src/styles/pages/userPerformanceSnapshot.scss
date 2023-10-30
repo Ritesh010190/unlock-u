@@ -31,7 +31,7 @@
 	}
 	.progress-chart-section {
 		@include flex;
-		margin: 20px 0;
+		margin: 30px 0 0;
 		.progress-chart-tile {
 			flex: 1 1;
 			background: $color-white;
@@ -159,6 +159,7 @@
 	border: 1.4px solid $color-primary1;
 	@include border-radius(6px);
 	@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
+	margin-top: 20px;
 	.popup-head {
 		background: $color-okr-highlighter;
 		padding: 20px 20px 5px 20px;
@@ -250,9 +251,9 @@
 .feedback-snapshot-area {
 	@include flex;
 	@include align-items(center);
-	margin: 25px 0;
+	margin: 30px 0;
 	flex-wrap: wrap;
-	gap: 20px;
+	gap: 30px 20px;
 	.feedback-states-area {
 		margin: 0;
 		flex: 1 1 171px;
