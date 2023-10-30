@@ -18,7 +18,8 @@ export const StatusChart = (props) => {
 			type: 'column',
 			inverted: true,
 			polar: true,
-			margin: [0, 0, 50, 0], // top, right, bottom, left
+			// margin: [0, 0, 50, 0], // top, right, bottom, left
+			marginBottom: 50,
 			backgroundColor: 'transparent',
 			spacingTop: '0',
 			spacingBottom: '0',
