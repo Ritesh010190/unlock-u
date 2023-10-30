@@ -23,6 +23,7 @@ export const OkrSnapshotProgressChart = () => {
 					fontFamily: 'Lato',
 				},
 			},
+			gridLineColor: 'rgba(161, 171, 185, 0.3)',
 		},
 		yAxis: {
 			title: {
@@ -36,6 +37,7 @@ export const OkrSnapshotProgressChart = () => {
 					fontFamily: 'Lato',
 				},
 			},
+			gridLineColor: 'rgba(161, 171, 185, 0.3)',
 		},
 		tooltip: {
 			valueSuffix: ' %',

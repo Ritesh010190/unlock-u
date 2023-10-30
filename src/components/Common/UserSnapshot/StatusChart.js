@@ -13,11 +13,11 @@ export const StatusChart = () => {
 			type: 'column',
 			inverted: true,
 			polar: true,
-			margin: [0, 0, 0, 0], // top, right, bottom, left
+			margin: [0, 0, 50, 0], // top, right, bottom, left
 			backgroundColor: 'transparent',
 			spacingTop: '0',
 			spacingBottom: '0',
-			height: '100%',
+			height: '250',
 		},
 		title: {
 			text: '',
@@ -34,8 +34,8 @@ export const StatusChart = () => {
 			outside: true,
 		},
 		pane: {
-			size: '85%',
-			innerSize: '20%',
+			size: '77%',
+			innerSize: '30%',
 			endAngle: 270,
 		},
 		xAxis: {
@@ -47,7 +47,10 @@ export const StatusChart = () => {
 				step: 1,
 				y: 3,
 				style: {
-					fontSize: '13px',
+					color: '#416390',
+					fontSize: '12px',
+					fontWeight: '700',
+					fontFamily: 'Lato',
 				},
 			},
 			lineWidth: 0,
@@ -56,7 +59,7 @@ export const StatusChart = () => {
 		yAxis: {
 			crosshair: {
 				enabled: true,
-				color: '#333',
+				color: '#e5f0ff',
 			},
 			lineWidth: 0,
 			tickInterval: 1,
@@ -69,7 +72,28 @@ export const StatusChart = () => {
 				stacking: 'normal',
 				borderWidth: 0,
 				pointPadding: 0,
-				groupPadding: 0.15,
+				groupPadding: 0.1,
+			},
+		},
+		legend: {
+			align: 'left',
+			itemWidth: 90,
+			padding: 0,
+			margin: 0,
+			itemMarginTop: 0,
+			itemMarginBottom: 8,
+			symbolHeight: 8,
+			symbolWidth: 8,
+			symbolRadius: 6,
+			layout: 'horizontal',
+			floating: true,
+			width: 192,
+			verticalAlign: 'bottom',
+			itemStyle: {
+				color: '#292929',
+				fontWeight: 'bold',
+				fontFamily: 'Lato',
+				fontSize: '12px',
 			},
 		},
 		series: [
