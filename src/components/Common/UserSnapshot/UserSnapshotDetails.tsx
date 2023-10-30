@@ -20,7 +20,7 @@ import { PerformanceChart } from './PerformanceChart';
 import { TaskProgressChart } from './TaskProgressChart';
 import { CheckInCoverageChart } from './CheckInCoverageChart';
 import '../../../styles/pages/userPerformanceSnapshot.scss';
-import { getUserName } from '../../../config/utils';
+import { getMonthDateYear, getUserName } from '../../../config/utils';
 import { OKRButton } from '../OKRButton';
 import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon, RewardsIcon } from '../../../config/svg/CommonSvg';
 import { CalanderColorIcon, CrossIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
@@ -43,6 +43,7 @@ import { Enums } from '../../../config/enums';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
+	const PERFORMANCE_CHART_MAX_VAL = 100;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -64,8 +65,8 @@ export const UserSnapshotDetails = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	console.log(selectedUser, performanceCycle, isTeamAssessment);
-	// console.log('startComponentDetails ===>', startComponentDetails);
+	// console.log(selectedUser, performanceCycle, isTeamAssessment);
+	console.log('startComponentDetails ===>', startComponentDetails);
 	// console.log('middleComponentDetails ===>', middleComponentDetails);
 	// console.log('lastComponentDetails ===>', lastComponentDetails);
 
@@ -73,8 +74,8 @@ export const UserSnapshotDetails = (props: any) => {
 	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {
 		try {
 			if (selectedUser && selectedUser?.employeeId) {
-				// const requestParam = `employeeId=${selectedUser.employeeId}`;
-				const response: any = null; //await dispatch(getOkrProgressStatusAndPerformance(requestParam));
+				const requestParam = `employeeId=${selectedUser.employeeId}`;
+				const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
 					// console.log('getSnapshotOkrProgressStatusAndPerformanceData ===> ', entity);
@@ -150,6 +151,54 @@ export const UserSnapshotDetails = (props: any) => {
 	const handleHideReflectionsClick = (e: any) => {
 		setShowReflections(false);
 	};
+	const getSeriesData = (okrProgressResponses: any) => {
+		const updatedData =
+			okrProgressResponses && okrProgressResponses?.length
+				? okrProgressResponses.map((item: any) => {
+						if (item?.name === 'Progress') {
+							return {
+								...item,
+								type: 'spline',
+								color: '#FA989D',
+								borderWidth: 0,
+								marker: {
+									lineWidth: 2,
+									lineColor: 'rgba(255,255,255,0.6)',
+									fillColor: '#FA989D',
+								},
+							};
+						} else if (item?.name === 'Committed') {
+							return { ...item, type: 'column', color: '#45E7BA' };
+						} else if (item?.name === 'Aspirational') {
+							return { ...item, type: 'column', color: '#39A3FA' };
+						} else {
+							return { ...item };
+						}
+				  })
+				: [];
+		return updatedData;
+	};
+	const getStatusSeriesData = (statusChartData: any) => {
+		console.log(statusChartData);
+		return [
+			{
+				name: 'On Track',
+				data: [6, 3],
+			},
+			{
+				name: 'Lagging',
+				data: [2, 4],
+			},
+			{
+				name: 'At Risk',
+				data: [1, 1],
+			},
+			{
+				name: 'Not Started',
+				data: [1, 2],
+			},
+		];
+	};
 
 	return (
 		<>
@@ -173,153 +222,214 @@ export const UserSnapshotDetails = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
-						<Box className='okr-progress-chart'>
-							<Box className='okr-progress-graph'>
-								<Box className='okr-tile-head'>
-									<Typography variant='h5'>OKRs Progress</Typography>
-								</Box>
-								<OkrSnapshotProgressChart />
-							</Box>
-							<Box className='status-progress-graph'>
-								<Box className='okr-tile-head'>
-									<Typography variant='h5'>Status</Typography>
-								</Box>
-								<StatusChart />
-							</Box>
-						</Box>
-						<Box className='progress-chart-section '>
-							{/* Progress Chart Box for 2 cycle*/}
-							<Box className='progress-chart-tile'>
-								<Typography variant='h5'>{t('performanceScoreText')}</Typography>
-								<Box className='progress-chart-top'>
-									<Typography variant='h1'>87.50 / 100</Typography>
-									<Chip className='default-gray-chip' label={'Excellent'} />
-									<Box className='duration-text'>
-										<Typography variant='body2'>
-											<CalanderColorIcon /> July 1, 2023 - Sept 30, 2023
-										</Typography>
+						{startComponentDetails && startComponentDetails?.okrProgressResponses ? (
+							<Box className='okr-progress-chart'>
+								<Box className='okr-progress-graph'>
+									<Box className='okr-tile-head'>
+										<Typography variant='h5'>OKRs Progress</Typography>
 									</Box>
-								</Box>
-								<Box className='progress-chart-bottom'>
-									<Typography variant='h1'>87.50 / 100</Typography>
-									<Chip className='default-gray-chip' label={'Excellent'} />
-									<Box className='duration-text'>
-										<Typography variant='body2'>
-											<CalanderColorIcon /> July 1, 2023 - Sept 30, 2023
-										</Typography>
-									</Box>
-								</Box>
-							</Box>
-							{/* Progress Chart Box */}
-							<Box className='progress-chart-tile'>
-								<Typography variant='h5'>{t('performanceScoreText')}</Typography>
-								<Box className='progress-chart-content'>
-									<PerformanceChart />
-									<Typography variant='h6'>
-										<Chip className='default-gray-chip' label={'Excellent'} />
-									</Typography>
-								</Box>
-								<Box className='progress-bottom'>
-									<Typography variant='h6'>{t('assessmentPeriodText')}</Typography>
-									<Box className='duration-text'>
-										<Typography variant='body2'>
-											<CalanderColorIcon /> July 1, 2023 - Sept 30, 2023
-										</Typography>
-									</Box>
-								</Box>
-							</Box>
-							{/* Check-in Chart Box */}
-							<Box className='progress-chart-tile'>
-								<Typography variant='h5'>{t('checkinCoverage')}</Typography>
-								<Box className='progress-chart-content'>
-									<CheckInCoverageChart
-										chartData={middleComponentDetails?.performanceSnapshotCheckInResponse || null}
+									<OkrSnapshotProgressChart
+										chartData={{
+											series: startComponentDetails?.okrProgressResponses
+												? getSeriesData(startComponentDetails?.okrProgressResponses)
+												: [],
+											categories: startComponentDetails?.okrProgressXAxis || [],
+										}}
 									/>
-									<Typography variant='h6'>{`${
-										middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInCompletionPercentage ||
-										Enums.ZERO
-									}% of last ${
-										middleComponentDetails?.performanceSnapshotCheckInResponse?.totalWeekCount || Enums.ZERO
-									} weeks done`}</Typography>
 								</Box>
-								<Box className='progress-bottom'>
-									<Typography variant='h6'>{t('reflectionsText')}</Typography>
-									<Box className='duration-text'>
-										<Typography variant='body2'>
-											<CalanderColorIcon /> Last 3 weeks
-										</Typography>
-										<OKRButton
-											text={t('viewCourse')}
-											className='btn-small-text'
-											handleClick={handleShowReflectionsClick}
-										/>
+								<Box className='status-progress-graph'>
+									<Box className='okr-tile-head'>
+										<Typography variant='h5'>Status</Typography>
 									</Box>
+									<StatusChart
+										chartData={{
+											series: getStatusSeriesData(startComponentDetails?.okrStatusResponses),
+											categories: startComponentDetails?.statusXAxis || [],
+										}}
+									/>
 								</Box>
 							</Box>
-							{/* Task Progress Box */}
-							<Box className='progress-chart-tile'>
-								<Typography variant='h5'>{t('tasksProgress')}</Typography>
-								<Box className='progress-chart-content'>
-									<TaskProgressChart chartData={middleComponentDetails?.performanceSnapshotTaskResponse || null} />
-									<Typography variant='h6'>
-										{`${
-											middleComponentDetails?.performanceSnapshotTaskResponse?.taskCompletionPercentage || Enums.ZERO
-										}% of ${
-											middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
-										}	 tasks completed`}
-										<Box className='info-link'>
-											<OKRButton icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
-											<Popper
-												className={'role-description-popup white-tooltip'}
-												open={open}
-												anchorEl={anchorEl}
-												transition
-												placement={'bottom-start'}
-												modifiers={{
-													flip: {
-														enabled: false, // true by default
-													},
-												}}
-											>
-												<ClickAwayListener onClickAway={handleClose}>
-													<Box className='textarea-expand'>
-														<Typography>
-															Task without due date
-															<br /> are not considered
+						) : (
+							<></>
+						)}
+						<Box className='progress-chart-section '>
+							{/* Progress Chart Box for 2 cycle and Progress Chart Box */}
+							{startComponentDetails &&
+							startComponentDetails?.performanceDetails &&
+							startComponentDetails?.performanceDetails?.length === Enums.TWO ? (
+								<>
+									<Box className='progress-chart-tile'>
+										<Typography variant='h5'>{t('performanceScoreText')}</Typography>
+										{startComponentDetails?.performanceDetails.map((item: any) => {
+											return (
+												<Box className='progress-chart-top'>
+													<Typography variant='h1'>{`${
+														item?.score || Enums.ZERO
+													} / ${PERFORMANCE_CHART_MAX_VAL}`}</Typography>
+													<Chip className='default-gray-chip' label={item?.finalRating || ''} />
+													<Box className='duration-text'>
+														<Typography variant='body2'>
+															<CalanderColorIcon />{' '}
+															{`${getMonthDateYear(item?.startDate)} - ${getMonthDateYear(item?.endDate)}`}
 														</Typography>
 													</Box>
-												</ClickAwayListener>
-											</Popper>
+												</Box>
+											);
+										})}
+									</Box>
+								</>
+							) : startComponentDetails &&
+							  startComponentDetails?.performanceDetails &&
+							  startComponentDetails?.performanceDetails?.length === Enums.ONE ? (
+								startComponentDetails?.performanceDetails.map((item: any) => {
+									return (
+										<Box className='progress-chart-tile'>
+											<Typography variant='h5'>{t('performanceScoreText')}</Typography>
+											<Box className='progress-chart-content'>
+												<PerformanceChart chartData={{ ...item, totalValue: PERFORMANCE_CHART_MAX_VAL }} />
+												<Typography variant='h6'>
+													<Chip className='default-gray-chip' label={'Excellent'} />
+												</Typography>
+											</Box>
+											<Box className='progress-bottom'>
+												<Typography variant='h6'>{t('assessmentPeriodText')}</Typography>
+												<Box className='duration-text'>
+													<Typography variant='body2'>
+														<CalanderColorIcon />{' '}
+														{`${getMonthDateYear(item?.startDate)} - ${getMonthDateYear(item?.endDate)}`}
+													</Typography>
+												</Box>
+											</Box>
 										</Box>
-									</Typography>
-								</Box>
-								<Box className='progress-bottom'>
-									<Typography variant='h6'>{t('completedBeforeText')}</Typography>
-									<Box className='priority-text'>
-										<Tooltip arrow title={'100 of 125 low priority'}>
-											<Typography className='low-priority'>
-												<LowPriorityIcon />
-												{middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
-													Enums.ZERO}
+									);
+								})
+							) : (
+								<></>
+							)}
+							{/* Check-in Chart Box */}
+							{middleComponentDetails ? (
+								<Box className='progress-chart-tile'>
+									<Typography variant='h5'>{t('checkinCoverage')}</Typography>
+									<Box className='progress-chart-content'>
+										<CheckInCoverageChart
+											chartData={middleComponentDetails?.performanceSnapshotCheckInResponse || null}
+										/>
+										<Typography variant='h6'>{`${
+											middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInCompletionPercentage ||
+											Enums.ZERO
+										}% of last ${
+											middleComponentDetails?.performanceSnapshotCheckInResponse?.totalWeekCount || Enums.ZERO
+										} weeks done`}</Typography>
+									</Box>
+									<Box className='progress-bottom'>
+										<Typography variant='h6'>{t('reflectionsText')}</Typography>
+										<Box className='duration-text'>
+											<Typography variant='body2'>
+												<CalanderColorIcon /> Last 3 weeks
 											</Typography>
-										</Tooltip>
-										<Tooltip arrow title={'100 of 125 medium priority'}>
-											<Typography className='medium-priority'>
-												<MediumPriorityIcon />
-												{middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
-													Enums.ZERO}
-											</Typography>
-										</Tooltip>
-										<Tooltip arrow title={'100 of 125 high priority'}>
-											<Typography className='high-priority'>
-												<HighPriorityIcon />
-												{middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
-													Enums.ZERO}
-											</Typography>
-										</Tooltip>
+											<OKRButton
+												text={t('viewCourse')}
+												className='btn-small-text'
+												handleClick={handleShowReflectionsClick}
+											/>
+										</Box>
 									</Box>
 								</Box>
-							</Box>
+							) : (
+								<></>
+							)}
+							{/* Task Progress Box */}
+							{middleComponentDetails ? (
+								<Box className='progress-chart-tile'>
+									<Typography variant='h5'>{t('tasksProgress')}</Typography>
+									<Box className='progress-chart-content'>
+										<TaskProgressChart chartData={middleComponentDetails?.performanceSnapshotTaskResponse || null} />
+										<Typography variant='h6'>
+											{`${
+												middleComponentDetails?.performanceSnapshotTaskResponse?.taskCompletionPercentage || Enums.ZERO
+											}% of ${
+												middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+											}	 tasks completed`}
+											<Box className='info-link'>
+												<OKRButton icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
+												<Popper
+													className={'role-description-popup white-tooltip'}
+													open={open}
+													anchorEl={anchorEl}
+													transition
+													placement={'bottom-start'}
+													modifiers={{
+														flip: {
+															enabled: false, // true by default
+														},
+													}}
+												>
+													<ClickAwayListener onClickAway={handleClose}>
+														<Box className='textarea-expand'>
+															<Typography>
+																Task without due date
+																<br /> are not considered
+															</Typography>
+														</Box>
+													</ClickAwayListener>
+												</Popper>
+											</Box>
+										</Typography>
+									</Box>
+									<Box className='progress-bottom'>
+										<Typography variant='h6'>{t('completedBeforeText')}</Typography>
+										<Box className='priority-text'>
+											<Tooltip
+												arrow
+												title={`${
+													middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
+													Enums.ZERO
+												} of ${
+													middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+												} low priority`}
+											>
+												<Typography className='low-priority'>
+													<LowPriorityIcon />
+													{middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
+														Enums.ZERO}
+												</Typography>
+											</Tooltip>
+											<Tooltip
+												arrow
+												title={`${
+													middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
+													Enums.ZERO
+												} of ${
+													middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+												} medium priority`}
+											>
+												<Typography className='medium-priority'>
+													<MediumPriorityIcon />
+													{middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
+														Enums.ZERO}
+												</Typography>
+											</Tooltip>
+											<Tooltip
+												arrow
+												title={`${
+													middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
+													Enums.ZERO
+												} of ${
+													middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+												} high priority`}
+											>
+												<Typography className='high-priority'>
+													<HighPriorityIcon />
+													{middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
+														Enums.ZERO}
+												</Typography>
+											</Tooltip>
+										</Box>
+									</Box>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
 						<Collapse in={showReflections}>
 							<Box className='progress-reflection-popup'>
@@ -420,84 +530,91 @@ export const UserSnapshotDetails = (props: any) => {
 						</Collapse>
 					</Box>
 					<Box className='drawer-input-field'>
-						<Box className='feedback-snapshot-area'>
-							{lastComponentDetails?.userDirectReportees?.length ? (
+						{lastComponentDetails ? (
+							<Box className='feedback-snapshot-area'>
+								{lastComponentDetails?.userDirectReportees?.length ? (
+									<FeedbackTile
+										{...props}
+										tileIcon={<DirectReportsIcon />}
+										tileScore={lastComponentDetails?.userDirectReportees?.length || Enums.ZERO}
+										tileTitle={t('DirectReportsLable')}
+										tileSubHead={''}
+										directReporteeList={lastComponentDetails?.userDirectReportees || []}
+									/>
+								) : (
+									<></>
+								)}
 								<FeedbackTile
 									{...props}
-									tileIcon={<DirectReportsIcon />}
-									tileScore={lastComponentDetails?.userDirectReportees?.length || Enums.ZERO}
-									tileTitle={t('DirectReportsLable')}
-									tileSubHead={''}
-									directReporteeList={lastComponentDetails?.userDirectReportees || []}
+									tileIcon={<ViewFeedback />}
+									tileScore={lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO}
+									tileTitle={t('Feedback Received')}
+									tileSubHead={`${
+										lastComponentDetails?.feedbackReceived?.feedbackReceivedFromDirectReportees || Enums.ZERO
+									} of ${
+										lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO
+									} feedback/s received from me`}
 								/>
-							) : (
-								<></>
-							)}
-							<FeedbackTile
-								{...props}
-								tileIcon={<ViewFeedback />}
-								tileScore={lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO}
-								tileTitle={t('Feedback Received')}
-								tileSubHead={`${
-									lastComponentDetails?.feedbackReceived?.feedbackReceivedFromDirectReportees || Enums.ZERO
-								} of ${
-									lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO
-								} feedback/s received from me`}
-							/>
-							<FeedbackTile
-								{...props}
-								tileIcon={<GiveFeedbackIcon />}
-								tileScore={lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO}
-								tileTitle={t('Feedback  Given')}
-								tileSubHead={`${
-									lastComponentDetails?.feedbackGiven?.feedbackGivenFromDirectReportees || Enums.ZERO
-								} of ${
-									lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO
-								} feedback/s given to me`}
-							/>
-							<FeedbackTile
-								{...props}
-								tileIcon={<FeedbackAddressedIcon />}
-								tileScore={
-									<>
-										{lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedCount || Enums.ZERO}
-										<sup>
-											{'/'} {lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO}
-										</sup>
-									</>
-								}
-								tileTitle={t('Feedback Addressed')}
-								tileSubHead={`${
-									lastComponentDetails?.feedbackAddressed?.feedbackAddressedFromDirectReportees || Enums.ZERO
-								} of ${
-									lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
-								} feedback/s addressed was requested by me`}
-							/>
-							<FeedbackTile
-								{...props}
-								tileIcon={<RequestOneOnOneIcon2 />}
-								tileScore={lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO}
-								tileTitle={t('1-on-1 Attended')}
-								tileSubHead={`${
-									lastComponentDetails?.oneToOneConducted?.oneToOneConductedFromDirectReportees || Enums.ZERO
-								} of ${
-									lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO
-								}  meeting/s attended with me`}
-							/>
-							<FeedbackTile
-								{...props}
-								tileIcon={<RecognizedIcon />}
-								tileSecondIcon={<RewardsIcon />}
-								tileScore={lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}
-								tileScoreLeft={lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}
-								tileTitle={t('Praise Received')}
-								tileSubHead={`${
-									lastComponentDetails?.praiseReceived?.praisedReceivedFromDirectReportees || Enums.ZERO
-								}  recognition/s and ${
-									lastComponentDetails?.praiseReceived?.praisedReceivedWithBadgesFromDirectReportees || Enums.ZERO
-								} badge/s received from me`}
-							/>
-						</Box>
+								<FeedbackTile
+									{...props}
+									tileIcon={<GiveFeedbackIcon />}
+									tileScore={lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO}
+									tileTitle={t('Feedback  Given')}
+									tileSubHead={`${
+										lastComponentDetails?.feedbackGiven?.feedbackGivenFromDirectReportees || Enums.ZERO
+									} of ${
+										lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO
+									} feedback/s given to me`}
+								/>
+								<FeedbackTile
+									{...props}
+									tileIcon={<FeedbackAddressedIcon />}
+									tileScore={
+										<>
+											{lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedCount || Enums.ZERO}
+											<sup>
+												{'/'}{' '}
+												{lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO}
+											</sup>
+										</>
+									}
+									tileTitle={t('Feedback Addressed')}
+									tileSubHead={`${
+										lastComponentDetails?.feedbackAddressed?.feedbackAddressedFromDirectReportees || Enums.ZERO
+									} of ${
+										lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
+									} feedback/s addressed was requested by me`}
+								/>
+								<FeedbackTile
+									{...props}
+									tileIcon={<RequestOneOnOneIcon2 />}
+									tileScore={lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO}
+									tileTitle={t('1-on-1 Attended')}
+									tileSubHead={`${
+										lastComponentDetails?.oneToOneConducted?.oneToOneConductedFromDirectReportees || Enums.ZERO
+									} of ${
+										lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO
+									}  meeting/s attended with me`}
+								/>
+								<FeedbackTile
+									{...props}
+									tileIcon={<RecognizedIcon />}
+									tileSecondIcon={<RewardsIcon />}
+									tileScore={lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}
+									tileScoreLeft={
+										lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO
+									}
+									tileTitle={t('Praise Received')}
+									tileSubHead={`${
+										lastComponentDetails?.praiseReceived?.praisedReceivedFromDirectReportees || Enums.ZERO
+									}  recognition/s and ${
+										lastComponentDetails?.praiseReceived?.praisedReceivedWithBadgesFromDirectReportees || Enums.ZERO
+									} badge/s received from me`}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
 			</Box>

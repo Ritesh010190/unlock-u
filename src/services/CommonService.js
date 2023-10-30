@@ -22,6 +22,7 @@ import {
 	TENANT_DOWNTIME,
 	PERFORMANCE_SNAPSHOT_ENGAGEMENT,
 	PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS,
+	PERFORMANCE_SNAPSHOT_PROCESS,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -71,4 +72,4 @@ export const getChatBotAPI = (data) => postRequest(`${'https://aiauthor-api.unlo
 export const getEngagementAPI = (data) => getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
 export const getFeedbackDetailsAPI = (data) => getRequest(`${PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS}?${data}`, data);
 export const getOkrProgressStatusAndPerformanceAPI = (data) =>
-	getRequest(`${PERFORMANCE_SNAPSHOT_ENGAGEMENT}?${data}`, data);
+	getRequest(`${PERFORMANCE_SNAPSHOT_PROCESS}?${data}`, data);

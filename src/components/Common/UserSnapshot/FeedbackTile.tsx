@@ -1,6 +1,6 @@
 import { Box, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+// import { useTranslation } from 'react-i18next';
 import { ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
 import { UserAvatarGroup } from '../../Admin/CommonComponent/UserAvatarGroup';
 
@@ -14,8 +14,8 @@ export const FeedbackTile = (props: any) => {
 		directReporteeList = null,
 		tileSecondIcon,
 	} = props;
-	const { t } = useTranslation();
-	console.log('directReporteeList ===>', directReporteeList);
+	// const { t } = useTranslation();
+	// console.log('directReporteeList ===>', directReporteeList);
 
 	return (
 		<Box className='feedback-states-area '>
