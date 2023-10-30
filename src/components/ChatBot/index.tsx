@@ -238,7 +238,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																					return (
 																						<ListItem>
 																							<ListItemText>
-																								<span className='ref-num'>{index}</span> {fileData.filename}
+																								<span className='ref-num'>{index + 1}</span> {fileData.filename}
 																							</ListItemText>
 																							<ListItemIcon onClick={() => {
 																								handleExportMyOkrReport(fileData);
