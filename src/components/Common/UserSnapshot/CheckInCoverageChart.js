@@ -5,7 +5,6 @@ import { Box } from '@material-ui/core';
 
 export const CheckInCoverageChart = (props) => {
 	const { chartData } = props;
-	// console.log('CheckInCoverageChart ===> ', chartData);
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,

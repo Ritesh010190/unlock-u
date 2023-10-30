@@ -5,7 +5,6 @@ import { Box } from '@material-ui/core';
 
 export const TaskProgressChart = (props) => {
 	const { chartData } = props;
-	// console.log('TaskProgressChart ===> ', chartData);
 
 	const columnWithGroupedChartData = {
 		credits: {

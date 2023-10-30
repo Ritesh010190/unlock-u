@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@material-ui/core';
+// import borderRadius from 'highcharts-border-radius';
+
+// borderRadius(Highcharts);
 
 export const StatusChart = (props) => {
 	const { chartData } = props;
-
+	const [chartDetails, setChartDetails] = useState(null);
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -15,7 +18,8 @@ export const StatusChart = (props) => {
 			type: 'column',
 			inverted: true,
 			polar: true,
-			margin: [0, 0, 50, 0], // top, right, bottom, left
+			// margin: [0, 0, 50, 0], // top, right, bottom, left
+			marginBottom: 50,
 			backgroundColor: 'transparent',
 			spacingTop: '0',
 			spacingBottom: '0',
@@ -25,13 +29,6 @@ export const StatusChart = (props) => {
 			text: '',
 			align: 'left',
 		},
-		// subtitle: {
-		// 	text:
-		// 		'Source: ' +
-		// 		'<a href="https://en.wikipedia.org/wiki/All-time_Olympic_Games_medal_table"' +
-		// 		'target="_blank">Wikipedia</a>',
-		// 	align: 'left',
-		// },
 		tooltip: {
 			outside: true,
 		},
@@ -56,7 +53,7 @@ export const StatusChart = (props) => {
 				},
 			},
 			lineWidth: 0,
-			categories: chartData?.categories, //['Q4, 2023', 'Q3, 2023'],
+			categories: chartData?.categories,
 		},
 		yAxis: {
 			crosshair: {
@@ -111,12 +108,20 @@ export const StatusChart = (props) => {
 				fontSize: '12px',
 			},
 		},
-		series: chartData?.series || [],
+		series: [],
 	};
+
+	useEffect(() => {
+		if (chartData && chartData?.series && chartData?.series?.length) {
+			columnWithGroupedChartData.series = chartData?.series || [];
+			setChartDetails(columnWithGroupedChartData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [chartData]);
 
 	return (
 		<Box className='status-react-chart-wrap'>
-			<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+			<HighchartsReact highcharts={Highcharts} options={chartDetails} />
 		</Box>
 	);
 };

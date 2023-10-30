@@ -67,7 +67,8 @@ export const UserSnapshotDetails = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	// console.log(selectedUser, performanceCycle, isTeamAssessment);
+	// console.log(selectedUser, isTeamAssessment);
+	console.log('performanceCycle ===>', performanceCycle);
 
 	// Get First Section Data
 	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {

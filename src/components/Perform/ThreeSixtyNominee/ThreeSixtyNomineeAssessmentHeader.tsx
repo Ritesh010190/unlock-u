@@ -430,14 +430,18 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 				</ClickAwayListener>
 			</Box>
 			<Box className='assessment-area-top-right'>
-				<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
-					<Box className='box-content'>
-						<Box className='icon performance-icon'>
-							<PerformanceIcon />
+				{/* {performanceCycle?.isCycleCompleted ? (
+					<></>
+				) : (
+					<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
+						<Box className='box-content'>
+							<Box className='icon performance-icon'>
+								<PerformanceIcon />
+							</Box>
+							<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 						</Box>
-						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
-					</Box>
-				</div>
+					</div>
+				)} */}
 				{employeeAssessmentResponse?.isOneToOneReview ? (
 					<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
 						<Box className='box-content'>

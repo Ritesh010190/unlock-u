@@ -14,8 +14,6 @@ export const FeedbackTile = (props: any) => {
 		directReporteeList = null,
 		tileSecondIcon,
 	} = props;
-	// const { t } = useTranslation();
-	// console.log('directReporteeList ===>', directReporteeList);
 
 	return (
 		<Box className='feedback-states-area '>
