@@ -119,8 +119,6 @@ export const StatusChart = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
-	console.log(chartDetails);
-
 	return (
 		<Box className='status-react-chart-wrap'>
 			<HighchartsReact highcharts={Highcharts} options={chartDetails} />
