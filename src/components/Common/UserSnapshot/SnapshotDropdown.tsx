@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, ClickAwayListener, List, ListItem, ListItemIcon, ListItemText } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
-import { SortingButtonIcon } from '../../../config/svg/CommonSvgIcon';
+// import { SortingButtonIcon } from '../../../config/svg/CommonSvgIcon';
 import { CreateOKRIcon, KeyResultBlackIcon } from '../../../config/svg/MyGoalSvg';
+import { Enums } from '../../../config/enums';
 
 export const SnapshotDropdown: React.FC<any> = (props: any) => {
+	const { handleStatusTypeSelection, selectedStatusType = Enums.ONE } = props;
 	const { t } = useTranslation();
 	const [openDropdown, setOpenDropdown] = React.useState<Boolean>(false);
 
@@ -36,13 +38,27 @@ export const SnapshotDropdown: React.FC<any> = (props: any) => {
 					<Box className='team-dropdown'>
 						<Box className='team-dropdown-inner'>
 							<List component='div' disablePadding>
-								<ListItem component='div' className='active'>
+								<ListItem
+									component='div'
+									className={selectedStatusType === Enums.ONE ? 'active' : ''}
+									onClick={(e) => {
+										handleClickAway();
+										handleStatusTypeSelection(e, 1);
+									}}
+								>
 									<ListItemIcon>
 										<CreateOKRIcon />
 									</ListItemIcon>
 									<ListItemText primary={t('objectives')} />
 								</ListItem>
-								<ListItem component='div'>
+								<ListItem
+									component='div'
+									className={selectedStatusType === Enums.TWO ? 'active' : ''}
+									onClick={(e) => {
+										handleClickAway();
+										handleStatusTypeSelection(e, 2);
+									}}
+								>
 									<ListItemIcon>
 										<KeyResultBlackIcon />
 									</ListItemIcon>

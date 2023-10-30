@@ -5,7 +5,7 @@ import { Box } from '@material-ui/core';
 
 export const StatusChart = (props) => {
 	const { chartData } = props;
-	console.log('StatusChart ===> ', chartData);
+
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -64,10 +64,13 @@ export const StatusChart = (props) => {
 				color: '#e5f0ff',
 			},
 			lineWidth: 0,
-			tickInterval: 1,
 			reversedStacks: false,
 			endOnTick: true,
 			showLastLabel: true,
+			min: 0,
+			max: 10,
+			minTickInterval: 1,
+			tickInterval: 1,
 			labels: {
 				style: {
 					color: '#416390',
