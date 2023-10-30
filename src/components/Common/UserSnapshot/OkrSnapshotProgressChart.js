@@ -53,7 +53,7 @@ export const OkrSnapshotProgressChart = () => {
 		},
 		chart: {
 			backgroundColor: 'transparent',
-			height: '320',
+			height: '270',
 		},
 		legend: {
 			itemDistance: 13,
