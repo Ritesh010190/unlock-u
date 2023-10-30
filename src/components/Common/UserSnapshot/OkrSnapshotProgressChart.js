@@ -29,6 +29,7 @@ export const OkrSnapshotProgressChart = (props) => {
 				},
 			},
 			gridLineColor: 'rgba(161, 171, 185, 0.3)',
+			lineColor: 'rgba(161, 171, 185, 0.3)',
 		},
 		yAxis: {
 			title: {

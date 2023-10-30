@@ -179,7 +179,7 @@ export const UserSnapshotDetails = (props: any) => {
 		const updatedData =
 			statusChartData && statusChartData?.length
 				? statusChartData.map((item: any, index: number) => {
-						return { ...item };
+						return { ...item, data: [index + 1, index + 1] };
 				  })
 				: [];
 		return updatedData || [];
@@ -611,9 +611,16 @@ export const UserSnapshotDetails = (props: any) => {
 									{...props}
 									tileIcon={<RecognizedIcon />}
 									tileSecondIcon={<RewardsIcon />}
-									tileScore={lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}
+									tileScore={
+										<>
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO} <sup>+</sup>
+										</>
+									}
 									tileScoreLeft={
-										lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO
+										<>
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}{' '}
+											<sup>+</sup>
+										</>
 									}
 									tileTitle={t('Praise Received')}
 									tileSubHead={`${

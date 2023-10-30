@@ -40,6 +40,10 @@
 			padding: 20px;
 			margin-right: 20px;
 			cursor: default;
+			&.active {
+				border: 1.4px solid $color-primary1;
+				@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+			}
 			&:last-child {
 				margin-right: 0px;
 			}
@@ -302,12 +306,13 @@
 				font-size: $font-size-base;
 				line-height: $line-height5;
 				margin-top: -12px;
-				margin-left: 5px;
+				margin-left: 3px;
 			}
 		}
 		&:hover {
-			border: 1.4px solid $color-secondary2;
+			border: 1.4px solid $color-border-tile;
 			box-shadow: none;
+			opacity: 1;
 		}
 		&.active {
 			border: 1.4px solid rgba($color-primary1, 0.5);

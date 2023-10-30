@@ -18,8 +18,9 @@ export const StatusChart = (props) => {
 			type: 'column',
 			inverted: true,
 			polar: true,
-			// margin: [0, 0, 50, 0], // top, right, bottom, left
-			marginBottom: 50,
+			//margin: [0, 0, 0, 0], // top, right, bottom, left
+
+			marginBottom: 70,
 			backgroundColor: 'transparent',
 			spacingTop: '0',
 			spacingBottom: '0',
@@ -33,7 +34,7 @@ export const StatusChart = (props) => {
 			outside: true,
 		},
 		pane: {
-			size: '71%',
+			size: '87%',
 			innerSize: '20%',
 			endAngle: 270,
 		},
@@ -75,6 +76,7 @@ export const StatusChart = (props) => {
 					fontWeight: '700',
 					fontFamily: 'Lato',
 				},
+				distance: 9,
 			},
 		},
 		plotOptions: {
@@ -82,7 +84,7 @@ export const StatusChart = (props) => {
 				stacking: 'normal',
 				borderWidth: 0,
 				pointPadding: 0,
-				groupPadding: 0.2,
+				groupPadding: 0.25,
 			},
 		},
 		legend: {
