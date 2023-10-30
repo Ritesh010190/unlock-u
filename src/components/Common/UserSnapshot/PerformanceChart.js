@@ -18,7 +18,7 @@ export const PerformanceChart = (props) => {
 			height: '90',
 		},
 		title: {
-			text: '85.50',
+			text: chartData?.score,
 			align: 'center',
 			verticalAlign: 'middle',
 			y: 35,
@@ -63,7 +63,7 @@ export const PerformanceChart = (props) => {
 				data: [
 					{
 						name: '',
-						y: 85.5,
+						y: chartData?.score,
 						color: '#39A3FA',
 						dataLabels: {
 							enabled: false,
@@ -71,7 +71,7 @@ export const PerformanceChart = (props) => {
 					},
 					{
 						name: '',
-						y: 14.5,
+						y: chartData?.totalValue - parseInt(chartData?.score),
 						color: '#D5DAE1',
 						dataLabels: {
 							enabled: false,

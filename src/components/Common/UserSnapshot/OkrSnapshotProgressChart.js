@@ -3,7 +3,9 @@ import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@material-ui/core';
 
-export const OkrSnapshotProgressChart = () => {
+export const OkrSnapshotProgressChart = (props) => {
+	const { chartData } = props;
+
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -14,7 +16,7 @@ export const OkrSnapshotProgressChart = () => {
 			align: 'left',
 		},
 		xAxis: {
-			categories: ['Q1, 2023', 'Q2, 2023', 'Q3, 2023', 'Q4, 2023'],
+			categories: chartData?.categories || [], //['Q1, 2023', 'Q2, 2023', 'Q3, 2023', 'Q4, 2023'],
 			labels: {
 				style: {
 					color: 'rgba(255, 255, 255, 0.5)',
@@ -75,32 +77,7 @@ export const OkrSnapshotProgressChart = () => {
 				color: '#ffffff',
 			},
 		},
-		series: [
-			{
-				type: 'spline',
-				name: 'Progress',
-				color: '#FA989D',
-				data: [47, 83.33, 70.66, 99],
-				borderWidth: 0,
-				marker: {
-					lineWidth: 2,
-					lineColor: 'rgba(255,255,255,0.6)', //Highcharts.getOptions().colors[3],
-					fillColor: '#FA989D',
-				},
-			},
-			{
-				type: 'column',
-				name: 'Committed',
-				data: [59, 83, 65, 95],
-				color: '#45E7BA',
-			},
-			{
-				type: 'column',
-				name: 'Aspirational',
-				data: [24, 79, 72, 100],
-				color: '#39A3FA',
-			},
-		],
+		series: chartData?.series || [],
 	};
 
 	return (

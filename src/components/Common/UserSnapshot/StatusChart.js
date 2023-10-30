@@ -3,7 +3,9 @@ import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@material-ui/core';
 
-export const StatusChart = () => {
+export const StatusChart = (props) => {
+	const { chartData } = props;
+	console.log('StatusChart ===> ', chartData);
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -51,7 +53,7 @@ export const StatusChart = () => {
 				},
 			},
 			lineWidth: 0,
-			categories: ['Q4, 2023', 'Q3, 2023'],
+			categories: chartData?.categories, //['Q4, 2023', 'Q3, 2023'],
 		},
 		yAxis: {
 			crosshair: {
@@ -72,24 +74,7 @@ export const StatusChart = () => {
 				groupPadding: 0.15,
 			},
 		},
-		series: [
-			{
-				name: 'On Track',
-				data: [6, 3],
-			},
-			{
-				name: 'Lagging',
-				data: [2, 4],
-			},
-			{
-				name: 'At Risk',
-				data: [1, 1],
-			},
-			{
-				name: 'Not Started',
-				data: [1, 2],
-			},
-		],
+		series: chartData?.series || [],
 	};
 
 	return (
