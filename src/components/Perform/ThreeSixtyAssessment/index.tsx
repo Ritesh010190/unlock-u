@@ -715,7 +715,7 @@ export const ThreeSixtyList = (props: any) => {
 														<></>
 													)}
 													<TableCell className='user-col5'>
-														{performanceCycle?.isCycleCompleted ? (
+														{/* {performanceCycle?.isCycleCompleted ? (
 															<></>
 														) : (
 															<Box className='cell-wrap'>
@@ -727,7 +727,7 @@ export const ThreeSixtyList = (props: any) => {
 																	//tooltipClassName='tooltip-layout3'
 																/>
 															</Box>
-														)}
+														)} */}
 													</TableCell>
 												</TableRow>
 											</Fragment>

@@ -500,7 +500,7 @@ export const AssessmentHeader = (props: any) => {
 					</Box>
 				</ClickAwayListener>
 			</Box>
-			<Box className='assessment-area-top-right'>
+			{/* <Box className='assessment-area-top-right'>
 				{performanceCycle?.isCycleCompleted ? (
 					<></>
 				) : (
@@ -525,7 +525,7 @@ export const AssessmentHeader = (props: any) => {
 				) : (
 					<></>
 				)}
-			</Box>
+			</Box> */}
 
 			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
