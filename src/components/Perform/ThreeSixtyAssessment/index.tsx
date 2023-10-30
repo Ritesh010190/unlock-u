@@ -715,15 +715,19 @@ export const ThreeSixtyList = (props: any) => {
 														<></>
 													)}
 													<TableCell className='user-col5'>
-														<Box className='cell-wrap'>
-															<OKRButton
-																className='icon-btn'
-																icon={<PerformUserMgtIcon />}
-																title={t('viewPerformanceSnapshot')}
-																handleClick={(e) => handleSnapshot(e, rec)}
-																//tooltipClassName='tooltip-layout3'
-															/>
-														</Box>
+														{performanceCycle?.isCycleCompleted ? (
+															<></>
+														) : (
+															<Box className='cell-wrap'>
+																<OKRButton
+																	className='icon-btn'
+																	icon={<PerformUserMgtIcon />}
+																	title={t('viewPerformanceSnapshot')}
+																	handleClick={(e) => handleSnapshot(e, rec)}
+																	//tooltipClassName='tooltip-layout3'
+																/>
+															</Box>
+														)}
 													</TableCell>
 												</TableRow>
 											</Fragment>

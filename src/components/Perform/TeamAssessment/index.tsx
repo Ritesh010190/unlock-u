@@ -1007,14 +1007,18 @@ export const TeamsAssessment = (props: any) => {
 																	</TableCell>
 																	<TableCell className='user-col6'>
 																		<Box className='cell-wrap'>
-																			<OKRButton
-																				className='icon-btn'
-																				icon={<PerformUserMgtIcon />}
-																				title={t('viewPerformanceSnapshot')}
-																				//tooltipClassName='tooltip-layout3'
-																				// disabled={user.finalRatingId > 0}
-																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
-																			/>
+																			{performanceCycle?.isCycleCompleted ? (
+																				<></>
+																			) : (
+																				<OKRButton
+																					className='icon-btn'
+																					icon={<PerformUserMgtIcon />}
+																					title={t('viewPerformanceSnapshot')}
+																					//tooltipClassName='tooltip-layout3'
+																					// disabled={user.finalRatingId > 0}
+																					handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
+																				/>
+																			)}
 																			{teamAssessmentResponse && teamAssessmentResponse?.isOneToOneReview ? (
 																				<OKRButton
 																					className='icon-btn'

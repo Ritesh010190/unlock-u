@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@material-ui/core';
+// import borderRadius from 'highcharts-border-radius';
+
+// borderRadius(Highcharts);
 
 export const OkrSnapshotProgressChart = (props) => {
 	const { chartData } = props;
-
+	const [chartDetails, setChartDetails] = useState(null);
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -79,13 +82,21 @@ export const OkrSnapshotProgressChart = (props) => {
 				color: '#ffffff',
 			},
 		},
-		series: chartData?.series || [],
+		series: [],
 	};
+
+	useEffect(() => {
+		if (chartData && chartData?.series && chartData?.series?.length) {
+			columnWithGroupedChartData.series = chartData?.series || [];
+			setChartDetails(columnWithGroupedChartData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [chartData]);
 
 	return (
 		<Box className='weekly-trends-chart-bottom'>
 			<Box>
-				<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+				<HighchartsReact highcharts={Highcharts} options={chartDetails} />
 			</Box>
 		</Box>
 	);
