@@ -27,7 +27,7 @@ import { CalanderColorIcon, CrossIcon, ReportsTooltipIcon } from '../../../confi
 import NotesImg from '../../../images/no-found-notes.svg';
 import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
 import { AnimatedIcon } from '../AnimatedIcon';
-import { HeaderTooltip } from '../../Reports/HeaderTooltip';
+// import { HeaderTooltip } from '../../Reports/HeaderTooltip';
 import { FeedbackTile } from './FeedbackTile';
 import {
 	DirectReportsIcon,
@@ -55,6 +55,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const [showReflections, setShowReflections] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [selectedStatusType, setSelectedStatusType] = useState<number>(Enums.ONE);
 
 	useEffect(() => {
 		setLoader(true);
@@ -67,9 +68,6 @@ export const UserSnapshotDetails = (props: any) => {
 	}, []);
 
 	// console.log(selectedUser, performanceCycle, isTeamAssessment);
-	console.log('startComponentDetails ===>', startComponentDetails);
-	// console.log('middleComponentDetails ===>', middleComponentDetails);
-	// console.log('lastComponentDetails ===>', lastComponentDetails);
 
 	// Get First Section Data
 	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {
@@ -79,7 +77,6 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					// console.log('getSnapshotOkrProgressStatusAndPerformanceData ===> ', entity);
 					setStartComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
@@ -101,7 +98,6 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getEngagement(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					// console.log('getSnapshotEngagementData ===> ', entity);
 					setMiddleComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
@@ -123,7 +119,6 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getFeedbackDetails(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					// console.log('getSnapshotFeedbackData ===> ', entity);
 					setLastComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
@@ -180,25 +175,16 @@ export const UserSnapshotDetails = (props: any) => {
 		return updatedData;
 	};
 	const getStatusSeriesData = (statusChartData: any) => {
-		console.log(statusChartData);
-		return [
-			{
-				name: 'On Track',
-				data: [6, 3],
-			},
-			{
-				name: 'Lagging',
-				data: [2, 4],
-			},
-			{
-				name: 'At Risk',
-				data: [1, 1],
-			},
-			{
-				name: 'Not Started',
-				data: [1, 2],
-			},
-		];
+		const updatedData =
+			statusChartData && statusChartData?.length
+				? statusChartData.map((item: any, index: number) => {
+						return { ...item };
+				  })
+				: [];
+		return updatedData || [];
+	};
+	const handleStatusTypeSelection = (e: any, type: number) => {
+		setSelectedStatusType(type);
 	};
 
 	return (
@@ -223,7 +209,9 @@ export const UserSnapshotDetails = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
-						{startComponentDetails && startComponentDetails?.okrProgressResponses ? (
+						{startComponentDetails &&
+						startComponentDetails?.okrProgressResponses &&
+						startComponentDetails?.okrStatusResponses ? (
 							<Box className='okr-progress-chart'>
 								<Box className='okr-progress-graph'>
 									<Box className='okr-tile-head'>
@@ -241,11 +229,18 @@ export const UserSnapshotDetails = (props: any) => {
 								<Box className='status-progress-graph'>
 									<Box className='okr-tile-head'>
 										<Typography variant='h5'>Status</Typography>
-										<SnapshotDropdown />
+										<SnapshotDropdown
+											handleStatusTypeSelection={handleStatusTypeSelection}
+											selectedStatusType={selectedStatusType}
+										/>
 									</Box>
 									<StatusChart
 										chartData={{
-											series: getStatusSeriesData(startComponentDetails?.okrStatusResponses),
+											series: getStatusSeriesData(
+												selectedStatusType === Enums.ONE
+													? startComponentDetails?.okrStatusResponses
+													: startComponentDetails?.krStatusResponses
+											),
 											categories: startComponentDetails?.statusXAxis || [],
 										}}
 									/>
@@ -265,9 +260,7 @@ export const UserSnapshotDetails = (props: any) => {
 										{startComponentDetails?.performanceDetails.map((item: any) => {
 											return (
 												<Box className='progress-chart-top'>
-													<Typography variant='h1'>{`${
-														item?.score || Enums.ZERO
-													} / ${PERFORMANCE_CHART_MAX_VAL}`}</Typography>
+													<Typography variant='h1'>{`${item?.score || Enums.ZERO} / ${item?.totalScore}`}</Typography>
 													<Chip className='default-gray-chip' label={item?.finalRating || ''} />
 													<Box className='duration-text'>
 														<Typography variant='body2'>
@@ -288,9 +281,18 @@ export const UserSnapshotDetails = (props: any) => {
 										<Box className='progress-chart-tile'>
 											<Typography variant='h5'>{t('performanceScoreText')}</Typography>
 											<Box className='progress-chart-content'>
-												<PerformanceChart chartData={{ ...item, totalValue: PERFORMANCE_CHART_MAX_VAL }} />
+												<PerformanceChart
+													chartData={{
+														...item,
+														score:
+															item?.score && item?.totalScore
+																? (item.score / item?.totalScore) * PERFORMANCE_CHART_MAX_VAL
+																: item.score,
+														totalValue: PERFORMANCE_CHART_MAX_VAL,
+													}}
+												/>
 												<Typography variant='h6'>
-													<Chip className='default-gray-chip' label={'Excellent'} />
+													<Chip className='default-gray-chip' label={item?.finalRating || ''} />
 												</Typography>
 											</Box>
 											<Box className='progress-bottom'>
