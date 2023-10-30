@@ -124,6 +124,7 @@
 					@include align-items(flex-start);
 					.chat-bot-img {
 						margin-top: 10px;
+						margin-right: 10px;
 					}
 					.generated-response-content {
 						width: calc(100% - 40px);
@@ -139,10 +140,11 @@
 						}
 						ul {
 							li {
-								max-width: 65%;
+								max-width: 60%;
 								padding: 10px;
 								border: 1.4px solid rgba($color-white, 0.2);
 								@include border-radius(6px);
+								background: rgba(251, 237, 239, 0.5);
 								span {
 									@include flex;
 									color: $color-primary1;
@@ -151,8 +153,8 @@
 										@include flex;
 										@include align-items(center);
 										@include justify-content(center);
-										width: 18px;
-										height: 18px;
+										width: 22px;
+										height: 22px;
 										font-size: $font-size-h6;
 										font-weight: $font-weight-bold;
 										border: 1.4px solid $color-primary1;
