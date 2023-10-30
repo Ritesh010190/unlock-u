@@ -383,51 +383,57 @@ export const UserSnapshotDetails = (props: any) => {
 									<Box className='progress-bottom'>
 										<Typography variant='h6'>{t('completedBeforeText')}</Typography>
 										<Box className='priority-text'>
-											<Tooltip
-												arrow
-												title={`${
-													middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
-													Enums.ZERO
-												} of ${
-													middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
-												} low priority`}
-											>
-												<Typography className='low-priority'>
-													<LowPriorityIcon />
-													{middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
-														Enums.ZERO}
-												</Typography>
-											</Tooltip>
-											<Tooltip
-												arrow
-												title={`${
-													middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
-													Enums.ZERO
-												} of ${
-													middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
-												} medium priority`}
-											>
-												<Typography className='medium-priority'>
-													<MediumPriorityIcon />
-													{middleComponentDetails?.performanceSnapshotTaskResponse?.mediumPriorityTaskCompletionCount ||
-														Enums.ZERO}
-												</Typography>
-											</Tooltip>
-											<Tooltip
-												arrow
-												title={`${
-													middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
-													Enums.ZERO
-												} of ${
-													middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
-												} high priority`}
-											>
-												<Typography className='high-priority'>
-													<HighPriorityIcon />
-													{middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
-														Enums.ZERO}
-												</Typography>
-											</Tooltip>
+											<Box className='col'>
+												<Tooltip
+													arrow
+													title={`${
+														middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
+														Enums.ZERO
+													} of ${
+														middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+													} low priority`}
+												>
+													<Typography className='low-priority'>
+														<LowPriorityIcon />
+														{middleComponentDetails?.performanceSnapshotTaskResponse?.lowPriorityTaskCompletionCount ||
+															Enums.ZERO}
+													</Typography>
+												</Tooltip>
+											</Box>
+											<Box className='col'>
+												<Tooltip
+													arrow
+													title={`${
+														middleComponentDetails?.performanceSnapshotTaskResponse
+															?.mediumPriorityTaskCompletionCount || Enums.ZERO
+													} of ${
+														middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+													} medium priority`}
+												>
+													<Typography className='medium-priority'>
+														<MediumPriorityIcon />
+														{middleComponentDetails?.performanceSnapshotTaskResponse
+															?.mediumPriorityTaskCompletionCount || Enums.ZERO}
+													</Typography>
+												</Tooltip>
+											</Box>
+											<Box className='col'>
+												<Tooltip
+													arrow
+													title={`${
+														middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
+														Enums.ZERO
+													} of ${
+														middleComponentDetails?.performanceSnapshotTaskResponse?.totalTaskCount || Enums.ZERO
+													} high priority`}
+												>
+													<Typography className='high-priority'>
+														<HighPriorityIcon />
+														{middleComponentDetails?.performanceSnapshotTaskResponse?.highPriorityTaskCompletionCount ||
+															Enums.ZERO}
+													</Typography>
+												</Tooltip>
+											</Box>
 										</Box>
 									</Box>
 								</Box>
