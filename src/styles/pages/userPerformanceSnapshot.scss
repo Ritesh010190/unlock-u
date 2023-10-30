@@ -308,6 +308,49 @@
 	@include flex;
 	.okr-tile-head {
 		margin-bottom: 20px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.okr-team-dropdown {
+			button {
+				padding: 7px 10px;
+				font-size: $font-size-h5;
+				background: $color-bg-form;
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(43px);
+				order: 2;
+				margin-right: 0px;
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+					&:last-child {
+						margin-right: 0px;
+						width: 10px;
+						height: 10px;
+					}
+				}
+			}
+			.team-dropdown {
+				min-width: 213px;
+				max-width: 213px;
+				z-index: 99;
+				.MuiListItem-root {
+					&:first-child {
+						@include border-radius(6px 6px 0 0);
+					}
+					&:last-child {
+						border-bottom: 0px;
+						@include border-radius(0 0 6px 6px);
+					}
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-right: 10px;
+					}
+				}
+			}
+		}
 	}
 	.okr-progress-graph {
 		width: calc(69% - 20px);

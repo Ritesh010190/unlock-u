@@ -40,6 +40,7 @@ import {
 import { useDispatch } from 'react-redux';
 import { getEngagement, getFeedbackDetails, getOkrProgressStatusAndPerformance } from '../../../action/common';
 import { Enums } from '../../../config/enums';
+import { SnapshotDropdown } from './SnapshotDropdown';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
@@ -240,6 +241,7 @@ export const UserSnapshotDetails = (props: any) => {
 								<Box className='status-progress-graph'>
 									<Box className='okr-tile-head'>
 										<Typography variant='h5'>Status</Typography>
+										<SnapshotDropdown />
 									</Box>
 									<StatusChart
 										chartData={{

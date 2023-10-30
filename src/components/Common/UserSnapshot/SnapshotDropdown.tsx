@@ -1,0 +1,58 @@
+import React, { useState } from 'react';
+import { Box, ClickAwayListener, List, ListItem, ListItemIcon, ListItemText } from '@material-ui/core';
+
+import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../../Common/OKRButton';
+import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { SortingButtonIcon } from '../../../config/svg/CommonSvgIcon';
+import { CreateOKRIcon, KeyResultBlackIcon } from '../../../config/svg/MyGoalSvg';
+
+export const SnapshotDropdown: React.FC<any> = (props: any) => {
+	const { t } = useTranslation();
+	const [openDropdown, setOpenDropdown] = React.useState<Boolean>(false);
+
+	const handleClick = () => {
+		setOpenDropdown((prev: Boolean) => !prev);
+	};
+	const handleClickAway = () => {
+		setOpenDropdown(false);
+	};
+
+	return (
+		<Box className={`okr-team-dropdown  dropdown-multilist-item ${openDropdown ? 'active' : ''} `}>
+			<OKRButton
+				className={`dropdown-button ${openDropdown ? 'active' : ''}`}
+				text={
+					<span className='filter-txt'>
+						<CreateOKRIcon />
+						{openDropdown ? <UpArrowIcon /> : <DownArrowIcon />}
+					</span>
+				}
+				handleClick={handleClick}
+				id='task-sorting-btn'
+			/>
+			{openDropdown && (
+				<ClickAwayListener onClickAway={handleClickAway}>
+					<Box className='team-dropdown'>
+						<Box className='team-dropdown-inner'>
+							<List component='div' disablePadding>
+								<ListItem component='div' className='active'>
+									<ListItemIcon>
+										<CreateOKRIcon />
+									</ListItemIcon>
+									<ListItemText primary={t('objectives')} />
+								</ListItem>
+								<ListItem component='div'>
+									<ListItemIcon>
+										<KeyResultBlackIcon />
+									</ListItemIcon>
+									<ListItemText primary={t('keyResults')} />
+								</ListItem>
+							</List>
+						</Box>
+					</Box>
+				</ClickAwayListener>
+			)}
+		</Box>
+	);
+};
