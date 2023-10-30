@@ -13,9 +13,14 @@ export const StatusChart = () => {
 			type: 'column',
 			inverted: true,
 			polar: true,
+			margin: [0, 0, 0, 0], // top, right, bottom, left
+			backgroundColor: 'transparent',
+			spacingTop: '0',
+			spacingBottom: '0',
+			height: '100%',
 		},
 		title: {
-			text: 'Status',
+			text: '',
 			align: 'left',
 		},
 		// subtitle: {
@@ -88,10 +93,8 @@ export const StatusChart = () => {
 	};
 
 	return (
-		<Box className='weekly-trends-chart-bottom'>
-			<Box>
-				<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
-			</Box>
+		<Box className='status-react-chart-wrap'>
+			<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
 		</Box>
 	);
 };

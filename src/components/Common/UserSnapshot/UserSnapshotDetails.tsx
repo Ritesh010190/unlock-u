@@ -173,9 +173,19 @@ export const UserSnapshotDetails = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
-						<Box>
-							<OkrSnapshotProgressChart />
-							<StatusChart />
+						<Box className='okr-progress-chart'>
+							<Box className='okr-progress-graph'>
+								<Box className='okr-tile-head'>
+									<Typography variant='h5'>OKRs Progress</Typography>
+								</Box>
+								<OkrSnapshotProgressChart />
+							</Box>
+							<Box className='status-progress-graph'>
+								<Box className='okr-tile-head'>
+									<Typography variant='h5'>Status</Typography>
+								</Box>
+								<StatusChart />
+							</Box>
 						</Box>
 						<Box className='progress-chart-section '>
 							{/* Progress Chart Box for 2 cycle*/}
