@@ -268,6 +268,7 @@ export const validateNomineeApi = (data) => getRequest(`${NOMINEE_CHECK}?${data}
 export const ManagerNomineeApi = (data) => getRequest(`${MANAGER_ACCESSOR_VIEW}?${data}`);
 export const getAlignmentListData = (data) => getRequest(`${GET_ALIGNMENT_LIST}?${data}`);
 export const getAllAlignmentListData = (data) => getRequest(`${GET_ALL_ALIGNMENT_LIST}?${data}`);
+export const downloadFileApi = (path) => downloadXLSFile(`${path}`);
 
 export const getRecentSearchAndDirectReporterListAPI = (data) =>
 	getRequest(`${GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST}?${data}`);

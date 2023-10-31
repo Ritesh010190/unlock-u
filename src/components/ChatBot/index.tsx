@@ -31,6 +31,7 @@ import { getUserDetails, getUserName } from '../../config/utils';
 import AddUserImg from '../../images/add-user-img.svg';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { CommentIcon } from '../../config/svg/CommonSvg';
+import { downloadFile } from '../../action/myGoal';
 
 export const ChatBot: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -69,6 +70,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			chatDataCopy.push({
 				query: chatString,
 				response: '',
+				files: [],
 			});
 			setChatData(chatDataCopy);
 			setLoading(true);
@@ -83,6 +85,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 					responseText = responseText.replace(/\n/, '');
 				}
 				chatDataCopy[chatDataCopy.length - 1].response = responseText.replace(/\n/g, '<br />');
+				chatDataCopy[chatDataCopy.length - 1].files = resp.data.data.filename ? resp.data.data.filename : [];
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
@@ -99,6 +102,27 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			}
 		}, 300);
 	};
+
+	const handleDownloadChatBotFile = async (fileData: any) => {
+		try {
+			const response: any = await dispatch(downloadFile(fileData.filepath));
+			if (response) {
+				const defaultName = fileData.filename;
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<>
 			{tenantData?.isChatBotAllowed && (
@@ -206,27 +230,27 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																		className='generated-response-content'
 																		dangerouslySetInnerHTML={{ __html: chat.response }}
 																	></Box>
-																	<Box className='generated-response-reference'>
-																		<Typography variant='h6'>References (2)</Typography>
-																		<List component='ul' className='reference-list' disablePadding>
-																			<ListItem>
-																				<ListItemText>
-																					<span className='ref-num'>1</span> Infopro_learning_sales.pptx
-																				</ListItemText>
-																				<ListItemIcon>
-																					<DownloadIcon />
-																				</ListItemIcon>
-																			</ListItem>
-																			<ListItem>
-																				<ListItemText>
-																					<span className='ref-num'>2</span> J&J_Case_Study_Sales_Team_2023
-																				</ListItemText>
-																				<ListItemIcon>
-																					<DownloadIcon />
-																				</ListItemIcon>
-																			</ListItem>
-																		</List>
-																	</Box>
+																	{chat.files && chat.files.length > 0 && (
+																		<Box className='generated-response-reference'>
+																			<Typography variant='h6'>References ({chat.files.length})</Typography>
+																			<List component='ul' className='reference-list' disablePadding>
+																				{chat.files.map((fileData: any, index: number) => {
+																					return (
+																						<ListItem>
+																							<ListItemText>
+																								<span className='ref-num'>{index + 1}</span> {fileData.filename}
+																							</ListItemText>
+																							<ListItemIcon onClick={() => {
+																								handleDownloadChatBotFile(fileData);
+																							}}>
+																								<DownloadIcon />
+																							</ListItemIcon>
+																						</ListItem>
+																					);
+																				})}
+																			</List>
+																		</Box>
+																	)}
 																</Box>
 															) : loading ? (
 																<Box className='response-loader-img'>
