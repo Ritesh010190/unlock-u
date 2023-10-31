@@ -41,6 +41,7 @@ import { useDispatch } from 'react-redux';
 import { getEngagement, getFeedbackDetails, getOkrProgressStatusAndPerformance } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import { SnapshotDropdown } from './SnapshotDropdown';
+import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
@@ -201,6 +202,13 @@ export const UserSnapshotDetails = (props: any) => {
 				<Tab label={t('performanceTextLabel')} value={0} />
 			</Tabs>
 			<Box className='drawer-tabs-panel user-snapshot-content-panel'>
+				<InformationMessage
+					className={'information-message-user'}
+					messageText={t(
+						'The data displayed includes current & previous cycles, except for OKR progress and Performance Score (last 4 OKR and 4 Performance cycles respectively'
+					)}
+					icon={true}
+				/>
 				<Box className='user-snapshot-drawer-content drawer-form-fields'>
 					<Box className='snapshot-user-info drawer-horizontal-space'>
 						<Box className='snapshot-user-details'>
