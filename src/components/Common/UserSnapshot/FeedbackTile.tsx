@@ -51,7 +51,7 @@ export const FeedbackTile = (props: any) => {
 							helpText={' '}
 							max={6}
 							handleAddUserClick={() => {}}
-							isOnHoverVisible={true}
+							isOnHoverVisible={false}
 							isUserAvatarClick={false}
 							handleUserAvatarClick={() => {}}
 							isDisabled={true}
