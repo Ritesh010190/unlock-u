@@ -56,8 +56,9 @@ export const UserSnapshotDetails = (props: any) => {
 	const [showReflections, setShowReflections] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [selectedStatusType, setSelectedStatusType] = useState<number>(Enums.ONE);
-	const [selectedStatusChartData, setSelectedStatusChartData] = useState<any>([]);
+	const [selectedStatusType, setSelectedStatusType] = useState<any>(Enums.ONE);
+	const [selectedStatusOkrChartData, setSelectedStatusOkrChartData] = useState<any>([]);
+	const [selectedStatusKrChartData, setSelectedStatusKrChartData] = useState<any>([]);
 
 	useEffect(() => {
 		setLoader(true);
@@ -69,9 +70,6 @@ export const UserSnapshotDetails = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	// console.log(selectedUser, isTeamAssessment);
-	// console.log('performanceCycle ===>', performanceCycle);
-
 	// Get First Section Data
 	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {
 		try {
@@ -80,61 +78,83 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					const details = getStatusSeriesData(entity?.okrStatusResponses);
-					setSelectedStatusChartData(details);
-					setStartComponentDetails(entity);
+					getSnapshotEngagementData(entity);
 				} else {
 					console.error('Something went wrong!');
-					setStartComponentDetails(null);
+					// setStartComponentDetails(null);
+					getSnapshotEngagementData(null);
 				}
-				getSnapshotEngagementData();
 			}
 		} catch (error) {
-			setStartComponentDetails(null);
-			getSnapshotEngagementData();
+			// setStartComponentDetails(null);
+			getSnapshotEngagementData(null);
 			console.error(error);
 		}
 	};
 	// Get Middle Section Data
-	const getSnapshotEngagementData = async () => {
+	const getSnapshotEngagementData = async (firstSec: any) => {
 		try {
 			if (selectedUser && selectedUser?.employeeId) {
 				const requestParam = `employeeId=${selectedUser.employeeId}`;
 				const response: any = await dispatch(getEngagement(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					setMiddleComponentDetails(entity);
+					// setMiddleComponentDetails(entity);
+					getSnapshotFeedbackData(firstSec, entity);
 				} else {
 					console.error('Something went wrong!');
-					setMiddleComponentDetails(null);
+					// setMiddleComponentDetails(null);
+					getSnapshotFeedbackData(firstSec, null);
 				}
 			}
-			getSnapshotFeedbackData();
 		} catch (error) {
-			setMiddleComponentDetails(null);
-			getSnapshotFeedbackData();
+			// setMiddleComponentDetails(null);
+			getSnapshotFeedbackData(firstSec, null);
 			console.error(error);
 		}
 	};
 	// Get Last Section Data
-	const getSnapshotFeedbackData = async () => {
+	const getSnapshotFeedbackData = async (firstSec: any, secondSec: any) => {
 		try {
 			if (selectedUser && selectedUser?.employeeId) {
 				const requestParam = `employeeId=${selectedUser.employeeId}`;
 				const response: any = await dispatch(getFeedbackDetails(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					setLastComponentDetails(entity);
+					// setLastComponentDetails(entity);
+					setFormDetails(firstSec, secondSec, entity);
 				} else {
 					console.error('Something went wrong!');
-					setLastComponentDetails(null);
+					// setLastComponentDetails(null);
+					setFormDetails(firstSec, secondSec, null);
 				}
 			}
+			// setLoader(false);
+		} catch (error) {
+			// setLastComponentDetails(null);
+			setFormDetails(firstSec, secondSec, null);
+			// setLoader(false);
+			console.error(error);
+		}
+	};
+
+	const setFormDetails = (firstSec: any, secondSec: any, thirdSec: any) => {
+		try {
+			// if (firstSec) {
+			setSelectedStatusOkrChartData(firstSec?.okrStatusResponses || null);
+			setSelectedStatusKrChartData(firstSec?.krStatusResponses || null);
+			setStartComponentDetails(firstSec || null);
+			// }
+			// if (secondSec) {
+			setMiddleComponentDetails(secondSec || null);
+			// }
+			// if(thirdSec) {
+			setLastComponentDetails(thirdSec || null);
+			// }
 			setLoader(false);
 		} catch (error) {
-			setLastComponentDetails(null);
+			console.log(error);
 			setLoader(false);
-			console.error(error);
 		}
 	};
 
@@ -155,7 +175,8 @@ export const UserSnapshotDetails = (props: any) => {
 	const getSeriesData = (okrProgressResponses: any) => {
 		const updatedData =
 			okrProgressResponses && okrProgressResponses?.length
-				? okrProgressResponses.map((item: any) => {
+				? [...okrProgressResponses].map((data: any) => {
+						const item = { ...data };
 						if (item?.name === 'Progress') {
 							return {
 								...item,
@@ -179,21 +200,28 @@ export const UserSnapshotDetails = (props: any) => {
 				: [];
 		return updatedData;
 	};
-	const getStatusSeriesData = (statusChartData: any) => {
-		const updatedData =
-			statusChartData && statusChartData?.length
-				? statusChartData.map((item: any, index: number) => {
-						return { ...item };
-				  })
-				: [];
-		return updatedData || [];
-	};
-	const handleStatusTypeSelection = (e: any, type: number) => {
-		const details = getStatusSeriesData(
-			type === Enums.ONE ? startComponentDetails?.okrStatusResponses : startComponentDetails?.krStatusResponses
-		);
-		setSelectedStatusChartData(details);
-		setSelectedStatusType(type);
+
+	const handleStatusTypeSelection = async (e: any, type: any) => {
+		try {
+			// if (selectedUser && selectedUser?.employeeId) {
+			// 	const requestParam = `employeeId=${selectedUser.employeeId}`;
+			// 	const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
+			// 	if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+			// 		const { entity } = response.data;
+			setSelectedStatusOkrChartData(startComponentDetails?.okrStatusResponses || null);
+			setSelectedStatusKrChartData(startComponentDetails?.krStatusResponses || null);
+			setSelectedStatusType(type);
+			// 	} else {
+			// 		console.error('Something went wrong!');
+			// 		setSelectedStatusType(type);
+			// 	}
+			// } else {
+			// 	setSelectedStatusType(type);
+			// }
+		} catch (error) {
+			console.error(error);
+			setSelectedStatusType(type);
+		}
 	};
 
 	return (
@@ -225,9 +253,7 @@ export const UserSnapshotDetails = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
-						{startComponentDetails &&
-						startComponentDetails?.okrProgressResponses &&
-						startComponentDetails?.okrStatusResponses ? (
+						{startComponentDetails && startComponentDetails?.okrProgressResponses ? (
 							<Box className='okr-progress-chart'>
 								<Box className='okr-progress-graph'>
 									<Box className='okr-tile-head'>
@@ -235,9 +261,7 @@ export const UserSnapshotDetails = (props: any) => {
 									</Box>
 									<OkrSnapshotProgressChart
 										chartData={{
-											series: startComponentDetails?.okrProgressResponses
-												? getSeriesData(startComponentDetails?.okrProgressResponses)
-												: [],
+											series: getSeriesData(startComponentDetails?.okrProgressResponses),
 											categories: startComponentDetails?.okrProgressXAxis || [],
 										}}
 									/>
@@ -250,13 +274,23 @@ export const UserSnapshotDetails = (props: any) => {
 											selectedStatusType={selectedStatusType}
 										/>
 									</Box>
-									<StatusChart
-										statusChartKey={`status_Chart_for_Okr_and_KR_${selectedStatusType}`}
-										chartData={{
-											series: selectedStatusChartData,
-											categories: startComponentDetails?.statusXAxis || [],
-										}}
-									/>
+									{selectedStatusType === Enums.ONE ? (
+										<StatusChart
+											statusChartKey={`status_Chart_for_Okr_and_KR_1`}
+											chartData={{
+												series: startComponentDetails?.okrStatusResponses || selectedStatusOkrChartData,
+												categories: startComponentDetails?.statusXAxis || [],
+											}}
+										/>
+									) : (
+										<StatusChart
+											statusChartKey={`status_Chart_for_Okr_and_KR_2`}
+											chartData={{
+												series: selectedStatusKrChartData || startComponentDetails?.krStatusResponses,
+												categories: startComponentDetails?.statusXAxis || [],
+											}}
+										/>
+									)}
 								</Box>
 							</Box>
 						) : (
