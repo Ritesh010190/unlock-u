@@ -103,7 +103,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		}, 300);
 	};
 
-	const handleExportMyOkrReport = async (fileData: any) => {
+	const handleDownloadChatBotFile = async (fileData: any) => {
 		try {
 			const response: any = await dispatch(downloadFile(fileData.filepath));
 			if (response) {
@@ -241,7 +241,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																								<span className='ref-num'>{index + 1}</span> {fileData.filename}
 																							</ListItemText>
 																							<ListItemIcon onClick={() => {
-																								handleExportMyOkrReport(fileData);
+																								handleDownloadChatBotFile(fileData);
 																							}}>
 																								<DownloadIcon />
 																							</ListItemIcon>
