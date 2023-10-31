@@ -53,6 +53,19 @@ export const OkrSnapshotProgressChart = (props) => {
 		},
 		tooltip: {
 			valueSuffix: ' %',
+			borderWidth: 0,
+			shadow: false,
+			useHTML: true,
+			backgroundColor: '#292929',
+			borderColor: 'none',
+			padding: 0,
+			style: {
+				color: '#fff',
+				fontWeight: 'normal',
+				fontFamily: 'Lato',
+				fontSize: '12px',
+				zIndex: '1',
+			},
 		},
 		plotOptions: {
 			series: {
