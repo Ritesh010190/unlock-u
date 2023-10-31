@@ -32,6 +32,7 @@ import AddUserImg from '../../images/add-user-img.svg';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { CommentIcon } from '../../config/svg/CommonSvg';
 import { downloadFile } from '../../action/myGoal';
+import { ChatBotHistory } from './ChatBotHistory';
 
 export const ChatBot: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -304,85 +305,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='chat-bot-modal-content-right'>
-									<Box className='chat-bot-history-sec'>
-										<Typography variant='h2'>History</Typography>
-										<Box className='chat-bot-history-block'>
-											<Box className='chat-bot-history-list'>
-												<Typography variant='h5'>Today</Typography>
-												<List component='ul' disablePadding>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 1 Test 1 Test 1 Test 1 Test 1 Test 1'>
-															<ListItemText>Test 1 Test 1 Test 1 Test 1 Test 1 Test 1</ListItemText>
-														</Tooltip>
-													</ListItem>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 2'>
-															<ListItemText>Test 2</ListItemText>
-														</Tooltip>
-													</ListItem>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 3'>
-															<ListItemText>Test 3</ListItemText>
-														</Tooltip>
-													</ListItem>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 4'>
-															<ListItemText>Test 4</ListItemText>
-														</Tooltip>
-													</ListItem>
-												</List>
-											</Box>
-											<Box className='chat-bot-history-list'>
-												<Typography variant='h5'>Past 7 days</Typography>
-												<List component='ul' disablePadding>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 1 Test 1 Test 1 Test 1 Test 1 Test 1'>
-															<ListItemText>Test 1 Test 1 Test 1 Test 1 Test 1 Test 1</ListItemText>
-														</Tooltip>
-													</ListItem>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 2'>
-															<ListItemText>Test 2</ListItemText>
-														</Tooltip>
-													</ListItem>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 3'>
-															<ListItemText>Test 3</ListItemText>
-														</Tooltip>
-													</ListItem>
-													<ListItem>
-														<ListItemIcon>
-															<CommentIcon />
-														</ListItemIcon>
-														<Tooltip arrow title='Test 4'>
-															<ListItemText>Test 4</ListItemText>
-														</Tooltip>
-													</ListItem>
-												</List>
-											</Box>
-										</Box>
-									</Box>
+									<ChatBotHistory />
 								</Box>
 							</Box>
 						</DialogContent>
