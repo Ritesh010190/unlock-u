@@ -313,7 +313,10 @@ export const UserSnapshotDetails = (props: any) => {
 							)}
 							{/* Check-in Chart Box */}
 							{middleComponentDetails ? (
-								<Box className='progress-chart-tile'>
+								<Box
+									className={`progress-chart-tile checkin-coverage ${showReflections ? 'active' : ''}`}
+									onClick={handleShowReflectionsClick}
+								>
 									<Typography variant='h5'>{t('checkinCoverage')}</Typography>
 									<Box className='progress-chart-content'>
 										<CheckInCoverageChart

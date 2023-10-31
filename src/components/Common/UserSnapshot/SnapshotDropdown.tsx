@@ -26,7 +26,7 @@ export const SnapshotDropdown: React.FC<any> = (props: any) => {
 				className={`dropdown-button ${openDropdown ? 'active' : ''}`}
 				text={
 					<span className='filter-txt'>
-						<CreateOKRIcon />
+						{selectedStatusType === Enums.TWO ? <KeyResultBlackIcon /> : <CreateOKRIcon />}
 						{openDropdown ? <UpArrowIcon /> : <DownArrowIcon />}
 					</span>
 				}
