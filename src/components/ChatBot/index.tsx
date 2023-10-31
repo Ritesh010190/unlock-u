@@ -48,6 +48,8 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		'Find the case study of Rolls Royce export control process',
 		'Examples of most important KPIs for product team',
 	];
+	const [historyToAdd, setHistoryToAdd] = useState<any>(null);
+
 	useEffect(() => {
 		setChatBot('');
 		setChatData([]);
@@ -82,6 +84,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			const resp: any = await dispatch(getChatBot(data));
 			if (chatDataCopy[chatDataCopy.length - 1]) {
 				let responseText = resp.data.data.response;
+				addToHistory(resp.data.data, data.input);
 				if (responseText.startsWith('\n')) {
 					responseText = responseText.replace(/\n/, '');
 				}
@@ -124,6 +127,38 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const showHistoryPrompt = async (chatHistoryData: any[]) => {
+		if (chatHistoryData.length > 0) {
+			let chatDataCopy: any[] = [];
+			chatHistoryData.forEach((cData: any) => {
+				let responseText = cData.response;
+				if (responseText.startsWith('\n')) {
+					responseText = responseText.replace(/\n/, '');
+				}
+				responseText = responseText.replace(/\n/g, '<br />');
+				chatDataCopy.push({
+					query: cData.prompt,
+					response: responseText,
+					files: cData.filename ? cData.filename : [],
+				});
+			});
+			setChatData(chatDataCopy);
+		}
+	};
+	const addToHistory = (resp: any, chatString: string) => {
+		setHistoryToAdd({
+			ChatId: '',
+			HistoryId: '',
+			UserEmailId: 'shiv.kushwaha@infoprolearning.com',
+			Chat: JSON.stringify([{ ...resp, prompt: chatString }]),
+			UpdatedOn: '2023-10-31T11:27:25.923000',
+			TenantId: 'UzKobEkelgKT6PuWqGg',
+			Subdomain: 'uat.unlockokr.com',
+			ChatTitle: chatString,
+			CreatedOn: '2023-10-31T11:24:49.543000',
+			IsActive: true,
+		});
+	};
 	return (
 		<>
 			{tenantData?.isChatBotAllowed && (
@@ -305,7 +340,12 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='chat-bot-modal-content-right'>
-									<ChatBotHistory />
+									<ChatBotHistory
+										{...props}
+										showHistoryPrompt={showHistoryPrompt}
+										historyToAdd={historyToAdd}
+										setHistoryToAdd={setHistoryToAdd}
+									/>
 								</Box>
 							</Box>
 						</DialogContent>
