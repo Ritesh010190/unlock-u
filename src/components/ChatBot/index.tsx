@@ -240,9 +240,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																							<ListItemText>
 																								<span className='ref-num'>{index + 1}</span> {fileData.filename}
 																							</ListItemText>
-																							<ListItemIcon onClick={() => {
-																								handleDownloadChatBotFile(fileData);
-																							}}>
+																							<ListItemIcon
+																								onClick={() => {
+																									handleDownloadChatBotFile(fileData);
+																								}}
+																							>
 																								<DownloadIcon />
 																							</ListItemIcon>
 																						</ListItem>
@@ -309,16 +311,36 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												<Typography variant='h5'>Today</Typography>
 												<List component='ul' disablePadding>
 													<ListItem>
-														<CommentIcon /> Test 1
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 1 Test 1 Test 1 Test 1 Test 1 Test 1'>
+															<ListItemText>Test 1 Test 1 Test 1 Test 1 Test 1 Test 1</ListItemText>
+														</Tooltip>
 													</ListItem>
 													<ListItem>
-														<CommentIcon /> Test 2
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 2'>
+															<ListItemText>Test 2</ListItemText>
+														</Tooltip>
 													</ListItem>
 													<ListItem>
-														<CommentIcon /> Test 3
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 3'>
+															<ListItemText>Test 3</ListItemText>
+														</Tooltip>
 													</ListItem>
 													<ListItem>
-														<CommentIcon /> Test 4
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 4'>
+															<ListItemText>Test 4</ListItemText>
+														</Tooltip>
 													</ListItem>
 												</List>
 											</Box>
@@ -326,16 +348,36 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												<Typography variant='h5'>Past 7 days</Typography>
 												<List component='ul' disablePadding>
 													<ListItem>
-														<CommentIcon /> Test 1
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 1 Test 1 Test 1 Test 1 Test 1 Test 1'>
+															<ListItemText>Test 1 Test 1 Test 1 Test 1 Test 1 Test 1</ListItemText>
+														</Tooltip>
 													</ListItem>
 													<ListItem>
-														<CommentIcon /> Test 2
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 2'>
+															<ListItemText>Test 2</ListItemText>
+														</Tooltip>
 													</ListItem>
 													<ListItem>
-														<CommentIcon /> Test 3
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 3'>
+															<ListItemText>Test 3</ListItemText>
+														</Tooltip>
 													</ListItem>
 													<ListItem>
-														<CommentIcon /> Test 4
+														<ListItemIcon>
+															<CommentIcon />
+														</ListItemIcon>
+														<Tooltip arrow title='Test 4'>
+															<ListItemText>Test 4</ListItemText>
+														</Tooltip>
 													</ListItem>
 												</List>
 											</Box>

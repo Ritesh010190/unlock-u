@@ -117,6 +117,7 @@
 						}
 						ul {
 							li {
+								cursor: pointer;
 								max-width: 60%;
 								padding: 10px;
 								border: 1.4px solid rgba($color-white, 0.2);
@@ -206,10 +207,22 @@
 							ul {
 								li {
 									padding: 6px 10px;
-									color: $color-white;
+
 									cursor: pointer;
 									border: 1.4px solid transparent;
 									@include border-radius(6px);
+									.MuiListItemText-root {
+										.MuiTypography-root {
+											color: $color-white;
+											-webkit-line-clamp: 1;
+											-webkit-box-orient: vertical;
+											display: -webkit-box;
+											overflow: hidden;
+											text-overflow: ellipsis;
+											overflow-wrap: break-word;
+										}
+									}
+
 									svg {
 										margin-right: 9px;
 										width: 14px;
