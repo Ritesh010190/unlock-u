@@ -661,13 +661,18 @@ export const UserSnapshotDetails = (props: any) => {
 									tileSecondIcon={<RewardsIcon />}
 									tileScore={
 										<>
-											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO} <sup>+</sup>
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}{' '}
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount > 9 ? <sup>+</sup> : <></>}
 										</>
 									}
 									tileScoreLeft={
 										<>
 											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}{' '}
-											<sup>+</sup>
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount > 9 ? (
+												<sup>+</sup>
+											) : (
+												<></>
+											)}
 										</>
 									}
 									tileTitle={t('Praise Received')}

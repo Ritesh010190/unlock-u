@@ -33,7 +33,8 @@ export const StatusChart = (props) => {
 			align: 'left',
 		},
 		tooltip: {
-			outside: true,
+			// outside: true,
+			valueSuffix: '',
 		},
 		pane: {
 			size: '87%',
