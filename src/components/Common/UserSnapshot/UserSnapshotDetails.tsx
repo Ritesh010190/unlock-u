@@ -12,7 +12,6 @@ import {
 	Typography,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { OkrSnapshotProgressChart } from './OkrSnapshotProgressChart';
 import { StatusChart } from './StatusChart';
@@ -44,7 +43,7 @@ import { SnapshotDropdown } from './SnapshotDropdown';
 import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 
 export const UserSnapshotDetails = (props: any) => {
-	const { selectedUser, performanceCycle, isTeamAssessment, setLoader } = props;
+	const { selectedUser, setLoader } = props; // performanceCycle, isTeamAssessment,
 	const PERFORMANCE_CHART_MAX_VAL = 100;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -81,12 +80,10 @@ export const UserSnapshotDetails = (props: any) => {
 					getSnapshotEngagementData(entity);
 				} else {
 					console.error('Something went wrong!');
-					// setStartComponentDetails(null);
 					getSnapshotEngagementData(null);
 				}
 			}
 		} catch (error) {
-			// setStartComponentDetails(null);
 			getSnapshotEngagementData(null);
 			console.error(error);
 		}
@@ -99,16 +96,13 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getEngagement(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					// setMiddleComponentDetails(entity);
 					getSnapshotFeedbackData(firstSec, entity);
 				} else {
 					console.error('Something went wrong!');
-					// setMiddleComponentDetails(null);
 					getSnapshotFeedbackData(firstSec, null);
 				}
 			}
 		} catch (error) {
-			// setMiddleComponentDetails(null);
 			getSnapshotFeedbackData(firstSec, null);
 			console.error(error);
 		}
@@ -121,36 +115,28 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getFeedbackDetails(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
-					// setLastComponentDetails(entity);
 					setFormDetails(firstSec, secondSec, entity);
 				} else {
 					console.error('Something went wrong!');
-					// setLastComponentDetails(null);
 					setFormDetails(firstSec, secondSec, null);
 				}
 			}
-			// setLoader(false);
 		} catch (error) {
-			// setLastComponentDetails(null);
 			setFormDetails(firstSec, secondSec, null);
-			// setLoader(false);
 			console.error(error);
 		}
 	};
 
 	const setFormDetails = (firstSec: any, secondSec: any, thirdSec: any) => {
 		try {
-			// if (firstSec) {
 			setSelectedStatusOkrChartData(firstSec?.okrStatusResponses || null);
 			setSelectedStatusKrChartData(firstSec?.krStatusResponses || null);
 			setStartComponentDetails(firstSec || null);
-			// }
-			// if (secondSec) {
+
 			setMiddleComponentDetails(secondSec || null);
-			// }
-			// if(thirdSec) {
+
 			setLastComponentDetails(thirdSec || null);
-			// }
+
 			setLoader(false);
 		} catch (error) {
 			console.log(error);
@@ -203,21 +189,9 @@ export const UserSnapshotDetails = (props: any) => {
 
 	const handleStatusTypeSelection = async (e: any, type: any) => {
 		try {
-			// if (selectedUser && selectedUser?.employeeId) {
-			// 	const requestParam = `employeeId=${selectedUser.employeeId}`;
-			// 	const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
-			// 	if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-			// 		const { entity } = response.data;
 			setSelectedStatusOkrChartData(startComponentDetails?.okrStatusResponses || null);
 			setSelectedStatusKrChartData(startComponentDetails?.krStatusResponses || null);
 			setSelectedStatusType(type);
-			// 	} else {
-			// 		console.error('Something went wrong!');
-			// 		setSelectedStatusType(type);
-			// 	}
-			// } else {
-			// 	setSelectedStatusType(type);
-			// }
 		} catch (error) {
 			console.error(error);
 			setSelectedStatusType(type);
@@ -541,45 +515,6 @@ export const UserSnapshotDetails = (props: any) => {
 													);
 												}
 											)}
-											{/* <ProgressTabPanel value={tabSelected} index={0}>
-												<Typography>
-													This week, I focused on aligning the OKR with user-centered design principles, ensuring a
-													seamless user experience. I also delved into interactive learning modules for product designs,
-													emphasizing intuitive interfaces. Going forward, I plan to integrate user feedback more
-													effectively for enhanced product development.
-												</Typography>
-												<Box className='not-found'>
-													<AnimatedIcon
-														className='no-task-image'
-														width='100x'
-														type='image/svg+xml'
-														alt={t('noContent')}
-														imagePath={NotesImg}
-													/>
-													<Box className='right-not-found'>
-														<Typography variant='body2'>No Reflection this week</Typography>
-														<Typography variant='body2' className='font-weight-normal'>
-															No achievements or roadblocks added by user for this week.
-														</Typography>
-													</Box>
-												</Box>
-											</ProgressTabPanel>
-											<ProgressTabPanel value={tabSelected} index={1}>
-												<Typography>
-													This week, I focused on aligning the OKR with user-centered design principles, ensuring a
-													seamless user experience. I also delved into interactive learning modules for product designs,
-													emphasizing intuitive interfaces. Going forward, I plan to integrate user feedback more
-													effectively for enhanced product development.
-												</Typography>
-											</ProgressTabPanel>
-											<ProgressTabPanel value={tabSelected} index={2}>
-												<Typography>
-													This week, I focused on aligning the OKR with user-centered design principles, ensuring a
-													seamless user experience. I also delved into interactive learning modules for product designs,
-													emphasizing intuitive interfaces. Going forward, I plan to integrate user feedback more
-													effectively for enhanced product development.
-												</Typography>
-											</ProgressTabPanel> */}
 										</Box>
 									</>
 								) : (
