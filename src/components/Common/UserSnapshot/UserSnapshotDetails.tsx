@@ -230,7 +230,12 @@ export const UserSnapshotDetails = (props: any) => {
 				<Tab label={t('performanceTextLabel')} value={0} />
 			</Tabs>
 			<Box className='drawer-tabs-panel user-snapshot-content-panel'>
-				<InformationMessage className={'information-message-user'} messageText={t('snapshotInfomsg')} icon={true} />
+				<InformationMessage
+					className={'information-message-user'}
+					messageText={t('snapshotInfomsg')}
+					icon={true}
+					iconImage={<ReportsTooltipIcon />}
+				/>
 				<Box className='user-snapshot-drawer-content drawer-form-fields'>
 					<Box className='snapshot-user-info drawer-horizontal-space'>
 						<Box className='snapshot-user-details'>
