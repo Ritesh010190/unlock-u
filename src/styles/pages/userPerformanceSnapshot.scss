@@ -6,6 +6,7 @@
 		width: 100%;
 	}
 	.information-message-user {
+		position: static;
 		.no-sentence-case {
 			@include align-items(flex-start);
 		}

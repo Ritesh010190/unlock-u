@@ -503,7 +503,11 @@ export const AssessmentHeader = (props: any) => {
 			{props?.employeeId === userDetail?.employeeId ? (
 				<></>
 			) : (
-				<Box className='assessment-area-top-right'>
+				<Box
+					className={`assessment-area-top-right ${performanceCycle?.isCycleCompleted ? 'only-one-tile' : ''} ${
+						!performanceCycle?.isCycleCompleted && !employeeAssessmentResponse?.isOneToOneReview ? 'only-one-tile' : ''
+					}`}
+				>
 					{performanceCycle?.isCycleCompleted ? (
 						<></>
 					) : (
