@@ -281,38 +281,40 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									<Box className='chat-bot-history-sec'>
 										<Typography variant='h2'>History</Typography>
 										<Box className='chat-bot-history-block'>
-											<Typography variant='h5'>Today</Typography>
-											<List component='ul' disablePadding>
-												<ListItem>
-													<CommentIcon /> Test 1
-												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 2
-												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 3
-												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 4
-												</ListItem>
-											</List>
-										</Box>
-										<Box className='chat-bot-history-block'>
-											<Typography variant='h5'>Past 7 days</Typography>
-											<List component='ul' disablePadding>
-												<ListItem>
-													<CommentIcon /> Test 1
-												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 2
-												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 3
-												</ListItem>
-												<ListItem>
-													<CommentIcon /> Test 4
-												</ListItem>
-											</List>
+											<Box className='chat-bot-history-list'>
+												<Typography variant='h5'>Today</Typography>
+												<List component='ul' disablePadding>
+													<ListItem>
+														<CommentIcon /> Test 1
+													</ListItem>
+													<ListItem>
+														<CommentIcon /> Test 2
+													</ListItem>
+													<ListItem>
+														<CommentIcon /> Test 3
+													</ListItem>
+													<ListItem>
+														<CommentIcon /> Test 4
+													</ListItem>
+												</List>
+											</Box>
+											<Box className='chat-bot-history-list'>
+												<Typography variant='h5'>Past 7 days</Typography>
+												<List component='ul' disablePadding>
+													<ListItem>
+														<CommentIcon /> Test 1
+													</ListItem>
+													<ListItem>
+														<CommentIcon /> Test 2
+													</ListItem>
+													<ListItem>
+														<CommentIcon /> Test 3
+													</ListItem>
+													<ListItem>
+														<CommentIcon /> Test 4
+													</ListItem>
+												</List>
+											</Box>
 										</Box>
 									</Box>
 								</Box>

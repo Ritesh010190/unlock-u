@@ -29,7 +29,7 @@
 				@include flex;
 				@include justify-content(space-between);
 				border: 1.4px solid rgba($color-white, 0.5);
-				background: rgba(246, 237, 239, 0.6);
+				background: rgba($color-new-common1, 0.6);
 				backdrop-filter: blur(4px);
 				@include border-radius(6px);
 				.chat-bot-modal-content-left {
@@ -41,29 +41,6 @@
 					width: 20%;
 					background: rgba($color-secondary1, 0.7);
 					@include border-radius(0 6px 6px 0);
-					.chat-bot-history-sec {
-						.MuiTypography-h2,
-						.MuiTypography-h5 {
-							color: $color-white;
-						}
-						.chat-bot-history-block {
-							margin-top: 20px;
-							ul {
-								li {
-									padding: 10px;
-									color: $color-white;
-									svg {
-										margin-right: 9px;
-										width: 14px;
-										height: 14px;
-										path {
-											fill: $color-white;
-										}
-									}
-								}
-							}
-						}
-					}
 				}
 				.chat-bot-response-area {
 					margin-bottom: 15px;
@@ -129,7 +106,7 @@
 					.generated-response-content {
 						width: calc(100% - 40px);
 						padding: 10px;
-						background: rgba(246, 237, 239, 0.6);
+						background: rgba($color-new-common1, 0.6);
 						@include border-radius(6px);
 						border: 1.4px solid rgba($color-white, 0.5);
 					}
@@ -204,6 +181,51 @@
 							height: 14px;
 							path {
 								fill: $color-white;
+							}
+						}
+					}
+				}
+				.chat-bot-history-sec {
+					.MuiTypography-h2,
+					.MuiTypography-h5 {
+						color: $color-white;
+					}
+					.MuiTypography-h2 {
+						margin-bottom: 15px;
+					}
+					.chat-bot-history-block {
+						min-height: 345px;
+						max-height: 345px;
+						overflow: auto;
+						@include custom-scrollbar-small-width;
+						.chat-bot-history-list {
+							margin-bottom: 15px;
+							.MuiTypography-h5 {
+								margin-bottom: 5px;
+							}
+							ul {
+								li {
+									padding: 6px 10px;
+									color: $color-white;
+									cursor: pointer;
+									border: 1.4px solid transparent;
+									@include border-radius(6px);
+									svg {
+										margin-right: 9px;
+										width: 14px;
+										height: 14px;
+										path {
+											fill: $color-white;
+										}
+									}
+									&:hover {
+										border: 1.4px solid rgba($color-white, 0.3);
+										background: rgba(65, 99, 144, 0.5);
+									}
+								}
+							}
+							&:last-child {
+								margin-bottom: 0;
 							}
 						}
 					}
