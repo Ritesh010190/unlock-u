@@ -44,6 +44,10 @@ export const OkrSnapshotProgressChart = (props) => {
 				},
 			},
 			gridLineColor: 'rgba(161, 171, 185, 0.3)',
+			min: 0,
+			max: 100,
+			minTickInterval: 20,
+			tickInterval: 20,
 		},
 		tooltip: {
 			valueSuffix: ' %',

@@ -7,7 +7,7 @@ import { Box } from '@material-ui/core';
 // borderRadius(Highcharts);
 
 export const StatusChart = (props) => {
-	const { chartData } = props;
+	const { chartData, statusChartKey } = props;
 	const [chartDetails, setChartDetails] = useState(null);
 	const columnWithGroupedChartData = {
 		credits: {
@@ -66,7 +66,7 @@ export const StatusChart = (props) => {
 			endOnTick: true,
 			showLastLabel: true,
 			min: 0,
-			max: 10,
+			// max: 10,
 			minTickInterval: 1,
 			tickInterval: 1,
 			labels: {
@@ -122,7 +122,7 @@ export const StatusChart = (props) => {
 	}, [chartData]);
 
 	return (
-		<Box className='status-react-chart-wrap'>
+		<Box className='status-react-chart-wrap' key={statusChartKey}>
 			<HighchartsReact highcharts={Highcharts} options={chartDetails} />
 		</Box>
 	);

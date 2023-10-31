@@ -56,6 +56,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [selectedStatusType, setSelectedStatusType] = useState<number>(Enums.ONE);
+	const [selectedStatusChartData, setSelectedStatusChartData] = useState<any>([]);
 
 	useEffect(() => {
 		setLoader(true);
@@ -68,7 +69,7 @@ export const UserSnapshotDetails = (props: any) => {
 	}, []);
 
 	// console.log(selectedUser, isTeamAssessment);
-	console.log('performanceCycle ===>', performanceCycle);
+	// console.log('performanceCycle ===>', performanceCycle);
 
 	// Get First Section Data
 	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {
@@ -78,6 +79,8 @@ export const UserSnapshotDetails = (props: any) => {
 				const response: any = await dispatch(getOkrProgressStatusAndPerformance(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response.data;
+					const details = getStatusSeriesData(entity?.okrStatusResponses);
+					setSelectedStatusChartData(details);
 					setStartComponentDetails(entity);
 				} else {
 					console.error('Something went wrong!');
@@ -179,12 +182,16 @@ export const UserSnapshotDetails = (props: any) => {
 		const updatedData =
 			statusChartData && statusChartData?.length
 				? statusChartData.map((item: any, index: number) => {
-						return { ...item, data: [index + 1, index + 1] };
+						return { ...item };
 				  })
 				: [];
 		return updatedData || [];
 	};
 	const handleStatusTypeSelection = (e: any, type: number) => {
+		const details = getStatusSeriesData(
+			type === Enums.ONE ? startComponentDetails?.okrStatusResponses : startComponentDetails?.krStatusResponses
+		);
+		setSelectedStatusChartData(details);
 		setSelectedStatusType(type);
 	};
 
@@ -236,12 +243,9 @@ export const UserSnapshotDetails = (props: any) => {
 										/>
 									</Box>
 									<StatusChart
+										statusChartKey={`status_Chart_for_Okr_and_KR_${selectedStatusType}`}
 										chartData={{
-											series: getStatusSeriesData(
-												selectedStatusType === Enums.ONE
-													? startComponentDetails?.okrStatusResponses
-													: startComponentDetails?.krStatusResponses
-											),
+											series: selectedStatusChartData,
 											categories: startComponentDetails?.statusXAxis || [],
 										}}
 									/>
