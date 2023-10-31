@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@material-ui/core';
+import { createUUID } from '../../../config/utils';
 // import borderRadius from 'highcharts-border-radius';
 
 // borderRadius(Highcharts);
@@ -9,6 +10,7 @@ import { Box } from '@material-ui/core';
 export const StatusChart = (props) => {
 	const { chartData, statusChartKey } = props;
 	const [chartDetails, setChartDetails] = useState(null);
+
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -115,14 +117,18 @@ export const StatusChart = (props) => {
 
 	useEffect(() => {
 		if (chartData && chartData?.series && chartData?.series?.length) {
-			columnWithGroupedChartData.series = chartData?.series || [];
+			columnWithGroupedChartData.series =
+				[...chartData?.series].map((item) => {
+					const data = { ...item };
+					return data;
+				}) || [];
 			setChartDetails(columnWithGroupedChartData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
 	return (
-		<Box className='status-react-chart-wrap' key={statusChartKey}>
+		<Box className='status-react-chart-wrap' key={createUUID() || statusChartKey}>
 			<HighchartsReact highcharts={Highcharts} options={chartDetails} />
 		</Box>
 	);

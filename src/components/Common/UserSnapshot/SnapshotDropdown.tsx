@@ -43,7 +43,7 @@ export const SnapshotDropdown: React.FC<any> = (props: any) => {
 									className={selectedStatusType === Enums.ONE ? 'active' : ''}
 									onClick={(e) => {
 										handleClickAway();
-										handleStatusTypeSelection(e, 1);
+										handleStatusTypeSelection(e, Enums.ONE);
 									}}
 								>
 									<ListItemIcon>
@@ -56,7 +56,7 @@ export const SnapshotDropdown: React.FC<any> = (props: any) => {
 									className={selectedStatusType === Enums.TWO ? 'active' : ''}
 									onClick={(e) => {
 										handleClickAway();
-										handleStatusTypeSelection(e, 2);
+										handleStatusTypeSelection(e, Enums.TWO);
 									}}
 								>
 									<ListItemIcon>
