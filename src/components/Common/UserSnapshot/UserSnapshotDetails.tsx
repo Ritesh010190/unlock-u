@@ -280,8 +280,19 @@ export const UserSnapshotDetails = (props: any) => {
 										{startComponentDetails?.performanceDetails.map((item: any) => {
 											return (
 												<Box className='progress-chart-top'>
-													<Typography variant='h1'>{`${item?.score || Enums.ZERO} / ${item?.totalScore}`}</Typography>
-													<Chip className='default-gray-chip' label={item?.finalRating || ''} />
+													{!item?.isAlertMessage ? (
+														<Typography variant='h1'>{`${item?.score || Enums.ZERO} / ${item?.totalScore}`}</Typography>
+													) : (
+														<></>
+													)}
+
+													{item?.isAlertMessage ? (
+														<Typography variant='body2' className='text-with-icon red-color'>
+															<ReportsTooltipIcon /> {item?.finalRating || ''}
+														</Typography>
+													) : (
+														<Chip className='default-gray-chip' label={item?.finalRating || ''} />
+													)}
 													<Box className='duration-text'>
 														<Typography variant='body2'>
 															<CalanderColorIcon />{' '}
