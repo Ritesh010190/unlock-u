@@ -1,6 +1,5 @@
 import { Box } from '@material-ui/core';
 import React, { useState } from 'react';
-import { OKRDrawer } from '../../Common/OKRDrawer';
 import { useTranslation } from 'react-i18next';
 import { UserSnapshotDetails } from './UserSnapshotDetails';
 import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';

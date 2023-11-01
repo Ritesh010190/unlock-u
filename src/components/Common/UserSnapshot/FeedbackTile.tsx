@@ -1,6 +1,5 @@
 import { Box, Typography } from '@material-ui/core';
-import React, { useState } from 'react';
-// import { useTranslation } from 'react-i18next';
+import React from 'react';
 import { ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
 import { UserAvatarGroup } from '../../Admin/CommonComponent/UserAvatarGroup';
 
@@ -51,11 +50,12 @@ export const FeedbackTile = (props: any) => {
 							helpText={' '}
 							max={6}
 							handleAddUserClick={() => {}}
-							isOnHoverVisible={false}
+							isOnHoverVisible={true}
 							isUserAvatarClick={false}
 							handleUserAvatarClick={() => {}}
 							isDisabled={true}
 							isAddUserButtonHide={true}
+							isHoverListTitleVisible={false}
 						/>
 					</>
 				) : (
