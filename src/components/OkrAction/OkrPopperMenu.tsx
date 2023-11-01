@@ -656,7 +656,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>
 										),
-										!props.peopleAlignmentMap && (
+										/*!props.peopleAlignmentMap && (
 											<MenuItem
 												id={`ppl-alignment-map`}
 												onClick={(e) => {
@@ -682,7 +682,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
-										),
+										),*/
 										// props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
 										// 	<MenuItem
 										// 		key={`nudgeDirectReport`}
@@ -1116,7 +1116,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('Notes')} />
 												</MenuItem>,
 											]
-											: [
+											: !directReports ? [
 												<MenuItem
 													key={'notes-okr'}
 													id={'notes-okr'}
@@ -1127,7 +1127,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('Notes')} />
 												</MenuItem>,
-											]}
+											] : []}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
