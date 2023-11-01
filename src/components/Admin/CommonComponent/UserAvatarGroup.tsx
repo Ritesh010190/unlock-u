@@ -32,6 +32,7 @@ interface UserAvatarGroupProps {
 	handleUserAvatarClick?: (event: any) => void;
 	isUserPlaceholder?: Boolean;
 	isAddUserButtonHide?: Boolean;
+	isHoverListTitleVisible?: Boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -48,6 +49,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		handleUserAvatarClick,
 		isUserPlaceholder = false,
 		isAddUserButtonHide = false,
+		isHoverListTitleVisible = true,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -124,6 +126,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							setAnchorEl={setAnchorEl}
 							assignedUserDetails={assignedUserDetails}
 							t={t}
+							isHoverListTitleVisible={isHoverListTitleVisible}
 						/>
 					)}
 				</Box>
