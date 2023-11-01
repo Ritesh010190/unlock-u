@@ -44,9 +44,13 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 		>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='assignedUser-details-inner'>
-					<Box className='assignedUser-details-head'>
-						{isHoverListTitleVisible ? <Typography variant='h4'>{t('assignedUsers')}</Typography> : <></>}
-					</Box>
+					{isHoverListTitleVisible ? (
+						<Box className='assignedUser-details-head'>
+							<Typography variant='h4'>{t('assignedUsers')}</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
 					<MenuList className='assignedUser-details-list'>
 						{assignedUserDetails &&
 							assignedUserDetails.length > 0 &&
