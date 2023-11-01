@@ -33,11 +33,13 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { CommentIcon } from '../../config/svg/CommonSvg';
 import { downloadFile } from '../../action/myGoal';
 import { ChatBotHistory } from './ChatBotHistory';
+import { DefaultOrigin } from '../../config/constant';
 
 export const ChatBot: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [openChatBot, setOpenChatBot] = useState<boolean>(false);
 	const [chatBot, setChatBot] = useState<any>('');
+	const [chatId, setChatId] = useState<any>('');
 	const dispatch = useDispatch();
 	const [chatData, setChatData] = useState<any[]>([]);
 	const [loading, setLoading] = useState<boolean>(false);
@@ -71,25 +73,54 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		if (chatString !== '') {
 			let chatDataCopy = chatData.map((element: any) => element);
 			chatDataCopy.push({
-				query: chatString,
+				prompt: chatString,
 				response: '',
-				files: [],
+				filename: [],
 			});
 			setChatData(chatDataCopy);
 			setLoading(true);
 			let data = {
-				input: chatString,
-				client_id: 'UzKobEkelgKT6PuWqGg',
+				tenantid: 'UzKobEkelgKT6PuWqGg',
+				subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
+				useremailid: userDetails.emailId,
+				prompt: chatString,
+				chatid: chatId,
+				conversationid: '',
+				promptid: '',
 			};
-			const resp: any = await dispatch(getChatBot(data));
+			//const response: any = await dispatch(getChatBot(data));
+			const response: any = {
+				data: {
+					success: true,
+					message: null,
+					data: {
+						chatid: '9571c921-0975-4700-a0cd-391b825ef1e3',
+						chat: [
+							{
+								conversation_id: 'f01d5044-49b8-40ab-b085-317db2324a40',
+								prompt_id: '1fad7961-ccf1-4868-afa0-bda2cdf4ca8d',
+								prompt: 'shiv',
+								response:
+									'I\'m sorry, but based on the given context information, I cannot provide an answer to the query "shiv." The context information does not contain any relevant information about "shiv."',
+								filename: [],
+							},
+						],
+					},
+					status_code: 200,
+				},
+			};
 			if (chatDataCopy[chatDataCopy.length - 1]) {
-				let responseText = resp.data.data.response;
-				addToHistory(resp.data.data, data.input);
-				if (responseText.startsWith('\n')) {
-					responseText = responseText.replace(/\n/, '');
-				}
-				chatDataCopy[chatDataCopy.length - 1].response = responseText.replace(/\n/g, '<br />');
-				chatDataCopy[chatDataCopy.length - 1].files = resp.data.data.filename ? resp.data.data.filename : [];
+				setChatId(response.data.data.chatid);
+				response.data.data.chat.forEach((resp: any) => {
+					let copyData: any = {...resp};
+					let responseText = resp.response;
+					if (responseText.startsWith('\n')) {
+						responseText = responseText.replace(/\n/, '');
+					}
+					copyData.response = responseText.replace(/\n/g, '<br />');
+					chatDataCopy[chatDataCopy.length - 1] = copyData;
+				});
+				addToHistory(response.data.data, data.prompt);
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
@@ -127,36 +158,29 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const showHistoryPrompt = async (chatHistoryData: any[]) => {
-		if (chatHistoryData.length > 0) {
+	const showHistoryPrompt = async (chatHistoryData: any) => {
+		if (chatHistoryData && chatHistoryData.chatData.length > 0) {
 			let chatDataCopy: any[] = [];
-			chatHistoryData.forEach((cData: any) => {
+			chatHistoryData.chatData.forEach((cData: any) => {
 				let responseText = cData.response;
 				if (responseText.startsWith('\n')) {
 					responseText = responseText.replace(/\n/, '');
 				}
 				responseText = responseText.replace(/\n/g, '<br />');
 				chatDataCopy.push({
-					query: cData.prompt,
+					...cData,
 					response: responseText,
-					files: cData.filename ? cData.filename : [],
 				});
 			});
+			setChatId(chatHistoryData.ChatId);
 			setChatData(chatDataCopy);
 		}
 	};
 	const addToHistory = (resp: any, chatString: string) => {
 		setHistoryToAdd({
-			ChatId: '',
-			HistoryId: '',
-			UserEmailId: 'shiv.kushwaha@infoprolearning.com',
-			Chat: JSON.stringify([{ ...resp, prompt: chatString }]),
-			UpdatedOn: '2023-10-31T11:27:25.923000',
-			TenantId: 'UzKobEkelgKT6PuWqGg',
-			Subdomain: 'uat.unlockokr.com',
+			...resp,
+			Chat: JSON.stringify(resp.chat),
 			ChatTitle: chatString,
-			CreatedOn: '2023-10-31T11:24:49.543000',
-			IsActive: true,
 		});
 	};
 	return (
@@ -231,7 +255,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												return (
 													<>
 														<Box className='asked-query-info'>
-															<Box className='asked-query-content'>{chat.query}</Box>
+															<Box className='asked-query-content'>{chat.prompt}</Box>
 															<Box className='asked-user-avatar'>
 																{userDetails &&
 																	(userDetails.imagePath || userDetails.image ? (
@@ -266,11 +290,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																		className='generated-response-content'
 																		dangerouslySetInnerHTML={{ __html: chat.response }}
 																	></Box>
-																	{chat.files && chat.files.length > 0 && (
+																	{chat.filename && chat.filename.length > 0 && (
 																		<Box className='generated-response-reference'>
-																			<Typography variant='h6'>References ({chat.files.length})</Typography>
+																			<Typography variant='h6'>References ({chat.filename.length})</Typography>
 																			<List component='ul' className='reference-list' disablePadding>
-																				{chat.files.map((fileData: any, index: number) => {
+																				{chat.filename.map((fileData: any, index: number) => {
 																					return (
 																						<ListItem>
 																							<ListItemText>
