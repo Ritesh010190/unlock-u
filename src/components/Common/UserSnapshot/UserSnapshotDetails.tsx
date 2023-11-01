@@ -281,8 +281,11 @@ export const UserSnapshotDetails = (props: any) => {
 											return (
 												<Box className='progress-chart-top'>
 													<Typography variant='h1'>{`${item?.score || Enums.ZERO} / ${item?.totalScore}`}</Typography>
+
 													{item?.status === Enums.TWO ? (
-														<Typography>{item?.finalRating || ''}</Typography>
+														<Typography variant='body2' className='text-with-icon red-color'>
+															<ReportsTooltipIcon /> {item?.finalRating || ''}
+														</Typography>
 													) : (
 														<Chip className='default-gray-chip' label={item?.finalRating || ''} />
 													)}
