@@ -188,24 +188,27 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			{tenantData?.isChatBotAllowed && (
 				<>
 					{!openChatBot && (
-						<Box className='chat-bot-btn-box'>
-							<Tooltip title='Hello, how can I help you?' placement='left' arrow>
+						<>
+							<Box className='chat-bot-btn-box'>
 								<span className='chat-bot-btn-layer' onClick={handleOpenChatBot}></span>
-							</Tooltip>
-							<OKRButton
-								className='chat-bot-btn'
-								title='Open ChatBot'
-								icon={
-									<AnimatedIcon
-										className='chat-bot-img'
-										width='24'
-										type='image/svg+xml'
-										alt='No user'
-										imagePath={ChatBotIcon}
-									/>
-								}
-							/>
-						</Box>
+								<OKRButton
+									className='chat-bot-btn'
+									title='Open ChatBot'
+									icon={
+										<AnimatedIcon
+											className='chat-bot-img'
+											width='30'
+											type='image/svg+xml'
+											alt='No user'
+											imagePath={ChatBotIcon}
+										/>
+									}
+								/>
+								<Box className='chat-bot-help-txt-box'>
+									<Typography>Hello, how can I help you?</Typography>
+								</Box>
+							</Box>
+						</>
 					)}
 					<Dialog
 						className='chat-bot-modal'
