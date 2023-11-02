@@ -57,7 +57,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 							assignedUserDetails.length > 0 &&
 							assignedUserDetails.map((item: any, index: number) => (
 								<MenuItem key={index} id={`assigned-user-${index}`}>
-									<Box className='assignedUser-details-left'>
+									<Box className={`assignedUser-details-left ${!isShowSecondaryText ? 'user-name-only' : ''}`}>
 										<ListItemAvatar>
 											<Avatar
 												className='avatar-default'

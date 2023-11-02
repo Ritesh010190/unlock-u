@@ -21,6 +21,7 @@ export const UserSnapshot = (props: any) => {
 				</Box>
 			}
 			isFooterVisible={false}
+			rightCloseBtn={true}
 			drawerClassName={'main-drawer-panel main-drawer-no-footer'}
 			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
