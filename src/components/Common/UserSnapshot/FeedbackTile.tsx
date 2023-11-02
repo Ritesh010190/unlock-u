@@ -43,7 +43,6 @@ export const FeedbackTile = (props: any) => {
 				{directReporteeList && directReporteeList?.length ? (
 					<>
 						<UserAvatarGroup
-							{...props}
 							assignedUserDetails={directReporteeList}
 							isUserPlaceholder={true}
 							subTitle={' '}
