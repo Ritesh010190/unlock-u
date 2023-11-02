@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
+import { UserSnapshot } from '../Common/UserSnapshot';
 
 export const UserAssessmentHeader = (props: any) => {
 	const { ref1, ref2, handleOneOnOneClick, userDetails, performanceCycle, fromTeamAssessment, employeeId } = props;
@@ -232,7 +233,7 @@ export const UserAssessmentHeader = (props: any) => {
 							</Box>
 						</ClickAwayListener>
 					</Box>
-					<Box className='user-assessment-box-area-right'>
+					{/* <Box className='user-assessment-box-area-right'>
 						<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 							<Box className='box-content'>
 								<Box className='icon performance-icon'>
@@ -249,7 +250,7 @@ export const UserAssessmentHeader = (props: any) => {
 								<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 							</Box>
 						</div>
-					</Box>
+					</Box> */}
 					<Box className='score-info'>
 						<Typography variant='h6' className='font-weight-normal'>
 							The Assessment score calculated upon 100
@@ -257,13 +258,24 @@ export const UserAssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<UserSnapshotDrawer
+			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={props.fromTeamAssessment ? true : false}
-			/>
+			/> */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					// performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					// isTeamAssessment={props.fromTeamAssessment ? true : false}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };

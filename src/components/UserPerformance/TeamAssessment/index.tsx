@@ -57,6 +57,7 @@ import { TeamNomineeeAssessment } from '../../Perform/ThreeSixtyAssessment/TeamN
 import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
 import { Assessment360DegreeIcon } from '../../../config/svg/AssessmentSvg';
 import { NominateMainDrawer } from '../NominateMainDrawer';
+import { UserSnapshot } from '../../Common/UserSnapshot';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -1125,13 +1126,24 @@ export const TeamsAssessment = (props: any) => {
 					openNominateDrawer={openNominateDrawer}
 				/>
 			)}
-			<UserSnapshotDrawer
+			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={true}
-			/>
+			/> */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					// performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					// isTeamAssessment={props.fromTeamAssessment ? true : false}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };
