@@ -48,7 +48,7 @@ export const FeedbackTile = (props: any) => {
 							isUserPlaceholder={true}
 							subTitle={' '}
 							helpText={' '}
-							max={6}
+							max={5}
 							handleAddUserClick={() => {}}
 							isOnHoverVisible={true}
 							isUserAvatarClick={false}
@@ -56,6 +56,7 @@ export const FeedbackTile = (props: any) => {
 							isDisabled={true}
 							isAddUserButtonHide={true}
 							isHoverListTitleVisible={false}
+							isShowSecondaryText={false}
 						/>
 					</>
 				) : (

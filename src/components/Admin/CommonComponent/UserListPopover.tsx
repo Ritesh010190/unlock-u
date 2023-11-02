@@ -26,6 +26,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 		assignedUserDetails,
 		roleData,
 		isHoverListTitleVisible,
+		isShowSecondaryText,
 	} = props;
 	const handleClose = () => {
 		setOpen(false);
@@ -86,16 +87,22 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 													)
 												}
 												secondary={
-													item?.designation && item?.designation?.length > 42 ? (
-														<Tooltip title={item?.designation} arrow>
-															<Typography variant='subtitle2' className='secondary-text tooltip-text'>
-																{item?.designation}
-															</Typography>
-														</Tooltip>
+													isShowSecondaryText ? (
+														<>
+															{item?.designation && item?.designation?.length > 42 ? (
+																<Tooltip title={item?.designation} arrow>
+																	<Typography variant='subtitle2' className='secondary-text tooltip-text'>
+																		{item?.designation}
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='subtitle2' className='secondary-text'>
+																	{item?.designation || t('notAvailable')}
+																</Typography>
+															)}
+														</>
 													) : (
-														<Typography variant='subtitle2' className='secondary-text'>
-															{item?.designation || t('notAvailable')}
-														</Typography>
+														<></>
 													)
 												}
 											/>
