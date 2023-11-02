@@ -20,6 +20,7 @@ import {
 	AlignmentMapIcon,
 	ContributorIcon,
 	NotesIcon,
+	PerformUserMgtIcon,
 } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
@@ -69,12 +70,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		getPermissionResult,
 		teamOkrFilterData,
 		handleCfrOpen,
-		setIsOpenedMoreActionObj = () => { },
-		setIsOpenedMoreActionKr = () => { },
+		setIsOpenedMoreActionObj = () => {},
+		setIsOpenedMoreActionKr = () => {},
 		OkrId = 0,
 		krId = 0,
 		isOpenedMoreActionObj = [],
 		isOpenedMoreActionKr = [],
+		handleOnClickPerformanceSnapshot = () => {},
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
@@ -474,8 +476,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					props.getAlignmentData();
 				} else if (props.tabValue === 1) {
 					const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-					const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId || currentCycleId
-						}&year=${selectedYear}${teamFilter}`;
+					const data = `empId=${userDetail && userDetail.employeeId}&cycle=${
+						cycleId || currentCycleId
+					}&year=${selectedYear}${teamFilter}`;
 					props.fetchTeamsAlignmentMap(data);
 				}
 				setLoader(false);
@@ -656,7 +659,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>
 										),
-										!props.peopleAlignmentMap && (
+										/*!props.peopleAlignmentMap && (
 											<MenuItem
 												id={`ppl-alignment-map`}
 												onClick={(e) => {
@@ -682,7 +685,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
-										),
+										),*/
+										<MenuItem
+											id={`ppl-alignment-map`}
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												setAnchorEl(null);
+												setOpenMenu(false);
+												handleOnClickPerformanceSnapshot(e);
+											}}
+										>
+											<ListItemIcon>
+												<PerformUserMgtIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('Performance Snapshot')} />
+										</MenuItem>,
 										// props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
 										// 	<MenuItem
 										// 		key={`nudgeDirectReport`}
@@ -791,8 +809,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											// 	<></>
 											// ),
 											getPermissionResult &&
-												getPermissionResult.employeePermissions &&
-												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+											getPermissionResult.employeePermissions &&
+											checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 												// <MenuItem
 												// 	key={'req-one-on-one-okr'}
 												// 	id={'req-one-on-one-okr'}
@@ -835,92 +853,92 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>
 											),
 											goalType === 'kr' &&
-											!userDetail?.isSystemUser &&
-											!kr.isVirtualLink &&
-											!kr.isParentVirtualLink &&
-											// (kr.teamName === '' || kr.isCollaborator) &&  // discussed with Pragya
-											!kr.isContributor && (
-												<MenuItem
-													key={'become-a-contributor'}
-													id={'become-a-contributor'}
-													onClick={(e) => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleBecomeAContributor(kr, okr);
-													}}
-												>
-													<ListItemIcon>
-														<ContributorIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('becomeAContributor')} />
-												</MenuItem>
-											),
+												!userDetail?.isSystemUser &&
+												!kr.isVirtualLink &&
+												!kr.isParentVirtualLink &&
+												// (kr.teamName === '' || kr.isCollaborator) &&  // discussed with Pragya
+												!kr.isContributor && (
+													<MenuItem
+														key={'become-a-contributor'}
+														id={'become-a-contributor'}
+														onClick={(e) => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															handleBecomeAContributor(kr, okr);
+														}}
+													>
+														<ListItemIcon>
+															<ContributorIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('becomeAContributor')} />
+													</MenuItem>
+												),
 										]}
 
 									{alignmentMap &&
 										okr.employeeId >= 0 &&
 										userDetail.employeeId === okr.employeeId && [
 											!isLocked &&
-											goalType === 'okr' &&
-											!currentUser &&
-											okr.objectiveType === 1 &&
-											((okr.teamId &&
-												tabValue === 1 &&
-												okr.owner === userDetail.employeeId &&
-												okr.owner === okr.employeeId) ||
-												(okr.teamId && tabValue !== 1) ||
-												(!okr.teamId && userDetail.employeeId === okr.employeeId)) && [
-												checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
-													<MenuItem
-														key={'key-result-attribute'}
-														id={'key-result-attribute'}
-														onClick={() => {
-															setAnchorEl(null);
-															setOpenMenu(false);
-															openSettingsDrawer(okr);
-														}}
-													>
-														<ListItemIcon>
-															<SettingsIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('goalAttributeText')} />
-													</MenuItem>
-												) : (
-													<></>
-												),
-											],
+												goalType === 'okr' &&
+												!currentUser &&
+												okr.objectiveType === 1 &&
+												((okr.teamId &&
+													tabValue === 1 &&
+													okr.owner === userDetail.employeeId &&
+													okr.owner === okr.employeeId) ||
+													(okr.teamId && tabValue !== 1) ||
+													(!okr.teamId && userDetail.employeeId === okr.employeeId)) && [
+													checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
+														<MenuItem
+															key={'key-result-attribute'}
+															id={'key-result-attribute'}
+															onClick={() => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																openSettingsDrawer(okr);
+															}}
+														>
+															<ListItemIcon>
+																<SettingsIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('goalAttributeText')} />
+														</MenuItem>
+													) : (
+														<></>
+													),
+												],
 
 											goalType === 'kr' &&
-											!isLocked &&
-											!kr?.isLastStatusDraft &&
-											!currentUser &&
-											((kr.teamId &&
-												tabValue === 1 &&
-												kr.owner === userDetail.employeeId &&
-												kr.owner === kr.employeeId) ||
-												(kr.teamId && tabValue !== 1) ||
-												(!kr.teamId && userDetail.employeeId === kr.employeeId)) && [
-												checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
-													<MenuItem
-														key={'req-feedback-okr2'}
-														id={'req-feedback-okr2'}
-														onClick={() => {
-															setAnchorEl(null);
-															if (handleKRClick) {
-																handleKRClick(kr, okr);
-															}
-															setOpenMenu(false);
-														}}
-													>
-														<ListItemIcon>
-															<SettingsIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('KrAttributeText')} />
-													</MenuItem>
-												) : (
-													<></>
-												),
-											],
+												!isLocked &&
+												!kr?.isLastStatusDraft &&
+												!currentUser &&
+												((kr.teamId &&
+													tabValue === 1 &&
+													kr.owner === userDetail.employeeId &&
+													kr.owner === kr.employeeId) ||
+													(kr.teamId && tabValue !== 1) ||
+													(!kr.teamId && userDetail.employeeId === kr.employeeId)) && [
+													checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
+														<MenuItem
+															key={'req-feedback-okr2'}
+															id={'req-feedback-okr2'}
+															onClick={() => {
+																setAnchorEl(null);
+																if (handleKRClick) {
+																	handleKRClick(kr, okr);
+																}
+																setOpenMenu(false);
+															}}
+														>
+															<ListItemIcon>
+																<SettingsIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('KrAttributeText')} />
+														</MenuItem>
+													) : (
+														<></>
+													),
+												],
 											((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr?.isAnyFeedback)) && [
 												checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 													<MenuItem
@@ -991,106 +1009,105 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										]}
 
 									{!directReports &&
-										!currentUser &&
-										!peopleMap &&
-										!alignmentMap &&
-										okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+									!currentUser &&
+									!peopleMap &&
+									!alignmentMap &&
+									okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
-											((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) &&
+												((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) &&
 												checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
-												<MenuItem
-													key={'read-feedback-okr'}
-													id={'read-feedback-okr'}
-													onClick={() => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
-													}}
-												>
-													<ListItemIcon>
-														<ViewFeedback />
-													</ListItemIcon>
+													<MenuItem
+														key={'read-feedback-okr'}
+														id={'read-feedback-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<ViewFeedback />
+														</ListItemIcon>
 
-													<ListItemText primary={t('menuItemReadFeedback')} />
-												</MenuItem>
-											) : (
-												<></>
-											),
-											((goalType === 'okr' && !okr?.isLastStatusDraft) ||
-												(goalType === 'kr' && !kr?.isLastStatusDraft)) &&
+														<ListItemText primary={t('menuItemReadFeedback')} />
+													</MenuItem>
+												) : (
+													<></>
+												),
+												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
+													(goalType === 'kr' && !kr?.isLastStatusDraft)) &&
 												getPermissionResult &&
 												getPermissionResult.employeePermissions &&
 												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-												// <MenuItem
-												// 	key={'req-one-on-one-kr-okr'}
-												// 	id={'req-one-on-one-kr-okr'}
-												// 	onClick={() => {
-												// 		setAnchorEl(null);
-												// 		setOpenMenu(false);
-												// 		setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
-												// 	}}
-												// >
-												// 	<ListItemIcon>
-												// 		<RequestOneOnOneIcon />
-												// 	</ListItemIcon>
-												// 	<ListItemText primary={t('requestOnetoOne')} />
-												// </MenuItem>
-												<></>
-											) : (
-												<></>
-											),
-											<MenuItem
-												key={'notes-okr'}
-												id={'notes-okr'}
-												onClick={(e: any) => handleCfrOpen(e, type, kr, okr, 'notes')}
-											>
-												<ListItemIcon>
-													<NotesIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('Notes')} />
-											</MenuItem>,
-											!isLocked && okr.teamId < 1 &&
-											(
-												(goalType === 'okr' && !okr.isDefaultGoalObjective) ||
-												(goalType === 'kr' && kr && !kr.isDefaultGoalKey)
-											) && (
+													// <MenuItem
+													// 	key={'req-one-on-one-kr-okr'}
+													// 	id={'req-one-on-one-kr-okr'}
+													// 	onClick={() => {
+													// 		setAnchorEl(null);
+													// 		setOpenMenu(false);
+													// 		setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+													// 	}}
+													// >
+													// 	<ListItemIcon>
+													// 		<RequestOneOnOneIcon />
+													// 	</ListItemIcon>
+													// 	<ListItemText primary={t('requestOnetoOne')} />
+													// </MenuItem>
+													<></>
+												) : (
+													<></>
+												),
 												<MenuItem
-													key={'delete-okr'}
-													id={'delete-okr'}
-													onClick={(e: any) => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleDeleteOkr(e, okr, kr, type);
-													}}
+													key={'notes-okr'}
+													id={'notes-okr'}
+													onClick={(e: any) => handleCfrOpen(e, type, kr, okr, 'notes')}
 												>
 													<ListItemIcon>
-														<DeleteIcon />
+														<NotesIcon />
 													</ListItemIcon>
-													<ListItemText primary={t('delete')} />
-												</MenuItem>
-											),
+													<ListItemText primary={t('Notes')} />
+												</MenuItem>,
+												!isLocked &&
+													okr.teamId < 1 &&
+													((goalType === 'okr' && !okr.isDefaultGoalObjective) ||
+														(goalType === 'kr' && kr && !kr.isDefaultGoalKey)) && (
+														<MenuItem
+															key={'delete-okr'}
+															id={'delete-okr'}
+															onClick={(e: any) => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																handleDeleteOkr(e, okr, kr, type);
+															}}
+														>
+															<ListItemIcon>
+																<DeleteIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('delete')} />
+														</MenuItem>
+													),
 
-											!isLocked &&
-											okr.teamId > 0 &&
-											(props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && (
-												<MenuItem
-													key={'delete-okr'}
-													id={'delete-okr'}
-													onClick={(e: any) => {
-														setAnchorEl(null);
-														setOpenMenu(false);
-														handleDeleteOkr(e, okr, kr, type);
-													}}
-												>
-													<ListItemIcon>
-														<DeleteIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('delete')} />
-												</MenuItem>
-											),
-										]
+												!isLocked &&
+													okr.teamId > 0 &&
+													(props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && (
+														<MenuItem
+															key={'delete-okr'}
+															id={'delete-okr'}
+															onClick={(e: any) => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																handleDeleteOkr(e, okr, kr, type);
+															}}
+														>
+															<ListItemIcon>
+																<DeleteIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('delete')} />
+														</MenuItem>
+													),
+										  ]
 										: !isLocked && !peopleMap && !directReports && !alignmentMap && !currentUser
-											? [
+										? [
 												<MenuItem
 													key={'delete-all'}
 													id={'delete-all'}
@@ -1115,8 +1132,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('Notes')} />
 												</MenuItem>,
-											]
-											: [
+										  ]
+										: !directReports
+										? [
 												<MenuItem
 													key={'notes-okr'}
 													id={'notes-okr'}
@@ -1127,7 +1145,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('Notes')} />
 												</MenuItem>,
-											]}
+										  ]
+										: []}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
@@ -1160,8 +1179,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
 					objectiveDetail={okr}
-					setCallOut={() => { }}
-					setAnchorElCallouts={() => { }}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
 				/>
 			)}
 
@@ -1175,7 +1194,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					loggedInUser={false}
 					currentUser={{ employeeId: drawer.employeeId, firstName: drawer.okrData.firstName }}
 					showPersonalFeedback={false}
-					setFeedbackData={() => { }}
+					setFeedbackData={() => {}}
 					isPeoplePage={true}
 				/>
 			)}
@@ -1190,7 +1209,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					loggedInUser={false}
 					currentUser={{ employeeId: drawer.employeeId }}
 					showPersonalFeedback={false}
-					setFeedbackData={() => { }}
+					setFeedbackData={() => {}}
 				/>
 			)}
 
@@ -1204,7 +1223,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					loggedInUser={false}
 					currentUser={{ employeeId: drawer.employeeId }}
 					showPersonalFeedback={false}
-					setFeedbackData={() => { }}
+					setFeedbackData={() => {}}
 				/>
 			)}
 

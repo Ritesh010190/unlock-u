@@ -26,7 +26,7 @@ import { OKRButton } from './OKRButton';
 import ProgressLabel from './ProgressLabel';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { data, t, panelUsed, alignmentmapTab, cardId } = props;
+	const { data, t, panelUsed, alignmentmapTab, cardId, handleOnClickPerformanceSnapshot = () => {} } = props;
 	const directData = data.data ? data.data : data;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -220,6 +220,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 										poperContainer={false}
 										showGiveFeedback={1}
 										diagramInstance={props.diagramInstance}
+										handleOnClickPerformanceSnapshot={handleOnClickPerformanceSnapshot}
 									/>
 								</Box>
 							)}

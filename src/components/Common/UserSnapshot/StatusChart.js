@@ -2,13 +2,15 @@ import React, { useState, useEffect } from 'react';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@material-ui/core';
+import { createUUID } from '../../../config/utils';
 // import borderRadius from 'highcharts-border-radius';
 
 // borderRadius(Highcharts);
 
 export const StatusChart = (props) => {
-	const { chartData } = props;
+	const { chartData, statusChartKey } = props;
 	const [chartDetails, setChartDetails] = useState(null);
+
 	const columnWithGroupedChartData = {
 		credits: {
 			enabled: false,
@@ -18,8 +20,9 @@ export const StatusChart = (props) => {
 			type: 'column',
 			inverted: true,
 			polar: true,
-			// margin: [0, 0, 50, 0], // top, right, bottom, left
-			marginBottom: 50,
+			//margin: [0, 0, 0, 0], // top, right, bottom, left
+
+			marginBottom: 70,
 			backgroundColor: 'transparent',
 			spacingTop: '0',
 			spacingBottom: '0',
@@ -30,10 +33,24 @@ export const StatusChart = (props) => {
 			align: 'left',
 		},
 		tooltip: {
-			outside: true,
+			// outside: true,
+			valueSuffix: '',
+			borderWidth: 0,
+			shadow: false,
+			useHTML: true,
+			backgroundColor: '#292929',
+			borderColor: 'none',
+			padding: 0,
+			style: {
+				color: '#fff',
+				fontWeight: 'normal',
+				fontFamily: 'Lato',
+				fontSize: '12px',
+				zIndex: '1',
+			},
 		},
 		pane: {
-			size: '71%',
+			size: '87%',
 			innerSize: '20%',
 			endAngle: 270,
 		},
@@ -65,7 +82,7 @@ export const StatusChart = (props) => {
 			endOnTick: true,
 			showLastLabel: true,
 			min: 0,
-			max: 10,
+			// max: 10,
 			minTickInterval: 1,
 			tickInterval: 1,
 			labels: {
@@ -75,14 +92,15 @@ export const StatusChart = (props) => {
 					fontWeight: '700',
 					fontFamily: 'Lato',
 				},
+				distance: 9,
 			},
 		},
 		plotOptions: {
 			column: {
 				stacking: 'normal',
 				borderWidth: 0,
-				pointPadding: 0.1,
-				groupPadding: 0.2,
+				pointPadding: 0,
+				groupPadding: 0.25,
 			},
 		},
 		legend: {
@@ -113,14 +131,18 @@ export const StatusChart = (props) => {
 
 	useEffect(() => {
 		if (chartData && chartData?.series && chartData?.series?.length) {
-			columnWithGroupedChartData.series = chartData?.series || [];
+			columnWithGroupedChartData.series =
+				[...chartData?.series].map((item) => {
+					const data = { ...item };
+					return data;
+				}) || [];
 			setChartDetails(columnWithGroupedChartData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
 	return (
-		<Box className='status-react-chart-wrap'>
+		<Box className='status-react-chart-wrap' key={createUUID() || statusChartKey}>
 			<HighchartsReact highcharts={Highcharts} options={chartDetails} />
 		</Box>
 	);
