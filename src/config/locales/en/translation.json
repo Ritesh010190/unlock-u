@@ -1719,5 +1719,6 @@
 	"fileTypeDefaultBulkUpload": "File type should be .xlsx",
 	"helpText":"Hello, how can I help you?",
 	"noHistory":"No History",
-	"conversationHistoryMsg":"Your conversation history will appear here"
+	"conversationHistoryMsg":"Your conversation history will appear here",
+	"newChat":"New Chat"
 }

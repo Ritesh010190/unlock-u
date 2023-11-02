@@ -44,9 +44,9 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const userDetails = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const boxArray: string[] = [
-		'Improve sale revenue give me 5 case studies',
-		'Find the case study of Rolls Royce export control process',
-		'Examples of most important KPIs for product team',
+		'Steps to create OKRs in Unlock',
+		'Holiday list between Aug to Dec for India employees',
+		'Sales Pitch for a Healthcare Lead',
 	];
 	const [historyToAdd, setHistoryToAdd] = useState<any>(null);
 
@@ -87,26 +87,6 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				promptid: '',
 			};
 			const response: any = await dispatch(getChatBot(data));
-			const response1: any = {
-				data: {
-					success: true,
-					message: null,
-					data: {
-						chatid: '9571c921-0975-4700-a0cd-391b825ef1e3',
-						chat: [
-							{
-								conversation_id: 'f01d5044-49b8-40ab-b085-317db2324a40',
-								prompt_id: '1fad7961-ccf1-4868-afa0-bda2cdf4ca8d',
-								prompt: 'shiv',
-								response:
-									'I\'m sorry, but based on the given context information, I cannot provide an answer to the query "shiv." The context information does not contain any relevant information about "shiv."',
-								filename: [],
-							},
-						],
-					},
-					status_code: 200,
-				},
-			};
 			if (chatDataCopy[chatDataCopy.length - 1]) {
 				setChatId(response.data.data.chatid);
 				response.data.data.chat.forEach((resp: any) => {
@@ -155,9 +135,12 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-
+	const initiateNewChat = () => {
+		setChatId('');
+		setChatData([]);
+		setChatBot('');
+	}
 	const showHistoryPrompt = async (chatHistoryData: any) => {
-
 		if (chatHistoryData && chatHistoryData.chatData.length > 0) {
 			let chatDataCopy: any[] = [];
 			chatHistoryData.chatData.forEach((cData: any) => {
@@ -175,11 +158,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			setChatData(chatDataCopy);
 		}
 	};
-	
+
 	const addToHistory = (resp: any, chatString: string) => {
 		setHistoryToAdd({
 			...resp,
-			Chat: JSON.stringify(resp.chat),
+			ChatId: resp.chatid,
 			ChatTitle: chatString,
 		});
 	};
@@ -370,12 +353,15 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='chat-bot-modal-content-right'>
-									{ <ChatBotHistory
-										{...props}
-										showHistoryPrompt={showHistoryPrompt}
-										historyToAdd={historyToAdd}
-										setHistoryToAdd={setHistoryToAdd}
-									/> }
+									{
+										<ChatBotHistory
+											{...props}
+											showHistoryPrompt={showHistoryPrompt}
+											historyToAdd={historyToAdd}
+											setHistoryToAdd={setHistoryToAdd}
+											initiateNewChat={initiateNewChat}
+										/>
+									}
 								</Box>
 							</Box>
 						</DialogContent>

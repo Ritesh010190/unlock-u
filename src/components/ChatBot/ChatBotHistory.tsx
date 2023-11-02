@@ -10,11 +10,14 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { useDispatch } from 'react-redux';
 import { getHistoryChatBot } from '../../action/common';
 import { DefaultOrigin } from '../../config/constant';
+import { OKRButton } from '../Common/OKRButton';
+import { AddIconSvg } from '../../config/svg/CommonSvgIcon';
 
 export const ChatBotHistory: React.FC<any> = (props) => {
-	const { showHistoryPrompt, historyToAdd, setHistoryToAdd } = props;
+	const { showHistoryPrompt, historyToAdd, setHistoryToAdd, initiateNewChat } = props;
 	const { t } = useTranslation();
-	const [chatHistoryData, setChatHistoryData] = useState<any[]>([]);
+	const [loading, setLoading] = useState<boolean>(false);
+	const [selectedId, setSelectedId] = useState<string>('');
 	const dispatch = useDispatch();
 	const [chatHistoryListData, setChatHistoryListData] = useState<any[]>([]);
 	const userDetails = getUserDetails();
@@ -29,7 +32,18 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 				sortData[0] = {};
 				sortData[0].data = [];
 			}
-			sortData[0].data = [historyToAdd].concat(sortData[0].data);
+
+			const selectedChatIndex = sortData[0].data.findIndex(
+				(chatHistoryRec: any) => chatHistoryRec.ChatId === historyToAdd?.ChatId
+			);
+			if (selectedChatIndex !== -1) {
+				let chatData = { ...sortData[0].data[selectedChatIndex] };
+				let existingChat = JSON.parse(chatData.Chat);
+				existingChat = existingChat.concat(historyToAdd.chat);
+				sortData[0].data[selectedChatIndex].Chat = JSON.stringify(existingChat);
+			} else {
+				sortData[0].data = [historyToAdd].concat(sortData[0].data);
+			}
 			setChatHistoryListData(sortData);
 			setHistoryToAdd(null);
 		}
@@ -52,26 +66,40 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 		setChatHistoryListData(sortData);
 	};
 	const chatBotResponse = async () => {
+		setLoading(true);
 		let data: any = {
 			tenantid: 'UzKobEkelgKT6PuWqGg',
 			subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
 			useremailid: userDetails.emailId,
 		};
 		const response: any = await dispatch(getHistoryChatBot(data));
-		console.log(response);
 		if (response.status === 200) {
+			setLoading(false);
 			sortHistoryData(response.data);
 		}
 	};
 	const addToUI = (historyData: any) => {
 		if (historyData.Chat) {
+			setSelectedId(historyData.ChatId);
 			let jsonData = JSON.parse(historyData.Chat);
 			showHistoryPrompt({ ...historyData, chatData: jsonData });
 		}
 	};
 	return (
 		<Box className='chat-bot-history-sec'>
-			<Typography variant='h2'>{t('historyLabel')}</Typography>
+			<Box className='chat-bot-history-sec-head'>
+				<Typography variant='h2'>{t('historyLabel')}</Typography>
+				<OKRButton
+					className='btn-small-text'
+					id={'new-chat-btn'}
+					icon={<AddIconSvg />}
+					text={t('newChat')}
+					handleClick={() => {
+						setSelectedId('');
+						initiateNewChat();
+					}}
+				/>
+			</Box>
 			<Box className='chat-bot-history-block'>
 				{chatHistoryListData.length > 0 ? (
 					chatHistoryListData.map((historyData: any, index: number) => {
@@ -82,6 +110,7 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 									{historyData?.data.map((history: any) => {
 										return (
 											<ListItem
+												className={`${history.ChatId === selectedId ? 'active': ''} listclass`}
 												onClick={() => {
 													addToUI(history);
 												}}
@@ -99,6 +128,8 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 							</Box>
 						);
 					})
+				) : loading ? (
+					<Box className='no-history-area'>Loading...</Box>
 				) : (
 					<Box className='no-history-area'>
 						<Typography variant='h4'>{t('noHistory')}</Typography>

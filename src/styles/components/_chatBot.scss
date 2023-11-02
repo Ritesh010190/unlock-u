@@ -192,12 +192,27 @@
 					}
 				}
 				.chat-bot-history-sec {
+					.chat-bot-history-sec-head {
+						margin-bottom: 15px;
+						@include flex;
+						@include align-items(center);
+						@include justify-content(space-between);
+						.btn-small-text {
+							color: $color-white;
+							text-transform: unset !important;
+							svg {
+								margin-right: 5px;
+								width: 10px;
+								height: 10px;
+								path {
+									stroke: $color-white;
+								}
+							}
+						}
+					}
 					.MuiTypography-h2,
 					.MuiTypography-h5 {
 						color: $color-white;
-					}
-					.MuiTypography-h2 {
-						margin-bottom: 15px;
 					}
 					.chat-bot-history-block {
 						min-height: 345px;
