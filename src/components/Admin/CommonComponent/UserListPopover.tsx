@@ -16,7 +16,17 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const AssignedUserListPopover: React.FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl, poperContainer, t, assignedUserDetails, roleData } = props;
+	const {
+		open,
+		anchorEl,
+		setOpen,
+		setAnchorEl,
+		poperContainer,
+		t,
+		assignedUserDetails,
+		roleData,
+		isHoverListTitleVisible,
+	} = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -34,9 +44,13 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 		>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='assignedUser-details-inner'>
-					<Box className='assignedUser-details-head'>
-						<Typography variant='h4'>{t('assignedUsers')}</Typography>
-					</Box>
+					{isHoverListTitleVisible ? (
+						<Box className='assignedUser-details-head'>
+							<Typography variant='h4'>{t('assignedUsers')}</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
 					<MenuList className='assignedUser-details-list'>
 						{assignedUserDetails &&
 							assignedUserDetails.length > 0 &&
