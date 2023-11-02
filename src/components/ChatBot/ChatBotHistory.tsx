@@ -5,6 +5,8 @@ import '../../styles/components/_chatBot.scss';
 import { CommentIcon } from '../../config/svg/CommonSvg';
 import { dateDifferenceInDays, getDueDays } from '../../config/utils';
 import moment from 'moment';
+import NoHistoryImg from '../../images/add-user-img.svg';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 export const ChatBotHistory: React.FC<any> = (props) => {
 	const { showHistoryPrompt, historyToAdd, setHistoryToAdd } = props;
@@ -102,7 +104,7 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 		<Box className='chat-bot-history-sec'>
 			<Typography variant='h2'>{t('historyLabel')}</Typography>
 			<Box className='chat-bot-history-block'>
-				{chatHistoryListData.map((historyData: any, index: number) => {
+				{chatHistoryListData.length > 0 ? chatHistoryListData.map((historyData: any, index: number) => {
 					return (
 						<Box className='chat-bot-history-list'>
 							<Typography variant='h5'>{index === 0 ? 'Today' : 'Past 7 days'}</Typography>
@@ -126,7 +128,19 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 							</List>
 						</Box>
 					);
-				})}
+				}): 
+				
+				<Box className='no-history-area'>
+				<Typography variant='h4'>{t('noHistory')}</Typography>
+				<Typography variant='body2'>{t('conversationHistoryMsg')}</Typography>
+				<AnimatedIcon
+					className='no-history-img'
+					width='157'
+					type='image/svg+xml'
+					alt='No History'
+					imagePath={NoHistoryImg}
+				/>
+			</Box>}
 			</Box>
 		</Box>
 	);

@@ -31,7 +31,6 @@ import { getUserDetails, getUserName } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { downloadFile } from '../../action/myGoal';
 import { ChatBotHistory } from './ChatBotHistory';
-import NoHistoryImg from '../../images/add-user-img.svg';
 import { DefaultOrigin } from '../../config/constant';
 
 export const ChatBot: React.FC<any> = (props: any) => {
@@ -369,23 +368,12 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='chat-bot-modal-content-right'>
-									{/* <ChatBotHistory
+									{ <ChatBotHistory
 										{...props}
 										showHistoryPrompt={showHistoryPrompt}
 										historyToAdd={historyToAdd}
 										setHistoryToAdd={setHistoryToAdd}
-									/> */}
-									<Box className='no-history-area'>
-										<Typography variant='h4'>{t('noHistory')}</Typography>
-										<Typography variant='body2'>{t('conversationHistoryMsg')}</Typography>
-										<AnimatedIcon
-											className='no-history-img'
-											width='157'
-											type='image/svg+xml'
-											alt='No History'
-											imagePath={NoHistoryImg}
-										/>
-									</Box>
+									/> }
 								</Box>
 							</Box>
 						</DialogContent>
