@@ -102,6 +102,11 @@
 					.chat-bot-img {
 						margin-top: 10px;
 						margin-right: 10px;
+						width: 30px;
+						height: 30px;
+						padding: 4px;
+						background: $color-new-common2;
+						@include border-radius(30px);
 					}
 					.generated-response-content {
 						width: calc(100% - 40px);
@@ -241,6 +246,23 @@
 								margin-bottom: 0;
 							}
 						}
+					}
+				}
+				.no-history-area {
+					margin-top: 100px;
+					@include flex;
+					@include flex-direction(column);
+					@include align-items(center);
+					.MuiTypography-root {
+						text-align: center;
+						color: $color-white;
+					}
+					.MuiTypography-body2 {
+						margin-bottom: 15px;
+						font-weight: $font-weight-regular;
+					}
+					.MuiTypography-h2 {
+						margin-bottom: 5px;
 					}
 				}
 			}

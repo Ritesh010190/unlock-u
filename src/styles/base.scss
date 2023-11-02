@@ -1791,17 +1791,33 @@ body {
 			width: 84px;
 			height: 42px;
 			@include border-radius(42px);
-			z-index: 1;
+			z-index: 3;
 		}
 		.chat-bot-help-txt-box {
+			padding: 17px 0 0 22px;
 			width: 194px;
 			height: 40px;
 			position: absolute;
 			right: -194px;
 			bottom: 8px;
-			z-index: 9998;
+			z-index: 1;
 			@include transition(all ease-in-out 0.25s);
 			background: url(../images/chat-bot-help-text-bg.svg) no-repeat;
+			.MuiTypography-h6 {
+				@include flex;
+				@include align-items(center);
+				font-weight: $font-weight-regular;
+				color: $color-white;
+			}
+			.blinking-cursor {
+				margin-left: 2px;
+				display: inline-block;
+				vertical-align: baseline;
+				width: 1.4px; /* Width of the cursor line */
+				height: 12px; /* Height of the cursor line */
+				background-color: $color-white; /* Cursor line color */
+				@include animation(blink 0.5s infinite);
+			}
 		}
 		&:hover {
 			.chat-bot-help-txt-box {
@@ -1810,6 +1826,8 @@ body {
 		}
 	}
 	.chat-bot-btn {
+		position: relative;
+		z-index: 2;
 		padding: 6px 12px;
 		width: 84px;
 		height: 42px;

@@ -1716,5 +1716,8 @@
 	"noCoursesSubHead":"Courses enable skills improvement",
 	"designationNotFound": "Designation Not Found",
 	"jobLevelNotFound": "Job Level Not Found",
-	"fileTypeDefaultBulkUpload": "File type should be .xlsx"
+	"fileTypeDefaultBulkUpload": "File type should be .xlsx",
+	"helpText":"Hello, how can I help you?",
+	"noHistory":"No History",
+	"conversationHistoryMsg":"Your conversation history will appear here"
 }

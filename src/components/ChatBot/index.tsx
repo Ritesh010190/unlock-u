@@ -28,11 +28,10 @@ import { getChatBot } from '../../action/common';
 import { Enums } from '../../config/enums';
 import { useDispatch } from 'react-redux';
 import { getUserDetails, getUserName } from '../../config/utils';
-import AddUserImg from '../../images/add-user-img.svg';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { CommentIcon } from '../../config/svg/CommonSvg';
 import { downloadFile } from '../../action/myGoal';
 import { ChatBotHistory } from './ChatBotHistory';
+import NoHistoryImg from '../../images/add-user-img.svg';
 
 export const ChatBot: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -181,7 +180,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									}
 								/>
 								<Box className='chat-bot-help-txt-box'>
-									<Typography>Hello, how can I help you?</Typography>
+									<Typography variant='h6'>
+										{t('helpText')}
+										<span className='blinking-cursor'></span>
+									</Typography>
 								</Box>
 							</Box>
 						</>
@@ -258,7 +260,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 														<Box className='generated-response-box'>
 															<AnimatedIcon
 																className='chat-bot-img'
-																width='24'
+																width='21'
 																type='image/svg+xml'
 																alt='No user'
 																imagePath={ChatBotIcon}
@@ -343,12 +345,23 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='chat-bot-modal-content-right'>
-									<ChatBotHistory
+									{/* <ChatBotHistory
 										{...props}
 										showHistoryPrompt={showHistoryPrompt}
 										historyToAdd={historyToAdd}
 										setHistoryToAdd={setHistoryToAdd}
-									/>
+									/> */}
+									<Box className='no-history-area'>
+										<Typography variant='h4'>{t('noHistory')}</Typography>
+										<Typography variant='body2'>{t('conversationHistoryMsg')}</Typography>
+										<AnimatedIcon
+											className='no-history-img'
+											width='157'
+											type='image/svg+xml'
+											alt='No History'
+											imagePath={NoHistoryImg}
+										/>
+									</Box>
 								</Box>
 							</Box>
 						</DialogContent>
