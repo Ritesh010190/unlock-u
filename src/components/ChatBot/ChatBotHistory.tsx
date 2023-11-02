@@ -95,7 +95,7 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 	const addToUI = (historyData: any) => {
 		if (historyData.Chat) {
 			let jsonData = JSON.parse(historyData.Chat);
-			showHistoryPrompt(jsonData);
+			showHistoryPrompt({ ...historyData, chatData: jsonData });
 		}
 	};
 	return (
