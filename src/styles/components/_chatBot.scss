@@ -199,10 +199,14 @@
 						@include justify-content(space-between);
 						.btn-small-text {
 							color: $color-white;
+							text-transform: unset !important;
 							svg {
 								margin-right: 5px;
-								width: 12px;
-								height: 12px;
+								width: 10px;
+								height: 10px;
+								path {
+									stroke: $color-white;
+								}
 							}
 						}
 					}
