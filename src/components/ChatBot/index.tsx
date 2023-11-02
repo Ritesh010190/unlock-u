@@ -88,8 +88,8 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				conversationid: '',
 				promptid: '',
 			};
-			//const response: any = await dispatch(getChatBot(data));
-			const response: any = {
+			const response: any = await dispatch(getChatBot(data));
+			const response1: any = {
 				data: {
 					success: true,
 					message: null,
