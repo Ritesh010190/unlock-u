@@ -299,52 +299,52 @@
 	gap: 30px 20px;
 	.feedback-states-area {
 		margin: 0;
-		flex: 1 1 171px;
-		max-width: 172px;
-	}
-	.feedback-state-box {
-		width: 100%;
-		background: $color-white;
-		border: 1.4px solid $color-border-tile;
-		@include border-radius(6px);
-		padding: 20px 16px;
-		margin-right: 0px;
-		cursor: default;
-		.MuiTypography-h5 {
-			margin-bottom: 10px;
-		}
-		.title-box {
-			margin-bottom: 30px;
-			@include flex;
-			@include justify-content(space-between);
-		}
-		.feedback-state-title {
-			@include flex;
-			@include align-items(center);
-			font-size: $font-size-h1;
-			line-height: $line-height1;
-			font-weight: $font-weight-black;
-			margin: 0px;
-			svg {
-				margin-right: 5px;
-				width: 16px;
-				height: 16px;
-			}
-			sup {
-				font-size: $font-size-base;
-				line-height: $line-height5;
-				margin-top: -12px;
-				margin-left: 3px;
-			}
-		}
-		&:hover {
+		flex: 1 1 169px;
+		max-width: 169px;
+		.feedback-state-box {
+			width: 100%;
+			background: $color-white;
 			border: 1.4px solid $color-border-tile;
-			box-shadow: none;
-			opacity: 1;
-		}
-		&.active {
-			border: 1.4px solid rgba($color-primary1, 0.5);
-			@include default-shadow;
+			@include border-radius(6px);
+			padding: 20px 15px;
+			margin-right: 0px;
+			cursor: default;
+			.MuiTypography-h5 {
+				margin-bottom: 10px;
+			}
+			.title-box {
+				margin-bottom: 30px;
+				@include flex;
+				@include justify-content(space-between);
+			}
+			.feedback-state-title {
+				@include flex;
+				@include align-items(center);
+				font-size: $font-size-h1;
+				line-height: $line-height1;
+				font-weight: $font-weight-black;
+				margin: 0px;
+				svg {
+					margin-right: 5px;
+					width: 16px;
+					height: 16px;
+				}
+				sup {
+					font-size: $font-size-base;
+					line-height: $line-height5;
+					margin-top: -12px;
+					margin-left: 3px;
+				}
+			}
+			&:hover {
+				border: 1.4px solid $color-border-tile;
+				box-shadow: none;
+				opacity: 1;
+			}
+			&.active {
+				border: 1.4px solid rgba($color-primary1, 0.5);
+				@include default-shadow;
+			}
 		}
 	}
 }

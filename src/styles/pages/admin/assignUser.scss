@@ -190,6 +190,9 @@
 						overflow: hidden;
 						text-overflow: ellipsis;
 					}
+					&.user-name-only {
+						@include align-items(center);
+					}
 				}
 				.assignedUser-details-right {
 					padding-right: 0.625em;
