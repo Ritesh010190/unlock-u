@@ -20,6 +20,7 @@ import {
 	AlignmentMapIcon,
 	ContributorIcon,
 	NotesIcon,
+	PerformUserMgtIcon,
 } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
@@ -75,6 +76,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		krId = 0,
 		isOpenedMoreActionObj = [],
 		isOpenedMoreActionKr = [],
+		handleOnClickPerformanceSnapshot = () => {},
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
@@ -657,7 +659,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('viewOkr')} />
 											</MenuItem>
 										),
-										!props.peopleAlignmentMap && (
+										/*!props.peopleAlignmentMap && (
 											<MenuItem
 												id={`ppl-alignment-map`}
 												onClick={(e) => {
@@ -683,7 +685,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
-										),
+										),*/
+										<MenuItem
+											id={`ppl-alignment-map`}
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												setAnchorEl(null);
+												setOpenMenu(false);
+												handleOnClickPerformanceSnapshot(e);
+											}}
+										>
+											<ListItemIcon>
+												<PerformUserMgtIcon />
+											</ListItemIcon>
+											<ListItemText primary={t('Performance Snapshot')} />
+										</MenuItem>,
 										// props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
 										// 	<MenuItem
 										// 		key={`nudgeDirectReport`}
@@ -1116,7 +1133,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemText primary={t('Notes')} />
 												</MenuItem>,
 										  ]
-										: [
+										: !directReports
+										? [
 												<MenuItem
 													key={'notes-okr'}
 													id={'notes-okr'}
@@ -1127,7 +1145,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('Notes')} />
 												</MenuItem>,
-										  ]}
+										  ]
+										: []}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>

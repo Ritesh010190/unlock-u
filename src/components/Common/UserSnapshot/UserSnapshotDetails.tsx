@@ -41,6 +41,7 @@ import { getEngagement, getFeedbackDetails, getOkrProgressStatusAndPerformance }
 import { Enums } from '../../../config/enums';
 import { SnapshotDropdown } from './SnapshotDropdown';
 import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
+import { ReflectionCheckInDetails } from './ReflectionCheckInDetails';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, setLoader } = props; // performanceCycle, isTeamAssessment,
@@ -51,7 +52,6 @@ export const UserSnapshotDetails = (props: any) => {
 	const [startComponentDetails, setStartComponentDetails] = useState<any>(null);
 	const [middleComponentDetails, setMiddleComponentDetails] = useState<any>(null);
 	const [lastComponentDetails, setLastComponentDetails] = useState<any>(null);
-	const [tabSelected, setTabSelected] = useState<number>(0);
 	const [showReflections, setShowReflections] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -480,7 +480,12 @@ export const UserSnapshotDetails = (props: any) => {
 								{middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInWeeklyDatesResponse &&
 								middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInWeeklyDatesResponse?.length ? (
 									<>
-										<Box className='popup-head'>
+										<ReflectionCheckInDetails
+											t={t}
+											middleComponentDetails={middleComponentDetails}
+											handleHideReflectionsClick={handleHideReflectionsClick}
+										/>
+										{/* <Box className='popup-head'>
 											<Box className='popup-title'>
 												<Typography variant='body2'>Reflections</Typography>
 												<OKRButton
@@ -490,7 +495,6 @@ export const UserSnapshotDetails = (props: any) => {
 												/>
 											</Box>
 											<ReflectionsTabs
-												{...props}
 												tabSelected={tabSelected}
 												setTabSelected={setTabSelected}
 												tabDetails={
@@ -504,7 +508,7 @@ export const UserSnapshotDetails = (props: any) => {
 													return (
 														<ProgressTabPanel value={tabSelected} index={indexVal}>
 															{tabData?.reflections ? (
-																<Typography dangerouslySetInnerHTML={{ __html: tabData?.reflections }}></Typography>
+																<Box dangerouslySetInnerHTML={{ __html: tabData?.reflections }}></Box>
 															) : (
 																<Box className='not-found'>
 																	<AnimatedIcon
@@ -526,7 +530,7 @@ export const UserSnapshotDetails = (props: any) => {
 													);
 												}
 											)}
-										</Box>
+										</Box> */}
 									</>
 								) : (
 									<></>
@@ -539,7 +543,6 @@ export const UserSnapshotDetails = (props: any) => {
 							<Box className='feedback-snapshot-area'>
 								{lastComponentDetails?.userDirectReportees?.length ? (
 									<FeedbackTile
-										{...props}
 										tileIcon={<DirectReportsIcon />}
 										tileScore={lastComponentDetails?.userDirectReportees?.length || Enums.ZERO}
 										tileTitle={t('DirectReportsLable')}
@@ -550,7 +553,6 @@ export const UserSnapshotDetails = (props: any) => {
 									<></>
 								)}
 								<FeedbackTile
-									{...props}
 									tileIcon={<ViewFeedback />}
 									tileScore={lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO}
 									tileTitle={t('Feedback Received')}
@@ -561,7 +563,6 @@ export const UserSnapshotDetails = (props: any) => {
 									} feedback/s received from me`}
 								/>
 								<FeedbackTile
-									{...props}
 									tileIcon={<GiveFeedbackIcon />}
 									tileScore={lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO}
 									tileTitle={t('Feedback  Given')}
@@ -572,7 +573,6 @@ export const UserSnapshotDetails = (props: any) => {
 									} feedback/s given to me`}
 								/>
 								<FeedbackTile
-									{...props}
 									tileIcon={<FeedbackAddressedIcon />}
 									tileScore={
 										<>
@@ -591,7 +591,6 @@ export const UserSnapshotDetails = (props: any) => {
 									} feedback/s requested by me`}
 								/>
 								<FeedbackTile
-									{...props}
 									tileIcon={<RequestOneOnOneIcon2 />}
 									tileScore={lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO}
 									tileTitle={t('1-on-1 Attended')}
@@ -602,7 +601,6 @@ export const UserSnapshotDetails = (props: any) => {
 									}  meeting/s attended with me`}
 								/>
 								<FeedbackTile
-									{...props}
 									tileIcon={<RecognizedIcon />}
 									tileSecondIcon={<RewardsIcon />}
 									tileScore={
