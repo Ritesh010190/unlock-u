@@ -16,7 +16,18 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const AssignedUserListPopover: React.FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl, poperContainer, t, assignedUserDetails, roleData } = props;
+	const {
+		open,
+		anchorEl,
+		setOpen,
+		setAnchorEl,
+		poperContainer,
+		t,
+		assignedUserDetails,
+		roleData,
+		isHoverListTitleVisible,
+		isShowSecondaryText,
+	} = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -34,9 +45,13 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 		>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='assignedUser-details-inner'>
-					<Box className='assignedUser-details-head'>
-						<Typography variant='h4'>{t('assignedUsers')}</Typography>
-					</Box>
+					{isHoverListTitleVisible ? (
+						<Box className='assignedUser-details-head'>
+							<Typography variant='h4'>{t('assignedUsers')}</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
 					<MenuList className='assignedUser-details-list'>
 						{assignedUserDetails &&
 							assignedUserDetails.length > 0 &&
@@ -72,16 +87,22 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 													)
 												}
 												secondary={
-													item?.designation && item?.designation?.length > 42 ? (
-														<Tooltip title={item?.designation} arrow>
-															<Typography variant='subtitle2' className='secondary-text tooltip-text'>
-																{item?.designation}
-															</Typography>
-														</Tooltip>
+													isShowSecondaryText ? (
+														<>
+															{item?.designation && item?.designation?.length > 42 ? (
+																<Tooltip title={item?.designation} arrow>
+																	<Typography variant='subtitle2' className='secondary-text tooltip-text'>
+																		{item?.designation}
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='subtitle2' className='secondary-text'>
+																	{item?.designation || t('notAvailable')}
+																</Typography>
+															)}
+														</>
 													) : (
-														<Typography variant='subtitle2' className='secondary-text'>
-															{item?.designation || t('notAvailable')}
-														</Typography>
+														<></>
 													)
 												}
 											/>

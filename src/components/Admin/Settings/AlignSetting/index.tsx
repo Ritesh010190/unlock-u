@@ -454,8 +454,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 							: [];
 					const newRow = {
 						...defaultGoalKeyObject,
-						startDate: selectedCycleDetails?.startDate,
-						endDate: selectedCycleDetails?.endDate,
+						startDate: updatedDetails?.startDate || selectedCycleDetails?.startDate,
+						endDate: updatedDetails?.endDate || selectedCycleDetails?.endDate,
 						defaultGoalKeyAssignMappings:
 							updatedDetails?.assignType === Enums.FOUR
 								? updatedDetails?.assignIds
@@ -516,7 +516,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									return kr;
 							  })
 							: [];
-					//console.log(updatedDetails);
+
 					setEditDetails(entity);
 					setDefaultOkrFormDetails({ ...updatedDetails });
 					setDefaultOkrOpen(true);

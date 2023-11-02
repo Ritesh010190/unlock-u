@@ -45,7 +45,7 @@ export const ImportAdminOkr: React.FC<any> = (props) => {
 		if (size >= 1024) {
 			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
 		} else if (!format.includes(fileType.toLowerCase())) {
-			enqueueSnackbar(t('fileType4BulkUpload'), { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(t('fileTypeDefaultBulkUpload'), { variant: 'error', autoHideDuration: 5000 });
 		} else {
 			//setLoader(true);
 			let fileObj = { filePath: file, fileName: file.name, fileUploaded: true };

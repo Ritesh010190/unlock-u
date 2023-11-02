@@ -168,12 +168,16 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																					) : null
 																				}
 																				onChange={(e: any) => handleRatingScaleNameChange(e, scale)}
-																				inputProps={{
-																					maxLength:
-																						customScaleDetails?.scaleTypeId === Enums.ONE
-																							? startRatingScaleNameMaxLength
-																							: ratingScaleNameMaxLength,
-																				}}
+																				inputProps={
+																					customScaleDetails?.scaleTypeId === Enums.TWO
+																						? {}
+																						: {
+																								maxLength:
+																									customScaleDetails?.scaleTypeId === Enums.ONE
+																										? startRatingScaleNameMaxLength
+																										: ratingScaleNameMaxLength,
+																						  }
+																				}
 																				InputLabelProps={{
 																					shrink: true,
 																				}}
@@ -188,6 +192,8 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																				}}
 																			/>
 																			{isDisable || customScaleType === 'View' ? (
+																				<></>
+																			) : customScaleDetails?.scaleTypeId === Enums.TWO ? (
 																				<></>
 																			) : (
 																				<Typography variant='h6'>
