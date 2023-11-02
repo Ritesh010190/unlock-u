@@ -157,6 +157,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	};
 
 	const showHistoryPrompt = async (chatHistoryData: any) => {
+
 		if (chatHistoryData && chatHistoryData.chatData.length > 0) {
 			let chatDataCopy: any[] = [];
 			chatHistoryData.chatData.forEach((cData: any) => {
@@ -174,6 +175,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			setChatData(chatDataCopy);
 		}
 	};
+	
 	const addToHistory = (resp: any, chatString: string) => {
 		setHistoryToAdd({
 			...resp,
