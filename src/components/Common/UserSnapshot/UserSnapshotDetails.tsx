@@ -41,6 +41,7 @@ import { getEngagement, getFeedbackDetails, getOkrProgressStatusAndPerformance }
 import { Enums } from '../../../config/enums';
 import { SnapshotDropdown } from './SnapshotDropdown';
 import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
+import { ReflectionCheckInDetails } from './ReflectionCheckInDetails';
 
 export const UserSnapshotDetails = (props: any) => {
 	const { selectedUser, setLoader } = props; // performanceCycle, isTeamAssessment,
@@ -51,7 +52,6 @@ export const UserSnapshotDetails = (props: any) => {
 	const [startComponentDetails, setStartComponentDetails] = useState<any>(null);
 	const [middleComponentDetails, setMiddleComponentDetails] = useState<any>(null);
 	const [lastComponentDetails, setLastComponentDetails] = useState<any>(null);
-	const [tabSelected, setTabSelected] = useState<number>(0);
 	const [showReflections, setShowReflections] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -480,7 +480,12 @@ export const UserSnapshotDetails = (props: any) => {
 								{middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInWeeklyDatesResponse &&
 								middleComponentDetails?.performanceSnapshotCheckInResponse?.checkInWeeklyDatesResponse?.length ? (
 									<>
-										<Box className='popup-head'>
+										<ReflectionCheckInDetails
+											t={t}
+											middleComponentDetails={middleComponentDetails}
+											handleHideReflectionsClick={handleHideReflectionsClick}
+										/>
+										{/* <Box className='popup-head'>
 											<Box className='popup-title'>
 												<Typography variant='body2'>Reflections</Typography>
 												<OKRButton
@@ -525,7 +530,7 @@ export const UserSnapshotDetails = (props: any) => {
 													);
 												}
 											)}
-										</Box>
+										</Box> */}
 									</>
 								) : (
 									<></>
