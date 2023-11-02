@@ -5,6 +5,8 @@ import '../../styles/components/_chatBot.scss';
 import { CommentIcon } from '../../config/svg/CommonSvg';
 import { dateDifferenceInDays, getDueDays } from '../../config/utils';
 import moment from 'moment';
+import { OKRButton } from '../Common/OKRButton';
+import { AddIconSvg } from '../../config/svg/CommonSvgIcon';
 
 export const ChatBotHistory: React.FC<any> = (props) => {
 	const { showHistoryPrompt, historyToAdd, setHistoryToAdd } = props;
@@ -100,7 +102,10 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='chat-bot-history-sec'>
-			<Typography variant='h2'>{t('historyLabel')}</Typography>
+			<Box className='chat-bot-history-sec-head'>
+				<Typography variant='h2'>{t('historyLabel')}</Typography>
+				<OKRButton className='btn-small-text' id={'new-chat-btn'} icon={<AddIconSvg />} text={t('newChat')} />
+			</Box>
 			<Box className='chat-bot-history-block'>
 				{chatHistoryListData.map((historyData: any, index: number) => {
 					return (

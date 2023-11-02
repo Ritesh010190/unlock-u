@@ -369,12 +369,12 @@ export const ChatBot: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='chat-bot-modal-content-right'>
-									{/* <ChatBotHistory
+									<ChatBotHistory
 										{...props}
 										showHistoryPrompt={showHistoryPrompt}
 										historyToAdd={historyToAdd}
 										setHistoryToAdd={setHistoryToAdd}
-									/> */}
+									/>
 									<Box className='no-history-area'>
 										<Typography variant='h4'>{t('noHistory')}</Typography>
 										<Typography variant='body2'>{t('conversationHistoryMsg')}</Typography>
