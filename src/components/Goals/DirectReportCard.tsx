@@ -8,6 +8,7 @@ import { getUserDetails } from '../../config/utils';
 import { HOME } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { UserSnapshot } from '../Common/UserSnapshot';
 
 export const DirectReportCard: React.FC<any> = (props) => {
 	const {
@@ -27,9 +28,11 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [showDrawer, setShowDrawer] = useState<boolean>(false);
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
-	const [attentionCount, setAttentionCount] = useState<Number>(0);
+	const [attentionCount, setAttentionCount] = useState<number>(0);
 	const [isFilterApplied, setIsFilterApplied] = useState<boolean>(false);
 	const [currentFilter, setCurrentFilter] = useState<any>({});
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState<any>(null);
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length > 0) {
@@ -206,6 +209,15 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		setAttentionCount(0);
 	};
 
+	const handleOnClickPerformanceSnapshot = (e: any, data: any) => {
+		setSelectedUser(data);
+		setOpenSnapshot(true);
+	};
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+		setSelectedUser(null);
+	};
+
 	return (
 		<Fragment>
 			{/* Filters */}
@@ -242,6 +254,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 								userDetail={userDetail}
 								t={t}
 								cardId={`card-${index}`}
+								handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
 							/>
 						))}
 					</Box>
@@ -257,6 +270,12 @@ export const DirectReportCard: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				))}
+
+			{openSnapshot ? (
+				<UserSnapshot openSnapshot={openSnapshot} selectedUser={selectedUser} handleDrawerClose={handleDrawerClose} />
+			) : (
+				<></>
+			)}
 		</Fragment>
 	);
 };
