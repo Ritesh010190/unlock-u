@@ -161,7 +161,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const getSeriesData = (okrProgressResponses: any) => {
 		const updatedData =
 			okrProgressResponses && okrProgressResponses?.length
-				? [...okrProgressResponses].map((data: any) => {
+				? [...okrProgressResponses].reverse().map((data: any) => {
 						const item = { ...data };
 						if (item?.name === 'Progress') {
 							return {
