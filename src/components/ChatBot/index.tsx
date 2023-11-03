@@ -13,6 +13,7 @@ import {
 	ListItem,
 	ListItemText,
 	ListItemIcon,
+	Link,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
@@ -276,7 +277,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																imagePath={ChatBotIcon}
 															/>
 															{chat.response ? (
-																<Box>
+																<Box className='generated-response-box-inner'>
 																	<Box
 																		className='generated-response-content'
 																		dangerouslySetInnerHTML={{ __html: chat.response }}
@@ -287,17 +288,37 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																			<List component='ul' className='reference-list' disablePadding>
 																				{chat.filename.map((fileData: any, index: number) => {
 																					return (
+																						// <ListItem>
+																						// 	<ListItemText>
+																						// 		<span className='ref-num'>{index + 1}</span> {fileData.filename}
+																						// 	</ListItemText>
+																						// 	<ListItemIcon
+																						// 		onClick={() => {
+																						// 			handleDownloadChatBotFile(fileData);
+																						// 		}}
+																						// 	>
+																						// 		<DownloadIcon />
+																						// 	</ListItemIcon>
+																						// </ListItem>
 																						<ListItem>
-																							<ListItemText>
-																								<span className='ref-num'>{index + 1}</span> {fileData.filename}
-																							</ListItemText>
-																							<ListItemIcon
-																								onClick={() => {
-																									handleDownloadChatBotFile(fileData);
-																								}}
+																							<Link
+																								className='download-reference'
+																								id={'download-temp'}
+																								target='_blank'
+																								rel='noopener noreferrer'
+																								href={fileData.filepath}
 																							>
-																								<DownloadIcon />
-																							</ListItemIcon>
+																								<ListItemText>
+																									<span className='ref-num'>{index + 1}</span> {fileData.filename}
+																								</ListItemText>
+																								<ListItemIcon
+																								// onClick={() => {
+																								// 	handleDownloadChatBotFile(fileData);
+																								// }}
+																								>
+																									<DownloadIcon />
+																								</ListItemIcon>
+																							</Link>
 																						</ListItem>
 																					);
 																				})}

@@ -108,8 +108,11 @@
 						background: $color-new-common2;
 						@include border-radius(30px);
 					}
-					.generated-response-content {
+					.generated-response-box-inner {
 						width: calc(100% - 40px);
+					}
+					.generated-response-content {
+						width: 100%;
 						padding: 10px;
 						background: rgba($color-new-common1, 0.6);
 						@include border-radius(6px);
@@ -128,6 +131,12 @@
 								border: 1.4px solid rgba($color-white, 0.2);
 								@include border-radius(6px);
 								background: rgba(251, 237, 239, 0.5);
+								.download-reference {
+									width: 100%;
+									@include flex;
+									@include align-items(center);
+									@include justify-content(space-between);
+								}
 								span {
 									@include flex;
 									color: $color-primary1;
@@ -251,7 +260,8 @@
 											fill: $color-white;
 										}
 									}
-									&:hover {
+									&:hover,
+									&.active {
 										border: 1.4px solid rgba($color-white, 0.3);
 										background: rgba(65, 99, 144, 0.5);
 									}
