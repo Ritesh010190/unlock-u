@@ -476,3 +476,30 @@
 		@include transform(rotate(0deg));
 	}
 }
+@keyframes blink {
+	0%,
+	100% {
+		opacity: 1; /* Fully visible */
+	}
+	50% {
+		opacity: 0; /* Invisible */
+	}
+}
+@-webkit-keyframes blink {
+	0%,
+	100% {
+		opacity: 1; /* Fully visible */
+	}
+	50% {
+		opacity: 0; /* Invisible */
+	}
+}
+@-moz-keyframes blink {
+	0%,
+	100% {
+		opacity: 1; /* Fully visible */
+	}
+	50% {
+		opacity: 0; /* Invisible */
+	}
+}
