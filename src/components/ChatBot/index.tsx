@@ -13,6 +13,7 @@ import {
 	ListItem,
 	ListItemText,
 	ListItemIcon,
+	Link,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
@@ -43,10 +44,20 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const [loading, setLoading] = useState<boolean>(false);
 	const userDetails = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	const boxArray: string[] = [
-		'Steps to create OKRs in Unlock',
-		'Holiday list between Aug to Dec for India employees',
-		'Sales Pitch for a Healthcare Lead',
+	const boxArray: any[] = [
+		{
+			text: 'Steps to create OKRs in Unlock',
+			value: 'What are the steps to create Objectives and Key results in Unlock platform?',
+		},
+		{
+			text: 'Holiday list between Aug to Dec for India employees',
+			value: 'Give me the list of holidays from August to Dec 2023, only for Employees in India Shift?',
+		},
+		{
+			text: 'Sales Pitch for a Healthcare Lead',
+			value:
+				'I am the Sales Manager. Using the document "Samples for Healthcare - ipdf Customer", generate a tailored pitch for me to give and present to our a healthcare lead that i will meet today. ',
+		},
 	];
 	const [historyToAdd, setHistoryToAdd] = useState<any>(null);
 
@@ -82,23 +93,25 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
 				useremailid: userDetails.emailId,
 				prompt: chatString,
-				chatid: chatId,
+				chatid: chatId ? chatId : '',
 				conversationid: '',
 				promptid: '',
 			};
 			const response: any = await dispatch(getChatBot(data));
-			if (chatDataCopy[chatDataCopy.length - 1]) {
-				setChatId(response.data.data.chatid);
-				response.data.data.chat.forEach((resp: any) => {
-					let copyData: any = { ...resp };
-					let responseText = resp.response;
-					if (responseText.startsWith('\n')) {
-						responseText = responseText.replace(/\n/, '');
-					}
-					copyData.response = responseText.replace(/\n/g, '<br />');
-					chatDataCopy[chatDataCopy.length - 1] = copyData;
-				});
-				addToHistory(response.data.data, data.prompt);
+			if (response.data.status_code === 200) {
+				if (chatDataCopy[chatDataCopy.length - 1]) {
+					setChatId(response.data.data.chatid);
+					response.data.data.chat.forEach((resp: any) => {
+						let copyData: any = { ...resp };
+						let responseText = resp.response;
+						if (responseText.startsWith('\n')) {
+							responseText = responseText.replace(/\n/, '');
+						}
+						copyData.response = responseText.replace(/\n/g, '<br />');
+						chatDataCopy[chatDataCopy.length - 1] = copyData;
+					});
+					addToHistory(response.data.data, data.prompt);
+				}
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
@@ -139,7 +152,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		setChatId('');
 		setChatData([]);
 		setChatBot('');
-	}
+	};
 	const showHistoryPrompt = async (chatHistoryData: any) => {
 		if (chatHistoryData && chatHistoryData.chatData.length > 0) {
 			let chatDataCopy: any[] = [];
@@ -230,10 +243,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 															<Box
 																className='hint-box'
 																onClick={(e) => {
-																	defaultQuery(data);
+																	defaultQuery(data.value);
 																}}
 															>
-																<Typography>{data}</Typography>
+																<Typography>{data.text}</Typography>
 															</Box>
 														);
 													})}
@@ -274,7 +287,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																imagePath={ChatBotIcon}
 															/>
 															{chat.response ? (
-																<Box>
+																<Box className='generated-response-box-inner'>
 																	<Box
 																		className='generated-response-content'
 																		dangerouslySetInnerHTML={{ __html: chat.response }}
@@ -285,17 +298,37 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																			<List component='ul' className='reference-list' disablePadding>
 																				{chat.filename.map((fileData: any, index: number) => {
 																					return (
+																						// <ListItem>
+																						// 	<ListItemText>
+																						// 		<span className='ref-num'>{index + 1}</span> {fileData.filename}
+																						// 	</ListItemText>
+																						// 	<ListItemIcon
+																						// 		onClick={() => {
+																						// 			handleDownloadChatBotFile(fileData);
+																						// 		}}
+																						// 	>
+																						// 		<DownloadIcon />
+																						// 	</ListItemIcon>
+																						// </ListItem>
 																						<ListItem>
-																							<ListItemText>
-																								<span className='ref-num'>{index + 1}</span> {fileData.filename}
-																							</ListItemText>
-																							<ListItemIcon
-																								onClick={() => {
-																									handleDownloadChatBotFile(fileData);
-																								}}
+																							<Link
+																								className='download-reference'
+																								id={'download-temp'}
+																								target='_blank'
+																								rel='noopener noreferrer'
+																								href={fileData.filepath}
 																							>
-																								<DownloadIcon />
-																							</ListItemIcon>
+																								<ListItemText>
+																									<span className='ref-num'>{index + 1}</span> {fileData.filename}
+																								</ListItemText>
+																								<ListItemIcon
+																								// onClick={() => {
+																								// 	handleDownloadChatBotFile(fileData);
+																								// }}
+																								>
+																									<DownloadIcon />
+																								</ListItemIcon>
+																							</Link>
 																						</ListItem>
 																					);
 																				})}

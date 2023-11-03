@@ -161,7 +161,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const getSeriesData = (okrProgressResponses: any) => {
 		const updatedData =
 			okrProgressResponses && okrProgressResponses?.length
-				? [...okrProgressResponses].map((data: any) => {
+				? [...okrProgressResponses].reverse().map((data: any) => {
 						const item = { ...data };
 						if (item?.name === 'Progress') {
 							return {
@@ -603,6 +603,8 @@ export const UserSnapshotDetails = (props: any) => {
 								<FeedbackTile
 									tileIcon={<RecognizedIcon />}
 									tileSecondIcon={<RewardsIcon />}
+									tooltipLeftIcon={t('badgesReceived')}
+									tooltipRightIcon={t('Praises')}
 									tileScore={
 										<>
 											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}{' '}

@@ -686,21 +686,23 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
 										),*/
-										<MenuItem
-											id={`ppl-alignment-map`}
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												setAnchorEl(null);
-												setOpenMenu(false);
-												handleOnClickPerformanceSnapshot(e);
-											}}
-										>
-											<ListItemIcon>
-												<PerformUserMgtIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('Performance Snapshot')} />
-										</MenuItem>,
+										currentCycleId === cycleId && (
+											<MenuItem
+												id={`ppl-alignment-map`}
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													handleOnClickPerformanceSnapshot(e);
+												}}
+											>
+												<ListItemIcon>
+													<PerformUserMgtIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('Performance Snapshot')} />
+											</MenuItem>
+										),
 										// props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
 										// 	<MenuItem
 										// 		key={`nudgeDirectReport`}

@@ -70,7 +70,7 @@ export const CheckInCoverageChart = (props) => {
 					{
 						name: 'Other',
 						y: chartData?.totalWeekCount - chartData?.checkInCompletionCount,
-						color: 'lightgrey',
+						color: '#D5DAE1',
 						dataLabels: {
 							enabled: false,
 						},

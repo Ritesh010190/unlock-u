@@ -12,6 +12,7 @@ import { getHistoryChatBot } from '../../action/common';
 import { DefaultOrigin } from '../../config/constant';
 import { OKRButton } from '../Common/OKRButton';
 import { AddIconSvg } from '../../config/svg/CommonSvgIcon';
+import ChatBotResponseLoader from '../../images/chatbot-response-loader.svg';
 
 export const ChatBotHistory: React.FC<any> = (props) => {
 	const { showHistoryPrompt, historyToAdd, setHistoryToAdd, initiateNewChat } = props;
@@ -42,6 +43,7 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 				existingChat = existingChat.concat(historyToAdd.chat);
 				sortData[0].data[selectedChatIndex].Chat = JSON.stringify(existingChat);
 			} else {
+				historyToAdd.Chat = JSON.stringify(historyToAdd.chat);
 				sortData[0].data = [historyToAdd].concat(sortData[0].data);
 			}
 			setChatHistoryListData(sortData);
@@ -51,6 +53,8 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 	const sortHistoryData = (data: any[]) => {
 		let sortData: any = [];
 		const today = moment().startOf('day');
+		data = [...data].sort((a, b) => b.HistoryId - a.HistoryId);
+  		console.log(data);
 		data.forEach((element) => {
 			const inputDate = moment(element.CreatedOn).startOf('day');
 			let arrIndex = '1';
@@ -110,7 +114,7 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 									{historyData?.data.map((history: any) => {
 										return (
 											<ListItem
-												className={`${history.ChatId === selectedId ? 'active': ''} listclass`}
+												className={`${history.ChatId === selectedId ? 'active' : ''} listclass`}
 												onClick={() => {
 													addToUI(history);
 												}}
@@ -129,7 +133,17 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 						);
 					})
 				) : loading ? (
-					<Box className='no-history-area'>Loading...</Box>
+					<Box className='no-history-area'>
+						<Box className='response-loader-img'>
+							<AnimatedIcon
+								className='chat-bot-response-loader'
+								width='50'
+								type='image/svg+xml'
+								alt='Loading Response'
+								imagePath={ChatBotResponseLoader}
+							/>
+						</Box>
+					</Box>
 				) : (
 					<Box className='no-history-area'>
 						<Typography variant='h4'>{t('noHistory')}</Typography>
