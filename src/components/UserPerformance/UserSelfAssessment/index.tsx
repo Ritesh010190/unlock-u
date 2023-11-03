@@ -138,10 +138,13 @@ export const UserSelfAssessment = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Self rating assessment form submitted successfully.`, {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				enqueueSnackbar(
+					messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`,
+					{
+						variant: 'success',
+						autoHideDuration: 3000,
+					}
+				);
 
 				if (performanceCycle?.performanceCycleId) {
 					setLoader(true);

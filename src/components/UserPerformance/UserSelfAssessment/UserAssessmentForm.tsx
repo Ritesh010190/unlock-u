@@ -32,7 +32,7 @@ export const UserAssessmentForm = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 
-	const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
+	// const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
 	// const [sliderValue, setSliderValue] = useState<any>(0);
 
 	// const handleCommentsToggle = (e: any, performanceRoleLinkedFormDetailsId: any) => {
