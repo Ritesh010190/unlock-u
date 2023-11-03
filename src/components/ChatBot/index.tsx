@@ -44,10 +44,20 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const [loading, setLoading] = useState<boolean>(false);
 	const userDetails = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	const boxArray: string[] = [
-		'Steps to create OKRs in Unlock',
-		'Holiday list between Aug to Dec for India employees',
-		'Sales Pitch for a Healthcare Lead',
+	const boxArray: any[] = [
+		{
+			text: 'Steps to create OKRs in Unlock',
+			value: 'What are the steps to create Objectives and Key results in Unlock platform?',
+		},
+		{
+			text: 'Holiday list between Aug to Dec for India employees',
+			value: 'Give me the list of holidays from August to Dec 2023, only for Employees in India Shift?',
+		},
+		{
+			text: 'Sales pitch for a Healthcare Lead',
+			value:
+				'Sales pitch for a Healthcare Lead ',
+		},
 	];
 	const [historyToAdd, setHistoryToAdd] = useState<any>(null);
 
@@ -83,23 +93,27 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
 				useremailid: userDetails.emailId,
 				prompt: chatString,
-				chatid: chatId,
+				chatid: chatId ? chatId : '',
 				conversationid: '',
 				promptid: '',
 			};
 			const response: any = await dispatch(getChatBot(data));
-			if (chatDataCopy[chatDataCopy.length - 1]) {
-				setChatId(response.data.data.chatid);
-				response.data.data.chat.forEach((resp: any) => {
-					let copyData: any = { ...resp };
-					let responseText = resp.response;
-					if (responseText.startsWith('\n')) {
-						responseText = responseText.replace(/\n/, '');
-					}
-					copyData.response = responseText.replace(/\n/g, '<br />');
-					chatDataCopy[chatDataCopy.length - 1] = copyData;
-				});
-				addToHistory(response.data.data, data.prompt);
+			if (response.data.status_code === 200) {
+				if (chatDataCopy[chatDataCopy.length - 1]) {
+					setChatId(response.data.data.chatid);
+					response.data.data.chat.forEach((resp: any) => {
+						let copyData: any = { ...resp };
+						let responseText = resp.response;
+						if (responseText.startsWith('\n')) {
+							responseText = responseText.replace(/\n/, '');
+						}
+						copyData.response = responseText.replace(/\n/g, '<br />');
+						chatDataCopy[chatDataCopy.length - 1] = copyData;
+					});
+					addToHistory(response.data.data, data.prompt);
+				}
+			}else{
+
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
@@ -231,10 +245,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 															<Box
 																className='hint-box'
 																onClick={(e) => {
-																	defaultQuery(data);
+																	defaultQuery(data.value);
 																}}
 															>
-																<Typography>{data}</Typography>
+																<Typography>{data.text}</Typography>
 															</Box>
 														);
 													})}

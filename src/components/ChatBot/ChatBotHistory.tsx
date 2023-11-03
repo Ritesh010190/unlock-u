@@ -43,6 +43,7 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 				existingChat = existingChat.concat(historyToAdd.chat);
 				sortData[0].data[selectedChatIndex].Chat = JSON.stringify(existingChat);
 			} else {
+				historyToAdd.Chat = JSON.stringify(historyToAdd.chat);
 				sortData[0].data = [historyToAdd].concat(sortData[0].data);
 			}
 			setChatHistoryListData(sortData);
@@ -52,6 +53,8 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 	const sortHistoryData = (data: any[]) => {
 		let sortData: any = [];
 		const today = moment().startOf('day');
+		data = [...data].sort((a, b) => b.HistoryId - a.HistoryId);
+  		console.log(data);
 		data.forEach((element) => {
 			const inputDate = moment(element.CreatedOn).startOf('day');
 			let arrIndex = '1';

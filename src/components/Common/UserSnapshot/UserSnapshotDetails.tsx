@@ -161,7 +161,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const getSeriesData = (okrProgressResponses: any) => {
 		const updatedData =
 			okrProgressResponses && okrProgressResponses?.length
-				? [...okrProgressResponses].map((data: any) => {
+				? [...okrProgressResponses].reverse().map((data: any) => {
 						const item = { ...data };
 						if (item?.name === 'Progress') {
 							return {
@@ -405,7 +405,7 @@ export const UserSnapshotDetails = (props: any) => {
 													<ClickAwayListener onClickAway={handleClose}>
 														<Box className='textarea-expand'>
 															<Typography>
-																Task without due date
+																Tasks without due date
 																<br /> are not considered
 															</Typography>
 														</Box>
@@ -603,15 +603,23 @@ export const UserSnapshotDetails = (props: any) => {
 								<FeedbackTile
 									tileIcon={<RecognizedIcon />}
 									tileSecondIcon={<RewardsIcon />}
+									tooltipLeftIcon={t('badgesReceived')}
+									tooltipRightIcon={t('Praises')}
 									tileScore={
 										<>
-											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}{' '}
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount &&
+											lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount > 9
+												? 9
+												: lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}{' '}
 											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount > 9 ? <sup>+</sup> : <></>}
 										</>
 									}
 									tileScoreLeft={
 										<>
-											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}{' '}
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount &&
+											lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount > 9
+												? 9
+												: lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}{' '}
 											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount > 9 ? (
 												<sup>+</sup>
 											) : (
