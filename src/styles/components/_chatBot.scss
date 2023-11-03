@@ -136,6 +136,9 @@
 									@include flex;
 									@include align-items(center);
 									@include justify-content(space-between);
+									&:hover {
+										text-decoration: none;
+									}
 								}
 								span {
 									@include flex;
@@ -145,12 +148,21 @@
 										@include flex;
 										@include align-items(center);
 										@include justify-content(center);
-										width: 22px;
+										min-width: 22px;
+										max-width: 22px;
 										height: 22px;
 										font-size: $font-size-h6;
 										font-weight: $font-weight-bold;
 										border: 1.4px solid $color-primary1;
 										@include border-radius(30px);
+									}
+									&.ref-file-name {
+										-webkit-line-clamp: 1;
+										-webkit-box-orient: vertical;
+										display: -webkit-box;
+										overflow: hidden;
+										text-overflow: ellipsis;
+										overflow-wrap: break-word;
 									}
 								}
 								svg {

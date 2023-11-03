@@ -307,7 +307,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																								href={fileData.filepath}
 																							>
 																								<ListItemText>
-																									<span className='ref-num'>{index + 1}</span> {fileData.filename}
+																									<span className='ref-num'>{index + 1}</span>{' '}
+																									<Tooltip arrow title={`${fileData.filename}`}>
+																										<span className='ref-file-name'>{fileData.filename}</span>
+																									</Tooltip>
 																								</ListItemText>
 																								<ListItemIcon
 																								// onClick={() => {
