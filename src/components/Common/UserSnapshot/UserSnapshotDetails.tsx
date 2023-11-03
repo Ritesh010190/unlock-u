@@ -603,6 +603,8 @@ export const UserSnapshotDetails = (props: any) => {
 								<FeedbackTile
 									tileIcon={<RecognizedIcon />}
 									tileSecondIcon={<RewardsIcon />}
+									tooltipLeftIcon={t('badgesReceived')}
+									tooltipRightIcon={t('Praises')}
 									tileScore={
 										<>
 											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}{' '}
