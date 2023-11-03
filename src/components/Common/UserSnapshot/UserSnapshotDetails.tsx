@@ -607,13 +607,19 @@ export const UserSnapshotDetails = (props: any) => {
 									tooltipRightIcon={t('Praises')}
 									tileScore={
 										<>
-											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}{' '}
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount &&
+											lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount > 9
+												? 9
+												: lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount || Enums.ZERO}{' '}
 											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedCount > 9 ? <sup>+</sup> : <></>}
 										</>
 									}
 									tileScoreLeft={
 										<>
-											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}{' '}
+											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount &&
+											lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount > 9
+												? 9
+												: lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount || Enums.ZERO}{' '}
 											{lastComponentDetails?.praiseReceived?.totalPraisedReceivedWithBadgesCount > 9 ? (
 												<sup>+</sup>
 											) : (
