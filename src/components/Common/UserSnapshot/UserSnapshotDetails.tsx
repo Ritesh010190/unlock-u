@@ -405,7 +405,7 @@ export const UserSnapshotDetails = (props: any) => {
 													<ClickAwayListener onClickAway={handleClose}>
 														<Box className='textarea-expand'>
 															<Typography>
-																Task without due date
+																Tasks without due date
 																<br /> are not considered
 															</Typography>
 														</Box>
