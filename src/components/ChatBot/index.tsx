@@ -54,9 +54,9 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			value: 'Give me the list of holidays from August to Dec 2023, only for Employees in India Shift?',
 		},
 		{
-			text: 'Sales Pitch for a Healthcare Lead',
+			text: 'Sales pitch for a Healthcare Lead',
 			value:
-				'I am the Sales Manager. Using the document "Samples for Healthcare - ipdf Customer", generate a tailored pitch for me to give and present to our a healthcare lead that i will meet today. ',
+				'Sales pitch for a Healthcare Lead ',
 		},
 	];
 	const [historyToAdd, setHistoryToAdd] = useState<any>(null);
@@ -112,6 +112,8 @@ export const ChatBot: React.FC<any> = (props: any) => {
 					});
 					addToHistory(response.data.data, data.prompt);
 				}
+			}else{
+
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
