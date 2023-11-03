@@ -22,6 +22,7 @@ import {
 	exportMyOkrReportAPI,
 	getTenantDowntimeApi,
 	getChatBotAPI,
+	getChatHistoryApi,
 	getEngagementAPI,
 	getFeedbackDetailsAPI,
 	getOkrProgressStatusAndPerformanceAPI,
@@ -481,7 +482,10 @@ export const getChatBot = (data) => {
 		return getChatBotAPI(data);
 	};
 };
-
+export const getHistoryChatBot = (data) => {
+	return () => {
+		return getChatHistoryApi(data);
+	}}
 /**
  * User Performance Snapshot Actions
  */

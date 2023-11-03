@@ -1,4 +1,4 @@
-import { Box, Typography } from '@material-ui/core';
+import { Box, Typography, Tooltip } from '@material-ui/core';
 import React from 'react';
 import { ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
 import { UserAvatarGroup } from '../../Admin/CommonComponent/UserAvatarGroup';
@@ -12,6 +12,8 @@ export const FeedbackTile = (props: any) => {
 		tileScoreLeft,
 		directReporteeList = null,
 		tileSecondIcon,
+		tooltipLeftIcon,
+		tooltipRightIcon,
 	} = props;
 
 	return (
@@ -19,12 +21,17 @@ export const FeedbackTile = (props: any) => {
 			<Box className={`feedback-state-box`}>
 				<Box className='title-box'>
 					<Typography variant='h2' className='feedback-state-title'>
-						{tileIcon || <ViewFeedback />}
+						<Tooltip title={tooltipLeftIcon || ''} arrow>
+							<span>{tileIcon || <ViewFeedback />}</span>
+						</Tooltip>
+
 						{tileScore}
 					</Typography>
 					{tileScoreLeft ? (
 						<Typography variant='h2' className='feedback-state-title'>
-							{tileSecondIcon || <ViewFeedback />}
+							<Tooltip title={tooltipRightIcon || ''} arrow>
+								<span>{tileSecondIcon || <ViewFeedback />}</span>
+							</Tooltip>
 							{tileScoreLeft}
 						</Typography>
 					) : (
@@ -47,7 +54,7 @@ export const FeedbackTile = (props: any) => {
 							isUserPlaceholder={true}
 							subTitle={' '}
 							helpText={' '}
-							max={5}
+							max={6}
 							handleAddUserClick={() => {}}
 							isOnHoverVisible={true}
 							isUserAvatarClick={false}

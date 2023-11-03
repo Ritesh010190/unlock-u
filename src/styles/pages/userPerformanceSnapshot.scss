@@ -258,7 +258,7 @@
 		}
 	}
 }
-.white-tooltip {
+.role-description-popup.white-tooltip {
 	margin-right: 0;
 	margin-left: -58px;
 	margin-top: 11px;
@@ -266,7 +266,7 @@
 	@include box-shadow(0px 5px 30px rgba($color-primary2, 0.2));
 	&::before {
 		right: auto;
-		left: 56px;
+		left: 59px;
 	}
 	&[x-placement~='top-start'] {
 		margin-top: 0px;
@@ -299,52 +299,62 @@
 	gap: 30px 20px;
 	.feedback-states-area {
 		margin: 0;
-		flex: 1 1 171px;
-		max-width: 172px;
-	}
-	.feedback-state-box {
-		width: 100%;
-		background: $color-white;
-		border: 1.4px solid $color-border-tile;
-		@include border-radius(6px);
-		padding: 20px 16px;
-		margin-right: 0px;
-		cursor: default;
-		.MuiTypography-h5 {
-			margin-bottom: 10px;
-		}
-		.title-box {
-			margin-bottom: 30px;
-			@include flex;
-			@include justify-content(space-between);
-		}
-		.feedback-state-title {
-			@include flex;
-			@include align-items(center);
-			font-size: $font-size-h1;
-			line-height: $line-height1;
-			font-weight: $font-weight-black;
-			margin: 0px;
-			svg {
-				margin-right: 5px;
-				width: 16px;
-				height: 16px;
-			}
-			sup {
-				font-size: $font-size-base;
-				line-height: $line-height5;
-				margin-top: -12px;
-				margin-left: 3px;
-			}
-		}
-		&:hover {
+		flex: 1 1 169px;
+		max-width: 169px;
+		.feedback-state-box {
+			width: 100%;
+			background: $color-white;
 			border: 1.4px solid $color-border-tile;
-			box-shadow: none;
-			opacity: 1;
-		}
-		&.active {
-			border: 1.4px solid rgba($color-primary1, 0.5);
-			@include default-shadow;
+			@include border-radius(6px);
+			padding: 20px 15px;
+			margin-right: 0px;
+			cursor: default;
+			.MuiTypography-h5 {
+				margin-bottom: 10px;
+			}
+			.title-box {
+				margin-bottom: 30px;
+				@include flex;
+				@include justify-content(space-between);
+			}
+			.feedback-state-title {
+				@include flex;
+				@include align-items(center);
+				font-size: $font-size-h1;
+				line-height: $line-height1;
+				font-weight: $font-weight-black;
+				margin: 0px;
+				svg {
+					margin-right: 5px;
+					width: 16px;
+					height: 16px;
+				}
+				sup {
+					font-size: $font-size-base;
+					line-height: $line-height5;
+					margin-top: -12px;
+					margin-left: 3px;
+				}
+			}
+			&:hover {
+				border: 1.4px solid $color-border-tile;
+				box-shadow: none;
+				opacity: 1;
+			}
+			&.active {
+				border: 1.4px solid rgba($color-primary1, 0.5);
+				@include default-shadow;
+			}
+			.assign-users {
+				.help-text {
+					margin-top: 0px;
+				}
+				.assign-users-inner {
+					.user-avatar-group {
+						margin-right: 0px;
+					}
+				}
+			}
 		}
 	}
 }
@@ -415,9 +425,5 @@
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		padding: 10px 20px;
-		.status-react-chart-wrap {
-			//width: 150px;
-			//height: 250px;
-		}
 	}
 }

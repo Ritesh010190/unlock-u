@@ -64,7 +64,8 @@ export const checkInReportAPI = (data) => downloadXLSFile(`${CHECK_IN_REPORT}?${
 export const exportMyOkrReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_OKR_REPORT}?${data}`, data);
 export const getTenantDowntimeApi = (data) => postRequest(`${TENANT_DOWNTIME}`, data);
 
-export const getChatBotAPI = (data) => postRequest(`${'https://aiauthor-api.unlocku.com/chatbot'}`, data);
+export const getChatBotAPI = (data) => postRequest(`${"https://aiauthor-api-dev.unlocku.com/chat"}`, data);
+export const getChatHistoryApi = (data) => postRequest(`${"https://aiauthor-api-dev.unlocku.com/chat_history"}`, data);
 
 /**
  * User Performance Snapshot API call
