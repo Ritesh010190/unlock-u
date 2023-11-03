@@ -44,9 +44,19 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const userDetails = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const boxArray: any[] = [
-		{text:'Steps to create OKRs in Unlock', value: 'What are the steps to create Objectives and Key results in Unlock platform?'},
-		{text:'Holiday list between Aug to Dec for India employees', value: 'Give me the list of holidays from August to Dec 2023, only for Employees in India Shift?'},
-		{text:'Sales Pitch for a Healthcare Lead', value: 'I am the Sales Manager. Using the document "Samples for Healthcare - ipdf Customer", generate a tailored pitch for me to give and present to our a healthcare lead that i will meet today. '},
+		{
+			text: 'Steps to create OKRs in Unlock',
+			value: 'What are the steps to create Objectives and Key results in Unlock platform?',
+		},
+		{
+			text: 'Holiday list between Aug to Dec for India employees',
+			value: 'Give me the list of holidays from August to Dec 2023, only for Employees in India Shift?',
+		},
+		{
+			text: 'Sales Pitch for a Healthcare Lead',
+			value:
+				'I am the Sales Manager. Using the document "Samples for Healthcare - ipdf Customer", generate a tailored pitch for me to give and present to our a healthcare lead that i will meet today. ',
+		},
 	];
 	const [historyToAdd, setHistoryToAdd] = useState<any>(null);
 
