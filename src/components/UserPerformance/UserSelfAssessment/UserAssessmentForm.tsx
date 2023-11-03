@@ -239,7 +239,11 @@ export const UserAssessmentForm = (props: any) => {
 																<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
 																	<Box className='assess-comment-field editior-pane'>
 																		{isViewMode ? (
-																			<Typography>{question?.questionCommentBox || ''}</Typography>
+																			<Box
+																				dangerouslySetInnerHTML={{
+																					__html: question?.questionCommentBox || '',
+																				}}
+																			></Box>
 																		) : (
 																			<CkEditor
 																				placeholder={t('Write your comments')}
@@ -356,7 +360,11 @@ export const UserAssessmentForm = (props: any) => {
 																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
 																	<Box className='drawer-desc-field editior-pane'>
 																		{isViewMode ? (
-																			<Typography>{question?.questionCommentBox || ''}</Typography>
+																			<Box
+																				dangerouslySetInnerHTML={{
+																					__html: question?.questionCommentBox || '',
+																				}}
+																			></Box>
 																		) : (
 																			<CkEditor
 																				placeholder={t('Write your comments')}
@@ -498,7 +506,11 @@ export const UserAssessmentForm = (props: any) => {
 																<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
 																	<Box className='assess-comment-field editior-pane'>
 																		{isViewMode ? (
-																			<Typography>{question?.questionCommentBox || ''}</Typography>
+																			<Box
+																				dangerouslySetInnerHTML={{
+																					__html: question?.questionCommentBox || '',
+																				}}
+																			></Box>
 																		) : (
 																			<CkEditor
 																				placeholder={t('Write your comments')}
@@ -541,7 +553,11 @@ export const UserAssessmentForm = (props: any) => {
 															</Typography>
 														</Box>
 														{isViewMode ? (
-															<Typography>{question?.ratingValue || ''}</Typography>
+															<Box
+																dangerouslySetInnerHTML={{
+																	__html: question?.ratingValue || '',
+																}}
+															></Box>
 														) : (
 															<CkEditor
 																placeholder={t('Write your answer')}
