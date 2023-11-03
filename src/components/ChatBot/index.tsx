@@ -82,23 +82,25 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
 				useremailid: userDetails.emailId,
 				prompt: chatString,
-				chatid: chatId,
+				chatid: chatId ? chatId : '',
 				conversationid: '',
 				promptid: '',
 			};
 			const response: any = await dispatch(getChatBot(data));
-			if (chatDataCopy[chatDataCopy.length - 1]) {
-				setChatId(response.data.data.chatid);
-				response.data.data.chat.forEach((resp: any) => {
-					let copyData: any = { ...resp };
-					let responseText = resp.response;
-					if (responseText.startsWith('\n')) {
-						responseText = responseText.replace(/\n/, '');
-					}
-					copyData.response = responseText.replace(/\n/g, '<br />');
-					chatDataCopy[chatDataCopy.length - 1] = copyData;
-				});
-				addToHistory(response.data.data, data.prompt);
+			if (response.data.status_code === 200) {
+				if (chatDataCopy[chatDataCopy.length - 1]) {
+					setChatId(response.data.data.chatid);
+					response.data.data.chat.forEach((resp: any) => {
+						let copyData: any = { ...resp };
+						let responseText = resp.response;
+						if (responseText.startsWith('\n')) {
+							responseText = responseText.replace(/\n/, '');
+						}
+						copyData.response = responseText.replace(/\n/g, '<br />');
+						chatDataCopy[chatDataCopy.length - 1] = copyData;
+					});
+					addToHistory(response.data.data, data.prompt);
+				}
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
@@ -139,7 +141,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		setChatId('');
 		setChatData([]);
 		setChatBot('');
-	}
+	};
 	const showHistoryPrompt = async (chatHistoryData: any) => {
 		if (chatHistoryData && chatHistoryData.chatData.length > 0) {
 			let chatDataCopy: any[] = [];

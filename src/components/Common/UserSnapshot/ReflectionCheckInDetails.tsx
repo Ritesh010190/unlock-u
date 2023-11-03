@@ -24,7 +24,7 @@ export const ReflectionCheckInDetails: React.FC<any> = (props) => {
 					tabDetails={middleComponentDetails.performanceSnapshotCheckInResponse.checkInWeeklyDatesResponse}
 				/>
 			</Box>
-			<Box className='popup-content'>
+			<Box className='popup-content long-text'>
 				<Box>
 					{middleComponentDetails.performanceSnapshotCheckInResponse.checkInWeeklyDatesResponse[tabSelected]
 						?.reflections ? (
