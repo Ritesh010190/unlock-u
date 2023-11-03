@@ -345,6 +345,16 @@
 				border: 1.4px solid rgba($color-primary1, 0.5);
 				@include default-shadow;
 			}
+			.assign-users {
+				.help-text {
+					margin-top: 0px;
+				}
+				.assign-users-inner {
+					.user-avatar-group {
+						margin-right: 0px;
+					}
+				}
+			}
 		}
 	}
 }
@@ -415,9 +425,5 @@
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		padding: 10px 20px;
-		.status-react-chart-wrap {
-			//width: 150px;
-			//height: 250px;
-		}
 	}
 }
