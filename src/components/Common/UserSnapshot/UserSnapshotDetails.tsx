@@ -357,7 +357,7 @@ export const UserSnapshotDetails = (props: any) => {
 											Enums.ZERO
 										}% of last ${
 											middleComponentDetails?.performanceSnapshotCheckInResponse?.totalWeekCount || Enums.ZERO
-										} weeks done`}</Typography>
+										} weeks submitted`}</Typography>
 									</Box>
 									<Box className='progress-bottom'>
 										<Typography variant='h6'>{t('reflectionsText')}</Typography>
