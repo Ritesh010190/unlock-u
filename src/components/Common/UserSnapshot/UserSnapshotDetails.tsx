@@ -200,10 +200,10 @@ export const UserSnapshotDetails = (props: any) => {
 
 	return (
 		<>
-			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
+			{/* <Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('performanceTextLabel')} value={0} />
-			</Tabs>
-			<Box className='drawer-tabs-panel user-snapshot-content-panel'>
+			</Tabs> */}
+			<Box className='drawer-content-panel user-snapshot-content-panel'>
 				<InformationMessage
 					className={'information-message-user'}
 					messageText={t('snapshotInfomsg')}
