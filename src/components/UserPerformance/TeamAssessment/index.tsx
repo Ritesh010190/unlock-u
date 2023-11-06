@@ -58,6 +58,7 @@ import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
 import { Assessment360DegreeIcon } from '../../../config/svg/AssessmentSvg';
 import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
+import { TeamAssessmentDetail } from './TeamAssessmentDetail';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -466,33 +467,7 @@ export const TeamsAssessment = (props: any) => {
 	};
 	return (
 		<>
-			{!showNomineeThreeSixty && !showAssessment && showMultipleFinalAssessment && (
-				<MultipleFinalAssessment
-					teamAssessmentResponse={teamAssessmentResponse}
-					getTeamAssessList={getTeamAssessList}
-					handleBack={handleBack}
-					checkSupportPermission={checkSupportPermission}
-					performanceCycle={performanceCycle}
-					performanceRoleId={performanceRoleId}
-					{...props}
-				/>
-			)}
-			{/* {!showNomineeThreeSixty && showAssessment && (
-				<>
-					<EmployeeAssessment
-						{...props}
-						employeeId={selectedUserAssessment?.employeeDetailsResponse?.employeeId}
-						fromTeamAssessment={true}
-						backClicked={backClicked}
-						isFinalRating={isFinalRating}
-						handleOneOnOneClick={handleOneOnOneClick}
-						performanceRoleId={performanceRoleId}
-						getTeamAssessList={getTeamAssessList}
-						selectedUserAssessment={selectedUserAssessment}
-					/>
-				</>
-			)} */}
-
+			<TeamAssessmentDetail {...props} />
 			{showNomineeThreeSixty && (
 				<>
 					<TeamNomineeeAssessment
