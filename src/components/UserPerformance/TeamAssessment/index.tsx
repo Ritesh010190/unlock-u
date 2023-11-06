@@ -58,6 +58,7 @@ import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
 import { Assessment360DegreeIcon } from '../../../config/svg/AssessmentSvg';
 import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
+import { TeamAssessmentDetail } from './TeamAssessmentDetail';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -492,6 +493,8 @@ export const TeamsAssessment = (props: any) => {
 					/>
 				</>
 			)} */}
+
+			<TeamAssessmentDetail {...props} />
 
 			{showNomineeThreeSixty && (
 				<>
