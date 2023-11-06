@@ -47,15 +47,15 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const boxArray: any[] = [
 		{
-			text: 'Steps to create OKRs in Unlock',
+			text: 'What are the steps to create OKRs in Unlock?',
 			value: 'What are the steps to create Objectives and Key results in Unlock platform?',
 		},
 		{
 			text: 'Holiday list between Aug to Dec for India employees',
-			value: 'Give me the list of holidays from August to Dec 2023, only for Employees in India Shift?',
+			value: 'Give me the list of holidays from August to Dec 2023, only for Employees in India Shift',
 		},
 		{
-			text: 'Sales pitch for a Healthcare Lead',
+			text: 'Create a sales Pitch for a Healthcare Lead',
 			value: 'Sales pitch for a Healthcare Lead ',
 		},
 	];
@@ -381,7 +381,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												setChatBot(e.target.value);
 											}}
 											onKeyDown={(e: any) => {
-												if (e.key === 'Enter') {
+												if (e.key === 'Enter' && !submitDisabled) {
 													chatBotResponse();
 												}
 											}}
