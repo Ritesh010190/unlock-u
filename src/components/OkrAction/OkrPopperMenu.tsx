@@ -700,7 +700,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemIcon>
 													<PerformUserMgtIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('Performance Snapshot')} />
+												<ListItemText primary={t('performanceSnapshot')} />
 											</MenuItem>
 										),
 										// props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (

@@ -54,7 +54,6 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 		let sortData: any = [];
 		const today = moment().startOf('day');
 		data = [...data].sort((a, b) => b.HistoryId - a.HistoryId);
-  		console.log(data);
 		data.forEach((element) => {
 			const inputDate = moment(element.CreatedOn).startOf('day');
 			let arrIndex = '1';

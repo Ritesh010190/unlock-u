@@ -42,6 +42,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const [chatData, setChatData] = useState<any[]>([]);
 	const [loading, setLoading] = useState<boolean>(false);
+	const [submitDisabled, setSubmitDisabled] = useState<boolean>(false);
 	const userDetails = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const boxArray: any[] = [
@@ -55,8 +56,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		},
 		{
 			text: 'Sales pitch for a Healthcare Lead',
-			value:
-				'Sales pitch for a Healthcare Lead ',
+			value: 'Sales pitch for a Healthcare Lead ',
 		},
 	];
 	const [historyToAdd, setHistoryToAdd] = useState<any>(null);
@@ -76,6 +76,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 		chatBotResponse(queryString);
 	};
 	const chatBotResponse = async (queryString = '') => {
+		setSubmitDisabled(true);
 		setChatBot('');
 		scrollTo('chatbot-scroll');
 		let chatString = queryString ? queryString : chatBot;
@@ -99,6 +100,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			};
 			const response: any = await dispatch(getChatBot(data));
 			if (response.data.status_code === 200) {
+				setSubmitDisabled(false);
 				if (chatDataCopy[chatDataCopy.length - 1]) {
 					setChatId(response.data.data.chatid);
 					response.data.data.chat.forEach((resp: any) => {
@@ -112,8 +114,11 @@ export const ChatBot: React.FC<any> = (props: any) => {
 					});
 					addToHistory(response.data.data, data.prompt);
 				}
-			}else{
-
+			} else {
+				if (chatDataCopy[chatDataCopy.length - 1]) {
+					chatDataCopy[chatDataCopy.length - 1].response = t('chatErrorMessage');
+				}
+				setSubmitDisabled(false);
 			}
 			setLoading(false);
 			setChatData(chatDataCopy);
@@ -321,7 +326,10 @@ export const ChatBot: React.FC<any> = (props: any) => {
 																								href={fileData.filepath}
 																							>
 																								<ListItemText>
-																									<span className='ref-num'>{index + 1}</span> {fileData.filename}
+																									<span className='ref-num'>{index + 1}</span>{' '}
+																									<Tooltip arrow title={`${fileData.filename}`}>
+																										<span className='ref-file-name'>{fileData.filename}</span>
+																									</Tooltip>
 																								</ListItemText>
 																								<ListItemIcon
 																								// onClick={() => {
@@ -378,12 +386,14 @@ export const ChatBot: React.FC<any> = (props: any) => {
 											}}
 										/>
 										<OKRButton
-											className='submit-btn'
-											title='Submit'
+											className={`submit-btn ${submitDisabled ? 'disab' : ''}`}
 											handleClick={() => {
-												chatBotResponse();
+												if (!submitDisabled) {
+													chatBotResponse();
+												}
 											}}
 											icon={<SendIcon />}
+											title={submitDisabled ? t('chatButtonDisabled') : 'Submit'}
 										/>
 									</Box>
 								</Box>
