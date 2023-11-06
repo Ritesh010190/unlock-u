@@ -381,7 +381,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 												setChatBot(e.target.value);
 											}}
 											onKeyDown={(e: any) => {
-												if (e.key === 'Enter') {
+												if (e.key === 'Enter' && !submitDisabled) {
 													chatBotResponse();
 												}
 											}}
