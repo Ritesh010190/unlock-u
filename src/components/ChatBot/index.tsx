@@ -64,6 +64,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		setChatBot('');
 		setChatData([]);
+		setChatId('');
 	}, [openChatBot]);
 
 	const handleOpenChatBot = () => {
@@ -99,7 +100,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 				promptid: '',
 			};
 			const response: any = await dispatch(getChatBot(data));
-			if (response.data.status_code === 200) {
+			if (!response.data.data.status_code || response.data.data.status_code === 200) {
 				setSubmitDisabled(false);
 				if (chatDataCopy[chatDataCopy.length - 1]) {
 					setChatId(response.data.data.chatid);
@@ -370,7 +371,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 										<TextField
 											className='user-chat-field'
 											id='user-chat-field'
-											placeholder={t('Tell me what you want?')}
+											placeholder={t('tellMeWhatYouWant')}
 											value={chatBot}
 											fullWidth
 											inputProps={{
@@ -386,7 +387,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 											}}
 										/>
 										<OKRButton
-											className={`submit-btn ${submitDisabled ? 'disab' : ''}`}
+											className={`submit-btn ${submitDisabled ? 'disabled' : ''}`}
 											handleClick={() => {
 												if (!submitDisabled) {
 													chatBotResponse();

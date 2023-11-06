@@ -15,16 +15,16 @@ export const StatusChart = (props) => {
 		credits: {
 			enabled: false,
 		},
-		colors: ['#07a363', '#ff9401', '#ff0000', '#d5dae1'],
+		colors: ['#d5dae1', '#ff0000', '#ff9401', '#07a363'],
 		chart: {
 			type: 'column',
-			inverted: true,
-			polar: true,
+			// inverted: true,
+			// polar: true,
 			//margin: [0, 0, 0, 0], // top, right, bottom, left
 
-			marginBottom: 70,
+			marginBottom: 100,
 			backgroundColor: 'transparent',
-			spacingTop: '0',
+			//spacingTop: '0',
 			spacingBottom: '0',
 			height: '250',
 		},
@@ -49,19 +49,18 @@ export const StatusChart = (props) => {
 				zIndex: '1',
 			},
 		},
-		pane: {
-			size: '87%',
-			innerSize: '20%',
-			endAngle: 270,
-		},
+		// pane: {
+		// 	size: '87%',
+		// 	innerSize: '20%',
+		// 	endAngle: 270,
+		// },
 		xAxis: {
+			title: {
+				text: '',
+			},
+			gridLineColor: 'rgba(161, 171, 185, 0.3)',
 			tickInterval: 1,
 			labels: {
-				align: 'right',
-				useHTML: true,
-				allowOverlap: true,
-				step: 1,
-				y: 4,
 				style: {
 					color: '#416390',
 					fontSize: '12px',
@@ -69,20 +68,15 @@ export const StatusChart = (props) => {
 					fontFamily: 'Lato',
 				},
 			},
-			lineWidth: 0,
+
 			categories: chartData?.categories,
 		},
 		yAxis: {
-			crosshair: {
-				enabled: true,
-				color: '#e5f0ff',
+			title: {
+				text: '',
 			},
-			lineWidth: 0,
-			reversedStacks: false,
-			endOnTick: true,
-			showLastLabel: true,
+			gridLineColor: 'rgba(161, 171, 185, 0.3)',
 			min: 0,
-			// max: 10,
 			minTickInterval: 1,
 			tickInterval: 1,
 			labels: {
@@ -92,15 +86,18 @@ export const StatusChart = (props) => {
 					fontWeight: '700',
 					fontFamily: 'Lato',
 				},
-				distance: 9,
 			},
 		},
 		plotOptions: {
+			series: {
+				pointWidth: 30,
+				//borderRadiusTopLeft: 6,
+				//borderRadiusTopRight: 6,
+			},
 			column: {
 				stacking: 'normal',
-				borderWidth: 0,
-				pointPadding: 0,
-				groupPadding: 0.25,
+				//borderRadiusTopLeft: 6,
+				//borderRadiusTopRight: 6,
 			},
 		},
 		legend: {

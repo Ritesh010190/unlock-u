@@ -28,7 +28,7 @@ import { Enums } from '../../../config/enums';
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 
 export const MultipleFinalAssessment = (props: any) => {
-	const { handleBack, checkSupportPermission, performanceCycle } = props;
+	const { handleBack, checkSupportPermission, performanceCycle, teamAssessmentResponse } = props;
 	const { finalRatingMastreData, employeeFinalRatingData } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
@@ -142,7 +142,7 @@ export const MultipleFinalAssessment = (props: any) => {
 							</TableHead>
 							<TableBody>
 								<Fragment>
-									{props.teamAssessmentResponse?.isSelfRatingPercentage && (
+									{teamAssessmentResponse?.myTeamsAssessment?.isSelfRatingPercentage && (
 										<TableRow className='team-assessment-row'>
 											<TableCell className='user-col1'>
 												<Box className='cell-wrap'>
@@ -182,27 +182,28 @@ export const MultipleFinalAssessment = (props: any) => {
 												</TableCell>
 											))}
 									</TableRow>
-									{checkSupportPermission(supportModuleAlign) && props.teamAssessmentResponse.isOkrProgressPercentage && (
-										<TableRow className='team-assessment-row'>
-											<TableCell className='user-col1'>
-												<Box className='cell-wrap'>
-													<Typography>{t('committedOKRs')}</Typography>
-													<Typography variant='h6' className='font-weight-normal'>
-														{t('performsubText', { performsubText: finalRatingList[0].okrProgressPercentage })}
-														{/* {finalRatingList[0].okrProgressPercentage}% to be considered for final rating */}
-													</Typography>
-												</Box>
-											</TableCell>
-											{finalRatingList.length &&
-												finalRatingList.map((item: any, index: number) => (
-													<TableCell key={index} className='user-col2'>
-														<Box className='cell-wrap'>
-															<Typography>{item.okrScore}</Typography>
-														</Box>
-													</TableCell>
-												))}
-										</TableRow>
-									)}
+									{checkSupportPermission(supportModuleAlign) &&
+										teamAssessmentResponse?.myTeamsAssessment?.isOkrProgressPercentage && (
+											<TableRow className='team-assessment-row'>
+												<TableCell className='user-col1'>
+													<Box className='cell-wrap'>
+														<Typography>{t('committedOKRs')}</Typography>
+														<Typography variant='h6' className='font-weight-normal'>
+															{t('performsubText', { performsubText: finalRatingList[0].okrProgressPercentage })}
+															{/* {finalRatingList[0].okrProgressPercentage}% to be considered for final rating */}
+														</Typography>
+													</Box>
+												</TableCell>
+												{finalRatingList.length &&
+													finalRatingList.map((item: any, index: number) => (
+														<TableCell key={index} className='user-col2'>
+															<Box className='cell-wrap'>
+																<Typography>{item.okrScore}</Typography>
+															</Box>
+														</TableCell>
+													))}
+											</TableRow>
+										)}
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
