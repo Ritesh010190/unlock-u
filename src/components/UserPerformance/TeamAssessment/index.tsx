@@ -47,15 +47,15 @@ import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../../config/svg/P
 import { MultipleAssessment } from './MultipleAssessment';
 import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 
-import { BackArrow } from '../../../config/svg/GlobalSvg';
+// import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { TeamNomineeeAssessment } from '../../Perform/ThreeSixtyAssessment/TeamNomineeeAssessment';
 
-import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
-import { Assessment360DegreeIcon } from '../../../config/svg/AssessmentSvg';
+// import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
+// import { Assessment360DegreeIcon } from '../../../config/svg/AssessmentSvg';
 import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { TeamAssessmentDetail } from './TeamAssessmentDetail';
@@ -177,7 +177,7 @@ export const TeamsAssessment = (props: any) => {
 		if (userList.length > 0) {
 			let findChecked = userList.filter((item: any) => item.isChecked);
 			if (findChecked.length > 1) {
-				if (teamAssessmentResponse?.myTeamsAssessment?.isSelfRatingPercentage) {
+				if (teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible) {
 					let findStatus: any = userList.filter((user: any) => {
 						if (user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted) {
 							return user;
@@ -608,7 +608,7 @@ export const TeamsAssessment = (props: any) => {
 																			inputProps={{ 'aria-label': 'select Name' }}
 																			disabled={
 																				performanceCycle?.isCycleCompleted ||
-																				!teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																				!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
 																			}
 																		/>
 																	}
@@ -630,7 +630,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{teamAssessmentResponse?.myTeamsAssessment?.isSelfRatingPercentage && (
+														{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 															<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2 col-small'>
 																<Box className='cell-wrap'>
 																	<Typography
@@ -668,8 +668,8 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyEnabled ||
-															teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyVisible) && (
+														{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+															teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen) && (
 															<TableCell
 																align='center'
 																id={`team-assessment-cell-3-1`}
@@ -689,7 +689,7 @@ export const TeamsAssessment = (props: any) => {
 															</TableCell>
 														)}
 														{checkSupportPermission(supportModuleAlign) &&
-															teamAssessmentResponse?.myTeamsAssessment?.isOkrProgressPercentage && (
+															teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
 																	<Box className='cell-wrap'>
 																		<Typography
@@ -749,7 +749,7 @@ export const TeamsAssessment = (props: any) => {
 																						disabled={
 																							user.finalRatingId > 0 ||
 																							performanceCycle?.isCycleCompleted ||
-																							!teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																							!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
 																						}
 																					/>
 																				}
@@ -780,7 +780,7 @@ export const TeamsAssessment = (props: any) => {
 																			</Box>
 																		</Box>
 																	</TableCell>
-																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfRatingPercentage && (
+																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
 																				{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
@@ -820,11 +820,13 @@ export const TeamsAssessment = (props: any) => {
 																											teamTakeAssessment(e, user);
 																										}}
 																										disabled={
-																											!teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																											!teamAssessmentResponse?.myTeamsAssessment
+																												?.isManagerAssessmentPeriodOpen
 																										}
 																									/>
 																								) : performanceCycle?.isCycleCompleted ||
-																								  !teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled ? (
+																								  !teamAssessmentResponse?.myTeamsAssessment
+																										?.isManagerAssessmentPeriodOpen ? (
 																									<></>
 																								) : (
 																									<OKRButton
@@ -834,7 +836,8 @@ export const TeamsAssessment = (props: any) => {
 																											teamTakeAssessment(e, user);
 																										}}
 																										disabled={
-																											!teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																											!teamAssessmentResponse?.myTeamsAssessment
+																												?.isManagerAssessmentPeriodOpen
 																										}
 																									/>
 																								))}
@@ -843,14 +846,16 @@ export const TeamsAssessment = (props: any) => {
 																						<OKRButton
 																							className={`${
 																								performanceCycle?.isCycleCompleted ||
-																								!teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																								!teamAssessmentResponse?.myTeamsAssessment
+																									?.isManagerAssessmentPeriodOpen
 																									? 'grey-btn'
 																									: ''
 																							} btn-link`}
 																							text={t('takeAssessment')}
 																							buttonType={
 																								performanceCycle?.isCycleCompleted ||
-																								!teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																								!teamAssessmentResponse?.myTeamsAssessment
+																									?.isManagerAssessmentPeriodOpen
 																									? 'disableButtonTooltip'
 																									: null
 																							}
@@ -861,13 +866,15 @@ export const TeamsAssessment = (props: any) => {
 																							title={
 																								performanceCycle?.isCycleCompleted
 																									? 'Cannot take assessment as the performance cycle is over'
-																									: !teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																									: !teamAssessmentResponse?.myTeamsAssessment
+																											?.isManagerAssessmentPeriodOpen
 																									? 'Cannot take assessment as the last day for manager assessment is over'
 																									: null
 																							}
 																							disabled={
 																								performanceCycle?.isCycleCompleted ||
-																								!teamAssessmentResponse?.myTeamsAssessment?.isManagerRatingEnabled
+																								!teamAssessmentResponse?.myTeamsAssessment
+																									?.isManagerAssessmentPeriodOpen
 																							}
 																						/>
 																					)}
@@ -875,8 +882,8 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
-																	{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyEnabled ||
-																		teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyVisible) && (
+																	{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+																		teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen) && (
 																		<TableCell className='user-col3-1 three-sixty-column col-small'>
 																			<Box className='cell-wrap'>
 																				<Box className='inner-wrap'>
@@ -896,7 +903,8 @@ export const TeamsAssessment = (props: any) => {
 																								className={'btn-link'}
 																								text={t('Nominate')}
 																								buttonType={
-																									!teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyVisible ||
+																									!teamAssessmentResponse?.myTeamsAssessment
+																										?.isThreeSixtyAssessmentPeriodOpen ||
 																									performanceCycle?.isCycleCompleted
 																										? 'disableButtonTooltip'
 																										: null
@@ -904,12 +912,14 @@ export const TeamsAssessment = (props: any) => {
 																								title={
 																									performanceCycle?.isCycleCompleted
 																										? 'Cannot nominate as the performance cycle is over'
-																										: !teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyVisible
+																										: !teamAssessmentResponse?.myTeamsAssessment
+																												?.isThreeSixtyAssessmentPeriodOpen
 																										? 'Cannot nominate as the last day for 360 assessment is over'
 																										: null
 																								}
 																								disabled={
-																									!teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyVisible ||
+																									!teamAssessmentResponse?.myTeamsAssessment
+																										?.isThreeSixtyAssessmentPeriodOpen ||
 																									performanceCycle?.isCycleCompleted
 																								}
 																								handleClick={(e: any) => handleClickNominate(e, user, false)}
@@ -934,7 +944,7 @@ export const TeamsAssessment = (props: any) => {
 																								icon={<Perform360Icon />}
 																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
 																							/>
-																							{/* {teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyVisible &&
+																							{/* {teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen &&
 																							!performanceCycle?.isCycleCompleted ? (
 																								<OKRButton
 																									className={'btn-link edit-button'}
@@ -953,7 +963,7 @@ export const TeamsAssessment = (props: any) => {
 																		</TableCell>
 																	)}
 																	{checkSupportPermission(supportModuleAlign) &&
-																		teamAssessmentResponse?.myTeamsAssessment?.isOkrProgressPercentage && (
+																		teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																			<TableCell className='user-col4 blue-color-column col-small'>
 																				<Box className='cell-wrap'>
 																					<Typography>{user.okrScore}%</Typography>
@@ -962,7 +972,7 @@ export const TeamsAssessment = (props: any) => {
 																		)}
 																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
-																			{teamAssessmentResponse?.myTeamsAssessment.isFinalRatingEnabled ? (
+																			{teamAssessmentResponse?.myTeamsAssessment.isFinalRatingAssessmentPeriodOpen ? (
 																				user.isManagerAssessmentCompleted ? (
 																					user.finalRatingId <= 0 ? (
 																						<Box className='text-wrap-box'>
@@ -984,13 +994,15 @@ export const TeamsAssessment = (props: any) => {
 																									icon={''}
 																									title={
 																										performanceCycle?.isCycleCompleted ||
-																										!teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingEnabled
+																										!teamAssessmentResponse?.myTeamsAssessment
+																											?.isFinalRatingAssessmentPeriodOpen
 																											? 'Cannot take assessment as the performance cycle is over'
 																											: null
 																									}
 																									disabled={
 																										performanceCycle?.isCycleCompleted ||
-																										!teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingEnabled
+																										!teamAssessmentResponse?.myTeamsAssessment
+																											?.isFinalRatingAssessmentPeriodOpen
 																									}
 																								/>
 																							</Box>
@@ -1056,7 +1068,8 @@ export const TeamsAssessment = (props: any) => {
 									</TableContainer>
 									<Box className='team-assessment-note'>
 										<Typography variant='h6' className='font-weight-normal'>
-											{t('Assessment score to be calculated upon #value')}
+											{t('Assessment score to be calculated upon ')}{' '}
+											{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || 0}
 										</Typography>
 									</Box>
 									<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>

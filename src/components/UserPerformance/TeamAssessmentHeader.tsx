@@ -233,7 +233,7 @@ export const TeamAssessmentHeader = (props: any) => {
 							</Box>
 						</ClickAwayListener>
 					</Box>
-					{/* <Box className='user-assessment-box-area-right'>
+					<Box className='user-assessment-box-area-right'>
 						<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 							<Box className='box-content'>
 								<Box className='icon performance-icon'>
@@ -250,7 +250,7 @@ export const TeamAssessmentHeader = (props: any) => {
 								<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 							</Box>
 						</div>
-					</Box> */}
+					</Box>
 					<Box className='score-info'>
 						<Typography variant='h6' className='font-weight-normal'>
 							The Assessment score calculated upon 100
