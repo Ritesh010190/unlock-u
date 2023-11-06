@@ -15,7 +15,7 @@ export const StatusChart = (props) => {
 		credits: {
 			enabled: false,
 		},
-		colors: ['#07a363', '#ff9401', '#ff0000', '#d5dae1'],
+		colors: ['#d5dae1', '#ff0000', '#ff9401', '#07a363'],
 		chart: {
 			type: 'column',
 			// inverted: true,

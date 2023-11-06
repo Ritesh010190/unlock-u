@@ -186,6 +186,20 @@ export const UserSnapshotDetails = (props: any) => {
 				: [];
 		return updatedData;
 	};
+	const getStatusSeriesData = (statusResponses: any) => {
+		const updatedData =
+			statusResponses && statusResponses?.length
+				? [...statusResponses].reverse().map((data: any) => {
+						let item = { ...data };
+						if (item?.name === 'Not Started') {
+							item = { ...item, borderRadiusTopLeft: 6, borderRadiusTopRight: 6 };
+						}
+						return { ...item };
+				  })
+				: [];
+
+		return updatedData;
+	};
 
 	const handleStatusTypeSelection = async (e: any, type: any) => {
 		try {
@@ -251,7 +265,9 @@ export const UserSnapshotDetails = (props: any) => {
 										<StatusChart
 											statusChartKey={`status_Chart_for_Okr_and_KR_1`}
 											chartData={{
-												series: startComponentDetails?.okrStatusResponses || selectedStatusOkrChartData,
+												series: getStatusSeriesData(
+													startComponentDetails?.okrStatusResponses || selectedStatusOkrChartData
+												),
 												categories: startComponentDetails?.statusXAxis || [],
 											}}
 										/>
@@ -259,7 +275,9 @@ export const UserSnapshotDetails = (props: any) => {
 										<StatusChart
 											statusChartKey={`status_Chart_for_Okr_and_KR_2`}
 											chartData={{
-												series: selectedStatusKrChartData || startComponentDetails?.krStatusResponses,
+												series: getStatusSeriesData(
+													selectedStatusKrChartData || startComponentDetails?.krStatusResponses
+												),
 												categories: startComponentDetails?.statusXAxis || [],
 											}}
 										/>
