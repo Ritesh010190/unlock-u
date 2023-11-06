@@ -217,6 +217,7 @@
 						&.disabled {
 							cursor: default;
 							background: $color-white;
+							@include box-shadow(none);
 							svg {
 								path {
 									fill: rgba($color-primary2, 0.5);
