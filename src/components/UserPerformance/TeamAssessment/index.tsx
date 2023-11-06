@@ -104,6 +104,10 @@ export const TeamsAssessment = (props: any) => {
 	const [nominatedUser, setNominatedUser] = React.useState<any>({});
 
 	useEffect(() => {
+		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
+	}, []);
+
+	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
 			dispatch(resetTeamAssessmentList());
 			handleBack();
@@ -115,7 +119,9 @@ export const TeamsAssessment = (props: any) => {
 			}
 			setReloadRequired(false);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);
+
 	useEffect(() => {
 		if (reloadRequired) {
 			dispatch(resetTeamAssessmentList());
@@ -128,6 +134,7 @@ export const TeamsAssessment = (props: any) => {
 			}
 			setReloadRequired(false);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reloadRequired]);
 
 	useEffect(() => {
@@ -162,6 +169,7 @@ export const TeamsAssessment = (props: any) => {
 		// else {
 		// 	setUserList([]);
 		// }
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [teamAssessmentResponse]);
 
 	useEffect(() => {
@@ -194,7 +202,10 @@ export const TeamsAssessment = (props: any) => {
 				}
 			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [userList]);
+
+	console.log('teamAssessmentResponse ===> ', teamAssessmentResponse);
 
 	const showThreeSixtyForUser = (user: any) => {
 		setThreeSixtyNominee(user);
@@ -222,10 +233,6 @@ export const TeamsAssessment = (props: any) => {
 		dispatch(showLoader(true));
 		dispatch(getTeamAssessmentList(data));
 	};
-
-	useEffect(() => {
-		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
-	}, []);
 
 	const onSelectAllClick = (e: any) => {
 		let { checked } = e.target;
@@ -351,6 +358,7 @@ export const TeamsAssessment = (props: any) => {
 			// setShowManagerAssessment(true);
 			dispatch(showLoader(false));
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [multipleAssessmentResponse]);
 
 	const handleBack = () => {
