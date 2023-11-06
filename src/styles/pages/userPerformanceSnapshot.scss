@@ -362,10 +362,11 @@
 .okr-progress-chart {
 	@include flex;
 	.okr-tile-head {
-		margin-bottom: 20px;
+		margin-bottom: 18px;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
+		min-height: 31px;
 		.okr-team-dropdown {
 			button {
 				padding: 7px 10px;
