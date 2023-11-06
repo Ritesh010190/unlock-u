@@ -151,6 +151,21 @@
 	.assessment-area-top-right {
 		@include flex;
 		flex-flow: row wrap;
+		&.only-one-tile {
+			.assessment-right-box {
+				.box-content {
+					flex-direction: column;
+					@include justify-content(flex-start);
+					min-width: 68px;
+					.request-1on1-icon {
+						margin: 0 0 25px;
+					}
+					.MuiTypography-h5 {
+						text-align: center;
+					}
+				}
+			}
+		}
 		.assessment-right-box {
 			@include flex;
 			@include align-items(center);

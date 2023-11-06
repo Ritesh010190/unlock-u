@@ -190,6 +190,15 @@
 						overflow: hidden;
 						text-overflow: ellipsis;
 					}
+					&.user-name-only {
+						@include align-items(center);
+						.MuiListItemAvatar-root {
+							margin-top: 0;
+						}
+						.MuiTypography-h4 {
+							font-weight: normal;
+						}
+					}
 				}
 				.assignedUser-details-right {
 					padding-right: 0.625em;
