@@ -70,14 +70,14 @@ export const UserSelfAssessment = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);
 
-	// ======= NEED TO HANDLE UN_SAVE CHANGES WITH BELOW CODE =========== //
-	// useEffect(() => {
-	// 	document.addEventListener('click', handleClickOutside, true);
-	// 	return () => {
-	// 		document.removeEventListener('click', handleClickOutside, true);
-	// 	};
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isFormEdited]);
+	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited]);
 
 	const handleClickOutside = (event: any) => {
 		if (

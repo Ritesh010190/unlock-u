@@ -210,6 +210,15 @@
 								fill: $color-white;
 							}
 						}
+						&.disabled {
+							cursor: default;
+							background: $color-white;
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
+						}
 					}
 				}
 				.chat-bot-history-sec {

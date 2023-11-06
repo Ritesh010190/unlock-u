@@ -370,7 +370,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 										<TextField
 											className='user-chat-field'
 											id='user-chat-field'
-											placeholder={t('Tell me what you want?')}
+											placeholder={t('tellMeWhatYouWant')}
 											value={chatBot}
 											fullWidth
 											inputProps={{
@@ -386,7 +386,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 											}}
 										/>
 										<OKRButton
-											className={`submit-btn ${submitDisabled ? 'disab' : ''}`}
+											className={`submit-btn ${submitDisabled ? 'disabled' : ''}`}
 											handleClick={() => {
 												if (!submitDisabled) {
 													chatBotResponse();
