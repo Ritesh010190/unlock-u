@@ -5,10 +5,16 @@ import { Enums } from '../../../config/enums';
 import { TeamAssessmentHeader } from '../TeamAssessmentHeader';
 import { Box, Typography, Button, Avatar } from '@material-ui/core';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { getUserDetails } from '../../../config/utils';
 
 export const TeamAssessmentDetail = (props: any) => {
-	const { performanceCycle, handleOneOnOneClick } = props;
+	const { performanceCycle, handleOneOnOneClick, employeeId, fromTeamAssessment, backClicked } = props;
 	const { t } = useTranslation();
+	const userDetails = getUserDetails();
+
+	const ref = useRef<any>(null);
+	const ref1 = useRef<any>(null);
+	const ref2 = useRef<any>(null);
 
 	return (
 		<>
@@ -35,9 +41,35 @@ export const TeamAssessmentDetail = (props: any) => {
 			<TeamAssessmentHeader
 				handleOneOnOneClick={handleOneOnOneClick}
 				performanceCycle={performanceCycle}
-				fromTeamAssessment={false}
-				employeeId={Enums.ZERO}
+				fromTeamAssessment={fromTeamAssessment || false}
+				ref1={ref1}
+				ref2={ref2}
+				employeeId={employeeId || Enums.ZERO}
+				userDetails={userDetails}
+				backClicked={backClicked}
 			/>
+			<div ref={ref}>
+				{/* <UserAssessmentForm
+					callingFrom={'MyAssessment'}
+					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO}
+					performanceCycle={performanceCycle}
+					questionTypeMasterData={questionTypeMasterData}
+					assessmentFormDetails={assessmentFormDetails}
+					defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
+					handleClearAssessmentForm={handleClearAssessmentForm}
+					handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
+					handleSubmitAssessmentForm={handleSubmitAssessmentForm}
+					handleChangeQuestionComment={handleChangeQuestionComment}
+					handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+					handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+					handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+					handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+					handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+					handleCommentsToggle={handleCommentsToggle}
+					loader={loader}
+					isFormEdited={isFormEdited}
+				/> */}
+			</div>
 		</>
 	);
 };

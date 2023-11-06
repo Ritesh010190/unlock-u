@@ -23,7 +23,7 @@ import {
 	getTeamAssessmentList,
 	resetTeamAssessmentList,
 } from '../../../action/perform';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { AssessedIcon, DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
@@ -478,11 +478,22 @@ export const TeamsAssessment = (props: any) => {
 					{...props}
 				/>
 			)}
-			{/* {!showNomineeThreeSixty && showAssessment && (
+			{!showNomineeThreeSixty && showAssessment && (
 				<>
-					<EmployeeAssessment
+					{/* <EmployeeAssessment
 						{...props}
-						employeeId={selectedUserAssessment??.employeeId}
+						employeeId={selectedUserAssessment?.employeeId}
+						fromTeamAssessment={true}
+						backClicked={backClicked}
+						isFinalRating={isFinalRating}
+						handleOneOnOneClick={handleOneOnOneClick}
+						performanceRoleId={performanceRoleId}
+						getTeamAssessList={getTeamAssessList}
+						selectedUserAssessment={selectedUserAssessment}
+					/> */}
+					<TeamAssessmentDetail
+						{...props}
+						employeeId={selectedUserAssessment?.employeeId}
 						fromTeamAssessment={true}
 						backClicked={backClicked}
 						isFinalRating={isFinalRating}
@@ -492,9 +503,7 @@ export const TeamsAssessment = (props: any) => {
 						selectedUserAssessment={selectedUserAssessment}
 					/>
 				</>
-			)} */}
-
-			<TeamAssessmentDetail {...props} />
+			)}
 
 			{showNomineeThreeSixty && (
 				<>
@@ -1066,12 +1075,49 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</TableContainer>
-									<Box className='team-assessment-note'>
-										<Typography variant='h6' className='font-weight-normal'>
-											{t('Assessment score to be calculated upon ')}{' '}
-											{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || 0}
-										</Typography>
-									</Box>
+									{teamAssessmentResponse?.myTeamsAssessment ? (
+										<Box className='team-assessment-note' display={'flex'}>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('Due dates for assessments')}:
+											</Typography>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('Self')}-
+												{`${getMonthDateYear(
+													teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
+												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}`}
+											</Typography>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('Manager')}-
+												{`${getMonthDateYear(
+													teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate
+												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}`}
+											</Typography>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('360')}-
+												{`${getMonthDateYear(
+													teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
+												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}`}
+											</Typography>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('Final')}-
+												{`${getMonthDateYear(
+													teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate
+												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}`}
+											</Typography>
+										</Box>
+									) : (
+										<></>
+									)}
+									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon ? (
+										<Box className='team-assessment-note'>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('Assessment score to be calculated upon ')}{' '}
+												{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || 0}
+											</Typography>
+										</Box>
+									) : (
+										<></>
+									)}
 									<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 										<Box className='note-box'>
 											<Typography variant='h6' className='font-weight-normal'>
