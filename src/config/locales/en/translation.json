@@ -1240,7 +1240,7 @@
 	"committedOKRsDes": "Progress achieved for the committed objectives",
 	"managerAssessmentDes": "Score is based on your strengths, weakness, and performance",
 	"selfAssessmentDes": "Gives you a more in-depth understanding of your strengths",
-	"performanceSnapshot": "Snapshot",
+	"performanceSnapshot": "Performance Snapshot",
 	"viewPerformanceSnapshot": "View Snapshot",
 	"teamAssessStatus": "One or more users manager assessment was previously submitted, the latest responses would be updated for them.",
 	"takeAssessment": "Take Assessment",
@@ -1321,6 +1321,7 @@
 	"recogReceived":"Received",
 	"recogGiven":"Given",
 	"badgesReceived":"Badges",
+	"praisesReceived":"Praises",
 	"noNotesMainHead": "There are no Notes yet.",
 	"noNotesDes":"Notes will appear here, once added.",
 	"addTitle":"Add a title",
@@ -1731,5 +1732,6 @@
 	"feedbackAddressed":"Feedback Addressed",
 	"snapshotInfomsg":"The data being displayed is for current and immediate past cycles, except for OKR Progress (last 4 cycles), Performance score (Last 2 Performance cycles) & Direct Report count (If applicable, then, as on today)",
 	"chatButtonDisabled": "Please submit after the previous request is completed.",
-	"chatErrorMessage": "Oops! It looks like I've encountered an error. Please bear with me while I work on resolving it. In the meantime, how else can I assist you?"
+	"chatErrorMessage": "Oops! It looks like I've encountered an error. Please bear with me while I work on resolving it. In the meantime, how else can I assist you?",
+	"tellMeWhatYouWant":"Tell me what you want?"
 }
