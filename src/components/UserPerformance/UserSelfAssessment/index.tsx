@@ -10,11 +10,9 @@ import { Enums } from '../../../config/enums';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
 import { useSnackbar } from 'notistack';
 import { globalSearchAPIWithTeam } from '../../../action/search';
-import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
-// import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../../action/UserPerformance';
 
 export const UserSelfAssessment = (props: any) => {
-	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader } = props;
+	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetails = getUserDetails();
@@ -37,7 +35,6 @@ export const UserSelfAssessment = (props: any) => {
 	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
-	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
 	useEffect(() => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
@@ -458,51 +455,6 @@ export const UserSelfAssessment = (props: any) => {
 		}
 	};
 
-	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
-		// clickType ===  MyAssessmentList || MyAssessMentTab
-		const { reportingTo } = userDetails || {};
-		let employeeId = reportingTo || 0;
-		if (clickType === 'MyAssessmentList') {
-			employeeId = empId || 0;
-		}
-		if (clickType && employeeId) {
-			const redirectInfo = { employeeId: employeeId, employeeInfo: null, redirectFrom: 'Assessment' };
-
-			getRedirectedEmployeeData(redirectInfo);
-
-			// setLocalStorageItem('requestOneOnOneRedirect', JSON.stringify(redirectInfo));
-			// dispatch(currentEngageTabs(3));
-			// dispatch(updateRoute(ENGAGE));
-			// props.switchUser(e, 'user', ENGAGE);
-		}
-	};
-
-	const getRedirectedEmployeeData = async (details: any) => {
-		setLoader(true);
-		const { employeeId } = details || {};
-		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 999999, 1));
-		setLoader(false);
-		if (resp && resp?.data && resp?.data?.status === 200) {
-			let list = resp?.data?.entityList;
-			list = list && list.filter((item: any) => item.employeeId !== userDetails.employeeId);
-			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
-			if (employeeInfo) {
-				handleRequestOneOnOneCall({}, employeeInfo);
-			} else {
-				handleClickRequestOneOnOneCreate({});
-			}
-		} else {
-			handleClickRequestOneOnOneCreate({});
-		}
-	};
-
-	const handleRequestOneOnOneCall = (event: any, empRecord: any) => {
-		setRequestOneOnOneDrawer({ open: true, type: 'Direct', details: '', empInfo: empRecord });
-	};
-	const handleClickRequestOneOnOneCreate = (event: any) => {
-		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
-	};
-
 	// console.log('UserSelfAssessment ==>', performanceCycle);
 
 	return (
@@ -544,15 +496,6 @@ export const UserSelfAssessment = (props: any) => {
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
 				/>
-			)}
-
-			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
-				<CreateOneOnOne
-					requestOneOnOneDrawer={requestOneOnOneDrawer}
-					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
-				/>
-			) : (
-				<></>
 			)}
 		</>
 	);
