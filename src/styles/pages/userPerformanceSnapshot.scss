@@ -362,10 +362,11 @@
 .okr-progress-chart {
 	@include flex;
 	.okr-tile-head {
-		margin-bottom: 20px;
+		margin-bottom: 18px;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
+		min-height: 31px;
 		.okr-team-dropdown {
 			button {
 				padding: 7px 10px;
@@ -412,7 +413,7 @@
 		margin-right: 20px;
 		background: $color-secondary1;
 		@include border-radius(6px);
-		padding: 10px 20px;
+		padding: 15px 20px 10px;
 		.okr-tile-head {
 			.MuiTypography-h5 {
 				color: $color-white;
