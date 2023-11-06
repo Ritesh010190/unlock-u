@@ -359,7 +359,7 @@ export const DELETE_MANAGE_SCALE = `${UserManagement}/PerformanceScale/DeleteSca
  * Perform
  */
 
-export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
+export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamsAssessmentDetails`;
 export const MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetMultipleAssessment`;
 export const SAVE_RATING_FEEDBACK = `${UserManagement}/Assessment/Multiple`;
 
