@@ -3,9 +3,10 @@
 .chat-bot-modal {
 	z-index: 9999 !important;
 	.MuiPaper-root {
-		max-width: 1260px;
+		max-width: calc(100vw - 100px);
 		width: calc(100vw - 100px);
-		min-height: calc(100% - 64px);
+		//max-height: calc(100vh - 64px);
+		height: calc(100% - 64px);
 		background: url(../../images/chatBot-bg.jpg) 0 0 / cover no-repeat;
 		@include border-radius(8px);
 		.btn-link {
@@ -26,6 +27,7 @@
 		.MuiDialogContent-root {
 			padding: 40px 50px;
 			.chat-bot-modal-content {
+				height: 100%;
 				@include flex;
 				@include justify-content(space-between);
 				border: 1.4px solid rgba($color-white, 0.5);
@@ -35,18 +37,20 @@
 				.chat-bot-modal-content-left {
 					padding: 20px;
 					width: 80%;
+					height: 100%;
 				}
 				.chat-bot-modal-content-right {
 					padding: 20px;
 					width: 20%;
+					height: 100%;
 					background: rgba($color-secondary1, 0.7);
 					@include border-radius(0 6px 6px 0);
 				}
 				.chat-bot-response-area {
 					margin-bottom: 15px;
 					padding: 0 10px;
-					min-height: 335px;
-					max-height: 335px;
+					min-height: calc(100% - 54px);
+					max-height: calc(100% - 54px);
 					overflow: auto;
 					@include custom-scrollbar-small-width;
 					.welcome-content {
@@ -222,6 +226,7 @@
 					}
 				}
 				.chat-bot-history-sec {
+					height: 100%;
 					.chat-bot-history-sec-head {
 						margin-bottom: 15px;
 						@include flex;
@@ -245,8 +250,8 @@
 						color: $color-white;
 					}
 					.chat-bot-history-block {
-						min-height: 345px;
-						max-height: 345px;
+						min-height: calc(100% - 64px);
+						max-height: calc(100% - 64px);
 						overflow: auto;
 						@include custom-scrollbar-small-width;
 						.chat-bot-history-list {
