@@ -138,14 +138,16 @@ export const UserPerformance = (props: any) => {
 					<TeamsAssessment
 						{...props}
 						key={performanceCycle?.performanceCycleId}
-						cycleData={performanceCycle}
+						performanceCycle={performanceCycle}
 						tabSelected={tabSelected}
 						handleOneOnOneClick={handleOneOnOneClick}
+						loader={loader}
 						setLoader={setLoader}
 						reloadRequired={reloadRequired}
 						setReloadRequired={setReloadRequired}
 						setOpenNominateDrawer={handleNominateDrawerOpen}
 						showThreeSixtyForUser={showThreeSixtyForUser}
+						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>

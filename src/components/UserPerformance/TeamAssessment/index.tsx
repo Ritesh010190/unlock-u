@@ -61,13 +61,12 @@ import { UserSnapshot } from '../../Common/UserSnapshot';
 import { TeamAssessmentDetail } from './TeamAssessmentDetail';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, performanceCycle } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
 		multipleAssessmentResponse,
 		employeeAssessmentCycleList,
-		performanceCycle,
 		performanceAlert,
 		teamAssessmentResponseStatus,
 	} = useSelector((state: any) => state.performReducer);
@@ -493,6 +492,7 @@ export const TeamsAssessment = (props: any) => {
 					/> */}
 					<TeamAssessmentDetail
 						{...props}
+						performanceCycle={performanceCycle}
 						employeeId={selectedUserAssessment?.employeeId}
 						fromTeamAssessment={true}
 						backClicked={backClicked}
