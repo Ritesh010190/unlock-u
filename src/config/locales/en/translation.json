@@ -1801,6 +1801,6 @@
 	"feedbackAddressed":"Feedback Addressed",
 	"snapshotInfomsg":"The data being displayed is for current and immediate past cycles, except for OKR Progress (last 4 cycles), Performance score (Last 2 Performance cycles) & Direct Report count (If applicable, then, as on today)",
 	"chatButtonDisabled": "Please submit after the previous request is completed.",
-	"chatErrorMessage": "Oops! It looks like I've encountered an error. Please bear with me while I work on resolving it. In the meantime, how else can I assist you?",
+	"chatErrorMessage": "Apologies, it appears there's an error at the moment. How may I further assist you with your next query?",
 	"tellMeWhatYouWant":"Tell me what you want?"
 }

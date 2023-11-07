@@ -1787,7 +1787,9 @@ body {
 		position: absolute;
 	}
 }
-.main-wrapper {
+.main-wrapper,
+.people-view,
+.people-main-wrapper {
 	.chat-bot-btn-box {
 		width: 84px;
 		height: 42px;

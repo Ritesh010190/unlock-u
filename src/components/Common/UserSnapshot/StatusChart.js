@@ -27,7 +27,7 @@ export const StatusChart = (props) => {
 			backgroundColor: 'transparent',
 			//spacingTop: '0',
 			spacingBottom: '0',
-			height: '250',
+			height: '260',
 		},
 		title: {
 			text: '',
