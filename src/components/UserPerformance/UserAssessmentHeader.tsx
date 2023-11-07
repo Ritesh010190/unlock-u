@@ -76,17 +76,20 @@ export const UserAssessmentHeader = (props: any) => {
 				{
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
-							 {selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
+							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
 								<Box className={`assessment-box active`}>
-									
 									<Box className='box-head'>
 										<SelfAssessmentIcon />
 										<Box>
 											{selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? (
-												<Typography variant='h2'>{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}</Typography>
-											) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone ?
-												 (<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />) : <></>
-											}
+												<Typography variant='h2'>
+													{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}
+												</Typography>
+											) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone ? (
+												<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+											) : (
+												<></>
+											)}
 										</Box>
 									</Box>
 									<Box className='box-setting-des'>
@@ -96,47 +99,70 @@ export const UserAssessmentHeader = (props: any) => {
 											})}
 										</Typography>
 									</Box>
-									<Box className={`box-content ${selfAssessmentVisibilityData?.selfAssessment?.isAlert && 'alert-box-content'}`}>
-										 <Typography variant='h5'>
-										 {selfAssessmentVisibilityData?.selfAssessment?.isAlert &&<AlertInfoIcon />} {t('selfAssessment')}
+									<Box
+										className={`box-content ${
+											selfAssessmentVisibilityData?.selfAssessment?.isAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />} {t('selfAssessment')}
 										</Typography>
-										<Typography variant='h6'>{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingStartDate)} to {getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingEndDate)}</Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingStartDate)} to{' '}
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingEndDate)}
+										</Typography>
 									</Box>
 								</Box>
 							)}
 
-						
-								<Box className={`assessment-box enable-box`}>
-									<Box className='box-head'>
-										<ManagerAssessmentIcon />
-										<Box>
-											{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
-												<Typography variant='h2'>{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}</Typography>
+							<Box className={`assessment-box enable-box`}>
+								<Box className='box-head'>
+									<ManagerAssessmentIcon />
+									<Box>
+										{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
+											<Typography variant='h2'>
+												{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
+											</Typography>
+										) : (
+											!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+											(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
+												<Typography variant='h2' className='blank-text'>
+													Done
+												</Typography>
+											) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
+												<Typography variant='h2' className='blank-text'>
+													--
+												</Typography>
 											) : (
-												!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
-												(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
-													<Typography variant='h2' className='blank-text'>
-														Done
-													</Typography>
-												) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
-													<Typography variant='h2' className='blank-text'>
-														--
-													</Typography>
-												) : <OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} /> )
-											)}
-										</Box>
-									</Box>
-									<Box className='box-setting-des'>
-										<Typography variant='h6' className='font-weight-normal'>
-											{t('performsubText', { performsubText: selfAssessmentVisibilityData?.managerAssessment?.managerRatingPercentage })}
-										</Typography>
-									</Box>
-									<Box className={`box-content ${selfAssessmentVisibilityData?.managerAssessment?.isAlert && 'alert-box-content'}`}>
-										<Typography variant='h5'> {selfAssessmentVisibilityData?.managerAssessment?.isAlert &&<AlertInfoIcon />}{t('managerAssessment')}</Typography>
-										<Typography variant='h6'>{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingStartDate)} to {getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingEndDate)}</Typography>
+												<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+											))
+										)}
 									</Box>
 								</Box>
-							
+								<Box className='box-setting-des'>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText', {
+											performsubText: selfAssessmentVisibilityData?.managerAssessment?.managerRatingPercentage,
+										})}
+									</Typography>
+								</Box>
+								<Box
+									className={`box-content ${
+										selfAssessmentVisibilityData?.managerAssessment?.isAlert && 'alert-box-content'
+									}`}
+								>
+									<Typography variant='h5'>
+										{' '}
+										{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
+										{t('managerAssessment')}
+									</Typography>
+									<Typography variant='h6'>
+										{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingStartDate)} to{' '}
+										{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingEndDate)}
+									</Typography>
+								</Box>
+							</Box>
+
 							{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
 								<Box className={`assessment-box`}>
 									<Box className='box-head'>
@@ -146,7 +172,15 @@ export const UserAssessmentHeader = (props: any) => {
 											<Typography variant='h2' className='blank-text'>
 												- -
 											</Typography>
-											<OKRButton className={`btn-link`} text={`${selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +'/'+ selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount} Assessed` } icon={''} />
+											<OKRButton
+												className={`btn-link`}
+												text={`${
+													selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +
+													'/' +
+													selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount
+												} Assessed`}
+												icon={''}
+											/>
 										</Box>
 									</Box>
 									<Box className='box-setting-des'>
@@ -159,7 +193,10 @@ export const UserAssessmentHeader = (props: any) => {
 											variant='h5'
 											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
 										></Typography>
-										<Typography variant='h6'>{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyStartDate)} to {getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyEndDate)}</Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyStartDate)} to{' '}
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyEndDate)}
+										</Typography>
 									</Box>
 								</Box>
 							)}
@@ -268,7 +305,7 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							</ClickAwayListener>
 						</Box>
-						<Box className='user-assessment-box-area-right'>
+						{/* <Box className='user-assessment-box-area-right'>
 							<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 								<Box className='box-content'>
 									<Box className='icon performance-icon'>
@@ -277,15 +314,17 @@ export const UserAssessmentHeader = (props: any) => {
 									<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 								</Box>
 							</div>
-							{selfAssessmentVisibilityData?.isOneToOneReview && <div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
-								<Box className='box-content'>
-									<Box className='icon request-1on1-icon'>
-										<RequestOneOnOneIcon2 />
+							{selfAssessmentVisibilityData?.isOneToOneReview && (
+								<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
+									<Box className='box-content'>
+										<Box className='icon request-1on1-icon'>
+											<RequestOneOnOneIcon2 />
+										</Box>
+										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 									</Box>
-									<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
-								</Box>
-							</div>}
-						</Box>
+								</div>
+							)}
+						</Box> */}
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
 								Score is calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}

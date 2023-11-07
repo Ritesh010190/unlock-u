@@ -37,9 +37,9 @@ export const UserPerformance = (props: any) => {
 			console.error(error);
 		}
 	};
-	const getEmployeeAssessmentDetails = async (empId: any, performanceCycleId: any, typeId: number) => {
+	const getEmployeeAssessmentDetails = async (empId: any, performanceCycleId: any, ratingAssessmentType: number) => {
 		try {
-			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&typeId=${typeId}`;
+			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&ratingAssessmentType=${ratingAssessmentType}`;
 			// const response = await dispatch(getEmployeeAssessment(requestParams)); // use to get direct API response
 			dispatch(getEmployeeAssessmentList(requestParams)); // employeeAssessmentResponse, employeeAssessmentResponseStatus
 		} catch (error) {
