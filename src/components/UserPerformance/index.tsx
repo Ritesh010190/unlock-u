@@ -12,17 +12,28 @@ import { TeamsAssessment } from './TeamAssessment';
 import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../action/UserPerformance';
+import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
+import { globalSearchAPIWithTeam } from '../../action/search';
+import { getUserDetails } from '../../config/utils';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const userDetails = getUserDetails();
 	const { performanceCycle } = useSelector((state: any) => state.performReducer);
 
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
+	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
 	const getSelfAssessmentDetails = async (empId: any, performanceCycleId: any, ratingAssessmentType: number) => {
 		try {
 			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&ratingAssessmentType=${ratingAssessmentType}`;
@@ -45,14 +56,65 @@ export const UserPerformance = (props: any) => {
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 	};
-	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {};
 	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged: boolean) => {
 		setOpenNominateDrawer(true);
 	};
 	const showThreeSixtyForUser = (user: any) => {};
 
-	// console.log('performanceCycle ==>', performanceCycle);
+	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
+		// clickType ===  MyAssessmentList || MyAssessMentTab
+		const { reportingTo } = userDetails || {};
+		let employeeId = reportingTo || 0;
+		if (clickType === 'MyAssessmentList') {
+			employeeId = empId || 0;
+		}
+		if (clickType && employeeId) {
+			const redirectInfo = { employeeId: employeeId, employeeInfo: null, redirectFrom: 'Assessment' };
 
+			getRedirectedEmployeeData(redirectInfo);
+
+			// setLocalStorageItem('requestOneOnOneRedirect', JSON.stringify(redirectInfo));
+			// dispatch(currentEngageTabs(3));
+			// dispatch(updateRoute(ENGAGE));
+			// props.switchUser(e, 'user', ENGAGE);
+		}
+	};
+
+	const getRedirectedEmployeeData = async (details: any) => {
+		setLoader(true);
+		const { employeeId } = details || {};
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 999999, 1));
+		setLoader(false);
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			let list = resp?.data?.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetails.employeeId);
+			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
+			if (employeeInfo) {
+				handleRequestOneOnOneCall({}, employeeInfo);
+			} else {
+				handleClickRequestOneOnOneCreate({});
+			}
+		} else {
+			handleClickRequestOneOnOneCreate({});
+		}
+	};
+	const handleRequestOneOnOneCall = (event: any, empRecord: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Direct', details: '', empInfo: empRecord });
+	};
+	const handleClickRequestOneOnOneCreate = (event: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
+	};
+
+	// console.log('performanceCycle ==>', performanceCycle);
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-perform-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
+	};
 	return (
 		<>
 			{loader && (
@@ -83,26 +145,38 @@ export const UserPerformance = (props: any) => {
 						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
 						loader={loader}
 						setLoader={setLoader}
+						handleOneOnOneClick={handleOneOnOneClick}
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment
 						{...props}
 						key={performanceCycle?.performanceCycleId}
-						cycleData={performanceCycle}
+						performanceCycle={performanceCycle}
 						tabSelected={tabSelected}
 						handleOneOnOneClick={handleOneOnOneClick}
+						loader={loader}
 						setLoader={setLoader}
 						reloadRequired={reloadRequired}
 						setReloadRequired={setReloadRequired}
 						setOpenNominateDrawer={handleNominateDrawerOpen}
 						showThreeSixtyForUser={showThreeSixtyForUser}
+						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>
 					ThreeSixtyList
 				</UserPerformTabPanel>
 			</Box>
+
+			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
+				<CreateOneOnOne
+					requestOneOnOneDrawer={requestOneOnOneDrawer}
+					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };

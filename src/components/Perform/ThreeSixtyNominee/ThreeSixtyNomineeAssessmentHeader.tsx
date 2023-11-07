@@ -18,6 +18,7 @@ import { getUserDetails } from '../../../config/utils';
 import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
+import { UserSnapshot } from '../../Common/UserSnapshot';
 
 export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse, handleOneOnOneClick, ref1, ref2 } = props;
@@ -428,15 +429,23 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 					</Box>
 				</ClickAwayListener>
 			</Box>
-			<Box className='assessment-area-top-right'>
-				<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
-					<Box className='box-content'>
-						<Box className='icon performance-icon'>
-							<PerformanceIcon />
+			<Box
+				className={`assessment-area-top-right ${performanceCycle?.isCycleCompleted ? 'only-one-tile' : ''} ${
+					!performanceCycle?.isCycleCompleted && !employeeAssessmentResponse?.isOneToOneReview ? 'only-one-tile' : ''
+				}`}
+			>
+				{performanceCycle?.isCycleCompleted ? (
+					<></>
+				) : (
+					<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
+						<Box className='box-content'>
+							<Box className='icon performance-icon'>
+								<PerformanceIcon />
+							</Box>
+							<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 						</Box>
-						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
-					</Box>
-				</div>
+					</div>
+				)}
 				{employeeAssessmentResponse?.isOneToOneReview ? (
 					<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
 						<Box className='box-content'>
@@ -451,13 +460,24 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 				)}
 			</Box>
 
-			<UserSnapshotDrawer
+			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={props.fromTeamAssessment ? true : false}
-			/>
+			/> */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					isTeamAssessment={props.fromTeamAssessment ? true : false}
+				/>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };

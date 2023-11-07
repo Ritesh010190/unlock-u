@@ -80,7 +80,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 					});
 					return;
 				}
-				let data = `performanceCycleId=${props.performanceNomineeId}&nomineeEmployeeId=${user.employeeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}`;
+				let data = `performanceCycleId=${props.performanceNomineeId}&nomineeEmployeeId=${user.employeeId}&nomineeForEmployeeId=${nominatedUser?.employeeId}`;
 				const response: any = await dispatch(validateNominee(data));
 				if (Boolean(response) && response.data.status === 200) {
 					if (response.data.entity) {
@@ -147,7 +147,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 			return;
 		}
 
-		let data = `performanceCycleId=${props.performanceNomineeId}&nomineeEmployeeId=${user.employeeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}`;
+		let data = `performanceCycleId=${props.performanceNomineeId}&nomineeEmployeeId=${user.employeeId}&nomineeForEmployeeId=${nominatedUser?.employeeId}`;
 		const response: any = await dispatch(deleteNomineeData(data));
 
 		if (Boolean(response) && response.data.status === 200) {
@@ -190,22 +190,21 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 									<Box className='user-img'>
 										<Avatar
 											className='avatar-default'
-											key={`user-icon-${nominatedUser?.employeeDetailsResponse.employeeId}`}
-											src={nominatedUser?.employeeDetailsResponse.imagePath || ''}
+											key={`user-icon-${nominatedUser.employeeId}`}
+											src={nominatedUser.imagePath || ''}
 										>
 											{getUserName({
-												firstName: nominatedUser?.employeeDetailsResponse.firstName || '',
-												lastName: nominatedUser?.employeeDetailsResponse.lastName || '',
-												fullName: nominatedUser?.employeeDetailsResponse.label || '',
+												firstName: nominatedUser.firstName || '',
+												lastName: nominatedUser.lastName || '',
+												fullName: nominatedUser.label || '',
 											})}
 										</Avatar>
 									</Box>
 									<Box className='user-info-details'>
 										<Typography variant='h4' className='font-weight-normal'>
-											{nominatedUser?.employeeDetailsResponse?.firstName}{' '}
-											{nominatedUser?.employeeDetailsResponse?.lastName}
+											{nominatedUser?.firstName} {nominatedUser?.lastName}
 										</Typography>
-										{/* <Typography variant='h6'>{nominatedUser?.employeeDetailsResponse?.emailId}</Typography> */}
+										{/* <Typography variant='h6'>{nominatedUser?.emailId}</Typography> */}
 									</Box>
 								</Box>
 							</Box>
@@ -245,7 +244,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										onInputFocus={() => {}}
 										disabled={props.disabled}
 										hideLoggedIn={true}
-										loggedInUserIds={[userDetail.employeeId, nominatedUser?.employeeDetailsResponse?.employeeId]}
+										loggedInUserIds={[userDetail.employeeId, nominatedUser?.employeeId]}
 										performSearch={globalSearchWithTeam}
 									/>
 									{selectedUser && selectedUser.length > 0 && (

@@ -86,6 +86,7 @@ import {
 	saveSettingCheckInAPI,
 	deleteSettingCheckInAPI,
 	checkinAlreadyAdded,
+	downloadFileApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1313,3 +1314,10 @@ export const dragDisabled = (payload) => ({
 	type: actionTypes.DRAG_DISABLED,
 	payload,
 });
+
+
+export const downloadFile = (data) => {
+	return () => {
+		return downloadFileApi(data);
+	};
+};

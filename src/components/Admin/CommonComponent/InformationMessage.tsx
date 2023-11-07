@@ -4,7 +4,7 @@ import { Box, Tooltip, Typography } from '@material-ui/core';
 import { InformationIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const InformationMessage: React.FC<any> = (props) => {
-	const { messageText, title, icon, toolTipClassName, html, className } = props;
+	const { messageText, title, icon, toolTipClassName, html, className, iconImage } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -17,7 +17,7 @@ export const InformationMessage: React.FC<any> = (props) => {
 				}}
 			>
 				<Typography variant='h6' className='no-sentence-case'>
-					{icon ? <InformationIcon /> : ''}
+					{icon ? iconImage || <InformationIcon /> : ''}
 					{html ? <span dangerouslySetInnerHTML={{ __html: t('infoVisibilitySettings') }}></span> : t(messageText)}
 				</Typography>
 			</Tooltip>
