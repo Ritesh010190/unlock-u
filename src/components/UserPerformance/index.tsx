@@ -12,6 +12,7 @@ import { TeamsAssessment } from './TeamAssessment';
 import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../action/UserPerformance';
+import { UserThreeSixtyList } from './UserThreeSixtyAssessment';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { getUserDetails } from '../../config/utils';
@@ -43,9 +44,9 @@ export const UserPerformance = (props: any) => {
 			console.error(error);
 		}
 	};
-	const getEmployeeAssessmentDetails = async (empId: any, performanceCycleId: any, typeId: number) => {
+	const getEmployeeAssessmentDetails = async (empId: any, performanceCycleId: any, ratingAssessmentType: number) => {
 		try {
-			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&typeId=${typeId}`;
+			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&ratingAssessmentType=${ratingAssessmentType}`;
 			// const response = await dispatch(getEmployeeAssessment(requestParams)); // use to get direct API response
 			dispatch(getEmployeeAssessmentList(requestParams)); // employeeAssessmentResponse, employeeAssessmentResponseStatus
 		} catch (error) {
@@ -165,7 +166,15 @@ export const UserPerformance = (props: any) => {
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>
-					ThreeSixtyList
+					<UserThreeSixtyList
+						{...props}
+						{...props}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+						handleOneOnOneClick={handleOneOnOneClick}
+						setLoader={setLoader}
+						loader={loader}
+					/>
 				</UserPerformTabPanel>
 			</Box>
 
