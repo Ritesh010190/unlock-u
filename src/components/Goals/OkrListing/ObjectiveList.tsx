@@ -1934,7 +1934,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 															isScoreLocked ||
 															okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ||
-															props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+															props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ||
+															(props.teamsOkr && okr?.owner !== userDetail?.employeeId)
 														)
 													}
 												/>

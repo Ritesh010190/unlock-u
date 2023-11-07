@@ -19,7 +19,7 @@ import { Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/Commo
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 // import '../../../styles/pages/perform/my-teams-assessment.scss';
-// import '../../../styles/pages/perform/performanceAssessment.scss';
+//import '../../../styles/pages/perform/performanceAssessment.scss';
 import { AlertInfoIcon, DirectReportReviewIcon, PerformUserMgtIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import assessmentNodata from '../../../images/assessment-no-data.svg';
@@ -40,6 +40,7 @@ import { useSnackbar } from 'notistack';
 import { MultipleThreeSixtyAssessment } from './MultipleThreeSixtyAssessment';
 import { setNomineeDetailsForRedirection } from '../../../action/common';
 import AlertDialog from '../../Common/Dialog';
+import { UserSnapshot } from '../../Common/UserSnapshot';
 
 export const ThreeSixtyList = (props: any) => {
 	const { cycleData, tabSelected, setLoader, loader, handleOneOnOneClick } = props;
@@ -713,17 +714,21 @@ export const ThreeSixtyList = (props: any) => {
 													) : (
 														<></>
 													)}
-													<TableCell className='user-col5'>
-														<Box className='cell-wrap'>
-															<OKRButton
-																className='icon-btn'
-																icon={<PerformUserMgtIcon />}
-																title={t('viewPerformanceSnapshot')}
-																handleClick={(e) => handleSnapshot(e, rec)}
-																//tooltipClassName='tooltip-layout3'
-															/>
-														</Box>
-													</TableCell>
+													{/* <TableCell className='user-col5'>
+														{performanceCycle?.isCycleCompleted ? (
+															<></>
+														) : (
+															<Box className='cell-wrap'>
+																<OKRButton
+																	className='icon-btn'
+																	icon={<PerformUserMgtIcon />}
+																	title={t('viewPerformanceSnapshot')}
+																	handleClick={(e) => handleSnapshot(e, rec)}
+																	//tooltipClassName='tooltip-layout3'
+																/>
+															</Box>
+														)}
+													</TableCell> */}
 												</TableRow>
 											</Fragment>
 										))}
@@ -804,13 +809,24 @@ export const ThreeSixtyList = (props: any) => {
 				</Box>
 			)}
 
-			{openSnapshot ? (
+			{/* {openSnapshot ? (
 				<UserSnapshotDrawer
 					openSnapshot={openSnapshot}
 					selectedUser={selectedUser}
 					performanceCycle={performanceCycle}
 					handleDrawerClose={handleDrawerClose}
 					isTeamAssessment={true}
+				/>
+			) : (
+				<></>
+			)} */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					isTeamAssessment={props.fromTeamAssessment ? true : false}
 				/>
 			) : (
 				<></>

@@ -55,6 +55,7 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { TeamNomineeeAssessment } from '../ThreeSixtyAssessment/TeamNomineeeAssessment';
 import { NominateMainDrawer } from '../NominateMainDrawer';
+import { UserSnapshot } from '../../Common/UserSnapshot';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -1006,14 +1007,18 @@ export const TeamsAssessment = (props: any) => {
 																	</TableCell>
 																	<TableCell className='user-col6'>
 																		<Box className='cell-wrap'>
-																			<OKRButton
-																				className='icon-btn'
-																				icon={<PerformUserMgtIcon />}
-																				title={t('viewPerformanceSnapshot')}
-																				//tooltipClassName='tooltip-layout3'
-																				// disabled={user.finalRatingId > 0}
-																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
-																			/>
+																			{performanceCycle?.isCycleCompleted ? (
+																				<></>
+																			) : (
+																				<OKRButton
+																					className='icon-btn'
+																					icon={<PerformUserMgtIcon />}
+																					title={t('viewPerformanceSnapshot')}
+																					//tooltipClassName='tooltip-layout3'
+																					// disabled={user.finalRatingId > 0}
+																					handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
+																				/>
+																			)}
 																			{teamAssessmentResponse && teamAssessmentResponse?.isOneToOneReview ? (
 																				<OKRButton
 																					className='icon-btn'
@@ -1106,13 +1111,24 @@ export const TeamsAssessment = (props: any) => {
 					openNominateDrawer={openNominateDrawer}
 				/>
 			)}
-			<UserSnapshotDrawer
+			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={true}
-			/>
+			/> */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					isTeamAssessment={props.fromTeamAssessment ? true : false}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };
