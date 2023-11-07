@@ -28,6 +28,12 @@ export const UserPerformance = (props: any) => {
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
 	const getSelfAssessmentDetails = async (empId: any, performanceCycleId: any, ratingAssessmentType: number) => {
 		try {
 			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&ratingAssessmentType=${ratingAssessmentType}`;
@@ -100,7 +106,15 @@ export const UserPerformance = (props: any) => {
 	};
 
 	// console.log('performanceCycle ==>', performanceCycle);
-
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-perform-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
+	};
 	return (
 		<>
 			{loader && (
