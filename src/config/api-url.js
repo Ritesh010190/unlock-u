@@ -359,7 +359,7 @@ export const DELETE_MANAGE_SCALE = `${UserManagement}/PerformanceScale/DeleteSca
  * Perform
  */
 
-export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
+export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamsAssessmentDetails`;
 export const MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetMultipleAssessment`;
 export const SAVE_RATING_FEEDBACK = `${UserManagement}/Assessment/Multiple`;
 
@@ -504,6 +504,13 @@ export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBu
 /**
  * User Assessment Form API endpoints
  */
-export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/SelfAssessment`;
+export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
 export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssessment`;
+
+/*
+ * User Snapshot API Endpoints
+ */
+export const PERFORMANCE_SNAPSHOT_ENGAGEMENT = `${UserManagement}/PerformanceSnapshot/Engagement`;
+export const PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS = `${UserManagement}/PerformanceSnapshot/PerformanceSnapshotDetails`;
+export const PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapshot/PerformanceSnapshotScore`;

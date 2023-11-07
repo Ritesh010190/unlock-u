@@ -17,6 +17,7 @@ import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
 import { getMonthDateYearTime } from '../../config/utils';
+import { UserSnapshot } from '../Common/UserSnapshot';
 
 export const UserAssessmentHeader = (props: any) => {
 	const {
@@ -293,13 +294,24 @@ export const UserAssessmentHeader = (props: any) => {
 					</Box>
 				}
 			</Box>
-			<UserSnapshotDrawer
+			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={props.fromTeamAssessment ? true : false}
-			/>
+			/> */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					// performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					// isTeamAssessment={props.fromTeamAssessment ? true : false}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };

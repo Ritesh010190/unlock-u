@@ -237,8 +237,8 @@ export const AssessmentQuestion = (props: any) => {
 				<>{employeeAssessmentResponse.isManagerAssessmentDone ? 'Done' : '- -'}</>
 			) : employeeAssessmentResponse.isVisibleIfEachCompleted && employeeAssessmentResponse.isManagerAssessmentDone ? (
 				ratingVal
-			) : (
-				<>- -</>
+			) : employeeAssessmentResponse.isSelfAssessmentDone ? ratingVal : (
+				<></>
 			)
 		) : props.fromTeamAssessment && ratingValue ? (
 			ratingVal
