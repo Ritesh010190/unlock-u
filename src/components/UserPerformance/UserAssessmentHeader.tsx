@@ -142,16 +142,15 @@ export const UserAssessmentHeader = (props: any) => {
 									<Box className='box-head'>
 										<Assessment360DegreeIcon />
 										<Box>
-											<Typography variant='h2'>75%</Typography>
+											{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? <Typography variant='h2'>{selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore}</Typography> :
 											<Typography variant='h2' className='blank-text'>
 												- -
-											</Typography>
-											<OKRButton className={`btn-link`} text={`${selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +'/'+ selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount} Assessed` } icon={''} />
+											</Typography>}
 										</Box>
 									</Box>
 									<Box className='box-setting-des'>
 										<Typography variant='h6' className='font-weight-normal'>
-											{t('performsubText', { performsubText: '25' })}
+											{t('performsubText',{ performsubText: selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyPercentage })}
 										</Typography>
 									</Box>
 									<Box className='box-content'>
@@ -168,23 +167,20 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box className='box-head'>
 									<CommittedColoredIcon />
 									<Box>
-										<Typography variant='h2'>75%</Typography>
-										<Typography variant='h2' className='blank-text'>
-											- -
-										</Typography>
+										<Typography variant='h2'>{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}</Typography>
+										
 									</Box>
 								</Box>
 								<Box className='box-setting-des'>
 									<Typography variant='h6' className='font-weight-normal'>
-										{t('performsubText', { performsubText: '25%' })}
+										{t('performsubText', { performsubText: selfAssessmentVisibilityData?.committedOkrAssessment?.okrProgressPercentage })}
 									</Typography>
 								</Box>
 								<Box className='box-content'>
 									<Typography variant='h5'>{t('committedOKRs')}</Typography>
-									<Typography variant='h6'>Q3, 2023</Typography>
+						
 								</Box>
 							</Box>
-							<ClickAwayListener onClickAway={handleClickAway}>
 								<Box
 									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} `}
 									onClick={(e: any) => handleClick(e)}
@@ -193,11 +189,10 @@ export const UserAssessmentHeader = (props: any) => {
 										<Box className='box-head'>
 											<FinalAssessmentIcon />
 											<Box>
-												<Typography variant='h2'>75%</Typography>
-												<Typography variant='h2' className='blank-text'>
+											{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible ? <Typography variant='h2'>{selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore}</Typography>
+												:<Typography variant='h2' className='blank-text'>
 													- -
-												</Typography>
-												<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+												</Typography>}
 												<Typography variant='h6' className='overall-txt'>
 													{t('overallLabel')}
 												</Typography>
@@ -207,7 +202,7 @@ export const UserAssessmentHeader = (props: any) => {
 
 										<Box className='box-content'>
 											<Typography variant='h5'>{t('finalRating')}</Typography>
-											<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
+											<Typography variant='h6'>{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.finalRatingStartDate)} to {getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}</Typography>
 										</Box>
 									</Box>
 									{open && (
@@ -266,7 +261,7 @@ export const UserAssessmentHeader = (props: any) => {
 										</Box>
 									)}
 								</Box>
-							</ClickAwayListener>
+							
 						</Box>
 						<Box className='user-assessment-box-area-right'>
 							<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
