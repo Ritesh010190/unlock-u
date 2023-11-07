@@ -246,8 +246,8 @@ export const UserAssessmentHeader = (props: any) => {
 									<Box className='box-content'>
 										<Typography variant='h5'>{t('finalRating')}</Typography>
 										<Typography variant='h6'>
-											{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.finalRatingStartDate)} to{' '}
-											{getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingStartDate)}{' '}
+											to {getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}
 										</Typography>
 									</Box>
 								</Box>
@@ -266,7 +266,13 @@ export const UserAssessmentHeader = (props: any) => {
 										</Box>
 										<Box className='box-content'>
 											<Typography variant='h5'>{t('finalRating')}</Typography>
-											<Typography variant='h6'>{getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingStartDate)} to {getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}</Typography>
+											<Typography variant='h6'>
+												{getMonthDateYearTime(
+													selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingStartDate
+												)}{' '}
+												to{' '}
+												{getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}
+											</Typography>
 										</Box>
 									</Box>
 								)}
