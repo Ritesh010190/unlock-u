@@ -71,7 +71,7 @@ export const TeamAssessmentDetail = (props: any) => {
 			getEmployeeAssessmentDetails(
 				employeeId || Enums.ZERO,
 				performanceCycle?.performanceCycleId || Enums.ZERO,
-				Enums.ONE
+				Enums.TWO
 			);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -133,7 +133,7 @@ export const TeamAssessmentDetail = (props: any) => {
 				ratingAssessmentId: employeeAssessmentResponse?.ratingAssessmentId || Enums.ZERO,
 				employeeId: employeeId || Enums.ZERO,
 				reportingTo: userDetails?.employeeId || Enums.ZERO,
-				ratingAssessmentType: employeeAssessmentResponse?.ratingAssessmentType || Enums.ZERO,
+				ratingAssessmentType: employeeAssessmentResponse?.ratingAssessmentType || Enums.TWO,
 				status: status || Enums.ZERO,
 				performanceRoleLinkedFormSection: [...assessmentFormDetails],
 			};
@@ -155,7 +155,7 @@ export const TeamAssessmentDetail = (props: any) => {
 					getEmployeeAssessmentDetails(
 						employeeId || Enums.ZERO,
 						performanceCycle?.performanceCycleId || Enums.ZERO,
-						Enums.ONE
+						Enums.TWO
 					);
 				}
 

@@ -59,6 +59,7 @@ import { TeamNomineeeAssessment } from '../../Perform/ThreeSixtyAssessment/TeamN
 import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { TeamAssessmentDetail } from './TeamAssessmentDetail';
+import { Enums } from '../../../config/enums';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, performanceCycle } = props;
@@ -204,8 +205,6 @@ export const TeamsAssessment = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [userList]);
-
-	console.log('teamAssessmentResponse ===> ', teamAssessmentResponse);
 
 	const showThreeSixtyForUser = (user: any) => {
 		setThreeSixtyNominee(user);
@@ -793,7 +792,7 @@ export const TeamsAssessment = (props: any) => {
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
 																				{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
-																					<Typography>user.selfAssessmentScore</Typography>
+																					<Typography>{user.selfAssessmentScore}</Typography>
 																				) : user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted ? (
 																					<Typography>Done</Typography>
 																				) : (
@@ -806,21 +805,33 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			{user.finalRatingId > 0 ? (
 																				<>
-																					<Typography>{user.managerAssessmentScore}</Typography>
-																					<OKRButton
+																					<Typography
+																						onClick={(e: any) => {
+																							teamTakeAssessment(e, user);
+																						}}
+																					>
+																						{user.managerAssessmentScore}
+																					</Typography>
+																					{/* <OKRButton
 																						className={'btn-link edit-button'}
 																						text={t('showBtn')}
 																						handleClick={(e: any) => {
 																							teamTakeAssessment(e, user);
 																						}}
-																					/>
+																					/> */}
 																				</>
 																			) : (
 																				<>
 																					{user.isManagerAssessmentCompleted ? (
 																						<>
-																							<Typography>{user.managerAssessmentScore}</Typography>
-																							{user.finalRatingId === 0 &&
+																							<Typography
+																								onClick={(e: any) => {
+																									teamTakeAssessment(e, user);
+																								}}
+																							>
+																								{user.managerAssessmentScore}
+																							</Typography>
+																							{/* {user.finalRatingId === 0 &&
 																								(performanceCycle?.isCycleCompleted ? (
 																									<OKRButton
 																										className={'btn-link edit-button'}
@@ -849,7 +860,7 @@ export const TeamsAssessment = (props: any) => {
 																												?.isManagerAssessmentPeriodOpen
 																										}
 																									/>
-																								))}
+																								))} */}
 																						</>
 																					) : (
 																						<OKRButton
@@ -860,7 +871,11 @@ export const TeamsAssessment = (props: any) => {
 																									? 'grey-btn'
 																									: ''
 																							} btn-link`}
-																							text={t('takeAssessment')}
+																							text={
+																								user?.managerStatus === Enums.ZERO
+																									? t('takeAssessment')
+																									: t('Resume Assessment')
+																							}
 																							buttonType={
 																								performanceCycle?.isCycleCompleted ||
 																								!teamAssessmentResponse?.myTeamsAssessment
@@ -981,7 +996,7 @@ export const TeamsAssessment = (props: any) => {
 																		)}
 																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
-																			{teamAssessmentResponse?.myTeamsAssessment.isFinalRatingAssessmentPeriodOpen ? (
+																			{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen ? (
 																				user.isManagerAssessmentCompleted ? (
 																					user.finalRatingId <= 0 ? (
 																						<Box className='text-wrap-box'>
