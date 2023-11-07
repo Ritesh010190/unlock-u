@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
+import AlertDialog from '../../Common/Dialog';
 // import { getUserDetails } from '../../../config/utils';
 
 export const TeamAssessmentDetail = (props: any) => {
@@ -150,15 +151,16 @@ export const TeamAssessmentDetail = (props: any) => {
 					}
 				);
 
-				if (performanceCycle?.performanceCycleId) {
-					setLoader(true);
-					getEmployeeAssessmentDetails(
-						employeeId || Enums.ZERO,
-						performanceCycle?.performanceCycleId || Enums.ZERO,
-						Enums.TWO
-					);
-				}
-
+				// if (performanceCycle?.performanceCycleId) {
+				// 	setLoader(true);
+				// 	getEmployeeAssessmentDetails(
+				// 		employeeId || Enums.ZERO,
+				// 		performanceCycle?.performanceCycleId || Enums.ZERO,
+				// 		Enums.TWO
+				// 	);
+				// }
+				setIsFormEdited(false);
+				backClicked(true);
 				setLoader(false);
 			} else {
 				const { messageList } = response?.data || {};
@@ -531,6 +533,14 @@ export const TeamAssessmentDetail = (props: any) => {
 					isFormEdited={isFormEdited}
 				/>
 			</div>
+
+			{modalProps.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };

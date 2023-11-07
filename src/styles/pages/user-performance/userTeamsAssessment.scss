@@ -55,6 +55,10 @@
 	@include custom-scrollbar-small-height;
 	padding-bottom: 20px;
 	max-height: calc(100vh - 150px);
+	max-width: 1208px;
+	@media screen and (max-width: 1282px) {
+		max-width: 1150px;
+	}
 	table {
 		position: relative;
 		border-collapse: separate; /* Don't collapse */
@@ -612,7 +616,27 @@
 		}
 	}
 	.team-assessment-listing {
+		max-width: 1011px;
 		table {
+			.MuiTableCell-root {
+				&.user-col1,
+				&.user-col2 {
+					max-width: 270px;
+					width: 270px;
+					min-width: 270px;
+				}
+				&.user-col3,
+				&.user-col4 {
+					max-width: 150px;
+					width: 150px;
+					min-width: 150px;
+				}
+				&.user-col5 {
+					max-width: 50px;
+					width: 50px;
+					min-width: 50px;
+				}
+			}
 			.team-assessment-row {
 				.MuiTableCell-root {
 					&.sixty-column {
@@ -620,6 +644,32 @@
 							.edit-button {
 								opacity: 1;
 							}
+						}
+					}
+				}
+			}
+			.cell-wrap {
+				.user-info {
+					width: calc(100% - 40px);
+					.user-info-details {
+						width: calc(100% - 40px);
+						max-width: calc(100% - 40px);
+						.MuiTypography-root {
+							max-width: 100%;
+						}
+					}
+				}
+			}
+			.MuiTableCell-root {
+				&.user-col2 {
+					.cell-wrap {
+						.user-info {
+							width: 100%;
+							// .user-info-details {
+							// 	.MuiTypography-root {
+							// 		max-width: 100%;
+							// 	}
+							// }
 						}
 					}
 				}
@@ -646,5 +696,11 @@
 				}
 			}
 		}
+	}
+}
+.grid-note {
+	padding-top: 10px;
+	.note-box {
+		padding-top: 10px;
 	}
 }
