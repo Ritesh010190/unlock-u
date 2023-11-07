@@ -170,7 +170,7 @@ export const UserSelfAssessment = (props: any) => {
 						performanceType || Enums.ONE
 					);
 				}
-
+				setIsFormEdited(false);
 				setLoader(false);
 			} else {
 				const { messageList } = response?.data || {};
