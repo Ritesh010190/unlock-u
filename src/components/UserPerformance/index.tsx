@@ -12,6 +12,7 @@ import { TeamsAssessment } from './TeamAssessment';
 import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../action/UserPerformance';
+import { UserThreeSixtyList } from './UserThreeSixtyAssessment';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { getUserDetails } from '../../config/utils';
@@ -165,7 +166,15 @@ export const UserPerformance = (props: any) => {
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>
-					ThreeSixtyList
+					<UserThreeSixtyList
+						{...props}
+						{...props}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+						handleOneOnOneClick={handleOneOnOneClick}
+						setLoader={setLoader}
+						loader={loader}
+					/>
 				</UserPerformTabPanel>
 			</Box>
 
