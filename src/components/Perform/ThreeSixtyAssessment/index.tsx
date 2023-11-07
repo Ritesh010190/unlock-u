@@ -18,8 +18,8 @@ import {
 import { Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import '../../../styles/pages/perform/my-teams-assessment.scss';
-import '../../../styles/pages/perform/performanceAssessment.scss';
+// import '../../../styles/pages/perform/my-teams-assessment.scss';
+// import '../../../styles/pages/perform/performanceAssessment.scss';
 import { AlertInfoIcon, DirectReportReviewIcon, PerformUserMgtIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import assessmentNodata from '../../../images/assessment-no-data.svg';

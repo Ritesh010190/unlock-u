@@ -12,6 +12,7 @@ import { TeamsAssessment } from './TeamAssessment';
 import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../action/UserPerformance';
+import { UserThreeSixtyList } from './UserThreeSixtyAssessment';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();
@@ -100,7 +101,15 @@ export const UserPerformance = (props: any) => {
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>
-					ThreeSixtyList
+					<UserThreeSixtyList
+						{...props}
+						{...props}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+						handleOneOnOneClick={handleOneOnOneClick}
+						setLoader={setLoader}
+						loader={loader}
+					/>
 				</UserPerformTabPanel>
 			</Box>
 		</>
