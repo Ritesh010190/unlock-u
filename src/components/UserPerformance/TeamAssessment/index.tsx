@@ -1091,55 +1091,79 @@ export const TeamsAssessment = (props: any) => {
 										)}
 									</TableContainer>
 									{teamAssessmentResponse?.myTeamsAssessment ? (
-										<Box className='team-assessment-note' display={'flex'}>
+										<Box className='team-assessment-note'>
 											<Typography variant='h6' className='font-weight-normal'>
 												{t('Due dates for assessments')}:
 											</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('Self')}-
-												{`${getMonthDateYear(
-													teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
-												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}`}
-											</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('Manager')}-
-												{`${getMonthDateYear(
-													teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate
-												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}`}
-											</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('360')}-
-												{`${getMonthDateYear(
-													teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
-												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}`}
-											</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('Final')}-
-												{`${getMonthDateYear(
-													teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate
-												)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}`}
-											</Typography>
+											<Box className='note-list'>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('selfLabel')}
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}`}
+												</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('managerLabel')}
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}`}
+												</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													<Typography
+														component={'span'}
+														variant='h6'
+														className='font-weight-normal'
+														dangerouslySetInnerHTML={{
+															__html: t('threeSixty'),
+														}}
+													></Typography>
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}`}
+												</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('FinalLabel')}
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}`}
+												</Typography>
+											</Box>
 										</Box>
 									) : (
 										<></>
 									)}
 									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon ? (
 										<Box className='team-assessment-note'>
-											<Typography variant='h6' className='font-weight-normal'>
+											<Box className='note-box'>
+												<Typography
+													variant='h6'
+													className='font-weight-normal'
+													dangerouslySetInnerHTML={{
+														__html: t('threeSixtyNote', {
+															count: teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || Enums.ZERO,
+														}),
+													}}
+												></Typography>
+											</Box>
+											{/* <Typography variant='h6' className='font-weight-normal'>
 												{t('Assessment score to be calculated upon ')}{' '}
 												{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || 0}
-											</Typography>
+											</Typography> */}
 										</Box>
 									) : (
 										<></>
 									)}
-									<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
+									{/* <Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 										<Box className='note-box'>
 											<Typography variant='h6' className='font-weight-normal'>
 												{t('teamAssessmentNote')}
 											</Typography>
 										</Box>
-									</Box>
+									</Box> */}
 									{showNote && !performanceCycle?.isCycleCompleted && (
 										<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 											<Box className='note-box'>
