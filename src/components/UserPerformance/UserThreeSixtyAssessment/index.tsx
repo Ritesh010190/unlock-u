@@ -713,7 +713,21 @@ export const UserThreeSixtyList = (props: any) => {
 				) : (
 					<></>
 				)}
+				<Box className={'grid-note'}>
+					<Typography
+						variant='h6'
+						className='font-weight-normal'
+						dangerouslySetInnerHTML={{ __html: t('threeSixtyDuedates', { dueDate: 'Aug 15, 2023 to Sept 25, 2023' }) }}
+					></Typography>
 
+					<Box className='note-box'>
+						<Typography
+							variant='h6'
+							className='font-weight-normal'
+							dangerouslySetInnerHTML={{ __html: t('threeSixtyNote') }}
+						></Typography>
+					</Box>
+				</Box>
 				{showNote && !performanceCycle?.isCycleCompleted && isThreeSixtyOpenValue && (
 					<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 						<Box className='note-box'>
