@@ -168,12 +168,12 @@ export const UserPerformance = (props: any) => {
 				<UserPerformTabPanel value={tabSelected} index={2}>
 					<UserThreeSixtyList
 						{...props}
-						{...props}
 						cycleData={performanceCycle}
 						tabSelected={tabSelected}
 						handleOneOnOneClick={handleOneOnOneClick}
 						setLoader={setLoader}
 						loader={loader}
+						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
 					/>
 				</UserPerformTabPanel>
 			</Box>
