@@ -165,7 +165,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 												</Tooltip> */}
 												<Chip label={'Submitted'} />
 											</Box>
-										) :(
+										) : (
 											<Box className='performance-review-status'>
 												{/* <Tooltip arrow title={'Draft'} aria-label='Status'>
 													<span className='status no-status'></span>
@@ -203,7 +203,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 									</ListItem> */}
 									<ListItem className='perform-col6'>
 										<Box className='created'>
-											<Typography variant='h4'>{getMonthDateYear(record?.createdOn)}</Typography>
+											<Typography>{getMonthDateYear(record?.createdOn)}</Typography>
 											{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
 											{userFullNameCreate && userFullNameCreate.length > maxLen ? (
 												<Tooltip arrow title={userFullNameCreate} aria-label='Email'>
@@ -216,7 +216,7 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 									</ListItem>
 									<ListItem className='perform-col7'>
 										<Box className='created'>
-											<Typography variant='h4'>{getMonthDateYear(record?.updatedOn)}</Typography>
+											<Typography>{getMonthDateYear(record?.updatedOn)}</Typography>
 											{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
 											{userFullName && userFullName.length > maxLen ? (
 												<Tooltip arrow title={userFullName} aria-label='Email'>

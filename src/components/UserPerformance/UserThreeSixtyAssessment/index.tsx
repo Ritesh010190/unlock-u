@@ -40,6 +40,7 @@ import { setNomineeDetailsForRedirection } from '../../../action/common';
 import AlertDialog from '../../Common/Dialog';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { ThreeSixtyAssessmentDetail } from './ThreeSixtyAssessmentDetail';
+import { MultipleThreeSixtyAssessmentDetails } from './MultipleThreeSixtyAssessmentDetails';
 
 export const UserThreeSixtyList = (props: any) => {
 	const { cycleData, tabSelected, setLoader, loader, handleOneOnOneClick, getEmployeeAssessmentDetails } = props;
@@ -398,6 +399,20 @@ export const UserThreeSixtyList = (props: any) => {
 				/>
 			) : showMultipleThreeSixtyAssessment ? (
 				<>
+					<MultipleThreeSixtyAssessmentDetails
+						performanceCycle={performanceCycle}
+						setLoader={setLoader}
+						backClicked={backClicked}
+						employeeId={selectedUserAssessment?.employeeId}
+						selectedUserAssessment={selectedUserAssessment}
+						handleBack={handleBack}
+						userDetail={userDetail}
+						multipleAssessmentResponse={multipleAssessmentResponse}
+						performanceCycleId={performanceCycle?.performanceCycleId}
+						getTeamAssessList={renderThreeSixtyUserList}
+						performanceRoleId={performanceRoleId}
+						performanceRatings={performanceRatings}
+					/>
 					{/* <MultipleThreeSixtyAssessment
 						handleBack={handleBack}
 						userDetail={userDetail}
