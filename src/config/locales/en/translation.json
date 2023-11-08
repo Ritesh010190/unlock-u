@@ -1805,5 +1805,5 @@
 	"chatErrorMessage": "Apologies, it appears there's an error at the moment. How may I further assist you with your next query?",
 	"tellMeWhatYouWant":"Tell me what you want?",
 	"threeSixtyDuedates":"Due dates for assessments: 360&#176;- {{dueDate}}",
-	"threeSixtyNote":"Note: Score is calculated upon 100 <br/> Scores may not be visible immediately due to admin settings. <br/> Some team members cannot be selected because their manager assessment is pending"
+	"threeSixtyNote":"Note: Score is calculated upon {{count}} <br/> Scores may not be visible immediately due to admin settings. <br/> Some team members cannot be selected because their manager assessment is pending"
 }
