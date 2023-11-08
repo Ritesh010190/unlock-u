@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { AlertInfoIcon, DirectReportReviewIcon, PerformUserMgtIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import assessmentNodata from '../../../images/assessment-no-data.svg';
-import { ThreeSixtyAssessment } from './ThreeSixtyAssessment';
+// import { ThreeSixtyAssessment } from './ThreeSixtyAssessment';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatDate, getUserDetails, getMonthDateYear, getUserName } from '../../../config/utils';
 import { getOkrMasterData } from '../../../action/myGoal';
@@ -35,7 +35,7 @@ import {
 import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
-import { MultipleThreeSixtyAssessment } from './MultipleThreeSixtyAssessment';
+// import { MultipleThreeSixtyAssessment } from './MultipleThreeSixtyAssessment';
 import { setNomineeDetailsForRedirection } from '../../../action/common';
 import AlertDialog from '../../Common/Dialog';
 import { UserSnapshotDrawer } from '../../Perform/Snapshot/UserSnapshotDrawer';
