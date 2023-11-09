@@ -68,7 +68,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						<Box className={`assessment-box active`}>
 							<Box className='box-head'>
 								<SelfAssessmentIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -92,7 +92,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						<Box className={`assessment-box enable-box`}>
 							<Box className='box-head'>
 								<ManagerAssessmentIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -113,7 +113,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						<Box className={`assessment-box`}>
 							<Box className='box-head'>
 								<Assessment360DegreeIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -134,7 +134,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						<Box className='assessment-box  '>
 							<Box className='box-head'>
 								<CommittedColoredIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -159,7 +159,7 @@ export const TeamAssessmentHeader = (props: any) => {
 								<Box className='default-final-rating'>
 									<Box className='box-head'>
 										<FinalAssessmentIcon />
-										<Box>
+										<Box className='box-head-right'>
 											<Typography variant='h2'>75%</Typography>
 											<Typography variant='h2' className='blank-text'>
 												- -
