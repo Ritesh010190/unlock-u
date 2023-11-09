@@ -80,7 +80,7 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box className={`assessment-box active`}>
 									<Box className='box-head'>
 										<SelfAssessmentIcon />
-										<Box>
+										<Box className='box-head-right'>
 											{selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? (
 												<Typography variant='h2'>
 													{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}
@@ -118,7 +118,7 @@ export const UserAssessmentHeader = (props: any) => {
 							<Box className={`assessment-box enable-box`}>
 								<Box className='box-head'>
 									<ManagerAssessmentIcon />
-									<Box>
+									<Box className='box-head-right'>
 										{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
 											<Typography variant='h2'>
 												{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
@@ -126,9 +126,7 @@ export const UserAssessmentHeader = (props: any) => {
 										) : (
 											!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
 											(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
-												<Typography variant='h2' className='blank-text'>
-													Done
-												</Typography>
+												<Typography variant='h2'>Done</Typography>
 											) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
 												<Typography variant='h2' className='blank-text'>
 													--
@@ -167,7 +165,7 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box className={`assessment-box`}>
 									<Box className='box-head'>
 										<Assessment360DegreeIcon />
-										<Box>
+										<Box className='box-head-right'>
 											{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? (
 												<Typography variant='h2'>
 													{selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore}
@@ -202,7 +200,7 @@ export const UserAssessmentHeader = (props: any) => {
 							<Box className='assessment-box  '>
 								<Box className='box-head'>
 									<CommittedColoredIcon />
-									<Box>
+									<Box className='box-head-right'>
 										<Typography variant='h2'>
 											{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
 										</Typography>
@@ -226,7 +224,7 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box className='default-final-rating'>
 									<Box className='box-head'>
 										<FinalAssessmentIcon />
-										<Box>
+										<Box className='box-head-right'>
 											{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible ? (
 												<Typography variant='h2'>
 													{selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore}
@@ -255,7 +253,7 @@ export const UserAssessmentHeader = (props: any) => {
 									<Box className='expand-final-rating'>
 										<Box className='box-head'>
 											<FinalAssessmentIcon />
-											<Box>
+											<Box className='box-head-right'>
 												<Typography variant='h2' className='blank-text'>
 													- -
 												</Typography>

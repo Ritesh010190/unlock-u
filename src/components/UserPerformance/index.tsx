@@ -22,12 +22,17 @@ export const UserPerformance = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
 	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
+
+	useEffect(() => {
+		setTabSelected(dashboardCurrentTab);
+	}, [dashboardCurrentTab]);
 
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
