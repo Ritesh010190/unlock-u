@@ -101,7 +101,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 					handleClick={() => {
 						handleClick(record, type);
 					}}
-					disabled={editableDetails.status === 2}
+					//disabled={editableDetails.status === 2}
 
 				/>
 			</>

@@ -39,7 +39,7 @@ export const UserAssessmentHeader = (props: any) => {
 
 	const handleClick = (e: any) => {
 		if (!e.target.classList.contains('MuiButton-label')) {
-			setOpen(true);
+			//setOpen(true);
 		}
 	};
 	const handleClickAway = () => {
@@ -73,7 +73,7 @@ export const UserAssessmentHeader = (props: any) => {
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
-				{
+				{selfAssessmentVisibilityData && (
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
 							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
@@ -115,7 +115,7 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 
-							<Box className={`assessment-box enable-box`}>
+							<Box className={`assessment-box`}>
 								<Box className='box-head'>
 									<ManagerAssessmentIcon />
 									<Box className='box-head-right'>
@@ -132,7 +132,9 @@ export const UserAssessmentHeader = (props: any) => {
 													--
 												</Typography>
 											) : (
-												<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+												<Typography variant='h2' className='blank-text'>
+													--
+												</Typography>
 											))
 										)}
 									</Box>
@@ -302,7 +304,7 @@ export const UserAssessmentHeader = (props: any) => {
 							</Typography>
 						</Box>
 					</Box>
-				}
+				)}
 			</Box>
 			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
