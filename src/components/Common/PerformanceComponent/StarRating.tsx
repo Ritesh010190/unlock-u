@@ -1,0 +1,148 @@
+import React from 'react';
+import { Box, Typography, Collapse } from '@material-ui/core';
+import { Rating } from '@material-ui/lab';
+
+import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
+import { CommentIcon } from '../../../config/svg/CommonSvg';
+
+import CkEditor from '../CkEditor/CkEditor';
+import { OKRButton } from '../OKRButton';
+
+export const StarRating = (props: any) => {
+	const {
+		t,
+		section,
+		sectionIndex,
+		questionIndex,
+		question,
+		getQuestionNumber,
+		isViewMode,
+		getSelectedStartValueIndex,
+		getLabelText,
+		handleChangeStarQuestionValue,
+		handleChangeStarQuestionHoverValue,
+		handleCommentsToggle,
+		handleChangeQuestionComment,
+	} = props;
+	return (
+		<Box className='user-assess-ques-panel light-blue-panel'>
+			<Box className='user-assess-ques-type user-assess-ques-rating'>
+				<Box className='user-assess-ques-title'>
+					{question?.isQuestionError ? (
+						<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+					) : (
+						<></>
+					)}
+					<Typography>
+						{getQuestionNumber(section, question, sectionIndex, questionIndex)}
+						{question?.questionsName || ''} {question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+					</Typography>
+				</Box>
+				{question?.performanceRoleLinkedFormScales &&
+				question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
+				question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
+					<Box className='assessment-rating-box'>
+						<Rating
+							name={`${question?.performanceRoleLinkedFormScales?.name || ''}_${question?.ratingAssessmentId}`}
+							precision={1}
+							size='large'
+							icon={<StarFilledIcon />}
+							emptyIcon={<StarBorderIcon />}
+							disabled={isViewMode}
+							value={getSelectedStartValueIndex(
+								question?.ratingValue ? parseInt(question?.ratingValue) : question?.ratingValue,
+								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+							)}
+							max={question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length}
+							getLabelText={(value: number) =>
+								getLabelText(value, question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails)
+							}
+							onChange={(event, newValue) => {
+								const selectedStarId = newValue
+									? question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[newValue - 1]
+											?.performanceRoleLinkedFormScaleDetailId
+									: 0;
+								// console.log('selectedStarId ===>', selectedStarId);
+								handleChangeStarQuestionValue(
+									event,
+									selectedStarId || newValue,
+									question,
+									questionIndex,
+									section,
+									sectionIndex
+								);
+							}}
+							onChangeActive={(event, newHover) => {
+								handleChangeStarQuestionHoverValue(event, newHover, question, questionIndex, section, sectionIndex);
+							}}
+						/>
+						{/* {question?.starRatingHoverValue !== -1 ? (
+                    <Typography variant='body2'>
+                        {question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+                            question?.starRatingHoverValue - 1
+                        ]?.name || ''}
+                    </Typography>
+                ) : (
+                    <></>
+                )} */}
+					</Box>
+				) : (
+					<></>
+				)}
+				{question?.isCommentBoxAvailable ? (
+					<Box className='assess-comment-box'>
+						{question?.isQuestionCommentError ? (
+							<Typography style={{ color: 'red' }}>{question?.isQuestionCommentErrorMsg}</Typography>
+						) : (
+							<></>
+						)}
+						<OKRButton
+							id='comment-btn'
+							className='btn-small-text assess-comments-btn'
+							icon={<CommentIcon />}
+							text={
+								<>
+									{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+								</>
+							}
+							handleClick={(e: any) =>
+								handleCommentsToggle(
+									e,
+									question?.performanceRoleLinkedFormDetailsId,
+									question,
+									questionIndex,
+									section,
+									sectionIndex
+								)
+							}
+						/>
+						<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
+							<Box className='assess-comment-field editior-pane'>
+								{isViewMode ? (
+									<Box
+										dangerouslySetInnerHTML={{
+											__html: question?.questionCommentBox || '',
+										}}
+									></Box>
+								) : (
+									<CkEditor
+										placeholder={t('Write your comments')}
+										showEmoticons={true}
+										value={question?.questionCommentBox || ''}
+										handleEditorChange={(value: string) => {
+											if (question?.questionCommentBox !== value) {
+												handleChangeQuestionComment(value, question, questionIndex, section, sectionIndex);
+											}
+										}}
+									/>
+								)}
+							</Box>
+						</Collapse>
+					</Box>
+				) : (
+					<></>
+				)}
+			</Box>
+		</Box>
+	);
+};
