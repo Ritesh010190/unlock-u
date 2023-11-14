@@ -141,6 +141,10 @@
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
+		.btn-link {
+			height: auto;
+			line-height: 22px;
+		}
 	}
 }
 .assessment-slider-box {
@@ -225,7 +229,7 @@
 					padding-top: 15px;
 					padding-bottom: 15px;
 					&:nth-child(even) {
-						background: #fff;
+						background: $color-white;
 					}
 					&:nth-child(odd) {
 						background: transparent;
@@ -284,6 +288,51 @@
 		}
 		.alert-text {
 			margin-left: 10px;
+		}
+	}
+}
+.multiple-assessment-action {
+	.action-right {
+		@include flex;
+		@include align-items(center);
+		.sliding-btn {
+			button {
+				position: relative;
+				&:last-child {
+					margin-right: 0px;
+					&::after {
+						display: none;
+					}
+				}
+				&::after {
+					content: '';
+					position: absolute;
+					right: -9px;
+					width: 3px;
+					min-width: 3px;
+					height: 3px;
+					border-radius: 3px;
+					background-color: $color-bg-dot;
+					opacity: 0.5;
+					top: 11px;
+				}
+			}
+			.prev-link {
+				.icon {
+					svg {
+						@include transform(rotate(180deg));
+						margin: 0 5px 0 0px;
+					}
+				}
+			}
+			.next-link {
+				.icon {
+					order: 2;
+					svg {
+						margin: 0 0 0 5px;
+					}
+				}
+			}
 		}
 	}
 }

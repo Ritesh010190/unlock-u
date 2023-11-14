@@ -13,7 +13,7 @@ import { MultiChoiceRating } from '../../Common/PerformanceComponent/MultiChoice
 import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
 import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, NextIcon } from '../../../config/svg/CommonSvg';
 
 export const MultipleUserAssessmentForm = (props: any) => {
 	const {
@@ -132,42 +132,34 @@ export const MultipleUserAssessmentForm = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				{assessmentFormDetails && assessmentFormDetails?.length && !isViewMode ? (
-					<>
-						<Box className='user-assessment-notes-txt'>
-							<Typography variant='subtitle2'>
-								Note: You can modify your responses multiple times before submitting.
-							</Typography>
-						</Box>
-						<Box className='user-assessment-action'>
-							<OKRButton
-								className={'btn-link'}
-								id={'btn-delete'}
-								text={t('Clear Form')}
-								disabled={loader || !isFormEdited}
-								handleClick={handleClearAssessmentForm}
-							/>
-							<Box>
+				<>
+					<Box className='user-assessment-notes-txt'>
+						<Typography variant='subtitle2'>
+							Note: You can modify your responses multiple times before submitting.
+						</Typography>
+					</Box>
+					<Box className='user-assessment-action multiple-assessment-action'>
+						<OKRButton
+							className={'btn-link'}
+							id={'btn-delete'}
+							text={t('Clear Form')}
+							disabled={loader || !isFormEdited}
+						/>
+						<Box className={'action-right'}>
+							<OKRButton className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} disabled={loader} />
+							<OKRButton className={'btn-primary'} id={'btn-submit'} text={t('Submit')} disabled={loader} />
+							<Box className='sliding-btn'>
 								<OKRButton
-									className={'btn-link'}
-									id={'btn-save-draft'}
-									text={t('saveDraft')}
-									disabled={loader}
-									handleClick={handleSaveAsDraftAssessmentForm}
+									className={'btn-link prev-link'}
+									id={'btn-delete'}
+									text={t('Previous')}
+									icon={<NextIcon />}
 								/>
-								<OKRButton
-									className={'btn-primary'}
-									id={'btn-submit'}
-									text={t('Submit')}
-									disabled={loader}
-									handleClick={handleSubmitAssessmentForm}
-								/>
+								<OKRButton className={'btn-link next-link'} id={'btn-delete'} text={t('Next')} icon={<NextIcon />} />
 							</Box>
 						</Box>
-					</>
-				) : (
-					<></>
-				)}
+					</Box>
+				</>
 			</Box>
 		</>
 	);
