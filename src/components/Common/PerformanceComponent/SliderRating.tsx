@@ -1,10 +1,13 @@
-import React from 'react';
-import { Box, Typography, Collapse, Slider, Avatar } from '@material-ui/core';
+import React, { useState } from 'react';
+import { Box, Typography, Collapse, Slider, Avatar, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
 
-import { CommentIcon } from '../../../config/svg/CommonSvg';
+import { CommentIcon, SelfReviewIcon } from '../../../config/svg/CommonSvg';
 
 import CkEditor from '../CkEditor/CkEditor';
 import { OKRButton } from '../OKRButton';
+import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
+import { PerformanceIcon } from '../../../config/svg/AssessmentSvg';
+import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const SliderRating = (props: any) => {
 	const {
@@ -22,6 +25,11 @@ export const SliderRating = (props: any) => {
 		handleChangeScaleQuestionValue,
 		isMultipleUserAssessment,
 	} = props;
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
 	return (
 		<Box className={`user-assess-ques-panel light-blue-panel ${isMultipleUserAssessment ? 'multi-user-assess' : ''}`}>
 			<Box className='user-assess-ques-type user-assess-ques-slider'>
@@ -48,6 +56,40 @@ export const SliderRating = (props: any) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Typography variant='h4'>Amy Irving</Typography>
+										<PopperMenu
+											className={'user-menu-btn'}
+											anchorEl={anchorEl}
+											handleClose={handleClose}
+											includeKebabMenu={true}
+											menuClicked={popperMenuClicked}
+											setPopperMenuClicked={setPopperMenuClicked}
+											btnId={`more-btn-`}
+											popperPlacement={'bottom-start'}
+											popperClassName={'popper-menu'}
+											{...props}
+											children={
+												<>
+													<ListItem id={`mng-permission-`}>
+														<ListItemAvatar>
+															<SelfReviewIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('Self Assessment')} />
+													</ListItem>
+													<ListItem id={`mng-permission-`}>
+														<ListItemAvatar>
+															<PerformanceIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('performanceSnapshot')} />
+													</ListItem>
+													<ListItem id={`mng-permission-`}>
+														<ListItemAvatar>
+															<RequestOneOnOneIcon2 />
+														</ListItemAvatar>
+														<ListItemText primary={t('requestOnetoOneText')} />
+													</ListItem>
+												</>
+											}
+										></PopperMenu>
 									</Box>
 								</Box>
 							</Box>
