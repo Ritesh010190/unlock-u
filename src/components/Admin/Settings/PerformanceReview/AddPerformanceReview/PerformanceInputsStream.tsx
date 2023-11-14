@@ -49,7 +49,6 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		key: '',
 		isShown: false,
 	});
-	console.log('finalRatingTotalError', finalRatingTotalError);
 	const staticErrorObj = {
 		error: '',
 		helperText: '',

@@ -22,6 +22,7 @@ import {
 	getMultipleAssessment,
 	getTeamAssessmentList,
 	resetTeamAssessmentList,
+	setTeamUserDataCompleted,
 } from '../../../action/perform';
 import { getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -408,6 +409,7 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
+		dispatch(setTeamUserDataCompleted(user));
 		if (finalRating) {
 			fetchFinalAssessment(user?.employeeId);
 		}
