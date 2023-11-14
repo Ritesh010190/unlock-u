@@ -965,7 +965,6 @@ export const TeamsAssessment = (props: any) => {
 																								}
 																								handleClick={(e: any) => {
 																									handleClickNominate(e, user, true);
-																									//showThreeSixtyForUser(user);
 																								}}
 																								icon={<Perform360Icon />}
 																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
