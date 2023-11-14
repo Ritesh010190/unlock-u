@@ -48,13 +48,13 @@ export const ShortAnswerRating = (props: any) => {
 							<></>
 						)}
 						<Box className='user-assess-ques-right'>
-							{isViewMode ? (
+							{isViewMode && question?.ratingValue ? (
 								<Box
 									dangerouslySetInnerHTML={{
 										__html: question?.ratingValue || '',
 									}}
 								></Box>
-							) : (
+							) : !isViewMode ? (
 								<CkEditor
 									placeholder={t('Write your answer')}
 									showEmoticons={true}
@@ -65,6 +65,8 @@ export const ShortAnswerRating = (props: any) => {
 										}
 									}}
 								/>
+							) : (
+								<></>
 							)}
 						</Box>
 					</Box>
