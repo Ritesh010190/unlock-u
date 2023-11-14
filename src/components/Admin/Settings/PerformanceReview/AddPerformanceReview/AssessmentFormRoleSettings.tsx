@@ -56,8 +56,8 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 		setAssessmentFormSetting,
 		setAssessmentError,
 		assessmentError,
-		setIsPerformanceFormEdited
-
+		setIsPerformanceFormEdited,
+		editableDetails
 	} = props;
 	const { t } = useTranslation();
 	const { setOpenAssessmentSettingForm } = props;
@@ -86,6 +86,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 					handleClick={() => {
 						handleClick(record, type);
 					}}
+					disabled={editableDetails.status === 2}
 				/>
 			</>
 		);
@@ -100,6 +101,8 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 					handleClick={() => {
 						handleClick(record, type);
 					}}
+					//disabled={editableDetails.status === 2}
+
 				/>
 			</>
 		);

@@ -17,6 +17,7 @@ import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 // import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
 import { UserSnapshot } from '../Common/UserSnapshot';
+import { getMonthDateYearTime } from '../../config/utils';
 
 export const TeamAssessmentHeader = (props: any) => {
 	const {
@@ -39,6 +40,9 @@ export const TeamAssessmentHeader = (props: any) => {
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
+	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
+		(state: any) => state.performReducer
+	);
 	useEffect(() => {
 		if (assessmentType === 'FinalAssessment') {
 			setOpen(true);
@@ -94,223 +98,257 @@ export const TeamAssessmentHeader = (props: any) => {
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
-				<Box className='user-assessment-box-area-inner'>
-					<Box className='user-assessment-box-area-left'>
-						<Box className={`assessment-box`}>
-							<Box className='box-head'>
-								<SelfAssessmentIcon />
-								<Box className='box-head-right'>
-									<Typography variant='h2'>75%</Typography>
-									<Typography variant='h2' className='blank-text'>
-										- -
-									</Typography>
-									<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
-								</Box>
-							</Box>
-							<Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText', { performsubText: '25' })}
-								</Typography>
-							</Box>
-							<Box className='box-content alert-box-content'>
-								<Typography variant='h5'>
-									<AlertInfoIcon /> {t('selfAssessment')}
-								</Typography>
-								<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
-							</Box>
-						</Box>
-						<Box className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box active' : ''}`}>
-							<Box className='box-head'>
-								<ManagerAssessmentIcon />
-								<Box className='box-head-right'>
-									<Typography variant='h2'>75%</Typography>
-									<Typography variant='h2' className='blank-text'>
-										- -
-									</Typography>
-									<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
-								</Box>
-							</Box>
-							<Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText', { performsubText: '25' })}
-								</Typography>
-							</Box>
-							<Box className='box-content'>
-								<Typography variant='h5'>{t('managerAssessment')}</Typography>
-								<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
-							</Box>
-						</Box>
-						<Box className={`assessment-box`}>
-							<Box className='box-head'>
-								<Assessment360DegreeIcon />
-								<Box className='box-head-right'>
-									<Typography variant='h2'>75%</Typography>
-									<Typography variant='h2' className='blank-text'>
-										- -
-									</Typography>
-									<OKRButton className={`btn-link`} text={'15/20 Assessed'} icon={''} />
-								</Box>
-							</Box>
-							<Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText', { performsubText: '25' })}
-								</Typography>
-							</Box>
-							<Box className='box-content'>
-								<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
-								<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
-							</Box>
-						</Box>
-						<Box className='assessment-box  '>
-							<Box className='box-head'>
-								<CommittedColoredIcon />
-								<Box className='box-head-right'>
-									<Typography variant='h2'>75%</Typography>
-									<Typography variant='h2' className='blank-text'>
-										- -
-									</Typography>
-								</Box>
-							</Box>
-							<Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText', { performsubText: '25%' })}
-								</Typography>
-							</Box>
-							<Box className='box-content'>
-								<Typography variant='h5'>{t('committedOKRs')}</Typography>
-								<Typography variant='h6'>Q3, 2023</Typography>
-							</Box>
-						</Box>
-						<ClickAwayListener onClickAway={handleClickAway}>
-							<Box
-								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
-									assessmentType === 'FinalAssessment' ? 'enable-box active' : ''
-								} `}
-								onClick={(e: any) => {
-									if (assessmentType === 'FinalAssessment') {
-										handleClick(e);
-									}
-								}}
-							>
-								<Box className='default-final-rating'>
-									<Box className='box-head'>
-										<FinalAssessmentIcon />
-										<Box className='box-head-right'>
-											<Typography variant='h2'>75%</Typography>
+				{teamAssessmentResponse && (
+					<Box className='user-assessment-box-area-inner'>
+						<Box className='user-assessment-box-area-left'>
+							<Box className={`assessment-box`}>
+								<Box className='box-head'>
+									<SelfAssessmentIcon />
+									<Box className='box-head-right'>
+										{takeAssessmentData.isSelfScoreVisible ? (
+											<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
+										) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
+											<Typography variant='h2' className='blank-text'>
+												Done
+											</Typography>
+										) : (
 											<Typography variant='h2' className='blank-text'>
 												- -
 											</Typography>
-											<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
-											<Typography variant='h6' className='overall-txt'>
-												{t('overallLabel')}
-											</Typography>
-										</Box>
-									</Box>
-									<Box className='box-setting-des'></Box>
-
-									<Box className='box-content'>
-										<Typography variant='h5'>{t('finalRating')}</Typography>
-										<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
+										)}
 									</Box>
 								</Box>
-								{open && (
-									<Box className='expand-final-rating'>
+								<Box className='box-setting-des'>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText', {
+											performsubText: teamAssessmentResponse?.myTeamsAssessment?.selfRatingPercentage,
+										})}
+									</Typography>
+								</Box>
+								<Box className='box-content'>
+									<Typography variant='h5'>
+										{/* <AlertInfoIcon /> */} {t('selfAssessment')}
+									</Typography>
+									<Typography variant='h6'>
+										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate)} to{' '}
+										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}
+									</Typography>
+								</Box>
+							</Box>
+							<Box className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box active' : ''}`}>
+								<Box className='box-head'>
+									<ManagerAssessmentIcon />
+									<Box className='box-head-right'>
+										{takeAssessmentData.isManagerScoreVisible ? (
+											<Typography variant='h2'>{takeAssessmentData?.managerAssessmentScore}</Typography>
+										) : (
+											<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+										)}
+									</Box>
+								</Box>
+								<Box className='box-setting-des'>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText', {
+											performsubText: teamAssessmentResponse?.myTeamsAssessment?.managerRatingPercentage,
+										})}
+									</Typography>
+								</Box>
+								<Box className='box-content'>
+									<Typography variant='h5'>{t('managerAssessment')}</Typography>
+									<Typography variant='h6'>
+										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate)} to{' '}
+										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}
+									</Typography>
+								</Box>
+							</Box>
+							{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyTileDisplay && (
+								<Box className={`assessment-box`}>
+									<Box className='box-head'>
+										<Assessment360DegreeIcon />
+										<Box className='box-head-right'>
+											<Typography variant='h2'>{takeAssessmentData.threeSixtyScore}</Typography>
+
+											<OKRButton
+												className={`btn-link`}
+												text={`${
+													takeAssessmentData?.nomineeApproveCount + '/' + takeAssessmentData.nomineeTotalCount
+												} Assessed`}
+												icon={''}
+											/>
+										</Box>
+									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: teamAssessmentResponse?.myTeamsAssessment?.threeSixtyPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box className='box-content'>
+										<Typography
+											variant='h5'
+											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+										></Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate)} to{' '}
+											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}
+										</Typography>
+									</Box>
+								</Box>
+							)}
+							<Box className='assessment-box  '>
+								<Box className='box-head'>
+									<CommittedColoredIcon />
+									<Box className='box-head-right'>
+										{<Typography variant='h2'>{takeAssessmentData?.okrScore}</Typography>}
+									</Box>
+								</Box>
+								<Box className='box-setting-des'>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText', {
+											performsubText: teamAssessmentResponse?.myTeamsAssessment?.okrProgressPercentage,
+										})}
+									</Typography>
+								</Box>
+								<Box className='box-content'>
+									<Typography variant='h5'>{t('committedOKRs')}</Typography>
+									<Typography variant='h6'>Q3, 2023</Typography>
+								</Box>
+							</Box>
+							<ClickAwayListener onClickAway={handleClickAway}>
+								<Box
+									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
+										assessmentType === 'FinalAssessment' ? 'enable-box active' : ''
+									} `}
+									onClick={(e: any) => handleClick(e)}
+								>
+									<Box className='default-final-rating'>
 										<Box className='box-head'>
 											<FinalAssessmentIcon />
-											<Box>
+											<Box className='box-head-right'>
+												<Typography variant='h2'>75%</Typography>
 												<Typography variant='h2' className='blank-text'>
 													- -
 												</Typography>
-												<Typography variant='h2'>
-													{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+												<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
+												<Typography variant='h6' className='overall-txt'>
+													{t('overallLabel')}
 												</Typography>
 											</Box>
 										</Box>
+										<Box className='box-setting-des'></Box>
+
 										<Box className='box-content'>
 											<Typography variant='h5'>{t('finalRating')}</Typography>
-											<Box className='final-assessment-selection-box'>
-												<Box
-													className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}
-												>
-													<OKRButton
-														className={'dropdown-button button-placeholder'}
-														text={selectedRating?.ratingName || '- Select -'}
-														icon={<BottomArrowIcon />}
-														handleClick={() => handleRatingDropdown()}
-													></OKRButton>
-													{openFinalRating && (
-														<ClickAwayListener onClickAway={handleRatingClickAway}>
-															<Box className='ques-type-dropdown'>
-																<List component='div' disablePadding>
-																	{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
-																		okrMasterData?.performanceRatings.map((rating: any) => (
-																			<ListItem
-																				component='div'
-																				className={
-																					rating?.performanceRatingId === selectedRating?.performanceRatingId
-																						? 'active'
-																						: ''
-																				}
-																				onClick={(e) => handleFinalRatingClick(e, rating)}
-																			>
-																				<Typography>{rating?.ratingName || ''}</Typography>
-																			</ListItem>
-																		))
-																	) : (
-																		<></>
-																	)}
-																</List>
-															</Box>
-														</ClickAwayListener>
-													)}
+											<Typography variant='h6'>
+												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate)} to{' '}
+												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}
+											</Typography>
+										</Box>
+									</Box>
+									{open && (
+										<Box className='expand-final-rating'>
+											<Box className='box-head'>
+												<FinalAssessmentIcon />
+												<Box>
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+													<Typography variant='h2'>
+														{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+													</Typography>
 												</Box>
-												<Typography variant='h6'>{t('finalRatingDes')}</Typography>
-												<Box className='final-rating-action'>
-													<OKRButton
-														className={'btn-link'}
-														text={t('cancelBtn')}
-														handleClick={(e: any) => {
-															e.preventDefault();
-															handleClickAway();
-														}}
-													/>
-													<OKRButton
-														className='btn-secondary'
-														text={t('submit')}
-														handleClick={handleFinalRatingSubmitClick}
-													/>
+											</Box>
+											<Box className='box-content'>
+												<Typography variant='h5'>{t('finalRating')}</Typography>
+												<Box className='final-assessment-selection-box'>
+													<Box
+														className={`ques-type-selection custom-type-dropdown-top ${
+															openFinalRating ? 'active' : ''
+														}`}
+													>
+														<OKRButton
+															className={'dropdown-button button-placeholder'}
+															text={selectedRating?.ratingName || '- Select -'}
+															icon={<BottomArrowIcon />}
+															handleClick={() => handleRatingDropdown()}
+														></OKRButton>
+														{openFinalRating && (
+															<ClickAwayListener onClickAway={handleRatingClickAway}>
+																<Box className='ques-type-dropdown'>
+																	<List component='div' disablePadding>
+																		{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
+																			okrMasterData?.performanceRatings.map((rating: any) => (
+																				<ListItem
+																					component='div'
+																					className={
+																						rating?.performanceRatingId === selectedRating?.performanceRatingId
+																							? 'active'
+																							: ''
+																					}
+																					onClick={(e) => handleFinalRatingClick(e, rating)}
+																				>
+																					<Typography>{rating?.ratingName || ''}</Typography>
+																				</ListItem>
+																			))
+																		) : (
+																			<></>
+																		)}
+																	</List>
+																</Box>
+															</ClickAwayListener>
+														)}
+													</Box>
+													<Typography variant='h6'>{t('finalRatingDes')}</Typography>
+													<Box className='final-rating-action'>
+														<OKRButton
+															className={'btn-link'}
+															text={t('cancelBtn')}
+															handleClick={(e: any) => {
+																e.preventDefault();
+																handleClickAway();
+															}}
+														/>
+														<OKRButton
+															className='btn-secondary'
+															text={t('submit')}
+															handleClick={handleFinalRatingSubmitClick}
+														/>
+													</Box>
 												</Box>
 											</Box>
 										</Box>
+									)}
+								</Box>
+							</ClickAwayListener>
+						</Box>
+						<Box className='user-assessment-box-area-right'>
+							<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
+								<Box className='box-content'>
+									<Box className='icon performance-icon'>
+										<PerformanceIcon />
 									</Box>
-								)}
-							</Box>
-						</ClickAwayListener>
-					</Box>
-					<Box className='user-assessment-box-area-right'>
-						<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
-							<Box className='box-content'>
-								<Box className='icon performance-icon'>
-									<PerformanceIcon />
+									<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 								</Box>
-								<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
-							</Box>
-						</div>
-						<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
-							<Box className='box-content'>
-								<Box className='icon request-1on1-icon'>
-									<RequestOneOnOneIcon2 />
-								</Box>
-								<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
-							</Box>
-						</div>
+							</div>
+							{teamAssessmentResponse?.myTeamsAssessment?.isOneToOneReview && (
+								<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
+									<Box className='box-content'>
+										<Box className='icon request-1on1-icon'>
+											<RequestOneOnOneIcon2 />
+										</Box>
+										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+									</Box>
+								</div>
+							)}
+						</Box>
+						<Box className='score-info'>
+							<Typography variant='h6' className='font-weight-normal'>
+								Score is calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+							</Typography>
+						</Box>
 					</Box>
-					<Box className='score-info'>
-						<Typography variant='h6' className='font-weight-normal'>
-							The Assessment score calculated upon 100
-						</Typography>
-					</Box>
-				</Box>
+				)}
 			</Box>
 			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}

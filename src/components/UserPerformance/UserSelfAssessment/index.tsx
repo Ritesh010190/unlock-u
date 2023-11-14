@@ -28,7 +28,7 @@ export const UserSelfAssessment = (props: any) => {
 		selfAssessmentResponse,
 		// selfAssessmentResponseStatus,
 	} = useSelector((state: any) => state?.userPerformanceReducer);
-	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState({});
+	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState(null);
 
 	// console.log('SELF ===>', selfAssessmentResponse, selfAssessmentResponseStatus);
 	// console.log('EMPLOYEE ===> ', employeeAssessmentResponse, employeeAssessmentResponseStatus);
