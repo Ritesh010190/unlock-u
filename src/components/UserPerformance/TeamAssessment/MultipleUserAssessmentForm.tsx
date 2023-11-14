@@ -62,45 +62,48 @@ export const MultipleUserAssessmentForm = (props: any) => {
 						handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
 						handleCommentsToggle={handleCommentsToggle}
 						handleChangeQuestionComment={handleChangeQuestionComment}
+						isMultipleUserAssessment={true}
 					/>
-					{/* 
 					<MultiChoiceRating
 						t={t}
-						section={section}
-						sectionIndex={sectionIndex}
-						questionIndex={questionIndex}
-						question={question}
-						getQuestionNumber={getQuestionNumber}
+						section={{}}
+						sectionIndex={0}
+						questionIndex={0}
+						question={{}}
+						getQuestionNumber={() => {}}
 						isViewMode={isViewMode}
 						handleCommentsToggle={handleCommentsToggle}
 						handleChangeQuestionComment={handleChangeQuestionComment}
 						handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-						getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
+						getSelectedMultiChoiceValue={() => {}}
+						isMultipleUserAssessment={true}
 					/>
 					<SliderRating
 						t={t}
-						section={section}
-						sectionIndex={sectionIndex}
-						questionIndex={questionIndex}
-						question={question}
-						getQuestionNumber={getQuestionNumber}
+						section={{}}
+						sectionIndex={0}
+						questionIndex={0}
+						question={{}}
+						getQuestionNumber={() => {}}
 						isViewMode={isViewMode}
 						handleCommentsToggle={handleCommentsToggle}
 						handleChangeQuestionComment={handleChangeQuestionComment}
-						getSelectedScaleValueIndex={getSelectedScaleValueIndex}
-						getDynamicMarks={getDynamicMarks}
+						getSelectedScaleValueIndex={0}
+						getDynamicMarks={() => {}}
 						handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+						isMultipleUserAssessment={true}
 					/>
 					<ShortAnswerRating
 						t={t}
-						section={section}
-						sectionIndex={sectionIndex}
-						questionIndex={questionIndex}
-						question={question}
-						getQuestionNumber={getQuestionNumber}
+						section={{}}
+						sectionIndex={0}
+						questionIndex={0}
+						question={{}}
+						getQuestionNumber={() => {}}
 						isViewMode={isViewMode}
 						handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-					/> */}
+						isMultipleUserAssessment={true}
+					/>
 				</Box>
 			</Box>
 			{assessmentFormDetails && assessmentFormDetails?.length && !isViewMode ? (

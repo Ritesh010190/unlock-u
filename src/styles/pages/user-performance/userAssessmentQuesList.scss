@@ -9,8 +9,13 @@
 			}
 		}
 		.user-assess-ques-panel {
+			padding: 20px 0 20px 0;
 			.user-assess-ques-title {
 				margin-bottom: 15px;
+				padding: 0 20px;
+			}
+			.user-assess-ques-row {
+				padding: 0px 20px 0px;
 			}
 			.assessment-rating-box {
 				.MuiRating-root {
@@ -201,6 +206,23 @@
 		.MuiSlider-markLabel {
 			top: 20px;
 			color: $color-secondary1;
+		}
+	}
+}
+
+/**multiple user assessment css start here**/
+.multi-user-assess {
+	.user-assess-ques-des {
+		.user-assess-ques-row {
+			@include flex;
+			width: 100%;
+		}
+		.user-assess-ques-left {
+			width: 194px;
+			margin-right: 20px;
+		}
+		.user-assess-ques-right {
+			width: calc(100% - 194px);
 		}
 	}
 }
