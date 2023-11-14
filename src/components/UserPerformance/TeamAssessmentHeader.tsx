@@ -322,7 +322,11 @@ export const TeamAssessmentHeader = (props: any) => {
 								</Box>
 							</ClickAwayListener>
 						</Box>
-						<Box className='user-assessment-box-area-right'>
+						<Box
+							className={`user-assessment-box-area-right ${
+								teamAssessmentResponse?.myTeamsAssessment?.isOneToOneReview ? '' : 'only-one-tile'
+							}`}
+						>
 							<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 								<Box className='box-content'>
 									<Box className='icon performance-icon'>
