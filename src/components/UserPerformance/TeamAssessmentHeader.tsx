@@ -1,6 +1,6 @@
 import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import {
 	Assessment360DegreeIcon,
 	CommittedColoredIcon,
@@ -15,16 +15,36 @@ import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
-import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
+// import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
 import { UserSnapshot } from '../Common/UserSnapshot';
 
 export const TeamAssessmentHeader = (props: any) => {
-	const { ref1, ref2, handleOneOnOneClick, userDetails, performanceCycle, fromTeamAssessment, employeeId } = props;
+	const {
+		ref1,
+		ref2,
+		handleOneOnOneClick,
+		userDetails,
+		// performanceCycle,
+		fromTeamAssessment,
+		employeeId,
+		assessmentType = '', //  Manager OR FinalAssessment
+		// isFinalRating,
+	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetails);
+	const [selectedRating, setSelectedRating] = useState<any>(null);
+
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
+	useEffect(() => {
+		if (assessmentType === 'FinalAssessment') {
+			setOpen(true);
+			setSelectedRating(null);
+		}
+	}, [assessmentType]);
 
 	const handleClick = (e: any) => {
 		if (!e.target.classList.contains('MuiButton-label')) {
@@ -59,16 +79,27 @@ export const TeamAssessmentHeader = (props: any) => {
 	const handleDrawerClose = (e: any, type: any) => {
 		setOpenSnapshot(false);
 	};
+	const handleFinalRatingClick = (e: any, rating: any) => {
+		setSelectedRating(rating || null);
+		setOpenFinalRating(false);
+	};
+	const handleFinalRatingSubmitClick = () => {
+		try {
+			console.log(selectedRating);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
 				<Box className='user-assessment-box-area-inner'>
 					<Box className='user-assessment-box-area-left'>
-						<Box className={`assessment-box active`}>
+						<Box className={`assessment-box`}>
 							<Box className='box-head'>
 								<SelfAssessmentIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -88,11 +119,10 @@ export const TeamAssessmentHeader = (props: any) => {
 								<Typography variant='h6'>Aug 15, 2023 to Sept 25, 2023</Typography>
 							</Box>
 						</Box>
-
-						<Box className={`assessment-box enable-box`}>
+						<Box className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box active' : ''}`}>
 							<Box className='box-head'>
 								<ManagerAssessmentIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -113,7 +143,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						<Box className={`assessment-box`}>
 							<Box className='box-head'>
 								<Assessment360DegreeIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -134,7 +164,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						<Box className='assessment-box  '>
 							<Box className='box-head'>
 								<CommittedColoredIcon />
-								<Box>
+								<Box className='box-head-right'>
 									<Typography variant='h2'>75%</Typography>
 									<Typography variant='h2' className='blank-text'>
 										- -
@@ -153,13 +183,15 @@ export const TeamAssessmentHeader = (props: any) => {
 						</Box>
 						<ClickAwayListener onClickAway={handleClickAway}>
 							<Box
-								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} `}
+								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
+									assessmentType === 'FinalAssessment' ? 'enable-box active' : ''
+								} `}
 								onClick={(e: any) => handleClick(e)}
 							>
 								<Box className='default-final-rating'>
 									<Box className='box-head'>
 										<FinalAssessmentIcon />
-										<Box>
+										<Box className='box-head-right'>
 											<Typography variant='h2'>75%</Typography>
 											<Typography variant='h2' className='blank-text'>
 												- -
@@ -198,7 +230,7 @@ export const TeamAssessmentHeader = (props: any) => {
 												>
 													<OKRButton
 														className={'dropdown-button button-placeholder'}
-														text={'- Select -'}
+														text={selectedRating?.ratingName || '- Select -'}
 														icon={<BottomArrowIcon />}
 														handleClick={() => handleRatingDropdown()}
 													></OKRButton>
@@ -206,9 +238,23 @@ export const TeamAssessmentHeader = (props: any) => {
 														<ClickAwayListener onClickAway={handleRatingClickAway}>
 															<Box className='ques-type-dropdown'>
 																<List component='div' disablePadding>
-																	<ListItem component='div' className={'active'}>
-																		<Typography>{'rating.name'}</Typography>
-																	</ListItem>
+																	{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
+																		okrMasterData?.performanceRatings.map((rating: any) => (
+																			<ListItem
+																				component='div'
+																				className={
+																					rating?.performanceRatingId === selectedRating?.performanceRatingId
+																						? 'active'
+																						: ''
+																				}
+																				onClick={(e) => handleFinalRatingClick(e, rating)}
+																			>
+																				<Typography>{rating?.ratingName || ''}</Typography>
+																			</ListItem>
+																		))
+																	) : (
+																		<></>
+																	)}
 																</List>
 															</Box>
 														</ClickAwayListener>
@@ -224,7 +270,11 @@ export const TeamAssessmentHeader = (props: any) => {
 															handleClickAway();
 														}}
 													/>
-													<OKRButton className='btn-secondary' text={t('submit')} />
+													<OKRButton
+														className='btn-secondary'
+														text={t('submit')}
+														handleClick={handleFinalRatingSubmitClick}
+													/>
 												</Box>
 											</Box>
 										</Box>

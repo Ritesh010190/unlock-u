@@ -29,6 +29,9 @@
 			@include flex;
 			@include justify-content(space-between);
 			@include flex-direction(column);
+			&:last-child {
+				margin-right: 0px;
+			}
 
 			&.assessment-box-type-2 {
 				background-color: rgba($color-white, 0.5);
@@ -93,10 +96,15 @@
 			.box-head {
 				padding-bottom: 10px;
 				@include flex;
-				@include align-items(baseline);
+				//@include align-items(baseline);
+				.box-head-right {
+					@include flex;
+					@include flex-direction(column);
+					@include justify-content(center);
+				}
 				.MuiTypography-h2 {
 					font-size: $font-size-tile-head;
-					line-height: 32px;
+					line-height: $line-height1;
 					font-weight: $font-weight-bold;
 					&.blank-text {
 						opacity: 0.3;
@@ -170,21 +178,13 @@
 					@include default-shadow;
 				}
 			}
-			// &.disable-box {
-			// 	background-color: rgba($color-white, 0.5) !important;
-			// 	cursor: default;
-			// 	&:hover {
-			// 		border: 1.4px solid $color-border-tile;
-			// 		box-shadow: none;
-			// 	}
-			// }
 		}
 	}
 	.user-assessment-box-area-right {
 		@include flex;
 		flex-flow: row wrap;
 		max-width: 162px;
-		margin-left: 6px;
+		margin-left: 8px;
 		.assessment-right-box {
 			@include flex;
 			@include align-items(center);

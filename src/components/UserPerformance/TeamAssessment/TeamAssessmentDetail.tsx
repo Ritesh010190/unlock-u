@@ -23,11 +23,12 @@ export const TeamAssessmentDetail = (props: any) => {
 		backClicked,
 		selectedUserAssessment,
 		isFinalRating,
-		performanceRoleId,
-		getTeamAssessList,
+		// performanceRoleId,
+		// getTeamAssessList,
 		loader,
 		setLoader,
 		getEmployeeAssessmentDetails,
+		assessmentType,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -510,6 +511,8 @@ export const TeamAssessmentDetail = (props: any) => {
 				employeeId={employeeId || Enums.ZERO}
 				userDetails={selectedUserAssessment}
 				backClicked={backClicked}
+				assessmentType={assessmentType}
+				isFinalRating={isFinalRating}
 			/>
 			<div ref={ref}>
 				<UserAssessmentForm

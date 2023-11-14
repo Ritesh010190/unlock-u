@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Avatar, Box, Chip, FormLabel, List, ListItem, Tab, Tabs, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CrossIcon, InformationIcon, SortingIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
+import { CrossIcon, InformationIcon, ReportsTooltipIcon, SortingIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { ErrorIcon, NameIcon } from '../../config/svg/formElementIcons';
@@ -178,7 +178,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 				<Box className='nominate-drawer-panel'>
 					<Box className='information-message'>
 						<Typography variant='h6' className='no-sentence-case'>
-							<InformationIcon />
+							<ReportsTooltipIcon />
 							<span dangerouslySetInnerHTML={{ __html: t('nominateInfoText') }}></span>
 						</Typography>
 					</Box>
