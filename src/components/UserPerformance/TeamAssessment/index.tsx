@@ -60,6 +60,7 @@ import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { TeamAssessmentDetail } from './TeamAssessmentDetail';
 import { Enums } from '../../../config/enums';
+import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, performanceCycle } = props;
@@ -526,7 +527,7 @@ export const TeamsAssessment = (props: any) => {
 			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
 				<>
 					{showManagerAssessment ? (
-						<MultipleAssessment
+						<MultipleUserAssessmentForm
 							handleBack={handleBack}
 							userDetail={userDetail}
 							multipleAssessmentResponse={multipleAssessmentResponse}
