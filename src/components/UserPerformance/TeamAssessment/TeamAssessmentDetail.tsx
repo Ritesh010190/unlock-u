@@ -45,6 +45,10 @@ export const TeamAssessmentDetail = (props: any) => {
 		// selfAssessmentResponseStatus,
 	} = useSelector((state: any) => state?.userPerformanceReducer);
 
+	const { employeeFinalRatingData } = useSelector(
+		(state: any) => state.performReducer
+	);
+
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
 	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
