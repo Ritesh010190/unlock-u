@@ -492,6 +492,7 @@ export const TeamsAssessment = (props: any) => {
 					/> */}
 					<TeamAssessmentDetail
 						{...props}
+						assessmentType={isFinalRating ? 'FinalAssessment' : 'Manager'}
 						performanceCycle={performanceCycle}
 						employeeId={selectedUserAssessment?.employeeId}
 						fromTeamAssessment={true}
