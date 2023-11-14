@@ -129,7 +129,9 @@ export const UserAssessmentForm = (props: any) => {
 													<Box className='user-assess-ques-type user-assess-ques-rating'>
 														<Box className='user-assess-ques-title'>
 															{question?.isQuestionError ? (
-																<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+																<Box className='error-field'>
+																	<Typography className='helperText-bottom'>{question?.isQuestionErrorMsg}</Typography>
+																</Box>
 															) : (
 																<></>
 															)}
@@ -142,7 +144,11 @@ export const UserAssessmentForm = (props: any) => {
 														{question?.performanceRoleLinkedFormScales &&
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 														question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-															<Box className='assessment-rating-box'>
+															<Box
+																className={`assessment-rating-box ${
+																	question?.isQuestionError ? 'assessment-rating-box-error' : ''
+																}`}
+															>
 																<Rating
 																	name={`${question?.performanceRoleLinkedFormScales?.name || ''}_${
 																		question?.ratingAssessmentId

@@ -11,12 +11,13 @@
 		.user-assess-ques-panel {
 			.user-assess-ques-title {
 				margin-bottom: 15px;
+				position: relative;
 			}
 			.assessment-rating-box {
 				.MuiRating-root {
 					.MuiRating-label {
 						padding-bottom: 10px;
-						width: 130px;
+						width: 110px;
 						@include flex;
 						@include flex-direction(column);
 						@include align-items(center);
