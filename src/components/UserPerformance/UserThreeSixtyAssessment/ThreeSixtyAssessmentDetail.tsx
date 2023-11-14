@@ -513,7 +513,7 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 			/> */}
 			<div ref={ref}>
 				<UserAssessmentForm
-					callingFrom={'MyTeamsAssessment'}
+					callingFrom={'ThreeSixtyAssessment'}
 					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO}
 					performanceCycle={performanceCycle}
 					questionTypeMasterData={questionTypeMasterData}
