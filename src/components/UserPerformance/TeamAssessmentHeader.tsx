@@ -220,7 +220,11 @@ export const TeamAssessmentHeader = (props: any) => {
 									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
 										assessmentType === 'FinalAssessment' ? 'enable-box active' : ''
 									} `}
-									onClick={(e: any) => handleClick(e)}
+									onClick={(e: any) => {
+										if (assessmentType === 'FinalAssessment') {
+											handleClick(e);
+										}
+									}}
 								>
 									<Box className='default-final-rating'>
 										<Box className='box-head'>
