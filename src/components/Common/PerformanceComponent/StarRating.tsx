@@ -161,7 +161,16 @@ export const StarRating = (props: any) => {
 							) : (
 								<></>
 							)}
-							{question?.isCommentBoxAvailable ? (
+							{question?.isCommentBoxAvailable && question?.questionCommentBox && isViewMode ? (
+								<>
+									<hr />
+									<Box
+										dangerouslySetInnerHTML={{
+											__html: question?.questionCommentBox || '',
+										}}
+									></Box>
+								</>
+							) : question?.isCommentBoxAvailable && !isViewMode ? (
 								<Box className='assess-comment-box'>
 									{question?.isQuestionCommentError ? (
 										<Typography style={{ color: 'red' }}>{question?.isQuestionCommentErrorMsg}</Typography>
@@ -190,24 +199,24 @@ export const StarRating = (props: any) => {
 									/>
 									<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
 										<Box className='assess-comment-field editior-pane'>
-											{isViewMode ? (
+											{/* {isViewMode ? (
 												<Box
 													dangerouslySetInnerHTML={{
 														__html: question?.questionCommentBox || '',
 													}}
 												></Box>
-											) : (
-												<CkEditor
-													placeholder={t('Write your comments')}
-													showEmoticons={true}
-													value={question?.questionCommentBox || ''}
-													handleEditorChange={(value: string) => {
-														if (question?.questionCommentBox !== value) {
-															handleChangeQuestionComment(value, question, questionIndex, section, sectionIndex);
-														}
-													}}
-												/>
-											)}
+											) : ( */}
+											<CkEditor
+												placeholder={t('Write your comments')}
+												showEmoticons={true}
+												value={question?.questionCommentBox || ''}
+												handleEditorChange={(value: string) => {
+													if (question?.questionCommentBox !== value) {
+														handleChangeQuestionComment(value, question, questionIndex, section, sectionIndex);
+													}
+												}}
+											/>
+											{/* )} */}
 										</Box>
 									</Collapse>
 								</Box>
