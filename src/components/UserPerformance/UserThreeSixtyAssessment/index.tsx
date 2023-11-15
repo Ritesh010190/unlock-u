@@ -430,7 +430,7 @@ export const UserThreeSixtyList = (props: any) => {
 						<>
 							<Box className='my-teams-assessment-head'>
 								<Box className='my-teams-assessment-head-left'>
-									{dueDateDetails && dueDateDetails?.dueDate && !dueDateDetails?.daysRemaining ? (
+									{/* {dueDateDetails && dueDateDetails?.dueDate && !dueDateDetails?.daysRemaining ? (
 										<Box className='days-remaining'>
 											<Typography className='due-date' variant='h6'>
 												{`Due Date: ${dueDateDetails?.dueDate}`}
@@ -438,7 +438,7 @@ export const UserThreeSixtyList = (props: any) => {
 										</Box>
 									) : (
 										<></>
-									)}
+									)} */}
 									{dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
 										<Box className='days-remaining alert-with-due-text'>
 											<Typography className='alert-text' variant='h6'>
@@ -448,9 +448,9 @@ export const UserThreeSixtyList = (props: any) => {
 													</>
 												) : null}
 											</Typography>
-											<Typography className='due-date' variant='h6'>
+											{/* <Typography className='due-date' variant='h6'>
 												{`Due Date: ${dueDateDetails?.dueDate}`}
-											</Typography>
+											</Typography> */}
 											<Typography className='alert-text' variant='h6'>
 												{dueDateDetails?.daysRemaining === 1 ? (
 													<>
