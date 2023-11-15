@@ -26,7 +26,11 @@ export const MultiChoiceRating = (props: any) => {
 			<Box className='user-assess-ques-type user-assess-ques-radio'>
 				<Box className='user-assess-ques-title'>
 					{question?.isQuestionError ? (
-						<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+						<Box className='error-field'>
+							<Typography variant='body2' className='helperText-bottom'>
+								{question?.isQuestionErrorMsg}
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -54,7 +58,7 @@ export const MultiChoiceRating = (props: any) => {
 							<></>
 						)}
 						<Box className='user-assess-ques-right'>
-							<Box className='assessment-radio-box'>
+							<Box className={`assessment-radio-box ${question?.isQuestionError ? 'assessment-radio-box-error' : ''}`}>
 								{question?.performanceRoleLinkedFormScales &&
 								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
@@ -94,9 +98,15 @@ export const MultiChoiceRating = (props: any) => {
 								)}
 							</Box>
 							{question?.isCommentBoxAvailable ? (
-								<Box className='assess-comment-box'>
+								<Box
+									className={`assess-comment-box ${question?.isQuestionCommentError ? 'assess-comment-box-error' : ''}`}
+								>
 									{question?.isQuestionCommentError ? (
-										<Typography style={{ color: 'red' }}>{question?.isQuestionCommentErrorMsg}</Typography>
+										<Box className='error-field'>
+											<Typography variant='body2' className='helperText-bottom'>
+												{question?.isQuestionCommentErrorMsg}
+											</Typography>
+										</Box>
 									) : (
 										<></>
 									)}
@@ -120,8 +130,8 @@ export const MultiChoiceRating = (props: any) => {
 											)
 										}
 									/>
-									<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
-										<Box className='drawer-desc-field editior-pane'>
+									<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
+										<Box className='assess-comment-field editior-pane'>
 											{isViewMode ? (
 												<Box
 													dangerouslySetInnerHTML={{

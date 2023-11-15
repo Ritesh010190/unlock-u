@@ -27,7 +27,11 @@ export const SliderRating = (props: any) => {
 			<Box className='user-assess-ques-type user-assess-ques-slider'>
 				<Box className='user-assess-ques-title'>
 					{question?.isQuestionError ? (
-						<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+						<Box className='error-field'>
+							<Typography variant='body2' className='helperText-bottom'>
+								{question?.isQuestionErrorMsg}
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -58,7 +62,9 @@ export const SliderRating = (props: any) => {
 							{question?.performanceRoleLinkedFormScales &&
 							question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 							question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-								<Box className='assessment-slider-box'>
+								<Box
+									className={`assessment-slider-box ${question?.isQuestionError ? 'assessment-slider-box-error' : ''}`}
+								>
 									<Slider
 										defaultValue={0}
 										// name={`${name}`}
@@ -118,9 +124,15 @@ export const SliderRating = (props: any) => {
 								<></>
 							)}
 							{question?.isCommentBoxAvailable ? (
-								<Box className='assess-comment-box'>
+								<Box
+									className={`assess-comment-box ${question?.isQuestionCommentError ? 'assess-comment-box-error' : ''}`}
+								>
 									{question?.isQuestionCommentError ? (
-										<Typography style={{ color: 'red' }}>{question?.isQuestionCommentErrorMsg}</Typography>
+										<Box className='error-field'>
+											<Typography variant='body2' className='helperText-bottom'>
+												{question?.isQuestionCommentErrorMsg}
+											</Typography>
+										</Box>
 									) : (
 										<></>
 									)}
@@ -144,7 +156,7 @@ export const SliderRating = (props: any) => {
 											)
 										}
 									/>
-									<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
+									<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
 										<Box className='assess-comment-field editior-pane'>
 											{isViewMode ? (
 												<Box

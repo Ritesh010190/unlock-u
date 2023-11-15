@@ -20,7 +20,11 @@ export const ShortAnswerRating = (props: any) => {
 			<Box className='user-assess-ques-type user-assess-ques-descriptive'>
 				<Box className='user-assess-ques-title'>
 					{question?.isQuestionError ? (
-						<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+						<Box className='error-field'>
+							<Typography variant='body2' className='helperText-bottom'>
+								{question?.isQuestionErrorMsg}
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -55,16 +59,18 @@ export const ShortAnswerRating = (props: any) => {
 									}}
 								></Box>
 							) : (
-								<CkEditor
-									placeholder={t('Write your answer')}
-									showEmoticons={true}
-									value={question?.ratingValue || ''}
-									handleEditorChange={(value: string) => {
-										if (question?.ratingValue !== value) {
-											handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
-										}
-									}}
-								/>
+								<Box className={`${question?.isQuestionError ? 'assessment-descriptive-box-error' : ''}`}>
+									<CkEditor
+										placeholder={t('Write your answer')}
+										showEmoticons={true}
+										value={question?.ratingValue || ''}
+										handleEditorChange={(value: string) => {
+											if (question?.ratingValue !== value) {
+												handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
+											}
+										}}
+									/>
+								</Box>
 							)}
 						</Box>
 					</Box>
