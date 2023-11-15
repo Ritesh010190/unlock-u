@@ -177,9 +177,16 @@ export const UserAssessmentHeader = (props: any) => {
 													- -
 												</Typography>
 											)}
+											<OKRButton
+												className={`btn-link`}
+												text={`${
+													selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +
+													'/' +
+													selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount
+												} Assessed`}
+												icon={''}
+											/>
 										</Box>
-										<OKRButton className={`btn-link`} text={`${selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +'/'+ selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount} Assessed` } icon={''} />
-
 									</Box>
 									<Box className='box-setting-des'>
 										<Typography variant='h6' className='font-weight-normal'>
