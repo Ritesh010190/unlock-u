@@ -28,7 +28,7 @@ export const UserSelfAssessment = (props: any) => {
 		selfAssessmentResponse,
 		// selfAssessmentResponseStatus,
 	} = useSelector((state: any) => state?.userPerformanceReducer);
-	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState({});
+	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState(null);
 
 	// console.log('SELF ===>', selfAssessmentResponse, selfAssessmentResponseStatus);
 	// console.log('EMPLOYEE ===> ', employeeAssessmentResponse, employeeAssessmentResponseStatus);
@@ -82,7 +82,7 @@ export const UserSelfAssessment = (props: any) => {
 		const response: any = await dispatch(
 			getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`)
 		);
-		console.log(response);
+		// console.log(response);
 		if (response.status === 200) {
 			setSelfAssessmentVisibilityData(response.data.entity);
 		} else {

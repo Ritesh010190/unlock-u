@@ -22,6 +22,7 @@ import {
 	getMultipleAssessment,
 	getTeamAssessmentList,
 	resetTeamAssessmentList,
+	setTeamUserDataCompleted,
 } from '../../../action/perform';
 import { getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -408,6 +409,7 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
+		dispatch(setTeamUserDataCompleted(user));
 		if (finalRating) {
 			fetchFinalAssessment(user?.employeeId);
 		}
@@ -416,6 +418,7 @@ export const TeamsAssessment = (props: any) => {
 	const backClicked = (resetData = false) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		setShowManagerAssessment(false);
 		if (resetData) {
 			getTeamAssessList(performanceRoleId);
 		}
@@ -529,6 +532,7 @@ export const TeamsAssessment = (props: any) => {
 					{showManagerAssessment ? (
 						<MultipleUserAssessmentForm
 							handleBack={handleBack}
+							backClicked={backClicked}
 							userDetail={userDetail}
 							multipleAssessmentResponse={multipleAssessmentResponse}
 							performanceCycleId={performanceCycle?.performanceCycleId}
@@ -965,7 +969,6 @@ export const TeamsAssessment = (props: any) => {
 																								}
 																								handleClick={(e: any) => {
 																									handleClickNominate(e, user, true);
-																									//showThreeSixtyForUser(user);
 																								}}
 																								icon={<Perform360Icon />}
 																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}

@@ -35,6 +35,7 @@ function a11yProps(index: number) {
 
 export const UserPerformTabs: React.FC<any> = (props) => {
 	const { tabSelected = 0, handleTabChange } = props;
+	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
 
 	return (
@@ -43,9 +44,15 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 				value={0}
 				label={
 					<>
-						<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
-							{t('myAssessment')}
-						</Badge>
+						{performanceAlert && performanceAlert.isSelfAssessmentAlert && tabSelected !== 0 ? (
+							<>
+								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
+									{t('myAssessment')}
+								</Badge>
+							</>
+						) : (
+							t('myAssessment')
+						)}
 					</>
 				}
 				{...a11yProps(0)}
@@ -53,9 +60,15 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 			<Tab
 				label={
 					<>
-						<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
-							{t('myTeamsAssessment')}
-						</Badge>
+						{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
+							<>
+								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
+									{t('myTeamsAssessment')}
+								</Badge>
+							</>
+						) : (
+							t('myTeamsAssessment')
+						)}
 					</>
 				}
 				value={1}
