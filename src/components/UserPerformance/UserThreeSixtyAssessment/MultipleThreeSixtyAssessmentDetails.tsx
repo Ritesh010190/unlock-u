@@ -2,9 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 // import { UserAssessmentHeader } from '../UserAssessmentHeader';
 import { useTranslation } from 'react-i18next';
 // import { TeamAssessmentHeader } from '../TeamAssessmentHeader';
-import { Box, Typography, Button, Avatar, Tooltip } from '@material-ui/core';
+import { Box, Typography, Button, Switch, FormControlLabel, Avatar, Tooltip } from '@material-ui/core';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { checkUnSavePopUpVisible, getUserDetails, getUserName } from '../../../config/utils';
+import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 // import { UserAssessmentForm } from '../UserSelfAssessment/UserAssessmentForm';
 // import { useDispatch, useSelector } from 'react-redux';
 // import { useSnackbar } from 'notistack';
@@ -98,50 +99,29 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	// };
 	return (
 		<>
-			<Box className='page-sub-head no-pad-bottom'>
-				<Box className='back-to-main'>
-					<Typography variant='body2'>
-						<Button id='back-btn' onClick={handleBack}>
-							<BackArrow /> {t('back')}
-						</Button>
+			<Box className='page-sub-head no-pad-bottom multiple-assess-sub-head'>
+				<Box className='sub-head-left'>
+					<Box className='back-to-main'>
+						<Typography variant='body2'>
+							<Button id='back-btn' onClick={handleBack}>
+								<BackArrow /> {t('back')}
+							</Button>
+						</Typography>
+					</Box>
+					<Typography variant='h6'>Your are taking 360 assessment</Typography>
+					<Typography className='alert-text' variant='h6'>
+						<AlertInfoIcon /> {`7 days Remaining`}
 					</Typography>
 				</Box>
-				{/* <Box className='user-info'>
-					<Box className='user-info'>
-						<Box className='user-img'>
-							{selectedUserAssessment.imagePath ? (
-								<Avatar src={selectedUserAssessment.imagePath} />
-							) : (
-								<Avatar>
-									{getUserName({
-										fullName: '',
-										firstName: selectedUserAssessment.firstName,
-										lastName: selectedUserAssessment.lastName,
-									})}
-								</Avatar>
-							)}
-						</Box>
-						<Box className='user-info-details'>
-							<Tooltip title={selectedUserAssessment.firstName + ' ' + selectedUserAssessment.lastName} arrow>
-								<Typography
-									variant='h4'
-									className='font-weight-normal'
-								>{`${selectedUserAssessment.firstName} ${selectedUserAssessment.lastName}`}</Typography>
-							</Tooltip>
-						</Box>
-					</Box>
-				</Box> */}
+				<Box className='sub-head-right'>
+					<FormControlLabel
+						control={<Switch id='roleStatus' name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
+						label={t('View all questions')}
+						labelPlacement='end'
+						className={`toggle-label`}
+					/>
+				</Box>
 			</Box>
-			{/* <TeamAssessmentHeader
-				handleOneOnOneClick={handleOneOnOneClick}
-				performanceCycle={performanceCycle}
-				fromTeamAssessment={fromTeamAssessment || false}
-				ref1={ref1}
-				ref2={ref2}
-				employeeId={employeeId || Enums.ZERO}
-				userDetails={selectedUserAssessment}
-				backClicked={backClicked}
-			/> */}
 			<div ref={ref}>
 				<Typography>In-progress</Typography>
 				{/* <UserAssessmentForm
