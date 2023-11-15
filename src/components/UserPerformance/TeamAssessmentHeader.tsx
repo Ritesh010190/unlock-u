@@ -102,20 +102,22 @@ export const TeamAssessmentHeader = (props: any) => {
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
 							<Box className={`assessment-box`}>
-								<Box className='box-head'>
-									<SelfAssessmentIcon />
-									<Box className='box-head-right'>
-										{takeAssessmentData.isSelfScoreVisible ? (
-											<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
-										) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
-											<Typography variant='h2' className='blank-text'>
-												Done
-											</Typography>
-										) : (
-											<Typography variant='h2' className='blank-text'>
-												- -
-											</Typography>
-										)}
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<SelfAssessmentIcon />
+										<Box className='box-head-right'>
+											{takeAssessmentData.isSelfScoreVisible ? (
+												<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
+											) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
+												<Typography variant='h2' className='blank-text'>
+													Done
+												</Typography>
+											) : (
+												<Typography variant='h2' className='blank-text'>
+													- -
+												</Typography>
+											)}
+										</Box>
 									</Box>
 								</Box>
 								<Box className='box-setting-des'>
@@ -136,14 +138,16 @@ export const TeamAssessmentHeader = (props: any) => {
 								</Box>
 							</Box>
 							<Box className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box active' : ''}`}>
-								<Box className='box-head'>
-									<ManagerAssessmentIcon />
-									<Box className='box-head-right'>
-										{takeAssessmentData.isManagerScoreVisible ? (
-											<Typography variant='h2'>{takeAssessmentData?.managerAssessmentScore}</Typography>
-										) : (
-											<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
-										)}
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<ManagerAssessmentIcon />
+										<Box className='box-head-right'>
+											{takeAssessmentData.isManagerScoreVisible ? (
+												<Typography variant='h2'>{takeAssessmentData?.managerAssessmentScore}</Typography>
+											) : (
+												<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+											)}
+										</Box>
 									</Box>
 								</Box>
 								<Box className='box-setting-des'>
@@ -163,18 +167,20 @@ export const TeamAssessmentHeader = (props: any) => {
 							</Box>
 							{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyTileDisplay && (
 								<Box className={`assessment-box`}>
-									<Box className='box-head'>
-										<Assessment360DegreeIcon />
-										<Box className='box-head-right'>
-											<Typography variant='h2'>{takeAssessmentData.threeSixtyScore}</Typography>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<Assessment360DegreeIcon />
+											<Box className='box-head-right'>
+												<Typography variant='h2'>{takeAssessmentData.threeSixtyScore}</Typography>
 
-											<OKRButton
-												className={`btn-link`}
-												text={`${
-													takeAssessmentData?.nomineeApproveCount + '/' + takeAssessmentData.nomineeTotalCount
-												} Assessed`}
-												icon={''}
-											/>
+												<OKRButton
+													className={`btn-link`}
+													text={`${
+														takeAssessmentData?.nomineeApproveCount + '/' + takeAssessmentData.nomineeTotalCount
+													} Assessed`}
+													icon={''}
+												/>
+											</Box>
 										</Box>
 									</Box>
 									<Box className='box-setting-des'>
@@ -197,10 +203,12 @@ export const TeamAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 							<Box className='assessment-box  '>
-								<Box className='box-head'>
-									<CommittedColoredIcon />
-									<Box className='box-head-right'>
-										{<Typography variant='h2'>{takeAssessmentData?.okrScore}</Typography>}
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<CommittedColoredIcon />
+										<Box className='box-head-right'>
+											{<Typography variant='h2'>{takeAssessmentData?.okrScore}</Typography>}
+										</Box>
 									</Box>
 								</Box>
 								<Box className='box-setting-des'>
@@ -227,17 +235,19 @@ export const TeamAssessmentHeader = (props: any) => {
 									}}
 								>
 									<Box className='default-final-rating'>
-										<Box className='box-head'>
-											<FinalAssessmentIcon />
-											<Box className='box-head-right'>
-												<Typography variant='h2'>75%</Typography>
-												<Typography variant='h2' className='blank-text'>
-													- -
-												</Typography>
-												<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
-												<Typography variant='h6' className='overall-txt'>
-													{t('overallLabel')}
-												</Typography>
+										<Box className='box-outer-head'>
+											<Box className='box-head'>
+												<FinalAssessmentIcon />
+												<Box className='box-head-right'>
+													<Typography variant='h2'>75%</Typography>
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+													<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+													<Typography variant='h6' className='overall-txt'>
+														{t('overallLabel')}
+													</Typography>
+												</Box>
 											</Box>
 										</Box>
 										<Box className='box-setting-des'></Box>
@@ -252,15 +262,17 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 									{open && (
 										<Box className='expand-final-rating'>
-											<Box className='box-head'>
-												<FinalAssessmentIcon />
-												<Box>
-													<Typography variant='h2' className='blank-text'>
-														- -
-													</Typography>
-													<Typography variant='h2'>
-														{open && <span className='overall-txt'>{t('overallLabel')}</span>}
-													</Typography>
+											<Box className='box-outer-head'>
+												<Box className='box-head'>
+													<FinalAssessmentIcon />
+													<Box>
+														<Typography variant='h2' className='blank-text'>
+															- -
+														</Typography>
+														<Typography variant='h2'>
+															{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+														</Typography>
+													</Box>
 												</Box>
 											</Box>
 											<Box className='box-content'>
