@@ -418,6 +418,7 @@ export const TeamsAssessment = (props: any) => {
 	const backClicked = (resetData = false) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		setShowManagerAssessment(false);
 		if (resetData) {
 			getTeamAssessList(performanceRoleId);
 		}
@@ -531,6 +532,7 @@ export const TeamsAssessment = (props: any) => {
 					{showManagerAssessment ? (
 						<MultipleUserAssessmentForm
 							handleBack={handleBack}
+							backClicked={backClicked}
 							userDetail={userDetail}
 							multipleAssessmentResponse={multipleAssessmentResponse}
 							performanceCycleId={performanceCycle?.performanceCycleId}

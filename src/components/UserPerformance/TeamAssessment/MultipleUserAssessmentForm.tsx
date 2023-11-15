@@ -35,6 +35,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		loader,
 		isFormEdited,
 		isViewMode = false,
+		backClicked,
 	} = props;
 	const { t } = useTranslation();
 
@@ -44,7 +45,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				<Box className='sub-head-left'>
 					<Box className='back-to-main'>
 						<Typography variant='body2'>
-							<Button id='back-btn'>
+							<Button id='back-btn' onClick={backClicked}>
 								<BackArrow /> {t('back')}
 							</Button>
 						</Typography>
