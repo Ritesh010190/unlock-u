@@ -162,14 +162,13 @@ export const StarRating = (props: any) => {
 								<></>
 							)}
 							{question?.isCommentBoxAvailable && question?.questionCommentBox && isViewMode ? (
-								<>
-									<hr />
+								<Box className='view-only-comment long-text'>
 									<Box
 										dangerouslySetInnerHTML={{
 											__html: question?.questionCommentBox || '',
 										}}
 									></Box>
-								</>
+								</Box>
 							) : question?.isCommentBoxAvailable && !isViewMode ? (
 								<Box className='assess-comment-box'>
 									{question?.isQuestionCommentError ? (

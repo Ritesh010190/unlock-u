@@ -93,6 +93,7 @@ export const ShortAnswerRating = (props: any) => {
 						<Box className='user-assess-ques-right'>
 							{isViewMode && question?.ratingValue ? (
 								<Box
+									className='long-text'
 									dangerouslySetInnerHTML={{
 										__html: question?.ratingValue || '',
 									}}
