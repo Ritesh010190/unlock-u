@@ -38,7 +38,11 @@ export const StarRating = (props: any) => {
 			<Box className={'user-assess-ques-type user-assess-ques-rating'}>
 				<Box className='user-assess-ques-title'>
 					{question?.isQuestionError ? (
-						<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+						<Box className='error-field'>
+							<Typography variant='body2' className='helperText-bottom'>
+								{question?.isQuestionErrorMsg}
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -103,7 +107,9 @@ export const StarRating = (props: any) => {
 							{question?.performanceRoleLinkedFormScales &&
 							question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 							question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-								<Box className='assessment-rating-box'>
+								<Box
+									className={`assessment-rating-box ${question?.isQuestionError ? 'assessment-rating-box-error' : ''}`}
+								>
 									<Rating
 										name={`${question?.performanceRoleLinkedFormScales?.name || ''}_${question?.ratingAssessmentId}`}
 										precision={1}
@@ -170,9 +176,15 @@ export const StarRating = (props: any) => {
 									></Box>
 								</Box>
 							) : question?.isCommentBoxAvailable && !isViewMode ? (
-								<Box className='assess-comment-box'>
+								<Box
+									className={`assess-comment-box ${question?.isQuestionCommentError ? 'assess-comment-box-error' : ''}`}
+								>
 									{question?.isQuestionCommentError ? (
-										<Typography style={{ color: 'red' }}>{question?.isQuestionCommentErrorMsg}</Typography>
+										<Box className='error-field'>
+											<Typography variant='body2' className='helperText-bottom'>
+												{question?.isQuestionCommentErrorMsg}
+											</Typography>
+										</Box>
 									) : (
 										<></>
 									)}

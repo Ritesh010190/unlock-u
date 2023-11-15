@@ -10,9 +10,34 @@
 		}
 		.user-assess-ques-panel {
 			padding: 20px 0 20px 0;
+			.error-field {
+				left: -15px;
+				top: auto;
+				bottom: calc(100% + 10px);
+				width: 225px;
+				.helperText-bottom {
+					color: $color-text-info;
+				}
+				&::before,
+				&::after {
+					margin-right: -3px;
+					right: 50%;
+					border-left: 6px solid transparent;
+					border-right: 6px solid transparent;
+				}
+				&::before {
+					top: calc(100% - 1.4px);
+					border-top: 8px solid $color-bg-info;
+				}
+				&::after {
+					top: 100%;
+					border-top: 8px solid $color-border-info;
+				}
+			}
 			.user-assess-ques-title {
 				margin-bottom: 15px;
 				padding: 0 20px;
+				position: relative;
 			}
 			.user-assess-ques-row {
 				padding: 0px 20px 0px;
@@ -21,7 +46,7 @@
 				.MuiRating-root {
 					.MuiRating-label {
 						padding-bottom: 10px;
-						width: 130px;
+						width: 110px;
 						@include flex;
 						@include flex-direction(column);
 						@include align-items(center);
@@ -69,6 +94,20 @@
 						}
 					}
 				}
+				&.assessment-rating-box-error {
+					.MuiRating-root {
+						.MuiRating-label {
+							.MuiRating-icon {
+								svg {
+									path {
+										fill: $color-text-info;
+										fill-opacity: 1;
+									}
+								}
+							}
+						}
+					}
+				}
 			}
 			.assessment-radio-box {
 				.MuiFormControlLabel-root {
@@ -105,9 +144,19 @@
 						}
 					}
 				}
+				&.assessment-radio-box-error {
+					.MuiRadio-root {
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+					}
+				}
 			}
 			.assess-comment-box {
 				margin-top: 15px;
+				position: relative;
 				.assess-comments-btn {
 					text-transform: unset !important;
 					svg {
@@ -125,6 +174,39 @@
 				}
 				.assessment-comments-field {
 					margin-top: 10px;
+				}
+				.error-field {
+					left: -35px;
+					bottom: calc(100% + 5px);
+					width: 280px;
+					&::before,
+					&::after {
+						right: 70%;
+					}
+				}
+				&.assess-comment-box-error {
+					.assessment-comments-field {
+						.ck.ck-toolbar {
+							border-color: $color-text-info !important;
+						}
+						.ck.ck-editor__main {
+							> .ck-content {
+								border: 1.4px solid $color-text-info;
+								border-top: 1.4px solid rgba($color-primary2, 0.2);
+							}
+						}
+					}
+				}
+			}
+			.assessment-descriptive-box-error {
+				.ck.ck-toolbar {
+					border-color: $color-text-info !important;
+				}
+				.ck.ck-editor__main {
+					> .ck-content {
+						border: 1.4px solid $color-text-info;
+						border-top: 1.4px solid rgba($color-primary2, 0.2);
+					}
 				}
 			}
 			.view-only-comment {
@@ -215,6 +297,13 @@
 		.MuiSlider-markLabel {
 			top: 20px;
 			color: $color-secondary1;
+		}
+	}
+	&.assessment-slider-box-error {
+		.MuiSlider-root {
+			.MuiSlider-thumb {
+				background-image: url(../../../images/drag-bubble-2-error.svg);
+			}
 		}
 	}
 }
