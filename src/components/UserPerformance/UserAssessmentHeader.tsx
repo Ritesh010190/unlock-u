@@ -302,7 +302,7 @@ export const UserAssessmentHeader = (props: any) => {
 						</Box> */}
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
-								Score is calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}
+							The Assessment score calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}
 							</Typography>
 						</Box>
 					</Box>

@@ -344,7 +344,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
-								Score is calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+							The Assessment score calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
 							</Typography>
 						</Box>
 					</Box>
