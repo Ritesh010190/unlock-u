@@ -78,18 +78,20 @@ export const UserAssessmentHeader = (props: any) => {
 						<Box className='user-assessment-box-area-left'>
 							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
 								<Box className={`assessment-box active`}>
-									<Box className='box-head'>
-										<SelfAssessmentIcon />
-										<Box className='box-head-right'>
-											{selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? (
-												<Typography variant='h2'>
-													{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}
-												</Typography>
-											) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone ? (
-												<OKRButton className={`btn-link`} text={t('takeAssessment')} icon={''} />
-											) : (
-												<></>
-											)}
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<SelfAssessmentIcon />
+											<Box className='box-head-right'>
+												{selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? (
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}
+													</Typography>
+												) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone ? (
+													<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+												) : (
+													<></>
+												)}
+											</Box>
 										</Box>
 									</Box>
 									<Box className='box-setting-des'>
@@ -116,27 +118,29 @@ export const UserAssessmentHeader = (props: any) => {
 							)}
 
 							<Box className={`assessment-box`}>
-								<Box className='box-head'>
-									<ManagerAssessmentIcon />
-									<Box className='box-head-right'>
-										{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
-											<Typography variant='h2'>
-												{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
-											</Typography>
-										) : (
-											!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
-											(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
-												<Typography variant='h2'>Done</Typography>
-											) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
-												<Typography variant='h2' className='blank-text'>
-													--
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<ManagerAssessmentIcon />
+										<Box className='box-head-right'>
+											{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
+												<Typography variant='h2'>
+													{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
 												</Typography>
 											) : (
-												<Typography variant='h2' className='blank-text'>
-													--
-												</Typography>
-											))
-										)}
+												!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+												(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
+													<Typography variant='h2'>Done</Typography>
+												) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
+													<Typography variant='h2' className='blank-text'>
+														--
+													</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														--
+													</Typography>
+												))
+											)}
+										</Box>
 									</Box>
 								</Box>
 								<Box className='box-setting-des'>
@@ -165,21 +169,30 @@ export const UserAssessmentHeader = (props: any) => {
 
 							{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
 								<Box className={`assessment-box`}>
-									<Box className='box-head'>
-										<Assessment360DegreeIcon />
-										<Box className='box-head-right'>
-											{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? (
-												<Typography variant='h2'>
-													{selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore}
-												</Typography>
-											) : (
-												<Typography variant='h2' className='blank-text'>
-													- -
-												</Typography>
-											)}
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<Assessment360DegreeIcon />
+											<Box className='box-head-right'>
+												{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? (
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore}
+													</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+												)}
+												<OKRButton
+													className={`btn-link`}
+													text={`${
+														selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +
+														'/' +
+														selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount
+													} Assessed`}
+													icon={''}
+												/>
+											</Box>
 										</Box>
-										<OKRButton className={`btn-link`} text={`${selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +'/'+ selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount} Assessed` } icon={''} />
-
 									</Box>
 									<Box className='box-setting-des'>
 										<Typography variant='h6' className='font-weight-normal'>
@@ -202,12 +215,14 @@ export const UserAssessmentHeader = (props: any) => {
 							)}
 							{/* {selfAssessmentVisibilityData.committedOkrAssessment.isManagerTileDisplay &&*/}
 							<Box className='assessment-box  '>
-								<Box className='box-head'>
-									<CommittedColoredIcon />
-									<Box className='box-head-right'>
-										<Typography variant='h2'>
-											{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
-										</Typography>
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<CommittedColoredIcon />
+										<Box className='box-head-right'>
+											<Typography variant='h2'>
+												{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
+											</Typography>
+										</Box>
 									</Box>
 								</Box>
 								<Box className='box-setting-des'>
@@ -226,21 +241,23 @@ export const UserAssessmentHeader = (props: any) => {
 								onClick={(e: any) => handleClick(e)}
 							>
 								<Box className='default-final-rating'>
-									<Box className='box-head'>
-										<FinalAssessmentIcon />
-										<Box className='box-head-right'>
-											{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible ? (
-												<Typography variant='h2'>
-													{selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore}
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<FinalAssessmentIcon />
+											<Box className='box-head-right'>
+												{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible ? (
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore}
+													</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+												)}
+												<Typography variant='h6' className='overall-txt'>
+													{t('overallLabel')}
 												</Typography>
-											) : (
-												<Typography variant='h2' className='blank-text'>
-													- -
-												</Typography>
-											)}
-											<Typography variant='h6' className='overall-txt'>
-												{t('overallLabel')}
-											</Typography>
+											</Box>
 										</Box>
 									</Box>
 									<Box className='box-setting-des'></Box>
@@ -255,15 +272,17 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 								{open && (
 									<Box className='expand-final-rating'>
-										<Box className='box-head'>
-											<FinalAssessmentIcon />
-											<Box className='box-head-right'>
-												<Typography variant='h2' className='blank-text'>
-													- -
-												</Typography>
-												<Typography variant='h2'>
-													{open && <span className='overall-txt'>{t('overallLabel')}</span>}
-												</Typography>
+										<Box className='box-outer-head'>
+											<Box className='box-head'>
+												<FinalAssessmentIcon />
+												<Box className='box-head-right'>
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+													<Typography variant='h2'>
+														{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+													</Typography>
+												</Box>
 											</Box>
 										</Box>
 										<Box className='box-content'>

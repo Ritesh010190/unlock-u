@@ -10,9 +10,34 @@
 		}
 		.user-assess-ques-panel {
 			padding: 20px 0 20px 0;
+			.error-field {
+				left: -15px;
+				top: auto;
+				bottom: calc(100% + 10px);
+				width: 225px;
+				.helperText-bottom {
+					color: $color-text-info;
+				}
+				&::before,
+				&::after {
+					margin-right: -3px;
+					right: 50%;
+					border-left: 6px solid transparent;
+					border-right: 6px solid transparent;
+				}
+				&::before {
+					top: calc(100% - 1.4px);
+					border-top: 8px solid $color-bg-info;
+				}
+				&::after {
+					top: 100%;
+					border-top: 8px solid $color-border-info;
+				}
+			}
 			.user-assess-ques-title {
 				margin-bottom: 15px;
 				padding: 0 20px;
+				position: relative;
 			}
 			.user-assess-ques-row {
 				padding: 0px 20px 0px;
@@ -21,7 +46,7 @@
 				.MuiRating-root {
 					.MuiRating-label {
 						padding-bottom: 10px;
-						width: 130px;
+						width: 110px;
 						@include flex;
 						@include flex-direction(column);
 						@include align-items(center);
@@ -69,6 +94,20 @@
 						}
 					}
 				}
+				&.assessment-rating-box-error {
+					.MuiRating-root {
+						.MuiRating-label {
+							.MuiRating-icon {
+								svg {
+									path {
+										fill: $color-text-info;
+										fill-opacity: 1;
+									}
+								}
+							}
+						}
+					}
+				}
 			}
 			.assessment-radio-box {
 				.MuiFormControlLabel-root {
@@ -105,9 +144,19 @@
 						}
 					}
 				}
+				&.assessment-radio-box-error {
+					.MuiRadio-root {
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+					}
+				}
 			}
 			.assess-comment-box {
 				margin-top: 15px;
+				position: relative;
 				.assess-comments-btn {
 					text-transform: unset !important;
 					svg {
@@ -126,6 +175,44 @@
 				.assessment-comments-field {
 					margin-top: 10px;
 				}
+				.error-field {
+					left: -35px;
+					bottom: calc(100% + 5px);
+					width: 280px;
+					&::before,
+					&::after {
+						right: 70%;
+					}
+				}
+				&.assess-comment-box-error {
+					.assessment-comments-field {
+						.ck.ck-toolbar {
+							border-color: $color-text-info !important;
+						}
+						.ck.ck-editor__main {
+							> .ck-content {
+								border: 1.4px solid $color-text-info;
+								border-top: 1.4px solid rgba($color-primary2, 0.2);
+							}
+						}
+					}
+				}
+			}
+			.assessment-descriptive-box-error {
+				.ck.ck-toolbar {
+					border-color: $color-text-info !important;
+				}
+				.ck.ck-editor__main {
+					> .ck-content {
+						border: 1.4px solid $color-text-info;
+						border-top: 1.4px solid rgba($color-primary2, 0.2);
+					}
+				}
+			}
+			.view-only-comment {
+				border-top: 1.4px solid $color-secondary2;
+				padding-top: 10px;
+				margin-top: 20px;
 			}
 		}
 	}
@@ -141,6 +228,10 @@
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
+		.btn-link {
+			height: auto;
+			line-height: 22px;
+		}
 	}
 }
 .assessment-slider-box {
@@ -208,21 +299,134 @@
 			color: $color-secondary1;
 		}
 	}
+	&.assessment-slider-box-error {
+		.MuiSlider-root {
+			.MuiSlider-thumb {
+				background-image: url(../../../images/drag-bubble-2-error.svg);
+			}
+		}
+	}
 }
 
 /**multiple user assessment css start here**/
-.multi-user-assess {
-	.user-assess-ques-des {
-		.user-assess-ques-row {
-			@include flex;
-			width: 100%;
+.user-assessment-section-area {
+	.user-assessment-ques-area {
+		.user-assess-ques-panel.multi-user-assess {
+			padding-bottom: 5px;
+			.user-assess-ques-title {
+				margin-bottom: 0px;
+			}
+			.user-assess-ques-des {
+				.user-assess-ques-row {
+					@include flex;
+					width: 100%;
+					padding-top: 15px;
+					padding-bottom: 15px;
+					&:nth-child(even) {
+						background: $color-white;
+					}
+					&:nth-child(odd) {
+						background: transparent;
+					}
+				}
+				.user-assess-ques-left {
+					width: 194px;
+					margin-right: 20px;
+					.user-info {
+						@include align-items(center);
+						.user-img {
+							.MuiAvatar-root {
+								margin-top: 0px;
+							}
+						}
+						.user-info-details {
+							@include flex;
+							width: calc(100% - 40px);
+							.MuiTypography-h4 {
+								white-space: nowrap;
+								max-width: 100%;
+								overflow: hidden;
+								text-overflow: ellipsis;
+							}
+							.user-menu-btn {
+								padding: 0;
+								min-width: 24px;
+								width: 24px;
+								height: 24px;
+								@include border-radius(100%);
+								margin-left: 10px;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+						}
+					}
+				}
+				.user-assess-ques-right {
+					width: calc(100% - 194px);
+				}
+			}
 		}
-		.user-assess-ques-left {
-			width: 194px;
-			margin-right: 20px;
+	}
+}
+.multiple-assess-sub-head {
+	@include justify-content(space-between);
+	.sub-head-left {
+		@include flex;
+		.MuiTypography-h6 {
+			color: rgba($color-primary2, 0.5);
 		}
-		.user-assess-ques-right {
-			width: calc(100% - 194px);
+		.alert-text {
+			margin-left: 10px;
+		}
+	}
+}
+.multiple-assessment-action {
+	.action-right {
+		@include flex;
+		@include align-items(center);
+		.sliding-btn {
+			button {
+				position: relative;
+				&:last-child {
+					margin-right: 0px;
+					&::after {
+						display: none;
+					}
+				}
+				&::after {
+					content: '';
+					position: absolute;
+					right: -9px;
+					width: 3px;
+					min-width: 3px;
+					height: 3px;
+					border-radius: 3px;
+					background-color: $color-bg-dot;
+					opacity: 0.5;
+					top: 11px;
+				}
+			}
+			.prev-link {
+				.icon {
+					svg {
+						@include transform(rotate(180deg));
+						margin: 0 5px 0 0px;
+					}
+				}
+			}
+			.next-link {
+				.icon {
+					order: 2;
+					svg {
+						margin: 0 0 0 5px;
+					}
+				}
+			}
 		}
 	}
 }

@@ -19,7 +19,7 @@ import {
 	validateNomineeApi,
 	ManagerNomineeApi,
 	validateIsNomineeDeletedAPI,
-	getAssessmentVisibility
+	getAssessmentVisibility,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,

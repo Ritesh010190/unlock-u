@@ -1,10 +1,24 @@
-import React from 'react';
-import { Box, Typography, FormControlLabel, Radio, RadioGroup, Collapse, Avatar } from '@material-ui/core';
+import React, { useState } from 'react';
+import {
+	Box,
+	Typography,
+	FormControlLabel,
+	Radio,
+	RadioGroup,
+	Collapse,
+	Avatar,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+} from '@material-ui/core';
 
-import { CommentIcon } from '../../../config/svg/CommonSvg';
+import { CommentIcon, SelfReviewIcon } from '../../../config/svg/CommonSvg';
 
 import CkEditor from '../CkEditor/CkEditor';
 import { OKRButton } from '../OKRButton';
+import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
+import { PerformanceIcon } from '../../../config/svg/AssessmentSvg';
+import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const MultiChoiceRating = (props: any) => {
 	const {
@@ -21,12 +35,21 @@ export const MultiChoiceRating = (props: any) => {
 		getSelectedMultiChoiceValue,
 		isMultipleUserAssessment,
 	} = props;
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
 	return (
 		<Box className={`user-assess-ques-panel light-blue-panel ${isMultipleUserAssessment ? 'multi-user-assess' : ''}`}>
 			<Box className='user-assess-ques-type user-assess-ques-radio'>
 				<Box className='user-assess-ques-title'>
 					{question?.isQuestionError ? (
-						<Typography style={{ color: 'red' }}>{question?.isQuestionErrorMsg}</Typography>
+						<Box className='error-field'>
+							<Typography variant='body2' className='helperText-bottom'>
+								{question?.isQuestionErrorMsg}
+							</Typography>
+						</Box>
 					) : (
 						<></>
 					)}
@@ -47,6 +70,40 @@ export const MultiChoiceRating = (props: any) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Typography variant='h4'>Amy Irving</Typography>
+										<PopperMenu
+											className={'user-menu-btn'}
+											anchorEl={anchorEl}
+											handleClose={handleClose}
+											includeKebabMenu={true}
+											menuClicked={popperMenuClicked}
+											setPopperMenuClicked={setPopperMenuClicked}
+											btnId={`more-btn-`}
+											popperPlacement={'bottom-start'}
+											popperClassName={'popper-menu'}
+											{...props}
+											children={
+												<>
+													<ListItem id={`mng-permission-`}>
+														<ListItemAvatar>
+															<SelfReviewIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('Self Assessment')} />
+													</ListItem>
+													<ListItem id={`mng-permission-`}>
+														<ListItemAvatar>
+															<PerformanceIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('performanceSnapshot')} />
+													</ListItem>
+													<ListItem id={`mng-permission-`}>
+														<ListItemAvatar>
+															<RequestOneOnOneIcon2 />
+														</ListItemAvatar>
+														<ListItemText primary={t('requestOnetoOneText')} />
+													</ListItem>
+												</>
+											}
+										></PopperMenu>
 									</Box>
 								</Box>
 							</Box>
@@ -54,7 +111,7 @@ export const MultiChoiceRating = (props: any) => {
 							<></>
 						)}
 						<Box className='user-assess-ques-right'>
-							<Box className='assessment-radio-box'>
+							<Box className={`assessment-radio-box ${question?.isQuestionError ? 'assessment-radio-box-error' : ''}`}>
 								{question?.performanceRoleLinkedFormScales &&
 								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
 								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
@@ -94,18 +151,23 @@ export const MultiChoiceRating = (props: any) => {
 								)}
 							</Box>
 							{question?.isCommentBoxAvailable && question?.questionCommentBox && isViewMode ? (
-								<>
-									<hr />
+								<Box className='view-only-comment long-text'>
 									<Box
 										dangerouslySetInnerHTML={{
 											__html: question?.questionCommentBox || '',
 										}}
 									></Box>
-								</>
+								</Box>
 							) : question?.isCommentBoxAvailable && !isViewMode ? (
-								<Box className='assess-comment-box'>
+								<Box
+									className={`assess-comment-box ${question?.isQuestionCommentError ? 'assess-comment-box-error' : ''}`}
+								>
 									{question?.isQuestionCommentError ? (
-										<Typography style={{ color: 'red' }}>{question?.isQuestionCommentErrorMsg}</Typography>
+										<Box className='error-field'>
+											<Typography variant='body2' className='helperText-bottom'>
+												{question?.isQuestionCommentErrorMsg}
+											</Typography>
+										</Box>
 									) : (
 										<></>
 									)}
@@ -129,15 +191,15 @@ export const MultiChoiceRating = (props: any) => {
 											)
 										}
 									/>
-									<Collapse in={question?.isCommentExpand} className='desc-wrap-field'>
-										<Box className='drawer-desc-field editior-pane'>
+									<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
+										<Box className='assess-comment-field editior-pane'>
 											{/* {isViewMode ? (
 												<Box
 													dangerouslySetInnerHTML={{
 														__html: question?.questionCommentBox || '',
 													}}
 												></Box>
-											) : ( */}
+											) : (  */}
 											<CkEditor
 												placeholder={t('Write your comments')}
 												showEmoticons={true}

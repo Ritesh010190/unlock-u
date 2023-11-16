@@ -82,7 +82,7 @@ export const UserSelfAssessment = (props: any) => {
 		const response: any = await dispatch(
 			getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`)
 		);
-		console.log(response);
+		// console.log(response);
 		if (response.status === 200) {
 			setSelfAssessmentVisibilityData(response.data.entity);
 		} else {

@@ -1808,5 +1808,6 @@
 	"threeSixtyNote":"Note: Score is calculated upon {{count}} <br/> Scores may not be visible immediately due to admin settings. <br/> Some team members cannot be selected because their manager assessment is pending",
 	"selfLabel":"Self",
 	"managerLabel":"Manager",
-	"FinalLabel":"Final"
+	"FinalLabel":"Final",
+	"snapshotLabel":"Snapshot"
 }

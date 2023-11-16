@@ -15,11 +15,10 @@ const INITIAL_STATE = {
 	threeSixtyAssessmentList: null,
 	threeSixtyAssessmentListPending: false,
 	threeSixtyAssessmentListError: null,
-	takeAssessmentData:null
+	takeAssessmentData: null,
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
-	console.log(action, action.payload)
 	switch (action.type) {
 		case actionTypes.GET_ACCESS_TEAM_LIST_PENDING:
 			return {
