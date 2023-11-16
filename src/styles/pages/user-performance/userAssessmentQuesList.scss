@@ -318,7 +318,7 @@
 			}
 			.user-assess-ques-des {
 				.user-assess-ques-row {
-					@include flex;
+					//@include flex;
 					width: 100%;
 					padding-top: 15px;
 					padding-bottom: 15px;
@@ -330,8 +330,9 @@
 					}
 				}
 				.user-assess-ques-left {
-					width: 194px;
-					margin-right: 20px;
+					width: 100%;
+					margin-bottom: 5px;
+					//margin-right: 20px;
 					.user-info {
 						@include align-items(center);
 						.user-img {
