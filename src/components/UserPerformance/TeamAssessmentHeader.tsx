@@ -109,9 +109,7 @@ export const TeamAssessmentHeader = (props: any) => {
 											{takeAssessmentData.isSelfScoreVisible ? (
 												<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
 											) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
-												<Typography variant='h2' className='blank-text'>
-													Done
-												</Typography>
+												<Typography variant='h2'>Done</Typography>
 											) : (
 												<Typography variant='h2' className='blank-text'>
 													- -
