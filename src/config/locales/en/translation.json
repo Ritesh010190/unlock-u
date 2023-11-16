@@ -1181,6 +1181,7 @@
 	"competencySettings": "Competency Assessment Form Settings",
 	"competencyDes": "For Self and Manager Assessment",
 	"assessmentForms": "Assessment Forms",
+	"manageScale":"Manage Scale",
 	"mngRatingForm": "Manage Assessment Forms",
 	"performReviewRoles": "Job Levels",
 	"performReviewRole": "Job Level",
@@ -1801,6 +1802,12 @@
 	"feedbackAddressed":"Feedback Addressed",
 	"snapshotInfomsg":"The data being displayed is for current and immediate past cycles, except for OKR Progress (last 4 cycles), Performance score (Last 2 Performance cycles) & Direct Report count (If applicable, then, as on today)",
 	"chatButtonDisabled": "Please submit after the previous request is completed.",
-	"chatErrorMessage": "Oops! It looks like I've encountered an error. Please bear with me while I work on resolving it. In the meantime, how else can I assist you?",
-	"tellMeWhatYouWant":"Tell me what you want?"
+	"chatErrorMessage": "Apologies, it appears there's an error at the moment. How may I further assist you with your next query?",
+	"tellMeWhatYouWant":"Tell me what you want?",
+	"threeSixtyDuedates":"Due dates for assessments: 360&#176; - {{dueDate}}",
+	"threeSixtyNote":"Note: Score is calculated upon {{count}} <br/> Scores may not be visible immediately due to admin settings. <br/> Some team members cannot be selected because their manager assessment is pending",
+	"selfLabel":"Self",
+	"managerLabel":"Manager",
+	"FinalLabel":"Final",
+	"snapshotLabel":"Snapshot"
 }

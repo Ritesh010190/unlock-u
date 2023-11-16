@@ -16,6 +16,7 @@ export const StatusChart = (props) => {
 			enabled: false,
 		},
 		colors: ['#d5dae1', '#ff0000', '#ff9401', '#07a363'],
+		// colors: ['#07a363', '#ff9401', '#ff0000', '#d5dae1'],
 		chart: {
 			type: 'column',
 			// inverted: true,
@@ -26,7 +27,7 @@ export const StatusChart = (props) => {
 			backgroundColor: 'transparent',
 			//spacingTop: '0',
 			spacingBottom: '0',
-			height: '250',
+			height: '260',
 		},
 		title: {
 			text: '',

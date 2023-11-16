@@ -22,8 +22,9 @@ import {
 	getMultipleAssessment,
 	getTeamAssessmentList,
 	resetTeamAssessmentList,
+	setTeamUserDataCompleted,
 } from '../../../action/perform';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { AssessedIcon, DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
@@ -59,15 +60,16 @@ import { TeamNomineeeAssessment } from '../../Perform/ThreeSixtyAssessment/TeamN
 import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { TeamAssessmentDetail } from './TeamAssessmentDetail';
+import { Enums } from '../../../config/enums';
+import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, performanceCycle } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
 		multipleAssessmentResponse,
 		employeeAssessmentCycleList,
-		performanceCycle,
 		performanceAlert,
 		teamAssessmentResponseStatus,
 	} = useSelector((state: any) => state.performReducer);
@@ -205,8 +207,6 @@ export const TeamsAssessment = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [userList]);
-
-	console.log('teamAssessmentResponse ===> ', teamAssessmentResponse);
 
 	const showThreeSixtyForUser = (user: any) => {
 		setThreeSixtyNominee(user);
@@ -409,6 +409,7 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
+		dispatch(setTeamUserDataCompleted(user));
 		if (finalRating) {
 			fetchFinalAssessment(user?.employeeId);
 		}
@@ -417,6 +418,7 @@ export const TeamsAssessment = (props: any) => {
 	const backClicked = (resetData = false) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		setShowManagerAssessment(false);
 		if (resetData) {
 			getTeamAssessList(performanceRoleId);
 		}
@@ -478,11 +480,24 @@ export const TeamsAssessment = (props: any) => {
 					{...props}
 				/>
 			)}
-			{/* {!showNomineeThreeSixty && showAssessment && (
+			{!showNomineeThreeSixty && showAssessment && (
 				<>
-					<EmployeeAssessment
+					{/* <EmployeeAssessment
 						{...props}
-						employeeId={selectedUserAssessment??.employeeId}
+						employeeId={selectedUserAssessment?.employeeId}
+						fromTeamAssessment={true}
+						backClicked={backClicked}
+						isFinalRating={isFinalRating}
+						handleOneOnOneClick={handleOneOnOneClick}
+						performanceRoleId={performanceRoleId}
+						getTeamAssessList={getTeamAssessList}
+						selectedUserAssessment={selectedUserAssessment}
+					/> */}
+					<TeamAssessmentDetail
+						{...props}
+						assessmentType={isFinalRating ? 'FinalAssessment' : 'Manager'}
+						performanceCycle={performanceCycle}
+						employeeId={selectedUserAssessment?.employeeId}
 						fromTeamAssessment={true}
 						backClicked={backClicked}
 						isFinalRating={isFinalRating}
@@ -492,9 +507,7 @@ export const TeamsAssessment = (props: any) => {
 						selectedUserAssessment={selectedUserAssessment}
 					/>
 				</>
-			)} */}
-
-			<TeamAssessmentDetail {...props} />
+			)}
 
 			{showNomineeThreeSixty && (
 				<>
@@ -517,8 +530,9 @@ export const TeamsAssessment = (props: any) => {
 			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
 				<>
 					{showManagerAssessment ? (
-						<MultipleAssessment
+						<MultipleUserAssessmentForm
 							handleBack={handleBack}
+							backClicked={backClicked}
 							userDetail={userDetail}
 							multipleAssessmentResponse={multipleAssessmentResponse}
 							performanceCycleId={performanceCycle?.performanceCycleId}
@@ -784,7 +798,7 @@ export const TeamsAssessment = (props: any) => {
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
 																				{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
-																					<Typography>user.selfAssessmentScore</Typography>
+																					<Typography>{user.selfAssessmentScore}</Typography>
 																				) : user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted ? (
 																					<Typography>Done</Typography>
 																				) : (
@@ -797,21 +811,33 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			{user.finalRatingId > 0 ? (
 																				<>
-																					<Typography>{user.managerAssessmentScore}</Typography>
-																					<OKRButton
+																					<Typography
+																						onClick={(e: any) => {
+																							teamTakeAssessment(e, user);
+																						}}
+																					>
+																						{user.managerAssessmentScore}
+																					</Typography>
+																					{/* <OKRButton
 																						className={'btn-link edit-button'}
 																						text={t('showBtn')}
 																						handleClick={(e: any) => {
 																							teamTakeAssessment(e, user);
 																						}}
-																					/>
+																					/> */}
 																				</>
 																			) : (
 																				<>
 																					{user.isManagerAssessmentCompleted ? (
 																						<>
-																							<Typography>{user.managerAssessmentScore}</Typography>
-																							{user.finalRatingId === 0 &&
+																							<Typography
+																								onClick={(e: any) => {
+																									teamTakeAssessment(e, user);
+																								}}
+																							>
+																								{user.managerAssessmentScore}
+																							</Typography>
+																							{/* {user.finalRatingId === 0 &&
 																								(performanceCycle?.isCycleCompleted ? (
 																									<OKRButton
 																										className={'btn-link edit-button'}
@@ -840,7 +866,7 @@ export const TeamsAssessment = (props: any) => {
 																												?.isManagerAssessmentPeriodOpen
 																										}
 																									/>
-																								))}
+																								))} */}
 																						</>
 																					) : (
 																						<OKRButton
@@ -851,7 +877,11 @@ export const TeamsAssessment = (props: any) => {
 																									? 'grey-btn'
 																									: ''
 																							} btn-link`}
-																							text={t('takeAssessment')}
+																							text={
+																								user?.managerStatus === Enums.ZERO
+																									? t('takeAssessment')
+																									: t('Resume Assessment')
+																							}
 																							buttonType={
 																								performanceCycle?.isCycleCompleted ||
 																								!teamAssessmentResponse?.myTeamsAssessment
@@ -939,7 +969,6 @@ export const TeamsAssessment = (props: any) => {
 																								}
 																								handleClick={(e: any) => {
 																									handleClickNominate(e, user, true);
-																									//showThreeSixtyForUser(user);
 																								}}
 																								icon={<Perform360Icon />}
 																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
@@ -972,7 +1001,7 @@ export const TeamsAssessment = (props: any) => {
 																		)}
 																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
-																			{teamAssessmentResponse?.myTeamsAssessment.isFinalRatingAssessmentPeriodOpen ? (
+																			{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen ? (
 																				user.isManagerAssessmentCompleted ? (
 																					user.finalRatingId <= 0 ? (
 																						<Box className='text-wrap-box'>
@@ -1066,19 +1095,80 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</TableContainer>
-									<Box className='team-assessment-note'>
-										<Typography variant='h6' className='font-weight-normal'>
-											{t('Assessment score to be calculated upon ')}{' '}
-											{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || 0}
-										</Typography>
-									</Box>
-									<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
+									{teamAssessmentResponse?.myTeamsAssessment ? (
+										<Box className='team-assessment-note'>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('Due dates for assessments')}:
+											</Typography>
+											<Box className='note-list'>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('selfLabel')}
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}`}
+												</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('managerLabel')}
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}`}
+												</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													<Typography
+														component={'span'}
+														variant='h6'
+														className='font-weight-normal'
+														dangerouslySetInnerHTML={{
+															__html: t('threeSixty'),
+														}}
+													></Typography>
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}`}
+												</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('FinalLabel')}
+													<span className='dash'> - </span>
+													{`${getMonthDateYear(
+														teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate
+													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}`}
+												</Typography>
+											</Box>
+										</Box>
+									) : (
+										<></>
+									)}
+									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon ? (
+										<Box className='team-assessment-note'>
+											<Box className='note-box'>
+												<Typography
+													variant='h6'
+													className='font-weight-normal'
+													dangerouslySetInnerHTML={{
+														__html: t('threeSixtyNote', {
+															count: teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || Enums.ZERO,
+														}),
+													}}
+												></Typography>
+											</Box>
+											{/* <Typography variant='h6' className='font-weight-normal'>
+												{t('Assessment score to be calculated upon ')}{' '}
+												{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || 0}
+											</Typography> */}
+										</Box>
+									) : (
+										<></>
+									)}
+									{/* <Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 										<Box className='note-box'>
 											<Typography variant='h6' className='font-weight-normal'>
 												{t('teamAssessmentNote')}
 											</Typography>
 										</Box>
-									</Box>
+									</Box> */}
 									{showNote && !performanceCycle?.isCycleCompleted && (
 										<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 											<Box className='note-box'>

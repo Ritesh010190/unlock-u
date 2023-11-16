@@ -55,6 +55,10 @@
 	@include custom-scrollbar-small-height;
 	padding-bottom: 20px;
 	max-height: calc(100vh - 150px);
+	max-width: 1208px;
+	@media screen and (max-width: 1282px) {
+		max-width: 1150px;
+	}
 	table {
 		position: relative;
 		border-collapse: separate; /* Don't collapse */
@@ -359,8 +363,8 @@
 	&.my-team-assessment-listing {
 		table {
 			.MuiTableCell-root {
-				min-width: 180px;
-				width: 180px;
+				min-width: 178px;
+				width: 178px;
 				&:first-child {
 					min-width: 230px;
 					width: 230px;
@@ -437,7 +441,10 @@
 			text-transform: initial;
 			line-height: 14px;
 			svg {
-				margin-right: 0.25em;
+				width: 14px;
+				height: 14px;
+				min-width: 14px;
+				margin-right: 5px;
 				path {
 					fill: $color-text-info;
 				}
@@ -612,7 +619,27 @@
 		}
 	}
 	.team-assessment-listing {
+		max-width: 1011px;
 		table {
+			.MuiTableCell-root {
+				&.user-col1,
+				&.user-col2 {
+					max-width: 270px;
+					width: 270px;
+					min-width: 270px;
+				}
+				&.user-col3,
+				&.user-col4 {
+					max-width: 150px;
+					width: 150px;
+					min-width: 150px;
+				}
+				&.user-col5 {
+					max-width: 50px;
+					width: 50px;
+					min-width: 50px;
+				}
+			}
 			.team-assessment-row {
 				.MuiTableCell-root {
 					&.sixty-column {
@@ -620,6 +647,32 @@
 							.edit-button {
 								opacity: 1;
 							}
+						}
+					}
+				}
+			}
+			.cell-wrap {
+				.user-info {
+					width: calc(100% - 40px);
+					.user-info-details {
+						width: calc(100% - 40px);
+						max-width: calc(100% - 40px);
+						.MuiTypography-root {
+							max-width: 100%;
+						}
+					}
+				}
+			}
+			.MuiTableCell-root {
+				&.user-col2 {
+					.cell-wrap {
+						.user-info {
+							width: 100%;
+							// .user-info-details {
+							// 	.MuiTypography-root {
+							// 		max-width: 100%;
+							// 	}
+							// }
 						}
 					}
 				}
@@ -643,6 +696,52 @@
 					.due-date {
 						padding-left: 20px;
 					}
+				}
+			}
+		}
+	}
+}
+.grid-note {
+	padding-top: 10px;
+	.note-box {
+		padding-top: 10px;
+	}
+}
+.team-assessment-note {
+	@include flex;
+	padding-top: 10px;
+	.note-list {
+		@include flex;
+		margin-left: 3px;
+		.MuiTypography-h6 {
+			margin-right: 0.5em;
+			@include flex;
+			@include align-items(center);
+			position: relative;
+			padding-right: 0.8em;
+			.MuiTypography-h6 {
+				padding: 0;
+				margin: 0;
+				&::after {
+					display: none;
+				}
+			}
+			span.dash {
+				padding: 0 2px;
+			}
+			&:after {
+				content: '';
+				position: absolute;
+				right: 0;
+				width: 3px;
+				height: 3px;
+				@include border-radius(3px);
+				background-color: $color-bg-dot;
+				opacity: 0.5;
+			}
+			&:last-child {
+				&::after {
+					display: none;
 				}
 			}
 		}

@@ -35,7 +35,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 	}, []);
 
 	const getNominee = async (pageIndex = 1, pageSize = 10) => {
-		let data = `performanceCycleId=${performanceNomineeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
+		let data = `performanceCycleId=${performanceNomineeId}&nomineeForEmployeeId=${nominatedUser?.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
 		const response: any = await dispatch(getNomineeData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setPaggingInfo(response.data.paggingInfo);
@@ -57,10 +57,10 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 	};
 	const handleNominateDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
-			setIsButtonDisabled(true)
+			setIsButtonDisabled(true);
 			let data: any = {
 				performanceCycleId: performanceNomineeId,
-				nomineeForEmployeeId: nominatedUser?.employeeDetailsResponse?.employeeId,
+				nomineeForEmployeeId: nominatedUser?.employeeId,
 				nomineeEmployeeId: [],
 			};
 			checkinSettingList.forEach((value: any) => {

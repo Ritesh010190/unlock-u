@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import AlertDialog from '../../Common/Dialog';
 import { useTranslation } from 'react-i18next';
+import { getAssessmentVisibilityApi } from '../../../action/perform';
 import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
@@ -27,6 +28,7 @@ export const UserSelfAssessment = (props: any) => {
 		selfAssessmentResponse,
 		// selfAssessmentResponseStatus,
 	} = useSelector((state: any) => state?.userPerformanceReducer);
+	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState(null);
 
 	// console.log('SELF ===>', selfAssessmentResponse, selfAssessmentResponseStatus);
 	// console.log('EMPLOYEE ===> ', employeeAssessmentResponse, employeeAssessmentResponseStatus);
@@ -35,6 +37,12 @@ export const UserSelfAssessment = (props: any) => {
 	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	useEffect(() => {
+		if (performanceCycle?.performanceCycleId) {
+			getAssessmentVisibilitySetting();
+		}
+	}, [performanceCycle]);
+	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
 	useEffect(() => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
@@ -70,6 +78,17 @@ export const UserSelfAssessment = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);
 
+	const getAssessmentVisibilitySetting = async () => {
+		const response: any = await dispatch(
+			getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`)
+		);
+		// console.log(response);
+		if (response.status === 200) {
+			setSelfAssessmentVisibilityData(response.data.entity);
+		} else {
+			//	setListLoader(false);
+		}
+	};
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
@@ -151,7 +170,7 @@ export const UserSelfAssessment = (props: any) => {
 						performanceType || Enums.ONE
 					);
 				}
-
+				setIsFormEdited(false);
 				setLoader(false);
 			} else {
 				const { messageList } = response?.data || {};
@@ -467,6 +486,8 @@ export const UserSelfAssessment = (props: any) => {
 				performanceCycle={performanceCycle}
 				fromTeamAssessment={false}
 				employeeId={Enums.ZERO}
+				selfAssessmentVisibilityData={selfAssessmentVisibilityData}
+				setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
 			/>
 			<div ref={ref}>
 				<UserAssessmentForm

@@ -12,6 +12,7 @@ import { TeamsAssessment } from './TeamAssessment';
 import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../action/UserPerformance';
+import { UserThreeSixtyList } from './UserThreeSixtyAssessment';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { getUserDetails } from '../../config/utils';
@@ -21,6 +22,7 @@ export const UserPerformance = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
 	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
@@ -28,6 +30,16 @@ export const UserPerformance = (props: any) => {
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
+	useEffect(() => {
+		setTabSelected(dashboardCurrentTab);
+	}, [dashboardCurrentTab]);
+
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
 	const getSelfAssessmentDetails = async (empId: any, performanceCycleId: any, ratingAssessmentType: number) => {
 		try {
 			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&ratingAssessmentType=${ratingAssessmentType}`;
@@ -37,9 +49,9 @@ export const UserPerformance = (props: any) => {
 			console.error(error);
 		}
 	};
-	const getEmployeeAssessmentDetails = async (empId: any, performanceCycleId: any, typeId: number) => {
+	const getEmployeeAssessmentDetails = async (empId: any, performanceCycleId: any, ratingAssessmentType: number) => {
 		try {
-			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&typeId=${typeId}`;
+			const requestParams = `empId=${empId}&performanceCycleId=${performanceCycleId}&ratingAssessmentType=${ratingAssessmentType}`;
 			// const response = await dispatch(getEmployeeAssessment(requestParams)); // use to get direct API response
 			dispatch(getEmployeeAssessmentList(requestParams)); // employeeAssessmentResponse, employeeAssessmentResponseStatus
 		} catch (error) {
@@ -100,7 +112,15 @@ export const UserPerformance = (props: any) => {
 	};
 
 	// console.log('performanceCycle ==>', performanceCycle);
-
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-perform-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
+	};
 	return (
 		<>
 			{loader && (
@@ -138,18 +158,28 @@ export const UserPerformance = (props: any) => {
 					<TeamsAssessment
 						{...props}
 						key={performanceCycle?.performanceCycleId}
-						cycleData={performanceCycle}
+						performanceCycle={performanceCycle}
 						tabSelected={tabSelected}
 						handleOneOnOneClick={handleOneOnOneClick}
+						loader={loader}
 						setLoader={setLoader}
 						reloadRequired={reloadRequired}
 						setReloadRequired={setReloadRequired}
 						setOpenNominateDrawer={handleNominateDrawerOpen}
 						showThreeSixtyForUser={showThreeSixtyForUser}
+						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>
-					ThreeSixtyList
+					<UserThreeSixtyList
+						{...props}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+						handleOneOnOneClick={handleOneOnOneClick}
+						setLoader={setLoader}
+						loader={loader}
+						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+					/>
 				</UserPerformTabPanel>
 			</Box>
 

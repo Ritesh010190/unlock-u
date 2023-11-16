@@ -376,6 +376,7 @@ export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExc
 
 export const GET_THREE_SIXTY_ASSESSMENT_LIST = `${UserManagement}/Assessment/ThreeSixtyNominee`;
 export const VALIDATE_IS_NOMINEE_DELETED = `${UserManagement}/Nominee/IsNomineeDeleted`;
+export const GET_ASSESSMENT_VISIBILITY = `${UserManagement}/Assessment/AssessmentVisibility`;
 
 /**
  * Request 1-On-1 related API urls
@@ -504,7 +505,7 @@ export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBu
  * User Assessment Form API endpoints
  */
 export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
-export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
+export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssessment`;
 
 /*

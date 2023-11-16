@@ -29,6 +29,9 @@
 			@include flex;
 			@include justify-content(space-between);
 			@include flex-direction(column);
+			&:last-child {
+				margin-right: 0px;
+			}
 
 			&.assessment-box-type-2 {
 				background-color: rgba($color-white, 0.5);
@@ -90,16 +93,26 @@
 					}
 				}
 			}
+			.box-outer-head {
+				min-height: 40px;
+				margin-bottom: 10px;
+			}
 			.box-head {
-				padding-bottom: 10px;
 				@include flex;
-				@include align-items(baseline);
+
+				//@include align-items(baseline);
+				.box-head-right {
+					@include flex;
+					@include flex-direction(column);
+					@include justify-content(center);
+				}
 				.MuiTypography-h2 {
 					font-size: $font-size-tile-head;
-					line-height: 32px;
+					line-height: $line-height1;
 					font-weight: $font-weight-bold;
 					&.blank-text {
 						opacity: 0.3;
+						//margin-top: -18px;
 					}
 				}
 				svg {
@@ -132,7 +145,8 @@
 				}
 			}
 			.box-setting-des {
-				min-height: 40px;
+				min-height: 32px;
+				margin-bottom: 10px;
 			}
 			.box-content {
 				//margin-top: 10px;
@@ -170,21 +184,30 @@
 					@include default-shadow;
 				}
 			}
-			// &.disable-box {
-			// 	background-color: rgba($color-white, 0.5) !important;
-			// 	cursor: default;
-			// 	&:hover {
-			// 		border: 1.4px solid $color-border-tile;
-			// 		box-shadow: none;
-			// 	}
-			// }
 		}
 	}
 	.user-assessment-box-area-right {
 		@include flex;
 		flex-flow: row wrap;
 		max-width: 162px;
-		margin-left: 6px;
+		margin-left: 8px;
+		&.only-one-tile {
+			.assessment-right-box {
+				@include align-items(flex-start);
+				.box-content {
+					flex-direction: column;
+					@include justify-content(flex-start);
+					min-width: 68px;
+					@include align-items(flex-start);
+					.request-1on1-icon {
+						margin: 0 0 25px;
+					}
+					.MuiTypography-h5 {
+						text-align: center;
+					}
+				}
+			}
+		}
 		.assessment-right-box {
 			@include flex;
 			@include align-items(center);

@@ -30,7 +30,7 @@ export const ManageScale: React.FC<any> = (props: any) => {
 			open={openManageScaleDrawer}
 			drawerClassName={`main-drawer-panel ${manageScaleTabSelected === 0 ? 'main-drawer-no-footer' : ''}`}
 			transitionDuration={{ enter: 500, exit: 1000 }}
-			headerTitle={t('Manage Scale')}
+			headerTitle={t('manageScale')}
 			loader={loader}
 			children={
 				<Box className='drawer-inner-content'>

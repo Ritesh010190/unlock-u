@@ -1503,6 +1503,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setAssessmentError={setAssessmentError}
 								assessmentError={assessmentError}
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
+								editableDetails={editableDetails}
 
 							/>
 						</Box>
