@@ -830,6 +830,7 @@ export const TeamsAssessment = (props: any) => {
 																			{user.finalRatingId > 0 ? (
 																				<>
 																					<Typography
+																						className='cursor-pointer'
 																						onClick={(e: any) => {
 																							teamTakeAssessment(e, user);
 																						}}
@@ -849,6 +850,7 @@ export const TeamsAssessment = (props: any) => {
 																					{user.isManagerAssessmentCompleted ? (
 																						<>
 																							<Typography
+																								className='cursor-pointer'
 																								onClick={(e: any) => {
 																									teamTakeAssessment(e, user);
 																								}}
@@ -937,13 +939,24 @@ export const TeamsAssessment = (props: any) => {
 																				<Box className='inner-wrap'>
 																					<Box className='btn-wrap-box'>
 																						{user?.threeSixtyScore > 0 ? (
-																							<Typography
-																								onClick={(e: any) => {
-																									showThreeSixtyForUser(user);
-																								}}
+																							<Tooltip
+																								arrow
+																								title={
+																									<>
+																										<span
+																											dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																										></span>
+																									</>
+																								}
 																							>
-																								{user?.threeSixtyScore}
-																							</Typography>
+																								<Typography
+																									onClick={(e: any) => {
+																										showThreeSixtyForUser(user);
+																									}}
+																								>
+																									{user?.threeSixtyScore}
+																								</Typography>
+																							</Tooltip>
 																						) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
 																							<Typography className='blank-dash'>--</Typography>
 																						) : (
@@ -981,7 +994,7 @@ export const TeamsAssessment = (props: any) => {
 																								title={
 																									<>
 																										<span
-																											dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																											dangerouslySetInnerHTML={{ __html: t('manageNominees') }}
 																										></span>
 																									</>
 																								}

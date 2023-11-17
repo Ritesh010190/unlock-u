@@ -14,7 +14,6 @@ import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
 import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { AlertInfoIcon, NextIcon } from '../../../config/svg/CommonSvg';
-// import testData from './multiData.json';
 
 export const MultipleUserAssessmentForm = (props: any) => {
 	const {
@@ -61,7 +60,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 	}, [multipleAssessmentResponse]);
 
 	console.log('multipleAssessmentResponse ===> ', multipleAssessmentResponse);
-	// console.log('testData ===> ', testData.entity);
 
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
