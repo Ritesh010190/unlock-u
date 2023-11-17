@@ -14,6 +14,7 @@ import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
 import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { AlertInfoIcon, NextIcon } from '../../../config/svg/CommonSvg';
+import { AssessmentPopup } from '../../Common/AssessmentPopup';
 
 export const MultipleUserAssessmentForm = (props: any) => {
 	const {
@@ -47,6 +48,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
 	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [assessmentPopup, setAssessmentPopup] = useState<any>({ open: false, details: null });
 
 	useEffect(() => {
 		if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
@@ -282,7 +284,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			// type 1 (Self Assessment) 2 (Snapshot) 3 (1-on-1)
 			console.log(type, employeeDetails, performanceCycleId);
 			if (type === 1) {
-				//
+				handlePopupClick(e, {});
 			} else if (type === 2) {
 				handleSnapshot(e, employeeDetails);
 			} else if (type === 3) {
@@ -291,6 +293,14 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		} catch (error) {
 			console.error(error);
 		}
+	};
+	const handlePopupClick = (e: any, details: any) => {
+		// e.preventDefault();
+		// e.stopPropagation();
+		setAssessmentPopup({ open: true, details: details });
+	};
+	const handleCloseDialog = () => {
+		setAssessmentPopup({ open: false, details: null });
 	};
 
 	return (
@@ -529,6 +539,17 @@ export const MultipleUserAssessmentForm = (props: any) => {
 					<></>
 				)}
 			</Box>
+
+			{assessmentPopup && assessmentPopup?.open ? (
+				<AssessmentPopup
+					setAssessmentPopup={setAssessmentPopup}
+					assessmentPopup={assessmentPopup}
+					handleCloseDialog={handleCloseDialog}
+					{...props}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };

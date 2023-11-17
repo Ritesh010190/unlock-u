@@ -11,7 +11,6 @@ import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { PerformanceIcon } from '../../../config/svg/AssessmentSvg';
 import { getFullName, getUserName } from '../../../config/utils';
-import { AssessmentPopup } from '../AssessmentPopup';
 
 export const StarRating = (props: any) => {
 	const {
@@ -32,21 +31,15 @@ export const StarRating = (props: any) => {
 		employeeDetails = {},
 		handleEmployeeActionClick,
 	} = props;
+
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
-	const [assessmentPopup, setAssessmentPopup] = useState<any>({ open: false, details: null });
+
 	const handleClose = () => {
 		setPopperMenuClicked(true);
 		setAnchorEl(null);
 	};
-	const handlePopupClick = (e: any, details: any) => {
-		e.preventDefault();
-		e.stopPropagation();
-		setAssessmentPopup({ open: true, details: null });
-	};
-	const handleCloseDialog = () => {
-		setAssessmentPopup({ open: false, details: null });
-	};
+
 	return (
 		<Box className={`user-assess-ques-panel light-blue-panel ${isMultipleUserAssessment ? 'multi-user-assess' : ''}`}>
 			<Box className={'user-assess-ques-type user-assess-ques-rating'}>
@@ -307,12 +300,6 @@ export const StarRating = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<AssessmentPopup
-				setAssessmentPopup={setAssessmentPopup}
-				assessmentPopup={assessmentPopup}
-				handleCloseDialog={handleCloseDialog}
-				{...props}
-			/>
 		</Box>
 	);
 };

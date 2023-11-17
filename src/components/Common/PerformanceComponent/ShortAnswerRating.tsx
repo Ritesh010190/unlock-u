@@ -22,12 +22,15 @@ export const ShortAnswerRating = (props: any) => {
 		employeeDetails = {},
 		handleEmployeeActionClick,
 	} = props;
+
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+
 	const handleClose = () => {
 		setPopperMenuClicked(true);
 		setAnchorEl(null);
 	};
+
 	return (
 		<Box className={`user-assess-ques-panel light-blue-panel ${isMultipleUserAssessment ? 'multi-user-assess' : ''}`}>
 			<Box className='user-assess-ques-type user-assess-ques-descriptive'>
