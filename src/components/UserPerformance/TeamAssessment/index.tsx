@@ -26,7 +26,7 @@ import {
 } from '../../../action/perform';
 import { getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { AssessedIcon, DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
@@ -34,22 +34,20 @@ import {
 } from '../../../action/common';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { ReportingToIcon } from '../../../config/svg/formElementIcons';
+// import { ReportingToIcon } from '../../../config/svg/formElementIcons';
 import '../../../styles/pages/user-performance/userTeamsAssessment.scss';
 import {
 	AlertInfoIcon,
 	DirectReportReviewIcon,
 	FinalAssessmentIcon,
 	PerformUserMgtIcon,
-	UserMgtIcon,
+	// UserMgtIcon,
 } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
-import { MultipleAssessment } from './MultipleAssessment';
+import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
+// import { MultipleAssessment } from './MultipleAssessment';
 import { MultipleFinalAssessment } from './MultipleFinalAssessment';
-
 // import { BackArrow } from '../../../config/svg/GlobalSvg';
-
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
@@ -65,11 +63,11 @@ import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, performanceCycle } = props;
-	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	// const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
 		multipleAssessmentResponse,
-		employeeAssessmentCycleList,
+		// employeeAssessmentCycleList,
 		performanceAlert,
 		teamAssessmentResponseStatus,
 	} = useSelector((state: any) => state.performReducer);
@@ -242,7 +240,10 @@ export const TeamsAssessment = (props: any) => {
 			userList?.map((item: any) => {
 				return {
 					...item,
-					isChecked: item.finalRatingId > 0 ? false : checked,
+					isChecked:
+						item.finalRatingId > 0 || (item?.isManagerAssessmentCompleted && item?.managerAssessmentScore)
+							? false
+							: checked,
 				};
 			});
 		setUserList(updateCheck);
@@ -339,15 +340,23 @@ export const TeamsAssessment = (props: any) => {
 
 	const handleMultipleManagerAssessment = () => {
 		dispatch(showLoader(true));
-		let userFilter: any = [];
-		let findChecked = userList.filter((item: any) => {
+		const userFilter: any = [];
+		userList.forEach((item: any) => {
 			if (item.isChecked) {
 				userFilter.push(item.employeeId);
 			}
 		});
-		let data = {
+		const data = {
 			performanceCycleId: performanceCycle?.performanceCycleId,
 			employeeIds: userFilter,
+			performanceRoleId:
+				teamAssessmentResponse.performanceRoleEmployeeResponse &&
+				teamAssessmentResponse.performanceRoleEmployeeResponse.length
+					? userList && userList?.length
+						? userList[0].performanceRoleId
+						: 0
+					: Enums.ZERO,
+			ratingAssessmentType: Enums.TWO,
 		};
 		dispatch(getMultipleAssessment(data));
 		setShowManagerAssessment(true);
@@ -355,7 +364,12 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (showManagerAssessment && multipleAssessmentResponse && multipleAssessmentResponse.length) {
+		if (
+			showManagerAssessment &&
+			multipleAssessmentResponse &&
+			multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections &&
+			multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections.length
+		) {
 			// setShowManagerAssessment(true);
 			dispatch(showLoader(false));
 		}
@@ -540,6 +554,8 @@ export const TeamsAssessment = (props: any) => {
 							performanceCycle={performanceCycle}
 							performanceRoleId={performanceRoleId}
 							performanceRatings={performanceRatings}
+							handleOneOnOneClick={handleOneOnOneClick}
+							handleSnapshot={handleSnapshot}
 						/>
 					) : (
 						<>
@@ -763,7 +779,9 @@ export const TeamsAssessment = (props: any) => {
 																						disabled={
 																							user.finalRatingId > 0 ||
 																							performanceCycle?.isCycleCompleted ||
-																							!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
+																							!teamAssessmentResponse?.myTeamsAssessment
+																								?.isManagerAssessmentPeriodOpen ||
+																							(user?.isManagerAssessmentCompleted && user?.managerAssessmentScore)
 																						}
 																					/>
 																				}
