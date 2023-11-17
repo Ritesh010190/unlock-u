@@ -468,6 +468,13 @@ export const TeamAssessmentDetail = (props: any) => {
 		}
 	};
 
+	const getRatingData = (type: number) => {
+		getEmployeeAssessmentDetails(
+			employeeId || Enums.ZERO,
+			performanceCycle?.performanceCycleId || Enums.ZERO,
+			type
+		);
+	};
 	return (
 		<>
 			<Box className='page-sub-head no-pad-bottom'>
@@ -515,6 +522,7 @@ export const TeamAssessmentDetail = (props: any) => {
 				backClicked={backClicked}
 				assessmentType={assessmentType}
 				isFinalRating={isFinalRating}
+				getRatingData={getRatingData}
 			/>
 			<div ref={ref}>
 				<UserAssessmentForm

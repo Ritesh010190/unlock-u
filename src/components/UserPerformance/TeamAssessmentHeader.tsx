@@ -28,6 +28,7 @@ export const TeamAssessmentHeader = (props: any) => {
 		// performanceCycle,
 		fromTeamAssessment,
 		employeeId,
+		getRatingData,
 		assessmentType = '', //  Manager OR FinalAssessment
 		// isFinalRating,
 	} = props;
@@ -39,6 +40,7 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [selectedRating, setSelectedRating] = useState<any>(null);
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const [activeTile, setActiveTile] = useState(2);
 
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
@@ -95,13 +97,28 @@ export const TeamAssessmentHeader = (props: any) => {
 		}
 	};
 
+	const showSelfRating = () => {
+		setActiveTile(1);
+		getRatingData(1);
+	};
+	const showManagerRating = () => {
+		setActiveTile(2);
+		getRatingData(2);
+	};
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
 				{teamAssessmentResponse && (
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
-							<Box className={`assessment-box`}>
+							<Box
+								className={`assessment-box ${activeTile === 1 && 'active'}`}
+								onClick={() => {
+									if (takeAssessmentData.isSelfScoreVisible) {
+										showSelfRating();
+									}
+								}}
+							>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
 										<SelfAssessmentIcon />
@@ -135,7 +152,14 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Typography>
 								</Box>
 							</Box>
-							<Box className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box active' : ''}`}>
+							<Box
+								className={`assessment-box ${activeTile === 2 && assessmentType === 'Manager' ? 'enable-box active' : ''} ${
+									activeTile === 2 && 'active'
+								}`}
+								onClick={() => {
+									showManagerRating();
+								}}
+							>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
 										<ManagerAssessmentIcon />
@@ -362,7 +386,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
-							The Assessment score calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+								The Assessment score calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
 							</Typography>
 						</Box>
 					</Box>

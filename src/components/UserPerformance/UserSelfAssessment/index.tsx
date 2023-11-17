@@ -488,6 +488,8 @@ export const UserSelfAssessment = (props: any) => {
 				employeeId={Enums.ZERO}
 				selfAssessmentVisibilityData={selfAssessmentVisibilityData}
 				setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
+				getSelfAssessmentDetails={getSelfAssessmentDetails}
+				setLoader={setLoader}
 			/>
 			<div ref={ref}>
 				<UserAssessmentForm
