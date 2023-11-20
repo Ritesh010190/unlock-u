@@ -168,6 +168,7 @@ export const UserPerformance = (props: any) => {
 						setOpenNominateDrawer={handleNominateDrawerOpen}
 						showThreeSixtyForUser={showThreeSixtyForUser}
 						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+						getSelfAssessmentDetails={getSelfAssessmentDetails}
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>

@@ -41,29 +41,33 @@ export const StarRating = (props: any) => {
 	};
 
 	return (
-		<Box className={`user-assess-ques-panel light-blue-panel ${isMultipleUserAssessment ? 'multi-user-assess' : ''}`}>
-			<Box className={'user-assess-ques-type user-assess-ques-rating'}>
-				<Box className='user-assess-ques-title'>
-					{question?.isQuestionError ? (
-						<Box className='error-field'>
-							<Typography variant='body2' className='helperText-bottom'>
-								{question?.isQuestionErrorMsg}
+		<Box className={`${isMultipleUserAssessment ? '' : 'user-assess-ques-panel light-blue-panel'}`}>
+			<Box className={`${isMultipleUserAssessment ? '' : 'user-assess-ques-type user-assess-ques-rating'}`}>
+				{!isMultipleUserAssessment ? (
+					<Box className='user-assess-ques-title'>
+						{question?.isQuestionError ? (
+							<Box className='error-field'>
+								<Typography variant='body2' className='helperText-bottom'>
+									{question?.isQuestionErrorMsg}
+								</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
+						{!isMultipleUserAssessment ? (
+							<Typography>
+								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
+								{question?.questionsName || ''}{' '}
+								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 							</Typography>
-						</Box>
-					) : (
-						<></>
-					)}
-					{!isMultipleUserAssessment ? (
-						<Typography>
-							{getQuestionNumber(section, question, sectionIndex, questionIndex)}
-							{question?.questionsName || ''}{' '}
-							{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-						</Typography>
-					) : (
-						<></>
-					)}
-				</Box>
-				<Box className='user-assess-ques-des'>
+						) : (
+							<></>
+						)}
+					</Box>
+				) : (
+					<></>
+				)}
+				<Box className={`${isMultipleUserAssessment ? '' : 'user-assess-ques-des'}`}>
 					<Box className='user-assess-ques-row'>
 						{isMultipleUserAssessment ? (
 							<Box className='user-assess-ques-left'>

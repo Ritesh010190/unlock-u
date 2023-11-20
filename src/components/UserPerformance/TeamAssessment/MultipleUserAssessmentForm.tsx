@@ -21,7 +21,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		multipleAssessmentResponse,
 		// ===============================================
 		performanceCycleId,
-		// performanceCycle,
+		performanceCycle,
 		// defaultAssessmentFormDetails,
 		// assessmentFormDetails,
 		// questionTypeMasterData,
@@ -37,11 +37,13 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		// handleChangeMultiChoiceQuestionValue,
 		// handleCommentsToggle,
 		loader,
+		setLoader,
 		// isFormEdited,
 		isViewMode = false,
 		backClicked,
 		handleOneOnOneClick,
 		handleSnapshot,
+		getSelfAssessmentDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -284,7 +286,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			// type 1 (Self Assessment) 2 (Snapshot) 3 (1-on-1)
 			console.log(type, employeeDetails, performanceCycleId);
 			if (type === 1) {
-				handlePopupClick(e, {});
+				handlePopupClick(e, employeeDetails);
 			} else if (type === 2) {
 				handleSnapshot(e, employeeDetails);
 			} else if (type === 3) {
@@ -349,151 +351,166 @@ export const MultipleUserAssessmentForm = (props: any) => {
 												key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 												id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 											>
-												<>
-													<Typography>
-														{/* {getQuestionNumber(section, question, sectionIndex, questionIndex)} */}
-														{question?.questionsName || ''}{' '}
-														{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-													</Typography>
-													{multipleRatingAssessmentDetail && multipleRatingAssessmentDetail?.length ? (
-														multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
-															const {
-																performanceRoleLinkedFormDetailsId,
-																performanceRoleLinkedFormScaleId,
-																// performanceRoleLinkedFormSectionId,
-																questionCommentBox,
-																ratingAssessmentDetailId,
-																ratingAssessmentIdratingValue,
-																// emailId,
-																// employeeId,
-																// firstName,
-																// lastName,
-																// imagePath,
-															} = employee;
-															return (
-																<Box
-																	className='user-assess-ques-list'
-																	key={`section_question_employee_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_${employeeIndex}`}
-																	id={`section_question_employee_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_${employeeIndex}`}
-																>
-																	{questionsType === Enums.ONE ? (
-																		<>
-																			<StarRating
-																				t={t}
-																				section={section}
-																				sectionIndex={sectionIndex}
-																				questionIndex={questionIndex}
-																				question={{
-																					...question,
-																					performanceRoleLinkedFormDetailsId,
-																					performanceRoleLinkedFormScaleId,
-																					// performanceRoleLinkedFormSectionId,
-																					questionCommentBox,
-																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
-																				}}
-																				getQuestionNumber={getQuestionNumber}
-																				isViewMode={isViewMode}
-																				getSelectedStartValueIndex={getSelectedStartValueIndex}
-																				getLabelText={getLabelText}
-																				handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-																				handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-																				handleCommentsToggle={handleCommentsToggle}
-																				handleChangeQuestionComment={handleChangeQuestionComment}
-																				isMultipleUserAssessment={true}
-																				employeeDetails={employee}
-																				handleEmployeeActionClick={handleEmployeeActionClick}
-																			/>
-																		</>
-																	) : questionsType === Enums.TWO ? (
-																		<>
-																			<MultiChoiceRating
-																				t={t}
-																				section={section}
-																				sectionIndex={sectionIndex}
-																				questionIndex={questionIndex}
-																				question={{
-																					...question,
-																					performanceRoleLinkedFormDetailsId,
-																					performanceRoleLinkedFormScaleId,
-																					// performanceRoleLinkedFormSectionId,
-																					questionCommentBox,
-																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
-																				}}
-																				getQuestionNumber={getQuestionNumber}
-																				isViewMode={isViewMode}
-																				handleCommentsToggle={handleCommentsToggle}
-																				handleChangeQuestionComment={handleChangeQuestionComment}
-																				handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-																				getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
-																				isMultipleUserAssessment={true}
-																				employeeDetails={employee}
-																				handleEmployeeActionClick={handleEmployeeActionClick}
-																			/>
-																		</>
-																	) : questionsType === Enums.THREE ? (
-																		<>
-																			<SliderRating
-																				t={t}
-																				section={section}
-																				sectionIndex={sectionIndex}
-																				questionIndex={questionIndex}
-																				question={{
-																					...question,
-																					performanceRoleLinkedFormDetailsId,
-																					performanceRoleLinkedFormScaleId,
-																					// performanceRoleLinkedFormSectionId,
-																					questionCommentBox,
-																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
-																				}}
-																				getQuestionNumber={getQuestionNumber}
-																				isViewMode={isViewMode}
-																				handleCommentsToggle={handleCommentsToggle}
-																				handleChangeQuestionComment={handleChangeQuestionComment}
-																				getSelectedScaleValueIndex={getSelectedScaleValueIndex}
-																				getDynamicMarks={getDynamicMarks}
-																				handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
-																				isMultipleUserAssessment={true}
-																				employeeDetails={employee}
-																				handleEmployeeActionClick={handleEmployeeActionClick}
-																			/>
-																		</>
-																	) : questionsType === Enums.FOUR ? (
-																		<>
-																			<ShortAnswerRating
-																				t={t}
-																				section={section}
-																				sectionIndex={sectionIndex}
-																				questionIndex={questionIndex}
-																				question={{
-																					...question,
-																					performanceRoleLinkedFormDetailsId,
-																					performanceRoleLinkedFormScaleId,
-																					// performanceRoleLinkedFormSectionId,
-																					questionCommentBox,
-																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
-																				}}
-																				getQuestionNumber={getQuestionNumber}
-																				isViewMode={isViewMode}
-																				handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-																				isMultipleUserAssessment={true}
-																				employeeDetails={employee}
-																				handleEmployeeActionClick={handleEmployeeActionClick}
-																			/>
-																		</>
-																	) : (
-																		<></>
-																	)}
-																</Box>
-															);
-														})
-													) : (
-														<></>
-													)}
-												</>
+												<Box
+													className='user-assess-ques-list'
+													key={`section_question_employee_index_value_`}
+													id={`section_question_employee_index_value_`}
+												>
+													<Box className={`user-assess-ques-panel light-blue-panel multi-user-assess`}>
+														<Box className={'user-assess-ques-type user-assess-ques-rating'}>
+															<Box className='user-assess-ques-title'>
+																<Typography>
+																	{/* {getQuestionNumber(section, question, sectionIndex, questionIndex)} */}
+																	{question?.questionsName || ''}{' '}
+																	{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+																</Typography>
+															</Box>
+															<Box className='user-assess-ques-des'>
+																{multipleRatingAssessmentDetail && multipleRatingAssessmentDetail?.length ? (
+																	multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
+																		const {
+																			performanceRoleLinkedFormDetailsId,
+																			performanceRoleLinkedFormScaleId,
+																			// performanceRoleLinkedFormSectionId,
+																			questionCommentBox,
+																			ratingAssessmentDetailId,
+																			ratingAssessmentId,
+																			ratingValue,
+																			// emailId,
+																			// employeeId,
+																			// firstName,
+																			// lastName,
+																			// imagePath,
+																		} = employee;
+																		return (
+																			<>
+																				{questionsType === Enums.ONE ? (
+																					<>
+																						<StarRating
+																							t={t}
+																							section={section}
+																							sectionIndex={sectionIndex}
+																							questionIndex={questionIndex}
+																							question={{
+																								...question,
+																								performanceRoleLinkedFormDetailsId,
+																								performanceRoleLinkedFormScaleId,
+																								// performanceRoleLinkedFormSectionId,
+																								questionCommentBox,
+																								ratingAssessmentDetailId,
+																								ratingAssessmentId,
+																								ratingValue,
+																							}}
+																							getQuestionNumber={getQuestionNumber}
+																							isViewMode={isViewMode}
+																							getSelectedStartValueIndex={getSelectedStartValueIndex}
+																							getLabelText={getLabelText}
+																							handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+																							handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+																							handleCommentsToggle={handleCommentsToggle}
+																							handleChangeQuestionComment={handleChangeQuestionComment}
+																							isMultipleUserAssessment={true}
+																							employeeDetails={employee}
+																							handleEmployeeActionClick={handleEmployeeActionClick}
+																						/>
+																					</>
+																				) : questionsType === Enums.TWO ? (
+																					<>
+																						<MultiChoiceRating
+																							t={t}
+																							section={section}
+																							sectionIndex={sectionIndex}
+																							questionIndex={questionIndex}
+																							question={{
+																								...question,
+																								performanceRoleLinkedFormDetailsId,
+																								performanceRoleLinkedFormScaleId,
+																								// performanceRoleLinkedFormSectionId,
+																								questionCommentBox,
+																								ratingAssessmentDetailId,
+																								ratingAssessmentId,
+																								ratingValue,
+																							}}
+																							getQuestionNumber={getQuestionNumber}
+																							isViewMode={isViewMode}
+																							handleCommentsToggle={handleCommentsToggle}
+																							handleChangeQuestionComment={handleChangeQuestionComment}
+																							handleChangeMultiChoiceQuestionValue={
+																								handleChangeMultiChoiceQuestionValue
+																							}
+																							getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
+																							isMultipleUserAssessment={true}
+																							employeeDetails={employee}
+																							handleEmployeeActionClick={handleEmployeeActionClick}
+																						/>
+																					</>
+																				) : questionsType === Enums.THREE ? (
+																					<>
+																						<SliderRating
+																							t={t}
+																							section={section}
+																							sectionIndex={sectionIndex}
+																							questionIndex={questionIndex}
+																							question={{
+																								...question,
+																								performanceRoleLinkedFormDetailsId,
+																								performanceRoleLinkedFormScaleId,
+																								// performanceRoleLinkedFormSectionId,
+																								questionCommentBox,
+																								ratingAssessmentDetailId,
+																								ratingAssessmentId,
+																								ratingValue,
+																							}}
+																							getQuestionNumber={getQuestionNumber}
+																							isViewMode={isViewMode}
+																							handleCommentsToggle={handleCommentsToggle}
+																							handleChangeQuestionComment={handleChangeQuestionComment}
+																							getSelectedScaleValueIndex={getSelectedScaleValueIndex}
+																							getDynamicMarks={getDynamicMarks}
+																							handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+																							isMultipleUserAssessment={true}
+																							employeeDetails={employee}
+																							handleEmployeeActionClick={handleEmployeeActionClick}
+																						/>
+																					</>
+																				) : questionsType === Enums.FOUR ? (
+																					<>
+																						<ShortAnswerRating
+																							t={t}
+																							section={section}
+																							sectionIndex={sectionIndex}
+																							questionIndex={questionIndex}
+																							question={{
+																								...question,
+																								performanceRoleLinkedFormDetailsId,
+																								performanceRoleLinkedFormScaleId,
+																								// performanceRoleLinkedFormSectionId,
+																								questionCommentBox,
+																								ratingAssessmentDetailId,
+																								ratingAssessmentId,
+																								ratingValue,
+																							}}
+																							getQuestionNumber={getQuestionNumber}
+																							isViewMode={isViewMode}
+																							handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+																							isMultipleUserAssessment={true}
+																							employeeDetails={employee}
+																							handleEmployeeActionClick={handleEmployeeActionClick}
+																						/>
+																					</>
+																				) : (
+																					<></>
+																				)}
+																			</>
+																		);
+																	})
+																) : (
+																	<></>
+																)}
+															</Box>
+														</Box>
+													</Box>
+												</Box>
 											</Box>
 										);
 									})
@@ -545,7 +562,12 @@ export const MultipleUserAssessmentForm = (props: any) => {
 					setAssessmentPopup={setAssessmentPopup}
 					assessmentPopup={assessmentPopup}
 					handleCloseDialog={handleCloseDialog}
-					{...props}
+					performanceCycleId={performanceCycleId}
+					performanceCycle={performanceCycle}
+					getSelfAssessmentDetails={getSelfAssessmentDetails}
+					loader={loader}
+					setLoader={setLoader}
+					selectedUserDetails={assessmentPopup?.details || null}
 				/>
 			) : (
 				<></>
