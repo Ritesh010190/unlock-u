@@ -93,6 +93,16 @@
 							}
 						}
 					}
+					&.Mui-disabled {
+						opacity: 1;
+						.MuiRating-label {
+							span {
+								&.MuiRating-visuallyhidden {
+									color: $color-primary2;
+								}
+							}
+						}
+					}
 				}
 				&.assessment-rating-box-error {
 					.MuiRating-root {
@@ -116,6 +126,11 @@
 						font-size: $font-size-h6;
 						line-height: $line-height5;
 						color: $color-secondary1;
+					}
+					&.Mui-disabled {
+						.Mui-checked + .MuiFormControlLabel-label {
+							color: $color-primary2;
+						}
 					}
 				}
 				.MuiRadio-root {
@@ -297,6 +312,15 @@
 		.MuiSlider-markLabel {
 			top: 20px;
 			color: $color-secondary1;
+			opacity: 0;
+			&.MuiSlider-markLabelActive {
+				opacity: 1;
+			}
+		}
+		&.Mui-disabled {
+			.MuiSlider-markLabel {
+				color: $color-primary2;
+			}
 		}
 	}
 	&.assessment-slider-box-error {
@@ -318,7 +342,7 @@
 			}
 			.user-assess-ques-des {
 				.user-assess-ques-row {
-					@include flex;
+					//@include flex;
 					width: 100%;
 					padding-top: 15px;
 					padding-bottom: 15px;
@@ -330,8 +354,9 @@
 					}
 				}
 				.user-assess-ques-left {
-					width: 194px;
-					margin-right: 20px;
+					width: 100%;
+					margin-bottom: 5px;
+					//margin-right: 20px;
 					.user-info {
 						@include align-items(center);
 						.user-img {
