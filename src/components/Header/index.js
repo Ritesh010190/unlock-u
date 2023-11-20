@@ -43,6 +43,7 @@ import {
 	unlockEncryptString,
 	openPost,
 	signalRConnection,
+	getLearningUUrl,
 } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
@@ -362,9 +363,9 @@ export default function Header(props) {
 
 			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
 			const params = [];
-
+			const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 			params['requestParams'] = payloadToSend;
-			openPost(LEARNINGU, params);
+			openPost(finalUrl, params);
 		}
 	};
 	const handleClickGlobalTask = (event) => {
