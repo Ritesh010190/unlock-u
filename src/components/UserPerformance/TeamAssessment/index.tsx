@@ -62,7 +62,8 @@ import { Enums } from '../../../config/enums';
 import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, performanceCycle } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick, loader, setLoader, performanceCycle, getSelfAssessmentDetails } =
+		props;
 	// const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -556,6 +557,9 @@ export const TeamsAssessment = (props: any) => {
 							performanceRatings={performanceRatings}
 							handleOneOnOneClick={handleOneOnOneClick}
 							handleSnapshot={handleSnapshot}
+							getSelfAssessmentDetails={getSelfAssessmentDetails}
+							loader={loader}
+							setLoader={setLoader}
 						/>
 					) : (
 						<>
