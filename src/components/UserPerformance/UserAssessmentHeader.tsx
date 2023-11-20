@@ -298,9 +298,7 @@ export const UserAssessmentHeader = (props: any) => {
 														- -
 													</Typography>
 												)}
-												<Typography variant='h6' className='overall-txt'>
-													{t('overallLabel')}
-												</Typography>
+												
 											</Box>
 										</Box>
 									</Box>
