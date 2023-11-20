@@ -57,7 +57,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 		setAssessmentError,
 		assessmentError,
 		setIsPerformanceFormEdited,
-		editableDetails
+		editableDetails,
 	} = props;
 	const { t } = useTranslation();
 	const { setOpenAssessmentSettingForm } = props;
@@ -69,7 +69,11 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const handleSortRoles = () => {
 		let performaceRoleCopy = Object.assign({}, performanceReviewRoleList);
-		performaceRoleCopy.entityList = _.orderBy(performaceRoleCopy.entityList, [(role: any) => role.performanceRoleName.toLowerCase()], sortOrder);
+		performaceRoleCopy.entityList = _.orderBy(
+			performaceRoleCopy.entityList,
+			[(role: any) => role.performanceRoleName.toLowerCase()],
+			sortOrder
+		);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 		dispatch(userVersionUpdateCompleted(performaceRoleCopy));
 	};
@@ -78,31 +82,35 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 			assessmentFormSetting &&
 			assessmentFormSetting[record.performanceRoleId] &&
 			assessmentFormSetting[record.performanceRoleId][type]
-		) {return (
-			<>
-				<OKRButton
-					className='btn-link'
-					text={assessmentFormSetting[record.performanceRoleId][type].ratingFormName}
-					handleClick={() => {
-						handleClick(record, type);
-					}}
-					disabled={editableDetails.status === 2}
-				/>
-			</>
-		);
+		) {
+			return (
+				<>
+					<OKRButton
+						className='btn-link'
+						text={assessmentFormSetting[record.performanceRoleId][type].ratingFormName}
+						handleClick={() => {
+							handleClick(record, type);
+						}}
+						disabled={editableDetails?.status === 2}
+					/>
+				</>
+			);
 		}
 		return (
 			<>
 				<OKRButton
 					className='btn-link'
 					icon={<TemplateIcon />}
-					text={<>{t('selectedRatingForm')}
-					<sup>*</sup></>}
+					text={
+						<>
+							{t('selectedRatingForm')}
+							<sup>*</sup>
+						</>
+					}
 					handleClick={() => {
 						handleClick(record, type);
 					}}
 					//disabled={editableDetails.status === 2}
-
 				/>
 			</>
 		);
@@ -114,7 +122,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 		return performanceFormData.isThreeSixtyEnabled;
 	};
 	const HandleCoreToggleChange = (e: any) => {
-		setIsPerformanceFormEdited(true)
+		setIsPerformanceFormEdited(true);
 
 		setAssessmentFormSetting({});
 		setToggleCoreClick(e.target.checked);
@@ -136,14 +144,19 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 				<Box className='okr-list-panel-head'>
 					<List component='ul'>
 						<ListItem className='assessment-form-role-col1'>
-							<Typography variant='body2' className={`sort-title ${sortOrder === 'asc' ? 'desc' : 'asc'}`} id={'assessment-form-role-name'}  onClick={handleSortRoles} >
+							<Typography
+								variant='body2'
+								className={`sort-title ${sortOrder === 'asc' ? 'desc' : 'asc'}`}
+								id={'assessment-form-role-name'}
+								onClick={handleSortRoles}
+							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('roleLabel')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						{isSelfRatingOn() && (
-							<ListItem className='assessment-form-role-col2'> 
+							<ListItem className='assessment-form-role-col2'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>{t('selfAssessmentForm')}</span>
@@ -185,7 +198,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										{/* 								error class name error-btn  helperText-bottom
 										 */}{' '}
 										<Box className=''>
-										{getAssementFormLabel(coreRecord, 1)}
+											{getAssementFormLabel(coreRecord, 1)}
 											{/* <Typography className='error-field'>
 										<ErrorIcon /> {t('addAssessmentForm')}
 									</Typography> */}
@@ -193,15 +206,11 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 									</ListItem>
 								)}
 								<ListItem className='assessment-form-role-col3'>
-									<Box>
-									{getAssementFormLabel(coreRecord, 2)}
-									</Box>
+									<Box>{getAssementFormLabel(coreRecord, 2)}</Box>
 								</ListItem>
 								{isThreeSixtyOn() && (
 									<ListItem className='assessment-form-role-col4'>
-										<Box>
-										{getAssementFormLabel(coreRecord, 3)}
-										</Box>
+										<Box>{getAssementFormLabel(coreRecord, 3)}</Box>
 									</ListItem>
 								)}
 							</List>
@@ -226,7 +235,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 											{/* 								error class name error-btn  helperText-bottom
 											 */}{' '}
 											<Box className=''>
-											{getAssementFormLabel(record, 1)}
+												{getAssementFormLabel(record, 1)}
 												{/* <Typography className='error-field'>
 										<ErrorIcon /> {t('addAssessmentForm')}
 									</Typography> */}
@@ -234,9 +243,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										</ListItem>
 									)}
 									<ListItem className='assessment-form-role-col3'>
-										<Box>
-										{getAssementFormLabel(record, 2)}
-										</Box>
+										<Box>{getAssementFormLabel(record, 2)}</Box>
 									</ListItem>
 									{isThreeSixtyOn() && (
 										<ListItem className='assessment-form-role-col4'>
