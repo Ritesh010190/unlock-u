@@ -127,6 +127,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 						handleCommentsToggle={() => {}}
 						loader={loader}
 						isFormEdited={false}
+						isAssessmentPopup={true}
 					/>
 				</Box>
 			</DialogContent>
