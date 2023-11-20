@@ -1,14 +1,89 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, DialogContent, DialogTitle, List, ListItem, ListItemText, Typography } from '@material-ui/core';
 import Dialog from '@material-ui/core/Dialog';
 import { useTranslation } from 'react-i18next';
 import { CrossIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from './OKRButton';
 import '../../styles/pages/user-performance/AssessmentPopup.scss';
+import { Enums } from '../../config/enums';
+import { useDispatch, useSelector } from 'react-redux';
+import { getQuestionTypeMasterData } from '../../action/adminSettings';
+import { UserAssessmentForm } from '../UserPerformance/UserSelfAssessment/UserAssessmentForm';
 
 export const AssessmentPopup: React.FC<any> = (props: any) => {
-	const { handleCloseDialog, assessmentPopup } = props;
+	const {
+		handleCloseDialog,
+		assessmentPopup,
+		getSelfAssessmentDetails,
+		performanceCycle,
+		performanceCycleId,
+		loader,
+		setLoader,
+		selectedUserDetails,
+	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { questionTypeMasterData } = useSelector((state: any) => state?.adminSettingReducer);
+	const {
+		// employeeAssessmentResponse,
+		// employeeAssessmentResponseStatus,
+		selfAssessmentResponse,
+		// selfAssessmentResponseStatus,
+	} = useSelector((state: any) => state?.userPerformanceReducer);
+
+	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
+	const [totalSection, setTotalSection] = useState<number>(0);
+	const [totalQuestion, setTotalQuestion] = useState<number>(0);
+	// const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
+	// const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
+			updateSectionAndQuestionCount(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+			setLoader(false);
+			setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+		}
+		// if (selfAssessmentResponse) {
+		// 	setFullAssessmentFormDetails(selfAssessmentResponse);
+		// }
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selfAssessmentResponse]);
+
+	useEffect(() => {
+		if (!questionTypeMasterData) {
+			dispatch(getQuestionTypeMasterData());
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
+		if (performanceCycleId) {
+			setLoader(true);
+			// { SelfAssessment = 1, ManagerAssessment = 2, ThreeSixtyAssessment = 3 }
+			getSelfAssessmentDetails(
+				selectedUserDetails?.employeeId || Enums.ZERO,
+				performanceCycleId || Enums.ZERO,
+				Enums.ONE
+			);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [performanceCycleId]);
+
+	const updateSectionAndQuestionCount = (details: any) => {
+		try {
+			if (details && details?.length) {
+				let questionCount = 0;
+				setTotalSection(details?.length || 0);
+				details.forEach((section: any) => {
+					const countVal = section?.performanceRoleLinkedFormDetails?.length;
+					questionCount = questionCount + countVal;
+				});
+				setTotalQuestion(questionCount);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<Dialog
@@ -22,17 +97,38 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 					<Typography variant='h2'>Performance Assessment and Rating Matrix</Typography>
 					<List>
 						<ListItem>
-							<ListItemText primary={t('Total Sections 3')} />
+							<ListItemText primary={`Total Sections ${totalSection || 0}`} />
 						</ListItem>
 						<ListItem>
-							<ListItemText primary={t('Total Question 30')} />
+							<ListItemText primary={`Total Question ${totalQuestion || 0}`} />
 						</ListItem>
 					</List>
 				</Box>
 				<OKRButton className='close-assessment-popup' icon={<CrossIcon />} handleClick={handleCloseDialog} />
 			</Box>
 			<DialogContent dividers>
-				<Box className=''>ewewe</Box>{' '}
+				<Box className=''>
+					<UserAssessmentForm
+						callingFrom={'MyAssessment'}
+						isViewMode={true}
+						performanceCycle={performanceCycle}
+						questionTypeMasterData={questionTypeMasterData}
+						assessmentFormDetails={assessmentFormDetails}
+						defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
+						handleClearAssessmentForm={() => {}}
+						handleSaveAsDraftAssessmentForm={() => {}}
+						handleSubmitAssessmentForm={() => {}}
+						handleChangeQuestionComment={() => {}}
+						handleChangeShortQuestionValue={() => {}}
+						handleChangeStarQuestionValue={() => {}}
+						handleChangeStarQuestionHoverValue={() => {}}
+						handleChangeScaleQuestionValue={() => {}}
+						handleChangeMultiChoiceQuestionValue={() => {}}
+						handleCommentsToggle={() => {}}
+						loader={loader}
+						isFormEdited={false}
+					/>
+				</Box>
 			</DialogContent>
 		</Dialog>
 	);
