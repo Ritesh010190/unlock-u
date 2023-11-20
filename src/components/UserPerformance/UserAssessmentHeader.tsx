@@ -1,0 +1,350 @@
+import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	Assessment360DegreeIcon,
+	CommittedColoredIcon,
+	FinalAssessmentIcon,
+	ManagerAssessmentIcon,
+	PerformanceIcon,
+	SelfAssessmentIcon,
+} from '../../config/svg/AssessmentSvg';
+import { RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
+
+import { OKRButton } from '../Common/OKRButton';
+import { useTranslation } from 'react-i18next';
+import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
+import { AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
+import { getMonthDateYearTime } from '../../config/utils';
+import { UserSnapshot } from '../Common/UserSnapshot';
+
+export const UserAssessmentHeader = (props: any) => {
+	const {
+		ref1,
+		ref2,
+		handleOneOnOneClick,
+		userDetails,
+		performanceCycle,
+		fromTeamAssessment,
+		employeeId,
+		selfAssessmentVisibilityData,
+		setSelfAssessmentVisibilityData,
+	} = props;
+	const { t } = useTranslation();
+	const [open, setOpen] = React.useState<Boolean>(false);
+	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState<any>(userDetails);
+
+	const handleClick = (e: any) => {
+		if (!e.target.classList.contains('MuiButton-label')) {
+			//setOpen(true);
+		}
+	};
+	const handleClickAway = () => {
+		setOpen(false);
+		setOpenFinalRating(false);
+	};
+	const handleRatingDropdown = () => {
+		setOpenFinalRating((prev: Boolean) => !prev);
+	};
+	const handleRatingClickAway = () => {
+		setOpenFinalRating(false);
+	};
+	const handleOneOnOneRedirection = (e: any) => {
+		let clickType = 'MyAssessMentTab';
+		let empId = 0;
+		if (fromTeamAssessment) {
+			empId = employeeId || 0;
+			clickType = 'MyAssessmentList';
+		}
+		handleOneOnOneClick(e, clickType, empId);
+	};
+	const handleSnapshot = (e: any) => {
+		if (fromTeamAssessment) {
+			setSelectedUser(userDetails);
+		}
+		setOpenSnapshot(true);
+	};
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+	};
+	return (
+		<>
+			<Box className='user-assessment-box-area'>
+				{selfAssessmentVisibilityData && (
+					<Box className='user-assessment-box-area-inner'>
+						<Box className='user-assessment-box-area-left'>
+							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
+								<Box className={`assessment-box active`}>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<SelfAssessmentIcon />
+											<Box className='box-head-right'>
+												{selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? (
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}
+													</Typography>
+												) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone ? (
+													<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+												) : (
+													<></>
+												)}
+											</Box>
+										</Box>
+									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: selfAssessmentVisibilityData?.selfAssessment?.selfRatingPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box
+										className={`box-content ${
+											selfAssessmentVisibilityData?.selfAssessment?.isAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />} {t('selfAssessment')}
+										</Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingStartDate)} to{' '}
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingEndDate)}
+										</Typography>
+									</Box>
+								</Box>
+							)}
+
+							<Box className={`assessment-box`}>
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<ManagerAssessmentIcon />
+										<Box className='box-head-right'>
+											{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
+												<Typography variant='h2'>
+													{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
+												</Typography>
+											) : (
+												!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+												(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
+													<Typography variant='h2'>Done</Typography>
+												) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
+													<Typography variant='h2' className='blank-text'>
+														--
+													</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														--
+													</Typography>
+												))
+											)}
+										</Box>
+									</Box>
+								</Box>
+								<Box className='box-setting-des'>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText', {
+											performsubText: selfAssessmentVisibilityData?.managerAssessment?.managerRatingPercentage,
+										})}
+									</Typography>
+								</Box>
+								<Box
+									className={`box-content ${
+										selfAssessmentVisibilityData?.managerAssessment?.isAlert && 'alert-box-content'
+									}`}
+								>
+									<Typography variant='h5'>
+										{' '}
+										{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
+										{t('managerAssessment')}
+									</Typography>
+									<Typography variant='h6'>
+										{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingStartDate)} to{' '}
+										{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingEndDate)}
+									</Typography>
+								</Box>
+							</Box>
+
+							{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
+								<Box className={`assessment-box`}>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<Assessment360DegreeIcon />
+											<Box className='box-head-right'>
+												{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? (
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore}
+													</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+												)}
+												<OKRButton
+													className={`btn-link`}
+													text={`${
+														selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeApproveCount +
+														'/' +
+														selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount
+													} Assessed`}
+													icon={''}
+												/>
+											</Box>
+										</Box>
+									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box className='box-content'>
+										<Typography
+											variant='h5'
+											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+										></Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyStartDate)} to{' '}
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyEndDate)}
+										</Typography>
+									</Box>
+								</Box>
+							)}
+							{/* {selfAssessmentVisibilityData.committedOkrAssessment.isManagerTileDisplay &&*/}
+							<Box className='assessment-box  '>
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<CommittedColoredIcon />
+										<Box className='box-head-right'>
+											<Typography variant='h2'>
+												{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
+											</Typography>
+										</Box>
+									</Box>
+								</Box>
+								<Box className='box-setting-des'>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText', {
+											performsubText: selfAssessmentVisibilityData?.committedOkrAssessment?.okrProgressPercentage,
+										})}
+									</Typography>
+								</Box>
+								<Box className='box-content'>
+									<Typography variant='h5'>{t('committedOKRs')}</Typography>
+								</Box>
+							</Box>
+							<Box
+								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} `}
+								onClick={(e: any) => handleClick(e)}
+							>
+								<Box className='default-final-rating'>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<FinalAssessmentIcon />
+											<Box className='box-head-right'>
+												{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible ? (
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore}
+													</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+												)}
+												<Typography variant='h6' className='overall-txt'>
+													{t('overallLabel')}
+												</Typography>
+											</Box>
+										</Box>
+									</Box>
+									<Box className='box-setting-des'></Box>
+
+									<Box className='box-content'>
+										<Typography variant='h5'>{t('finalRating')}</Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingStartDate)}{' '}
+											to {getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}
+										</Typography>
+									</Box>
+								</Box>
+								{open && (
+									<Box className='expand-final-rating'>
+										<Box className='box-outer-head'>
+											<Box className='box-head'>
+												<FinalAssessmentIcon />
+												<Box className='box-head-right'>
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+													<Typography variant='h2'>
+														{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+													</Typography>
+												</Box>
+											</Box>
+										</Box>
+										<Box className='box-content'>
+											<Typography variant='h5'>{t('finalRating')}</Typography>
+											<Typography variant='h6'>
+												{getMonthDateYearTime(
+													selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingStartDate
+												)}{' '}
+												to{' '}
+												{getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}
+											</Typography>
+										</Box>
+									</Box>
+								)}
+							</Box>
+						</Box>
+						{/* <Box className='user-assessment-box-area-right'>
+							<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
+								<Box className='box-content'>
+									<Box className='icon performance-icon'>
+										<PerformanceIcon />
+									</Box>
+									<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
+								</Box>
+							</div>
+							{selfAssessmentVisibilityData?.isOneToOneReview && (
+								<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
+									<Box className='box-content'>
+										<Box className='icon request-1on1-icon'>
+											<RequestOneOnOneIcon2 />
+										</Box>
+										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+									</Box>
+								</div>
+							)}
+						</Box> */}
+						<Box className='score-info'>
+							<Typography variant='h6' className='font-weight-normal'>
+								Score is calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}
+							</Typography>
+						</Box>
+					</Box>
+				)}
+			</Box>
+			{/* <UserSnapshotDrawer
+				openSnapshot={openSnapshot}
+				selectedUser={selectedUser}
+				performanceCycle={performanceCycle}
+				handleDrawerClose={handleDrawerClose}
+				isTeamAssessment={props.fromTeamAssessment ? true : false}
+			/> */}
+			{openSnapshot ? (
+				<UserSnapshot
+					openSnapshot={openSnapshot}
+					selectedUser={selectedUser}
+					// performanceCycle={performanceCycle}
+					handleDrawerClose={handleDrawerClose}
+					// isTeamAssessment={props.fromTeamAssessment ? true : false}
+				/>
+			) : (
+				<></>
+			)}
+		</>
+	);
+};

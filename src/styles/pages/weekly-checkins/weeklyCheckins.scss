@@ -940,7 +940,8 @@
 		}
 		&.Mui-selected {
 			border: 1.4px solid $color-primary1;
-			box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+			box-shadow: 4px 5px 9px 0px rgba($color-primary1, 0.12);
+			color: $color-primary1;
 			&.planning-tab {
 				// background: $color-secondary1;
 				// color: $color-white;

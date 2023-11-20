@@ -68,7 +68,7 @@ body {
 		@include transition(all ease-in-out 0.25s);
 		&:hover {
 			background: none;
-			text-decoration: underline;
+			//text-decoration: underline;
 		}
 		.MuiTouchRipple-root {
 			display: none;

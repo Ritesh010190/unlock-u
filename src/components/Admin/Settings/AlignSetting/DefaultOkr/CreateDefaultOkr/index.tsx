@@ -838,8 +838,8 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 				...krListDetails,
 				{
 					...defaultGoalKeyObject,
-					startDate: selectedCycleDetails?.startDate,
-					endDate: selectedCycleDetails?.endDate,
+					startDate: selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate,
+					endDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate,
 					defaultGoalKeyAssignMappings:
 						assignType === Enums.FOUR
 							? assignIds

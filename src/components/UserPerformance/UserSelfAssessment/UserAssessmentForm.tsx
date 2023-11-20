@@ -1,0 +1,252 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Box, Typography } from '@material-ui/core';
+// import { Rating, IconContainerProps } from '@material-ui/lab';
+// import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
+// import { getPerformanceRatings } from '../../../config/utils';
+// import CkEditor from '../../Common/CkEditor/CkEditor';
+// import { CommentIcon } from '../../../config/svg/CommonSvg';
+import { OKRButton } from '../../Common/OKRButton';
+import { Enums } from '../../../config/enums';
+import { StarRating } from '../../Common/PerformanceComponent/StarRating';
+import { MultiChoiceRating } from '../../Common/PerformanceComponent/MultiChoiceRating';
+import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
+import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
+
+export const UserAssessmentForm = (props: any) => {
+	const {
+		// performanceCycle,
+		// defaultAssessmentFormDetails,
+		assessmentFormDetails,
+		// questionTypeMasterData,
+		// callingFrom,
+		handleClearAssessmentForm,
+		handleSaveAsDraftAssessmentForm,
+		handleSubmitAssessmentForm,
+		handleChangeQuestionComment,
+		handleChangeShortQuestionValue,
+		handleChangeStarQuestionValue,
+		handleChangeStarQuestionHoverValue,
+		handleChangeScaleQuestionValue,
+		handleChangeMultiChoiceQuestionValue,
+		handleCommentsToggle,
+		loader,
+		isFormEdited,
+		isViewMode = false,
+	} = props;
+	const { t } = useTranslation();
+
+	// const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
+	// const [sliderValue, setSliderValue] = useState<any>(0);
+
+	// const handleCommentsToggle = (e: any, performanceRoleLinkedFormDetailsId: any) => {
+	// 	e.preventDefault();
+	// 	e.stopPropagation();
+	// 	if (commentsCollapse.findIndex((val: any) => val === performanceRoleLinkedFormDetailsId) > -1) {
+	// 		const updatedCommentsCollapse = commentsCollapse.filter(
+	// 			(item: any) => item !== performanceRoleLinkedFormDetailsId
+	// 		);
+	// 		setCommentsCollapse([...updatedCommentsCollapse]);
+	// 	} else {
+	// 		setCommentsCollapse([...commentsCollapse, performanceRoleLinkedFormDetailsId]);
+	// 	}
+	// };
+	const getLabelText = (value: number, labels: any) => {
+		return `${labels[value - 1]?.name || ''}`;
+	};
+	const getDynamicMarks = (marksLength: any) => {
+		const marks = marksLength?.map((item: any, index: number) => ({
+			...item,
+			value: index + 1,
+			label: item?.name || index.toString(),
+		}));
+		marks.unshift({
+			value: 0,
+			label: '',
+		});
+		return marks;
+	};
+	const getSelectedScaleValueIndex = (selectedScaleId: any, scaleItems: any) => {
+		const marks = scaleItems?.findIndex(
+			(item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedScaleId
+		);
+		return marks > -1 ? marks : 0;
+	};
+	const getSelectedStartValueIndex = (selectedStartId: any, starItem: any) => {
+		const marks = starItem?.findIndex((item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedStartId);
+		// console.log(selectedStartId, starItem, marks);
+		return marks > -1 ? marks + 1 : 0;
+	};
+	const getSelectedMultiChoiceValue = (selectedScaleId: any, performanceRoleLinkedFormScaleDetailId: any) => {
+		return Boolean(selectedScaleId === performanceRoleLinkedFormScaleDetailId) || false;
+	};
+	const getQuestionNumber = (question: any, section: any, sectionIndex: number, questionIndex: number) => {
+		let quesNum = 0;
+		if (sectionIndex === 0) {
+			quesNum = quesNum + questionIndex + 1;
+		} else {
+			const data = assessmentFormDetails[sectionIndex - 1]?.performanceRoleLinkedFormDetails?.length;
+			quesNum = quesNum + data + questionIndex + 1;
+		}
+
+		return `${quesNum}. `;
+	};
+
+	// const labels = {
+	// 	1: 'Poor',
+	// 	2: 'Unsatisfied',
+	// 	3: 'Satisfied',
+	// 	4: 'Very Satisfied',
+	// 	5: 'Outstanding',
+	// };
+
+	// function IconContainer(props: IconContainerProps) {
+	// 	const { value, ...other } = props;
+	// 	return <span {...other} />;
+	// }
+
+	return (
+		<Box className='user-assessment-section-area'>
+			{assessmentFormDetails && assessmentFormDetails?.length ? (
+				assessmentFormDetails?.map((section: any, sectionIndex: number) => {
+					const { performanceRoleLinkedFormSectionId = 0, performanceRoleLinkedFormDetails } = section;
+					return (
+						<Box
+							className='user-assessment-ques-area'
+							key={`section_index_value_${performanceRoleLinkedFormSectionId}`}
+						>
+							<Box className='user-assessment-ques-head'>
+								<Typography variant='h5'>{section?.name || ''}</Typography>
+								<Typography>{section?.description || ''}</Typography>
+							</Box>
+							{performanceRoleLinkedFormDetails && performanceRoleLinkedFormDetails?.length ? (
+								performanceRoleLinkedFormDetails.map((question: any, questionIndex: number) => {
+									const { questionsType } = question;
+									return (
+										<Box
+											className='user-assess-ques-list'
+											key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
+											id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
+										>
+											{questionsType === Enums.ONE ? (
+												<>
+													<StarRating
+														t={t}
+														section={section}
+														sectionIndex={sectionIndex}
+														questionIndex={questionIndex}
+														question={question}
+														getQuestionNumber={getQuestionNumber}
+														isViewMode={isViewMode}
+														getSelectedStartValueIndex={getSelectedStartValueIndex}
+														getLabelText={getLabelText}
+														handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+														handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+														handleCommentsToggle={handleCommentsToggle}
+														handleChangeQuestionComment={handleChangeQuestionComment}
+													/>
+												</>
+											) : questionsType === Enums.TWO ? (
+												<>
+													<MultiChoiceRating
+														t={t}
+														section={section}
+														sectionIndex={sectionIndex}
+														questionIndex={questionIndex}
+														question={question}
+														getQuestionNumber={getQuestionNumber}
+														isViewMode={isViewMode}
+														handleCommentsToggle={handleCommentsToggle}
+														handleChangeQuestionComment={handleChangeQuestionComment}
+														handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+														getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
+													/>
+												</>
+											) : questionsType === Enums.THREE ? (
+												<>
+													<SliderRating
+														t={t}
+														section={section}
+														sectionIndex={sectionIndex}
+														questionIndex={questionIndex}
+														question={question}
+														getQuestionNumber={getQuestionNumber}
+														isViewMode={isViewMode}
+														handleCommentsToggle={handleCommentsToggle}
+														handleChangeQuestionComment={handleChangeQuestionComment}
+														getSelectedScaleValueIndex={getSelectedScaleValueIndex}
+														getDynamicMarks={getDynamicMarks}
+														handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+													/>
+												</>
+											) : questionsType === Enums.FOUR ? (
+												<>
+													<ShortAnswerRating
+														t={t}
+														section={section}
+														sectionIndex={sectionIndex}
+														questionIndex={questionIndex}
+														question={question}
+														getQuestionNumber={getQuestionNumber}
+														isViewMode={isViewMode}
+														handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+													/>
+												</>
+											) : (
+												<></>
+											)}
+										</Box>
+									);
+								})
+							) : (
+								<></>
+							)}
+						</Box>
+					);
+				})
+			) : assessmentFormDetails && assessmentFormDetails?.length === 0 ? (
+				<>No data found</>
+			) : !assessmentFormDetails ? (
+				<>Loading</>
+			) : (
+				<></>
+			)}
+			{assessmentFormDetails && assessmentFormDetails?.length && !isViewMode ? (
+				<>
+					<Box className='user-assessment-notes-txt'>
+						<Typography variant='subtitle2'>
+							Note: You can modify your responses multiple times before submitting.
+						</Typography>
+					</Box>
+					<Box className='user-assessment-action'>
+						<OKRButton
+							className={'btn-link'}
+							id={'btn-delete'}
+							text={t('Clear Form')}
+							disabled={loader || !isFormEdited}
+							handleClick={handleClearAssessmentForm}
+						/>
+						<Box>
+							<OKRButton
+								className={'btn-link'}
+								id={'btn-save-draft'}
+								text={t('saveDraft')}
+								disabled={loader}
+								handleClick={handleSaveAsDraftAssessmentForm}
+							/>
+							<OKRButton
+								className={'btn-primary'}
+								id={'btn-submit'}
+								text={t('Submit')}
+								disabled={loader}
+								handleClick={handleSubmitAssessmentForm}
+							/>
+						</Box>
+					</Box>
+				</>
+			) : (
+				<></>
+			)}
+		</Box>
+	);
+};
