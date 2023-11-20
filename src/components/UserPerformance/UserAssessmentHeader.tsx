@@ -148,7 +148,9 @@ export const UserAssessmentHeader = (props: any) => {
 							)}
 
 							<Box
-								className={`assessment-box  ${activeTile === 2 && 'active'}`}
+								className={`assessment-box  ${activeTile === 2 && 'active'} ${
+									selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
+								}`}
 								onClick={() => {
 									if (selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible) {
 										showManagerRating();
@@ -298,7 +300,6 @@ export const UserAssessmentHeader = (props: any) => {
 														- -
 													</Typography>
 												)}
-												
 											</Box>
 										</Box>
 									</Box>
