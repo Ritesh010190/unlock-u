@@ -21,7 +21,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		multipleAssessmentResponse,
 		// ===============================================
 		performanceCycleId,
-		// performanceCycle,
+		performanceCycle,
 		// defaultAssessmentFormDetails,
 		// assessmentFormDetails,
 		// questionTypeMasterData,
@@ -37,11 +37,13 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		// handleChangeMultiChoiceQuestionValue,
 		// handleCommentsToggle,
 		loader,
+		setLoader,
 		// isFormEdited,
 		isViewMode = false,
 		backClicked,
 		handleOneOnOneClick,
 		handleSnapshot,
+		getSelfAssessmentDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -284,7 +286,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			// type 1 (Self Assessment) 2 (Snapshot) 3 (1-on-1)
 			console.log(type, employeeDetails, performanceCycleId);
 			if (type === 1) {
-				handlePopupClick(e, {});
+				handlePopupClick(e, employeeDetails);
 			} else if (type === 2) {
 				handleSnapshot(e, employeeDetails);
 			} else if (type === 3) {
@@ -363,7 +365,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																// performanceRoleLinkedFormSectionId,
 																questionCommentBox,
 																ratingAssessmentDetailId,
-																ratingAssessmentIdratingValue,
+																ratingAssessmentId,
+																ratingValue,
 																// emailId,
 																// employeeId,
 																// firstName,
@@ -390,7 +393,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																					// performanceRoleLinkedFormSectionId,
 																					questionCommentBox,
 																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
+																					ratingAssessmentId,
+																					ratingValue,
 																				}}
 																				getQuestionNumber={getQuestionNumber}
 																				isViewMode={isViewMode}
@@ -419,7 +423,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																					// performanceRoleLinkedFormSectionId,
 																					questionCommentBox,
 																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
+																					ratingAssessmentId,
+																					ratingValue,
 																				}}
 																				getQuestionNumber={getQuestionNumber}
 																				isViewMode={isViewMode}
@@ -446,7 +451,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																					// performanceRoleLinkedFormSectionId,
 																					questionCommentBox,
 																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
+																					ratingAssessmentId,
+																					ratingValue,
 																				}}
 																				getQuestionNumber={getQuestionNumber}
 																				isViewMode={isViewMode}
@@ -474,7 +480,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																					// performanceRoleLinkedFormSectionId,
 																					questionCommentBox,
 																					ratingAssessmentDetailId,
-																					ratingAssessmentIdratingValue,
+																					ratingAssessmentId,
+																					ratingValue,
 																				}}
 																				getQuestionNumber={getQuestionNumber}
 																				isViewMode={isViewMode}
@@ -545,7 +552,12 @@ export const MultipleUserAssessmentForm = (props: any) => {
 					setAssessmentPopup={setAssessmentPopup}
 					assessmentPopup={assessmentPopup}
 					handleCloseDialog={handleCloseDialog}
-					{...props}
+					performanceCycleId={performanceCycleId}
+					performanceCycle={performanceCycle}
+					getSelfAssessmentDetails={getSelfAssessmentDetails}
+					loader={loader}
+					setLoader={setLoader}
+					selectedUserDetails={assessmentPopup?.details || null}
 				/>
 			) : (
 				<></>
