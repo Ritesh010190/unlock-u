@@ -63,9 +63,11 @@
 			min-width: 90%;
 			// background-color: $color-white;
 			// @include custom-scrollbar;
-			.MuiDialogContent-root {
-				@include custom-scrollbar;
-			}
+		}
+		.MuiDialogContent-root {
+			@include custom-scrollbar;
+			padding: 30px;
+			border: 0;
 		}
 	}
 	.user-assessment-section-area {
