@@ -24,20 +24,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		// ===============================================
 		performanceCycleId,
 		performanceCycle,
-		// defaultAssessmentFormDetails,
-		// assessmentFormDetails,
-		// questionTypeMasterData,
-		// callingFrom,
-		// handleClearAssessmentForm,
 		handleSaveAsDraftAssessmentForm,
 		handleSubmitAssessmentForm,
-		// handleChangeQuestionComment,
-		// handleChangeShortQuestionValue,
-		// handleChangeStarQuestionValue,
-		// handleChangeStarQuestionHoverValue,
-		// handleChangeScaleQuestionValue,
-		// handleChangeMultiChoiceQuestionValue,
-		// handleCommentsToggle,
 		loader,
 		setLoader,
 		isViewMode = false,
@@ -179,10 +167,11 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		question: any,
 		questionIndex: number,
 		section: any,
-		sectionIndex: number
+		sectionIndex: number,
+		employeeDetails: any
 	) => {
 		try {
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
+			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value);
 		} catch (error) {
 			console.error(error);
 		}
@@ -193,12 +182,13 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		question: any,
 		questionIndex: number,
 		section: any,
-		sectionIndex: number
+		sectionIndex: number,
+		employeeDetails: any
 	) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'starRatingHoverValue', value);
+			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'starRatingHoverValue', value);
 		} catch (error) {
 			console.error(error);
 		}
@@ -211,12 +201,13 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		questionIndex: number,
 		section: any,
 		sectionIndex: number,
-		isCommitted: boolean
+		isCommitted: boolean,
+		employeeDetails: any
 	) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value, isCommitted);
+			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value, isCommitted);
 		} catch (error) {
 			console.error(error);
 		}
@@ -227,12 +218,13 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		question: any,
 		questionIndex: number,
 		section: any,
-		sectionIndex: number
+		sectionIndex: number,
+		employeeDetails: any
 	) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
+			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value);
 		} catch (error) {
 			console.error(error);
 		}
@@ -242,10 +234,11 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		question: any,
 		questionIndex: number,
 		section: any,
-		sectionIndex: number
+		sectionIndex: number,
+		employeeDetails: any
 	) => {
 		try {
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'questionCommentBox', value);
+			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'questionCommentBox', value);
 		} catch (error) {
 			console.error(error);
 		}
@@ -255,10 +248,11 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		question: any,
 		questionIndex: number,
 		section: any,
-		sectionIndex: number
+		sectionIndex: number,
+		employeeDetails: any
 	) => {
 		try {
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'ratingValue', value);
+			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value);
 		} catch (error) {
 			console.error(error);
 		}
@@ -269,17 +263,19 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		question: any,
 		questionIndex: number,
 		section: any,
-		sectionIndex: number
+		sectionIndex: number,
+		employeeDetails: any
 	) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			updateAssessmentFormDetails(sectionIndex, questionIndex, 'isCommentExpand', value);
+			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'isCommentExpand', value);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const updateAssessmentFormDetails = (
+		employeeDetails: any,
 		sectionIndex: number,
 		questionIndex: number,
 		keyName: string,
@@ -289,6 +285,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		// value1?: any
 	) => {
 		try {
+			console.log('Details ===> ', employeeDetails, sectionIndex, questionIndex, keyName, value, scaleCommittedFlag);
+			console.log('assessmentFormDetails ===> ', assessmentFormDetails);
 			/*
 			if (assessmentFormDetails && assessmentFormDetails?.length) {
 				const updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
@@ -475,10 +473,76 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								isViewMode={isViewMode}
 																								getSelectedStartValueIndex={getSelectedStartValueIndex}
 																								getLabelText={getLabelText}
-																								handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-																								handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-																								handleCommentsToggle={handleCommentsToggle}
-																								handleChangeQuestionComment={handleChangeQuestionComment}
+																								handleChangeStarQuestionValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeStarQuestionValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
+																								handleChangeStarQuestionHoverValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeStarQuestionHoverValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
+																								handleCommentsToggle={(
+																									e: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleCommentsToggle(
+																										e,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
+																								handleChangeQuestionComment={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeQuestionComment(
+																										value,
+																										question,
+																										question,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
@@ -503,10 +567,57 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								}}
 																								getQuestionNumber={getQuestionNumber}
 																								isViewMode={isViewMode}
-																								handleCommentsToggle={handleCommentsToggle}
-																								handleChangeQuestionComment={handleChangeQuestionComment}
-																								handleChangeMultiChoiceQuestionValue={
-																									handleChangeMultiChoiceQuestionValue
+																								handleCommentsToggle={(
+																									e: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleCommentsToggle(
+																										e,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
+																								handleChangeQuestionComment={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeQuestionComment(
+																										value,
+																										question,
+																										question,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
+																								handleChangeMultiChoiceQuestionValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeMultiChoiceQuestionValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
 																								}
 																								getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
 																								isMultipleUserAssessment={true}
@@ -533,11 +644,64 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								}}
 																								getQuestionNumber={getQuestionNumber}
 																								isViewMode={isViewMode}
-																								handleCommentsToggle={handleCommentsToggle}
-																								handleChangeQuestionComment={handleChangeQuestionComment}
+																								handleCommentsToggle={(
+																									e: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleCommentsToggle(
+																										e,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
+																								handleChangeQuestionComment={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeQuestionComment(
+																										value,
+																										question,
+																										question,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
 																								getSelectedScaleValueIndex={getSelectedScaleValueIndex}
 																								getDynamicMarks={getDynamicMarks}
-																								handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+																								handleChangeScaleQuestionValue={(
+																									event: any,
+																									valueIndex: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number,
+																									isCommitted: boolean
+																								) =>
+																									handleChangeScaleQuestionValue(
+																										event,
+																										valueIndex,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										isCommitted,
+																										employee
+																									)
+																								}
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
@@ -562,7 +726,22 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								}}
 																								getQuestionNumber={getQuestionNumber}
 																								isViewMode={isViewMode}
-																								handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+																								handleChangeShortQuestionValue={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeShortQuestionValue(
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee
+																									)
+																								}
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
