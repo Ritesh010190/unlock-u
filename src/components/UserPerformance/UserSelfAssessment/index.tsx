@@ -272,10 +272,11 @@ export const UserSelfAssessment = (props: any) => {
 						(ques: any) => {
 							const quesData = { ...ques };
 							if (
-								!quesData?.ratingValue ||
-								(quesData?.ratingValue &&
-									typeof quesData.ratingValue === 'string' &&
-									quesData.ratingValue.trim() === '')
+								quesData?.isQuestionsMandatory &&
+								(!quesData?.ratingValue ||
+									(quesData?.ratingValue &&
+										typeof quesData.ratingValue === 'string' &&
+										quesData.ratingValue.trim() === ''))
 							) {
 								quesData.isQuestionError = true;
 								quesData.isQuestionErrorMsg = 'This question is mandatory to answer';
@@ -322,7 +323,7 @@ export const UserSelfAssessment = (props: any) => {
 		setTimeout(function () {
 			const element = document.getElementById(elementId);
 			let topPos = element?.offsetTop;
-			topPos = topPos ? topPos - 150 : 0;
+			topPos = topPos ? topPos - 180 : 0;
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
 				window.scroll({ top: topPos, behavior: 'smooth' });
