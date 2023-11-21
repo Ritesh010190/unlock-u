@@ -107,15 +107,15 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		return Boolean(selectedScaleId === performanceRoleLinkedFormScaleDetailId) || false;
 	};
 	const getQuestionNumber = (question: any, section: any, sectionIndex: number, questionIndex: number) => {
-		// let quesNum = 0;
-		// if (sectionIndex === 0) {
-		// 	quesNum = quesNum + questionIndex + 1;
-		// } else {
-		// 	const data = assessmentFormDetails[sectionIndex - 1]?.performanceRoleLinkedFormDetails?.length;
-		// 	quesNum = quesNum + data + questionIndex + 1;
-		// }
+		let quesNum = 0;
+		if (sectionIndex === 0) {
+			quesNum = quesNum + questionIndex + 1;
+		} else {
+			const data = assessmentFormDetails[sectionIndex - 1]?.multiplePerformanceRoleLinkedFormDetails?.length;
+			quesNum = quesNum + data + questionIndex + 1;
+		}
 
-		return `${sectionIndex}. `;
+		return `${quesNum}. `;
 	};
 
 	const handleClickOutside = (event: any) => {
@@ -430,7 +430,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 															<Box className={'user-assess-ques-type user-assess-ques-rating'}>
 																<Box className='user-assess-ques-title'>
 																	<Typography>
-																		{/* {getQuestionNumber(section, question, sectionIndex, questionIndex)} */}
+																		{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																		{question?.questionsName || ''}{' '}
 																		{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 																	</Typography>

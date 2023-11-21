@@ -148,7 +148,9 @@ export const UserAssessmentHeader = (props: any) => {
 							)}
 
 							<Box
-								className={`assessment-box  ${activeTile === 2 && 'active'}`}
+								className={`assessment-box  ${activeTile === 2 && 'active'} ${
+									selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
+								}`}
 								onClick={() => {
 									if (selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible) {
 										showManagerRating();
@@ -298,7 +300,6 @@ export const UserAssessmentHeader = (props: any) => {
 														- -
 													</Typography>
 												)}
-												
 											</Box>
 										</Box>
 									</Box>
@@ -341,7 +342,7 @@ export const UserAssessmentHeader = (props: any) => {
 								)}
 							</Box>
 						</Box>
-						{
+						{/* {
 							<Box className='user-assessment-box-area-right'>
 								<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 									<Box className='box-content'>
@@ -362,7 +363,7 @@ export const UserAssessmentHeader = (props: any) => {
 									</div>
 								)}
 							</Box>
-						}
+						} */}
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
 								The Assessment score calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}
