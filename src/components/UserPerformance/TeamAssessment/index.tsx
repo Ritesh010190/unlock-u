@@ -1204,7 +1204,7 @@ export const TeamsAssessment = (props: any) => {
 											</Typography>
 										</Box>
 									</Box> */}
-									{showNote && !performanceCycle?.isCycleCompleted && (
+									{/* {showNote && !performanceCycle?.isCycleCompleted && (
 										<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 											<Box className='note-box'>
 												<Typography variant='h6' className='font-weight-normal'>
@@ -1212,7 +1212,7 @@ export const TeamsAssessment = (props: any) => {
 												</Typography>
 											</Box>
 										</Box>
-									)}
+									)} */}
 
 									{showBulkOption && (
 										<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
