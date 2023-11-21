@@ -47,7 +47,8 @@
 						border-radius: 3px;
 						background-color: $color-bg-dot;
 						opacity: 0.5;
-						top: 10px;
+						top: 50%;
+						margin-top: -2px;
 					}
 					&:last-child {
 						&::after {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, DialogContent, DialogTitle, List, ListItem, ListItemText, Typography } from '@material-ui/core';
+import { Avatar, Box, DialogContent, DialogTitle, List, ListItem, ListItemText, Typography } from '@material-ui/core';
 import Dialog from '@material-ui/core/Dialog';
 import { useTranslation } from 'react-i18next';
 import { CrossIcon } from '../../config/svg/CommonSvgIcon';
@@ -9,6 +9,7 @@ import { Enums } from '../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getQuestionTypeMasterData } from '../../action/adminSettings';
 import { UserAssessmentForm } from '../UserPerformance/UserSelfAssessment/UserAssessmentForm';
+import { getFullName, getUserName } from '../../config/utils';
 
 export const AssessmentPopup: React.FC<any> = (props: any) => {
 	const {
@@ -96,6 +97,26 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 				<Box className='title-left'>
 					<Typography variant='h2'>Performance Assessment and Rating Matrix</Typography>
 					<List>
+						<ListItem>
+							<Box className='user-info v-center'>
+								<Box className='user-img'>
+									{selectedUserDetails?.imagePath ? (
+										<Avatar className='avatar-default' src={selectedUserDetails.imagePath} />
+									) : (
+										<Avatar className='avatar-default'>
+											{getUserName({
+												fullName: '',
+												firstName: selectedUserDetails?.firstName,
+												lastName: selectedUserDetails?.lastName,
+											})}
+										</Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>{getFullName(selectedUserDetails)}</Typography>
+								</Box>
+							</Box>
+						</ListItem>
 						<ListItem>
 							<ListItemText primary={`Total Sections ${totalSection || 0}`} />
 						</ListItem>
