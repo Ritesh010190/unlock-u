@@ -47,7 +47,7 @@ export const UserSelfAssessment = (props: any) => {
 	useEffect(() => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 			setLoader(false);
-			setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+			setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 		}
 		if (selfAssessmentResponse) {
 			setFullAssessmentFormDetails(selfAssessmentResponse);
@@ -78,6 +78,26 @@ export const UserSelfAssessment = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);
 
+	const addQuestionNumber = (details: any) => {
+		let quesNumber = 0;
+		const updatedDetails =
+			details && details?.length
+				? [...details].map((section: any) => {
+						if (section?.performanceRoleLinkedFormDetails && section?.performanceRoleLinkedFormDetails?.length) {
+							section.performanceRoleLinkedFormDetails = section?.performanceRoleLinkedFormDetails.map(
+								(question: any) => {
+									quesNumber = quesNumber + 1;
+									question.questionNumber = quesNumber;
+
+									return question;
+								}
+							);
+						}
+						return section;
+				  })
+				: details;
+		return updatedDetails;
+	};
 	const getAssessmentVisibilitySetting = async () => {
 		const response: any = await dispatch(
 			getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`)
@@ -122,12 +142,12 @@ export const UserSelfAssessment = (props: any) => {
 		if (type === 1) {
 			if (modalProps?.type === 'ClearForm') {
 				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
-					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 					setIsFormEdited(false);
 				}
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				if (modalProps?.event) {
-					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 					setIsFormEdited(false);
 					const { target } = modalProps.event;
 					const clonedNativeEvent = document.createEvent('HTMLEvents');
@@ -195,7 +215,7 @@ export const UserSelfAssessment = (props: any) => {
 				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
 			} else {
 				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
-					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 				}
 			}
 		} catch (error) {

@@ -82,16 +82,16 @@ export const UserAssessmentForm = (props: any) => {
 	const getSelectedMultiChoiceValue = (selectedScaleId: any, performanceRoleLinkedFormScaleDetailId: any) => {
 		return Boolean(selectedScaleId === performanceRoleLinkedFormScaleDetailId) || false;
 	};
-	const getQuestionNumber = (question: any, section: any, sectionIndex: number, questionIndex: number) => {
-		let quesNum = 0;
-		if (sectionIndex === 0) {
-			quesNum = quesNum + questionIndex + 1;
-		} else {
-			const data = assessmentFormDetails[sectionIndex - 1]?.performanceRoleLinkedFormDetails?.length;
-			quesNum = quesNum + data + questionIndex + 1;
-		}
+	const getQuestionNumber = (section: any, question: any, sectionIndex: number, questionIndex: number) => {
+		// let quesNum = 0;
+		// if (sectionIndex === 0) {
+		// 	quesNum = quesNum + questionIndex + 1;
+		// } else {
+		// 	const data = assessmentFormDetails[sectionIndex - 1]?.performanceRoleLinkedFormDetails?.length;
+		// 	quesNum = quesNum + data + questionIndex + 1;
+		// }
 
-		return `${quesNum}. `;
+		return `${question?.questionNumber || 0}. `;
 	};
 
 	// const labels = {
