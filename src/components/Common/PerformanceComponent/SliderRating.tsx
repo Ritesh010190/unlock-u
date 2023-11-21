@@ -199,8 +199,11 @@ export const SliderRating = (props: any) => {
 												handleChangeScaleQuestionValue(
 													event,
 													value,
-													question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[value]
-														?.performanceRoleLinkedFormScaleDetailId,
+													value
+														? question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+																value - 1
+														  ]?.performanceRoleLinkedFormScaleDetailId
+														: 0,
 													question,
 													questionIndex,
 													section,
@@ -214,8 +217,11 @@ export const SliderRating = (props: any) => {
 												handleChangeScaleQuestionValue(
 													e,
 													value,
-													question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[value]
-														?.performanceRoleLinkedFormScaleDetailId,
+													value
+														? question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+																value - 1
+														  ]?.performanceRoleLinkedFormScaleDetailId
+														: 0,
 													question,
 													questionIndex,
 													section,

@@ -72,7 +72,7 @@ export const UserAssessmentForm = (props: any) => {
 		const marks = scaleItems?.findIndex(
 			(item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedScaleId
 		);
-		return marks > -1 ? marks : 0;
+		return marks > -1 ? marks + 1 : 0;
 	};
 	const getSelectedStartValueIndex = (selectedStartId: any, starItem: any) => {
 		const marks = starItem?.findIndex((item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedStartId);
