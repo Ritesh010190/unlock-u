@@ -64,5 +64,15 @@
 			// background-color: $color-white;
 			// @include custom-scrollbar;
 		}
+		.MuiDialogContent-root {
+			@include custom-scrollbar;
+			padding: 30px;
+			border: 0;
+		}
+	}
+	.user-assessment-section-area {
+		.user-assessment-ques-area {
+			margin: 0 0 30px 0;
+		}
 	}
 }

@@ -12,6 +12,7 @@ import { StarRating } from '../../Common/PerformanceComponent/StarRating';
 import { MultiChoiceRating } from '../../Common/PerformanceComponent/MultiChoiceRating';
 import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
 import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 
 export const UserAssessmentForm = (props: any) => {
 	const {
@@ -33,6 +34,7 @@ export const UserAssessmentForm = (props: any) => {
 		loader,
 		isFormEdited,
 		isViewMode = false,
+		isAssessmentPopup,
 	} = props;
 	const { t } = useTranslation();
 
@@ -116,6 +118,13 @@ export const UserAssessmentForm = (props: any) => {
 							key={`section_index_value_${performanceRoleLinkedFormSectionId}`}
 						>
 							<Box className='user-assessment-ques-head'>
+								{isAssessmentPopup ? (
+									<Box className='rotating-arrow'>
+										<RightArrowIcon />
+									</Box>
+								) : (
+									<></>
+								)}
 								<Typography variant='h5'>{section?.name || ''}</Typography>
 								<Typography>{section?.description || ''}</Typography>
 							</Box>

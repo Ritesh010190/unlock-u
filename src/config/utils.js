@@ -1645,3 +1645,22 @@ export const sortArrayByOrder = (arrayOfObjects, keyName, order) => {
 		});
 	}
 };
+
+export const getServerUrl = () => {
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
+	if (tenantData?.learnUrl) {
+		const BaseUnlockU = tenantData?.learnUrl ? `${tenantData?.learnUrl}/${process.env.REACT_APP_UNLOCK_U_SERVER}` : '';
+		return BaseUnlockU;
+	} else {
+		getServerUrl();
+	}
+};
+export const getLearningUUrl = () => {
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
+	if (tenantData?.learnUrl) {
+		const BaseUnlockU = tenantData?.learnUrl ? `${tenantData?.learnUrl}/${process.env.REACT_APP_LEARNINGU}` : '';
+		return BaseUnlockU;
+	} else {
+		getLearningUUrl();
+	}
+};

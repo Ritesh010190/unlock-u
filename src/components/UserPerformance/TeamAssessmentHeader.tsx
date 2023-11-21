@@ -1,6 +1,6 @@
 import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
 	Assessment360DegreeIcon,
 	CommittedColoredIcon,
@@ -18,6 +18,8 @@ import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 // import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
 import { UserSnapshot } from '../Common/UserSnapshot';
 import { getMonthDateYearTime } from '../../config/utils';
+import { saveEmployeesFinalRating, setTeamUserDataCompleted } from '../../action/perform';
+import { Enums } from '../../config/enums';
 
 export const TeamAssessmentHeader = (props: any) => {
 	const {
@@ -28,6 +30,7 @@ export const TeamAssessmentHeader = (props: any) => {
 		// performanceCycle,
 		fromTeamAssessment,
 		employeeId,
+		getRatingData,
 		assessmentType = '', //  Manager OR FinalAssessment
 		// isFinalRating,
 	} = props;
@@ -39,10 +42,20 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [selectedRating, setSelectedRating] = useState<any>(null);
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const [activeTile, setActiveTile] = useState(2);
 
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
+	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const dispatch = useDispatch();
+
+	useEffect(() => {
+		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
+			setFinalRatingList(employeeFinalRatingData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [employeeFinalRatingData]);
 	useEffect(() => {
 		if (assessmentType === 'FinalAssessment') {
 			setOpen(true);
@@ -84,24 +97,60 @@ export const TeamAssessmentHeader = (props: any) => {
 		setOpenSnapshot(false);
 	};
 	const handleFinalRatingClick = (e: any, rating: any) => {
+		e.preventDefault();
 		setSelectedRating(rating || null);
 		setOpenFinalRating(false);
+		let updateData = [...finalRatingList];
+		updateData[0].finalRatingId = rating.performanceRatingId;
+		updateData[0].ratingName = rating.name;
+		updateData[0].open = false;
+		setFinalRatingList(updateData);
 	};
-	const handleFinalRatingSubmitClick = () => {
+	const handleFinalRatingSubmitClick = async () => {
 		try {
-			console.log(selectedRating);
+			let data = {
+				finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
+			};
+			if (data && data.finalRatingScoreRequest.length > 0) {
+				data.finalRatingScoreRequest[0].commitedOkrScore = data.finalRatingScoreRequest[0].okrScore;
+				let response: any = await dispatch(saveEmployeesFinalRating(data));
+				if (response.data.status === Enums.STATUS_SUCCESS) {
+					getRatingData(activeTile);
+					setOpen(false);
+					dispatch(
+						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
+					);
+				}
+			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
 
+	const showSelfRating = () => {
+		setActiveTile(1);
+		getRatingData(1);
+	};
+	const showManagerRating = () => {
+		setActiveTile(2);
+		getRatingData(2);
+	};
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
 				{teamAssessmentResponse && (
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
-							<Box className={`assessment-box`}>
+							<Box
+								className={`assessment-box ${activeTile === 1 && 'active'} ${
+									takeAssessmentData.isSelfScoreVisible ? 'enable-box' : ''
+								}`}
+								onClick={() => {
+									if (takeAssessmentData.isSelfScoreVisible) {
+										showSelfRating();
+									}
+								}}
+							>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
 										<SelfAssessmentIcon />
@@ -135,7 +184,14 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Typography>
 								</Box>
 							</Box>
-							<Box className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box active' : ''}`}>
+							<Box
+								className={`assessment-box ${
+									activeTile === 2 && assessmentType === 'Manager' ? 'enable-box active' : ''
+								} ${activeTile === 2 && 'active'}`}
+								onClick={() => {
+									showManagerRating();
+								}}
+							>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
 										<ManagerAssessmentIcon />
@@ -237,7 +293,9 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-head'>
 												<FinalAssessmentIcon />
 												<Box className='box-head-right'>
-													<Typography variant='h2'>75%</Typography>
+													<Typography variant='h2'>
+														{takeAssessmentData.isFinalRatingScoreVisible ? takeAssessmentData.finalScore : '--'}
+													</Typography>
 													<Typography variant='h2' className='blank-text'>
 														- -
 													</Typography>
@@ -362,7 +420,7 @@ export const TeamAssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
-								Score is calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+								The Assessment score calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
 							</Typography>
 						</Box>
 					</Box>
