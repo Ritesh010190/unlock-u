@@ -807,7 +807,7 @@ export const UserThreeSixtyList = (props: any) => {
 					) : (
 						<></>
 					)}
-					{showNote && !performanceCycle?.isCycleCompleted && isThreeSixtyOpenValue && (
+					{/* {showNote && !performanceCycle?.isCycleCompleted && isThreeSixtyOpenValue && (
 						<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 							<Box className='note-box'>
 								<Typography variant='h6' className='font-weight-normal'>
@@ -815,7 +815,7 @@ export const UserThreeSixtyList = (props: any) => {
 								</Typography>
 							</Box>
 						</Box>
-					)}
+					)} */}
 					{showBulkOption && isThreeSixtyOpenValue ? (
 						<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 							<Box className='bulk-user-selected'>
