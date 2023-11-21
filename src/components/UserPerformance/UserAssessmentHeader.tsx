@@ -260,7 +260,7 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 							{/* {selfAssessmentVisibilityData.committedOkrAssessment.isManagerTileDisplay &&*/}
-							<Box className='assessment-box  '>
+							{selfAssessmentVisibilityData?.committedOkrAssessment?.isOkrTileDisplay &&<Box className='assessment-box  '>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
 										<CommittedColoredIcon />
@@ -281,7 +281,7 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box className='box-content'>
 									<Typography variant='h5'>{t('committedOKRs')}</Typography>
 								</Box>
-							</Box>
+							</Box>}
 							<Box
 								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} `}
 								onClick={(e: any) => handleClick(e)}

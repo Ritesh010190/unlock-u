@@ -256,7 +256,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 								</Box>
 							)}
-							<Box className='assessment-box  '>
+							{teamAssessmentResponse?.myTeamsAssessment?.isOkrTileDisplay &&<Box className='assessment-box  '>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
 										<CommittedColoredIcon />
@@ -274,9 +274,8 @@ export const TeamAssessmentHeader = (props: any) => {
 								</Box>
 								<Box className='box-content'>
 									<Typography variant='h5'>{t('committedOKRs')}</Typography>
-									<Typography variant='h6'>Q3, 2023</Typography>
 								</Box>
-							</Box>
+							</Box>}
 							<ClickAwayListener onClickAway={handleClickAway}>
 								<Box
 									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
