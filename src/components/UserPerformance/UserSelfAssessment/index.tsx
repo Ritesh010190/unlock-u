@@ -472,6 +472,9 @@ export const UserSelfAssessment = (props: any) => {
 										}
 										if (keyName === 'ratingValue') {
 											quesData[keyName] = value ? String(value) : '';
+											if (quesData?.isCommentBoxMandatory && !quesData?.questionCommentBox) {
+												quesData.isCommentExpand = true;
+											}
 										} else {
 											quesData[keyName] = value;
 										}
