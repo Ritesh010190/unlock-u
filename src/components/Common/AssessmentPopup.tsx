@@ -85,7 +85,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	console.log('fff', selectedUserDetails);
+
 	return (
 		<Dialog
 			onClose={(e) => handleCloseDialog(e, false)}
