@@ -360,6 +360,14 @@
 	.user-assessment-ques-area {
 		.user-assess-ques-panel.multi-user-assess {
 			padding-bottom: 5px;
+			.user-multiple-row {
+				&:nth-child(even) {
+					background: $color-white;
+				}
+				&:nth-child(odd) {
+					background: transparent;
+				}
+			}
 			.user-assess-ques-title {
 				margin-bottom: 0px;
 			}
@@ -369,12 +377,6 @@
 					width: 100%;
 					padding-top: 15px;
 					padding-bottom: 15px;
-					&:nth-child(even) {
-						background: $color-white;
-					}
-					&:nth-child(odd) {
-						background: transparent;
-					}
 				}
 				.user-assess-ques-left {
 					width: 100%;
@@ -415,7 +417,7 @@
 					}
 				}
 				.user-assess-ques-right {
-					width: calc(100% - 194px);
+					width: 100%;
 				}
 			}
 		}
