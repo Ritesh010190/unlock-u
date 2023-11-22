@@ -48,11 +48,12 @@ export const TeamAssessmentHeader = (props: any) => {
 		(state: any) => state.performReducer
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const [finalRatingScore, setFinalRatingScore] = React.useState<any>(0);
 	const dispatch = useDispatch();
-
 	useEffect(() => {
 		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
+			setFinalRatingScore(employeeFinalRatingData[0].finalScore);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
@@ -116,6 +117,7 @@ export const TeamAssessmentHeader = (props: any) => {
 				let response: any = await dispatch(saveEmployeesFinalRating(data));
 				if (response.data.status === Enums.STATUS_SUCCESS) {
 					getRatingData(activeTile);
+					setFinalRatingScore(finalRatingList[0].finalScore);
 					setOpen(false);
 					dispatch(
 						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
@@ -134,6 +136,10 @@ export const TeamAssessmentHeader = (props: any) => {
 	const showManagerRating = () => {
 		setActiveTile(2);
 		getRatingData(2);
+	};
+	const showThreeSixtyRating = () => {
+		setActiveTile(3);
+		getRatingData(3);
 	};
 	return (
 		<>
@@ -174,12 +180,14 @@ export const TeamAssessmentHeader = (props: any) => {
 										})}
 									</Typography>
 								</Box>
-								<Box className={`box-content ${
-											teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && 'alert-box-content'
-										}`}
-									>
-										<Typography variant='h5'>
-											{teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && <AlertInfoIcon />}  {t('selfAssessment')}
+								<Box
+									className={`box-content ${
+										teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && 'alert-box-content'
+									}`}
+								>
+									<Typography variant='h5'>
+										{teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && <AlertInfoIcon />}{' '}
+										{t('selfAssessment')}
 									</Typography>
 									<Typography variant='h6'>
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate)} to{' '}
@@ -188,9 +196,9 @@ export const TeamAssessmentHeader = (props: any) => {
 								</Box>
 							</Box>
 							<Box
-								className={`assessment-box ${
-									activeTile === 2 && assessmentType === 'Manager' ? 'enable-box active' : ''
-								} ${activeTile === 2 && 'active'}`}
+								className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box' : ''} ${
+									activeTile === 2 && 'active'
+								}`}
 								onClick={() => {
 									showManagerRating();
 								}}
@@ -214,12 +222,15 @@ export const TeamAssessmentHeader = (props: any) => {
 										})}
 									</Typography>
 								</Box>
-								<Box className={`box-content ${
-											teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && 'alert-box-content'
-										}`}
-									>
-										<Typography variant='h5'>
-											{teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && <AlertInfoIcon />} {t('managerAssessment')}</Typography>
+								<Box
+									className={`box-content ${
+										teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && 'alert-box-content'
+									}`}
+								>
+									<Typography variant='h5'>
+										{teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && <AlertInfoIcon />}{' '}
+										{t('managerAssessment')}
+									</Typography>
 									<Typography variant='h6'>
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate)} to{' '}
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}
@@ -227,13 +238,27 @@ export const TeamAssessmentHeader = (props: any) => {
 								</Box>
 							</Box>
 							{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyTileDisplay && (
-								<Box className={`assessment-box`}>
+								<Box
+									className={`assessment-box ${activeTile === 3 && 'active'} ${
+										takeAssessmentData.isThreeSixtyScoreVisible ? 'enable-box' : ''
+									}`}
+									onClick={() => {
+										if (takeAssessmentData.isThreeSixtyScoreVisible) {
+											showThreeSixtyRating();
+										}
+									}}
+								>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
 											<Assessment360DegreeIcon />
 											<Box className='box-head-right'>
-												<Typography variant='h2'>{takeAssessmentData.threeSixtyScore}</Typography>
-
+												{takeAssessmentData?.isThreeSixtyScoreVisible ? (
+													<Typography variant='h2'>{takeAssessmentData.threeSixtyScore}</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+												)}
 												<OKRButton
 													className={`btn-link`}
 													text={`${
@@ -251,13 +276,15 @@ export const TeamAssessmentHeader = (props: any) => {
 											})}
 										</Typography>
 									</Box>
-									<Box className={`box-content ${
+									<Box
+										className={`box-content ${
 											teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && 'alert-box-content'
 										}`}
 									>
 										<Typography variant='h5'>
-											{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && <AlertInfoIcon />} 
-											{t('assessment360degree')}</Typography>
+											{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && <AlertInfoIcon />}
+											{t('assessment360degree')}
+										</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate)} to{' '}
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}
@@ -265,26 +292,28 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 								</Box>
 							)}
-							{teamAssessmentResponse?.myTeamsAssessment?.isOkrTileDisplay &&<Box className='assessment-box  '>
-								<Box className='box-outer-head'>
-									<Box className='box-head'>
-										<CommittedColoredIcon />
-										<Box className='box-head-right'>
-											{<Typography variant='h2'>{takeAssessmentData?.okrScore}</Typography>}
+							{teamAssessmentResponse?.myTeamsAssessment?.isOkrTileDisplay && (
+								<Box className='assessment-box  '>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<CommittedColoredIcon />
+											<Box className='box-head-right'>
+												{<Typography variant='h2'>{takeAssessmentData?.okrScore}</Typography>}
+											</Box>
 										</Box>
 									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: teamAssessmentResponse?.myTeamsAssessment?.okrProgressPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box className='box-content'>
+										<Typography variant='h5'>{t('committedOKRs')}</Typography>
+									</Box>
 								</Box>
-								<Box className='box-setting-des'>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('performsubText', {
-											performsubText: teamAssessmentResponse?.myTeamsAssessment?.okrProgressPercentage,
-										})}
-									</Typography>
-								</Box>
-								<Box className='box-content'>
-									<Typography variant='h5'>{t('committedOKRs')}</Typography>
-								</Box>
-							</Box>}
+							)}
 							<ClickAwayListener onClickAway={handleClickAway}>
 								<Box
 									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
@@ -302,12 +331,12 @@ export const TeamAssessmentHeader = (props: any) => {
 												<FinalAssessmentIcon />
 												<Box className='box-head-right'>
 													<Typography variant='h2'>
-														{takeAssessmentData.isFinalRatingScoreVisible ? takeAssessmentData.finalScore : '--'}
+														{assessmentType === 'FinalAssessment'
+															? finalRatingScore
+															: takeAssessmentData.isFinalRatingScoreVisible
+															? takeAssessmentData.finalScore
+															: '--'}
 													</Typography>
-													<Typography variant='h2' className='blank-text'>
-														- -
-													</Typography>
-													<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
 													<Typography variant='h6' className='overall-txt'>
 														{t('overallLabel')}
 													</Typography>
@@ -316,12 +345,15 @@ export const TeamAssessmentHeader = (props: any) => {
 										</Box>
 										<Box className='box-setting-des'></Box>
 
-										<Box className={`box-content ${
-											teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && 'alert-box-content'
-										}`}
-									>
-										<Typography variant='h5'>
-											{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && <AlertInfoIcon />} {t('finalRating')}</Typography>
+										<Box
+											className={`box-content ${
+												teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && 'alert-box-content'
+											}`}
+										>
+											<Typography variant='h5'>
+												{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && <AlertInfoIcon />}{' '}
+												{t('finalRating')}
+											</Typography>
 											<Typography variant='h6'>
 												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate)} to{' '}
 												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}
@@ -333,14 +365,13 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-outer-head'>
 												<Box className='box-head'>
 													<FinalAssessmentIcon />
-													<Box>
-														<Typography variant='h2' className='blank-text'>
-															- -
-														</Typography>
-														<Typography variant='h2'>
-															{open && <span className='overall-txt'>{t('overallLabel')}</span>}
-														</Typography>
-													</Box>
+													<Typography variant='h2'>
+														{assessmentType === 'FinalAssessment'
+															? finalRatingScore
+															: takeAssessmentData.isFinalRatingScoreVisible
+															? takeAssessmentData.finalScore
+															: '--'}
+													</Typography>
 												</Box>
 											</Box>
 											<Box className='box-content'>
@@ -430,11 +461,14 @@ export const TeamAssessmentHeader = (props: any) => {
 								</div>
 							)}
 						</Box>
-						{<Box className='score-info'>
-							<Typography variant='h6' className='font-weight-normal'>
-								The Assessment score calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
-							</Typography>
-						</Box>}
+						{assessmentType !== 'FinalAssessment' && (
+							<Box className='score-info'>
+								<Typography variant='h6' className='font-weight-normal'>
+									The Assessment score calculated upon :{' '}
+									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+								</Typography>
+							</Box>
+						)}
 					</Box>
 				)}
 			</Box>
