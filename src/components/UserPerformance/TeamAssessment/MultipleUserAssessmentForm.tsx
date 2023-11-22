@@ -48,7 +48,9 @@ export const MultipleUserAssessmentForm = (props: any) => {
 	useEffect(() => {
 		if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
 			// setLoader(false);
-			setAssessmentFormDetails(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections);
+			setAssessmentFormDetails(
+				addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+			);
 		}
 		if (multipleAssessmentResponse) {
 			setFullAssessmentFormDetails(multipleAssessmentResponse);
@@ -63,6 +65,29 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isFormEdited]);
 
+	const addQuestionNumber = (details: any) => {
+		let quesNumber = 0;
+		const updatedDetails =
+			details && details?.length
+				? [...details].map((section: any) => {
+						if (
+							section?.multiplePerformanceRoleLinkedFormDetails &&
+							section?.multiplePerformanceRoleLinkedFormDetails?.length
+						) {
+							section.multiplePerformanceRoleLinkedFormDetails = section?.multiplePerformanceRoleLinkedFormDetails.map(
+								(question: any) => {
+									quesNumber = quesNumber + 1;
+									question.questionNumber = quesNumber;
+
+									return question;
+								}
+							);
+						}
+						return section;
+				  })
+				: details;
+		return updatedDetails;
+	};
 	console.log('multipleAssessmentResponse ===> ', multipleAssessmentResponse);
 
 	const getLabelText = (value: number, labels: any) => {
@@ -94,16 +119,16 @@ export const MultipleUserAssessmentForm = (props: any) => {
 	const getSelectedMultiChoiceValue = (selectedScaleId: any, performanceRoleLinkedFormScaleDetailId: any) => {
 		return Boolean(selectedScaleId === performanceRoleLinkedFormScaleDetailId) || false;
 	};
-	const getQuestionNumber = (question: any, section: any, sectionIndex: number, questionIndex: number) => {
-		let quesNum = 0;
-		if (sectionIndex === 0) {
-			quesNum = quesNum + questionIndex + 1;
-		} else {
-			const data = assessmentFormDetails[sectionIndex - 1]?.multiplePerformanceRoleLinkedFormDetails?.length;
-			quesNum = quesNum + data + questionIndex + 1;
-		}
+	const getQuestionNumber = (section: any, question: any, sectionIndex: number, questionIndex: number) => {
+		// let quesNum = 0;
+		// if (sectionIndex === 0) {
+		// 	quesNum = quesNum + questionIndex + 1;
+		// } else {
+		// 	const data = assessmentFormDetails[sectionIndex - 1]?.multiplePerformanceRoleLinkedFormDetails?.length;
+		// 	quesNum = quesNum + data + questionIndex + 1;
+		// }
 
-		return `${quesNum}. `;
+		return `${question?.questionNumber || 0}. `;
 	};
 
 	const handleClickOutside = (event: any) => {
@@ -129,12 +154,16 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		if (type === 1) {
 			if (modalProps?.type === 'ClearForm') {
 				if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
-					setAssessmentFormDetails(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections);
+					setAssessmentFormDetails(
+						addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+					);
 					setIsFormEdited(false);
 				}
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				if (modalProps?.event) {
-					setAssessmentFormDetails(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections);
+					setAssessmentFormDetails(
+						addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+					);
 					setIsFormEdited(false);
 					const { target } = modalProps.event;
 					const clonedNativeEvent = document.createEvent('HTMLEvents');
@@ -153,7 +182,9 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
 			} else {
 				if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
-					setAssessmentFormDetails(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections);
+					setAssessmentFormDetails(
+						addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+					);
 				}
 			}
 		} catch (error) {
