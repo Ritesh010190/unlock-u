@@ -174,9 +174,12 @@ export const TeamAssessmentHeader = (props: any) => {
 										})}
 									</Typography>
 								</Box>
-								<Box className='box-content'>
-									<Typography variant='h5'>
-										{/* <AlertInfoIcon /> */} {t('selfAssessment')}
+								<Box className={`box-content ${
+											teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && <AlertInfoIcon />}  {t('selfAssessment')}
 									</Typography>
 									<Typography variant='h6'>
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate)} to{' '}
@@ -211,8 +214,12 @@ export const TeamAssessmentHeader = (props: any) => {
 										})}
 									</Typography>
 								</Box>
-								<Box className='box-content'>
-									<Typography variant='h5'>{t('managerAssessment')}</Typography>
+								<Box className={`box-content ${
+											teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && <AlertInfoIcon />} {t('managerAssessment')}</Typography>
 									<Typography variant='h6'>
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate)} to{' '}
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}
@@ -244,11 +251,13 @@ export const TeamAssessmentHeader = (props: any) => {
 											})}
 										</Typography>
 									</Box>
-									<Box className='box-content'>
-										<Typography
-											variant='h5'
-											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
-										></Typography>
+									<Box className={`box-content ${
+											teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && <AlertInfoIcon />} 
+											{t('assessment360degree')}</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate)} to{' '}
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}
@@ -307,8 +316,12 @@ export const TeamAssessmentHeader = (props: any) => {
 										</Box>
 										<Box className='box-setting-des'></Box>
 
-										<Box className='box-content'>
-											<Typography variant='h5'>{t('finalRating')}</Typography>
+										<Box className={`box-content ${
+											teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && <AlertInfoIcon />} {t('finalRating')}</Typography>
 											<Typography variant='h6'>
 												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate)} to{' '}
 												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}
@@ -417,11 +430,11 @@ export const TeamAssessmentHeader = (props: any) => {
 								</div>
 							)}
 						</Box>
-						<Box className='score-info'>
+						{<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
 								The Assessment score calculated upon : {teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
 							</Typography>
-						</Box>
+						</Box>}
 					</Box>
 				)}
 			</Box>
