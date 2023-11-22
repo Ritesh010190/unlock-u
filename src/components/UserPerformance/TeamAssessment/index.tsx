@@ -651,17 +651,17 @@ export const TeamsAssessment = (props: any) => {
 																<Typography
 																	variant='body2'
 																	className={
-																		sortingColumn === 'employeeDetailsResponse.firstName'
+																		sortingColumn === 'firstName'
 																			? `sort-title ${sortOrder}`
 																			: 'sort-title asc'
 																	}
-																	onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
+																	onClick={(e) => sortUserList(e, 'firstName')}
 																	id={'sort-name'}
 																>
 																	<span className='sortable-label'>
 																		<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
 																	</span>
-																</Typography>
+																</Typography>{console.log(teamAssessmentResponse.myTeamAssessmentDetails.firstName)}
 															</Box>
 														</TableCell>
 														{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
