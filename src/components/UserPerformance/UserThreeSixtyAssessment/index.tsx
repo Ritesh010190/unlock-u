@@ -782,26 +782,43 @@ export const UserThreeSixtyList = (props: any) => {
 					bottomMessageDetails?.scoreCalculatedUpon &&
 					bottomMessageDetails?.threeSixtyStartDate &&
 					bottomMessageDetails?.dueDate ? (
-						<Box className={'grid-note'}>
-							<Typography
-								variant='h6'
-								className='font-weight-normal'
-								dangerouslySetInnerHTML={{
-									__html: t('threeSixtyDuedates', {
-										dueDate: `${getMonthDateYear(bottomMessageDetails?.threeSixtyStartDate)} to ${getMonthDateYear(
-											bottomMessageDetails?.dueDate
-										)}`,
-									}),
-								}}
-							></Typography>
+						<Box className='team-assessment-note'>
 							<Box className='note-box'>
-								<Typography
-									variant='h6'
-									className='font-weight-normal'
-									dangerouslySetInnerHTML={{
-										__html: t('threeSixtyNote', { count: bottomMessageDetails?.scoreCalculatedUpon || Enums.ZERO }),
-									}}
-								></Typography>
+								<Typography variant='h6'>Note:</Typography>
+								<List>
+									<ListItem>
+										<Typography
+											variant='h6'
+											className='font-weight-normal'
+											dangerouslySetInnerHTML={{
+												__html: t('threeSixtyDuedates', {
+													dueDate: `${getMonthDateYear(
+														bottomMessageDetails?.threeSixtyStartDate
+													)} to ${getMonthDateYear(bottomMessageDetails?.dueDate)}`,
+												}),
+											}}
+										></Typography>
+									</ListItem>
+									<ListItem>
+										<Typography
+											variant='h6'
+											className='font-weight-normal'
+											dangerouslySetInnerHTML={{
+												__html: t('threeSixtyNote', { count: bottomMessageDetails?.scoreCalculatedUpon || Enums.ZERO }),
+											}}
+										></Typography>
+									</ListItem>
+									<ListItem>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('threeSixtyNote1')}
+										</Typography>
+									</ListItem>{' '}
+									<ListItem>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('threeSixtyNote2')}
+										</Typography>
+									</ListItem>
+								</List>
 							</Box>
 						</Box>
 					) : (

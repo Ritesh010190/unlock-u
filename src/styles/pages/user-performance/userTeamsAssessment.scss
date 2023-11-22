@@ -721,6 +721,19 @@
 .team-assessment-note {
 	@include flex;
 	padding-top: 10px;
+	ul {
+		padding: 0px;
+		margin-left: 14px;
+		list-style-type: disc;
+		color: $color-secondary1;
+		li {
+			padding: 0px;
+			display: list-item;
+			.team-assessment-note {
+				padding-top: 0px;
+			}
+		}
+	}
 	.note-list {
 		@include flex;
 		margin-left: 3px;
