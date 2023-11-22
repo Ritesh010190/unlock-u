@@ -661,7 +661,7 @@ export const TeamsAssessment = (props: any) => {
 																	<span className='sortable-label'>
 																		<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
 																	</span>
-																</Typography>{console.log(teamAssessmentResponse.myTeamAssessmentDetails.firstName)}
+																</Typography>
 															</Box>
 														</TableCell>
 														{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
