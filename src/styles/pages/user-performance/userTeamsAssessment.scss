@@ -55,7 +55,7 @@
 	@include custom-scrollbar-small-height;
 	padding-bottom: 20px;
 	max-height: calc(100vh - 150px);
-	max-width: 1208px;
+	max-width: 1221px;
 	@media screen and (max-width: 1282px) {
 		max-width: 1150px;
 	}
@@ -99,6 +99,9 @@
 						opacity: 1;
 					}
 				}
+			}
+			.clickable-text {
+				color: $color-primary1;
 			}
 		}
 		.cell-wrap {
@@ -369,8 +372,16 @@
 					min-width: 230px;
 					width: 230px;
 					@media screen and (max-width: 1282px) {
-						min-width: 130px;
 						width: 130px;
+					}
+					min-width: 130px;
+				}
+				&.user-col5 {
+					min-width: 198px;
+					width: 198px;
+					@media screen and (max-width: 1282px) {
+						width: 178px;
+						min-width: 178px;
 					}
 				}
 				&:last-child {

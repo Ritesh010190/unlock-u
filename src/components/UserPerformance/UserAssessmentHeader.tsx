@@ -280,6 +280,7 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 								<Box className='box-content'>
 									<Typography variant='h5'>{t('committedOKRs')}</Typography>
+									<Typography variant='h6'></Typography>
 								</Box>
 							</Box>
 							<Box

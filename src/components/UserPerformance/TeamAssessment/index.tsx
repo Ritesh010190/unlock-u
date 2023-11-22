@@ -834,7 +834,7 @@ export const TeamsAssessment = (props: any) => {
 																			{user.finalRatingId > 0 ? (
 																				<>
 																					<Typography
-																						className='cursor-pointer'
+																						className='cursor-pointer clickable-text'
 																						onClick={(e: any) => {
 																							teamTakeAssessment(e, user);
 																						}}
@@ -854,7 +854,7 @@ export const TeamsAssessment = (props: any) => {
 																					{user.isManagerAssessmentCompleted ? (
 																						<>
 																							<Typography
-																								className='cursor-pointer'
+																								className='cursor-pointer clickable-text'
 																								onClick={(e: any) => {
 																									teamTakeAssessment(e, user);
 																								}}
