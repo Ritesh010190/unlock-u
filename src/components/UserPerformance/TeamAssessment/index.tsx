@@ -1043,7 +1043,7 @@ export const TeamsAssessment = (props: any) => {
 																							{/* <Box className='btn-wrap-box '>
 																								<Typography>{user.finalScore} </Typography>
 																							</Box> */}
-																							<Box className='btn-wrap-box '>
+																							<Box className='btn-wrap-box full-width'>
 																								<OKRButton
 																									handleClick={(e: any) => {
 																										teamTakeAssessment(e, user, true);

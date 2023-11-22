@@ -231,6 +231,9 @@
 					&:last-child {
 						width: 60%;
 					}
+					&.full-width {
+						width: 100%;
+					}
 				}
 			}
 			.btn-txt {
