@@ -39,6 +39,13 @@ export const StarRating = (props: any) => {
 		setPopperMenuClicked(true);
 		setAnchorEl(null);
 	};
+	const getDetailsBasedOnKey = (keyName: string) => {
+		const selectedKeyValue = isMultipleUserAssessment ? employeeDetails[keyName] : question[keyName];
+
+		return isMultipleUserAssessment && keyName === 'ratingAssessmentId'
+			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
+			: selectedKeyValue || '';
+	};
 
 	return (
 		<>
@@ -46,24 +53,24 @@ export const StarRating = (props: any) => {
 				<Box className={`user-assess-ques-type user-assess-ques-rating`}>
 					{!isMultipleUserAssessment ? (
 						<Box className='user-assess-ques-title'>
-							{question?.isQuestionError ? (
+							{getDetailsBasedOnKey('isQuestionError') ? (
 								<Box className='error-field'>
 									<Typography variant='body2' className='helperText-bottom'>
-										{question?.isQuestionErrorMsg}
+										{getDetailsBasedOnKey('isQuestionErrorMsg')}
 									</Typography>
 								</Box>
 							) : (
 								<></>
 							)}
-							{!isMultipleUserAssessment ? (
-								<Typography>
-									{getQuestionNumber(section, question, sectionIndex, questionIndex)}
-									{question?.questionsName || ''}{' '}
-									{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-								</Typography>
-							) : (
+							{/* {!isMultipleUserAssessment ? ( */}
+							<Typography>
+								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
+								{question?.questionsName || ''}{' '}
+								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+							</Typography>
+							{/* ) : (
 								<></>
-							)}
+							)} */}
 						</Box>
 					) : (
 						<></>
@@ -73,6 +80,15 @@ export const StarRating = (props: any) => {
 							{isMultipleUserAssessment ? (
 								<Box className='user-assess-ques-left'>
 									<Box className='user-info'>
+										{getDetailsBasedOnKey('isQuestionError') ? (
+											<Box className='error-field'>
+												<Typography variant='body2' className='helperText-bottom'>
+													{getDetailsBasedOnKey('isQuestionErrorMsg')}
+												</Typography>
+											</Box>
+										) : (
+											<></>
+										)}
 										<Box className='user-img'>
 											{employeeDetails?.imagePath ? (
 												<Avatar className='avatar-default' src={employeeDetails.imagePath} />
@@ -102,7 +118,9 @@ export const StarRating = (props: any) => {
 												children={
 													<>
 														<ListItem
-															id={`self_assessment_preview_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
+															id={`self_assessment_preview_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
 															onClick={(e: any) => {
 																handleClose();
 																handleEmployeeActionClick(
@@ -122,7 +140,9 @@ export const StarRating = (props: any) => {
 															<ListItemText primary={t('Self Assessment')} />
 														</ListItem>
 														<ListItem
-															id={`user_performance_snapshot_drawer_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
+															id={`user_performance_snapshot_drawer_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
 															onClick={(e) => {
 																handleClose();
 																handleEmployeeActionClick(
@@ -142,7 +162,9 @@ export const StarRating = (props: any) => {
 															<ListItemText primary={t('performanceSnapshot')} />
 														</ListItem>
 														<ListItem
-															id={`one_on_one_with_employee_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
+															id={`one_on_one_with_employee_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
 															onClick={(e) => {
 																handleClose();
 																handleEmployeeActionClick(
@@ -176,18 +198,24 @@ export const StarRating = (props: any) => {
 								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
 									<Box
 										className={`assessment-rating-box ${
-											question?.isQuestionError ? 'assessment-rating-box-error' : ''
+											getDetailsBasedOnKey('isQuestionError') ? 'assessment-rating-box-error' : ''
 										}`}
 									>
 										<Rating
-											name={`${question?.performanceRoleLinkedFormScales?.name || ''}_${question?.ratingAssessmentId}`}
+											name={`${
+												question?.performanceRoleLinkedFormScales?.name
+													? question?.performanceRoleLinkedFormScales?.name.replaceAll(' ', '_')
+													: ''
+											}_${getDetailsBasedOnKey('ratingAssessmentId')}`}
 											precision={1}
 											size='large'
 											icon={<StarFilledIcon />}
 											emptyIcon={<StarBorderIcon />}
 											disabled={isViewMode}
 											value={getSelectedStartValueIndex(
-												question?.ratingValue ? parseInt(question?.ratingValue) : question?.ratingValue,
+												getDetailsBasedOnKey('ratingValue')
+													? parseInt(getDetailsBasedOnKey('ratingValue'))
+													: getDetailsBasedOnKey('ratingValue'),
 												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 											)}
 											max={question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length}
@@ -203,7 +231,7 @@ export const StarRating = (props: any) => {
 															newValue - 1
 													  ]?.performanceRoleLinkedFormScaleDetailId
 													: 0;
-												// console.log('selectedStarId ===>', selectedStarId);
+
 												handleChangeStarQuestionValue(
 													event,
 													selectedStarId || newValue,
@@ -225,36 +253,36 @@ export const StarRating = (props: any) => {
 											}}
 										/>
 										{/* {question?.starRatingHoverValue !== -1 ? (
-		<Typography variant='body2'>
-			{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
-				question?.starRatingHoverValue - 1
-			]?.name || ''}
-		</Typography>
-	) : (
-		<></>
-	)} */}
+											<Typography variant='body2'>
+												{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+													question?.starRatingHoverValue - 1
+												]?.name || ''}
+											</Typography>
+										) : (
+											<></>
+										)} */}
 									</Box>
 								) : (
 									<></>
 								)}
-								{question?.isCommentBoxAvailable && question?.questionCommentBox && isViewMode ? (
+								{question?.isCommentBoxAvailable && getDetailsBasedOnKey('questionCommentBox') && isViewMode ? (
 									<Box className='view-only-comment long-text'>
 										<Box
 											dangerouslySetInnerHTML={{
-												__html: question?.questionCommentBox || '',
+												__html: getDetailsBasedOnKey('questionCommentBox') || '',
 											}}
 										></Box>
 									</Box>
 								) : question?.isCommentBoxAvailable && !isViewMode ? (
 									<Box
 										className={`assess-comment-box ${
-											question?.isQuestionCommentError ? 'assess-comment-box-error' : ''
+											getDetailsBasedOnKey('isQuestionCommentError') ? 'assess-comment-box-error' : ''
 										}`}
 									>
-										{question?.isQuestionCommentError ? (
+										{getDetailsBasedOnKey('isQuestionCommentError') ? (
 											<Box className='error-field'>
 												<Typography variant='body2' className='helperText-bottom'>
-													{question?.isQuestionCommentErrorMsg}
+													{getDetailsBasedOnKey('isQuestionCommentErrorMsg')}
 												</Typography>
 											</Box>
 										) : (
@@ -272,7 +300,7 @@ export const StarRating = (props: any) => {
 											handleClick={(e: any) =>
 												handleCommentsToggle(
 													e,
-													question?.performanceRoleLinkedFormDetailsId,
+													getDetailsBasedOnKey('performanceRoleLinkedFormDetailsId'),
 													question,
 													questionIndex,
 													section,
@@ -280,21 +308,21 @@ export const StarRating = (props: any) => {
 												)
 											}
 										/>
-										<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
+										<Collapse in={getDetailsBasedOnKey('isCommentExpand')} className='assessment-comments-field'>
 											<Box className='assess-comment-field editior-pane'>
 												{/* {isViewMode ? (
-									<Box
-										dangerouslySetInnerHTML={{
-											__html: question?.questionCommentBox || '',
-										}}
-									></Box>
-								) : ( */}
+													<Box
+														dangerouslySetInnerHTML={{
+															__html: question?.questionCommentBox || '',
+														}}
+													></Box>
+												) : ( */}
 												<CkEditor
 													placeholder={t('Write your comments')}
 													showEmoticons={true}
-													value={question?.questionCommentBox || ''}
+													value={getDetailsBasedOnKey('questionCommentBox') || ''}
 													handleEditorChange={(value: string) => {
-														if (question?.questionCommentBox !== value) {
+														if (getDetailsBasedOnKey('questionCommentBox') !== value) {
 															handleChangeQuestionComment(value, question, questionIndex, section, sectionIndex);
 														}
 													}}

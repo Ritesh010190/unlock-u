@@ -781,7 +781,10 @@ export const UserThreeSixtyList = (props: any) => {
 					{bottomMessageDetails &&
 					bottomMessageDetails?.scoreCalculatedUpon &&
 					bottomMessageDetails?.threeSixtyStartDate &&
-					bottomMessageDetails?.dueDate ? (
+					bottomMessageDetails?.dueDate &&
+					isThreeSixtyEnabledValue &&
+					threeSixtyAssessmentUserList &&
+					threeSixtyAssessmentUserList.length ? (
 						<Box className='team-assessment-note'>
 							<Box className='note-box'>
 								<Typography variant='h6'>Note:</Typography>

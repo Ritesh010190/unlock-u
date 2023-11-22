@@ -1131,7 +1131,7 @@ export const TeamsAssessment = (props: any) => {
 										)}
 									</TableContainer>
 
-									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon ? (
+									{userList && userList.length && teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon ? (
 										<Box className='team-assessment-note'>
 											<Box className='note-box'>
 												<Typography variant='h6'>Note:</Typography>
