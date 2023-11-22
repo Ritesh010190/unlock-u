@@ -216,7 +216,7 @@ export const UserAssessmentForm = (props: any) => {
 			) : assessmentFormDetails && assessmentFormDetails?.length === 0 ? (
 				<>No data found</>
 			) : !assessmentFormDetails ? (
-				<>Loading</>
+				<Box className='loading-center-type1'>Loading</Box>
 			) : (
 				<></>
 			)}
