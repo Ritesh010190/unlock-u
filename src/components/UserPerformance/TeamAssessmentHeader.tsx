@@ -283,7 +283,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									>
 										<Typography variant='h5'>
 											{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && <AlertInfoIcon />}
-											{t('assessment360degree')}
+											<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 										</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate)} to{' '}
@@ -311,6 +311,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 									<Box className='box-content'>
 										<Typography variant='h5'>{t('committedOKRs')}</Typography>
+										<Typography variant='h6'></Typography>
 									</Box>
 								</Box>
 							)}
