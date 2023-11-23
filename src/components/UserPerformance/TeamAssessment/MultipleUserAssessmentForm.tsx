@@ -17,6 +17,9 @@ import { AlertInfoIcon, NextIcon } from '../../../config/svg/CommonSvg';
 import { AssessmentPopup } from '../../Common/AssessmentPopup';
 import AlertDialog from '../../Common/Dialog';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
+import { useDispatch } from 'react-redux';
+import { useSnackbar } from 'notistack';
+// import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
 
 export const MultipleUserAssessmentForm = (props: any) => {
 	const {
@@ -24,8 +27,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		// ===============================================
 		performanceCycleId,
 		performanceCycle,
-		handleSaveAsDraftAssessmentForm,
-		handleSubmitAssessmentForm,
 		loader,
 		setLoader,
 		isViewMode = false,
@@ -35,6 +36,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		getSelfAssessmentDetails,
 	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
@@ -88,7 +91,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				: details;
 		return updatedDetails;
 	};
-	console.log('multipleAssessmentResponse ===> ', multipleAssessmentResponse);
+	// console.log('multipleAssessmentResponse ===> ', multipleAssessmentResponse);
 
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
@@ -109,7 +112,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		const marks = scaleItems?.findIndex(
 			(item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedScaleId
 		);
-		return marks > -1 ? marks : 0;
+		return marks > -1 ? marks + 1 : 0;
 	};
 	const getSelectedStartValueIndex = (selectedStartId: any, starItem: any) => {
 		const marks = starItem?.findIndex((item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedStartId);
@@ -191,6 +194,176 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleSaveAsDraftAssessmentForm = async (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			setLoader(true);
+			if (assessmentFormDetails && assessmentFormDetails?.length) {
+				handleSaveAssessmentAPICall(Enums.ONE, Enums.ONE);
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleSubmitAssessmentForm = async (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			setLoader(true);
+			if (checkAssessmentFormValidation()) {
+				if (assessmentFormDetails && assessmentFormDetails?.length) {
+					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+				} else {
+					setLoader(false);
+				}
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+
+	const handleSaveAssessmentAPICall = async (status: any, performanceType = Enums.ONE) => {
+		try {
+			const requestPayload = {
+				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
+				ratingAssessmentId: multipleAssessmentResponse?.ratingAssessmentId || Enums.ZERO,
+				// employeeId: userDetails?.employeeId || Enums.ZERO,
+				// reportingTo: userDetails?.reportingTo || Enums.ZERO,
+				ratingAssessmentType: multipleAssessmentResponse?.ratingAssessmentType || Enums.ZERO,
+				status: status || Enums.ZERO,
+				performanceRoleLinkedFormSection: [...assessmentFormDetails],
+			};
+			console.log('requestPayload ===>', requestPayload);
+			const response: any = null; // await dispatch(saveMultipleAssessmentForm(requestPayload));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(
+					messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`,
+					{
+						variant: 'success',
+						autoHideDuration: 3000,
+					}
+				);
+
+				// if (performanceCycle?.performanceCycleId) {
+				// 	setLoader(true);
+				// 	getSelfAssessmentDetails(
+				// 		userDetails?.employeeId || Enums.ZERO,
+				// 		performanceCycle?.performanceCycleId || Enums.ZERO,
+				// 		performanceType || Enums.ONE
+				// 	);
+				// }
+				setIsFormEdited(false);
+				backClicked(true);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while updating assessment form.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const checkAssessmentFormValidation = () => {
+		let isFormValidated = true;
+		let firstErrorQuestion = 0;
+		let firstErrorQuestionComment = 0;
+		if (assessmentFormDetails && assessmentFormDetails?.length) {
+			let updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
+				const data = { ...item };
+				return data;
+			});
+			updatedAssessmentFormDetails = [...updatedAssessmentFormDetails].map((section: any) => {
+				const sectionData = { ...section };
+				if (
+					sectionData?.multiplePerformanceRoleLinkedFormDetails &&
+					sectionData?.multiplePerformanceRoleLinkedFormDetails?.length
+				) {
+					sectionData.multiplePerformanceRoleLinkedFormDetails =
+						sectionData.multiplePerformanceRoleLinkedFormDetails.map((ques: any) => {
+							const quesData = { ...ques };
+							quesData.multipleRatingAssessmentDetail =
+								quesData?.multipleRatingAssessmentDetail && quesData?.multipleRatingAssessmentDetail?.length
+									? quesData?.multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
+											const empData = { ...employee };
+											if (
+												quesData?.isQuestionsMandatory &&
+												(!empData?.ratingValue ||
+													(empData?.ratingValue &&
+														typeof empData.ratingValue === 'string' &&
+														empData.ratingValue.trim() === ''))
+											) {
+												empData.isQuestionError = true;
+												empData.isQuestionErrorMsg = 'This question is mandatory to answer';
+												firstErrorQuestion = ++firstErrorQuestion;
+												isFormValidated = false;
+											}
+											if (quesData?.isCommentBoxAvailable && quesData?.isCommentBoxMandatory) {
+												if (
+													!empData?.questionCommentBox ||
+													(empData?.questionCommentBox && empData.questionCommentBox.trim() === '')
+												) {
+													empData.isCommentExpand = true;
+													empData.isQuestionCommentError = true;
+													empData.isQuestionCommentErrorMsg = 'This question comment is mandatory to answer';
+													firstErrorQuestionComment = ++firstErrorQuestionComment;
+													isFormValidated = false;
+												}
+											}
+											// console.log(firstErrorQuestion, firstErrorQuestionComment);
+											if (firstErrorQuestion === 1) {
+												scrollTo(
+													`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
+												);
+											} else {
+												// if (firstErrorQuestionComment === 1) {
+												// 	scrollTo(
+												// 		`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
+												// 	);
+												// }
+											}
+											return empData;
+									  })
+									: [];
+
+							return quesData;
+						});
+				}
+
+				return sectionData;
+			});
+			// console.log('updatedAssessmentFormDetails ===>', updatedAssessmentFormDetails);
+			setAssessmentFormDetails([...updatedAssessmentFormDetails]);
+		}
+		return isFormValidated;
+	};
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			const element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 180 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 100);
+	};
 	// =========================================================================================
 	const handleChangeStarQuestionValue = (
 		event: any,
@@ -199,10 +372,17 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		questionIndex: number,
 		section: any,
 		sectionIndex: number,
-		employeeDetails: any
+		employeeDetails: any,
+		employeeIndex: number
 	) => {
 		try {
-			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value);
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value
+			);
 		} catch (error) {
 			console.error(error);
 		}
@@ -214,12 +394,19 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		questionIndex: number,
 		section: any,
 		sectionIndex: number,
-		employeeDetails: any
+		employeeDetails: any,
+		employeeIndex: number
 	) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'starRatingHoverValue', value);
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'starRatingHoverValue',
+				value
+			);
 		} catch (error) {
 			console.error(error);
 		}
@@ -233,12 +420,20 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		section: any,
 		sectionIndex: number,
 		isCommitted: boolean,
-		employeeDetails: any
+		employeeDetails: any,
+		employeeIndex: number
 	) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value, isCommitted);
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value,
+				isCommitted
+			);
 		} catch (error) {
 			console.error(error);
 		}
@@ -250,12 +445,19 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		questionIndex: number,
 		section: any,
 		sectionIndex: number,
-		employeeDetails: any
+		employeeDetails: any,
+		employeeIndex: number
 	) => {
 		try {
 			event.preventDefault();
 			event.stopPropagation();
-			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value);
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value
+			);
 		} catch (error) {
 			console.error(error);
 		}
@@ -266,10 +468,17 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		questionIndex: number,
 		section: any,
 		sectionIndex: number,
-		employeeDetails: any
+		employeeDetails: any,
+		employeeIndex: number
 	) => {
 		try {
-			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'questionCommentBox', value);
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'questionCommentBox',
+				value
+			);
 		} catch (error) {
 			console.error(error);
 		}
@@ -280,10 +489,17 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		questionIndex: number,
 		section: any,
 		sectionIndex: number,
-		employeeDetails: any
+		employeeDetails: any,
+		employeeIndex: number
 	) => {
 		try {
-			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'ratingValue', value);
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value
+			);
 		} catch (error) {
 			console.error(error);
 		}
@@ -295,18 +511,25 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		questionIndex: number,
 		section: any,
 		sectionIndex: number,
-		employeeDetails: any
+		employeeDetails: any,
+		employeeIndex: number
 	) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			updateAssessmentFormDetails(employeeDetails, sectionIndex, questionIndex, 'isCommentExpand', value);
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'isCommentExpand',
+				value
+			);
 		} catch (error) {
 			console.error(error);
 		}
 	};
 	const updateAssessmentFormDetails = (
-		employeeDetails: any,
+		employeeInfo: any,
 		sectionIndex: number,
 		questionIndex: number,
 		keyName: string,
@@ -320,6 +543,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			// console.log('assessmentFormDetails ===> ', assessmentFormDetails);
 			// /*
 			if (assessmentFormDetails && assessmentFormDetails?.length) {
+				const { employeeDetails, employeeIndex = 0 } = employeeInfo;
 				const updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
 					const data = { ...item };
 					return data;
@@ -329,33 +553,29 @@ export const MultipleUserAssessmentForm = (props: any) => {
 						? updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails?.map(
 								(ques: any, quesIndex: number) => {
 									const quesData = { ...ques };
-									const { multipleRatingAssessmentDetail } = quesData;
-									const findEmployeeIndex =
-										multipleRatingAssessmentDetail && multipleRatingAssessmentDetail?.length
-											? multipleRatingAssessmentDetail.findIndex(
-													(emp: any) => emp?.employeeId === employeeDetails?.employeeId
-											  )
-											: -1;
-
 									if (quesIndex === questionIndex && keyName) {
 										if (keyName === 'isCommentExpand') {
-											quesData.multipleRatingAssessmentDetail[findEmployeeIndex][keyName] =
-												!quesData.multipleRatingAssessmentDetail[findEmployeeIndex]?.isCommentExpand;
+											quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] =
+												!quesData.multipleRatingAssessmentDetail[employeeIndex]?.isCommentExpand;
 										} else {
 											if (keyName !== 'starRatingHoverValue' || scaleCommittedFlag) {
-												quesData.multipleRatingAssessmentDetail[findEmployeeIndex].isQuestionError = false;
-												quesData.multipleRatingAssessmentDetail[findEmployeeIndex].isQuestionErrorMsg = '';
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionError = false;
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionErrorMsg = '';
 											}
 											if (keyName === 'questionCommentBox') {
-												quesData.multipleRatingAssessmentDetail[findEmployeeIndex].isQuestionCommentError = false;
-												quesData.multipleRatingAssessmentDetail[findEmployeeIndex].isQuestionCommentErrorMsg = '';
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentError = false;
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentErrorMsg = '';
 											}
 											if (keyName === 'ratingValue') {
-												quesData.multipleRatingAssessmentDetail[findEmployeeIndex][keyName] = value
-													? String(value)
-													: '';
+												quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value ? String(value) : '';
+												if (
+													quesData?.isCommentBoxMandatory &&
+													!quesData.multipleRatingAssessmentDetail[employeeIndex]?.questionCommentBox
+												) {
+													quesData.multipleRatingAssessmentDetail[employeeIndex].isCommentExpand = true;
+												}
 											} else {
-												quesData.multipleRatingAssessmentDetail[findEmployeeIndex][keyName] = value;
+												quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value;
 											}
 										}
 										// if (keyName1) {
@@ -367,8 +587,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 						  )
 						: [];
 				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
-				// console.log(updatedAssessmentFormDetails);
-				// console.log(keyName);
 				if (keyName !== 'starRatingHoverValue') {
 					setIsFormEdited(true);
 				}
@@ -390,7 +608,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 	) => {
 		try {
 			// type 1 (Self Assessment) 2 (Snapshot) 3 (1-on-1)
-			console.log(type, employeeDetails, performanceCycleId);
 			if (type === 1) {
 				handlePopupClick(e, employeeDetails);
 			} else if (type === 2) {
@@ -477,26 +694,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																<Box className='user-assess-ques-des'>
 																	{multipleRatingAssessmentDetail && multipleRatingAssessmentDetail?.length ? (
 																		multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
-																			const {
-																				performanceRoleLinkedFormDetailsId,
-																				performanceRoleLinkedFormScaleId,
-																				// performanceRoleLinkedFormSectionId,
-																				questionCommentBox,
-																				ratingAssessmentDetailId,
-																				ratingAssessmentId,
-																				ratingValue,
-																				isCommentExpand,
-																				starRatingHoverValue,
-																				isQuestionError,
-																				isQuestionErrorMsg,
-																				isQuestionCommentError,
-																				isQuestionCommentErrorMsg,
-																				// emailId,
-																				// employeeId,
-																				// firstName,
-																				// lastName,
-																				// imagePath,
-																			} = employee;
 																			return (
 																				<>
 																					{questionsType === Enums.ONE ? (
@@ -506,22 +703,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								section={section}
 																								sectionIndex={sectionIndex}
 																								questionIndex={questionIndex}
-																								question={{
-																									...question,
-																									performanceRoleLinkedFormDetailsId,
-																									performanceRoleLinkedFormScaleId,
-																									// performanceRoleLinkedFormSectionId,
-																									questionCommentBox,
-																									ratingAssessmentDetailId,
-																									ratingAssessmentId,
-																									ratingValue,
-																									isCommentExpand,
-																									starRatingHoverValue,
-																									isQuestionError,
-																									isQuestionErrorMsg,
-																									isQuestionCommentError,
-																									isQuestionCommentErrorMsg,
-																								}}
+																								question={question}
 																								getQuestionNumber={getQuestionNumber}
 																								isViewMode={isViewMode}
 																								getSelectedStartValueIndex={getSelectedStartValueIndex}
@@ -541,7 +723,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										questionIndex,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								handleChangeStarQuestionHoverValue={(
@@ -559,7 +742,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										questionIndex,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								handleCommentsToggle={(
@@ -577,7 +761,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										questionIndex,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								handleChangeQuestionComment={(
@@ -593,7 +778,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										question,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								isMultipleUserAssessment={true}
@@ -608,22 +794,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								section={section}
 																								sectionIndex={sectionIndex}
 																								questionIndex={questionIndex}
-																								question={{
-																									...question,
-																									performanceRoleLinkedFormDetailsId,
-																									performanceRoleLinkedFormScaleId,
-																									// performanceRoleLinkedFormSectionId,
-																									questionCommentBox,
-																									ratingAssessmentDetailId,
-																									ratingAssessmentId,
-																									ratingValue,
-																									isCommentExpand,
-																									starRatingHoverValue,
-																									isQuestionError,
-																									isQuestionErrorMsg,
-																									isQuestionCommentError,
-																									isQuestionCommentErrorMsg,
-																								}}
+																								question={question}
 																								getQuestionNumber={getQuestionNumber}
 																								isViewMode={isViewMode}
 																								handleCommentsToggle={(
@@ -641,7 +812,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										questionIndex,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								handleChangeQuestionComment={(
@@ -657,7 +829,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										question,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								handleChangeMultiChoiceQuestionValue={(
@@ -675,7 +848,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										questionIndex,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
@@ -691,22 +865,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								section={section}
 																								sectionIndex={sectionIndex}
 																								questionIndex={questionIndex}
-																								question={{
-																									...question,
-																									performanceRoleLinkedFormDetailsId,
-																									performanceRoleLinkedFormScaleId,
-																									// performanceRoleLinkedFormSectionId,
-																									questionCommentBox,
-																									ratingAssessmentDetailId,
-																									ratingAssessmentId,
-																									ratingValue,
-																									isCommentExpand,
-																									starRatingHoverValue,
-																									isQuestionError,
-																									isQuestionErrorMsg,
-																									isQuestionCommentError,
-																									isQuestionCommentErrorMsg,
-																								}}
+																								question={question}
 																								getQuestionNumber={getQuestionNumber}
 																								isViewMode={isViewMode}
 																								handleCommentsToggle={(
@@ -724,7 +883,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										questionIndex,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								handleChangeQuestionComment={(
@@ -740,7 +900,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										question,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								getSelectedScaleValueIndex={getSelectedScaleValueIndex}
@@ -764,7 +925,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										section,
 																										sectionIndex,
 																										isCommitted,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								isMultipleUserAssessment={true}
@@ -779,22 +941,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																								section={section}
 																								sectionIndex={sectionIndex}
 																								questionIndex={questionIndex}
-																								question={{
-																									...question,
-																									performanceRoleLinkedFormDetailsId,
-																									performanceRoleLinkedFormScaleId,
-																									// performanceRoleLinkedFormSectionId,
-																									questionCommentBox,
-																									ratingAssessmentDetailId,
-																									ratingAssessmentId,
-																									ratingValue,
-																									isCommentExpand,
-																									starRatingHoverValue,
-																									isQuestionError,
-																									isQuestionErrorMsg,
-																									isQuestionCommentError,
-																									isQuestionCommentErrorMsg,
-																								}}
+																								question={question}
 																								getQuestionNumber={getQuestionNumber}
 																								isViewMode={isViewMode}
 																								handleChangeShortQuestionValue={(
@@ -810,7 +957,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																										questionIndex,
 																										section,
 																										sectionIndex,
-																										employee
+																										employee,
+																										employeeIndex
 																									)
 																								}
 																								isMultipleUserAssessment={true}
@@ -859,8 +1007,20 @@ export const MultipleUserAssessmentForm = (props: any) => {
 									disabled={loader || !isFormEdited}
 								/>
 								<Box className={'action-right'}>
-									<OKRButton className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} disabled={loader} />
-									<OKRButton className={'btn-primary'} id={'btn-submit'} text={t('Submit')} disabled={loader} />
+									<OKRButton
+										className={'btn-link'}
+										id={'btn-save-draft'}
+										text={t('saveDraft')}
+										disabled={loader}
+										handleClick={handleSaveAsDraftAssessmentForm}
+									/>
+									<OKRButton
+										className={'btn-primary'}
+										id={'btn-submit'}
+										text={t('Submit')}
+										disabled={loader}
+										handleClick={handleSubmitAssessmentForm}
+									/>
 									{/* <Box className='sliding-btn'>
 									<OKRButton
 										className={'btn-link prev-link'}
