@@ -31,35 +31,56 @@ export const ShortAnswerRating = (props: any) => {
 		setAnchorEl(null);
 	};
 
+	const getDetailsBasedOnKey = (keyName: string) => {
+		const selectedKeyValue = isMultipleUserAssessment ? employeeDetails[keyName] : question[keyName];
+
+		return isMultipleUserAssessment && keyName === 'ratingAssessmentId'
+			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
+			: selectedKeyValue || '';
+	};
+
 	return (
 		<>
 			<Box className={`${isMultipleUserAssessment ? 'user-multiple-row' : 'user-assess-ques-panel light-blue-panel'}`}>
 				<Box className='user-assess-ques-type user-assess-ques-descriptive'>
-					<Box className='user-assess-ques-title'>
-						{question?.isQuestionError ? (
-							<Box className='error-field'>
-								<Typography variant='body2' className='helperText-bottom'>
-									{question?.isQuestionErrorMsg}
-								</Typography>
-							</Box>
-						) : (
-							<></>
-						)}
-						{!isMultipleUserAssessment ? (
+					{!isMultipleUserAssessment ? (
+						<Box className='user-assess-ques-title'>
+							{getDetailsBasedOnKey('isQuestionError') ? (
+								<Box className='error-field'>
+									<Typography variant='body2' className='helperText-bottom'>
+										{getDetailsBasedOnKey('isQuestionErrorMsg')}
+									</Typography>
+								</Box>
+							) : (
+								<></>
+							)}
+							{/* {!isMultipleUserAssessment ? ( */}
 							<Typography>
 								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 								{question?.questionsName || ''}{' '}
 								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 							</Typography>
-						) : (
+							{/* ) : (
 							<></>
-						)}
-					</Box>
+						)} */}
+						</Box>
+					) : (
+						<></>
+					)}
 					<Box className='user-assess-ques-des'>
 						<Box className='user-assess-ques-row'>
 							{isMultipleUserAssessment ? (
 								<Box className='user-assess-ques-left'>
 									<Box className='user-info'>
+										{getDetailsBasedOnKey('isQuestionError') ? (
+											<Box className='error-field'>
+												<Typography variant='body2' className='helperText-bottom'>
+													{getDetailsBasedOnKey('isQuestionErrorMsg')}
+												</Typography>
+											</Box>
+										) : (
+											<></>
+										)}
 										<Box className='user-img'>
 											{employeeDetails?.imagePath ? (
 												<Avatar className='avatar-default' src={employeeDetails.imagePath} />
@@ -89,7 +110,9 @@ export const ShortAnswerRating = (props: any) => {
 												children={
 													<>
 														<ListItem
-															id={`self_assessment_preview_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
+															id={`self_assessment_preview_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
 															onClick={(e) => {
 																handleClose();
 																handleEmployeeActionClick(
@@ -109,7 +132,9 @@ export const ShortAnswerRating = (props: any) => {
 															<ListItemText primary={t('Self Assessment')} />
 														</ListItem>
 														<ListItem
-															id={`user_performance_snapshot_drawer_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
+															id={`user_performance_snapshot_drawer_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
 															onClick={(e) => {
 																handleClose();
 																handleEmployeeActionClick(
@@ -129,7 +154,9 @@ export const ShortAnswerRating = (props: any) => {
 															<ListItemText primary={t('performanceSnapshot')} />
 														</ListItem>
 														<ListItem
-															id={`one_on_one_with_employee_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
+															id={`one_on_one_with_employee_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
 															onClick={(e) => {
 																handleClose();
 																handleEmployeeActionClick(
@@ -158,21 +185,23 @@ export const ShortAnswerRating = (props: any) => {
 								<></>
 							)}
 							<Box className='user-assess-ques-right'>
-								{isViewMode && question?.ratingValue ? (
+								{isViewMode && getDetailsBasedOnKey('ratingValue') ? (
 									<Box
 										className='long-text'
 										dangerouslySetInnerHTML={{
-											__html: question?.ratingValue || '',
+											__html: getDetailsBasedOnKey('ratingValue') || '',
 										}}
 									></Box>
 								) : !isViewMode ? (
-									<Box className={`${question?.isQuestionError ? 'assessment-descriptive-box-error' : ''}`}>
+									<Box
+										className={`${getDetailsBasedOnKey('isQuestionError') ? 'assessment-descriptive-box-error' : ''}`}
+									>
 										<CkEditor
 											placeholder={t('Write your answer')}
 											showEmoticons={true}
-											value={question?.ratingValue || ''}
+											value={getDetailsBasedOnKey('ratingValue') || ''}
 											handleEditorChange={(value: string) => {
-												if (question?.ratingValue !== value) {
+												if (getDetailsBasedOnKey('ratingValue') !== value) {
 													handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
 												}
 											}}
