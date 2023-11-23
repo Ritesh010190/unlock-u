@@ -56,10 +56,10 @@ export const TeamAssessmentDetail = (props: any) => {
 	useEffect(() => {
 		if (employeeAssessmentResponse?.performanceRoleLinkedFormSection) {
 			setLoader(false);
-			setAssessmentFormDetails(employeeAssessmentResponse?.performanceRoleLinkedFormSection);
+			setAssessmentFormDetails(addQuestionNumber(employeeAssessmentResponse?.performanceRoleLinkedFormSection));
 		}
 		if (employeeAssessmentResponse) {
-			setFullAssessmentFormDetails(employeeAssessmentResponse);
+			setFullAssessmentFormDetails(addQuestionNumber(employeeAssessmentResponse));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeAssessmentResponse]);
@@ -114,12 +114,12 @@ export const TeamAssessmentDetail = (props: any) => {
 		if (type === 1) {
 			if (modalProps?.type === 'ClearForm') {
 				if (employeeAssessmentResponse?.performanceRoleLinkedFormSection) {
-					setAssessmentFormDetails(employeeAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(employeeAssessmentResponse?.performanceRoleLinkedFormSection));
 					setIsFormEdited(false);
 				}
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				if (modalProps?.event) {
-					setAssessmentFormDetails(employeeAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(employeeAssessmentResponse?.performanceRoleLinkedFormSection));
 					setIsFormEdited(false);
 					const { target } = modalProps.event;
 					const clonedNativeEvent = document.createEvent('HTMLEvents');
@@ -188,7 +188,7 @@ export const TeamAssessmentDetail = (props: any) => {
 				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
 			} else {
 				if (employeeAssessmentResponse?.performanceRoleLinkedFormSection) {
-					setAssessmentFormDetails(employeeAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(employeeAssessmentResponse?.performanceRoleLinkedFormSection));
 				}
 			}
 		} catch (error) {
@@ -287,7 +287,7 @@ export const TeamAssessmentDetail = (props: any) => {
 				return sectionData;
 			});
 
-			setAssessmentFormDetails([...updatedAssessmentFormDetails]);
+			setAssessmentFormDetails(addQuestionNumber([...updatedAssessmentFormDetails]));
 		}
 		return isFormValidated;
 	};
@@ -457,7 +457,7 @@ export const TeamAssessmentDetail = (props: any) => {
 							}
 					  )
 					: [];
-				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
+				setAssessmentFormDetails(addQuestionNumber([...updatedAssessmentFormDetails]));
 				// console.log(keyName);
 				if (keyName !== 'starRatingHoverValue') {
 					setIsFormEdited(true);
@@ -470,6 +470,26 @@ export const TeamAssessmentDetail = (props: any) => {
 
 	const getRatingData = (type: number) => {
 		getEmployeeAssessmentDetails(employeeId || Enums.ZERO, performanceCycle?.performanceCycleId || Enums.ZERO, type);
+	};
+	const addQuestionNumber = (details: any) => {
+		let quesNumber = 0;
+		const updatedDetails =
+			details && details?.length
+				? [...details].map((section: any) => {
+						if (section?.performanceRoleLinkedFormDetails && section?.performanceRoleLinkedFormDetails?.length) {
+							section.performanceRoleLinkedFormDetails = section?.performanceRoleLinkedFormDetails.map(
+								(question: any) => {
+									quesNumber = quesNumber + 1;
+									question.questionNumber = quesNumber;
+
+									return question;
+								}
+							);
+						}
+						return section;
+				  })
+				: details;
+		return updatedDetails;
 	};
 	return (
 		<>
