@@ -651,11 +651,11 @@ export const TeamsAssessment = (props: any) => {
 																<Typography
 																	variant='body2'
 																	className={
-																		sortingColumn === 'employeeDetailsResponse.firstName'
+																		sortingColumn === 'firstName'
 																			? `sort-title ${sortOrder}`
 																			: 'sort-title asc'
 																	}
-																	onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
+																	onClick={(e) => sortUserList(e, 'firstName')}
 																	id={'sort-name'}
 																>
 																	<span className='sortable-label'>
@@ -834,7 +834,7 @@ export const TeamsAssessment = (props: any) => {
 																			{user.finalRatingId > 0 ? (
 																				<>
 																					<Typography
-																						className='cursor-pointer'
+																						className='cursor-pointer clickable-text'
 																						onClick={(e: any) => {
 																							teamTakeAssessment(e, user);
 																						}}
@@ -854,7 +854,7 @@ export const TeamsAssessment = (props: any) => {
 																					{user.isManagerAssessmentCompleted ? (
 																						<>
 																							<Typography
-																								className='cursor-pointer'
+																								className='cursor-pointer clickable-text'
 																								onClick={(e: any) => {
 																									teamTakeAssessment(e, user);
 																								}}
@@ -1043,7 +1043,7 @@ export const TeamsAssessment = (props: any) => {
 																							{/* <Box className='btn-wrap-box '>
 																								<Typography>{user.finalScore} </Typography>
 																							</Box> */}
-																							<Box className='btn-wrap-box '>
+																							<Box className='btn-wrap-box full-width'>
 																								<OKRButton
 																									handleClick={(e: any) => {
 																										teamTakeAssessment(e, user, true);
@@ -1130,69 +1130,91 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</TableContainer>
-									{teamAssessmentResponse?.myTeamsAssessment ? (
-										<Box className='team-assessment-note'>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('Due dates for assessments')}:
-											</Typography>
-											<Box className='note-list'>
-												<Typography variant='h6' className='font-weight-normal'>
-													{t('selfLabel')}
-													<span className='dash'> - </span>
-													{`${getMonthDateYear(
-														teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
-													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}`}
-												</Typography>
-												<Typography variant='h6' className='font-weight-normal'>
-													{t('managerLabel')}
-													<span className='dash'> - </span>
-													{`${getMonthDateYear(
-														teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate
-													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}`}
-												</Typography>
-												<Typography variant='h6' className='font-weight-normal'>
-													<Typography
-														component={'span'}
-														variant='h6'
-														className='font-weight-normal'
-														dangerouslySetInnerHTML={{
-															__html: t('threeSixty'),
-														}}
-													></Typography>
-													<span className='dash'> - </span>
-													{`${getMonthDateYear(
-														teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
-													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}`}
-												</Typography>
-												<Typography variant='h6' className='font-weight-normal'>
-													{t('FinalLabel')}
-													<span className='dash'> - </span>
-													{`${getMonthDateYear(
-														teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate
-													)} to ${getMonthDateYear(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}`}
-												</Typography>
-											</Box>
-										</Box>
-									) : (
-										<></>
-									)}
-									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon ? (
+
+									{userList && userList.length && teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon ? (
 										<Box className='team-assessment-note'>
 											<Box className='note-box'>
-												<Typography
-													variant='h6'
-													className='font-weight-normal'
-													dangerouslySetInnerHTML={{
-														__html: t('threeSixtyNote', {
-															count: teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || Enums.ZERO,
-														}),
-													}}
-												></Typography>
+												<Typography variant='h6'>Note:</Typography>
+												<List>
+													{teamAssessmentResponse?.myTeamsAssessment ? (
+														<ListItem>
+															<Box className='team-assessment-note'>
+																<Typography variant='h6' className='font-weight-normal'>
+																	{t('Due dates for assessments')}:
+																</Typography>
+																<Box className='note-list'>
+																	<Typography variant='h6' className='font-weight-normal'>
+																		{t('selfLabel')}
+																		<span className='dash'> - </span>
+																		{`${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
+																		)} to ${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate
+																		)}`}
+																	</Typography>
+																	<Typography variant='h6' className='font-weight-normal'>
+																		{t('managerLabel')}
+																		<span className='dash'> - </span>
+																		{`${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.managerRatingStartDate
+																		)} to ${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate
+																		)}`}
+																	</Typography>
+																	<Typography variant='h6' className='font-weight-normal'>
+																		<Typography
+																			component={'span'}
+																			variant='h6'
+																			className='font-weight-normal'
+																			dangerouslySetInnerHTML={{
+																				__html: t('threeSixty'),
+																			}}
+																		></Typography>
+																		<span className='dash'> - </span>
+																		{`${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
+																		)} to ${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate
+																		)}`}
+																	</Typography>
+																	<Typography variant='h6' className='font-weight-normal'>
+																		{t('FinalLabel')}
+																		<span className='dash'> - </span>
+																		{`${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate
+																		)} to ${getMonthDateYear(
+																			teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate
+																		)}`}
+																	</Typography>
+																</Box>
+															</Box>
+														</ListItem>
+													) : (
+														<></>
+													)}
+													<ListItem>
+														<Typography
+															variant='h6'
+															className='font-weight-normal'
+															dangerouslySetInnerHTML={{
+																__html: t('threeSixtyNote', {
+																	count: teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || Enums.ZERO,
+																}),
+															}}
+														></Typography>
+													</ListItem>
+													<ListItem>
+														<Typography variant='h6' className='font-weight-normal'>
+															{t('threeSixtyNote1')}
+														</Typography>
+													</ListItem>{' '}
+													<ListItem>
+														<Typography variant='h6' className='font-weight-normal'>
+															{t('threeSixtyNote2')}
+														</Typography>
+													</ListItem>
+												</List>
 											</Box>
-											{/* <Typography variant='h6' className='font-weight-normal'>
-												{t('Assessment score to be calculated upon ')}{' '}
-												{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon || 0}
-											</Typography> */}
 										</Box>
 									) : (
 										<></>

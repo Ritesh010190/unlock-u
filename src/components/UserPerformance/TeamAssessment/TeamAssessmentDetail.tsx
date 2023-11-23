@@ -469,11 +469,7 @@ export const TeamAssessmentDetail = (props: any) => {
 	};
 
 	const getRatingData = (type: number) => {
-		getEmployeeAssessmentDetails(
-			employeeId || Enums.ZERO,
-			performanceCycle?.performanceCycleId || Enums.ZERO,
-			type
-		);
+		getEmployeeAssessmentDetails(employeeId || Enums.ZERO, performanceCycle?.performanceCycleId || Enums.ZERO, type);
 	};
 	return (
 		<>

@@ -94,6 +94,12 @@ export const UserAssessmentHeader = (props: any) => {
 	};
 	const show360Rating = () => {
 		setActiveTile(3);
+		setLoader(true);
+		getSelfAssessmentDetails(
+			userDetails?.employeeId || Enums.ZERO,
+			performanceCycle?.performanceCycleId || Enums.ZERO,
+			Enums.THREE
+		);
 	};
 	return (
 		<>
@@ -103,7 +109,9 @@ export const UserAssessmentHeader = (props: any) => {
 						<Box className='user-assessment-box-area-left'>
 							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
 								<Box
-									className={`assessment-box ${activeTile === 1 && 'active'}`}
+									className={`assessment-box ${
+										selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? 'enable-box' : ''
+									} ${activeTile === 1 && 'active'}`}
 									onClick={() => {
 										showSelfRating();
 									}}
@@ -208,7 +216,9 @@ export const UserAssessmentHeader = (props: any) => {
 
 							{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
 								<Box
-									className={`assessment-box`}
+									className={`assessment-box  ${activeTile === 3 && 'active'} ${
+										selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? 'enable-box' : ''
+									}`}
 									onClick={() => {
 										if (selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible) {
 											show360Rating();
@@ -260,28 +270,30 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 							{/* {selfAssessmentVisibilityData.committedOkrAssessment.isManagerTileDisplay &&*/}
-							<Box className='assessment-box  '>
-								<Box className='box-outer-head'>
-									<Box className='box-head'>
-										<CommittedColoredIcon />
-										<Box className='box-head-right'>
-											<Typography variant='h2'>
-												{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
-											</Typography>
+							{selfAssessmentVisibilityData?.committedOkrAssessment?.isOkrTileDisplay && (
+								<Box className='assessment-box  '>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<CommittedColoredIcon />
+											<Box className='box-head-right'>
+												<Typography variant='h2'>
+													{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
+												</Typography>
+											</Box>
 										</Box>
 									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: selfAssessmentVisibilityData?.committedOkrAssessment?.okrProgressPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box className='box-content'>
+										<Typography variant='h5'>{t('committedOKRs')}</Typography>
+									</Box>
 								</Box>
-								<Box className='box-setting-des'>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('performsubText', {
-											performsubText: selfAssessmentVisibilityData?.committedOkrAssessment?.okrProgressPercentage,
-										})}
-									</Typography>
-								</Box>
-								<Box className='box-content'>
-									<Typography variant='h5'>{t('committedOKRs')}</Typography>
-								</Box>
-							</Box>
+							)}
 							<Box
 								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} `}
 								onClick={(e: any) => handleClick(e)}

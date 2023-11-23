@@ -384,6 +384,7 @@
 					//margin-right: 20px;
 					.user-info {
 						@include align-items(center);
+						position: relative;
 						.user-img {
 							.MuiAvatar-root {
 								margin-top: 0px;
