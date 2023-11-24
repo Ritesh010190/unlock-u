@@ -19,6 +19,7 @@ import AlertDialog from '../../Common/Dialog';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { useSnackbar } from 'notistack';
+import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
 // import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
 
 export const MultipleUserAssessmentForm = (props: any) => {
@@ -554,6 +555,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 								(ques: any, quesIndex: number) => {
 									const quesData = { ...ques };
 									if (quesIndex === questionIndex && keyName) {
+										// if (keyName === 'questionCommentBox') debugger;
 										if (keyName === 'isCommentExpand') {
 											quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] =
 												!quesData.multipleRatingAssessmentDetail[employeeIndex]?.isCommentExpand;
@@ -775,7 +777,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																									handleChangeQuestionComment(
 																										value,
 																										question,
-																										question,
+																										questionIndex,
 																										section,
 																										sectionIndex,
 																										employee,
@@ -826,7 +828,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																									handleChangeQuestionComment(
 																										value,
 																										question,
-																										question,
+																										questionIndex,
 																										section,
 																										sectionIndex,
 																										employee,
@@ -897,7 +899,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																									handleChangeQuestionComment(
 																										value,
 																										question,
-																										question,
+																										questionIndex,
 																										section,
 																										sectionIndex,
 																										employee,
