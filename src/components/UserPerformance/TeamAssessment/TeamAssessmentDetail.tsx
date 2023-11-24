@@ -491,6 +491,7 @@ export const TeamAssessmentDetail = (props: any) => {
 				: details;
 		return updatedDetails;
 	};
+
 	return (
 		<>
 			<Box className='page-sub-head no-pad-bottom'>
@@ -543,7 +544,7 @@ export const TeamAssessmentDetail = (props: any) => {
 			<div ref={ref}>
 				<UserAssessmentForm
 					callingFrom={'MyTeamsAssessment'}
-					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO}
+					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.finalRatingId > 0}
 					performanceCycle={performanceCycle}
 					questionTypeMasterData={questionTypeMasterData}
 					assessmentFormDetails={assessmentFormDetails}
