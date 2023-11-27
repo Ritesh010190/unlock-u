@@ -341,14 +341,35 @@
 }
 .add-perform-action {
 	@include flex;
-	@include justify-content(space-between);
+	@include justify-content(flex-end);
 	@include align-items(center);
 	margin-top: 34px;
+	.btn-primary {
+		margin-left: 0px;
+	}
 	.btn-link {
 		height: auto;
 		line-height: 22px;
+		margin-right: 30px;
 		svg {
 			margin-right: 10px;
+		}
+	}
+	.btn-section {
+		position: relative;
+		&:after {
+			content: '';
+			position: absolute;
+			right: 15px;
+			width: 3px;
+			height: 3px;
+			border-radius: 3px;
+			background-color: $color-bg-dot;
+			opacity: 0.5;
+			top: 12px;
+		}
+		button {
+			position: relative;
 		}
 	}
 }

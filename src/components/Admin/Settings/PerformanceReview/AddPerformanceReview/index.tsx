@@ -212,10 +212,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		let formsData: any = {};
 		editableDetails?.performanceRoleLinkedFormList.forEach((element: any) => {
 			//if (element.assessmentType) {
-				if (!formsData[element.performanceRoleId]) {
-					formsData[element.performanceRoleId] = {};
-				}
-				formsData[element.performanceRoleId][element.assessmentType] = element;
+			if (!formsData[element.performanceRoleId]) {
+				formsData[element.performanceRoleId] = {};
+			}
+			formsData[element.performanceRoleId][element.assessmentType] = element;
 			//}
 		});
 		setAssessmentFormSetting(formsData);
@@ -467,7 +467,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (
 				competencyRatingSettingTabValue === 0 &&
 				selectedTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item).length ===
-				performanceReviewRoleList?.entityList?.length
+					performanceReviewRoleList?.entityList?.length
 			) {
 				isPublish = true;
 			} else if (
@@ -588,8 +588,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setCycleDurationError(staticErrorObj);
 			const diff = moment(new Date(formatDate(end))).diff(new Date(formatDate(new Date()))) >= 0;
 
-			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}&performanceCycleId=${editableDetails?.performanceCycleId || 0
-				}`;
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}&performanceCycleId=${
+				editableDetails?.performanceCycleId || 0
+			}`;
 			const response: any = await dispatch(cycleDateOverlap(queryParams));
 			if (response) {
 				if (response?.data && response?.data?.status === 200) {
@@ -904,7 +905,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
 				startDate: startDate ? formatFeedbackDate(startDate) : '',
 				endDate: endDate ? formatFeedbackDate(endDate) : '',
-				performancePeriodStartDate:  performancePeriodStartDate ? formatFeedbackDate(performancePeriodStartDate) : null,
+				performancePeriodStartDate: performancePeriodStartDate ? formatFeedbackDate(performancePeriodStartDate) : null,
 				performancePeriodEndDate: performancePeriodEndDate ? formatFeedbackDate(performancePeriodEndDate) : null,
 				reviewDate: reviewDate ? formatFeedbackDate(reviewDate) : '',
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
@@ -1035,9 +1036,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		} else if (name === 'scoreCalculatedUponText') {
 			if (value === '' || (regexp.test(value) && value >= 5 && value <= 100)) {
 				setIsPerformanceFormEdited(true);
-				setPerformanceFormData({ ...performanceFormData, [name]: value,scoreCalculatedUpon:value, scoreCalculatedUponRadio: '' });
+				setPerformanceFormData({
+					...performanceFormData,
+					[name]: value,
+					scoreCalculatedUpon: value,
+					scoreCalculatedUponRadio: '',
+				});
 			} else {
-				setPerformanceFormData({ ...performanceFormData, [name]: '', scoreCalculatedUponRadio: '', scoreCalculatedUpon:'' });
+				setPerformanceFormData({
+					...performanceFormData,
+					[name]: '',
+					scoreCalculatedUponRadio: '',
+					scoreCalculatedUpon: '',
+				});
 			}
 		} else if (
 			name === 'isVisibleIfEachCompleted' ||
@@ -1211,10 +1222,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									{type === 'Add'
 										? t('addPerformReview')
 										: type === 'Edit'
-											? t('editPerformReview')
-											: type === 'Clone'
-												? t('clonePerformReview')
-												: t('viewPerformReview')}
+										? t('editPerformReview')
+										: type === 'Clone'
+										? t('clonePerformReview')
+										: t('viewPerformReview')}
 								</Typography>
 							</Box>
 						</Box>
@@ -1250,7 +1261,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								selectedPerformacePeriodDateRange={selectedPerformacePeriodDateRange}
 								setSelectedPerformacePeriodDateRange={setSelectedPerformacePeriodDateRange}
 							/>
-							
 						</Box>
 						<Box
 							id='performance_input_stream_scroll'
@@ -1504,28 +1514,31 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								assessmentError={assessmentError}
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 								editableDetails={editableDetails}
-
 							/>
 						</Box>
 						<Box className='add-perform-action'>
 							{type !== 'Edit' ? (
-								<OKRButton
-									disabled={loader}
-									icon={<CancelIcon />}
-									handleClick={handleBackButtonOnClick}
-									className={'btn-link'}
-									id={'btn-delete'}
-									text={t('cancelBtn')}
-								/>
+								<Box className='btn-section'>
+									<OKRButton
+										disabled={loader}
+										//icon={<CancelIcon />}
+										handleClick={handleBackButtonOnClick}
+										className={'btn-link'}
+										id={'btn-delete'}
+										text={t('cancelBtn')}
+									/>
+								</Box>
 							) : (
-								<OKRButton
-									disabled={!isDraftCreated || loader}
-									icon={<DeleteIcon />}
-									handleClick={deletePerformance}
-									className={'btn-link'}
-									id={'btn-delete'}
-									text={t('delete')}
-								/>
+								<Box className='btn-section'>
+									<OKRButton
+										disabled={!isDraftCreated || loader}
+										//icon={<DeleteIcon />}
+										handleClick={deletePerformance}
+										className={'btn-link'}
+										id={'btn-delete'}
+										text={t('delete')}
+									/>
+								</Box>
 							)}
 							{type !== 'View' ? (
 								type === 'Edit' && editableDetails?.status === Enums.TWO ? (

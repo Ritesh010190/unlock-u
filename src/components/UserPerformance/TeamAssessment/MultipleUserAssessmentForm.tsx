@@ -239,10 +239,10 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				// reportingTo: userDetails?.reportingTo || Enums.ZERO,
 				ratingAssessmentType: multipleAssessmentResponse?.ratingAssessmentType || Enums.ZERO,
 				status: status || Enums.ZERO,
-				performanceRoleLinkedFormSection: [...assessmentFormDetails],
+				multiplePerformanceRoleLinkedFormSections: [...assessmentFormDetails],
 			};
-			console.log('requestPayload ===>', requestPayload);
-			const response: any = null; // await dispatch(saveMultipleAssessmentForm(requestPayload));
+			// console.log('requestPayload ===>', requestPayload);
+			const response: any = await dispatch(saveMultipleAssessmentForm(requestPayload));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];

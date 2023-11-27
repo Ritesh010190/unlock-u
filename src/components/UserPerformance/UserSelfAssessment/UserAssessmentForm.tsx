@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Collapse, Tooltip, Typography } from '@material-ui/core';
 // import { Rating, IconContainerProps } from '@material-ui/lab';
 // import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 // import { getPerformanceRatings } from '../../../config/utils';
@@ -34,7 +34,8 @@ export const UserAssessmentForm = (props: any) => {
 		loader,
 		isFormEdited,
 		isViewMode = false,
-		isAssessmentPopup,
+		isAssessmentPopup = false,
+		handleSectionToggle = () => {},
 	} = props;
 	const { t } = useTranslation();
 
@@ -117,11 +118,20 @@ export const UserAssessmentForm = (props: any) => {
 							className='user-assessment-ques-area'
 							key={`section_index_value_${performanceRoleLinkedFormSectionId}`}
 						>
-							<Box className='user-assessment-ques-head'>
+							<Box
+								className={`user-assessment-ques-head ${section?.isSectionExpand ? 'expand-head' : 'collapse-head'}`}
+							>
 								{isAssessmentPopup ? (
-									<Box className='rotating-arrow'>
-										<RightArrowIcon />
-									</Box>
+									<>
+										<Tooltip arrow title={section?.isSectionExpand ? t('collapseLabel') : t('expendLabel')}>
+											<Box
+												className={`rotating-arrow ${section?.isSectionExpand ? 'expand' : 'collapse'}`}
+												onClick={(e: any) => handleSectionToggle(e, sectionIndex)}
+											>
+												<RightArrowIcon />
+											</Box>
+										</Tooltip>
+									</>
 								) : (
 									<></>
 								)}
@@ -132,79 +142,84 @@ export const UserAssessmentForm = (props: any) => {
 								performanceRoleLinkedFormDetails.map((question: any, questionIndex: number) => {
 									const { questionsType } = question;
 									return (
-										<Box
-											className='user-assess-ques-list'
-											key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
-											id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
+										<Collapse
+											in={isAssessmentPopup ? section?.isSectionExpand : true}
+											className='assessment-comments-field'
 										>
-											{questionsType === Enums.ONE ? (
-												<>
-													<StarRating
-														t={t}
-														section={section}
-														sectionIndex={sectionIndex}
-														questionIndex={questionIndex}
-														question={question}
-														getQuestionNumber={getQuestionNumber}
-														isViewMode={isViewMode}
-														getSelectedStartValueIndex={getSelectedStartValueIndex}
-														getLabelText={getLabelText}
-														handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-														handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-														handleCommentsToggle={handleCommentsToggle}
-														handleChangeQuestionComment={handleChangeQuestionComment}
-													/>
-												</>
-											) : questionsType === Enums.TWO ? (
-												<>
-													<MultiChoiceRating
-														t={t}
-														section={section}
-														sectionIndex={sectionIndex}
-														questionIndex={questionIndex}
-														question={question}
-														getQuestionNumber={getQuestionNumber}
-														isViewMode={isViewMode}
-														handleCommentsToggle={handleCommentsToggle}
-														handleChangeQuestionComment={handleChangeQuestionComment}
-														handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-														getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
-													/>
-												</>
-											) : questionsType === Enums.THREE ? (
-												<>
-													<SliderRating
-														t={t}
-														section={section}
-														sectionIndex={sectionIndex}
-														questionIndex={questionIndex}
-														question={question}
-														getQuestionNumber={getQuestionNumber}
-														isViewMode={isViewMode}
-														handleCommentsToggle={handleCommentsToggle}
-														handleChangeQuestionComment={handleChangeQuestionComment}
-														getSelectedScaleValueIndex={getSelectedScaleValueIndex}
-														getDynamicMarks={getDynamicMarks}
-														handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
-													/>
-												</>
-											) : questionsType === Enums.FOUR ? (
-												<>
-													<ShortAnswerRating
-														t={t}
-														section={section}
-														sectionIndex={sectionIndex}
-														questionIndex={questionIndex}
-														question={question}
-														getQuestionNumber={getQuestionNumber}
-														isViewMode={isViewMode}
-														handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-													/>
-												</>
-											) : (
-												<></>
-											)}
-										</Box>
+											<Box
+												className='user-assess-ques-list'
+												key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
+												id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.ratingAssessmentId}`}
+											>
+												{questionsType === Enums.ONE ? (
+													<>
+														<StarRating
+															t={t}
+															section={section}
+															sectionIndex={sectionIndex}
+															questionIndex={questionIndex}
+															question={question}
+															getQuestionNumber={getQuestionNumber}
+															isViewMode={isViewMode}
+															getSelectedStartValueIndex={getSelectedStartValueIndex}
+															getLabelText={getLabelText}
+															handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+															handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+															handleCommentsToggle={handleCommentsToggle}
+															handleChangeQuestionComment={handleChangeQuestionComment}
+														/>
+													</>
+												) : questionsType === Enums.TWO ? (
+													<>
+														<MultiChoiceRating
+															t={t}
+															section={section}
+															sectionIndex={sectionIndex}
+															questionIndex={questionIndex}
+															question={question}
+															getQuestionNumber={getQuestionNumber}
+															isViewMode={isViewMode}
+															handleCommentsToggle={handleCommentsToggle}
+															handleChangeQuestionComment={handleChangeQuestionComment}
+															handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+															getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
+														/>
+													</>
+												) : questionsType === Enums.THREE ? (
+													<>
+														<SliderRating
+															t={t}
+															section={section}
+															sectionIndex={sectionIndex}
+															questionIndex={questionIndex}
+															question={question}
+															getQuestionNumber={getQuestionNumber}
+															isViewMode={isViewMode}
+															handleCommentsToggle={handleCommentsToggle}
+															handleChangeQuestionComment={handleChangeQuestionComment}
+															getSelectedScaleValueIndex={getSelectedScaleValueIndex}
+															getDynamicMarks={getDynamicMarks}
+															handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+														/>
+													</>
+												) : questionsType === Enums.FOUR ? (
+													<>
+														<ShortAnswerRating
+															t={t}
+															section={section}
+															sectionIndex={sectionIndex}
+															questionIndex={questionIndex}
+															question={question}
+															getQuestionNumber={getQuestionNumber}
+															isViewMode={isViewMode}
+															handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+														/>
+													</>
+												) : (
+													<></>
+												)}
+											</Box>
+										</Collapse>
 									);
 								})
 							) : (

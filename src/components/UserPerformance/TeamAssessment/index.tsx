@@ -783,7 +783,9 @@ export const TeamsAssessment = (props: any) => {
 																							performanceCycle?.isCycleCompleted ||
 																							!teamAssessmentResponse?.myTeamsAssessment
 																								?.isManagerAssessmentPeriodOpen ||
-																							(user?.isManagerAssessmentCompleted && user?.managerAssessmentScore)
+																							(user?.isManagerAssessmentCompleted &&
+																								user?.managerAssessmentScore &&
+																								user.finalRatingId > 0)
 																						}
 																					/>
 																				}
