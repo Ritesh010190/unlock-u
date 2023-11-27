@@ -49,11 +49,13 @@ export const TeamAssessmentHeader = (props: any) => {
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const [finalRatingScore, setFinalRatingScore] = React.useState<any>(0);
+	const [finalRating, setFinalRating] = React.useState<any>('');
 	const dispatch = useDispatch();
 	useEffect(() => {
 		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
 			setFinalRatingScore(employeeFinalRatingData[0].finalScore);
+			setFinalRating(employeeFinalRatingData[0].finalRating);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
@@ -103,7 +105,7 @@ export const TeamAssessmentHeader = (props: any) => {
 		setOpenFinalRating(false);
 		let updateData = [...finalRatingList];
 		updateData[0].finalRatingId = rating.performanceRatingId;
-		updateData[0].ratingName = rating.name;
+		updateData[0].ratingName = rating.ratingName;
 		updateData[0].open = false;
 		setFinalRatingList(updateData);
 	};
@@ -118,6 +120,7 @@ export const TeamAssessmentHeader = (props: any) => {
 				if (response.data.status === Enums.STATUS_SUCCESS) {
 					getRatingData(activeTile);
 					setFinalRatingScore(finalRatingList[0].finalScore);
+					setFinalRating(employeeFinalRatingData[0].ratingName);
 					setOpen(false);
 					dispatch(
 						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
@@ -341,6 +344,11 @@ export const TeamAssessmentHeader = (props: any) => {
 													<Typography variant='h6' className='overall-txt'>
 														{t('overallLabel')}
 													</Typography>
+													{assessmentType === 'FinalAssessment'
+															? finalRating
+															: takeAssessmentData.isFinalRatingScoreVisible
+															? takeAssessmentData.finalRating
+															: ''}
 												</Box>
 											</Box>
 										</Box>

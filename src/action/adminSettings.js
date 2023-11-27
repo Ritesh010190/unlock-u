@@ -27,6 +27,7 @@ import {
 	getPerformanceTabCountAPI,
 	updateManageScaleStatusAPI,
 	deleteManageScaleAPI,
+	performPreviewForm
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -44,6 +45,11 @@ import {
 export const getPerformanceCycleList = (data) => {
 	return () => {
 		return performanceCycleListAPI(data);
+	};
+};
+export const getPreviewFormData = (data) => {
+	return () => {
+		return performPreviewForm(data);
 	};
 };
 

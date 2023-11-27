@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { MultiSelectForm } from '../../../CommonComponent/MultiSelectForm';
 import { getParentTeam } from '../../../../../action/organization';
 import { useDispatch } from 'react-redux';
-import { ratingFormList } from '../../../../../action/adminSettings';
+import { getPreviewFormData, ratingFormList } from '../../../../../action/adminSettings';
+import { AssessmentPopup } from '../../../../Common/AssessmentPopup';
 
 export const FormSelectPopper: React.FC<any> = (props: any) => {
 	const { setLoader, setFormObjectData, formObjectData, setToggleClick, setIsFormEdited } = props;
@@ -14,6 +15,8 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [selectedValue, setSelectedValue] = useState<any>([]);
+	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
+	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
 
 	useEffect(() => {
 		if (formObjectData?.ratingFormId) {
@@ -37,11 +40,13 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 		//setLoader(false);
 	};
 	const setRatingFormData = async (ratingForm: any) => {
-		let selectedFormData = [{
-			...ratingForm,
-			id: ratingForm.ratingFormId,
-			name: ratingForm.ratingFormName
-		}];
+		let selectedFormData = [
+			{
+				...ratingForm,
+				id: ratingForm.ratingFormId,
+				name: ratingForm.ratingFormName,
+			},
+		];
 		setTeamFieldData('', selectedFormData, true);
 		/*const response = await getParentTeamCall({ finder: '', pageIndex: 1, pageSize: 200 });
 		if (response.data.status === 200) {
@@ -71,14 +76,21 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				ratingFormId: 0,
 				ratingFormName: '',
 				ratingFormSectionResponse: [],
+				performanceCycleId: formObjectData.performanceCycleId,
 			};
 			if (value.ratingFormSectionResponse) {
 				value.ratingFormSectionResponse.forEach((element: any) => {
-					formObjectDataCopy.ratingFormSectionResponse.push({ ...element, weightagePercentage: element.weightagePercentage || 0 });
+					formObjectDataCopy.ratingFormSectionResponse.push({
+						...element,
+						weightagePercentage: element.weightagePercentage || 0,
+					});
 				});
 			} else if (value.formQuestionListRequest) {
 				value.formQuestionListRequest.forEach((element: any) => {
-					formObjectDataCopy.ratingFormSectionResponse.push({ ...element, weightagePercentage: element.weightagePercentage || 0 });
+					formObjectDataCopy.ratingFormSectionResponse.push({
+						...element,
+						weightagePercentage: element.weightagePercentage || 0,
+					});
 				});
 			}
 			formObjectDataCopy.ratingFormId = value.ratingFormId;
@@ -98,6 +110,20 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const handleCloseDialog = () => {
+		setAssessmentPreview({ open: false, details: null });
+	};
+
+	const handlOpenDialog = async (details: any) => {
+		const response: any = await dispatch(getPreviewFormData(`formId=${details.ratingFormId}&performanceCycleId=${0}`));
+		if (response.status === 200) {
+			setPerformanceRatings(response.data.entity);
+		}
+		setAssessmentPreview({
+			open: true,
+			details: { ...details, formQuestionListRequest: details.ratingFormSectionResponse } || null,
+		});
+	};
 	return (
 		<>
 			<MultiSelectForm
@@ -132,8 +158,23 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				// }
 				//disabled={isEditForm === true}
 				isMenuOpen={setIsMenuOpen}
+				handleIconClick={handlOpenDialog}
 				hideLoadMore={true}
 			/>
+			{assessmentPreview && assessmentPreview?.open ? (
+				<AssessmentPopup
+					setAssessmentPopup={setAssessmentPreview}
+					assessmentPopup={assessmentPreview}
+					handleCloseDialog={handleCloseDialog}
+					performanceCycleId={0}
+					performanceCycle={{}}
+					setLoader={() => {}}
+					formAssessmentData={performanceRatings}
+					selectedUserDetails={null}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };
