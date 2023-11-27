@@ -401,6 +401,7 @@ export const UserThreeSixtyList = (props: any) => {
 				<>
 					<MultipleThreeSixtyAssessmentDetails
 						performanceCycle={performanceCycle}
+						loader={loader}
 						setLoader={setLoader}
 						backClicked={backClicked}
 						employeeId={selectedUserAssessment?.employeeId}
@@ -412,6 +413,9 @@ export const UserThreeSixtyList = (props: any) => {
 						getTeamAssessList={renderThreeSixtyUserList}
 						performanceRoleId={performanceRoleId}
 						performanceRatings={performanceRatings}
+						handleOneOnOneClick={handleOneOnOneClick}
+						handleSnapshot={handleSnapshot}
+						getSelfAssessmentDetails={renderThreeSixtyUserList}
 					/>
 					{/* <MultipleThreeSixtyAssessment
 						handleBack={handleBack}
