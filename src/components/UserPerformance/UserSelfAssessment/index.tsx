@@ -171,6 +171,7 @@ export const UserSelfAssessment = (props: any) => {
 			};
 			const response: any = await dispatch(saveAssessmentForm(requestPayload));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				getAssessmentVisibilitySetting();
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
@@ -245,6 +246,7 @@ export const UserSelfAssessment = (props: any) => {
 			if (checkAssessmentFormValidation()) {
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
 					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+
 				} else {
 					setLoader(false);
 				}
