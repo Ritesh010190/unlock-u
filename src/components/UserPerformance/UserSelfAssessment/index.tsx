@@ -542,6 +542,7 @@ export const UserSelfAssessment = (props: any) => {
 			</div>
 			{modalProps.open && (
 				<AlertDialog
+					module='assessmentClearForm'
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}

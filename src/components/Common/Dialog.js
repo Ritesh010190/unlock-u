@@ -24,6 +24,8 @@ export default function AlertDialog(props) {
 			return type === 1 ? t('delete') : t('ignore');
 		} else if (module === 'calloutOnboarding') {
 			return type === 1 ? t('noLabel') : t('yesLabel');
+		} else if (module === 'assessmentClearForm') {
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'relogin') {
 			return type === 1 ? '' : t('reloginLabel');
 		} else {
@@ -37,7 +39,9 @@ export default function AlertDialog(props) {
 
 	return (
 		<Dialog
-			className={`default-dialog ${module === 'relogin' ? 'relogin-dialog' : ''}`}
+			className={`default-dialog ${module === 'relogin' ? 'relogin-dialog' : ''} ${
+				module === 'assessmentClearForm' ? 'assessment-clear-form' : ''
+			}`}
 			open={modalOpen}
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}
