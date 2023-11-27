@@ -485,3 +485,24 @@
 		}
 	}
 }
+body {
+	.default-dialog {
+		&.assessment-clear-form {
+			.MuiDialog-paper {
+				.MuiDialogContent-root {
+					@include align-items(flex-start);
+					text-align: unset;
+					svg {
+						margin-left: 0;
+					}
+					p {
+						padding-right: 35px;
+					}
+				}
+				.MuiDialogActions-root {
+					@include justify-content(flex-end);
+				}
+			}
+		}
+	}
+}
