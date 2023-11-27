@@ -21,6 +21,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		loader,
 		setLoader,
 		selectedUserDetails,
+		formAssessmentData,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -37,6 +38,14 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 	const [totalQuestion, setTotalQuestion] = useState<number>(0);
 	// const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
 	// const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (formAssessmentData?.performanceRoleLinkedFormSections) {
+			updateSectionAndQuestionCount(formAssessmentData?.performanceRoleLinkedFormSections);
+			setLoader(false);
+			setAssessmentFormDetails(formAssessmentData?.performanceRoleLinkedFormSections);
+		}
+	}, [formAssessmentData]);
 
 	useEffect(() => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
@@ -97,26 +106,28 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 				<Box className='title-left'>
 					<Typography variant='h2'>Performance Assessment and Rating Matrix</Typography>
 					<List>
-						<ListItem>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
-									{selectedUserDetails?.imagePath ? (
-										<Avatar className='avatar-default' src={selectedUserDetails.imagePath} />
-									) : (
-										<Avatar className='avatar-default'>
-											{getUserName({
-												fullName: '',
-												firstName: selectedUserDetails?.firstName,
-												lastName: selectedUserDetails?.lastName,
-											})}
-										</Avatar>
-									)}
+						{selectedUserDetails && (
+							<ListItem>
+								<Box className='user-info v-center'>
+									<Box className='user-img'>
+										{selectedUserDetails?.imagePath ? (
+											<Avatar className='avatar-default' src={selectedUserDetails.imagePath} />
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													fullName: '',
+													firstName: selectedUserDetails?.firstName,
+													lastName: selectedUserDetails?.lastName,
+												})}
+											</Avatar>
+										)}
+									</Box>
+									<Box className='user-info-details'>
+										<Typography variant='h4'>{getFullName(selectedUserDetails)}</Typography>
+									</Box>
 								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4'>{getFullName(selectedUserDetails)}</Typography>
-								</Box>
-							</Box>
-						</ListItem>
+							</ListItem>
+						)}
 						<ListItem>
 							<ListItemText primary={`Total Sections ${totalSection || 0}`} />
 						</ListItem>
