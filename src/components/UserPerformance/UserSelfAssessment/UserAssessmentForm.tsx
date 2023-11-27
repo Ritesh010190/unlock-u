@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Collapse, Typography } from '@material-ui/core';
+import { Box, Collapse, Tooltip, Typography } from '@material-ui/core';
 // import { Rating, IconContainerProps } from '@material-ui/lab';
 // import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 // import { getPerformanceRatings } from '../../../config/utils';
@@ -118,11 +118,20 @@ export const UserAssessmentForm = (props: any) => {
 							className='user-assessment-ques-area'
 							key={`section_index_value_${performanceRoleLinkedFormSectionId}`}
 						>
-							<Box className='user-assessment-ques-head'>
+							<Box
+								className={`user-assessment-ques-head ${section?.isSectionExpand ? 'expand-head' : 'collapse-head'}`}
+							>
 								{isAssessmentPopup ? (
-									<Box className='rotating-arrow' onClick={(e: any) => handleSectionToggle(e, sectionIndex)}>
-										<RightArrowIcon />
-									</Box>
+									<>
+										<Tooltip arrow title={section?.isSectionExpand ? t('collapseLabel') : t('expendLabel')}>
+											<Box
+												className={`rotating-arrow ${section?.isSectionExpand ? 'expand' : 'collapse'}`}
+												onClick={(e: any) => handleSectionToggle(e, sectionIndex)}
+											>
+												<RightArrowIcon />
+											</Box>
+										</Tooltip>
+									</>
 								) : (
 									<></>
 								)}
