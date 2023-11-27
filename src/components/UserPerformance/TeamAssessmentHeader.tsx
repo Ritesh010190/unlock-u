@@ -147,7 +147,7 @@ export const TeamAssessmentHeader = (props: any) => {
 				{teamAssessmentResponse && (
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
-							<Box
+							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay &&<Box
 								className={`assessment-box ${activeTile === 1 && 'active'} ${
 									takeAssessmentData.isSelfScoreVisible ? 'enable-box' : ''
 								}`}
@@ -194,7 +194,7 @@ export const TeamAssessmentHeader = (props: any) => {
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}
 									</Typography>
 								</Box>
-							</Box>
+							</Box>}
 							<Box
 								className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box' : ''} ${
 									activeTile === 2 && 'active'

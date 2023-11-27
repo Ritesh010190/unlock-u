@@ -651,9 +651,7 @@ export const TeamsAssessment = (props: any) => {
 																<Typography
 																	variant='body2'
 																	className={
-																		sortingColumn === 'firstName'
-																			? `sort-title ${sortOrder}`
-																			: 'sort-title asc'
+																		sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'
 																	}
 																	onClick={(e) => sortUserList(e, 'firstName')}
 																	id={'sort-name'}
@@ -785,7 +783,9 @@ export const TeamsAssessment = (props: any) => {
 																							performanceCycle?.isCycleCompleted ||
 																							!teamAssessmentResponse?.myTeamsAssessment
 																								?.isManagerAssessmentPeriodOpen ||
-																							(user?.isManagerAssessmentCompleted && user?.managerAssessmentScore)
+																							(user?.isManagerAssessmentCompleted &&
+																								user?.managerAssessmentScore &&
+																								user.finalRatingId > 0)
 																						}
 																					/>
 																				}

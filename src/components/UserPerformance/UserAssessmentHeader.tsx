@@ -355,28 +355,28 @@ export const UserAssessmentHeader = (props: any) => {
 								)}
 							</Box>
 						</Box>
-						{/* {
-							<Box className='user-assessment-box-area-right'>
-								<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
+
+						{/* <Box className='user-assessment-box-area-right'>
+							<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
+								<Box className='box-content'>
+									<Box className='icon performance-icon'>
+										<PerformanceIcon />
+									</Box>
+									<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
+								</Box>
+							</div>
+							{selfAssessmentVisibilityData?.isOneToOneReview && (
+								<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
 									<Box className='box-content'>
-										<Box className='icon performance-icon'>
-											<PerformanceIcon />
+										<Box className='icon request-1on1-icon'>
+											<RequestOneOnOneIcon2 />
 										</Box>
-										<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
+										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 									</Box>
 								</div>
-								{selfAssessmentVisibilityData?.isOneToOneReview && (
-									<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
-										<Box className='box-content'>
-											<Box className='icon request-1on1-icon'>
-												<RequestOneOnOneIcon2 />
-											</Box>
-											<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
-										</Box>
-									</div>
-								)}
-							</Box>
-						} */}
+							)}
+						</Box> */}
+
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
 								The Assessment score calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}

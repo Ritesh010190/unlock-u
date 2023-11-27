@@ -42,7 +42,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 			updateSectionAndQuestionCount(selfAssessmentResponse?.performanceRoleLinkedFormSection);
 			setLoader(false);
-			setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+			setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 		}
 		// if (selfAssessmentResponse) {
 		// 	setFullAssessmentFormDetails(selfAssessmentResponse);
@@ -70,6 +70,30 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycleId]);
 
+	const addQuestionNumber = (details: any) => {
+		let quesNumber = 0;
+		const updatedDetails =
+			details && details?.length
+				? [...details].map((section: any, sectionIndex: number) => {
+						if (section?.performanceRoleLinkedFormDetails && section?.performanceRoleLinkedFormDetails?.length) {
+							if (sectionIndex === 0) {
+								section.isSectionExpand = true;
+							}
+							section.performanceRoleLinkedFormDetails = section?.performanceRoleLinkedFormDetails.map(
+								(question: any) => {
+									quesNumber = quesNumber + 1;
+									question.questionNumber = quesNumber;
+
+									return question;
+								}
+							);
+						}
+						return section;
+				  })
+				: details;
+		return updatedDetails;
+	};
+
 	const updateSectionAndQuestionCount = (details: any) => {
 		try {
 			if (details && details?.length) {
@@ -80,6 +104,39 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 					questionCount = questionCount + countVal;
 				});
 				setTotalQuestion(questionCount);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const handleSectionToggle = (e: any, sectionIndex: number) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			updateAssessmentFormDetails(sectionIndex);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const updateAssessmentFormDetails = (sectionIndex: number) => {
+		try {
+			if (assessmentFormDetails && assessmentFormDetails?.length) {
+				let updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
+					const data = { ...item };
+					return data;
+				});
+				// updatedAssessmentFormDetails = updatedAssessmentFormDetails?.map((section: any, indexVal: number) => {
+				// 	if (sectionIndex === indexVal) {
+				// 		section.isSectionExpand = !section.isSectionExpand;
+				// 	} else {
+				// 		section.isSectionExpand = false;
+				// 	}
+				// 	return section;
+				// });
+				updatedAssessmentFormDetails[sectionIndex].isSectionExpand =
+					!updatedAssessmentFormDetails[sectionIndex]?.isSectionExpand;
+				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
 			}
 		} catch (error) {
 			console.error(error);
@@ -149,6 +206,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 						loader={loader}
 						isFormEdited={false}
 						isAssessmentPopup={true}
+						handleSectionToggle={handleSectionToggle}
 					/>
 				</Box>
 			</DialogContent>

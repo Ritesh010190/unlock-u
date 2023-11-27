@@ -28,7 +28,7 @@ export const UserSelfAssessment = (props: any) => {
 		selfAssessmentResponse,
 		// selfAssessmentResponseStatus,
 	} = useSelector((state: any) => state?.userPerformanceReducer);
-	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState(null);
+	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState<any>(null);
 
 	// console.log('SELF ===>', selfAssessmentResponse, selfAssessmentResponseStatus);
 	// console.log('EMPLOYEE ===> ', employeeAssessmentResponse, employeeAssessmentResponseStatus);
@@ -518,7 +518,10 @@ export const UserSelfAssessment = (props: any) => {
 			<div ref={ref}>
 				<UserAssessmentForm
 					callingFrom={'MyAssessment'}
-					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO}
+					isViewMode={
+						fullAssessmentFormDetails?.status === Enums.TWO ||
+						!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
+					}
 					performanceCycle={performanceCycle}
 					questionTypeMasterData={questionTypeMasterData}
 					assessmentFormDetails={assessmentFormDetails}

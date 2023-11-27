@@ -19,6 +19,7 @@ import AlertDialog from '../../Common/Dialog';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { useSnackbar } from 'notistack';
+import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
 // import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
 
 export const MultipleUserAssessmentForm = (props: any) => {
@@ -238,10 +239,10 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				// reportingTo: userDetails?.reportingTo || Enums.ZERO,
 				ratingAssessmentType: multipleAssessmentResponse?.ratingAssessmentType || Enums.ZERO,
 				status: status || Enums.ZERO,
-				performanceRoleLinkedFormSection: [...assessmentFormDetails],
+				multiplePerformanceRoleLinkedFormSections: [...assessmentFormDetails],
 			};
-			console.log('requestPayload ===>', requestPayload);
-			const response: any = null; // await dispatch(saveMultipleAssessmentForm(requestPayload));
+			// console.log('requestPayload ===>', requestPayload);
+			const response: any = await dispatch(saveMultipleAssessmentForm(requestPayload));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -554,6 +555,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 								(ques: any, quesIndex: number) => {
 									const quesData = { ...ques };
 									if (quesIndex === questionIndex && keyName) {
+										// if (keyName === 'questionCommentBox') debugger;
 										if (keyName === 'isCommentExpand') {
 											quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] =
 												!quesData.multipleRatingAssessmentDetail[employeeIndex]?.isCommentExpand;
@@ -775,7 +777,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																									handleChangeQuestionComment(
 																										value,
 																										question,
-																										question,
+																										questionIndex,
 																										section,
 																										sectionIndex,
 																										employee,
@@ -826,7 +828,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																									handleChangeQuestionComment(
 																										value,
 																										question,
-																										question,
+																										questionIndex,
 																										section,
 																										sectionIndex,
 																										employee,
@@ -897,7 +899,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																									handleChangeQuestionComment(
 																										value,
 																										question,
-																										question,
+																										questionIndex,
 																										section,
 																										sectionIndex,
 																										employee,
