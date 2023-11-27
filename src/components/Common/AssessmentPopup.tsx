@@ -42,7 +42,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 			updateSectionAndQuestionCount(selfAssessmentResponse?.performanceRoleLinkedFormSection);
 			setLoader(false);
-			setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+			setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 		}
 		// if (selfAssessmentResponse) {
 		// 	setFullAssessmentFormDetails(selfAssessmentResponse);
@@ -69,6 +69,27 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycleId]);
+
+	const addQuestionNumber = (details: any) => {
+		let quesNumber = 0;
+		const updatedDetails =
+			details && details?.length
+				? [...details].map((section: any) => {
+						if (section?.performanceRoleLinkedFormDetails && section?.performanceRoleLinkedFormDetails?.length) {
+							section.performanceRoleLinkedFormDetails = section?.performanceRoleLinkedFormDetails.map(
+								(question: any) => {
+									quesNumber = quesNumber + 1;
+									question.questionNumber = quesNumber;
+
+									return question;
+								}
+							);
+						}
+						return section;
+				  })
+				: details;
+		return updatedDetails;
+	};
 
 	const updateSectionAndQuestionCount = (details: any) => {
 		try {
