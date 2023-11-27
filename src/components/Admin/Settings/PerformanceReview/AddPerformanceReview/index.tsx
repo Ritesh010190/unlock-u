@@ -909,7 +909,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				performancePeriodEndDate: performancePeriodEndDate ? formatFeedbackDate(performancePeriodEndDate) : null,
 				reviewDate: reviewDate ? formatFeedbackDate(reviewDate) : '',
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
-				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon,
+				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon || editableDetails.scoreCalculatedUpon,
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
 				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
 				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
