@@ -213,7 +213,12 @@ export const UserSelfAssessment = (props: any) => {
 			e.preventDefault();
 			e.stopPropagation();
 			if (isFormEdited) {
-				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
+				setModalProps({
+					open: true,
+					event: null,
+					type: 'ClearForm',
+					message: t('clearAssessmentForm'),
+				});
 			} else {
 				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
@@ -246,7 +251,6 @@ export const UserSelfAssessment = (props: any) => {
 			if (checkAssessmentFormValidation()) {
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
 					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
-
 				} else {
 					setLoader(false);
 				}
