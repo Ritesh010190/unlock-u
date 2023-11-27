@@ -60,6 +60,7 @@ import { UserSnapshot } from '../../Common/UserSnapshot';
 import { TeamAssessmentDetail } from './TeamAssessmentDetail';
 import { Enums } from '../../../config/enums';
 import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
+import { NoRecordPerformance } from '../NoRecordPerformance';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, loader, setLoader, performanceCycle, getSelfAssessmentDetails } =
@@ -564,13 +565,7 @@ export const TeamsAssessment = (props: any) => {
 					) : (
 						<>
 							{!performanceCycle || (teamAssessmentResponseStatus && userList.length === 0) ? (
-								<Box className='assessment-no-record'>
-									<Box className='no-record-message'>
-										<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
-										<Typography>{t('assessmentYetToBegin2')}</Typography>
-										<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
-									</Box>
-								</Box>
+								<NoRecordPerformance message = {'No data found team'}/>
 							) : (
 								<>
 									<Box className='my-teams-assessment-head'>

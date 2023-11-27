@@ -13,6 +13,7 @@ import { MultiChoiceRating } from '../../Common/PerformanceComponent/MultiChoice
 import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
 import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { NoRecordPerformance } from '../NoRecordPerformance';
 
 export const UserAssessmentForm = (props: any) => {
 	const {
@@ -229,7 +230,7 @@ export const UserAssessmentForm = (props: any) => {
 					);
 				})
 			) : assessmentFormDetails && assessmentFormDetails?.length === 0 ? (
-				<>No data found</>
+				<NoRecordPerformance message = {'No data found self'}/>
 			) : !assessmentFormDetails ? (
 				<Box className='loading-center-type1'>Loading</Box>
 			) : (
