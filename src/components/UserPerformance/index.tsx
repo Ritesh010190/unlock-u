@@ -15,8 +15,9 @@ import { getEmployeeAssessmentList, getSelfAssessmentList } from '../../action/U
 import { UserThreeSixtyList } from './UserThreeSixtyAssessment';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import { globalSearchAPIWithTeam } from '../../action/search';
-import { getUserDetails } from '../../config/utils';
+import { checkUnSavePopUpVisible, getUserDetails } from '../../config/utils';
 import { currentDashboardTab } from '../../action/common';
+import AlertDialog from '../Common/Dialog';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();
@@ -31,6 +32,54 @@ export const UserPerformance = (props: any) => {
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited]);
+
+	useEffect(() => {
+		setTimeout(function () {
+			setIsFormEdited(true);
+		}, 1000);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const handleClickOutside = (event: any) => {
+		if (checkUnSavePopUpVisible(event) && isFormEdited) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+			}
+		} else {
+			//
+		}
+	};
+
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		console.log('sdfdsfsdfsdf');
+		setIsFormEdited(false);
+		const { target } = modalProps?.event || {};
+		const clonedNativeEvent = document.createEvent('HTMLEvents');
+		clonedNativeEvent.initEvent(modalProps?.event.type, true, false);
+		target.dispatchEvent(clonedNativeEvent);
+		setModalProps({ open: false, event: null, message: '' });
+		/*const { target } = modalProps.event;
+		const customEvent = new Event('click', {
+			...modalProps.event,
+		});
+		target.dispatchEvent(customEvent);
+		setModalProps({ open: false, event: null, message: '' });*/
+	};
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
 			setTabSelected(dashboardCurrentTab);
@@ -127,6 +176,13 @@ export const UserPerformance = (props: any) => {
 	};
 	return (
 		<>
+			{modalProps.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 			{loader && (
 				<Box className='loader-wrap'>
 					<LinearLoader data={true} />
