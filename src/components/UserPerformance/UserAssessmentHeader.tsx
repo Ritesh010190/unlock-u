@@ -262,14 +262,10 @@ export const UserAssessmentHeader = (props: any) => {
 											selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && 'alert-box-content'
 										}`}
 									>
-										<Typography
-											variant='h5'
-											dangerouslySetInnerHTML={{
-												__html:
-													t('assessment360degree') +
-													`${selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert ? <AlertInfoIcon /> : ''}`,
-											}}
-										></Typography>
+										<Typography variant='h5'>
+											{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}
+											<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
+										</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyStartDate)} to{' '}
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyEndDate)}
