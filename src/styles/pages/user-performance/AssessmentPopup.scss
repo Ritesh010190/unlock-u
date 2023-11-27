@@ -41,13 +41,14 @@
 					&::after {
 						content: '';
 						position: absolute;
-						right: 0;
+						right: -1px;
 						width: 3px;
 						height: 3px;
 						border-radius: 3px;
 						background-color: $color-bg-dot;
 						opacity: 0.5;
-						top: 10px;
+						top: 50%;
+						margin-top: -1px;
 					}
 					&:last-child {
 						&::after {
@@ -60,9 +61,20 @@
 	}
 	.MuiDialog-container {
 		.MuiDialog-paper {
-			min-width: 90%;
+			min-width: 95%;
 			// background-color: $color-white;
 			// @include custom-scrollbar;
+		}
+		.MuiDialogContent-root {
+			@include custom-scrollbar;
+			padding: 30px;
+			border: 0;
+			min-height: 465px;
+		}
+	}
+	.user-assessment-section-area {
+		.user-assessment-ques-area {
+			margin: 0 0 20px 0;
 		}
 	}
 }

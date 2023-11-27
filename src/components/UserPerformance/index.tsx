@@ -16,6 +16,7 @@ import { UserThreeSixtyList } from './UserThreeSixtyAssessment';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { getUserDetails } from '../../config/utils';
+import { currentDashboardTab } from '../../action/common';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();
@@ -31,7 +32,9 @@ export const UserPerformance = (props: any) => {
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
 	useEffect(() => {
-		setTabSelected(dashboardCurrentTab);
+		if (dashboardCurrentTab !== tabSelected) {
+			setTabSelected(dashboardCurrentTab);
+		}
 	}, [dashboardCurrentTab]);
 
 	useEffect(() => {
@@ -61,6 +64,7 @@ export const UserPerformance = (props: any) => {
 
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
+		dispatch(currentDashboardTab(newValue));
 	};
 	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged: boolean) => {
 		setOpenNominateDrawer(true);
@@ -168,6 +172,7 @@ export const UserPerformance = (props: any) => {
 						setOpenNominateDrawer={handleNominateDrawerOpen}
 						showThreeSixtyForUser={showThreeSixtyForUser}
 						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+						getSelfAssessmentDetails={getSelfAssessmentDetails}
 					/>
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>

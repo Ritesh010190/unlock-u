@@ -39,267 +39,306 @@ export const StarRating = (props: any) => {
 		setPopperMenuClicked(true);
 		setAnchorEl(null);
 	};
+	const getDetailsBasedOnKey = (keyName: string) => {
+		const selectedKeyValue = isMultipleUserAssessment ? employeeDetails[keyName] : question[keyName];
+
+		return isMultipleUserAssessment && keyName === 'ratingAssessmentId'
+			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
+			: selectedKeyValue || '';
+	};
 
 	return (
-		<Box className={`user-assess-ques-panel light-blue-panel ${isMultipleUserAssessment ? 'multi-user-assess' : ''}`}>
-			<Box className={'user-assess-ques-type user-assess-ques-rating'}>
-				<Box className='user-assess-ques-title'>
-					{question?.isQuestionError ? (
-						<Box className='error-field'>
-							<Typography variant='body2' className='helperText-bottom'>
-								{question?.isQuestionErrorMsg}
+		<>
+			<Box className={`${isMultipleUserAssessment ? 'user-multiple-row' : 'user-assess-ques-panel light-blue-panel'}`}>
+				<Box className={`user-assess-ques-type user-assess-ques-rating`}>
+					{!isMultipleUserAssessment ? (
+						<Box className='user-assess-ques-title'>
+							{getDetailsBasedOnKey('isQuestionError') ? (
+								<Box className='error-field'>
+									<Typography variant='body2' className='helperText-bottom'>
+										{getDetailsBasedOnKey('isQuestionErrorMsg')}
+									</Typography>
+								</Box>
+							) : (
+								<></>
+							)}
+							{/* {!isMultipleUserAssessment ? ( */}
+							<Typography>
+								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
+								{question?.questionsName || ''}{' '}
+								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 							</Typography>
+							{/* ) : (
+								<></>
+							)} */}
 						</Box>
 					) : (
 						<></>
 					)}
-					{!isMultipleUserAssessment ? (
-						<Typography>
-							{getQuestionNumber(section, question, sectionIndex, questionIndex)}
-							{question?.questionsName || ''}{' '}
-							{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-						</Typography>
-					) : (
-						<></>
-					)}
-				</Box>
-				<Box className='user-assess-ques-des'>
-					<Box className='user-assess-ques-row'>
-						{isMultipleUserAssessment ? (
-							<Box className='user-assess-ques-left'>
-								<Box className='user-info'>
-									<Box className='user-img'>
-										{employeeDetails?.imagePath ? (
-											<Avatar className='avatar-default' src={employeeDetails.imagePath} />
+					<Box className={'user-assess-ques-des'}>
+						<Box className='user-assess-ques-row'>
+							{isMultipleUserAssessment ? (
+								<Box className='user-assess-ques-left'>
+									<Box className='user-info'>
+										{getDetailsBasedOnKey('isQuestionError') ? (
+											<Box className='error-field'>
+												<Typography variant='body2' className='helperText-bottom'>
+													{getDetailsBasedOnKey('isQuestionErrorMsg')}
+												</Typography>
+											</Box>
 										) : (
-											<Avatar className='avatar-default'>
-												{getUserName({
-													fullName: '',
-													firstName: employeeDetails?.firstName,
-													lastName: employeeDetails?.lastName,
-												})}
-											</Avatar>
+											<></>
 										)}
+										<Box className='user-img'>
+											{employeeDetails?.imagePath ? (
+												<Avatar className='avatar-default' src={employeeDetails.imagePath} />
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														fullName: '',
+														firstName: employeeDetails?.firstName,
+														lastName: employeeDetails?.lastName,
+													})}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
+											<Typography variant='h4'>{getFullName(employeeDetails)}</Typography>
+											<PopperMenu
+												className={'user-menu-btn'}
+												anchorEl={anchorEl}
+												handleClose={handleClose}
+												includeKebabMenu={true}
+												menuClicked={popperMenuClicked}
+												setPopperMenuClicked={setPopperMenuClicked}
+												btnId={`more-btn-`}
+												popperPlacement={'bottom-start'}
+												popperClassName={'popper-menu'}
+												// {...props}
+												children={
+													<>
+														<ListItem
+															id={`self_assessment_preview_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
+															onClick={(e: any) => {
+																handleClose();
+																handleEmployeeActionClick(
+																	e,
+																	1,
+																	section,
+																	sectionIndex,
+																	question,
+																	questionIndex,
+																	employeeDetails
+																);
+															}}
+														>
+															<ListItemAvatar>
+																<SelfReviewIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('Self Assessment')} />
+														</ListItem>
+														<ListItem
+															id={`user_performance_snapshot_drawer_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
+															onClick={(e) => {
+																handleClose();
+																handleEmployeeActionClick(
+																	e,
+																	2,
+																	section,
+																	sectionIndex,
+																	question,
+																	questionIndex,
+																	employeeDetails
+																);
+															}}
+														>
+															<ListItemAvatar>
+																<PerformanceIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('performanceSnapshot')} />
+														</ListItem>
+														<ListItem
+															id={`one_on_one_with_employee_${getDetailsBasedOnKey(
+																'performanceRoleLinkedFormDetailsId'
+															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
+															onClick={(e) => {
+																handleClose();
+																handleEmployeeActionClick(
+																	e,
+																	3,
+																	section,
+																	sectionIndex,
+																	question,
+																	questionIndex,
+																	employeeDetails
+																);
+															}}
+														>
+															<ListItemAvatar>
+																<RequestOneOnOneIcon2 />
+															</ListItemAvatar>
+															<ListItemText primary={t('requestOnetoOneText')} />
+														</ListItem>
+													</>
+												}
+											></PopperMenu>
+										</Box>
 									</Box>
-									<Box className='user-info-details'>
-										<Typography variant='h4'>{getFullName(employeeDetails)}</Typography>
-										<PopperMenu
-											className={'user-menu-btn'}
-											anchorEl={anchorEl}
-											handleClose={handleClose}
-											includeKebabMenu={true}
-											menuClicked={popperMenuClicked}
-											setPopperMenuClicked={setPopperMenuClicked}
-											btnId={`more-btn-`}
-											popperPlacement={'bottom-start'}
-											popperClassName={'popper-menu'}
-											// {...props}
-											children={
+								</Box>
+							) : (
+								<></>
+							)}
+							<Box className='user-assess-ques-right'>
+								{question?.performanceRoleLinkedFormScales &&
+								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
+								question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
+									<Box
+										className={`assessment-rating-box ${
+											getDetailsBasedOnKey('isQuestionError') ? 'assessment-rating-box-error' : ''
+										}`}
+									>
+										<Rating
+											name={`${
+												question?.performanceRoleLinkedFormScales?.name
+													? question?.performanceRoleLinkedFormScales?.name.replaceAll(' ', '_')
+													: ''
+											}_${getDetailsBasedOnKey('ratingAssessmentId')}`}
+											precision={1}
+											size='large'
+											icon={<StarFilledIcon />}
+											emptyIcon={<StarBorderIcon />}
+											disabled={isViewMode}
+											value={getSelectedStartValueIndex(
+												getDetailsBasedOnKey('ratingValue')
+													? parseInt(getDetailsBasedOnKey('ratingValue'))
+													: getDetailsBasedOnKey('ratingValue'),
+												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+											)}
+											max={question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length}
+											getLabelText={(value: number) =>
+												getLabelText(
+													value,
+													question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+												)
+											}
+											onChange={(event, newValue) => {
+												const selectedStarId = newValue
+													? question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+															newValue - 1
+													  ]?.performanceRoleLinkedFormScaleDetailId
+													: 0;
+
+												handleChangeStarQuestionValue(
+													event,
+													selectedStarId || newValue,
+													question,
+													questionIndex,
+													section,
+													sectionIndex
+												);
+											}}
+											onChangeActive={(event, newHover) => {
+												handleChangeStarQuestionHoverValue(
+													event,
+													newHover,
+													question,
+													questionIndex,
+													section,
+													sectionIndex
+												);
+											}}
+										/>
+										{/* {question?.starRatingHoverValue !== -1 ? (
+											<Typography variant='body2'>
+												{question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
+													question?.starRatingHoverValue - 1
+												]?.name || ''}
+											</Typography>
+										) : (
+											<></>
+										)} */}
+									</Box>
+								) : (
+									<></>
+								)}
+								{question?.isCommentBoxAvailable && getDetailsBasedOnKey('questionCommentBox') && isViewMode ? (
+									<Box className='view-only-comment long-text'>
+										<Box
+											dangerouslySetInnerHTML={{
+												__html: getDetailsBasedOnKey('questionCommentBox') || '',
+											}}
+										></Box>
+									</Box>
+								) : question?.isCommentBoxAvailable && !isViewMode ? (
+									<Box
+										className={`assess-comment-box ${
+											getDetailsBasedOnKey('isQuestionCommentError') ? 'assess-comment-box-error' : ''
+										}`}
+									>
+										{getDetailsBasedOnKey('isQuestionCommentError') ? (
+											<Box className='error-field'>
+												<Typography variant='body2' className='helperText-bottom'>
+													{getDetailsBasedOnKey('isQuestionCommentErrorMsg')}
+												</Typography>
+											</Box>
+										) : (
+											<></>
+										)}
+										<OKRButton
+											id='comment-btn'
+											className='btn-small-text assess-comments-btn'
+											icon={<CommentIcon />}
+											text={
 												<>
-													<ListItem
-														id={`self_assessment_preview_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
-														onClick={(e: any) => {
-															handleClose();
-															handleEmployeeActionClick(
-																e,
-																1,
-																section,
-																sectionIndex,
-																question,
-																questionIndex,
-																employeeDetails
-															);
-														}}
-													>
-														<ListItemAvatar>
-															<SelfReviewIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('Self Assessment')} />
-													</ListItem>
-													<ListItem
-														id={`user_performance_snapshot_drawer_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
-														onClick={(e) => {
-															handleClose();
-															handleEmployeeActionClick(
-																e,
-																2,
-																section,
-																sectionIndex,
-																question,
-																questionIndex,
-																employeeDetails
-															);
-														}}
-													>
-														<ListItemAvatar>
-															<PerformanceIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('performanceSnapshot')} />
-													</ListItem>
-													<ListItem
-														id={`one_on_one_with_employee_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}`}
-														onClick={(e) => {
-															handleClose();
-															handleEmployeeActionClick(
-																e,
-																3,
-																section,
-																sectionIndex,
-																question,
-																questionIndex,
-																employeeDetails
-															);
-														}}
-													>
-														<ListItemAvatar>
-															<RequestOneOnOneIcon2 />
-														</ListItemAvatar>
-														<ListItemText primary={t('requestOnetoOneText')} />
-													</ListItem>
+													{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 												</>
 											}
-										></PopperMenu>
-									</Box>
-								</Box>
-							</Box>
-						) : (
-							<></>
-						)}
-						<Box className='user-assess-ques-right'>
-							{question?.performanceRoleLinkedFormScales &&
-							question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails &&
-							question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length ? (
-								<Box
-									className={`assessment-rating-box ${question?.isQuestionError ? 'assessment-rating-box-error' : ''}`}
-								>
-									<Rating
-										name={`${question?.performanceRoleLinkedFormScales?.name || ''}_${question?.ratingAssessmentId}`}
-										precision={1}
-										size='large'
-										icon={<StarFilledIcon />}
-										emptyIcon={<StarBorderIcon />}
-										disabled={isViewMode}
-										value={getSelectedStartValueIndex(
-											question?.ratingValue ? parseInt(question?.ratingValue) : question?.ratingValue,
-											question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
-										)}
-										max={question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length}
-										getLabelText={(value: number) =>
-											getLabelText(
-												value,
-												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
-											)
-										}
-										onChange={(event, newValue) => {
-											const selectedStarId = newValue
-												? question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[newValue - 1]
-														?.performanceRoleLinkedFormScaleDetailId
-												: 0;
-											// console.log('selectedStarId ===>', selectedStarId);
-											handleChangeStarQuestionValue(
-												event,
-												selectedStarId || newValue,
-												question,
-												questionIndex,
-												section,
-												sectionIndex
-											);
-										}}
-										onChangeActive={(event, newHover) => {
-											handleChangeStarQuestionHoverValue(
-												event,
-												newHover,
-												question,
-												questionIndex,
-												section,
-												sectionIndex
-											);
-										}}
-									/>
-									{/* {question?.starRatingHoverValue !== -1 ? (
-                    <Typography variant='body2'>
-                        {question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails[
-                            question?.starRatingHoverValue - 1
-                        ]?.name || ''}
-                    </Typography>
-                ) : (
-                    <></>
-                )} */}
-								</Box>
-							) : (
-								<></>
-							)}
-							{question?.isCommentBoxAvailable && question?.questionCommentBox && isViewMode ? (
-								<Box className='view-only-comment long-text'>
-									<Box
-										dangerouslySetInnerHTML={{
-											__html: question?.questionCommentBox || '',
-										}}
-									></Box>
-								</Box>
-							) : question?.isCommentBoxAvailable && !isViewMode ? (
-								<Box
-									className={`assess-comment-box ${question?.isQuestionCommentError ? 'assess-comment-box-error' : ''}`}
-								>
-									{question?.isQuestionCommentError ? (
-										<Box className='error-field'>
-											<Typography variant='body2' className='helperText-bottom'>
-												{question?.isQuestionCommentErrorMsg}
-											</Typography>
-										</Box>
-									) : (
-										<></>
-									)}
-									<OKRButton
-										id='comment-btn'
-										className='btn-small-text assess-comments-btn'
-										icon={<CommentIcon />}
-										text={
-											<>
-												{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-											</>
-										}
-										handleClick={(e: any) =>
-											handleCommentsToggle(
-												e,
-												question?.performanceRoleLinkedFormDetailsId,
-												question,
-												questionIndex,
-												section,
-												sectionIndex
-											)
-										}
-									/>
-									<Collapse in={question?.isCommentExpand} className='assessment-comments-field'>
-										<Box className='assess-comment-field editior-pane'>
-											{/* {isViewMode ? (
-												<Box
-													dangerouslySetInnerHTML={{
-														__html: question?.questionCommentBox || '',
+											handleClick={(e: any) =>
+												handleCommentsToggle(
+													e,
+													getDetailsBasedOnKey('performanceRoleLinkedFormDetailsId'),
+													question,
+													questionIndex,
+													section,
+													sectionIndex
+												)
+											}
+										/>
+										<Collapse in={getDetailsBasedOnKey('isCommentExpand')} className='assessment-comments-field'>
+											<Box className='assess-comment-field editior-pane'>
+												{/* {isViewMode ? (
+													<Box
+														dangerouslySetInnerHTML={{
+															__html: question?.questionCommentBox || '',
+														}}
+													></Box>
+												) : ( */}
+												<CkEditor
+													placeholder={t('Write your comments')}
+													showEmoticons={true}
+													value={getDetailsBasedOnKey('questionCommentBox') || ''}
+													handleEditorChange={(value: string) => {
+														if (getDetailsBasedOnKey('questionCommentBox') !== value) {
+															handleChangeQuestionComment(value, question, questionIndex, section, sectionIndex);
+														}
 													}}
-												></Box>
-											) : ( */}
-											<CkEditor
-												placeholder={t('Write your comments')}
-												showEmoticons={true}
-												value={question?.questionCommentBox || ''}
-												handleEditorChange={(value: string) => {
-													if (question?.questionCommentBox !== value) {
-														handleChangeQuestionComment(value, question, questionIndex, section, sectionIndex);
-													}
-												}}
-											/>
-											{/* )} */}
-										</Box>
-									</Collapse>
-								</Box>
-							) : (
-								<></>
-							)}
+												/>
+												{/* )} */}
+											</Box>
+										</Collapse>
+									</Box>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 					</Box>
 				</Box>
 			</Box>
-		</Box>
+		</>
 	);
 };

@@ -28,7 +28,7 @@ export const UserSelfAssessment = (props: any) => {
 		selfAssessmentResponse,
 		// selfAssessmentResponseStatus,
 	} = useSelector((state: any) => state?.userPerformanceReducer);
-	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState(null);
+	const [selfAssessmentVisibilityData, setSelfAssessmentVisibilityData] = useState<any>(null);
 
 	// console.log('SELF ===>', selfAssessmentResponse, selfAssessmentResponseStatus);
 	// console.log('EMPLOYEE ===> ', employeeAssessmentResponse, employeeAssessmentResponseStatus);
@@ -47,7 +47,7 @@ export const UserSelfAssessment = (props: any) => {
 	useEffect(() => {
 		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 			setLoader(false);
-			setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+			setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 		}
 		if (selfAssessmentResponse) {
 			setFullAssessmentFormDetails(selfAssessmentResponse);
@@ -78,6 +78,26 @@ export const UserSelfAssessment = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);
 
+	const addQuestionNumber = (details: any) => {
+		let quesNumber = 0;
+		const updatedDetails =
+			details && details?.length
+				? [...details].map((section: any) => {
+						if (section?.performanceRoleLinkedFormDetails && section?.performanceRoleLinkedFormDetails?.length) {
+							section.performanceRoleLinkedFormDetails = section?.performanceRoleLinkedFormDetails.map(
+								(question: any) => {
+									quesNumber = quesNumber + 1;
+									question.questionNumber = quesNumber;
+
+									return question;
+								}
+							);
+						}
+						return section;
+				  })
+				: details;
+		return updatedDetails;
+	};
 	const getAssessmentVisibilitySetting = async () => {
 		const response: any = await dispatch(
 			getAssessmentVisibilityApi(`performanceCycleId=${performanceCycle?.performanceCycleId}&assessmentId=1`)
@@ -122,12 +142,12 @@ export const UserSelfAssessment = (props: any) => {
 		if (type === 1) {
 			if (modalProps?.type === 'ClearForm') {
 				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
-					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 					setIsFormEdited(false);
 				}
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				if (modalProps?.event) {
-					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 					setIsFormEdited(false);
 					const { target } = modalProps.event;
 					const clonedNativeEvent = document.createEvent('HTMLEvents');
@@ -195,7 +215,7 @@ export const UserSelfAssessment = (props: any) => {
 				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
 			} else {
 				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
-					setAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
+					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
 				}
 			}
 		} catch (error) {
@@ -252,10 +272,11 @@ export const UserSelfAssessment = (props: any) => {
 						(ques: any) => {
 							const quesData = { ...ques };
 							if (
-								!quesData?.ratingValue ||
-								(quesData?.ratingValue &&
-									typeof quesData.ratingValue === 'string' &&
-									quesData.ratingValue.trim() === '')
+								quesData?.isQuestionsMandatory &&
+								(!quesData?.ratingValue ||
+									(quesData?.ratingValue &&
+										typeof quesData.ratingValue === 'string' &&
+										quesData.ratingValue.trim() === ''))
 							) {
 								quesData.isQuestionError = true;
 								quesData.isQuestionErrorMsg = 'This question is mandatory to answer';
@@ -302,7 +323,7 @@ export const UserSelfAssessment = (props: any) => {
 		setTimeout(function () {
 			const element = document.getElementById(elementId);
 			let topPos = element?.offsetTop;
-			topPos = topPos ? topPos - 150 : 0;
+			topPos = topPos ? topPos - 180 : 0;
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
 				window.scroll({ top: topPos, behavior: 'smooth' });
@@ -451,6 +472,9 @@ export const UserSelfAssessment = (props: any) => {
 										}
 										if (keyName === 'ratingValue') {
 											quesData[keyName] = value ? String(value) : '';
+											if (quesData?.isCommentBoxMandatory && !quesData?.questionCommentBox) {
+												quesData.isCommentExpand = true;
+											}
 										} else {
 											quesData[keyName] = value;
 										}
@@ -488,11 +512,16 @@ export const UserSelfAssessment = (props: any) => {
 				employeeId={Enums.ZERO}
 				selfAssessmentVisibilityData={selfAssessmentVisibilityData}
 				setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
+				getSelfAssessmentDetails={getSelfAssessmentDetails}
+				setLoader={setLoader}
 			/>
 			<div ref={ref}>
 				<UserAssessmentForm
 					callingFrom={'MyAssessment'}
-					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO}
+					isViewMode={
+						fullAssessmentFormDetails?.status === Enums.TWO ||
+						!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
+					}
 					performanceCycle={performanceCycle}
 					questionTypeMasterData={questionTypeMasterData}
 					assessmentFormDetails={assessmentFormDetails}

@@ -401,6 +401,7 @@ export const UserThreeSixtyList = (props: any) => {
 				<>
 					<MultipleThreeSixtyAssessmentDetails
 						performanceCycle={performanceCycle}
+						loader={loader}
 						setLoader={setLoader}
 						backClicked={backClicked}
 						employeeId={selectedUserAssessment?.employeeId}
@@ -412,6 +413,9 @@ export const UserThreeSixtyList = (props: any) => {
 						getTeamAssessList={renderThreeSixtyUserList}
 						performanceRoleId={performanceRoleId}
 						performanceRatings={performanceRatings}
+						handleOneOnOneClick={handleOneOnOneClick}
+						handleSnapshot={handleSnapshot}
+						getSelfAssessmentDetails={renderThreeSixtyUserList}
 					/>
 					{/* <MultipleThreeSixtyAssessment
 						handleBack={handleBack}
@@ -781,33 +785,53 @@ export const UserThreeSixtyList = (props: any) => {
 					{bottomMessageDetails &&
 					bottomMessageDetails?.scoreCalculatedUpon &&
 					bottomMessageDetails?.threeSixtyStartDate &&
-					bottomMessageDetails?.dueDate ? (
-						<Box className={'grid-note'}>
-							<Typography
-								variant='h6'
-								className='font-weight-normal'
-								dangerouslySetInnerHTML={{
-									__html: t('threeSixtyDuedates', {
-										dueDate: `${getMonthDateYear(bottomMessageDetails?.threeSixtyStartDate)} to ${getMonthDateYear(
-											bottomMessageDetails?.dueDate
-										)}`,
-									}),
-								}}
-							></Typography>
+					bottomMessageDetails?.dueDate &&
+					isThreeSixtyEnabledValue &&
+					threeSixtyAssessmentUserList &&
+					threeSixtyAssessmentUserList.length ? (
+						<Box className='team-assessment-note'>
 							<Box className='note-box'>
-								<Typography
-									variant='h6'
-									className='font-weight-normal'
-									dangerouslySetInnerHTML={{
-										__html: t('threeSixtyNote', { count: bottomMessageDetails?.scoreCalculatedUpon || Enums.ZERO }),
-									}}
-								></Typography>
+								<Typography variant='h6'>Note:</Typography>
+								<List>
+									<ListItem>
+										<Typography
+											variant='h6'
+											className='font-weight-normal'
+											dangerouslySetInnerHTML={{
+												__html: t('threeSixtyDuedates', {
+													dueDate: `${getMonthDateYear(
+														bottomMessageDetails?.threeSixtyStartDate
+													)} to ${getMonthDateYear(bottomMessageDetails?.dueDate)}`,
+												}),
+											}}
+										></Typography>
+									</ListItem>
+									<ListItem>
+										<Typography
+											variant='h6'
+											className='font-weight-normal'
+											dangerouslySetInnerHTML={{
+												__html: t('threeSixtyNote', { count: bottomMessageDetails?.scoreCalculatedUpon || Enums.ZERO }),
+											}}
+										></Typography>
+									</ListItem>
+									<ListItem>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('threeSixtyNote1')}
+										</Typography>
+									</ListItem>{' '}
+									<ListItem>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('threeSixtyNote2')}
+										</Typography>
+									</ListItem>
+								</List>
 							</Box>
 						</Box>
 					) : (
 						<></>
 					)}
-					{showNote && !performanceCycle?.isCycleCompleted && isThreeSixtyOpenValue && (
+					{/* {showNote && !performanceCycle?.isCycleCompleted && isThreeSixtyOpenValue && (
 						<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 							<Box className='note-box'>
 								<Typography variant='h6' className='font-weight-normal'>
@@ -815,7 +839,7 @@ export const UserThreeSixtyList = (props: any) => {
 								</Typography>
 							</Box>
 						</Box>
-					)}
+					)} */}
 					{showBulkOption && isThreeSixtyOpenValue ? (
 						<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 							<Box className='bulk-user-selected'>

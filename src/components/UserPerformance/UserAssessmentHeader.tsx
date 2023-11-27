@@ -18,6 +18,7 @@ import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
 import { getMonthDateYearTime } from '../../config/utils';
 import { UserSnapshot } from '../Common/UserSnapshot';
+import { Enums } from '../../config/enums';
 
 export const UserAssessmentHeader = (props: any) => {
 	const {
@@ -30,12 +31,15 @@ export const UserAssessmentHeader = (props: any) => {
 		employeeId,
 		selfAssessmentVisibilityData,
 		setSelfAssessmentVisibilityData,
+		getSelfAssessmentDetails,
+		setLoader,
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetails);
+	const [activeTile, setActiveTile] = useState(1);
 
 	const handleClick = (e: any) => {
 		if (!e.target.classList.contains('MuiButton-label')) {
@@ -70,6 +74,33 @@ export const UserAssessmentHeader = (props: any) => {
 	const handleDrawerClose = (e: any, type: any) => {
 		setOpenSnapshot(false);
 	};
+	const showSelfRating = () => {
+		setActiveTile(1);
+		setLoader(true);
+		getSelfAssessmentDetails(
+			userDetails?.employeeId || Enums.ZERO,
+			performanceCycle?.performanceCycleId || Enums.ZERO,
+			Enums.ONE
+		);
+	};
+	const showManagerRating = () => {
+		setActiveTile(2);
+		setLoader(true);
+		getSelfAssessmentDetails(
+			userDetails?.employeeId || Enums.ZERO,
+			performanceCycle?.performanceCycleId || Enums.ZERO,
+			Enums.TWO
+		);
+	};
+	const show360Rating = () => {
+		setActiveTile(3);
+		setLoader(true);
+		getSelfAssessmentDetails(
+			userDetails?.employeeId || Enums.ZERO,
+			performanceCycle?.performanceCycleId || Enums.ZERO,
+			Enums.THREE
+		);
+	};
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
@@ -77,7 +108,14 @@ export const UserAssessmentHeader = (props: any) => {
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
 							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
-								<Box className={`assessment-box active`}>
+								<Box
+									className={`assessment-box ${
+										selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? 'enable-box' : ''
+									} ${activeTile === 1 && 'active'}`}
+									onClick={() => {
+										showSelfRating();
+									}}
+								>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
 											<SelfAssessmentIcon />
@@ -117,7 +155,16 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 
-							<Box className={`assessment-box`}>
+							<Box
+								className={`assessment-box  ${activeTile === 2 && 'active'} ${
+									selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
+								}`}
+								onClick={() => {
+									if (selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible) {
+										showManagerRating();
+									}
+								}}
+							>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
 										<ManagerAssessmentIcon />
@@ -168,7 +215,16 @@ export const UserAssessmentHeader = (props: any) => {
 							</Box>
 
 							{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
-								<Box className={`assessment-box`}>
+								<Box
+									className={`assessment-box  ${activeTile === 3 && 'active'} ${
+										selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? 'enable-box' : ''
+									}`}
+									onClick={() => {
+										if (selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible) {
+											show360Rating();
+										}
+									}}
+								>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
 											<Assessment360DegreeIcon />
@@ -214,28 +270,31 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 							{/* {selfAssessmentVisibilityData.committedOkrAssessment.isManagerTileDisplay &&*/}
-							<Box className='assessment-box  '>
-								<Box className='box-outer-head'>
-									<Box className='box-head'>
-										<CommittedColoredIcon />
-										<Box className='box-head-right'>
-											<Typography variant='h2'>
-												{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
-											</Typography>
+							{selfAssessmentVisibilityData?.committedOkrAssessment?.isOkrTileDisplay && (
+								<Box className='assessment-box  '>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<CommittedColoredIcon />
+											<Box className='box-head-right'>
+												<Typography variant='h2'>
+													{selfAssessmentVisibilityData?.committedOkrAssessment?.commitedOKrScore}
+												</Typography>
+											</Box>
 										</Box>
 									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: selfAssessmentVisibilityData?.committedOkrAssessment?.okrProgressPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box className='box-content'>
+										<Typography variant='h5'>{t('committedOKRs')}</Typography>
+										<Typography variant='h6'></Typography>
+									</Box>
 								</Box>
-								<Box className='box-setting-des'>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('performsubText', {
-											performsubText: selfAssessmentVisibilityData?.committedOkrAssessment?.okrProgressPercentage,
-										})}
-									</Typography>
-								</Box>
-								<Box className='box-content'>
-									<Typography variant='h5'>{t('committedOKRs')}</Typography>
-								</Box>
-							</Box>
+							)}
 							<Box
 								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} `}
 								onClick={(e: any) => handleClick(e)}
@@ -254,9 +313,6 @@ export const UserAssessmentHeader = (props: any) => {
 														- -
 													</Typography>
 												)}
-												<Typography variant='h6' className='overall-txt'>
-													{t('overallLabel')}
-												</Typography>
 											</Box>
 										</Box>
 									</Box>
@@ -299,6 +355,7 @@ export const UserAssessmentHeader = (props: any) => {
 								)}
 							</Box>
 						</Box>
+
 						{/* <Box className='user-assessment-box-area-right'>
 							<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 								<Box className='box-content'>
@@ -319,9 +376,10 @@ export const UserAssessmentHeader = (props: any) => {
 								</div>
 							)}
 						</Box> */}
+
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
-								Score is calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}
+								The Assessment score calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}
 							</Typography>
 						</Box>
 					</Box>

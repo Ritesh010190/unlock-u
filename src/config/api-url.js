@@ -337,6 +337,7 @@ export const PERFORMANCE_CYCLE_LINKED_FORM = `${UserManagement}/PerformanceCycle
 export const PERFORMANCE_CYCLE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
 export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycle/ActiveCycle`;
 export const IS_NEW_PERFORMANCE_ROLE = `${UserManagement}/PerformanceAlert/IsNewPerformanceRole`;
+export const ADMIN_PREVIEW_FORM = `${UserManagement}/PerformanceCycle/AssessmentPreview`;
 // Performance Role API url list
 export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
 export const ANY_DEFAULT_OKR = `${OkrUserManagement}/users/AnyDefaultOkrs`;
@@ -507,6 +508,7 @@ export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBu
 export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssessment`;
+export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveMultipleAssessment`;
 
 /*
  * User Snapshot API Endpoints

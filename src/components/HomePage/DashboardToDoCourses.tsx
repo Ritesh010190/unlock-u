@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { getUserDetails, openPost, unlockEncryptString } from '../../config/utils';
+import { getLearningUUrl, getServerUrl, getUserDetails, openPost, unlockEncryptString } from '../../config/utils';
 import moment from 'moment';
 import { LEARNINGU, TRENDING_COURSES_UNLOCKU_TOCKEN, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -33,7 +33,8 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 		data.append('wsrestformat', 'json');
 		data.append('username', loginUser.emailId);
 		//used fetch because of cors error
-		fetch(UnlockUServer, {
+		const finalUrl = UnlockUServer ? UnlockUServer : getServerUrl() || '';
+		fetch(finalUrl, {
 			body: data,
 			method: 'post',
 		})
@@ -59,8 +60,9 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 		const course_accesslink = unlockEncryptString(encodeURI(courseLink));
 		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&course_link=${course_accesslink}`;
 		const params: any = [];
+		const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 		params['requestParams'] = payloadToSend;
-		openPost(LEARNINGU, params);
+		openPost(finalUrl, params);
 	};
 
 	const formatInDate = (timeStamp: any) => {
