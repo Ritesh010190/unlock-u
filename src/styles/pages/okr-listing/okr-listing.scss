@@ -919,14 +919,14 @@
 						border: 4px solid $color-white;
 						@include box-shadow(0px 0px 10px rgba($color-primary2, 0.2));
 						@include border-radius(20px);
-						background-color: $color-primary1;
+						background-color: $color-threshold;
 						background-image: url(../../../images/drag-bubble.svg);
 						background-repeat: no-repeat;
 						background-position: center;
 					}
 					&.show-blue-slider {
 						.MuiSlider-track {
-							background-color: $color-primary1;
+							background-color: $color-threshold;
 						}
 					}
 				}
