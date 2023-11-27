@@ -257,11 +257,14 @@ export const UserAssessmentHeader = (props: any) => {
 											})}
 										</Typography>
 									</Box>
-									<Box className='box-content'>
+									<Box className={`box-content ${
+										selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && 'alert-box-content'
+									}`}>
 										<Typography
 											variant='h5'
 											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
-										></Typography>
+										>{' '}
+										{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyStartDate)} to{' '}
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyEndDate)}
@@ -318,8 +321,11 @@ export const UserAssessmentHeader = (props: any) => {
 									</Box>
 									<Box className='box-setting-des'></Box>
 
-									<Box className='box-content'>
-										<Typography variant='h5'>{t('finalRating')}</Typography>
+									<Box className={`box-content ${
+										selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && 'alert-box-content'
+									}`}>
+										<Typography variant='h5'>{' '}
+										{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}{t('finalRating')}</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingStartDate)}{' '}
 											to {getMonthDateYearTime(selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingEndDate)}
