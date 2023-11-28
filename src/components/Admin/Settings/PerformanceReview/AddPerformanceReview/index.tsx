@@ -718,8 +718,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		// statusType !== 1 &&
-		if (!selectedDateRange) {
+		if (!selectedDateRange && statusType !== 1) {
 			setCycleDurationError({
 				error: t('cycleDurationErrorMsg'),
 				helperText: t('cycleDurationErrorMsg'),
@@ -729,8 +728,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		// statusType !== 1 &&
-		if (!completeByDate) {
+		if (!completeByDate && statusType !== 1) {
 			setCompleteByError({
 				error: t('completeByErrorMsg'),
 				helperText: t('completeByErrorMsg'),
@@ -740,7 +738,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		if (!selectedPerformacePeriodDateRange) {
+		if (!selectedPerformacePeriodDateRange && statusType !== 1) {
 			setPerformancePeriodByError({
 				error: t('completeByErrorMsg'),
 				helperText: 'performancePeriod',
@@ -750,12 +748,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		if (performanceFormData.scoreCalculatedUponText > 100) {
+		if ((performanceFormData.scoreCalculatedUponText > 100 || performanceFormData.scoreCalculatedUponText < 5) && statusType !== 1) {
 			setCalculatedError(true);
 		}
-		// else {
-		// 	returnFlag = true;
-		// }
 		let validData: any = validateRoleForm();
 		if (statusType === 2 && !validData.valid) {
 			setAssessmentError({
@@ -770,7 +765,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			returnFlag = false;
 		}
 		let validVisibilityData: any = validateVisibility();
-		if (!validVisibilityData) {
+		if (!validVisibilityData && statusType !== 1) {
 			setVisibilityError({
 				error: t('cycleDurationErrorMsg'),
 				helperText: t('cycleDurationErrorMsg'),
@@ -909,7 +904,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				performancePeriodEndDate: performancePeriodEndDate ? formatFeedbackDate(performancePeriodEndDate) : null,
 				reviewDate: reviewDate ? formatFeedbackDate(reviewDate) : '',
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
-				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon,
+				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon || editableDetails.scoreCalculatedUpon,
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
 				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
 				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
@@ -1034,7 +1029,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				setFinalRatingTotalError(staticErrorObj);
 			}
 		} else if (name === 'scoreCalculatedUponText') {
-			if (value === '' || (regexp.test(value) && value >= 5 && value <= 100)) {
+			if (value === '' || (regexp.test(value) && value <= 100)) {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({
 					...performanceFormData,
@@ -1291,24 +1286,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									>
 										<FormControlLabel
 											value={5}
+											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
 											control={<Radio />}
 											label='5'
 											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 										/>
 										<FormControlLabel
 											value={10}
+											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
 											control={<Radio />}
 											label='10'
 											checked={performanceFormData.scoreCalculatedUponRadio === 10}
 										/>
 										<FormControlLabel
 											value={15}
+											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
 											control={<Radio />}
 											label='15'
 											checked={performanceFormData.scoreCalculatedUponRadio === 15}
 										/>
 										<FormControlLabel
 											value={20}
+											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
 											control={<Radio />}
 											label='20'
 											checked={performanceFormData.scoreCalculatedUponRadio === 20}
@@ -1319,6 +1318,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											id='other'
 											value={performanceFormData?.scoreCalculatedUponText}
 											fullWidth
+											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
 											placeholder={t('other')}
 											//error={''}
 											helperText={
