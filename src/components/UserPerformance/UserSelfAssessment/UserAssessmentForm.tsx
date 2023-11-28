@@ -230,7 +230,7 @@ export const UserAssessmentForm = (props: any) => {
 					);
 				})
 			) : assessmentFormDetails && assessmentFormDetails?.length === 0 ? (
-				<NoRecordPerformance message = {'No data found self'}/>
+				<NoRecordPerformance message={'No data found self'} />
 			) : !assessmentFormDetails ? (
 				<Box className='loading-center-type1'>Loading</Box>
 			) : (

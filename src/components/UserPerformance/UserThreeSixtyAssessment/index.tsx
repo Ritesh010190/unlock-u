@@ -259,6 +259,7 @@ export const UserThreeSixtyList = (props: any) => {
 		setAssessmentType(null);
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		handleBack();
 		if (resetData) {
 			const requestPayload = {
 				performanceCycleId: performanceCycle?.performanceCycleId,
@@ -429,7 +430,10 @@ export const UserThreeSixtyList = (props: any) => {
 						backClicked={backClicked}
 						employeeId={selectedUserAssessment?.employeeId}
 						selectedUserAssessment={selectedUserAssessment}
-						handleBack={handleBack}
+						handleBack={() => {
+							backClicked(true);
+							handleBack();
+						}}
 						userDetail={userDetail}
 						multipleAssessmentResponse={multipleAssessmentResponse}
 						performanceCycleId={performanceCycle?.performanceCycleId}
@@ -871,7 +875,7 @@ export const UserThreeSixtyList = (props: any) => {
 									{checkedUser} {t('selectedLabel')}
 								</Typography>
 							</Box>
-							<Box className='bulk-user-action'>
+							{/* <Box className='bulk-user-action'>
 								<List component='ul' disablePadding>
 									<ListItem>
 										<OKRButton
@@ -886,7 +890,7 @@ export const UserThreeSixtyList = (props: any) => {
 										></OKRButton>
 									</ListItem>
 								</List>
-							</Box>
+							</Box> */}
 						</Box>
 					) : (
 						<></>

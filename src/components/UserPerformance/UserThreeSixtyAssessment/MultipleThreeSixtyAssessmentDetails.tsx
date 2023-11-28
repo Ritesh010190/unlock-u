@@ -57,6 +57,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 		handleSnapshot,
 		getSelfAssessmentDetails,
 		isViewMode = false,
+		callingType = 'ThreeSixtyBulkAssessment', // 'MyTeamAssessment',
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
