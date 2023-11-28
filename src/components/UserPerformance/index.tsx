@@ -139,7 +139,7 @@ export const UserPerformance = (props: any) => {
 						<Box className='page-subheader-title'>
 							<Typography variant='h2'>{t('performLabel')}</Typography>
 						</Box>
-						<UserPerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
+						<UserPerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} userDetails={userDetails}/>
 					</Box>
 					<Box className='page-subheader-right'>
 						<CycleTab {...props} />
