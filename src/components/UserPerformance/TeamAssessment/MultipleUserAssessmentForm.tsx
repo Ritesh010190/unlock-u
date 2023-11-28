@@ -686,11 +686,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 													key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 													id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 												>
-													<Box
-														className='user-assess-ques-list'
-														key={`section_question_employee_index_value_`}
-														id={`section_question_employee_index_value_`}
-													>
+													<Box className='user-assess-ques-list'>
 														<Box className={`user-assess-ques-panel light-blue-panel multi-user-assess`}>
 															<Box className={'user-assess-ques-type user-assess-ques-rating'}>
 																<Box className='user-assess-ques-title'>
@@ -704,7 +700,10 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																	{multipleRatingAssessmentDetail && multipleRatingAssessmentDetail?.length ? (
 																		multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
 																			return (
-																				<>
+																				<Box
+																					key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_${employee?.employeeId}`}
+																					id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}__${employee?.employeeId}`}
+																				>
 																					{questionsType === Enums.ONE ? (
 																						<>
 																							<StarRating
@@ -978,7 +977,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																					) : (
 																						<></>
 																					)}
-																				</>
+																				</Box>
 																			);
 																		})
 																	) : (
