@@ -32,6 +32,7 @@ export const TeamAssessmentHeader = (props: any) => {
 		employeeId,
 		getRatingData,
 		assessmentType = '', //  Manager OR FinalAssessment
+		isThreeSixty,
 		// isFinalRating,
 	} = props;
 	const { t } = useTranslation();
@@ -66,6 +67,11 @@ export const TeamAssessmentHeader = (props: any) => {
 		}
 	}, [assessmentType]);
 
+	useEffect(() => {
+		if (isThreeSixty) {
+			setActiveTile(3)
+		}
+	}, [isThreeSixty]);
 	const handleClick = (e: any) => {
 		if (!e.target.classList.contains('MuiButton-label')) {
 			setOpen(true);

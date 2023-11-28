@@ -699,6 +699,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					<></>
 				)}
 			</Box>
+			{console.log(callingType, assessmentType)}
 			{callingType === 'MyTeamAssessment' ? (
 				<TeamAssessmentHeader
 					handleOneOnOneClick={handleOneOnOneClick}
@@ -711,6 +712,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					backClicked={backClicked}
 					assessmentType={assessmentType}
 					isFinalRating={isFinalRating}
+					isThreeSixty={true}
 					getRatingData={getRatingData}
 				/>
 			) : (
