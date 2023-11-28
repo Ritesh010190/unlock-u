@@ -61,6 +61,7 @@ import { TeamAssessmentDetail } from './TeamAssessmentDetail';
 import { Enums } from '../../../config/enums';
 import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
 import { NoRecordPerformance } from '../NoRecordPerformance';
+import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, loader, setLoader, performanceCycle, getSelfAssessmentDetails } =
@@ -383,6 +384,7 @@ export const TeamsAssessment = (props: any) => {
 		setShowManagerAssessment(false);
 		setShowTeamAssessment(true);
 		setShowMultipleFinalAssessment(false);
+		setShowNomineeThreeSixty(false);
 	};
 
 	const fetchFinalAssessment = (empId: number) => {
@@ -541,6 +543,29 @@ export const TeamsAssessment = (props: any) => {
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
 					/>
+					{/* <MultipleThreeSixtyAssessmentDetails
+						callingType={'MyTeamAssessment'}
+						performanceCycle={performanceCycle}
+						loader={loader}
+						setLoader={setLoader}
+						backClicked={backClicked}
+						employeeId={selectedUserAssessment?.employeeId}
+						selectedUserAssessment={selectedUserAssessment}
+						handleBack={() => {
+							backClicked(true);
+							handleBack();
+						}}
+						userDetail={userDetail}
+						multipleAssessmentResponse={multipleAssessmentResponse}
+						performanceCycleId={performanceCycle?.performanceCycleId}
+						getTeamAssessList={getTeamAssessList}
+						performanceRoleId={performanceRoleId}
+						performanceRatings={performanceRatings}
+						handleOneOnOneClick={handleOneOnOneClick}
+						handleSnapshot={handleSnapshot}
+						getSelfAssessmentDetails={getTeamAssessList}
+						isViewMode={true}
+					/> */}
 				</>
 			)}
 			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
@@ -565,7 +590,7 @@ export const TeamsAssessment = (props: any) => {
 					) : (
 						<>
 							{!performanceCycle || (teamAssessmentResponseStatus && userList.length === 0) ? (
-								<NoRecordPerformance message = {'No data found team'}/>
+								<NoRecordPerformance message={'No data found team'} />
 							) : (
 								<>
 									<Box className='my-teams-assessment-head'>
