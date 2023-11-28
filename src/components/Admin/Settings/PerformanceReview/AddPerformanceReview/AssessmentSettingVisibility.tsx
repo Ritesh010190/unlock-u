@@ -5,6 +5,7 @@ import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { VisibilitySettingDropdown } from './VisibilitySettingDropdown';
 import { EnumPerformanceScoreVisibilitySettings, Enums } from '../../../../../config/enums';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
+import { formatFeedbackDate } from '../../../../../config/utils';
 
 export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const {
@@ -30,6 +31,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 			}
 			return item;
 		});
+		console.log(id);
 		if (currentIndex === -1) {
 		} else {
 			performanceVisibilityCopy[currentIndex][name] = id;
@@ -276,7 +278,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 													setScoreVisibilityDuration(range);
 													setIsPerformanceFormEdited(true);
 													setVisibilityError(staticErrorObj);
-													handleDropdownChange('finalScoreVisibleFrom', new Date(start), 1);
+													handleDropdownChange('finalScoreVisibleFrom', formatFeedbackDate(new Date(start)), 1);
 												}
 											}}
 											isDateRangeTextFieldVisible={true}

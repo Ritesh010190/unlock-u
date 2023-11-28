@@ -148,7 +148,7 @@ export const UserPerformance = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
-				<UserPerformTabPanel value={tabSelected} index={0} {...props}>
+				<UserPerformTabPanel value={tabSelected} index={0}>
 					<UserSelfAssessment
 						performanceCycle={performanceCycle}
 						getSelfAssessmentDetails={getSelfAssessmentDetails}
@@ -158,7 +158,7 @@ export const UserPerformance = (props: any) => {
 						handleOneOnOneClick={handleOneOnOneClick}
 					/>
 				</UserPerformTabPanel>
-				<UserPerformTabPanel value={tabSelected} index={1} {...props} userDetails={userDetails}>
+				<UserPerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment
 						{...props}
 						key={performanceCycle?.performanceCycleId}
