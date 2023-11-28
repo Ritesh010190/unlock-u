@@ -7,8 +7,18 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { checkUnSavePopUpVisible, getUserDetails, getUserName } from '../../../config/utils';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 // import { UserAssessmentForm } from '../UserSelfAssessment/UserAssessmentForm';
-// import { useDispatch, useSelector } from 'react-redux';
-// import { useSnackbar } from 'notistack';
+import { useDispatch, useSelector } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { Enums } from '../../../config/enums';
+import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
+import AlertDialog from '../../Common/Dialog';
+import { AssessmentPopup } from '../../Common/AssessmentPopup';
+import { OKRButton } from '../../Common/OKRButton';
+import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
+import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
+import { MultiChoiceRating } from '../../Common/PerformanceComponent/MultiChoiceRating';
+import { StarRating } from '../../Common/PerformanceComponent/StarRating';
+import { showLoader } from '../../../action/common';
 // import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 // import { saveAssessmentForm } from '../../../action/UserPerformance';
 // import AlertDialog from '../../Common/Dialog';
@@ -16,87 +26,620 @@ import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 
 export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	const {
-		performanceCycle,
+		// performanceCycle,
 		// handleOneOnOneClick,
-		employeeId,
+		// employeeId,
 		// fromTeamAssessment,
-		backClicked,
-		handleBack,
-		selectedUserAssessment,
+		// backClicked,
+		// handleBack,
+		// selectedUserAssessment,
 		// isFinalRating,
 		// performanceRoleId,
 		// getTeamAssessList,
 		// loader,
-		setLoader,
+		// setLoader,
 		// getEmployeeAssessmentDetails,
+		// ========================================
+		performanceCycle,
+		loader,
+		setLoader,
+		backClicked,
+		employeeId,
+		selectedUserAssessment,
+		handleBack,
+		userDetail,
+		multipleAssessmentResponse,
+		performanceCycleId,
+		getTeamAssessList,
+		performanceRoleId,
+		performanceRatings,
+		handleOneOnOneClick,
+		handleSnapshot,
+		getSelfAssessmentDetails,
+		isViewMode = false,
 	} = props;
 	const { t } = useTranslation();
-	// const { enqueueSnackbar } = useSnackbar();
-	// const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
+	const dispatch = useDispatch();
 
 	const ref = useRef<any>(null);
-	// const { questionTypeMasterData } = useSelector((state: any) => state?.adminSettingReducer);
-	// const {
-	// 	employeeAssessmentResponse,
-	// 	// employeeAssessmentResponseStatus,
-	// 	// selfAssessmentResponse,
-	// 	// selfAssessmentResponseStatus,
-	// } = useSelector((state: any) => state?.userPerformanceReducer);
 
-	// const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
-	// const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
-	// const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
-	// const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
+	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [assessmentPopup, setAssessmentPopup] = useState<any>({ open: false, details: null });
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
-	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
-	// useEffect(() => {
-	// 	document.addEventListener('click', handleClickOutside, true);
-	// 	return () => {
-	// 		document.removeEventListener('click', handleClickOutside, true);
-	// 	};
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isFormEdited]);
+	useEffect(() => {
+		if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
+			// setLoader(false);
+			setAssessmentFormDetails(
+				addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+			);
+		}
+		if (multipleAssessmentResponse) {
+			dispatch(showLoader(false));
+			setFullAssessmentFormDetails(multipleAssessmentResponse);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [multipleAssessmentResponse]);
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited]);
 
-	// const handleClickOutside = (event: any) => {
-	// 	if (
-	// 		ref.current &&
-	// 		(ref1.current?.contains(event.target) ||
-	// 			ref2.current?.contains(event.target) ||
-	// 			!ref.current?.contains(event.target)) &&
-	// 		checkUnSavePopUpVisible(event) &&
-	// 		isFormEdited
-	// 	) {
-	// 		const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-	// 		if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
-	// 			event.preventDefault();
-	// 			event.stopPropagation();
-	// 			setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
-	// 		}
-	// 	} else {
-	// 		//
-	// 	}
-	// };
-	// const handleCloseModal = (e: any, type: any) => {
-	// 	e.preventDefault();
-	// 	if (type === 1) {
-	// 		if (modalProps?.type === 'ClearForm') {
-	// 			if (employeeAssessmentResponse?.performanceRoleLinkedFormSection) {
-	// 				setAssessmentFormDetails(employeeAssessmentResponse?.performanceRoleLinkedFormSection);
-	// 				setIsFormEdited(false);
-	// 			}
-	// 		} else if (modalProps?.type === 'UnSaveChanges') {
-	// 			if (modalProps?.event) {
-	// 				setAssessmentFormDetails(employeeAssessmentResponse?.performanceRoleLinkedFormSection);
-	// 				setIsFormEdited(false);
-	// 				const { target } = modalProps.event;
-	// 				const clonedNativeEvent = document.createEvent('HTMLEvents');
-	// 				clonedNativeEvent.initEvent('click', true, false);
-	// 				target.dispatchEvent(clonedNativeEvent);
-	// 			}
-	// 		}
-	// 	}
-	// 	setModalProps({ open: false, event: null, message: '' });
-	// };
+	const addQuestionNumber = (details: any) => {
+		let quesNumber = 0;
+		const updatedDetails =
+			details && details?.length
+				? [...details].map((section: any) => {
+						if (
+							section?.multiplePerformanceRoleLinkedFormDetails &&
+							section?.multiplePerformanceRoleLinkedFormDetails?.length
+						) {
+							section.multiplePerformanceRoleLinkedFormDetails = section?.multiplePerformanceRoleLinkedFormDetails.map(
+								(question: any) => {
+									quesNumber = quesNumber + 1;
+									question.questionNumber = quesNumber;
+
+									return question;
+								}
+							);
+						}
+						return section;
+				  })
+				: details;
+		return updatedDetails;
+	};
+	// console.log('multipleAssessmentResponse ===> ', multipleAssessmentResponse);
+
+	const getLabelText = (value: number, labels: any) => {
+		return `${labels[value - 1]?.name || ''}`;
+	};
+	const getDynamicMarks = (marksLength: any) => {
+		const marks = marksLength?.map((item: any, index: number) => ({
+			...item,
+			value: index + 1,
+			label: item?.name || index.toString(),
+		}));
+		marks.unshift({
+			value: 0,
+			label: '',
+		});
+		return marks;
+	};
+	const getSelectedScaleValueIndex = (selectedScaleId: any, scaleItems: any) => {
+		const marks = scaleItems?.findIndex(
+			(item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedScaleId
+		);
+		return marks > -1 ? marks + 1 : 0;
+	};
+	const getSelectedStartValueIndex = (selectedStartId: any, starItem: any) => {
+		const marks = starItem?.findIndex((item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedStartId);
+		// console.log(selectedStartId, starItem, marks);
+		return marks > -1 ? marks + 1 : 0;
+	};
+	const getSelectedMultiChoiceValue = (selectedScaleId: any, performanceRoleLinkedFormScaleDetailId: any) => {
+		return Boolean(selectedScaleId === performanceRoleLinkedFormScaleDetailId) || false;
+	};
+	const getQuestionNumber = (section: any, question: any, sectionIndex: number, questionIndex: number) => {
+		return `${question?.questionNumber || 0}. `;
+	};
+
+	const handleClickOutside = (event: any) => {
+		if (ref.current && !ref.current?.contains(event.target) && checkUnSavePopUpVisible(event) && isFormEdited) {
+			// ref2.current?.contains(event.target) ||
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+			}
+		} else {
+			//
+		}
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'ClearForm') {
+				if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
+					setAssessmentFormDetails(
+						addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+					);
+					setIsFormEdited(false);
+				}
+			} else if (modalProps?.type === 'UnSaveChanges') {
+				if (modalProps?.event) {
+					setAssessmentFormDetails(
+						addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+					);
+					setIsFormEdited(false);
+					const { target } = modalProps.event;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+			}
+		}
+		setModalProps({ open: false, event: null, message: '' });
+	};
+	const handleClearAssessmentForm = (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			if (isFormEdited) {
+				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
+			} else {
+				if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
+					setAssessmentFormDetails(
+						addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
+					);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleSaveAsDraftAssessmentForm = async (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			setLoader(true);
+			if (assessmentFormDetails && assessmentFormDetails?.length) {
+				handleSaveAssessmentAPICall(Enums.ONE, Enums.ONE);
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleSubmitAssessmentForm = async (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			setLoader(true);
+			if (checkAssessmentFormValidation()) {
+				if (assessmentFormDetails && assessmentFormDetails?.length) {
+					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+				} else {
+					setLoader(false);
+				}
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+
+	const handleSaveAssessmentAPICall = async (status: any, performanceType = Enums.ONE) => {
+		try {
+			const requestPayload = {
+				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
+				ratingAssessmentId: multipleAssessmentResponse?.ratingAssessmentId || Enums.ZERO,
+				// employeeId: userDetails?.employeeId || Enums.ZERO,
+				// reportingTo: userDetails?.reportingTo || Enums.ZERO,
+				ratingAssessmentType: multipleAssessmentResponse?.ratingAssessmentType || Enums.ZERO,
+				status: status || Enums.ZERO,
+				multiplePerformanceRoleLinkedFormSections: [...assessmentFormDetails],
+			};
+			// console.log('requestPayload ===>', requestPayload);
+			const response: any = await dispatch(saveMultipleAssessmentForm(requestPayload));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(
+					messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`,
+					{
+						variant: 'success',
+						autoHideDuration: 3000,
+					}
+				);
+
+				// if (performanceCycle?.performanceCycleId) {
+				// 	setLoader(true);
+				// 	getSelfAssessmentDetails(
+				// 		userDetails?.employeeId || Enums.ZERO,
+				// 		performanceCycle?.performanceCycleId || Enums.ZERO,
+				// 		performanceType || Enums.ONE
+				// 	);
+				// }
+				setIsFormEdited(false);
+				backClicked(true);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while updating assessment form.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const checkAssessmentFormValidation = () => {
+		let isFormValidated = true;
+		let firstErrorQuestion = 0;
+		let firstErrorQuestionComment = 0;
+		if (assessmentFormDetails && assessmentFormDetails?.length) {
+			let updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
+				const data = { ...item };
+				return data;
+			});
+			updatedAssessmentFormDetails = [...updatedAssessmentFormDetails].map((section: any) => {
+				const sectionData = { ...section };
+				if (
+					sectionData?.multiplePerformanceRoleLinkedFormDetails &&
+					sectionData?.multiplePerformanceRoleLinkedFormDetails?.length
+				) {
+					sectionData.multiplePerformanceRoleLinkedFormDetails =
+						sectionData.multiplePerformanceRoleLinkedFormDetails.map((ques: any) => {
+							const quesData = { ...ques };
+							quesData.multipleRatingAssessmentDetail =
+								quesData?.multipleRatingAssessmentDetail && quesData?.multipleRatingAssessmentDetail?.length
+									? quesData?.multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
+											const empData = { ...employee };
+											if (
+												quesData?.isQuestionsMandatory &&
+												(!empData?.ratingValue ||
+													(empData?.ratingValue &&
+														typeof empData.ratingValue === 'string' &&
+														empData.ratingValue.trim() === ''))
+											) {
+												empData.isQuestionError = true;
+												empData.isQuestionErrorMsg = 'This question is mandatory to answer';
+												firstErrorQuestion = ++firstErrorQuestion;
+												isFormValidated = false;
+											}
+											if (quesData?.isCommentBoxAvailable && quesData?.isCommentBoxMandatory) {
+												if (
+													!empData?.questionCommentBox ||
+													(empData?.questionCommentBox && empData.questionCommentBox.trim() === '')
+												) {
+													empData.isCommentExpand = true;
+													empData.isQuestionCommentError = true;
+													empData.isQuestionCommentErrorMsg = 'This question comment is mandatory to answer';
+													firstErrorQuestionComment = ++firstErrorQuestionComment;
+													isFormValidated = false;
+												}
+											}
+											// console.log(firstErrorQuestion, firstErrorQuestionComment);
+											if (firstErrorQuestion === 1) {
+												scrollTo(
+													`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
+												);
+											} else {
+												// if (firstErrorQuestionComment === 1) {
+												// 	scrollTo(
+												// 		`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
+												// 	);
+												// }
+											}
+											return empData;
+									  })
+									: [];
+
+							return quesData;
+						});
+				}
+
+				return sectionData;
+			});
+			// console.log('updatedAssessmentFormDetails ===>', updatedAssessmentFormDetails);
+			setAssessmentFormDetails([...updatedAssessmentFormDetails]);
+		}
+		return isFormValidated;
+	};
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			const element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 180 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 100);
+	};
+
+	// =========================================================================================
+	const handleChangeStarQuestionValue = (
+		event: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value
+			);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeStarQuestionHoverValue = (
+		event: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'starRatingHoverValue',
+				value
+			);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeScaleQuestionValue = (
+		event: any,
+		valueIndex: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		isCommitted: boolean,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value,
+				isCommitted
+			);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeMultiChoiceQuestionValue = (
+		event: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value
+			);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeQuestionComment = (
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'questionCommentBox',
+				value
+			);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeShortQuestionValue = (
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'ratingValue',
+				value
+			);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCommentsToggle = (
+		e: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'isCommentExpand',
+				value
+			);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const updateAssessmentFormDetails = (
+		employeeInfo: any,
+		sectionIndex: number,
+		questionIndex: number,
+		keyName: string,
+		value: any,
+		scaleCommittedFlag = false
+		// keyName1?: string,
+		// value1?: any
+	) => {
+		try {
+			// console.log('Details ===> ', employeeDetails, sectionIndex, questionIndex, keyName, value, scaleCommittedFlag);
+			// console.log('assessmentFormDetails ===> ', assessmentFormDetails);
+			// /*
+			if (assessmentFormDetails && assessmentFormDetails?.length) {
+				const { employeeDetails, employeeIndex = 0 } = employeeInfo;
+				const updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
+					const data = { ...item };
+					return data;
+				});
+				updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails =
+					updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails?.length
+						? updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails?.map(
+								(ques: any, quesIndex: number) => {
+									const quesData = { ...ques };
+									if (quesIndex === questionIndex && keyName) {
+										// if (keyName === 'questionCommentBox') debugger;
+										if (keyName === 'isCommentExpand') {
+											quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] =
+												!quesData.multipleRatingAssessmentDetail[employeeIndex]?.isCommentExpand;
+										} else {
+											if (keyName !== 'starRatingHoverValue' || scaleCommittedFlag) {
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionError = false;
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionErrorMsg = '';
+											}
+											if (keyName === 'questionCommentBox') {
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentError = false;
+												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentErrorMsg = '';
+											}
+											if (keyName === 'ratingValue') {
+												quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value ? String(value) : '';
+												if (
+													quesData?.isCommentBoxMandatory &&
+													!quesData.multipleRatingAssessmentDetail[employeeIndex]?.questionCommentBox
+												) {
+													quesData.multipleRatingAssessmentDetail[employeeIndex].isCommentExpand = true;
+												}
+											} else {
+												quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value;
+											}
+										}
+										// if (keyName1) {
+										// 	quesData[keyName1] = value1;
+										// }
+									}
+									return quesData;
+								}
+						  )
+						: [];
+				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
+				if (keyName !== 'starRatingHoverValue') {
+					setIsFormEdited(true);
+				}
+			}
+			// */
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	// ===========================================================================
+	const handleEmployeeActionClick = (
+		e: any,
+		type: number,
+		section: any,
+		sectionIndex: number,
+		question: any,
+		questionIndex: number,
+		employeeDetails: any
+	) => {
+		try {
+			// type 1 (Self Assessment) 2 (Snapshot) 3 (1-on-1)
+			if (type === 1) {
+				handlePopupClick(e, employeeDetails);
+			} else if (type === 2) {
+				handleSnapshot(e, employeeDetails);
+			} else if (type === 3) {
+				handleOneOnOneClick(e, 'MyAssessmentList', employeeDetails?.employeeId);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handlePopupClick = (e: any, details: any) => {
+		// e.preventDefault();
+		// e.stopPropagation();
+		setAssessmentPopup({ open: true, details: details });
+	};
+	const handleCloseDialog = () => {
+		setAssessmentPopup({ open: false, details: null });
+	};
+
 	return (
 		<>
 			<Box className='page-sub-head no-pad-bottom multiple-assess-sub-head'>
@@ -123,36 +666,411 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 				</Box>
 			</Box>
 			<div ref={ref}>
-				<Typography>In-progress</Typography>
-				{/* <UserAssessmentForm
-					callingFrom={'MyTeamsAssessment'}
-					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO}
-					performanceCycle={performanceCycle}
-					questionTypeMasterData={questionTypeMasterData}
-					assessmentFormDetails={assessmentFormDetails}
-					defaultAssessmentFormDetails={employeeAssessmentResponse?.performanceRoleLinkedFormSection}
-					handleClearAssessmentForm={handleClearAssessmentForm}
-					handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
-					handleSubmitAssessmentForm={handleSubmitAssessmentForm}
-					handleChangeQuestionComment={handleChangeQuestionComment}
-					handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-					handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-					handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-					handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
-					handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-					handleCommentsToggle={handleCommentsToggle}
-					loader={loader}
-					isFormEdited={isFormEdited}
-				/> */}
+				<Box className='user-assessment-section-area'>
+					{assessmentFormDetails && assessmentFormDetails?.length ? (
+						assessmentFormDetails?.map((section: any, sectionIndex: number) => {
+							const { performanceRoleLinkedFormSectionId = 0, multiplePerformanceRoleLinkedFormDetails } = section;
+							return (
+								<Box
+									className='user-assessment-ques-area'
+									key={`section_index_value_${performanceRoleLinkedFormSectionId}`}
+								>
+									<Box className='user-assessment-ques-head'>
+										<Typography variant='h5'>{section?.name || ''}</Typography>
+										<Typography>{section?.description || ''}</Typography>
+									</Box>
+									{multiplePerformanceRoleLinkedFormDetails && multiplePerformanceRoleLinkedFormDetails?.length ? (
+										multiplePerformanceRoleLinkedFormDetails.map((question: any, questionIndex: number) => {
+											const { questionsType, multipleRatingAssessmentDetail } = question;
+											return (
+												<Box
+													key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
+													id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
+												>
+													<Box
+														className='user-assess-ques-list'
+														key={`section_question_employee_index_value_`}
+														id={`section_question_employee_index_value_`}
+													>
+														<Box className={`user-assess-ques-panel light-blue-panel multi-user-assess`}>
+															<Box className={'user-assess-ques-type user-assess-ques-rating'}>
+																<Box className='user-assess-ques-title'>
+																	<Typography>
+																		{getQuestionNumber(section, question, sectionIndex, questionIndex)}
+																		{question?.questionsName || ''}{' '}
+																		{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+																	</Typography>
+																</Box>
+																<Box className='user-assess-ques-des'>
+																	{multipleRatingAssessmentDetail && multipleRatingAssessmentDetail?.length ? (
+																		multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
+																			return (
+																				<>
+																					{questionsType === Enums.ONE ? (
+																						<>
+																							<StarRating
+																								t={t}
+																								section={section}
+																								sectionIndex={sectionIndex}
+																								questionIndex={questionIndex}
+																								question={question}
+																								getQuestionNumber={getQuestionNumber}
+																								isViewMode={isViewMode}
+																								getSelectedStartValueIndex={getSelectedStartValueIndex}
+																								getLabelText={getLabelText}
+																								handleChangeStarQuestionValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeStarQuestionValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleChangeStarQuestionHoverValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeStarQuestionHoverValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleCommentsToggle={(
+																									e: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleCommentsToggle(
+																										e,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleChangeQuestionComment={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeQuestionComment(
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								isMultipleUserAssessment={true}
+																								employeeDetails={employee}
+																								handleEmployeeActionClick={handleEmployeeActionClick}
+																							/>
+																						</>
+																					) : questionsType === Enums.TWO ? (
+																						<>
+																							<MultiChoiceRating
+																								t={t}
+																								section={section}
+																								sectionIndex={sectionIndex}
+																								questionIndex={questionIndex}
+																								question={question}
+																								getQuestionNumber={getQuestionNumber}
+																								isViewMode={isViewMode}
+																								handleCommentsToggle={(
+																									e: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleCommentsToggle(
+																										e,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleChangeQuestionComment={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeQuestionComment(
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleChangeMultiChoiceQuestionValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeMultiChoiceQuestionValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
+																								isMultipleUserAssessment={true}
+																								employeeDetails={employee}
+																								handleEmployeeActionClick={handleEmployeeActionClick}
+																							/>
+																						</>
+																					) : questionsType === Enums.THREE ? (
+																						<>
+																							<SliderRating
+																								t={t}
+																								section={section}
+																								sectionIndex={sectionIndex}
+																								questionIndex={questionIndex}
+																								question={question}
+																								getQuestionNumber={getQuestionNumber}
+																								isViewMode={isViewMode}
+																								handleCommentsToggle={(
+																									e: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleCommentsToggle(
+																										e,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleChangeQuestionComment={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeQuestionComment(
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								getSelectedScaleValueIndex={getSelectedScaleValueIndex}
+																								getDynamicMarks={getDynamicMarks}
+																								handleChangeScaleQuestionValue={(
+																									event: any,
+																									valueIndex: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number,
+																									isCommitted: boolean
+																								) =>
+																									handleChangeScaleQuestionValue(
+																										event,
+																										valueIndex,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										isCommitted,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								isMultipleUserAssessment={true}
+																								employeeDetails={employee}
+																								handleEmployeeActionClick={handleEmployeeActionClick}
+																							/>
+																						</>
+																					) : questionsType === Enums.FOUR ? (
+																						<>
+																							<ShortAnswerRating
+																								t={t}
+																								section={section}
+																								sectionIndex={sectionIndex}
+																								questionIndex={questionIndex}
+																								question={question}
+																								getQuestionNumber={getQuestionNumber}
+																								isViewMode={isViewMode}
+																								handleChangeShortQuestionValue={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeShortQuestionValue(
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								isMultipleUserAssessment={true}
+																								employeeDetails={employee}
+																								handleEmployeeActionClick={handleEmployeeActionClick}
+																							/>
+																						</>
+																					) : (
+																						<></>
+																					)}
+																				</>
+																			);
+																		})
+																	) : (
+																		<></>
+																	)}
+																</Box>
+															</Box>
+														</Box>
+													</Box>
+												</Box>
+											);
+										})
+									) : (
+										<></>
+									)}
+								</Box>
+							);
+						})
+					) : (
+						<></>
+					)}
+					{assessmentFormDetails && assessmentFormDetails?.length ? (
+						<>
+							<Box className='user-assessment-notes-txt'>
+								<Typography variant='subtitle2'>
+									Note: You can modify your responses multiple times before submitting.
+								</Typography>
+							</Box>
+							<Box className='user-assessment-action multiple-assessment-action'>
+								<OKRButton
+									handleClick={handleClearAssessmentForm}
+									className={'btn-link'}
+									id={'btn-delete'}
+									text={t('Clear Form')}
+									disabled={loader || !isFormEdited}
+								/>
+								<Box className={'action-right'}>
+									<OKRButton
+										className={'btn-link'}
+										id={'btn-save-draft'}
+										text={t('saveDraft')}
+										disabled={loader}
+										handleClick={handleSaveAsDraftAssessmentForm}
+									/>
+									<OKRButton
+										className={'btn-primary'}
+										id={'btn-submit'}
+										text={t('Submit')}
+										disabled={loader}
+										handleClick={handleSubmitAssessmentForm}
+									/>
+									{/* <Box className='sliding-btn'>
+									<OKRButton
+										className={'btn-link prev-link'}
+										id={'btn-delete'}
+										text={t('Previous')}
+										icon={<NextIcon />}
+									/>
+									<OKRButton className={'btn-link next-link'} id={'btn-delete'} text={t('Next')} icon={<NextIcon />} />
+								</Box> */}
+								</Box>
+							</Box>
+						</>
+					) : (
+						<></>
+					)}
+				</Box>
 			</div>
+			{assessmentPopup && assessmentPopup?.open ? (
+				<AssessmentPopup
+					setAssessmentPopup={setAssessmentPopup}
+					assessmentPopup={assessmentPopup}
+					handleCloseDialog={handleCloseDialog}
+					performanceCycleId={performanceCycleId}
+					performanceCycle={performanceCycle}
+					getSelfAssessmentDetails={getSelfAssessmentDetails}
+					loader={loader}
+					setLoader={setLoader}
+					selectedUserDetails={assessmentPopup?.details || null}
+				/>
+			) : (
+				<></>
+			)}
 
-			{/* {modalProps.open && (
+			{modalProps.open && (
 				<AlertDialog
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
 				/>
-			)} */}
+			)}
 		</>
 	);
 };
