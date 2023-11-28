@@ -60,6 +60,8 @@ import { UserSnapshot } from '../../Common/UserSnapshot';
 import { TeamAssessmentDetail } from './TeamAssessmentDetail';
 import { Enums } from '../../../config/enums';
 import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
+import { NoRecordPerformance } from '../NoRecordPerformance';
+import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, loader, setLoader, performanceCycle, getSelfAssessmentDetails } =
@@ -382,6 +384,7 @@ export const TeamsAssessment = (props: any) => {
 		setShowManagerAssessment(false);
 		setShowTeamAssessment(true);
 		setShowMultipleFinalAssessment(false);
+		setShowNomineeThreeSixty(false);
 	};
 
 	const fetchFinalAssessment = (empId: number) => {
@@ -540,6 +543,29 @@ export const TeamsAssessment = (props: any) => {
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
 					/>
+					{/* <MultipleThreeSixtyAssessmentDetails
+						callingType={'MyTeamAssessment'}
+						performanceCycle={performanceCycle}
+						loader={loader}
+						setLoader={setLoader}
+						backClicked={backClicked}
+						employeeId={selectedUserAssessment?.employeeId}
+						selectedUserAssessment={selectedUserAssessment}
+						handleBack={() => {
+							backClicked(true);
+							handleBack();
+						}}
+						userDetail={userDetail}
+						multipleAssessmentResponse={multipleAssessmentResponse}
+						performanceCycleId={performanceCycle?.performanceCycleId}
+						getTeamAssessList={getTeamAssessList}
+						performanceRoleId={performanceRoleId}
+						performanceRatings={performanceRatings}
+						handleOneOnOneClick={handleOneOnOneClick}
+						handleSnapshot={handleSnapshot}
+						getSelfAssessmentDetails={getTeamAssessList}
+						isViewMode={true}
+					/> */}
 				</>
 			)}
 			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
@@ -564,13 +590,7 @@ export const TeamsAssessment = (props: any) => {
 					) : (
 						<>
 							{!performanceCycle || (teamAssessmentResponseStatus && userList.length === 0) ? (
-								<Box className='assessment-no-record'>
-									<Box className='no-record-message'>
-										<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
-										<Typography>{t('assessmentYetToBegin2')}</Typography>
-										<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
-									</Box>
-								</Box>
+								<NoRecordPerformance message={'No data found team'} />
 							) : (
 								<>
 									<Box className='my-teams-assessment-head'>

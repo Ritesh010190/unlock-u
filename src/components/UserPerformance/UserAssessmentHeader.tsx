@@ -110,8 +110,15 @@ export const UserAssessmentHeader = (props: any) => {
 							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
 								<Box
 									className={`assessment-box ${
-										selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? 'enable-box' : ''
-									} ${activeTile === 1 && 'active'}`}
+										selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen &&
+										selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble
+											? 'enable-box'
+											: ''
+									} ${
+										activeTile === 1 && selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
+											? 'active'
+											: ''
+									}`}
 									onClick={() => {
 										showSelfRating();
 									}}
@@ -125,7 +132,7 @@ export const UserAssessmentHeader = (props: any) => {
 														{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}
 													</Typography>
 												) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone ? (
-													<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+													<OKRButton disabled = {!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen} className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
 												) : (
 													<></>
 												)}
@@ -155,64 +162,66 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 
-							<Box
-								className={`assessment-box  ${activeTile === 2 && 'active'} ${
-									selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
-								}`}
-								onClick={() => {
-									if (selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible) {
-										showManagerRating();
-									}
-								}}
-							>
-								<Box className='box-outer-head'>
-									<Box className='box-head'>
-										<ManagerAssessmentIcon />
-										<Box className='box-head-right'>
-											{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
-												<Typography variant='h2'>
-													{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
-												</Typography>
-											) : (
-												!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
-												(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
-													<Typography variant='h2'>Done</Typography>
-												) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
-													<Typography variant='h2' className='blank-text'>
-														--
+							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
+								<Box
+									className={`assessment-box  ${activeTile === 2 && 'active'} ${
+										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
+									}`}
+									onClick={() => {
+										if (selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible) {
+											showManagerRating();
+										}
+									}}
+								>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<ManagerAssessmentIcon />
+											<Box className='box-head-right'>
+												{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
 													</Typography>
 												) : (
-													<Typography variant='h2' className='blank-text'>
-														--
-													</Typography>
-												))
-											)}
+													!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+													(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
+														<Typography variant='h2'>Done</Typography>
+													) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
+														<Typography variant='h2' className='blank-text'>
+															--
+														</Typography>
+													) : (
+														<Typography variant='h2' className='blank-text'>
+															--
+														</Typography>
+													))
+												)}
+											</Box>
 										</Box>
 									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: selfAssessmentVisibilityData?.managerAssessment?.managerRatingPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box
+										className={`box-content ${
+											selfAssessmentVisibilityData?.managerAssessment?.isAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{' '}
+											{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
+											{t('managerAssessment')}
+										</Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingStartDate)} to{' '}
+											{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingEndDate)}
+										</Typography>
+									</Box>
 								</Box>
-								<Box className='box-setting-des'>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('performsubText', {
-											performsubText: selfAssessmentVisibilityData?.managerAssessment?.managerRatingPercentage,
-										})}
-									</Typography>
-								</Box>
-								<Box
-									className={`box-content ${
-										selfAssessmentVisibilityData?.managerAssessment?.isAlert && 'alert-box-content'
-									}`}
-								>
-									<Typography variant='h5'>
-										{' '}
-										{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
-										{t('managerAssessment')}
-									</Typography>
-									<Typography variant='h6'>
-										{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingStartDate)} to{' '}
-										{getMonthDateYearTime(selfAssessmentVisibilityData?.managerAssessment?.managerRatingEndDate)}
-									</Typography>
-								</Box>
-							</Box>
+							)}
 
 							{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
 								<Box

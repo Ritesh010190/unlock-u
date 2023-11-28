@@ -116,7 +116,7 @@ export const TeamNomineeeAssessment = (props: any) => {
 
 	const fetchEmployee = async () => {
 		setLoader(true);
-		let requestPayload = `&performanceCycleId=${performanceCycle?.performanceCycleId}&empId=${props.employeeId}`;
+		let requestPayload = `performanceCycleId=${performanceCycle?.performanceCycleId}&empId=${props.employeeId}`;
 		let response: any = await dispatch(ManagerNominee(requestPayload));
 		if (Boolean(response) && response.data.status === 200) {
 			setResponseData(response.data.entity);
