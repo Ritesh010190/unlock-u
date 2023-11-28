@@ -62,6 +62,7 @@
 	.MuiDialog-container {
 		.MuiDialog-paper {
 			min-width: 95%;
+			overflow: hidden;
 			// background-color: $color-white;
 			// @include custom-scrollbar;
 		}
@@ -69,7 +70,7 @@
 			@include custom-scrollbar;
 			padding: 30px;
 			border: 0;
-			min-height: 465px;
+			min-height: 472px;
 		}
 	}
 	.user-assessment-section-area {

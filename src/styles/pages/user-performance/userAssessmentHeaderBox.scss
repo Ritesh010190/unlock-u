@@ -9,10 +9,34 @@
 	}
 	.score-info {
 		position: absolute;
-		right: 0px;
+		left: 0px;
 		bottom: -22px;
 		@include flex;
 		@include justify-content(flex-end);
+		@include align-items(center);
+		h6 {
+			position: relative;
+			margin-right: 0.5em;
+			padding-right: 0.8em;
+			&:after {
+				content: '';
+				position: absolute;
+				right: 0;
+				top: 7px;
+				width: 3px;
+				height: 3px;
+				@include border-radius(3px);
+				background-color: $color-bg-dot;
+				opacity: 0.5;
+			}
+			&:last-child {
+				padding: 0;
+				margin: 0;
+				&::after {
+					display: none;
+				}
+			}
+		}
 	}
 	.user-assessment-box-area-left {
 		@include flex;
@@ -195,6 +219,8 @@
 		&.only-one-tile {
 			.assessment-right-box {
 				@include align-items(flex-start);
+				max-width: 115px;
+				max-height: 137px;
 				.box-content {
 					flex-direction: column;
 					@include justify-content(flex-start);
@@ -204,7 +230,8 @@
 						margin: 0 0 25px;
 					}
 					.MuiTypography-h5 {
-						text-align: center;
+						margin-top: 20px;
+						font-weight: $font-weight-bold;
 					}
 				}
 			}
@@ -240,7 +267,7 @@
 					}
 				}
 				.MuiTypography-h5 {
-					font-weight: $font-weight-regular;
+					//font-weight: $font-weight-regular;
 				}
 			}
 			&:last-child {
