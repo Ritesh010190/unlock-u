@@ -96,11 +96,13 @@
 								opacity: 0;
 								@include transition(0.25s);
 							}
-							&.MuiRating-iconHover + .MuiRating-visuallyhidden {
+							&.MuiRating-iconActive + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
 							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
-								opacity: 1;
+										opacity: 1;
+									}
+								}
 							}
 						}
 					}
