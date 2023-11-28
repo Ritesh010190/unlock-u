@@ -27,6 +27,7 @@ import { formatDate, getUserDetails, getMonthDateYear, getUserName } from '../..
 import { getOkrMasterData } from '../../../action/myGoal';
 
 import {
+	getMultipleAssessment,
 	getMultipleAssessmentForThreeSixty,
 	getThreeSixtyAssessmentList,
 	resetThreeSixtyAssessmentDetails,
@@ -36,7 +37,7 @@ import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 // import { MultipleThreeSixtyAssessment } from './MultipleThreeSixtyAssessment';
-import { setNomineeDetailsForRedirection } from '../../../action/common';
+import { setNomineeDetailsForRedirection, showLoader } from '../../../action/common';
 import AlertDialog from '../../Common/Dialog';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { ThreeSixtyAssessmentDetail } from './ThreeSixtyAssessmentDetail';
@@ -49,8 +50,15 @@ export const UserThreeSixtyList = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { performanceCycle, multipleAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const { redirectedNomineeDetails } = useSelector((state: any) => state.commonReducer);
+	// const {
+	// 	teamAssessmentResponse,
+	// 	multipleAssessmentResponse,
+	// 	// employeeAssessmentCycleList,
+	// 	performanceAlert,
+	// 	teamAssessmentResponseStatus,
+	// } = useSelector((state: any) => state.performReducer);
 
 	const [threeSixtyAssessmentUserList, setThreeSixtyAssessmentUserList] = useState<any>(null);
 	const [threeSixtyRoleList, setThreeSixtyRoleList] = useState<any>(null);
@@ -68,7 +76,7 @@ export const UserThreeSixtyList = (props: any) => {
 	const [isOkrProgressPercentageValue, setIsOkrProgressPercentageValue] = useState<boolean>(false);
 	const [isThreeSixtyOpenValue, setIsThreeSixtyOpenValue] = useState<boolean>(false);
 	const [isThreeSixtyEnabledValue, setIsThreeSixtyEnabledValue] = useState<any>(null);
-	const [multipleAssessmentResponse, setMultipleAssessmentResponse] = useState<any>(null);
+	// const [multipleAssessmentResponse, setMultipleAssessmentResponse] = useState<any>(null);
 	const [showNote, setShowNote] = useState(false);
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [checkedUser, setCheckedUser] = useState(0);
@@ -251,6 +259,7 @@ export const UserThreeSixtyList = (props: any) => {
 		setAssessmentType(null);
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		handleBack();
 		if (resetData) {
 			const requestPayload = {
 				performanceCycleId: performanceCycle?.performanceCycleId,
@@ -339,32 +348,47 @@ export const UserThreeSixtyList = (props: any) => {
 	};
 	const handleMultipleManagerAssessment = async () => {
 		try {
-			setLoader(true);
+			// setLoader(true);
+			dispatch(showLoader(true));
 			const userFilter: any = [];
 			threeSixtyAssessmentUserList.forEach((item: any) => {
 				if (item.isChecked) {
 					userFilter.push(item.employeeId);
 				}
 			});
-			const requestPayload = {
+			// const requestPayload = {
+			// 	performanceCycleId: performanceCycle?.performanceCycleId,
+			// 	employeeIds: userFilter,
+			// 	typeId: Enums.THREE,
+			// };
+			const data = {
 				performanceCycleId: performanceCycle?.performanceCycleId,
 				employeeIds: userFilter,
-				typeId: Enums.THREE,
+				performanceRoleId:
+					threeSixtyRoleList && threeSixtyRoleList?.length
+						? threeSixtyAssessmentUserList && threeSixtyAssessmentUserList?.length
+							? threeSixtyAssessmentUserList[0].performanceRoleId
+							: Enums.ZERO
+						: Enums.ZERO,
+				ratingAssessmentType: Enums.THREE,
 			};
-			const response: any = await dispatch(getMultipleAssessmentForThreeSixty(requestPayload));
-			if (response && response?.status === Enums.STATUS_SUCCESS) {
-				const { entityList } = response?.data || {};
-				setMultipleAssessmentResponse(entityList);
-				setLoader(false);
-				setShowMultipleThreeSixtyAssessment(true);
-				resetCheckList();
-			} else {
-				setLoader(false);
-				enqueueSnackbar(`${t('someErrorOccurred')}`, {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
+			dispatch(getMultipleAssessment(data));
+			setShowMultipleThreeSixtyAssessment(true);
+			resetCheckList();
+			// const response: any = await dispatch(getMultipleAssessmentForThreeSixty(requestPayload));
+			// if (response && response?.status === Enums.STATUS_SUCCESS) {
+			// 	const { entityList } = response?.data || {};
+			// 	setMultipleAssessmentResponse(entityList);
+			// 	setLoader(false);
+			// 	setShowMultipleThreeSixtyAssessment(true);
+			// 	resetCheckList();
+			// } else {
+			// 	setLoader(false);
+			// 	enqueueSnackbar(`${t('someErrorOccurred')}`, {
+			// 		variant: 'error',
+			// 		autoHideDuration: 5000,
+			// 	});
+			// }
 		} catch (error) {
 			setLoader(false);
 			enqueueSnackbar(`${t('someErrorOccurred')}`, {
@@ -406,7 +430,10 @@ export const UserThreeSixtyList = (props: any) => {
 						backClicked={backClicked}
 						employeeId={selectedUserAssessment?.employeeId}
 						selectedUserAssessment={selectedUserAssessment}
-						handleBack={handleBack}
+						handleBack={() => {
+							backClicked(true);
+							handleBack();
+						}}
 						userDetail={userDetail}
 						multipleAssessmentResponse={multipleAssessmentResponse}
 						performanceCycleId={performanceCycle?.performanceCycleId}
@@ -657,7 +684,7 @@ export const UserThreeSixtyList = (props: any) => {
 																	className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
 																	buttonType={performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null}
 																	text={
-																		rec?.ThreeSixtyStatus === Enums.ONE ? t('Resume Assessment') : t('takeAssessment')
+																		rec?.threeSixtyStatus === Enums.ONE ? t('Resume Assessment') : t('takeAssessment')
 																	}
 																	handleClick={(e: any) => {
 																		threeSixtyTakeAssessment(e, rec, 'add');
