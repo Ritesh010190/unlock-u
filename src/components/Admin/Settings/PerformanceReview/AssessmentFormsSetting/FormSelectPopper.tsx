@@ -104,7 +104,6 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 			setFormObjectData({ ratingFormId: 0, ratingFormName: '', ratingFormSectionResponse: [] });
 		}
 		if (!noToggle) {
-
 			setToggleClick(false);
 			setIsFormEdited(true);
 		}
