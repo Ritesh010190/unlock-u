@@ -400,7 +400,10 @@ export const UserAssessmentHeader = (props: any) => {
 
 						<Box className='score-info'>
 							<Typography variant='h6' className='font-weight-normal'>
-								The Assessment score calculated upon : {selfAssessmentVisibilityData?.scoreCalculatedUpon}
+								{t('scoreInfo1')} {selfAssessmentVisibilityData?.scoreCalculatedUpon}
+							</Typography>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('scoreInfo2')}
 							</Typography>
 						</Box>
 					</Box>

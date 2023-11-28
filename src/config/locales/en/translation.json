@@ -1811,5 +1811,7 @@
 	"selfLabel":"Self",
 	"managerLabel":"Manager",
 	"FinalLabel":"Final",
-	"snapshotLabel":"Snapshot"
+	"snapshotLabel":"Snapshot",
+	"scoreInfo1":"Score is calculated upon ",
+	"scoreInfo2":"The score may not be visible due to admin settings."
 }
