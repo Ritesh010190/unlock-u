@@ -1044,7 +1044,7 @@ export const TeamsAssessment = (props: any) => {
 												</TableBody>
 											</Table>
 										) : (
-											<NoRecordPerformance message = {'No data found team'}/>
+											<NoRecordPerformance message={'No data found team'} />
 										)}
 									</TableContainer>
 									{showNote && !performanceCycle?.isCycleCompleted && (

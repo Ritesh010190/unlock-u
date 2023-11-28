@@ -229,7 +229,8 @@ export const TeamsAssessment = (props: any) => {
 				// });
 				const data = {
 					performanceCycleId: performanceCycle?.performanceCycleId,
-					employeeIds: [user?.employeeId],
+					employeeIds: [],
+					nomineeForEmployeeId: user?.employeeId,
 					performanceRoleId:
 						teamAssessmentResponse.performanceRoleEmployeeResponse &&
 						teamAssessmentResponse.performanceRoleEmployeeResponse.length
