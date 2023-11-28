@@ -34,6 +34,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 	} = useSelector((state: any) => state?.userPerformanceReducer);
 
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
+	const [defaultAssessmentFormDetails, setDefaultAssessmentFormDetails] = useState<any>(null);
 	const [totalSection, setTotalSection] = useState<number>(0);
 	const [totalQuestion, setTotalQuestion] = useState<number>(0);
 	// const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
@@ -43,7 +44,8 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		if (formAssessmentData?.performanceRoleLinkedFormSections) {
 			updateSectionAndQuestionCount(formAssessmentData?.performanceRoleLinkedFormSections);
 			setLoader(false);
-			setAssessmentFormDetails(formAssessmentData?.performanceRoleLinkedFormSections);
+			setAssessmentFormDetails(addQuestionNumber(formAssessmentData?.performanceRoleLinkedFormSections));
+			setDefaultAssessmentFormDetails(formAssessmentData?.performanceRoleLinkedFormSections);
 		}
 	}, [formAssessmentData]);
 
@@ -52,6 +54,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 			updateSectionAndQuestionCount(selfAssessmentResponse?.performanceRoleLinkedFormSection);
 			setLoader(false);
 			setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
+			setDefaultAssessmentFormDetails(selfAssessmentResponse?.performanceRoleLinkedFormSection);
 		}
 		// if (selfAssessmentResponse) {
 		// 	setFullAssessmentFormDetails(selfAssessmentResponse);
@@ -203,7 +206,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 						performanceCycle={performanceCycle}
 						questionTypeMasterData={questionTypeMasterData}
 						assessmentFormDetails={assessmentFormDetails}
-						defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
+						defaultAssessmentFormDetails={defaultAssessmentFormDetails}
 						handleClearAssessmentForm={() => {}}
 						handleSaveAsDraftAssessmentForm={() => {}}
 						handleSubmitAssessmentForm={() => {}}

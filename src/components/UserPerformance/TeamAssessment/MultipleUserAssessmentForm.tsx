@@ -185,7 +185,12 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			e.preventDefault();
 			e.stopPropagation();
 			if (isFormEdited) {
-				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
+				setModalProps({
+					open: true,
+					event: null,
+					type: 'ClearForm',
+					message: t('clearAssessmentForm'),
+				});
 			} else {
 				if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
 					setAssessmentFormDetails(
