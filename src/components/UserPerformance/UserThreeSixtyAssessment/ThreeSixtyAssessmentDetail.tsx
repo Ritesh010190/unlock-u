@@ -272,6 +272,11 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 								quesData.isQuestionErrorMsg = 'This question is mandatory to answer';
 								firstErrorQuestion = ++firstErrorQuestion;
 								isFormValidated = false;
+								if (firstErrorQuestion === 1) {
+									scrollTo(
+										`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
+									);
+								}
 							}
 							if (quesData?.isCommentBoxAvailable && quesData?.isCommentBoxMandatory) {
 								if (
@@ -283,20 +288,25 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 									quesData.isQuestionCommentErrorMsg = 'This question comment is mandatory to answer';
 									firstErrorQuestionComment = ++firstErrorQuestionComment;
 									isFormValidated = false;
+									if (firstErrorQuestionComment === 1 && firstErrorQuestion === 0) {
+										scrollTo(
+											`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
+										);
+									}
 								}
 							}
 							// console.log(firstErrorQuestion, firstErrorQuestionComment);
-							if (firstErrorQuestion === 1) {
-								scrollTo(
-									`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
-								);
-							} else {
-								// if (firstErrorQuestionComment === 1) {
-								// 	scrollTo(
-								// 		`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
-								// 	);
-								// }
-							}
+							// if (firstErrorQuestion === 1) {
+							// 	// scrollTo(
+							// 	// 	`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
+							// 	// );
+							// } else {
+							// 	// if (firstErrorQuestionComment === 1) {
+							// 	// 	scrollTo(
+							// 	// 		`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
+							// 	// 	);
+							// 	// }
+							// }
 							return quesData;
 						}
 					);
@@ -463,6 +473,9 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 										}
 										if (keyName === 'ratingValue') {
 											quesData[keyName] = value ? String(value) : '';
+											if (quesData?.isCommentBoxMandatory && !quesData?.questionCommentBox) {
+												quesData.isCommentExpand = true;
+											}
 										} else {
 											quesData[keyName] = value;
 										}

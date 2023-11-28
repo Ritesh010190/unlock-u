@@ -20,6 +20,7 @@ import { checkUnSavePopUpVisible } from '../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
+import { showLoader } from '../../../action/common';
 // import { saveMultipleAssessmentForm } from '../../../action/UserPerformance';
 
 export const MultipleUserAssessmentForm = (props: any) => {
@@ -57,6 +58,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			);
 		}
 		if (multipleAssessmentResponse) {
+			dispatch(showLoader(false));
 			setFullAssessmentFormDetails(multipleAssessmentResponse);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -183,7 +185,12 @@ export const MultipleUserAssessmentForm = (props: any) => {
 			e.preventDefault();
 			e.stopPropagation();
 			if (isFormEdited) {
-				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
+				setModalProps({
+					open: true,
+					event: null,
+					type: 'ClearForm',
+					message: t('clearAssessmentForm'),
+				});
 			} else {
 				if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
 					setAssessmentFormDetails(

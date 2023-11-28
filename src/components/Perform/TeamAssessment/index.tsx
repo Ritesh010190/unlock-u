@@ -56,6 +56,7 @@ import { getOkrMasterData } from '../../../action/myGoal';
 import { TeamNomineeeAssessment } from '../ThreeSixtyAssessment/TeamNomineeeAssessment';
 import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
+import { NoRecordPerformance } from '../../UserPerformance/NoRecordPerformance';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -1043,7 +1044,7 @@ export const TeamsAssessment = (props: any) => {
 												</TableBody>
 											</Table>
 										) : (
-											<></>
+											<NoRecordPerformance message = {'No data found team'}/>
 										)}
 									</TableContainer>
 									{showNote && !performanceCycle?.isCycleCompleted && (

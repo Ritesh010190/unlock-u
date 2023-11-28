@@ -171,6 +171,7 @@ export const UserSelfAssessment = (props: any) => {
 			};
 			const response: any = await dispatch(saveAssessmentForm(requestPayload));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				getAssessmentVisibilitySetting();
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
@@ -212,7 +213,12 @@ export const UserSelfAssessment = (props: any) => {
 			e.preventDefault();
 			e.stopPropagation();
 			if (isFormEdited) {
-				setModalProps({ open: true, event: null, type: 'ClearForm', message: t('clearAssessmentForm') });
+				setModalProps({
+					open: true,
+					event: null,
+					type: 'ClearForm',
+					message: t('clearAssessmentForm'),
+				});
 			} else {
 				if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
 					setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));

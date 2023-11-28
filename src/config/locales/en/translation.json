@@ -1787,7 +1787,7 @@
 	"designationNotFound": "Designation Not Found",
 	"jobLevelNotFound": "Job Level Not Found",
 	"fileTypeDefaultBulkUpload": "File type should be .xlsx",
-	"clearAssessmentForm": "Clear Form? This will remove your answers from all questions and cannot be undone.",
+	"clearAssessmentForm": "Clear Form? <br />This will remove your answers from all questions and cannot be undone.",
 	"helpText":"Hello, how can I help you?",
 	"noHistory":"No History",
 	"conversationHistoryMsg":"Your conversation history will appear here",
