@@ -677,9 +677,7 @@ export const UserThreeSixtyList = (props: any) => {
 													</TableCell>
 													<TableCell className='user-col3 sixty-column'>
 														<Box className='cell-wrap'>
-															{rec?.threeSixtyStatusId === Enums.ONE &&
-															!rec?.threeSixtyScore &&
-															isThreeSixtyOpenValue ? (
+															{!rec?.threeSixtyScore && isThreeSixtyOpenValue ? (
 																<OKRButton
 																	className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
 																	buttonType={performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null}
@@ -696,30 +694,7 @@ export const UserThreeSixtyList = (props: any) => {
 																	}
 																	disabled={performanceCycle?.isCycleCompleted}
 																/>
-															) : rec?.threeSixtyStatusId === Enums.ONE &&
-															  rec?.threeSixtyScore &&
-															  isThreeSixtyOpenValue ? (
-																<>
-																	<OKRButton
-																		className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
-																		buttonType={performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null}
-																		text={
-																			rec?.ThreeSixtyStatus === Enums.ONE ? t('Resume Assessment') : t('takeAssessment')
-																		}
-																		handleClick={(e: any) => {
-																			threeSixtyTakeAssessment(e, rec, 'add');
-																		}}
-																		title={
-																			performanceCycle?.isCycleCompleted
-																				? 'Cannot take assessment as the performance cycle is over'
-																				: null
-																		}
-																		disabled={performanceCycle?.isCycleCompleted}
-																	/>
-																</>
-															) : rec?.threeSixtyStatusId === Enums.TWO &&
-															  rec?.threeSixtyScore &&
-															  isThreeSixtyOpenValue ? (
+															) : rec?.threeSixtyScore && isThreeSixtyOpenValue ? (
 																<>
 																	<Typography
 																		onClick={(e: any) => {
