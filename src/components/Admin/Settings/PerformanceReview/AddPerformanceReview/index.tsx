@@ -194,7 +194,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					performanceVisibilityCopy[indexVal] = Object.assign({}, element);
 				}
 				if (element.assessmentType === 1) {
-					console.log('J1');
 					setScoreVisibilityDuration(
 						element.finalScoreVisibleFrom ? moment().range(new Date(element?.finalScoreVisibleFrom), new Date()) : null
 					);
@@ -975,7 +974,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (type === 'Edit' && editableDetails) {
 				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
 			}
-			console.log(requestPayload);
 			//return false;
 			handlePerformanceReviewForm(requestPayload, type);
 		}

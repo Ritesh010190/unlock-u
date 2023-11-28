@@ -31,7 +31,6 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 			}
 			return item;
 		});
-		console.log(id);
 		if (currentIndex === -1) {
 		} else {
 			performanceVisibilityCopy[currentIndex][name] = id;
