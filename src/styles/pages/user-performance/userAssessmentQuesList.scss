@@ -432,6 +432,7 @@
 	@include justify-content(space-between);
 	.sub-head-left {
 		@include flex;
+		@include align-items(center);
 		.MuiTypography-h6 {
 			color: rgba($color-primary2, 0.5);
 		}
