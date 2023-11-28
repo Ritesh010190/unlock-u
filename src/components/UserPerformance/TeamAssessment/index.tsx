@@ -1012,6 +1012,7 @@ export const TeamsAssessment = (props: any) => {
 																								}
 																							>
 																								<Typography
+																									className='cursor-pointer clickable-text'
 																									onClick={(e: any) => {
 																										showThreeSixtyForUser(user);
 																									}}
