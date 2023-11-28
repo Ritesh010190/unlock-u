@@ -680,7 +680,7 @@ export const UserThreeSixtyList = (props: any) => {
 																	className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
 																	buttonType={performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null}
 																	text={
-																		rec?.ThreeSixtyStatus === Enums.ONE ? t('Resume Assessment') : t('takeAssessment')
+																		rec?.threeSixtyStatus === Enums.ONE ? t('Resume Assessment') : t('takeAssessment')
 																	}
 																	handleClick={(e: any) => {
 																		threeSixtyTakeAssessment(e, rec, 'add');
