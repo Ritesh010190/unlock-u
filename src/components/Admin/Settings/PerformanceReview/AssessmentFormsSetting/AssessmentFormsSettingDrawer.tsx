@@ -46,7 +46,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 	const handleWeightageActiveToggleClick = (e: any) => {
 		let weightageValue = 0;
 		if (e.target.checked) {
-			weightageValue = abbreviateNumber(100 / (formObjectData.ratingFormSectionResponse.length || 1), 2)
+			weightageValue = abbreviateNumber(100 / (formObjectData.ratingFormSectionResponse.length || 1), 2);
 		}
 		let weightageDataCopy = formObjectData.ratingFormSectionResponse.map((item: any) => {
 			return { ...item, weightagePercentage: weightageValue };
@@ -54,7 +54,7 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 		setFormObjectData({ ...formObjectData, ratingFormSectionResponse: weightageDataCopy });
 
 		setToggleClick(e.target.checked);
-		setErrorMsg(false)
+		setErrorMsg(false);
 		setIsFormEdited(true);
 	};
 	const setTotalWeightage = () => {
@@ -167,7 +167,6 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 																	placeholder={t('points')}
 																	value={item.weightagePercentage}
 																	name={t('points')}
-
 																	onChange={(e) => {
 																		handleWeightageChange(e, index);
 																	}}
@@ -194,9 +193,11 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 																placeholder={t('points')}
 																value={totalWeightageValue}
 																helperText={
-																	errorMsg && <>
-																		<ErrorIcon /> {t('weightageValidation')}
-																	</>
+																	errorMsg && (
+																		<>
+																			<ErrorIcon /> {t('weightageValidation')}
+																		</>
+																	)
 																}
 																//inputProps={{ maxLength: ratingScaleNameMaxLength }}
 																disabled={true}

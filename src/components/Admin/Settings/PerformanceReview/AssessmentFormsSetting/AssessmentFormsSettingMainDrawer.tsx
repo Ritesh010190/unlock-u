@@ -21,7 +21,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 		loader,
 		assessmentFormSetting,
 		setAssessmentFormSetting,
-		setIsPerformanceFormEdited
+		setIsPerformanceFormEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [formObjectData, setFormObjectData] = useState<any>({
@@ -60,7 +60,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 			setIsPerformanceFormEdited(true);
 			let weightage = 0;
 			formObjectData.ratingFormSectionResponse.forEach((element: any) => {
-				weightage = weightage +parseFloat(element.weightagePercentage);
+				weightage = weightage + parseFloat(element.weightagePercentage);
 			});
 			weightage = parseInt(abbreviateNumber(weightage, 0));
 			if (toggleClick && weightage !== 100) {
@@ -85,15 +85,13 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 				totalSectionsCount: formObjectData.totalSectionsCount,
 				totalQuestionsCount: formObjectData.totalQuestionsCount,
 				isScoreCalculatedWithWeightage: toggleClick,
-				ratingFormSectionResponse: formObjectData.ratingFormSectionResponse.map(
-					(item: any) => {
-						return {
-							ratingFormSectionId: item.ratingFormSectionId,
-							weightagePercentage: !toggleClick ? weightValue : item.weightagePercentage,
-							name: item.name,
-						};
-					}
-				),
+				ratingFormSectionResponse: formObjectData.ratingFormSectionResponse.map((item: any) => {
+					return {
+						ratingFormSectionId: item.ratingFormSectionId,
+						weightagePercentage: !toggleClick ? weightValue : item.weightagePercentage,
+						name: item.name,
+					};
+				}),
 			};
 			assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId] = dataToSet;
 			setAssessmentFormSetting(assessmentFormSettingCopy);
@@ -121,38 +119,38 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	return (
-		<><MainDrawer
-			open={openAssessmentSettingForm?.open}
-			transitionDuration={{ enter: 500, exit: 1000 }}
-			headerTitle={t('assessmentFormLevel')}
-			//loader={ratingFormLoader}
-			children={
-				<Box className='drawer-inner-content'>
-					<AssessmentFormsSettingDrawer
-						{...props}
-						assessmentSettingTabSelected={assessmentSettingTabSelected}
-						setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
-						openAssessmentSettingForm={openAssessmentSettingForm}
-						formObjectData={formObjectData}
-						setFormObjectData={setFormObjectData}
-						toggleClick={toggleClick}
-						setToggleClick={setToggleClick}
-						errorMsg={errorMsg}
-						setErrorMsg={setErrorMsg}
-						setIsFormEdited={setIsFormEdited}
-					/>
-				</Box>
-			}
-			saveButtonText={t('Done')}
-			rightCloseBtn={false}
-			isSaveDraft={false}
-			isSaveButtonDisabled={loader}
-			isDraftButtonDisabled={loader}
-			handleDrawerClose={(event: any) => handleDrawerAssessmentClose(event, 'close')}
-			handleSaveClick={(event: any) => handleDrawerAssessmentClose(event, 'save')}
-			handleCancelClick={(event: any) => handleDrawerAssessmentClose(event, 'cancel')}
-
-		/>
+		<>
+			<MainDrawer
+				open={openAssessmentSettingForm?.open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('assessmentFormLevel')}
+				//loader={ratingFormLoader}
+				children={
+					<Box className='drawer-inner-content'>
+						<AssessmentFormsSettingDrawer
+							{...props}
+							assessmentSettingTabSelected={assessmentSettingTabSelected}
+							setAssessmentSettingTabSelected={setAssessmentSettingTabSelected}
+							openAssessmentSettingForm={openAssessmentSettingForm}
+							formObjectData={formObjectData}
+							setFormObjectData={setFormObjectData}
+							toggleClick={toggleClick}
+							setToggleClick={setToggleClick}
+							errorMsg={errorMsg}
+							setErrorMsg={setErrorMsg}
+							setIsFormEdited={setIsFormEdited}
+						/>
+					</Box>
+				}
+				saveButtonText={t('Done')}
+				rightCloseBtn={false}
+				isSaveDraft={false}
+				isSaveButtonDisabled={loader}
+				isDraftButtonDisabled={loader}
+				handleDrawerClose={(event: any) => handleDrawerAssessmentClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerAssessmentClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerAssessmentClose(event, 'cancel')}
+			/>
 
 			{modalCustomScaleProps && modalCustomScaleProps.open && (
 				<AlertDialog
@@ -162,6 +160,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 					handleCloseModal={handleCustomScaleCloseModal}
 					modalOpen={modalCustomScaleProps.open}
 				/>
-			)}</>
+			)}
+		</>
 	);
 };
