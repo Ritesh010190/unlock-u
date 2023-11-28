@@ -57,7 +57,7 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 				}
 				{...a11yProps(0)}
 			/>
-			<Tab
+				{props.userDetail?.directReports && (<Tab
 				label={
 					<>
 						{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
@@ -73,7 +73,7 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 				}
 				value={1}
 				{...a11yProps(1)}
-			/>
+			/>)}
 			<Tab
 				label={
 					<>
