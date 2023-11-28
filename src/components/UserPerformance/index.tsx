@@ -139,7 +139,7 @@ export const UserPerformance = (props: any) => {
 						<Box className='page-subheader-title'>
 							<Typography variant='h2'>{t('performLabel')}</Typography>
 						</Box>
-						<UserPerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
+						<UserPerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} userDetails={userDetails}/>
 					</Box>
 					<Box className='page-subheader-right'>
 						<CycleTab {...props} />
@@ -148,7 +148,7 @@ export const UserPerformance = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
-				<UserPerformTabPanel value={tabSelected} index={0}>
+				<UserPerformTabPanel value={tabSelected} index={0} {...props}>
 					<UserSelfAssessment
 						performanceCycle={performanceCycle}
 						getSelfAssessmentDetails={getSelfAssessmentDetails}
@@ -158,7 +158,7 @@ export const UserPerformance = (props: any) => {
 						handleOneOnOneClick={handleOneOnOneClick}
 					/>
 				</UserPerformTabPanel>
-				<UserPerformTabPanel value={tabSelected} index={1}>
+				<UserPerformTabPanel value={tabSelected} index={1} {...props} userDetails={userDetails}>
 					<TeamsAssessment
 						{...props}
 						key={performanceCycle?.performanceCycleId}

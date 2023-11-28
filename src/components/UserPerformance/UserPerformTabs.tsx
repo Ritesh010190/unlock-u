@@ -57,23 +57,25 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 				}
 				{...a11yProps(0)}
 			/>
-				{props.userDetail?.directReports && (<Tab
-				label={
-					<>
-						{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
-							<>
-								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
-									{t('myTeamsAssessment')}
-								</Badge>
-							</>
-						) : (
-							t('myTeamsAssessment')
-						)}
-					</>
-				}
-				value={1}
-				{...a11yProps(1)}
-			/>)}
+			{props.userDetails?.directReports && (
+				<Tab
+					label={
+						<>
+							{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
+								<>
+									<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
+										{t('myTeamsAssessment')}
+									</Badge>
+								</>
+							) : (
+								t('myTeamsAssessment')
+							)}
+						</>
+					}
+					value={1}
+					{...a11yProps(1)}
+				/>
+			)}
 			<Tab
 				label={
 					<>
