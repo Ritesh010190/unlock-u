@@ -475,8 +475,11 @@ export const TeamAssessmentHeader = (props: any) => {
 						{assessmentType !== 'FinalAssessment' && (
 							<Box className='score-info'>
 								<Typography variant='h6' className='font-weight-normal'>
-									The Assessment score calculated upon :{' '}
+									{t('scoreInfo1')}
 									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+								</Typography>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('scoreInfo2')}
 								</Typography>
 							</Box>
 						)}
