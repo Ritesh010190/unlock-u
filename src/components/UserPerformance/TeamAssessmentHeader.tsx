@@ -150,54 +150,56 @@ export const TeamAssessmentHeader = (props: any) => {
 				{teamAssessmentResponse && (
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
-							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay &&<Box
-								className={`assessment-box ${activeTile === 1 && 'active'} ${
-									takeAssessmentData.isSelfScoreVisible ? 'enable-box' : ''
-								}`}
-								onClick={() => {
-									if (takeAssessmentData.isSelfScoreVisible) {
-										showSelfRating();
-									}
-								}}
-							>
-								<Box className='box-outer-head'>
-									<Box className='box-head'>
-										<SelfAssessmentIcon />
-										<Box className='box-head-right'>
-											{takeAssessmentData.isSelfScoreVisible ? (
-												<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
-											) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
-												<Typography variant='h2'>Done</Typography>
-											) : (
-												<Typography variant='h2' className='blank-text'>
-													- -
-												</Typography>
-											)}
+							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay && (
+								<Box
+									className={`assessment-box ${activeTile === 1 && 'active'} ${
+										takeAssessmentData.isSelfScoreVisible ? 'enable-box' : ''
+									}`}
+									onClick={() => {
+										if (takeAssessmentData.isSelfScoreVisible) {
+											showSelfRating();
+										}
+									}}
+								>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<SelfAssessmentIcon />
+											<Box className='box-head-right'>
+												{takeAssessmentData.isSelfScoreVisible ? (
+													<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
+												) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
+													<Typography variant='h2'>Done</Typography>
+												) : (
+													<Typography variant='h2' className='blank-text'>
+														- -
+													</Typography>
+												)}
+											</Box>
 										</Box>
 									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: teamAssessmentResponse?.myTeamsAssessment?.selfRatingPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box
+										className={`box-content ${
+											teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && <AlertInfoIcon />}{' '}
+											{t('selfAssessment')}
+										</Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate)} to{' '}
+											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}
+										</Typography>
+									</Box>
 								</Box>
-								<Box className='box-setting-des'>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('performsubText', {
-											performsubText: teamAssessmentResponse?.myTeamsAssessment?.selfRatingPercentage,
-										})}
-									</Typography>
-								</Box>
-								<Box
-									className={`box-content ${
-										teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && 'alert-box-content'
-									}`}
-								>
-									<Typography variant='h5'>
-										{teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && <AlertInfoIcon />}{' '}
-										{t('selfAssessment')}
-									</Typography>
-									<Typography variant='h6'>
-										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate)} to{' '}
-										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}
-									</Typography>
-								</Box>
-							</Box>}
+							)}
 							<Box
 								className={`assessment-box ${assessmentType === 'Manager' ? 'enable-box' : ''} ${
 									activeTile === 2 && 'active'
@@ -345,10 +347,10 @@ export const TeamAssessmentHeader = (props: any) => {
 														{t('overallLabel')}
 													</Typography>
 													{assessmentType === 'FinalAssessment'
-															? finalRating
-															: takeAssessmentData.isFinalRatingScoreVisible
-															? takeAssessmentData.finalRating
-															: ''}
+														? finalRating
+														: takeAssessmentData.isFinalRatingScoreVisible
+														? takeAssessmentData.finalRating
+														: ''}
 												</Box>
 											</Box>
 										</Box>
