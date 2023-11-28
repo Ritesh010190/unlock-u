@@ -156,7 +156,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			managerScoreVisibilty: 1,
 			threeSixtyScoreVisibilty: 1,
 			finalScoreVisibilty: 0,
-			finalScoreVisibleFrom: '',
+			finalScoreVisibleFrom: null,
 		},
 		{
 			assessmentType: 2,
@@ -718,7 +718,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		if (!selectedDateRange && statusType !== 1) {
+		if (!selectedDateRange) {
 			setCycleDurationError({
 				error: t('cycleDurationErrorMsg'),
 				helperText: t('cycleDurationErrorMsg'),
@@ -728,7 +728,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		if (!completeByDate && statusType !== 1) {
+		if (!completeByDate) {
 			setCompleteByError({
 				error: t('completeByErrorMsg'),
 				helperText: t('completeByErrorMsg'),
@@ -738,7 +738,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		if (!selectedPerformacePeriodDateRange && statusType !== 1) {
+		if (!selectedPerformacePeriodDateRange) {
 			setPerformancePeriodByError({
 				error: t('completeByErrorMsg'),
 				helperText: 'performancePeriod',
@@ -974,7 +974,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (type === 'Edit' && editableDetails) {
 				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
 			}
-
+			//return false;
 			handlePerformanceReviewForm(requestPayload, type);
 		}
 	};
