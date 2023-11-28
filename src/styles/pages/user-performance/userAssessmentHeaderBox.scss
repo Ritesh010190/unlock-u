@@ -9,7 +9,7 @@
 	}
 	.score-info {
 		position: absolute;
-		right: 0px;
+		left: 0px;
 		bottom: -22px;
 		@include flex;
 		@include justify-content(flex-end);
@@ -220,7 +220,7 @@
 			.assessment-right-box {
 				@include align-items(flex-start);
 				max-width: 115px;
-				max-height: 137px;
+				//max-height: 137px;
 				.box-content {
 					flex-direction: column;
 					@include justify-content(flex-start);
