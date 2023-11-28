@@ -1,12 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-// import { UserAssessmentHeader } from '../UserAssessmentHeader';
 import { useTranslation } from 'react-i18next';
-// import { TeamAssessmentHeader } from '../TeamAssessmentHeader';
 import { Box, Typography, Button, Switch, FormControlLabel, Avatar, Tooltip } from '@material-ui/core';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { checkUnSavePopUpVisible, getUserDetails, getUserName } from '../../../config/utils';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
-// import { UserAssessmentForm } from '../UserSelfAssessment/UserAssessmentForm';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -19,27 +16,10 @@ import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
 import { MultiChoiceRating } from '../../Common/PerformanceComponent/MultiChoiceRating';
 import { StarRating } from '../../Common/PerformanceComponent/StarRating';
 import { showLoader } from '../../../action/common';
-// import { getQuestionTypeMasterData } from '../../../action/adminSettings';
-// import { saveAssessmentForm } from '../../../action/UserPerformance';
-// import AlertDialog from '../../Common/Dialog';
-// import { getUserDetails } from '../../../config/utils';
+import { TeamAssessmentHeader } from '../TeamAssessmentHeader';
 
 export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	const {
-		// performanceCycle,
-		// handleOneOnOneClick,
-		// employeeId,
-		// fromTeamAssessment,
-		// backClicked,
-		// handleBack,
-		// selectedUserAssessment,
-		// isFinalRating,
-		// performanceRoleId,
-		// getTeamAssessList,
-		// loader,
-		// setLoader,
-		// getEmployeeAssessmentDetails,
-		// ========================================
 		performanceCycle,
 		loader,
 		setLoader,
@@ -58,12 +38,19 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 		getSelfAssessmentDetails,
 		isViewMode = false,
 		callingType = 'ThreeSixtyBulkAssessment', // 'MyTeamAssessment',
+
+		assessmentType = '',
+		fromTeamAssessment,
+		isFinalRating = false,
+		getEmployeeAssessmentDetails = () => {},
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 
 	const ref = useRef<any>(null);
+	const ref1 = useRef<any>(null);
+	const ref2 = useRef<any>(null);
 
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
 	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
@@ -151,7 +138,14 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	};
 
 	const handleClickOutside = (event: any) => {
-		if (ref.current && !ref.current?.contains(event.target) && checkUnSavePopUpVisible(event) && isFormEdited) {
+		if (
+			ref.current &&
+			(!ref.current?.contains(event.target) ||
+				!ref1.current?.contains(event.target) ||
+				!ref2.current?.contains(event.target)) &&
+			checkUnSavePopUpVisible(event) &&
+			isFormEdited
+		) {
 			// ref2.current?.contains(event.target) ||
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -641,6 +635,10 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 		setAssessmentPopup({ open: false, details: null });
 	};
 
+	const getRatingData = (type: number) => {
+		getEmployeeAssessmentDetails(employeeId || Enums.ZERO, performanceCycle?.performanceCycleId || Enums.ZERO, type);
+	};
+
 	return (
 		<>
 			<Box className='page-sub-head no-pad-bottom multiple-assess-sub-head'>
@@ -652,20 +650,72 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 							</Button>
 						</Typography>
 					</Box>
-					<Typography variant='h6'>Your are taking 360 assessment</Typography>
-					<Typography className='alert-text' variant='h6'>
-						<AlertInfoIcon /> {`7 days Remaining`}
-					</Typography>
+					{callingType === 'MyTeamAssessment' ? (
+						<Box className='user-info'>
+							<Box className='user-img'>
+								<Avatar
+									className='avatar-default'
+									key={`user-icon-${selectedUserAssessment?.employeeId}`}
+									src={selectedUserAssessment?.imagePath || ''}
+								>
+									{getUserName({
+										firstName: selectedUserAssessment?.firstName || '',
+										lastName: selectedUserAssessment?.lastName || '',
+										fullName: selectedUserAssessment?.label || '',
+									})}
+								</Avatar>
+							</Box>
+
+							<Box className='user-info-details'>
+								<Typography variant='h4'>
+									{selectedUserAssessment?.firstName + ' ' + selectedUserAssessment?.lastName}
+								</Typography>
+							</Box>
+						</Box>
+					) : (
+						<></>
+					)}
+					{callingType !== 'MyTeamAssessment' ? (
+						<>
+							<Typography variant='h6'>Your are taking 360 assessment</Typography>
+							<Typography className='alert-text' variant='h6'>
+								<AlertInfoIcon /> {`7 days Remaining`}
+							</Typography>
+						</>
+					) : (
+						<></>
+					)}
 				</Box>
-				<Box className='sub-head-right'>
-					<FormControlLabel
-						control={<Switch id='roleStatus' name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
-						label={t('View all questions')}
-						labelPlacement='end'
-						className={`toggle-label`}
-					/>
-				</Box>
+				{callingType !== 'MyTeamAssessment' ? (
+					<Box className='sub-head-right'>
+						<FormControlLabel
+							control={<Switch id='roleStatus' name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
+							label={t('View all questions')}
+							labelPlacement='end'
+							className={`toggle-label`}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
+			{callingType === 'MyTeamAssessment' ? (
+				<TeamAssessmentHeader
+					handleOneOnOneClick={handleOneOnOneClick}
+					performanceCycle={performanceCycle}
+					fromTeamAssessment={fromTeamAssessment || false}
+					ref1={ref1}
+					ref2={ref2}
+					employeeId={employeeId || Enums.ZERO}
+					userDetails={selectedUserAssessment}
+					backClicked={backClicked}
+					assessmentType={assessmentType}
+					isFinalRating={isFinalRating}
+					getRatingData={getRatingData}
+				/>
+			) : (
+				<></>
+			)}
 			<div ref={ref}>
 				<Box className='user-assessment-section-area'>
 					{assessmentFormDetails && assessmentFormDetails?.length ? (
@@ -1002,7 +1052,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					) : (
 						<></>
 					)}
-					{assessmentFormDetails && assessmentFormDetails?.length ? (
+					{assessmentFormDetails && assessmentFormDetails?.length && !isViewMode ? (
 						<>
 							<Box className='user-assessment-notes-txt'>
 								<Typography variant='subtitle2'>
