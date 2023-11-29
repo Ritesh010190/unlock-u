@@ -703,24 +703,24 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				sectionIndex
 			);
 			if (!checked) {
-				updateQuestionDetails(
-					section,
-					'isCommentBoxAvailable',
-					false,
-					'question',
-					question,
-					questionIndex,
-					sectionIndex
-				);
-				updateQuestionDetails(
-					section,
-					'isCommentBoxMandatory',
-					false,
-					'question',
-					question,
-					questionIndex,
-					sectionIndex
-				);
+				// updateQuestionDetails(
+				// 	section,
+				// 	'isCommentBoxAvailable',
+				// 	false,
+				// 	'question',
+				// 	question,
+				// 	questionIndex,
+				// 	sectionIndex
+				// );
+				// updateQuestionDetails(
+				// 	section,
+				// 	'isCommentBoxMandatory',
+				// 	false,
+				// 	'question',
+				// 	question,
+				// 	questionIndex,
+				// 	sectionIndex
+				// );
 			}
 			setIsAssessmentFormEdited(true);
 		} catch (e) {
