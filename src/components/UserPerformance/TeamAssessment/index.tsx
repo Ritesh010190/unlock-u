@@ -64,8 +64,16 @@ import { NoRecordPerformance } from '../NoRecordPerformance';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick, loader, setLoader, performanceCycle, getSelfAssessmentDetails } =
-		props;
+	const {
+		tabSelected,
+		cycleData,
+		handleOneOnOneClick,
+		loader,
+		setLoader,
+		performanceCycle,
+		getSelfAssessmentDetails,
+		getEmployeeAssessmentDetails,
+	} = props;
 	// const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -94,6 +102,7 @@ export const TeamsAssessment = (props: any) => {
 	const [performanceRoleId, setPerformanceRoleId] = useState(0);
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 	const [showAssessment, setShowAssessment] = useState(false);
+	const [managerRatingDateExceeded, setManagerRatingDateExceeded] = useState<boolean>(false);
 	const [isFinalRating, setIsFinalRating] = useState(false);
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const [listFilter, setListFilters] = useState<any>([]);
@@ -210,8 +219,34 @@ export const TeamsAssessment = (props: any) => {
 	}, [userList]);
 
 	const showThreeSixtyForUser = (user: any) => {
-		setThreeSixtyNominee(user);
-		setShowNomineeThreeSixty(true);
+		try {
+			if (user?.employeeId) {
+				dispatch(showLoader(true));
+				// const userFilter: any = [];
+				// userList.forEach((item: any) => {
+				// 	if (item.isChecked) {
+				// 		userFilter.push(item.employeeId);
+				// 	}
+				// });
+				const data = {
+					performanceCycleId: performanceCycle?.performanceCycleId,
+					employeeIds: [],
+					nomineeForEmployeeId: user?.employeeId,
+					performanceRoleId:
+						teamAssessmentResponse.performanceRoleEmployeeResponse &&
+						teamAssessmentResponse.performanceRoleEmployeeResponse.length
+							? user?.performanceRoleId || 0
+							: Enums.ZERO,
+					ratingAssessmentType: Enums.THREE,
+				};
+				dispatch(setTeamUserDataCompleted(user));
+				dispatch(getMultipleAssessment(data));
+				setThreeSixtyNominee(user);
+				setShowNomineeThreeSixty(true);
+			}
+		} catch (e) {
+			console.error(e);
+		}
 	};
 	const checkSupportPermission = (moduleId: any) => {
 		const permission =
@@ -436,6 +471,7 @@ export const TeamsAssessment = (props: any) => {
 	const backClicked = (resetData = false) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		setManagerRatingDateExceeded(false);
 		setShowManagerAssessment(false);
 		if (resetData) {
 			getTeamAssessList(performanceRoleId);
@@ -523,13 +559,14 @@ export const TeamsAssessment = (props: any) => {
 						performanceRoleId={performanceRoleId}
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
+						managerRatingDateExceeded={managerRatingDateExceeded}
 					/>
 				</>
 			)}
 
 			{showNomineeThreeSixty && (
 				<>
-					<TeamNomineeeAssessment
+					{/* <TeamNomineeeAssessment
 						{...props}
 						employeeId={threeSixtyNominee?.employeeId}
 						fromTeamAssessment={true}
@@ -542,15 +579,15 @@ export const TeamsAssessment = (props: any) => {
 						performanceRoleId={performanceRoleId}
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
-					/>
-					{/* <MultipleThreeSixtyAssessmentDetails
+					/> */}
+					<MultipleThreeSixtyAssessmentDetails
 						callingType={'MyTeamAssessment'}
 						performanceCycle={performanceCycle}
 						loader={loader}
 						setLoader={setLoader}
 						backClicked={backClicked}
-						employeeId={selectedUserAssessment?.employeeId}
-						selectedUserAssessment={selectedUserAssessment}
+						employeeId={threeSixtyNominee?.employeeId}
+						selectedUserAssessment={threeSixtyNominee}
 						handleBack={() => {
 							backClicked(true);
 							handleBack();
@@ -563,9 +600,13 @@ export const TeamsAssessment = (props: any) => {
 						performanceRatings={performanceRatings}
 						handleOneOnOneClick={handleOneOnOneClick}
 						handleSnapshot={handleSnapshot}
-						getSelfAssessmentDetails={getTeamAssessList}
+						getSelfAssessmentDetails={getSelfAssessmentDetails}
 						isViewMode={true}
-					/> */}
+						assessmentType={isFinalRating ? 'FinalAssessment' : 'Manager'}
+						fromTeamAssessment={true}
+						isFinalRating={isFinalRating}
+						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+					/>
 				</>
 			)}
 			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
@@ -856,18 +897,16 @@ export const TeamsAssessment = (props: any) => {
 																					<Typography
 																						className='cursor-pointer clickable-text'
 																						onClick={(e: any) => {
+																							const isViewModeLocal =
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.myTeamsAssessment
+																									?.isManagerAssessmentPeriodOpen;
+																							setManagerRatingDateExceeded(isViewModeLocal);
 																							teamTakeAssessment(e, user);
 																						}}
 																					>
 																						{user.managerAssessmentScore}
 																					</Typography>
-																					{/* <OKRButton
-																						className={'btn-link edit-button'}
-																						text={t('showBtn')}
-																						handleClick={(e: any) => {
-																							teamTakeAssessment(e, user);
-																						}}
-																					/> */}
 																				</>
 																			) : (
 																				<>
@@ -876,41 +915,16 @@ export const TeamsAssessment = (props: any) => {
 																							<Typography
 																								className='cursor-pointer clickable-text'
 																								onClick={(e: any) => {
+																									const isViewModeLocal =
+																										performanceCycle?.isCycleCompleted ||
+																										!teamAssessmentResponse?.myTeamsAssessment
+																											?.isManagerAssessmentPeriodOpen;
+																									setManagerRatingDateExceeded(isViewModeLocal);
 																									teamTakeAssessment(e, user);
 																								}}
 																							>
 																								{user.managerAssessmentScore}
 																							</Typography>
-																							{/* {user.finalRatingId === 0 &&
-																								(performanceCycle?.isCycleCompleted ? (
-																									<OKRButton
-																										className={'btn-link edit-button'}
-																										text={t('showBtn')}
-																										handleClick={(e: any) => {
-																											teamTakeAssessment(e, user);
-																										}}
-																										disabled={
-																											!teamAssessmentResponse?.myTeamsAssessment
-																												?.isManagerAssessmentPeriodOpen
-																										}
-																									/>
-																								) : performanceCycle?.isCycleCompleted ||
-																								  !teamAssessmentResponse?.myTeamsAssessment
-																										?.isManagerAssessmentPeriodOpen ? (
-																									<></>
-																								) : (
-																									<OKRButton
-																										className={'btn-link edit-button'}
-																										text={t('editLabel')}
-																										handleClick={(e: any) => {
-																											teamTakeAssessment(e, user);
-																										}}
-																										disabled={
-																											!teamAssessmentResponse?.myTeamsAssessment
-																												?.isManagerAssessmentPeriodOpen
-																										}
-																									/>
-																								))} */}
 																						</>
 																					) : (
 																						<OKRButton
@@ -974,6 +988,7 @@ export const TeamsAssessment = (props: any) => {
 																								}
 																							>
 																								<Typography
+																									className='cursor-pointer clickable-text'
 																									onClick={(e: any) => {
 																										showThreeSixtyForUser(user);
 																									}}

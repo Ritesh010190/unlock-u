@@ -94,7 +94,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				: details;
 		return updatedDetails;
 	};
-	// console.log('multipleAssessmentResponse ===> ', multipleAssessmentResponse);
 
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
@@ -119,7 +118,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 	};
 	const getSelectedStartValueIndex = (selectedStartId: any, starItem: any) => {
 		const marks = starItem?.findIndex((item: any) => item?.performanceRoleLinkedFormScaleDetailId === selectedStartId);
-		// console.log(selectedStartId, starItem, marks);
 		return marks > -1 ? marks + 1 : 0;
 	};
 	const getSelectedMultiChoiceValue = (selectedScaleId: any, performanceRoleLinkedFormScaleDetailId: any) => {
@@ -248,7 +246,6 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				status: status || Enums.ZERO,
 				multiplePerformanceRoleLinkedFormSections: [...assessmentFormDetails],
 			};
-			// console.log('requestPayload ===>', requestPayload);
 			const response: any = await dispatch(saveMultipleAssessmentForm(requestPayload));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const { messageList } = response?.data || {};
@@ -321,6 +318,12 @@ export const MultipleUserAssessmentForm = (props: any) => {
 												empData.isQuestionErrorMsg = 'This question is mandatory to answer';
 												firstErrorQuestion = ++firstErrorQuestion;
 												isFormValidated = false;
+
+												if (firstErrorQuestion === 1 && firstErrorQuestionComment === 0) {
+													scrollTo(
+														`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.performanceRoleLinkedFormScaleId}_${empData?.employeeId}`
+													);
+												}
 											}
 											if (quesData?.isCommentBoxAvailable && quesData?.isCommentBoxMandatory) {
 												if (
@@ -332,20 +335,15 @@ export const MultipleUserAssessmentForm = (props: any) => {
 													empData.isQuestionCommentErrorMsg = 'This question comment is mandatory to answer';
 													firstErrorQuestionComment = ++firstErrorQuestionComment;
 													isFormValidated = false;
+
+													if (firstErrorQuestionComment === 1 && firstErrorQuestion === 0) {
+														scrollTo(
+															`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.performanceRoleLinkedFormScaleId}_${empData?.employeeId}`
+														);
+													}
 												}
 											}
-											// console.log(firstErrorQuestion, firstErrorQuestionComment);
-											if (firstErrorQuestion === 1) {
-												scrollTo(
-													`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
-												);
-											} else {
-												// if (firstErrorQuestionComment === 1) {
-												// 	scrollTo(
-												// 		`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
-												// 	);
-												// }
-											}
+
 											return empData;
 									  })
 									: [];
@@ -356,7 +354,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 
 				return sectionData;
 			});
-			// console.log('updatedAssessmentFormDetails ===>', updatedAssessmentFormDetails);
+
 			setAssessmentFormDetails([...updatedAssessmentFormDetails]);
 		}
 		return isFormValidated;
@@ -543,58 +541,94 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		keyName: string,
 		value: any,
 		scaleCommittedFlag = false
-		// keyName1?: string,
-		// value1?: any
 	) => {
 		try {
-			// console.log('Details ===> ', employeeDetails, sectionIndex, questionIndex, keyName, value, scaleCommittedFlag);
-			// console.log('assessmentFormDetails ===> ', assessmentFormDetails);
-			// /*
 			if (assessmentFormDetails && assessmentFormDetails?.length) {
-				const { employeeDetails, employeeIndex = 0 } = employeeInfo;
-				const updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
+				const { employeeIndex = 0 } = employeeInfo; // { employeeDetails, employeeIndex } = employeeInfo
+				let updatedAssessmentFormDetails = [...assessmentFormDetails].map((item: any) => {
 					const data = { ...item };
 					return data;
 				});
-				updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails =
-					updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails?.length
-						? updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails?.map(
-								(ques: any, quesIndex: number) => {
-									const quesData = { ...ques };
-									if (quesIndex === questionIndex && keyName) {
-										// if (keyName === 'questionCommentBox') debugger;
-										if (keyName === 'isCommentExpand') {
-											quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] =
-												!quesData.multipleRatingAssessmentDetail[employeeIndex]?.isCommentExpand;
-										} else {
-											if (keyName !== 'starRatingHoverValue' || scaleCommittedFlag) {
-												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionError = false;
-												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionErrorMsg = '';
-											}
-											if (keyName === 'questionCommentBox') {
-												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentError = false;
-												quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentErrorMsg = '';
-											}
-											if (keyName === 'ratingValue') {
-												quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value ? String(value) : '';
-												if (
-													quesData?.isCommentBoxMandatory &&
-													!quesData.multipleRatingAssessmentDetail[employeeIndex]?.questionCommentBox
-												) {
-													quesData.multipleRatingAssessmentDetail[employeeIndex].isCommentExpand = true;
+				updatedAssessmentFormDetails = [...updatedAssessmentFormDetails].map((section: any, indexVal: number) => {
+					const sectionData = { ...section };
+					if (indexVal === sectionIndex) {
+						sectionData.multiplePerformanceRoleLinkedFormDetails =
+							sectionData.multiplePerformanceRoleLinkedFormDetails.map((ques: any, quesIndex: number) => {
+								const quesData = { ...ques };
+								quesData.multipleRatingAssessmentDetail = quesData?.multipleRatingAssessmentDetail.map(
+									(emp: any, empIndex: number) => {
+										const empDetail = { ...emp };
+										if (empIndex === employeeIndex) {
+											if (quesIndex === questionIndex && keyName) {
+												if (keyName === 'isCommentExpand') {
+													empDetail[keyName] = !empDetail?.isCommentExpand;
+												} else {
+													if (keyName !== 'starRatingHoverValue' || scaleCommittedFlag) {
+														empDetail.isQuestionError = false;
+														empDetail.isQuestionErrorMsg = '';
+													}
+													if (keyName === 'questionCommentBox') {
+														empDetail.isQuestionCommentError = false;
+														empDetail.isQuestionCommentErrorMsg = '';
+													}
+													if (keyName === 'ratingValue') {
+														empDetail[keyName] = value ? String(value) : '';
+														if (quesData?.isCommentBoxMandatory && !empDetail?.questionCommentBox) {
+															empDetail.isCommentExpand = true;
+														}
+													} else {
+														empDetail[keyName] = value;
+													}
 												}
-											} else {
-												quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value;
 											}
 										}
-										// if (keyName1) {
-										// 	quesData[keyName1] = value1;
-										// }
+
+										return empDetail;
 									}
-									return quesData;
-								}
-						  )
-						: [];
+								);
+
+								return quesData;
+							});
+					}
+					return sectionData;
+				});
+
+				// updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails =
+				// 	updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails?.length
+				// 		? updatedAssessmentFormDetails[sectionIndex].multiplePerformanceRoleLinkedFormDetails?.map(
+				// 				(ques: any, quesIndex: number) => {
+				// 					const quesData = { ...ques };
+				// 					if (quesIndex === questionIndex && keyName) {
+				// 						// if (keyName === 'questionCommentBox')
+				// 						if (keyName === 'isCommentExpand') {
+				// 							quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] =
+				// 								!quesData.multipleRatingAssessmentDetail[employeeIndex]?.isCommentExpand;
+				// 						} else {
+				// 							if (keyName !== 'starRatingHoverValue' || scaleCommittedFlag) {
+				// 								quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionError = false;
+				// 								quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionErrorMsg = '';
+				// 							}
+				// 							if (keyName === 'questionCommentBox') {
+				// 								quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentError = false;
+				// 								quesData.multipleRatingAssessmentDetail[employeeIndex].isQuestionCommentErrorMsg = '';
+				// 							}
+				// 							if (keyName === 'ratingValue') {
+				// 								quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value ? String(value) : '';
+				// 								if (
+				// 									quesData?.isCommentBoxMandatory &&
+				// 									!quesData.multipleRatingAssessmentDetail[employeeIndex]?.questionCommentBox
+				// 								) {
+				// 									quesData.multipleRatingAssessmentDetail[employeeIndex].isCommentExpand = true;
+				// 								}
+				// 							} else {
+				// 								quesData.multipleRatingAssessmentDetail[employeeIndex][keyName] = value;
+				// 							}
+				// 						}
+				// 					}
+				// 					return quesData;
+				// 				}
+				// 		  )
+				// 		: [];
 				setAssessmentFormDetails([...updatedAssessmentFormDetails]);
 				if (keyName !== 'starRatingHoverValue') {
 					setIsFormEdited(true);
@@ -686,11 +720,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 													key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 													id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 												>
-													<Box
-														className='user-assess-ques-list'
-														key={`section_question_employee_index_value_`}
-														id={`section_question_employee_index_value_`}
-													>
+													<Box className='user-assess-ques-list'>
 														<Box className={`user-assess-ques-panel light-blue-panel multi-user-assess`}>
 															<Box className={'user-assess-ques-type user-assess-ques-rating'}>
 																<Box className='user-assess-ques-title'>
@@ -704,7 +734,10 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																	{multipleRatingAssessmentDetail && multipleRatingAssessmentDetail?.length ? (
 																		multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
 																			return (
-																				<>
+																				<Box
+																					key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_${employee?.employeeId}`}
+																					id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_${employee?.employeeId}`}
+																				>
 																					{questionsType === Enums.ONE ? (
 																						<>
 																							<StarRating
@@ -978,7 +1011,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 																					) : (
 																						<></>
 																					)}
-																				</>
+																				</Box>
 																			);
 																		})
 																	) : (

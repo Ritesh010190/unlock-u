@@ -703,24 +703,24 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				sectionIndex
 			);
 			if (!checked) {
-				updateQuestionDetails(
-					section,
-					'isCommentBoxAvailable',
-					false,
-					'question',
-					question,
-					questionIndex,
-					sectionIndex
-				);
-				updateQuestionDetails(
-					section,
-					'isCommentBoxMandatory',
-					false,
-					'question',
-					question,
-					questionIndex,
-					sectionIndex
-				);
+				// updateQuestionDetails(
+				// 	section,
+				// 	'isCommentBoxAvailable',
+				// 	false,
+				// 	'question',
+				// 	question,
+				// 	questionIndex,
+				// 	sectionIndex
+				// );
+				// updateQuestionDetails(
+				// 	section,
+				// 	'isCommentBoxMandatory',
+				// 	false,
+				// 	'question',
+				// 	question,
+				// 	questionIndex,
+				// 	sectionIndex
+				// );
 			}
 			setIsAssessmentFormEdited(true);
 		} catch (e) {
@@ -1028,34 +1028,50 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			const ratingScaleDetailsData =
 				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
 			let updatedRatingScaleDetailsData = ratingScaleDetailsData;
-			const allQuestions: RatingFormDetailRequest[] = [];
-			ratingScaleDetailsData?.forEach((rating: RatingFormSectionRequest, sectionIndex: number) => {
-				const data = { ...rating };
-				data.ratingFormDetailRequest?.map((question: RatingFormDetailRequest) => {
-					allQuestions.push({ ...question, sectionIndexValue: sectionIndex });
-				});
-			});
-			const nonMandatoryQuestion = allQuestions?.find(
-				(question: RatingFormDetailRequest) =>
-					(question.questionsType === Enums.ONE ||
-						question.questionsType === Enums.TWO ||
-						question.questionsType === Enums.THREE) &&
-					question.isQuestionsMandatory
-			);
-			updatedRatingScaleDetailsData = ratingScaleDetailsData?.map(
+			// const allQuestions: RatingFormDetailRequest[] = [];
+
+			updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map(
 				(rating: RatingFormSectionRequest, sectionIndex: number) => {
 					const data = { ...rating };
-					if (nonMandatoryQuestion) {
+					const isQuesMandatory = data.ratingFormDetailRequest?.find(
+						(question: RatingFormDetailRequest) => question?.isQuestionsMandatory
+					);
+					if (isQuesMandatory) {
 						data.isQuestionMandatoryError = false;
 					} else {
 						data.isQuestionMandatoryError = true;
+						isErrorAvailable = true;
 					}
 					return data;
 				}
 			);
-			isErrorAvailable = updatedRatingScaleDetailsData?.find(
-				(rating: RatingFormSectionRequest) => rating.isQuestionMandatoryError
-			);
+			// ratingScaleDetailsData?.forEach((rating: RatingFormSectionRequest, sectionIndex: number) => {
+			// 	const data = { ...rating };
+			// 	data.ratingFormDetailRequest?.map((question: RatingFormDetailRequest) => {
+			// 		allQuestions.push({ ...question, sectionIndexValue: sectionIndex });
+			// 	});
+			// });
+			// const nonMandatoryQuestion = allQuestions?.find(
+			// 	(question: RatingFormDetailRequest) =>
+			// 		(question.questionsType === Enums.ONE ||
+			// 			question.questionsType === Enums.TWO ||
+			// 			question.questionsType === Enums.THREE) &&
+			// 		question.isQuestionsMandatory
+			// );
+			// updatedRatingScaleDetailsData = ratingScaleDetailsData?.map(
+			// 	(rating: RatingFormSectionRequest, sectionIndex: number) => {
+			// 		const data = { ...rating };
+			// 		if (nonMandatoryQuestion) {
+			// 			data.isQuestionMandatoryError = false;
+			// 		} else {
+			// 			data.isQuestionMandatoryError = true;
+			// 		}
+			// 		return data;
+			// 	}
+			// );
+			// isErrorAvailable = updatedRatingScaleDetailsData?.find(
+			// 	(rating: RatingFormSectionRequest) => rating.isQuestionMandatoryError
+			// );
 			setAssessmentFormDetails({
 				...assessmentFormDetails,
 				ratingFormSectionRequest: updatedRatingScaleDetailsData,
@@ -1140,24 +1156,24 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 				if (validateFormSection()) {
 					if (validateSectionQuestion()) {
 						if (validateSectionRatingQuestionMandatory()) {
-							if (validateSectionQuestionMandatory()) {
-								setLoader(true);
-								const requestPayload = { ...assessmentFormDetails, isPublish: true };
-								if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
-									const response: any = await dispatch(ratingFormUpdate(requestPayload));
-									createUpdateAPIResponse(response, 'Publish');
-								} else {
-									const response: any = await dispatch(ratingFormCreate(requestPayload));
-									createUpdateAPIResponse(response, 'Publish');
-								}
+							// if (validateSectionQuestionMandatory()) {
+							setLoader(true);
+							const requestPayload = { ...assessmentFormDetails, isPublish: true };
+							if (assessmentFormDetails && assessmentFormDetails?.ratingFormId) {
+								const response: any = await dispatch(ratingFormUpdate(requestPayload));
+								createUpdateAPIResponse(response, 'Publish');
 							} else {
-								setModalProps({
-									open: true,
-									message: 'Question needs to be mandatory',
-									details: '',
-									type: 'QuestionError',
-								});
+								const response: any = await dispatch(ratingFormCreate(requestPayload));
+								createUpdateAPIResponse(response, 'Publish');
 							}
+							// } else {
+							// 	setModalProps({
+							// 		open: true,
+							// 		message: 'Question needs to be mandatory',
+							// 		details: '',
+							// 		type: 'QuestionError',
+							// 	});
+							// }
 						} else {
 							setModalProps({
 								open: true,

@@ -342,18 +342,15 @@ export const QuestionList: React.FC<any> = (props: any) => {
 													<Grid item>{t('isQuesMandatory')}</Grid>
 												</Grid>
 											</Box>
-											<Box
-												className={`col ${
-													!question?.isQuestionsMandatory && !question?.isQuestionsMandatory ? 'disable-radio' : ''
-												}`}
-											>
+											<Box className={'col'}>
+												{/* ${!question?.isQuestionsMandatory ? 'disable-radio' : ''} */}
 												<Grid component='label' container>
 													<Grid item>
 														<Box>
 															<Switch
 																// id='addCommentBox'
 																// name='addCommentBox'
-																disabled={!question?.isQuestionsMandatory && !question?.isQuestionsMandatory}
+																// disabled={!question?.isQuestionsMandatory}
 																checked={question?.isCommentBoxAvailable}
 																onChange={(e) =>
 																	handleIsCommentBoxAvailable(e, question, questionIndex, section, sectionIndex)
@@ -365,14 +362,20 @@ export const QuestionList: React.FC<any> = (props: any) => {
 													<Grid item>{t('addCommentBox')}</Grid>
 												</Grid>
 											</Box>
-											<Box className={`col ${!question?.isCommentBoxAvailable ? 'disable-radio' : ''}`}>
+											<Box
+												className={`col ${
+													question?.isCommentBoxAvailable && question?.isQuestionsMandatory ? '' : 'disable-radio'
+												}`}
+											>
 												<Grid component='label' container>
 													<Grid item>
 														<Box>
 															<Switch
 																// id='isCommentMandatory'
 																// name='isCommentMandatory'
-																disabled={!question?.isCommentBoxAvailable}
+																disabled={
+																	question?.isCommentBoxAvailable && question?.isQuestionsMandatory ? false : true
+																}
 																checked={question?.isCommentBoxMandatory}
 																onChange={(e) =>
 																	handleIsCommentBoxMandatory(e, question, questionIndex, section, sectionIndex)
