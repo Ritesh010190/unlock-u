@@ -623,11 +623,7 @@ export const UserThreeSixtyList = (props: any) => {
 																		checked={rec?.isChecked === undefined ? false : rec?.isChecked}
 																		onChange={(e) => onUserSelect(e, index)}
 																		key={index}
-																		disabled={
-																			rec.threeSixtyStatusId !== Enums.ONE ||
-																			performanceCycle?.isCycleCompleted ||
-																			!isThreeSixtyOpenValue
-																		}
+																		disabled={performanceCycle?.isCycleCompleted || !isThreeSixtyOpenValue}
 																	/>
 																}
 																label=''

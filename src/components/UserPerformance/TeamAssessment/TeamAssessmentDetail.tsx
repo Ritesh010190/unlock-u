@@ -29,6 +29,7 @@ export const TeamAssessmentDetail = (props: any) => {
 		setLoader,
 		getEmployeeAssessmentDetails,
 		assessmentType,
+		managerRatingDateExceeded = false,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -547,7 +548,11 @@ export const TeamAssessmentDetail = (props: any) => {
 			<div ref={ref}>
 				<UserAssessmentForm
 					callingFrom={'MyTeamsAssessment'}
-					isViewMode={fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.finalRatingId > 0}
+					isViewMode={
+						managerRatingDateExceeded
+							? true
+							: fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.finalRatingId > 0
+					}
 					performanceCycle={performanceCycle}
 					questionTypeMasterData={questionTypeMasterData}
 					assessmentFormDetails={assessmentFormDetails}
