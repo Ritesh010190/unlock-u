@@ -99,6 +99,9 @@
 							&.MuiRating-iconActive + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
+							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
+								opacity: 1;
+							}
 						}
 					}
 					// .MuiRating-label {
