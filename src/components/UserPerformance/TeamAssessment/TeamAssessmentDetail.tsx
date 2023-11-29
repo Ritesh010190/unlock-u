@@ -255,6 +255,11 @@ export const TeamAssessmentDetail = (props: any) => {
 								quesData.isQuestionErrorMsg = 'This question is mandatory to answer';
 								firstErrorQuestion = ++firstErrorQuestion;
 								isFormValidated = false;
+								if (firstErrorQuestion === 1 && firstErrorQuestionComment === 0) {
+									scrollTo(
+										`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
+									);
+								}
 							}
 							if (quesData?.isCommentBoxAvailable && quesData?.isCommentBoxMandatory) {
 								if (
@@ -266,20 +271,14 @@ export const TeamAssessmentDetail = (props: any) => {
 									quesData.isQuestionCommentErrorMsg = 'This question comment is mandatory to answer';
 									firstErrorQuestionComment = ++firstErrorQuestionComment;
 									isFormValidated = false;
+									if (firstErrorQuestionComment === 1 && firstErrorQuestion === 0) {
+										scrollTo(
+											`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
+										);
+									}
 								}
 							}
-							// console.log(firstErrorQuestion, firstErrorQuestionComment);
-							if (firstErrorQuestion === 1) {
-								scrollTo(
-									`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}_${quesData?.ratingAssessmentId}`
-								);
-							} else {
-								// if (firstErrorQuestionComment === 1) {
-								// 	scrollTo(
-								// 		`section_question_index_value_${sectionData?.performanceRoleLinkedFormSectionId}_${quesData?.performanceRoleLinkedFormDetailsId}`
-								// 	);
-								// }
-							}
+
 							return quesData;
 						}
 					);
