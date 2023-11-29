@@ -364,7 +364,7 @@
 	.user-assessment-ques-area {
 		.user-assess-ques-panel.multi-user-assess {
 			padding-bottom: 5px;
-			.user-multiple-row {
+			.user-multiple-row-wrap {
 				&:nth-child(even) {
 					background: $color-white;
 				}
