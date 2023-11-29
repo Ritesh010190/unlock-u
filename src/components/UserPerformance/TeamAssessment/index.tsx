@@ -102,6 +102,7 @@ export const TeamsAssessment = (props: any) => {
 	const [performanceRoleId, setPerformanceRoleId] = useState(0);
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 	const [showAssessment, setShowAssessment] = useState(false);
+	const [managerRatingDateExceeded, setManagerRatingDateExceeded] = useState<boolean>(false);
 	const [isFinalRating, setIsFinalRating] = useState(false);
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const [listFilter, setListFilters] = useState<any>([]);
@@ -470,6 +471,7 @@ export const TeamsAssessment = (props: any) => {
 	const backClicked = (resetData = false) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		setManagerRatingDateExceeded(false);
 		setShowManagerAssessment(false);
 		if (resetData) {
 			getTeamAssessList(performanceRoleId);
@@ -557,6 +559,7 @@ export const TeamsAssessment = (props: any) => {
 						performanceRoleId={performanceRoleId}
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
+						managerRatingDateExceeded={managerRatingDateExceeded}
 					/>
 				</>
 			)}
@@ -894,18 +897,16 @@ export const TeamsAssessment = (props: any) => {
 																					<Typography
 																						className='cursor-pointer clickable-text'
 																						onClick={(e: any) => {
+																							const isViewModeLocal =
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.myTeamsAssessment
+																									?.isManagerAssessmentPeriodOpen;
+																							setManagerRatingDateExceeded(isViewModeLocal);
 																							teamTakeAssessment(e, user);
 																						}}
 																					>
 																						{user.managerAssessmentScore}
 																					</Typography>
-																					{/* <OKRButton
-																						className={'btn-link edit-button'}
-																						text={t('showBtn')}
-																						handleClick={(e: any) => {
-																							teamTakeAssessment(e, user);
-																						}}
-																					/> */}
 																				</>
 																			) : (
 																				<>
@@ -914,41 +915,16 @@ export const TeamsAssessment = (props: any) => {
 																							<Typography
 																								className='cursor-pointer clickable-text'
 																								onClick={(e: any) => {
+																									const isViewModeLocal =
+																										performanceCycle?.isCycleCompleted ||
+																										!teamAssessmentResponse?.myTeamsAssessment
+																											?.isManagerAssessmentPeriodOpen;
+																									setManagerRatingDateExceeded(isViewModeLocal);
 																									teamTakeAssessment(e, user);
 																								}}
 																							>
 																								{user.managerAssessmentScore}
 																							</Typography>
-																							{/* {user.finalRatingId === 0 &&
-																								(performanceCycle?.isCycleCompleted ? (
-																									<OKRButton
-																										className={'btn-link edit-button'}
-																										text={t('showBtn')}
-																										handleClick={(e: any) => {
-																											teamTakeAssessment(e, user);
-																										}}
-																										disabled={
-																											!teamAssessmentResponse?.myTeamsAssessment
-																												?.isManagerAssessmentPeriodOpen
-																										}
-																									/>
-																								) : performanceCycle?.isCycleCompleted ||
-																								  !teamAssessmentResponse?.myTeamsAssessment
-																										?.isManagerAssessmentPeriodOpen ? (
-																									<></>
-																								) : (
-																									<OKRButton
-																										className={'btn-link edit-button'}
-																										text={t('editLabel')}
-																										handleClick={(e: any) => {
-																											teamTakeAssessment(e, user);
-																										}}
-																										disabled={
-																											!teamAssessmentResponse?.myTeamsAssessment
-																												?.isManagerAssessmentPeriodOpen
-																										}
-																									/>
-																								))} */}
 																						</>
 																					) : (
 																						<OKRButton
