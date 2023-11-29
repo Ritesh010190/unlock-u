@@ -1295,7 +1295,7 @@
 	"viewAllCourses": "View All Courses",
 	"remainingDays": "{{days}} days remaining for current week.",
 	"assessmentPending": "Assessment Pending",
-	"directReportPending": "Team Assessment",
+	"teamAssessmentText": "Team Assessment",
 	"performanceAssessment": "Performance Assessment",
 	"directReportDes": "Pending assessment of the direct reportees",
 	"finalPerformanceRating": "Final Performance Rating",

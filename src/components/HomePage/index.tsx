@@ -10,10 +10,13 @@ import { CheckinWidget } from './CheckinWidget';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
 import {
+	Assessment360DegreeIcon,
 	DirectReportColorIcon,
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
+	ManagerAssessmentIcon,
 	RequestColorIcon,
+	SelfAssessmentIcon,
 } from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
@@ -386,7 +389,82 @@ const Home: React.FC<any> = (props: any) => {
 												: 'landing-page-row landing-page-row-2'
 										}`}
 									>
-										<Box
+										<Box className={`middle-widget-wrap`}>
+											{checkInData && (
+												<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
+											)}
+											<DashboardPillerBox
+												icon={<FeedbackColorIcon />}
+												mainHead={
+													feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')
+												}
+												subHead={''}
+												description={'Count of feedback requests.'}
+												feebackData={feebackData}
+												isAssessment={false}
+												type={'feedBackRequest'}
+												bgColor={'white-color'}
+												handleCardClick={handleCardClick}
+												customClassName={'half-box-rectangle-info'}
+											/>
+											<DashboardPillerBox
+												icon={<RequestColorIcon />}
+												mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
+												subHead={''}
+												description={'Count of 1-on-1 requests.'}
+												feebackData={feebackData}
+												isAssessment={false}
+												type={'requestOneOnOne'}
+												bgColor={'white-color'}
+												handleCardClick={handleCardClick}
+												customClassName={'half-box-rectangle-info'}
+											/>
+											<DashboardPillerBox
+												icon={<SelfAssessmentIcon />}
+												mainHead={t('selfAssessment') || ''}
+												subHead={''} //widgetData?.performanceCycleName
+												description={'Aug 15, 2023 to Sept 25, 2023'}
+												bgColor={'white-color'}
+												feebackData={feebackData}
+												isAssessment={true}
+												type={'assessment'}
+												widgetData={widgetData}
+												assessmentText={widgetData?.finalScore || 0}
+												handleCardClick={handleCardClick}
+												isDirectReports={true}
+												assessmentFinalRatingText={widgetData?.finalRating || '--'}
+												customClassName={''}
+											/>
+											<DashboardPillerBox
+												icon={<ManagerAssessmentIcon />}
+												mainHead={t('teamAssessmentText')}
+												subHead={''} //t('performanceAssessment')
+												description={'Aug 15, 2023 to Sept 25, 2023'}
+												bgColor={'white-color'}
+												feebackData={feebackData}
+												isAssessment={true}
+												type={'assessment'}
+												widgetData={widgetData}
+												isDirectReports={true}
+												handleCardClick={handleCardClick}
+												customClassName={'half-box-rectangle-info'}
+											/>
+											<DashboardPillerBox
+												icon={<Assessment360DegreeIcon />}
+												mainHead={t('assessment360degree')}
+												subHead={''} //t('performanceAssessment')
+												description={'Aug 15, 2023 to Sept 25, 2023'}
+												bgColor={'white-color'}
+												feebackData={feebackData}
+												isAssessment={true}
+												type={'assessment'}
+												widgetData={widgetData}
+												isDirectReports={true}
+												//handleCardClick={handleCardClick}
+												customClassName={'half-box-rectangle-info'}
+											/>
+										</Box>
+										{/* <Box
 											className={`middle-widget-wrap ${
 												widgetData?.isActiveCycle && widgetData?.isSelfRatingPercentage && widgetData?.isDirectReportees
 													? 'no-direct-report'
@@ -461,7 +539,7 @@ const Home: React.FC<any> = (props: any) => {
 													{widgetData?.isDirectReportees && (
 														<DashboardPillerBox
 															icon={<DirectReportColorIcon />}
-															mainHead={t('directReportPending')}
+															mainHead={t('teamAssessmentText')}
 															subHead={''} //t('performanceAssessment')
 															description={''}
 															bgColor={'white-color'}
@@ -507,7 +585,7 @@ const Home: React.FC<any> = (props: any) => {
 													{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
 														<DashboardPillerBox
 															icon={<DirectReportColorIcon />}
-															mainHead={t('directReportPending')}
+															mainHead={t('teamAssessmentText')}
 															subHead={''} //t('performanceAssessment')
 															description={''}
 															bgColor={'white-color'}
@@ -521,7 +599,7 @@ const Home: React.FC<any> = (props: any) => {
 													)}
 												</>
 											)}
-										</Box>
+										</Box> */}
 									</Box>
 								)}
 
