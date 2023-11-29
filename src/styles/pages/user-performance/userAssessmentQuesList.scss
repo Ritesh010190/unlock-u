@@ -96,7 +96,7 @@
 								opacity: 0;
 								@include transition(0.25s);
 							}
-							&.MuiRating-iconHover + .MuiRating-visuallyhidden {
+							&.MuiRating-iconActive + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
 							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
@@ -104,22 +104,22 @@
 							}
 						}
 					}
-					.MuiRating-label + input.MuiRating-visuallyhidden {
-						&:last-child {
-							span {
-								&.MuiRating-visuallyhidden {
-									opacity: 1;
-								}
-							}
-						}
-						&:first-child {
-							span {
-								&.MuiRating-visuallyhidden {
-									opacity: 1;
-								}
-							}
-						}
-					}
+					// .MuiRating-label {
+					// 	&:last-child {
+					// 		span {
+					// 			&.MuiRating-visuallyhidden {
+					// 				opacity: 1;
+					// 			}
+					// 		}
+					// 	}
+					// 	&:first-child {
+					// 		span {
+					// 			&.MuiRating-visuallyhidden {
+					// 				opacity: 1;
+					// 			}
+					// 		}
+					// 	}
+					// }
 					&.Mui-disabled {
 						opacity: 1;
 						.MuiRating-label {
@@ -364,7 +364,7 @@
 	.user-assessment-ques-area {
 		.user-assess-ques-panel.multi-user-assess {
 			padding-bottom: 5px;
-			.user-multiple-row {
+			.user-multiple-row-wrap {
 				&:nth-child(even) {
 					background: $color-white;
 				}
