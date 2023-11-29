@@ -99,29 +99,24 @@
 							&.MuiRating-iconActive + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
-							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
-										opacity: 1;
-									}
-								}
-							}
 						}
 					}
-					.MuiRating-label + input.MuiRating-visuallyhidden {
-						&:last-child {
-							span {
-								&.MuiRating-visuallyhidden {
-									opacity: 1;
-								}
-							}
-						}
-						&:first-child {
-							span {
-								&.MuiRating-visuallyhidden {
-									opacity: 1;
-								}
-							}
-						}
-					}
+					// .MuiRating-label {
+					// 	&:last-child {
+					// 		span {
+					// 			&.MuiRating-visuallyhidden {
+					// 				opacity: 1;
+					// 			}
+					// 		}
+					// 	}
+					// 	&:first-child {
+					// 		span {
+					// 			&.MuiRating-visuallyhidden {
+					// 				opacity: 1;
+					// 			}
+					// 		}
+					// 	}
+					// }
 					&.Mui-disabled {
 						opacity: 1;
 						.MuiRating-label {
