@@ -1264,6 +1264,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							<Box className='perform-card-head'>
 								<Typography>{t('performanceInputsStream')}</Typography>
 							</Box>
+							{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
 							{/* <Box className='perform-score-switch'>
 								<FormControlLabel
 									control={
