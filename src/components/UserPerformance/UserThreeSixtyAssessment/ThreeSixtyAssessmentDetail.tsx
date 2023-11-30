@@ -28,6 +28,7 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 		loader,
 		setLoader,
 		getEmployeeAssessmentDetails,
+		ratingAssessmentType = null,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -72,7 +73,7 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 			getEmployeeAssessmentDetails(
 				employeeId || Enums.ZERO,
 				performanceCycle?.performanceCycleId || Enums.ZERO,
-				Enums.THREE
+				ratingAssessmentType || Enums.THREE
 			);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps

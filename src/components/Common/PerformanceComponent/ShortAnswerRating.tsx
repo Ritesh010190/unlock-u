@@ -189,7 +189,7 @@ export const ShortAnswerRating = (props: any) => {
 									<Box
 										className='long-text'
 										dangerouslySetInnerHTML={{
-											__html: getDetailsBasedOnKey('ratingValue') || '',
+											__html: getDetailsBasedOnKey('ratingValue') || '-',
 										}}
 									></Box>
 								) : !isViewMode ? (
