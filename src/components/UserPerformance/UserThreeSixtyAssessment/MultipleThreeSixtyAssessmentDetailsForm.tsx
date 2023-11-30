@@ -38,8 +38,9 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 		handleSnapshot,
 		getSelfAssessmentDetails,
 		isViewMode = false,
-		callingType = 'ThreeSixtyBulkAssessment', // 'MyTeamAssessment',
-		isFormEdited, setIsFormEdited,
+		callingType,
+		isFormEdited,
+		setIsFormEdited,
 		assessmentType = '',
 		fromTeamAssessment,
 		isFinalRating = false,
@@ -780,6 +781,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
+																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
 																							/>
 																						</>
 																					) : questionsType === Enums.TWO ? (
@@ -851,6 +853,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
+																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
 																							/>
 																						</>
 																					) : questionsType === Enums.THREE ? (
@@ -927,6 +930,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
+																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
 																							/>
 																						</>
 																					) : questionsType === Enums.FOUR ? (
@@ -959,6 +963,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
+																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
 																							/>
 																						</>
 																					) : (
