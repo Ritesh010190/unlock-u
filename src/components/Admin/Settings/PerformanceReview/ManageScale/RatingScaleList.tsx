@@ -173,7 +173,8 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																						? {}
 																						: {
 																								maxLength:
-																									customScaleDetails?.scaleTypeId === Enums.ONE
+																									customScaleDetails?.scaleTypeId === Enums.ONE ||
+																									customScaleDetails?.scaleTypeId === Enums.THREE
 																										? startRatingScaleNameMaxLength
 																										: ratingScaleNameMaxLength,
 																						  }
@@ -200,7 +201,8 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																					{t('charactersRemaining')}:{' '}
 																					{getRemainingCharacter(
 																						ratingScale,
-																						customScaleDetails?.scaleTypeId === Enums.ONE
+																						customScaleDetails?.scaleTypeId === Enums.ONE ||
+																							customScaleDetails?.scaleTypeId === Enums.THREE
 																							? startRatingScaleNameMaxLength
 																							: ratingScaleNameMaxLength
 																					)}
@@ -231,7 +233,8 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																				}
 																				inputProps={{
 																					maxLength:
-																						customScaleDetails?.scaleTypeId === Enums.ONE
+																						customScaleDetails?.scaleTypeId === Enums.ONE ||
+																						customScaleDetails?.scaleTypeId === Enums.THREE
 																							? startRatingScaleNameMaxLength
 																							: ratingScaleNameMaxLength,
 																				}}
