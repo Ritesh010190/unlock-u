@@ -561,6 +561,9 @@ export const TeamsAssessment = (props: any) => {
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
 						managerRatingDateExceeded={managerRatingDateExceeded}
+						handleSnapshot={handleSnapshot}
+						getSelfAssessmentDetails={getSelfAssessmentDetails}
+						performanceRatings={performanceRatings}
 					/>
 				</>
 			)}
