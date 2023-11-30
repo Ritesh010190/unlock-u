@@ -40,7 +40,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 		handleSnapshot,
 		getSelfAssessmentDetails,
 		isViewMode = false,
-		callingType = 'ThreeSixtyBulkAssessment', // 'MyTeamAssessment',
+		callingType = '',
 
 		assessmentType = '',
 		fromTeamAssessment,
@@ -190,7 +190,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 			{!showTeamAssessment ? (
 				<MultipleThreeSixtyAssessmentDetailsForm
 					{...props}
-					callingType={'MyTeamAssessment'}
+					callingType={callingType}
 					performanceCycle={performanceCycle}
 					loader={loader}
 					setLoader={setLoader}
@@ -210,7 +210,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					handleOneOnOneClick={handleOneOnOneClick}
 					handleSnapshot={handleSnapshot}
 					getSelfAssessmentDetails={getSelfAssessmentDetails}
-					isViewMode={true}
+					isViewMode={isViewMode}
 					assessmentType={isFinalRating ? 'FinalAssessment' : 'Manager'}
 					fromTeamAssessment={true}
 					isFinalRating={isFinalRating}
