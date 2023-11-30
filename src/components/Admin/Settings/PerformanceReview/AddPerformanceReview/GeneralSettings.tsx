@@ -41,7 +41,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setExcludedUseList,
 		handleCompleteByDateChange,
 		performancePeriodByError,
-		selectedPerformacePeriodDateRange, setSelectedPerformacePeriodDateRange, setPerformancePeriodByError
+		selectedPerformacePeriodDateRange,
+		setSelectedPerformacePeriodDateRange,
+		setPerformancePeriodByError,
 	} = props;
 	const { t } = useTranslation();
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
@@ -260,7 +262,10 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Box className='full-width-field'>
 						<Box
 							className={`helperText-bottom ${
-								performancePeriodByError?.type === 'performancePeriod' && performancePeriodByError?.helperText === 'performancePeriod' ? 'custom-error-field' : ''
+								performancePeriodByError?.type === 'performancePeriod' &&
+								performancePeriodByError?.helperText === 'performancePeriod'
+									? 'custom-error-field'
+									: ''
 							}`}
 						>
 							<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
@@ -271,12 +276,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							<ReactDateRangePicker
 								type={'ContributorList'}
 								selectedCycleDetails={curCycleData || {}}
-								startDateValue={type !== 'Add' && editableDetails ? editableDetails?.startDate : null}
-								endDateValue={type !== 'Add' && editableDetails ? editableDetails?.endDate : null}
+								startDateValue={type !== 'Add' && editableDetails ? editableDetails?.performancePeriodStartDate : null}
+								endDateValue={type !== 'Add' && editableDetails ? editableDetails?.performancePeriodEndDate : null}
 								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									
 									if (range) {
 										setPerformancePeriodByError({
 											error: '',

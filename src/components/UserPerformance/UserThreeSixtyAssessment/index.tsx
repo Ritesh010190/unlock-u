@@ -20,7 +20,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { AlertInfoIcon, DirectReportReviewIcon, PerformUserMgtIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import assessmentNodata from '../../../images/assessment-no-data-img.svg';
+import assessmentNodata from '../../../images/assessment-no-data.svg';
 // import { ThreeSixtyAssessment } from './ThreeSixtyAssessment';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatDate, getUserDetails, getMonthDateYear, getUserName } from '../../../config/utils';
@@ -623,7 +623,11 @@ export const UserThreeSixtyList = (props: any) => {
 																		checked={rec?.isChecked === undefined ? false : rec?.isChecked}
 																		onChange={(e) => onUserSelect(e, index)}
 																		key={index}
-																		disabled={performanceCycle?.isCycleCompleted || !isThreeSixtyOpenValue}
+																		disabled={
+																			rec.threeSixtyStatusId !== Enums.ONE ||
+																			performanceCycle?.isCycleCompleted ||
+																			!isThreeSixtyOpenValue
+																		}
 																	/>
 																}
 																label=''
