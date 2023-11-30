@@ -21,6 +21,7 @@ export const ShortAnswerRating = (props: any) => {
 		isMultipleUserAssessment,
 		employeeDetails = {},
 		handleEmployeeActionClick,
+		isActionMenuHidden = false,
 	} = props;
 
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -96,88 +97,92 @@ export const ShortAnswerRating = (props: any) => {
 										</Box>
 										<Box className='user-info-details'>
 											<Typography variant='h4'>{getFullName(employeeDetails)}</Typography>
-											<PopperMenu
-												className={'user-menu-btn'}
-												anchorEl={anchorEl}
-												handleClose={handleClose}
-												includeKebabMenu={true}
-												menuClicked={popperMenuClicked}
-												setPopperMenuClicked={setPopperMenuClicked}
-												btnId={`more-btn-`}
-												popperPlacement={'bottom-start'}
-												popperClassName={'popper-menu'}
-												// {...props}
-												children={
-													<>
-														<ListItem
-															id={`self_assessment_preview_${getDetailsBasedOnKey(
-																'performanceRoleLinkedFormDetailsId'
-															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
-															onClick={(e) => {
-																handleClose();
-																handleEmployeeActionClick(
-																	e,
-																	1,
-																	section,
-																	sectionIndex,
-																	question,
-																	questionIndex,
-																	employeeDetails
-																);
-															}}
-														>
-															<ListItemAvatar>
-																<SelfReviewIcon />
-															</ListItemAvatar>
-															<ListItemText primary={t('Self Assessment')} />
-														</ListItem>
-														<ListItem
-															id={`user_performance_snapshot_drawer_${getDetailsBasedOnKey(
-																'performanceRoleLinkedFormDetailsId'
-															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
-															onClick={(e) => {
-																handleClose();
-																handleEmployeeActionClick(
-																	e,
-																	2,
-																	section,
-																	sectionIndex,
-																	question,
-																	questionIndex,
-																	employeeDetails
-																);
-															}}
-														>
-															<ListItemAvatar>
-																<PerformanceIcon />
-															</ListItemAvatar>
-															<ListItemText primary={t('performanceSnapshot')} />
-														</ListItem>
-														<ListItem
-															id={`one_on_one_with_employee_${getDetailsBasedOnKey(
-																'performanceRoleLinkedFormDetailsId'
-															)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
-															onClick={(e) => {
-																handleClose();
-																handleEmployeeActionClick(
-																	e,
-																	3,
-																	section,
-																	sectionIndex,
-																	question,
-																	questionIndex,
-																	employeeDetails
-																);
-															}}
-														>
-															<ListItemAvatar>
-																<RequestOneOnOneIcon2 />
-															</ListItemAvatar>
-															<ListItemText primary={t('requestOnetoOneText')} />
-														</ListItem>
-													</>
-												}
-											></PopperMenu>
+											{!isActionMenuHidden ? (
+												<PopperMenu
+													className={'user-menu-btn'}
+													anchorEl={anchorEl}
+													handleClose={handleClose}
+													includeKebabMenu={true}
+													menuClicked={popperMenuClicked}
+													setPopperMenuClicked={setPopperMenuClicked}
+													btnId={`more-btn-`}
+													popperPlacement={'bottom-start'}
+													popperClassName={'popper-menu'}
+													// {...props}
+													children={
+														<>
+															<ListItem
+																id={`self_assessment_preview_${getDetailsBasedOnKey(
+																	'performanceRoleLinkedFormDetailsId'
+																)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
+																onClick={(e) => {
+																	handleClose();
+																	handleEmployeeActionClick(
+																		e,
+																		1,
+																		section,
+																		sectionIndex,
+																		question,
+																		questionIndex,
+																		employeeDetails
+																	);
+																}}
+															>
+																<ListItemAvatar>
+																	<SelfReviewIcon />
+																</ListItemAvatar>
+																<ListItemText primary={t('Self Assessment')} />
+															</ListItem>
+															<ListItem
+																id={`user_performance_snapshot_drawer_${getDetailsBasedOnKey(
+																	'performanceRoleLinkedFormDetailsId'
+																)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
+																onClick={(e) => {
+																	handleClose();
+																	handleEmployeeActionClick(
+																		e,
+																		2,
+																		section,
+																		sectionIndex,
+																		question,
+																		questionIndex,
+																		employeeDetails
+																	);
+																}}
+															>
+																<ListItemAvatar>
+																	<PerformanceIcon />
+																</ListItemAvatar>
+																<ListItemText primary={t('performanceSnapshot')} />
+															</ListItem>
+															<ListItem
+																id={`one_on_one_with_employee_${getDetailsBasedOnKey(
+																	'performanceRoleLinkedFormDetailsId'
+																)}_${getDetailsBasedOnKey('performanceRoleLinkedFormScaleId')}`}
+																onClick={(e) => {
+																	handleClose();
+																	handleEmployeeActionClick(
+																		e,
+																		3,
+																		section,
+																		sectionIndex,
+																		question,
+																		questionIndex,
+																		employeeDetails
+																	);
+																}}
+															>
+																<ListItemAvatar>
+																	<RequestOneOnOneIcon2 />
+																</ListItemAvatar>
+																<ListItemText primary={t('requestOnetoOneText')} />
+															</ListItem>
+														</>
+													}
+												></PopperMenu>
+											) : (
+												<></>
+											)}
 										</Box>
 									</Box>
 								</Box>
