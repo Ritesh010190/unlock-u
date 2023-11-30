@@ -485,7 +485,6 @@ export const TeamAssessmentHeader = (props: any) => {
 								</div>
 							)}
 						</Box>
-						{assessmentType !== 'FinalAssessment' && (
 							<Box className='score-info'>
 								<Typography variant='h6' className='font-weight-normal'>
 									{t('scoreInfo1')}
@@ -495,7 +494,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									{t('scoreInfo2')}
 								</Typography>
 							</Box>
-						)}
+					
 					</Box>
 				)}
 			</Box>
