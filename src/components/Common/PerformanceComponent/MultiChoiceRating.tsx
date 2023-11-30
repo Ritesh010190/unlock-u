@@ -263,7 +263,7 @@ export const MultiChoiceRating = (props: any) => {
 									<Box className='view-only-comment long-text'>
 										<Box
 											dangerouslySetInnerHTML={{
-												__html: getDetailsBasedOnKey('questionCommentBox') || '',
+												__html: getDetailsBasedOnKey('questionCommentBox') || '-',
 											}}
 										></Box>
 									</Box>
