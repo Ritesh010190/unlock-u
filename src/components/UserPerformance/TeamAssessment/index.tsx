@@ -82,6 +82,7 @@ export const TeamsAssessment = (props: any) => {
 		// employeeAssessmentCycleList,
 		performanceAlert,
 		teamAssessmentResponseStatus,
+		employeeAssessmentResponse,
 	} = useSelector((state: any) => state.performReducer);
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
@@ -592,6 +593,9 @@ export const TeamsAssessment = (props: any) => {
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
 						managerRatingDateExceeded={managerRatingDateExceeded}
+						handleSnapshot={handleSnapshot}
+						getSelfAssessmentDetails={getSelfAssessmentDetails}
+						performanceRatings={performanceRatings}
 					/>
 				</>
 			)}
@@ -638,6 +642,7 @@ export const TeamsAssessment = (props: any) => {
 						fromTeamAssessment={true}
 						isFinalRating={isFinalRating}
 						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+						employeeAssessmentResponse={employeeAssessmentResponse}
 					/>
 				</>
 			)}
