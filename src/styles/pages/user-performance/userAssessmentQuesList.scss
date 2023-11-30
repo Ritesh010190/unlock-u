@@ -72,7 +72,7 @@
 			.assessment-rating-box {
 				.MuiRating-root {
 					.MuiRating-label {
-						padding-bottom: 10px;
+						padding-bottom: 20px;
 						width: 110px;
 						@include flex;
 						@include flex-direction(column);
@@ -86,8 +86,9 @@
 						}
 						span {
 							&.MuiRating-visuallyhidden {
+								text-align: center;
 								top: 32px;
-								width: auto;
+								width: 110px;
 								height: auto;
 								clip: unset;
 								font-size: $font-size-h6;
@@ -364,7 +365,7 @@
 	.user-assessment-ques-area {
 		.user-assess-ques-panel.multi-user-assess {
 			padding-bottom: 5px;
-			.user-multiple-row {
+			.user-multiple-row-wrap {
 				&:nth-child(even) {
 					background: $color-white;
 				}

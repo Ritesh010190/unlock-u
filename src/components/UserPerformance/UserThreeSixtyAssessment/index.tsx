@@ -700,6 +700,7 @@ export const UserThreeSixtyList = (props: any) => {
 																		onClick={(e: any) => {
 																			threeSixtyTakeAssessment(e, rec, 'show');
 																		}}
+																		className='cursor-pointer clickable-text'
 																	>
 																		{rec?.threeSixtyScore}
 																	</Typography>
