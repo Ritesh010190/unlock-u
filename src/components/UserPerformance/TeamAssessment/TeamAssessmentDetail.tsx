@@ -13,6 +13,8 @@ import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
 import AlertDialog from '../../Common/Dialog';
 import { TeamAssessmentDetailForm } from './TeamAssessmentDetailForm';
+import { MultipleThreeSixtyAssessmentDetailsForm } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetailsForm';
+import { getMultipleAssessment } from '../../../action/perform';
 // import { getUserDetails } from '../../../config/utils';
 
 export const TeamAssessmentDetail = (props: any) => {
@@ -24,23 +26,28 @@ export const TeamAssessmentDetail = (props: any) => {
 		backClicked,
 		selectedUserAssessment,
 		isFinalRating,
-		// performanceRoleId,
-		// getTeamAssessList,
+		performanceRoleId,
+		getTeamAssessList,
 		loader,
 		setLoader,
 		getEmployeeAssessmentDetails,
 		assessmentType,
 		managerRatingDateExceeded = false,
+		handleSnapshot,
+		getSelfAssessmentDetails,
+		performanceRatings,
 	} = props;
 	const { t } = useTranslation();
 
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+	const dispatch = useDispatch();
 
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
-
+	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(true);
+	const { multipleAssessmentResponse, teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
@@ -83,7 +90,24 @@ export const TeamAssessmentDetail = (props: any) => {
 		setModalProps({ open: false, event: null, message: '' });
 	};
 	const getRatingData = (type: number) => {
-		getEmployeeAssessmentDetails(employeeId || Enums.ZERO, performanceCycle?.performanceCycleId || Enums.ZERO, type);
+		if (type === 3) {
+			setShowTeamAssessment(false);
+			const data = {
+				performanceCycleId: performanceCycle?.performanceCycleId,
+				employeeIds: [],
+				nomineeForEmployeeId: selectedUserAssessment?.employeeId,
+				performanceRoleId:
+					teamAssessmentResponse.performanceRoleEmployeeResponse &&
+					teamAssessmentResponse.performanceRoleEmployeeResponse.length
+						? selectedUserAssessment?.performanceRoleId || 0
+						: Enums.ZERO,
+				ratingAssessmentType: Enums.THREE,
+			};
+			dispatch(getMultipleAssessment(data));
+		} else {
+			setShowTeamAssessment(true);
+			getEmployeeAssessmentDetails(employeeId || Enums.ZERO, performanceCycle?.performanceCycleId || Enums.ZERO, type);
+		}
 	};
 
 	return (
@@ -136,21 +160,52 @@ export const TeamAssessmentDetail = (props: any) => {
 				getRatingData={getRatingData}
 			/>
 
-			<TeamAssessmentDetailForm
-				{...props}
-				assessmentType={isFinalRating ? 'FinalAssessment' : 'Manager'}
-				performanceCycle={performanceCycle}
-				employeeId={selectedUserAssessment?.employeeId}
-				fromTeamAssessment={true}
-				backClicked={backClicked}
-				isFinalRating={isFinalRating}
-				handleOneOnOneClick={handleOneOnOneClick}
-				selectedUserAssessment={selectedUserAssessment}
-				managerRatingDateExceeded={managerRatingDateExceeded}
-				refComp={ref}
-				isFormEdited={isFormEdited}
-				setIsFormEdited={setIsFormEdited}
-			/>
+			{!showTeamAssessment ? (
+				<MultipleThreeSixtyAssessmentDetailsForm
+					{...props}
+					callingType={'MyTeamAssessment'}
+					performanceCycle={performanceCycle}
+					loader={loader}
+					setLoader={setLoader}
+					backClicked={backClicked}
+					employeeId={employeeId}
+					selectedUserAssessment={selectedUserAssessment}
+					handleBack={() => {}}
+					userDetail={selectedUserAssessment}
+					multipleAssessmentResponse={multipleAssessmentResponse}
+					performanceCycleId={performanceCycle?.performanceCycleId}
+					getTeamAssessList={getTeamAssessList}
+					performanceRoleId={performanceRoleId}
+					performanceRatings={performanceRatings}
+					handleOneOnOneClick={handleOneOnOneClick}
+					handleSnapshot={handleSnapshot}
+					getSelfAssessmentDetails={getSelfAssessmentDetails}
+					isViewMode={true}
+					assessmentType={isFinalRating ? 'FinalAssessment' : 'Manager'}
+					fromTeamAssessment={true}
+					isFinalRating={isFinalRating}
+					getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+					isFormEdited={isFormEdited}
+					setIsFormEdited={setIsFormEdited}
+					refComp={ref}
+				/>
+			) : (
+				<TeamAssessmentDetailForm
+					{...props}
+					assessmentType={isFinalRating ? 'FinalAssessment' : 'Manager'}
+					performanceCycle={performanceCycle}
+					employeeId={selectedUserAssessment?.employeeId}
+					fromTeamAssessment={true}
+					backClicked={backClicked}
+					isFinalRating={isFinalRating}
+					handleOneOnOneClick={handleOneOnOneClick}
+					selectedUserAssessment={selectedUserAssessment}
+					managerRatingDateExceeded={managerRatingDateExceeded}
+					refComp={ref}
+					isFormEdited={isFormEdited}
+					setIsFormEdited={setIsFormEdited}
+				/>
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					message={modalProps?.message || ''}

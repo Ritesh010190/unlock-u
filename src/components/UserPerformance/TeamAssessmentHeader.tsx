@@ -221,7 +221,11 @@ export const TeamAssessmentHeader = (props: any) => {
 											{takeAssessmentData.isManagerScoreVisible ? (
 												<Typography variant='h2'>{takeAssessmentData?.managerAssessmentScore}</Typography>
 											) : (
-												<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+												<OKRButton
+													className={`btn-link take-assessment`}
+													text={userDetails?.managerStatus === Enums.ZERO ? t('takeAssessment') : t('Resume Assessment')}
+													icon={''}
+												/>
 											)}
 										</Box>
 									</Box>
@@ -485,16 +489,15 @@ export const TeamAssessmentHeader = (props: any) => {
 								</div>
 							)}
 						</Box>
-							<Box className='score-info'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('scoreInfo1')}
-									{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
-								</Typography>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('scoreInfo2')}
-								</Typography>
-							</Box>
-					
+						<Box className='score-info'>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('scoreInfo1')}
+								{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+							</Typography>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('scoreInfo2')}
+							</Typography>
+						</Box>
 					</Box>
 				)}
 			</Box>

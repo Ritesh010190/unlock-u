@@ -56,7 +56,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [unSavedmodalProps, setUnSavedmodalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(false);
-
+	const { teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
 		return () => {
@@ -230,7 +230,10 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					isFinalRating={isFinalRating}
 					handleOneOnOneClick={handleOneOnOneClick}
 					selectedUserAssessment={selectedUserAssessment}
-					managerRatingDateExceeded={true}
+					managerRatingDateExceeded={
+						performanceCycle?.isCycleCompleted ||
+						!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
+					}
 					refComp={ref}
 					isFormEdited={isFormEdited}
 					setIsFormEdited={setIsFormEdited}
