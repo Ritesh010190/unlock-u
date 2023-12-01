@@ -1400,6 +1400,15 @@
 		.box-head-title {
 			@include flex;
 			@include align-items(center);
+			.btn-link {
+				height: auto;
+				line-height: 1;
+				font-size: $font-size-h6;
+				font-weight: $font-weight-bold;
+				margin: 0px;
+				display: block;
+				text-decoration: none;
+			}
 		}
 		svg {
 			margin-right: 5px;
@@ -1414,6 +1423,9 @@
 			.count-days {
 				color: $color-text-info;
 				margin-right: 7px;
+			}
+			&.blank-text {
+				opacity: 0.3;
 			}
 		}
 		sub {

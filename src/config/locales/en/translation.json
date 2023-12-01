@@ -1295,7 +1295,7 @@
 	"viewAllCourses": "View All Courses",
 	"remainingDays": "{{days}} days remaining for current week.",
 	"assessmentPending": "Assessment Pending",
-	"directReportPending": "Team Assessment",
+	"teamAssessmentText": "Team Assessment",
 	"performanceAssessment": "Performance Assessment",
 	"directReportDes": "Pending assessment of the direct reportees",
 	"finalPerformanceRating": "Final Performance Rating",
@@ -1813,5 +1813,6 @@
 	"FinalLabel":"Final",
 	"snapshotLabel":"Snapshot",
 	"scoreInfo1":"Score is calculated upon ",
-	"scoreInfo2":"The score may not be visible due to admin settings."
+	"scoreInfo2":"The score may not be visible due to admin settings.",
+	"resumeAssessment": "Resume Assessment"
 }
