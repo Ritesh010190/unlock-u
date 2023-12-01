@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Typography, Collapse, Slider, Avatar, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
 
 import { CommentIcon, SelfReviewIcon } from '../../../config/svg/CommonSvg';
@@ -32,6 +32,7 @@ export const SliderRating = (props: any) => {
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [sliderWidth, setSliderWidth] = useState<any>();
 
 	const handleClose = () => {
 		setPopperMenuClicked(true);
@@ -45,6 +46,9 @@ export const SliderRating = (props: any) => {
 			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
 			: selectedKeyValue || '';
 	};
+	useEffect(() => {
+		setSliderWidth(question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length + '0%');
+	}, [question]);
 
 	return (
 		<>
@@ -203,6 +207,7 @@ export const SliderRating = (props: any) => {
 										className={`assessment-slider-box ${
 											getDetailsBasedOnKey('isQuestionError') ? 'assessment-slider-box-error' : ''
 										}`}
+										style={{ width: sliderWidth }}
 									>
 										<Slider
 											defaultValue={0}
