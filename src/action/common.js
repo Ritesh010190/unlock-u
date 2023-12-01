@@ -26,6 +26,7 @@ import {
 	getEngagementAPI,
 	getFeedbackDetailsAPI,
 	getOkrProgressStatusAndPerformanceAPI,
+	getDashboardAssessmentDataApi
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -364,6 +365,11 @@ export const getRecommendedCourses = (data) => {
 export const getDashboardWidgetsData = (data) => {
 	return () => {
 		return getDashboardWidgetDataApi(data);
+	};
+};
+export const getDashboardAssessmentData = (data) => {
+	return () => {
+		return getDashboardAssessmentDataApi(data);
 	};
 };
 

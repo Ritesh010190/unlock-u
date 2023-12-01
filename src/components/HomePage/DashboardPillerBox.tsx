@@ -21,6 +21,7 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 		handleCardClick,
 		assessmentFinalRatingText,
 		customClassName,
+		takeAssessmentText,
 	} = props;
 	const { t } = useTranslation();
 	return (
@@ -55,11 +56,11 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 								<>{checkInData?.taskCount || 0}</>
 							) : isAssessment ? (
 								<>
-									{isDirectReports && widgetData?.isDirectReportees && widgetData?.isActiveCycle ? (
+									{/*isDirectReports && widgetData?.isDirectReportees && widgetData?.isActiveCycle ? (
 										widgetData.pendingDirectReporteesCount
 									) : (
 										<>{assessmentText}</>
-									)}
+									)*/}
 								</>
 							) : (
 								<></>
@@ -70,10 +71,16 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 						</Typography>
 						{isAssessment && (
 							<>
-								<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
-								<Typography variant='h2' className='blank-text'>
-									- -
-								</Typography>
+								{takeAssessmentText ? (
+									takeAssessmentText
+								) : (
+									<>
+										<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+										<Typography variant='h2' className='blank-text'>
+											- -
+										</Typography>
+									</>
+								)}
 							</>
 						)}
 					</Box>

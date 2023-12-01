@@ -23,6 +23,7 @@ import {
 	PERFORMANCE_SNAPSHOT_ENGAGEMENT,
 	PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS,
 	PERFORMANCE_SNAPSHOT_PROCESS,
+	DASHBOARD_ASSESSMENT_DATA,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -46,6 +47,7 @@ export const updateUserForceLogoutAPI = (data) => postRequest(`${USER_FORCE_LOGO
 
 export const getRecommendedCoursesApi = (data) => postRequest(`${GET_RECOMMENDED_COURSES}`, data);
 export const getDashboardWidgetDataApi = (data) => getRequest(`${DASHBOARD_WIDGET_DATA}`);
+export const getDashboardAssessmentDataApi = (data) => getRequest(`${DASHBOARD_ASSESSMENT_DATA}`);
 export const getLandingFeedbackRequest1On1CountApi = (data) =>
 	getRequest(`${DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE}?employeeId=${data}`);
 /**
