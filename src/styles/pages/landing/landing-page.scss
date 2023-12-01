@@ -244,6 +244,7 @@
 		height: auto;
 		min-height: 136px;
 		background: $color-white;
+		padding: 15px 14px;
 		.final-rating-text {
 			padding-left: 29px;
 		}
@@ -253,8 +254,13 @@
 		}
 		.box-content {
 			h6 {
-				min-height: 32px;
+				min-height: 16px;
 			}
+		}
+		&.half-box-rectangle-info {
+			max-width: calc(25% - 10px);
+			width: calc(25% - 10px);
+			min-width: calc(25% - 10px);
 		}
 	}
 }

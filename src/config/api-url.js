@@ -395,6 +395,7 @@ export const ONE_ON_ONE_MEETING_NOTES = `${FEEDBACK_BASE_URL}/Export/OneToOneRep
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
+export const DASHBOARD_ASSESSMENT_DATA = `${UserManagement}/PerformanceCycle/PerformanceDashboardWidget`;
 export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;
 
 //Recognize

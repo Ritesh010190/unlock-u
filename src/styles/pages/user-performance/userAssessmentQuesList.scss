@@ -280,14 +280,14 @@
 .assessment-slider-box {
 	padding-bottom: 20px;
 	.MuiSlider-root {
-		width: 95%;
+		width: calc(100% - 10px);
 		padding: 0;
 		height: 10px;
 		display: block;
 		margin: 4px 0;
 		color: $color-new-common4;
 		.MuiSlider-rail {
-			width: calc(100% + 20px);
+			width: calc(100% + 10px);
 			height: 10px;
 			opacity: 1;
 			background: $color-white;
@@ -316,6 +316,9 @@
 			&.Mui-focusVisible,
 			&:hover {
 				@include box-shadow(0px 0px 0px 8px rgba($color-new-common4, 0.2));
+			}
+			.Mui-disabled {
+				display: block;
 			}
 		}
 		&.show-blue-slider {
