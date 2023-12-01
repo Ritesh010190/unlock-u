@@ -79,6 +79,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	} = useSelector((state: any) => state?.adminSettingReducer);
 
 	const [performanceReviewRoleListData, setPerformanceReviewRoleListData] = useState<any>(null);
+	const [isGracePeriodEdited, setIsGracePeriodEdited] = useState<any>(false);
+	const [modalPropsGracePeriodDate, setModalPropsGracePeriodDate] = useState<any>({ open: false, data: {} });
 	const staticErrorObj = {
 		error: '',
 		helperText: '',
@@ -748,7 +750,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			returnFlag = false;
 		}
-		if ((performanceFormData.scoreCalculatedUponText > 100 || performanceFormData.scoreCalculatedUponText < 5) && statusType !== 1) {
+		if (
+			(performanceFormData.scoreCalculatedUponText > 100 || performanceFormData.scoreCalculatedUponText < 5) &&
+			statusType !== 1
+		) {
 			setCalculatedError(true);
 		}
 		let validData: any = validateRoleForm();
@@ -1029,7 +1034,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				setFinalRatingTotalError(staticErrorObj);
 			}
 		} else if (name === 'scoreCalculatedUponText') {
-			if (value === '' || (regexp.test(value) && value <= 100)) {
+			const regexpNumber = /^[0-9\b]+$/;
+			if (value === '' || (regexpNumber.test(value) && value <= 100)) {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({
 					...performanceFormData,
@@ -1040,11 +1046,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			} else {
 				setPerformanceFormData({
 					...performanceFormData,
-					[name]: '',
+					[name]: performanceFormData[name],
 					scoreCalculatedUponRadio: '',
-					scoreCalculatedUpon: '',
+					scoreCalculatedUpon: performanceFormData[name],
 				});
 			}
+			setCalculatedError(false);
 		} else if (
 			name === 'isVisibleIfEachCompleted' ||
 			name === 'isVisibleIfFinalCompleted' ||
@@ -1144,6 +1151,24 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const checkIfDraftGracePeriodEdited = (range: any, start: any) => {
+		if (type === 'Edit' && !isGracePeriodEdited) {
+			setIsGracePeriodEdited(true);
+			setModalPropsGracePeriodDate({ open: true, data: { range, start } });
+		} else {
+			handleCompleteByDateChange(range, start);
+		}
+	};
+	const handleCloseGraceModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleCompleteByDateChange(
+				modalPropsGracePeriodDate.data.range,
+				modalPropsGracePeriodDate.data.start
+			);
+		}
+		setModalPropsGracePeriodDate({ open: false, data: {} });
+	};
 	const isGeneralSettingError = () => {
 		if (performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText) {
 			return true;
@@ -1192,6 +1217,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	const handleScoreChange = (e: any, value: any) => {
 		setIsPerformanceFormEdited(true);
+		setCalculatedError(false);
 		setPerformanceFormData({
 			...performanceFormData,
 			scoreCalculatedUpon: parseInt(value),
@@ -1252,7 +1278,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 								excludedUseList={excludedUseList}
 								setExcludedUseList={setExcludedUseList}
-								handleCompleteByDateChange={handleCompleteByDateChange}
+								handleCompleteByDateChange={checkIfDraftGracePeriodEdited}
 								selectedPerformacePeriodDateRange={selectedPerformacePeriodDateRange}
 								setSelectedPerformacePeriodDateRange={setSelectedPerformacePeriodDateRange}
 							/>
@@ -1264,6 +1290,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							<Box className='perform-card-head'>
 								<Typography>{t('performanceInputsStream')}</Typography>
 							</Box>
+							{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
 							{/* <Box className='perform-score-switch'>
 								<FormControlLabel
 									control={
@@ -1286,28 +1313,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									>
 										<FormControlLabel
 											value={5}
-											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
+											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='5'
 											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 										/>
 										<FormControlLabel
 											value={10}
-											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
+											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='10'
 											checked={performanceFormData.scoreCalculatedUponRadio === 10}
 										/>
 										<FormControlLabel
 											value={15}
-											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
+											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='15'
 											checked={performanceFormData.scoreCalculatedUponRadio === 15}
 										/>
 										<FormControlLabel
 											value={20}
-											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
+											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='20'
 											checked={performanceFormData.scoreCalculatedUponRadio === 20}
@@ -1318,7 +1345,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											id='other'
 											value={performanceFormData?.scoreCalculatedUponText}
 											fullWidth
-											disabled={type === 'Edit' && editableDetails?.status === Enums.TWO}
+											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
 											placeholder={t('other')}
 											//error={''}
 											helperText={
@@ -1596,6 +1623,18 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+
+			{modalPropsGracePeriodDate && modalPropsGracePeriodDate.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={
+						'If you wish to extend the grace period for a particular assessment, please make the necessary changes in the designated input box for that specific stream.'
+					}
+					handleCloseModal={handleCloseGraceModal}
+					modalOpen={modalPropsGracePeriodDate.open}
 				/>
 			)}
 		</>

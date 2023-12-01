@@ -20,7 +20,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { AlertInfoIcon, DirectReportReviewIcon, PerformUserMgtIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import assessmentNodata from '../../../images/assessment-no-data-img.svg';
+import assessmentNodata from '../../../images/assessment-no-data.svg';
 // import { ThreeSixtyAssessment } from './ThreeSixtyAssessment';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatDate, getUserDetails, getMonthDateYear, getUserName } from '../../../config/utils';
@@ -214,7 +214,7 @@ export const UserThreeSixtyList = (props: any) => {
 		setThreeSixtyAssessmentUserList(nomineeDetails && nomineeDetails.length ? [...nomineeDetails] : []);
 		let findDisabled =
 			nomineeDetails && nomineeDetails.length
-				? [...nomineeDetails].filter((item: any) => item.threeSixtyStatusId !== Enums.ONE)
+				? [...nomineeDetails].filter((item: any) => item.threeSixtyStatusId === Enums.TWO)
 				: [];
 		setShowNote(findDisabled?.length > 0 && findDisabled?.length !== nomineeDetails?.length ? true : false);
 		setThreeSixtyRoleList(performanceRoleEmployeeResponse);
@@ -284,9 +284,11 @@ export const UserThreeSixtyList = (props: any) => {
 
 	const handleIndeterminate = () => {
 		let findChecked = threeSixtyAssessmentUserList.filter(
-			(item: any) => item.isChecked && item.threeSixtyStatusId === Enums.ONE
+			(item: any) => item.isChecked && (item.threeSixtyStatusId === Enums.ONE || item.threeSixtyStatusId === Enums.ZERO)
 		);
-		let checkableItems = threeSixtyAssessmentUserList.filter((item: any) => item.threeSixtyStatusId === Enums.ONE);
+		let checkableItems = threeSixtyAssessmentUserList.filter(
+			(item: any) => item.threeSixtyStatusId === Enums.ONE || item.threeSixtyStatusId === Enums.ZERO
+		);
 		if (findChecked.length > 0 && findChecked.length !== checkableItems.length) {
 			return true;
 		} else {
@@ -295,9 +297,11 @@ export const UserThreeSixtyList = (props: any) => {
 	};
 	const handleAllChecked = () => {
 		let findChecked = threeSixtyAssessmentUserList.filter(
-			(item: any) => item.isChecked && item.threeSixtyStatusId === Enums.ONE
+			(item: any) => item.isChecked && (item.threeSixtyStatusId === Enums.ONE || item.threeSixtyStatusId === Enums.ZERO)
 		);
-		let checkableItems = threeSixtyAssessmentUserList.filter((item: any) => item.threeSixtyStatusId === Enums.ONE);
+		let checkableItems = threeSixtyAssessmentUserList.filter(
+			(item: any) => item.threeSixtyStatusId === Enums.ONE || item.threeSixtyStatusId === Enums.ZERO
+		);
 		if (checkableItems.length > 0 && findChecked.length === checkableItems.length) {
 			return true;
 		} else {
@@ -311,7 +315,7 @@ export const UserThreeSixtyList = (props: any) => {
 			threeSixtyAssessmentUserList?.map((item: any) => {
 				return {
 					...item,
-					isChecked: item.threeSixtyStatusId !== Enums.ONE ? false : checked,
+					isChecked: item.threeSixtyStatusId === Enums.TWO ? false : checked,
 				};
 			});
 		setThreeSixtyAssessmentUserList(updateCheck);
@@ -424,6 +428,7 @@ export const UserThreeSixtyList = (props: any) => {
 			) : showMultipleThreeSixtyAssessment ? (
 				<>
 					<MultipleThreeSixtyAssessmentDetails
+						callingType={'ThreeSixtyBulkAssessment'}
 						performanceCycle={performanceCycle}
 						loader={loader}
 						setLoader={setLoader}
@@ -623,7 +628,11 @@ export const UserThreeSixtyList = (props: any) => {
 																		checked={rec?.isChecked === undefined ? false : rec?.isChecked}
 																		onChange={(e) => onUserSelect(e, index)}
 																		key={index}
-																		disabled={performanceCycle?.isCycleCompleted || !isThreeSixtyOpenValue}
+																		disabled={
+																			rec.threeSixtyStatusId === Enums.TWO ||
+																			performanceCycle?.isCycleCompleted ||
+																			!isThreeSixtyOpenValue
+																		}
 																	/>
 																}
 																label=''
@@ -847,7 +856,7 @@ export const UserThreeSixtyList = (props: any) => {
 									{checkedUser} {t('selectedLabel')}
 								</Typography>
 							</Box>
-							{/* <Box className='bulk-user-action'>
+							<Box className='bulk-user-action'>
 								<List component='ul' disablePadding>
 									<ListItem>
 										<OKRButton
@@ -862,7 +871,7 @@ export const UserThreeSixtyList = (props: any) => {
 										></OKRButton>
 									</ListItem>
 								</List>
-							</Box> */}
+							</Box>
 						</Box>
 					) : (
 						<></>

@@ -62,6 +62,7 @@ import { Enums } from '../../../config/enums';
 import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
 import { NoRecordPerformance } from '../NoRecordPerformance';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
+import { ThreeSixtyAssessmentDetail } from '../UserThreeSixtyAssessment/ThreeSixtyAssessmentDetail';
 
 export const TeamsAssessment = (props: any) => {
 	const {
@@ -81,6 +82,7 @@ export const TeamsAssessment = (props: any) => {
 		// employeeAssessmentCycleList,
 		performanceAlert,
 		teamAssessmentResponseStatus,
+		employeeAssessmentResponse,
 	} = useSelector((state: any) => state.performReducer);
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
@@ -115,6 +117,8 @@ export const TeamsAssessment = (props: any) => {
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
 	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
 	const [nominatedUser, setNominatedUser] = React.useState<any>({});
+	const [selfAssessmentSelectedUser, setSelfAssessmentSelectedUser] = useState<any>(null);
+	const [selfAssessmentView, setSelfAssessmentView] = useState<boolean>(false);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -473,6 +477,8 @@ export const TeamsAssessment = (props: any) => {
 		setShowAssessment(false);
 		setManagerRatingDateExceeded(false);
 		setShowManagerAssessment(false);
+		setSelfAssessmentSelectedUser(null);
+		setSelfAssessmentView(false);
 		if (resetData) {
 			getTeamAssessList(performanceRoleId);
 		}
@@ -518,12 +524,39 @@ export const TeamsAssessment = (props: any) => {
 		setNominatedUser({ ...user, isManaged });
 	};
 
+	const selfAssessmentViewOpen = (e: any, user: any, editType: string) => {
+		setSelfAssessmentSelectedUser(user);
+		setSelfAssessmentView(true);
+	};
+
 	const handleBackClicked = () => {
 		setShowNomineeThreeSixty(false);
 	};
 	return (
 		<>
-			{!showNomineeThreeSixty && !showAssessment && showMultipleFinalAssessment && (
+			{selfAssessmentView ? (
+				<ThreeSixtyAssessmentDetail
+					performanceCycle={performanceCycle}
+					loader={loader}
+					setLoader={setLoader}
+					employeeId={selfAssessmentSelectedUser?.employeeId}
+					backClicked={backClicked}
+					selectedUserAssessment={selfAssessmentSelectedUser}
+					getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+					ratingAssessmentType={Enums.ONE}
+					// okrMasterData={okrMasterData}
+					// performanceRatings={performanceRatings}
+					// setPerformanceRatings={setPerformanceRatings}
+					// handleOneOnOneClick={handleOneOnOneClick}
+					// performanceRoleId={performanceRoleId}
+					// getThreeSixtyAssessment={getTeamAssessList}
+					// canEditQuestionsWithRating={!performanceCycle?.isCycleCompleted}
+					// assessmentType={assessmentType}
+				/>
+			) : (
+				<></>
+			)}
+			{!showNomineeThreeSixty && !showAssessment && showMultipleFinalAssessment && !selfAssessmentView && (
 				<MultipleFinalAssessment
 					teamAssessmentResponse={teamAssessmentResponse}
 					getTeamAssessList={getTeamAssessList}
@@ -534,7 +567,7 @@ export const TeamsAssessment = (props: any) => {
 					{...props}
 				/>
 			)}
-			{!showNomineeThreeSixty && showAssessment && (
+			{!showNomineeThreeSixty && showAssessment && !selfAssessmentView && (
 				<>
 					{/* <EmployeeAssessment
 						{...props}
@@ -560,6 +593,9 @@ export const TeamsAssessment = (props: any) => {
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
 						managerRatingDateExceeded={managerRatingDateExceeded}
+						handleSnapshot={handleSnapshot}
+						getSelfAssessmentDetails={getSelfAssessmentDetails}
+						performanceRatings={performanceRatings}
 					/>
 				</>
 			)}
@@ -606,10 +642,11 @@ export const TeamsAssessment = (props: any) => {
 						fromTeamAssessment={true}
 						isFinalRating={isFinalRating}
 						getEmployeeAssessmentDetails={getEmployeeAssessmentDetails}
+						employeeAssessmentResponse={employeeAssessmentResponse}
 					/>
 				</>
 			)}
-			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
+			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && !selfAssessmentView && (
 				<>
 					{showManagerAssessment ? (
 						<MultipleUserAssessmentForm
@@ -881,7 +918,14 @@ export const TeamsAssessment = (props: any) => {
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
 																				{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
-																					<Typography>{user.selfAssessmentScore}</Typography>
+																					<Typography
+																						onClick={(e: any) => {
+																							selfAssessmentViewOpen(e, user, 'show');
+																						}}
+																						className='cursor-pointer clickable-text'
+																					>
+																						{user.selfAssessmentScore}
+																					</Typography>
 																				) : user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted ? (
 																					<Typography>Done</Typography>
 																				) : (
