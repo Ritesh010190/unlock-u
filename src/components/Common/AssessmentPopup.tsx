@@ -164,7 +164,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		>
 			<Box className='dialog-title'>
 				<Box className='title-left'>
-					<Typography variant='h2'>Performance Assessment and Rating Matrix</Typography>
+					<Typography variant='h2'>{t('selfAssessment')}</Typography>
 					<List>
 						{selectedUserDetails && (
 							<ListItem>
