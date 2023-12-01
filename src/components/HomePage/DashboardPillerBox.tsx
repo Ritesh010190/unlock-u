@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../Common/OKRButton';
 
 export const DashboardPillerBox: React.FC<any> = (props: any) => {
 	const {
@@ -19,11 +20,13 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 		assessmentText,
 		handleCardClick,
 		assessmentFinalRatingText,
+		customClassName,
+		takeAssessmentText,
 	} = props;
 	const { t } = useTranslation();
 	return (
 		<Box
-			className={`box-rectangle-info ${bgColor ? bgColor : ''}`}
+			className={`box-rectangle-info ${bgColor ? bgColor : ''} ${customClassName ? customClassName : ''}`}
 			onClick={(e) => {
 				type === 'taskLeft'
 					? handleCardClick(e, 'checkins')
@@ -53,20 +56,35 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 								<>{checkInData?.taskCount || 0}</>
 							) : isAssessment ? (
 								<>
-									{isDirectReports && widgetData?.isDirectReportees && widgetData?.isActiveCycle ? (
+									{/*isDirectReports && widgetData?.isDirectReportees && widgetData?.isActiveCycle ? (
 										widgetData.pendingDirectReporteesCount
 									) : (
 										<>{assessmentText}</>
-									)}
+									)*/}
 								</>
 							) : (
 								<></>
 							)}
+
 							{/* Days Left */}
 							{/* {isDirectReports ? <></> : widgetData?.isSelfAssessmentDone ? <></> : <></>} */}
 						</Typography>
+						{isAssessment && (
+							<>
+								{takeAssessmentText ? (
+									takeAssessmentText
+								) : (
+									<>
+										<OKRButton className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+										<Typography variant='h2' className='blank-text'>
+											- -
+										</Typography>
+									</>
+								)}
+							</>
+						)}
 					</Box>
-					{isAssessment && (
+					{/* {isAssessment && (
 						<Typography variant='h6' className='final-rating-text'>
 							<>
 								{!isDirectReports && widgetData.finalScore && widgetData.finalRating ? (
@@ -78,11 +96,11 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 								)}
 							</>
 						</Typography>
-					)}
+					)} */}
 				</Box>
 			)}
 			<Box className='box-content'>
-				{mainHead && <Typography variant='h5'>{mainHead}</Typography>}
+				{mainHead && <Typography variant='h5' dangerouslySetInnerHTML={{ __html: mainHead }}></Typography>}
 				{subHead && (
 					<Typography variant='h5' className='font-weight-normal'>
 						{subHead}
