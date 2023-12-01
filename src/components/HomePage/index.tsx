@@ -421,8 +421,8 @@ const Home: React.FC<any> = (props: any) => {
 												bgColor={'white-color'}
 												handleCardClick={handleCardClick}
 												customClassName={
-													!widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay ||
-													!widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone
+													widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay ||
+													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone
 														? 'half-box-rectangle-info'
 														: ''
 												}
@@ -438,8 +438,8 @@ const Home: React.FC<any> = (props: any) => {
 												bgColor={'white-color'}
 												handleCardClick={handleCardClick}
 												customClassName={
-													!widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay ||
-													!widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone
+													widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay ||
+													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone
 														? 'half-box-rectangle-info'
 														: ''
 												}
@@ -461,7 +461,7 @@ const Home: React.FC<any> = (props: any) => {
 													takeAssessmentText={
 														widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone ? (
 															<>
-																<Typography variant='h2' className='blank-text'>
+																<Typography variant='h2'>
 																	{widgetAssessmentData?.selfDashboardWidget?.selfAssessmentScore}
 																</Typography>
 															</>
@@ -506,7 +506,7 @@ const Home: React.FC<any> = (props: any) => {
 													takeAssessmentText={
 														widgetAssessmentData?.managerDashboardWidget?.isManagerAssessmentDone ? (
 															<>
-																<Typography variant='h2' className='blank-text'>
+																<Typography variant='h2'>
 																	Done
 																</Typography>
 															</>
@@ -527,7 +527,7 @@ const Home: React.FC<any> = (props: any) => {
 														handlePerformNotification(1);
 													}}
 													customClassName={
-														!widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay
+														widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay
 															? 'half-box-rectangle-info'
 															: ''
 													}
@@ -549,7 +549,7 @@ const Home: React.FC<any> = (props: any) => {
 													takeAssessmentText={
 														widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone ? (
 															<>
-																<Typography variant='h3' className='blank-text'>
+																<Typography variant='h3'>
 																	Done
 																</Typography>
 															</>
@@ -570,7 +570,7 @@ const Home: React.FC<any> = (props: any) => {
 														handlePerformNotification(2);
 													}}
 													customClassName={
-														!widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone
+														widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone
 															? 'half-box-rectangle-info'
 															: ''
 													}
