@@ -234,7 +234,9 @@ export const StarRating = (props: any) => {
 										<Rating
 											name={`${
 												question?.performanceRoleLinkedFormScales?.name
-													? question?.performanceRoleLinkedFormScales?.name.replaceAll(' ', '_')
+													? `${
+															question?.performanceRoleLinkedFormDetailsId
+													  }_${question?.performanceRoleLinkedFormScales?.name.replaceAll(' ', '_')}`
 													: ''
 											}_${getDetailsBasedOnKey('ratingAssessmentId')}`}
 											precision={1}
