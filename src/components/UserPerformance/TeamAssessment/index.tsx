@@ -917,7 +917,7 @@ export const TeamsAssessment = (props: any) => {
 																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
-																				{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
+																				{user.isSelfScoreVisible ? (
 																					<Tooltip
 																						arrow
 																						title={
@@ -935,7 +935,7 @@ export const TeamsAssessment = (props: any) => {
 																							{user.selfAssessmentScore}
 																						</Typography>
 																					</Tooltip>
-																				) : user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted ? (
+																				) : !user.isSelfScoreVisible && user.selfAssessmentScore > 0 ? (
 																					<Typography>Done</Typography>
 																				) : (
 																					<Typography className='blank-dash'>--</Typography>
@@ -1074,6 +1074,9 @@ export const TeamsAssessment = (props: any) => {
 																							</Tooltip>
 																						) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
 																							<Typography className='blank-dash'>--</Typography>
+																						) : !user.isThreeSixtyScoreVisible &&
+																						  user.isThreeSixtyAssessmentCompleted ? (
+																							<Typography>Done</Typography>
 																						) : (
 																							<OKRButton
 																								className={'btn-link'}

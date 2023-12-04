@@ -55,11 +55,12 @@ export const StarRating = (props: any) => {
 				: getDetailsBasedOnKey('ratingValue'),
 			question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 		);
+		const hoverValue = getDetailsBasedOnKey('starRatingHoverValue');
 		const lastIndex = question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length;
 
-		return question?.starRatingHoverValue && question?.starRatingHoverValue > -1 ? (
-			<span className={`${value <= question?.starRatingHoverValue ? 'star-hover-rating' : ''}`}>
-				{value <= question?.starRatingHoverValue ? <StarFilledIcon {...props} /> : <StarBorderIcon {...props} />}
+		return hoverValue && hoverValue > -1 ? (
+			<span className={`${value <= hoverValue ? 'star-hover-rating' : ''}`}>
+				{value <= hoverValue ? <StarFilledIcon {...props} /> : <StarBorderIcon {...props} />}
 			</span>
 		) : userRating ? (
 			<span className={`${value === userRating ? 'selected-last-rating' : ''}`}>
