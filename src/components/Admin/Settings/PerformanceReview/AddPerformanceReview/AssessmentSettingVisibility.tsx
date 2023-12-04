@@ -19,6 +19,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 		setVisibilityError,
 		visibilityError,
 		staticErrorObj,
+		editableDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -112,6 +113,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
+										isDisabled={editableDetails.status === Enums.THREE}
 										name={'selfScoreVisibilty'}
 									/>
 								</ListItem>
@@ -152,6 +154,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
+										isDisabled={editableDetails.status === Enums.THREE}
 										name={'managerScoreVisibilty'}
 									/>
 								</ListItem>
@@ -198,6 +201,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 													label: t('afterFinalScorePublishes'),
 												},
 											]}
+											isDisabled={editableDetails.status === Enums.THREE}
 											name={'threeSixtyScoreVisibilty'}
 										/>
 									</ListItem>
@@ -221,6 +225,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
+										isDisabled={editableDetails.status === Enums.THREE}
 										name={'threeSixtyScoreVisibilty'}
 									/>
 								</ListItem>
@@ -290,7 +295,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											selectedDateRange={scoreVisibilityDuration}
 											setSelectedDateRange={setScoreVisibilityDuration}
 											placeholderText={t('selectedDate')}
-											isDatePickerDisable={finalRatingDuration === null}
+											isDatePickerDisable={finalRatingDuration === null || editableDetails.status === Enums.THREE}
 										/>
 									</Box>
 								</ListItem>

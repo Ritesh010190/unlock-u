@@ -1313,7 +1313,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									>
 										<FormControlLabel
 											value={5}
-											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
+											disabled={type === 'Edit' && (editableDetails?.status !== Enums.ONE)}
 											control={<Radio />}
 											label='5'
 											checked={performanceFormData.scoreCalculatedUponRadio === 5}
@@ -1508,6 +1508,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setVisibilityError={setVisibilityError}
 								visibilityError={visibilityError}
 								staticErrorObj={staticErrorObj}
+								editableDetails={editableDetails}
 							/>
 						</Box>
 
