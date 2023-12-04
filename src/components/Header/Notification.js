@@ -406,7 +406,8 @@ export default function Notification(props) {
 			dispatch(setNomineeDetailsForRedirection(payload));
 		}
 		dispatch(currentDashboardTabForSO(false));
-		dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
+		let tabToOpen = threeSixtyStatus - 1;
+		dispatch(currentDashboardTab(tabToOpen));
 		dispatch(updateRoute(PERFORM));
 		history.push(PERFORM);
 	};

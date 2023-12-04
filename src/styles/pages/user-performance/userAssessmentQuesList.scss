@@ -86,8 +86,9 @@
 						}
 						span {
 							&.MuiRating-visuallyhidden {
+								position: relative;
 								text-align: center;
-								top: 32px;
+								top: 5px;
 								width: 110px;
 								height: auto;
 								clip: unset;
