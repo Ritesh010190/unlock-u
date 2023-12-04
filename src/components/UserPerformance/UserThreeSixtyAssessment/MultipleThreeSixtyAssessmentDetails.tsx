@@ -158,7 +158,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 				{callingType !== 'MyTeamAssessment' ? (
 					<Box className='sub-head-right'>
 						<FormControlLabel
-							control={<Switch id='roleStatus' name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
+							control={<Switch disabled checked={true} name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
 							label={t('View all questions')}
 							labelPlacement='end'
 							className={`toggle-label`}

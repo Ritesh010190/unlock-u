@@ -25,6 +25,7 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const ratingScaleNameMaxLength = 30;
 	const startRatingScaleNameMaxLength = 25;
+	const multipleChoiceRatingScaleNameMaxLength = 250;
 
 	// =========================================================== \\
 	// ======== Question Draggable Method Start here ============= \\
@@ -168,17 +169,15 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																					) : null
 																				}
 																				onChange={(e: any) => handleRatingScaleNameChange(e, scale)}
-																				inputProps={
-																					customScaleDetails?.scaleTypeId === Enums.TWO
-																						? {}
-																						: {
-																								maxLength:
-																									customScaleDetails?.scaleTypeId === Enums.ONE ||
-																									customScaleDetails?.scaleTypeId === Enums.THREE
-																										? startRatingScaleNameMaxLength
-																										: ratingScaleNameMaxLength,
-																						  }
-																				}
+																				inputProps={{
+																					maxLength:
+																						customScaleDetails?.scaleTypeId === Enums.ONE ||
+																						customScaleDetails?.scaleTypeId === Enums.THREE
+																							? startRatingScaleNameMaxLength
+																							: customScaleDetails?.scaleTypeId === Enums.TWO
+																							? multipleChoiceRatingScaleNameMaxLength
+																							: ratingScaleNameMaxLength,
+																				}}
 																				InputLabelProps={{
 																					shrink: true,
 																				}}
@@ -194,8 +193,6 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																			/>
 																			{isDisable || customScaleType === 'View' ? (
 																				<></>
-																			) : customScaleDetails?.scaleTypeId === Enums.TWO ? (
-																				<></>
 																			) : (
 																				<Typography variant='h6'>
 																					{t('charactersRemaining')}:{' '}
@@ -204,6 +201,8 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 																						customScaleDetails?.scaleTypeId === Enums.ONE ||
 																							customScaleDetails?.scaleTypeId === Enums.THREE
 																							? startRatingScaleNameMaxLength
+																							: customScaleDetails?.scaleTypeId === Enums.TWO
+																							? multipleChoiceRatingScaleNameMaxLength
 																							: ratingScaleNameMaxLength
 																					)}
 																				</Typography>

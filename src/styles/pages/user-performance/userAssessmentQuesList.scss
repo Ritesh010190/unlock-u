@@ -86,8 +86,9 @@
 						}
 						span {
 							&.MuiRating-visuallyhidden {
+								position: relative;
 								text-align: center;
-								top: 32px;
+								top: 5px;
 								width: 110px;
 								height: auto;
 								clip: unset;
@@ -97,10 +98,12 @@
 								opacity: 0;
 								@include transition(0.25s);
 							}
-							&.MuiRating-iconActive + .MuiRating-visuallyhidden {
+							&.first-rating + .MuiRating-visuallyhidden,
+							&.last-rating + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
-							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
+							&.star-hover-rating + .MuiRating-visuallyhidden,
+							&.selected-last-rating + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
 						}
@@ -255,7 +258,7 @@
 			.view-only-comment {
 				border-top: 1.4px solid $color-secondary2;
 				padding-top: 10px;
-				margin-top: 20px;
+				// margin-top: 20px;
 			}
 		}
 	}

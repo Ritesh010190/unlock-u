@@ -917,16 +917,25 @@ export const TeamsAssessment = (props: any) => {
 																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
-																				{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
-																					<Typography
-																						onClick={(e: any) => {
-																							selfAssessmentViewOpen(e, user, 'show');
-																						}}
-																						className='cursor-pointer clickable-text'
+																				{user.isSelfScoreVisible ? (
+																					<Tooltip
+																						arrow
+																						title={
+																							<>
+																								<span dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}></span>
+																							</>
+																						}
 																					>
-																						{user.selfAssessmentScore}
-																					</Typography>
-																				) : user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted ? (
+																						<Typography
+																							onClick={(e: any) => {
+																								selfAssessmentViewOpen(e, user, 'show');
+																							}}
+																							className='cursor-pointer clickable-text'
+																						>
+																							{user.selfAssessmentScore}
+																						</Typography>
+																					</Tooltip>
+																				) : !user.isSelfScoreVisible && user.selfAssessmentScore > 0 ? (
 																					<Typography>Done</Typography>
 																				) : (
 																					<Typography className='blank-dash'>--</Typography>
@@ -938,37 +947,57 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			{user.finalRatingId > 0 ? (
 																				<>
-																					<Typography
-																						className='cursor-pointer clickable-text'
-																						onClick={(e: any) => {
-																							const isViewModeLocal =
-																								performanceCycle?.isCycleCompleted ||
-																								!teamAssessmentResponse?.myTeamsAssessment
-																									?.isManagerAssessmentPeriodOpen;
-																							setManagerRatingDateExceeded(isViewModeLocal);
-																							teamTakeAssessment(e, user);
-																						}}
+																					<Tooltip
+																						arrow
+																						title={
+																							<>
+																								<span dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}></span>
+																							</>
+																						}
 																					>
-																						{user.managerAssessmentScore}
-																					</Typography>
+																						<Typography
+																							className='cursor-pointer clickable-text'
+																							onClick={(e: any) => {
+																								const isViewModeLocal =
+																									performanceCycle?.isCycleCompleted ||
+																									!teamAssessmentResponse?.myTeamsAssessment
+																										?.isManagerAssessmentPeriodOpen;
+																								setManagerRatingDateExceeded(isViewModeLocal);
+																								teamTakeAssessment(e, user);
+																							}}
+																						>
+																							{user.managerAssessmentScore}
+																						</Typography>
+																					</Tooltip>
 																				</>
 																			) : (
 																				<>
 																					{user.isManagerAssessmentCompleted ? (
 																						<>
-																							<Typography
-																								className='cursor-pointer clickable-text'
-																								onClick={(e: any) => {
-																									const isViewModeLocal =
-																										performanceCycle?.isCycleCompleted ||
-																										!teamAssessmentResponse?.myTeamsAssessment
-																											?.isManagerAssessmentPeriodOpen;
-																									setManagerRatingDateExceeded(isViewModeLocal);
-																									teamTakeAssessment(e, user);
-																								}}
+																							<Tooltip
+																								arrow
+																								title={
+																									<>
+																										<span
+																											dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																										></span>
+																									</>
+																								}
 																							>
-																								{user.managerAssessmentScore}
-																							</Typography>
+																								<Typography
+																									className='cursor-pointer clickable-text'
+																									onClick={(e: any) => {
+																										const isViewModeLocal =
+																											performanceCycle?.isCycleCompleted ||
+																											!teamAssessmentResponse?.myTeamsAssessment
+																												?.isManagerAssessmentPeriodOpen;
+																										setManagerRatingDateExceeded(isViewModeLocal);
+																										teamTakeAssessment(e, user);
+																									}}
+																								>
+																									{user.managerAssessmentScore}
+																								</Typography>
+																							</Tooltip>
 																						</>
 																					) : (
 																						<OKRButton
@@ -1000,7 +1029,10 @@ export const TeamsAssessment = (props: any) => {
 																									? 'Cannot take assessment as the performance cycle is over'
 																									: !teamAssessmentResponse?.myTeamsAssessment
 																											?.isManagerAssessmentPeriodOpen
-																									? 'Cannot take assessment as the last day for manager assessment is over'
+																									? teamAssessmentResponse?.myTeamsAssessment
+																											?.isManagerAssessmentPeriodOpenForFuture
+																										? 'Assessment is yet to begin'
+																										: 'Cannot take the assessment as the last day for manager assessment is over'
 																									: null
 																							}
 																							disabled={
@@ -1042,6 +1074,9 @@ export const TeamsAssessment = (props: any) => {
 																							</Tooltip>
 																						) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
 																							<Typography className='blank-dash'>--</Typography>
+																						) : !user.isThreeSixtyScoreVisible &&
+																						  user.isThreeSixtyAssessmentCompleted ? (
+																							<Typography>Done</Typography>
 																						) : (
 																							<OKRButton
 																								className={'btn-link'}
@@ -1058,7 +1093,10 @@ export const TeamsAssessment = (props: any) => {
 																										? 'Cannot nominate as the performance cycle is over'
 																										: !teamAssessmentResponse?.myTeamsAssessment
 																												?.isThreeSixtyAssessmentPeriodOpen
-																										? 'Cannot nominate as the last day for 360 assessment is over'
+																										? teamAssessmentResponse?.myTeamsAssessment
+																												?.isThreeSixtyAssessmentPeriodOpenForFuture
+																											? 'Assessment is yet to begin'
+																											: 'Cannot nominate as the last day for the 360 assessment is over'
 																										: null
 																								}
 																								disabled={
@@ -1139,7 +1177,10 @@ export const TeamsAssessment = (props: any) => {
 																										performanceCycle?.isCycleCompleted ||
 																										!teamAssessmentResponse?.myTeamsAssessment
 																											?.isFinalRatingAssessmentPeriodOpen
-																											? 'Cannot take assessment as the performance cycle is over'
+																											? teamAssessmentResponse?.myTeamsAssessment
+																													?.isFinalRatingAssessmentPeriodOpenForFuture
+																												? 'Assessment is yet to begin'
+																												: 'Cannot take assessment as the performance cycle is over'
 																											: null
 																									}
 																									disabled={
@@ -1169,7 +1210,12 @@ export const TeamsAssessment = (props: any) => {
 																					text={t('takeFinalAssessment')}
 																					buttonType={'disableButtonTooltip'}
 																					icon={''}
-																					title={'Cannot take assessment as the last day for final assessment is over'}
+																					title={
+																						teamAssessmentResponse?.myTeamsAssessment
+																							?.isFinalRatingAssessmentPeriodOpenForFuture
+																							? 'Assessment is yet to begin'
+																							: 'Cannot take the assessment as the last day for final assessment is over'
+																					}
 																					disabled={true}
 																				/>
 																			)}

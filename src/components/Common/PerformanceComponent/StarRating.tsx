@@ -47,6 +47,32 @@ export const StarRating = (props: any) => {
 			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
 			: selectedKeyValue || '';
 	};
+	const CustomIcon = (props: any) => {
+		const { value } = props;
+		let userRating = getSelectedStartValueIndex(
+			getDetailsBasedOnKey('ratingValue')
+				? parseInt(getDetailsBasedOnKey('ratingValue'))
+				: getDetailsBasedOnKey('ratingValue'),
+			question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+		);
+		const hoverValue = getDetailsBasedOnKey('starRatingHoverValue');
+		const lastIndex = question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length;
+
+		return hoverValue && hoverValue > -1 ? (
+			<span className={`${value <= hoverValue ? 'star-hover-rating' : ''}`}>
+				{value <= hoverValue ? <StarFilledIcon {...props} /> : <StarBorderIcon {...props} />}
+			</span>
+		) : userRating ? (
+			<span className={`${value === userRating ? 'selected-last-rating' : ''}`}>
+				{/* ${value === 1 && userRating ? 'first-rating' : ''}  */}
+				{value <= userRating ? <StarFilledIcon {...props} /> : <StarBorderIcon {...props} />}
+			</span>
+		) : (
+			<span className={`${value === 1 ? 'first-rating' : ''} ${value === lastIndex ? 'last-rating' : ''}`}>
+				<StarBorderIcon {...props} />
+			</span>
+		);
+	};
 
 	return (
 		<>
@@ -209,14 +235,17 @@ export const StarRating = (props: any) => {
 										<Rating
 											name={`${
 												question?.performanceRoleLinkedFormScales?.name
-													? question?.performanceRoleLinkedFormScales?.name.replaceAll(' ', '_')
+													? `${
+															question?.performanceRoleLinkedFormDetailsId
+													  }_${question?.performanceRoleLinkedFormScales?.name.replaceAll(' ', '_')}`
 													: ''
 											}_${getDetailsBasedOnKey('ratingAssessmentId')}`}
 											precision={1}
 											size='large'
-											icon={<StarFilledIcon />}
-											emptyIcon={<StarBorderIcon />}
+											// icon={<StarFilledIcon />}
+											// emptyIcon={<StarBorderIcon />}
 											disabled={isViewMode}
+											IconContainerComponent={CustomIcon}
 											value={getSelectedStartValueIndex(
 												getDetailsBasedOnKey('ratingValue')
 													? parseInt(getDetailsBasedOnKey('ratingValue'))
