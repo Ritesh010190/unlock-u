@@ -97,10 +97,12 @@
 								opacity: 0;
 								@include transition(0.25s);
 							}
-							&.MuiRating-iconActive + .MuiRating-visuallyhidden {
+							&.first-rating + .MuiRating-visuallyhidden,
+							&.last-rating + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
-							&.MuiRating-iconFilled + .MuiRating-visuallyhidden {
+							&.star-hover-rating + .MuiRating-visuallyhidden,
+							&.selected-last-rating + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
 						}

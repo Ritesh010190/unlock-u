@@ -1028,24 +1028,48 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			const ratingScaleDetailsData =
 				ratingFormSectionRequest && ratingFormSectionRequest?.length ? [...ratingFormSectionRequest] : [];
 			let updatedRatingScaleDetailsData = ratingScaleDetailsData;
-			// const allQuestions: RatingFormDetailRequest[] = [];
+			const allQuestions: RatingFormDetailRequest[] = [];
 
 			updatedRatingScaleDetailsData = updatedRatingScaleDetailsData?.map(
 				(rating: RatingFormSectionRequest, sectionIndex: number) => {
 					const data = { ...rating };
+					data.ratingFormDetailRequest?.map((question: RatingFormDetailRequest) => {
+						allQuestions.push({ ...question, sectionIndexValue: sectionIndex });
+					});
 					const isQuesMandatory = data.ratingFormDetailRequest?.find(
-						(question: RatingFormDetailRequest) => question?.isQuestionsMandatory
+						(question: RatingFormDetailRequest) =>
+							(question.questionsType === Enums.ONE ||
+								question.questionsType === Enums.TWO ||
+								question.questionsType === Enums.THREE) &&
+							question?.isQuestionsMandatory
 					);
 					if (isQuesMandatory) {
 						data.isQuestionMandatoryError = false;
 					} else {
 						data.isQuestionMandatoryError = true;
-						isErrorAvailable = true;
+						// isErrorAvailable = true;
 					}
 					return data;
 				}
 			);
-			// ratingScaleDetailsData?.forEach((rating: RatingFormSectionRequest, sectionIndex: number) => {
+
+			const checkAnyoneMandatoryQuestion = allQuestions?.find(
+				(question: RatingFormDetailRequest) =>
+					(question.questionsType === Enums.ONE ||
+						question.questionsType === Enums.TWO ||
+						question.questionsType === Enums.THREE) &&
+					question.isQuestionsMandatory
+			);
+			if (!checkAnyoneMandatoryQuestion) {
+				isErrorAvailable = true;
+			}
+			setAssessmentFormDetails({
+				...assessmentFormDetails,
+				ratingFormSectionRequest: updatedRatingScaleDetailsData,
+			});
+			// ==============================================================================================
+			// ==============================================================================================
+			// updatedRatingScaleDetailsData?.forEach((rating: RatingFormSectionRequest, sectionIndex: number) => {
 			// 	const data = { ...rating };
 			// 	data.ratingFormDetailRequest?.map((question: RatingFormDetailRequest) => {
 			// 		allQuestions.push({ ...question, sectionIndexValue: sectionIndex });
@@ -1072,10 +1096,6 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 			// isErrorAvailable = updatedRatingScaleDetailsData?.find(
 			// 	(rating: RatingFormSectionRequest) => rating.isQuestionMandatoryError
 			// );
-			setAssessmentFormDetails({
-				...assessmentFormDetails,
-				ratingFormSectionRequest: updatedRatingScaleDetailsData,
-			});
 
 			return !Boolean(isErrorAvailable);
 		} catch (error) {
@@ -1177,7 +1197,8 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 						} else {
 							setModalProps({
 								open: true,
-								message: 'There should be at least one mandatory rating question',
+								// message: 'There should be at least one mandatory rating question',
+								message: 'There should be at least one mandatory rating question in the form.',
 								details: '',
 								type: 'QuestionError',
 							});
