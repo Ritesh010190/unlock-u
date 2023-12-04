@@ -248,9 +248,14 @@ export const UserAssessmentHeader = (props: any) => {
 														{selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore}
 													</Typography>
 												) : (
-													<Typography variant='h2' className='blank-text'>
-														- -
-													</Typography>
+													!selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible &&
+													(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore > 0 ? (
+														<Typography variant='h2'>Done</Typography>
+													)  : (
+														<Typography variant='h2' className='blank-text'>
+															--
+														</Typography>
+													))
 												)}
 												<OKRButton
 													className={`btn-link`}
