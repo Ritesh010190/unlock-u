@@ -1439,7 +1439,7 @@
 	"noMsg360degreeForPast": "You have not been nominated for assessment in this performance cycle.",
 	"noDataMsg360degree": "You have not been nominated for assessment in this performance cycle.",
 	"takeAssessment360degree":"Take 360&#176; Assessment",
-	"viewAssessments":"View Assessments <br /> (Performed by Nominee)",
+	"viewAssessments":"View Assessment",
 	"manageText":"Manage",
 	"nominateInfoText":"Manager and user being assessed cannot be added as a 360&#176; reviewer",
 	"nominationBy":"Nomination by",
