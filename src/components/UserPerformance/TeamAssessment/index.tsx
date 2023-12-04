@@ -166,7 +166,6 @@ export const TeamsAssessment = (props: any) => {
 
 	useEffect(() => {
 		if (teamAssessmentResponse?.myTeamAssessmentDetails && teamAssessmentResponse?.myTeamAssessmentDetails.length) {
-			// dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.myTeamAssessmentDetails.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
 			if (
@@ -182,6 +181,7 @@ export const TeamsAssessment = (props: any) => {
 			}
 			setUserList(teamAssessmentResponse.myTeamAssessmentDetails);
 			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
+			dispatch(showLoader(false));
 		}
 		// else {
 		// 	setUserList([]);
