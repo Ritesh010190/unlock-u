@@ -223,7 +223,9 @@ export const TeamAssessmentHeader = (props: any) => {
 											) : (
 												<OKRButton
 													className={`btn-link take-assessment`}
-													text={userDetails?.managerStatus === Enums.ZERO ? t('takeAssessment') : t('Resume Assessment')}
+													text={
+														userDetails?.managerStatus === Enums.ZERO ? t('takeAssessment') : t('Resume Assessment')
+													}
 													icon={''}
 												/>
 											)}
@@ -362,7 +364,9 @@ export const TeamAssessmentHeader = (props: any) => {
 															</Typography>
 														)
 													) : takeAssessmentData.isFinalRatingScoreVisible ? (
-														takeAssessmentData.finalRating
+														<Typography variant='h6' className='overall-txt'>
+															takeAssessmentData.finalRating
+														</Typography>
 													) : (
 														<Typography variant='h6' className='overall-txt'>
 															{t('overallLabel')}
