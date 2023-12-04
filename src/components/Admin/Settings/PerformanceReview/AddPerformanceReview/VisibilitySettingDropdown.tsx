@@ -15,7 +15,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
-	const { itemData, name, handleDropdownChange, selectedValue } = props;
+	const { itemData, name, handleDropdownChange, selectedValue, isDisabled=false } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedDropdownValue, setSelectedDropdownValue] = useState<any>({});
@@ -44,6 +44,7 @@ export const VisibilitySettingDropdown: React.FC<any> = (props: any) => {
 					className={'dropdown-button'}
 					icon={<BottomArrowIcon />}
 					handleClick={handleClick}
+					disabled={isDisabled}
 					text={
 						selectedDropdownValue && selectedDropdownValue.label ? (
 							<span className='text-content' dangerouslySetInnerHTML={{ __html: selectedDropdownValue.label }}></span>
