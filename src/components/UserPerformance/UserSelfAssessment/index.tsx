@@ -511,11 +511,11 @@ export const UserSelfAssessment = (props: any) => {
 		}
 	};
 	const checkIsUserExcluded = async () => {
-		setExcludedLoaded(true);
+		setExcludedLoaded(false);
 		let data = `performanceCycleId=${performanceCycle?.performanceCycleId}&employeeId=${userDetails?.employeeId}`;
 		let response: any = await dispatch(getIsUserExluded(data));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			setExcludedLoaded(false);
+			setExcludedLoaded(true);
 			setUserExluded(response.data.entity);
 		}
 	};
