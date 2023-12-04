@@ -75,6 +75,7 @@ export const UserThreeSixtyList = (props: any) => {
 	const [performanceRoleId, setPerformanceRoleId] = useState(0);
 	const [isOkrProgressPercentageValue, setIsOkrProgressPercentageValue] = useState<boolean>(false);
 	const [isThreeSixtyOpenValue, setIsThreeSixtyOpenValue] = useState<boolean>(false);
+	const [isThreeSixtyOpenValueForFuture, setIsThreeSixtyOpenValueForFuture] = useState<boolean>(false);
 	const [isThreeSixtyEnabledValue, setIsThreeSixtyEnabledValue] = useState<any>(null);
 	// const [multipleAssessmentResponse, setMultipleAssessmentResponse] = useState<any>(null);
 	const [showNote, setShowNote] = useState(false);
@@ -185,6 +186,7 @@ export const UserThreeSixtyList = (props: any) => {
 			isThreeSixtyOpen,
 			scoreCalculatedUpon,
 			threeSixtyStartDate,
+			isThreeSixtyAssessmentPeriodOpenForFuture,
 		} = threeSixtyAssessmentList || {};
 
 		let diff = dueDate ? moment(new Date(formatDate(dueDate))).diff(new Date(formatDate(new Date())), 'days') : 0;
@@ -221,6 +223,7 @@ export const UserThreeSixtyList = (props: any) => {
 		setIsOkrProgressPercentageValue(isOkrProgressPercentage);
 		setIsThreeSixtyEnabledValue(isThreeSixtyEnabled);
 		setIsThreeSixtyOpenValue(isThreeSixtyOpen);
+		setIsThreeSixtyOpenValueForFuture(isThreeSixtyAssessmentPeriodOpenForFuture || false);
 		setLoader(false);
 	};
 	const sortUserList = (e: any, column: any) => {
@@ -723,7 +726,11 @@ export const UserThreeSixtyList = (props: any) => {
 																	buttonType={'disableButtonTooltip'}
 																	text={t('takeAssessment')}
 																	handleClick={(e: any) => {}}
-																	title={'Cannot take assessment as the last day for 360 assessment is over'}
+																	title={
+																		isThreeSixtyOpenValueForFuture
+																			? 'Assessment is yet to begin'
+																			: 'Cannot take assessment as the last day for 360 assessment is over'
+																	}
 																	disabled={true}
 																/>
 															) : (
