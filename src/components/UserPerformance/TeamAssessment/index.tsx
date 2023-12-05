@@ -668,7 +668,7 @@ export const TeamsAssessment = (props: any) => {
 					) : (
 						<>
 							{!performanceCycle || (teamAssessmentResponseStatus && userList.length === 0) ? (
-								<NoRecordPerformance message={'No data found team'} />
+								<NoRecordPerformance message={'No data found team'} handleOneOnOneClick={handleOneOnOneClick} />
 							) : (
 								<>
 									<Box className='my-teams-assessment-head'>

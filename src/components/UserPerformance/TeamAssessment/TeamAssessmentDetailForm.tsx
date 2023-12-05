@@ -483,6 +483,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 					handleCommentsToggle={handleCommentsToggle}
 					loader={loader}
 					isFormEdited={isFormEdited}
+					handleOneOnOneClick={handleOneOnOneClick}
 				/>
 			</div>
 			{modalProps.open && (

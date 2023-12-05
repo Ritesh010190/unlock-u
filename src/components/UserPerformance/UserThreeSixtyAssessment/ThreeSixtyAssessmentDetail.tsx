@@ -17,7 +17,7 @@ import AlertDialog from '../../Common/Dialog';
 export const ThreeSixtyAssessmentDetail = (props: any) => {
 	const {
 		performanceCycle,
-		// handleOneOnOneClick,
+		handleOneOnOneClick,
 		employeeId,
 		// fromTeamAssessment,
 		backClicked,
@@ -555,6 +555,7 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 					handleCommentsToggle={handleCommentsToggle}
 					loader={loader}
 					isFormEdited={isFormEdited}
+					handleOneOnOneClick={handleOneOnOneClick}
 				/>
 			</div>
 
