@@ -24,7 +24,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 
 	const handleDropdownChange = (name: string, id: any, type: number) => {
-		setIsPerformanceFormEdited(true)
+		setIsPerformanceFormEdited(true);
 		let currentIndex = -1;
 		let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
 			if (item.assessmentType === type) {
@@ -113,7 +113,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
-										isDisabled={editableDetails.status === Enums.THREE}
+										isDisabled={editableDetails?.status === Enums.THREE}
 										name={'selfScoreVisibilty'}
 									/>
 								</ListItem>
@@ -154,7 +154,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
-										isDisabled={editableDetails.status === Enums.THREE}
+										isDisabled={editableDetails?.status === Enums.THREE}
 										name={'managerScoreVisibilty'}
 									/>
 								</ListItem>
@@ -201,7 +201,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 													label: t('afterFinalScorePublishes'),
 												},
 											]}
-											isDisabled={editableDetails.status === Enums.THREE}
+											isDisabled={editableDetails?.status === Enums.THREE}
 											name={'threeSixtyScoreVisibilty'}
 										/>
 									</ListItem>
@@ -225,7 +225,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
-										isDisabled={editableDetails.status === Enums.THREE}
+										isDisabled={editableDetails?.status === Enums.THREE}
 										name={'threeSixtyScoreVisibilty'}
 									/>
 								</ListItem>
@@ -295,7 +295,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											selectedDateRange={scoreVisibilityDuration}
 											setSelectedDateRange={setScoreVisibilityDuration}
 											placeholderText={t('selectedDate')}
-											isDatePickerDisable={finalRatingDuration === null || editableDetails.status === Enums.THREE}
+											isDatePickerDisable={finalRatingDuration === null || editableDetails?.status === Enums.THREE}
 										/>
 									</Box>
 								</ListItem>
