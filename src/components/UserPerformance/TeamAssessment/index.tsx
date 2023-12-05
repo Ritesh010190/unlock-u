@@ -1078,8 +1078,7 @@ export const TeamsAssessment = (props: any) => {
 																							)
 																						) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
 																							<Typography className='blank-dash'>--</Typography>
-																						) : !user.isThreeSixtyScoreVisible &&
-																						  user.isThreeSixtyAssessmentCompleted ? (
+																						) : !user.isThreeSixtyScoreVisible && user?.threeSixtyScore > 0 ? (
 																							<Typography>Done</Typography>
 																						) : (
 																							<OKRButton
