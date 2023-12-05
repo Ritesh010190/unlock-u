@@ -5,12 +5,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import AlertDialog from '../../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getAssessmentVisibilityApi } from '../../../action/perform';
+import { getAssessmentVisibilityApi, getIsUserExluded } from '../../../action/perform';
 import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
 import { useSnackbar } from 'notistack';
 import { globalSearchAPIWithTeam } from '../../../action/search';
+import { Box, Typography } from '@material-ui/core';
+import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
@@ -37,9 +39,13 @@ export const UserSelfAssessment = (props: any) => {
 	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [userExluded, setUserExluded] = React.useState<any>(null);
+	const [excludedLoaded, setExcludedLoaded] = React.useState<any>(false);
 	useEffect(() => {
+		setExcludedLoaded(false);
 		if (performanceCycle?.performanceCycleId) {
 			getAssessmentVisibilitySetting();
+			checkIsUserExcluded();
 		}
 	}, [performanceCycle]);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
@@ -504,55 +510,77 @@ export const UserSelfAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-
+	const checkIsUserExcluded = async () => {
+		setExcludedLoaded(false);
+		let data = `performanceCycleId=${performanceCycle?.performanceCycleId}&employeeId=${userDetails?.employeeId}`;
+		let response: any = await dispatch(getIsUserExluded(data));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			setExcludedLoaded(true);
+			setUserExluded(response.data.entity);
+		}
+	};
 	// console.log('UserSelfAssessment ==>', performanceCycle);
 
 	return (
 		<>
-			<UserAssessmentHeader
-				ref1={ref1}
-				ref2={ref2}
-				handleOneOnOneClick={handleOneOnOneClick}
-				userDetails={userDetails}
-				performanceCycle={performanceCycle}
-				fromTeamAssessment={false}
-				employeeId={Enums.ZERO}
-				selfAssessmentVisibilityData={selfAssessmentVisibilityData}
-				setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
-				getSelfAssessmentDetails={getSelfAssessmentDetails}
-				setLoader={setLoader}
-			/>
-			<div ref={ref}>
-				<UserAssessmentForm
-					callingFrom={'MyAssessment'}
-					isViewMode={
-						fullAssessmentFormDetails?.status === Enums.TWO ||
-						!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
-					}
-					performanceCycle={performanceCycle}
-					questionTypeMasterData={questionTypeMasterData}
-					assessmentFormDetails={assessmentFormDetails}
-					defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
-					handleClearAssessmentForm={handleClearAssessmentForm}
-					handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
-					handleSubmitAssessmentForm={handleSubmitAssessmentForm}
-					handleChangeQuestionComment={handleChangeQuestionComment}
-					handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-					handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-					handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-					handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
-					handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-					handleCommentsToggle={handleCommentsToggle}
-					loader={loader}
-					isFormEdited={isFormEdited}
-				/>
-			</div>
-			{modalProps.open && (
-				<AlertDialog
-					message={modalProps?.message || ''}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
+			{userExluded ? (
+				<>
+					<Box className='assessment-no-record'>
+						<Box className='no-record-message'>
+							<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
+							<Typography>{t('assessmentYetToBegin2')}</Typography>
+							<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
+						</Box>
+					</Box>
+				</>
+			) : (
+				excludedLoaded && <>
+					<UserAssessmentHeader
+						ref1={ref1}
+						ref2={ref2}
+						handleOneOnOneClick={handleOneOnOneClick}
+						userDetails={userDetails}
+						performanceCycle={performanceCycle}
+						fromTeamAssessment={false}
+						employeeId={Enums.ZERO}
+						selfAssessmentVisibilityData={selfAssessmentVisibilityData}
+						setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
+						getSelfAssessmentDetails={getSelfAssessmentDetails}
+						setLoader={setLoader}
+					/>
+					<div ref={ref}>
+						<UserAssessmentForm
+							callingFrom={'MyAssessment'}
+							isViewMode={
+								fullAssessmentFormDetails?.status === Enums.TWO ||
+								!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
+							}
+							performanceCycle={performanceCycle}
+							questionTypeMasterData={questionTypeMasterData}
+							assessmentFormDetails={assessmentFormDetails}
+							defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
+							handleClearAssessmentForm={handleClearAssessmentForm}
+							handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
+							handleSubmitAssessmentForm={handleSubmitAssessmentForm}
+							handleChangeQuestionComment={handleChangeQuestionComment}
+							handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+							handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+							handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+							handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+							handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+							handleCommentsToggle={handleCommentsToggle}
+							loader={loader}
+							isFormEdited={isFormEdited}
+						/>
+					</div>
+					{modalProps.open && (
+						<AlertDialog
+							message={modalProps?.message || ''}
+							handleCloseModal={handleCloseModal}
+							modalOpen={modalProps.open}
+						/>
+					)}
+				</>
 			)}
 		</>
 	);

@@ -91,7 +91,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 						handleClick={() => {
 							handleClick(record, type);
 						}}
-						disabled={editableDetails?.status === 2}
+						disabled={editableDetails?.status === 2 || editableDetails?.status === 3}
 					/>
 				</>
 			);
@@ -136,7 +136,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 				<Box className='perform-score-switch'>
 					<FormControlLabel
 						control={
-							<Switch name='isVisibleIfEachCompleted' checked={toggleCoreClick} onChange={HandleCoreToggleChange} disabled={editableDetails?.status === 2}/>
+							<Switch name='isVisibleIfEachCompleted' checked={toggleCoreClick} onChange={HandleCoreToggleChange} disabled={editableDetails?.status === 2 || editableDetails?.status === 3}/>
 						}
 						label={t('isAssessmentReqMssg')}
 					/>

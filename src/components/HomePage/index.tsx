@@ -414,7 +414,7 @@ const Home: React.FC<any> = (props: any) => {
 													feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')
 												}
 												subHead={''}
-												description={'Count of feedback requests.'}
+												description={feebackData.totalFeedbackRequest +' requests in 90 days'}
 												feebackData={feebackData}
 												isAssessment={false}
 												type={'feedBackRequest'}
@@ -435,7 +435,7 @@ const Home: React.FC<any> = (props: any) => {
 												icon={<RequestColorIcon />}
 												mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
 												subHead={''}
-												description={'Count of 1-on-1 requests.'}
+												description={feebackData.totalRequest1On1 + ' requested in 90 days'}
 												feebackData={feebackData}
 												isAssessment={false}
 												type={'requestOneOnOne'}
@@ -556,7 +556,7 @@ const Home: React.FC<any> = (props: any) => {
 													takeAssessmentText={
 														widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone ? (
 															<>
-																<Typography variant='h3'>Done</Typography>
+																<Typography variant='h2'>Done</Typography>
 															</>
 														) : (
 															<>

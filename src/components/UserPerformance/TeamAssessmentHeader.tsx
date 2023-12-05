@@ -10,7 +10,7 @@ import {
 	SelfAssessmentIcon,
 } from '../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
-
+import { useSnackbar } from 'notistack';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
@@ -41,7 +41,7 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetails);
 	const [selectedRating, setSelectedRating] = useState<any>(null);
-
+	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const [activeTile, setActiveTile] = useState(2);
 
@@ -130,6 +130,10 @@ export const TeamAssessmentHeader = (props: any) => {
 					setFinalRatingScore(finalRatingList[0].finalScore);
 					setFinalRating(employeeFinalRatingData[0].ratingName);
 					setOpen(false);
+					enqueueSnackbar(response.data.messageList.assessment, {
+						variant: 'success',
+						autoHideDuration: 2000,
+					});
 					dispatch(
 						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
 					);
@@ -223,7 +227,9 @@ export const TeamAssessmentHeader = (props: any) => {
 											) : (
 												<OKRButton
 													className={`btn-link take-assessment`}
-													text={userDetails?.managerStatus === Enums.ZERO ? t('takeAssessment') : t('Resume Assessment')}
+													text={
+														userDetails?.managerStatus === Enums.ZERO ? t('takeAssessment') : t('Resume Assessment')
+													}
 													icon={''}
 												/>
 											)}
@@ -362,7 +368,9 @@ export const TeamAssessmentHeader = (props: any) => {
 															</Typography>
 														)
 													) : takeAssessmentData.isFinalRatingScoreVisible ? (
-														takeAssessmentData.finalRating
+														<Typography variant='h6' className='overall-txt'>
+															takeAssessmentData.finalRating
+														</Typography>
 													) : (
 														<Typography variant='h6' className='overall-txt'>
 															{t('overallLabel')}

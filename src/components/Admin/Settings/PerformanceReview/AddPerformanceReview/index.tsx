@@ -1313,28 +1313,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									>
 										<FormControlLabel
 											value={5}
-											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='5'
 											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 										/>
 										<FormControlLabel
 											value={10}
-											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='10'
 											checked={performanceFormData.scoreCalculatedUponRadio === 10}
 										/>
 										<FormControlLabel
 											value={15}
-											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='15'
 											checked={performanceFormData.scoreCalculatedUponRadio === 15}
 										/>
 										<FormControlLabel
 											value={20}
-											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='20'
 											checked={performanceFormData.scoreCalculatedUponRadio === 20}
@@ -1345,7 +1345,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											id='other'
 											value={performanceFormData?.scoreCalculatedUponText}
 											fullWidth
-											disabled={type === 'Edit' && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails?.status !== Enums.ONE}
 											placeholder={t('other')}
 											//error={''}
 											helperText={
@@ -1508,6 +1508,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setVisibilityError={setVisibilityError}
 								visibilityError={visibilityError}
 								staticErrorObj={staticErrorObj}
+								editableDetails={editableDetails}
 							/>
 						</Box>
 
