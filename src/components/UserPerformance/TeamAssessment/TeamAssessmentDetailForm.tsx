@@ -31,6 +31,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 		refComp,
 		isFormEdited,
 		setIsFormEdited,
+		selectedTile,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -463,7 +464,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 				<UserAssessmentForm
 					callingFrom={'MyTeamsAssessment'}
 					isViewMode={
-						managerRatingDateExceeded
+						(selectedTile && selectedTile !== 2) || managerRatingDateExceeded
 							? true
 							: fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.finalRatingId > 0
 					}

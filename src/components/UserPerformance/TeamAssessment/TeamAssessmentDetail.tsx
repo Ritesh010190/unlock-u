@@ -42,12 +42,17 @@ export const TeamAssessmentDetail = (props: any) => {
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+	
+	const refSelf = useRef<any>(null);
+	const refManager = useRef<any>(null);
+	const refThreeSixty = useRef<any>(null);
 	const dispatch = useDispatch();
 
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(true);
 	const { multipleAssessmentResponse, teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
+	const [selectedTile, setSelectedTile] = useState<number>(2);
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
@@ -62,13 +67,13 @@ export const TeamAssessmentDetail = (props: any) => {
 			ref.current &&
 			(ref1.current?.contains(event.target) ||
 				ref2.current?.contains(event.target) ||
+				refSelf.current?.contains(event.target) ||
+				refThreeSixty.current?.contains(event.target) ||
 				!ref.current?.contains(event.target)) &&
-			checkUnSavePopUpVisible(event) &&
 			isFormEdited
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0) {
-				// || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
 				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
@@ -91,6 +96,7 @@ export const TeamAssessmentDetail = (props: any) => {
 		setModalProps({ open: false, event: null, message: '' });
 	};
 	const getRatingData = (type: number) => {
+		setSelectedTile(type);
 		if (type === 3) {
 			setShowTeamAssessment(false);
 			const data = {
@@ -153,6 +159,9 @@ export const TeamAssessmentDetail = (props: any) => {
 				fromTeamAssessment={fromTeamAssessment || false}
 				ref1={ref1}
 				ref2={ref2}
+				refSelf={refSelf}
+				refManager={refManager}
+				refThreeSixty={refThreeSixty}
 				employeeId={employeeId || Enums.ZERO}
 				userDetails={selectedUserAssessment}
 				backClicked={backClicked}
@@ -205,6 +214,7 @@ export const TeamAssessmentDetail = (props: any) => {
 					refComp={ref}
 					isFormEdited={isFormEdited}
 					setIsFormEdited={setIsFormEdited}
+					selectedTile={selectedTile}
 				/>
 			)}
 			{modalProps.open && (

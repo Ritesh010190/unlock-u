@@ -127,7 +127,6 @@ export const UserAssessmentForm = (props: any) => {
 								<Typography variant='h5'>{section?.name || ''}</Typography>
 								<Typography>{section?.description || ''}</Typography>
 							</Box>
-							{console.log(performanceRoleLinkedFormDetails, 'performanceRoleLinkedFormDetails')}
 							{performanceRoleLinkedFormDetails && performanceRoleLinkedFormDetails?.length ? (
 								performanceRoleLinkedFormDetails.map((question: any, questionIndex: number) => {
 									const { questionsType } = question;
