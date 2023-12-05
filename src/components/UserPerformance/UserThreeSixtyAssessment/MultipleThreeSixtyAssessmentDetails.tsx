@@ -47,6 +47,8 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 		isFinalRating = false,
 		getEmployeeAssessmentDetails = () => {},
 		employeeAssessmentResponse,
+		isBackHide = false,
+		// dueDateDetails = null,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -73,7 +75,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
-			((!ref1.current?.contains(event.target)) ||
+			(!ref1.current?.contains(event.target) ||
 				refSelf.current?.contains(event.target) ||
 				refThreeSixty.current?.contains(event.target) ||
 				!ref2.current?.contains(event.target)) &&
@@ -116,64 +118,85 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 
 	return (
 		<>
-			<Box className='page-sub-head no-pad-bottom multiple-assess-sub-head'>
-				<Box className='sub-head-left'>
-					<Box className='back-to-main'>
-						<Typography variant='body2'>
-							<Button id='back-btn' onClick={handleBack}>
-								<BackArrow /> {t('back')}
-							</Button>
-						</Typography>
-					</Box>
-					{callingType === 'MyTeamAssessment' ? (
-						<Box className='user-info'>
-							<Box className='user-img'>
-								<Avatar
-									className='avatar-default'
-									key={`user-icon-${selectedUserAssessment?.employeeId}`}
-									src={selectedUserAssessment?.imagePath || ''}
-								>
-									{getUserName({
-										firstName: selectedUserAssessment?.firstName || '',
-										lastName: selectedUserAssessment?.lastName || '',
-										fullName: selectedUserAssessment?.label || '',
-									})}
-								</Avatar>
-							</Box>
+			{!isBackHide ? (
+				<Box className='page-sub-head no-pad-bottom multiple-assess-sub-head'>
+					<Box className='sub-head-left'>
+						<Box className='back-to-main'>
+							<Typography variant='body2'>
+								<Button id='back-btn' onClick={handleBack}>
+									<BackArrow /> {t('back')}
+								</Button>
+							</Typography>
+						</Box>
+						{callingType === 'MyTeamAssessment' ? (
+							<Box className='user-info'>
+								<Box className='user-img'>
+									<Avatar
+										className='avatar-default'
+										key={`user-icon-${selectedUserAssessment?.employeeId}`}
+										src={selectedUserAssessment?.imagePath || ''}
+									>
+										{getUserName({
+											firstName: selectedUserAssessment?.firstName || '',
+											lastName: selectedUserAssessment?.lastName || '',
+											fullName: selectedUserAssessment?.label || '',
+										})}
+									</Avatar>
+								</Box>
 
-							<Box className='user-info-details'>
-								<Typography variant='h4'>
-									{selectedUserAssessment?.firstName + ' ' + selectedUserAssessment?.lastName}
-								</Typography>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>
+										{selectedUserAssessment?.firstName + ' ' + selectedUserAssessment?.lastName}
+									</Typography>
+								</Box>
 							</Box>
+						) : (
+							<></>
+						)}
+						{callingType !== 'MyTeamAssessment' ? (
+							<>
+								<Typography variant='h6'>Your are taking 360 assessment</Typography>
+								{/* {dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
+									<Box className='days-remaining alert-with-due-text'>
+										<Typography className='alert-text' variant='h6'>
+											{dueDateDetails?.daysRemaining !== 1 ? (
+												<>
+													<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
+												</>
+											) : null}
+										</Typography>
+										<Typography className='alert-text' variant='h6'>
+											{dueDateDetails?.daysRemaining === 1 ? (
+												<>
+													<AlertInfoIcon /> {'Last day to submit 360 assessment'}
+												</>
+											) : null}
+										</Typography>
+									</Box>
+								) : (
+									<></>
+								)} */}
+							</>
+						) : (
+							<></>
+						)}
+					</Box>
+					{callingType !== 'MyTeamAssessment' ? (
+						<Box className='sub-head-right'>
+							<FormControlLabel
+								control={<Switch disabled checked={true} name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
+								label={t('View all questions')}
+								labelPlacement='end'
+								className={`toggle-label`}
+							/>
 						</Box>
 					) : (
 						<></>
 					)}
-					{callingType !== 'MyTeamAssessment' ? (
-						<>
-							<Typography variant='h6'>Your are taking 360 assessment</Typography>
-							<Typography className='alert-text' variant='h6'>
-								<AlertInfoIcon /> {`7 days Remaining`}
-							</Typography>
-						</>
-					) : (
-						<></>
-					)}
 				</Box>
-				{callingType !== 'MyTeamAssessment' ? (
-					<Box className='sub-head-right'>
-						<FormControlLabel
-							control={<Switch disabled checked={true} name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
-							label={t('View all questions')}
-							labelPlacement='end'
-							className={`toggle-label`}
-						/>
-					</Box>
-				) : (
-					<></>
-				)}
-			</Box>
+			) : (
+				<></>
+			)}
 			{/* {console.log(callingType, assessmentType)} */}
 			{callingType === 'MyTeamAssessment' ? (
 				<TeamAssessmentHeader

@@ -11,7 +11,11 @@ import '../../styles/pages/user-performance/userAssessmentQuesList.scss';
 import { TeamsAssessment } from './TeamAssessment';
 import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
-import { getEmployeeAssessmentList, getSelfAssessmentList, getSelfAssessmentPending } from '../../action/UserPerformance';
+import {
+	getEmployeeAssessmentList,
+	getSelfAssessmentList,
+	getSelfAssessmentPending,
+} from '../../action/UserPerformance';
 import { UserThreeSixtyList } from './UserThreeSixtyAssessment';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import { globalSearchAPIWithTeam } from '../../action/search';
@@ -63,7 +67,7 @@ export const UserPerformance = (props: any) => {
 	};
 
 	const handleTabChange = (event: any, newValue: any) => {
-		dispatch(getSelfAssessmentPending())
+		dispatch(getSelfAssessmentPending());
 		setTabSelected(newValue);
 		dispatch(currentDashboardTab(newValue));
 	};
@@ -140,7 +144,12 @@ export const UserPerformance = (props: any) => {
 						<Box className='page-subheader-title'>
 							<Typography variant='h2'>{t('performLabel')}</Typography>
 						</Box>
-						<UserPerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} userDetails={userDetails}/>
+						<UserPerformTabs
+							tabSelected={tabSelected}
+							handleTabChange={handleTabChange}
+							{...props}
+							userDetails={userDetails}
+						/>
 					</Box>
 					<Box className='page-subheader-right'>
 						<CycleTab {...props} />
