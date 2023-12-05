@@ -42,7 +42,7 @@ export const TeamAssessmentDetail = (props: any) => {
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
-	
+
 	const refSelf = useRef<any>(null);
 	const refManager = useRef<any>(null);
 	const refThreeSixty = useRef<any>(null);

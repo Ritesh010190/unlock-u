@@ -33,6 +33,10 @@ export const UserAssessmentHeader = (props: any) => {
 		setSelfAssessmentVisibilityData,
 		getSelfAssessmentDetails,
 		setLoader,
+		handleThreeSixtyBoxClick = () => {},
+		setShowTeamAssessment,
+		threeSixtyBackClicked,
+		setThreeSixtyBackClicked,
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -40,6 +44,13 @@ export const UserAssessmentHeader = (props: any) => {
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetails);
 	const [activeTile, setActiveTile] = useState(1);
+
+	useEffect(() => {
+		if (threeSixtyBackClicked) {
+			showSelfRating();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [threeSixtyBackClicked]);
 
 	const handleClick = (e: any) => {
 		if (!e.target.classList.contains('MuiButton-label')) {
@@ -77,15 +88,18 @@ export const UserAssessmentHeader = (props: any) => {
 	const showSelfRating = () => {
 		setActiveTile(1);
 		setLoader(true);
+		setShowTeamAssessment(false);
 		getSelfAssessmentDetails(
 			userDetails?.employeeId || Enums.ZERO,
 			performanceCycle?.performanceCycleId || Enums.ZERO,
 			Enums.ONE
 		);
+		setThreeSixtyBackClicked(false);
 	};
 	const showManagerRating = () => {
 		setActiveTile(2);
 		setLoader(true);
+		setShowTeamAssessment(false);
 		getSelfAssessmentDetails(
 			userDetails?.employeeId || Enums.ZERO,
 			performanceCycle?.performanceCycleId || Enums.ZERO,
@@ -94,12 +108,13 @@ export const UserAssessmentHeader = (props: any) => {
 	};
 	const show360Rating = () => {
 		setActiveTile(3);
-		setLoader(true);
-		getSelfAssessmentDetails(
-			userDetails?.employeeId || Enums.ZERO,
-			performanceCycle?.performanceCycleId || Enums.ZERO,
-			Enums.THREE
-		);
+		// setLoader(true);
+		handleThreeSixtyBoxClick();
+		// getSelfAssessmentDetails(
+		// 	userDetails?.employeeId || Enums.ZERO,
+		// 	performanceCycle?.performanceCycleId || Enums.ZERO,
+		// 	Enums.THREE
+		// );
 	};
 	return (
 		<>
@@ -135,7 +150,11 @@ export const UserAssessmentHeader = (props: any) => {
 													<OKRButton
 														disabled={!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen}
 														className={`btn-link take-assessment`}
-														text={selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentStatus === 1 ? t('resumeAssessment') :  t('takeAssessment')}
+														text={
+															selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentStatus === 1
+																? t('resumeAssessment')
+																: t('takeAssessment')
+														}
 														icon={''}
 													/>
 												) : (
@@ -251,7 +270,7 @@ export const UserAssessmentHeader = (props: any) => {
 													!selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible &&
 													(selfAssessmentVisibilityData?.threeSixtyAssessment?.threeSixtyAssessmentScore > 0 ? (
 														<Typography variant='h2'>Done</Typography>
-													)  : (
+													) : (
 														<Typography variant='h2' className='blank-text'>
 															--
 														</Typography>
