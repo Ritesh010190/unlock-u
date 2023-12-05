@@ -22,6 +22,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		setLoader,
 		selectedUserDetails,
 		formAssessmentData,
+		callingFrom = '',
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -41,7 +42,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 	// const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 
 	useEffect(() => {
-		if (formAssessmentData?.performanceRoleLinkedFormSections) {
+		if (formAssessmentData?.performanceRoleLinkedFormSections && callingFrom === 'AdminAssessmentView') {
 			updateSectionAndQuestionCount(formAssessmentData?.performanceRoleLinkedFormSections);
 			setLoader(false);
 			setAssessmentFormDetails(addQuestionNumber(formAssessmentData?.performanceRoleLinkedFormSections));
@@ -50,7 +51,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 	}, [formAssessmentData]);
 
 	useEffect(() => {
-		if (selfAssessmentResponse?.performanceRoleLinkedFormSection) {
+		if (selfAssessmentResponse?.performanceRoleLinkedFormSection && callingFrom !== 'AdminAssessmentView') {
 			updateSectionAndQuestionCount(selfAssessmentResponse?.performanceRoleLinkedFormSection);
 			setLoader(false);
 			setAssessmentFormDetails(addQuestionNumber(selfAssessmentResponse?.performanceRoleLinkedFormSection));
@@ -164,7 +165,11 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 		>
 			<Box className='dialog-title'>
 				<Box className='title-left'>
-					<Typography variant='h2'>{t('selfAssessment')}</Typography>
+					<Typography variant='h2'>
+						{callingFrom === 'AdminAssessmentView' && formAssessmentData
+							? formAssessmentData?.assessmentFormName || t('selfAssessment')
+							: t('selfAssessment')}
+					</Typography>
 					<List>
 						{selectedUserDetails && (
 							<ListItem>
@@ -192,7 +197,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 							<ListItemText primary={`Total Sections ${totalSection || 0}`} />
 						</ListItem>
 						<ListItem>
-							<ListItemText primary={`Total Question ${totalQuestion || 0}`} />
+							<ListItemText primary={`Total Questions ${totalQuestion || 0}`} />
 						</ListItem>
 					</List>
 				</Box>
@@ -201,7 +206,7 @@ export const AssessmentPopup: React.FC<any> = (props: any) => {
 			<DialogContent dividers>
 				<Box className=''>
 					<UserAssessmentForm
-						callingFrom={'MyAssessment'}
+						callingFrom={callingFrom}
 						isViewMode={true}
 						performanceCycle={performanceCycle}
 						questionTypeMasterData={questionTypeMasterData}
