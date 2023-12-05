@@ -1739,11 +1739,10 @@ body {
 			.MuiTypography-h5 {
 				min-height: 40px;
 			}
-			&:hover {
-				@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
-			}
+			&:hover,
 			&.active {
 				border: 1.4px solid $color-primary1;
+				@include default-shadow;
 			}
 		}
 	}
