@@ -1162,10 +1162,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const handleCloseGraceModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			handleCompleteByDateChange(
-				modalPropsGracePeriodDate.data.range,
-				modalPropsGracePeriodDate.data.start
-			);
+			handleCompleteByDateChange(modalPropsGracePeriodDate.data.range, modalPropsGracePeriodDate.data.start);
 		}
 		setModalPropsGracePeriodDate({ open: false, data: {} });
 	};
@@ -1313,28 +1310,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									>
 										<FormControlLabel
 											value={5}
-											disabled={editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='5'
 											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 										/>
 										<FormControlLabel
 											value={10}
-											disabled={editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='10'
 											checked={performanceFormData.scoreCalculatedUponRadio === 10}
 										/>
 										<FormControlLabel
 											value={15}
-											disabled={editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='15'
 											checked={performanceFormData.scoreCalculatedUponRadio === 15}
 										/>
 										<FormControlLabel
 											value={20}
-											disabled={editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
 											control={<Radio />}
 											label='20'
 											checked={performanceFormData.scoreCalculatedUponRadio === 20}
@@ -1345,7 +1342,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											id='other'
 											value={performanceFormData?.scoreCalculatedUponText}
 											fullWidth
-											disabled={editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
 											placeholder={t('other')}
 											//error={''}
 											helperText={
