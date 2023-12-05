@@ -692,33 +692,23 @@
 	padding: 1.375em 0 0.5em;
 	margin-top: 0.5em;
 	@include flex;
-	@include justify-content(space-between);
-
+	@include align-items(center);
+	//@include justify-content(space-between);
 	.nudge-message-box {
 		.nudge-bar {
-			padding: 0.325em;
+			margin-left: 10px;
 			@include flex;
-			@include align-items(center);
-			background: $color-bg-info;
-			border: 1px solid $color-border-info;
-			color: $color-text-info;
-			@include border-radius(3px);
-			.MuiTypography-body2 {
+			@include align-items(baseline);
+			position: relative;
+			padding-left: 22px;
+			.MuiTypography-root {
 				color: $color-text-info;
 			}
-			.cancel-btn {
-				padding: 0;
-				margin-left: 0.25em;
-				.MuiTouchRipple-root {
-					display: none;
-				}
-				svg {
-					width: 0.625em;
-					height: 0.625em;
-					path {
-						fill: $color-text-info;
-					}
-				}
+			svg {
+				margin-right: 5px;
+				position: absolute;
+				left: 0;
+				bottom: 0;
 			}
 		}
 	}

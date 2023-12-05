@@ -38,6 +38,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
 import clone from 'clone';
 import _ from 'lodash';
+import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -733,12 +734,13 @@ export const OkrCard: React.FC<any> = (props) => {
 							{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
 								isAnyOkrCreatedBefore(6) ? (
 									<Box className='nudge-bar'>
+										<AlertInfoIcon />
 										<Typography variant='body2'>{t('teamOkrInfoMsg')}</Typography>
-										<OKRButton
+										{/* <OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
 											handleClick={() => setShowNudgeBar(false)}
-										/>
+										/> */}
 									</Box>
 								) : (
 									<></>
@@ -747,12 +749,13 @@ export const OkrCard: React.FC<any> = (props) => {
 								teamDetails &&
 								teamDetails?.length > 0 && (
 									<Box className='nudge-bar'>
+										<AlertInfoIcon />
 										<Typography variant='body2'>{`${getAttentionTeamsCount()} ${t('teamOkrInfoMsg2')}`}</Typography>
-										<OKRButton
+										{/* <OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
 											handleClick={() => setShowNudgeBar(false)}
-										/>
+										/> */}
 									</Box>
 								)
 							)}
