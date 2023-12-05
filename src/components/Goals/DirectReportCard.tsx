@@ -9,6 +9,7 @@ import { HOME } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { UserSnapshot } from '../Common/UserSnapshot';
+import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 
 export const DirectReportCard: React.FC<any> = (props) => {
 	const {
@@ -231,8 +232,9 @@ export const DirectReportCard: React.FC<any> = (props) => {
 						{attentionCount > 0 && (
 							<Box className='nudge-message-box'>
 								<Box className='nudge-bar'>
+									<AlertInfoIcon />
 									<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
-									<OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} />
+									{/* <OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} /> */}
 								</Box>
 							</Box>
 						)}

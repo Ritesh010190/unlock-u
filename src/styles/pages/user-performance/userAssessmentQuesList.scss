@@ -201,7 +201,7 @@
 				}
 			}
 			.assess-comment-box {
-				//margin-top: 15px;
+				margin-top: 10px;
 				position: relative;
 				.assess-comments-btn {
 					text-transform: unset !important;
@@ -322,7 +322,7 @@
 			&:hover {
 				@include box-shadow(0px 0px 0px 8px rgba($color-new-common4, 0.2));
 			}
-			.Mui-disabled {
+			&.Mui-disabled {
 				display: block;
 			}
 		}
@@ -356,6 +356,9 @@
 			overflow: hidden;
 			text-overflow: ellipsis;
 			&.MuiSlider-markLabelActive {
+				opacity: 1;
+			}
+			&:hover {
 				opacity: 1;
 			}
 		}
