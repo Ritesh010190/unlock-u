@@ -1053,25 +1053,29 @@ export const TeamsAssessment = (props: any) => {
 																				<Box className='inner-wrap'>
 																					<Box className='btn-wrap-box'>
 																						{user?.threeSixtyScore > 0 ? (
-																							<Tooltip
-																								arrow
-																								title={
-																									<>
-																										<span
-																											dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
-																										></span>
-																									</>
-																								}
-																							>
-																								<Typography
-																									className='cursor-pointer clickable-text'
-																									onClick={(e: any) => {
-																										showThreeSixtyForUser(user);
-																									}}
+																							!user.isThreeSixtyScoreVisible ? (
+																								<Typography>Done</Typography>
+																							) : (
+																								<Tooltip
+																									arrow
+																									title={
+																										<>
+																											<span
+																												dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																											></span>
+																										</>
+																									}
 																								>
-																									{user?.threeSixtyScore}
-																								</Typography>
-																							</Tooltip>
+																									<Typography
+																										className='cursor-pointer clickable-text'
+																										onClick={(e: any) => {
+																											showThreeSixtyForUser(user);
+																										}}
+																									>
+																										{user?.threeSixtyScore}
+																									</Typography>
+																								</Tooltip>
+																							)
 																						) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
 																							<Typography className='blank-dash'>--</Typography>
 																						) : !user.isThreeSixtyScoreVisible &&
