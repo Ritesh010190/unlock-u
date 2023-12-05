@@ -78,4 +78,23 @@
 			margin: 0 0 20px 0;
 		}
 	}
+	.preview-overlay {
+		position: relative;
+		&::before {
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			z-index: 9999;
+			content: '';
+			width: 100%;
+			height: 100%;
+		}
+	}
+	.assessment-slider-box.show-slider-label {
+		.MuiSlider-root {
+			.MuiSlider-markLabel {
+				opacity: 1;
+			}
+		}
+	}
 }
