@@ -24,7 +24,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 
 	const handleDropdownChange = (name: string, id: any, type: number) => {
-		setIsPerformanceFormEdited(true)
+		setIsPerformanceFormEdited(true);
 		let currentIndex = -1;
 		let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
 			if (item.assessmentType === type) {
@@ -53,6 +53,16 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 			return item;
 		});
 		return performanceVisibilityCopy[currentIndex][name];
+	};
+	const getNextMonthDate = (date: any) => {
+		try {
+			const maxDateValue = new Date(date || new Date());
+			maxDateValue.setDate(maxDateValue.getDate() + 30);
+
+			return maxDateValue;
+		} catch (error) {
+			console.error();
+		}
 	};
 	return (
 		<>
@@ -113,7 +123,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
-										isDisabled={editableDetails.status === Enums.THREE}
+										isDisabled={editableDetails?.status === Enums.THREE}
 										name={'selfScoreVisibilty'}
 									/>
 								</ListItem>
@@ -154,7 +164,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
-										isDisabled={editableDetails.status === Enums.THREE}
+										isDisabled={editableDetails?.status === Enums.THREE}
 										name={'managerScoreVisibilty'}
 									/>
 								</ListItem>
@@ -201,7 +211,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 													label: t('afterFinalScorePublishes'),
 												},
 											]}
-											isDisabled={editableDetails.status === Enums.THREE}
+											isDisabled={editableDetails?.status === Enums.THREE}
 											name={'threeSixtyScoreVisibilty'}
 										/>
 									</ListItem>
@@ -225,7 +235,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
-										isDisabled={editableDetails.status === Enums.THREE}
+										isDisabled={editableDetails?.status === Enums.THREE}
 										name={'threeSixtyScoreVisibilty'}
 									/>
 								</ListItem>
@@ -263,13 +273,11 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											startDateValue={getValue('finalScoreVisibleFrom', 1)}
 											selectedCycleDetails={{}}
 											minimumDate={
-												finalRatingDuration && finalRatingDuration.start
-													? new Date(finalRatingDuration.start)
-													: new Date()
-											}
-											maximumDate={
 												finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()
 											}
+											maximumDate={getNextMonthDate(
+												finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()
+											)}
 											handleDateSelection={(
 												range: any,
 												start: any,
@@ -295,7 +303,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											selectedDateRange={scoreVisibilityDuration}
 											setSelectedDateRange={setScoreVisibilityDuration}
 											placeholderText={t('selectedDate')}
-											isDatePickerDisable={finalRatingDuration === null || editableDetails.status === Enums.THREE}
+											isDatePickerDisable={finalRatingDuration === null || editableDetails?.status === Enums.THREE}
 										/>
 									</Box>
 								</ListItem>

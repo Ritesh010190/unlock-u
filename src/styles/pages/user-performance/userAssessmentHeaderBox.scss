@@ -1,7 +1,7 @@
 @import '../../../styles/sass-utils/variables';
 .user-assessment-box-area {
 	@include flex;
-	padding: 20px 0 20px;
+	padding: 30px 0;
 
 	.user-assessment-box-area-inner {
 		@include flex;

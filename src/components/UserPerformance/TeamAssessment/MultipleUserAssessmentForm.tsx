@@ -144,7 +144,8 @@ export const MultipleUserAssessmentForm = (props: any) => {
 		) {
 			// ref2.current?.contains(event.target) ||
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+			if (dialogDiv.length === 0) {
+				// || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
 				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });

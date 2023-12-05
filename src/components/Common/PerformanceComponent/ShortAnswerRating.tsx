@@ -22,6 +22,7 @@ export const ShortAnswerRating = (props: any) => {
 		employeeDetails = {},
 		handleEmployeeActionClick,
 		isActionMenuHidden = false,
+		callingFrom = '', // AdminAssessmentView
 	} = props;
 
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -189,18 +190,9 @@ export const ShortAnswerRating = (props: any) => {
 							) : (
 								<></>
 							)}
-							<Box className='user-assess-ques-right'>
-								{isViewMode && getDetailsBasedOnKey('ratingValue') ? (
-									<Box
-										className='long-text'
-										dangerouslySetInnerHTML={{
-											__html: getDetailsBasedOnKey('ratingValue') || '-',
-										}}
-									></Box>
-								) : !isViewMode ? (
-									<Box
-										className={`${getDetailsBasedOnKey('isQuestionError') ? 'assessment-descriptive-box-error' : ''}`}
-									>
+							{callingFrom === 'AdminAssessmentView' && isViewMode ? (
+								<Box className='user-assess-ques-right'>
+									<Box className={'preview-overlay'}>
 										<CkEditor
 											placeholder={t('Write your answer')}
 											showEmoticons={true}
@@ -212,10 +204,36 @@ export const ShortAnswerRating = (props: any) => {
 											}}
 										/>
 									</Box>
-								) : (
-									<></>
-								)}
-							</Box>
+								</Box>
+							) : (
+								<Box className='user-assess-ques-right'>
+									{isViewMode && getDetailsBasedOnKey('ratingValue') ? (
+										<Box
+											className='long-text'
+											dangerouslySetInnerHTML={{
+												__html: getDetailsBasedOnKey('ratingValue') || '-',
+											}}
+										></Box>
+									) : !isViewMode ? (
+										<Box
+											className={`${getDetailsBasedOnKey('isQuestionError') ? 'assessment-descriptive-box-error' : ''}`}
+										>
+											<CkEditor
+												placeholder={t('Write your answer')}
+												showEmoticons={true}
+												value={getDetailsBasedOnKey('ratingValue') || ''}
+												handleEditorChange={(value: string) => {
+													if (getDetailsBasedOnKey('ratingValue') !== value) {
+														handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
+													}
+												}}
+											/>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							)}
 						</Box>
 					</Box>
 				</Box>

@@ -17,7 +17,7 @@ import AlertDialog from '../../Common/Dialog';
 export const ThreeSixtyAssessmentDetail = (props: any) => {
 	const {
 		performanceCycle,
-		// handleOneOnOneClick,
+		handleOneOnOneClick,
 		employeeId,
 		// fromTeamAssessment,
 		backClicked,
@@ -119,7 +119,8 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 			isFormEdited
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+			if (dialogDiv.length === 0) {
+				//|| !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
 				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
@@ -555,6 +556,7 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 					handleCommentsToggle={handleCommentsToggle}
 					loader={loader}
 					isFormEdited={isFormEdited}
+					handleOneOnOneClick={handleOneOnOneClick}
 				/>
 			</div>
 

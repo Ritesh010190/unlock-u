@@ -170,6 +170,7 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 					setLoader={() => {}}
 					formAssessmentData={performanceRatings}
 					selectedUserDetails={null}
+					callingFrom={'AdminAssessmentView'}
 				/>
 			) : (
 				<></>

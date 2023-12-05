@@ -31,6 +31,7 @@ export const StarRating = (props: any) => {
 		employeeDetails = {},
 		handleEmployeeActionClick,
 		isActionMenuHidden = false,
+		callingFrom = '', // AdminAssessmentView
 	} = props;
 
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -58,7 +59,11 @@ export const StarRating = (props: any) => {
 		const hoverValue = getDetailsBasedOnKey('starRatingHoverValue');
 		const lastIndex = question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length;
 
-		return hoverValue && hoverValue > -1 ? (
+		return callingFrom === 'AdminAssessmentView' && isViewMode ? (
+			<span className={'first-rating'}>
+				<StarBorderIcon {...props} />
+			</span>
+		) : hoverValue && hoverValue > -1 ? (
 			<span className={`${value <= hoverValue ? 'star-hover-rating' : ''}`}>
 				{value <= hoverValue ? <StarFilledIcon {...props} /> : <StarBorderIcon {...props} />}
 			</span>
@@ -89,15 +94,11 @@ export const StarRating = (props: any) => {
 							) : (
 								<></>
 							)}
-							{/* {!isMultipleUserAssessment ? ( */}
 							<Typography>
 								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 								{question?.questionsName || ''}{' '}
 								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 							</Typography>
-							{/* ) : (
-								<></>
-							)} */}
 						</Box>
 					) : (
 						<></>
@@ -299,7 +300,30 @@ export const StarRating = (props: any) => {
 								) : (
 									<></>
 								)}
-								{question?.isCommentBoxAvailable && getDetailsBasedOnKey('questionCommentBox') && isViewMode ? (
+								{callingFrom === 'AdminAssessmentView' && isViewMode ? (
+									<Box className={'assess-comment-box'}>
+										<OKRButton
+											id='comment-btn'
+											className='btn-small-text assess-comments-btn'
+											icon={<CommentIcon />}
+											disabled={true}
+											text={
+												<>
+													{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+												</>
+											}
+											handleClick={(e: any) => {}}
+										/>
+										<Box className='assess-comment-field editior-pane preview-overlay'>
+											<CkEditor
+												placeholder={t('Write your comments')}
+												showEmoticons={true}
+												value={''}
+												handleEditorChange={(value: string) => {}}
+											/>
+										</Box>
+									</Box>
+								) : question?.isCommentBoxAvailable && getDetailsBasedOnKey('questionCommentBox') && isViewMode ? (
 									<Box className='view-only-comment long-text'>
 										<Box
 											dangerouslySetInnerHTML={{

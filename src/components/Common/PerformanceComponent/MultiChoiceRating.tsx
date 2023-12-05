@@ -38,6 +38,7 @@ export const MultiChoiceRating = (props: any) => {
 		employeeDetails = {},
 		handleEmployeeActionClick,
 		isActionMenuHidden = false,
+		callingFrom = '', // AdminAssessmentView
 	} = props;
 
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -264,7 +265,30 @@ export const MultiChoiceRating = (props: any) => {
 										<></>
 									)}
 								</Box>
-								{question?.isCommentBoxAvailable && getDetailsBasedOnKey('questionCommentBox') && isViewMode ? (
+								{callingFrom === 'AdminAssessmentView' && isViewMode ? (
+									<Box className={'assess-comment-box'}>
+										<OKRButton
+											id='comment-btn'
+											className='btn-small-text assess-comments-btn'
+											icon={<CommentIcon />}
+											disabled={true}
+											text={
+												<>
+													{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+												</>
+											}
+											handleClick={(e: any) => {}}
+										/>
+										<Box className='assess-comment-field editior-pane preview-overlay'>
+											<CkEditor
+												placeholder={t('Write your comments')}
+												showEmoticons={true}
+												value={''}
+												handleEditorChange={(value: string) => {}}
+											/>
+										</Box>
+									</Box>
+								) : question?.isCommentBoxAvailable && getDetailsBasedOnKey('questionCommentBox') && isViewMode ? (
 									<Box className='view-only-comment long-text'>
 										<Box
 											dangerouslySetInnerHTML={{

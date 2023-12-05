@@ -534,53 +534,56 @@ export const UserSelfAssessment = (props: any) => {
 					</Box>
 				</>
 			) : (
-				excludedLoaded && <>
-					<UserAssessmentHeader
-						ref1={ref1}
-						ref2={ref2}
-						handleOneOnOneClick={handleOneOnOneClick}
-						userDetails={userDetails}
-						performanceCycle={performanceCycle}
-						fromTeamAssessment={false}
-						employeeId={Enums.ZERO}
-						selfAssessmentVisibilityData={selfAssessmentVisibilityData}
-						setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
-						getSelfAssessmentDetails={getSelfAssessmentDetails}
-						setLoader={setLoader}
-					/>
-					<div ref={ref}>
-						<UserAssessmentForm
-							callingFrom={'MyAssessment'}
-							isViewMode={
-								fullAssessmentFormDetails?.status === Enums.TWO ||
-								!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
-							}
+				excludedLoaded && (
+					<>
+						<UserAssessmentHeader
+							ref1={ref1}
+							ref2={ref2}
+							handleOneOnOneClick={handleOneOnOneClick}
+							userDetails={userDetails}
 							performanceCycle={performanceCycle}
-							questionTypeMasterData={questionTypeMasterData}
-							assessmentFormDetails={assessmentFormDetails}
-							defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
-							handleClearAssessmentForm={handleClearAssessmentForm}
-							handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
-							handleSubmitAssessmentForm={handleSubmitAssessmentForm}
-							handleChangeQuestionComment={handleChangeQuestionComment}
-							handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-							handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-							handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-							handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
-							handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-							handleCommentsToggle={handleCommentsToggle}
-							loader={loader}
-							isFormEdited={isFormEdited}
+							fromTeamAssessment={false}
+							employeeId={Enums.ZERO}
+							selfAssessmentVisibilityData={selfAssessmentVisibilityData}
+							setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
+							getSelfAssessmentDetails={getSelfAssessmentDetails}
+							setLoader={setLoader}
 						/>
-					</div>
-					{modalProps.open && (
-						<AlertDialog
-							message={modalProps?.message || ''}
-							handleCloseModal={handleCloseModal}
-							modalOpen={modalProps.open}
-						/>
-					)}
-				</>
+						<div ref={ref}>
+							<UserAssessmentForm
+								callingFrom={'MyAssessment'}
+								isViewMode={
+									fullAssessmentFormDetails?.status === Enums.TWO ||
+									!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
+								}
+								performanceCycle={performanceCycle}
+								questionTypeMasterData={questionTypeMasterData}
+								assessmentFormDetails={assessmentFormDetails}
+								defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
+								handleClearAssessmentForm={handleClearAssessmentForm}
+								handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
+								handleSubmitAssessmentForm={handleSubmitAssessmentForm}
+								handleChangeQuestionComment={handleChangeQuestionComment}
+								handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+								handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+								handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+								handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+								handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+								handleCommentsToggle={handleCommentsToggle}
+								loader={loader}
+								isFormEdited={isFormEdited}
+								handleOneOnOneClick={handleOneOnOneClick}
+							/>
+						</div>
+						{modalProps.open && (
+							<AlertDialog
+								message={modalProps?.message || ''}
+								handleCloseModal={handleCloseModal}
+								modalOpen={modalProps.open}
+							/>
+						)}
+					</>
+				)
 			)}
 		</>
 	);

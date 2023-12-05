@@ -21,7 +21,7 @@ export const UserAssessmentForm = (props: any) => {
 		// defaultAssessmentFormDetails,
 		assessmentFormDetails,
 		// questionTypeMasterData,
-		// callingFrom,
+		callingFrom, // AdminAssessmentView
 		handleClearAssessmentForm,
 		handleSaveAsDraftAssessmentForm,
 		handleSubmitAssessmentForm,
@@ -37,6 +37,7 @@ export const UserAssessmentForm = (props: any) => {
 		isViewMode = false,
 		isAssessmentPopup = false,
 		handleSectionToggle = () => {},
+		handleOneOnOneClick = () => {},
 	} = props;
 	const { t } = useTranslation();
 
@@ -95,19 +96,6 @@ export const UserAssessmentForm = (props: any) => {
 
 		return `${question?.questionNumber || 0}. `;
 	};
-
-	// const labels = {
-	// 	1: 'Poor',
-	// 	2: 'Unsatisfied',
-	// 	3: 'Satisfied',
-	// 	4: 'Very Satisfied',
-	// 	5: 'Outstanding',
-	// };
-
-	// function IconContainer(props: IconContainerProps) {
-	// 	const { value, ...other } = props;
-	// 	return <span {...other} />;
-	// }
 
 	return (
 		<Box className='user-assessment-section-area'>
@@ -168,6 +156,7 @@ export const UserAssessmentForm = (props: any) => {
 															handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
 															handleCommentsToggle={handleCommentsToggle}
 															handleChangeQuestionComment={handleChangeQuestionComment}
+															callingFrom={callingFrom}
 														/>
 													</>
 												) : questionsType === Enums.TWO ? (
@@ -184,6 +173,7 @@ export const UserAssessmentForm = (props: any) => {
 															handleChangeQuestionComment={handleChangeQuestionComment}
 															handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
 															getSelectedMultiChoiceValue={getSelectedMultiChoiceValue}
+															callingFrom={callingFrom}
 														/>
 													</>
 												) : questionsType === Enums.THREE ? (
@@ -201,6 +191,7 @@ export const UserAssessmentForm = (props: any) => {
 															getSelectedScaleValueIndex={getSelectedScaleValueIndex}
 															getDynamicMarks={getDynamicMarks}
 															handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+															callingFrom={callingFrom}
 														/>
 													</>
 												) : questionsType === Enums.FOUR ? (
@@ -214,6 +205,7 @@ export const UserAssessmentForm = (props: any) => {
 															getQuestionNumber={getQuestionNumber}
 															isViewMode={isViewMode}
 															handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+															callingFrom={callingFrom}
 														/>
 													</>
 												) : (
@@ -230,7 +222,7 @@ export const UserAssessmentForm = (props: any) => {
 					);
 				})
 			) : assessmentFormDetails && assessmentFormDetails?.length === 0 ? (
-				<NoRecordPerformance message={'No data found self'} />
+				<NoRecordPerformance message={'No data found self'} handleOneOnOneClick={handleOneOnOneClick} />
 			) : !assessmentFormDetails ? (
 				<Box className='loading-center-type1'>Loading</Box>
 			) : (
