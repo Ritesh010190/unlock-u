@@ -37,6 +37,7 @@ export const UserAssessmentForm = (props: any) => {
 		isViewMode = false,
 		isAssessmentPopup = false,
 		handleSectionToggle = () => {},
+		handleOneOnOneClick = () => {},
 	} = props;
 	const { t } = useTranslation();
 
@@ -111,7 +112,6 @@ export const UserAssessmentForm = (props: any) => {
 
 	return (
 		<Box className='user-assessment-section-area'>
-		{console.log('assessmentFormDetails', assessmentFormDetails)}
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
 				assessmentFormDetails?.map((section: any, sectionIndex: number) => {
 					const { performanceRoleLinkedFormSectionId = 0, performanceRoleLinkedFormDetails } = section;
@@ -232,7 +232,7 @@ export const UserAssessmentForm = (props: any) => {
 					);
 				})
 			) : assessmentFormDetails && assessmentFormDetails?.length === 0 ? (
-				<NoRecordPerformance message={'No data found self'} />
+				<NoRecordPerformance message={'No data found self'} handleOneOnOneClick={handleOneOnOneClick} />
 			) : !assessmentFormDetails ? (
 				<Box className='loading-center-type1'>Loading</Box>
 			) : (
