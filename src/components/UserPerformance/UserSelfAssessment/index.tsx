@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import AlertDialog from '../../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getAssessmentVisibilityApi, getIsUserExluded } from '../../../action/perform';
+import { getAssessmentVisibilityApi, getIsUserExluded, getMultipleAssessment } from '../../../action/perform';
 import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
@@ -13,6 +13,7 @@ import { useSnackbar } from 'notistack';
 import { globalSearchAPIWithTeam } from '../../../action/search';
 import { Box, Typography } from '@material-ui/core';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
+import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
@@ -23,7 +24,11 @@ export const UserSelfAssessment = (props: any) => {
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { questionTypeMasterData } = useSelector((state: any) => state?.adminSettingReducer);
+	const { multipleAssessmentResponse, teamAssessmentResponse, employeeAssessmentResponse } = useSelector(
+		(state: any) => state.performReducer
+	);
 	const {
 		// employeeAssessmentResponse,
 		// employeeAssessmentResponseStatus,
@@ -41,6 +46,10 @@ export const UserSelfAssessment = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [userExluded, setUserExluded] = React.useState<any>(null);
 	const [excludedLoaded, setExcludedLoaded] = React.useState<any>(false);
+	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(false);
+	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
+	const [threeSixtyBackClicked, setThreeSixtyBackClicked] = useState<boolean>(false);
+
 	useEffect(() => {
 		setExcludedLoaded(false);
 		if (performanceCycle?.performanceCycleId) {
@@ -66,6 +75,11 @@ export const UserSelfAssessment = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	useEffect(() => {
+		if (okrMasterData?.performanceRatings) {
+			setPerformanceRatings(okrMasterData.performanceRatings);
+		}
+	}, [okrMasterData]);
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
 			setLoader(true);
@@ -519,7 +533,26 @@ export const UserSelfAssessment = (props: any) => {
 			setUserExluded(response.data.entity);
 		}
 	};
-	// console.log('UserSelfAssessment ==>', performanceCycle);
+	const handleThreeSixtyBoxClick = () => {
+		try {
+			setThreeSixtyBackClicked(false);
+			setShowTeamAssessment(true);
+			const data = {
+				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
+				employeeIds: [],
+				nomineeForEmployeeId: userDetails?.employeeId || Enums.ZERO,
+				performanceRoleId: Enums.ZERO,
+				ratingAssessmentType: Enums.THREE,
+			};
+			dispatch(getMultipleAssessment(data));
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const backClicked = () => {
+		setThreeSixtyBackClicked(true);
+		setShowTeamAssessment(false);
+	};
 
 	return (
 		<>
@@ -548,32 +581,64 @@ export const UserSelfAssessment = (props: any) => {
 							setSelfAssessmentVisibilityData={setSelfAssessmentVisibilityData}
 							getSelfAssessmentDetails={getSelfAssessmentDetails}
 							setLoader={setLoader}
+							handleThreeSixtyBoxClick={handleThreeSixtyBoxClick}
+							setShowTeamAssessment={setShowTeamAssessment}
+							threeSixtyBackClicked={threeSixtyBackClicked}
+							setThreeSixtyBackClicked={setThreeSixtyBackClicked}
 						/>
 						<div ref={ref}>
-							<UserAssessmentForm
-								callingFrom={'MyAssessment'}
-								isViewMode={
-									fullAssessmentFormDetails?.status === Enums.TWO ||
-									!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
-								}
-								performanceCycle={performanceCycle}
-								questionTypeMasterData={questionTypeMasterData}
-								assessmentFormDetails={assessmentFormDetails}
-								defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
-								handleClearAssessmentForm={handleClearAssessmentForm}
-								handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
-								handleSubmitAssessmentForm={handleSubmitAssessmentForm}
-								handleChangeQuestionComment={handleChangeQuestionComment}
-								handleChangeShortQuestionValue={handleChangeShortQuestionValue}
-								handleChangeStarQuestionValue={handleChangeStarQuestionValue}
-								handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
-								handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
-								handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
-								handleCommentsToggle={handleCommentsToggle}
-								loader={loader}
-								isFormEdited={isFormEdited}
-								handleOneOnOneClick={handleOneOnOneClick}
-							/>
+							{showTeamAssessment ? (
+								<>
+									<MultipleThreeSixtyAssessmentDetails
+										callingType={'ThreeSixtyBulkAssessment'}
+										performanceCycle={performanceCycle}
+										loader={loader}
+										setLoader={setLoader}
+										backClicked={backClicked}
+										employeeId={userDetails?.employeeId}
+										selectedUserAssessment={userDetails}
+										handleBack={() => {
+											backClicked();
+										}}
+										userDetail={userDetails}
+										multipleAssessmentResponse={multipleAssessmentResponse}
+										performanceCycleId={performanceCycle?.performanceCycleId}
+										getTeamAssessList={() => {}}
+										performanceRoleId={0}
+										performanceRatings={performanceRatings}
+										handleOneOnOneClick={handleOneOnOneClick}
+										handleSnapshot={() => {}}
+										getSelfAssessmentDetails={getSelfAssessmentDetails}
+										isViewMode={true}
+										isBackHide={true}
+									/>
+								</>
+							) : (
+								<UserAssessmentForm
+									callingFrom={'MyAssessment'}
+									isViewMode={
+										fullAssessmentFormDetails?.status === Enums.TWO ||
+										!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen
+									}
+									performanceCycle={performanceCycle}
+									questionTypeMasterData={questionTypeMasterData}
+									assessmentFormDetails={assessmentFormDetails}
+									defaultAssessmentFormDetails={selfAssessmentResponse?.performanceRoleLinkedFormSection}
+									handleClearAssessmentForm={handleClearAssessmentForm}
+									handleSaveAsDraftAssessmentForm={handleSaveAsDraftAssessmentForm}
+									handleSubmitAssessmentForm={handleSubmitAssessmentForm}
+									handleChangeQuestionComment={handleChangeQuestionComment}
+									handleChangeShortQuestionValue={handleChangeShortQuestionValue}
+									handleChangeStarQuestionValue={handleChangeStarQuestionValue}
+									handleChangeStarQuestionHoverValue={handleChangeStarQuestionHoverValue}
+									handleChangeScaleQuestionValue={handleChangeScaleQuestionValue}
+									handleChangeMultiChoiceQuestionValue={handleChangeMultiChoiceQuestionValue}
+									handleCommentsToggle={handleCommentsToggle}
+									loader={loader}
+									isFormEdited={isFormEdited}
+									handleOneOnOneClick={handleOneOnOneClick}
+								/>
+							)}
 						</div>
 						{modalProps.open && (
 							<AlertDialog

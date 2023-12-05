@@ -451,6 +451,7 @@ export const UserThreeSixtyList = (props: any) => {
 						handleOneOnOneClick={handleOneOnOneClick}
 						handleSnapshot={handleSnapshot}
 						getSelfAssessmentDetails={renderThreeSixtyUserList}
+						dueDateDetails={dueDateDetails}
 					/>
 					{/* <MultipleThreeSixtyAssessment
 						handleBack={handleBack}
