@@ -34,6 +34,9 @@ export const TeamAssessmentHeader = (props: any) => {
 		assessmentType = '', //  Manager OR FinalAssessment
 		isThreeSixty,
 		// isFinalRating,
+		refSelf,
+		refManager,
+		refThreeSixty,
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -163,7 +166,7 @@ export const TeamAssessmentHeader = (props: any) => {
 					<Box className='user-assessment-box-area-inner'>
 						<Box className='user-assessment-box-area-left'>
 							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay && (
-								<Box
+								<div
 									className={`assessment-box ${activeTile === 1 && 'active'} ${
 										takeAssessmentData.isSelfScoreVisible ? 'enable-box' : ''
 									}`}
@@ -172,6 +175,7 @@ export const TeamAssessmentHeader = (props: any) => {
 											showSelfRating();
 										}
 									}}
+									ref={refSelf}
 								>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
@@ -210,13 +214,14 @@ export const TeamAssessmentHeader = (props: any) => {
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate)}
 										</Typography>
 									</Box>
-								</Box>
+								</div>
 							)}
-							<Box
+							<div
 								className={`assessment-box enable-box ${activeTile === 2 && 'active'}`}
 								onClick={() => {
 									showManagerRating();
 								}}
+								ref={refManager}
 							>
 								<Box className='box-outer-head'>
 									<Box className='box-head'>
@@ -227,7 +232,9 @@ export const TeamAssessmentHeader = (props: any) => {
 											) : (
 												<OKRButton
 													className={`btn-link take-assessment`}
-													text={userDetails?.managerStatus === Enums.ZERO ? t('takeAssessment') : t('Resume Assessment')}
+													text={
+														userDetails?.managerStatus === Enums.ZERO ? t('takeAssessment') : t('Resume Assessment')
+													}
 													icon={''}
 												/>
 											)}
@@ -255,9 +262,9 @@ export const TeamAssessmentHeader = (props: any) => {
 										{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate)}
 									</Typography>
 								</Box>
-							</Box>
+							</div>
 							{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyTileDisplay && (
-								<Box
+								<div
 									className={`assessment-box ${activeTile === 3 && 'active'} ${
 										takeAssessmentData.isThreeSixtyScoreVisible ? 'enable-box' : ''
 									}`}
@@ -266,6 +273,7 @@ export const TeamAssessmentHeader = (props: any) => {
 											showThreeSixtyRating();
 										}
 									}}
+									ref={refThreeSixty}
 								>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
@@ -309,7 +317,7 @@ export const TeamAssessmentHeader = (props: any) => {
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate)}
 										</Typography>
 									</Box>
-								</Box>
+								</div>
 							)}
 							{teamAssessmentResponse?.myTeamsAssessment?.isOkrTileDisplay && (
 								<Box className='assessment-box  '>

@@ -111,7 +111,6 @@ export const UserAssessmentForm = (props: any) => {
 
 	return (
 		<Box className='user-assessment-section-area'>
-		{console.log('assessmentFormDetails', assessmentFormDetails)}
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
 				assessmentFormDetails?.map((section: any, sectionIndex: number) => {
 					const { performanceRoleLinkedFormSectionId = 0, performanceRoleLinkedFormDetails } = section;
@@ -140,7 +139,6 @@ export const UserAssessmentForm = (props: any) => {
 								<Typography variant='h5'>{section?.name || ''}</Typography>
 								<Typography>{section?.description || ''}</Typography>
 							</Box>
-							{console.log(performanceRoleLinkedFormDetails, 'performanceRoleLinkedFormDetails')}
 							{performanceRoleLinkedFormDetails && performanceRoleLinkedFormDetails?.length ? (
 								performanceRoleLinkedFormDetails.map((question: any, questionIndex: number) => {
 									const { questionsType } = question;
