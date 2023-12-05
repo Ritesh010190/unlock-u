@@ -54,6 +54,16 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 		});
 		return performanceVisibilityCopy[currentIndex][name];
 	};
+	const getNextMonthDate = (date: any) => {
+		try {
+			const maxDateValue = new Date(date || new Date());
+			maxDateValue.setDate(maxDateValue.getDate() + 30);
+
+			return maxDateValue;
+		} catch (error) {
+			console.error();
+		}
+	};
 	return (
 		<>
 			<Box className='assessment-form-role-settings'>
@@ -263,13 +273,11 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											startDateValue={getValue('finalScoreVisibleFrom', 1)}
 											selectedCycleDetails={{}}
 											minimumDate={
-												finalRatingDuration && finalRatingDuration.start
-													? new Date(finalRatingDuration.start)
-													: new Date()
-											}
-											maximumDate={
 												finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()
 											}
+											maximumDate={getNextMonthDate(
+												finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()
+											)}
 											handleDateSelection={(
 												range: any,
 												start: any,
