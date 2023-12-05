@@ -132,7 +132,12 @@ export const UserAssessmentHeader = (props: any) => {
 														{selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentScore}
 													</Typography>
 												) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone ? (
-													<OKRButton disabled = {!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen} className={`btn-link take-assessment`} text={t('takeAssessment')} icon={''} />
+													<OKRButton
+														disabled={!selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen}
+														className={`btn-link take-assessment`}
+														text={selfAssessmentVisibilityData?.selfAssessment?.selfAssessmentStatus === 1 ? t('resumeAssessment') :  t('takeAssessment')}
+														icon={''}
+													/>
 												) : (
 													<></>
 												)}
