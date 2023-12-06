@@ -1,10 +1,26 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormControlLabel, FormLabel, InputAdornment, Switch, TextField, Typography } from '@material-ui/core';
+import {
+	Box,
+	Checkbox,
+	FormControlLabel,
+	FormLabel,
+	InputAdornment,
+	Switch,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
-import { EmailTriggerIcon, ErrorIcon, TeamsIcon, TimerIcon } from '../../../../../config/svg/formElementIcons';
+import {
+	BorderCheckboxIcon,
+	CheckedIcon,
+	EmailTriggerIcon,
+	ErrorIcon,
+	TeamsIcon,
+	TimerIcon,
+} from '../../../../../config/svg/formElementIcons';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { DatePickerField } from '../../../CommonComponent/DatePickerField';
 import { Enums } from '../../../../../config/enums';
@@ -37,6 +53,7 @@ export const Align: React.FC<any> = (props: any) => {
 		setDefaultOkrTagNameError,
 		handleDefaultOkrTagNameChange,
 		organisationDetails,
+		cycleCompletionPeriodError,
 	} = props;
 	const { t } = useTranslation();
 	// const [organisationDetails, setOrganisationDetails] = useState<any>({});
@@ -221,7 +238,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									<EmailTriggerIcon />
+									{/* <EmailTriggerIcon /> */}
 									{t('planningPeriod')}
 								</Box>
 								<FormControlLabel
@@ -303,7 +320,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									<EmailTriggerIcon />
+									{/* <EmailTriggerIcon /> */}
 									{t('executionPeriod')}
 								</Box>
 								<FormControlLabel
@@ -398,7 +415,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									<NameRenameIcon />
+									{/* <NameRenameIcon /> */}
 									{'OKRs by Admin'}
 								</Box>
 							</Box>
@@ -411,7 +428,7 @@ export const Align: React.FC<any> = (props: any) => {
 										className='helperText-bottom'
 										label={
 											<>
-												<MeetingDays /> {'Name'}
+												<NameRenameIcon /> {'Name'}
 											</>
 										}
 										name='defaultOkrTagName'
@@ -445,6 +462,104 @@ export const Align: React.FC<any> = (props: any) => {
 									organisationDetails?.defaultOkrTagName || '',
 									15
 								)}`}</Typography>
+							</Box>
+						</Box>
+						<Box className='setting-blue-box committed-okr-box'>
+							<Box className='setting-blue-box-head'>
+								<Box className='head-left'>
+									{/* <EmailTriggerIcon /> */}
+									{t('cycleCompletion')}
+								</Box>
+								<FormControlLabel
+									control={
+										<Switch
+											id='isCycleCompletion'
+											name='isCycleCompletion'
+											checked={Boolean(organisationDetails?.isCycleCompletion)}
+											onChange={handleOrganisationToggleChange}
+											inputProps={{ 'aria-label': 'controlled' }}
+										/>
+									}
+									label={''}
+									className='toggle-label toggle-no-label'
+								/>
+							</Box>
+
+							<Box className='setting-user-action'>
+								<Box className='setting-des perform-txt-field'>
+									<TextField
+										id='cycleCompletionPeriod'
+										fullWidth
+										className='helperText-bottom'
+										label={
+											<>
+												<MeetingDays /> {t('Email triggers x days pre-cycle')}
+											</>
+										}
+										placeholder={t('Email triggers x days pre-cycle')}
+										value={organisationDetails?.cycleCompletionPeriod || ''}
+										name='cycleCompletionPeriod'
+										InputLabelProps={{
+											shrink: true,
+										}}
+										InputProps={{
+											disabled: !organisationDetails?.isCycleCompletion,
+											// endAdornment: (
+											// 	<InputAdornment position='end'>
+											// 		<>
+											// 			<span className='days-short-text'>{t('max30Days')}</span>
+											// 		</>
+											// 	</InputAdornment>
+											// ),
+										}}
+										onChange={(e) => {
+											// let value = parseInt(e.target.value) || Enums.ZERO;
+											// value >= Enums.ZERO &&
+											// 	value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+											const value = e.target.value || '';
+											const regex = /^[0-9,]+$/;
+											if (regex.test(value)) {
+												handleOrganisationFieldsChange(e);
+											}
+										}}
+										onBlur={(e) => {
+											handleOrganisationFieldsBlur(e);
+										}}
+										error={
+											(cycleCompletionPeriodError?.type === 'cycleCompletionPeriod' &&
+												zeroNotAllowed === true &&
+												cycleCompletionPeriodError?.error) ||
+											''
+										}
+										helperText={
+											(cycleCompletionPeriodError?.type === 'cycleCompletionPeriod' &&
+												zeroNotAllowed === true &&
+												cycleCompletionPeriodError?.helperText && (
+													<>
+														<ErrorIcon />
+														{cycleCompletionPeriodError?.helperText}
+													</>
+												)) ||
+											''
+										}
+									/>
+								</Box>
+							</Box>
+							<Box className='committed-okr-des-box align-cycle-completion'>
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isAllConsecutiveDay'
+											name='isAllConsecutiveDay'
+											checked={Boolean(organisationDetails?.isAllConsecutiveDay)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Send daily emails before cycle ends')}
+								/>
 							</Box>
 						</Box>
 					</Box>

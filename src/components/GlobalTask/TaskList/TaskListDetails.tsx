@@ -57,9 +57,9 @@ export const TaskListDetails: React.FC<any> = (props: any) => {
 			{allTaskList && allTaskList.length ? (
 				<>
 					<Box className='task-list-panel-head'>
-						<Typography variant='h6'>{`Tasks (${taskPagingInfo.taskLength ? taskPagingInfo.taskLength : allTaskList.length} ${
-							taskPagingInfo && taskPagingInfo.totalRecords ? '/' + taskPagingInfo.totalRecords : ''
-						})`}</Typography>
+						<Typography variant='h6'>{`Tasks (${
+							taskPagingInfo && taskPagingInfo?.taskLength ? taskPagingInfo.taskLength : allTaskList.length
+						} ${taskPagingInfo && taskPagingInfo.totalRecords ? '/' + taskPagingInfo.totalRecords : ''})`}</Typography>
 					</Box>
 					<Box className='task-list-panel-inner'>
 						{allTaskList?.map((task: any, index: number) => (
