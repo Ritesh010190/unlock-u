@@ -590,7 +590,7 @@ export const UserSelfAssessment = (props: any) => {
 							{showTeamAssessment ? (
 								<>
 									<MultipleThreeSixtyAssessmentDetails
-										callingType={'ThreeSixtyBulkAssessment'}
+										callingType={'ThreeSixtyBulkAssessmentFromUser'}
 										performanceCycle={performanceCycle}
 										loader={loader}
 										setLoader={setLoader}
