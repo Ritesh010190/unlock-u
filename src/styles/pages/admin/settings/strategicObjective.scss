@@ -307,10 +307,9 @@
 					margin-top: 20px;
 					&.align-cycle-completion {
 						.MuiFormControlLabel-root {
-							@include align-items(flex-start);
+							margin-top: -7px;
 						}
 						.MuiButtonBase-root {
-							margin-top: -7px;
 						}
 						.MuiTypography-body1 {
 							font-size: $font-size-h6;

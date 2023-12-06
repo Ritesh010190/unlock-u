@@ -238,7 +238,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									<EmailTriggerIcon />
+									{/* <EmailTriggerIcon /> */}
 									{t('planningPeriod')}
 								</Box>
 								<FormControlLabel
@@ -320,7 +320,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									<EmailTriggerIcon />
+									{/* <EmailTriggerIcon /> */}
 									{t('executionPeriod')}
 								</Box>
 								<FormControlLabel
@@ -415,7 +415,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									<NameRenameIcon />
+									{/* <NameRenameIcon /> */}
 									{'OKRs by Admin'}
 								</Box>
 							</Box>
@@ -428,7 +428,7 @@ export const Align: React.FC<any> = (props: any) => {
 										className='helperText-bottom'
 										label={
 											<>
-												<MeetingDays /> {'Name'}
+												<NameRenameIcon /> {'Name'}
 											</>
 										}
 										name='defaultOkrTagName'
@@ -467,7 +467,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									<EmailTriggerIcon />
+									{/* <EmailTriggerIcon /> */}
 									{t('cycleCompletion')}
 								</Box>
 								<FormControlLabel
