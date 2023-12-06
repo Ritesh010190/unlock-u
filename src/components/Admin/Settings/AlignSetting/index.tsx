@@ -125,6 +125,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
+	const [cycleCompletionPeriodError, setCycleCompletionPeriodError] = useState<any>({
+		error: '',
+		helperText: '',
+		type: '',
+	});
 	const [defaultOkrTagNameError, setDefaultOkrTagNameError] = useState<any>({
 		error: false,
 		helperText: '',
@@ -320,6 +325,19 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			});
 			return false;
 		}
+		if (
+			(organisationDetails?.cycleCompletionPeriod === 0 || !organisationDetails?.cycleCompletionPeriod) &&
+			organisationDetails?.isCycleCompletion
+		) {
+			setZeroNotAllowed(true);
+			setCycleCompletionPeriodError({
+				error: t('zeroNotAllowedText'),
+				helperText: t('zeroNotAllowedText'),
+				type: 'cycleCompletionPeriod',
+			});
+
+			return false;
+		}
 		setShowLoader(true);
 		let orgData = {
 			teamId: organisationDetails.teamId,
@@ -334,10 +352,12 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			defaultOkrTagName: organisationDetails?.defaultOkrTagName
 				? organisationDetails?.defaultOkrTagName?.trim()
 				: 'Default',
+			isCycleCompletion: organisationDetails.isCycleCompletion,
+			cycleCompletionPeriod: organisationDetails.cycleCompletionPeriod,
+			isAllConsecutiveDay: organisationDetails.isAllConsecutiveDay,
 		};
-
-		const response = await props.updateAlignSettings(orgData);
-		if (response && response.data.status === 200) {
+		const response: any = await props.updateAlignSettings(orgData);
+		if (response && response?.data?.status === 200) {
 			setShowLoader(false);
 			showApiMsgs(t('alignSettingsUpdatedSuccess'), 'success');
 			setDefaultOkrTagNameError({
@@ -347,9 +367,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			});
 			props.getParentOrganization();
 		} else {
-			const responseAPI = response.data.messageList;
+			const responseAPI = response?.data?.messageList || {};
 			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
+			const messages = keys && keys?.length ? keys?.map((item) => responseAPI[item]) : 'Some error occurred';
 			showApiMsgs(`${messages}`, 'error');
 			setShowLoader(false);
 		}
@@ -631,6 +651,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									setDefaultOkrTagNameError={setDefaultOkrTagNameError}
 									handleDefaultOkrTagNameChange={handleDefaultOkrTagNameChange}
 									organisationDetails={organisationDetails}
+									cycleCompletionPeriodError={cycleCompletionPeriodError}
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>

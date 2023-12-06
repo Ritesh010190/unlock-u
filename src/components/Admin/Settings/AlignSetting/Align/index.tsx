@@ -53,6 +53,7 @@ export const Align: React.FC<any> = (props: any) => {
 		setDefaultOkrTagNameError,
 		handleDefaultOkrTagNameChange,
 		organisationDetails,
+		cycleCompletionPeriodError,
 	} = props;
 	const { t } = useTranslation();
 	// const [organisationDetails, setOrganisationDetails] = useState<any>({});
@@ -472,9 +473,9 @@ export const Align: React.FC<any> = (props: any) => {
 								<FormControlLabel
 									control={
 										<Switch
-											id='isEmailExecutionPeriod'
-											name='isEmailExecutionPeriod'
-											checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
+											id='isCycleCompletion'
+											name='isCycleCompletion'
+											checked={Boolean(organisationDetails?.isCycleCompletion)}
 											onChange={handleOrganisationToggleChange}
 											inputProps={{ 'aria-label': 'controlled' }}
 										/>
@@ -487,7 +488,7 @@ export const Align: React.FC<any> = (props: any) => {
 							<Box className='setting-user-action'>
 								<Box className='setting-des perform-txt-field'>
 									<TextField
-										id='emailExecutionPeriod'
+										id='cycleCompletionPeriod'
 										fullWidth
 										className='helperText-bottom'
 										label={
@@ -496,14 +497,14 @@ export const Align: React.FC<any> = (props: any) => {
 											</>
 										}
 										placeholder={t('ExecutionPeriodLabel')}
-										value={organisationDetails?.emailExecutionPeriod || Enums.ZERO}
-										name='emailExecutionPeriod'
+										value={organisationDetails?.cycleCompletionPeriod || Enums.ZERO}
+										name='cycleCompletionPeriod'
 										InputLabelProps={{
 											shrink: true,
 										}}
 										type='number'
 										InputProps={{
-											disabled: !organisationDetails?.isEmailExecutionPeriod,
+											disabled: !organisationDetails?.isCycleCompletion,
 											endAdornment: (
 												<InputAdornment position='end'>
 													<>
@@ -512,32 +513,32 @@ export const Align: React.FC<any> = (props: any) => {
 												</InputAdornment>
 											),
 										}}
-										// onChange={(e) => {
-										// 	let value = parseInt(e.target.value) || Enums.ZERO;
-										// 	value >= Enums.ZERO &&
-										// 		value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
-										// 		handleOrganisationFieldsChange(e);
-										// }}
-										// onBlur={(e) => {
-										// 	handleOrganisationFieldsBlur(e);
-										// }}
-										// error={
-										// 	(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-										// 		zeroNotAllowed === true &&
-										// 		emailExecutionPeriodError?.error) ||
-										// 	''
-										// }
-										// helperText={
-										// 	(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
-										// 		zeroNotAllowed === true &&
-										// 		emailExecutionPeriodError?.helperText && (
-										// 			<>
-										// 				<ErrorIcon />
-										// 				{emailExecutionPeriodError?.helperText}
-										// 			</>
-										// 		)) ||
-										// 	''
-										// }
+										onChange={(e) => {
+											let value = parseInt(e.target.value) || Enums.ZERO;
+											value >= Enums.ZERO &&
+												value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+												handleOrganisationFieldsChange(e);
+										}}
+										onBlur={(e) => {
+											handleOrganisationFieldsBlur(e);
+										}}
+										error={
+											(cycleCompletionPeriodError?.type === 'cycleCompletionPeriod' &&
+												zeroNotAllowed === true &&
+												cycleCompletionPeriodError?.error) ||
+											''
+										}
+										helperText={
+											(cycleCompletionPeriodError?.type === 'cycleCompletionPeriod' &&
+												zeroNotAllowed === true &&
+												cycleCompletionPeriodError?.helperText && (
+													<>
+														<ErrorIcon />
+														{cycleCompletionPeriodError?.helperText}
+													</>
+												)) ||
+											''
+										}
 									/>
 								</Box>
 							</Box>
@@ -545,12 +546,12 @@ export const Align: React.FC<any> = (props: any) => {
 								<FormControlLabel
 									control={
 										<Checkbox
-											name='isRoleName'
-											//checked={cloneObj.isRoleName}
-											//onChange={handleCloneForm}
+											name='isAllConsecutiveDay'
+											checked={organisationDetails?.isAllConsecutiveDay}
+											onChange={handleOrganisationToggleChange}
 											icon={<BorderCheckboxIcon />}
 											checkedIcon={<CheckedIcon />}
-											id={'is-role-name'}
+											id='isAllConsecutiveDay'
 										/>
 									}
 									label={t('Send daily emails before cycle ends')}
