@@ -1539,7 +1539,7 @@
 	"gracePeriodNotes":"Users can trigger next cycle planning emails in the current cycle itself",
 	"engageSettingsLabel":"Engage Settings",
 	"checkinsVisibilitySwitch":"Allow individual to make their check-in visible to all",
-	"triggerForEmail":"Trigger for Email",
+	"triggerForEmail":"Triggers for Emails & Notification",
 	"setDaysLabel":"Set Days",
 	"planningPeriod":"Planning Period",
 	"executionPeriod":"Execution Period",
@@ -1814,5 +1814,6 @@
 	"snapshotLabel":"Snapshot",
 	"scoreInfo1":"Score is calculated upon ",
 	"scoreInfo2":"The score may not be visible due to admin settings.",
-	"resumeAssessment": "Resume Assessment"
+	"resumeAssessment": "Resume Assessment",
+	"cycleCompletion":"Cycle completion"
 }
