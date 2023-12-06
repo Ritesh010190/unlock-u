@@ -817,7 +817,8 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								handleEmployeeActionClick={handleEmployeeActionClick}
 																								isActionMenuHidden={
 																									callingType === 'MyTeamAssessment' ||
-																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser' ||
+																									callingType === 'ThreeSixtyBulkAssessment'
 																										? true
 																										: false
 																								}
@@ -894,7 +895,8 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								handleEmployeeActionClick={handleEmployeeActionClick}
 																								isActionMenuHidden={
 																									callingType === 'MyTeamAssessment' ||
-																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser' ||
+																									callingType === 'ThreeSixtyBulkAssessment'
 																										? true
 																										: false
 																								}
@@ -976,7 +978,8 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								handleEmployeeActionClick={handleEmployeeActionClick}
 																								isActionMenuHidden={
 																									callingType === 'MyTeamAssessment' ||
-																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser' ||
+																									callingType === 'ThreeSixtyBulkAssessment'
 																										? true
 																										: false
 																								}
@@ -1014,7 +1017,8 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								handleEmployeeActionClick={handleEmployeeActionClick}
 																								isActionMenuHidden={
 																									callingType === 'MyTeamAssessment' ||
-																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser' ||
+																									callingType === 'ThreeSixtyBulkAssessment'
 																										? true
 																										: false
 																								}
