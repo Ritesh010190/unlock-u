@@ -1366,8 +1366,9 @@ export const LaunchTemplate = (props: any) => {
 			return newTask;
 		} else {
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			const totalRecords = taskPagingInfo?.totalRecords ? taskPagingInfo.totalRecords + 1 : 1;
 			setAllTaskList([newTask, ...tasksCopy]);
-			setTaskPagingInfo({ ...taskPagingInfo, totalRecords: taskPagingInfo.totalRecords + 1 });
+			setTaskPagingInfo({ ...taskPagingInfo, totalRecords });
 		}
 	};
 

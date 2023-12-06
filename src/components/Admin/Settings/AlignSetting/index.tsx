@@ -326,7 +326,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			return false;
 		}
 		if (
-			(organisationDetails?.cycleCompletionPeriod === 0 || !organisationDetails?.cycleCompletionPeriod) &&
+			(!organisationDetails?.cycleCompletionPeriod || organisationDetails?.cycleCompletionPeriod?.trim() === '') &&
 			organisationDetails?.isCycleCompletion
 		) {
 			setZeroNotAllowed(true);
@@ -353,8 +353,13 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				? organisationDetails?.defaultOkrTagName?.trim()
 				: 'Default',
 			isCycleCompletion: organisationDetails.isCycleCompletion,
-			cycleCompletionPeriod: organisationDetails.cycleCompletionPeriod,
-			isAllConsecutiveDay: organisationDetails.isAllConsecutiveDay,
+			cycleCompletionPeriod: organisationDetails?.cycleCompletionPeriod
+				? organisationDetails.cycleCompletionPeriod
+						.split(',')
+						.filter((item: any) => item)
+						.join(',')
+				: organisationDetails.cycleCompletionPeriod,
+			isAllConsecutiveDay: organisationDetails?.isAllConsecutiveDay || false,
 		};
 		const response: any = await props.updateAlignSettings(orgData);
 		if (response && response?.data?.status === 200) {
@@ -369,7 +374,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		} else {
 			const responseAPI = response?.data?.messageList || {};
 			const keys = Object.keys(responseAPI);
-			const messages = keys && keys?.length ? keys?.map((item) => responseAPI[item]) : 'Some error occurred';
+			const messages = keys && keys?.length ? keys?.map((item) => responseAPI[item]) : t('someErrorOccurred');
 			showApiMsgs(`${messages}`, 'error');
 			setShowLoader(false);
 		}
@@ -397,7 +402,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			setZeroNotAllowed(false);
 		}
 		let organisation = { ...organisationDetails };
-		organisation[name] = parseInt(value);
+		organisation[name] = name === 'cycleCompletionPeriod' ? value : parseInt(value);
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
@@ -435,6 +440,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 		if (name === 'isEmailExecutionPeriod' && !checked) {
 			organisation['emailExecutionPeriod'] = 0;
+		}
+		if (name === 'isCycleCompletion') {
+			organisation['cycleCompletionPeriod'] = checked ? '7,3' : '';
+			organisation['isAllConsecutiveDay'] = false;
 		}
 
 		setOrganisationDetails(organisation);

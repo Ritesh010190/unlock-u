@@ -496,28 +496,31 @@ export const Align: React.FC<any> = (props: any) => {
 												<MeetingDays /> {t('Email triggers x days pre-cycle')}
 											</>
 										}
-										placeholder={t('ExecutionPeriodLabel')}
-										value={organisationDetails?.cycleCompletionPeriod || Enums.ZERO}
+										placeholder={t('Email triggers x days pre-cycle')}
+										value={organisationDetails?.cycleCompletionPeriod || ''}
 										name='cycleCompletionPeriod'
 										InputLabelProps={{
 											shrink: true,
 										}}
-										type='number'
 										InputProps={{
 											disabled: !organisationDetails?.isCycleCompletion,
-											endAdornment: (
-												<InputAdornment position='end'>
-													<>
-														<span className='days-short-text'>{t('max30Days')}</span>
-													</>
-												</InputAdornment>
-											),
+											// endAdornment: (
+											// 	<InputAdornment position='end'>
+											// 		<>
+											// 			<span className='days-short-text'>{t('max30Days')}</span>
+											// 		</>
+											// 	</InputAdornment>
+											// ),
 										}}
 										onChange={(e) => {
-											let value = parseInt(e.target.value) || Enums.ZERO;
-											value >= Enums.ZERO &&
-												value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+											// let value = parseInt(e.target.value) || Enums.ZERO;
+											// value >= Enums.ZERO &&
+											// 	value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+											const value = e.target.value || '';
+											const regex = /^[0-9,]+$/;
+											if (regex.test(value)) {
 												handleOrganisationFieldsChange(e);
+											}
 										}}
 										onBlur={(e) => {
 											handleOrganisationFieldsBlur(e);
@@ -546,12 +549,13 @@ export const Align: React.FC<any> = (props: any) => {
 								<FormControlLabel
 									control={
 										<Checkbox
+											id='isAllConsecutiveDay'
 											name='isAllConsecutiveDay'
-											checked={organisationDetails?.isAllConsecutiveDay}
+											checked={Boolean(organisationDetails?.isAllConsecutiveDay)}
 											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
 											icon={<BorderCheckboxIcon />}
 											checkedIcon={<CheckedIcon />}
-											id='isAllConsecutiveDay'
 										/>
 									}
 									label={t('Send daily emails before cycle ends')}
