@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Box, Typography, Button, Switch, FormControlLabel, Avatar, Tooltip } from '@material-ui/core';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { checkUnSavePopUpVisible, getUserDetails, getUserName } from '../../../config/utils';
-import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, NextIcon } from '../../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -54,6 +54,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
 	const [assessmentPopup, setAssessmentPopup] = useState<any>({ open: false, details: null });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [isInitialRender, setIsInitialRender] = useState<boolean>(true);
 
 	useEffect(() => {
 		if (multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections) {
@@ -61,6 +62,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 			setAssessmentFormDetails(
 				addQuestionNumber(multipleAssessmentResponse?.multiplePerformanceRoleLinkedFormSections)
 			);
+			setIsInitialRender(true);
 		}
 		if (multipleAssessmentResponse) {
 			dispatch(showLoader(false));
@@ -486,6 +488,24 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 			console.error(error);
 		}
 	};
+
+	const handlePreviousQuestionClick = (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleNextQuestionClick = (e: any) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	const updateAssessmentFormDetails = (
 		employeeInfo: any,
 		sectionIndex: number,
@@ -658,23 +678,37 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 									className='user-assessment-ques-area'
 									key={`section_index_value_${performanceRoleLinkedFormSectionId}`}
 								>
-									<Box className='user-assessment-ques-head'>
+									{/* <Box className='user-assessment-ques-head'>
 										<Typography variant='h5'>{section?.name || ''}</Typography>
 										<Typography>{section?.description || ''}</Typography>
-									</Box>
+									</Box> */}
 									{multiplePerformanceRoleLinkedFormDetails && multiplePerformanceRoleLinkedFormDetails?.length ? (
 										multiplePerformanceRoleLinkedFormDetails.map((question: any, questionIndex: number) => {
 											const { questionsType, multipleRatingAssessmentDetail } = question;
 											return (
 												<Box
+													// style={
+													// 	!isViewMode
+													// 		? {
+													// 				display:
+													// 					question?.isQuestionVisible || (questionIndex === 0 && sectionIndex === 0)
+													// 						? ''
+													// 						: 'none',
+													// 		  }
+													// 		: {}
+													// }
 													key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 													id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_`}
 												>
-													<Box
-														className='user-assess-ques-list'
-														key={`section_question_employee_index_value_`}
-														id={`section_question_employee_index_value_`}
-													>
+													{questionIndex === 0 ? (
+														<Box className='user-assessment-ques-head'>
+															<Typography variant='h5'>{section?.name || ''}</Typography>
+															<Typography>{section?.description || ''}</Typography>
+														</Box>
+													) : (
+														<></>
+													)}
+													<Box className='user-assess-ques-list'>
 														<Box className={`user-assess-ques-panel light-blue-panel multi-user-assess`}>
 															<Box className={'user-assess-ques-type user-assess-ques-rating'}>
 																<Box className='user-assess-ques-title'>
@@ -781,7 +815,12 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
-																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
+																								isActionMenuHidden={
+																									callingType === 'MyTeamAssessment' ||
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																										? true
+																										: false
+																								}
 																							/>
 																						</>
 																					) : questionsType === Enums.TWO ? (
@@ -853,7 +892,12 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
-																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
+																								isActionMenuHidden={
+																									callingType === 'MyTeamAssessment' ||
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																										? true
+																										: false
+																								}
 																							/>
 																						</>
 																					) : questionsType === Enums.THREE ? (
@@ -930,7 +974,12 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
-																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
+																								isActionMenuHidden={
+																									callingType === 'MyTeamAssessment' ||
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																										? true
+																										: false
+																								}
 																							/>
 																						</>
 																					) : questionsType === Enums.FOUR ? (
@@ -963,7 +1012,12 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																								isMultipleUserAssessment={true}
 																								employeeDetails={employee}
 																								handleEmployeeActionClick={handleEmployeeActionClick}
-																								isActionMenuHidden={callingType === 'MyTeamAssessment' ? true : false}
+																								isActionMenuHidden={
+																									callingType === 'MyTeamAssessment' ||
+																									callingType === 'ThreeSixtyBulkAssessmentFromUser'
+																										? true
+																										: false
+																								}
 																							/>
 																						</>
 																					) : (
@@ -1014,6 +1068,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 										disabled={loader}
 										handleClick={handleSaveAsDraftAssessmentForm}
 									/>
+									{/* {!isInitialRender ? ( */}
 									<OKRButton
 										className={'btn-primary'}
 										id={'btn-submit'}
@@ -1021,15 +1076,25 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 										disabled={loader}
 										handleClick={handleSubmitAssessmentForm}
 									/>
-									{/* <Box className='sliding-btn'>
-									<OKRButton
-										className={'btn-link prev-link'}
-										id={'btn-delete'}
-										text={t('Previous')}
-										icon={<NextIcon />}
-									/>
-									<OKRButton className={'btn-link next-link'} id={'btn-delete'} text={t('Next')} icon={<NextIcon />} />
-								</Box> */}
+									{/* ) : (
+										<></>
+									)}
+									<Box className='sliding-btn'>
+										<OKRButton
+											className={'btn-link prev-link'}
+											// id={'btn-delete'}
+											text={t('Previous')}
+											icon={<NextIcon />}
+											handleClick={handlePreviousQuestionClick}
+										/>
+										<OKRButton
+											className={'btn-link next-link'}
+											// id={'btn-delete'}
+											text={t('Next')}
+											icon={<NextIcon />}
+											handleClick={handleNextQuestionClick}
+										/>
+									</Box> */}
 								</Box>
 							</Box>
 						</>
