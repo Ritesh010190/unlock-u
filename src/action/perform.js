@@ -19,6 +19,7 @@ import {
 	validateNomineeApi,
 	ManagerNomineeApi,
 	validateIsNomineeDeletedAPI,
+	getAssessmentVisibility,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
@@ -48,6 +49,7 @@ import {
 	GET_EMPLOYEE_FINAL_RATING_PENDING,
 	IS_DATA_LOADING,
 	RESET_THREE_SIXTY_ASSESSMENT_DETAILS,
+	GET_TEAM_USER_DATA_SUCCESS,
 } from './actionTypes';
 import { showLoader } from './common';
 
@@ -275,6 +277,10 @@ const getEmployeeFinalRatingFailed = (error) => ({
 	payload: error,
 });
 
+export const setTeamUserDataCompleted = (payload) => ({
+	type: GET_TEAM_USER_DATA_SUCCESS,
+	payload,
+});
 export const getEmployeesFinalRating = (data) => {
 	return (dispatch) => {
 		dispatch(getEmployeeFinalRatingPending());
@@ -381,5 +387,11 @@ export const getMultipleAssessmentForThreeSixty = (data) => {
 export const validateIsNomineeDeleted = (data) => {
 	return () => {
 		return validateIsNomineeDeletedAPI(data);
+	};
+};
+
+export const getAssessmentVisibilityApi = (payload) => {
+	return () => {
+		return getAssessmentVisibility(payload);
 	};
 };

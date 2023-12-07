@@ -5,16 +5,17 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { AnimatedIcon } from './AnimatedIcon';
 
 export const NoSearchRecord: React.FC<any> = (props) => {
+	const { selectForm = false } = props;
 	const { t } = useTranslation();
 
 	return (
 		<Box className='search-no-record-global'>
 			<Box className='no-record-message'>
 				<Typography variant='h2' component='h2'>
-					{t('CommonOOPS')}
+					{selectForm ? t('noSearch') : t('CommonOOPS')}
 				</Typography>
 				<Typography variant='h6' className='no-sentence-case'>
-					{t('globalSearchNoRecord')}
+					{selectForm ? t('differentKeyword') : t('globalSearchNoRecord')}
 				</Typography>
 
 				<AnimatedIcon

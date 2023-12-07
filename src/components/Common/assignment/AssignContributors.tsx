@@ -245,7 +245,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let isMetricChanged = keyAttribute.isMetricChanged ? true : false;
 			const apiRes = await props.getOwnerTeamsData(
 				'?teamId=' +
-					teamId +
+					(teamId ? teamId : 0) +
 					'&sourceId=' +
 					sourceId +
 					'&goalKeyId=' +

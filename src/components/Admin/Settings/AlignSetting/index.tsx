@@ -125,6 +125,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
+	const [cycleCompletionPeriodError, setCycleCompletionPeriodError] = useState<any>({
+		error: '',
+		helperText: '',
+		type: '',
+	});
 	const [defaultOkrTagNameError, setDefaultOkrTagNameError] = useState<any>({
 		error: false,
 		helperText: '',
@@ -320,6 +325,19 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			});
 			return false;
 		}
+		if (
+			(!organisationDetails?.cycleCompletionPeriod || organisationDetails?.cycleCompletionPeriod?.trim() === '') &&
+			organisationDetails?.isCycleCompletion
+		) {
+			setZeroNotAllowed(true);
+			setCycleCompletionPeriodError({
+				error: t('zeroNotAllowedText'),
+				helperText: t('zeroNotAllowedText'),
+				type: 'cycleCompletionPeriod',
+			});
+
+			return false;
+		}
 		setShowLoader(true);
 		let orgData = {
 			teamId: organisationDetails.teamId,
@@ -334,10 +352,17 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			defaultOkrTagName: organisationDetails?.defaultOkrTagName
 				? organisationDetails?.defaultOkrTagName?.trim()
 				: 'Default',
+			isCycleCompletion: organisationDetails.isCycleCompletion,
+			cycleCompletionPeriod: organisationDetails?.cycleCompletionPeriod
+				? organisationDetails.cycleCompletionPeriod
+						.split(',')
+						.filter((item: any) => item)
+						.join(',')
+				: organisationDetails.cycleCompletionPeriod,
+			isAllConsecutiveDay: organisationDetails?.isAllConsecutiveDay || false,
 		};
-
-		const response = await props.updateAlignSettings(orgData);
-		if (response && response.data.status === 200) {
+		const response: any = await props.updateAlignSettings(orgData);
+		if (response && response?.data?.status === 200) {
 			setShowLoader(false);
 			showApiMsgs(t('alignSettingsUpdatedSuccess'), 'success');
 			setDefaultOkrTagNameError({
@@ -347,9 +372,9 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			});
 			props.getParentOrganization();
 		} else {
-			const responseAPI = response.data.messageList;
+			const responseAPI = response?.data?.messageList || {};
 			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
+			const messages = keys && keys?.length ? keys?.map((item) => responseAPI[item]) : t('someErrorOccurred');
 			showApiMsgs(`${messages}`, 'error');
 			setShowLoader(false);
 		}
@@ -377,7 +402,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			setZeroNotAllowed(false);
 		}
 		let organisation = { ...organisationDetails };
-		organisation[name] = parseInt(value);
+		organisation[name] = name === 'cycleCompletionPeriod' ? value : parseInt(value);
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
@@ -415,6 +440,10 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 
 		if (name === 'isEmailExecutionPeriod' && !checked) {
 			organisation['emailExecutionPeriod'] = 0;
+		}
+		if (name === 'isCycleCompletion') {
+			organisation['cycleCompletionPeriod'] = checked ? '7,3' : '';
+			organisation['isAllConsecutiveDay'] = false;
 		}
 
 		setOrganisationDetails(organisation);
@@ -631,6 +660,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									setDefaultOkrTagNameError={setDefaultOkrTagNameError}
 									handleDefaultOkrTagNameChange={handleDefaultOkrTagNameChange}
 									organisationDetails={organisationDetails}
+									cycleCompletionPeriodError={cycleCompletionPeriodError}
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>

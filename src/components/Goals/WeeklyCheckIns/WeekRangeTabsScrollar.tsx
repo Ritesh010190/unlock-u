@@ -240,6 +240,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 											? { stateDefinitions: stateDefinitions, dateStates: dateRanges, defaultState: 'available' }
 											: {}
 									}
+									popperClassName={'calender-control-popover future-checkins-calender'}
 								/>
 							</Box>
 						) : (

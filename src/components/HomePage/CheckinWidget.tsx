@@ -72,7 +72,9 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 													<></>
 												)}
 											</Typography>
-											<Typography variant='h6'>{item.displayDate}</Typography>
+											<Typography variant='h6' className='font-weight-normal'>
+												{item.displayDate}
+											</Typography>
 										</ListItem>
 									))}
 								</>

@@ -34,8 +34,8 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';
-import '../../../styles/pages/perform/my-teams-assessment.scss';
-import '../../../styles/pages/perform/performanceAssessment.scss';
+// import '../../../styles/pages/perform/my-teams-assessment.scss';
+// import '../../../styles/pages/perform/performanceAssessment.scss';
 import {
 	AlertInfoIcon,
 	DirectReportReviewIcon,
@@ -56,6 +56,7 @@ import { getOkrMasterData } from '../../../action/myGoal';
 import { TeamNomineeeAssessment } from '../ThreeSixtyAssessment/TeamNomineeeAssessment';
 import { NominateMainDrawer } from '../NominateMainDrawer';
 import { UserSnapshot } from '../../Common/UserSnapshot';
+import { NoRecordPerformance } from '../../UserPerformance/NoRecordPerformance';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -1043,7 +1044,7 @@ export const TeamsAssessment = (props: any) => {
 												</TableBody>
 											</Table>
 										) : (
-											<></>
+											<NoRecordPerformance message={'No data found team'} />
 										)}
 									</TableContainer>
 									{showNote && !performanceCycle?.isCycleCompleted && (

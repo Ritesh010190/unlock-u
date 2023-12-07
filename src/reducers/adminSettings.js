@@ -5,6 +5,10 @@ import {
 	PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS,
 	UPDATE_COMPETENCY_RATING_TAB_VALUE,
 	CURRENT_TAB_SELECTION,
+	QUESTION_TYPE_MASTER_FAILED,
+	QUESTION_TYPE_MASTER_SUCCESS,
+	MANAGE_SCALE_LIST_FAILED,
+	MANAGE_SCALE_LIST_SUCCESS,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -14,6 +18,10 @@ const INITIAL_STATE = {
 	performanceReviewCoreValueError: null,
 	competencyRatingSettingTabValue: 0,
 	selectionValue: '',
+	questionTypeMasterData: null,
+	questionTypeMasterError: null,
+	manageScaleListResponse: null,
+	manageScaleListError: null,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -51,6 +59,30 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				selectionValue: action.payload,
+			};
+		case QUESTION_TYPE_MASTER_SUCCESS:
+			return {
+				...state,
+				questionTypeMasterData: action.payload || {},
+				questionTypeMasterError: null,
+			};
+		case QUESTION_TYPE_MASTER_FAILED:
+			return {
+				...state,
+				questionTypeMasterData: null,
+				questionTypeMasterError: action.payload,
+			};
+		case MANAGE_SCALE_LIST_SUCCESS:
+			return {
+				...state,
+				manageScaleListResponse: action.payload || [],
+				manageScaleListError: null,
+			};
+		case MANAGE_SCALE_LIST_FAILED:
+			return {
+				...state,
+				manageScaleListResponse: [],
+				manageScaleListError: action.payload,
 			};
 
 		default:

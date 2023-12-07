@@ -1,6 +1,7 @@
 /* eslint-disable react/react-in-jsx-scope */
 import React from 'react';
 import { DefaultIcon, HayHandIcon } from './svg/CommonSvg';
+import { getLocalStorageItem } from '../services/StorageService';
 
 export const CHART_COLOR = ['#6C5BFA', '#8FC3F6', '#FA989D'];
 export const TEAMS_CHART_COLOR = ['#8FC3F6', '#FA989D', '#45E7BA'];
@@ -86,8 +87,8 @@ export const ratingLabels = {
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
 
 //**** For MS Login Regular Use****************************************** */
-// export const DefaultOrigin = 'https://dev.unlockokr.com';
-// export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
+// export const DefaultOrigin = 'https://dev.unlocku.com';
+// export const WithoutHttpDefaultOrigin = 'dev.unlocku.com';
 
 //For Checking Custom Created Instance for DB Login ********************
 export const DefaultOrigin = 'https://dev.unlocku.com';
@@ -465,9 +466,12 @@ export const unlockLearnChangeUrlForDomains = {
 	1: 'compunnel',
 };
 // Constant for UnlockU redirection ************
+const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
 export const LEARNINGU = Object.values(unlockLearnChangeUrlForDomains).includes(window.location.host.split('.')[0])
 	? process.env.REACT_APP_LEARNINGU_INFO
-	: process.env.REACT_APP_LEARNINGU; //'https://unlock-u.unlocklearn.com/sso/login.php';
+	: tenantData?.learnUrl
+	? `${tenantData?.learnUrl}/${process.env.REACT_APP_LEARNINGU}`
+	: ''; //'https://unlock-u.unlocklearn.com/sso/login.php';
 export const UNLOCKKEY = 'UnlockWork';
 export const UNLOCKAPPNAME = 'Unlock:Work';
 export const UNLOCKACADEMYACTION = 'academy';

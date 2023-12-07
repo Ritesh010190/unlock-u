@@ -33,7 +33,13 @@ import {
 	RECOGNIZE,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
-import { OrgReportsIcon, Perform360Icon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
+import {
+	OrgReportsIcon,
+	Perform360Icon,
+	ReportsIcon,
+	TeamReportsIcon,
+	TeamUserIcon,
+} from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -390,7 +396,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
 											onClick={(e) => handleMenuClick(e, 1, PERFORM)}
 										>
-											<TeamReviewIcon />
+											<TeamUserIcon />
+
 											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
 											<Badge
 												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
