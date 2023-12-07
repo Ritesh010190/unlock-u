@@ -1807,7 +1807,7 @@
 	"threeSixtyDuedates":"Due dates for assessments: 360&#176; - {{dueDate}}",
 	"threeSixtyNote":"Score to be calculated upon {{count}}",
 	"threeSixtyNote1":"The score may not be visible immediately due to admin settings",
-	"threeSixtyNote2":"Some team members cannot be selected final rating, because their manager assessment is pending",
+	"threeSixtyNote2":"Some team members cannot be selected for final rating, because their manager assessment is pending",
 	"selfLabel":"Self",
 	"managerLabel":"Manager",
 	"FinalLabel":"Final",
