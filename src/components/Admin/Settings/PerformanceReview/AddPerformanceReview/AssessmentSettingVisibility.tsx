@@ -322,6 +322,42 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							)}
 						</List>
 					</Box>
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box className='required-field '>
+									<Typography>{t('finalRatingComment')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 2);
+									}}
+									selectedValue={getValue('threeSixtyScoreVisibilty', 2)}
+									itemData={[{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') }]}
+									isDisabled={editableDetails?.status === Enums.THREE}
+									name={'threeSixtyScoreVisibilty'}
+								/>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								<Box>
+									<Typography>{t('afterFinalManagerRating')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col4'>
+								<Box>
+									<Typography>{t('hide')}</Typography>
+								</Box>
+							</ListItem>
+						</List>
+						<FormControlLabel
+							className='final-rt-comment-lbl'
+							control={<Switch name='isCommentMandatory' />}
+							label={t('isCommentsMandatory')}
+						/>
+					</Box>
 				</Box>
 			</Box>
 		</>

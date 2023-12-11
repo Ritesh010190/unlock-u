@@ -1675,7 +1675,7 @@
 	"weightageValidation":"Weightage of all sections should be 100%",
 	"sectionWeightage":"Section Weightage",
 	"selectForm":"Select form",
-	"assessmentVisibility":"Assessment Score Visibility",
+	"assessmentVisibility":"Score and Comment settings",
 	"selfRatingScore":"Self rating score",
 	"managerRatingScore":"Manager rating score",
 	"threeSixty":"360&#176;",
@@ -1815,5 +1815,7 @@
 	"scoreInfo1":"Score is calculated upon ",
 	"scoreInfo2":"The score may not be visible due to admin settings.",
 	"resumeAssessment": "Resume Assessment",
-	"cycleCompletion":"Cycle completion"
+	"cycleCompletion":"Cycle completion",
+	"finalRatingComment":"Final Rating Comment",
+	"isCommentsMandatory":"is comments mandatory"
 }
