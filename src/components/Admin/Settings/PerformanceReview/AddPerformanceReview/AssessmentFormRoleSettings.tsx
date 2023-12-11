@@ -204,9 +204,13 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										 */}{' '}
 										<Box className=''>
 											{getAssementFormLabel(coreRecord, 1)}
-											{/* <Typography className='error-field'>
-										<ErrorIcon /> {t('addAssessmentForm')}
-									</Typography> */}
+											{hasError(0) ? (
+												<Typography className='error-field'>
+													<ErrorIcon /> {t('addAssessmentForm')}
+												</Typography>
+											) : (
+												''
+											)}
 										</Box>
 									</ListItem>
 								)}
@@ -241,9 +245,13 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 											 */}{' '}
 											<Box className=''>
 												{getAssementFormLabel(record, 1)}
-												{/* <Typography className='error-field'>
-										<ErrorIcon /> {t('addAssessmentForm')}
-									</Typography> */}
+												{hasError(record.performanceRoleId) ? (
+													<Typography className='error-field'>
+														<ErrorIcon /> {t('addAssessmentForm')}
+													</Typography>
+												) : (
+													''
+												)}
 											</Box>
 										</ListItem>
 									)}

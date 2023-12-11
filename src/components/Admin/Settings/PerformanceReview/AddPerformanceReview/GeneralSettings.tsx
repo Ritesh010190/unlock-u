@@ -139,6 +139,15 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								? true
 								: false
 						}
+						helperText={
+							performanceReviewError?.type === 'performanceReviewName' &&
+							performanceReviewError?.helperText && (
+								<Fragment>
+									<ErrorIcon />
+									{performanceReviewError?.helperText}
+								</Fragment>
+							)
+						}
 					/>
 					{/* {performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
 						<Typography className='error-field'>
@@ -190,13 +199,13 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								}
 							/>
 
-							{/* {cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
+							{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
 								<Typography className='error-field'>
 									<ErrorIcon /> {cycleDurationError?.helperText}
 								</Typography>
 							) : (
 								<></>
-							)} */}
+							)}
 						</Box>
 						<Typography variant='h6'>{t('assessmentPeriodLabel')}</Typography>
 					</Box>
@@ -243,13 +252,13 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								isDatePickerDisable={type === 'View' ? true : false}
 							/>
 
-							{/* {completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
+							{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
 								<Typography className='error-field'>
 									<ErrorIcon /> {completeByError?.helperText}
 								</Typography>
 							) : (
 								<></>
-							)} */}
+							)}
 						</Box>
 						<Typography variant='h6'>{t('completeByNote')}</Typography>
 					</Box>
@@ -262,8 +271,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Box className='full-width-field'>
 						<Box
 							className={`helperText-bottom ${
-								performancePeriodByError?.type === 'performancePeriod' &&
-								performancePeriodByError?.helperText === 'performancePeriod'
+								performancePeriodByError?.type === 'performancePeriod' && performancePeriodByError?.helperText
 									? 'custom-error-field'
 									: ''
 							}`}
@@ -306,6 +314,13 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 									type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
 								}
 							/>
+							{performancePeriodByError?.type === 'performancePeriod' && performancePeriodByError?.helperText ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {performancePeriodByError?.helperText}
+								</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 						<Typography variant='h6'>{t('performancePeriodLabel')}</Typography>
 					</Box>

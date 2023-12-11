@@ -6,6 +6,7 @@ import { VisibilitySettingDropdown } from './VisibilitySettingDropdown';
 import { EnumPerformanceScoreVisibilitySettings, Enums } from '../../../../../config/enums';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { formatFeedbackDate } from '../../../../../config/utils';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const {
@@ -305,6 +306,13 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											placeholderText={t('selectedDate')}
 											isDatePickerDisable={finalRatingDuration === null || editableDetails?.status === Enums.THREE}
 										/>
+										{visibilityError?.type === 'assessmentVisibility' && visibilityError?.helperText ? (
+											<Typography className='error-field'>
+												<ErrorIcon /> {visibilityError?.helperText}
+											</Typography>
+										) : (
+											<></>
+										)}
 									</Box>
 								</ListItem>
 							)}
