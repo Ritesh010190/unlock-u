@@ -20,6 +20,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 		visibilityError,
 		staticErrorObj,
 		editableDetails,
+		setPerformanceFormData,
 	} = props;
 	const { t } = useTranslation();
 
@@ -333,12 +334,15 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								<VisibilitySettingDropdown
 									{...props}
 									handleDropdownChange={(name: string, item: any) => {
-										handleDropdownChange(name, item.id, 2);
+										handleDropdownChange(name, item.id, 1);
 									}}
-									selectedValue={getValue('threeSixtyScoreVisibilty', 2)}
-									itemData={[{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') }]}
+									selectedValue={getValue('finalRatingCommentsVisiblity', 1)}
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: 7, label: t('tt') },
+									]}
 									isDisabled={editableDetails?.status === Enums.THREE}
-									name={'threeSixtyScoreVisibilty'}
+									name={'finalRatingCommentsVisiblity'}
 								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
@@ -354,7 +358,15 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						</List>
 						<FormControlLabel
 							className='final-rt-comment-lbl'
-							control={<Switch name='isCommentMandatory' />}
+							control={
+								<Switch
+									name='finalScoreComment'
+									checked={performanceFormData.finalScoreComment}
+									onChange={(event: any) => {
+										setPerformanceFormData({ ...performanceFormData, finalScoreComment: event.target.checked });
+									}}
+								/>
+							}
 							label={t('isCommentsMandatory')}
 						/>
 					</Box>
