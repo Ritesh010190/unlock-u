@@ -1157,7 +1157,7 @@ export const TeamsAssessment = (props: any) => {
 																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
 																			{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen ? (
-																				user.isManagerAssessmentCompleted ? (
+																				user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted ? (
 																					user.finalRatingId <= 0 ? (
 																						<Box className='text-wrap-box'>
 																							{/* <Box className='btn-wrap-box '>
