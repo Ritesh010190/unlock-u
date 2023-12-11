@@ -114,7 +114,13 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 		const marks = marksLength?.map((item: any, index: number) => ({
 			...item,
 			value: index + 1,
-			label: item?.name || index.toString(),
+			// label: item?.name || index.toString(),
+			label:
+				index === 0 || index === marksLength?.length - 1 ? (
+					<span className={`show_slider_label`}>{item?.name || index.toString()}</span>
+				) : (
+					item?.name || index.toString()
+				),
 		}));
 		marks.unshift({
 			value: 0,
