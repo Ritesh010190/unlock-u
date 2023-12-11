@@ -225,7 +225,7 @@ export const SliderRating = (props: any) => {
 											max={
 												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length || 0
 											}
-											valueLabelDisplay='off'
+											valueLabelDisplay={callingFrom === 'AdminAssessmentView' && isViewMode ? 'auto' : 'off'}
 											marks={getDynamicMarks(
 												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 											)}
