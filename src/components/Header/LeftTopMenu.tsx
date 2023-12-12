@@ -10,6 +10,7 @@ import {
 	LearningPlusIcon,
 	LearnLinkIcon,
 	OrgChartIcon,
+	PerformanceAssessmentIcon,
 	PerformanceIcon,
 	ReportsLinkIcon,
 	RewardsIcon,
@@ -31,6 +32,7 @@ import {
 	ENGAGE,
 	PERFORM,
 	RECOGNIZE,
+	PERFORM_DEVELOPMENT,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import {
@@ -83,6 +85,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			dispatch(currentEngageTabs(tabToOpen));
 			props.updateRoute(ENGAGE);
 			props.switchUser(e, 'user', ENGAGE);
+		} else if (routeToOpen === PERFORM_DEVELOPMENT) {
+			dispatch(currentDashboardTabForSO(false));
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute(PERFORM_DEVELOPMENT);
+			props.switchUser(e, 'user', PERFORM_DEVELOPMENT);
 		} else if (routeToOpen === PERFORM) {
 			dispatch(currentDashboardTabForSO(false));
 			props.currentDashboardTab(tabToOpen);
@@ -381,57 +388,93 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								></Badge>
 							}
 							children={
-								<List className='left-sub-menu' disablePadding>
-									<ListItem
-										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
-										id='my-assessment-link'
-										onClick={(e) => handleMenuClick(e, 0, PERFORM)}
-									>
-										<SelfReviewIcon />
+								<>
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('prsDevelopment')}</Typography>
+										<List className='left-sub-menu' disablePadding>
+											<ListItem
+												id='feedback-link'
+												className={`${
+													props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0 ? 'active' : ''
+												}`}
+												onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
+											>
+												<GiveFeedbackIcon />
+												<Typography variant='h5'>{t('feedbackLabel')}</Typography>
+											</ListItem>
+											<ListItem
+												id='prs-improvement-plan'
+												className={`${
+													props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1 ? 'active' : ''
+												}`}
+												onClick={(e) => handleMenuClick(e, 1, PERFORM_DEVELOPMENT)}
+											>
+												<PerformanceAssessmentIcon />
+												<Typography variant='h5'>{t('prsImprovementPlan')}</Typography>
+											</ListItem>
+										</List>
+									</Box>
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
+										<List className='left-sub-menu' disablePadding>
+											<ListItem
+												className={`${
+													props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''
+												}`}
+												id='my-assessment-link'
+												onClick={(e) => handleMenuClick(e, 0, PERFORM)}
+											>
+												<SelfReviewIcon />
 
-										<Typography variant='h5'>{t('myAssessment')}</Typography>
-										{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
-											props.currentRoute !== PERFORM) && (
-											<Badge
-												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-												variant='dot'
-												className='dot-bubble'
-												overlap='circular'
-											></Badge>
-										)}
-									</ListItem>
-									{props?.userDetail?.directReports && (
-										<ListItem
-											id='my-team-assessment-link'
-											className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
-											onClick={(e) => handleMenuClick(e, 1, PERFORM)}
-										>
-											<TeamUserIcon />
+												<Typography variant='h5'>{t('myAssessment')}</Typography>
+												{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
+													props.currentRoute !== PERFORM) && (
+													<Badge
+														invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												)}
+											</ListItem>
+											{props?.userDetail?.directReports && (
+												<ListItem
+													id='my-team-assessment-link'
+													className={`${
+														props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''
+													}`}
+													onClick={(e) => handleMenuClick(e, 1, PERFORM)}
+												>
+													<TeamUserIcon />
 
-											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
-											{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
-												props.currentRoute !== PERFORM) && (
-												<Badge
-													invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-													variant='dot'
-													className='dot-bubble'
-													overlap='circular'
-												></Badge>
+													<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
+													{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
+														props.currentRoute !== PERFORM) && (
+														<Badge
+															invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+															variant='dot'
+															className='dot-bubble'
+															overlap='circular'
+														></Badge>
+													)}
+												</ListItem>
 											)}
-										</ListItem>
-									)}
-									<ListItem
-										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
-										id='assessment-three-sixty-link'
-										onClick={(e) => handleMenuClick(e, 2, PERFORM)}
-									>
-										<Perform360Icon />
-										<Typography
-											variant='h5'
-											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
-										></Typography>
-									</ListItem>
-								</List>
+											<ListItem
+												className={`${
+													props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''
+												}`}
+												id='assessment-three-sixty-link'
+												onClick={(e) => handleMenuClick(e, 2, PERFORM)}
+											>
+												<Perform360Icon />
+												<Typography
+													variant='h5'
+													dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+												></Typography>
+											</ListItem>
+										</List>
+									</Box>
+								</>
 							}
 						/>
 					</ListItem>

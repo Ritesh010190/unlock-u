@@ -1816,5 +1816,7 @@
 	"scoreInfo1":"Score is calculated upon ",
 	"scoreInfo2":"The score may not be visible due to admin settings.",
 	"resumeAssessment": "Resume Assessment",
-	"cycleCompletion":"Cycle completion"
+	"cycleCompletion":"Cycle completion",
+	"prsImprovementPlan":"Performance Improvement Plan ",
+	"prsDevelopment":"Performance Development"
 }
