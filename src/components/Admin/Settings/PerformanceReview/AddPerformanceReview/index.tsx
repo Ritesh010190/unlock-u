@@ -743,7 +743,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (!selectedPerformacePeriodDateRange) {
 			setPerformancePeriodByError({
 				error: t('completeByErrorMsg'),
-				helperText: 'performancePeriod',
+				helperText: t('performancePeriodErrorMsg'),
 				type: 'performancePeriod',
 			});
 			moveScrollToBox('general_setting_scroll');
