@@ -375,7 +375,7 @@ export const TeamAssessmentHeader = (props: any) => {
 														)
 													) : takeAssessmentData.isFinalRatingScoreVisible ? (
 														<Typography variant='h6' className='overall-txt'>
-															takeAssessmentData.finalRating
+															{takeAssessmentData.finalRating}
 														</Typography>
 													) : (
 														<Typography variant='h6' className='overall-txt'>
