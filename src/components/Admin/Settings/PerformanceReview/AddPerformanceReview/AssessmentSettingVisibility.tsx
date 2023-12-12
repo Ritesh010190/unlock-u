@@ -76,19 +76,22 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						{isSelfRatingOn() && (
 							<ListItem className='assessment-form-role-col2'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
-									<span className='txt-wrap'>{t('self')}</span>
+									<span className='txt-wrap'>{`${t('visibleTo')} ${t('directReportLabel')}`}</span>
 								</Typography>
 							</ListItem>
 						)}
 						<ListItem className='assessment-form-role-col3'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-manager'}>
-								<span className='txt-wrap'>{t('Manager')}</span>
+								<span className='txt-wrap'>{`${t('visibleTo')} ${t('managerLabel')}`}</span>
 							</Typography>
 						</ListItem>
 						{isThreeSixtyOn() && (
 							<ListItem className='assessment-form-role-col4'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
-									<span className='txt-wrap' dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
+									<span
+										className='txt-wrap'
+										dangerouslySetInnerHTML={{ __html: t('visibleTo') + ' ' + t('assessee360degree') }}
+									></span>
 								</Typography>
 							</ListItem>
 						)}

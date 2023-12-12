@@ -1817,5 +1817,6 @@
 	"resumeAssessment": "Resume Assessment",
 	"cycleCompletion":"Cycle completion",
 	"finalRatingComment":"Final Rating Comment",
-	"isCommentsMandatory":"is comments mandatory"
+	"isCommentsMandatory":"is comments mandatory",
+	"visibleTo":"visible to"
 }
