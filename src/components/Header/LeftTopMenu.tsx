@@ -64,6 +64,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const userDetail = getUserDetails();
+	const [menuOpen, setMenuOpen] = React.useState('');
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (okrCreationInProgress) {
@@ -365,9 +366,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnTooltip={t('performanceLabel')}
 							btnId={'perform-link'}
 							isActive={props.currentRoute === PERFORM}
+							menuOpen={menuOpen}
+							setMenuOpen={setMenuOpen}
 							btnText={
 								<Badge
-									invisible={performanceAlert && !performanceAlert?.isAlert}
+									invisible={
+										(performanceAlert && !performanceAlert?.isAlert) ||
+										props.currentRoute === PERFORM ||
+										menuOpen === 'perform-link'
+									}
 									variant='dot'
 									className='dot-bubble'
 									overlap='circular'
@@ -383,12 +390,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<SelfReviewIcon />
 
 										<Typography variant='h5'>{t('myAssessment')}</Typography>
-										<Badge
-											invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-											variant='dot'
-											className='dot-bubble'
-											overlap='circular'
-										></Badge>
+										{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
+											props.currentRoute !== PERFORM) && (
+											<Badge
+												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+												variant='dot'
+												className='dot-bubble'
+												overlap='circular'
+											></Badge>
+										)}
 									</ListItem>
 									{props?.userDetail?.directReports && (
 										<ListItem
@@ -399,12 +409,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<TeamUserIcon />
 
 											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
-											<Badge
-												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-												variant='dot'
-												className='dot-bubble'
-												overlap='circular'
-											></Badge>
+											{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
+												props.currentRoute !== PERFORM) && (
+												<Badge
+													invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											)}
 										</ListItem>
 									)}
 									<ListItem

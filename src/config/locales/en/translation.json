@@ -1689,6 +1689,7 @@
 	"threeSixtyRatingScore":"360&#176; rating Score",
 	"otherValidation":"Please enter the number between 5 to 100",
 	"performancePeriod":"Performance Period",
+	"performancePeriodErrorMsg":"Please select Performance Period",
 	"performancePeriodLabel":"For which the users will be assessed",
 	"assessmentPeriodLabel":"Users will be able to take the assessment by this period",
 	"dragDropLabel":"Drag & drop",
