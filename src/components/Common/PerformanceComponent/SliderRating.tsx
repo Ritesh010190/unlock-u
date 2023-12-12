@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Typography, Collapse, Slider, Avatar, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
+import {
+	Box,
+	Typography,
+	Collapse,
+	Slider,
+	Avatar,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Tooltip,
+} from '@material-ui/core';
 
 import { CommentIcon, SelfReviewIcon } from '../../../config/svg/CommonSvg';
 
@@ -50,6 +60,21 @@ export const SliderRating = (props: any) => {
 	useEffect(() => {
 		setSliderWidth(question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length + '0%');
 	}, [question]);
+
+	// const ValueLabelComponent = (props: any) => {
+	// 	const { children, open, value } = props;
+	// 	// console.log('ValueLabelComponent ===> ', question?.questionsName, value);
+	// 	return (
+	// 		<Tooltip open={open} enterTouchDelay={0} placement='top' title={value}>
+	// 			{children}
+	// 		</Tooltip>
+	// 	);
+	// };
+	// const ThumbComponent = (props: any) => {
+	// 	const { children, open, value } = props;
+	// 	console.log('ThumbComponent ===> ', question?.questionsName, value, props);
+	// 	return <span>{children}</span>;
+	// };
 
 	return (
 		<>
@@ -221,11 +246,13 @@ export const SliderRating = (props: any) => {
 													: getDetailsBasedOnKey('ratingValue'),
 												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 											)}
+											// ValueLabelComponent={ValueLabelComponent}
+											// ThumbComponent={ThumbComponent}
 											min={0}
 											max={
 												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length || 0
 											}
-											valueLabelDisplay='off'
+											valueLabelDisplay={callingFrom === 'AdminAssessmentView' && isViewMode ? 'auto' : 'off'}
 											marks={getDynamicMarks(
 												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
 											)}
