@@ -20,6 +20,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 		visibilityError,
 		staticErrorObj,
 		editableDetails,
+		setPerformanceFormData,
 	} = props;
 	const { t } = useTranslation();
 
@@ -75,19 +76,22 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						{isSelfRatingOn() && (
 							<ListItem className='assessment-form-role-col2'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
-									<span className='txt-wrap'>{t('self')}</span>
+									<span className='txt-wrap'>{`${t('visibleTo')} ${t('directReportLabel')}`}</span>
 								</Typography>
 							</ListItem>
 						)}
 						<ListItem className='assessment-form-role-col3'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-manager'}>
-								<span className='txt-wrap'>{t('Manager')}</span>
+								<span className='txt-wrap'>{`${t('visibleTo')} ${t('managerLabel')}`}</span>
 							</Typography>
 						</ListItem>
 						{isThreeSixtyOn() && (
 							<ListItem className='assessment-form-role-col4'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
-									<span className='txt-wrap' dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
+									<span
+										className='txt-wrap'
+										dangerouslySetInnerHTML={{ __html: t('visibleTo') + ' ' + t('assessee360degree') }}
+									></span>
 								</Typography>
 							</ListItem>
 						)}
@@ -321,6 +325,53 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								</ListItem>
 							)}
 						</List>
+					</Box>
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box className='required-field '>
+									<Typography>{t('finalRatingComment')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 1);
+									}}
+									selectedValue={getValue('finalRatingCommentsVisiblity', 1)}
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: 7, label: t('tt') },
+									]}
+									isDisabled={editableDetails?.status === Enums.THREE}
+									name={'finalRatingCommentsVisiblity'}
+								/>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								<Box>
+									<Typography>{t('afterFinalManagerRating')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col4'>
+								<Box>
+									<Typography>{t('hide')}</Typography>
+								</Box>
+							</ListItem>
+						</List>
+						<FormControlLabel
+							className='final-rt-comment-lbl'
+							control={
+								<Switch
+									name='finalScoreComment'
+									checked={performanceFormData.finalScoreComment}
+									onChange={(event: any) => {
+										setPerformanceFormData({ ...performanceFormData, finalScoreComment: event.target.checked });
+									}}
+								/>
+							}
+							label={t('isCommentsMandatory')}
+						/>
 					</Box>
 				</Box>
 			</Box>

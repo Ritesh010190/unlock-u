@@ -27,7 +27,9 @@ export const FinalRatingAssessment: React.FC<any> = (props: any) => {
 					<Box className='final-rating-score-data'>
 						<span>Self-25%</span>
 						<span>Manager-25%</span>
-						<span>360o-25%</span>
+						<span>
+							<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>-25%
+						</span>
 						<span>Committed-25%</span>
 					</Box>
 				</Box>

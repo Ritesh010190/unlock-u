@@ -934,6 +934,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				isVisibleIfFinalCompleted: performanceFormData?.isVisibleIfFinalCompleted || false,
 				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,
 				isVisibleThreeSixtyCompleted: performanceFormData?.isVisibleThreeSixtyCompleted || false,
+				finalScoreComment:performanceFormData.finalScoreComment || false,
 			};
 
 			let performanceVisibilityCopy = [...performanceVisibility];
@@ -1506,6 +1507,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								visibilityError={visibilityError}
 								staticErrorObj={staticErrorObj}
 								editableDetails={editableDetails}
+								setPerformanceFormData={setPerformanceFormData}
 							/>
 						</Box>
 
