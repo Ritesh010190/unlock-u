@@ -243,7 +243,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										<ListItem className='assessment-form-role-col2'>
 											{/* 								error class name error-btn  helperText-bottom
 											 */}{' '}
-											<Box className=''>
+											<Box className={hasError(record.performanceRoleId) ? 'error-btn  helperText-bottom' : ''}>
 												{getAssementFormLabel(record, 1)}
 												{hasError(record.performanceRoleId) ? (
 													<Typography className='error-field'>

@@ -265,7 +265,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									<Box
 										className={`drawer-date-field ${
 											visibilityError?.type === 'assessmentVisibility' && visibilityError?.error
-												? 'custom-error-field'
+												? 'helperText-bottom custom-error-field'
 												: ''
 										}`}
 									>
