@@ -214,7 +214,7 @@ export const TeamAssessmentDetail = (props: any) => {
 					refComp={ref}
 					isFormEdited={isFormEdited}
 					setIsFormEdited={setIsFormEdited}
-					selectedTile={selectedTile}
+					//selectedTile={selectedTile}
 				/>
 			)}
 			{modalProps.open && (

@@ -127,9 +127,18 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 		setAssessmentFormSetting({});
 		setToggleCoreClick(e.target.checked);
 	};
-	const hasError = (index: number) => {
-		return assessmentError && assessmentError.errorOn && assessmentError.errorOn.indexOf(index) !== -1;
+	const hasError = (index: any) => {
+		return assessmentError && assessmentError.errorOn && assessmentError.errorOn[index];
 	};
+	const hasFormError = (index: any, columnIndex: any) => {
+		return (
+			assessmentError &&
+			assessmentError.errorOn &&
+			assessmentError.errorOn[index] &&
+			assessmentError.errorOn[index].indexOf(columnIndex) !== -1
+		);
+	};
+	console.log(assessmentError);
 	return (
 		<>
 			<Box className='assessment-form-role-settings' id='assessment-form-role-settings-sec'>
@@ -202,7 +211,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 									<ListItem className='assessment-form-role-col2'>
 										{/* 								error class name error-btn  helperText-bottom
 										 */}{' '}
-										<Box className=''>
+										<Box className={hasFormError(0, 1) ? 'error-btn  helperText-bottom' : ''}>
 											{getAssementFormLabel(coreRecord, 1)}
 											{hasError(0) ? (
 												<Typography className='error-field'>
@@ -215,11 +224,15 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 									</ListItem>
 								)}
 								<ListItem className='assessment-form-role-col3'>
-									<Box>{getAssementFormLabel(coreRecord, 2)}</Box>
+									<Box className={hasFormError(0, 2) ? 'error-btn  helperText-bottom' : ''}>
+										{getAssementFormLabel(coreRecord, 2)}
+									</Box>
 								</ListItem>
 								{isThreeSixtyOn() && (
 									<ListItem className='assessment-form-role-col4'>
-										<Box>{getAssementFormLabel(coreRecord, 3)}</Box>
+										<Box className={hasFormError(0, 3) ? 'error-btn  helperText-bottom' : ''}>
+											{getAssementFormLabel(coreRecord, 3)}
+										</Box>
 									</ListItem>
 								)}
 							</List>
@@ -243,9 +256,9 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										<ListItem className='assessment-form-role-col2'>
 											{/* 								error class name error-btn  helperText-bottom
 											 */}{' '}
-											<Box className={hasError(record.performanceRoleId) ? 'error-btn  helperText-bottom' : ''}>
+											<Box className={hasFormError(record.performanceRoleId, 1) ? 'error-btn  helperText-bottom' : ''}>
 												{getAssementFormLabel(record, 1)}
-												{hasError(record.performanceRoleId) ? (
+												{hasFormError(record.performanceRoleId, 1) ? (
 													<Typography className='error-field'>
 														<ErrorIcon /> {t('addAssessmentForm')}
 													</Typography>
@@ -256,11 +269,29 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										</ListItem>
 									)}
 									<ListItem className='assessment-form-role-col3'>
-										<Box>{getAssementFormLabel(record, 2)}</Box>
+										<Box className={hasFormError(record.performanceRoleId, 2) ? 'error-btn  helperText-bottom' : ''}>
+											{getAssementFormLabel(record, 2)}
+											{hasFormError(record.performanceRoleId, 2) ? (
+												<Typography className='error-field'>
+													<ErrorIcon /> {t('addAssessmentForm')}
+												</Typography>
+											) : (
+												''
+											)}
+										</Box>
 									</ListItem>
 									{isThreeSixtyOn() && (
 										<ListItem className='assessment-form-role-col4'>
-											<Box>{getAssementFormLabel(record, 3)}</Box>
+											<Box className={hasFormError(record.performanceRoleId, 3) ? 'error-btn  helperText-bottom' : ''}>
+												{getAssementFormLabel(record, 3)}
+												{hasFormError(record.performanceRoleId, 3) ? (
+													<Typography className='error-field'>
+														<ErrorIcon /> {t('addAssessmentForm')}
+													</Typography>
+												) : (
+													''
+												)}
+											</Box>
 										</ListItem>
 									)}
 								</List>

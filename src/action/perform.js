@@ -50,6 +50,7 @@ import {
 	IS_DATA_LOADING,
 	RESET_THREE_SIXTY_ASSESSMENT_DETAILS,
 	GET_TEAM_USER_DATA_SUCCESS,
+	UPDATE_ASSESSMENT_ALERT
 } from './actionTypes';
 import { showLoader } from './common';
 
@@ -395,3 +396,7 @@ export const getAssessmentVisibilityApi = (payload) => {
 		return getAssessmentVisibility(payload);
 	};
 };
+export const updateAssessmentAlert = (payload) => ({
+	type: UPDATE_ASSESSMENT_ALERT,
+	payload,
+});
