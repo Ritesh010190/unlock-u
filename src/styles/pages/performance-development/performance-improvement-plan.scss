@@ -19,10 +19,10 @@
 			@include flex;
 			@include justify-content(space-between);
 			.pip-details-left {
-				width: 65%;
+				width: calc(100% - 380px);
 			}
 			.pip-details-right {
-				width: 30%;
+				width: 350px;
 			}
 			.pip-input-field {
 				margin-bottom: 30px;
@@ -37,6 +37,11 @@
 					width: 100%;
 					margin-bottom: 3px;
 				}
+			}
+			.form-details-right {
+				padding: 20px;
+				background: $color-bg-form;
+				@include border-radius(6px);
 			}
 		}
 		.pip-accordion-panel {

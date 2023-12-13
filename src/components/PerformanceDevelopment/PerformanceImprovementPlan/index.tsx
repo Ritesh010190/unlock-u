@@ -125,7 +125,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='pip-details-right'>
-								<UploadDocuments {...props} />
+								<Box className='form-details-right'>
+									<UploadDocuments {...props} />
+								</Box>
 							</Box>
 						</Box>
 					</AccordionDetails>
