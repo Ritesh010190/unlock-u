@@ -159,7 +159,7 @@ export const UserPerformance = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
-				<FinalRatingAssessment />
+				{/*<FinalRatingAssessment />*/}
 				<UserPerformTabPanel value={tabSelected} index={0}>
 					<UserSelfAssessment
 						performanceCycle={performanceCycle}

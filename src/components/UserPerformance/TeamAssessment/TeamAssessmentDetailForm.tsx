@@ -73,6 +73,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 				performanceCycle?.performanceCycleId || Enums.ZERO,
 				Enums.TWO
 			);
+			setLoader(false);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [performanceCycle]);

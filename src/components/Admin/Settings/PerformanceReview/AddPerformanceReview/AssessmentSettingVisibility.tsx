@@ -350,7 +350,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									selectedValue={getValue('finalRatingCommentsVisiblity', 1)}
 									itemData={[
 										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-										{ id: 7, label: t('tt') },
+										{ id: 7, label: t('Visible') },
 									]}
 									isDisabled={editableDetails?.status === Enums.THREE}
 									name={'finalRatingCommentsVisiblity'}
@@ -371,10 +371,10 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							className='final-rt-comment-lbl'
 							control={
 								<Switch
-									name='finalScoreComment'
-									checked={performanceFormData.finalScoreComment}
+									name='isFinalCommentMandatory'
+									checked={performanceFormData.isFinalCommentMandatory}
 									onChange={(event: any) => {
-										setPerformanceFormData({ ...performanceFormData, finalScoreComment: event.target.checked });
+										setPerformanceFormData({ ...performanceFormData, isFinalCommentMandatory: event.target.checked });
 									}}
 								/>
 							}
