@@ -1,0 +1,84 @@
+@import '../../sass-utils/variables';
+.upload-documents {
+	max-width: 310px;
+	.MuiFormLabel-root {
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+		}
+	}
+	.upload-file {
+		background-image: url('../../../images/upload-document-bg.png');
+		background-repeat: no-repeat;
+		background-color: $color-white;
+		//background-size: cover;
+		border: 1.4px solid rgba($color-input-field, 0.5);
+		@include border-radius(6px);
+		padding: 10px;
+		min-width: 309px;
+		min-height: 114px;
+		.upload-file-inner {
+			@include flex;
+			@include justify-content(center);
+			@include align-items(center);
+			img {
+				max-width: 119px;
+			}
+			.upload-right {
+				padding-left: 25px;
+				h5 {
+					font-weight: normal;
+					a {
+						margin-left: 4px;
+						color: $color-primary1;
+					}
+				}
+			}
+		}
+	}
+	.file-des {
+		margin-top: 5px;
+	}
+	.uploaded-document {
+		margin-top: 20px;
+		ul {
+			padding: 0;
+			li {
+				padding: 10px 0;
+				border-bottom: 1px solid $color-white;
+				.count {
+					width: 18px;
+					min-width: 18px;
+					min-height: 18px;
+					border: 1px solid $color-secondary1;
+					@include border-radius(100%);
+					margin-right: 16px;
+					text-align: center;
+					font-size: $font-size-subtitle2;
+					line-height: $line-height4;
+					font-weight: $font-weight-bold;
+					color: $color-secondary1;
+					padding: 0 2px;
+				}
+				.file-name {
+					width: calc(100% - 34px);
+					@include flex;
+					@include align-items(center);
+					@include justify-content(space-between);
+					.MuiTypography-body1 {
+						color: $color-primary1;
+						cursor: pointer;
+						max-width: calc(100% - 60px);
+						overflow: hidden;
+						text-overflow: ellipsis;
+					}
+				}
+
+				&:last-child {
+					border-bottom: 0px;
+				}
+			}
+		}
+	}
+}

@@ -1818,5 +1818,7 @@
 	"resumeAssessment": "Resume Assessment",
 	"cycleCompletion":"Cycle completion",
 	"prsImprovementPlan":"Performance Improvement Plan ",
-	"prsDevelopment":"Performance Development"
+	"prsDevelopment":"Performance Development",
+	"uploadDocuments":"Upload Documents",
+	"uploadText":"Drag & Drop to Upload, or"
 }
