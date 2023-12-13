@@ -371,7 +371,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnText={
 								<Badge
 									invisible={
-										(performanceAlert && !performanceAlert?.isAlert) ||
+										(performanceAlert &&
+											!performanceAlert?.isManagerAssessmentAlert &&
+											!performanceAlert?.isSelfAssessmentAlert &&
+											!performanceAlert?.isThreeSixtyAssessmentAlert) ||
 										props.currentRoute === PERFORM ||
 										menuOpen === 'perform-link'
 									}
@@ -412,7 +415,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
 												props.currentRoute !== PERFORM) && (
 												<Badge
-													invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+													invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
 													variant='dot'
 													className='dot-bubble'
 													overlap='circular'
@@ -430,6 +433,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											variant='h5'
 											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
 										></Typography>
+										{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
+											props.currentRoute !== PERFORM) && (
+											<Badge
+												invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
+												variant='dot'
+												className='dot-bubble'
+												overlap='circular'
+											></Badge>
+										)}
 									</ListItem>
 								</List>
 							}
