@@ -13,9 +13,14 @@
 		}
 	}
 	.pip-content-area {
-		.pip-details-area {
-			padding-top: 20px;
+		.pip-details-area,
+		.pip-improvements-area,
+		.pip-tasks-area {
 			width: 100%;
+			margin-top: 20px;
+		}
+		.pip-details-area {
+			margin-top: 20px;
 			@include flex;
 			@include justify-content(space-between);
 			.pip-details-left {
@@ -46,6 +51,9 @@
 		}
 		.pip-accordion-panel {
 			@include box-shadow(none);
+			&:before {
+				display: none;
+			}
 			.MuiAccordionSummary-root {
 				padding: 0;
 				min-height: auto;

@@ -17,6 +17,7 @@ import { CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../config/svg/
 import { UploadDocuments } from '../Common/UploadDocuments';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
+import CkEditor from '../../Common/CkEditor/CkEditor';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { t } = useTranslation();
@@ -46,7 +47,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				>
 					<AccordionSummary aria-controls='panel1d-content' id='panel1d-header'>
 						<Typography variant='h4'>
-							Details<i style={{ color: 'red' }}>*</i>
+							{t('detailsText')}
+							<i style={{ color: 'red' }}>*</i>
 						</Typography>
 					</AccordionSummary>
 					<AccordionDetails>
@@ -148,16 +150,20 @@ export const PerformanceImprovementPlan = (props: any) => {
 					onChange={handleChange('panel2')}
 				>
 					<AccordionSummary aria-controls='panel2d-content' id='panel2d-header'>
-						<Typography>
-							Areas of Improvements<i style={{ color: 'red' }}>*</i>
+						<Typography variant='h4'>
+							{t('areaOfImprovements')}
+							<i style={{ color: 'red' }}>*</i>
 						</Typography>
 					</AccordionSummary>
 					<AccordionDetails>
-						<Typography>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus ex, sit amet blandit
-							leo lobortis eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus
-							ex, sit amet blandit leo lobortis eget.
-						</Typography>
+						<Box className='pip-improvements-area'>
+							<CkEditor
+								placeholder={t('expectationsAndPlan')}
+								showEmoticons={true}
+								value={''}
+								handleEditorChange={(value: string) => {}}
+							/>
+						</Box>
 					</AccordionDetails>
 				</Accordion>
 				<Accordion
@@ -167,16 +173,19 @@ export const PerformanceImprovementPlan = (props: any) => {
 					onChange={handleChange('panel3')}
 				>
 					<AccordionSummary aria-controls='panel3d-content' id='panel3d-header'>
-						<Typography>
-							Tasks<i style={{ color: 'red' }}>*</i>
+						<Typography variant='h4'>
+							{t('tasksLabel')}
+							<i style={{ color: 'red' }}>*</i>
 						</Typography>
 					</AccordionSummary>
 					<AccordionDetails>
-						<Typography>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus ex, sit amet blandit
-							leo lobortis eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus
-							ex, sit amet blandit leo lobortis eget.
-						</Typography>
+						<Box className='pip-tasks-area'>
+							<Typography>
+								Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus ex, sit amet
+								blandit leo lobortis eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse
+								malesuada lacus ex, sit amet blandit leo lobortis eget.
+							</Typography>
+						</Box>
 					</AccordionDetails>
 				</Accordion>
 			</Box>

@@ -1825,5 +1825,8 @@
 	"explainReasonText":"Explain reason for adding resource to PIP",
 	"uploadDocuments":"Upload Documents",
 	"uploadText":"Drag & Drop to Upload, or",
-	"reviewDates":"Review Dates"
+	"reviewDates":"Review Dates",
+	"detailsText":"Details",
+	"areaOfImprovements":"Areas of Improvements",
+	"expectationsAndPlan":"Type the expectations and plan"
 }
