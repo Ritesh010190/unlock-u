@@ -14,6 +14,7 @@ import '../../../styles/pages/performance-development/performance-improvement-pl
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../config/svg/CommonSvgIcon';
+import { UploadDocuments } from '../Common/UploadDocuments';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
 
@@ -123,7 +124,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 									/> */}
 								</Box>
 							</Box>
-							<Box className='pip-details-right'></Box>
+							<Box className='pip-details-right'>
+								<UploadDocuments {...props} />
+							</Box>
 						</Box>
 					</AccordionDetails>
 				</Accordion>

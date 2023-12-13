@@ -1822,5 +1822,7 @@
 	"createPipLabel":"Your are creating Performance Improvement Plan",
 	"summaryLabel":"Summary",
 	"enterTitleText":"Enter the title",
-	"explainReasonText":"Explain reason for adding resource to PIP"
+	"explainReasonText":"Explain reason for adding resource to PIP",
+	"uploadDocuments":"Upload Documents",
+	"uploadText":"Drag & Drop to Upload, or"
 }

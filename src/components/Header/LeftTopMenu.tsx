@@ -372,7 +372,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnIcon={<PerformanceIcon />}
 							btnTooltip={t('performanceLabel')}
 							btnId={'perform-link'}
-							isActive={props.currentRoute === PERFORM}
+							isActive={props.currentRoute === PERFORM || props.currentRoute === PERFORM_DEVELOPMENT}
 							menuOpen={menuOpen}
 							setMenuOpen={setMenuOpen}
 							btnText={
