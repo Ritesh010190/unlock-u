@@ -1818,5 +1818,9 @@
 	"resumeAssessment": "Resume Assessment",
 	"cycleCompletion":"Cycle completion",
 	"prsImprovementPlan":"Performance Improvement Plan ",
-	"prsDevelopment":"Performance Development"
+	"prsDevelopment":"Performance Development",
+	"createPipLabel":"Your are creating Performance Improvement Plan",
+	"summaryLabel":"Summary",
+	"enterTitleText":"Enter the title",
+	"explainReasonText":"Explain reason for adding resource to PIP"
 }

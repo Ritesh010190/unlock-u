@@ -1,0 +1,58 @@
+@import '../../../styles/sass-utils/variables';
+
+.pip-area {
+	padding-top: 30px;
+	.pip-header-area {
+		padding-bottom: 15px;
+		@include flex;
+		.back-to-main {
+			padding-bottom: 0;
+		}
+		> .MuiTypography-body2 {
+			color: rgba($color-primary2, 0.5);
+		}
+	}
+	.pip-content-area {
+		.pip-details-area {
+			padding-top: 20px;
+			width: 100%;
+			@include flex;
+			@include justify-content(space-between);
+			.pip-details-left {
+				width: 65%;
+			}
+			.pip-details-right {
+				width: 30%;
+			}
+			.pip-input-field {
+				margin-bottom: 30px;
+				.MuiFormLabel-root {
+					svg {
+						margin-right: 5px;
+						width: 14px;
+						height: 14px;
+					}
+				}
+				.MuiTextField-root {
+					width: 100%;
+					margin-bottom: 3px;
+				}
+			}
+		}
+		.pip-accordion-panel {
+			@include box-shadow(none);
+			.MuiAccordionSummary-root {
+				padding: 0;
+				min-height: auto;
+				.MuiAccordionSummary-content {
+					margin: 0;
+				}
+			}
+			.MuiCollapse-root {
+				.MuiAccordionDetails-root {
+					padding: 0;
+				}
+			}
+		}
+	}
+}
