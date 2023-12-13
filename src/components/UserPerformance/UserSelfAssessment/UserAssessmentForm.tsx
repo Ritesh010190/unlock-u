@@ -75,7 +75,7 @@ export const UserAssessmentForm = (props: any) => {
 					</span>
 				) : (
 					<span
-						className={`${ratingValue ? '' : 'hide_slider_label'} ${
+						className={`${ratingValue ? '' : 'show_slider_label'} ${
 							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
 						}`}
 					>
