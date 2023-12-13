@@ -5,7 +5,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import AlertDialog from '../../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getAssessmentVisibilityApi, getIsUserExluded, getMultipleAssessment } from '../../../action/perform';
+import {
+	getAssessmentVisibilityApi,
+	getIsUserExluded,
+	getMultipleAssessment,
+	updateAssessmentAlert,
+} from '../../../action/perform';
 import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
@@ -203,6 +208,9 @@ export const UserSelfAssessment = (props: any) => {
 					}
 				);
 				window.scrollTo(0, 0);
+				if (status === Enums.TWO) {
+					dispatch(updateAssessmentAlert(false));
+				}
 				if (performanceCycle?.performanceCycleId) {
 					setLoader(true);
 					getSelfAssessmentDetails(

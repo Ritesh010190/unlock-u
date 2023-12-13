@@ -79,7 +79,15 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 			<Tab
 				label={
 					<>
-						<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
+						{performanceAlert && performanceAlert.isThreeSixtyAssessmentAlert && tabSelected !== 1 ? (
+							<>
+								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
+									<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
+								</Badge>
+							</>
+						) : (
+							<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
+						)}
 					</>
 				}
 				value={2}

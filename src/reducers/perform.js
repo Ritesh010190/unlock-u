@@ -187,6 +187,11 @@ export default function performReducer(state = INITIAL_STATE, action) {
 				...state,
 				takeAssessmentData: action.payload,
 			};
+		case actionTypes.UPDATE_ASSESSMENT_ALERT:
+			return {
+				...state,
+				performanceAlert: { ...state.performanceAlert, isSelfAssessmentAlert: action.payload },
+			};
 		default:
 			return state;
 	}
