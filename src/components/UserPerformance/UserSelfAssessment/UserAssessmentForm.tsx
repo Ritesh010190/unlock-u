@@ -38,6 +38,7 @@ export const UserAssessmentForm = (props: any) => {
 		isAssessmentPopup = false,
 		handleSectionToggle = () => {},
 		handleOneOnOneClick = () => {},
+		disableDraftBtn = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -59,15 +60,27 @@ export const UserAssessmentForm = (props: any) => {
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
 	};
-	const getDynamicMarks = (marksLength: any) => {
+	const getDynamicMarks = (marksLength: any, ratingValue: any) => {
 		const marks = marksLength?.map((item: any, index: number) => ({
 			...item,
 			value: index + 1,
 			label:
 				index === 0 || index === marksLength?.length - 1 ? (
-					<span className={`show_slider_label`}>{item?.name || index.toString()}</span>
+					<span
+						className={`${ratingValue ? '' : 'show_slider_label'} ${
+							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+						}`}
+					>
+						{item?.name || index.toString()}
+					</span>
 				) : (
-					item?.name || index.toString()
+					<span
+						className={`${ratingValue ? '' : 'show_slider_label'} ${
+							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+						}`}
+					>
+						{item?.name || index.toString()}
+					</span>
 				),
 		}));
 		marks.unshift({
@@ -249,13 +262,15 @@ export const UserAssessmentForm = (props: any) => {
 							handleClick={handleClearAssessmentForm}
 						/>
 						<Box>
-							<OKRButton
-								className={'btn-link'}
-								id={'btn-save-draft'}
-								text={t('saveDraft')}
-								disabled={loader}
-								handleClick={handleSaveAsDraftAssessmentForm}
-							/>
+							{!disableDraftBtn && (
+								<OKRButton
+									className={'btn-link'}
+									id={'btn-save-draft'}
+									text={t('saveDraft')}
+									disabled={loader}
+									handleClick={handleSaveAsDraftAssessmentForm}
+								/>
+							)}
 							<OKRButton
 								className={'btn-primary'}
 								id={'btn-submit'}
