@@ -1824,5 +1824,6 @@
 	"enterTitleText":"Enter the title",
 	"explainReasonText":"Explain reason for adding resource to PIP",
 	"uploadDocuments":"Upload Documents",
-	"uploadText":"Drag & Drop to Upload, or"
+	"uploadText":"Drag & Drop to Upload, or",
+	"reviewDates":"Review Dates"
 }

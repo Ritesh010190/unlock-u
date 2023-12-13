@@ -66,6 +66,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 											<Fragment>
 												<NameRenameIcon />
 												{t('titleLabel')}
+												<i style={{ color: 'red' }}>*</i>
 											</Fragment>
 										}
 										className='helperText-bottom'
@@ -112,6 +113,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									<FormLabel id='pip-timeframe' component='legend'>
 										<CalendarIcon />
 										{t('timeframeLabel')}
+										<i style={{ color: 'red' }}>*</i>
 									</FormLabel>
 									{/* <ReactDateRangePicker
 										isDateRangeTextFieldVisible={true}
@@ -122,6 +124,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 										numberOfCalendars={Enums.TWO}
 										showBottomText={true}
 									/> */}
+								</Box>
+								<Box className='pip-input-field'>
+									<FormLabel id='pip-timeframe' component='legend'>
+										<CalendarIcon />
+										{t('reviewDates')}
+										<i style={{ color: 'red' }}>*</i>
+									</FormLabel>
 								</Box>
 							</Box>
 							<Box className='pip-details-right'>
