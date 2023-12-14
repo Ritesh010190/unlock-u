@@ -121,17 +121,6 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 		<Box className='assessment-final-rating-area'>
 			<Box className='final-rating-head'>
 				<Typography variant='h4'>{t('finalRatingLabel')}</Typography>
-				<Box className='final-rating-head-score'>
-					<Typography>Score (90) to be considered with assessments:</Typography>
-					<Box className='final-rating-score-data'>
-						<span>Self-25%</span>
-						<span>Manager-25%</span>
-						<span>
-							<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>-25%
-						</span>
-						<span>Committed-25%</span>
-					</Box>
-				</Box>
 			</Box>
 			<Box className='final-rating-panel light-blue-panel'>
 				<Box className='select-rating-box'>
