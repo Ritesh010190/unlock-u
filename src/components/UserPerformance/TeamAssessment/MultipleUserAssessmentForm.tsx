@@ -98,16 +98,28 @@ export const MultipleUserAssessmentForm = (props: any) => {
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
 	};
-	const getDynamicMarks = (marksLength: any) => {
+	const getDynamicMarks = (marksLength: any, ratingValue: any) => {
 		const marks = marksLength?.map((item: any, index: number) => ({
 			...item,
 			value: index + 1,
 			// label: item?.name || index.toString(),
 			label:
 				index === 0 || index === marksLength?.length - 1 ? (
-					<span className={`show_slider_label`}>{item?.name || index.toString()}</span>
+					<span
+						className={`${ratingValue ? '' : 'show_slider_label'} ${
+							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+						}`}
+					>
+						{item?.name || index.toString()}
+					</span>
 				) : (
-					item?.name || index.toString()
+					<span
+						className={`${ratingValue ? '' : 'show_slider_label'} ${
+							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+						}`}
+					>
+						{item?.name || index.toString()}
+					</span>
 				),
 		}));
 		marks.unshift({
@@ -716,7 +728,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 									key={`section_index_value_${performanceRoleLinkedFormSectionId}`}
 								>
 									<Box className='user-assessment-ques-head'>
-										<Typography variant='h5'>{section?.name || ''}</Typography>
+										<Typography variant='h4'>{section?.name || ''}</Typography>
 										<Typography>{section?.description || ''}</Typography>
 									</Box>
 									{multiplePerformanceRoleLinkedFormDetails && multiplePerformanceRoleLinkedFormDetails?.length ? (

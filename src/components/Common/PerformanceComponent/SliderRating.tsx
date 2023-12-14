@@ -61,6 +61,14 @@ export const SliderRating = (props: any) => {
 		setSliderWidth(question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.length + '0%');
 	}, [question]);
 
+	const getSliderRatingValue = () => {
+		return getSelectedScaleValueIndex(
+			getDetailsBasedOnKey('ratingValue')
+				? parseInt(getDetailsBasedOnKey('ratingValue'))
+				: getDetailsBasedOnKey('ratingValue'),
+			question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+		);
+	};
 	// const ValueLabelComponent = (props: any) => {
 	// 	const { children, open, value } = props;
 	// 	// console.log('ValueLabelComponent ===> ', question?.questionsName, value);
@@ -232,7 +240,13 @@ export const SliderRating = (props: any) => {
 									<Box
 										className={`assessment-slider-box ${
 											getDetailsBasedOnKey('isQuestionError') ? 'assessment-slider-box-error' : ''
-										} ${callingFrom === 'AdminAssessmentView' && isViewMode ? 'show-slider-label' : ''}`}
+										} ${
+											callingFrom === 'AdminAssessmentView' && isViewMode
+												? 'show-slider-label'
+												: getSliderRatingValue()
+												? 'show_selected_label'
+												: 'show-start-end-label'
+										}`}
 										style={{ width: sliderWidth }}
 									>
 										<Slider
@@ -240,12 +254,7 @@ export const SliderRating = (props: any) => {
 											// name={`${name}`}
 											// aria-labelledby={`${name}-slider-small-steps`}
 											step={1}
-											value={getSelectedScaleValueIndex(
-												getDetailsBasedOnKey('ratingValue')
-													? parseInt(getDetailsBasedOnKey('ratingValue'))
-													: getDetailsBasedOnKey('ratingValue'),
-												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
-											)}
+											value={getSliderRatingValue()}
 											// ValueLabelComponent={ValueLabelComponent}
 											// ThumbComponent={ThumbComponent}
 											min={0}
@@ -254,7 +263,8 @@ export const SliderRating = (props: any) => {
 											}
 											valueLabelDisplay={callingFrom === 'AdminAssessmentView' && isViewMode ? 'auto' : 'off'}
 											marks={getDynamicMarks(
-												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails
+												question?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails,
+												getSliderRatingValue()
 											)}
 											onChangeCommitted={(event: any, value: any) => {
 												// console.log('onChangeCommitted ===>', value);

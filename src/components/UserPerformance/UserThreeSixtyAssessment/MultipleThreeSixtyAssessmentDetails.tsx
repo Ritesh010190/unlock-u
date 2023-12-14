@@ -20,6 +20,7 @@ import { TeamAssessmentHeader } from '../TeamAssessmentHeader';
 import { getMultipleAssessment } from '../../../action/perform';
 import { MultipleThreeSixtyAssessmentDetailsForm } from './MultipleThreeSixtyAssessmentDetailsForm';
 import { TeamAssessmentDetailForm } from '../TeamAssessment/TeamAssessmentDetailForm';
+import { FinalRatingAssessmentForm } from '../FinalRatingAssessment/FinalRatingAssessmentForm';
 
 export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	const {
@@ -60,7 +61,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	const refThreeSixty = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [unSavedmodalProps, setUnSavedmodalProps] = useState<any>({ open: false, event: {}, message: '' });
-	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(false);
+	const [showTeamAssessment, setShowTeamAssessment] = useState<any>(3);
 	const { teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const [selectedTile, setSelectedTile] = useState<number>(3);
 	useEffect(() => {
@@ -109,11 +110,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 	};
 	const getRatingData = (type: number) => {
 		setSelectedTile(type);
-		if (type === 3) {
-			setShowTeamAssessment(false);
-		} else {
-			setShowTeamAssessment(true);
-		}
+		setShowTeamAssessment(type);
 	};
 
 	return (
@@ -215,11 +212,12 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					isFinalRating={isFinalRating}
 					isThreeSixty={true}
 					getRatingData={getRatingData}
+					selectedUserAssessment={selectedUserAssessment}
 				/>
 			) : (
 				<></>
 			)}
-			{!showTeamAssessment ? (
+			{showTeamAssessment === 3 ? (
 				<MultipleThreeSixtyAssessmentDetailsForm
 					{...props}
 					callingType={callingType}
@@ -250,6 +248,13 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					isFormEdited={isFormEdited}
 					setIsFormEdited={setIsFormEdited}
 					refComp={ref}
+				/>
+			) : showTeamAssessment === 5 ? (
+				<FinalRatingAssessmentForm
+					{...props}
+					refComp={ref}
+					setIsFormEdited={setIsFormEdited}
+					selectedUserAssessment={selectedUserAssessment}
 				/>
 			) : (
 				<TeamAssessmentDetailForm
