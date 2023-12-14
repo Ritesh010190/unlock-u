@@ -4,16 +4,83 @@ import { Accordion, AccordionDetails, AccordionSummary, Box, Link, Typography } 
 import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { PipDetails } from './PipDetails';
+import { Enums } from '../../../../config/enums';
+import LinearLoader from '../../../Common/Loader';
 
 export const CreatePip = (props: any) => {
 	const { t } = useTranslation();
+	const staticErrorObj = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
+
+	const [loader, setLoader] = useState<boolean>(false);
+	const [cycleDurationError, setCycleDurationError] = useState<any>(staticErrorObj);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [pipFormDetails, setPIPFormDetails] = useState<any>({
+		nomineeId: Enums.ZERO,
+		title: '',
+		summary: '',
+		timeframeStartDate: '',
+		timeframeEndDate: '',
+		areaOfImprovements: '',
+		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
+		FeedbackIds: [], // [1, 2]
+		performanceImprovementPlanReviewDates: [
+			{
+				performanceImprovementPlanReviewDateId: 0,
+				reviewDate: '',
+				reviewerIds: [], // [1, 2, 3]
+			},
+		],
+		documents: [
+			{
+				uploadFileName: '',
+				filePath: '',
+				storageFileName: '',
+			},
+		],
+		tasks: [
+			{
+				taskId: Enums.ZERO,
+				goalTypeId: Enums.ZERO,
+				goalId: Enums.ZERO,
+				taskName: 'TaskName PIP',
+				isCompleted: false,
+				taskType: Enums.FIVE,
+				assignedTo: Enums.ZERO,
+				startDate: '',
+				dueDate: '',
+				priority: Enums.ONE,
+				sourceMappingId: Enums.ZERO,
+				reviewerIds: [620],
+				isCheckedInLinked: true,
+			},
+		],
+	});
 	const [expanded, setExpanded] = useState<any>('panel1');
 
 	const handleChange = (panel: any) => (event: any, newExpanded: any) => {
 		setExpanded(newExpanded ? panel : false);
 	};
+	const updatePipFormDetails = (keyName: string, value: any) => {
+		try {
+			if (keyName === 'nomineeId') {
+				const nomineeDetails = { nomineeId: value ? value[0]?.employeeId : Enums.ZERO, nomineeInfo: value || null };
+				setPIPFormDetails({ ...pipFormDetails, ...nomineeDetails });
+			} else if (keyName === 'timeFrameDates') {
+				setPIPFormDetails({ ...pipFormDetails, ...value });
+			} else {
+				setPIPFormDetails({ ...pipFormDetails, [keyName]: value });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	return (
 		<>
+			{loader && <LinearLoader />}
 			<Accordion
 				className='pip-accordion-panel full-rectangular-card'
 				square
@@ -27,7 +94,16 @@ export const CreatePip = (props: any) => {
 					</Typography>
 				</AccordionSummary>
 				<AccordionDetails>
-					<PipDetails />
+					<PipDetails
+						selectedDateRange={selectedDateRange}
+						setSelectedDateRange={setSelectedDateRange}
+						pipFormDetails={pipFormDetails}
+						setPIPFormDetails={setPIPFormDetails}
+						updatePipFormDetails={updatePipFormDetails}
+						cycleDurationError={cycleDurationError}
+						loader={loader}
+						setLoader={setLoader}
+					/>
 				</AccordionDetails>
 			</Accordion>
 			<Accordion
