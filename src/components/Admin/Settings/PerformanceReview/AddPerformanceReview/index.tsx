@@ -155,16 +155,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		{
 			assessmentType: 1,
 			selfScoreVisibilty: 2,
-			managerScoreVisibilty: 1,
-			threeSixtyScoreVisibilty: 1,
+			managerScoreVisibilty: 6,
+			threeSixtyScoreVisibilty: 6,
 			finalScoreVisibilty: 0,
 			finalScoreVisibleFrom: null,
 		},
 		{
 			assessmentType: 2,
-			selfScoreVisibilty: 1,
+			selfScoreVisibilty: 2,
 			managerScoreVisibilty: 3,
-			threeSixtyScoreVisibilty: 1,
+			threeSixtyScoreVisibilty: 4,
 			finalScoreVisibilty: 5,
 		},
 		{
