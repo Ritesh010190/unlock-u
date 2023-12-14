@@ -42,6 +42,12 @@
 					width: 100%;
 					margin-bottom: 3px;
 				}
+				.review-date-box {
+					width: 226px;
+					padding: 20px;
+					background: $color-bg-form;
+					@include border-radius(6px);
+				}
 			}
 			.form-details-right {
 				padding: 20px;

@@ -128,11 +128,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 									/> */}
 								</Box>
 								<Box className='pip-input-field'>
-									<FormLabel id='pip-timeframe' component='legend'>
+									<FormLabel id='pip-review-dates' component='legend'>
 										<CalendarIcon />
 										{t('reviewDates')}
 										<i style={{ color: 'red' }}>*</i>
 									</FormLabel>
+									<Box className='review-date-box'></Box>
 								</Box>
 							</Box>
 							<Box className='pip-details-right'>
