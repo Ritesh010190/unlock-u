@@ -543,3 +543,76 @@
 		}
 	}
 }
+/*Final Assessment Rating*/
+.assessment-final-rating-area {
+	margin-top: 30px;
+	.final-rating-head {
+		.MuiTypography-h4 {
+			margin-bottom: 3px;
+		}
+		.final-rating-head-score {
+			@include flex;
+			.final-rating-score-data {
+				padding-left: 10px;
+				@include flex;
+				span {
+					padding-right: 10px;
+					margin-right: 10px;
+					position: relative;
+					&:after {
+						content: '';
+						position: absolute;
+						right: 0;
+						top: 8px;
+						width: 3px;
+						height: 3px;
+						@include border-radius(3px);
+						background: rgba($color-secondary1, 0.5);
+					}
+					&:last-child {
+						padding-right: 0;
+						margin-right: 0;
+						&:after {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+	}
+	.final-rating-panel {
+		margin-top: 10px;
+		.select-rating-box {
+			.MuiTypography-body1 {
+				svg {
+					margin-right: 5px;
+					width: 14px;
+					height: 14px;
+				}
+				i {
+					margin-left: 3px;
+				}
+			}
+			.final-rating-select-box {
+				width: 295px;
+				margin-top: 3px;
+			}
+		}
+		.final-rating-comment-box {
+			margin-top: 30px;
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+			}
+			.final-rating-comment-field {
+				margin-top: 3px;
+			}
+		}
+		.final-rating-action {
+			margin-top: 10px;
+			@include flex;
+			@include justify-content(flex-end);
+		}
+	}
+}

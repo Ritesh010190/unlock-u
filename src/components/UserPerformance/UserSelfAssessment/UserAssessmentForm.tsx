@@ -142,7 +142,7 @@ export const UserAssessmentForm = (props: any) => {
 								) : (
 									<></>
 								)}
-								<Typography variant='h5'>{section?.name || ''}</Typography>
+								<Typography variant='h4'>{section?.name || ''}</Typography>
 								<Typography>{section?.description || ''}</Typography>
 							</Box>
 							{performanceRoleLinkedFormDetails && performanceRoleLinkedFormDetails?.length ? (

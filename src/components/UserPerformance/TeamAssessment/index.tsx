@@ -467,7 +467,10 @@ export const TeamsAssessment = (props: any) => {
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
 		dispatch(setTeamUserDataCompleted(user));
-		if (finalRating) {
+		if (
+			finalRating ||
+			(user?.isManagerAssessmentCompleted && user?.isSelfAssessmentCompleted)
+		) {
 			fetchFinalAssessment(user?.employeeId);
 		}
 	};
@@ -1195,7 +1198,10 @@ export const TeamsAssessment = (props: any) => {
 																							</Box>
 																						</Box>
 																					) : (
-																						<Box className='text-wrap-box'>
+																						<Box
+																							className='text-wrap-box'
+																							onClick={(e) => teamTakeAssessment(e, user, true)}
+																						>
 																							<Box className='btn-wrap-box '>
 																								<Typography>{user.finalScore} </Typography>
 																							</Box>
