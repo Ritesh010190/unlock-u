@@ -114,6 +114,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		isVisibleThreeSixtyCompleted: true,
 		scoreCalculatedUponRadio: 5,
 		scoreCalculatedUpon: 5,
+		isFinalCommentMandatory: false,
 	};
 	const staticData = {
 		selectedUser: [],
@@ -569,6 +570,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			isVisibleOnlyFinalIfFinalCompleted: cycleDetails?.isVisibleOnlyFinalIfFinalCompleted || false,
 			isVisibleThreeSixtyCompleted: cycleDetails?.isVisibleThreeSixtyCompleted || false,
 			scoreCalculatedUponText: cycleDetails?.scoreCalculatedUpon,
+			isFinalCommentMandatory: cycleDetails?.isFinalCommentMandatory
 		});
 		setExcludedUseList({
 			selectedUser: cycleDetails?.excludedUsersList || [],
@@ -972,6 +974,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				isVisibleIfFinalCompleted: performanceFormData?.isVisibleIfFinalCompleted || false,
 				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,
 				isVisibleThreeSixtyCompleted: performanceFormData?.isVisibleThreeSixtyCompleted || false,
+				isFinalCommentMandatory:performanceFormData.isFinalCommentMandatory || false,
 			};
 
 			let performanceVisibilityCopy = [...performanceVisibility];
@@ -1544,6 +1547,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								visibilityError={visibilityError}
 								staticErrorObj={staticErrorObj}
 								editableDetails={editableDetails}
+								setPerformanceFormData={setPerformanceFormData}
 							/>
 						</Box>
 
