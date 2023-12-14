@@ -702,7 +702,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 												>
 													{questionIndex === 0 ? (
 														<Box className='user-assessment-ques-head'>
-															<Typography variant='h5'>{section?.name || ''}</Typography>
+															<Typography variant='h4'>{section?.name || ''}</Typography>
 															<Typography>{section?.description || ''}</Typography>
 														</Box>
 													) : (
