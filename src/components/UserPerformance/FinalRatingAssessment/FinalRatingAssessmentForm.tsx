@@ -20,7 +20,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const [finalRatingComment, setFinalRatingComment] = React.useState<any>('');
-	const [errorData, setErrorData] = React.useState<any>({});
+	const [errorData, setErrorData] = React.useState<any>({ rating: true, comment: true });
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
@@ -68,7 +68,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 
 	const handleFinalRatingClick = (e: any, rating: any) => {
 		e.preventDefault();
-		setErrorData({...errorData, rating:false});
+		setErrorData({ ...errorData, rating: false });
 		setSelectedRating(rating || null);
 		setOpenFinalRating(false);
 		let updateData = [...finalRatingList];
@@ -190,9 +190,18 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									showEmoticons={true}
 									value={''}
 									handleEditorChange={(value: string) => {
+										if (
+											value.trim() === '' ||
+											value.trim() === '<p></p>' ||
+											value.trim() === '<p><br></p>'
+										) {
+											setErrorData({ ...errorData, comment: true });
+										} else {
+											setFinalRatingComment(value);
+											setErrorData({ ...errorData, comment: false });
+										}
 										setFinalRatingComment(value);
 										setIsFormEdited(true);
-										setErrorData({...errorData, comment:false});
 									}}
 								/>
 								{errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>}
@@ -203,6 +212,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				{!formDisabled && (
 					<Box className='final-rating-action'>
 						<OKRButton
+							disabled={errorData.rating === true || errorData.comment === true}
 							className={'btn-primary'}
 							id={'btn-submit'}
 							text={t('Submit')}
