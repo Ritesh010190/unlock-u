@@ -95,9 +95,28 @@ export const UploadDocuments = (props: any) => {
 	const removeFile = (selectedFile: any) => {
 		console.log(selectedFile);
 	};
-	/**
-	 * handle close alert box
-	 */
+	const handleUploadedFileDownload = async (e: any, file: any) => {
+		try {
+			const s3Url = file?.filePath || '';
+			if (s3Url) {
+				const response = await fetch(s3Url);
+				const blob = await response.blob();
+
+				// Create a link element and simulate a click to trigger the download
+				const link = document.createElement('a');
+				link.href = window.URL.createObjectURL(blob);
+				link.download = file?.fileName || 'performance-improvement-development'; // Set the desired file name
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			} else {
+				showApiMsgs(`An error occurred`, 'error');
+			}
+		} catch (error) {
+			showApiMsgs(`An error occurred`, 'error');
+			// Handle error accordingly
+		}
+	};
 	const handleUploadedFileDeletion = (e: any, file: any) => {
 		setModalProps({
 			open: true,
@@ -161,7 +180,11 @@ export const UploadDocuments = (props: any) => {
 										<Box className='file-name'>
 											<Typography>{file?.fileName}</Typography>
 											<Box className='action-btn'>
-												<OKRButton icon={<DownloadIcon />} className='editIcon' />
+												<OKRButton
+													icon={<DownloadIcon />}
+													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
+													className='editIcon'
+												/>
 												<OKRButton
 													icon={<DeleteIcon />}
 													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
