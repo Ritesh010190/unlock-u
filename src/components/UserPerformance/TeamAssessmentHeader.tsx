@@ -57,7 +57,7 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [finalRating, setFinalRating] = React.useState<any>('');
 	const dispatch = useDispatch();
 	useEffect(() => {
-		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
+		if (employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
 			setFinalRatingScore(employeeFinalRatingData[0].finalScore);
 			setFinalRating(employeeFinalRatingData[0].finalRating);
@@ -304,8 +304,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									 ${
 											teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen &&
 											selectedUserAssessment?.isManagerAssessmentCompleted &&
-											selectedUserAssessment?.isSelfAssessmentCompleted && 
-											selectedUserAssessment?.finalRatingId > 0
+											selectedUserAssessment?.isSelfAssessmentCompleted
 												? 'enable-box'
 												: ''
 										} `}
@@ -313,8 +312,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									if (
 										teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen &&
 										selectedUserAssessment?.isManagerAssessmentCompleted &&
-										selectedUserAssessment?.isSelfAssessmentCompleted && 
-										selectedUserAssessment?.finalRatingId > 0
+										selectedUserAssessment?.isSelfAssessmentCompleted
 									) {
 										setActiveTileData(5);
 									}
@@ -327,6 +325,9 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-head-right'>
 												<Typography variant='h2'>
 													{assessmentType === 'FinalAssessment'
+														? finalRatingScore
+														: selectedUserAssessment?.isManagerAssessmentCompleted &&
+														  selectedUserAssessment?.isSelfAssessmentCompleted
 														? finalRatingScore
 														: takeAssessmentData.isFinalRatingScoreVisible
 														? takeAssessmentData.finalScore
@@ -346,7 +347,7 @@ export const TeamAssessmentHeader = (props: any) => {
 													</Typography>
 												) : (
 													<Typography variant='h6' className='overall-txt'>
-														{t('overallLabel')}
+														
 													</Typography>
 												)}
 											</Box>
