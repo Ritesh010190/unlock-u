@@ -614,6 +614,9 @@
 					}
 				}
 			}
+			.final-rt-comment-lbl {
+				margin-left: 20px;
+			}
 			ul {
 				@include flex;
 				@include align-items(flex-start);

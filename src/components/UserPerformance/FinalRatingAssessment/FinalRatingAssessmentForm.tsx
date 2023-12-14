@@ -1,0 +1,216 @@
+import React, { useEffect, useState } from 'react';
+import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { CommentIcon } from '../../../config/svg/CommonSvg';
+import CkEditor from '../../Common/CkEditor/CkEditor';
+import { BottomArrowIcon, FinalRatingIcon2 } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+import { useDispatch, useSelector } from 'react-redux';
+import { saveEmployeesFinalRating, setTeamUserDataCompleted } from '../../../action/perform';
+import { useSnackbar } from 'notistack';
+import { Enums } from '../../../config/enums';
+
+export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
+	const { setIsFormEdited, selectedUserAssessment } = props;
+	const { t } = useTranslation();
+	const [formDisabled, setFormDisabled] = React.useState<any>(false);
+	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
+	const [isFinalCommentMandatory, setIsFinalCommentMandatory] = React.useState<Boolean>(false);
+	const [selectedRating, setSelectedRating] = useState<any>(null);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const [finalRatingComment, setFinalRatingComment] = React.useState<any>('');
+	const [errorData, setErrorData] = React.useState<any>({});
+	const { enqueueSnackbar } = useSnackbar();
+	const dispatch = useDispatch();
+	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
+		(state: any) => state.performReducer
+	);
+	useEffect(() => {
+		if (selectedUserAssessment && selectedUserAssessment.finalRatingId) {
+			setFinalRatingList(employeeFinalRatingData);
+			let updateData = {
+				finalRatingId: selectedUserAssessment.finalRatingId,
+				ratingName: selectedUserAssessment.finalRating,
+				open: false,
+			};
+			setFinalRatingList([updateData]);
+			setSelectedRating(updateData);
+			setFinalRatingComment(selectedUserAssessment.finalScoreComment);
+			setFormDisabled(true);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedUserAssessment]);
+
+	useEffect(() => {
+		if (!teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen) {
+			setFormDisabled(true);
+		}
+		if (
+			teamAssessmentResponse &&
+			teamAssessmentResponse.myTeamsAssessment &&
+			teamAssessmentResponse.myTeamsAssessment.isFinalCommentMandatory
+		) {
+			setIsFinalCommentMandatory(true);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [teamAssessmentResponse]);
+
+	const handleClickAway = () => {
+		setOpenFinalRating(false);
+	};
+	const handleRatingDropdown = () => {
+		setOpenFinalRating((prev: Boolean) => !prev);
+	};
+	const handleRatingClickAway = () => {
+		setOpenFinalRating(false);
+	};
+
+	const handleFinalRatingClick = (e: any, rating: any) => {
+		e.preventDefault();
+		setErrorData({...errorData, rating:false});
+		setSelectedRating(rating || null);
+		setOpenFinalRating(false);
+		let updateData = [...finalRatingList];
+		if (updateData.length > 0) {
+			updateData[0].finalRatingId = rating.performanceRatingId;
+			updateData[0].ratingName = rating.ratingName;
+			updateData[0].open = false;
+		} else {
+			updateData.push({ finalRatingId: rating.performanceRatingId, ratingName: rating.ratingName, open: false });
+		}
+		setFinalRatingList(updateData);
+		setIsFormEdited(true);
+	};
+
+	const handleFinalRatingSubmitClick = async () => {
+		try {
+			let data = {
+				finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
+			};
+			let errorList: any = {};
+			if (isFinalCommentMandatory && (finalRatingComment === '' || finalRatingComment === '<p><p>')) {
+				errorList.comment = true;
+			}
+			if (data && data.finalRatingScoreRequest.length === 0) {
+				errorList.rating = true;
+			}
+			setErrorData(errorList);
+			if (Object.keys(errorList).length === 0) {
+				setFormDisabled(true);
+				data.finalRatingScoreRequest[0].finalScoreComment = finalRatingComment;
+				data.finalRatingScoreRequest[0].commitedOkrScore = data.finalRatingScoreRequest[0].okrScore;
+				let response: any = await dispatch(saveEmployeesFinalRating(data));
+				if (response.data.status === Enums.STATUS_SUCCESS) {
+					enqueueSnackbar(response.data.messageList.assessment, {
+						variant: 'success',
+						autoHideDuration: 2000,
+					});
+					/*dispatch(
+						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
+					);*/
+				} else {
+					setFormDisabled(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	return (
+		<Box className='assessment-final-rating-area'>
+			<Box className='final-rating-head'>
+				<Typography variant='h4'>{t('finalRatingLabel')}</Typography>
+				<Box className='final-rating-head-score'>
+					<Typography>Score (90) to be considered with assessments:</Typography>
+					<Box className='final-rating-score-data'>
+						<span>Self-25%</span>
+						<span>Manager-25%</span>
+						<span>
+							<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>-25%
+						</span>
+						<span>Committed-25%</span>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='final-rating-panel light-blue-panel'>
+				<Box className='select-rating-box'>
+					<Typography>
+						<FinalRatingIcon2 />
+						{t('ratingLabel')}
+						<i style={{ color: 'red' }}>*</i>
+					</Typography>
+					<Box className='final-rating-select-box'>
+						<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
+							<OKRButton
+								disabled={formDisabled}
+								className={`dropdown-button button-placeholder ${errorData?.rating && 'error'}`}
+								text={selectedRating?.ratingName || '- Select -'}
+								icon={<BottomArrowIcon />}
+								handleClick={() => handleRatingDropdown()}
+							></OKRButton>
+							{openFinalRating && (
+								<ClickAwayListener onClickAway={handleRatingClickAway}>
+									<Box className='ques-type-dropdown'>
+										<List component='div' disablePadding>
+											{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
+												okrMasterData?.performanceRatings.map((rating: any) => (
+													<ListItem
+														component='div'
+														className={
+															rating?.performanceRatingId === selectedRating?.performanceRatingId ? 'active' : ''
+														}
+														onClick={(e) => handleFinalRatingClick(e, rating)}
+													>
+														<Typography>{rating?.ratingName || ''}</Typography>
+													</ListItem>
+												))
+											) : (
+												<></>
+											)}
+										</List>
+									</Box>
+								</ClickAwayListener>
+							)}
+						</Box>
+					</Box>
+				</Box>
+				<Box className='final-rating-comment-box'>
+					<Typography>
+						<CommentIcon />
+						{t('Comments')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+					</Typography>
+					<Box className={`final-rating-comment-field editior-pane preview-overlay ${errorData?.comment && 'error'}`}>
+						{formDisabled ? (
+							<span dangerouslySetInnerHTML={{ __html: finalRatingComment }}></span>
+						) : (
+							<>
+								<CkEditor
+									placeholder={t('Write your comments')}
+									showEmoticons={true}
+									value={''}
+									handleEditorChange={(value: string) => {
+										setFinalRatingComment(value);
+										setIsFormEdited(true);
+										setErrorData({...errorData, comment:false});
+									}}
+								/>
+								{errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>}
+							</>
+						)}
+					</Box>
+				</Box>
+				{!formDisabled && (
+					<Box className='final-rating-action'>
+						<OKRButton
+							className={'btn-primary'}
+							id={'btn-submit'}
+							text={t('Submit')}
+							handleClick={handleFinalRatingSubmitClick}
+						/>
+					</Box>
+				)}
+			</Box>
+		</Box>
+	);
+};
