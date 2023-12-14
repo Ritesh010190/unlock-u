@@ -17,6 +17,7 @@ import { CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../config/svg/
 import { UploadDocuments } from '../Common/UploadDocuments';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
+import { LinkToFeedbackDropdown } from '../Common/LinkToFeedbackDropdown';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { t } = useTranslation();
@@ -126,6 +127,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 							</Box>
 							<Box className='pip-details-right'>
 								<Box className='form-details-right'>
+									<LinkToFeedbackDropdown {...props} />
 									<UploadDocuments {...props} />
 								</Box>
 							</Box>
