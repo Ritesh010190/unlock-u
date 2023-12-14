@@ -77,7 +77,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						{isSelfRatingOn() && (
 							<ListItem className='assessment-form-role-col2'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
-									<span className='txt-wrap'>{`${t('visibleTo')} ${t('directReportLabel')}`}</span>
+									<span className='txt-wrap'>{`${t('visibleTo')} ${t('Assessee')}`}</span>
 								</Typography>
 							</ListItem>
 						)}
