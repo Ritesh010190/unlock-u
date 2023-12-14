@@ -209,7 +209,6 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 				</Box>
-				{console.log(errorData)}
 				{!formDisabled && (
 					<Box className='final-rating-action'>
 						<OKRButton
