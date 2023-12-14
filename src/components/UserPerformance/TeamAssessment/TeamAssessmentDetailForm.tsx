@@ -465,7 +465,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 				<UserAssessmentForm
 					callingFrom={'MyTeamsAssessment'}
 					isViewMode={
-						(selectedTile && selectedTile !== 2) || managerRatingDateExceeded
+						(selectedTile !== undefined && selectedTile !== 2) || managerRatingDateExceeded
 							? true
 							: fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.finalRatingId > 0
 					}
@@ -486,6 +486,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 					loader={loader}
 					isFormEdited={isFormEdited}
 					handleOneOnOneClick={handleOneOnOneClick}
+					disableDraftBtn={fullAssessmentFormDetails?.status === Enums.TWO}
 				/>
 			</div>
 			{modalProps.open && (

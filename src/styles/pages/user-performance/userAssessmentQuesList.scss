@@ -345,7 +345,24 @@
 				display: none;
 			}
 		}
-		.MuiSlider-markLabel {
+		.show_slider_label{
+			top: 20px;
+			color: $color-secondary1;
+			opacity: 1;
+			width: 110px;
+			text-align: center;
+			font-size: $font-size-h6;
+			line-height: $line-height5;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			&.MuiSlider-markLabelActive {
+				opacity: 1;
+			}
+			// &:hover {
+			// 	opacity: 1;
+			// }
+		}
+		.hide_slider_label{
 			top: 20px;
 			color: $color-secondary1;
 			opacity: 0;
@@ -362,6 +379,28 @@
 			// 	opacity: 1;
 			// }
 		}
+		// .MuiSlider-mark{
+		// 	&:hover {
+		// 		opacity: 1 !important;
+		// 	}
+		// }
+		// .MuiSlider-markLabel {
+		// 	top: 20px;
+		// 	color: $color-secondary1;
+		// 	opacity: 0;
+		// 	width: 110px;
+		// 	text-align: center;
+		// 	font-size: $font-size-h6;
+		// 	line-height: $line-height5;
+		// 	overflow: hidden;
+		// 	text-overflow: ellipsis;
+		// 	&.MuiSlider-markLabelActive {
+		// 		opacity: 1;
+		// 	}
+		// 	// &:hover {
+		// 	// 	opacity: 1;
+		// 	// }
+		// }
 		&.Mui-disabled {
 			.MuiSlider-markLabel {
 				color: $color-primary2;

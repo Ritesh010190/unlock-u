@@ -225,6 +225,33 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	}, [editableDetails?.performanceRoleLinkedFormList]);
 
 	useEffect(() => {
+		let errorData: any = Object.assign({}, assessmentError.errorOn);
+		let keysLength = Object.keys(errorData);
+		if (keysLength.length > 0) {
+			Object.keys(assessmentFormSetting).forEach((performanceId: any) => {
+				if (errorData[performanceId]) {
+					let errorToRemove: any[] = [];
+					if (assessmentFormSetting[performanceId][1]) {
+						errorToRemove.push(1);
+					}
+					if (assessmentFormSetting[performanceId][2]) {
+						errorToRemove.push(2);
+					}
+					if (assessmentFormSetting[performanceId][3]) {
+						errorToRemove.push(3);
+					}
+					if (errorToRemove.length === 3) {
+						delete errorData[performanceId];
+					} else {
+						errorData[performanceId] = errorData[performanceId].filter((x: any) => !errorToRemove.includes(x));
+					}
+				}
+			});
+			setAssessmentError({ ...assessmentError, errorOn: errorData });
+		}
+	}, [assessmentFormSetting]);
+
+	useEffect(() => {
 		if (type === 'Add') {
 			setSelectedDateRange(null);
 			setCompleteBy(null);
@@ -654,45 +681,56 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const validateRoleForm = () => {
 		let valid = true;
-		let errorOn: any[] = [];
+		let errorOn: any = {};
 		if (toggleCoreClick) {
+			let invalidIds: any[] = [];
 			if (!assessmentFormSetting[0]) {
 				valid = false;
+				invalidIds = [1, 2, 3];
 			} else {
 				if (!assessmentFormSetting[0][2]) {
 					valid = false;
-				} else if (performanceFormData.isSelfRatingPercentage && !assessmentFormSetting[0][1]) {
+					invalidIds.push(2);
+				}
+				if (performanceFormData.isSelfRatingPercentage && !assessmentFormSetting[0][1]) {
 					valid = false;
-				} else if (performanceFormData.isThreeSixtyEnabled && !assessmentFormSetting[0][3]) {
+					invalidIds.push(1);
+				}
+				if (performanceFormData.isThreeSixtyEnabled && !assessmentFormSetting[0][3]) {
 					valid = false;
+					invalidIds.push(3);
 				}
 			}
 			if (valid === false) {
-				errorOn.push(0);
+				errorOn[0] = invalidIds;
 			}
 		} else {
 			performanceReviewRoleList?.entityList.forEach((element: any) => {
 				let inValid = true;
+				let invalidIds: any[] = [];
 				if (!assessmentFormSetting[element.performanceRoleId]) {
 					valid = false;
 					inValid = false;
+					invalidIds = [1, 2, 3];
 				} else {
 					if (!assessmentFormSetting[element.performanceRoleId][2]) {
 						valid = false;
 						inValid = false;
-					} else if (
-						performanceFormData.isSelfRatingPercentage &&
-						!assessmentFormSetting[element.performanceRoleId][1]
-					) {
+						invalidIds.push(2);
+					}
+					if (performanceFormData.isSelfRatingPercentage && !assessmentFormSetting[element.performanceRoleId][1]) {
 						valid = false;
 						inValid = false;
-					} else if (performanceFormData.isThreeSixtyEnabled && !assessmentFormSetting[element.performanceRoleId][3]) {
+						invalidIds.push(1);
+					}
+					if (performanceFormData.isThreeSixtyEnabled && !assessmentFormSetting[element.performanceRoleId][3]) {
 						valid = false;
 						inValid = false;
+						invalidIds.push(3);
 					}
 				}
 				if (inValid === false) {
-					errorOn.push(element.performanceRoleId);
+					errorOn[element.performanceRoleId] = invalidIds;
 				}
 			});
 		}
