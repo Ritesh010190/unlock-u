@@ -12,6 +12,7 @@ import { Enums } from '../../../../config/enums';
 import { getRemainingCharacter, getUserDetails } from '../../../../config/utils';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
+import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -225,6 +226,7 @@ export const PipDetails = (props: any) => {
 			</Box>
 			<Box className='pip-details-right'>
 				<Box className='form-details-right'>
+					<LinkToFeedbackDropdown {...props} />
 					<UploadDocuments {...props} />
 				</Box>
 			</Box>
