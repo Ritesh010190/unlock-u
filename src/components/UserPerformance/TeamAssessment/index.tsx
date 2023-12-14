@@ -467,7 +467,10 @@ export const TeamsAssessment = (props: any) => {
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
 		dispatch(setTeamUserDataCompleted(user));
-		if (finalRating) {
+		if (
+			finalRating ||
+			(user?.isManagerAssessmentCompleted && user?.isSelfAssessmentCompleted)
+		) {
 			fetchFinalAssessment(user?.employeeId);
 		}
 	};
