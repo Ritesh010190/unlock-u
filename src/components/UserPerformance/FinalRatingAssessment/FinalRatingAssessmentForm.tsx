@@ -207,6 +207,11 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 				</Box>
+				<Box className='final-rating-comment-mssg'>
+					<Typography variant='h6' className='font-weight-normal'>
+						{t('commentEditMessage')}
+					</Typography>
+				</Box>
 				{!formDisabled && (
 					<Box className='final-rating-action'>
 						<OKRButton
