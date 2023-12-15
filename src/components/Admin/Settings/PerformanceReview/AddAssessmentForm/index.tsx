@@ -251,7 +251,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const getScaleListByType = (scaleName: any, scaleType: any) => {
 		try {
 			return manageScaleList && manageScaleList?.length
-				? manageScaleList.filter((item: any) => item?.questionTypeId === scaleType)
+				? manageScaleList.filter((item: any) => item?.questionTypeId === scaleType && item?.status === 1)
 				: [];
 		} catch (error) {
 			console.error(error);
