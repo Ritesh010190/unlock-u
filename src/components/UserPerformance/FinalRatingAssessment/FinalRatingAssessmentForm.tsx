@@ -210,7 +210,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				{!formDisabled && (
 					<Box className='final-rating-action'>
 						<OKRButton
-							disabled={errorData.rating === true || errorData.comment === true}
+							disabled={errorData.rating === true || (isFinalCommentMandatory && errorData.comment === true)}
 							className={'btn-primary'}
 							id={'btn-submit'}
 							text={t('Submit')}
