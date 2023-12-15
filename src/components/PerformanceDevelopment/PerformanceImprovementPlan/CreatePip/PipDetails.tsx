@@ -242,10 +242,10 @@ export const PipDetails = (props: any) => {
 								<UserCirclePlaceholderIcon />
 								<UserAvatarGroup
 									{...props}
-									subTitle={' '}
-									helpText={' '}
+									contributorClassName={'contributor-details-popover'}
+									isButtonVisible={true}
 									handleAddUserClick={handleAddReviewerClick}
-									isOnHoverVisible={false}
+									isOnHoverVisible={true}
 									assignedUserDetails={[]}
 									max={4}
 									//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}

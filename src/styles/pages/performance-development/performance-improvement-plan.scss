@@ -59,6 +59,19 @@
 						}
 						.review-others {
 							@include flex;
+							@include align-items(center);
+							.contributors {
+								margin-right: 5px;
+								.contributors-avatar-group {
+									> .MuiAvatar-colorDefault {
+										margin-right: 0;
+									}
+								}
+							}
+							.add-btn2 {
+								width: 20px;
+								height: 20px;
+							}
 						}
 					}
 				}
