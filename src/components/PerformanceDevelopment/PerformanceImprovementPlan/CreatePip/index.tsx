@@ -6,6 +6,7 @@ import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { PipDetails } from './PipDetails';
 import { Enums } from '../../../../config/enums';
 import LinearLoader from '../../../Common/Loader';
+import { PipTaskDetails } from './PipTaskDetails';
 
 export const CreatePip = (props: any) => {
 	const { t } = useTranslation();
@@ -150,11 +151,15 @@ export const CreatePip = (props: any) => {
 				</AccordionSummary>
 				<AccordionDetails>
 					<Box className='pip-tasks-area'>
-						<Typography>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus ex, sit amet blandit
-							leo lobortis eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus
-							ex, sit amet blandit leo lobortis eget.
-						</Typography>
+						<>WIP</>
+						{/* <PipTaskDetails
+							t={t}
+							loader={loader}
+							setLoader={setLoader}
+							pipFormDetails={pipFormDetails}
+							setPIPFormDetails={setPIPFormDetails}
+							updatePipFormDetails={updatePipFormDetails}
+						/> */}
 					</Box>
 				</AccordionDetails>
 			</Accordion>
