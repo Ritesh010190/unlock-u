@@ -66,13 +66,13 @@ export const PipDetails = (props: any) => {
 	};
 	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
 		if (range && start && end) {
-			console.log(range, start, end);
+			// console.log(range, start, end);
 			setSelectedDateRange(range);
 			updatePipFormDetails('timeFrameDates', { timeframeStartDate: start, timeframeEndDate: end });
 		}
 	};
 
-	console.log('pipFormDetails ===>', pipFormDetails, selectedDateRange);
+	// console.log('pipFormDetails ===>', pipFormDetails, selectedDateRange);
 
 	return (
 		<Box className='pip-details-area'>
@@ -126,7 +126,7 @@ export const PipDetails = (props: any) => {
 						maxRows={3}
 						multiline
 						placeholder={t('enterTitleText')}
-						inputProps={{ maxLength: 150 }}
+						inputProps={{ maxLength: 50 }}
 						InputLabelProps={{
 							shrink: true,
 						}}
@@ -142,7 +142,7 @@ export const PipDetails = (props: any) => {
 						}}
 					/>
 					<Typography variant='h6' className='input-label-pad'>
-						{getRemainingCharacter(pipFormDetails?.title || '', 150)} {t('charactersRemaining')}
+						{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
 					</Typography>
 				</Box>
 				<Box className='pip-input-field'>

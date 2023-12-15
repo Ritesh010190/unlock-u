@@ -12,12 +12,12 @@ import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 
 export const UploadDocuments = (props: any) => {
-	const { loader, setLoader } = props;
+	const { loader, setLoader, updatePipFormDetails, pipFormDetails } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 
-	const [uploadFileData, setUploadFileData] = useState<any>([]);
+	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: null });
 	const preventDefault = (event: any) => event.preventDefault();
@@ -50,15 +50,19 @@ export const UploadDocuments = (props: any) => {
 			setLoader(true);
 			const response: any = await dispatch(uploadPIPDocument(formData));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-				setLoader(false);
-				setUploadFileData([
+				const s3Url = response?.data?.entity || '';
+				const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
+				const uploadedFiles = [
 					...uploadFileData,
 					{
-						...uploadFileData,
-						filePath: response?.data?.entity || '',
-						fileName: file.fileName,
+						filePath: s3Url,
+						uploadFileName: file.uploadFileName,
+						storageFileName: storageFileName || file.uploadFileName,
 					},
-				]);
+				];
+				setLoader(false);
+				setUploadFileData(uploadedFiles);
+				updatePipFormDetails('documents', uploadedFiles);
 				// const responseAPI = response.data.messageList;
 				// const keys = Object.keys(responseAPI);
 				// const messages = keys.map((item) => responseAPI[item]);
@@ -84,16 +88,25 @@ export const UploadDocuments = (props: any) => {
 		e.target.value = '';
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
-		const fileType = file.type;
-		console.log('FileDetails ==> ', size, fileType);
-		const fileObj = { filePath: file, fileName: file.name };
-		validateBulkTeam(fileObj);
+		// const fileType = file.type;
+		if (size <= 5000) {
+			// console.log('FileDetails ==> ', size, fileType);
+			const fileObj = { filePath: file, uploadFileName: file.name };
+			validateBulkTeam(fileObj);
+		} else {
+			showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
+		}
 	};
 	/**
 	 * handle delete file
 	 */
 	const removeFile = (selectedFile: any) => {
-		console.log(selectedFile);
+		let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+		updatedUploadFileData = updatedUploadFileData?.filter(
+			(rec: any, index: number) => index !== selectedFile?.fileIndex
+		);
+		setUploadFileData(updatedUploadFileData);
+		updatePipFormDetails('documents', updatedUploadFileData);
 	};
 	const handleUploadedFileDownload = async (e: any, file: any) => {
 		try {
@@ -105,7 +118,7 @@ export const UploadDocuments = (props: any) => {
 				// Create a link element and simulate a click to trigger the download
 				const link = document.createElement('a');
 				link.href = window.URL.createObjectURL(blob);
-				link.download = file?.fileName || 'performance-improvement-development'; // Set the desired file name
+				link.download = file?.uploadFileName || 'performance-improvement-development'; // Set the desired file name
 				document.body.appendChild(link);
 				link.click();
 				document.body.removeChild(link);
@@ -176,9 +189,9 @@ export const UploadDocuments = (props: any) => {
 							uploadFileData?.map((file: any, index: number) => {
 								return (
 									<ListItem>
-										<span className='count'>1</span>
+										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
-											<Typography>{file?.fileName}</Typography>
+											<Typography>{file?.uploadFileName}</Typography>
 											<Box className='action-btn'>
 												<OKRButton
 													icon={<DownloadIcon />}

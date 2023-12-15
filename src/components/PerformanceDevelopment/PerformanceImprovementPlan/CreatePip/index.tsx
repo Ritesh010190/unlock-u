@@ -35,11 +35,11 @@ export const CreatePip = (props: any) => {
 			},
 		],
 		documents: [
-			{
-				uploadFileName: '',
-				filePath: '',
-				storageFileName: '',
-			},
+			// {
+			// 	uploadFileName: '',
+			// 	filePath: '',
+			// 	storageFileName: '',
+			// },
 		],
 		tasks: [
 			{
@@ -78,6 +78,9 @@ export const CreatePip = (props: any) => {
 			console.error(error);
 		}
 	};
+
+	console.log('pipFormDetails ===>', pipFormDetails);
+
 	return (
 		<>
 			{loader && <LinearLoader />}
@@ -123,8 +126,12 @@ export const CreatePip = (props: any) => {
 						<CkEditor
 							placeholder={t('expectationsAndPlan')}
 							showEmoticons={true}
-							value={''}
-							handleEditorChange={(value: string) => {}}
+							value={pipFormDetails?.areaOfImprovements || ''}
+							handleEditorChange={(value: string) => {
+								if (pipFormDetails?.areaOfImprovements !== value) {
+									updatePipFormDetails('areaOfImprovements', value || '');
+								}
+							}}
 						/>
 					</Box>
 				</AccordionDetails>
