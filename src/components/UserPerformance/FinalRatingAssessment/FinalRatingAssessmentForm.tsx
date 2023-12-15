@@ -26,6 +26,15 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
+	
+	useEffect(() => {
+		if (employeeFinalRatingData && employeeFinalRatingData.length) {
+			setFinalRatingList(employeeFinalRatingData);
+			//setFinalRatingScore(employeeFinalRatingData[0].finalScore);
+			//setFinalRating(employeeFinalRatingData[0].finalRating);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [employeeFinalRatingData]);
 	useEffect(() => {
 		if (selectedUserAssessment && selectedUserAssessment.finalRatingId) {
 			setFinalRatingList(employeeFinalRatingData);
@@ -193,7 +202,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 										setIsFormEdited(true);
 									}}
 								/>
-								{errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>}
+								{/*errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>*/}
 							</>
 						)}
 					</Box>
