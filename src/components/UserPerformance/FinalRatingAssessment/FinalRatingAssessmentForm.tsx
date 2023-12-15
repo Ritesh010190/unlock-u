@@ -26,6 +26,15 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
+	
+	useEffect(() => {
+		if (employeeFinalRatingData && employeeFinalRatingData.length) {
+			setFinalRatingList(employeeFinalRatingData);
+			//setFinalRatingScore(employeeFinalRatingData[0].finalScore);
+			//setFinalRating(employeeFinalRatingData[0].finalRating);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [employeeFinalRatingData]);
 	useEffect(() => {
 		if (selectedUserAssessment && selectedUserAssessment.finalRatingId) {
 			setFinalRatingList(employeeFinalRatingData);
@@ -121,17 +130,6 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 		<Box className='assessment-final-rating-area'>
 			<Box className='final-rating-head'>
 				<Typography variant='h4'>{t('finalRatingLabel')}</Typography>
-				<Box className='final-rating-head-score'>
-					<Typography>Score (90) to be considered with assessments:</Typography>
-					<Box className='final-rating-score-data'>
-						<span>Self-25%</span>
-						<span>Manager-25%</span>
-						<span>
-							<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>-25%
-						</span>
-						<span>Committed-25%</span>
-					</Box>
-				</Box>
 			</Box>
 			<Box className='final-rating-panel light-blue-panel'>
 				<Box className='select-rating-box'>
@@ -204,7 +202,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 										setIsFormEdited(true);
 									}}
 								/>
-								{errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>}
+								{/*errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>*/}
 							</>
 						)}
 					</Box>

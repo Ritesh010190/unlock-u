@@ -1203,7 +1203,7 @@ export const TeamsAssessment = (props: any) => {
 																							onClick={(e) => teamTakeAssessment(e, user, true)}
 																						>
 																							<Box className='btn-wrap-box '>
-																								<Typography>{user.finalScore} </Typography>
+																								<Typography className='cursor-pointer clickable-text'>{user.finalScore} </Typography>
 																							</Box>
 																							<Box className='btn-wrap-box '>
 																								<span className='short-text'>{user.finalRating}</span>

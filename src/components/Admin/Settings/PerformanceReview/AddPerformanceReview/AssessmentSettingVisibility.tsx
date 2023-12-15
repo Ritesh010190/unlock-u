@@ -312,7 +312,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										/>
 										{visibilityError?.type === 'assessmentVisibility' && visibilityError?.helperText ? (
 											<Typography className='error-field'>
-												<ErrorIcon /> {visibilityError?.helperText}
+												<ErrorIcon /> {'Select a publish date'}
 											</Typography>
 										) : (
 											<></>
