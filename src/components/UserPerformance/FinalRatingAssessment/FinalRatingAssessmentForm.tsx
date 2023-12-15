@@ -26,7 +26,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
-	
+
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
@@ -178,7 +178,11 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						<CommentIcon />
 						{t('Comments')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 					</Typography>
-					<Box className={`final-rating-comment-field editior-pane preview-overlay ${errorData?.comment && 'error'}`}>
+					<Box
+						className={`final-rating-comment-field editior-pane long-text preview-overlay ${
+							errorData?.comment && 'error'
+						}`}
+					>
 						{formDisabled ? (
 							<span dangerouslySetInnerHTML={{ __html: finalRatingComment }}></span>
 						) : (
@@ -188,11 +192,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									showEmoticons={true}
 									value={''}
 									handleEditorChange={(value: string) => {
-										if (
-											value.trim() === '' ||
-											value.trim() === '<p></p>' ||
-											value.trim() === '<p><br></p>'
-										) {
+										if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
 											setErrorData({ ...errorData, comment: true });
 										} else {
 											setFinalRatingComment(value);
@@ -210,7 +210,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				{!formDisabled && (
 					<Box className='final-rating-action'>
 						<OKRButton
-							disabled={errorData.rating === true || errorData.comment === true}
+							disabled={errorData.rating === true || (isFinalCommentMandatory && errorData.comment === true)}
 							className={'btn-primary'}
 							id={'btn-submit'}
 							text={t('Submit')}
