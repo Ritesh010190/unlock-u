@@ -14,7 +14,7 @@ import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
+import { MeetingDays, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 
 export const PipDetails = (props: any) => {
@@ -233,6 +233,15 @@ export const PipDetails = (props: any) => {
 					</FormLabel>
 					<Box className='review-date-area'>
 						<Box className='review-date-box'>
+							<Box className='set-timeline-area'>
+								<Box className='calender-date'>
+									<Box className='timeline-field'>
+										<Box className='calendar-btn'>
+											<OKRButton icon={<MeetingDays />} text={'Select date'} />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='pip-add-reviewer'>
 								<Box className='review-initiator'>
 									<Tooltip arrow title={'Navin Pratap Sengar'}>
@@ -258,6 +267,15 @@ export const PipDetails = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='review-date-box'>
+							<Box className='set-timeline-area'>
+								<Box className='calender-date'>
+									<Box className='timeline-field'>
+										<Box className='calendar-btn'>
+											<OKRButton icon={<MeetingDays />} text={'Select date'} />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='pip-add-reviewer'>
 								<Box className='review-initiator'>
 									<Tooltip arrow title={'Navin Pratap Sengar'}>
@@ -283,6 +301,15 @@ export const PipDetails = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='review-date-box'>
+							<Box className='set-timeline-area'>
+								<Box className='calender-date'>
+									<Box className='timeline-field'>
+										<Box className='calendar-btn'>
+											<OKRButton icon={<MeetingDays />} text={'Select date'} />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='pip-add-reviewer'>
 								<Box className='review-initiator'>
 									<Tooltip arrow title={'Navin Pratap Sengar'}>
@@ -308,6 +335,15 @@ export const PipDetails = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='review-date-box'>
+							<Box className='set-timeline-area'>
+								<Box className='calender-date'>
+									<Box className='timeline-field'>
+										<Box className='calendar-btn'>
+											<OKRButton icon={<MeetingDays />} text={'Select date'} />
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='pip-add-reviewer'>
 								<Box className='review-initiator'>
 									<Tooltip arrow title={'Navin Pratap Sengar'}>

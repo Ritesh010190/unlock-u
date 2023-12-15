@@ -82,6 +82,20 @@
 							}
 						}
 					}
+					.set-timeline-area {
+						margin-bottom: 20px;
+						margin-left: 0;
+						max-width: 100%;
+						.timeline-field {
+							.calendar-btn {
+								button {
+									.MuiButton-label {
+										min-width: auto;
+									}
+								}
+							}
+						}
+					}
 				}
 				#date-range-inputfield {
 					width: 355px;
