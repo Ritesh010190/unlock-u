@@ -276,6 +276,51 @@ export const PipDetails = (props: any) => {
 							)}
 						</Box>
 					</Box>
+					<Box className='review-date-box'>
+						<Box className='pip-add-reviewer'>
+							<Box className='review-initiator'>
+								<Tooltip arrow title={'Navin Pratap Sengar'}>
+									<Avatar className='avatar-default' src='' />
+								</Tooltip>
+							</Box>
+							<Box className='review-others'>
+								<UserCirclePlaceholderIcon />
+								<UserAvatarGroup
+									{...props}
+									contributorClassName={'contributor-details-popover'}
+									isButtonVisible={true}
+									handleAddUserClick={handleAddReviewerClick}
+									isOnHoverVisible={true}
+									assignedUserDetails={[]}
+									max={4}
+									//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+									//handleUserAvatarClick={handleUserAvatarClick}
+									isDisabled={type === 'View' ? true : false}
+								/>
+								<OKRButton
+									id='add-creator'
+									className='add-btn2'
+									icon={<AddIconSvg />}
+									handleClick={handleAddReviewerClick}
+								/>
+							</Box>
+							{addReviewerOpen && (
+								<SearchUserPopover
+									{...props}
+									addContributorAnchorEl={addReviewerAnchorEl}
+									addContributorOpen={addReviewerOpen}
+									setAddContributorOpen={setAddReviewerOpen}
+									setAddContributorAnchorEl={setAddReviewerAnchorEl}
+									// isCustomStyle={customStyle}
+									// onSelectedUser={onSelectedUser}
+									// handleSearchUserInputChange={handleSearchUserInputChange}
+									popperAddClassName={'user-quick-search-popover'}
+									customId={'role-card-src-field'}
+									isOwnerSearch={true}
+								/>
+							)}
+						</Box>
+					</Box>
 				</Box>
 			</Box>
 			<Box className='pip-details-right'>
