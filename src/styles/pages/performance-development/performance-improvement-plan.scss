@@ -47,6 +47,20 @@
 					padding: 20px;
 					background: $color-bg-form;
 					@include border-radius(6px);
+					.pip-add-reviewer {
+						.reviewer-info {
+							@include flex;
+						}
+					}
+				}
+				#date-range-inputfield {
+					width: 355px;
+					padding: 8px 15px;
+					font-size: $font-size-h5;
+					line-height: $line-height4;
+					border: 1.4px solid rgba($color-input-field, 0.5);
+					@include border-radius(6px);
+					font-family: $font-family-lato;
 				}
 			}
 			.form-details-right {
@@ -71,6 +85,12 @@
 				.MuiAccordionDetails-root {
 					padding: 0;
 				}
+			}
+		}
+		.pip-search-field {
+			width: 355px;
+			.react-select__dropdown-indicator {
+				display: none;
 			}
 		}
 	}
