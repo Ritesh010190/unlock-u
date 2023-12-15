@@ -231,95 +231,122 @@ export const PipDetails = (props: any) => {
 						{t('reviewDates')}
 						<i style={{ color: 'red' }}>*</i>
 					</FormLabel>
-					<Box className='review-date-box'>
-						<Box className='pip-add-reviewer'>
-							<Box className='review-initiator'>
-								<Tooltip arrow title={'Navin Pratap Sengar'}>
-									<Avatar className='avatar-default' src='' />
-								</Tooltip>
+					<Box className='review-date-area'>
+						<Box className='review-date-box'>
+							<Box className='pip-add-reviewer'>
+								<Box className='review-initiator'>
+									<Tooltip arrow title={'Navin Pratap Sengar'}>
+										<Avatar className='avatar-default' src='' />
+									</Tooltip>
+								</Box>
+								<Box className='review-others'>
+									<UserCirclePlaceholderIcon />
+									<UserAvatarGroup
+										{...props}
+										contributorClassName={'contributor-details-popover'}
+										isButtonVisible={true}
+										handleAddUserClick={handleAddReviewerClick}
+										isOnHoverVisible={true}
+										assignedUserDetails={[]}
+										max={4}
+										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+										//handleUserAvatarClick={handleUserAvatarClick}
+										isDisabled={type === 'View' ? true : false}
+									/>
+									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
+								</Box>
 							</Box>
-							<Box className='review-others'>
-								<UserCirclePlaceholderIcon />
-								<UserAvatarGroup
-									{...props}
-									contributorClassName={'contributor-details-popover'}
-									isButtonVisible={true}
-									handleAddUserClick={handleAddReviewerClick}
-									isOnHoverVisible={true}
-									assignedUserDetails={[]}
-									max={4}
-									//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-									//handleUserAvatarClick={handleUserAvatarClick}
-									isDisabled={type === 'View' ? true : false}
-								/>
-								<OKRButton
-									id='add-creator'
-									className='add-btn2'
-									icon={<AddIconSvg />}
-									handleClick={handleAddReviewerClick}
-								/>
-							</Box>
-							{addReviewerOpen && (
-								<SearchUserPopover
-									{...props}
-									addContributorAnchorEl={addReviewerAnchorEl}
-									addContributorOpen={addReviewerOpen}
-									setAddContributorOpen={setAddReviewerOpen}
-									setAddContributorAnchorEl={setAddReviewerAnchorEl}
-									// isCustomStyle={customStyle}
-									// onSelectedUser={onSelectedUser}
-									// handleSearchUserInputChange={handleSearchUserInputChange}
-									popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
-									customId={'role-card-src-field'}
-									isOwnerSearch={true}
-								/>
-							)}
 						</Box>
-					</Box>
-					<Box className='review-date-box'>
-						<Box className='pip-add-reviewer'>
-							<Box className='review-initiator'>
-								<Tooltip arrow title={'Navin Pratap Sengar'}>
-									<Avatar className='avatar-default' src='' />
-								</Tooltip>
+						<Box className='review-date-box'>
+							<Box className='pip-add-reviewer'>
+								<Box className='review-initiator'>
+									<Tooltip arrow title={'Navin Pratap Sengar'}>
+										<Avatar className='avatar-default' src='' />
+									</Tooltip>
+								</Box>
+								<Box className='review-others'>
+									<UserCirclePlaceholderIcon />
+									<UserAvatarGroup
+										{...props}
+										contributorClassName={'contributor-details-popover'}
+										isButtonVisible={true}
+										handleAddUserClick={handleAddReviewerClick}
+										isOnHoverVisible={true}
+										assignedUserDetails={[]}
+										max={4}
+										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+										//handleUserAvatarClick={handleUserAvatarClick}
+										isDisabled={type === 'View' ? true : false}
+									/>
+									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
+								</Box>
 							</Box>
-							<Box className='review-others'>
-								<UserCirclePlaceholderIcon />
-								<UserAvatarGroup
-									{...props}
-									contributorClassName={'contributor-details-popover'}
-									isButtonVisible={true}
-									handleAddUserClick={handleAddReviewerClick}
-									isOnHoverVisible={true}
-									assignedUserDetails={[]}
-									max={4}
-									//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-									//handleUserAvatarClick={handleUserAvatarClick}
-									isDisabled={type === 'View' ? true : false}
-								/>
-								<OKRButton
-									id='add-creator'
-									className='add-btn2'
-									icon={<AddIconSvg />}
-									handleClick={handleAddReviewerClick}
-								/>
-							</Box>
-							{addReviewerOpen && (
-								<SearchUserPopover
-									{...props}
-									addContributorAnchorEl={addReviewerAnchorEl}
-									addContributorOpen={addReviewerOpen}
-									setAddContributorOpen={setAddReviewerOpen}
-									setAddContributorAnchorEl={setAddReviewerAnchorEl}
-									// isCustomStyle={customStyle}
-									// onSelectedUser={onSelectedUser}
-									// handleSearchUserInputChange={handleSearchUserInputChange}
-									popperAddClassName={'user-quick-search-popover'}
-									customId={'role-card-src-field'}
-									isOwnerSearch={true}
-								/>
-							)}
 						</Box>
+						<Box className='review-date-box'>
+							<Box className='pip-add-reviewer'>
+								<Box className='review-initiator'>
+									<Tooltip arrow title={'Navin Pratap Sengar'}>
+										<Avatar className='avatar-default' src='' />
+									</Tooltip>
+								</Box>
+								<Box className='review-others'>
+									<UserCirclePlaceholderIcon />
+									<UserAvatarGroup
+										{...props}
+										contributorClassName={'contributor-details-popover'}
+										isButtonVisible={true}
+										handleAddUserClick={handleAddReviewerClick}
+										isOnHoverVisible={true}
+										assignedUserDetails={[]}
+										max={4}
+										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+										//handleUserAvatarClick={handleUserAvatarClick}
+										isDisabled={type === 'View' ? true : false}
+									/>
+									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
+								</Box>
+							</Box>
+						</Box>
+						<Box className='review-date-box'>
+							<Box className='pip-add-reviewer'>
+								<Box className='review-initiator'>
+									<Tooltip arrow title={'Navin Pratap Sengar'}>
+										<Avatar className='avatar-default' src='' />
+									</Tooltip>
+								</Box>
+								<Box className='review-others'>
+									<UserCirclePlaceholderIcon />
+									<UserAvatarGroup
+										{...props}
+										contributorClassName={'contributor-details-popover'}
+										isButtonVisible={true}
+										handleAddUserClick={handleAddReviewerClick}
+										isOnHoverVisible={true}
+										assignedUserDetails={[]}
+										max={4}
+										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+										//handleUserAvatarClick={handleUserAvatarClick}
+										isDisabled={type === 'View' ? true : false}
+									/>
+									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
+								</Box>
+							</Box>
+						</Box>
+						{addReviewerOpen && (
+							<SearchUserPopover
+								{...props}
+								addContributorAnchorEl={addReviewerAnchorEl}
+								addContributorOpen={addReviewerOpen}
+								setAddContributorOpen={setAddReviewerOpen}
+								setAddContributorAnchorEl={setAddReviewerAnchorEl}
+								// isCustomStyle={customStyle}
+								// onSelectedUser={onSelectedUser}
+								// handleSearchUserInputChange={handleSearchUserInputChange}
+								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
+								customId={'role-card-src-field'}
+								isOwnerSearch={true}
+							/>
+						)}
 					</Box>
 				</Box>
 			</Box>
