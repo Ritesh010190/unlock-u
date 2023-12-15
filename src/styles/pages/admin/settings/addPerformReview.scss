@@ -628,6 +628,9 @@
 					p {
 						font-size: $font-size-h5;
 						line-height: $line-height2;
+						&.error-field {
+							z-index: 9;
+						}
 					}
 					h6 {
 						font-weight: normal;
