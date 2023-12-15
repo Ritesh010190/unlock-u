@@ -178,7 +178,11 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						<CommentIcon />
 						{t('Comments')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 					</Typography>
-					<Box className={`final-rating-comment-field editior-pane preview-overlay ${errorData?.comment && 'error'}`}>
+					<Box
+						className={`final-rating-comment-field editior-pane long-text preview-overlay ${
+							errorData?.comment && 'error'
+						}`}
+					>
 						{formDisabled ? (
 							<span dangerouslySetInnerHTML={{ __html: finalRatingComment }}></span>
 						) : (
