@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, FormLabel, TextField, Tooltip, Typography } from '@material-ui/core';
 import { SearchUserPopover } from '../../../Common/SearchUserPopover';
-import { CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UploadDocuments } from '../../Common/UploadDocuments';
 import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
@@ -14,6 +14,8 @@ import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -85,7 +87,7 @@ export const PipDetails = (props: any) => {
 	return (
 		<Box className='pip-details-area'>
 			<Box className='pip-details-left'>
-				<Box className='pip-input-field'>
+				<Box className='pip-input-field helperText-bottom'>
 					{/* <SearchUserPopover
 						{...props}
 						popperAddClassName={'user-quick-search-popover'}
@@ -114,7 +116,7 @@ export const PipDetails = (props: any) => {
 						performSearch={searchReportingTo}
 						closeMenuOnSelect={true}
 						labelTemplate={'avatarLabel'}
-						selectClassName={'select-search-dropdown select-search-icon pip-search-field'}
+						selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
 						selectClassNamePrefix={'react-select'}
 						error={false}
 						helperText={'Search Nominee'}
@@ -230,24 +232,14 @@ export const PipDetails = (props: any) => {
 						<i style={{ color: 'red' }}>*</i>
 					</FormLabel>
 					<Box className='review-date-box'>
-						<Box className='review-date-box'>
-							<Box className='pip-add-reviewer'>
-								<Box className='user-info'>
-									<Box className='user-img'>
-										<Tooltip arrow title={'Navin Pratap Sengar'}>
-											<Avatar className='avatar-default' src='' />
-										</Tooltip>
-									</Box>
-								</Box>
-								{/* <Box className='user-avatar-group' aria-haspopup='true'>
+						<Box className='pip-add-reviewer'>
+							<Box className='review-initiator'>
+								<Tooltip arrow title={'Navin Pratap Sengar'}>
+									<Avatar className='avatar-default' src='' />
+								</Tooltip>
+							</Box>
+							<Box className='review-others'>
 								<UserCirclePlaceholderIcon />
-								<OKRButton
-									id='add-creator'
-									className='add-btn2'
-									icon={<AddIconSvg />}
-									handleClick={handleAddReviewerClick}
-								/>
-							</Box> */}
 								<UserAvatarGroup
 									{...props}
 									subTitle={' '}
@@ -260,22 +252,28 @@ export const PipDetails = (props: any) => {
 									//handleUserAvatarClick={handleUserAvatarClick}
 									isDisabled={type === 'View' ? true : false}
 								/>
-								{addReviewerOpen && (
-									<SearchUserPopover
-										{...props}
-										addContributorAnchorEl={addReviewerAnchorEl}
-										addContributorOpen={addReviewerOpen}
-										setAddContributorOpen={setAddReviewerOpen}
-										setAddContributorAnchorEl={setAddReviewerAnchorEl}
-										// isCustomStyle={customStyle}
-										// onSelectedUser={onSelectedUser}
-										// handleSearchUserInputChange={handleSearchUserInputChange}
-										popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
-										customId={'role-card-src-field'}
-										isOwnerSearch={true}
-									/>
-								)}
+								<OKRButton
+									id='add-creator'
+									className='add-btn2'
+									icon={<AddIconSvg />}
+									handleClick={handleAddReviewerClick}
+								/>
 							</Box>
+							{addReviewerOpen && (
+								<SearchUserPopover
+									{...props}
+									addContributorAnchorEl={addReviewerAnchorEl}
+									addContributorOpen={addReviewerOpen}
+									setAddContributorOpen={setAddReviewerOpen}
+									setAddContributorAnchorEl={setAddReviewerAnchorEl}
+									// isCustomStyle={customStyle}
+									// onSelectedUser={onSelectedUser}
+									// handleSearchUserInputChange={handleSearchUserInputChange}
+									popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
+									customId={'role-card-src-field'}
+									isOwnerSearch={true}
+								/>
+							)}
 						</Box>
 					</Box>
 				</Box>

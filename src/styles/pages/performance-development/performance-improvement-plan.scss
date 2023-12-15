@@ -48,7 +48,16 @@
 					background: $color-bg-form;
 					@include border-radius(6px);
 					.pip-add-reviewer {
-						.reviewer-info {
+						@include flex;
+						@include align-items(center);
+						.review-initiator {
+							margin-right: 5px;
+							.MuiAvatar-root {
+								width: 40px;
+								height: 40px;
+							}
+						}
+						.review-others {
 							@include flex;
 						}
 					}
