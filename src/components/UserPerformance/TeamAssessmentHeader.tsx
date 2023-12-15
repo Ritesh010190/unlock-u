@@ -324,31 +324,31 @@ export const TeamAssessmentHeader = (props: any) => {
 											<FinalAssessmentIcon />
 											<Box className='box-head-right'>
 												<Typography variant='h2'>
-													{assessmentType === 'FinalAssessment'
-														? finalRatingScore
-														: selectedUserAssessment?.isManagerAssessmentCompleted &&
-														  selectedUserAssessment?.isSelfAssessmentCompleted
-														? finalRatingScore
-														: takeAssessmentData.isFinalRatingScoreVisible
-														? takeAssessmentData.finalScore
-														: '--'}
+													{assessmentType === 'FinalAssessment' ? (
+														finalRatingScore
+													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
+													  selectedUserAssessment?.isSelfAssessmentCompleted ? (
+														finalRatingScore
+													) : takeAssessmentData.isFinalRatingScoreVisible ? (
+														takeAssessmentData.finalScore
+													) : (
+														<Typography variant='h2' className='blank-text'>
+															- -
+														</Typography>
+													)}
 												</Typography>
 												{assessmentType === 'FinalAssessment' ? (
 													finalRating ? (
 														finalRating
 													) : (
-														<Typography variant='h6' className='overall-txt'>
-															{t('overallLabel')}
-														</Typography>
+														<Typography variant='h6' className='overall-txt'></Typography>
 													)
 												) : takeAssessmentData.isFinalRatingScoreVisible ? (
 													<Typography variant='h6' className='overall-txt'>
 														{takeAssessmentData.finalRating}
 													</Typography>
 												) : (
-													<Typography variant='h6' className='overall-txt'>
-														
-													</Typography>
+													<Typography variant='h6' className='overall-txt'></Typography>
 												)}
 											</Box>
 										</Box>
