@@ -738,10 +738,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const validateVisibility = () => {
 		let valid = true;
+		console.log(performanceFormData, performanceVisibility);
 		if (performanceFormData.isSelfRatingPercentage) {
 			let selfData = performanceVisibility?.filter((item: any) => item.assessmentType === 1);
 			if (selfData.length > 0) {
-				if (!selfData[0].finalScoreVisibleFrom) {
+				if (!selfData[0].finalScoreVisibleFrom && performanceFormData.isSelfRatingPercentage) {
 					valid = false;
 				}
 			}

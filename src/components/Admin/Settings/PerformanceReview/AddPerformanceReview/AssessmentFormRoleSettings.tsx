@@ -138,7 +138,6 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 			assessmentError.errorOn[index].indexOf(columnIndex) !== -1
 		);
 	};
-	console.log(assessmentError);
 	return (
 		<>
 			<Box className='assessment-form-role-settings' id='assessment-form-role-settings-sec'>
