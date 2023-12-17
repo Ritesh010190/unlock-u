@@ -19,6 +19,7 @@ import { globalSearchAPIWithTeam } from '../../../action/search';
 import { Box, Typography } from '@material-ui/core';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
+import { FinalRatingAssessmentForm } from '../FinalRatingAssessment/FinalRatingAssessmentForm';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
@@ -51,7 +52,7 @@ export const UserSelfAssessment = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [userExluded, setUserExluded] = React.useState<any>(null);
 	const [excludedLoaded, setExcludedLoaded] = React.useState<any>(false);
-	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(false);
+	const [showTeamAssessment, setShowTeamAssessment] = useState<number>(1);
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const [threeSixtyBackClicked, setThreeSixtyBackClicked] = useState<boolean>(false);
 
@@ -544,7 +545,7 @@ export const UserSelfAssessment = (props: any) => {
 	const handleThreeSixtyBoxClick = () => {
 		try {
 			setThreeSixtyBackClicked(false);
-			setShowTeamAssessment(true);
+			setShowTeamAssessment(3);
 			const data = {
 				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
 				employeeIds: [],
@@ -559,9 +560,8 @@ export const UserSelfAssessment = (props: any) => {
 	};
 	const backClicked = () => {
 		setThreeSixtyBackClicked(true);
-		setShowTeamAssessment(false);
+		setShowTeamAssessment(1);
 	};
-
 	return (
 		<>
 			{userExluded ? (
@@ -594,8 +594,9 @@ export const UserSelfAssessment = (props: any) => {
 							threeSixtyBackClicked={threeSixtyBackClicked}
 							setThreeSixtyBackClicked={setThreeSixtyBackClicked}
 						/>
+						{console.log(selfAssessmentVisibilityData)}
 						<div ref={ref}>
-							{showTeamAssessment ? (
+							{showTeamAssessment === 3 ? (
 								<>
 									<MultipleThreeSixtyAssessmentDetails
 										callingType={'ThreeSixtyBulkAssessmentFromUser'}
@@ -621,6 +622,16 @@ export const UserSelfAssessment = (props: any) => {
 										isBackHide={true}
 									/>
 								</>
+							) : showTeamAssessment === 5 ? (
+								<FinalRatingAssessmentForm
+									{...props}
+									refComp={ref}
+									setIsFormEdited={setIsFormEdited}
+									selectedUserAssessment={{
+										...selfAssessmentVisibilityData.finalRatingAssessment,
+										finalRating: selfAssessmentVisibilityData.finalRatingAssessment.finalRatingLabel,
+									}}
+								/>
 							) : (
 								<UserAssessmentForm
 									callingFrom={'MyAssessment'}

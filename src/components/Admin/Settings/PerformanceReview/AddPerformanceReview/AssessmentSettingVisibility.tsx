@@ -341,31 +341,35 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									<Typography>{t('finalRatingComment')}</Typography>
 								</Box>
 							</ListItem>
-							<ListItem className='assessment-form-role-col2'>
-								<VisibilitySettingDropdown
-									{...props}
-									handleDropdownChange={(name: string, item: any) => {
-										handleDropdownChange(name, item.id, 1);
-									}}
-									selectedValue={getValue('finalRatingCommentsVisiblity', 1)}
-									itemData={[
-										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-										{ id: 7, label: t('Visible') },
-									]}
-									isDisabled={editableDetails?.status === Enums.THREE}
-									name={'finalRatingCommentsVisiblity'}
-								/>
-							</ListItem>
+							{isSelfRatingOn() && (
+								<ListItem className='assessment-form-role-col2'>
+									<VisibilitySettingDropdown
+										{...props}
+										handleDropdownChange={(name: string, item: any) => {
+											handleDropdownChange(name, item.id, 1);
+										}}
+										selectedValue={getValue('finalRatingCommentsVisiblity', 1)}
+										itemData={[
+											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: 7, label: t('Visible') },
+										]}
+										isDisabled={editableDetails?.status === Enums.THREE}
+										name={'finalRatingCommentsVisiblity'}
+									/>
+								</ListItem>
+							)}
 							<ListItem className='assessment-form-role-col3'>
 								<Box>
 									<Typography>{t('afterFinalManagerRating')}</Typography>
 								</Box>
 							</ListItem>
-							<ListItem className='assessment-form-role-col4'>
-								<Box>
-									<Typography>{t('hide')}</Typography>
-								</Box>
-							</ListItem>
+							{isThreeSixtyOn() && (
+								<ListItem className='assessment-form-role-col4'>
+									<Box>
+										<Typography>{t('hide')}</Typography>
+									</Box>
+								</ListItem>
+							)}
 						</List>
 						<FormControlLabel
 							className='final-rt-comment-lbl'
@@ -379,6 +383,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								/>
 							}
 							label={t('isCommentsMandatory')}
+							disabled={editableDetails?.status === Enums.THREE}
 						/>
 					</Box>
 				</Box>
