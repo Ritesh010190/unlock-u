@@ -195,6 +195,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [loader, setLoader] = useState<any>(false);
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [performanceReviewList, setPerformanceReviewList] = useState<any>(null);
+	const [listLoading, setListLoading] = useState<any>(null);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
@@ -365,6 +366,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		try {
+			setListLoading(true);
 			const response: any = await dispatch(getPerformanceCycleList(requestPayload));
 			if (response) {
 				!performanceReviewList && setPerformanceReviewList({ records: [], paggingInfo: {} });
@@ -383,6 +385,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					} else {
 						setPerformanceReviewList({ records: [] });
 					}
+					setListLoading(false);
 					setLoader(false);
 					// if (totalPages > 1 && totalPages > pageIndex) {
 					// 	setShowLoadMore(true);
@@ -391,6 +394,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					// }
 				} else {
 					setLoader(false);
+					setListLoading(false);
 					setPerformanceReviewList({ records: [] });
 				}
 			}
@@ -849,7 +853,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				details: record,
 			});
 		} else if (type === 'Clone') {
-			const updatedRecord = { ...record, name: '', endDate: null, startDate: null, reviewDate: null };
+			const updatedRecord = { ...record, name: '', endDate: null, startDate: null, reviewDate: null,status:1 };
 			performanceCycleExcludeEmployeeListDetails(updatedRecord, type);
 		} else if (type === 'Edit') {
 			performanceCycleExcludeEmployeeListDetails(record, type);
@@ -1962,6 +1966,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								sortingColumn={sortingColumn}
 								sortOrder={sortOrder}
 								maxLen={maxLen}
+								listLoading={listLoading}
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
