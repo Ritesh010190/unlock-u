@@ -7,6 +7,7 @@ import { PipDetails } from './PipDetails';
 import { Enums } from '../../../../config/enums';
 import LinearLoader from '../../../Common/Loader';
 import { PipTaskDetails } from './PipTaskDetails';
+import { RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const CreatePip = (props: any) => {
 	const { t } = useTranslation();
@@ -91,8 +92,8 @@ export const CreatePip = (props: any) => {
 				expanded={expanded === 'panel1'}
 				onChange={handleChange('panel1')}
 			>
-				<AccordionSummary aria-controls='panel1d-content' id='panel1d-header'>
-					<Typography variant='h4'>
+				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel1d-content' id='panel1d-header'>
+					<Typography className='font-weight-normal' variant='h4'>
 						{t('detailsText')}
 						<i style={{ color: 'red' }}>*</i>
 					</Typography>
@@ -116,8 +117,8 @@ export const CreatePip = (props: any) => {
 				expanded={expanded === 'panel2'}
 				onChange={handleChange('panel2')}
 			>
-				<AccordionSummary aria-controls='panel2d-content' id='panel2d-header'>
-					<Typography variant='h4'>
+				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel2d-content' id='panel2d-header'>
+					<Typography className='font-weight-normal' variant='h4'>
 						{t('areaOfImprovements')}
 						<i style={{ color: 'red' }}>*</i>
 					</Typography>
@@ -143,8 +144,8 @@ export const CreatePip = (props: any) => {
 				expanded={expanded === 'panel3'}
 				onChange={handleChange('panel3')}
 			>
-				<AccordionSummary aria-controls='panel3d-content' id='panel3d-header'>
-					<Typography variant='h4'>
+				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel3d-content' id='panel3d-header'>
+					<Typography className='font-weight-normal' variant='h4'>
 						{t('tasksLabel')}
 						<i style={{ color: 'red' }}>*</i>
 					</Typography>

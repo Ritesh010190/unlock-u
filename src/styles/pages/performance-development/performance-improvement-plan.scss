@@ -141,6 +141,12 @@
 					@include border-radius(6px);
 					font-family: $font-family-lato;
 				}
+				&:last-child {
+					margin-bottom: 0;
+				}
+				.pip-reviewers-notes {
+					margin-top: 10px;
+				}
 			}
 			.form-details-right {
 				padding: 20px;
@@ -158,6 +164,23 @@
 				min-height: auto;
 				.MuiAccordionSummary-content {
 					margin: 0;
+				}
+				.MuiAccordionSummary-expandIcon {
+					margin-right: 0;
+					margin-left: -12px;
+					order: -1;
+					svg {
+						path {
+							fill: $color-primary2;
+							stroke: $color-primary2;
+						}
+					}
+					&.Mui-expanded {
+						transform: rotate(90deg);
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
 				}
 			}
 			.MuiCollapse-root {

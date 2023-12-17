@@ -387,6 +387,12 @@ export const PipDetails = (props: any) => {
 							/>
 						)}
 					</Box>
+					<Box className='pip-reviewers-notes'>
+						<Typography variant='h6'>
+							Reviewers may change for each review, and both the initiator and reviewers can edit the performance
+							improvement plan and add comments.
+						</Typography>
+					</Box>
 				</Box>
 			</Box>
 			<Box className='pip-details-right'>
