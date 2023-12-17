@@ -96,6 +96,41 @@
 							}
 						}
 					}
+					&.more-dates-box {
+						padding: 0;
+						@include flex;
+						@include align-items(center);
+						background: transparent;
+						.more-dates-btn {
+							padding: 0;
+							font-size: $font-size-h6;
+							color: $color-primary1;
+							font-weight: $font-weight-bold;
+							.icon {
+								@include flex;
+								@include align-items(center);
+								@include justify-content(center);
+								margin-right: 5px;
+								width: 14px;
+								height: 14px;
+								background: $color-primary1;
+								@include border-radius(14px);
+								@include transition(all ease-in-out 0.25s);
+								@include button-shadow;
+								@include animation(pulse 2s infinite);
+								svg {
+									width: 7px;
+									height: 7px;
+								}
+							}
+							&:hover {
+								background: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+					}
 				}
 				#date-range-inputfield {
 					width: 355px;

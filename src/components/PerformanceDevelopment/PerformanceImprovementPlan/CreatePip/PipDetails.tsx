@@ -368,6 +368,9 @@ export const PipDetails = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
+						<Box className='review-date-box more-dates-box'>
+							<OKRButton className='more-dates-btn' text={t('More Dates')} icon={<AddIconSvg />} />
+						</Box>
 						{addReviewerOpen && (
 							<SearchUserPopover
 								{...props}
