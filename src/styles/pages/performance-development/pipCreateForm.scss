@@ -5,6 +5,13 @@
 	.pip-header-area {
 		padding-bottom: 15px;
 		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.pip-header-left,
+		.pip-header-right {
+			@include flex;
+			@include align-items(center);
+		}
 		.back-to-main {
 			padding-bottom: 0;
 		}
@@ -51,37 +58,6 @@
 					padding: 20px;
 					background: $color-bg-form;
 					@include border-radius(6px);
-					.pip-add-reviewer {
-						@include flex;
-						@include align-items(center);
-						.review-initiator {
-							margin-right: 5px;
-							.MuiAvatar-root {
-								width: 40px;
-								height: 40px;
-							}
-						}
-						.review-others {
-							@include flex;
-							@include align-items(center);
-							.contributors {
-								margin-right: 5px;
-								.contributors-avatar-group {
-									> .MuiAvatar-colorDefault {
-										margin-right: 0;
-									}
-								}
-							}
-							.add-btn2 {
-								width: 20px;
-								height: 20px;
-								svg {
-									width: 10px;
-									height: 10px;
-								}
-							}
-						}
-					}
 					.set-timeline-area {
 						margin-bottom: 20px;
 						margin-left: 0;
@@ -193,6 +169,46 @@
 			width: 355px;
 			.react-select__dropdown-indicator {
 				display: none;
+			}
+		}
+		.pip-form-action {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
+			.btn-link {
+				height: auto;
+				line-height: 22px;
+			}
+		}
+		.pip-add-reviewer {
+			@include flex;
+			@include align-items(center);
+			.review-initiator {
+				margin-right: 5px;
+				.MuiAvatar-root {
+					width: 40px;
+					height: 40px;
+				}
+			}
+			.review-others {
+				@include flex;
+				@include align-items(center);
+				.contributors {
+					margin-right: 5px;
+					.contributors-avatar-group {
+						> .MuiAvatar-colorDefault {
+							margin-right: 0;
+						}
+					}
+				}
+				.add-btn2 {
+					width: 20px;
+					height: 20px;
+					svg {
+						width: 10px;
+						height: 10px;
+					}
+				}
 			}
 		}
 	}

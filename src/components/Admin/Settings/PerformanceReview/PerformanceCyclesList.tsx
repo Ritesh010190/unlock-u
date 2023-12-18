@@ -24,7 +24,9 @@ export const PerformanceCyclesList: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{listLoading ? (
-				<>Loading...</>
+				<Box className='loading-center-global'>
+					<Typography>Loading...</Typography>
+				</Box>
 			) : (
 				<>
 					{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (

@@ -468,6 +468,9 @@
 				}
 				.user-assess-ques-right {
 					width: 100%;
+					.no-response-txt {
+						color: rgba($color-primary2, 0.5);
+					}
 				}
 			}
 		}
