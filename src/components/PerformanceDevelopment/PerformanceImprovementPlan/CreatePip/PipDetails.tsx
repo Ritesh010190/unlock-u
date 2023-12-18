@@ -74,11 +74,6 @@ export const PipDetails = (props: any) => {
 		<Box className='pip-details-area'>
 			<Box className='pip-details-left'>
 				<Box className='pip-input-field helperText-bottom' id='pip_nominee_container'>
-					{/* <SearchUserPopover
-						{...props}
-						popperAddClassName={'user-quick-search-popover'}
-						customId={'pip-search-field'}
-					/> */}
 					<MultiSelect
 						id='pip_nominee_dropdown'
 						selectedOptions={pipFormDetails?.nomineeInfo || null}
@@ -230,7 +225,12 @@ export const PipDetails = (props: any) => {
 					)}
 
 					{/* Review Dates  */}
-					<ReviewDates t={t} pipFormType={pipFormType} pipFormDetails={pipFormDetails} />
+					<ReviewDates
+						t={t}
+						pipFormType={pipFormType}
+						pipFormDetails={pipFormDetails}
+						updatePipFormDetails={updatePipFormDetails}
+					/>
 
 					<Box className='pip-reviewers-notes'>
 						<Typography variant='h6'>

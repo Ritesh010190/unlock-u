@@ -23,8 +23,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 	 * Create Pip related Details Start Here
 	 */
 	const ref = useRef<any>(null);
-	const ref1 = useRef<any>(null);
-	const ref2 = useRef<any>(null);
+	// const ref1 = useRef<any>(null);
+	// const ref2 = useRef<any>(null);
 	const defaultPIPFormDetails = {
 		nomineeId: Enums.ZERO,
 		title: '',
@@ -415,9 +415,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'>
 							<Typography variant='h2'>My(1)</Typography>
+						</Box>
+						<Box className='pip-header-right'>
 							<OKRButton text={'Create PIP'} handleClick={handleCreatePIPClick} />
 						</Box>
-						<Box className='pip-header-right'></Box>
 					</Box>
 				)}
 				<Box className='pip-content-area'>
