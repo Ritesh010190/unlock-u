@@ -24,8 +24,9 @@ export const PerformanceDevelopment = (props: any) => {
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
-			setTabSelected(dashboardCurrentTab);
+			setTabSelected(Enums.ONE || dashboardCurrentTab);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dashboardCurrentTab]);
 
 	return (
