@@ -87,14 +87,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 
 	const handleClickOutside = (event: any) => {
-		if (
-			ref.current &&
-			(ref1.current?.contains(event.target) ||
-				ref2.current?.contains(event.target) ||
-				!ref.current?.contains(event.target)) &&
-			checkUnSavePopUpVisible(event) &&
-			isFormEdited
-		) {
+		// ref1.current?.contains(event.target) ||
+		// ref2.current?.contains(event.target) ||
+		if (ref.current && !ref.current?.contains(event.target) && checkUnSavePopUpVisible(event) && isFormEdited) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0) {
 				event.preventDefault();
@@ -427,22 +422,24 @@ export const PerformanceImprovementPlan = (props: any) => {
 				)}
 				<Box className='pip-content-area'>
 					{openCreatePipForm ? (
-						<CreatePip
-							pipFormType={'Add'}
-							loader={loader}
-							setLoader={setLoader}
-							expanded={expanded}
-							handleChange={handleChange}
-							selectedDateRange={selectedDateRange}
-							setSelectedDateRange={setSelectedDateRange}
-							pipFormDetails={pipFormDetails}
-							setPIPFormDetails={setPIPFormDetails}
-							updatePipFormDetails={updatePipFormDetails}
-							isFormEdited={isFormEdited}
-							handleClearAssessmentForm={handleClearAssessmentForm}
-							handleSaveAsDraftPIPForm={handleSaveAsDraftPIPForm}
-							handleSubmitPIPForm={handleSubmitPIPForm}
-						/>
+						<div ref={ref}>
+							<CreatePip
+								pipFormType={'Add'}
+								loader={loader}
+								setLoader={setLoader}
+								expanded={expanded}
+								handleChange={handleChange}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								pipFormDetails={pipFormDetails}
+								setPIPFormDetails={setPIPFormDetails}
+								updatePipFormDetails={updatePipFormDetails}
+								isFormEdited={isFormEdited}
+								handleClearAssessmentForm={handleClearAssessmentForm}
+								handleSaveAsDraftPIPForm={handleSaveAsDraftPIPForm}
+								handleSubmitPIPForm={handleSubmitPIPForm}
+							/>
+						</div>
 					) : (
 						<PipMyList loader={loader} setLoader={setLoader} />
 					)}
