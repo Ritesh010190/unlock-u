@@ -1,0 +1,42 @@
+@import '../../../styles/sass-utils/variables';
+
+.pip-list-area {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(calc(33% - 10px), 1fr));
+	grid-gap: 10px;
+	.pip-card-panel {
+		padding: 20px;
+		background: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		.pip-card-header {
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(center);
+			.user-info {
+				@include align-items(center);
+			}
+			.pip-status {
+				.MuiChip-root {
+					height: auto;
+					padding: 0px;
+					.MuiChip-label {
+						font-size: $font-size-subtitle2 !important;
+						font-weight: $font-weight-bold;
+						line-height: $line-height5;
+						text-transform: uppercase;
+						padding: 0 7px !important;
+					}
+					&.draft-chip {
+						margin-right: 3px;
+						background: $color-okr-highlighter;
+						border: 1px solid $color-border-info;
+						.MuiChip-label {
+							color: $color-tags;
+						}
+					}
+				}
+			}
+		}
+	}
+}

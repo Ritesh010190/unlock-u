@@ -5,6 +5,13 @@
 	.pip-header-area {
 		padding-bottom: 15px;
 		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.pip-header-left,
+		.pip-header-right {
+			@include flex;
+			@include align-items(center);
+		}
 		.back-to-main {
 			padding-bottom: 0;
 		}
@@ -193,6 +200,15 @@
 			width: 355px;
 			.react-select__dropdown-indicator {
 				display: none;
+			}
+		}
+		.pip-form-action {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
+			.btn-link {
+				height: auto;
+				line-height: 22px;
 			}
 		}
 	}
