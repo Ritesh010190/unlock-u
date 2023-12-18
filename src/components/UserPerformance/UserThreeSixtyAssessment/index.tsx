@@ -614,7 +614,7 @@ export const UserThreeSixtyList = (props: any) => {
 											) : (
 												<></>
 											)}
-											<TableCell align='center' className='user-col5'></TableCell>
+											{/* <TableCell align='center' className='user-col5'></TableCell> */}
 										</TableRow>
 									</TableHead>
 									<TableBody>
@@ -748,7 +748,7 @@ export const UserThreeSixtyList = (props: any) => {
 													) : (
 														<></>
 													)}
-													<TableCell className='user-col5'>
+													{/* <TableCell className='user-col5'>
 														<Box className='cell-wrap'>
 															<OKRButton
 																className='icon-btn'
@@ -758,7 +758,7 @@ export const UserThreeSixtyList = (props: any) => {
 																//tooltipClassName='tooltip-layout3'
 															/>
 														</Box>
-													</TableCell>
+													</TableCell> */}
 												</TableRow>
 											</Fragment>
 										))}
