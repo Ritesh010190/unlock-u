@@ -594,7 +594,6 @@ export const UserSelfAssessment = (props: any) => {
 							threeSixtyBackClicked={threeSixtyBackClicked}
 							setThreeSixtyBackClicked={setThreeSixtyBackClicked}
 						/>
-						{console.log(selfAssessmentVisibilityData)}
 						<div ref={ref}>
 							{showTeamAssessment === 3 ? (
 								<>
