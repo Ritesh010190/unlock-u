@@ -19,6 +19,8 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 		errorMsg,
 		setErrorMsg,
 		setIsFormEdited,
+		nonRatingQuestion,
+		setNonRatingQuestion,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -95,6 +97,8 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 								setFormObjectData={setFormObjectData}
 								setToggleClick={setToggleClick}
 								setIsFormEdited={setIsFormEdited}
+								nonRatingQuestion={nonRatingQuestion}
+								setNonRatingQuestion={setNonRatingQuestion}
 							/>
 						</Box>
 						{formObjectData.ratingFormId !== 0 ? (
@@ -181,7 +185,30 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 														</Box>
 													</Box>
 												))}
-
+												{nonRatingQuestion ? (
+													<Box className='score-row'>
+														<Box className='col-1'>
+															<Typography variant='h5'>{nonRatingQuestion.name} ICON</Typography>
+														</Box>
+														<Box className='col-2'>
+															<Box className='weightage-wrap'>
+																<TextField
+																	className='field-col2 '
+																	placeholder={t('points')}
+																	value={0}
+																	name={t('points')}
+																	disabled={true}
+																	InputLabelProps={{
+																		shrink: true,
+																	}}
+																	InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
+																/>
+															</Box>
+														</Box>
+													</Box>
+												) : (
+													<></>
+												)}
 												<Box className='score-row'>
 													<Box className='col-1'>
 														<Typography variant='h5'>Total Weightage</Typography>

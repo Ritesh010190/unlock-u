@@ -7,7 +7,15 @@ import { getPreviewFormData, ratingFormList } from '../../../../../action/adminS
 import { AssessmentPopup } from '../../../../Common/AssessmentPopup';
 
 export const FormSelectPopper: React.FC<any> = (props: any) => {
-	const { setLoader, setFormObjectData, formObjectData, setToggleClick, setIsFormEdited } = props;
+	const {
+		setLoader,
+		setFormObjectData,
+		formObjectData,
+		setToggleClick,
+		setIsFormEdited,
+		nonRatingQuestion,
+		setNonRatingQuestion,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -78,21 +86,31 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				ratingFormSectionResponse: [],
 				performanceCycleId: formObjectData.performanceCycleId,
 			};
+			let nonRaitingQuestion: any = null;
 			if (value.ratingFormSectionResponse) {
 				value.ratingFormSectionResponse.forEach((element: any) => {
-					formObjectDataCopy.ratingFormSectionResponse.push({
-						...element,
-						weightagePercentage: element.weightagePercentage || 0,
-					});
+					if (element["isRatingQuestion"] !== undefined && !element.isRatingQuestion) {
+						nonRaitingQuestion = element;
+					} else {
+						formObjectDataCopy.ratingFormSectionResponse.push({
+							...element,
+							weightagePercentage: element.weightagePercentage || 0,
+						});
+					}
 				});
 			} else if (value.formQuestionListRequest) {
 				value.formQuestionListRequest.forEach((element: any) => {
-					formObjectDataCopy.ratingFormSectionResponse.push({
-						...element,
-						weightagePercentage: element.weightagePercentage || 0,
-					});
+					if (element["isRatingQuestion"] !== undefined && !element.isRatingQuestion) {
+						nonRaitingQuestion = element;
+					} else {
+						formObjectDataCopy.ratingFormSectionResponse.push({
+							...element,
+							weightagePercentage: element.weightagePercentage || 0,
+						});
+					}
 				});
 			}
+			setNonRatingQuestion(nonRaitingQuestion);
 			formObjectDataCopy.ratingFormId = value.ratingFormId;
 			formObjectDataCopy.ratingFormName = value.name;
 			formObjectDataCopy.totalSectionsCount = value.totalSectionsCount;
