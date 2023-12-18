@@ -285,7 +285,7 @@
 .assessment-slider-box {
 	padding-bottom: 20px;
 	.MuiSlider-root {
-		width: calc(100% - 10px);
+		width: calc(100% - 20px);
 		padding: 0;
 		height: 10px;
 		display: block;
@@ -361,6 +361,7 @@
 			}
 		}
 		.show_slider_label {
+			display: block;
 			opacity: 1;
 		}
 		.hide_slider_label {
