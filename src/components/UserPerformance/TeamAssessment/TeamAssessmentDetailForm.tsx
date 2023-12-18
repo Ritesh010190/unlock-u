@@ -214,10 +214,11 @@ export const TeamAssessmentDetailForm = (props: any) => {
 						(ques: any) => {
 							const quesData = { ...ques };
 							if (
-								!quesData?.ratingValue ||
-								(quesData?.ratingValue &&
-									typeof quesData.ratingValue === 'string' &&
-									quesData.ratingValue.trim() === '')
+								quesData?.isQuestionsMandatory &&
+								(!quesData?.ratingValue ||
+									(quesData?.ratingValue &&
+										typeof quesData.ratingValue === 'string' &&
+										quesData.ratingValue.trim() === ''))
 							) {
 								quesData.isQuestionError = true;
 								quesData.isQuestionErrorMsg = 'This question is mandatory to answer';

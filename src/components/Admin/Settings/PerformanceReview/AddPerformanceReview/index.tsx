@@ -156,16 +156,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		{
 			assessmentType: 1,
 			selfScoreVisibilty: 2,
-			managerScoreVisibilty: 1,
-			threeSixtyScoreVisibilty: 1,
+			managerScoreVisibilty: 6,
+			threeSixtyScoreVisibilty: 6,
 			finalScoreVisibilty: 0,
 			finalScoreVisibleFrom: null,
 		},
 		{
 			assessmentType: 2,
-			selfScoreVisibilty: 1,
+			selfScoreVisibilty: 2,
 			managerScoreVisibilty: 3,
-			threeSixtyScoreVisibilty: 1,
+			threeSixtyScoreVisibilty: 4,
 			finalScoreVisibilty: 5,
 		},
 		{
@@ -738,10 +738,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const validateVisibility = () => {
 		let valid = true;
+		console.log(performanceFormData, performanceVisibility);
 		if (performanceFormData.isSelfRatingPercentage) {
 			let selfData = performanceVisibility?.filter((item: any) => item.assessmentType === 1);
 			if (selfData.length > 0) {
-				if (!selfData[0].finalScoreVisibleFrom) {
+				if (!selfData[0].finalScoreVisibleFrom && performanceFormData.isSelfRatingPercentage) {
 					valid = false;
 				}
 			}
