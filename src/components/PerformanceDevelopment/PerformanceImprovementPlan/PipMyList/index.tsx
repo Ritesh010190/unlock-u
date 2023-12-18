@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Chip, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, Link, Tooltip, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pipList.scss';
+import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { OKRButton } from '../../../Common/OKRButton';
+import { CommentIcon } from '../../../../config/svg/CommonSvg';
 
 export const PipMyList = (props: any) => {
 	const { t } = useTranslation();
@@ -23,6 +27,41 @@ export const PipMyList = (props: any) => {
 					<Box className='pip-status'>
 						<Chip className='draft-chip' label={t('draft')} />
 						<Chip className='active-chip' label={t('activeLabel')} />
+					</Box>
+				</Box>
+				<Box className='pip-card-content'>
+					<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
+					<Box className='feedback-date-range'>
+						<CalendarIcon />
+						Aug 15, 2023 - Dec 31, 2023
+					</Box>
+				</Box>
+				<Box className='pip-card-footer'>
+					<Typography variant='body2'>Reviewers</Typography>
+					<Box className='pip-card-footer-content'>
+						<Box className='pip-card-footer-left'>
+							<Box className='pip-add-reviewer'>
+								<Box className='review-initiator'>
+									<Tooltip arrow title={'Navin Pratap Sengar'}>
+										<Avatar className='avatar-default' src='' />
+									</Tooltip>
+								</Box>
+								<Box className='review-others'>
+									<UserAvatarGroup
+										{...props}
+										contributorClassName={'contributor-details-popover'}
+										isButtonVisible={true}
+										isOnHoverVisible={true}
+										assignedUserDetails={[]}
+										max={4}
+									/>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='pip-card-footer-right'>
+							<OKRButton icon={<CommentIcon />} text={'2'} />
+							<OKRButton icon={<AttachmentIcon />} text={'1'} />
+						</Box>
 					</Box>
 				</Box>
 			</Box>
