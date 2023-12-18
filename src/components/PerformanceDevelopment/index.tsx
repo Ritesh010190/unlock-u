@@ -15,7 +15,7 @@ export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [tabSelected, setTabSelected] = useState(Enums.ONE);
-	// const [loader, setLoader] = useState<boolean>(false);
+	const [loader, setLoader] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
@@ -31,11 +31,11 @@ export const PerformanceDevelopment = (props: any) => {
 
 	return (
 		<>
-			{/* {loader && (
+			{loader && (
 				<Box className='loader-wrap'>
 					<LinearLoader data={true} />
 				</Box>
-			)} */}
+			)}
 
 			<Box className='page-subheader' id='page-perform-dev-subheader'>
 				<Box className='page-subheader-inner'>
@@ -52,10 +52,10 @@ export const PerformanceDevelopment = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformanceDevTabPanel value={tabSelected} index={0}>
-					<PerformanceFeedback {...props} />
+					<PerformanceFeedback loader={loader} setLoader={setLoader} />
 				</PerformanceDevTabPanel>
 				<PerformanceDevTabPanel value={tabSelected} index={1}>
-					<PerformanceImprovementPlan {...props} />
+					<PerformanceImprovementPlan loader={loader} setLoader={setLoader} />
 				</PerformanceDevTabPanel>
 			</Box>
 		</>

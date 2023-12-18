@@ -8,6 +8,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { CommentIcon } from '../../../../config/svg/CommonSvg';
 
 export const PipMyList = (props: any) => {
+	const { loader, setLoader } = props;
 	const { t } = useTranslation();
 
 	return (
