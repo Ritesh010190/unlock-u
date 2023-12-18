@@ -17,7 +17,7 @@ export const ReviewDates = (props: any) => {
 	const userDetail = getUserDetails();
 
 	const reviewDateStaticObj = {
-		performanceImprovementPlanReviewDateId: 0,
+		performanceImprovementPlanReviewDateId: Enums.ZERO,
 		reviewDate: formatDate(new Date()),
 		reviewerIds: [userDetail?.employeeId || Enums.ZERO], // [1, 2, 3]
 		reviewerDetails: [{ ...userDetail, isCreator: true }],
@@ -57,7 +57,12 @@ export const ReviewDates = (props: any) => {
 		setAddReviewerAnchorEl(addReviewerAnchorEl ? null : event.currentTarget);
 		setAddReviewerOpen(true);
 	};
-	const handleReviewItemCloneClick = (event: any, indexVal: number) => {};
+	const handleReviewItemCloneClick = (event: any, indexVal: number, reviewItem: any) => {
+		setReviewDateDetails([
+			...reviewDateDetails,
+			{ ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO, reviewDate: formatDate(new Date()) },
+		]);
+	};
 	const handleReviewItemDeleteClick = (event: any, indexVal: number, reviewItem: any) => {
 		setModalProps({
 			open: true,
@@ -148,7 +153,7 @@ export const ReviewDates = (props: any) => {
 												{reviewDetail?.reviewDate ? (
 													<OKRButton
 														text='Clone'
-														handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal)}
+														handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
 													/>
 												) : (
 													<></>
