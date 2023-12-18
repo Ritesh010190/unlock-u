@@ -10,6 +10,7 @@ import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 
 export const CreatePip = (props: any) => {
 	const {
+		pipFormType,
 		loader,
 		setLoader,
 		expanded,
@@ -43,6 +44,7 @@ export const CreatePip = (props: any) => {
 				</AccordionSummary>
 				<AccordionDetails>
 					<PipDetails
+						pipFormType={pipFormType}
 						selectedDateRange={selectedDateRange}
 						setSelectedDateRange={setSelectedDateRange}
 						pipFormDetails={pipFormDetails}

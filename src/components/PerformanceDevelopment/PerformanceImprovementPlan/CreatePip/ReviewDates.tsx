@@ -9,7 +9,7 @@ import { useDispatch } from 'react-redux';
 import { updatePage } from '../../../../action/common';
 
 export const ReviewDates = (props: any) => {
-	const { t, type, pipFormDetails } = props;
+	const { t, pipFormType, pipFormDetails } = props;
 	const dispatch = useDispatch();
 
 	const [addReviewerAnchorEl, setAddReviewerAnchorEl] = useState<HTMLElement | null>(null);
@@ -87,7 +87,7 @@ export const ReviewDates = (props: any) => {
 							max={4}
 							//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
 							//handleUserAvatarClick={handleUserAvatarClick}
-							isDisabled={type === 'View' ? true : false}
+							isDisabled={pipFormType === 'View' ? true : false}
 						/>
 						<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
 					</Box>

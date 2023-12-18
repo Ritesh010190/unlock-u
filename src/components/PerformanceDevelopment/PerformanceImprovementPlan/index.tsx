@@ -428,6 +428,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				<Box className='pip-content-area'>
 					{openCreatePipForm ? (
 						<CreatePip
+							pipFormType={'Add'}
 							loader={loader}
 							setLoader={setLoader}
 							expanded={expanded}

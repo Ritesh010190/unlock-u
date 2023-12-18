@@ -19,7 +19,7 @@ export const PipDetails = (props: any) => {
 		pipFormDetails,
 		// setPIPFormDetails,
 		updatePipFormDetails,
-		type = 'add',
+		pipFormType,
 		selectedDateRange,
 		setSelectedDateRange,
 	} = props;
@@ -230,7 +230,7 @@ export const PipDetails = (props: any) => {
 					)}
 
 					{/* Review Dates  */}
-					<ReviewDates t={t} type={type} pipFormDetails={pipFormDetails} />
+					<ReviewDates t={t} pipFormType={pipFormType} pipFormDetails={pipFormDetails} />
 
 					<Box className='pip-reviewers-notes'>
 						<Typography variant='h6'>
