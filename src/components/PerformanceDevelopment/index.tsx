@@ -9,12 +9,13 @@ import { currentDashboardTab } from '../../action/common';
 import { useDispatch, useSelector } from 'react-redux';
 import { PerformanceImprovementPlan } from './PerformanceImprovementPlan';
 import { PerformanceFeedback } from './PerformanceFeedback';
+import { Enums } from '../../config/enums';
 
 export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [tabSelected, setTabSelected] = useState(0);
-	const [loader, setLoader] = useState<boolean>(false);
+	const [tabSelected, setTabSelected] = useState(Enums.ONE);
+	// const [loader, setLoader] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
@@ -26,13 +27,14 @@ export const PerformanceDevelopment = (props: any) => {
 			setTabSelected(dashboardCurrentTab);
 		}
 	}, [dashboardCurrentTab]);
+
 	return (
 		<>
-			{loader && (
+			{/* {loader && (
 				<Box className='loader-wrap'>
 					<LinearLoader data={true} />
 				</Box>
-			)}
+			)} */}
 
 			<Box className='page-subheader' id='page-perform-dev-subheader'>
 				<Box className='page-subheader-inner'>
