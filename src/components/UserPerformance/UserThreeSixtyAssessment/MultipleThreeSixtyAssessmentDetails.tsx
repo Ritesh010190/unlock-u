@@ -255,6 +255,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 					refComp={ref}
 					setIsFormEdited={setIsFormEdited}
 					selectedUserAssessment={selectedUserAssessment}
+					backClicked={backClicked}
 				/>
 			) : (
 				<TeamAssessmentDetailForm

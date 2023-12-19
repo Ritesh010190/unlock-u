@@ -35,7 +35,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		timeframeEndDate: '',
 		areaOfImprovements: '',
 		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
-		FeedbackIds: [], // [1, 2]
+		feedbackIds: [], // [1, 2]
 		performanceImprovementPlanReviewDates: [
 			// {
 			// 	performanceImprovementPlanReviewDateId: 0,
@@ -77,23 +77,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
-	useEffect(() => {
-		document.addEventListener('click', handleClickOutside, true);
-		return () => {
-			document.removeEventListener('click', handleClickOutside, true);
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isFormEdited]);
-
-	const handleChange = (event: any, newExpanded: any) => {
-		let updatedExpanded = [...expanded];
-		if (updatedExpanded.includes(newExpanded)) {
-			updatedExpanded = updatedExpanded?.filter((rec: any) => rec !== newExpanded);
-		} else {
-			updatedExpanded = [...updatedExpanded, newExpanded];
-		}
-		setExpanded(updatedExpanded);
-	};
+	// useEffect(() => {
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [isFormEdited]);
 
 	const handleClickOutside = (event: any) => {
 		// ref1.current?.contains(event.target) ||
@@ -108,6 +98,16 @@ export const PerformanceImprovementPlan = (props: any) => {
 		} else {
 			//
 		}
+	};
+
+	const handleChange = (event: any, newExpanded: any) => {
+		let updatedExpanded = [...expanded];
+		if (updatedExpanded.includes(newExpanded)) {
+			updatedExpanded = updatedExpanded?.filter((rec: any) => rec !== newExpanded);
+		} else {
+			updatedExpanded = [...updatedExpanded, newExpanded];
+		}
+		setExpanded(updatedExpanded);
 	};
 
 	const updatePipFormDetails = (keyName: string, value: any) => {
@@ -319,21 +319,50 @@ export const PerformanceImprovementPlan = (props: any) => {
 				delete updatedPipFormDetails.summaryError;
 				delete updatedPipFormDetails.timeFrameError;
 				delete updatedPipFormDetails.areaOfImprovementsError;
+				delete updatedPipFormDetails.nomineeInfo;
+				delete updatedPipFormDetails.reviewDatesError;
+				updatedPipFormDetails.performanceImprovementPlanReviewDates =
+					updatedPipFormDetails?.performanceImprovementPlanReviewDates?.map((rec: any) => {
+						const data = { ...rec };
+						delete data.reviewDateRange;
+						delete data.reviewerDetails;
+
+						return data;
+					});
+				// updatedPipFormDetails.tasks = [
+				// 	{
+				// 		taskId: Enums.ZERO,
+				// 		goalTypeId: Enums.ZERO,
+				// 		goalId: Enums.ZERO,
+				// 		taskName: 'TaskName PIP',
+				// 		isCompleted: false,
+				// 		taskType: Enums.FIVE,
+				// 		assignedTo: Enums.ZERO,
+				// 		startDate: '',
+				// 		dueDate: '',
+				// 		priority: Enums.ONE,
+				// 		sourceMappingId: Enums.ZERO,
+				// 		reviewerIds: [620],
+				// 		isCheckedInLinked: true,
+				// 	},
+				// ];
 				updatedPipFormDetails.performanceImprovementPlanStatusId = status || Enums.ONE;
 				const requestPayload = { ...updatedPipFormDetails };
-				console.log('handleSavePIPFormAPICall ===> ', requestPayload, status);
 				const response: any = await dispatch(createPIPPlan(requestPayload));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(
-						messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`,
-						{
-							variant: 'success',
-							autoHideDuration: 3000,
-						}
-					);
+					// const { messageList } = response?.data || {};
+					// const keys = messageList ? Object.keys(messageList) : [];
+					// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					// enqueueSnackbar(
+					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`,
+					// 	{
+					// 		variant: 'success',
+					// 		autoHideDuration: 3000,
+					// 	}
+					// );
+					setPIPFormDetails(defaultPIPFormDetails);
+					setLoader(false);
+					handleBackToListClick();
 					window.scrollTo(0, 0);
 				} else {
 					const { messageList } = response?.data || {};
