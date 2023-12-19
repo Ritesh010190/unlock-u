@@ -595,6 +595,8 @@ export const TeamsAssessment = (props: any) => {
 						performanceRoleId={performanceRoleId}
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
+						setSelectedUserAssessment={setSelectedUserAssessment}
+
 						managerRatingDateExceeded={managerRatingDateExceeded}
 						handleSnapshot={handleSnapshot}
 						getSelfAssessmentDetails={getSelfAssessmentDetails}
@@ -1160,7 +1162,7 @@ export const TeamsAssessment = (props: any) => {
 																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
 																			{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen ? (
-																				user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted ? (
+																				user.isManagerAssessmentCompleted && (user.isSelfAssessmentCompleted || !teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible) ? (
 																					user.finalRatingId <= 0 ? (
 																						<Box className='text-wrap-box'>
 																							{/* <Box className='btn-wrap-box '>
@@ -1277,7 +1279,7 @@ export const TeamsAssessment = (props: any) => {
 																	{t('Due dates for assessments')}:
 																</Typography>
 																<Box className='note-list'>
-																	<Typography variant='h6' className='font-weight-normal'>
+																	{teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible &&<Typography variant='h6' className='font-weight-normal'>
 																		{t('selfLabel')}
 																		<span className='dash'> - </span>
 																		{`${getMonthDateYear(
@@ -1285,7 +1287,7 @@ export const TeamsAssessment = (props: any) => {
 																		)} to ${getMonthDateYear(
 																			teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate
 																		)}`}
-																	</Typography>
+																	</Typography>}
 																	<Typography variant='h6' className='font-weight-normal'>
 																		{t('managerLabel')}
 																		<span className='dash'> - </span>

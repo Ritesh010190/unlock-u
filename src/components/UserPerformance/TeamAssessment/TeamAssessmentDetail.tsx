@@ -37,6 +37,7 @@ export const TeamAssessmentDetail = (props: any) => {
 		handleSnapshot,
 		getSelfAssessmentDetails,
 		performanceRatings,
+		setSelectedUserAssessment
 	} = props;
 	const { t } = useTranslation();
 
@@ -50,6 +51,8 @@ export const TeamAssessmentDetail = (props: any) => {
 	const dispatch = useDispatch();
 
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+
+	const [isFinalSubmitted, setIsFinalSubmitted] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [showTeamAssessment, setShowTeamAssessment] = useState<number>(2);
 	const { multipleAssessmentResponse, teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
@@ -213,6 +216,10 @@ export const TeamAssessmentDetail = (props: any) => {
 					refComp={ref}
 					setIsFormEdited={setIsFormEdited}
 					selectedUserAssessment={selectedUserAssessment}
+					backClicked={backClicked}
+					isFinalSubmitted={isFinalSubmitted}
+					setIsFinalSubmitted={setIsFinalSubmitted}
+					setSelectedUserAssessment={setSelectedUserAssessment}
 				/>
 			) : (
 				<TeamAssessmentDetailForm
