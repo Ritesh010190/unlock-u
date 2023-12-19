@@ -570,7 +570,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			isVisibleOnlyFinalIfFinalCompleted: cycleDetails?.isVisibleOnlyFinalIfFinalCompleted || false,
 			isVisibleThreeSixtyCompleted: cycleDetails?.isVisibleThreeSixtyCompleted || false,
 			scoreCalculatedUponText: cycleDetails?.scoreCalculatedUpon,
-			isFinalCommentMandatory: cycleDetails?.isFinalCommentMandatory
+			isFinalCommentMandatory: cycleDetails?.isFinalCommentMandatory,
 		});
 		setExcludedUseList({
 			selectedUser: cycleDetails?.excludedUsersList || [],
@@ -975,17 +975,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				isVisibleIfFinalCompleted: performanceFormData?.isVisibleIfFinalCompleted || false,
 				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,
 				isVisibleThreeSixtyCompleted: performanceFormData?.isVisibleThreeSixtyCompleted || false,
-				isFinalCommentMandatory:performanceFormData.isFinalCommentMandatory || false,
+				isFinalCommentMandatory: performanceFormData.isFinalCommentMandatory || false,
 			};
 
 			let performanceVisibilityCopy = [...performanceVisibility];
 			let performanceVisibilityFinalData: any[] = [];
 			performanceVisibilityCopy.forEach((item: any) => {
 				let element = Object.assign({}, item);
-				if (
-					(!performanceFormData.isSelfRatingPercentage && element.assessmentType === 1) ||
-					(!performanceFormData.isThreeSixtyEnabled && element.assessmentType === 3)
-				) {
+
+				if (!performanceFormData.isSelfRatingPercentage && element.assessmentType === 1) {
+					element = {
+						...{
+							assessmentType: 1,
+							selfScoreVisibilty: 2,
+							managerScoreVisibilty: 6,
+							threeSixtyScoreVisibilty: 6,
+							finalScoreVisibilty: 0,
+							finalScoreVisibleFrom: null,
+						},
+						finalScoreVisibleFrom: item.finalScoreVisibleFrom,
+					};
+					performanceVisibilityFinalData.push(element);
+				} else if (!performanceFormData.isThreeSixtyEnabled && element.assessmentType === 3) {
 				} else {
 					if (!performanceFormData.isSelfRatingPercentage) {
 						delete element['selfScoreVisibilty'];
