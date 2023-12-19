@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Chip, Link, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pipList.scss';
 import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -27,21 +27,27 @@ export const PipMyList = (props: any) => {
 					</Box>
 					<Box className='pip-status'>
 						<Chip className='draft-chip' label={t('draft')} />
-						<Chip className='active-chip' label={t('activeLabel')} />
+						<Chip className='lagging-chip' label={t('activeLabel')} />
 					</Box>
 				</Box>
 				<Box className='pip-card-content'>
-					<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
-					<Box className='feedback-date-range'>
-						<CalendarIcon />
-						Aug 15, 2023 - Dec 31, 2023
+					<Box className='pip-feedback-list'>
+						<List disablePadding>
+							<ListItem>
+								<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
+								<Box className='feedback-date-range'>
+									<CalendarIcon />
+									Aug 15, 2023 - Dec 31, 2023
+								</Box>
+							</ListItem>
+						</List>
 					</Box>
 				</Box>
 				<Box className='pip-card-footer'>
 					<Typography variant='body2'>Reviewers</Typography>
 					<Box className='pip-card-footer-content'>
 						<Box className='pip-card-footer-left'>
-							<Box className='pip-add-reviewer'>
+							<Box className='pip-reviewers-list'>
 								<Box className='review-initiator'>
 									<Tooltip arrow title={'Navin Pratap Sengar'}>
 										<Avatar className='avatar-default' src='' />

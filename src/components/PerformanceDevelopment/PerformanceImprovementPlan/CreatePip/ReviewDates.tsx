@@ -170,7 +170,7 @@ export const ReviewDates = (props: any) => {
 										</Box>
 									</Box>
 								</Box>
-								<Box className='pip-add-reviewer'>
+								<Box className='pip-reviewers-list'>
 									<Box className='review-initiator'>
 										{creatorDetail ? (
 											<Tooltip arrow title={`${creatorDetail?.firstName || ''} ${creatorDetail?.lastName || ''}`}>

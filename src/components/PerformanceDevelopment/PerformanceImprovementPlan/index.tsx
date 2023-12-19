@@ -12,6 +12,7 @@ import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
 import { createPIPPlan } from '../../../action/performanceImprovementPlan';
+import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -417,7 +418,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 							<Typography variant='h2'>My(1)</Typography>
 						</Box>
 						<Box className='pip-header-right'>
-							<OKRButton text={'Create PIP'} handleClick={handleCreatePIPClick} />
+							<OKRButton
+								className='add-btn'
+								icon={<AddIconSvg />}
+								title={'Create PIP'}
+								handleClick={handleCreatePIPClick}
+							/>
 						</Box>
 					</Box>
 				)}
