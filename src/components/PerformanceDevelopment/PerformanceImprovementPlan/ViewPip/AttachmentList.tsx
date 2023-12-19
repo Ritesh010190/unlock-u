@@ -19,7 +19,7 @@ export const AttachmentList = (props: any) => {
 						<Box className='file-name'>
 							<Typography>Infopro_learning_sales.pptx</Typography>
 							<Box className='attachment-action'>
-								<OKRButton className='download-btn' title={t('Download')} icon={<DownloadIcon />} />
+								<OKRButton className='btn' title={t('Download')} icon={<DownloadIcon />} />
 							</Box>
 						</Box>
 					</ListItem>
@@ -28,7 +28,7 @@ export const AttachmentList = (props: any) => {
 						<Box className='file-name'>
 							<Typography>J&J_Case_Study_allocated_...eml</Typography>
 							<Box className='attachment-action'>
-								<OKRButton className='download-btn' title={t('Download')} icon={<DownloadIcon />} />
+								<OKRButton className='btn' title={t('Download')} icon={<DownloadIcon />} />
 							</Box>
 						</Box>
 					</ListItem>

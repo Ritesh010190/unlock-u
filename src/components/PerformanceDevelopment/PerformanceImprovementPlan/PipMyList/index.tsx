@@ -36,8 +36,10 @@ export const PipMyList = (props: any) => {
 							<ListItem>
 								<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
 								<Box className='feedback-date-range'>
-									<CalendarIcon />
-									Aug 15, 2023 - Dec 31, 2023
+									<Typography variant='h6'>
+										<CalendarIcon />
+										Aug 15, 2023 - Dec 31, 2023
+									</Typography>
 								</Box>
 							</ListItem>
 						</List>

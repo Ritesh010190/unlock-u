@@ -18,6 +18,7 @@
 		padding: 10px;
 		min-width: 309px;
 		min-height: 114px;
+		cursor: pointer;
 		.upload-file-inner {
 			@include flex;
 			@include justify-content(center);
@@ -40,43 +41,23 @@
 	.file-des {
 		margin-top: 5px;
 	}
-	.uploaded-document {
+	.pip-attachments-list {
 		margin-top: 20px;
 		ul {
 			padding: 0;
 			li {
-				padding: 10px 0;
 				border-bottom: 1px solid $color-white;
-				.count {
-					width: 18px;
-					min-width: 18px;
-					min-height: 18px;
-					border: 1px solid $color-secondary1;
-					@include border-radius(100%);
-					margin-right: 16px;
-					text-align: center;
-					font-size: $font-size-subtitle2;
-					line-height: $line-height4;
-					font-weight: $font-weight-bold;
-					color: $color-secondary1;
-					padding: 0 2px;
-				}
-				.file-name {
-					width: calc(100% - 34px);
-					@include flex;
-					@include align-items(center);
-					@include justify-content(space-between);
-					.MuiTypography-body1 {
-						color: $color-primary1;
-						cursor: pointer;
-						max-width: calc(100% - 60px);
-						overflow: hidden;
-						text-overflow: ellipsis;
-					}
-				}
 
 				&:last-child {
 					border-bottom: 0px;
+				}
+				.attachment-action {
+					.btn {
+						margin-right: 5px;
+						&:last-child {
+							margin-right: 0px;
+						}
+					}
 				}
 			}
 		}

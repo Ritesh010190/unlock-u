@@ -10,7 +10,7 @@ export const LinkedFeedbackList = (props: any) => {
 
 	return (
 		<Box className='pip-linked-feedback-box full-rectangular-card'>
-			<Typography variant='h6'>Linked Feedback(1)</Typography>
+			<Typography variant='h6'>Linked Feedback (1)</Typography>
 
 			<Box className='pip-feedback-list'>
 				<List disablePadding>
@@ -21,8 +21,10 @@ export const LinkedFeedbackList = (props: any) => {
 						</Box>
 						<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
 						<Box className='feedback-date-range'>
-							<CalendarIcon />
-							Aug 15, 2023 - Dec 31, 2023
+							<Typography variant='h6'>
+								<CalendarIcon />
+								Aug 15, 2023 - Dec 31, 2023
+							</Typography>
 						</Box>
 					</ListItem>
 					<ListItem>
@@ -32,8 +34,10 @@ export const LinkedFeedbackList = (props: any) => {
 						</Box>
 						<Typography variant='h4'>Final Warning: Professional Conduct Reminder</Typography>
 						<Box className='feedback-date-range'>
-							<CalendarIcon />
-							Sept 2, 2020 - Apr 30, 2021
+							<Typography variant='h6'>
+								<CalendarIcon />
+								Aug 15, 2023 - Dec 31, 2023
+							</Typography>
 						</Box>
 					</ListItem>
 				</List>

@@ -84,6 +84,9 @@
 			width: 350px;
 			.full-rectangular-card {
 				margin-bottom: 10px;
+				> h6 {
+					margin-bottom: 10px;
+				}
 				&.pip-reviewers-box {
 				}
 				&.pip-linked-feedback-box {

@@ -180,161 +180,174 @@
 				line-height: 22px;
 			}
 		}
-		.pip-reviewers-list {
-			@include flex;
-			@include align-items(center);
-			.review-initiator {
-				margin-right: 5px;
-				.MuiAvatar-root {
-					width: 40px;
-					height: 40px;
+	}
+}
+
+/**global component of pip css start here**/
+.pip-reviewers-list {
+	@include flex;
+	@include align-items(center);
+	.review-initiator {
+		margin-right: 5px;
+		.MuiAvatar-root {
+			width: 40px;
+			height: 40px;
+		}
+	}
+	.review-others {
+		@include flex;
+		@include align-items(center);
+		.contributors {
+			margin-right: 5px;
+			.contributors-avatar-group {
+				> .MuiAvatar-colorDefault {
+					margin-right: 0;
 				}
 			}
-			.review-others {
+		}
+		.add-btn2 {
+			width: 20px;
+			height: 20px;
+			svg {
+				width: 10px;
+				height: 10px;
+			}
+		}
+	}
+}
+.pip-status {
+	.MuiChip-root {
+		height: auto;
+		padding: 0px;
+		.MuiChip-label {
+			font-size: $font-size-subtitle2 !important;
+			font-weight: $font-weight-bold;
+			line-height: $line-height5;
+			text-transform: uppercase;
+			padding: 0 7px !important;
+		}
+		&.draft-chip {
+			margin-right: 3px;
+			background: $color-okr-highlighter;
+			border: 1px solid $color-border-info;
+			.MuiChip-label {
+				color: $color-tags-new;
+			}
+		}
+		&.lagging-chip {
+			background: $color-lagging;
+			border: 1px solid $color-lagging;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
+		&.on-track-chip {
+			background: $color-on-track;
+			border: 1px solid $color-on-track;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
+		&.review-chip {
+			background: $color-secondary2;
+			border: 1px solid $color-secondary2;
+			.MuiChip-label {
+				color: $color-secondary1;
+			}
+		}
+	}
+}
+.pip-feedback-list {
+	ul {
+		li {
+			padding: 0;
+			display: block;
+			.MuiTypography-h4 {
+				padding-bottom: 10px;
+			}
+		}
+	}
+}
+.feedback-date-range {
+	@include flex;
+	@include align-items(center);
+
+	.MuiTypography-h6 {
+		@include flex;
+		@include align-items(center);
+		color: $color-hint-help-text;
+		font-weight: normal;
+		margin-right: 15px;
+		&:last-child {
+			margin-right: 0px;
+		}
+	}
+	svg {
+		margin-right: 5px;
+		width: 14px;
+		height: 14px;
+		path {
+			fill: $color-hint-help-text;
+		}
+	}
+}
+.pip-attachments-list {
+	ul {
+		padding: 0;
+		li {
+			padding: 10px 0;
+			border-bottom: 1.4px solid $color-hover;
+			.count {
 				@include flex;
 				@include align-items(center);
-				.contributors {
-					margin-right: 5px;
-					.contributors-avatar-group {
-						> .MuiAvatar-colorDefault {
-							margin-right: 0;
-						}
-					}
-				}
-				.add-btn2 {
-					width: 20px;
-					height: 20px;
-					svg {
-						width: 10px;
-						height: 10px;
-					}
+				@include justify-content(center);
+				width: 18px;
+				min-width: 18px;
+				height: 18px;
+				margin-right: 10px;
+				text-align: center;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height4;
+				font-weight: $font-weight-bold;
+				color: $color-secondary1;
+				border: 1px solid $color-secondary1;
+				@include border-radius(100%);
+			}
+			.file-name {
+				width: calc(100% - 30px);
+				@include flex;
+				@include align-items(center);
+				@include justify-content(space-between);
+				.MuiTypography-body1 {
+					color: $color-primary1;
+					cursor: pointer;
+					max-width: calc(100% - 60px);
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
 				}
 			}
-		}
-		.pip-status {
-			.MuiChip-root {
-				height: auto;
-				padding: 0px;
-				.MuiChip-label {
-					font-size: $font-size-subtitle2 !important;
-					font-weight: $font-weight-bold;
-					line-height: $line-height5;
-					text-transform: uppercase;
-					padding: 0 7px !important;
-				}
-				&.draft-chip {
-					margin-right: 3px;
-					background: $color-okr-highlighter;
-					border: 1px solid $color-border-info;
-					.MuiChip-label {
-						color: $color-tags-new;
-					}
-				}
-				&.lagging-chip {
-					background: $color-lagging;
-					border: 1px solid $color-lagging;
-					.MuiChip-label {
-						color: $color-white;
-					}
-				}
-				&.on-track-chip {
-					background: $color-on-track;
-					border: 1px solid $color-on-track;
-					.MuiChip-label {
-						color: $color-white;
-					}
-				}
-				&.review-chip {
-					background: $color-secondary2;
-					border: 1px solid $color-secondary2;
-					.MuiChip-label {
-						color: $color-secondary1;
-					}
-				}
-			}
-		}
-		.pip-feedback-list {
-			ul {
-				li {
+			.attachment-action {
+				.btn {
 					padding: 0;
-					display: block;
-					.MuiTypography-h4 {
-						padding-bottom: 10px;
-					}
-					.feedback-date-range {
-						@include flex;
-						@include align-items(center);
-						color: $color-hint-help-text;
-						svg {
-							margin-right: 5px;
-							width: 14px;
-							height: 14px;
-							path {
-								fill: $color-hint-help-text;
-							}
+					svg {
+						width: 14px;
+						height: 14px;
+						path {
+							fill: $color-primary1;
 						}
+					}
+					&:hover {
+						background: transparent;
+					}
+					.MuiTouchRipple-root {
+						display: none;
 					}
 				}
 			}
-		}
-		.pip-attachments-list {
-			ul {
-				padding: 0;
-				li {
-					padding: 10px 0;
-					border-bottom: 1.4px solid $color-hover;
-					.count {
-						@include flex;
-						@include align-items(center);
-						@include justify-content(center);
-						width: 18px;
-						min-width: 18px;
-						height: 18px;
-						margin-right: 10px;
-						text-align: center;
-						font-size: $font-size-subtitle2;
-						line-height: $line-height4;
-						font-weight: $font-weight-bold;
-						color: $color-secondary1;
-						border: 1px solid $color-secondary1;
-						@include border-radius(100%);
-					}
-					.file-name {
-						width: calc(100% - 34px);
-						@include flex;
-						@include align-items(center);
-						@include justify-content(space-between);
-						.MuiTypography-body1 {
-							color: $color-primary1;
-							cursor: pointer;
-							max-width: calc(100% - 60px);
-							overflow: hidden;
-							text-overflow: ellipsis;
-						}
-					}
-					.attachment-action {
-						.download-btn {
-							padding: 0;
-							svg {
-								width: 14px;
-								height: 14px;
-								path {
-									fill: $color-primary1;
-								}
-							}
-							&:hover {
-								background: transparent;
-							}
-							.MuiTouchRipple-root {
-								display: none;
-							}
-						}
-					}
-					&:last-child {
-						padding-bottom: 0;
-						border-bottom: 0px;
-					}
-				}
+			&:last-child {
+				padding-bottom: 0;
+				border-bottom: 0px;
 			}
 		}
 	}

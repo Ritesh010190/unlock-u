@@ -155,7 +155,7 @@ export const UploadDocuments = (props: any) => {
 	return (
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
-			<Box className='upload-documents'>
+			<Box className='upload-documents pip-attachments-box'>
 				<FormLabel id='upload-document' component='legend' className='form-label'>
 					<DownloadIcon />
 					{t('uploadDocuments')}
@@ -183,7 +183,7 @@ export const UploadDocuments = (props: any) => {
 						Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB
 					</Typography>
 				</Box>
-				<Box className='uploaded-document'>
+				<Box className='pip-attachments-list'>
 					<List>
 						{uploadFileData && uploadFileData?.length ? (
 							uploadFileData?.map((file: any, index: number) => {
@@ -192,16 +192,18 @@ export const UploadDocuments = (props: any) => {
 										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
 											<Typography>{file?.uploadFileName}</Typography>
-											<Box className='action-btn'>
+											<Box className='attachment-action'>
 												<OKRButton
 													icon={<DownloadIcon />}
+													title={t('Download')}
 													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
-													className='editIcon'
+													className='btn'
 												/>
 												<OKRButton
 													icon={<DeleteIcon />}
+													title={t('Delete')}
 													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
-													className='editIcon'
+													className='btn'
 												/>
 											</Box>
 										</Box>

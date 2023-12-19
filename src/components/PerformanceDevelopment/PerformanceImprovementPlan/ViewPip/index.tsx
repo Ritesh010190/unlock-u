@@ -104,18 +104,22 @@ export const ViewPip = (props: any) => {
 			<Box className='pip-view-content'>
 				<Box className='pip-view-content-left'>
 					<Box className='full-rectangular-card pip-view-details'>
-						<Chip className='default-gray-chip default-orange-chip' label={'Active'} />
+						<Box className='pip-status'>
+							<Chip className='lagging-chip' label={t('activeLabel')} />
+						</Box>
 						<Typography variant='h4'>
 							Cultivating a Positive Workplace Culture: A Behavioral Improvement Plan
 						</Typography>
-						<Box className='pip-view-details-timeframe'>
+						<Box className='feedback-date-range'>
 							<Typography variant='h6'>
 								<CreatedDateIcon /> May 2, 2023
 							</Typography>
 							<Typography variant='h6'>
-								<CalendarIcon /> Aug 15, 2023 - Sept 25, 2023
+								<CalendarIcon />
+								Aug 15, 2023 - Dec 31, 2023
 							</Typography>
 						</Box>
+
 						<ReadMore
 							{...props}
 							text={
