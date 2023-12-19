@@ -1,26 +1,29 @@
-import { Avatar, Box, Tooltip } from '@material-ui/core';
+import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { OKRButton } from '../../../Common/OKRButton';
-import { AddIconSvg, MeetingDays, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { globalSearchAPIWithTeam } from '../../../../action/search';
 import { useDispatch } from 'react-redux';
 import { updatePage } from '../../../../action/common';
-import { formatDate, getUserDetails, getUserName } from '../../../../config/utils';
+import { getUserDetails, getUserName } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import AlertDialog from '../../../Common/Dialog';
+import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
+import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 
 export const ReviewDates = (props: any) => {
-	const { t, pipFormType, pipFormDetails, updatePipFormDetails } = props;
+	const { t, pipFormType, pipFormDetails, updatePipFormDetails, minDateValue, maxDateValue } = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 
 	const reviewDateStaticObj = {
 		performanceImprovementPlanReviewDateId: Enums.ZERO,
-		reviewDate: formatDate(new Date()),
+		reviewDate: null, // formatDate(new Date())
 		reviewerIds: [userDetail?.employeeId || Enums.ZERO], // [1, 2, 3]
 		reviewerDetails: [{ ...userDetail, isCreator: true }],
+		reviewDateRange: null,
 	};
 	const [addReviewerAnchorEl, setAddReviewerAnchorEl] = useState<HTMLElement | null>(null);
 	const [addReviewerOpen, setAddReviewerOpen] = useState<boolean>(false);
@@ -49,7 +52,7 @@ export const ReviewDates = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reviewDateDetails]);
 
-	console.log('ReviewDates ===> ', pipFormDetails);
+	// console.log('ReviewDates ===> ', pipFormDetails);
 	// reviewDateError
 
 	const handleAddReviewerClick = (event: any, reviewItemIndex: number) => {
@@ -60,7 +63,7 @@ export const ReviewDates = (props: any) => {
 	const handleReviewItemCloneClick = (event: any, indexVal: number, reviewItem: any) => {
 		setReviewDateDetails([
 			...reviewDateDetails,
-			{ ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO, reviewDate: formatDate(new Date()) },
+			{ ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO, reviewDate: null },
 		]);
 	};
 	const handleReviewItemDeleteClick = (event: any, indexVal: number, reviewItem: any) => {
@@ -132,6 +135,20 @@ export const ReviewDates = (props: any) => {
 		}
 		setModalProps({ open: false, type: null, message: '', details: null });
 	};
+	const handleReviewDateSelection = (range: any, start: any, reviewDetail: any, indexVal: number) => {
+		try {
+			let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
+			if (start) {
+				updatedReviewDateDetails[indexVal].reviewDate = start;
+			}
+			if (range) {
+				updatedReviewDateDetails[indexVal].reviewDateRange = range;
+			}
+			setReviewDateDetails([...updatedReviewDateDetails]);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<>
@@ -147,7 +164,45 @@ export const ReviewDates = (props: any) => {
 									<Box className='calender-date'>
 										<Box className='timeline-field'>
 											<Box className='calendar-btn'>
-												<OKRButton icon={<MeetingDays />} text={reviewDetail?.reviewDate || 'Select date'} />
+												<ReactDateRangePicker
+													type={'PipReviewDates'}
+													startDateValue={reviewDetail?.reviewDate || ''}
+													selectedCycleDetails={{}}
+													minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+													maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+													handleDateSelection={(
+														range: any,
+														start: any,
+														_end: any,
+														_selectionType: any,
+														_isCycleChanged: any
+													) => {
+														if (range) {
+															console.log('handleDateSelection ===> ', range, start);
+															handleReviewDateSelection(range, start, reviewDetail, indexVal);
+														}
+													}}
+													isDateRangeTextFieldVisible={true}
+													isOnlyDueDateVisible={false}
+													allCycleDetails={[]}
+													isCycleVisible={false}
+													isEndOfMonthVisible={false}
+													numberOfCalendars={Enums.ONE}
+													selectionType={'single'}
+													selectedDateRange={reviewDetail?.reviewDateRange || null}
+													setSelectedDateRange={(range: any) =>
+														handleReviewDateSelection(range, null, reviewDetail, indexVal)
+													}
+													placeholderText={t('selectedDate')}
+													isDatePickerDisable={false}
+												/>
+												{reviewDetail?.reviewDateError ? (
+													<Typography className='error-field'>
+														<ErrorIcon /> reviewDetail?.reviewDateError
+													</Typography>
+												) : (
+													<></>
+												)}
 											</Box>
 											<Box>
 												{reviewDetail?.reviewDate ? (

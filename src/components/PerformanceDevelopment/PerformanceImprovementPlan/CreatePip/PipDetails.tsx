@@ -230,6 +230,8 @@ export const PipDetails = (props: any) => {
 						pipFormType={pipFormType}
 						pipFormDetails={pipFormDetails}
 						updatePipFormDetails={updatePipFormDetails}
+						minDateValue={minDateValue}
+						maxDateValue={maxDateValue}
 					/>
 
 					<Box className='pip-reviewers-notes'>
