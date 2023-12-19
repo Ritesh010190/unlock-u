@@ -117,7 +117,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, ...value, timeFrameError: '' });
 			} else {
-				setIsFormEdited(true);
+				if (keyName !== 'performanceImprovementPlanReviewDates') {
+					setIsFormEdited(true);
+				}
 				const errorObj =
 					keyName === 'title'
 						? { titleError: '' }

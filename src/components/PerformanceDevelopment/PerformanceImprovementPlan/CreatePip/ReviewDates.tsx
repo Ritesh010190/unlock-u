@@ -52,7 +52,7 @@ export const ReviewDates = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reviewDateDetails]);
 
-	// console.log('ReviewDates ===> ', pipFormDetails);
+	console.log('ReviewDates ===> ', pipFormDetails);
 	// reviewDateError
 
 	const handleAddReviewerClick = (event: any, reviewItemIndex: number) => {
