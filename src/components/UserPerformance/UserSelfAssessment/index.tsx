@@ -20,6 +20,7 @@ import { Box, Typography } from '@material-ui/core';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 import { FinalRatingAssessmentForm } from '../FinalRatingAssessment/FinalRatingAssessmentForm';
+import { NoPerformanceRecord } from '../NoPerformanceRecord';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
@@ -32,7 +33,7 @@ export const UserSelfAssessment = (props: any) => {
 	const ref2 = useRef<any>(null);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { questionTypeMasterData } = useSelector((state: any) => state?.adminSettingReducer);
-	const { multipleAssessmentResponse, teamAssessmentResponse, employeeAssessmentResponse } = useSelector(
+	const { multipleAssessmentResponse, employeeAssessmentCycleListStatus } = useSelector(
 		(state: any) => state.performReducer
 	);
 	const {
@@ -564,7 +565,7 @@ export const UserSelfAssessment = (props: any) => {
 	};
 	return (
 		<>
-			{userExluded ? (
+			{(excludedLoaded && userExluded) || (!performanceCycle && employeeAssessmentCycleListStatus === 'success') ? (
 				<>
 					<Box className='assessment-no-record'>
 						<Box className='no-record-message'>
@@ -631,6 +632,15 @@ export const UserSelfAssessment = (props: any) => {
 										finalRating: selfAssessmentVisibilityData.finalRatingAssessment.finalRatingLabel,
 									}}
 								/>
+							) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay &&
+							  !selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
+								<>
+									<NoPerformanceRecord
+										heading={t("Manager's assessment details will be seen here.")}
+										subHeading={t('Your score will be visible based on organization settings.')}
+										imgAlt={t("Manager's assessment details will be seen here.")}
+									/>
+								</>
 							) : (
 								<UserAssessmentForm
 									callingFrom={'MyAssessment'}
