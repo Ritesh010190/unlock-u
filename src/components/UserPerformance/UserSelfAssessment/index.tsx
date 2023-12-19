@@ -551,7 +551,7 @@ export const UserSelfAssessment = (props: any) => {
 				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
 				employeeIds: [],
 				nomineeForEmployeeId: userDetails?.employeeId || Enums.ZERO,
-				performanceRoleId: Enums.ZERO,
+				performanceRoleId: selfAssessmentVisibilityData?.performanceRoleId || Enums.ZERO,
 				ratingAssessmentType: Enums.THREE,
 			};
 			dispatch(getMultipleAssessment(data));
