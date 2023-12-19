@@ -11,7 +11,8 @@ import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
 
 export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
-	const { setIsFormEdited, selectedUserAssessment } = props;
+	const { setIsFormEdited, selectedUserAssessment, setSelectedUserAssessment, isFinalSubmitted, setIsFinalSubmitted } =
+		props;
 	const { t } = useTranslation();
 	const [formDisabled, setFormDisabled] = React.useState<any>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
@@ -50,6 +51,12 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedUserAssessment]);
+	useEffect(() => {
+		if (isFinalSubmitted) {
+			setFormDisabled(true);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFinalSubmitted]);
 
 	useEffect(() => {
 		if (!teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen) {
@@ -97,10 +104,12 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			let data = {
 				finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
 			};
+			
 			let errorList: any = {};
 			if (isFinalCommentMandatory && (finalRatingComment === '' || finalRatingComment === '<p><p>')) {
 				errorList.comment = true;
 			}
+
 			if (data && data.finalRatingScoreRequest.length === 0) {
 				errorList.rating = true;
 			}
@@ -114,6 +123,13 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 					enqueueSnackbar(response.data.messageList.assessment, {
 						variant: 'success',
 						autoHideDuration: 2000,
+					});
+					setIsFormEdited(false);
+					setIsFinalSubmitted(true);
+					setSelectedUserAssessment({
+						...selectedUserAssessment,
+						...response.data.entity.finalRatingScoreRequest[0],
+						finalRating: data.finalRatingScoreRequest[0].ratingName,
 					});
 					/*dispatch(
 						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
@@ -184,7 +200,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						}`}
 					>
 						{formDisabled ? (
-							<span dangerouslySetInnerHTML={{ __html: finalRatingComment }}></span>
+							<span dangerouslySetInnerHTML={{ __html: finalRatingComment || 'No comment' }}></span>
 						) : (
 							<>
 								<CkEditor
