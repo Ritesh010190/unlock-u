@@ -462,7 +462,7 @@ export const FreeTrialCredentials = {
 export const LEARNING = 'https://academy.unlockokr.com/login/login.php';
 
 export const unlockLearnChangeUrlForDomains = {
-	1: 'compunnel',
+	1: 'infoprolearning',
 };
 // Constant for UnlockU redirection ************
 export const LEARNINGU = Object.values(unlockLearnChangeUrlForDomains).includes(window.location.host.split('.')[0])
