@@ -4,6 +4,7 @@ import { Box, Link, Typography } from '@material-ui/core';
 import '../../../styles/pages/performance-development/pipCreateForm.scss';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { CreatePip } from './CreatePip';
+import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
@@ -448,7 +449,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 							/>
 						</div>
 					) : (
-						<PipMyList loader={loader} setLoader={setLoader} />
+						<>
+							<ViewPip {...props} />
+							<PipMyList loader={loader} setLoader={setLoader} />
+						</>
 					)}
 				</Box>
 			</Box>
