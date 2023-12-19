@@ -21,13 +21,25 @@ import {
 	getAllGlobalTask,
 	getRecentAssignee,
 } from '../../../../action/globalTask';
+import { getKrListing } from '../../../../action/myGoal';
 
 export const PipTaskDetails = (props: any) => {
-	const { t, loader, setLoader, pipFormDetails, setPIPFormDetails, updatePipFormDetails } = props;
+	const {
+		t,
+		pipFormType,
+		loader,
+		setLoader,
+		pipFormDetails,
+		setPIPFormDetails,
+		updatePipFormDetails,
+		allTaskList,
+		setAllTaskList,
+	} = props;
 
 	const userDetail = getUserDetails();
 	const dispatch = useDispatch();
 	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
+	const { krList } = useSelector((state: any) => state.okrReducer);
 
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 60);
@@ -50,7 +62,7 @@ export const PipTaskDetails = (props: any) => {
 		endDate: null,
 		taskGroupById: Enums.ZERO,
 		taskGroupByType: Enums.ZERO,
-		moduleId: Enums.THREE,
+		moduleId: Enums.FIVE,
 		employeeId: Enums.ZERO,
 		moduleItemKeyId: Enums.ZERO,
 	};
@@ -76,7 +88,6 @@ export const PipTaskDetails = (props: any) => {
 
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
-	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [formDetailsTask, setFormDetailsTask] = useState(defaultFormDetails);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	const [pageIndexVal, setPageIndex] = useState<number>(1);
@@ -101,19 +112,23 @@ export const PipTaskDetails = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		dispatch(fetchGlobalTaskPending());
-		fetchGlobalTask(Enums.ZERO);
-		// if (userDetail && userDetail?.employeeId) {
-		// 	let data = `empId=${userDetail.employeeId}`;
-		// 	dispatch(getKrListing(data));
-		// }
-		getRecentSearchesList();
+		if (pipFormType !== 'Add') {
+			dispatch(fetchGlobalTaskPending());
+			fetchGlobalTask(Enums.ZERO);
+			getRecentSearchesList();
+		}
+		if (userDetail && userDetail?.employeeId) {
+			let data = `empId=${userDetail.employeeId}`;
+			dispatch(getKrListing(data));
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
-		if (globalTaskListStatus) {
-			renderTaskListDetails(globalTaskListResponse, null);
-			setLoader(false);
+		if (pipFormType !== 'Add') {
+			if (globalTaskListStatus) {
+				renderTaskListDetails(globalTaskListResponse, null);
+				setLoader(false);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus, globalTaskListResponse]);
@@ -227,8 +242,8 @@ export const PipTaskDetails = (props: any) => {
 			history: requestPayload?.taskName ? requestPayload?.taskName.trim() : '',
 			goalId: requestPayload?.goalId || Enums.ZERO,
 			goalTypeId: requestPayload?.goalId ? Enums.TWO : Enums.ZERO,
-			taskType: 'Request1To1',
-			taskTypeId: Enums.THREE,
+			taskType: 'PIP',
+			taskTypeId: Enums.FIVE,
 			isCompleted: false,
 			taskId: createUUID(),
 			isTaskAddedNew: true,
@@ -856,7 +871,7 @@ export const PipTaskDetails = (props: any) => {
 				formDetails={formDetailsTask}
 				setFormDetails={setFormDetailsTask}
 				resetTabDetails={resetTabDetails}
-				krList={[]}
+				krList={krList}
 				defaultRecentUserList={defaultRecentUserList}
 				minDateValue={minDateValue}
 				maxDateValue={maxDateValue}

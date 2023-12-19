@@ -68,12 +68,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 			// },
 		],
 	};
-	const [expanded, setExpanded] = useState<any>('panel1');
+	const [expanded, setExpanded] = useState<any>([1]);
 	const [openCreatePipForm, setOpenCreatePipForm] = useState<boolean>(false);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
+	const [allTaskList, setAllTaskList] = useState<any>(null);
 
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
 	useEffect(() => {
@@ -85,7 +86,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 	}, [isFormEdited]);
 
 	const handleChange = (event: any, newExpanded: any) => {
-		setExpanded(newExpanded || '');
+		let updatedExpanded = [...expanded];
+		if (updatedExpanded.includes(newExpanded)) {
+			updatedExpanded = updatedExpanded?.filter((rec: any) => rec !== newExpanded);
+		} else {
+			updatedExpanded = [...updatedExpanded, newExpanded];
+		}
+		setExpanded(updatedExpanded);
 	};
 
 	const handleClickOutside = (event: any) => {
@@ -275,6 +282,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (!scrollToPosition) {
 					scrollToPosition = 5;
 				}
+				handleChange({}, 2);
 
 				isFormValidated = false;
 			} else if (
@@ -293,7 +301,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else if (scrollToPosition === 4) {
 				scrollTo('pip_time_frame_container');
 			} else if (scrollToPosition === 5) {
-				handleChange({}, 'panel2');
 				scrollTo('pip_area_of_improvements_container');
 			}
 
@@ -448,6 +455,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 								handleClearAssessmentForm={handleClearAssessmentForm}
 								handleSaveAsDraftPIPForm={handleSaveAsDraftPIPForm}
 								handleSubmitPIPForm={handleSubmitPIPForm}
+								allTaskList={allTaskList}
+								setAllTaskList={setAllTaskList}
 							/>
 						</div>
 					) : (

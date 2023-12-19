@@ -7,6 +7,7 @@ import LinearLoader from '../../../Common/Loader';
 import { RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
+import { PipTaskDetails } from './PipTaskDetails';
 
 export const CreatePip = (props: any) => {
 	const {
@@ -24,6 +25,8 @@ export const CreatePip = (props: any) => {
 		handleClearAssessmentForm,
 		handleSaveAsDraftPIPForm,
 		handleSubmitPIPForm,
+		allTaskList,
+		setAllTaskList,
 	} = props;
 	const { t } = useTranslation();
 
@@ -33,8 +36,8 @@ export const CreatePip = (props: any) => {
 			<Accordion
 				className='pip-accordion-panel full-rectangular-card'
 				square
-				expanded={expanded === 'panel1'}
-				onChange={(e: any) => handleChange(e, 'panel1')}
+				expanded={expanded.includes(1)}
+				onChange={(e: any) => handleChange(e, 1)}
 			>
 				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel1d-content' id='panel1d-header'>
 					<Typography className='font-weight-normal' variant='h4'>
@@ -58,8 +61,8 @@ export const CreatePip = (props: any) => {
 			<Accordion
 				className='pip-accordion-panel full-rectangular-card'
 				square
-				expanded={expanded === 'panel2'}
-				onChange={(e: any) => handleChange(e, 'panel2')}
+				expanded={expanded.includes(2)}
+				onChange={(e: any) => handleChange(e, 2)}
 			>
 				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel2d-content' id='panel2d-header'>
 					<Typography className='font-weight-normal' variant='h4'>
@@ -92,26 +95,28 @@ export const CreatePip = (props: any) => {
 			<Accordion
 				className='pip-accordion-panel full-rectangular-card'
 				square
-				expanded={expanded === 'panel3'}
-				onChange={(e: any) => handleChange(e, 'panel3')}
+				expanded={expanded.includes(3)}
+				onChange={(e: any) => handleChange(e, 3)}
 			>
 				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel3d-content' id='panel3d-header'>
 					<Typography className='font-weight-normal' variant='h4'>
 						{t('tasksLabel')}
-						<i style={{ color: 'red' }}>*</i>
+						{/* <i style={{ color: 'red' }}>*</i> */}
 					</Typography>
 				</AccordionSummary>
 				<AccordionDetails>
 					<Box className='pip-tasks-area'>
-						<>WIP</>
-						{/* <PipTaskDetails
+						<PipTaskDetails
 							t={t}
+							pipFormType={pipFormType}
 							loader={loader}
 							setLoader={setLoader}
 							pipFormDetails={pipFormDetails}
 							setPIPFormDetails={setPIPFormDetails}
 							updatePipFormDetails={updatePipFormDetails}
-						/> */}
+							allTaskList={allTaskList}
+							setAllTaskList={setAllTaskList}
+						/>
 					</Box>
 				</AccordionDetails>
 			</Accordion>
