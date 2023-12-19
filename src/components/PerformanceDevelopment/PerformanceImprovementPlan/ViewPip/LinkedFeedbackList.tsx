@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
@@ -17,7 +17,9 @@ export const LinkedFeedbackList = (props: any) => {
 					<ListItem>
 						<Box className='pip-status'>
 							<Chip className='lagging-chip' label={t('activeLabel')} />
-							<Chip className='review-chip' label={t('Review')} />
+							<Tooltip arrow title={<>Review・Behavioural</>} placement='top'>
+								<Chip className='review-chip' label={t('Review')} />
+							</Tooltip>
 						</Box>
 						<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
 						<Box className='feedback-date-range'>
@@ -30,7 +32,9 @@ export const LinkedFeedbackList = (props: any) => {
 					<ListItem>
 						<Box className='pip-status'>
 							<Chip className='on-track-chip' label={t('Successfully cleared')} />
-							<Chip className='review-chip' label={t('Review')} />
+							<Tooltip arrow title={<>Review・Behavioural</>} placement='top'>
+								<Chip className='review-chip' label={t('Review')} />
+							</Tooltip>
 						</Box>
 						<Typography variant='h4'>Final Warning: Professional Conduct Reminder</Typography>
 						<Box className='feedback-date-range'>
