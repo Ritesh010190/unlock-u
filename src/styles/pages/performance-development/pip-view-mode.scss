@@ -90,6 +90,7 @@
 				&.pip-reviewers-box {
 				}
 				&.pip-linked-feedback-box {
+					padding-bottom: 10px;
 					.pip-status {
 						margin-bottom: 5px;
 						.MuiChip-root {
@@ -98,14 +99,32 @@
 					}
 					.pip-feedback-list {
 						ul {
+							width: calc(100% + 20px);
+							margin-left: -10px;
 							li {
-								padding-bottom: 20px;
+								padding: 10px;
+								position: relative;
+								cursor: pointer;
+								@include border-radius(6px);
 								margin-bottom: 20px;
-								border-bottom: 1.4px solid $color-hover;
 								&:last-child {
-									padding: 0;
-									margin: 0;
 									border-bottom: none;
+									margin-bottom: 0px;
+									&::after {
+										display: none;
+									}
+								}
+								&::after {
+									content: '';
+									width: calc(100% - 20px);
+									height: 1.4px;
+									border-bottom: 1.4px solid $color-hover;
+									position: absolute;
+									bottom: -10px;
+									left: 10px;
+								}
+								&:hover {
+									background: $color-hover;
 								}
 							}
 						}
