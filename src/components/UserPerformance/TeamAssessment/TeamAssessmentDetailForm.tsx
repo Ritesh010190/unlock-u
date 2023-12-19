@@ -34,6 +34,8 @@ export const TeamAssessmentDetailForm = (props: any) => {
 		selectedTile,
 	} = props;
 	const { t } = useTranslation();
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
@@ -47,7 +49,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 
 	const [assessmentFormDetails, setAssessmentFormDetails] = useState<any>(null);
 	const [fullAssessmentFormDetails, setFullAssessmentFormDetails] = useState<any>(null);
-	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '', type: '' });
 
 	useEffect(() => {
 		if (employeeAssessmentResponse?.performanceRoleLinkedFormSection) {
@@ -95,6 +97,9 @@ export const TeamAssessmentDetailForm = (props: any) => {
 					clonedNativeEvent.initEvent('click', true, false);
 					target.dispatchEvent(clonedNativeEvent);
 				}
+			} else if (modalProps?.type === 'CompletedAlert') {
+				setLoader(true);
+				handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
 			}
 		}
 		setModalProps({ open: false, event: null, message: '' });
@@ -183,10 +188,20 @@ export const TeamAssessmentDetailForm = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			setLoader(true);
+
 			if (checkAssessmentFormValidation()) {
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
-					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+					if (okrMasterData?.performanceSubmissionMessages[1]?.constantDescription) {
+						setModalProps({
+							open: true,
+							event: null,
+							type: 'CompletedAlert',
+							message: okrMasterData?.performanceSubmissionMessages[1]?.constantDescription,
+						});
+					} else {
+						setLoader(true);
+						handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+					}
 				} else {
 					setLoader(false);
 				}
