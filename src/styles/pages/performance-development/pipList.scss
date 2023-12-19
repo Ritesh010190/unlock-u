@@ -1,0 +1,58 @@
+@import '../../../styles/sass-utils/variables';
+
+.pip-list-area {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(calc(33% - 10px), 1fr));
+	grid-gap: 10px;
+	.pip-card-panel {
+		padding: 20px;
+		background: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		.pip-card-header {
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(center);
+			.user-info {
+				@include align-items(center);
+			}
+		}
+		.pip-card-content {
+			padding: 20px 0;
+			margin-bottom: 20px;
+			border-bottom: 1.4px solid $color-hover;
+		}
+		.pip-card-footer {
+			.MuiTypography-body2 {
+				padding-bottom: 8px;
+			}
+			.pip-card-footer-content {
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(center);
+				.pip-card-footer-left {
+				}
+				.pip-card-footer-right {
+					@include flex;
+					@include align-items(center);
+					.MuiButtonBase-root {
+						margin-left: 15px;
+						padding: 0;
+						color: $color-primary1;
+						&:hover {
+							background: transparent;
+						}
+						svg {
+							margin-right: 5px;
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -285,7 +285,7 @@
 .assessment-slider-box {
 	padding-bottom: 20px;
 	.MuiSlider-root {
-		width: calc(100% - 10px);
+		width: calc(100% - 20px);
 		padding: 0;
 		height: 10px;
 		display: block;
@@ -348,6 +348,7 @@
 		.show_slider_label,
 		.hide_slider_label,
 		.show-selected-label-value {
+			display: block;
 			top: 20px;
 			color: $color-secondary1;
 			width: 110px;
@@ -388,9 +389,15 @@
 		// 	// 	opacity: 1;
 		// 	// }
 		// }
+		.MuiSlider-markLabel {
+			top: 18px;
+		}
 		&.Mui-disabled {
 			.MuiSlider-markLabel {
 				color: $color-primary2;
+				.show-selected-label-value {
+					color: $color-primary2;
+				}
 			}
 		}
 	}
@@ -467,6 +474,13 @@
 				}
 				.user-assess-ques-right {
 					width: 100%;
+				}
+			}
+		}
+		.user-assess-ques-panel {
+			.user-assess-ques-right {
+				.no-response-txt {
+					color: rgba($color-primary2, 0.5);
 				}
 			}
 		}

@@ -1,0 +1,263 @@
+import { Avatar, Box, Tooltip } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { OKRButton } from '../../../Common/OKRButton';
+import { AddIconSvg, MeetingDays, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { SearchUserPopover } from '../../../Common/SearchUserPopover';
+import { globalSearchAPIWithTeam } from '../../../../action/search';
+import { useDispatch } from 'react-redux';
+import { updatePage } from '../../../../action/common';
+import { formatDate, getUserDetails, getUserName } from '../../../../config/utils';
+import { Enums } from '../../../../config/enums';
+import AlertDialog from '../../../Common/Dialog';
+
+export const ReviewDates = (props: any) => {
+	const { t, pipFormType, pipFormDetails, updatePipFormDetails } = props;
+	const dispatch = useDispatch();
+	const userDetail = getUserDetails();
+
+	const reviewDateStaticObj = {
+		performanceImprovementPlanReviewDateId: Enums.ZERO,
+		reviewDate: formatDate(new Date()),
+		reviewerIds: [userDetail?.employeeId || Enums.ZERO], // [1, 2, 3]
+		reviewerDetails: [{ ...userDetail, isCreator: true }],
+	};
+	const [addReviewerAnchorEl, setAddReviewerAnchorEl] = useState<HTMLElement | null>(null);
+	const [addReviewerOpen, setAddReviewerOpen] = useState<boolean>(false);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [selectedReviewItemIndex, setSelectedReviewItemIndex] = useState<any>(null);
+	const [reviewDateDetails, setReviewDateDetails] = useState<any>([]);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: null, message: '', details: null });
+
+	useEffect(() => {
+		if (pipFormDetails?.performanceImprovementPlanReviewDates?.length) {
+			setReviewDateDetails(pipFormDetails?.performanceImprovementPlanReviewDates);
+		} else {
+			setReviewDateDetails([reviewDateStaticObj]);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (!addReviewerOpen) {
+			setSelectedReviewItemIndex(null);
+		}
+	}, [addReviewerOpen]);
+	useEffect(() => {
+		if (reviewDateDetails?.length) {
+			updatePipFormDetails('performanceImprovementPlanReviewDates', reviewDateDetails);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reviewDateDetails]);
+
+	console.log('ReviewDates ===> ', pipFormDetails);
+	// reviewDateError
+
+	const handleAddReviewerClick = (event: any, reviewItemIndex: number) => {
+		setSelectedReviewItemIndex(reviewItemIndex);
+		setAddReviewerAnchorEl(addReviewerAnchorEl ? null : event.currentTarget);
+		setAddReviewerOpen(true);
+	};
+	const handleReviewItemCloneClick = (event: any, indexVal: number, reviewItem: any) => {
+		setReviewDateDetails([
+			...reviewDateDetails,
+			{ ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO, reviewDate: formatDate(new Date()) },
+		]);
+	};
+	const handleReviewItemDeleteClick = (event: any, indexVal: number, reviewItem: any) => {
+		setModalProps({
+			open: true,
+			type: 'ReviewItemDelete',
+			message: 'Are you sure you want to delete this review date?',
+			details: { reviewItemIndex: indexVal, reviewItem: reviewItem },
+		});
+	};
+
+	const onSelectedUser = async (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			const selectedUserDetails = selected[0];
+			let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
+			const contributors: any =
+				updatedReviewDateDetails[selectedReviewItemIndex]?.reviewerDetails &&
+				updatedReviewDateDetails[selectedReviewItemIndex]?.reviewerDetails?.length
+					? updatedReviewDateDetails[selectedReviewItemIndex]?.reviewerDetails
+					: [];
+			const isExist =
+				contributors && contributors.length
+					? contributors.find((item: any) => item.employeeId === selectedUserDetails.employeeId)
+					: null;
+			if (!isExist) {
+				updatedReviewDateDetails[selectedReviewItemIndex].reviewerDetails = [
+					...updatedReviewDateDetails[selectedReviewItemIndex].reviewerDetails,
+					{ ...selectedUserDetails },
+				];
+				updatedReviewDateDetails[selectedReviewItemIndex].reviewerIds = [
+					...updatedReviewDateDetails[selectedReviewItemIndex].reviewerIds,
+					selectedUserDetails?.employeeId || Enums.ZERO,
+				];
+				setReviewDateDetails([...updatedReviewDateDetails]);
+			}
+			setAddReviewerOpen(false);
+			setAddReviewerAnchorEl(null);
+			setSelectedReviewItemIndex(null);
+			setCustomStyle(false);
+		}
+	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+	const globalSearchAPIForReviewers = async (query: any, page: any, pageLimit: any, type: any) => {
+		return await dispatch(globalSearchAPIWithTeam(query, page, pageLimit, type));
+	};
+	const updatePageForReviewers = async (page: any) => {
+		return await dispatch(updatePage(page));
+	};
+	const handleAddMoreReviewClick = (event: any) => {
+		setReviewDateDetails([...reviewDateDetails, reviewDateStaticObj]);
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'ReviewItemDelete') {
+				const { reviewItemIndex, reviewItem } = modalProps?.details || {};
+				let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
+				updatedReviewDateDetails = updatedReviewDateDetails?.filter(
+					(rec: any, index: number) => index !== reviewItemIndex
+				);
+				setReviewDateDetails([...updatedReviewDateDetails]);
+			}
+		}
+		setModalProps({ open: false, type: null, message: '', details: null });
+	};
+
+	return (
+		<>
+			<Box className='review-date-area'>
+				{reviewDateDetails && reviewDateDetails?.length ? (
+					reviewDateDetails?.map((reviewDetail: any, indexVal: number) => {
+						const reviewerList = reviewDetail?.reviewerDetails?.filter((rec: any) => !rec?.isCreator);
+						const creatorDetail = reviewDetail?.reviewerDetails?.find((rec: any) => rec?.isCreator);
+
+						return (
+							<Box className='review-date-box' key={`pip_review_date_${indexVal}`}>
+								<Box className='set-timeline-area'>
+									<Box className='calender-date'>
+										<Box className='timeline-field'>
+											<Box className='calendar-btn'>
+												<OKRButton icon={<MeetingDays />} text={reviewDetail?.reviewDate || 'Select date'} />
+											</Box>
+											<Box>
+												{reviewDetail?.reviewDate ? (
+													<OKRButton
+														text='Clone'
+														handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
+													/>
+												) : (
+													<></>
+												)}
+												{reviewDateDetails?.length > 1 ? (
+													<OKRButton
+														text='Delete'
+														handleClick={(event: any) => handleReviewItemDeleteClick(event, indexVal, reviewDetail)}
+													/>
+												) : (
+													<></>
+												)}
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+								<Box className='pip-reviewers-list'>
+									<Box className='review-initiator'>
+										{creatorDetail ? (
+											<Tooltip arrow title={`${creatorDetail?.firstName || ''} ${creatorDetail?.lastName || ''}`}>
+												{creatorDetail?.imagePath ? (
+													<Avatar className='avatar-default' src={creatorDetail.imagePath} />
+												) : (
+													<Avatar className={'avatar-default'}>
+														{getUserName({
+															firstName: creatorDetail?.firstName || '',
+															lastName: creatorDetail?.lastName || '',
+															fullName: creatorDetail?.fullName || '',
+														})}
+													</Avatar>
+												)}
+											</Tooltip>
+										) : (
+											<></>
+										)}
+									</Box>
+									<Box className='review-others'>
+										{reviewerList?.length ? (
+											<UserAvatarGroup
+												{...props}
+												contributorClassName={'contributor-details-popover'}
+												isButtonVisible={false}
+												handleAddUserClick={() => {}}
+												isOnHoverVisible={true}
+												contributorDetails={reviewerList || []}
+												isUserPlaceholder={true}
+												subTitle={' '}
+												helpText={' '}
+												max={4}
+												//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+												//handleUserAvatarClick={handleUserAvatarClick}
+												isDisabled={pipFormType === 'View' ? true : false}
+											/>
+										) : (
+											<UserCirclePlaceholderIcon />
+										)}
+
+										<OKRButton
+											className='add-btn2'
+											icon={<AddIconSvg />}
+											handleClick={(event: any) => handleAddReviewerClick(event, indexVal)}
+										/>
+									</Box>
+								</Box>
+							</Box>
+						);
+					})
+				) : (
+					<></>
+				)}
+
+				<Box className='review-date-box more-dates-box'>
+					<OKRButton
+						className='more-dates-btn'
+						text={t('More Dates')}
+						icon={<AddIconSvg />}
+						handleClick={handleAddMoreReviewClick}
+					/>
+				</Box>
+				{addReviewerOpen && (
+					<SearchUserPopover
+						{...props}
+						addContributorAnchorEl={addReviewerAnchorEl}
+						addContributorOpen={addReviewerOpen}
+						setAddContributorOpen={setAddReviewerOpen}
+						setAddContributorAnchorEl={setAddReviewerAnchorEl}
+						isCustomStyle={customStyle}
+						onSelectedUser={onSelectedUser}
+						handleSearchUserInputChange={handleSearchUserInputChange}
+						popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
+						customId={'role-card-src-field'}
+						isOwnerSearch={true}
+						globalSearchAPIWithTeam={globalSearchAPIForReviewers}
+						updatePage={updatePageForReviewers}
+					/>
+				)}
+			</Box>
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};

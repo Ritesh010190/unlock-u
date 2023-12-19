@@ -9,11 +9,12 @@ import { currentDashboardTab } from '../../action/common';
 import { useDispatch, useSelector } from 'react-redux';
 import { PerformanceImprovementPlan } from './PerformanceImprovementPlan';
 import { PerformanceFeedback } from './PerformanceFeedback';
+import { Enums } from '../../config/enums';
 
 export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [tabSelected, setTabSelected] = useState(0);
+	const [tabSelected, setTabSelected] = useState(Enums.ONE);
 	const [loader, setLoader] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: any) => {
@@ -23,9 +24,11 @@ export const PerformanceDevelopment = (props: any) => {
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
-			setTabSelected(dashboardCurrentTab);
+			setTabSelected(Enums.ONE || dashboardCurrentTab);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dashboardCurrentTab]);
+
 	return (
 		<>
 			{loader && (
@@ -49,10 +52,10 @@ export const PerformanceDevelopment = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformanceDevTabPanel value={tabSelected} index={0}>
-					<PerformanceFeedback {...props} />
+					<PerformanceFeedback loader={loader} setLoader={setLoader} />
 				</PerformanceDevTabPanel>
 				<PerformanceDevTabPanel value={tabSelected} index={1}>
-					<PerformanceImprovementPlan {...props} />
+					<PerformanceImprovementPlan loader={loader} setLoader={setLoader} />
 				</PerformanceDevTabPanel>
 			</Box>
 		</>

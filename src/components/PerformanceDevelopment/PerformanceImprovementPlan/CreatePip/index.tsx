@@ -1,87 +1,31 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Accordion, AccordionDetails, AccordionSummary, Box, Link, Typography } from '@material-ui/core';
-import { BackArrow } from '../../../../config/svg/GlobalSvg';
+import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from '@material-ui/core';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { PipDetails } from './PipDetails';
-import { Enums } from '../../../../config/enums';
 import LinearLoader from '../../../Common/Loader';
-import { PipTaskDetails } from './PipTaskDetails';
 import { RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../../Common/OKRButton';
+import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 
 export const CreatePip = (props: any) => {
+	const {
+		pipFormType,
+		loader,
+		setLoader,
+		expanded,
+		handleChange,
+		selectedDateRange,
+		setSelectedDateRange,
+		pipFormDetails,
+		setPIPFormDetails,
+		updatePipFormDetails,
+		isFormEdited,
+		handleClearAssessmentForm,
+		handleSaveAsDraftPIPForm,
+		handleSubmitPIPForm,
+	} = props;
 	const { t } = useTranslation();
-	const staticErrorObj = {
-		error: '',
-		helperText: '',
-		type: '',
-	};
-
-	const [loader, setLoader] = useState<boolean>(false);
-	const [cycleDurationError, setCycleDurationError] = useState<any>(staticErrorObj);
-	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
-	const [pipFormDetails, setPIPFormDetails] = useState<any>({
-		nomineeId: Enums.ZERO,
-		title: '',
-		summary: '',
-		timeframeStartDate: '',
-		timeframeEndDate: '',
-		areaOfImprovements: '',
-		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
-		FeedbackIds: [], // [1, 2]
-		performanceImprovementPlanReviewDates: [
-			{
-				performanceImprovementPlanReviewDateId: 0,
-				reviewDate: '',
-				reviewerIds: [], // [1, 2, 3]
-			},
-		],
-		documents: [
-			// {
-			// 	uploadFileName: '',
-			// 	filePath: '',
-			// 	storageFileName: '',
-			// },
-		],
-		tasks: [
-			{
-				taskId: Enums.ZERO,
-				goalTypeId: Enums.ZERO,
-				goalId: Enums.ZERO,
-				taskName: 'TaskName PIP',
-				isCompleted: false,
-				taskType: Enums.FIVE,
-				assignedTo: Enums.ZERO,
-				startDate: '',
-				dueDate: '',
-				priority: Enums.ONE,
-				sourceMappingId: Enums.ZERO,
-				reviewerIds: [620],
-				isCheckedInLinked: true,
-			},
-		],
-	});
-	const [expanded, setExpanded] = useState<any>('panel1');
-
-	const handleChange = (panel: any) => (event: any, newExpanded: any) => {
-		setExpanded(newExpanded ? panel : false);
-	};
-	const updatePipFormDetails = (keyName: string, value: any) => {
-		try {
-			if (keyName === 'nomineeId') {
-				const nomineeDetails = { nomineeId: value ? value[0]?.employeeId : Enums.ZERO, nomineeInfo: value || null };
-				setPIPFormDetails({ ...pipFormDetails, ...nomineeDetails });
-			} else if (keyName === 'timeFrameDates') {
-				setPIPFormDetails({ ...pipFormDetails, ...value });
-			} else {
-				setPIPFormDetails({ ...pipFormDetails, [keyName]: value });
-			}
-		} catch (error) {
-			console.error(error);
-		}
-	};
-
-	console.log('pipFormDetails ===>', pipFormDetails);
 
 	return (
 		<>
@@ -90,7 +34,7 @@ export const CreatePip = (props: any) => {
 				className='pip-accordion-panel full-rectangular-card'
 				square
 				expanded={expanded === 'panel1'}
-				onChange={handleChange('panel1')}
+				onChange={(e: any) => handleChange(e, 'panel1')}
 			>
 				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel1d-content' id='panel1d-header'>
 					<Typography className='font-weight-normal' variant='h4'>
@@ -100,12 +44,12 @@ export const CreatePip = (props: any) => {
 				</AccordionSummary>
 				<AccordionDetails>
 					<PipDetails
+						pipFormType={pipFormType}
 						selectedDateRange={selectedDateRange}
 						setSelectedDateRange={setSelectedDateRange}
 						pipFormDetails={pipFormDetails}
 						setPIPFormDetails={setPIPFormDetails}
 						updatePipFormDetails={updatePipFormDetails}
-						cycleDurationError={cycleDurationError}
 						loader={loader}
 						setLoader={setLoader}
 					/>
@@ -115,7 +59,7 @@ export const CreatePip = (props: any) => {
 				className='pip-accordion-panel full-rectangular-card'
 				square
 				expanded={expanded === 'panel2'}
-				onChange={handleChange('panel2')}
+				onChange={(e: any) => handleChange(e, 'panel2')}
 			>
 				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel2d-content' id='panel2d-header'>
 					<Typography className='font-weight-normal' variant='h4'>
@@ -124,7 +68,7 @@ export const CreatePip = (props: any) => {
 					</Typography>
 				</AccordionSummary>
 				<AccordionDetails>
-					<Box className='pip-improvements-area'>
+					<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
 						<CkEditor
 							placeholder={t('expectationsAndPlan')}
 							showEmoticons={true}
@@ -135,6 +79,13 @@ export const CreatePip = (props: any) => {
 								}
 							}}
 						/>
+						{pipFormDetails?.areaOfImprovementsError ? (
+							<Typography className='error-field'>
+								<ErrorIcon /> {pipFormDetails?.areaOfImprovementsError}
+							</Typography>
+						) : (
+							<></>
+						)}
 					</Box>
 				</AccordionDetails>
 			</Accordion>
@@ -142,7 +93,7 @@ export const CreatePip = (props: any) => {
 				className='pip-accordion-panel full-rectangular-card'
 				square
 				expanded={expanded === 'panel3'}
-				onChange={handleChange('panel3')}
+				onChange={(e: any) => handleChange(e, 'panel3')}
 			>
 				<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel3d-content' id='panel3d-header'>
 					<Typography className='font-weight-normal' variant='h4'>
@@ -164,6 +115,32 @@ export const CreatePip = (props: any) => {
 					</Box>
 				</AccordionDetails>
 			</Accordion>
+			<Box className='pip-form-action'>
+				<Box></Box>
+				<Box>
+					<OKRButton
+						className={'btn-link'}
+						id='pip_create_clear_form'
+						text={t('Clear Form')}
+						disabled={loader || !isFormEdited}
+						handleClick={handleClearAssessmentForm}
+					/>
+					<OKRButton
+						className={'btn-link'}
+						id='pip_create_saveAsDraft_form'
+						text={t('saveDraft')}
+						disabled={loader}
+						handleClick={handleSaveAsDraftPIPForm}
+					/>
+					<OKRButton
+						className={'btn-primary'}
+						id='pip_create_submit_form'
+						text={t('Submit')}
+						disabled={loader}
+						handleClick={handleSubmitPIPForm}
+					/>
+				</Box>
+			</Box>
 		</>
 	);
 };

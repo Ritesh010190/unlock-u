@@ -1,8 +1,7 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, FormLabel, TextField, Tooltip, Typography } from '@material-ui/core';
-import { SearchUserPopover } from '../../../Common/SearchUserPopover';
-import { AddIconSvg, CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../../config/svg/CommonSvgIcon';
+import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
+import { CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UploadDocuments } from '../../Common/UploadDocuments';
 import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
@@ -13,19 +12,16 @@ import { getRemainingCharacter, getUserDetails } from '../../../../config/utils'
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
-import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { MeetingDays, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
-import { OKRButton } from '../../../Common/OKRButton';
+import { ReviewDates } from './ReviewDates';
 
 export const PipDetails = (props: any) => {
 	const {
 		pipFormDetails,
-		setPIPFormDetails,
+		// setPIPFormDetails,
 		updatePipFormDetails,
-		type = 'add',
+		pipFormType,
 		selectedDateRange,
 		setSelectedDateRange,
-		cycleDurationError,
 	} = props;
 
 	const { t } = useTranslation();
@@ -40,8 +36,6 @@ export const PipDetails = (props: any) => {
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 	});
-	const [addReviewerAnchorEl, setAddReviewerAnchorEl] = useState<HTMLElement | null>(null);
-	const [addReviewerOpen, setAddReviewerOpen] = useState<boolean>(false);
 
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
@@ -71,28 +65,15 @@ export const PipDetails = (props: any) => {
 	};
 	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
 		if (range && start && end) {
-			// console.log(range, start, end);
 			setSelectedDateRange(range);
 			updatePipFormDetails('timeFrameDates', { timeframeStartDate: start, timeframeEndDate: end });
 		}
 	};
 
-	const handleAddReviewerClick = (event: any) => {
-		setAddReviewerAnchorEl(addReviewerAnchorEl ? null : event.currentTarget);
-		setAddReviewerOpen(true);
-	};
-
-	// console.log('pipFormDetails ===>', pipFormDetails, selectedDateRange);
-
 	return (
 		<Box className='pip-details-area'>
 			<Box className='pip-details-left'>
-				<Box className='pip-input-field helperText-bottom'>
-					{/* <SearchUserPopover
-						{...props}
-						popperAddClassName={'user-quick-search-popover'}
-						customId={'pip-search-field'}
-					/> */}
+				<Box className='pip-input-field helperText-bottom' id='pip_nominee_container'>
 					<MultiSelect
 						id='pip_nominee_dropdown'
 						selectedOptions={pipFormDetails?.nomineeInfo || null}
@@ -118,11 +99,11 @@ export const PipDetails = (props: any) => {
 						labelTemplate={'avatarLabel'}
 						selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
 						selectClassNamePrefix={'react-select'}
-						error={false}
-						helperText={'Search Nominee'}
+						error={Boolean(pipFormDetails?.nomineeError)}
+						helperText={pipFormDetails?.nomineeError || ''}
 					/>
 				</Box>
-				<Box className='pip-input-field'>
+				<Box className='pip-input-field' id='pip_title_container'>
 					<TextField
 						id='pip_title'
 						label={
@@ -150,12 +131,14 @@ export const PipDetails = (props: any) => {
 							const { value, name } = event?.target || {};
 							updatePipFormDetails(name, value || '');
 						}}
+						error={Boolean(pipFormDetails?.titleError)}
+						helperText={pipFormDetails?.titleError || ''}
 					/>
 					<Typography variant='h6' className='input-label-pad'>
 						{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
 					</Typography>
 				</Box>
-				<Box className='pip-input-field'>
+				<Box className='pip-input-field' id='pip_summary_container'>
 					<TextField
 						id='pip_summary'
 						label={
@@ -182,9 +165,11 @@ export const PipDetails = (props: any) => {
 							const { value, name } = event?.target || {};
 							updatePipFormDetails(name, value || '');
 						}}
+						error={Boolean(pipFormDetails?.summaryError)}
+						helperText={pipFormDetails?.summaryError || ''}
 					/>
 				</Box>
-				<Box className='pip-input-field'>
+				<Box className='pip-input-field' id='pip_time_frame_container'>
 					<FormLabel id='pip-timeframe' component='legend'>
 						<CalendarIcon />
 						{t('timeframeLabel')}
@@ -217,9 +202,9 @@ export const PipDetails = (props: any) => {
 						// 		: false
 						// }
 					/>
-					{cycleDurationError?.type === 'timeframeStartDate' && cycleDurationError?.helperText ? (
+					{pipFormDetails?.timeFrameError ? (
 						<Typography className='error-field'>
-							<ErrorIcon /> {cycleDurationError?.helperText}
+							<ErrorIcon /> {pipFormDetails?.timeFrameError}
 						</Typography>
 					) : (
 						<></>
@@ -231,162 +216,22 @@ export const PipDetails = (props: any) => {
 						{t('reviewDates')}
 						<i style={{ color: 'red' }}>*</i>
 					</FormLabel>
-					<Box className='review-date-area'>
-						<Box className='review-date-box'>
-							<Box className='set-timeline-area'>
-								<Box className='calender-date'>
-									<Box className='timeline-field'>
-										<Box className='calendar-btn'>
-											<OKRButton icon={<MeetingDays />} text={'Select date'} />
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='pip-add-reviewer'>
-								<Box className='review-initiator'>
-									<Tooltip arrow title={'Navin Pratap Sengar'}>
-										<Avatar className='avatar-default' src='' />
-									</Tooltip>
-								</Box>
-								<Box className='review-others'>
-									<UserCirclePlaceholderIcon />
-									<UserAvatarGroup
-										{...props}
-										contributorClassName={'contributor-details-popover'}
-										isButtonVisible={true}
-										handleAddUserClick={handleAddReviewerClick}
-										isOnHoverVisible={true}
-										assignedUserDetails={[]}
-										max={4}
-										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-										//handleUserAvatarClick={handleUserAvatarClick}
-										isDisabled={type === 'View' ? true : false}
-									/>
-									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
-								</Box>
-							</Box>
-						</Box>
-						<Box className='review-date-box'>
-							<Box className='set-timeline-area'>
-								<Box className='calender-date'>
-									<Box className='timeline-field'>
-										<Box className='calendar-btn'>
-											<OKRButton icon={<MeetingDays />} text={'Select date'} />
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='pip-add-reviewer'>
-								<Box className='review-initiator'>
-									<Tooltip arrow title={'Navin Pratap Sengar'}>
-										<Avatar className='avatar-default' src='' />
-									</Tooltip>
-								</Box>
-								<Box className='review-others'>
-									<UserCirclePlaceholderIcon />
-									<UserAvatarGroup
-										{...props}
-										contributorClassName={'contributor-details-popover'}
-										isButtonVisible={true}
-										handleAddUserClick={handleAddReviewerClick}
-										isOnHoverVisible={true}
-										assignedUserDetails={[]}
-										max={4}
-										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-										//handleUserAvatarClick={handleUserAvatarClick}
-										isDisabled={type === 'View' ? true : false}
-									/>
-									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
-								</Box>
-							</Box>
-						</Box>
-						<Box className='review-date-box'>
-							<Box className='set-timeline-area'>
-								<Box className='calender-date'>
-									<Box className='timeline-field'>
-										<Box className='calendar-btn'>
-											<OKRButton icon={<MeetingDays />} text={'Select date'} />
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='pip-add-reviewer'>
-								<Box className='review-initiator'>
-									<Tooltip arrow title={'Navin Pratap Sengar'}>
-										<Avatar className='avatar-default' src='' />
-									</Tooltip>
-								</Box>
-								<Box className='review-others'>
-									<UserCirclePlaceholderIcon />
-									<UserAvatarGroup
-										{...props}
-										contributorClassName={'contributor-details-popover'}
-										isButtonVisible={true}
-										handleAddUserClick={handleAddReviewerClick}
-										isOnHoverVisible={true}
-										assignedUserDetails={[]}
-										max={4}
-										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-										//handleUserAvatarClick={handleUserAvatarClick}
-										isDisabled={type === 'View' ? true : false}
-									/>
-									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
-								</Box>
-							</Box>
-						</Box>
-						<Box className='review-date-box'>
-							<Box className='set-timeline-area'>
-								<Box className='calender-date'>
-									<Box className='timeline-field'>
-										<Box className='calendar-btn'>
-											<OKRButton icon={<MeetingDays />} text={'Select date'} />
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='pip-add-reviewer'>
-								<Box className='review-initiator'>
-									<Tooltip arrow title={'Navin Pratap Sengar'}>
-										<Avatar className='avatar-default' src='' />
-									</Tooltip>
-								</Box>
-								<Box className='review-others'>
-									<UserCirclePlaceholderIcon />
-									<UserAvatarGroup
-										{...props}
-										contributorClassName={'contributor-details-popover'}
-										isButtonVisible={true}
-										handleAddUserClick={handleAddReviewerClick}
-										isOnHoverVisible={true}
-										assignedUserDetails={[]}
-										max={4}
-										//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-										//handleUserAvatarClick={handleUserAvatarClick}
-										isDisabled={type === 'View' ? true : false}
-									/>
-									<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddReviewerClick} />
-								</Box>
-							</Box>
-						</Box>
-						<Box className='review-date-box more-dates-box'>
-							<OKRButton className='more-dates-btn' text={t('More Dates')} icon={<AddIconSvg />} />
-						</Box>
-						{addReviewerOpen && (
-							<SearchUserPopover
-								{...props}
-								addContributorAnchorEl={addReviewerAnchorEl}
-								addContributorOpen={addReviewerOpen}
-								setAddContributorOpen={setAddReviewerOpen}
-								setAddContributorAnchorEl={setAddReviewerAnchorEl}
-								// isCustomStyle={customStyle}
-								// onSelectedUser={onSelectedUser}
-								// handleSearchUserInputChange={handleSearchUserInputChange}
-								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
-								customId={'role-card-src-field'}
-								isOwnerSearch={true}
-							/>
-						)}
-					</Box>
+					{pipFormDetails?.reviewDatesError ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {pipFormDetails?.reviewDatesError}
+						</Typography>
+					) : (
+						<></>
+					)}
+
+					{/* Review Dates  */}
+					<ReviewDates
+						t={t}
+						pipFormType={pipFormType}
+						pipFormDetails={pipFormDetails}
+						updatePipFormDetails={updatePipFormDetails}
+					/>
+
 					<Box className='pip-reviewers-notes'>
 						<Typography variant='h6'>
 							Reviewers may change for each review, and both the initiator and reviewers can edit the performance
