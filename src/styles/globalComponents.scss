@@ -2686,5 +2686,14 @@ body {
 				text-transform: none;
 			}
 		}
+		&.default-orange-chip {
+			background: $color-lagging;
+			color: $color-white;
+			min-width: auto;
+			.MuiChip-label {
+				color: $color-white;
+				text-transform: uppercase;
+			}
+		}
 	}
 }
