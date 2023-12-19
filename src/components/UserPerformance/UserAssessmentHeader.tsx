@@ -191,7 +191,7 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 
-							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
+							{ (
 								<Box
 									className={`assessment-box  ${activeTile === 2 && 'active'} ${
 										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
