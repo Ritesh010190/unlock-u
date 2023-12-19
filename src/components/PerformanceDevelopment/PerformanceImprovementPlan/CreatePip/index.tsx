@@ -72,23 +72,25 @@ export const CreatePip = (props: any) => {
 				</AccordionSummary>
 				<AccordionDetails>
 					<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
-						<CkEditor
-							placeholder={t('expectationsAndPlan')}
-							showEmoticons={true}
-							value={pipFormDetails?.areaOfImprovements || ''}
-							handleEditorChange={(value: string) => {
-								if (pipFormDetails?.areaOfImprovements !== value) {
-									updatePipFormDetails('areaOfImprovements', value || '');
-								}
-							}}
-						/>
-						{pipFormDetails?.areaOfImprovementsError ? (
-							<Typography className='error-field'>
-								<ErrorIcon /> {pipFormDetails?.areaOfImprovementsError}
-							</Typography>
-						) : (
-							<></>
-						)}
+						<Box className='helperText-bottom'>
+							<CkEditor
+								placeholder={t('expectationsAndPlan')}
+								showEmoticons={true}
+								value={pipFormDetails?.areaOfImprovements || ''}
+								handleEditorChange={(value: string) => {
+									if (pipFormDetails?.areaOfImprovements !== value) {
+										updatePipFormDetails('areaOfImprovements', value || '');
+									}
+								}}
+							/>
+							{pipFormDetails?.areaOfImprovementsError ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {pipFormDetails?.areaOfImprovementsError}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
 					</Box>
 				</AccordionDetails>
 			</Accordion>
