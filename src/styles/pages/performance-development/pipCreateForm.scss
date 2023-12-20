@@ -255,6 +255,13 @@
 				color: $color-secondary1;
 			}
 		}
+		&.grey-chip {
+			background: $color-not-started;
+			border: 1px solid $color-not-started;
+			.MuiChip-label {
+				color: $color-primary2;
+			}
+		}
 	}
 }
 .pip-feedback-list {
