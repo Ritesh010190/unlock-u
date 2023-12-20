@@ -329,23 +329,29 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 						return data;
 					});
-				// updatedPipFormDetails.tasks = [
-				// 	{
-				// 		taskId: Enums.ZERO,
-				// 		goalTypeId: Enums.ZERO,
-				// 		goalId: Enums.ZERO,
-				// 		taskName: 'TaskName PIP',
-				// 		isCompleted: false,
-				// 		taskType: Enums.FIVE,
-				// 		assignedTo: Enums.ZERO,
-				// 		startDate: '',
-				// 		dueDate: '',
-				// 		priority: Enums.ONE,
-				// 		sourceMappingId: Enums.ZERO,
-				// 		reviewerIds: [620],
-				// 		isCheckedInLinked: true,
-				// 	},
-				// ];
+
+				updatedPipFormDetails.tasks =
+					allTaskList && allTaskList?.length
+						? allTaskList?.map((item: any) => {
+								const task = { ...item };
+								const newTask = {
+									taskId: Enums.ZERO,
+									goalTypeId: task?.goalTypeId || Enums.ZERO,
+									goalId: task?.goalId || Enums.ZERO,
+									taskName: task?.taskName || '',
+									isCompleted: task?.isCompleted || false,
+									taskType: task?.taskTypeId || Enums.FIVE,
+									assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
+									dueDate: task?.dueDate || '',
+									priority: task?.priorityId || Enums.ONE,
+									sourceMappingId: Enums.ZERO, // We have to send PIP ID at time of edit
+									isCheckedInLinked: task?.isCheckedInLinked || false,
+									// reviewerIds: [620], // ============
+									// startDate: '', // ============
+								};
+								return newTask;
+						  })
+						: [];
 				updatedPipFormDetails.performanceImprovementPlanStatusId = status || Enums.ONE;
 				const requestPayload = { ...updatedPipFormDetails };
 				const response: any = await dispatch(createPIPPlan(requestPayload));
