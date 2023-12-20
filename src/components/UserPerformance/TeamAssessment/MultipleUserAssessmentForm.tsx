@@ -707,14 +707,14 @@ export const MultipleUserAssessmentForm = (props: any) => {
 					</Typography>
 				</Box>
 				<div ref={ref1}>
-					<Box className='sub-head-right'>
+					{/* <Box className='sub-head-right'>
 						<FormControlLabel
 							control={<Switch disabled checked={true} name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
 							label={t('View all questions')}
 							labelPlacement='end'
 							className={`toggle-label`}
 						/>
-					</Box>
+					</Box> */}
 				</div>
 			</Box>
 			<div ref={ref}>
