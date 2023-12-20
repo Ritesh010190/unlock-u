@@ -121,8 +121,12 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										selectedValue={getValue('selfScoreVisibilty', 2)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
 											{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
+											{
+												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+												label: t('afterFinalManagerRating'),
+											},
+
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
 												label: t('afterFinalScorePublishes'),
