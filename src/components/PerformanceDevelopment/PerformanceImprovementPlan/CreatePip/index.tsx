@@ -22,7 +22,7 @@ export const CreatePip = (props: any) => {
 		setPIPFormDetails,
 		updatePipFormDetails,
 		isFormEdited,
-		handleClearAssessmentForm,
+		handleClearPIPForm,
 		handleSaveAsDraftPIPForm,
 		handleSubmitPIPForm,
 		allTaskList,
@@ -123,15 +123,16 @@ export const CreatePip = (props: any) => {
 				</AccordionDetails>
 			</Accordion>
 			<Box className='pip-form-action'>
-				<Box></Box>
 				<Box>
 					<OKRButton
 						className={'btn-link'}
 						id='pip_create_clear_form'
 						text={t('Clear Form')}
 						disabled={loader || !isFormEdited}
-						handleClick={handleClearAssessmentForm}
+						handleClick={handleClearPIPForm}
 					/>
+				</Box>
+				<Box>
 					<OKRButton
 						className={'btn-link'}
 						id='pip_create_saveAsDraft_form'

@@ -35,8 +35,10 @@ import { AttachmentList } from './AttachmentList';
 import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
+import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
 
 export const ViewPip = (props: any) => {
+	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -53,12 +55,14 @@ export const ViewPip = (props: any) => {
 			'aria-controls': `user-tab-tabpanel-${index}`,
 		};
 	}
+	console.log('pipItem ===> ', pipItem);
+
 	return (
 		<Box className='pip-view-mode'>
 			<Box className='pip-view-sub-head'>
 				<Box className='pip-view-sub-head-left'>
 					<Box className='back-to-main'>
-						<Typography variant='body2' onClick={() => props.backClicked(false)}>
+						<Typography variant='body2' onClick={() => handleBackToListClick(pipFormType)}>
 							<Link id='back-btn'>
 								<BackArrow /> {t('back')}
 							</Link>
@@ -66,13 +70,29 @@ export const ViewPip = (props: any) => {
 					</Box>
 					<Box className='user-info'>
 						<Box className='user-img'>
-							<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-								SD
-							</Avatar>
+							{pipItem?.nomineeDetails ? (
+								<>
+									{pipItem?.nomineeDetails?.imagePath ? (
+										<Avatar className='avatar-default' src={pipItem?.nomineeDetails.imagePath} />
+									) : (
+										<Avatar className={'avatar-default'}>
+											{getUserName({
+												firstName: pipItem?.nomineeDetails?.firstName || '',
+												lastName: pipItem?.nomineeDetails?.lastName || '',
+												fullName: pipItem?.nomineeDetails?.fullName || '',
+											})}
+										</Avatar>
+									)}
+								</>
+							) : (
+								<></>
+							)}
 						</Box>
 
 						<Box className='user-info-details'>
-							<Typography variant='h4'>Ralph Stanley</Typography>
+							<Typography variant='h4'>{`${pipItem?.nomineeDetails?.firstName || ''} ${
+								pipItem?.nomineeDetails?.lastName || ''
+							}`}</Typography>
 						</Box>
 					</Box>
 				</Box>
@@ -120,13 +140,21 @@ export const ViewPip = (props: any) => {
 				<Box className='pip-view-content-left'>
 					<Box className='full-rectangular-card pip-view-details'>
 						<Box className='pip-status'>
-							<Chip className='lagging-chip' label={t('activeLabel')} />
-							<Chip className='on-track-chip' label={t('Successfully cleared')} />
-							<Chip className='review-chip' label={t('Review・Behavioural')} />
+							{pipItem?.status === Enums.ONE ? (
+								<Chip className='draft-chip' label={t('draft')} />
+							) : pipItem?.status === Enums.TWO ? (
+								<Chip className='lagging-chip' label={t('activeLabel')} />
+							) : pipItem?.status === Enums.THREE ? (
+								<Chip className='on-track-chip' label={t('Successfully cleared')} />
+							) : pipItem?.status === Enums.FOUR ? (
+								<Chip className='review-chip' label={t('Review・Behavioural')} />
+							) : pipItem?.status === Enums.FIVE ? (
+								<Chip className='review-chip' label={'Terminate'} />
+							) : (
+								<></>
+							)}
 						</Box>
-						<Typography variant='h4'>
-							Cultivating a Positive Workplace Culture: A Behavioral Improvement Plan
-						</Typography>
+						<Typography variant='h4'>{pipItem?.title || ''}</Typography>
 						<Box className='feedback-date-range pip-status'>
 							<Tooltip title={t('createOnLabel')} arrow>
 								<Typography variant='h6'>
@@ -136,7 +164,13 @@ export const ViewPip = (props: any) => {
 							<Tooltip title={t('timeframeLabel')} arrow>
 								<Typography variant='h6'>
 									<CalendarIcon />
-									Aug 15, 2023 - Dec 31, 2023
+									{pipItem?.timeframeStartDate && pipItem?.timeframeEndDate ? (
+										`${getMonthDateYearTime(pipItem?.timeframeStartDate)} - ${getMonthDateYearTime(
+											pipItem?.timeframeEndDate
+										)}`
+									) : (
+										<></>
+									)}
 								</Typography>
 							</Tooltip>
 							<Tooltip title={t('Resolved On')} arrow>
@@ -148,15 +182,9 @@ export const ViewPip = (props: any) => {
 							<Chip className='grey-chip' label={t('Timeframe Changed')} />
 						</Box>
 
-						<ReadMore
-							{...props}
-							text={
-								' is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.'
-							}
-							isHtmlContent={true}
-						/>
+						<ReadMore text={pipItem?.summary || ''} isHtmlContent={true} />
 					</Box>
-					<PipViewTabs {...props} />
+					<PipViewTabs pipItem={pipItem} />
 				</Box>
 				<Box className='pip-view-content-right'>
 					<Box className='pip-reviewers-box full-rectangular-card'>

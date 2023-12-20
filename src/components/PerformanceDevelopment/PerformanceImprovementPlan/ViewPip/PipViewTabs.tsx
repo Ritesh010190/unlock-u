@@ -28,6 +28,7 @@ import { Resolve } from './Resolve';
 import { ReviewersComment } from './ReviewersComment';
 
 export const PipViewTabs = (props: any) => {
+	const { pipItem } = props;
 	const { t } = useTranslation();
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
