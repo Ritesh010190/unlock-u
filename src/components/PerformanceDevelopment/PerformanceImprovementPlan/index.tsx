@@ -490,7 +490,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						</div>
 					) : (
 						<>
-							<ViewPip {...props} />
+							{/* <ViewPip {...props} /> */}
 							<PipMyList loader={loader} setLoader={setLoader} />
 						</>
 					)}

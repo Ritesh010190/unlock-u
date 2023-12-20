@@ -523,3 +523,4 @@ export const PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapsh
  */
 export const PIP_NOMINEE_SEARCH = `${OkrUserManagement}/users/NomineeSearch`;
 export const PIP_CREATE_PIP_PLAN = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;
+export const PIP_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;
