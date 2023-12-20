@@ -1835,5 +1835,6 @@
 	"visibleTo":"visible to",
 	"commentEditMessage":"Comment cannot be edited, once submitted.",
 	"extendTimeframe":"Extend Timeframe",
-	"resolve":"Resolve"
+	"resolve":"Resolve",
+	"postLabel":"Post"
 }

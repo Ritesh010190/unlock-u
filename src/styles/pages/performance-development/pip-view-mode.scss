@@ -156,6 +156,14 @@
 					min-height: auto !important;
 					.MuiTab-root {
 						min-width: auto;
+						&.arrow-tab {
+							.MuiBadge-dot {
+								top: -8px;
+							}
+							.arrowIcon {
+								margin-left: 5px;
+							}
+						}
 					}
 				}
 			}
@@ -191,6 +199,118 @@
 							margin-bottom: 15px;
 							.MuiTypography-h6 {
 								margin-top: 5px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.pip-tabs-dropdown {
+	margin: 0px !important;
+	max-width: 213px !important;
+	.MuiPaper-root {
+		margin-top: 0px;
+		&::before,
+		&::after {
+			right: 10px !important;
+		}
+		ul {
+			li {
+				.MuiTypography-root {
+					font-weight: normal;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(space-between);
+					.MuiBadge-root {
+						margin-right: 10px;
+					}
+				}
+			}
+		}
+	}
+}
+/**reviewers comment css start here**/
+.reviewers-comment {
+	.reviewer-info {
+		margin-bottom: 30px;
+		.pip-reviewers-list {
+			margin-top: 5px;
+		}
+	}
+	.reviewers-post-comment {
+		.reviewers-comment-top {
+			@include flex;
+			margin-bottom: 20px;
+			.user-info {
+				margin-top: 0px;
+			}
+			.add-comment-field {
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+			.reviewer-post-editor-box {
+				flex: 1 1;
+				.reviewer-post-action {
+					margin-top: 10px;
+					@include flex;
+					@include justify-content(flex-end);
+					@include align-items(center);
+					.btn-link {
+						margin: 0px;
+					}
+				}
+			}
+		}
+		.cmt-count {
+			margin-bottom: 5px;
+		}
+		.reviewers-post-comment-list {
+			.reviewers-post-comment-row {
+				@include flex;
+				margin-bottom: 10px;
+				.user-info {
+					.user-img {
+						margin-top: 15px;
+					}
+				}
+				.reviewers-post-box {
+					background: $color-bg-form;
+					padding: 20px;
+					@include border-radius(6px);
+					.post-content-head {
+						@include flex;
+						@include justify-content(space-between);
+
+						margin-bottom: 15px;
+						.MuiTypography-h6 {
+							margin-top: 5px;
+						}
+						.user-menu-btn {
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							opacity: 1;
+							svg {
+								width: 14px;
+								height: 14px;
+								min-width: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+					&:hover {
+						.post-content-head {
+							.user-menu-btn {
+								opacity: 1;
 							}
 						}
 					}

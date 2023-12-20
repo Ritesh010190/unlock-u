@@ -128,17 +128,23 @@ export const ViewPip = (props: any) => {
 							Cultivating a Positive Workplace Culture: A Behavioral Improvement Plan
 						</Typography>
 						<Box className='feedback-date-range pip-status'>
-							<Typography variant='h6'>
-								<CreatedDateIcon /> May 2, 2023
-							</Typography>
-							<Typography variant='h6'>
-								<CalendarIcon />
-								Aug 15, 2023 - Dec 31, 2023
-							</Typography>
-							<Typography variant='h6'>
-								<CompletedDateIcon />
-								Dec 5, 2023
-							</Typography>
+							<Tooltip title={t('createOnLabel')} arrow>
+								<Typography variant='h6'>
+									<CreatedDateIcon /> May 2, 2023
+								</Typography>
+							</Tooltip>
+							<Tooltip title={t('timeframeLabel')} arrow>
+								<Typography variant='h6'>
+									<CalendarIcon />
+									Aug 15, 2023 - Dec 31, 2023
+								</Typography>
+							</Tooltip>
+							<Tooltip title={t('Resolved On')} arrow>
+								<Typography variant='h6'>
+									<CompletedDateIcon />
+									Dec 5, 2023
+								</Typography>
+							</Tooltip>
 							<Chip className='grey-chip' label={t('Timeframe Changed')} />
 						</Box>
 

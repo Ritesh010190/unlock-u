@@ -1,17 +1,37 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Accordion, AccordionDetails, AccordionSummary, Box, Tab, Tabs, Typography } from '@material-ui/core';
+import {
+	Accordion,
+	AccordionDetails,
+	AccordionSummary,
+	Badge,
+	Box,
+	ClickAwayListener,
+	Grow,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Paper,
+	Popper,
+	Tab,
+	Tabs,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 
 import { Enums } from '../../../../config/enums';
 import { AreasImprovementsIcon, DueDateIcon, ResolveIcon } from '../../../../config/svg/CommonSvg';
-import { RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
+import { BottomArrowIcon, CalendarIcon, RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { Resolve } from './Resolve';
+import { ReviewersComment } from './ReviewersComment';
 
 export const PipViewTabs = (props: any) => {
 	const { t } = useTranslation();
-
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<any>({ show: false, type: null });
 
 	const handleTabChange = (event: any, newValue: number) => {
 		setSelect1on1Tab(newValue);
@@ -22,6 +42,15 @@ export const PipViewTabs = (props: any) => {
 			'aria-controls': `user-tab-tabpanel-${index}`,
 		};
 	}
+	const handleClick = (event: any, tabId: any) => {
+		event.stopPropagation();
+		setAnchorEl(event.currentTarget);
+		setOpen({ show: true, type: tabId });
+	};
+	const handleClose = (event: any) => {
+		setAnchorEl(null);
+		setOpen({ show: false, type: null });
+	};
 	return (
 		<Box className='pip-view-tabs'>
 			<Box className='pip-view-tab-head'>
@@ -42,13 +71,22 @@ export const PipViewTabs = (props: any) => {
 						{...a11yProps(Enums.ONE)}
 					/>
 					<Tab
+						className='arrow-tab'
 						label={
 							<>
 								<DueDateIcon />
 								{'Reviews (Nov 25, 2023)'}
+								<Tooltip arrow title={'New Comment'} classes={{ popper: 'tooltip-alert' }} placement='top'>
+									<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+								</Tooltip>
+
+								<span className='arrowIcon'>
+									<BottomArrowIcon />
+								</span>
 							</>
 						}
 						value={Enums.TWO}
+						onClick={(e) => handleClick(e, 1)}
 						{...a11yProps(Enums.TWO)}
 					/>
 					<Tab
@@ -62,6 +100,82 @@ export const PipViewTabs = (props: any) => {
 						{...a11yProps(Enums.THREE)}
 					/>
 				</Tabs>
+				{open.show && open.type === 1 ? (
+					<Popper
+						className={'popper-menu tabs-dropdown-menu pip-tabs-dropdown'}
+						open={open.show ? true : false}
+						anchorEl={anchorEl}
+						placement={'bottom-end'}
+						modifiers={{
+							preventOverflow: {
+								enabled: false,
+								boundariesElement: window,
+							},
+
+							flip: {
+								enabled: false, // true by default
+							},
+						}}
+						transition
+					>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<Paper>
+									<ClickAwayListener
+										onClickAway={(e) => {
+											handleClose(e);
+										}}
+									>
+										<Box className='popper-menu-inner'>
+											<List>
+												<ListItem className={'active'}>
+													<ListItemAvatar>
+														<CalendarIcon />
+													</ListItemAvatar>
+													<ListItemText
+														primary={
+															<>
+																{'Dec 20, 2023'}
+																<Tooltip
+																	arrow
+																	title={'New Comment'}
+																	classes={{ popper: 'tooltip-alert' }}
+																	placement='top'
+																>
+																	<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+																</Tooltip>
+															</>
+														}
+													/>
+												</ListItem>
+												<ListItem className={''}>
+													<ListItemAvatar>
+														<CalendarIcon />
+													</ListItemAvatar>
+													<ListItemText
+														primary={
+															<>
+																{'Dec 20, 2023'}
+																<Tooltip
+																	arrow
+																	title={'New Comment'}
+																	classes={{ popper: 'tooltip-alert' }}
+																	placement='top'
+																>
+																	<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+																</Tooltip>
+															</>
+														}
+													/>
+												</ListItem>
+											</List>
+										</Box>
+									</ClickAwayListener>
+								</Paper>
+							</Grow>
+						)}
+					</Popper>
+				) : null}
 			</Box>
 			<Box className='pip-view-tab-content'>
 				{select1on1Tab === Enums.ONE && (
@@ -95,7 +209,11 @@ export const PipViewTabs = (props: any) => {
 						</Accordion>
 					</>
 				)}
-				{select1on1Tab === Enums.TWO && <>bbbb</>}
+				{select1on1Tab === Enums.TWO && (
+					<>
+						<ReviewersComment {...props} />
+					</>
+				)}
 				{select1on1Tab === Enums.THREE && (
 					<>
 						<Resolve {...props} />
