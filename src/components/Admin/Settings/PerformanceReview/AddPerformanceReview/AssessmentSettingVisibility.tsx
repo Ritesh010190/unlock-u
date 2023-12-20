@@ -6,6 +6,7 @@ import { VisibilitySettingDropdown } from './VisibilitySettingDropdown';
 import { EnumPerformanceScoreVisibilitySettings, Enums } from '../../../../../config/enums';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { formatFeedbackDate } from '../../../../../config/utils';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const {
@@ -20,6 +21,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 		visibilityError,
 		staticErrorObj,
 		editableDetails,
+		setPerformanceFormData,
 	} = props;
 	const { t } = useTranslation();
 
@@ -72,25 +74,28 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						<ListItem className='assessment-form-role-col1'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-name'}></Typography>
 						</ListItem>
-						{isSelfRatingOn() && (
+						{
 							<ListItem className='assessment-form-role-col2'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
-									<span className='txt-wrap'>{t('self')}</span>
+									<span className='txt-wrap'>{`${t('visibleTo')} ${t('Assessee')}`}</span>
 								</Typography>
 							</ListItem>
-						)}
+						}
 						<ListItem className='assessment-form-role-col3'>
 							<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-manager'}>
-								<span className='txt-wrap'>{t('Manager')}</span>
+								<span className='txt-wrap'>{`${t('visibleTo')} ${t('managerLabel')}`}</span>
 							</Typography>
 						</ListItem>
-						{isThreeSixtyOn() && (
+						{
 							<ListItem className='assessment-form-role-col4'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-360'}>
-									<span className='txt-wrap' dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
+									<span
+										className='txt-wrap'
+										dangerouslySetInnerHTML={{ __html: t('visibleTo') + ' ' + t('assessee360degree') }}
+									></span>
 								</Typography>
 							</ListItem>
-						)}
+						}
 					</List>
 				</Box>
 				<Box className='assessment-form-role-listing'>
@@ -127,10 +132,16 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										name={'selfScoreVisibilty'}
 									/>
 								</ListItem>
-								{isThreeSixtyOn() && (
+								{isThreeSixtyOn() ? (
 									<ListItem className='assessment-form-role-col4'>
 										<Box>
 											<Typography>{t('hide')}</Typography>
+										</Box>
+									</ListItem>
+								) : (
+									<ListItem className='assessment-form-role-col4'>
+										<Box>
+											<Typography>{t('Input stream off')}</Typography>
 										</Box>
 									</ListItem>
 								)}
@@ -144,7 +155,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									<Typography>{t('managerRatingScore')}</Typography>
 								</Box>
 							</ListItem>
-							{isSelfRatingOn() && (
+							{isSelfRatingOn() ? (
 								<ListItem className='assessment-form-role-col2'>
 									<VisibilitySettingDropdown
 										{...props}
@@ -168,16 +179,28 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										name={'managerScoreVisibilty'}
 									/>
 								</ListItem>
+							) : (
+								<ListItem className='assessment-form-role-col4'>
+									<Box>
+										<Typography>{t('Input stream off')}</Typography>
+									</Box>
+								</ListItem>
 							)}
 							<ListItem className='assessment-form-role-col3'>
 								<Box>
 									<Typography>{t('afterManagerRating')}</Typography>
 								</Box>
 							</ListItem>
-							{isThreeSixtyOn() && (
+							{isThreeSixtyOn() ? (
 								<ListItem className='assessment-form-role-col4'>
 									<Box>
 										<Typography>{t('hide')}</Typography>
+									</Box>
+								</ListItem>
+							) : (
+								<ListItem className='assessment-form-role-col4'>
+									<Box>
+										<Typography>{t('Input stream off')}</Typography>
 									</Box>
 								</ListItem>
 							)}
@@ -191,7 +214,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										<Typography dangerouslySetInnerHTML={{ __html: t('threeSixtyRatingScore') }}></Typography>
 									</Box>
 								</ListItem>
-								{isSelfRatingOn() && (
+								{isSelfRatingOn() ? (
 									<ListItem className='assessment-form-role-col2'>
 										<VisibilitySettingDropdown
 											{...props}
@@ -214,6 +237,12 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											isDisabled={editableDetails?.status === Enums.THREE}
 											name={'threeSixtyScoreVisibilty'}
 										/>
+									</ListItem>
+								) : (
+									<ListItem className='assessment-form-role-col4'>
+										<Box>
+											<Typography>{t('Input stream off')}</Typography>
+										</Box>
 									</ListItem>
 								)}
 								<ListItem className='assessment-form-role-col3'>
@@ -259,12 +288,12 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									</Typography>
 								</Box>
 							</ListItem>
-							{isSelfRatingOn() && (
+							{
 								<ListItem className='assessment-form-role-col2'>
 									<Box
 										className={`drawer-date-field ${
 											visibilityError?.type === 'assessmentVisibility' && visibilityError?.error
-												? 'custom-error-field'
+												? 'helperText-bottom custom-error-field'
 												: ''
 										}`}
 									>
@@ -305,22 +334,81 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											placeholderText={t('selectedDate')}
 											isDatePickerDisable={finalRatingDuration === null || editableDetails?.status === Enums.THREE}
 										/>
+										{visibilityError?.type === 'assessmentVisibility' && visibilityError?.helperText ? (
+											<Typography className='error-field'>
+												<ErrorIcon /> {'Select a publish date'}
+											</Typography>
+										) : (
+											<></>
+										)}
 									</Box>
 								</ListItem>
-							)}
+							}
 							<ListItem className='assessment-form-role-col3'>
 								<Box>
 									<Typography>{t('afterFinalManagerRating')}</Typography>
 								</Box>
 							</ListItem>
-							{isThreeSixtyOn() && (
+							{
 								<ListItem className='assessment-form-role-col4'>
 									<Box>
 										<Typography>{t('hide')}</Typography>
 									</Box>
 								</ListItem>
-							)}
+							}
 						</List>
+					</Box>
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box className='required-field '>
+									<Typography>{t('finalRatingComment')}</Typography>
+								</Box>
+							</ListItem>
+							{
+								<ListItem className='assessment-form-role-col2'>
+									<VisibilitySettingDropdown
+										{...props}
+										handleDropdownChange={(name: string, item: any) => {
+											handleDropdownChange(name, item.id, 1);
+										}}
+										selectedValue={getValue('finalRatingCommentsVisiblity', 1)}
+										itemData={[
+											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: 7, label: t('Visible') },
+										]}
+										isDisabled={editableDetails?.status === Enums.THREE}
+										name={'finalRatingCommentsVisiblity'}
+									/>
+								</ListItem>
+							}
+							<ListItem className='assessment-form-role-col3'>
+								<Box>
+									<Typography>{t('afterFinalManagerRating')}</Typography>
+								</Box>
+							</ListItem>
+							{
+								<ListItem className='assessment-form-role-col4'>
+									<Box>
+										<Typography>{t('hide')}</Typography>
+									</Box>
+								</ListItem>
+							}
+						</List>
+						<FormControlLabel
+							className='final-rt-comment-lbl'
+							control={
+								<Switch
+									name='isFinalCommentMandatory'
+									checked={performanceFormData.isFinalCommentMandatory}
+									onChange={(event: any) => {
+										setPerformanceFormData({ ...performanceFormData, isFinalCommentMandatory: event.target.checked });
+									}}
+								/>
+							}
+							label={t('isCommentsMandatory')}
+							disabled={editableDetails?.status === Enums.THREE}
+						/>
 					</Box>
 				</Box>
 			</Box>

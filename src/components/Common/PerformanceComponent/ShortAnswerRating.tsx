@@ -230,7 +230,7 @@ export const ShortAnswerRating = (props: any) => {
 											/>
 										</Box>
 									) : (
-										<></>
+										<Typography className='no-response-txt'>No response</Typography>
 									)}
 								</Box>
 							)}

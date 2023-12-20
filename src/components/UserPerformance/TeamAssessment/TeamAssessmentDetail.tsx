@@ -15,6 +15,7 @@ import AlertDialog from '../../Common/Dialog';
 import { TeamAssessmentDetailForm } from './TeamAssessmentDetailForm';
 import { MultipleThreeSixtyAssessmentDetailsForm } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetailsForm';
 import { getMultipleAssessment } from '../../../action/perform';
+import { FinalRatingAssessmentForm } from '../FinalRatingAssessment/FinalRatingAssessmentForm';
 // import { getUserDetails } from '../../../config/utils';
 
 export const TeamAssessmentDetail = (props: any) => {
@@ -36,6 +37,7 @@ export const TeamAssessmentDetail = (props: any) => {
 		handleSnapshot,
 		getSelfAssessmentDetails,
 		performanceRatings,
+		setSelectedUserAssessment
 	} = props;
 	const { t } = useTranslation();
 
@@ -49,11 +51,19 @@ export const TeamAssessmentDetail = (props: any) => {
 	const dispatch = useDispatch();
 
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+
+	const [isFinalSubmitted, setIsFinalSubmitted] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
-	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(true);
+	const [showTeamAssessment, setShowTeamAssessment] = useState<number>(2);
 	const { multipleAssessmentResponse, teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const [selectedTile, setSelectedTile] = useState<number>(2);
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
+	useEffect(() => {
+		if ( isFinalRating) {
+			setShowTeamAssessment(5);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
 		return () => {
@@ -97,8 +107,8 @@ export const TeamAssessmentDetail = (props: any) => {
 	};
 	const getRatingData = (type: number) => {
 		setSelectedTile(type);
+		setShowTeamAssessment(type);
 		if (type === 3) {
-			setShowTeamAssessment(false);
 			const data = {
 				performanceCycleId: performanceCycle?.performanceCycleId,
 				employeeIds: [],
@@ -111,8 +121,8 @@ export const TeamAssessmentDetail = (props: any) => {
 				ratingAssessmentType: Enums.THREE,
 			};
 			dispatch(getMultipleAssessment(data));
+		} else if (type === 5) {
 		} else {
-			setShowTeamAssessment(true);
 			getEmployeeAssessmentDetails(employeeId || Enums.ZERO, performanceCycle?.performanceCycleId || Enums.ZERO, type);
 		}
 	};
@@ -168,9 +178,10 @@ export const TeamAssessmentDetail = (props: any) => {
 				assessmentType={assessmentType}
 				isFinalRating={isFinalRating}
 				getRatingData={getRatingData}
+				selectedUserAssessment={selectedUserAssessment}
 			/>
 
-			{!showTeamAssessment ? (
+			{showTeamAssessment === 3 ? (
 				<MultipleThreeSixtyAssessmentDetailsForm
 					{...props}
 					callingType={'MyTeamAssessment'}
@@ -199,6 +210,17 @@ export const TeamAssessmentDetail = (props: any) => {
 					setIsFormEdited={setIsFormEdited}
 					refComp={ref}
 				/>
+			) : showTeamAssessment === 5 ? (
+				<FinalRatingAssessmentForm
+					{...props}
+					refComp={ref}
+					setIsFormEdited={setIsFormEdited}
+					selectedUserAssessment={selectedUserAssessment}
+					backClicked={backClicked}
+					isFinalSubmitted={isFinalSubmitted}
+					setIsFinalSubmitted={setIsFinalSubmitted}
+					setSelectedUserAssessment={setSelectedUserAssessment}
+				/>
 			) : (
 				<TeamAssessmentDetailForm
 					{...props}
@@ -214,7 +236,7 @@ export const TeamAssessmentDetail = (props: any) => {
 					refComp={ref}
 					isFormEdited={isFormEdited}
 					setIsFormEdited={setIsFormEdited}
-					selectedTile={selectedTile}
+					//selectedTile={selectedTile}
 				/>
 			)}
 			{modalProps.open && (

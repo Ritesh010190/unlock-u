@@ -5,7 +5,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getQuestionTypeMasterData } from '../../../action/adminSettings';
 import AlertDialog from '../../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getAssessmentVisibilityApi, getIsUserExluded, getMultipleAssessment } from '../../../action/perform';
+import {
+	getAssessmentVisibilityApi,
+	getIsUserExluded,
+	getMultipleAssessment,
+	updateAssessmentAlert,
+} from '../../../action/perform';
 import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { saveAssessmentForm } from '../../../action/UserPerformance';
@@ -14,6 +19,8 @@ import { globalSearchAPIWithTeam } from '../../../action/search';
 import { Box, Typography } from '@material-ui/core';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
+import { FinalRatingAssessmentForm } from '../FinalRatingAssessment/FinalRatingAssessmentForm';
+import { NoPerformanceRecord } from '../NoPerformanceRecord';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
@@ -26,7 +33,7 @@ export const UserSelfAssessment = (props: any) => {
 	const ref2 = useRef<any>(null);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { questionTypeMasterData } = useSelector((state: any) => state?.adminSettingReducer);
-	const { multipleAssessmentResponse, teamAssessmentResponse, employeeAssessmentResponse } = useSelector(
+	const { multipleAssessmentResponse, employeeAssessmentCycleListStatus } = useSelector(
 		(state: any) => state.performReducer
 	);
 	const {
@@ -46,7 +53,7 @@ export const UserSelfAssessment = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [userExluded, setUserExluded] = React.useState<any>(null);
 	const [excludedLoaded, setExcludedLoaded] = React.useState<any>(false);
-	const [showTeamAssessment, setShowTeamAssessment] = useState<boolean>(false);
+	const [showTeamAssessment, setShowTeamAssessment] = useState<number>(1);
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const [threeSixtyBackClicked, setThreeSixtyBackClicked] = useState<boolean>(false);
 
@@ -203,6 +210,9 @@ export const UserSelfAssessment = (props: any) => {
 					}
 				);
 				window.scrollTo(0, 0);
+				if (status === Enums.TWO) {
+					dispatch(updateAssessmentAlert(false));
+				}
 				if (performanceCycle?.performanceCycleId) {
 					setLoader(true);
 					getSelfAssessmentDetails(
@@ -536,12 +546,12 @@ export const UserSelfAssessment = (props: any) => {
 	const handleThreeSixtyBoxClick = () => {
 		try {
 			setThreeSixtyBackClicked(false);
-			setShowTeamAssessment(true);
+			setShowTeamAssessment(3);
 			const data = {
 				performanceCycleId: performanceCycle?.performanceCycleId || Enums.ZERO,
 				employeeIds: [],
 				nomineeForEmployeeId: userDetails?.employeeId || Enums.ZERO,
-				performanceRoleId: Enums.ZERO,
+				performanceRoleId: selfAssessmentVisibilityData?.performanceRoleId || Enums.ZERO,
 				ratingAssessmentType: Enums.THREE,
 			};
 			dispatch(getMultipleAssessment(data));
@@ -551,12 +561,11 @@ export const UserSelfAssessment = (props: any) => {
 	};
 	const backClicked = () => {
 		setThreeSixtyBackClicked(true);
-		setShowTeamAssessment(false);
+		setShowTeamAssessment(1);
 	};
-
 	return (
 		<>
-			{userExluded ? (
+			{(excludedLoaded && userExluded) || (!performanceCycle && employeeAssessmentCycleListStatus === 'success') ? (
 				<>
 					<Box className='assessment-no-record'>
 						<Box className='no-record-message'>
@@ -587,7 +596,7 @@ export const UserSelfAssessment = (props: any) => {
 							setThreeSixtyBackClicked={setThreeSixtyBackClicked}
 						/>
 						<div ref={ref}>
-							{showTeamAssessment ? (
+							{showTeamAssessment === 3 ? (
 								<>
 									<MultipleThreeSixtyAssessmentDetails
 										callingType={'ThreeSixtyBulkAssessmentFromUser'}
@@ -611,6 +620,26 @@ export const UserSelfAssessment = (props: any) => {
 										getSelfAssessmentDetails={getSelfAssessmentDetails}
 										isViewMode={true}
 										isBackHide={true}
+									/>
+								</>
+							) : showTeamAssessment === 5 ? (
+								<FinalRatingAssessmentForm
+									{...props}
+									refComp={ref}
+									setIsFormEdited={setIsFormEdited}
+									selectedUserAssessment={{
+										...selfAssessmentVisibilityData.finalRatingAssessment,
+										finalRating: selfAssessmentVisibilityData.finalRatingAssessment.finalRatingLabel,
+									}}
+									backClicked={backClicked}
+								/>
+							) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay &&
+							  !selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
+								<>
+									<NoPerformanceRecord
+										heading={t("Manager's assessment details will be seen here.")}
+										subHeading={t('Your score will be visible based on organization settings.')}
+										imgAlt={t("Manager's assessment details will be seen here.")}
 									/>
 								</>
 							) : (

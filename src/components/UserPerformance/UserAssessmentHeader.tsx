@@ -53,8 +53,13 @@ export const UserAssessmentHeader = (props: any) => {
 	}, [threeSixtyBackClicked]);
 
 	const handleClick = (e: any) => {
-		if (!e.target.classList.contains('MuiButton-label')) {
-			//setOpen(true);
+		if (
+			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
+			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
+			selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId
+		) {
+			setShowTeamAssessment(5);
+			setActiveTile(5);
 		}
 	};
 	const handleClickAway = () => {
@@ -88,7 +93,7 @@ export const UserAssessmentHeader = (props: any) => {
 	const showSelfRating = () => {
 		setActiveTile(1);
 		setLoader(true);
-		setShowTeamAssessment(false);
+		setShowTeamAssessment(1);
 		getSelfAssessmentDetails(
 			userDetails?.employeeId || Enums.ZERO,
 			performanceCycle?.performanceCycleId || Enums.ZERO,
@@ -99,7 +104,7 @@ export const UserAssessmentHeader = (props: any) => {
 	const showManagerRating = () => {
 		setActiveTile(2);
 		setLoader(true);
-		setShowTeamAssessment(false);
+		setShowTeamAssessment(2);
 		getSelfAssessmentDetails(
 			userDetails?.employeeId || Enums.ZERO,
 			performanceCycle?.performanceCycleId || Enums.ZERO,
@@ -186,7 +191,7 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 
-							{selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay && (
+							{ (
 								<Box
 									className={`assessment-box  ${activeTile === 2 && 'active'} ${
 										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
@@ -211,11 +216,11 @@ export const UserAssessmentHeader = (props: any) => {
 														<Typography variant='h2'>Done</Typography>
 													) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
 														<Typography variant='h2' className='blank-text'>
-															--
+															- -
 														</Typography>
 													) : (
 														<Typography variant='h2' className='blank-text'>
-															--
+															- -
 														</Typography>
 													))
 												)}
@@ -272,7 +277,7 @@ export const UserAssessmentHeader = (props: any) => {
 														<Typography variant='h2'>Done</Typography>
 													) : (
 														<Typography variant='h2' className='blank-text'>
-															--
+															- -
 														</Typography>
 													))
 												)}
@@ -338,7 +343,14 @@ export const UserAssessmentHeader = (props: any) => {
 								</Box>
 							)}
 							<Box
-								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} `}
+								className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
+									activeTile === 5 && 'active'
+								} ${
+									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
+									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
+									selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId &&
+									'enable-box'
+								}`}
 								onClick={(e: any) => handleClick(e)}
 							>
 								<Box className='default-final-rating'>
@@ -355,6 +367,13 @@ export const UserAssessmentHeader = (props: any) => {
 														- -
 													</Typography>
 												)}
+												<Typography variant='h6' className='overall-txt'>
+													{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
+													selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
+													selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId
+														? selfAssessmentVisibilityData?.finalRatingAssessment.finalRatingLabel
+														: ''}
+												</Typography>
 											</Box>
 										</Box>
 									</Box>

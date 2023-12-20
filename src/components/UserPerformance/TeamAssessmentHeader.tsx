@@ -37,6 +37,7 @@ export const TeamAssessmentHeader = (props: any) => {
 		refSelf,
 		refManager,
 		refThreeSixty,
+		selectedUserAssessment,
 	} = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -56,7 +57,7 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [finalRating, setFinalRating] = React.useState<any>('');
 	const dispatch = useDispatch();
 	useEffect(() => {
-		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
+		if (employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
 			setFinalRatingScore(employeeFinalRatingData[0].finalScore);
 			setFinalRating(employeeFinalRatingData[0].finalRating);
@@ -110,54 +111,9 @@ export const TeamAssessmentHeader = (props: any) => {
 	const handleDrawerClose = (e: any, type: any) => {
 		setOpenSnapshot(false);
 	};
-	const handleFinalRatingClick = (e: any, rating: any) => {
-		e.preventDefault();
-		setSelectedRating(rating || null);
-		setOpenFinalRating(false);
-		let updateData = [...finalRatingList];
-		updateData[0].finalRatingId = rating.performanceRatingId;
-		updateData[0].ratingName = rating.ratingName;
-		updateData[0].open = false;
-		setFinalRatingList(updateData);
-	};
-	const handleFinalRatingSubmitClick = async () => {
-		try {
-			let data = {
-				finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
-			};
-			if (data && data.finalRatingScoreRequest.length > 0) {
-				data.finalRatingScoreRequest[0].commitedOkrScore = data.finalRatingScoreRequest[0].okrScore;
-				let response: any = await dispatch(saveEmployeesFinalRating(data));
-				if (response.data.status === Enums.STATUS_SUCCESS) {
-					getRatingData(activeTile === 5 ? 2 : activeTile);
-					setFinalRatingScore(finalRatingList[0].finalScore);
-					setFinalRating(employeeFinalRatingData[0].ratingName);
-					setOpen(false);
-					enqueueSnackbar(response.data.messageList.assessment, {
-						variant: 'success',
-						autoHideDuration: 2000,
-					});
-					dispatch(
-						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
-					);
-				}
-			}
-		} catch (error) {
-			console.error(error);
-		}
-	};
-
-	const showSelfRating = () => {
-		setActiveTile(1);
-		getRatingData(1);
-	};
-	const showManagerRating = () => {
-		setActiveTile(2);
-		getRatingData(2);
-	};
-	const showThreeSixtyRating = () => {
-		setActiveTile(3);
-		getRatingData(3);
+	const setActiveTileData = (type: any) => {
+		setActiveTile(type);
+		getRatingData(type);
 	};
 	return (
 		<>
@@ -172,7 +128,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									}`}
 									onClick={() => {
 										if (takeAssessmentData.isSelfScoreVisible) {
-											showSelfRating();
+											setActiveTileData(1);
 										}
 									}}
 									ref={refSelf}
@@ -219,7 +175,7 @@ export const TeamAssessmentHeader = (props: any) => {
 							<div
 								className={`assessment-box enable-box ${activeTile === 2 && 'active'}`}
 								onClick={() => {
-									showManagerRating();
+									setActiveTileData(2);
 								}}
 								ref={refManager}
 							>
@@ -270,7 +226,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									}`}
 									onClick={() => {
 										if (takeAssessmentData.isThreeSixtyScoreVisible) {
-											showThreeSixtyRating();
+											setActiveTileData(3);
 										}
 									}}
 									ref={refThreeSixty}
@@ -342,142 +298,81 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 								</Box>
 							)}
-							<ClickAwayListener onClickAway={handleClickAway}>
-								<Box
-									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}
+							<Box
+								className={`assessment-box assessment-box-type-2
 									${activeTile === 5 && 'active'}
-									 ${assessmentType === 'FinalAssessment' ? 'enable-box' : ''} `}
-									onClick={(e: any) => {
-										if (assessmentType === 'FinalAssessment') {
-											handleClick(e);
-										}
-									}}
-								>
-									<Box className='default-final-rating'>
-										<Box className='box-outer-head'>
-											<Box className='box-head'>
-												<FinalAssessmentIcon />
-												<Box className='box-head-right'>
-													<Typography variant='h2'>
-														{assessmentType === 'FinalAssessment'
-															? finalRatingScore
-															: takeAssessmentData.isFinalRatingScoreVisible
-															? takeAssessmentData.finalScore
-															: '--'}
-													</Typography>
+									 ${
+											teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen &&
+											selectedUserAssessment?.isManagerAssessmentCompleted &&
+											selectedUserAssessment?.isSelfAssessmentCompleted
+												? 'enable-box'
+												: ''
+										} `}
+								onClick={(e: any) => {
+									if (
+										teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen &&
+										selectedUserAssessment?.isManagerAssessmentCompleted &&
+										selectedUserAssessment?.isSelfAssessmentCompleted
+									) {
+										setActiveTileData(5);
+									}
+								}}
+							>
+								<Box className='default-final-rating'>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<FinalAssessmentIcon />
+											<Box className='box-head-right'>
+												<Typography variant='h2'>
 													{assessmentType === 'FinalAssessment' ? (
-														finalRating ? (
-															finalRating
-														) : (
-															<Typography variant='h6' className='overall-txt'>
-																{t('overallLabel')}
-															</Typography>
-														)
+														finalRatingScore
+													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
+													  selectedUserAssessment?.isSelfAssessmentCompleted ? (
+														finalRatingScore
 													) : takeAssessmentData.isFinalRatingScoreVisible ? (
-														<Typography variant='h6' className='overall-txt'>
-															{takeAssessmentData.finalRating}
-														</Typography>
+														takeAssessmentData.finalScore
 													) : (
-														<Typography variant='h6' className='overall-txt'>
-															{t('overallLabel')}
+														<Typography variant='h2' className='blank-text'>
+															- -
 														</Typography>
 													)}
-												</Box>
+												</Typography>
+												{assessmentType === 'FinalAssessment' ? (
+													finalRating ? (
+														finalRating
+													) : (
+														<Typography variant='h6' className='overall-txt'>
+															{takeAssessmentData.finalRating ? takeAssessmentData.finalRating : ''}
+														</Typography>
+													)
+												) : takeAssessmentData.isFinalRatingScoreVisible ? (
+													<Typography variant='h6' className='overall-txt'>
+														{takeAssessmentData.finalRating}
+													</Typography>
+												) : (
+													<Typography variant='h6' className='overall-txt'></Typography>
+												)}
 											</Box>
-										</Box>
-										<Box className='box-setting-des'></Box>
-
-										<Box
-											className={`box-content ${
-												teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && 'alert-box-content'
-											}`}
-										>
-											<Typography variant='h5'>
-												{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && <AlertInfoIcon />}{' '}
-												{t('finalRating')}
-											</Typography>
-											<Typography variant='h6'>
-												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate)} to{' '}
-												{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}
-											</Typography>
 										</Box>
 									</Box>
-									{open && (
-										<Box className='expand-final-rating'>
-											<Box className='box-outer-head'>
-												<Box className='box-head'>
-													<FinalAssessmentIcon />
-													<Typography variant='h2'>
-														{assessmentType === 'FinalAssessment'
-															? finalRatingScore
-															: takeAssessmentData.isFinalRatingScoreVisible
-															? takeAssessmentData.finalScore
-															: '--'}
-													</Typography>
-												</Box>
-											</Box>
-											<Box className='box-content'>
-												<Typography variant='h5'>{t('finalRating')}</Typography>
-												<Box className='final-assessment-selection-box'>
-													<Box
-														className={`ques-type-selection custom-type-dropdown-top ${
-															openFinalRating ? 'active' : ''
-														}`}
-													>
-														<OKRButton
-															className={'dropdown-button button-placeholder'}
-															text={selectedRating?.ratingName || '- Select -'}
-															icon={<BottomArrowIcon />}
-															handleClick={() => handleRatingDropdown()}
-														></OKRButton>
-														{openFinalRating && (
-															<ClickAwayListener onClickAway={handleRatingClickAway}>
-																<Box className='ques-type-dropdown'>
-																	<List component='div' disablePadding>
-																		{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
-																			okrMasterData?.performanceRatings.map((rating: any) => (
-																				<ListItem
-																					component='div'
-																					className={
-																						rating?.performanceRatingId === selectedRating?.performanceRatingId
-																							? 'active'
-																							: ''
-																					}
-																					onClick={(e) => handleFinalRatingClick(e, rating)}
-																				>
-																					<Typography>{rating?.ratingName || ''}</Typography>
-																				</ListItem>
-																			))
-																		) : (
-																			<></>
-																		)}
-																	</List>
-																</Box>
-															</ClickAwayListener>
-														)}
-													</Box>
-													<Typography variant='h6'>{t('finalRatingDes')}</Typography>
-													<Box className='final-rating-action'>
-														<OKRButton
-															className={'btn-link'}
-															text={t('cancelBtn')}
-															handleClick={(e: any) => {
-																e.preventDefault();
-																handleClickAway();
-															}}
-														/>
-														<OKRButton
-															className='btn-secondary'
-															text={t('submit')}
-															handleClick={handleFinalRatingSubmitClick}
-														/>
-													</Box>
-												</Box>
-											</Box>
-										</Box>
-									)}
+									<Box className='box-setting-des'></Box>
+
+									<Box
+										className={`box-content ${
+											teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && 'alert-box-content'
+										}`}
+									>
+										<Typography variant='h5'>
+											{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && <AlertInfoIcon />}{' '}
+											{t('finalRating')}
+										</Typography>
+										<Typography variant='h6'>
+											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate)} to{' '}
+											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingEndDate)}
+										</Typography>
+									</Box>
 								</Box>
-							</ClickAwayListener>
+							</Box>
 						</Box>
 						<Box
 							className={`user-assessment-box-area-right ${

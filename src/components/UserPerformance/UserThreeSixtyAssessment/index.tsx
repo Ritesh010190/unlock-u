@@ -42,6 +42,7 @@ import AlertDialog from '../../Common/Dialog';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { ThreeSixtyAssessmentDetail } from './ThreeSixtyAssessmentDetail';
 import { MultipleThreeSixtyAssessmentDetails } from './MultipleThreeSixtyAssessmentDetails';
+import { NoPerformanceRecord } from '../NoPerformanceRecord';
 
 export const UserThreeSixtyList = (props: any) => {
 	const { cycleData, tabSelected, setLoader, loader, handleOneOnOneClick, getEmployeeAssessmentDetails } = props;
@@ -614,7 +615,7 @@ export const UserThreeSixtyList = (props: any) => {
 											) : (
 												<></>
 											)}
-											<TableCell align='center' className='user-col5'></TableCell>
+											{/* <TableCell align='center' className='user-col5'></TableCell> */}
 										</TableRow>
 									</TableHead>
 									<TableBody>
@@ -748,7 +749,7 @@ export const UserThreeSixtyList = (props: any) => {
 													) : (
 														<></>
 													)}
-													<TableCell className='user-col5'>
+													{/* <TableCell className='user-col5'>
 														<Box className='cell-wrap'>
 															<OKRButton
 																className='icon-btn'
@@ -758,7 +759,7 @@ export const UserThreeSixtyList = (props: any) => {
 																//tooltipClassName='tooltip-layout3'
 															/>
 														</Box>
-													</TableCell>
+													</TableCell> */}
 												</TableRow>
 											</Fragment>
 										))}
@@ -779,8 +780,13 @@ export const UserThreeSixtyList = (props: any) => {
 							</Box>
 						</Box>
 					) : isThreeSixtyEnabledValue === false ? (
-						<Box className='assessment-no-record'>
-							<Box className='no-record-message'>
+						<>
+							<NoPerformanceRecord
+								heading={t('noMsg360degree')}
+								subHeading={t('Your score will be visible based on organization settings.')}
+								imgAlt={t('noMsg360degree')}
+							/>
+							{/* <Box className='no-record-message'>
 								<Typography variant='h2'>
 									<span
 										dangerouslySetInnerHTML={{
@@ -793,8 +799,8 @@ export const UserThreeSixtyList = (props: any) => {
 									alt={performanceCycle?.isCycleCompleted ? t('noMsg360degreeForPast') : t('noMsg360degree')}
 									src={assessmentNodata}
 								/>
-							</Box>
-						</Box>
+							</Box> */}
+						</>
 					) : (
 						<></>
 					)}

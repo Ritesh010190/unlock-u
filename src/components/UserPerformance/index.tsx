@@ -21,6 +21,7 @@ import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { getUserDetails } from '../../config/utils';
 import { currentDashboardTab } from '../../action/common';
+import { FinalRatingAssessment } from './FinalRatingAssessment';
 
 export const UserPerformance = (props: any) => {
 	const { t } = useTranslation();
@@ -158,6 +159,7 @@ export const UserPerformance = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
+				{/*<FinalRatingAssessment />*/}
 				<UserPerformTabPanel value={tabSelected} index={0}>
 					<UserSelfAssessment
 						performanceCycle={performanceCycle}

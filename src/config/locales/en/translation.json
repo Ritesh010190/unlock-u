@@ -1304,7 +1304,7 @@
 	"assessmentNoDataRequest1on1": "to speak with your manager about your performance.",
 	"assessmentYetToBegin1": "Hang On! Your Assessments is yet to begin.",
 	"assessmentYetToBegin2": "The time has not come yet for an assessment.",
-	"performsubText": "{{performsubText}}% to be considered for final rating",
+	"performsubText": "{{performsubText}}% weightage",
 	"changeRatingForm": "Change Rating Form",
 	"assessmentNoteText": "Note: You can modify your responses multiple times before submitting.",
 	"saveSubmitLater": "Save and Submit Later",
@@ -1675,7 +1675,7 @@
 	"weightageValidation":"Weightage of all sections should be 100%",
 	"sectionWeightage":"Section Weightage",
 	"selectForm":"Select form",
-	"assessmentVisibility":"Assessment Score Visibility",
+	"assessmentVisibility":"Score and Comment settings",
 	"selfRatingScore":"Self rating score",
 	"managerRatingScore":"Manager rating score",
 	"threeSixty":"360&#176;",
@@ -1689,6 +1689,7 @@
 	"threeSixtyRatingScore":"360&#176; rating Score",
 	"otherValidation":"Please enter the number between 5 to 100",
 	"performancePeriod":"Performance Period",
+	"performancePeriodErrorMsg":"Please select Performance Period",
 	"performancePeriodLabel":"For which the users will be assessed",
 	"assessmentPeriodLabel":"Users will be able to take the assessment by this period",
 	"dragDropLabel":"Drag & drop",
@@ -1815,5 +1816,10 @@
 	"scoreInfo1":"Score is calculated upon ",
 	"scoreInfo2":"The score may not be visible due to admin settings.",
 	"resumeAssessment": "Resume Assessment",
-	"cycleCompletion":"Cycle completion"
+	"cycleCompletion":"Cycle completion",
+	"ratingLabel":"Rating",
+	"finalRatingComment":"Final Rating Comment",
+	"isCommentsMandatory":"is comments mandatory",
+	"visibleTo":"visible to",
+	"commentEditMessage":"Comment cannot be edited, once submitted."
 }
