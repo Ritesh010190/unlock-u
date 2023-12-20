@@ -631,6 +631,7 @@ export const UserSelfAssessment = (props: any) => {
 										...selfAssessmentVisibilityData.finalRatingAssessment,
 										finalRating: selfAssessmentVisibilityData.finalRatingAssessment.finalRatingLabel,
 									}}
+									backClicked={backClicked}
 								/>
 							) : !selfAssessmentVisibilityData?.selfAssessment?.isSelfTileDisplay &&
 							  !selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (

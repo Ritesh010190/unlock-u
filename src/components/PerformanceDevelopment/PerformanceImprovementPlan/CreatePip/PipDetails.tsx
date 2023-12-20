@@ -151,7 +151,7 @@ export const PipDetails = (props: any) => {
 						maxRows={3}
 						multiline
 						placeholder={t('explainReasonText')}
-						inputProps={{ maxLength: 150 }}
+						// inputProps={{ maxLength: 150 }}
 						InputLabelProps={{
 							shrink: true,
 						}}
