@@ -8,6 +8,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { CommentIcon } from '../../../../config/svg/CommonSvg';
 import { getPipListingData } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
+import { getMonthDateYear, getUserName } from '../../../../config/utils';
 
 export const PipMyList = (props: any) => {
 	const { loader, setLoader, performanceImprovementList, setPerformanceImprovementList } = props;
@@ -19,11 +20,25 @@ export const PipMyList = (props: any) => {
 					<Box className='pip-card-header'>
 						<Box className='user-info'>
 							<Box className='user-img'>
-								<Avatar className='avatar-default' />
+								<Box className='user-info'>
+									<Box className='user-img'>
+										<Avatar
+											className='avatar-default'
+											key={`user-icon-${item.employeeId}`}
+											src={item.nomineeDetails.imagePath || ''}
+										>
+											{getUserName({
+												firstName: item.nomineeDetails.firstName || '',
+												lastName: item.nomineeDetails.lastName || '',
+												fullName: item.nomineeDetails.fullName || '',
+											})}
+										</Avatar>
+									</Box>
+								</Box>
 							</Box>
 							<Box className='user-info-details'>
 								<Typography variant='h4' className='font-weight-normal'>
-									Natalie Smith
+									{item.nomineeDetails.fullName}
 								</Typography>
 							</Box>
 						</Box>
@@ -36,11 +51,11 @@ export const PipMyList = (props: any) => {
 						<Box className='pip-feedback-list'>
 							<List disablePadding>
 								<ListItem>
-									<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
+									<Typography variant='h4'>{item.summary}</Typography>
 									<Box className='feedback-date-range'>
 										<Typography variant='h6'>
 											<CalendarIcon />
-											Aug 15, 2023 - Dec 31, 2023
+											{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
 										</Typography>
 									</Box>
 								</ListItem>
