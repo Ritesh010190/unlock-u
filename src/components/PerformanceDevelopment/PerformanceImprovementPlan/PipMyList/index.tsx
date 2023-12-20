@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pipList.scss';
@@ -6,74 +6,77 @@ import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIc
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { CommentIcon } from '../../../../config/svg/CommonSvg';
+import { getPipListingData } from '../../../../action/performanceImprovementPlan';
+import { useDispatch } from 'react-redux';
 
 export const PipMyList = (props: any) => {
-	const { loader, setLoader } = props;
+	const { loader, setLoader, performanceImprovementList, setPerformanceImprovementList } = props;
 	const { t } = useTranslation();
-
 	return (
 		<Box className='pip-list-area'>
-			<Box className='pip-card-panel'>
-				<Box className='pip-card-header'>
-					<Box className='user-info'>
-						<Box className='user-img'>
-							<Avatar className='avatar-default' />
-						</Box>
-						<Box className='user-info-details'>
-							<Typography variant='h4' className='font-weight-normal'>
-								Natalie Smith
-							</Typography>
-						</Box>
-					</Box>
-					<Box className='pip-status'>
-						<Chip className='draft-chip' label={t('draft')} />
-						<Chip className='lagging-chip' label={t('activeLabel')} />
-					</Box>
-				</Box>
-				<Box className='pip-card-content'>
-					<Box className='pip-feedback-list'>
-						<List disablePadding>
-							<ListItem>
-								<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
-								<Box className='feedback-date-range'>
-									<Typography variant='h6'>
-										<CalendarIcon />
-										Aug 15, 2023 - Dec 31, 2023
-									</Typography>
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
-				</Box>
-				<Box className='pip-card-footer'>
-					<Typography variant='body2'>Reviewers</Typography>
-					<Box className='pip-card-footer-content'>
-						<Box className='pip-card-footer-left'>
-							<Box className='pip-reviewers-list'>
-								<Box className='review-initiator'>
-									<Tooltip arrow title={'Navin Pratap Sengar'}>
-										<Avatar className='avatar-default' src='' />
-									</Tooltip>
-								</Box>
-								<Box className='review-others'>
-									<UserAvatarGroup
-										{...props}
-										contributorClassName={'contributor-details-popover'}
-										isButtonVisible={true}
-										isOnHoverVisible={true}
-										assignedUserDetails={[]}
-										max={4}
-									/>
-								</Box>
+			{performanceImprovementList.map((item: any) => (
+				<Box className='pip-card-panel'>
+					<Box className='pip-card-header'>
+						<Box className='user-info'>
+							<Box className='user-img'>
+								<Avatar className='avatar-default' />
+							</Box>
+							<Box className='user-info-details'>
+								<Typography variant='h4' className='font-weight-normal'>
+									Natalie Smith
+								</Typography>
 							</Box>
 						</Box>
-						<Box className='pip-card-footer-right'>
-							<OKRButton icon={<CommentIcon />} text={'2'} />
-							<OKRButton icon={<AttachmentIcon />} text={'1'} />
+						<Box className='pip-status'>
+							<Chip className='draft-chip' label={t('draft')} />
+							<Chip className='lagging-chip' label={t('activeLabel')} />
+						</Box>
+					</Box>
+					<Box className='pip-card-content'>
+						<Box className='pip-feedback-list'>
+							<List disablePadding>
+								<ListItem>
+									<Typography variant='h4'>Sales Boost Plan: Accelerating Performance for Results</Typography>
+									<Box className='feedback-date-range'>
+										<Typography variant='h6'>
+											<CalendarIcon />
+											Aug 15, 2023 - Dec 31, 2023
+										</Typography>
+									</Box>
+								</ListItem>
+							</List>
+						</Box>
+					</Box>
+					<Box className='pip-card-footer'>
+						<Typography variant='body2'>Reviewers</Typography>
+						<Box className='pip-card-footer-content'>
+							<Box className='pip-card-footer-left'>
+								<Box className='pip-reviewers-list'>
+									<Box className='review-initiator'>
+										<Tooltip arrow title={'Navin Pratap Sengar'}>
+											<Avatar className='avatar-default' src='' />
+										</Tooltip>
+									</Box>
+									<Box className='review-others'>
+										<UserAvatarGroup
+											{...props}
+											contributorClassName={'contributor-details-popover'}
+											isButtonVisible={true}
+											isOnHoverVisible={true}
+											assignedUserDetails={[]}
+											max={4}
+										/>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='pip-card-footer-right'>
+								<OKRButton icon={<CommentIcon />} text={'2'} />
+								<OKRButton icon={<AttachmentIcon />} text={'1'} />
+							</Box>
 						</Box>
 					</Box>
 				</Box>
-			</Box>
+			))}
 		</Box>
 	);
 };
